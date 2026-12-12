@@ -33,6 +33,31 @@ class UserAgentFallbackTest {
     }
 
     @Test
+    fun `YouTube hosts get no fallback user agent retry and are never remembered`() {
+        val seenUserAgents = mutableListOf<String?>()
+        val client = OkHttpClient.Builder()
+            .addInterceptor(PlayerPlaybackNetworking.UserAgentFallbackInterceptor())
+            .addInterceptor { chain ->
+                val req = chain.request()
+                seenUserAgents += req.header("User-Agent")
+                fakeResponse(req, 403, "Forbidden")
+            }
+            .build()
+
+        val request = Request.Builder()
+            .url("https://manifest.googlevideo.com/api/manifest/hls_playlist/index.m3u8")
+            .header("User-Agent", PlayerMediaSourceFactory.DEFAULT_USER_AGENT)
+            .build()
+
+        client.newCall(request).execute().use { response ->
+            assertEquals(403, response.code)
+        }
+        assertEquals(listOf<String?>(PlayerMediaSourceFactory.DEFAULT_USER_AGENT), seenUserAgents)
+        PlayerPlaybackNetworking.rememberFallbackUserAgentHost("https://rr1.googlevideo.com/videoplayback")
+        assertFalse(PlayerPlaybackNetworking.isFallbackUserAgentHost("https://rr1.googlevideo.com/videoplayback"))
+    }
+
+    @Test
     fun `retries with fallback user agent on 428 for browser UA and remembers host`() {
         val seenUserAgents = mutableListOf<String?>()
         val client = OkHttpClient.Builder()

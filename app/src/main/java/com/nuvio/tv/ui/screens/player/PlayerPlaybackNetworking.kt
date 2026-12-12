@@ -172,13 +172,24 @@ internal object PlayerPlaybackNetworking {
     }
 
     private fun rememberFallbackUserAgentHostName(host: String) {
-        if (isLoopbackHost(host)) return
+        if (isLoopbackHost(host) || isYouTubeHost(host)) return
         if (fallbackUaHosts.size >= FALLBACK_UA_HOSTS_MAX) fallbackUaHosts.clear()
         fallbackUaHosts.add(host)
     }
 
     private fun isLoopbackHost(host: String): Boolean =
         host == "localhost" || host == "127.0.0.1" || host == "::1" || host == "[::1]"
+
+    /**
+     * YouTube ties a stream link to the User-Agent it was issued for, so a 403 there can't be fixed
+     * by swapping the agent or protocol. Retrying only delays the start and, once a retry passes,
+     * makes later requests to the host send the wrong agent.
+     */
+    internal fun isYouTubeHost(host: String): Boolean {
+        val h = host.lowercase(Locale.ROOT)
+        return h == "googlevideo.com" || h.endsWith(".googlevideo.com") ||
+            h == "youtube.com" || h.endsWith(".youtube.com")
+    }
 
     internal fun clearFallbackUserAgentHostsForTest() {
         fallbackUaHosts.clear()
@@ -193,6 +204,7 @@ internal object PlayerPlaybackNetworking {
     internal class UserAgentFallbackInterceptor : Interceptor {
         override fun intercept(chain: Interceptor.Chain): Response {
             val request = chain.request()
+            if (isYouTubeHost(request.url.host)) return chain.proceed(request)
             val initialUa = request.header("User-Agent")
             val initialHost = request.url.host.lowercase(Locale.ROOT)
             if (isBrowserUserAgent(initialUa) && initialHost in fallbackUaHosts) {
@@ -240,7 +252,7 @@ internal object PlayerPlaybackNetworking {
     private class Http2On403Interceptor(private val http2Client: OkHttpClient) : Interceptor {
         override fun intercept(chain: Interceptor.Chain): Response {
             val request = chain.request()
-            if (!request.url.isHttps) return chain.proceed(request)
+            if (!request.url.isHttps || isYouTubeHost(request.url.host)) return chain.proceed(request)
             val host = request.url.host
             if (host in http2Hosts) return http2Client.newCall(request).execute()
 
