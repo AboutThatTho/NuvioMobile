@@ -271,6 +271,8 @@ import nuvio.composeapp.generated.resources.livetv_dns_google
 import nuvio.composeapp.generated.resources.livetv_field_name
 import nuvio.composeapp.generated.resources.livetv_field_password
 import nuvio.composeapp.generated.resources.livetv_field_server
+import nuvio.composeapp.generated.resources.livetv_xtream_backup_hosts
+import nuvio.composeapp.generated.resources.livetv_xtream_backup_hosts_error
 import nuvio.composeapp.generated.resources.livetv_field_url
 import nuvio.composeapp.generated.resources.livetv_field_user_agent
 import nuvio.composeapp.generated.resources.livetv_field_username
@@ -2538,6 +2540,8 @@ private fun M3uForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
 private fun XtreamForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf(existing?.name.orEmpty()) }
     var server by remember { mutableStateOf(existing?.xtreamServer.orEmpty()) }
+    var backupServers by remember { mutableStateOf(existing?.xtreamBackupHosts.orEmpty().joinToString()) }
+    val backupHosts = remember(backupServers, server) { com.nuvio.app.features.livetv.model.XtreamBackupHosts.parse(backupServers, server) }
     var user by remember { mutableStateOf(existing?.xtreamUsername.orEmpty()) }
     var pass by remember { mutableStateOf(existing?.xtreamPassword.orEmpty()) }
     var ua by remember { mutableStateOf(existing?.userAgent.orEmpty()) }
@@ -2548,6 +2552,11 @@ private fun XtreamForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
     DialogSurface(onDismissRequest = onDismiss, title = stringResource(if (existing == null) Res.string.livetv_add_xtream else Res.string.action_edit)) {
         NuvioInputField(value = name, onValueChange = { name = it }, placeholder = stringResource(Res.string.livetv_field_name))
         NuvioInputField(value = server, onValueChange = { server = it }, placeholder = stringResource(Res.string.livetv_field_server))
+        if (com.nuvio.app.features.livetv.data.LiveTvDns.supported) {
+            NuvioInputField(value = backupServers, onValueChange = { backupServers = it },
+                placeholder = stringResource(Res.string.livetv_xtream_backup_hosts))
+            if (backupHosts == null) Text(stringResource(Res.string.livetv_xtream_backup_hosts_error))
+        }
         NuvioInputField(value = user, onValueChange = { user = it }, placeholder = stringResource(Res.string.livetv_field_username))
         if (ParentalControls.hideLogins()) StalkerSecretField(pass, { pass = it }, stringResource(Res.string.livetv_field_password))
         else NuvioInputField(value = pass, onValueChange = { pass = it }, placeholder = stringResource(Res.string.livetv_field_password))
@@ -2561,11 +2570,12 @@ private fun XtreamForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
             DialogButton(
                 text = stringResource(Res.string.action_save),
                 style = DialogButtonStyle.Primary,
-                enabled = server.isNotBlank() && (PlaylistSource.credentialsFromLink(server) != null || (user.isNotBlank() && pass.isNotBlank())),
+                enabled = backupHosts != null && server.isNotBlank() && (PlaylistSource.credentialsFromLink(server) != null || (user.isNotBlank() && pass.isNotBlank())),
                 onClick = {
-                    if (existing == null) LiveTvRepository.addXtream(name, server, user, pass, importVod = includeVod, importLive = includeLive, epgUrl = guideLink)
+                    if (existing == null) LiveTvRepository.addXtream(name, server, user, pass, importVod = includeVod, importLive = includeLive, epgUrl = guideLink, backupHosts = checkNotNull(backupHosts))
                     else LiveTvRepository.updatePlaylist(
-                        existing.copy(name = name.ifBlank { "Xtream" }, xtreamServer = server, xtreamUsername = user, xtreamPassword = pass, userAgent = ua.trim(), useEmbeddedEpg = embedded, importVod = includeVod, importLive = includeLive)
+                        existing.copy(name = name.ifBlank { "Xtream" }, xtreamServer = server, xtreamUsername = user, xtreamPassword = pass, userAgent = ua.trim(), useEmbeddedEpg = embedded, importVod = includeVod, importLive = includeLive,
+                            xtreamBackupHosts = checkNotNull(backupHosts))
                     )
                     onDismiss()
                 },

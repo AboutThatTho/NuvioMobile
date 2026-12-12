@@ -110,7 +110,9 @@ data class PlaylistSource(
      * Add-on channel lists: their channels get listings from your guides by channel name (they
      * have no guide ids of their own). Switched off when the matches are wrong.
      */
-    val guideNameMatch: Boolean = true
+    val guideNameMatch: Boolean = true,
+    /** Ordered alternate addresses for this same Xtream login. */
+    val xtreamBackupHosts: List<String> = emptyList()
 ) {
     /** The user agent requests for this playlist go out with ("" = the app default). */
     val effectiveUserAgent: String get() = userAgent.ifBlank { fallbackUserAgent }
@@ -159,6 +161,7 @@ data class PlaylistSource(
 
     /** Anything that changes downloaded channels, catalogs or the provider identity. */
     fun sameConnection(other: PlaylistSource): Boolean =
+        xtreamBackupHosts == other.xtreamBackupHosts &&
         providerKind == other.providerKind && stalker == other.stalker && url == other.url &&
             xtreamServer == other.xtreamServer && xtreamUsername == other.xtreamUsername &&
             xtreamPassword == other.xtreamPassword && userAgent == other.userAgent && streamFormat == other.streamFormat &&

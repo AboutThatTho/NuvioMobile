@@ -3446,4 +3446,6 @@
     <string name="livetv_network_location_description">Switch addresses for the same shared folder.</string>
     <string name="livetv_network_location_home">Home</string>
     <string name="livetv_network_location_away">Away</string>
+    <string name="livetv_xtream_backup_hosts">Backup servers (optional, comma-separated)</string>
+    <string name="livetv_xtream_backup_hosts_error">Enter up to five HTTP or HTTPS server addresses without logins or query parameters.</string>
 </resources>

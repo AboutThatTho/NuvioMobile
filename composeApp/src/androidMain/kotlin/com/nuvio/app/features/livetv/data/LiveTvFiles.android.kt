@@ -38,10 +38,10 @@ internal actual object LiveTvFiles {
             .build()
     }
 
-    private val playlistHttp by lazy { VpnHttpClient.wrapForRefresh(http) }
+    private val playlistHttp by lazy { VpnHttpClient.wrapForRefresh(http, XtreamHostRouting.interceptor) }
 
     /** Guide files: a busy provider can take minutes to start sending one (playlists keep 90 s). */
-    private val guideHttp by lazy { VpnHttpClient.wrapForRefresh(http.newBuilder().readTimeout(4, TimeUnit.MINUTES).build()) }
+    private val guideHttp by lazy { VpnHttpClient.wrapForRefresh(http.newBuilder().readTimeout(4, TimeUnit.MINUTES).build(), XtreamHostRouting.interceptor) }
 
     private fun dir(dir: String): File {
         val base = appContext?.filesDir ?: File(System.getProperty("java.io.tmpdir") ?: ".")
