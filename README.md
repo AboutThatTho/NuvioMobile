@@ -68,7 +68,7 @@ Point your phone at the code on your TV. Nuvio becomes your Home button, notific
 
 ### Everything at a glance, right up top
 
-Music, apps and OneTube keep playing in the background and show up top with Now Playing. Your teams' live scores, goal alerts and quick access to your teams always always at a glance.
+Music, apps and OneTube keep playing in the background and show up top with Now Playing. Your teams' live scores, goal alerts and quick access to your teams' games always a glance away.
 
 <div align="center"><img src="assets/readme/4-top-bar.gif" alt="The top bar: Now Playing, live scores, goal alerts, clock and weather" width="880" /></div>
 
