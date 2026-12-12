@@ -121,6 +121,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             sharingPrefs.edit().putString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,it).commit()
         }
         MemoryBudget.init(this)
+        com.nuvio.tv.livetv.sports.SportsStrings.init(this)
         com.nuvio.tv.data.local.BadStreamLinks.init(this)
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)
         com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)

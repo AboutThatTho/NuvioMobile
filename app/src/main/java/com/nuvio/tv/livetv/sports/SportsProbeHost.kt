@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.nuvio.tv.R
 
 /** Source permissions and playback priority for one Sports page; network work stays in the engine. */
 class SportsProbeHost @Inject constructor(
@@ -360,10 +361,10 @@ class SportsProbeHost @Inject constructor(
         }) return null
         return when {
             state.isPlaying -> SportsProbeResult(SportsProbeStatus.WORKING, state.videoWidth, state.videoHeight,
-                System.currentTimeMillis(), "Playing on this TV", playbackVerified = true,
+                System.currentTimeMillis(), sportsText(R.string.sportsui_playing_on_tv), playbackVerified = true,
                 frameRate = playback.measuredFps.takeIf { it in 1f..240f } ?: 0f)
             state.userPaused -> SportsProbeResult(SportsProbeStatus.UNVERIFIED, state.videoWidth, state.videoHeight,
-                System.currentTimeMillis(), "Playback paused")
+                System.currentTimeMillis(), sportsText(R.string.sportsui_playback_paused))
             else -> null
         }
     }

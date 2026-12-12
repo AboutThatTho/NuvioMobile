@@ -10,6 +10,7 @@ import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 import com.nuvio.tv.livetv.data.ForkHttp
+import com.nuvio.tv.R
 
 /** A goal, touchdown or basket worth listing on the game page. */
 data class ScoringPlay(val clock: String, val teamAbbr: String?, val text: String, val awayScore: String?, val homeScore: String?)
@@ -494,7 +495,7 @@ internal class SportsFeeds {
                         away = null, home = null,
                         source = EventSource.FIXTURES,
                         endMs = end,
-                        note = if (!hasTime && now < start + DATE_ONLY_OVER_MS) "Time to be confirmed" else listOfNotNull(e.str("venue"), e.str("city")).joinToString(" · ").ifBlank { null },
+                        note = if (!hasTime && now < start + DATE_ONLY_OVER_MS) sportsText(R.string.sportsui_time_tbc) else listOfNotNull(e.str("venue"), e.str("city")).joinToString(" · ").ifBlank { null },
                         about = e.str("about"),
                         // A race's finishing order (or a fight card's results), once it's in.
                         standings = e.optJSONArray("results")?.let { r ->
@@ -534,16 +535,16 @@ internal class SportsFeeds {
                     title = "${h.team.name} v ${a.team.name}",
                     subtitle = listOfNotNull(round?.let { "Round $it" }, e.str("venue")).joinToString(" · ").ifBlank { null },
                     status = when (state) {
-                        GameState.LIVE -> e.str("status") ?: "Live"
+                        GameState.LIVE -> e.str("status") ?: sportsText(R.string.sportsui_live_word)
                         GameState.POST -> "FT"
-                        GameState.OFF -> e.str("status") ?: "Postponed"
+                        GameState.OFF -> e.str("status") ?: sportsText(R.string.sportsui_postponed)
                         GameState.PRE -> null
                     },
                     away = if (done) a.copy(winner = aS!! > hs!!) else a,
                     home = if (done) h.copy(winner = hs!! > aS!!) else h,
                     source = EventSource.FIXTURES,
                     endMs = start + league.minutes * 60_000L,
-                    note = if (!hasTime) "Time to be confirmed" else null
+                    note = if (!hasTime) sportsText(R.string.sportsui_time_tbc) else null
                 )
             }
             return out
@@ -707,7 +708,7 @@ internal class SportsFeeds {
                     away = null, home = null,
                     source = EventSource.FIXTURES,
                     endMs = end,
-                    note = if (!hasTime && now < start + DATE_ONLY_OVER_MS) "Time to be confirmed" else listOfNotNull(e.str("venue"), e.str("city")).joinToString(" · ").ifBlank { null },
+                    note = if (!hasTime && now < start + DATE_ONLY_OVER_MS) sportsText(R.string.sportsui_time_tbc) else listOfNotNull(e.str("venue"), e.str("city")).joinToString(" · ").ifBlank { null },
                     about = e.str("about")
                 )
             }
@@ -935,8 +936,8 @@ internal class SportsFeeds {
                 ?: type?.str("shortDetail") ?: type?.str("detail")
             val status = when (state) {
                 GameState.LIVE -> short?.let { s -> CLOCK_FIRST.matchEntire(s)?.let { "${it.groupValues[2]} · ${it.groupValues[1]}" } ?: s }
-                GameState.POST -> short ?: "Final"
-                GameState.OFF -> type?.str("description") ?: "Postponed"
+                GameState.POST -> short ?: sportsText(R.string.sportsui_final)
+                GameState.OFF -> type?.str("description") ?: sportsText(R.string.sportsui_postponed)
                 GameState.PRE -> null
             }
             val period = st?.optInt("period", 0) ?: 0

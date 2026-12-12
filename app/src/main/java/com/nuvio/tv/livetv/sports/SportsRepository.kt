@@ -54,6 +54,7 @@ import java.util.Locale
 import java.util.TimeZone
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.nuvio.tv.R
 
 /**
  * Everything behind the Sports page: today's games from ESPN (refreshed every 30 seconds while
@@ -918,7 +919,7 @@ class SportsRepository @Inject constructor(
             val ev = event ?: return null
             val m = matched[ch.key] ?: return null
             // An add-on's stream of the game has no guide: it's the game itself.
-            if (ch.sourceId == SportsAddonSource.SOURCE_ID) return GuideLine(GuideKind.NOW, "Add-on stream", null)
+            if (ch.sourceId == SportsAddonSource.SOURCE_ID) return GuideLine(GuideKind.NOW, sportsText(R.string.sportsui_addon_stream_plain), null)
             return guideLine(ev, m, onNow, now, use24h)
         }
     }
@@ -1479,7 +1480,7 @@ class SportsRepository @Inject constructor(
                 }
             }
             val why = reasons.take(2).joinToString(", ")
-            _problem.value = if (failed.size >= due.size && due.isNotEmpty()) "Couldn't reach the scores service ($why). Showing what was saved." else null
+            _problem.value = if (failed.size >= due.size && due.isNotEmpty()) sportsText(R.string.sportsui_scores_unreachable, why) else null
             if (failed.isNotEmpty()) {
                 val line = "Sports: couldn't get scores for ${failed.take(6).joinToString(", ")}${if (failed.size > 6) " and ${failed.size - 6} more" else ""} ($why)"
                 if (line != lastFailLine) { lastFailLine = line; LiveTvLoadReport.add(line) }
@@ -2156,9 +2157,9 @@ class SportsRepository @Inject constructor(
     }
 
     private fun describe(e: Throwable): String = when (e) {
-        is java.net.UnknownHostException -> "no internet or the address can't be found"
-        is java.net.SocketTimeoutException -> "timed out"
-        is javax.net.ssl.SSLException -> "secure connection failed: ${e.message?.take(60)}"
+        is java.net.UnknownHostException -> sportsText(R.string.sportsui_err_no_internet)
+        is java.net.SocketTimeoutException -> sportsText(R.string.sportsui_err_timed_out)
+        is javax.net.ssl.SSLException -> sportsText(R.string.sportsui_err_ssl, e.message?.take(60) ?: "")
         else -> e.message?.take(80)?.ifBlank { null } ?: e.javaClass.simpleName
     }
 
@@ -3055,7 +3056,7 @@ class SportsRepository @Inject constructor(
         for ((id, v) in now.eventChannels) {
             if (before.eventChannels[id] == latest.eventChannels[id]) continue
             val ch = byKey[v.substringBeforeLast('|')] ?: continue
-            val mine = ChannelMatch(ch, 200, "Your pick", null, SportsMatcher.nameQuality(ch.name), false)
+            val mine = ChannelMatch(ch, 200, sportsText(R.string.sportsui_your_pick), null, SportsMatcher.nameQuality(ch.name), false)
             out[id] = listOf(mine) + out[id].orEmpty().filter { it.channel.key != ch.key }
         }
         val newlyBlocked = latest.blocked - before.blocked
@@ -3590,7 +3591,7 @@ class SportsRepository @Inject constructor(
         // Show it on the game straight away (the next channel search keeps it there), and
         // search again now rather than waiting for the guide to finish loading.
         channelStore.displayChannels.value.firstOrNull { it.key == channelKey }?.let { ch ->
-            val mine = ChannelMatch(ch, 200, "Your pick", null, SportsMatcher.nameQuality(ch.name), false)
+            val mine = ChannelMatch(ch, 200, sportsText(R.string.sportsui_your_pick), null, SportsMatcher.nameQuality(ch.name), false)
             synchronized(gameSearches) {
                 channelEdits++
                 _matches.update { prev -> prev + (ev.id to (listOf(mine) + prev[ev.id].orEmpty().filter { it.channel.key != channelKey })) }
@@ -3651,14 +3652,14 @@ class SportsRepository @Inject constructor(
         val now = System.currentTimeMillis()
         val out = ArrayList<ChannelLink>()
         s.networkChannels.forEach { (n, key) -> out += ChannelLink(ChannelLink.Kind.NETWORK, n, ChannelLink.networkLabel(n), channels[key]) }
-        s.teamChannels.forEach { (t, key) -> out += ChannelLink(ChannelLink.Kind.TEAM, t, teams[t] ?: "A team (id ${t.substringAfter('|')})", channels[key]) }
+        s.teamChannels.forEach { (t, key) -> out += ChannelLink(ChannelLink.Kind.TEAM, t, teams[t] ?: sportsText(R.string.sportsui_a_team_id, t.substringAfter('|')), channels[key]) }
         s.leagueChannels.forEach { (l, key) -> out += ChannelLink(ChannelLink.Kind.LEAGUE, l, SportsCatalog.league(l)?.name ?: l, channels[key]) }
         s.eventChannels.forEach { (id, v) ->
             val start = v.substringAfterLast('|').toLongOrNull() ?: 0L
             if (start > now - 6 * HOUR) {
                 val ev = games[id]
                 val day = java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()).format(java.util.Date(start))
-                out += ChannelLink(ChannelLink.Kind.GAME, id, (ev?.title ?: "A game") + ", " + day, channels[v.substringBeforeLast('|')])
+                out += ChannelLink(ChannelLink.Kind.GAME, id, (ev?.title ?: sportsText(R.string.sportsui_a_game)) + ", " + day, channels[v.substringBeforeLast('|')])
             }
         }
         return out.sortedWith(compareBy<ChannelLink> { it.kind.ordinal }.thenBy { it.label.lowercase() })

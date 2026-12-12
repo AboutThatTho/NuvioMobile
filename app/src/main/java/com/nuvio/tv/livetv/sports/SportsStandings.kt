@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.sports
 
 import org.json.JSONArray
 import org.json.JSONObject
+import com.nuvio.tv.R
 
 /**
  * League tables ("standings"): ESPN's for the leagues it covers (any sport with a table, and
@@ -118,7 +119,7 @@ data class Standings(
         return when (view) {
             StandingsView.DIVISION -> groups.filter { it.parent == conf }
             StandingsView.CONFERENCE -> listOf(merged(conf, groups.filter { it.parent == conf }.flatMap { it.rows }, bySeed = true))
-            StandingsView.LEAGUE -> listOf(merged(SportsCatalog.league(leagueId)?.name ?: "League", groups.flatMap { it.rows }, bySeed = false))
+            StandingsView.LEAGUE -> listOf(merged(SportsCatalog.league(leagueId)?.name ?: sportsText(R.string.sportsui_league), groups.flatMap { it.rows }, bySeed = false))
         }
     }
 
@@ -153,12 +154,12 @@ data class Standings(
         val conferenceView = (hasDivisions && view == StandingsView.CONFERENCE) || (!hasDivisions && groups.size > 1)
         val leagueView = !hasDivisions && groups.size == 1
         return when (leagueId) {
-            "football/nfl" -> if (conferenceView) listOf(7 to "Playoff line") else emptyList()
-            "basketball/nba" -> if (conferenceView) listOf(6 to "Playoffs", 10 to "Play-In") else emptyList()
-            "hockey/nhl" -> if (conferenceView) listOf(8 to "Playoff line") else emptyList()
-            "baseball/mlb" -> if (conferenceView) listOf(6 to "Playoff line") else emptyList()
-            "soccer/usa.1" -> if (conferenceView || groups.size > 1) listOf(9 to "Playoff line") else emptyList()
-            "basketball/wnba" -> if (leagueView || view == StandingsView.LEAGUE) listOf(8 to "Playoff line") else emptyList()
+            "football/nfl" -> if (conferenceView) listOf(7 to sportsText(R.string.sportsui_playoff_line)) else emptyList()
+            "basketball/nba" -> if (conferenceView) listOf(6 to sportsText(R.string.sportsui_playoffs), 10 to sportsText(R.string.sportsui_play_in)) else emptyList()
+            "hockey/nhl" -> if (conferenceView) listOf(8 to sportsText(R.string.sportsui_playoff_line)) else emptyList()
+            "baseball/mlb" -> if (conferenceView) listOf(6 to sportsText(R.string.sportsui_playoff_line)) else emptyList()
+            "soccer/usa.1" -> if (conferenceView || groups.size > 1) listOf(9 to sportsText(R.string.sportsui_playoff_line)) else emptyList()
+            "basketball/wnba" -> if (leagueView || view == StandingsView.LEAGUE) listOf(8 to sportsText(R.string.sportsui_playoff_line)) else emptyList()
             else -> emptyList()
         }
     }
@@ -395,7 +396,7 @@ data class Standings(
             arr.objs().forEach { t -> val id = t.str("id"); val g = t.str("group"); if (id != null && g != null) groupOf[id] = g }
             val groups = if (groupOf.isEmpty()) listOf(StandingsGroup(league.name, null, ordered(rows)))
             else rows.groupBy { groupOf[it.id] ?: league.name }.toSortedMap().map { (g, list) ->
-                StandingsGroup(if (g.length <= 2) "Group $g" else g, null, ordered(list))
+                StandingsGroup(if (g.length <= 2) sportsText(R.string.sportsui_group_x, g) else g, null, ordered(list))
             }
             val sorted = groups.flatMap { it.rows }
             val columns = listOf(c("gamesPlayed", "P"), c("wins", "W"), c("ties", "D"), c("losses", "L"), c("pointDifferential", "GD"), c("points", "PTS"))
@@ -408,10 +409,10 @@ data class Standings(
         private const val AFCON_QUAL = "soccer/caf.nations_qual"
         /** AFCON 2027's hosts: in the finals whatever happens. Update when the next finals' qualifiers start. */
         private val AFCON_HOSTS = setOf("kenya", "tanzania", "uganda")
-        private val ZONE_QUALIFIED = StandingsZone("Qualified for the finals", 0xFF2E9E5B)
-        private val ZONE_HOSTS = StandingsZone("Qualified as hosts", 0xFFD4A017)
-        private val ZONE_IN_PLACE = StandingsZone("In a qualifying place", 0xFF5FA8E6)
-        private val ZONE_OUT = StandingsZone("Can't qualify", 0xFF6B7280)
+        private val ZONE_QUALIFIED get() = StandingsZone(sportsText(R.string.sportsui_zone_qualified), 0xFF2E9E5B)
+        private val ZONE_HOSTS get() = StandingsZone(sportsText(R.string.sportsui_zone_hosts), 0xFFD4A017)
+        private val ZONE_IN_PLACE get() = StandingsZone(sportsText(R.string.sportsui_zone_in_place), 0xFF5FA8E6)
+        private val ZONE_OUT get() = StandingsZone(sportsText(R.string.sportsui_zone_out), 0xFF6B7280)
 
         /**
          * AFCON qualifying groups: who has made it, who is only in a qualifying place for now, and

@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.nuvio.tv.R
 
 @HiltViewModel
 class SportsViewModel @Inject constructor(
@@ -238,10 +239,10 @@ class SportsViewModel @Inject constructor(
         videoJob = viewModelScope.launch {
             channelProbeHost.stopAndJoin()
             if (request != playbackRequest || !stillAllowed()) return@launch
-            com.nuvio.tv.livetv.record.LiveTvNotice.show("Opening the video…")
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(sportsText(R.string.sportsui_opening_video))
             val ch = runCatching { repo.playableVideo(m.channel) }.getOrNull()
             if (ch == null) {
-                com.nuvio.tv.livetv.record.LiveTvNotice.show("That video can't be played right now. Try another one.")
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(sportsText(R.string.sportsui_video_cant_play))
                 return@launch
             }
             if (request != playbackRequest || !stillAllowed()) return@launch
@@ -318,7 +319,7 @@ class SportsViewModel @Inject constructor(
     }
 
     /** League Networks: a channel straight from its tile (not tied to a game). */
-    private fun asMatch(ch: LiveChannel) = ChannelMatch(ch, 150, "League network", null, null, false)
+    private fun asMatch(ch: LiveChannel) = ChannelMatch(ch, 150, sportsText(R.string.sportsui_league_network), null, null, false)
 
     /** Plays the channel in the Sports page's window. */
     fun playChannelHere(ch: LiveChannel) = playHere(asMatch(ch))

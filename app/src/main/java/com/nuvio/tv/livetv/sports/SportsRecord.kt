@@ -46,6 +46,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import com.nuvio.tv.R
 
 /**
  * Recording a game from Sports: the channel you pick, from a few minutes before the start, for
@@ -108,9 +109,9 @@ internal fun RecordDialog(
     val startAt = if (live) System.currentTimeMillis() else ev.startMs - early
     val endAt = ev.startMs + minutes * 60_000L + postMin * 60_000L
     SportsDialog(onDismiss = onDismiss, width = 560.dp, header = { GameHeaderBands(ev, hideScores) }) {
-        LiveText("Record", color = Color.White, size = 18.sp, weight = FontWeight.Black)
+        LiveText(sportsText(R.string.sportsui_record), color = Color.White, size = 18.sp, weight = FontWeight.Black)
         Spacer(Modifier.height(10.dp))
-        LiveText("CHANNEL", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black)
+        LiveText(sportsText(R.string.sportsui_channel_caps), color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black)
         Spacer(Modifier.height(4.dp))
         LazyColumn(Modifier.heightIn(max = 210.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             itemsIndexed(channels, key = { _, m -> m.channel.key }) { i, m ->
@@ -118,7 +119,7 @@ internal fun RecordDialog(
                 SportsMenuRow(
                     (if (i == pick) "✓  " else "     ") + m.channel.name,
                     if (i == 0) Modifier.focusRequester(first) else Modifier,
-                    detail = listOfNotNull(src, if (m.sure) "SHOWING IT" else "MAYBE").joinToString(" · ")
+                    detail = listOfNotNull(src, if (m.sure) sportsText(R.string.sportsui_showing_it) else sportsText(R.string.sportsui_maybe)).joinToString(" · ")
                 ) { pick = i }
             }
         }
@@ -126,14 +127,14 @@ internal fun RecordDialog(
         LengthPicker(minutes) { minutes = it }
         Spacer(Modifier.height(8.dp))
         LiveText(
-            (if (live) "Starts now" else "Starts ${formatClock(startAt, use24h)} (${early / 60_000} min early)") +
-                "  ·  Ends ${formatClock(endAt, use24h)}" + (if (postMin > 0) " (with $postMin min extra)" else ""),
+            (if (live) sportsText(R.string.sportsui_starts_now) else sportsText(R.string.sportsui_starts_at_early, formatClock(startAt, use24h), (early / 60_000).toInt())) +
+                "  ·  " + sportsText(R.string.sportsui_ends_at, formatClock(endAt, use24h)) + (if (postMin > 0) " " + sportsText(R.string.sportsui_with_extra, postMin) else ""),
             color = SportsLook.Dim, size = 12.sp
         )
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SportsAction("●  Record") { channels.getOrNull(pick)?.let { onRecord(it, minutes) } }
-            SportsAction("Cancel") { onDismiss() }
+            SportsAction("●  " + sportsText(R.string.sportsui_record)) { channels.getOrNull(pick)?.let { onRecord(it, minutes) } }
+            SportsAction(sportsText(R.string.sportsui_cancel)) { onDismiss() }
         }
     }
     LaunchedEffect(ev.id) { delay(80); runCatching { first.requestFocus() } }
@@ -169,7 +170,7 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         val ink = Color.White
-        LiveText("Record for", color = ink, size = 15.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        LiveText(sportsText(R.string.sportsui_record_for), color = ink, size = 15.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
         LiveText("◂", color = if (focused) ink else SportsLook.Dim, size = 15.sp, weight = FontWeight.Black)
         Spacer(Modifier.width(10.dp))
         LiveText(SportsRecordings.label(minutes), color = ink, size = 16.sp, weight = FontWeight.Black)
@@ -180,4 +181,4 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
 
 /** The red "● REC" tag. */
 @Composable
-internal fun RecBadge() = SportsBadge("● REC", Color(0xFFE53935), Color.White)
+internal fun RecBadge() = SportsBadge("● " + sportsText(R.string.sportsui_rec), Color(0xFFE53935), Color.White)

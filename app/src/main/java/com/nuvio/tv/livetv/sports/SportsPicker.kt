@@ -65,6 +65,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import java.util.Locale
+import com.nuvio.tv.R
 
 /**
  * Pick Your Teams: sport on the left, its leagues across the top, the teams below. OK follows
@@ -162,32 +163,32 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SportsAction("‹", onClick = onClose)
                     Spacer(Modifier.width(8.dp))
-                    LiveText("Follow Teams & Leagues", size = 20.sp, weight = FontWeight.Black, maxLines = 2, modifier = Modifier.weight(1f))
+                    LiveText(sportsText(R.string.sportsui_follow_teams_leagues), size = 20.sp, weight = FontWeight.Black, maxLines = 2, modifier = Modifier.weight(1f))
                     SportsAction("↕", onClick = { arrange = true })
                     Spacer(Modifier.width(6.dp))
-                    SportsAction("✓  Done", selected = true, onClick = onClose)
+                    SportsAction("✓  " + sportsText(R.string.sportsui_done), selected = true, onClick = onClose)
                 }
                 Spacer(Modifier.height(8.dp))
-                LiveTextField(value = query, onValueChange = { query = it }, hint = "Search teams and leagues", focusRequester = searchReq)
+                LiveTextField(value = query, onValueChange = { query = it }, hint = sportsText(R.string.sportsui_search_teams_leagues), focusRequester = searchReq)
             } else {
             // A way back that's on screen (Back works too): "‹ Sports" on the left, Done on the right.
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SportsAction("‹  Sports", onClick = onClose)
+                SportsAction("‹  " + sportsText(R.string.sportsui_sports), onClick = onClose)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    LiveText("Follow Teams & Leagues", size = 26.sp, weight = FontWeight.Black)
+                    LiveText(sportsText(R.string.sportsui_follow_teams_leagues), size = 26.sp, weight = FontWeight.Black)
                     LiveText(
-                        "Teams: their games, reminders and scoring alerts. Leagues: their schedule on My Sports.",
+                        sportsText(R.string.sportsui_teams_leagues_help),
                         color = colors.TextSecondary, size = 13.sp
                     )
                 }
                 Box(Modifier.width(280.dp)) {
-                    LiveTextField(value = query, onValueChange = { query = it }, hint = "Search teams and leagues", focusRequester = searchReq)
+                    LiveTextField(value = query, onValueChange = { query = it }, hint = sportsText(R.string.sportsui_search_teams_leagues), focusRequester = searchReq)
                 }
                 Spacer(Modifier.width(12.dp))
-                SportsAction("↕  Arrange", onClick = { arrange = true })
+                SportsAction("↕  " + sportsText(R.string.sportsui_arrange), onClick = { arrange = true })
                 Spacer(Modifier.width(8.dp))
-                SportsAction("✓  Done", selected = true, onClick = onClose)
+                SportsAction("✓  " + sportsText(R.string.sportsui_done), selected = true, onClick = onClose)
             }
             }
             Spacer(Modifier.height(12.dp))
@@ -198,7 +199,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                     if (query.trim().length >= 2) {
                         if (leagueResults.isNotEmpty()) {
                             LiveText(
-                                "${leagueResults.size} " + (if (leagueResults.size == 1) "league" else "leagues") + " match \"${query.trim()}\"",
+                                sportsText(R.string.sportsui_leagues_match, query.trim(), leagueResults.size),
                                 color = colors.TextSecondary, size = 12.sp, weight = FontWeight.Bold
                             )
                             Spacer(Modifier.height(4.dp))
@@ -224,7 +225,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             Spacer(Modifier.height(10.dp))
                         }
                         LiveText(
-                            if (results == null) "Searching teams…" else "${results.size} teams match \"${query.trim()}\"",
+                            if (results == null) sportsText(R.string.sportsui_searching_teams) else sportsText(R.string.sportsui_teams_match, query.trim(), results.size),
                             color = colors.TextSecondary, size = 12.sp, weight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(8.dp))
@@ -234,12 +235,11 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             val q = query.trim()
                             val already = follows.words.any { it.equals(q, ignoreCase = true) }
                             LiveText(
-                                "\"$q\" isn't in the leagues we list yet. You can still follow it as a name: " +
-                                    "any show in your TV guide with \"$q\" in the title will show on My Sports.",
+                                sportsText(R.string.sportsui_not_in_leagues, q),
                                 color = colors.TextSecondary, size = 13.sp, maxLines = 3
                             )
                             Spacer(Modifier.height(12.dp))
-                            SportsPill(if (already) "✓ Following \"$q\"" else "★ Follow \"$q\" as a name", selected = already) {
+                            SportsPill(if (already) sportsText(R.string.sportsui_following_name, q) else sportsText(R.string.sportsui_follow_as_name, q), selected = already) {
                                 if (!already) viewModel.repo.addWord(q)
                             }
                             return@rightPane
@@ -283,13 +283,13 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             // (then step into one and unfollow it, say the CFL, to take it back off).
                             val inSport = leagues
                             if (inSport.size > 1) {
-                                val name = runCatching { Sport.valueOf(sport).label }.getOrDefault("this sport")
+                                val name = runCatching { Sport.valueOf(sport).label }.getOrDefault(sportsText(R.string.sportsui_this_sport))
                                 val k = inSport.count { it.id in follows.pins }
                                 SportsPill(
                                     when {
-                                        k == inSport.size -> "★  Following all ${inSport.size} $name leagues"
-                                        k == 0 -> "☆  Follow all ${inSport.size} $name leagues"
-                                        else -> "◐  Following $k of ${inSport.size} $name: follow the rest"
+                                        k == inSport.size -> sportsText(R.string.sportsui_following_all_leagues, inSport.size, name)
+                                        k == 0 -> sportsText(R.string.sportsui_follow_all_leagues, inSport.size, name)
+                                        else -> sportsText(R.string.sportsui_following_some_leagues, k, inSport.size, name)
                                     },
                                     selected = k == inSport.size,
                                     onClick = { viewModel.repo.setPins(inSport.map { it.id }, k != inSport.size) }
@@ -298,14 +298,14 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             // Following a league: its row on My Sports. A league with teams is
                             // there to browse; an event sport's events (UFC, F1…) count as yours.
                             SportsPill(
-                                if (followed) "★  Following ${league.name}" else "☆  Follow ${league.name}",
+                                if (followed) sportsText(R.string.sportsui_following_league, league.name) else sportsText(R.string.sportsui_follow_league, league.name),
                                 selected = followed,
                                 onClick = { viewModel.repo.togglePin(league.id) }
                             )
                             if (league.guideOnly || league.kind == LeagueKind.EVENT) {
-                                SportsPill("＋  Follow a Name…", onClick = { askWord = true })
+                                SportsPill("＋  " + sportsText(R.string.sportsui_follow_a_name_dots), onClick = { askWord = true })
                             }
-                            SportsPill("Exclude titles…", onClick = { showExclusions = true })
+                            SportsPill(sportsText(R.string.sportsui_exclude_titles), onClick = { showExclusions = true })
                         }
                         Spacer(Modifier.height(10.dp))
                         if (listingChoice) {
@@ -317,21 +317,19 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                         when {
                             listingChoice && league.guideOnly -> Unit
                             league.guideOnly -> LiveText(
-                                "${league.name} comes from your own TV guide: live shows with \"${league.guideWords.first()}\" in the title. " +
-                                    "Follow it to see them on My Sports. Follow a name (a player, a team) to catch shows that mention it.",
+                                sportsText(R.string.sportsui_guide_league_help, league.name, league.guideWords.first()),
                                 color = colors.TextSecondary, size = 13.sp, maxLines = 4
                             )
                             league.kind == LeagueKind.EVENT -> LiveText(
-                                "${league.name} is listed by event (each race, card or tournament). Follow it to see every one on My Sports, " +
-                                    "or follow a name to catch shows that mention a driver or fighter.",
+                                sportsText(R.string.sportsui_event_league_help, league.name),
                                 color = colors.TextSecondary, size = 13.sp, maxLines = 4
                             )
-                            teams == null -> LiveText("Getting the teams…", color = colors.TextSecondary, size = 13.sp)
+                            teams == null -> LiveText(sportsText(R.string.sportsui_getting_teams), color = colors.TextSecondary, size = 13.sp)
                             league.national && teams.orEmpty().isNotEmpty() -> Column(Modifier.weight(1f)) {
                                 LiveText(
-                                    if (league.women) "Countries: follow one to see all its games, from friendlies and the Nations League to the Euros and the World Cup."
-                                    else if (league.sport == Sport.RUGBY) "Countries: follow one to see all its games, from the Six Nations and the Nations Championship to the World Cup."
-                                    else "Countries: follow one to see all its games, from qualifiers and the Nations League to friendlies, the World Cup and the Euros.",
+                                    if (league.women) sportsText(R.string.sportsui_countries_women)
+                                    else if (league.sport == Sport.RUGBY) sportsText(R.string.sportsui_countries_rugby)
+                                    else sportsText(R.string.sportsui_countries_football),
                                     color = colors.TextSecondary, size = 12.sp, maxLines = 2
                                 )
                                 Spacer(Modifier.height(8.dp))
@@ -339,13 +337,13 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             }
                             league.id.startsWith("tsdb/") && teams.orEmpty().isNotEmpty() -> Column(Modifier.weight(1f)) {
                                 LiveText(
-                                    "Fixtures and results from TheSportsDB. On match days, scores update about every 15 minutes.",
+                                    sportsText(R.string.sportsui_tsdb_help),
                                     color = colors.TextSecondary, size = 12.sp, maxLines = 2
                                 )
                                 Spacer(Modifier.height(8.dp))
                                 TeamGrid(teams.orEmpty(), follows, viewModel, showLeague = false, modifier = Modifier.weight(1f))
                             }
-                            teams.orEmpty().isEmpty() -> LiveText("Couldn't get this league's teams. Try again in a little while.", color = colors.TextSecondary, size = 13.sp)
+                            teams.orEmpty().isEmpty() -> LiveText(sportsText(R.string.sportsui_teams_failed), color = colors.TextSecondary, size = 13.sp)
                             else -> TeamGrid(teams.orEmpty(), follows, viewModel, showLeague = false, modifier = Modifier.weight(1f))
                         }
                     }
@@ -398,10 +396,10 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
         onDismiss = { showExclusions = false })
     if (askWord) {
         TextInputDialog(
-            title = "Follow a name",
+            title = sportsText(R.string.sportsui_follow_a_name),
             initial = "",
-            hint = "A player, driver, fighter or team",
-            confirmLabel = "Follow",
+            hint = sportsText(R.string.sportsui_name_hint),
+            confirmLabel = sportsText(R.string.sportsui_follow),
             onDismiss = { askWord = false },
             onConfirm = { w ->
                 askWord = false
@@ -424,10 +422,10 @@ internal fun ExcludedGuideTitlesDialog(
     val title = selected
     when {
         editing -> TextInputDialog(
-            title = if (title == null) "Exclude a title" else "Edit excluded title",
+            title = if (title == null) sportsText(R.string.sportsui_exclude_a_title) else sportsText(R.string.sportsui_edit_excluded),
             initial = title.orEmpty(),
-            hint = "Programme title or phrase",
-            confirmLabel = "Save",
+            hint = sportsText(R.string.sportsui_title_hint),
+            confirmLabel = sportsText(R.string.sportsui_save),
             onDismiss = { editing = false },
             onConfirm = { value ->
                 onSave(title, value)
@@ -437,16 +435,16 @@ internal fun ExcludedGuideTitlesDialog(
         )
         title != null -> SportsDialog(onDismiss = { selected = null }) {
             LiveText(title, size = 18.sp, weight = FontWeight.Bold, maxLines = 2)
-            SportsMenuRow("Edit", Modifier.focusRequester(first)) { editing = true }
-            SportsMenuRow("Remove") { onRemove(title); selected = null }
+            SportsMenuRow(sportsText(R.string.sportsui_edit), Modifier.focusRequester(first)) { editing = true }
+            SportsMenuRow(sportsText(R.string.sportsui_remove)) { onRemove(title); selected = null }
             LaunchedEffect(Unit) { first.requestFocus() }
         }
         else -> SportsDialog(onDismiss = onDismiss) {
-            LiveText("Excluded guide titles", size = 18.sp, weight = FontWeight.Bold)
-            LiveText("Hide Sports Hub listings whose guide title contains one of these phrases.",
+            LiveText(sportsText(R.string.sportsui_excluded_titles), size = 18.sp, weight = FontWeight.Bold)
+            LiveText(sportsText(R.string.sportsui_excluded_help),
                 color = SportsLook.Dim, size = 13.sp, maxLines = 2)
             Spacer(Modifier.height(8.dp))
-            SportsMenuRow("Add a title…", Modifier.focusRequester(first)) { editing = true }
+            SportsMenuRow(sportsText(R.string.sportsui_add_a_title), Modifier.focusRequester(first)) { editing = true }
             LazyColumn(Modifier.heightIn(max = 300.dp)) {
                 items(titles) { word -> SportsMenuRow(word) { selected = word } }
             }
@@ -463,13 +461,13 @@ internal fun SportsListingSourceChoices(
     onSelect: (SportsListingSource) -> Unit
 ) {
     Column(modifier) {
-        LiveText("Event listings", color = NuvioTheme.colors.TextSecondary, size = 12.sp, weight = FontWeight.Bold)
+        LiveText(sportsText(R.string.sportsui_event_listings), color = NuvioTheme.colors.TextSecondary, size = 12.sp, weight = FontWeight.Bold)
         Spacer(Modifier.height(5.dp))
         Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
-                SportsListingSource.SCHEDULE to "Scheduled events",
-                SportsListingSource.GUIDE to "TV guide listings",
-                SportsListingSource.BOTH to "Both"
+                SportsListingSource.SCHEDULE to sportsText(R.string.sportsui_listing_scheduled),
+                SportsListingSource.GUIDE to sportsText(R.string.sportsui_listing_guide),
+                SportsListingSource.BOTH to sportsText(R.string.sportsui_listing_both)
             ).forEach { (choice, label) ->
                 SportsPill(label, modifier = Modifier.semantics {
                     role = Role.RadioButton
@@ -479,9 +477,7 @@ internal fun SportsListingSourceChoices(
         }
         Spacer(Modifier.height(8.dp))
         LiveText(
-            "Choose the event cards shown for this league. Scheduled events come from the sports feeds; " +
-                "TV guide listings are extra events found in your guide. Your guide still helps find channels for scheduled events. " +
-                "Names you follow remain included.",
+            sportsText(R.string.sportsui_listing_help),
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 4
         )
     }
@@ -525,10 +521,10 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            LiveText("FOLLOWING · ${entries.size}", color = colors.TextTertiary, size = 10.sp, weight = FontWeight.ExtraBold)
+            LiveText(sportsText(R.string.sportsui_following_count, entries.size), color = colors.TextTertiary, size = 10.sp, weight = FontWeight.ExtraBold)
             Spacer(Modifier.width(10.dp))
             if (entries.isEmpty()) {
-                LiveText("Nothing yet: pick a team below.", color = colors.TextSecondary, size = 12.sp)
+                LiveText(sportsText(R.string.sportsui_nothing_yet), color = colors.TextSecondary, size = 12.sp)
             } else {
                 LazyRow(Modifier.weight(1f).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(entries.size, key = { entries[it].key }) { i ->
@@ -544,7 +540,7 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
             }
         }
         if (entries.isNotEmpty()) {
-            LiveText("OK on one to stop following it", color = colors.TextTertiary, size = 10.sp, modifier = Modifier.padding(start = 12.dp, top = 3.dp))
+            LiveText(sportsText(R.string.sportsui_ok_stop_following), color = colors.TextTertiary, size = 10.sp, modifier = Modifier.padding(start = 12.dp, top = 3.dp))
         }
     }
 }
@@ -635,14 +631,14 @@ private fun LeagueCard(
             LiveText(league.name + if (followed) " ★" else "", color = Color.White, size = 13.sp, weight = FontWeight.ExtraBold)
             LiveText(
                 listOfNotNull(
-                    if (teamsFollowed > 0) "$teamsFollowed followed" else null,
-                    if (hasListingChoice) "Schedule + TV guide" else if (league.guideOnly) "From your guide" else null,
+                    if (teamsFollowed > 0) sportsText(R.string.sportsui_teams_followed, teamsFollowed) else null,
+                    if (hasListingChoice) sportsText(R.string.sportsui_schedule_plus_guide) else if (league.guideOnly) sportsText(R.string.sportsui_from_guide) else null,
                     // "inRegion" is really "shown on the Hub by default" (your region, or your
                     // own choice from the Leagues dialog) — the old wording implied a broadcast
                     // restriction that was never real, and games and scores are fetched for
                     // every league regardless of this.
-                    if (!inRegion) "Not on your Hub by default" else null
-                ).joinToString(" · ").ifBlank { if (league.kind == LeagueKind.EVENT) "Events" else "Teams" },
+                    if (!inRegion) sportsText(R.string.sportsui_not_on_hub) else null
+                ).joinToString(" · ").ifBlank { if (league.kind == LeagueKind.EVENT) sportsText(R.string.sportsui_events) else sportsText(R.string.sportsui_teams) },
                 color = SportsLook.Dim, size = 10.sp
             )
         }
@@ -718,7 +714,7 @@ private fun TeamTile(team: TeamInfo, followed: Boolean, showLeague: Boolean, mod
         }
         if (focused) {
             LiveText(
-                if (followed) "FOLLOWING · OK TO UNFOLLOW" else "OK TO FOLLOW",
+                if (followed) sportsText(R.string.sportsui_ok_unfollow) else sportsText(R.string.sportsui_ok_follow),
                 modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.White).padding(vertical = 1.dp),
                 color = SportsLook.Ink, size = 8.sp, weight = FontWeight.Black,
                 align = androidx.compose.ui.text.style.TextAlign.Center
@@ -755,14 +751,14 @@ private fun ArrangeDialog(follows: SportsFollows, viewModel: SportsViewModel, on
     }
     LaunchedEffect(Unit) { delay(90); keys.firstOrNull()?.let { runCatching { req("down#$it").requestFocus() } } }
     SportsDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("Arrange My Sports", size = 18.sp, weight = FontWeight.Bold)
+        LiveText(sportsText(R.string.sportsui_arrange_my_sports), size = 18.sp, weight = FontWeight.Bold)
         LiveText(
-            "The order of the rows on My Sports. Live & Upcoming always comes first.",
+            sportsText(R.string.sportsui_arrange_help),
             color = SportsLook.Dim, size = 12.sp, maxLines = 2
         )
         Spacer(Modifier.height(10.dp))
         if (keys.isEmpty()) {
-            LiveText("Follow some teams or leagues first.", color = SportsLook.Dim, size = 13.sp)
+            LiveText(sportsText(R.string.sportsui_follow_some_first), color = SportsLook.Dim, size = 13.sp)
         }
         LazyColumn(state = listState, modifier = Modifier.heightIn(max = 340.dp).keepFocusWhileHeld(horizontal = false), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             items(keys.size, key = { keys[it] }) { i ->
@@ -790,7 +786,7 @@ private fun ArrangeDialog(follows: SportsFollows, viewModel: SportsViewModel, on
             }
         }
         Spacer(Modifier.height(8.dp))
-        SportsMenuRow("Done") { onDismiss() }
+        SportsMenuRow(sportsText(R.string.sportsui_done)) { onDismiss() }
     }
 }
 

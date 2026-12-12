@@ -8,6 +8,7 @@ import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.livetv.sports.SportsCatalog.hasWord
 import com.nuvio.tv.livetv.sports.SportsCatalog.norm
 import java.io.File
+import com.nuvio.tv.R
 
 /**
  * Finds which of your channels show each game, in four ways (best first):
@@ -211,7 +212,7 @@ internal class SportsMatcher(
         // Shows found in the guide already know their channels.
         val guideWanted = contextEvents.filter { it.source == EventSource.GUIDE && it.id !in input.requestedGames }
         guideWanted.filter { input.onlyGame == null || it.id == input.onlyGame }.forEach { ev ->
-            ev.guideHits.forEach { (key, p) -> add(ev.id, key, 100, "Guide: ${p.title}", p) }
+            ev.guideHits.forEach { (key, p) -> add(ev.id, key, 100, sportsText(R.string.sportsui_guide_title, p.title), p) }
         }
         // A race, show or fight night from a schedule (TheSportsDB's "Portugal Sprint Race") also
         // gets the channels of a guide listing of the same competition that's on air when it
@@ -225,7 +226,7 @@ internal class SportsMatcher(
                 if (SportsCatalog.league(ev.leagueId)?.kind != LeagueKind.EVENT) continue
                 for (g in guideByLeague[ev.leagueId].orEmpty()) for ((key, p) in g.guideHits) {
                     if (ev.startMs >= p.startMs - 15 * MINUTE && ev.startMs < p.stopMs)
-                        add(ev.id, key, 95, "Guide: ${p.title}", p)
+                        add(ev.id, key, 95, sportsText(R.string.sportsui_guide_title, p.title), p)
                 }
             }
         }
@@ -470,8 +471,8 @@ internal class SportsMatcher(
                         if (score <= 0) continue
                         // Pre-game shows often start an hour early on the same channel; much earlier or later is less likely the game.
                         if (p.startMs < ev.startMs - 80 * MINUTE || p.startMs > ev.startMs + 25 * MINUTE) score -= 10
-                        add(ev.id, key, score, "Guide: ${p.title}", p)
-                        if (score > 0) finds += SlotFind(ev.id, key, score, "Guide: ${p.title}", p)
+                        add(ev.id, key, score, sportsText(R.string.sportsui_guide_title, p.title), p)
+                        if (score > 0) finds += SlotFind(ev.id, key, score, sportsText(R.string.sportsui_guide_title, p.title), p)
                     }
                 }
             }
@@ -580,7 +581,7 @@ internal class SportsMatcher(
                     // No start time (a race weekend, a tournament): the network's listing says nothing about what's on now.
                     if (ev.id in noStart) continue
                     val national = n in NATIONAL
-                    val reason = "$b listed by ESPN"
+                    val reason = sportsText(R.string.sportsui_listed_by_espn, b)
                     val networkMatches = candidates[n].orEmpty()
                         .mapNotNull { ch ->
                             val p = onNow[ch.key]
@@ -613,7 +614,7 @@ internal class SportsMatcher(
         // ---- 4. Your own fixes: this game, then every game of a team.
         for (ev in byId.values) {
             checkpoint()
-            input.settings.eventChannels[ev.id]?.substringBeforeLast('|')?.let { add(ev.id, it, 200, "Your pick", null) }
+            input.settings.eventChannels[ev.id]?.substringBeforeLast('|')?.let { add(ev.id, it, 200, sportsText(R.string.sportsui_your_pick), null) }
             // Your channel for the whole competition (every Formula 1 round, every PGA Tour event).
             input.settings.leagueChannels[ev.leagueId]?.let { add(ev.id, it, 140, "Your channel for ${SportsCatalog.league(ev.leagueId)?.name ?: "this competition"}", null) }
             if (input.settings.teamChannels.isNotEmpty()) for (side in ev.sides) {
