@@ -54,6 +54,7 @@ Smart streaming, Live TV, Sports, YouTube, Music and all your apps in one place.
 ### Press Play. It just plays.
 
 • Stream auto-selection for **Best Quality**,  with built-in **compatibility checks** picks the right stream for your device and internet connection, so you get the **best link**, in the best quality, at the best speed, every time.
+
 • Stop waiting for streams to start. **Search Sources Before Play** has your best result preloaded and ready by the time you press Play.
 
 
