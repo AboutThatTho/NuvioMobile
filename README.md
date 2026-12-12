@@ -53,7 +53,9 @@ Smart streaming, Live TV, Sports, YouTube, Music and all your apps in one place.
 
 ### Press Play. It just plays.
 
-The best source for your TV is found the moment you open a title, so the hard part is done before you press Play. You see the quality, format and size right on the title page, and 4K, HDR and Dolby Vision are only picked when your TV can really play them.
+• Stream auto-selection for **Best Quality**,  with built-in **compatibility checks** picks the right stream for your device and internet connection, so you get the **best link**, in the best quality, at the best speed, every time.
+• Stop waiting for streams to start. **Search Sources Before Play** has your best result preloaded and ready by the time you press Play.
+
 
 <div align="center"><img src="assets/readme/2-streaming.jpg" alt="Streaming: the best source is found before you press Play" width="880" /></div>
 
