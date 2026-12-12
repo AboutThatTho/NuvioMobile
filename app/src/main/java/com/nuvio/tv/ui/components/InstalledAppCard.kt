@@ -176,7 +176,7 @@ fun InstalledAppCard(
                             text = app.label,
                             style = MaterialTheme.typography.titleSmall,
                             color = NuvioTheme.colors.TextPrimary,
-                            maxLines = 1,
+                            maxLines = 2, // A long name wraps onto a second line (the settings panel's small pills) before it is cut
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f).padding(end = 10.dp)
                         )
