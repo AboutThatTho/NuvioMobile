@@ -604,6 +604,14 @@ fun ModernHomeContent(
     // Written from the scope below the same way rememberUpdatedState would be, for the dispose save.
     val latestActiveRowHolder = remember { mutableStateOf<HeroCarouselRow?>(null) }
     val heroRowBeforeKey = remember { mutableStateOf<String?>(null) }
+    // True for a moment after the highlight leaves the Apps row: the hero's kept picture and text are from before the
+    // Apps row, so they must not be held over the scroll off it (the old show showed, then the one you are on).
+    val heroJustLeftApps = remember { mutableStateOf(false) }
+    LaunchedEffect(heroJustLeftApps.value) {
+        if (!heroJustLeftApps.value) return@LaunchedEffect
+        delay(1_000)
+        heroJustLeftApps.value = false
+    }
 
     IsolatedReadScope {
         val activeRow = activeRowState.value
@@ -642,6 +650,7 @@ fun ModernHomeContent(
             val fromApps = heroRowBeforeKey.value == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
             heroRowBeforeKey.value = latestHeroRow?.key
             if (fromApps && latestHeroRow?.key != com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) {
+                heroJustLeftApps.value = true
                 latestHeroRow?.let { row -> (row.items.getOrNull(latestHeroIndex) ?: row.items.firstOrNull())?.heroPreview }
                     ?.let { if (heroItem.value != it) heroItem.value = it }
                 return@LaunchedEffect
@@ -1022,6 +1031,7 @@ fun ModernHomeContent(
                     val stableHasPreview = stable?.preview?.title?.isNotBlank() == true
                     val liveHasPreview = currentLive.preview?.title?.isNotBlank() == true
                     when {
+                        heroJustLeftApps.value -> currentLive
                         isScrolling && stableHasPreview -> stable
                         isScrolling && !stableHasPreview && liveHasPreview -> currentLive
                         isRapidNav -> currentLive.copy(preview = null, enrichmentActive = false)
@@ -1037,13 +1047,13 @@ fun ModernHomeContent(
                         // If incoming has null preview (enrichment pending) and we're scrolling,
                         // don't overwrite a good stable preview.
                         val existingStable = stableHeroSceneStateRef.value
-                        if (incomingPreview == null && existingStable?.preview?.title?.isNotBlank() == true) {
+                        if (incomingPreview == null && existingStable?.preview?.title?.isNotBlank() == true && !heroJustLeftApps.value) {
                             if (verticalRowListState.isScrollInProgress) {
                                 return@collect
                             }
                         }
                         val displayedBackdrop = HeroBackdropState.lastDisplayedUrl
-                        val corrected = if (!displayedBackdrop.isNullOrBlank() &&
+                        val corrected = if (!heroJustLeftApps.value && !displayedBackdrop.isNullOrBlank() &&
                             displayedBackdrop != currentStable.heroBackdrop
                         ) {
                             currentStable.copy(heroBackdrop = displayedBackdrop)
