@@ -370,8 +370,9 @@ internal class SportsFeeds {
 
     companion object {
         private const val ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
-        const val DATA_URL = "https://raw.githubusercontent.com/homelessbrian/nuvio-data/main/"
-        const val WRESTLING_URL = DATA_URL + "wrestling.json"
+        /** Nuvio One's public sports files: nuvio-data's are only served to builds with NPI's app key. */
+        const val DATA_URL = "https://raw.githubusercontent.com/zoga2o3-ops/nuvioone-sports-data/data/"
+        const val WRESTLING_URL = "https://raw.githubusercontent.com/homelessbrian/nuvio-data/main/wrestling.json"
         /** An event with a date only counts as over this long after that day began (the day and a late night). */
         private const val DATE_ONLY_OVER_MS = 30 * 3_600_000L
 
