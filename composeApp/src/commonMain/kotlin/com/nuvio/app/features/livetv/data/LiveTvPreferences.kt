@@ -53,6 +53,9 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlin.random.Random
+import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.livetv_guide_my_group
+import org.jetbrains.compose.resources.getString
 
 /**
  * One stored preference value. The same five kinds the TV app's DataStore holds, so a setup
@@ -1908,7 +1911,11 @@ internal open class LiveTvPreferencesStore {
 
     fun createCustomGroup(name: String): String {
         val id = ChannelGroup.CUSTOM_PREFIX + randomId(8)
-        updateCustomGroups { it + CustomGroup(id, name.trim().ifBlank { "My group" }) }
+        // A blank name gets "My group" in the current language; like every stored group name,
+        // it keeps the language it was created under.
+        updateCustomGroups { it + CustomGroup(id, name.trim().ifBlank {
+            com.nuvio.app.features.livetv.record.LiveTvRecorder.text("My group") { getString(Res.string.livetv_guide_my_group) }
+        }) }
         return id
     }
 

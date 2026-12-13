@@ -45,8 +45,10 @@ internal object SportsRecordings {
      * Records [ev] on [m]'s channel: from 5 minutes before the start (or Live TV's own "record
      * early", if that's more) for [minutes] from the start, plus Live TV's "record late".
      * Returns the message to show.
+     * [subtitle] is the event's subtitle already resolved for display (see [com.nuvio.app.features.livetv.ui.sports.displaySubtitle]):
+     * the recording's description is stored, so it is resolved at the call site, not here.
      */
-    fun record(ev: SportsEvent, m: ChannelMatch, minutes: Int): String {
+    fun record(ev: SportsEvent, m: ChannelMatch, minutes: Int, subtitle: String? = null): String {
         val pre = LiveTvRecordingScheduler.padding().first
         val extraEarly = (EARLY_MS - pre).coerceAtLeast(0L)
         val league = SportsCatalog.league(ev.leagueId)
@@ -54,7 +56,7 @@ internal object SportsRecordings {
             startMs = ev.startMs - extraEarly,
             stopMs = ev.startMs + minutes * 60_000L,
             title = ev.title,
-            description = listOfNotNull(league?.name, ev.subtitle).joinToString(" · ").ifBlank { null }
+            description = listOfNotNull(league?.name, subtitle ?: ev.subtitle).joinToString(" · ").ifBlank { null }
         )
         return LiveTvRecordingScheduler.add(m.channel, program, guideStartMs = null)
     }

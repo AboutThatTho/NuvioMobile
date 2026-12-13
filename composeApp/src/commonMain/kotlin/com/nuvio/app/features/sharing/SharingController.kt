@@ -23,6 +23,9 @@ import com.nuvio.app.features.collection.CollectionMobileSettingsRepository
 import com.nuvio.app.features.library.LibraryDisplaySettingsRepository
 import com.nuvio.app.core.poster.CustomPosterUrlRepository
 import com.nuvio.app.features.tracking.TrackingSettingsRepository
+import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.sharing_main_profile
+import org.jetbrains.compose.resources.getString
 
 internal object SharingController: SharingValues {
     val rules=SharingPolicy.state
@@ -31,7 +34,7 @@ internal object SharingController: SharingValues {
     private val mutex=Mutex()
     val copier=SharingCopy(this)
     val activeProfile: Int get()=ProfileRepository.activeProfileId
-    override suspend fun profiles()=ProfileRepository.state.value.profiles.map { SharingProfile(it.profileIndex,it.name,it.id) }.ifEmpty { listOf(SharingProfile(1,"Main profile")) }
+    override suspend fun profiles()=ProfileRepository.state.value.profiles.map { SharingProfile(it.profileIndex,it.name,it.id) }.ifEmpty { listOf(SharingProfile(1,getString(Res.string.sharing_main_profile))) }
     override fun profileIdentity(profile:Int)=ProfileRepository.state.value.profiles.firstOrNull {it.profileIndex==profile}?.id.orEmpty()
     override fun accountIdentity()=AuthRepository.state.value.userId.orEmpty()
     override suspend fun read(profile:Int,fields:List<SharingField>) = SharingPlatform.read(profile,fields.filter { it.owner!="live" })+LiveTvPreferences.sharingRead(profile,fields.filter { it.owner=="live" })

@@ -496,6 +496,11 @@
         <item quantity="one">%d setting</item>
         <item quantity="other">%d settings</item>
     </plurals>
+<string name="sharing_err_account_changed_review">The account changed. Review the copy again.</string>
+<string name="sharing_err_source_changed_review">The source settings changed. Review the copy again.</string>
+<string name="sharing_err_dest_changed_review">Destination settings changed. Review the copy again.</string>
+<string name="sharing_err_account_changed_during_copy">The account changed during the copy.</string>
+<string name="sharing_err_dest_profile_removed">A destination profile was removed.</string>
     <!-- One Profiles & Sync page -->
     <string name="sharing_page_subtitle">Profiles, sync to your other devices and backups, all in one place.</string>
     <string name="sharing_section_profiles">Profiles</string>

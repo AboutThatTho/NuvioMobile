@@ -2,6 +2,10 @@ package com.nuvio.app.features.livetv.ui
 
 import com.nuvio.app.features.livetv.model.LiveSubtitleAppearance
 import com.nuvio.app.features.player.liveSubtitleValueLabel
+import nuvio.composeapp.generated.resources.livetv_account_banned
+import nuvio.composeapp.generated.resources.livetv_account_disabled
+import nuvio.composeapp.generated.resources.livetv_account_expired
+import nuvio.composeapp.generated.resources.livetv_account_trial
 import nuvio.composeapp.generated.resources.livetv_captions_by_default
 import nuvio.composeapp.generated.resources.livetv_captions_by_default_description
 import nuvio.composeapp.generated.resources.livetv_subtitle_position
@@ -180,6 +184,29 @@ import nuvio.composeapp.generated.resources.livetv_logos_prefer_epg
 import nuvio.composeapp.generated.resources.livetv_logos_prefer_playlist
 import nuvio.composeapp.generated.resources.livetv_calendar_country_description
 import nuvio.composeapp.generated.resources.livetv_calendar_country
+import nuvio.composeapp.generated.resources.livetv_country_us
+import nuvio.composeapp.generated.resources.livetv_country_ca
+import nuvio.composeapp.generated.resources.livetv_country_gb
+import nuvio.composeapp.generated.resources.livetv_country_ie
+import nuvio.composeapp.generated.resources.livetv_country_au
+import nuvio.composeapp.generated.resources.livetv_country_nz
+import nuvio.composeapp.generated.resources.livetv_country_de
+import nuvio.composeapp.generated.resources.livetv_country_fr
+import nuvio.composeapp.generated.resources.livetv_country_es
+import nuvio.composeapp.generated.resources.livetv_country_it
+import nuvio.composeapp.generated.resources.livetv_country_nl
+import nuvio.composeapp.generated.resources.livetv_country_be
+import nuvio.composeapp.generated.resources.livetv_country_se
+import nuvio.composeapp.generated.resources.livetv_country_no
+import nuvio.composeapp.generated.resources.livetv_country_dk
+import nuvio.composeapp.generated.resources.livetv_country_fi
+import nuvio.composeapp.generated.resources.livetv_country_br
+import nuvio.composeapp.generated.resources.livetv_country_mx
+import nuvio.composeapp.generated.resources.livetv_country_ar
+import nuvio.composeapp.generated.resources.livetv_country_in
+import nuvio.composeapp.generated.resources.livetv_country_jp
+import nuvio.composeapp.generated.resources.livetv_country_kr
+import nuvio.composeapp.generated.resources.livetv_country_za
 import nuvio.composeapp.generated.resources.livetv_section_help
 import nuvio.composeapp.generated.resources.livetv_crash_report_title
 import nuvio.composeapp.generated.resources.livetv_crash_report_description
@@ -193,6 +220,7 @@ import nuvio.composeapp.generated.resources.livetv_add_epg
 import nuvio.composeapp.generated.resources.livetv_add_epg_description
 import nuvio.composeapp.generated.resources.livetv_add_m3u
 import nuvio.composeapp.generated.resources.livetv_add_m3u_description
+import nuvio.composeapp.generated.resources.livetv_playlist_default_name
 import nuvio.composeapp.generated.resources.livetv_add_xtream
 import nuvio.composeapp.generated.resources.livetv_add_xtream_description
 import nuvio.composeapp.generated.resources.livetv_xtream_include_channels
@@ -212,6 +240,8 @@ import nuvio.composeapp.generated.resources.livetv_catchup_prefer_hls_descriptio
 import nuvio.composeapp.generated.resources.livetv_catchup_shift
 import nuvio.composeapp.generated.resources.livetv_catchup_shift_description
 import nuvio.composeapp.generated.resources.livetv_catchup_shift_none
+import nuvio.composeapp.generated.resources.livetv_offset_hours
+import nuvio.composeapp.generated.resources.livetv_offset_hours_minutes
 import nuvio.composeapp.generated.resources.livetv_catchup_format
 import nuvio.composeapp.generated.resources.livetv_catchup_format_always
 import nuvio.composeapp.generated.resources.livetv_catchup_zone
@@ -251,6 +281,7 @@ import nuvio.composeapp.generated.resources.livetv_days_ahead_description
 import nuvio.composeapp.generated.resources.livetv_hours_back
 import nuvio.composeapp.generated.resources.livetv_hours_back_description
 import nuvio.composeapp.generated.resources.livetv_delete_source_message
+import nuvio.composeapp.generated.resources.livetv_delete_source_title
 import nuvio.composeapp.generated.resources.livetv_disable
 import nuvio.composeapp.generated.resources.livetv_drive_account
 import nuvio.composeapp.generated.resources.livetv_drive_auto_sync
@@ -510,6 +541,7 @@ import nuvio.composeapp.generated.resources.livetv_sports_show_highlights
 import nuvio.composeapp.generated.resources.livetv_sports_show_highlights_description
 import nuvio.composeapp.generated.resources.livetv_show_tab_description
 import nuvio.composeapp.generated.resources.livetv_stream_format
+import nuvio.composeapp.generated.resources.livetv_stream_format_auto
 import nuvio.composeapp.generated.resources.livetv_stream_format_description
 import nuvio.composeapp.generated.resources.livetv_switch_backup
 import nuvio.composeapp.generated.resources.livetv_switch_backup_description
@@ -614,19 +646,21 @@ private val PADDING_MINUTES = listOf(0, 1, 2, 3, 5, 10, 15, 30)
 private val KEEP_COUNTS = listOf(0, 1, 2, 3, 5, 10, 20)
 private val REMINDER_LEADS = listOf(0, 1, 2, 5, 10, 15, 30)
 
-private val CALENDAR_COUNTRIES = listOf(
-    "US" to "United States", "CA" to "Canada", "GB" to "United Kingdom", "IE" to "Ireland", "AU" to "Australia",
-    "NZ" to "New Zealand", "DE" to "Germany", "FR" to "France", "ES" to "Spain", "IT" to "Italy", "NL" to "Netherlands",
-    "BE" to "Belgium", "SE" to "Sweden", "NO" to "Norway", "DK" to "Denmark", "FI" to "Finland", "BR" to "Brazil",
-    "MX" to "Mexico", "AR" to "Argentina", "IN" to "India", "JP" to "Japan", "KR" to "South Korea", "ZA" to "South Africa",
+private val CALENDAR_COUNTRIES: List<Pair<String, StringResource?>> = listOf(
+    "US" to Res.string.livetv_country_us, "CA" to Res.string.livetv_country_ca, "GB" to Res.string.livetv_country_gb, "IE" to Res.string.livetv_country_ie, "AU" to Res.string.livetv_country_au,
+    "NZ" to Res.string.livetv_country_nz, "DE" to Res.string.livetv_country_de, "FR" to Res.string.livetv_country_fr, "ES" to Res.string.livetv_country_es, "IT" to Res.string.livetv_country_it, "NL" to Res.string.livetv_country_nl,
+    "BE" to Res.string.livetv_country_be, "SE" to Res.string.livetv_country_se, "NO" to Res.string.livetv_country_no, "DK" to Res.string.livetv_country_dk, "FI" to Res.string.livetv_country_fi, "BR" to Res.string.livetv_country_br,
+    "MX" to Res.string.livetv_country_mx, "AR" to Res.string.livetv_country_ar, "IN" to Res.string.livetv_country_in, "JP" to Res.string.livetv_country_jp, "KR" to Res.string.livetv_country_kr, "ZA" to Res.string.livetv_country_za,
 )
 
 /** "+1 h", "−1 h 30 min" or [none] for 0. */
+@Composable
 internal fun offsetLabel(min: Int, none: String): String {
     if (min == 0) return none
     val sign = if (min > 0) "+" else "−"
     val a = kotlin.math.abs(min)
-    return if (a % 60 == 0) "$sign${a / 60} h" else "$sign${a / 60} h ${a % 60} min"
+    return if (a % 60 == 0) stringResource(Res.string.livetv_offset_hours, sign, a / 60)
+    else stringResource(Res.string.livetv_offset_hours_minutes, sign, a / 60, a % 60)
 }
 
 @Composable
@@ -1411,7 +1445,7 @@ internal fun LiveTvSettingsBody(
                     title = stringResource(Res.string.livetv_calendar_country),
                     description = stringResource(Res.string.livetv_calendar_country_description),
                     isTablet = isTablet,
-                    trailingContent = { ValueLabel(CALENDAR_COUNTRIES.firstOrNull { it.first == settings.calendarCountry }?.second ?: settings.calendarCountry) },
+                    trailingContent = { ValueLabel(CALENDAR_COUNTRIES.firstOrNull { it.first == settings.calendarCountry }?.second?.let { stringResource(it) } ?: settings.calendarCountry) },
                     onClick = { dialog = LiveDialog.CalendarCountry },
                 )
                 SettingsGroupDivider(isTablet = isTablet)
@@ -2005,14 +2039,14 @@ internal fun LiveTvSettingsBody(
             ),
         )
         is LiveDialog.DeletePlaylist -> ConfirmDialog(
-            title = stringResource(Res.string.action_delete) + " \"${d.source.name}\"?",
+            title = stringResource(Res.string.livetv_delete_source_title, stringResource(Res.string.action_delete), d.source.name),
             message = stringResource(Res.string.livetv_delete_source_message),
             confirm = stringResource(Res.string.action_delete),
             destructive = true,
             onDismiss = close,
         ) { LiveTvRepository.removePlaylist(d.source.id) }
         is LiveDialog.DeleteEpg -> ConfirmDialog(
-            title = stringResource(Res.string.action_delete) + " \"${d.source.name}\"?",
+            title = stringResource(Res.string.livetv_delete_source_title, stringResource(Res.string.action_delete), d.source.name),
             message = stringResource(Res.string.livetv_delete_source_message),
             confirm = stringResource(Res.string.action_delete),
             destructive = true,
@@ -2066,7 +2100,7 @@ internal fun LiveTvSettingsBody(
         ) { value -> update { it.copy(subtitleAppearance = it.subtitleAppearance.copy(verticalOffsetPercent = value)) } }
         LiveDialog.StreamFormat -> ChoiceDialog(
             title = stringResource(Res.string.livetv_stream_format),
-            options = listOf("auto" to "Auto", "ts" to "MPEG-TS", "m3u8" to "HLS (m3u8)"),
+            options = listOf("auto" to stringResource(Res.string.livetv_stream_format_auto), "ts" to "MPEG-TS", "m3u8" to "HLS (m3u8)"),
             selected = playlists.firstOrNull { it.isXtream }?.streamFormat ?: "auto",
             onDismiss = close,
         ) { v ->
@@ -2092,7 +2126,7 @@ internal fun LiveTvSettingsBody(
         ) { v -> update { it.copy(timeshiftMinutes = v) } }
         LiveDialog.CalendarCountry -> ChoiceDialog(
             title = stringResource(Res.string.livetv_calendar_country),
-            options = CALENDAR_COUNTRIES,
+            options = CALENDAR_COUNTRIES.map { (code, res) -> code to (res?.let { stringResource(it) } ?: code) },
             selected = settings.calendarCountry,
             onDismiss = close,
         ) { country ->
@@ -2335,7 +2369,8 @@ private fun scoreDelayLabel(seconds: Int): String = when {
 @Composable
 private fun leadLabel(m: Int): String = if (m == 0) stringResource(Res.string.livetv_reminder_lead_at_start) else stringResource(Res.string.livetv_reminder_lead_minutes, m)
 
-private fun streamFormatLabel(f: String) = when (f) { "ts" -> "MPEG-TS"; "m3u8" -> "HLS (m3u8)"; else -> "Auto" }
+@Composable
+private fun streamFormatLabel(f: String) = when (f) { "ts" -> "MPEG-TS"; "m3u8" -> "HLS (m3u8)"; else -> stringResource(Res.string.livetv_stream_format_auto) }
 
 @Composable
 private fun playlistStatus(pl: PlaylistSource, account: PlaylistAccount?, hiddenHere: Boolean = false): String {
@@ -2360,7 +2395,16 @@ private fun playlistStatus(pl: PlaylistSource, account: PlaylistAccount?, hidden
                 else -> stringResource(Res.string.livetv_ui_expires_in, pluralStringResource(Res.plurals.livetv_ui_days, d, d))
             }
         }
-        if (a.status.isNotBlank() && !a.status.equals("Active", true)) parts += a.status
+        // The provider's own status word ("Active", "Banned", …): "Active" is the normal case
+        // and is left out; the other known words are shown in the current language, and any
+        // status the provider invents is shown as it comes.
+        if (a.status.isNotBlank() && !a.status.equals("Active", true)) parts += when (a.status.lowercase()) {
+            "banned" -> stringResource(Res.string.livetv_account_banned)
+            "disabled" -> stringResource(Res.string.livetv_account_disabled)
+            "expired" -> stringResource(Res.string.livetv_account_expired)
+            "trial" -> stringResource(Res.string.livetv_account_trial)
+            else -> a.status
+        }
         if (a.maxConnections > 0) parts += stringResource(Res.string.livetv_ui_connections, a.activeConnections, a.maxConnections)
     }
     return parts.joinToString(" · ")
@@ -2553,6 +2597,7 @@ private fun M3uForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
     var embedded by remember { mutableStateOf(existing?.useEmbeddedEpg ?: true) }
     var includeVod by remember { mutableStateOf(existing?.importVod ?: true) }
     var guideLink by remember { mutableStateOf("") }
+    val defaultPlaylistName = stringResource(Res.string.livetv_playlist_default_name)
     DialogSurface(onDismissRequest = onDismiss, title = stringResource(if (existing == null) Res.string.livetv_add_m3u else Res.string.action_edit)) {
         NuvioInputField(value = name, onValueChange = { name = it }, placeholder = stringResource(Res.string.livetv_field_name))
         NuvioInputField(value = url, onValueChange = { url = it }, placeholder = stringResource(Res.string.livetv_field_url))
@@ -2570,7 +2615,7 @@ private fun M3uForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
                     if (existing == null) LiveTvRepository.addPlaylist(name, url, ua, guideLink, importVod = includeVod)
                     else LiveTvRepository.updatePlaylist(
                         existing.copy(
-                            name = name.ifBlank { "Playlist" }, url = url.trim(), userAgent = ua.trim(), useEmbeddedEpg = embedded,
+                            name = name.ifBlank { defaultPlaylistName }, url = url.trim(), userAgent = ua.trim(), useEmbeddedEpg = embedded,
                             importVod = includeVod, vodSwitchSet = existing.vodSwitchSet || includeVod != existing.importVod
                         )
                     )

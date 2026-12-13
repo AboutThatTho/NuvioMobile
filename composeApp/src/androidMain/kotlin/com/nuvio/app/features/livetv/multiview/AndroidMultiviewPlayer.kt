@@ -25,6 +25,7 @@ import com.nuvio.app.features.livetv.data.LiveTvPreferences
 import com.nuvio.app.features.livetv.model.LiveChannel
 import com.nuvio.app.features.livetv.player.LivePlayRequest
 import com.nuvio.app.features.livetv.player.LiveTvPlayback
+import com.nuvio.app.features.livetv.record.LiveTvRecorder
 import com.nuvio.app.features.livetv.ui.LiveTvViewState
 import com.nuvio.app.features.player.playbackAudioAttributes
 import com.nuvio.app.features.profiles.ProfileRepository
@@ -44,6 +45,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.livetv_mv_cannot_decode
+import nuvio.composeapp.generated.resources.livetv_mv_channel_refused
+import nuvio.composeapp.generated.resources.livetv_mv_connection_lost
+import nuvio.composeapp.generated.resources.livetv_mv_could_not_play
+import nuvio.composeapp.generated.resources.livetv_mv_could_not_start
+import nuvio.composeapp.generated.resources.livetv_mv_limit_reached
+import nuvio.composeapp.generated.resources.livetv_mv_paused_by_app
+import nuvio.composeapp.generated.resources.livetv_mv_protected_stream
+import org.jetbrains.compose.resources.getString
 
 /** One independently owned player; no global single-channel launch, caption, or fallback state. */
 @OptIn(UnstableApi::class)
@@ -317,7 +328,7 @@ internal class AndroidMultiviewPlayer(
         if (released) return
         focusSuspended = true
         stopEngine()
-        mutableState.value = MultiviewTileState(error = "Playback paused by another app. Select a tile to resume.")
+        mutableState.value = MultiviewTileState(error = LiveTvRecorder.text("Playback paused by another app. Select a tile to resume.") { getString(Res.string.livetv_mv_paused_by_app) })
     }
 
     internal fun resumeAfterAudioFocusLoss() {
@@ -394,7 +405,7 @@ internal class AndroidMultiviewPlayer(
                             // A live stream never really ends: the provider closed the connection.
                             if (scheduleReconnect()) return
                             stopEngine()
-                            mutableState.value = MultiviewTileState(error = "Lost the connection to this stream. Select Retry or choose another channel.", failed = true)
+                            mutableState.value = MultiviewTileState(error = LiveTvRecorder.text("Lost the connection to this stream. Select Retry or choose another channel.") { getString(Res.string.livetv_mv_connection_lost) }, failed = true)
                             return
                         }
                         mutableState.value = MultiviewTileState(
@@ -469,7 +480,7 @@ internal class AndroidMultiviewPlayer(
                 stopEngine()
                 mutableState.value = MultiviewTileState(error =
                     (failure as? MultiviewSourceException)?.tileMessage
-                        ?: "Playback could not start. Check the channel and VPN settings.",
+                        ?: getString(Res.string.livetv_mv_could_not_start),
                     failed = true,
                 )
             } finally {
@@ -685,11 +696,11 @@ internal fun multiviewRetryable(error: PlaybackException): Boolean {
 }
 
 internal fun multiviewPlaybackError(failure: Throwable): String = when (multiviewHttpStatus(failure)) {
-    429, 456, 458, 509 -> "The provider's connection limit was reached. Try fewer panes."
-    401, 403 -> "The provider refused this channel. Check your subscription or choose another channel."
+    429, 456, 458, 509 -> LiveTvRecorder.text("The provider's connection limit was reached. Try fewer panes.") { getString(Res.string.livetv_mv_limit_reached) }
+    401, 403 -> LiveTvRecorder.text("The provider refused this channel. Check your subscription or choose another channel.") { getString(Res.string.livetv_mv_channel_refused) }
     else -> when ((failure as? PlaybackException)?.errorCode ?: 0) {
-        in 4000..4999 -> "This stream cannot be decoded. Try fewer panes or another channel."
-        in 6000..6999 -> "This protected stream could not be opened on this device."
-        else -> "This channel could not be played. Select it again to retry."
+        in 4000..4999 -> LiveTvRecorder.text("This stream cannot be decoded. Try fewer panes or another channel.") { getString(Res.string.livetv_mv_cannot_decode) }
+        in 6000..6999 -> LiveTvRecorder.text("This protected stream could not be opened on this device.") { getString(Res.string.livetv_mv_protected_stream) }
+        else -> LiveTvRecorder.text("This channel could not be played. Select it again to retry.") { getString(Res.string.livetv_mv_could_not_play) }
     }
 }

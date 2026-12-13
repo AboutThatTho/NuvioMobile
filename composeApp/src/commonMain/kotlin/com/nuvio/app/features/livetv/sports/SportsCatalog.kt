@@ -4,6 +4,14 @@ import kotlin.concurrent.Volatile
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.livetv_country_ca
+import nuvio.composeapp.generated.resources.livetv_country_gb
+import nuvio.composeapp.generated.resources.livetv_country_ie
+import nuvio.composeapp.generated.resources.livetv_country_us
+import nuvio.composeapp.generated.resources.livetv_sports_region_australia_nz
+import nuvio.composeapp.generated.resources.livetv_sports_region_other
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * Every league and sport the Sports page knows. ESPN's free feed covers most of them (scores,
@@ -504,16 +512,16 @@ object SportsCatalog {
 
     fun regionOf(s: SportsSettings): String = s.region.ifBlank { deviceRegion() }
 
-    val regions: List<Pair<String, String>> = listOf(
-        "US" to "United States",
-        "UK" to "United Kingdom",
-        "IE" to "Ireland",
-        "CA" to "Canada",
-        "AU" to "Australia & New Zealand",
-        "OTHER" to "Somewhere else"
+    val regions: List<Pair<String, StringResource>> = listOf(
+        "US" to Res.string.livetv_country_us,
+        "UK" to Res.string.livetv_country_gb,
+        "IE" to Res.string.livetv_country_ie,
+        "CA" to Res.string.livetv_country_ca,
+        "AU" to Res.string.livetv_sports_region_australia_nz,
+        "OTHER" to Res.string.livetv_sports_region_other
     )
 
-    fun regionName(code: String): String = regions.firstOrNull { it.first == code }?.second ?: code
+    fun regionName(code: String): StringResource = regions.firstOrNull { it.first == code }?.second ?: Res.string.livetv_sports_region_other
 
     /**
      * In All Events: the region's leagues, with your own choices from the Leagues dialog applied

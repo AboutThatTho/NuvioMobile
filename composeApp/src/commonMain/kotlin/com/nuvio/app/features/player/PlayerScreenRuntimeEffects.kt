@@ -34,6 +34,7 @@ import com.nuvio.app.features.player.skip.internalSkipAction
 import com.nuvio.app.features.player.skip.intervalsAtSeekPositions
 import com.nuvio.app.features.livetv.player.LiveTvPlayback
 import com.nuvio.app.features.livetv.player.LiveFallback
+import com.nuvio.app.features.livetv.record.LiveTvRecorder
 import com.nuvio.app.features.livetv.sports.sportsFeedFailures
 import com.nuvio.app.features.servers.ServerPlayback
 import com.nuvio.app.features.servers.ServerStreams
@@ -977,8 +978,9 @@ internal fun PlayerScreenRuntime.removeFailedStreamFromCache() {
  * Each failed URL is refreshed at most once.
  */
 internal fun PlayerScreenRuntime.tryRefreshExpiredLinkAfterError(message: String?): Boolean {
-    if (com.nuvio.app.features.livetv.stalker.StalkerPlaybackSupport.isRestriction(message)) {
-        errorMessage = message
+    val restriction = com.nuvio.app.features.livetv.stalker.StalkerPlaybackSupport.restrictionRes(message)
+    if (restriction != null) {
+        errorMessage = LiveTvRecorder.text(message.orEmpty()) { getString(restriction) }
         controlsVisible = !playerControlsLocked
         return true
     }
