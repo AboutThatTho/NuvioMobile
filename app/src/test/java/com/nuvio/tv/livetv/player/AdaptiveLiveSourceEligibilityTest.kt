@@ -46,6 +46,11 @@ class AdaptiveLiveSourceEligibilityTest {
         directory = Files.createTempDirectory("adaptive-live-source").toFile()
         val context = object : ContextWrapper(RuntimeEnvironment.getApplication()) {
             override fun getCacheDir(): File = directory
+            // Unit tests run without the app's resources; notices only need some text.
+            private val res = io.mockk.spyk(RuntimeEnvironment.getApplication().resources).also {
+                every { it.getString(any<Int>(), *anyVararg()) } returns "notice"
+            }
+            override fun getResources(): android.content.res.Resources = res
         }
         // Construct the real controller without retaining its application-lifetime VPN observer.
         mockkStatic(VpnPlaybackProtection::class)
