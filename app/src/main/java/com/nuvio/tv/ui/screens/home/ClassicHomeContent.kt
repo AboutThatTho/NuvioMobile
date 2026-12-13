@@ -163,6 +163,8 @@ fun ClassicHomeContent(
         initialFirstVisibleItemScrollOffset = focusState.verticalScrollOffset,
         prefetchStrategy = nestedPrefetchStrategy
     )
+    // Fork: the launcher's top bar fades while the rows are scrolled under it (HomeTopBarHeader.kt).
+    ReportHomeContentScrolled(remember { derivedStateOf { columnListState.firstVisibleItemIndex > 0 || columnListState.firstVisibleItemScrollOffset > 0 } }.value)
     val verticalBringIntoViewSpec = remember(density, defaultBringIntoViewSpec, columnListState) {
         val topInsetPx = with(density) { CLASSIC_ROW_HEADER_FOCUS_INSET.toPx() }
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
@@ -660,6 +662,7 @@ fun ClassicHomeContent(
                         if (idx >= 0) savedHeroIndex.intValue = idx
                     },
                     showBackdrop = false,
+                    modifier = Modifier.upToHomeTopBar(), // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                     onItemFocus = handleHeroFocus,
                     initialActiveIndex = savedHeroIndex.intValue,
                     onItemClick = { item ->
