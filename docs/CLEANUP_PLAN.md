@@ -691,7 +691,9 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
 - [ ] Text: hard-coded strings moved into string resources; truncation and marquee consistent.
   - [x] Live TV guide (`LiveTvGuideScreen.kt`): 74 places, 63 strings in `strings_iptv_guide.xml`. Text built from
         values (counts, names) is still in code.
-  - [ ] Live TV gear panel, Calendar, Live TV player and the rest (about 120 places in 35 files, Dec 13 count).
+  - [x] Live TV quick settings panel (`LiveTvGearPanel.kt`): 30 places, 30 strings in `strings_iptv_settings.xml`.
+  - [ ] Calendar, Live TV player, Settings pages and the rest (about 400 places in 30 files, Dec 13 count; the
+        Settings pages YouTube, Sports, Side menu and Button capture hold over half).
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
 - [ ] Loading, empty and error states on every screen that loads data.
@@ -1005,7 +1007,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 6 | Text: the Live TV guide's fixed text in string resources; failing unit tests listed | this commit |
+| 2026-12-13 | 6 | Text: the Live TV quick settings panel's fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: the Live TV guide's fixed text in string resources; failing unit tests listed | `63f2b9b` |
 | 2026-12-13 | 0 | Unit tests compile again; 3 GB test heap (the run hung out of memory) | `86a9cbf`, `8f23898` |
 | 2026-12-13 | 3 | StrictMode back in debug builds; first report listed | `2681426` |
 | 2026-12-13 | 3 | Device baseline on a 1080p TV emulator: cold start, memory, 34 screenshots; 10 UI problems listed for Step 6; StrictMode found missing | 4f2ace0 |
