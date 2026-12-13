@@ -475,7 +475,9 @@ internal object LiveTvDriveSync {
             }
             val l = local[k]?.toString()
             val b = base[k]?.toString()
-            if (l != b) {
+            // A legacy peer can omit the lineup even when this device made no edits.
+            val reconcileLineup = k == "playlists" && k in local && k in remote && l != remote[k]?.toString()
+            if (l != b || reconcileLineup) {
                 val listMerged = if (k in SOURCE_LISTS && (local.containsKey(k) || remote.containsKey(k))) {
                     runCatching {
                         mergeSources(
@@ -521,15 +523,15 @@ internal object LiveTvDriveSync {
             when {
                 l == null && id in removedHere -> continue
                 l == null -> result += r
-                b == null -> result += r
+                b == null -> result += keepLegacyLineup(r, l)
                 else -> {
                     val merged = r.toMutableMap()
                     l.forEach { (f, v) -> if (v.toString() != b[f]?.toString()) merged[f] = v }
                     // A setting cleared on this device since the last sync. Some are only saved while
                     // they're set (a playlist's switched-off guides: turning the last one back on
                     // leaves nothing saved), so the other device's old value kept coming back.
-                    b.keys.forEach { f -> if (f !in l) merged.remove(f) }
-                    result += JsonObject(merged)
+                    b.keys.forEach { f -> if (f !in l && f != "lineupM3uUrl") merged.remove(f) }
+                    result += keepLegacyLineup(JsonObject(merged), l)
                 }
             }
         }
@@ -549,6 +551,16 @@ internal object LiveTvDriveSync {
             return JsonArray(ordered).toString()
         }
         return JsonArray(result).toString()
+    }
+
+    /** An older client omits the setting. An explicit empty string still clears it. */
+    private fun keepLegacyLineup(incoming: JsonObject, local: JsonObject): JsonObject {
+        if ("lineupM3uUrl" in incoming) return incoming
+        val saved = local["lineupM3uUrl"] ?: return incoming
+        if (local.optString("xtreamServer").isBlank() || local["xtreamServer"] != incoming["xtreamServer"] ||
+            local["xtreamUsername"] != incoming["xtreamUsername"] || local["xtreamPassword"] != incoming["xtreamPassword"]
+        ) return incoming
+        return JsonObject(incoming + ("lineupM3uUrl" to saved))
     }
 
     /**
@@ -656,12 +668,17 @@ internal object LiveTvDriveSync {
 
     private fun unionSources(firstRaw: String, secondRaw: String, removedHere: Set<String>, localRaw: String?): String {
         val first = readSources(firstRaw)
+        val second = readSources(secondRaw)
         val presentHere = readSources(localRaw).keys
         val result = ArrayList<JsonElement>()
         // A missing baseline must not resurrect an explicit removal when the remote side
         // wins settings. A source already re-added locally still wins its stale tombstone.
-        first.forEach { (id, source) -> if (id !in removedHere || id in presentHere) result += source }
-        for ((id, o) in readSources(secondRaw)) {
+        first.forEach { (id, source) ->
+            if (id !in removedHere || id in presentHere) {
+                result += second[id]?.let { keepLegacyLineup(source, it) } ?: source
+            }
+        }
+        for ((id, o) in second) {
             if (id !in first && (id !in removedHere || id in presentHere)) result += o
         }
         return JsonArray(result).toString()
