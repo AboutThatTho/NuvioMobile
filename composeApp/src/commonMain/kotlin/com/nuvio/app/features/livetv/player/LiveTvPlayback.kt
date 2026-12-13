@@ -137,7 +137,11 @@ internal object LiveTvPlayback {
     private val addonTries = HashMap<String, Int>()
 
     /** The request for a channel, with its HLS→TS memory applied. */
-    suspend fun requestFor(channel: LiveChannel, probeMimeType: Boolean = true): LivePlayRequest {
+    suspend fun requestFor(
+        channel: LiveChannel,
+        probeMimeType: Boolean = true,
+        refreshAddon: Boolean = false,
+    ): LivePlayRequest {
         channel.stalker?.let { ref ->
             val resolved = StalkerGateway.resolve(channel.sourceId, ref, probeMimeType)
             return request(channel, resolved.url, resolved.headers, resolved.mediaPolicy, resolved.streamType)
@@ -145,7 +149,11 @@ internal object LiveTvPlayback {
         if (StalkerGateway.isLocator(channel.url)) throw StalkerException(StalkerError.LINK_UNAVAILABLE)
         // An add-on channel: its link is asked from the add-on (the next one on a retry).
         if (com.nuvio.app.features.livetv.data.AddonChannels.isRef(channel.url)) {
-            val attempt = synchronized(lock) { addonTries[channel.key] ?: 0 }
+            if (refreshAddon) com.nuvio.app.features.livetv.data.AddonChannels.forget(channel)
+            val attempt = synchronized(lock) {
+                if (refreshAddon) addonTries.remove(channel.key)
+                addonTries[channel.key] ?: 0
+            }
             val link = try {
                 com.nuvio.app.features.livetv.data.AddonChannels.pick(channel, attempt)
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -260,7 +268,7 @@ internal object LiveTvPlayback {
      * bookkeeping as picking the channel from a list, minus the new player screen.
      */
     suspend fun switchTo(channel: LiveChannel): LivePlayRequest {
-        val req = requestFor(channel)
+        val req = requestFor(channel, refreshAddon = currentKey == channel.key)
         // A sports add-on's stream (from the Backups list) isn't one of your channels: not kept as Recent or last channel.
         if (channel.sourceId != com.nuvio.app.features.livetv.sports.SportsAddonSource.SOURCE_ID)
             LiveTvPreferences.recordWatched(channel.key, addToRecent = !com.nuvio.app.features.livetv.parental.ParentalControls.isAdultChannel(channel))
@@ -273,6 +281,28 @@ internal object LiveTvPlayback {
         }
         currentKey = channel.key
         return req
+    }
+
+    fun addonChannelForRestart(url: String, key: String?): LiveChannel? = synchronized(lock) {
+        playing[url]?.takeIf {
+            key == currentKey && it.key == key && !catchups.containsKey(url) &&
+                com.nuvio.app.features.livetv.data.AddonChannels.isRef(it.url)
+        }
+    }
+
+    suspend fun resolveAddonRestart(
+        channel: LiveChannel,
+        previousUrl: String,
+        stillCurrent: () -> Boolean,
+    ): LiveFallback? {
+        val request = requestFor(channel, refreshAddon = true)
+        currentCoroutineContext().ensureActive()
+        if (!stillCurrent()) return null
+        synchronized(lock) {
+            if (currentKey != channel.key || playing[previousUrl]?.key != channel.key) return null
+            playing[request.url] = channel
+        }
+        return LiveFallback(channel, request)
     }
 
     /** Set while a Live TV channel is on screen: a swipe up (true) or down (false) on the video changes channel. */
