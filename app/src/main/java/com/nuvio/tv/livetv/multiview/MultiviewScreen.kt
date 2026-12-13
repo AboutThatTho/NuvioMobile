@@ -2,6 +2,8 @@ package com.nuvio.tv.livetv.multiview
 
 
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -591,7 +593,7 @@ fun MultiviewScreen(
         ) {
             Column(Modifier.padding(end = 4.dp)) {
                 LiveText(if (startOnSports) "SPORTS" else "LIVE TV", size = 9.sp, color = NuvioTheme.colors.TextSecondary)
-                LiveText("Multiview", size = 13.sp, weight = FontWeight.ExtraBold)
+                LiveText(stringResource(R.string.iptv_multiview_multiview_2), size = 13.sp, weight = FontWeight.ExtraBold)
             }
             MultiviewLayoutButton(multiviewLayoutTitle(state.layout), state.layout) { layoutOpen = true }
             MultiviewBarDivider()
@@ -609,7 +611,7 @@ fun MultiviewScreen(
                 size = 11.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(end = 6.dp))
         }
         if (soundPaused) {
-            LiveText("Playback paused. Select a pane to retry sound.", size = 12.sp,
+            LiveText(stringResource(R.string.iptv_multiview_playback_paused_select_a_pane_to_retry_sound), size = 12.sp,
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
                     .background(Color.Black.copy(alpha = 0.72f)).padding(horizontal = 12.dp, vertical = 4.dp))

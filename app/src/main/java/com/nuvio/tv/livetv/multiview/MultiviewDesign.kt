@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.multiview
 
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -271,7 +272,7 @@ internal fun MultiviewPane(
         }
         if (showReconnecting && pane.isReconnecting) {
             LiveText(
-                "Reconnecting…",
+                stringResource(R.string.iptv_multiview_reconnecting),
                 Modifier.align(Alignment.BottomEnd).padding(9.dp).clip(RoundedCornerShape(6.dp))
                     .background(LabelChip).padding(horizontal = 7.dp, vertical = 2.dp),
                 color = NuvioTheme.colors.TextSecondary, size = 9.sp, weight = FontWeight.SemiBold
@@ -295,7 +296,7 @@ internal fun MultiviewPane(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Default.VolumeUp, contentDescription = null, tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(11.dp))
-                LiveText("SOUND", color = NuvioTheme.colors.OnSecondary, size = 9.sp, weight = FontWeight.Black)
+                LiveText(stringResource(R.string.iptv_multiview_sound), color = NuvioTheme.colors.OnSecondary, size = 9.sp, weight = FontWeight.Black)
             }
         }
         if (overlayVisible && pane.channelKey != null) {
