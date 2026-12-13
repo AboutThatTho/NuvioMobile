@@ -304,8 +304,9 @@ Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has
       stream list, player controls, Music, OneTube, phone layout.
       Dec 13: 34 shots kept outside the repo (`StudioProjects/cleanup-baseline-1.2.6/`). Missing: Home Classic,
       stream list (auto-play skips it with this setup), phone layout.
-- [ ] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
-      Was on since `afc1649` on the old base; the move dropped it (no `StrictMode` in `app/src` on `1.2.6`). Put it back first.
+- [x] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
+      The move had dropped `afc1649`; back in `core/launcher/DebugStrictMode.kt` (checks `IS_DEBUG_BUILD`: debug builds
+      aren't debuggable without `-Pdebuggable`, so `BuildConfig.DEBUG` is false there). First report: Dec 13, below.
 
 | Measure | Baseline (1.2.5, Dec 8) | 1.3.0 baseline (Dec 9) | Now |
 |---|---|---|---|
@@ -959,6 +960,14 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
 - [ ] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
 
+**StrictMode report** (Dec 13, test app, first minute from a cold start to Home; 29 disk violations, no network):
+
+- [ ] `livetv/record/NetworkFolderStore.root` (6) and `.secure` (1), `RecordingStorage.choices` (4): read on the main thread.
+- [ ] `AvatarRepository.latestCachedMemberAvatar` (4).
+- [ ] Start-up reads of small preference files: `LauncherSetupWizardPrefs.isDone` (2), `ProtectedProfilePreferences.read`,
+      `VpnHomeBypass.prefs`, `StartPage.save` (2), `MainActivity.onCreate` (2), `ProfileDataStoreFactory.createAndCache` (3),
+      and a Hilt-provided singleton (2 reads, 1 write). Each is a few ms; move only the ones a trace shows matter.
+
 **Bugs reported** (seen on a device):
 
 - [x] Sports, every tab (My Sports for one): holding OK on a tile opens its details page, then releasing OK also
@@ -976,7 +985,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 3 | Device baseline on a 1080p TV emulator: cold start, memory, 34 screenshots; 10 UI problems listed for Step 6; StrictMode found missing | this commit |
+| 2026-12-13 | 3 | StrictMode back in debug builds; first report listed | this commit |
+| 2026-12-13 | 3 | Device baseline on a 1080p TV emulator: cold start, memory, 34 screenshots; 10 UI problems listed for Step 6; StrictMode found missing | 4f2ace0 |
 | 2026-12-09 | 0 | NuvioPlusIPTV 1.2.0-beta.4.3 → 1.2.0-beta.5.1 brought over in one commit: its changes applied three-way on `UPSTREAM_BASE` (66 clashes resolved, no merge history). Kept ours: the remote buttons stay removed (its per-setting sharing entry too), our phone layout, Title Case, our watched-game alert hook beside its own. Taken from it: the Calendar redesign (re-check on a phone), the profile copy dialogs | this commit |
 | 2026-12-09 | 8 | Release build profiled: 23.0 min; R8 is the floor (8.5 min, all cores), lint 2.3 min | this commit |
 | 2026-12-09 | 8 | Build speed, second pass: developer build (`-PdevAbi`), library lint-vital skipped, unused BuildConfig off, CI caches; native libraries measured | `ce459a6`, `30ca068`, `6a070fa`, this commit |
