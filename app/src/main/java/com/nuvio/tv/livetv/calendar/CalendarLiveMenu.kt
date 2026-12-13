@@ -241,7 +241,7 @@ internal fun ChannelPicker(
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
     LiveDialog(onDismiss = onDismiss, width = 600.dp) {
-        LiveText(if (record) "RECORD · CHOOSE THE CHANNEL" else "WATCH · CHOOSE THE CHANNEL", size = 11.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextSecondary)
+        LiveText(if (record) stringResource(R.string.iptv_calendar_pick_heading_record) else stringResource(R.string.iptv_calendar_pick_heading_watch), size = 11.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextSecondary)
         LiveText(entry.title, size = 21.sp, weight = FontWeight.Bold, maxLines = 2)
         LiveText(
             listOfNotNull(
@@ -304,7 +304,7 @@ internal fun ChannelPicker(
                             h.later -> LiveTag("LATER", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             else -> Unit
                         }
-                        if (h.confirmed) LiveTag("THIS EPISODE", Color(0xFF1C6B45), Color.White)
+                        if (h.confirmed) LiveTag(stringResource(R.string.iptv_calendar_badge_this_episode), Color(0xFF1C6B45), Color.White)
                     }
                 }
             }
@@ -312,7 +312,7 @@ internal fun ChannelPicker(
                 LiveFocusRow(modifier = Modifier.fillMaxWidth().padding(top = 6.dp), onClick = { always = !always }) { focused ->
                     SwitchMark(always)
                     Spacer(Modifier.width(4.dp))
-                    LiveText("Always use this channel for ${entry.title}", size = 14.sp, color = focusedTextColor(focused))
+                    LiveText(stringResource(R.string.iptv_calendar_pick_always, entry.title), size = 14.sp, color = focusedTextColor(focused))
                 }
             }
             if (onSearchAll != null) item {
@@ -496,7 +496,7 @@ internal fun LiveMenuHost(state: LiveMenuState, kicker: String) {
                         )
                     )
                     CalendarNav.openLiveTv()
-                } else LiveTvNotice.show("This channel can't replay it from the start")
+                } else LiveTvNotice.show(repo.text(R.string.iptv_calendar_notice_no_replay))
             },
             record = { close(); liveAct(repo, entryPoint, state, scope, e, record = true) },
             series = { close(); scope.launch { LiveTvNotice.show(repo.toggleSeries(e)) } },
@@ -544,7 +544,7 @@ internal fun LiveMenuHost(state: LiveMenuState, kicker: String) {
                 scope.launch {
                     repo.forgetSaved(saved.second)
                     state.entry = repo.rematch(e)
-                    LiveTvNotice.show("Forgotten: the Calendar picks the channel itself again")
+                    LiveTvNotice.show(repo.text(R.string.iptv_calendar_notice_forgotten_picks))
                 }
             }),
             onSearchAll = { state.picker = null; state.search = true }
