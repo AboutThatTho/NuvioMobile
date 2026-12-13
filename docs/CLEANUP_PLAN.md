@@ -707,9 +707,17 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Menus and notices (Dec 13): Live TV menus `fc14cfb8c` (39 strings, `MenuItem("...")` the script missed),
         Calendar menus `ac38e2eea` (50), recorder notices `bf6624030` (13), Calendar tags and picker `5ff052f98`,
         Calendar notices `bba591a15`, guide notices `da70aaf81`, Calendar detail entries and headings `36fb5c451`.
-  - [ ] Still left: `LiveTvViewModel` notices (5), `BackupChannelMenu`'s hide notice, the player controller's
-        text, Calendar's `whenLabel` ("today", "tomorrow", four callers, some outside composables),
+  - [x] Every fixed-English `LiveTvNotice.show("...")` is gone (Dec 13, 19 notices in 8 files): view model
+        `acfbfa6df` (through `LiveTvRepository.text()`), player `6fd67c361`, seek thumbnails `da12dd37d`, scheduler
+        `d4fcb69d6`, backup menu `a6969c69b`, side menu settings `e8484f50f`, Sports settings `ea1e8d149`.
+  - [x] Calendar `whenLabel` takes a Context ("now", "today %s", "tomorrow %s") `61dab4710`; picker heading,
+        Always line, THIS EPISODE and notices `e9bfd8249`; Recordings breadcrumb, "And N more" (a plural), the
+        guide's "Shows matching" `72279669f`.
+  - [ ] Still left: the picker's BEST MATCH / LATER tags and "OK records it" hint, Calendar's ON NOW tag,
         SportsRepository's labels, On Demand downloads.
+    Note: unit tests run without the app's resources, so a test that reaches a new `getString` needs a
+    context that answers it (see `AdaptiveLiveSourceEligibilityTest`). `SportsProbeQueueTest` failed once in
+    the Dec 13 full run and passed alone: a flake, like `LiveTvMenuProfilePreferencesTest`.
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
@@ -1057,6 +1065,17 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 | Date | Step | What | Commit |
 |---|---|---|---|
 | 2026-12-13 | 6 | Text: Calendar detail entries and menu headings | `36fb5c451` |
+| 2026-12-13 | 6 | Text: Calendar today/tomorrow labels | `61dab4710` |
+| 2026-12-13 | 6 | Text: Calendar picker and notices | `e9bfd8249` |
+| 2026-12-13 | 6 | Text: Live TV view model notices | `acfbfa6df` |
+| 2026-12-13 | 6 | Text: player notices | `6fd67c361` |
+| 2026-12-13 | 6 | Text: seek thumbnail notice | `da12dd37d` |
+| 2026-12-13 | 6 | Text: recording scheduler notices | `d4fcb69d6` |
+| 2026-12-13 | 6 | Text: backup menu Now line and notice | `a6969c69b` |
+| 2026-12-13 | 6 | Text: side menu settings notices | `e8484f50f` |
+| 2026-12-13 | 6 | Text: Sports settings notices | `ea1e8d149` |
+| 2026-12-13 | 6 | Text: Recordings and guide search lines | `72279669f` |
+| 2026-12-13 | 6 | Test: player test context gives notice text (no app resources in unit tests) | `d19060c58` |
 | 2026-12-13 | 6 | Text: guide notices | `da70aaf81` |
 | 2026-12-13 | 6 | Text: Calendar notices | `bba591a15` |
 | 2026-12-13 | 6 | Text: Calendar status tags and channel picker lines | `5ff052f98` |
