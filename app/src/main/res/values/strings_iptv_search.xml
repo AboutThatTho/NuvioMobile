@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_search_live_tv">"Live TV"</string>
+    <string name="iptv_search_rename_channel">"Rename channel"</string>
+    <string name="iptv_search_leave_empty_to_use_the_playlist_name">"Leave empty to use the playlist name"</string>
+    <string name="iptv_search_channel_number">"Channel number"</string>
+    <string name="iptv_search_leave_empty_to_use_the_playlist_number">"Leave empty to use the playlist number"</string>
+    <string name="iptv_search_new_group">"New group"</string>
+    <string name="iptv_search_group_name">"Group name"</string>
+</resources>

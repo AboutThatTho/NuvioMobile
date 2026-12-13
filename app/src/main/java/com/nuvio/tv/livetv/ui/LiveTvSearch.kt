@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.ui.focus.onFocusChanged
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -301,7 +303,7 @@ fun LiveTvSearchRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.tv.material3.Text(
-                text = "Live TV",
+                text = stringResource(R.string.iptv_search_live_tv),
                 style = androidx.tv.material3.MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
                 maxLines = 1
@@ -615,26 +617,26 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
     val first = remember { FocusRequester() }
     when (step) {
         "rename" -> TextInputDialog(
-            title = "Rename channel",
+            title = stringResource(R.string.iptv_search_rename_channel),
             initial = channel.name,
-            hint = "Leave empty to use the playlist name",
+            hint = stringResource(R.string.iptv_search_leave_empty_to_use_the_playlist_name),
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { viewModel.renameChannel(channel, it); onDismiss() }
         )
         "number" -> TextInputDialog(
-            title = "Channel number",
+            title = stringResource(R.string.iptv_search_channel_number),
             initial = channel.number.toString(),
-            hint = "Leave empty to use the playlist number",
+            hint = stringResource(R.string.iptv_search_leave_empty_to_use_the_playlist_number),
             confirmLabel = "Save",
             numeric = true,
             onDismiss = onDismiss,
             onConfirm = { viewModel.setChannelNumber(channel, it.trim().toIntOrNull()); onDismiss() }
         )
         "newgroup" -> TextInputDialog(
-            title = "New group",
+            title = stringResource(R.string.iptv_search_new_group),
             initial = "",
-            hint = "Group name",
+            hint = stringResource(R.string.iptv_search_group_name),
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }

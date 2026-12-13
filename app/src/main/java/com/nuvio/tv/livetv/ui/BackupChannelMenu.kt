@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
@@ -50,26 +52,26 @@ internal fun BackupChannelMenu(
     val now by viewModel.now.collectAsStateWithLifecycle()
     when (step) {
         "rename" -> TextInputDialog(
-            title = "Rename channel",
+            title = stringResource(R.string.iptv_backup_menu_rename_channel),
             initial = channel.name,
-            hint = "Leave empty to use the playlist name",
+            hint = stringResource(R.string.iptv_backup_menu_leave_empty_to_use_the_playlist_name),
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { viewModel.renameChannel(channel, it); onDismiss() }
         )
         "number" -> TextInputDialog(
-            title = "Channel number",
+            title = stringResource(R.string.iptv_backup_menu_channel_number),
             initial = channel.number.toString(),
-            hint = "Leave empty to use the playlist number",
+            hint = stringResource(R.string.iptv_backup_menu_leave_empty_to_use_the_playlist_number),
             confirmLabel = "Save",
             numeric = true,
             onDismiss = onDismiss,
             onConfirm = { viewModel.setChannelNumber(channel, it.trim().toIntOrNull()); onDismiss() }
         )
         "newgroup" -> TextInputDialog(
-            title = "New group",
+            title = stringResource(R.string.iptv_backup_menu_new_group),
             initial = "",
-            hint = "Group name",
+            hint = stringResource(R.string.iptv_backup_menu_group_name),
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }
