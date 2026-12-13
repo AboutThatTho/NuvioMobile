@@ -80,41 +80,43 @@ internal fun liveActions(
     now: Long,
     use24h: Boolean,
     canWait: Boolean,
-    h: LiveMenuHandlers
+    h: LiveMenuHandlers,
+    context: android.content.Context
 ): List<MenuAction> = buildList {
+    fun t(id: Int, vararg args: Any): String = context.getString(id, *args)
     val onNow = channels.firstOrNull { it == best && now in it.startMs until it.stopMs } ?: channels.firstOrNull { now in it.startMs until it.stopMs }
     val replay = channels.firstOrNull { it.catchup && it.startMs <= now }
     // Already aired: nothing about this airing can be recorded or picked any more; only the
     // show-wide things (every new episode, the show's channel) still mean something.
     val over = e.airMs?.let { it + (e.runtimeMin ?: 30) * 60_000L <= now } ?: e.day.isBefore(java.time.LocalDate.now())
-    if (onNow != null) add(MenuAction("Watch live on ${onNow.channelName}", if (channels.size > 1) "Or choose the channel below" else null, h.watch))
-    if (replay != null) add(MenuAction("Watch from the start", "Through ${replay.channelName}'s catch-up", h.fromStart))
-    if (st.recordedId != null && h.playRecording != null) add(MenuAction("Play the recording", null, h.playRecording))
+    if (onNow != null) add(MenuAction(t(R.string.iptv_calendar_live_watch_live_on, onNow.channelName), if (channels.size > 1) t(R.string.iptv_calendar_live_or_choose_below) else null, h.watch))
+    if (replay != null) add(MenuAction(t(R.string.iptv_calendar_live_watch_from_start), t(R.string.iptv_calendar_live_through_catchup, replay.channelName), h.fromStart))
+    if (st.recordedId != null && h.playRecording != null) add(MenuAction(t(R.string.iptv_calendar_live_play_recording), null, h.playRecording))
     if (best != null && best.stopMs > now) {
         add(
-            if (st.recording) MenuAction("Cancel the recording", null, h.record)
-            else MenuAction("Record this ${when (e.kind) { CalendarKind.MOVIE -> "movie"; CalendarKind.GAME -> "game"; else -> "episode" }}",
-                "On ${best.channelName} · ${whenLabel(best.startMs, now, use24h)}", h.record)
+            if (st.recording) MenuAction(t(R.string.iptv_calendar_live_cancel_recording), null, h.record)
+            else MenuAction(t(when (e.kind) { CalendarKind.MOVIE -> R.string.iptv_calendar_live_record_movie; CalendarKind.GAME -> R.string.iptv_calendar_live_record_game; else -> R.string.iptv_calendar_live_record_episode }),
+                t(R.string.iptv_calendar_live_on_channel_at, best.channelName, whenLabel(best.startMs, now, use24h)), h.record)
         )
     }
     if (e.kind == CalendarKind.EPISODE) {
         add(
-            if (st.series) MenuAction("Stop recording new episodes", "Recordings already made are kept", h.series)
-            else MenuAction("Record every new episode",
-                if (over) "From now on: each new one, as it shows up in your guide (not repeats)" else "Each new one, as it shows up in your guide (not repeats)", h.series)
+            if (st.series) MenuAction(t(R.string.iptv_calendar_live_stop_series), t(R.string.iptv_calendar_live_stop_series_hint), h.series)
+            else MenuAction(t(R.string.iptv_calendar_live_record_series),
+                if (over) t(R.string.iptv_calendar_live_record_series_hint_from_now) else t(R.string.iptv_calendar_live_record_series_hint), h.series)
         )
     }
     if (best != null && best.startMs > now) {
-        add(if (st.reminder) MenuAction("Cancel the reminder", null, h.remind) else MenuAction("Remind me when it starts", "A message a minute before, with Watch", h.remind))
+        add(if (st.reminder) MenuAction(t(R.string.iptv_calendar_live_cancel_reminder), null, h.remind) else MenuAction(t(R.string.iptv_calendar_live_remind_me), t(R.string.iptv_calendar_live_remind_me_hint), h.remind))
     }
     if (!over && (e.kind != CalendarKind.GAME || channels.size > 1) && (channels.isEmpty() || channels.any { it.stopMs > now })) {
         add(
             MenuAction(
-                "Choose the channel",
+                t(R.string.iptv_calendar_live_choose_channel),
                 when (channels.size) {
-                    0 -> "Not found in your guide: search all your channels"
-                    1 -> "Found on 1 of your channels · or search all of them"
-                    else -> "Found on ${channels.size} of your channels · or search all of them"
+                    0 -> t(R.string.iptv_calendar_live_choose_channel_none)
+                    1 -> t(R.string.iptv_calendar_live_choose_channel_one)
+                    else -> t(R.string.iptv_calendar_live_choose_channel_many, channels.size)
                 },
                 h.choose
             )
@@ -123,21 +125,21 @@ internal fun liveActions(
     if (h.setChannel != null && e.kind == CalendarKind.EPISODE && !e.streaming) {
         add(
             MenuAction(
-                if (h.myChannel != null) "Change the channel for this show" else "Set the channel for this show",
-                if (h.myChannel != null) "Now: ${h.myChannel} (pick \"Use the guide's channels\" to undo)"
-                else "When it isn't found in your guide, or on the wrong channel",
+                if (h.myChannel != null) t(R.string.iptv_calendar_live_change_show_channel) else t(R.string.iptv_calendar_live_set_show_channel),
+                if (h.myChannel != null) t(R.string.iptv_calendar_live_show_channel_now, h.myChannel)
+                else t(R.string.iptv_calendar_live_set_show_channel_hint),
                 h.setChannel
             )
         )
     }
     if (canWait || st.waitRecord || st.waitRemind) {
         add(
-            if (st.waitRecord) MenuAction("Don't record it when it's in my guide", null, h.waitRecord)
-            else MenuAction("Record it when it's in my guide", "Your guide doesn't go that far ahead yet: it's set the moment it does", h.waitRecord)
+            if (st.waitRecord) MenuAction(t(R.string.iptv_calendar_live_wait_record_off), null, h.waitRecord)
+            else MenuAction(t(R.string.iptv_calendar_live_wait_record), t(R.string.iptv_calendar_live_wait_record_hint), h.waitRecord)
         )
         add(
-            if (st.waitRemind) MenuAction("Don't remind me when it's in my guide", null, h.waitRemind)
-            else MenuAction("Remind me when it's in my guide", null, h.waitRemind)
+            if (st.waitRemind) MenuAction(t(R.string.iptv_calendar_live_wait_remind_off), null, h.waitRemind)
+            else MenuAction(t(R.string.iptv_calendar_live_wait_remind), null, h.waitRemind)
         )
     }
 }
@@ -508,7 +510,7 @@ internal fun LiveMenuHost(state: LiveMenuState, kicker: String) {
             title = e.title,
             subtitle = liveSubtitle(e, now, use24h),
             status = st,
-            actions = liveActions(e, st, repo.channelsOf(e), repo.bestHit(e), now, use24h, repo.canWaitForGuide(e), h),
+            actions = liveActions(e, st, repo.channelsOf(e), repo.bestHit(e), now, use24h, repo.canWaitForGuide(e), h, context),
             onDismiss = close
         )
     }

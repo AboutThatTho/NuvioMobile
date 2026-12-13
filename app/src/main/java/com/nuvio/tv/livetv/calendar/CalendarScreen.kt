@@ -350,6 +350,8 @@ fun CalendarScreen(
         if (i < 0) return null
         return (list.drop(i + 1) + list.take(i).reversed()).firstOrNull { it.contentId != e.contentId }?.key
     }
+    val menuContext = androidx.compose.ui.platform.LocalContext.current
+    fun ct(id: Int, vararg args: Any): String = menuContext.getString(id, *args)
     fun playRecording(e: CalendarEntry, id: String) {
         val (url, title) = viewModel.recordingToPlay(id) ?: run { LiveTvNotice.show("That recording isn't there any more"); return }
         onPlayRecording(url, title, e.poster, id)
@@ -378,7 +380,7 @@ fun CalendarScreen(
     }
     fun liveList(e: CalendarEntry, close: () -> Unit): List<MenuAction> = liveActions(
         e, viewModel.status(e), channels(e), viewModel.repo.bestHit(e), now, use24h,
-        viewModel.repo.canWaitForGuide(e), handlers(e, close)
+        viewModel.repo.canWaitForGuide(e), handlers(e, close), menuContext
     )
 
     Box(Modifier.fillMaxSize().guideBackdrop(settings.guideBackdrop).onFocusChanged { screenFocused = it.hasFocus }) {
@@ -640,8 +642,8 @@ fun CalendarScreen(
                 subtitle = entryLine(e, use24h),
                 status = viewModel.status(e),
                 actions = liveList(e, close) + listOfNotNull(MenuAction(
-                    if (e.kind == CalendarKind.MOVIE) "Open movie page" else "Show page",
-                    if (e.kind == CalendarKind.EPISODE) "Episodes, and your sources to watch on demand" else null
+                    if (e.kind == CalendarKind.MOVIE) ct(R.string.iptv_calendar_menu_open_movie_page) else ct(R.string.iptv_calendar_menu_show_page),
+                    if (e.kind == CalendarKind.EPISODE) ct(R.string.iptv_calendar_menu_show_page_hint) else null
                 ) { close(); page(e) }.takeIf { hasPage(e) }),
                 onDismiss = close
             )
@@ -654,32 +656,32 @@ fun CalendarScreen(
             val followed = isFollowed(e)
             val extra = buildList {
                 if (e.kind == CalendarKind.GAME) {
-                    add(MenuAction("Open in Sports") { close(); page(e) })
+                    add(MenuAction(ct(R.string.iptv_calendar_menu_open_in_sports)) { close(); page(e) })
                     return@buildList
                 }
                 if (e.kind == CalendarKind.EPISODE && e.videoId != null && whenOf(e) <= now) {
-                    add(MenuAction("Find sources for this episode") { close(); onFindSources(e) })
+                    add(MenuAction(ct(R.string.iptv_calendar_menu_find_sources)) { close(); onFindSources(e) })
                 }
                 if ((e.contentId.startsWith("tt") || e.kind == CalendarKind.EPISODE) && hasPage(e)) {
                     add(MenuAction(
                         when {
-                            e.kind == CalendarKind.MOVIE -> "Open movie page"
-                            e.episode != null && !fromAiringToday -> "Open show page at this episode"
-                            else -> "Open show page"
+                            e.kind == CalendarKind.MOVIE -> ct(R.string.iptv_calendar_menu_open_movie_page)
+                            e.episode != null && !fromAiringToday -> ct(R.string.iptv_calendar_menu_open_show_page_at_episode)
+                            else -> ct(R.string.iptv_calendar_menu_open_show_page)
                         }
                     ) { close(); page(e) })
                 }
                 if (e.kind == CalendarKind.EPISODE) {
-                    add(MenuAction(if (followed) "Turn off the bell" else "Ring the bell",
-                        if (followed) null else "Follow it: its new episodes on Home and here") { close(); viewModel.toggleFollow(e) })
+                    add(MenuAction(if (followed) ct(R.string.iptv_calendar_menu_bell_off) else ct(R.string.iptv_calendar_menu_bell_on),
+                        if (followed) null else ct(R.string.iptv_calendar_menu_bell_on_hint_follow)) { close(); viewModel.toggleFollow(e) })
                 }
                 when {
-                    airingFollow -> add(MenuAction("Take it off your Calendar") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
+                    airingFollow -> add(MenuAction(ct(R.string.iptv_calendar_menu_take_off)) { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
                     // Airing Today lists every show on today: nothing there is yours to take off.
                     fromAiringToday -> Unit
-                    e.kind == CalendarKind.MOVIE && followed -> add(MenuAction("Turn off the bell") { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
-                    else -> add(MenuAction("Hide this ${if (e.kind == CalendarKind.MOVIE) "movie" else "show"} from the Calendar",
-                        "It comes back from Hidden") { val n = neighbourOf(e); close(); viewModel.hide(e); focusAfterRemoving(n) })
+                    e.kind == CalendarKind.MOVIE && followed -> add(MenuAction(ct(R.string.iptv_calendar_menu_bell_off)) { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
+                    else -> add(MenuAction(if (e.kind == CalendarKind.MOVIE) ct(R.string.iptv_calendar_menu_hide_movie) else ct(R.string.iptv_calendar_menu_hide_show),
+                        ct(R.string.iptv_calendar_menu_hide_hint)) { val n = neighbourOf(e); close(); viewModel.hide(e); focusAfterRemoving(n) })
                 }
             }
             CalendarMenu(
@@ -699,7 +701,7 @@ fun CalendarScreen(
                 kicker = null, title = f.name, subtitle = fe?.let { entryLine(it, use24h) }, status = fe?.let { viewModel.status(it) },
                 actions = buildList {
                     if (fe != null) addAll(liveList(fe, close))
-                    if ((!f.isAiring || f.imdbId != null) && !f.id.startsWith("tvmaze:")) add(MenuAction("Open ${if (f.type == "series") "show" else "movie"} page") {
+                    if ((!f.isAiring || f.imdbId != null) && !f.id.startsWith("tvmaze:")) add(MenuAction(if (f.type == "series") ct(R.string.iptv_calendar_menu_open_show_page) else ct(R.string.iptv_calendar_menu_open_movie_page)) {
                         close()
                         if (f.isAiring) onOpenDetail(f.imdbId!!, "movie", null, null, null) else onOpenDetail(f.id, f.type, f.addonBaseUrl, null, null)
                     })
@@ -711,17 +713,17 @@ fun CalendarScreen(
                         val left = fw.reasons - CalendarReason.BELL
                         val stays = !f.isAiring && left.isNotEmpty()
                         val because = when {
-                            CalendarReason.WATCHING in left -> "you're watching it"
-                            CalendarReason.LIBRARY in left -> "it's in your Library"
-                            else -> "it's on your lists"
+                            CalendarReason.WATCHING in left -> ct(R.string.iptv_calendar_menu_because_watching)
+                            CalendarReason.LIBRARY in left -> ct(R.string.iptv_calendar_menu_because_library)
+                            else -> ct(R.string.iptv_calendar_menu_because_lists)
                         }
-                        add(MenuAction(if (f.isAiring) "Take it off your Calendar" else "Turn off the bell",
-                            if (stays) "It stays on your Calendar: $because" else null) {
+                        add(MenuAction(if (f.isAiring) ct(R.string.iptv_calendar_menu_take_off) else ct(R.string.iptv_calendar_menu_bell_off),
+                            if (stays) ct(R.string.iptv_calendar_menu_stays_because, because) else null) {
                             close(); viewModel.toggleFollow(f); if (!stays) focusAfterRemoving(n)
                         })
                     } else {
-                        add(MenuAction("Ring the bell", "Its new episodes on Home too") { close(); viewModel.toggleFollow(f) })
-                        add(MenuAction("Take it off your Calendar", "It comes back from Hidden") {
+                        add(MenuAction(ct(R.string.iptv_calendar_menu_bell_on), ct(R.string.iptv_calendar_menu_bell_on_hint)) { close(); viewModel.toggleFollow(f) })
+                        add(MenuAction(ct(R.string.iptv_calendar_menu_take_off), ct(R.string.iptv_calendar_menu_hide_hint)) {
                             close(); viewModel.hide(f); focusAfterRemoving(n)
                         })
                     }
