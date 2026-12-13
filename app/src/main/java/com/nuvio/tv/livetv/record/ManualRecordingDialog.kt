@@ -379,7 +379,7 @@ private fun RepeatDaysPicker(selected: Set<Int>, onToggle: (Int) -> Unit, onDone
                 ) { onToggle(d) }
             }
             Spacer(Modifier.height(6.dp))
-            MenuItem("Done", onClick = onDone)
+            MenuItem(stringResource(R.string.iptv_menu_done), onClick = onDone)
         }
     }
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
@@ -458,7 +458,7 @@ internal fun ManualRecordingChannelPicker(
         if (channels.isEmpty()) {
             LiveText(stringResource(R.string.iptv_manual_rec_no_favorites_or_recent_channels_yet), color = NuvioTheme.colors.TextSecondary)
             Spacer(Modifier.height(8.dp))
-            MenuItem("Close", Modifier.focusRequester(first), onDismiss)
+            MenuItem(stringResource(R.string.iptv_menu_close), Modifier.focusRequester(first), onDismiss)
         } else {
             LazyColumn(modifier = Modifier.heightIn(max = 380.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 items(channels, key = { it.key }) { ch ->

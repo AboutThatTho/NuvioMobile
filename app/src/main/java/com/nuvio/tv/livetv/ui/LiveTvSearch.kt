@@ -666,10 +666,10 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
                         bell.toggle()
                         onDismiss()
                     }
-                    MenuItem("Copy to group…") { step = "group" }
-                    MenuItem("Rename channel…") { step = "rename" }
-                    MenuItem("Change channel number…") { step = "number" }
-                    MenuItem("Hide channel") {
+                    MenuItem(stringResource(R.string.iptv_menu_copy_to_group)) { step = "group" }
+                    MenuItem(stringResource(R.string.iptv_menu_rename_channel)) { step = "rename" }
+                    MenuItem(stringResource(R.string.iptv_menu_change_channel_number)) { step = "number" }
+                    MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
                         viewModel.hideChannel(channel)
                         onDismiss()
                     }

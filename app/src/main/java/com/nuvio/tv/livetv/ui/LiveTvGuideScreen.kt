@@ -4277,7 +4277,7 @@ private fun ChannelContextMenu(
         Spacer(Modifier.height(14.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             item { MenuHeader("Watch", first = true) }
-            item { MenuItem("Watch full screen", Modifier.focusRequester(first), onWatch) }
+            item { MenuItem(stringResource(R.string.iptv_menu_watch_full_screen), Modifier.focusRequester(first), onWatch) }
             if (streamCount > 1) item {
                 MenuItem(
                     androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_choose_stream) + " · " +
@@ -4285,18 +4285,18 @@ private fun ChannelContextMenu(
                     onClick = onChooseStream
                 )
             }
-            item { MenuItem("Add to Multiview", onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(ch.key); onDismiss() }) }
+            item { MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(ch.key); onDismiss() }) }
             // On now, with catch-up or a recording running: start it over (right under Watch).
             if (!generated && canRestart && (program == null || (now >= program.startMs && now < program.stopMs))) item {
                 MenuItem(restartLabel, onClick = onRestart)
             }
-            if (canCatchup) item { MenuItem("Play from archive: ${titleMarks(program!!.titleForGuide(englishEvent)).title}", onClick = { onCatchup(program!!) }) }
+            if (canCatchup) item { MenuItem(stringResource(R.string.iptv_menu_play_from_archive, titleMarks(program!!.titleForGuide(englishEvent)).title), onClick = { onCatchup(program!!) }) }
             if (program != null || streamProgram != null) {
                 item { MenuHeader("This show") }
-                if (program != null) item { MenuItem("Program info", Modifier.focusRequester(infoItem), onClick = onProgramInfo) }
+                if (program != null) item { MenuItem(stringResource(R.string.iptv_menu_program_info), Modifier.focusRequester(infoItem), onClick = onProgramInfo) }
                 if (bell != null) item { MenuItem(bell.label, onClick = { bell.toggle(); onDismiss() }) }
                 if (streamProgram != null) {
-                    item { MenuItem("Find & stream \"${titleMarks(streamProgram.titleForGuide(englishEvent)).title}\" in Nuvio", onClick = { onFindInNuvio(streamProgram) }) }
+                    item { MenuItem(stringResource(R.string.iptv_menu_find_and_stream_title_in_nuvio, titleMarks(streamProgram.titleForGuide(englishEvent)).title), onClick = { onFindInNuvio(streamProgram) }) }
                 }
                 // Upcoming show: Remind me (or Cancel reminder), right in the long-press menu.
                 if (!generated && program != null && program.startMs > now) item {
@@ -4306,38 +4306,38 @@ private fun ChannelContextMenu(
             item { MenuHeader("Record") }
             if (program != null && recordLabel != null) item { MenuItem(recordLabel, onClick = { onRecord(program) }) }
             if (program != null && seriesLabel != null) item { MenuItem(seriesLabel, onClick = { onSeries(program) }) }
-            if (program != null && seriesLabel == "Record series") item { MenuItem("Record new episodes only", onClick = { onSeriesNew(program) }) }
-            item { MenuItem("Schedule a recording…", onClick = onScheduleRecording) }
+            if (program != null && seriesLabel == "Record series") item { MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only), onClick = { onSeriesNew(program) }) }
+            item { MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), onClick = onScheduleRecording) }
             item { MenuHeader("Favorites & groups") }
-            if (inRecentGroup) item { MenuItem("Remove from recently watched", onClick = onRemoveRecent) }
+            if (inRecentGroup) item { MenuItem(stringResource(R.string.iptv_menu_remove_from_recently_watched), onClick = onRemoveRecent) }
             item { MenuItem(if (isFavorite) "Remove from favorites" else "Add to favorites", onClick = onToggleFavorite) }
-            if (!inFavoritesGroup) item { MenuItem("Pick favorites in this group…", onClick = onPickFavorites) }
+            if (!inFavoritesGroup) item { MenuItem(stringResource(R.string.iptv_menu_pick_favorites_in_this_group), onClick = onPickFavorites) }
             if (isFavorite && inFavoritesGroup) {
-                item { MenuItem("Move up in favorites", onClick = { onMoveFavorite(-1) }) }
-                item { MenuItem("Move down in favorites", onClick = { onMoveFavorite(1) }) }
+                item { MenuItem(stringResource(R.string.iptv_menu_move_up_in_favorites), onClick = { onMoveFavorite(-1) }) }
+                item { MenuItem(stringResource(R.string.iptv_menu_move_down_in_favorites), onClick = { onMoveFavorite(1) }) }
             }
             if (customGroupId != null) {
-                item { MenuItem("Move up in this group", onClick = { onMoveInGroup(customGroupId, -1) }) }
-                item { MenuItem("Move down in this group", onClick = { onMoveInGroup(customGroupId, 1) }) }
-                item { MenuItem("Remove from this group", onClick = { onRemoveFromGroup(customGroupId) }) }
+                item { MenuItem(stringResource(R.string.iptv_menu_move_up_in_this_group), onClick = { onMoveInGroup(customGroupId, -1) }) }
+                item { MenuItem(stringResource(R.string.iptv_menu_move_down_in_this_group), onClick = { onMoveInGroup(customGroupId, 1) }) }
+                item { MenuItem(stringResource(R.string.iptv_menu_remove_from_this_group), onClick = { onRemoveFromGroup(customGroupId) }) }
             }
-            item { MenuItem("Copy to group…", onClick = onCopy) }
-            item { MenuItem("Copy several to group…", onClick = onCopyMany) }
-            if (isCopyHere) item { MenuItem("Remove copy from this group", onClick = onRemoveCopy) }
+            item { MenuItem(stringResource(R.string.iptv_menu_copy_to_group), onClick = onCopy) }
+            item { MenuItem(stringResource(R.string.iptv_menu_copy_several_to_group), onClick = onCopyMany) }
+            if (isCopyHere) item { MenuItem(stringResource(R.string.iptv_menu_remove_copy_from_this_group), onClick = onRemoveCopy) }
             item { MenuHeader("Edit channel") }
-            item { MenuItem("Rename channel…", onClick = onRename) }
-            item { MenuItem("Change channel number…", onClick = onRenumber) }
-            item { MenuItem("Assign EPG…", onClick = onChangeEpg) }
-            item { MenuItem("Change logo…", onClick = onChangeLogo) }
+            item { MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = onRename) }
+            item { MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = onRenumber) }
+            item { MenuItem(stringResource(R.string.iptv_menu_assign_epg), onClick = onChangeEpg) }
+            item { MenuItem(stringResource(R.string.iptv_menu_change_logo), onClick = onChangeLogo) }
             item { MenuHeader("Hide & arrange") }
-            item { MenuItem("Hide channel", onClick = onHide) }
-            item { MenuItem("Hide group \"${ch.group}\"", onClick = onHideGroup) }
-            item { MenuItem("Manage visibility…", onClick = onManageVisibility) }
-            if (canReorder) item { MenuItem("Reorder channels…", onClick = onReorder) }
+            item { MenuItem(stringResource(R.string.iptv_menu_hide_channel), onClick = onHide) }
+            item { MenuItem(stringResource(R.string.iptv_menu_hide_group_name, ch.group), onClick = onHideGroup) }
+            item { MenuItem(stringResource(R.string.iptv_menu_manage_visibility), onClick = onManageVisibility) }
+            if (canReorder) item { MenuItem(stringResource(R.string.iptv_menu_reorder_channels), onClick = onReorder) }
             item { MenuHeader("Guide") }
-            item { MenuItem("Update playlists & EPG", onClick = onRefresh) }
-            item { MenuItem("Guide display (info panel, preview)…", onClick = onGuideDisplay) }
-            item { MenuItem("Live TV settings…", onClick = onSettings) }
+            item { MenuItem(stringResource(R.string.iptv_menu_update_playlists_and_epg), onClick = onRefresh) }
+            item { MenuItem(stringResource(R.string.iptv_menu_guide_display_info_panel_preview), onClick = onGuideDisplay) }
+            item { MenuItem(stringResource(R.string.iptv_menu_live_tv_settings), onClick = onSettings) }
         }
     }
     LaunchedEffect(Unit) {
@@ -4947,7 +4947,7 @@ internal fun GroupPickerDialog(
         LiveText(title, size = 20.sp, weight = FontWeight.Bold)
         Spacer(Modifier.height(14.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            item { MenuItem("+ New group", Modifier.focusRequester(first), onNewGroup) }
+            item { MenuItem(stringResource(R.string.iptv_menu_new_group), Modifier.focusRequester(first), onNewGroup) }
             items(groups, key = { it.id }) { g -> MenuItem(g.title, onClick = { onPick(g) }) }
         }
     }
@@ -5653,7 +5653,7 @@ private fun LogoSourcesDialog(off: Set<String>, onToggle: (String) -> Unit, onDi
             }
         }
         Spacer(Modifier.height(6.dp))
-        MenuItem("Done", onClick = onDismiss)
+        MenuItem(stringResource(R.string.iptv_menu_done), onClick = onDismiss)
     }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
 }
@@ -5753,7 +5753,7 @@ private fun LogoFromPhoneDialog(channelName: String, onDismiss: () -> Unit, onUr
             }
         }
         Spacer(Modifier.height(12.dp))
-        MenuItem("Close", onClick = onDismiss)
+        MenuItem(stringResource(R.string.iptv_menu_close), onClick = onDismiss)
     }
 }
 

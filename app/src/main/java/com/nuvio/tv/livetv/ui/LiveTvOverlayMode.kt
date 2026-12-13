@@ -556,7 +556,7 @@ private fun OverlayModeContent(
             )
             Spacer(Modifier.height(14.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                MenuItem("Find & stream in Nuvio", Modifier.focusRequester(first)) {
+                MenuItem(stringResource(R.string.iptv_menu_find_and_stream_in_nuvio), Modifier.focusRequester(first)) {
                     futurePrompt = null
                     onFindInNuvio(p, ch)
                 }
@@ -572,12 +572,12 @@ private fun OverlayModeContent(
                     futurePrompt = null
                     activity++
                 }
-                MenuItem("Watch this channel now") {
+                MenuItem(stringResource(R.string.iptv_menu_watch_this_channel_now)) {
                     futurePrompt = null
                     viewModel.preview(ch)
                     onClose()
                 }
-                MenuItem("Close") { futurePrompt = null; activity++ }
+                MenuItem(stringResource(R.string.iptv_menu_close)) { futurePrompt = null; activity++ }
             }
         }
         LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
@@ -618,7 +618,7 @@ private fun OverlayModeContent(
                     recordMenu = null
                     activity++
                 }
-                if (seriesLabel == "Record series") MenuItem("Record new episodes only") {
+                if (seriesLabel == "Record series") MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
                     com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p, newOnly = true))
                     recordMenu = null
                     activity++
@@ -631,12 +631,12 @@ private fun OverlayModeContent(
                     recordMenu = null
                     stationPicker = ch
                 }
-                MenuItem("Program info", Modifier.focusRequester(infoItem)) {
+                MenuItem(stringResource(R.string.iptv_menu_program_info), Modifier.focusRequester(infoItem)) {
                     recordMenu = null
                     infoMenu = ch to p
                     activity++
                 }
-                MenuItem("Close", if (recordLabel == null && seriesLabel == null) Modifier.focusRequester(first) else Modifier) {
+                MenuItem(stringResource(R.string.iptv_menu_close), if (recordLabel == null && seriesLabel == null) Modifier.focusRequester(first) else Modifier) {
                     recordMenu = null
                     activity++
                 }

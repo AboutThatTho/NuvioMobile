@@ -2025,7 +2025,7 @@ private fun RecordingInfoDialog(rec: LiveTvRecording, savedOn: String, playlist:
                 }
             }
             Spacer(Modifier.height(10.dp))
-            com.nuvio.tv.livetv.ui.MenuItem("Close", Modifier.focusRequester(first), onDismiss)
+            com.nuvio.tv.livetv.ui.MenuItem(stringResource(R.string.iptv_menu_close), Modifier.focusRequester(first), onDismiss)
         }
     }
 }

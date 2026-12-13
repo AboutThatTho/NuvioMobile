@@ -582,7 +582,7 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
         Spacer(Modifier.height(10.dp))
         if (list.isEmpty()) {
             LiveText(stringResource(R.string.iptv_calendar_nothing_saved), size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
-            com.nuvio.tv.livetv.ui.MenuItem("Close", Modifier.focusRequester(first)) { onDismiss() }
+            com.nuvio.tv.livetv.ui.MenuItem(stringResource(R.string.iptv_menu_close), Modifier.focusRequester(first)) { onDismiss() }
         } else {
             LazyColumn(Modifier.heightIn(max = 440.dp)) {
                 itemsIndexed(list, key = { _, c -> c.pickKey }) { i, c ->

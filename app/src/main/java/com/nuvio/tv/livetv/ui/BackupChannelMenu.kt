@@ -122,7 +122,7 @@ internal fun BackupChannelMenu(
                 Spacer(Modifier.height(14.dp))
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (!playing || canRestart) item { MenuHeader("Watch", first = true) }
-                    if (!playing) item { MenuItem("Switch to this copy", Modifier.focusRequester(first), onSwitch) }
+                    if (!playing) item { MenuItem(stringResource(R.string.iptv_menu_switch_to_this_copy), Modifier.focusRequester(first), onSwitch) }
                     if (canRestart) item {
                         MenuItem(viewModel.restartLabel(channel), if (playing) Modifier.focusRequester(first) else Modifier) {
                             if (viewModel.watchFromStart(channel)) onRestarted() else onDismiss()
@@ -151,12 +151,12 @@ internal fun BackupChannelMenu(
                         }
                     }
                     if (program != null && seriesLabel == "Record series") item {
-                        MenuItem("Record new episodes only") {
+                        MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
                             LiveTvNotice.show(viewModel.toggleSeries(channel, program, newOnly = true))
                             onDismiss()
                         }
                     }
-                    item { MenuItem("Schedule a recording…", onClick = { step = "manual" }) }
+                    item { MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), onClick = { step = "manual" }) }
                     item { MenuHeader("Favorites & groups") }
                     item {
                         MenuItem(if (isFavorite) "Remove from favorites" else "Add to favorites") {
@@ -164,12 +164,12 @@ internal fun BackupChannelMenu(
                             onDismiss()
                         }
                     }
-                    item { MenuItem("Copy to group…", onClick = { step = "copy" }) }
+                    item { MenuItem(stringResource(R.string.iptv_menu_copy_to_group), onClick = { step = "copy" }) }
                     item { MenuHeader("Edit channel") }
-                    item { MenuItem("Rename channel…", onClick = { step = "rename" }) }
-                    item { MenuItem("Change channel number…", onClick = { step = "number" }) }
+                    item { MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = { step = "rename" }) }
+                    item { MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = { step = "number" }) }
                     item {
-                        MenuItem("Hide channel") {
+                        MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
                             viewModel.hideChannel(channel)
                             LiveTvNotice.show("${channel.name} hidden. It still shows in Backups.")
                             onDismiss()
