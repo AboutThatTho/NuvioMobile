@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.player
 
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import android.content.Context
 import androidx.annotation.OptIn
 import androidx.media3.common.C
@@ -79,6 +81,8 @@ class LiveTvPlaybackController @Inject constructor(
     @ApplicationContext private val context: Context,
     private val stalker: StalkerGateway,
 ) {
+    /** Notice text in the app's chosen language. */
+    private fun text(id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val adaptiveBuffer = AdaptiveLiveBuffer(scope, ::isAdaptiveRemoteLiveSource) {
         currentChannel?.let { tryChannelBackup(it, "could not rebuild its live buffer") }
@@ -884,7 +888,7 @@ class LiveTvPlaybackController @Inject constructor(
             }
             if (!(f.exists() && f.length() > 0)) {
                 com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: nothing recorded after ${waited / 1000}s; back to live")
-                com.nuvio.tv.livetv.record.LiveTvNotice.show("This channel couldn't be recorded to pause it, so it's back to live")
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(text(R.string.iptv_player_notice_pause_failed))
                 goLive()
                 return@launch
             }
@@ -1136,7 +1140,7 @@ class LiveTvPlaybackController @Inject constructor(
             }
             if (listChannelUrl != channel.url) return@launch
             if (playable.url.startsWith("torrent://")) {
-                com.nuvio.tv.livetv.record.LiveTvNotice.show("This title is only available as a peer-to-peer torrent, which list channels can't play yet")
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(text(R.string.iptv_player_notice_torrent_only))
                 return@launch
             }
             play(channel.copy(headers = playable.headers), overrideUrl = playable.url)
@@ -3061,7 +3065,7 @@ class LiveTvPlaybackController @Inject constructor(
         try {
             val switched = if (next != null && canTryBackup(next)) {
                 com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${ch.name} $why: switched to ${next.name} (${next.group}), same game")
-                com.nuvio.tv.livetv.record.LiveTvNotice.show("${ch.name} isn't working right now. Switched to ${next.name}, showing the same game.")
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(text(R.string.iptv_player_notice_switched_same_game, ch.name, next.name))
                 play(next)
                 true
             } else allowStationBackup && onLiveFailure?.invoke(ch.key, ::canTryBackup) == true
