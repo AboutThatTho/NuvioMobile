@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.calendar
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -253,13 +255,13 @@ internal fun ChannelPicker(
                 LiveFocusRow(modifier = Modifier.fillMaxWidth().focusRequester(first), onClick = { onForget?.invoke() }) { focused ->
                     Column(Modifier.weight(1f)) {
                         LiveText(savedText, size = 13.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused), maxLines = 2)
-                        LiveText("OK: forget it (the Calendar picks the channel itself again)", size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
+                        LiveText(stringResource(R.string.iptv_calendar_ok_forget_it_the_calendar_picks_the_channel), size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
                     }
                 }
             }
             if (options.isEmpty()) item {
                 LiveText(
-                    "None of your channels were found showing it in your guide. Search for the channel below: it's used for this show from now on.",
+                    stringResource(R.string.iptv_calendar_none_of_your_channels_were_found_showing_it),
                     size = 13.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 3, modifier = Modifier.padding(12.dp)
                 )
             }
@@ -312,8 +314,8 @@ internal fun ChannelPicker(
             if (onSearchAll != null) item {
                 LiveFocusRow(modifier = Modifier.fillMaxWidth().then(if (options.isEmpty() && !savedRow) Modifier.focusRequester(first) else Modifier), onClick = onSearchAll) { focused ->
                     Column {
-                        LiveText("Search all my channels…", size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
-                        LiveText("For a channel that wasn't found: it's used for this show from now on", size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
+                        LiveText(stringResource(R.string.iptv_calendar_search_all_my_channels), size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
+                        LiveText(stringResource(R.string.iptv_calendar_for_a_channel_that_wasn_t_found_it), size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
                     }
                 }
             }
@@ -363,13 +365,13 @@ internal fun ShowChannelPicker(
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) { delay(80); runCatching { if (initial.isBlank()) field.requestFocus() else firstResult.requestFocus() } }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("THE CHANNEL FOR THIS SHOW", size = 11.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextSecondary)
+        LiveText(stringResource(R.string.iptv_calendar_the_channel_for_this_show), size = 11.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextSecondary)
         LiveText(title, size = 20.sp, weight = FontWeight.Bold, maxLines = 2)
-        LiveText("Its episodes are watched and recorded on the channel you pick, whatever your guide calls them.",
+        LiveText(stringResource(R.string.iptv_calendar_its_episodes_are_watched_and_recorded_on_the),
             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 2)
         Spacer(Modifier.height(10.dp))
         com.nuvio.tv.livetv.ui.LiveTextField(
-            value = q, onValueChange = { q = it }, hint = "Type part of the channel's name", focusRequester = field,
+            value = q, onValueChange = { q = it }, hint = stringResource(R.string.iptv_calendar_type_part_of_the_channel_s_name), focusRequester = field,
             onDone = {
                 keyboard?.hide()
                 if (list.isNotEmpty()) runCatching { firstResult.requestFocus() }
@@ -379,11 +381,11 @@ internal fun ShowChannelPicker(
         LazyColumn(Modifier.heightIn(max = 360.dp)) {
             if (hasPick) item {
                 LiveFocusRow(modifier = Modifier.fillMaxWidth(), onClick = { onPick(null) }) { focused ->
-                    LiveText("Use the guide's channels again", size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
+                    LiveText(stringResource(R.string.iptv_calendar_use_the_guide_s_channels_again), size = 15.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
                 }
             }
             if (q.trim().length >= 2 && list.isEmpty()) item {
-                LiveText("No channel names match.", size = 13.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
+                LiveText(stringResource(R.string.iptv_calendar_no_channel_names_match), size = 13.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
             }
             itemsIndexed(list) { i, ch ->
                 LiveFocusRow(
@@ -574,12 +576,12 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(list.size) { delay(80); runCatching { first.requestFocus() } }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText("Saved Channels", size = 21.sp, weight = FontWeight.Bold)
-        LiveText("Channels you told the Calendar to use, for a network or for one show. OK forgets one: the Calendar picks the channel itself again.",
+        LiveText(stringResource(R.string.iptv_calendar_saved_channels), size = 21.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_calendar_channels_you_told_the_calendar_to_use_for),
             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 3)
         Spacer(Modifier.height(10.dp))
         if (list.isEmpty()) {
-            LiveText("Nothing saved.", size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
+            LiveText(stringResource(R.string.iptv_calendar_nothing_saved), size = 14.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(12.dp))
             com.nuvio.tv.livetv.ui.MenuItem("Close", Modifier.focusRequester(first)) { onDismiss() }
         } else {
             LazyColumn(Modifier.heightIn(max = 440.dp)) {
