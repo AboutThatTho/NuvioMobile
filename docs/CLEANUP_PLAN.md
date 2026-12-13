@@ -84,6 +84,9 @@ what's left to do on the new base.
       Handoff section.
 - [ ] Steps 6 to 9 as written below, against the new code.
 - [x] Unit tests: get the full run back to green (failures from before the move are listed below). Dec 9: 5,214 run, all pass, 1 skipped.
+- [ ] Unit tests again after the beta.6.2 update (Dec 10): the test sources stopped compiling, so nothing ran. Dec 13:
+      compiling again (`86a9cbf`), test heap fixed (`8f23898`); 5,784 run, 40 fail in 23 classes, 2 skipped,
+      `RecordingStartTest` left out (hangs). All the same without the day's other changes. Listed under "Found along the way".
 
 ## Handoff: picking up from here (Dec 9)
 
@@ -686,6 +689,9 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
 - [ ] Text: hard-coded strings moved into string resources; truncation and marquee consistent.
+  - [x] Live TV guide (`LiveTvGuideScreen.kt`): 74 places, 63 strings in `strings_iptv_guide.xml`. Text built from
+        values (counts, names) is still in code.
+  - [ ] Live TV gear panel, Calendar, Live TV player and the rest (about 120 places in 35 files, Dec 13 count).
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
 - [ ] Loading, empty and error states on every screen that loads data.
@@ -960,6 +966,20 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
 - [ ] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
 
+**Unit tests failing on `1.2.6`** (Dec 13; the same with and without the day's changes, so from the Dec 10 base update):
+
+- [ ] `RecordingStartTest` hangs even on its own (more than 10 minutes, `OutOfMemoryError`); left out of the run.
+      It drives `LiveTvViewModel.startRecording` under `runTest`.
+- [ ] Sports (20 tests): `SportsKnownChannelsTest` (6, a MockK setup), `SportsMatcherPlaybackTest` (2),
+      `SportsChannelIndexTest`, `SportsGuideTitleExclusionsTest`, `SportsLiveTableTest`, `SportsMatchIncidentsTest`,
+      `SportsPreviewReturnTest`, `SportsScoreDelayTest`, `SportsSourceChannelsTest`, `SportsStaleTest`, `SportsProbeOrderTest` (1 each).
+- [ ] Live TV data (17): `RecordingOptimizationPreferencesTest` (6), `LiveTvPlaylistStreamingTest` (3, NoSuchElement),
+      `AdaptiveLiveBufferPreferencesTest` (2), `VodDownloadAppFolderTest` (2), `LiveTvSetupChangesTest`,
+      `NetworkFolderBackupTest`, `SportsChannelProbePreferencesTest`, `VodGroupCleanupPreferencesTest` (1 each).
+- [ ] Sync (4): `SyncComparisonCacheRecoveryTest` (2), `BackupSyncCompatibilityTest`, `ProfileSettingsPluginSyncTest` (1 each).
+- [ ] `HeroMetadataFormatterTest` (2).
+- [ ] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong.
+
 **StrictMode report** (Dec 13, test app, first minute from a cold start to Home; 29 disk violations, no network):
 
 - [ ] `livetv/record/NetworkFolderStore.root` (6) and `.secure` (1), `RecordingStorage.choices` (4): read on the main thread.
@@ -985,7 +1005,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 3 | StrictMode back in debug builds; first report listed | this commit |
+| 2026-12-13 | 6 | Text: the Live TV guide's fixed text in string resources; failing unit tests listed | this commit |
+| 2026-12-13 | 0 | Unit tests compile again; 3 GB test heap (the run hung out of memory) | `86a9cbf`, `8f23898` |
+| 2026-12-13 | 3 | StrictMode back in debug builds; first report listed | `2681426` |
 | 2026-12-13 | 3 | Device baseline on a 1080p TV emulator: cold start, memory, 34 screenshots; 10 UI problems listed for Step 6; StrictMode found missing | 4f2ace0 |
 | 2026-12-09 | 0 | NuvioPlusIPTV 1.2.0-beta.4.3 → 1.2.0-beta.5.1 brought over in one commit: its changes applied three-way on `UPSTREAM_BASE` (66 clashes resolved, no merge history). Kept ours: the remote buttons stay removed (its per-setting sharing entry too), our phone layout, Title Case, our watched-game alert hook beside its own. Taken from it: the Calendar redesign (re-check on a phone), the profile copy dialogs | this commit |
 | 2026-12-09 | 8 | Release build profiled: 23.0 min; R8 is the floor (8.5 min, all cores), lint 2.3 min | this commit |
