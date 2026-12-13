@@ -96,7 +96,7 @@ import nuvio.composeapp.generated.resources.livetv_sports_live_on_channels
 import nuvio.composeapp.generated.resources.livetv_sports_more_channels
 import nuvio.composeapp.generated.resources.livetv_sports_not_on_channels
 import nuvio.composeapp.generated.resources.livetv_sports_on_now
-import nuvio.composeapp.generated.resources.livetv_sports_search_hint
+import nuvio.composeapp.generated.resources.livetv_sports_hub_search_hint
 import nuvio.composeapp.generated.resources.livetv_sports_standings_league
 import nuvio.composeapp.generated.resources.livetv_sports_table_team
 import nuvio.composeapp.generated.resources.livetv_sports_table_top4_note
@@ -119,7 +119,7 @@ internal fun SportsSearchBar(query: String, onQuery: (String) -> Unit, modifier:
     NuvioInputField(
         value = query,
         onValueChange = onQuery,
-        placeholder = stringResource(Res.string.livetv_sports_search_hint),
+        placeholder = stringResource(Res.string.livetv_sports_hub_search_hint),
         shape = CircleShape,
         modifier = modifier,
         trailingContent = {

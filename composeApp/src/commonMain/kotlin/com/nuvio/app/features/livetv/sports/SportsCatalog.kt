@@ -538,6 +538,16 @@ object SportsCatalog {
         }
     }
 
+    /**
+     * Turns every one of [leagues] on or off for All Events in one go. Leagues you follow are left
+     * as they are (they always show, see [shown]).
+     */
+    fun setShown(leagues: Collection<League>, on: Boolean, followed: Set<String>, s: SportsSettings): SportsSettings {
+        var out = s
+        for (l in leagues) if (l.id !in followed && shown(l, out) != on) out = toggleShown(l, out)
+        return out
+    }
+
     /** [s] with [league] turned on or off for All Events (see [shown] for how the choice is stored). */
     fun toggleShown(league: League, s: SportsSettings): SportsSettings {
         val inRegion = regionOf(s) in league.regions
@@ -598,8 +608,44 @@ object SportsCatalog {
             .replace(Regex("\\s+"), " ").trim()
 
     fun norm(s: String): String {
-        val plain = SportsPlatform.foldAccents(plainSmall(s))
+        val plain = SportsPlatform.foldAccents(plainSmall(joinInitials(s)))
         return " " + plain.lowercase().replace("&", " and ").replace(NOT_WORD, " ").trim().replace(SPACES, " ") + " "
+    }
+
+    /**
+     * [s] with letters written with dots between them joined up ("N.E.C." -> "NEC", "U.S.A." ->
+     * "USA"), so they match the plain spelling. Only runs of two or more single letters, each with a
+     * dot after it (the last dot may be left off); "St. Louis" or "A. Smith" stay as they are.
+     */
+    internal fun joinInitials(s: String): String {
+        if ('.' !in s) return s
+        val n = s.length
+        var sb: StringBuilder? = null
+        var i = 0
+        while (i < n) {
+            val c = s[i]
+            if (c.isLetter() && (i == 0 || !s[i - 1].isLetterOrDigit())) {
+                var j = i
+                var last = i
+                var count = 0
+                while (j < n && s[j].isLetter() && (j + 1 == n || !s[j + 1].isLetterOrDigit())) {
+                    count++
+                    last = j
+                    if (j + 2 < n && s[j + 1] == '.' && s[j + 2].isLetter()) j += 2 else break
+                }
+                j = last
+                if (count >= 2) {
+                    val out = sb ?: StringBuilder(n).appendRange(s, 0, i).also { sb = it }
+                    var k = i
+                    while (k <= j) { out.append(s[k]); k += 2 }
+                    i = j + 1
+                    continue
+                }
+            }
+            sb?.append(c)
+            i++
+        }
+        return sb?.toString() ?: s
     }
 
     /**

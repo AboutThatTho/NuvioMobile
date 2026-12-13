@@ -121,7 +121,7 @@
     <string name="livetv_sports_on_all_events">Di semua acara</string>
     <string name="livetv_sports_more_leagues">Liga lainnya</string>
     <string name="livetv_sports_tap_to_browse_teams">ketuk untuk menjelajahi tim</string>
-    <string name="livetv_sports_follow_league">Ikuti liga</string>
+    <string name="livetv_sports_follow_league_short">Ikuti liga</string>
     <string name="livetv_sports_filter_teams">Filter tim</string>
     <string name="livetv_sports_no_teams_to_show">Tidak ada tim untuk ditampilkan</string>
     <string name="livetv_sports_automatic_region">Otomatis (%1$s)</string>
@@ -653,4 +653,6 @@
     <string name="livetv_guide_my_group">Grup saya</string>
     <string name="livetv_ui_cal_saved_using">Memakai %1$s untuk %2$s</string>
     <string name="livetv_calendar_a_channel_gone">channel yang sudah tidak ada di playlist kamu</string>
+    <string name="livetv_sort_a_z">Urutkan menurut nama (A–Z)</string>
+    <string name="livetv_sports_hub_search_hint">Cari pertandingan, tim, liga…</string>
 </resources>

@@ -146,7 +146,7 @@
     <string name="livetv_sports_on_all_events">على كل الأحداث</string>
     <string name="livetv_sports_more_leagues">المزيد من الدوريات</string>
     <string name="livetv_sports_tap_to_browse_teams">انقر لتصفح الفرق</string>
-    <string name="livetv_sports_follow_league">متابعة الدوري</string>
+    <string name="livetv_sports_follow_league_short">متابعة الدوري</string>
     <string name="livetv_sports_filter_teams">تصفية الفرق</string>
     <string name="livetv_sports_no_teams_to_show">لا توجد فرق لعرضها</string>
     <string name="livetv_sports_automatic_region">تلقائي (%1$s)</string>
@@ -703,4 +703,6 @@
     <string name="livetv_guide_my_group">مجموعتي</string>
     <string name="livetv_ui_cal_saved_using">يستخدم %1$s لـ %2$s</string>
     <string name="livetv_calendar_a_channel_gone">قناة لم تعد في قائمة التشغيل</string>
+    <string name="livetv_sort_a_z">ترتيب حسب الاسم (أ–ي)</string>
+    <string name="livetv_sports_hub_search_hint">ابحث عن مباريات وفرق ودوريات…</string>
 </resources>

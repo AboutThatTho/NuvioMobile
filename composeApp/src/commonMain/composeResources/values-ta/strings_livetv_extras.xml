@@ -126,7 +126,7 @@
     <string name="livetv_sports_on_all_events">அனைத்து நிகழ்வுகளிலும்</string>
     <string name="livetv_sports_more_leagues">மேலும் லீக்குகள்</string>
     <string name="livetv_sports_tap_to_browse_teams">அணிகளைப் பார்க்கத் தட்டவும்</string>
-    <string name="livetv_sports_follow_league">லீக்கைப் பின்தொடர்</string>
+    <string name="livetv_sports_follow_league_short">லீக்கைப் பின்தொடர்</string>
     <string name="livetv_sports_filter_teams">அணிகளை வடிகட்டு</string>
     <string name="livetv_sports_no_teams_to_show">காட்ட அணிகள் இல்லை</string>
     <string name="livetv_sports_automatic_region">தானியங்கி (%1$s)</string>
@@ -663,4 +663,5 @@
     <string name="livetv_guide_my_group">என் குழு</string>
     <string name="livetv_ui_cal_saved_using">%2$s-க்கு %1$s-ஐப் பயன்படுத்துகிறது</string>
     <string name="livetv_calendar_a_channel_gone">உங்கள் பிளேலிஸ்ட்டில் இனி இல்லாத சேனல்</string>
+    <string name="livetv_sports_hub_search_hint">போட்டிகள், அணிகள், லீக்குகளைத் தேடு…</string>
 </resources>

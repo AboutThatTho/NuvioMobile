@@ -71,6 +71,7 @@ internal class AndroidMultiviewPlayer(
     private var channel: LiveChannel? = null
     private var requestOverride: LivePlayRequest? = null
     private var triedTs = false
+    private var retriedOriginalAfterTs = false
     private var triedPlainTs = false
     /** How many of [FORMAT_GUESSES] a link that doesn't say what it is has been tried as. */
     private var formatGuess = 0
@@ -91,6 +92,11 @@ internal class AndroidMultiviewPlayer(
     private var diagnosticJob: Job? = null
     private var reconnecting = false
     private var surface: MultiviewVideoView? = null
+    /** HDR picture (see MultiviewHdrWindows): expanded, or given a grid window, it draws in a video window. */
+    private var isHdr = false
+    private var expanded = false
+    private var gridWindow = false
+    private var windowShown = false
     private val focus = MultiviewAudioFocus.session(this.context)
     private val vpnSubscription = VpnPlaybackProtection.observeSettings {
         main.post {
@@ -117,7 +123,55 @@ internal class AndroidMultiviewPlayer(
         play(selected)
     }
 
-    init { focus.register(this) }
+    init {
+        focus.register(this)
+        MultiviewHdrWindows.register(this, this.context)
+    }
+
+    private fun useWindow(): Boolean = channel?.drm == null && isHdr && (expanded || gridWindow)
+
+    private fun bindSurface(view: MultiviewVideoView?, player: ExoPlayer?) {
+        windowShown = player != null && useWindow()
+        view?.bind(player, secure = channel?.drm != null, window = windowShown)
+    }
+
+    /** Moves the picture between the texture and a video window when that choice changed. */
+    private fun rebindIfNeeded() {
+        val view = surface ?: return
+        val player = engine ?: return
+        if (useWindow() == windowShown) return
+        view.bind(null)
+        bindSurface(view, player)
+    }
+
+    override fun setExpanded(expanded: Boolean) {
+        if (released || this.expanded == expanded) return
+        this.expanded = expanded
+        MultiviewHdrWindows.update()
+        rebindIfNeeded()
+    }
+
+    /** Set by MultiviewHdrWindows. */
+    fun setGridWindow(value: Boolean) {
+        if (released || gridWindow == value) return
+        gridWindow = value
+        rebindIfNeeded()
+    }
+
+    /** Could take a video window in the grid: HDR, playing without an error, not expanded, no DRM. */
+    fun mayUseGridWindow(): Boolean =
+        !released && isHdr && !expanded && channel?.drm == null && engine != null && mutableState.value.error == null
+
+    fun channelName(): String = channel?.name ?: "the HDR channel"
+
+    fun playingEngine(): ExoPlayer? = engine?.takeIf { it.isPlaying }
+
+    private fun setHdr(value: Boolean) {
+        if (isHdr == value) return
+        isHdr = value
+        MultiviewHdrWindows.update()
+        rebindIfNeeded()
+    }
 
     /** Channels whose decoder line is already in the report, so a reconnect doesn't repeat it. */
     private val decoderReported = mutableSetOf<String>()
@@ -151,6 +205,7 @@ internal class AndroidMultiviewPlayer(
         this.channel = channel
         requestOverride = null
         triedTs = false
+        retriedOriginalAfterTs = false
         triedPlainTs = false
         formatGuess = 0
         focusSuspended = false
@@ -229,7 +284,7 @@ internal class AndroidMultiviewPlayer(
         if (released || surface === view) return
         surface?.bind(null)
         surface = view
-        view.bind(engine, secure = channel?.drm != null)
+        bindSurface(view, engine)
         startIfVisible()
     }
 
@@ -252,6 +307,7 @@ internal class AndroidMultiviewPlayer(
         vpnSubscription.close()
         vpnRecovery.close()
         focus.unregister(this)
+        MultiviewHdrWindows.unregister(this)
         scope.cancel()
     }
 
@@ -338,6 +394,8 @@ internal class AndroidMultiviewPlayer(
 
                     override fun onEvents(player: Player, events: Player.Events) {
                         if (engine !== player) return
+                        val transfer = (player as? ExoPlayer)?.videoFormat?.colorInfo?.colorTransfer
+                        setHdr(transfer == C.COLOR_TRANSFER_ST2084 || transfer == C.COLOR_TRANSFER_HLG)
                         diagnosticReader?.stateChanged(player.playbackState, player.playWhenReady, player.isPlaying)
                         if (player.isPlaying) {
                             if (playingSince == 0L) playingSince = SystemClock.elapsedRealtime()
@@ -366,10 +424,19 @@ internal class AndroidMultiviewPlayer(
                         diagnosticReader?.failed(error.errorCode)
                         // The same stream fallbacks as the full-screen player: a link that doesn't say what
                         // it is tried as HLS then DASH, an unreadable HLS playlist as TS.
-                        val other = if (selected.drm == null && selected.stalker == null) otherFormat(error, request) else null
+                        val original = LiveTvPlayback.originalAfterFailedTs(selected, request.url)
+                        val other = if (original != null && !retriedOriginalAfterTs) {
+                            retriedOriginalAfterTs = true
+                            triedTs = true
+                            original
+                        } else if (selected.drm == null && selected.stalker == null) otherFormat(error, request) else null
                         if (other != null) {
                             com.nuvio.app.features.livetv.model.LiveTvLoadReport.add("Multiview: ${selected.name} failed (${error.errorCodeName}); trying it " +
-                                if (other.url != request.url) "with the provider's TS link" else "as ${other.streamType ?: "TS"}")
+                                when {
+                                    other.url == selected.url && other.url != request.url -> "the original link again"
+                                    other.url != request.url -> "with the provider's TS link"
+                                    else -> "as ${other.streamType ?: "TS"}"
+                                })
                             requestOverride = other
                             stopEngine()
                             startIfVisible()
@@ -394,7 +461,7 @@ internal class AndroidMultiviewPlayer(
                         }
                     }
                 })
-                surface?.bind(player, secure = selected.drm != null)
+                bindSurface(surface, player)
                 player.setMediaSource(source)
                 applyAudioState()
                 if (engine !== player) return@launch
@@ -475,6 +542,12 @@ internal class AndroidMultiviewPlayer(
         engine = null // Stale listeners cannot overwrite this tile's next request.
         previous?.volume = 0f
         surface?.bind(null)
+        windowShown = false
+        if (isHdr) {
+            // The next stream says again whether it is HDR.
+            isHdr = false
+            MultiviewHdrWindows.update()
+        }
         focus.abandon(this)
         previous?.let {
             it.removeAnalyticsListener(decoderReport)

@@ -126,7 +126,7 @@
     <string name="livetv_sports_on_all_events">За всички събития</string>
     <string name="livetv_sports_more_leagues">Още лиги</string>
     <string name="livetv_sports_tap_to_browse_teams">докоснете, за да разгледате отборите</string>
-    <string name="livetv_sports_follow_league">Следване на лига</string>
+    <string name="livetv_sports_follow_league_short">Следване на лига</string>
     <string name="livetv_sports_filter_teams">Филтриране на отбори</string>
     <string name="livetv_sports_no_teams_to_show">Няма отбори за показване</string>
     <string name="livetv_sports_automatic_region">Автоматично (%1$s)</string>
@@ -663,4 +663,5 @@
     <string name="livetv_guide_my_group">Моята група</string>
     <string name="livetv_ui_cal_saved_using">Използване на %1$s за %2$s</string>
     <string name="livetv_calendar_a_channel_gone">канал, който вече не е във Вашия плейлист</string>
+    <string name="livetv_sports_hub_search_hint">Търси мачове, отбори, лиги…</string>
 </resources>

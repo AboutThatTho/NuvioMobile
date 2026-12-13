@@ -503,4 +503,18 @@
     <string name="sharing_err_dest_changed_review">Postavke odredišta su se promijenile. Ponovno pregledajte kopiju.</string>
     <string name="sharing_err_account_changed_during_copy">Račun se promijenio tijekom kopiranja.</string>
     <string name="sharing_err_dest_profile_removed">Profil odredišta je uklonjen.</string>
+    <string name="sharing_group_all">Sve postavke u ovoj grupi</string>
+    <string name="sharing_group_all_note">Mijenja sve postavke u ovoj grupi odjednom. Postavke koje ostaju na ovom uređaju ne mijenjaju se.</string>
+    <string name="sharing_value_mixed">Mješovito</string>
+    <string name="sharing_sec_playlists">Popisi za reprodukciju</string>
+    <string name="sharing_sec_backup_channels">Rezervni kanali</string>
+    <string name="sharing_sec_channel_list_look">Izgled popisa kanala</string>
+    <string name="sharing_sec_play_bar">Traka reprodukcije i \"Brzi kanali\</string>
+    <string name="sharing_sec_search">Pretraživanje</string>
+    <string name="sharing_sec_start_up">Pokretanje i promjena kanala</string>
+    <string name="sharing_sec_tv_home_screen">Početni zaslon televizora</string>
+    <string name="sharing_sec_audio_output">Audioizlaz</string>
+    <string name="sharing_sec_video_hdr">Video i HDR</string>
+    <string name="sharing_sec_sources_autoplay">Izvori, automatska reprodukcija i sljedeća epizoda</string>
+    <string name="sharing_sec_subtitle_look">Izgled titlova</string>
 </resources>

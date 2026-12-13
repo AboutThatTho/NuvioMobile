@@ -170,7 +170,7 @@
     <string name="livetv_sports_on_all_events">We wszystkich wydarzeniach</string>
     <string name="livetv_sports_more_leagues">Więcej lig</string>
     <string name="livetv_sports_tap_to_browse_teams">dotknij, aby przeglądać drużyny</string>
-    <string name="livetv_sports_follow_league">Obserwuj ligę</string>
+    <string name="livetv_sports_follow_league_short">Obserwuj ligę</string>
     <string name="livetv_sports_filter_teams">Filtruj drużyny</string>
     <string name="livetv_sports_no_teams_to_show">Brak drużyn do pokazania</string>
     <string name="livetv_sports_network_intro">Kanał własny każdej ligi, znajdowany na Twoich listach po nazwie.</string>
@@ -683,4 +683,6 @@
     <string name="livetv_guide_my_group">Moja grupa</string>
     <string name="livetv_ui_cal_saved_using">Używam %1$s dla %2$s</string>
     <string name="livetv_calendar_a_channel_gone">kanał, którego nie ma już na Twojej liście</string>
+    <string name="livetv_sort_a_z">Sortuj według nazwy (A–Z)</string>
+    <string name="livetv_sports_hub_search_hint">Szukaj meczów, drużyn, lig…</string>
 </resources>

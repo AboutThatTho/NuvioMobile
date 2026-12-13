@@ -131,7 +131,7 @@
     <string name="livetv_sports_on_all_events">La toate evenimentele</string>
     <string name="livetv_sports_more_leagues">Mai multe ligi</string>
     <string name="livetv_sports_tap_to_browse_teams">atingeți pentru a răsfoi echipele</string>
-    <string name="livetv_sports_follow_league">Urmărește liga</string>
+    <string name="livetv_sports_follow_league_short">Urmărește liga</string>
     <string name="livetv_sports_filter_teams">Filtrează echipele</string>
     <string name="livetv_sports_no_teams_to_show">Nicio echipă de afișat</string>
     <string name="livetv_sports_automatic_region">Automat (%1$s)</string>
@@ -673,4 +673,5 @@
     <string name="livetv_guide_my_group">Grupul meu</string>
     <string name="livetv_ui_cal_saved_using">Se folosește %1$s pentru %2$s</string>
     <string name="livetv_calendar_a_channel_gone">un canal care nu mai este în playlistul dvs.</string>
+    <string name="livetv_sports_hub_search_hint">Caută meciuri, echipe, ligi…</string>
 </resources>

@@ -160,7 +160,7 @@
     <string name="livetv_sports_on_all_events">På alle arrangementer</string>
     <string name="livetv_sports_more_leagues">Flere ligaer</string>
     <string name="livetv_sports_tap_to_browse_teams">trykk for å bla i lag</string>
-    <string name="livetv_sports_follow_league">Følg liga</string>
+    <string name="livetv_sports_follow_league_short">Følg liga</string>
     <string name="livetv_sports_filter_teams">Filtrer lag</string>
     <string name="livetv_sports_no_teams_to_show">Ingen lag å vise</string>
     <string name="livetv_sports_network_intro">Hver ligas egen kanal, funnet i spillelistene dine etter navn.</string>
@@ -663,4 +663,5 @@
     <string name="livetv_guide_my_group">Min gruppe</string>
     <string name="livetv_ui_cal_saved_using">Bruker %1$s for %2$s</string>
     <string name="livetv_calendar_a_channel_gone">en kanal som ikke lenger er i spillelisten din</string>
+    <string name="livetv_sports_hub_search_hint">Søk etter kamper, lag, ligaer…</string>
 </resources>

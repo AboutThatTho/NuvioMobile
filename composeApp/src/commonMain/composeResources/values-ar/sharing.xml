@@ -506,4 +506,18 @@
     <string name="sharing_err_dest_changed_review">تغيّرت إعدادات الوجهة. راجع النسخة مجددًا.</string>
     <string name="sharing_err_account_changed_during_copy">تغيّر الحساب أثناء النسخ.</string>
     <string name="sharing_err_dest_profile_removed">تمت إزالة ملف تعريف الوجهة.</string>
+    <string name="sharing_group_all">كل الإعدادات في هذه المجموعة</string>
+    <string name="sharing_group_all_note">يغيّر كل إعدادات هذه المجموعة دفعة واحدة. الإعدادات المحفوظة على هذا الجهاز لا تتغير.</string>
+    <string name="sharing_value_mixed">مختلط</string>
+    <string name="sharing_sec_playlists">قوائم التشغيل</string>
+    <string name="sharing_sec_backup_channels">القنوات الاحتياطية</string>
+    <string name="sharing_sec_channel_list_look">شكل قائمة القنوات</string>
+    <string name="sharing_sec_play_bar">شريط التشغيل والقنوات السريعة</string>
+    <string name="sharing_sec_search">البحث</string>
+    <string name="sharing_sec_start_up">بدء التشغيل وتبديل القنوات</string>
+    <string name="sharing_sec_tv_home_screen">الشاشة الرئيسية للتلفاز</string>
+    <string name="sharing_sec_audio_output">إخراج الصوت</string>
+    <string name="sharing_sec_video_hdr">الفيديو وHDR</string>
+    <string name="sharing_sec_sources_autoplay">المصادر والتشغيل التلقائي والحلقة التالية</string>
+    <string name="sharing_sec_subtitle_look">شكل الترجمة</string>
 </resources>

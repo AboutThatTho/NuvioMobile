@@ -136,7 +136,7 @@
     <string name="livetv_sports_on_all_events">Pri všetkých udalostiach</string>
     <string name="livetv_sports_more_leagues">Ďalšie ligy</string>
     <string name="livetv_sports_tap_to_browse_teams">klepnutím prehľadáte tímy</string>
-    <string name="livetv_sports_follow_league">Sledovať ligu</string>
+    <string name="livetv_sports_follow_league_short">Sledovať ligu</string>
     <string name="livetv_sports_filter_teams">Filtrovať tímy</string>
     <string name="livetv_sports_no_teams_to_show">Žiadne tímy na zobrazenie</string>
     <string name="livetv_sports_automatic_region">Automaticky (%1$s)</string>
@@ -683,4 +683,5 @@
     <string name="livetv_guide_my_group">Moja skupina</string>
     <string name="livetv_ui_cal_saved_using">Používa sa %1$s pre %2$s</string>
     <string name="livetv_calendar_a_channel_gone">kanál, ktorý už nie je vo vašom playliste</string>
+    <string name="livetv_sports_hub_search_hint">Hľadať zápasy, tímy, ligy…</string>
 </resources>

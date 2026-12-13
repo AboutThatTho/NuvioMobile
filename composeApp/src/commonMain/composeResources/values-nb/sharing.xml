@@ -502,4 +502,18 @@
     <string name="sharing_err_dest_changed_review">Målinnstillingene ble endret. Gå gjennom kopien på nytt.</string>
     <string name="sharing_err_account_changed_during_copy">Kontoen ble endret under kopieringen.</string>
     <string name="sharing_err_dest_profile_removed">En målprofil ble fjernet.</string>
+    <string name="sharing_group_all">Alle innstillinger i denne gruppen</string>
+    <string name="sharing_group_all_note">Endrer alle innstillingene i gruppen på én gang. Innstillinger som blir på denne enheten, endres ikke.</string>
+    <string name="sharing_value_mixed">Blandet</string>
+    <string name="sharing_sec_playlists">Spillelister</string>
+    <string name="sharing_sec_backup_channels">Reservekanaler</string>
+    <string name="sharing_sec_channel_list_look">Utseende på kanallisten</string>
+    <string name="sharing_sec_play_bar">Avspillingslinje og \"Hurtigkanaler\</string>
+    <string name="sharing_sec_search">Søk</string>
+    <string name="sharing_sec_start_up">Oppstart og kanalbytte</string>
+    <string name="sharing_sec_tv_home_screen">TV-ens startskjerm</string>
+    <string name="sharing_sec_audio_output">Lydutgang</string>
+    <string name="sharing_sec_video_hdr">Video og HDR</string>
+    <string name="sharing_sec_sources_autoplay">Kilder, autoavspilling og neste episode</string>
+    <string name="sharing_sec_subtitle_look">Utseende på undertekster</string>
 </resources>

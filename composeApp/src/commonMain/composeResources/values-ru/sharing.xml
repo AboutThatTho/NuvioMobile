@@ -504,4 +504,18 @@
     <string name="sharing_err_dest_changed_review">Настройки назначения изменились. Проверьте копию ещё раз.</string>
     <string name="sharing_err_account_changed_during_copy">Аккаунт изменился во время копирования.</string>
     <string name="sharing_err_dest_profile_removed">Профиль назначения был удалён.</string>
+    <string name="sharing_group_all">Все настройки этой группы</string>
+    <string name="sharing_group_all_note">Меняет сразу все настройки этой группы. Настройки, которые остаются на этом устройстве, не меняются.</string>
+    <string name="sharing_value_mixed">По-разному</string>
+    <string name="sharing_sec_playlists">Плейлисты</string>
+    <string name="sharing_sec_backup_channels">Резервные каналы</string>
+    <string name="sharing_sec_channel_list_look">Вид списка каналов</string>
+    <string name="sharing_sec_play_bar">Панель воспроизведения и Быстрые каналы</string>
+    <string name="sharing_sec_search">Поиск</string>
+    <string name="sharing_sec_start_up">Запуск и переключение каналов</string>
+    <string name="sharing_sec_tv_home_screen">Главный экран телевизора</string>
+    <string name="sharing_sec_audio_output">Аудиовыход</string>
+    <string name="sharing_sec_video_hdr">Видео и HDR</string>
+    <string name="sharing_sec_sources_autoplay">Источники, автовоспроизведение и следующая серия</string>
+    <string name="sharing_sec_subtitle_look">Вид субтитров</string>
 </resources>

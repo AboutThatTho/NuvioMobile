@@ -165,7 +165,7 @@
     <string name="livetv_sports_on_all_events">בכל האירועים</string>
     <string name="livetv_sports_more_leagues">עוד ליגות</string>
     <string name="livetv_sports_tap_to_browse_teams">הקישו לעיון בקבוצות</string>
-    <string name="livetv_sports_follow_league">מעקב אחרי הליגה</string>
+    <string name="livetv_sports_follow_league_short">מעקב אחרי הליגה</string>
     <string name="livetv_sports_filter_teams">סינון קבוצות</string>
     <string name="livetv_sports_no_teams_to_show">אין קבוצות להצגה</string>
     <string name="livetv_sports_network_intro">הערוץ של כל ליגה, שנמצא ברשימות ההשמעה שלכם לפי השם.</string>
@@ -673,4 +673,5 @@
     <string name="livetv_guide_my_group">הקבוצה שלי</string>
     <string name="livetv_ui_cal_saved_using">משתמש ב־%1$s עבור %2$s</string>
     <string name="livetv_calendar_a_channel_gone">ערוץ שכבר לא ברשימת ההשמעה שלכם</string>
+    <string name="livetv_sports_hub_search_hint">חיפוש משחקים, קבוצות, ליגות…</string>
 </resources>

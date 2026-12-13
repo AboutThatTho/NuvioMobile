@@ -160,7 +160,7 @@
     <string name="livetv_sports_on_all_events">Bij alle evenementen</string>
     <string name="livetv_sports_more_leagues">Meer competities</string>
     <string name="livetv_sports_tap_to_browse_teams">tik om teams te bekijken</string>
-    <string name="livetv_sports_follow_league">Competitie volgen</string>
+    <string name="livetv_sports_follow_league_short">Competitie volgen</string>
     <string name="livetv_sports_filter_teams">Teams filteren</string>
     <string name="livetv_sports_no_teams_to_show">Geen teams om te tonen</string>
     <string name="livetv_sports_network_intro">Het eigen kanaal van elke competitie, gevonden in je afspeellijsten op naam.</string>
@@ -663,4 +663,6 @@
     <string name="livetv_guide_my_group">Mijn groep</string>
     <string name="livetv_ui_cal_saved_using">%1$s gebruiken voor %2$s</string>
     <string name="livetv_calendar_a_channel_gone">een kanaal dat niet meer in je afspeellijst staat</string>
+    <string name="livetv_sort_a_z">Sorteren op naam (A–Z)</string>
+    <string name="livetv_sports_hub_search_hint">Zoek wedstrijden, teams, competities…</string>
 </resources>

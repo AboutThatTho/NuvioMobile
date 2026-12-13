@@ -502,4 +502,18 @@
     <string name="sharing_err_dest_changed_review">Megváltoztak a cél beállításai. Nézd át újra a másolatot.</string>
     <string name="sharing_err_account_changed_during_copy">A fiók megváltozott a másolás közben.</string>
     <string name="sharing_err_dest_profile_removed">Egy célprofilt eltávolítottak.</string>
+    <string name="sharing_group_all">A csoport összes beállítása</string>
+    <string name="sharing_group_all_note">Egyszerre módosítja a csoport összes beállítását. Az ezen az eszközön maradó beállítások nem változnak.</string>
+    <string name="sharing_value_mixed">Vegyes</string>
+    <string name="sharing_sec_playlists">Lejátszási listák</string>
+    <string name="sharing_sec_backup_channels">Tartalék csatornák</string>
+    <string name="sharing_sec_channel_list_look">Csatornalista megjelenése</string>
+    <string name="sharing_sec_play_bar">Lejátszósáv és \"Gyorscsatornák\</string>
+    <string name="sharing_sec_search">Keresés</string>
+    <string name="sharing_sec_start_up">Indítás és csatornaváltás</string>
+    <string name="sharing_sec_tv_home_screen">TV kezdőképernyő</string>
+    <string name="sharing_sec_audio_output">Hangkimenet</string>
+    <string name="sharing_sec_video_hdr">Videó és HDR</string>
+    <string name="sharing_sec_sources_autoplay">Források, automatikus lejátszás és következő rész</string>
+    <string name="sharing_sec_subtitle_look">Feliratok megjelenése</string>
 </resources>

@@ -173,7 +173,7 @@ internal class XtreamClient(
         val url = "$host/xmltv.php?username=" + user.encodeURLParameter() + "&password=" + pass.encodeURLParameter()
         return get(url, userAgent, requestTimeoutMs = 30_000, socketTimeoutMs = 15_000) { response ->
             val code = response.status.value
-            if (code !in 200..299) error(httpError(code))
+            if (code !in 200..299) throw HttpStatusException(code, httpError(code))
             val channel = response.bodyAsChannel()
             val buf = ByteArray(maxBytes)
             var n = 0
@@ -407,7 +407,7 @@ internal class XtreamClient(
     suspend fun getText(url: String, userAgent: String, maxBytes: Int = API_MAX_BYTES): String =
         get(url, userAgent) { response ->
             val code = response.status.value
-            if (code !in 200..299) error(httpError(code))
+            if (code !in 200..299) throw HttpStatusException(code, httpError(code))
             val text = readBoundedResponseBody(response.bodyAsChannel(), response.contentLength(), maxBytes)
             if (text.isEmpty()) error(getString(Res.string.livetv_xtream_empty_response))
             text
@@ -463,7 +463,7 @@ internal class XtreamClient(
         const val GUIDE_MAX_BYTES = 512 * 1024 * 1024
 
         /** http://host:port/(live/)?user/pass/id(.ext) */
-        internal val xtreamLink = Regex("""^(https?://[^/]+)/(?:live/)?([^/]+)/([^/]+)/(\d+)(\.[a-z0-9]+)?(\?.*)?$""", RegexOption.IGNORE_CASE)
+        internal val xtreamLink = Regex("""^(https?://[^?#\s]+?)/(?:live/)?([^/]+)/([^/]+)/(\d+)(\.[a-z0-9]+)?(\?.*)?$""", RegexOption.IGNORE_CASE)
 
         /** Plain-English reasons for the HTTP errors people actually hit. */
         fun httpError(code: Int): String = when (code) {

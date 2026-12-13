@@ -126,7 +126,7 @@
     <string name="livetv_sports_on_all_events">Tüm etkinliklerde</string>
     <string name="livetv_sports_more_leagues">Diğer ligler</string>
     <string name="livetv_sports_tap_to_browse_teams">takımlara göz atmak için dokun</string>
-    <string name="livetv_sports_follow_league">Ligi takip et</string>
+    <string name="livetv_sports_follow_league_short">Ligi takip et</string>
     <string name="livetv_sports_filter_teams">Takımları filtrele</string>
     <string name="livetv_sports_no_teams_to_show">Gösterilecek takım yok</string>
     <string name="livetv_sports_automatic_region">Otomatik (%1$s)</string>
@@ -663,4 +663,6 @@
     <string name="livetv_guide_my_group">Grubum</string>
     <string name="livetv_ui_cal_saved_using">%2$s için %1$s kullanılıyor</string>
     <string name="livetv_calendar_a_channel_gone">oynatma listende artık olmayan bir kanal</string>
+    <string name="livetv_sort_a_z">Ada göre sırala (A–Z)</string>
+    <string name="livetv_sports_hub_search_hint">Maç, takım, lig ara…</string>
 </resources>

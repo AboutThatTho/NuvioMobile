@@ -131,7 +131,7 @@
     <string name="livetv_sports_on_all_events">Na svim događajima</string>
     <string name="livetv_sports_more_leagues">Više liga</string>
     <string name="livetv_sports_tap_to_browse_teams">dodirnite za pregled timova</string>
-    <string name="livetv_sports_follow_league">Prati ligu</string>
+    <string name="livetv_sports_follow_league_short">Prati ligu</string>
     <string name="livetv_sports_filter_teams">Filtriraj timove</string>
     <string name="livetv_sports_no_teams_to_show">Nema timova za prikaz</string>
     <string name="livetv_sports_automatic_region">Automatski (%1$s)</string>
@@ -673,4 +673,5 @@
     <string name="livetv_guide_my_group">Moja grupa</string>
     <string name="livetv_ui_cal_saved_using">Koristi se %1$s za %2$s</string>
     <string name="livetv_calendar_a_channel_gone">kanal koji više nije u vašem popisu</string>
+    <string name="livetv_sports_hub_search_hint">Traži utakmice, timove, lige…</string>
 </resources>

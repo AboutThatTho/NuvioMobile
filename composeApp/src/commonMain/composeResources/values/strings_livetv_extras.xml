@@ -45,7 +45,7 @@
     <item quantity="one">Showing %1$d league</item>
     <item quantity="other">Showing %1$d leagues</item>
 </plurals>
-<string name="livetv_sports_search_hint">Search games, teams, leagues…</string>
+<string name="livetv_sports_hub_search_hint">Search games, teams, leagues…</string>
 <string name="livetv_sports_not_on_channels">Not on your channels</string>
 <string name="livetv_sports_you_follow_team">You follow this team</string>
 <string name="livetv_sports_live_on_channels">Live on your channels</string>
@@ -127,7 +127,7 @@
 <string name="livetv_sports_on_all_events">On all events</string>
 <string name="livetv_sports_more_leagues">More leagues</string>
 <string name="livetv_sports_tap_to_browse_teams">tap to browse teams</string>
-<string name="livetv_sports_follow_league">Follow league</string>
+<string name="livetv_sports_follow_league_short">Follow league</string>
 <string name="livetv_sports_filter_teams">Filter teams</string>
 <string name="livetv_sports_no_teams_to_show">No teams to show</string>
 <string name="livetv_sports_automatic_region">Automatic (%1$s)</string>
@@ -664,4 +664,5 @@
 <string name="livetv_guide_my_group">My group</string>
 <string name="livetv_ui_cal_saved_using">Using %1$s for %2$s</string>
 <string name="livetv_calendar_a_channel_gone">a channel no longer in your playlist</string>
+    <string name="livetv_sort_a_z">Sort by name (A–Z)</string>
 </resources>

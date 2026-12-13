@@ -504,4 +504,18 @@
     <string name="sharing_err_dest_changed_review">Ustawienia miejsca docelowego się zmieniły. Sprawdź kopię jeszcze raz.</string>
     <string name="sharing_err_account_changed_during_copy">Konto zmieniło się podczas kopiowania.</string>
     <string name="sharing_err_dest_profile_removed">Profil docelowy został usunięty.</string>
+    <string name="sharing_group_all">Wszystkie ustawienia w tej grupie</string>
+    <string name="sharing_group_all_note">Zmienia naraz wszystkie ustawienia w tej grupie. Ustawienia zostające na tym urządzeniu się nie zmieniają.</string>
+    <string name="sharing_value_mixed">Różne</string>
+    <string name="sharing_sec_playlists">Playlisty</string>
+    <string name="sharing_sec_backup_channels">Kanały zapasowe</string>
+    <string name="sharing_sec_channel_list_look">Wygląd listy kanałów</string>
+    <string name="sharing_sec_play_bar">Pasek odtwarzania i Szybkie kanały</string>
+    <string name="sharing_sec_search">Wyszukiwanie</string>
+    <string name="sharing_sec_start_up">Uruchamianie i przełączanie kanałów</string>
+    <string name="sharing_sec_tv_home_screen">Ekran główny telewizora</string>
+    <string name="sharing_sec_audio_output">Wyjście audio</string>
+    <string name="sharing_sec_video_hdr">Wideo i HDR</string>
+    <string name="sharing_sec_sources_autoplay">Źródła, autoodtwarzanie i następny odcinek</string>
+    <string name="sharing_sec_subtitle_look">Wygląd napisów</string>
 </resources>

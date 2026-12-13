@@ -97,6 +97,7 @@ import nuvio.composeapp.generated.resources.livetv_sports_browse
 import nuvio.composeapp.generated.resources.livetv_sports_filter_teams
 import nuvio.composeapp.generated.resources.livetv_sports_follow
 import nuvio.composeapp.generated.resources.livetv_sports_follow_league
+import nuvio.composeapp.generated.resources.livetv_sports_follow_league_short
 import nuvio.composeapp.generated.resources.livetv_sports_following
 import nuvio.composeapp.generated.resources.livetv_sports_hide_scores
 import nuvio.composeapp.generated.resources.livetv_sports_hide_scores_description
@@ -296,7 +297,7 @@ internal fun TeamPickerSheet(league: League, follows: SportsFollows, onOpenLeagu
                 Text(league.name, style = MaterialTheme.typography.titleMedium, color = tokens.colors.textPrimary, fontWeight = FontWeight.SemiBold)
                 Text(stringResource(league.sport.labelRes), style = MaterialTheme.typography.bodySmall, color = tokens.colors.textMuted)
             }
-            Chip(label = stringResource(if (followedLeague) Res.string.livetv_sports_following else Res.string.livetv_sports_follow_league), selected = followedLeague, onClick = { repo.togglePin(league.id) })
+            Chip(label = stringResource(if (followedLeague) Res.string.livetv_sports_following else Res.string.livetv_sports_follow_league_short), selected = followedLeague, onClick = { repo.togglePin(league.id) })
             if (repo.mayHaveTable(league)) Chip(label = stringResource(Res.string.livetv_sports_table), selected = false, onClick = { onDismiss(); onOpenLeague() })
         }
         NuvioInputField(value = filter, onValueChange = { filter = it }, placeholder = stringResource(Res.string.livetv_sports_filter_teams), modifier = Modifier.padding(horizontal = NuvioTokens.Space.s16))

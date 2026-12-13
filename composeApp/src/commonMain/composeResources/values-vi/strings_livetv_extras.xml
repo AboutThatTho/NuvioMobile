@@ -121,7 +121,7 @@
     <string name="livetv_sports_on_all_events">Cho tất cả sự kiện</string>
     <string name="livetv_sports_more_leagues">Thêm giải đấu</string>
     <string name="livetv_sports_tap_to_browse_teams">nhấn để xem các đội</string>
-    <string name="livetv_sports_follow_league">Theo dõi giải đấu</string>
+    <string name="livetv_sports_follow_league_short">Theo dõi giải đấu</string>
     <string name="livetv_sports_filter_teams">Lọc đội</string>
     <string name="livetv_sports_no_teams_to_show">Không có đội nào để hiển thị</string>
     <string name="livetv_sports_automatic_region">Tự động (%1$s)</string>
@@ -653,4 +653,6 @@
     <string name="livetv_guide_my_group">Nhóm của tôi</string>
     <string name="livetv_ui_cal_saved_using">Đang dùng %1$s cho %2$s</string>
     <string name="livetv_calendar_a_channel_gone">một kênh không còn trong danh sách phát của bạn</string>
+    <string name="livetv_sort_a_z">Sắp xếp theo tên (A–Z)</string>
+    <string name="livetv_sports_hub_search_hint">Tìm trận đấu, đội, giải đấu…</string>
 </resources>

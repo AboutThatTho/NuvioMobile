@@ -501,4 +501,18 @@
     <string name="sharing_err_dest_changed_review">目標設定已更改。請重新檢查副本。</string>
     <string name="sharing_err_account_changed_during_copy">複製過程中帳號已更改。</string>
     <string name="sharing_err_dest_profile_removed">已刪除一個目標個人資料。</string>
+    <string name="sharing_group_all">此群組中的所有設定</string>
+    <string name="sharing_group_all_note">一次變更此群組中的所有設定。只儲存在此裝置上的設定不會變更。</string>
+    <string name="sharing_value_mixed">不一致</string>
+    <string name="sharing_sec_playlists">播放清單</string>
+    <string name="sharing_sec_backup_channels">備用頻道</string>
+    <string name="sharing_sec_channel_list_look">頻道清單外觀</string>
+    <string name="sharing_sec_play_bar">播放列和快捷頻道</string>
+    <string name="sharing_sec_search">搜尋</string>
+    <string name="sharing_sec_start_up">啟動和切換頻道</string>
+    <string name="sharing_sec_tv_home_screen">電視主畫面</string>
+    <string name="sharing_sec_audio_output">音訊輸出</string>
+    <string name="sharing_sec_video_hdr">影片和 HDR</string>
+    <string name="sharing_sec_sources_autoplay">來源、自動播放和下一集</string>
+    <string name="sharing_sec_subtitle_look">字幕外觀</string>
 </resources>

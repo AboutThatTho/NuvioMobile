@@ -126,7 +126,7 @@
     <string name="livetv_sports_on_all_events">Σε όλες τις εκδηλώσεις</string>
     <string name="livetv_sports_more_leagues">Περισσότερες λίγκες</string>
     <string name="livetv_sports_tap_to_browse_teams">πατήστε για περιήγηση στις ομάδες</string>
-    <string name="livetv_sports_follow_league">Ακολούθηση λίγκας</string>
+    <string name="livetv_sports_follow_league_short">Ακολούθηση λίγκας</string>
     <string name="livetv_sports_filter_teams">Φιλτράρισμα ομάδων</string>
     <string name="livetv_sports_no_teams_to_show">Δεν υπάρχουν ομάδες για εμφάνιση</string>
     <string name="livetv_sports_automatic_region">Αυτόματο (%1$s)</string>
@@ -663,4 +663,5 @@
     <string name="livetv_guide_my_group">Η ομάδα μου</string>
     <string name="livetv_ui_cal_saved_using">Χρήση %1$s για %2$s</string>
     <string name="livetv_calendar_a_channel_gone">ένα κανάλι που δεν υπάρχει πια στη λίστα σας</string>
+    <string name="livetv_sports_hub_search_hint">Αναζήτηση αγώνων, ομάδων, πρωταθλημάτων…</string>
 </resources>

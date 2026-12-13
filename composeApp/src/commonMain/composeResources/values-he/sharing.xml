@@ -503,4 +503,18 @@
     <string name="sharing_err_dest_changed_review">הגדרות היעד השתנו. בדקו שוב את ההעתק.</string>
     <string name="sharing_err_account_changed_during_copy">החשבון השתנה במהלך ההעתקה.</string>
     <string name="sharing_err_dest_profile_removed">פרופיל יעד הוסר.</string>
+    <string name="sharing_group_all">כל ההגדרות בקבוצה הזו</string>
+    <string name="sharing_group_all_note">משנה את כל ההגדרות בקבוצה בבת אחת. הגדרות שנשארות במכשיר הזה לא משתנות.</string>
+    <string name="sharing_value_mixed">מעורב</string>
+    <string name="sharing_sec_playlists">פלייליסטים</string>
+    <string name="sharing_sec_backup_channels">ערוצי גיבוי</string>
+    <string name="sharing_sec_channel_list_look">מראה רשימת הערוצים</string>
+    <string name="sharing_sec_play_bar">סרגל ההפעלה וערוצים מהירים</string>
+    <string name="sharing_sec_search">חיפוש</string>
+    <string name="sharing_sec_start_up">הפעלה והחלפת ערוצים</string>
+    <string name="sharing_sec_tv_home_screen">מסך הבית של הטלוויזיה</string>
+    <string name="sharing_sec_audio_output">יציאת שמע</string>
+    <string name="sharing_sec_video_hdr">וידאו ו-HDR</string>
+    <string name="sharing_sec_sources_autoplay">מקורות, הפעלה אוטומטית ופרק הבא</string>
+    <string name="sharing_sec_subtitle_look">מראה הכתוביות</string>
 </resources>

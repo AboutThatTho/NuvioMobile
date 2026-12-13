@@ -160,7 +160,7 @@
     <string name="livetv_sports_on_all_events">Em todos os eventos</string>
     <string name="livetv_sports_more_leagues">Mais ligas</string>
     <string name="livetv_sports_tap_to_browse_teams">toque para ver os times</string>
-    <string name="livetv_sports_follow_league">Seguir liga</string>
+    <string name="livetv_sports_follow_league_short">Seguir liga</string>
     <string name="livetv_sports_filter_teams">Filtrar times</string>
     <string name="livetv_sports_no_teams_to_show">Nenhum time para mostrar</string>
     <string name="livetv_sports_network_intro">O canal próprio de cada liga, encontrado nas suas playlists pelo nome.</string>
@@ -663,4 +663,6 @@
     <string name="livetv_guide_my_group">Meu grupo</string>
     <string name="livetv_ui_cal_saved_using">Usando %1$s para %2$s</string>
     <string name="livetv_calendar_a_channel_gone">um canal que não está mais na sua playlist</string>
+    <string name="livetv_sort_a_z">Ordenar por nome (A–Z)</string>
+    <string name="livetv_sports_hub_search_hint">Pesquisar jogos, equipas, ligas…</string>
 </resources>

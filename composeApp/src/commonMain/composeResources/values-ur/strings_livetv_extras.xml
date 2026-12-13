@@ -126,7 +126,7 @@
     <string name="livetv_sports_on_all_events">تمام ایونٹس پر</string>
     <string name="livetv_sports_more_leagues">مزید لیگز</string>
     <string name="livetv_sports_tap_to_browse_teams">ٹیمیں دیکھنے کے لیے ٹیپ کریں</string>
-    <string name="livetv_sports_follow_league">لیگ فالو کریں</string>
+    <string name="livetv_sports_follow_league_short">لیگ فالو کریں</string>
     <string name="livetv_sports_filter_teams">ٹیمیں فلٹر کریں</string>
     <string name="livetv_sports_no_teams_to_show">دکھانے کے لیے کوئی ٹیم نہیں</string>
     <string name="livetv_sports_automatic_region">خودکار (%1$s)</string>
@@ -663,4 +663,5 @@
     <string name="livetv_guide_my_group">میرا گروپ</string>
     <string name="livetv_ui_cal_saved_using">%2$s کے لیے %1$s استعمال ہو رہا ہے</string>
     <string name="livetv_calendar_a_channel_gone">ایک چینل جو اب آپ کی پلے لسٹ میں نہیں ہے</string>
+    <string name="livetv_sports_hub_search_hint">میچز، ٹیمیں، لیگز تلاش کریں…</string>
 </resources>

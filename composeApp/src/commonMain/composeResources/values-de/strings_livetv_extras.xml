@@ -126,7 +126,7 @@
     <string name="livetv_sports_on_all_events">Bei allen Events</string>
     <string name="livetv_sports_more_leagues">Mehr Ligen</string>
     <string name="livetv_sports_tap_to_browse_teams">Tippen, um Teams zu durchsuchen</string>
-    <string name="livetv_sports_follow_league">Liga folgen</string>
+    <string name="livetv_sports_follow_league_short">Liga folgen</string>
     <string name="livetv_sports_filter_teams">Teams filtern</string>
     <string name="livetv_sports_no_teams_to_show">Keine Teams anzuzeigen</string>
     <string name="livetv_sports_automatic_region">Automatisch (%1$s)</string>
@@ -663,4 +663,6 @@
     <string name="livetv_guide_my_group">Meine Gruppe</string>
     <string name="livetv_ui_cal_saved_using">Nutze %1$s für %2$s</string>
     <string name="livetv_calendar_a_channel_gone">ein Sender, der nicht mehr in deiner Playlist ist</string>
+    <string name="livetv_sort_a_z">Nach Name sortieren (A–Z)</string>
+    <string name="livetv_sports_hub_search_hint">Spiele, Teams, Ligen suchen…</string>
 </resources>

@@ -851,6 +851,7 @@ private fun ExoPlayerSurface(
             resolvedMediaItem.buildUpon().setSubtitleConfigurations(listOf(config)).build()
         } ?: resolvedMediaItem
         val requestedStartPositionMs = stallSession.prepareStartPositionMs(fallbackStartPositionMs)
+        if (continuousLive) com.nuvio.app.features.livetv.data.VideoPlaying.protectLiveTune()
         playbackDiagnostics.attempt += 1
         playbackDiagnostics.prepareStartedAtMs = SystemClock.elapsedRealtime()
         Log.i(
@@ -1052,6 +1053,12 @@ private fun ExoPlayerSurface(
                     stallSession.onReady()
                     latestOnError.value(null)
                     exoPlayer.logCurrentTracks("STATE_READY")
+                }
+                // Live TV: the pause buffer's channel stopped sending and play reached the end of
+                // what was saved: back to live (with a message) instead of a stopped picture.
+                if (playbackState == Player.STATE_ENDED && timeshift.playedToEnd()) {
+                    syncPlayerViewKeepScreenOn()
+                    return
                 }
                 syncPlayerViewKeepScreenOn()
                 dispatchExoPlayerSnapshot()

@@ -580,7 +580,9 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
             isLoading = playbackSnapshot.isLoading,
             isEnded = playbackSnapshot.isEnded,
         )
-        if (playbackSnapshot.isPlaying) LiveTvPlayback.onPlaying(activeSourceUrl)
+        if (playbackSnapshot.isPlaying && playbackSnapshotKey == activePlaybackKey &&
+            playerControllerSourceUrl == activeSourceUrl
+        ) LiveTvPlayback.onPlaying(activeSourceUrl)
         if (playbackSnapshot.isEnded) {
             flushWatchProgress(TrackingScrobbleAction.STOP)
             previousIsPlaying = false
@@ -1173,6 +1175,38 @@ internal fun PlayerScreenRuntime.tryFreezeBackup(onNone: () -> Unit) {
         com.nuvio.app.features.livetv.model.LiveTvLoadReport.add(
             "Live TV: ${fallback.switchedFrom?.name ?: "channel"} kept freezing; switched to ${fallback.channel.name}")
         applyLiveFallback(fallback, 0L)
+    }
+}
+
+/** Play on a stopped live channel asks its add-on for a fresh URL before reopening the owner. */
+internal fun PlayerScreenRuntime.restartLiveSourceByUser() {
+    cancelLiveEndReconnect(resetAttempts = true)
+    val url = activeSourceUrl
+    val channel = LiveTvPlayback.addonChannelForRestart(url, activeVideoId)
+    if (channel == null) {
+        reopenLiveSource()
+        return
+    }
+    if (credentialRefreshJob?.isActive == true) return
+    val key = activePlaybackKey
+    val generation = livePlaybackGeneration
+    fun stillCurrent() = shouldPlay && activePlaybackKey == key && livePlaybackGeneration == generation &&
+        activeSourceUrl == url
+    credentialRefreshJob = scope.launch {
+        try {
+            val refreshed = LiveTvPlayback.resolveAddonRestart(channel, url, ::stillCurrent) ?: return@launch
+            if (!stillCurrent()) return@launch
+            applyLiveFallback(refreshed, 0L)
+            reopenLiveSource()
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            if (stillCurrent()) {
+                shouldPlay = false
+                errorMessage = getString(Res.string.livetv_error_renew)
+                controlsVisible = !playerControlsLocked
+            }
+        }
     }
 }
 

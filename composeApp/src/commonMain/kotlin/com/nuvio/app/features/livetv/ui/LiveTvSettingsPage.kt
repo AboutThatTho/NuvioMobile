@@ -225,6 +225,12 @@ import nuvio.composeapp.generated.resources.livetv_add_xtream
 import nuvio.composeapp.generated.resources.livetv_add_xtream_description
 import nuvio.composeapp.generated.resources.livetv_xtream_include_channels
 import nuvio.composeapp.generated.resources.livetv_xtream_include_vod
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_description
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_invalid_url
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_m3u
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_provider
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_title
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_url
 import nuvio.composeapp.generated.resources.livetv_xtream_movies_only
 import nuvio.composeapp.generated.resources.livetv_xtream_nothing_included
 import nuvio.composeapp.generated.resources.livetv_backup_now
@@ -302,6 +308,8 @@ import nuvio.composeapp.generated.resources.livetv_dns_google
 import nuvio.composeapp.generated.resources.livetv_field_name
 import nuvio.composeapp.generated.resources.livetv_field_password
 import nuvio.composeapp.generated.resources.livetv_field_server
+import nuvio.composeapp.generated.resources.livetv_xtream_backup_hosts
+import nuvio.composeapp.generated.resources.livetv_xtream_backup_hosts_error
 import nuvio.composeapp.generated.resources.livetv_field_url
 import nuvio.composeapp.generated.resources.livetv_field_user_agent
 import nuvio.composeapp.generated.resources.livetv_field_username
@@ -316,8 +324,15 @@ import nuvio.composeapp.generated.resources.livetv_restore
 import nuvio.composeapp.generated.resources.livetv_restore_description
 import nuvio.composeapp.generated.resources.livetv_restore_message
 import nuvio.composeapp.generated.resources.livetv_section_backup
+import nuvio.composeapp.generated.resources.live_sync_shortcut_title
+import nuvio.composeapp.generated.resources.live_sync_shortcut_on
+import nuvio.composeapp.generated.resources.live_sync_shortcut_off
+import nuvio.composeapp.generated.resources.live_sync_shortcut_opens
 import nuvio.composeapp.generated.resources.livetv_backup_file_body
 import nuvio.composeapp.generated.resources.livetv_import_file
+import nuvio.composeapp.generated.resources.livetv_auto_backups
+import nuvio.composeapp.generated.resources.livetv_auto_backups_description
+import nuvio.composeapp.generated.resources.livetv_auto_backups_subtitle
 import nuvio.composeapp.generated.resources.livetv_import_file_description
 import nuvio.composeapp.generated.resources.livetv_export_file
 import nuvio.composeapp.generated.resources.livetv_export_file_description
@@ -664,6 +679,7 @@ private sealed interface LiveDialog {
     data object AddEpg : LiveDialog
     data class PlaylistActions(val source: PlaylistSource) : LiveDialog
     data class EditPlaylist(val source: PlaylistSource) : LiveDialog
+    data class XtreamLineup(val source: PlaylistSource) : LiveDialog
     data class DeletePlaylist(val source: PlaylistSource) : LiveDialog
     data class EpgActions(val source: EpgSource) : LiveDialog
     data class EditEpg(val source: EpgSource) : LiveDialog
@@ -694,6 +710,8 @@ private sealed interface LiveDialog {
     data object ConfirmRestore : LiveDialog
     /** A backup file was picked and read: confirm before it replaces this device's setup. */
     data class ConfirmImportFile(val text: String, val info: BackupFileInfo) : LiveDialog
+    /** The automatic backups sync saved on this phone, to pick one to restore. */
+    data object AutoBackups : LiveDialog
     data object ConfirmSignOut : LiveDialog
     data object StartUpReport : LiveDialog
     data object CrashReport : LiveDialog
@@ -717,9 +735,9 @@ private sealed interface LiveDialog {
 }
 
 /** The Live TV page in Settings: playlists, guides, watching options, Google Drive backup. */
-internal fun LazyListScope.liveTvSettingsContent(isTablet: Boolean, onlyRecordings: Boolean = false) {
+internal fun LazyListScope.liveTvSettingsContent(isTablet: Boolean, onlyRecordings: Boolean = false, onOpenSync: (() -> Unit)? = null) {
     item(key = "livetv_settings") {
-        LiveTvSettingsBody(isTablet, onlyRecordings)
+        LiveTvSettingsBody(isTablet, onlyRecordings, onOpenSync = onOpenSync)
     }
 }
 
@@ -737,9 +755,21 @@ internal fun LiveTvRecordingSettingsScreen(onBack: () -> Unit) {
     }
 }
 
-/** [onlyRecordings]: just the Recordings section (the page the Recordings gear opens). */
+/**
+ * [onlyRecordings]: just the Recordings section (the page the Recordings gear opens).
+ * [onlySync] / [onlyBackups]: just Setup Sync (with Google Drive) or the backup file, for
+ * Settings › Profiles & Sync. [onOpenSync] opens that page; with it, the full page shows a
+ * Sync & backups row there instead of those sections.
+ */
 @Composable
-private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = false) {
+internal fun LiveTvSettingsBody(
+    isTablet: Boolean,
+    onlyRecordings: Boolean = false,
+    onlySync: Boolean = false,
+    onlyBackups: Boolean = false,
+    onOpenSync: (() -> Unit)? = null,
+) {
+    val full = !onlyRecordings && !onlySync && !onlyBackups
     val tokens = MaterialTheme.nuvio
     val playlists by LiveTvPreferences.playlists.collectAsStateWithLifecycle()
     val epgs by LiveTvPreferences.epgSources.collectAsStateWithLifecycle()
@@ -806,7 +836,7 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(tokens.spacing.listGap)) {
-        if (!onlyRecordings) {
+        if (full) {
         SettingsSection(title = stringResource(Res.string.livetv_section_playlists), isTablet = isTablet) {
             SettingsGroup(isTablet = isTablet) {
                 playlists.forEachIndexed { i, pl ->
@@ -1497,6 +1527,7 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
         }
         }
 
+        if (!onlySync && !onlyBackups) {
         SettingsSection(title = stringResource(Res.string.livetv_section_recordings), isTablet = isTablet) {
             val retentionDays by LiveTvRecorder.retentionDays.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { LiveTvRecorder.ensureLoaded() }
@@ -1627,8 +1658,33 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
             }
         }
 
-        if (!onlyRecordings) {
-        SettingsSection(title = stringResource(Res.string.livetv_section_backup), isTablet = isTablet) {
+        }
+
+        run {
+        // Setup Sync, Google Drive and the backup file live in Settings › Profiles & Sync where the
+        // platform has that page; Live TV keeps a row that opens it.
+        val sharingPage = com.nuvio.app.features.sharing.SharingPlatform.available && onOpenSync != null
+        val cloudState by remember { com.nuvio.app.features.livetv.sync.LiveTvCloudSync.start(); com.nuvio.app.features.livetv.sync.LiveTvCloudSync.state }.collectAsStateWithLifecycle()
+        if (full && sharingPage) {
+            SettingsSection(title = stringResource(Res.string.livetv_section_backup), isTablet = isTablet) {
+                SettingsGroup(isTablet = isTablet) {
+                    val on = (cloudState.available && cloudState.signedIn && cloudState.enabled) || (!cloudState.available && drive.connected)
+                    SettingsNavigationRow(
+                        title = stringResource(Res.string.live_sync_shortcut_title),
+                        description = stringResource(if (on) Res.string.live_sync_shortcut_on else Res.string.live_sync_shortcut_off) + " · " + stringResource(Res.string.live_sync_shortcut_opens),
+                        icon = Icons.Filled.Backup,
+                        isTablet = isTablet,
+                        onClick = { onOpenSync?.invoke() },
+                    )
+                }
+            }
+        }
+        val showFile = (full && !sharingPage) || onlyBackups
+        val showSync = (full && !sharingPage) || onlySync
+        // With Setup Sync, Google Drive only shows for someone still connected to it.
+        val showDrive = showSync && (!onlySync || !cloudState.available || drive.connected)
+        val syncAndBackups: @Composable () -> Unit = {
+            if (showFile) {
             SettingsGroup(isTablet = isTablet) {
                 Text(
                     text = stringResource(Res.string.livetv_backup_file_body),
@@ -1655,11 +1711,26 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
                     enabled = !fileBusy,
                     onClick = { withLogins { pickExportFile() } },
                 )
+                // Automatic backups sync saved before a change that could take something out.
+                val autoBackups = remember(fileBusy, dialog) { com.nuvio.app.features.livetv.data.LiveTvAutoBackups.list() }
+                autoBackups.firstOrNull()?.let { newest ->
+                    SettingsGroupDivider(isTablet = isTablet)
+                    SettingsNavigationRow(
+                        title = stringResource(Res.string.livetv_auto_backups),
+                        description = stringResource(Res.string.livetv_auto_backups_description, formatLocalDateTime(newest.savedAtMs)),
+                        icon = Icons.Filled.Backup,
+                        isTablet = isTablet,
+                        enabled = !fileBusy,
+                        onClick = { dialog = LiveDialog.AutoBackups },
+                    )
+                }
                 fileMessage?.let {
                     SettingsGroupDivider(isTablet = isTablet)
                     Text(it, style = MaterialTheme.typography.bodySmall, color = tokens.colors.textSecondary, modifier = Modifier.padding(NuvioTokens.Space.s16))
                 }
             }
+            }
+            if (showDrive) {
             NuvioSectionLabel(
                 text = stringResource(Res.string.livetv_drive_subsection),
                 modifier = Modifier.padding(horizontal = NuvioTokens.Radius.card).padding(top = NuvioTokens.Space.s16, bottom = NuvioTokens.Space.s10),
@@ -1736,9 +1807,16 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
                     Text(it, style = MaterialTheme.typography.bodySmall, color = tokens.colors.textSecondary, modifier = Modifier.padding(NuvioTokens.Space.s16))
                 }
             }
-            LiveTvCloudSyncSection(isTablet = isTablet)
+            }
+            if (showSync) LiveTvCloudSyncSection(isTablet = isTablet, inSharing = onlySync)
+        }
+        if (full && (showFile || showSync)) {
+            SettingsSection(title = stringResource(Res.string.livetv_section_backup), isTablet = isTablet) { syncAndBackups() }
+        } else if (showFile || showSync) {
+            Column(verticalArrangement = Arrangement.spacedBy(tokens.spacing.listGap)) { syncAndBackups() }
         }
 
+        if (full) {
         SettingsSection(title = stringResource(Res.string.livetv_section_help), isTablet = isTablet) {
             SettingsGroup(isTablet = isTablet) {
                 SettingsNavigationRow(
@@ -1761,9 +1839,10 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
             }
         }
         }
+        }
     }
 
-    drive.signIn?.let { prompt -> DriveSignInDialog(prompt, onCancel = { LiveTvDriveSync.cancelSignIn() }) }
+    if (!onlyBackups) drive.signIn?.let { prompt -> DriveSignInDialog(prompt, onCancel = { LiveTvDriveSync.cancelSignIn() }) }
 
     val close = { dialog = null }
     when (val d = dialog) {
@@ -1780,6 +1859,7 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
             d.source.isXtream -> XtreamForm(d.source, onDismiss = close)
             else -> M3uForm(d.source, onDismiss = close)
         }
+        is LiveDialog.XtreamLineup -> XtreamLineupForm(d.source, onDismiss = close)
         is LiveDialog.EditEpg -> EpgForm(d.source, onDismiss = close)
         LiveDialog.NetworkFolder -> NetworkFolderForm(onDismiss = close)
         LiveDialog.NetworkFolderLocation -> NetworkFolderConfig.fromJson(networkFolderJson)
@@ -1822,6 +1902,9 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
                 // Add-on lists have nothing to edit (their details come from the add-on).
                 if (d.source.isAddon) null else
                     stringResource(Res.string.action_edit) to { withLogins { dialog = LiveDialog.EditPlaylist(d.source) } },
+                if (d.source.isXtream) stringResource(
+                    if (d.source.lineupM3uUrl.isNullOrBlank()) Res.string.livetv_xtream_lineup_provider else Res.string.livetv_xtream_lineup_m3u
+                ) to { withLogins { dialog = LiveDialog.XtreamLineup(d.source) } } else null,
                 stringResource(Res.string.livetv_update_now) to {
                     LiveTvRepository.updatePlaylistNow(d.source.id)
                     // A login with TV channels off only has On Demand to update.
@@ -2116,6 +2199,27 @@ private fun LiveTvSettingsBody(isTablet: Boolean, onlyRecordings: Boolean = fals
             confirm = stringResource(Res.string.livetv_import_confirm_action),
             onDismiss = close,
         ) { importFile(d.text) }
+        LiveDialog.AutoBackups -> ActionsDialog(
+            title = stringResource(Res.string.livetv_auto_backups),
+            subtitle = stringResource(Res.string.livetv_auto_backups_subtitle),
+            actions = com.nuvio.app.features.livetv.data.LiveTvAutoBackups.list().map { saved ->
+                val restore: () -> Unit = {
+                    val text = com.nuvio.app.features.livetv.data.LiveTvAutoBackups.read(saved)
+                    val parsed = text?.let { parseBackupFile(it) }
+                    val info = parsed?.getOrNull()
+                    if (text != null && info != null) {
+                        fileMessage = null
+                        dialog = LiveDialog.ConfirmImportFile(text, info)
+                    } else {
+                        dialog = null
+                        val error = parsed?.exceptionOrNull() ?: BackupFileException(BackupFileException.Reason.NOT_JSON)
+                        scope.launch { fileMessage = backupFileErrorText(error, reading = true) }
+                    }
+                }
+                formatLocalDateTime(saved.savedAtMs) to restore
+            },
+            onDismiss = close,
+        )
         LiveDialog.ConfirmSignOut -> ConfirmDialog(
             title = stringResource(Res.string.livetv_drive_sign_out) + "?",
             message = stringResource(Res.string.livetv_drive_sign_out_description),
@@ -2452,6 +2556,40 @@ private fun PlaylistGuidesDialog(playlistId: String, onDismiss: () -> Unit) {
 }
 
 @Composable
+private fun XtreamLineupForm(source: PlaylistSource, onDismiss: () -> Unit) {
+    var url by remember(source.id) { mutableStateOf(source.lineupM3uUrl.orEmpty()) }
+    val clean = PlaylistSource.tidyLink(url)
+    val valid = clean.isBlank() || runCatching {
+        (clean.startsWith("http://", ignoreCase = true) || clean.startsWith("https://", ignoreCase = true)) &&
+            Url(clean).host.isNotBlank()
+    }.getOrDefault(false)
+    DialogSurface(
+        onDismissRequest = onDismiss,
+        title = stringResource(Res.string.livetv_xtream_lineup_title),
+        message = stringResource(Res.string.livetv_xtream_lineup_description),
+    ) {
+        NuvioInputField(value = url, onValueChange = { url = it }, placeholder = stringResource(Res.string.livetv_xtream_lineup_url))
+        if (!valid) Text(
+            stringResource(Res.string.livetv_xtream_lineup_invalid_url),
+            color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodySmall,
+        )
+        DialogButtons {
+            DialogButton(text = stringResource(Res.string.action_cancel), onClick = onDismiss)
+            DialogButton(
+                text = stringResource(Res.string.action_save),
+                style = DialogButtonStyle.Primary,
+                enabled = valid,
+                onClick = {
+                    LiveTvRepository.setXtreamLineup(source.id, clean)
+                    onDismiss()
+                },
+            )
+        }
+    }
+}
+
+@Composable
 private fun M3uForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf(existing?.name.orEmpty()) }
     var url by remember { mutableStateOf(existing?.url.orEmpty()) }
@@ -2492,6 +2630,8 @@ private fun M3uForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
 private fun XtreamForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf(existing?.name.orEmpty()) }
     var server by remember { mutableStateOf(existing?.xtreamServer.orEmpty()) }
+    var backupServers by remember { mutableStateOf(existing?.xtreamBackupHosts.orEmpty().joinToString()) }
+    val backupHosts = remember(backupServers, server) { com.nuvio.app.features.livetv.model.XtreamBackupHosts.parse(backupServers, server) }
     var user by remember { mutableStateOf(existing?.xtreamUsername.orEmpty()) }
     var pass by remember { mutableStateOf(existing?.xtreamPassword.orEmpty()) }
     var ua by remember { mutableStateOf(existing?.userAgent.orEmpty()) }
@@ -2502,6 +2642,11 @@ private fun XtreamForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
     DialogSurface(onDismissRequest = onDismiss, title = stringResource(if (existing == null) Res.string.livetv_add_xtream else Res.string.action_edit)) {
         NuvioInputField(value = name, onValueChange = { name = it }, placeholder = stringResource(Res.string.livetv_field_name))
         NuvioInputField(value = server, onValueChange = { server = it }, placeholder = stringResource(Res.string.livetv_field_server))
+        if (com.nuvio.app.features.livetv.data.LiveTvDns.supported) {
+            NuvioInputField(value = backupServers, onValueChange = { backupServers = it },
+                placeholder = stringResource(Res.string.livetv_xtream_backup_hosts))
+            if (backupHosts == null) Text(stringResource(Res.string.livetv_xtream_backup_hosts_error))
+        }
         NuvioInputField(value = user, onValueChange = { user = it }, placeholder = stringResource(Res.string.livetv_field_username))
         if (ParentalControls.hideLogins()) StalkerSecretField(pass, { pass = it }, stringResource(Res.string.livetv_field_password))
         else NuvioInputField(value = pass, onValueChange = { pass = it }, placeholder = stringResource(Res.string.livetv_field_password))
@@ -2515,11 +2660,12 @@ private fun XtreamForm(existing: PlaylistSource?, onDismiss: () -> Unit) {
             DialogButton(
                 text = stringResource(Res.string.action_save),
                 style = DialogButtonStyle.Primary,
-                enabled = server.isNotBlank() && (PlaylistSource.credentialsFromLink(server) != null || (user.isNotBlank() && pass.isNotBlank())),
+                enabled = backupHosts != null && server.isNotBlank() && (PlaylistSource.credentialsFromLink(server) != null || (user.isNotBlank() && pass.isNotBlank())),
                 onClick = {
-                    if (existing == null) LiveTvRepository.addXtream(name, server, user, pass, importVod = includeVod, importLive = includeLive, epgUrl = guideLink)
+                    if (existing == null) LiveTvRepository.addXtream(name, server, user, pass, importVod = includeVod, importLive = includeLive, epgUrl = guideLink, backupHosts = checkNotNull(backupHosts))
                     else LiveTvRepository.updatePlaylist(
-                        existing.copy(name = name.ifBlank { "Xtream" }, xtreamServer = server, xtreamUsername = user, xtreamPassword = pass, userAgent = ua.trim(), useEmbeddedEpg = embedded, importVod = includeVod, importLive = includeLive)
+                        existing.copy(name = name.ifBlank { "Xtream" }, xtreamServer = server, xtreamUsername = user, xtreamPassword = pass, userAgent = ua.trim(), useEmbeddedEpg = embedded, importVod = includeVod, importLive = includeLive,
+                            xtreamBackupHosts = checkNotNull(backupHosts))
                     )
                     onDismiss()
                 },

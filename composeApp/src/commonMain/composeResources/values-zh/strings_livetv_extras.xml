@@ -121,7 +121,7 @@
     <string name="livetv_sports_on_all_events">全部赛事</string>
     <string name="livetv_sports_more_leagues">更多联赛</string>
     <string name="livetv_sports_tap_to_browse_teams">点按浏览球队</string>
-    <string name="livetv_sports_follow_league">关注联赛</string>
+    <string name="livetv_sports_follow_league_short">关注联赛</string>
     <string name="livetv_sports_filter_teams">筛选球队</string>
     <string name="livetv_sports_no_teams_to_show">没有可显示的球队</string>
     <string name="livetv_sports_automatic_region">自动（%1$s）</string>
@@ -653,4 +653,6 @@
     <string name="livetv_guide_my_group">我的分组</string>
     <string name="livetv_ui_cal_saved_using">将 %1$s 用于 %2$s</string>
     <string name="livetv_calendar_a_channel_gone">播放列表中已没有的频道</string>
+    <string name="livetv_sort_a_z">按名称排序（A–Z）</string>
+    <string name="livetv_sports_hub_search_hint">搜索比赛、球队、联赛…</string>
 </resources>
