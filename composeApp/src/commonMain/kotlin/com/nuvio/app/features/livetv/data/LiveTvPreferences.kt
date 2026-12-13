@@ -460,6 +460,7 @@ internal object LiveTvCodec {
                     linkPassword = o.optString("linkPassword"),
                     vodInPlaylist = o.optBoolean("vodInPlaylist", false),
                     vodSwitchSet = o.optBoolean("vodSwitchSet", false),
+                    lineupM3uUrl = if ("lineupM3uUrl" in o) o.optString("lineupM3uUrl") else null,
                     addonType = o.optString("addonType"),
                     addonCatalog = o.optString("addonCatalog"),
                     guideNameMatch = o.optBoolean("guideNameMatch", true)
@@ -497,6 +498,7 @@ internal object LiveTvCodec {
                 s.stalker?.let { put("stalkerConfig", it.toJson()) }
                 if (s.addonCatalog.isNotBlank()) { put("addonType", s.addonType); put("addonCatalog", s.addonCatalog) }
                 if (!s.guideNameMatch) put("guideNameMatch", false)
+                if (s.isXtream) s.lineupM3uUrl?.let { put("lineupM3uUrl", it) }
             })
         }
     }.toString()

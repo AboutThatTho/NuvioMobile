@@ -197,6 +197,12 @@ import nuvio.composeapp.generated.resources.livetv_add_xtream
 import nuvio.composeapp.generated.resources.livetv_add_xtream_description
 import nuvio.composeapp.generated.resources.livetv_xtream_include_channels
 import nuvio.composeapp.generated.resources.livetv_xtream_include_vod
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_description
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_invalid_url
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_m3u
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_provider
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_title
+import nuvio.composeapp.generated.resources.livetv_xtream_lineup_url
 import nuvio.composeapp.generated.resources.livetv_xtream_movies_only
 import nuvio.composeapp.generated.resources.livetv_xtream_nothing_included
 import nuvio.composeapp.generated.resources.livetv_backup_now
@@ -637,6 +643,7 @@ private sealed interface LiveDialog {
     data object AddEpg : LiveDialog
     data class PlaylistActions(val source: PlaylistSource) : LiveDialog
     data class EditPlaylist(val source: PlaylistSource) : LiveDialog
+    data class XtreamLineup(val source: PlaylistSource) : LiveDialog
     data class DeletePlaylist(val source: PlaylistSource) : LiveDialog
     data class EpgActions(val source: EpgSource) : LiveDialog
     data class EditEpg(val source: EpgSource) : LiveDialog
@@ -1816,6 +1823,7 @@ internal fun LiveTvSettingsBody(
             d.source.isXtream -> XtreamForm(d.source, onDismiss = close)
             else -> M3uForm(d.source, onDismiss = close)
         }
+        is LiveDialog.XtreamLineup -> XtreamLineupForm(d.source, onDismiss = close)
         is LiveDialog.EditEpg -> EpgForm(d.source, onDismiss = close)
         LiveDialog.NetworkFolder -> NetworkFolderForm(onDismiss = close)
         LiveDialog.NetworkFolderLocation -> NetworkFolderConfig.fromJson(networkFolderJson)
@@ -1858,6 +1866,9 @@ internal fun LiveTvSettingsBody(
                 // Add-on lists have nothing to edit (their details come from the add-on).
                 if (d.source.isAddon) null else
                     stringResource(Res.string.action_edit) to { withLogins { dialog = LiveDialog.EditPlaylist(d.source) } },
+                if (d.source.isXtream) stringResource(
+                    if (d.source.lineupM3uUrl.isNullOrBlank()) Res.string.livetv_xtream_lineup_provider else Res.string.livetv_xtream_lineup_m3u
+                ) to { withLogins { dialog = LiveDialog.XtreamLineup(d.source) } } else null,
                 stringResource(Res.string.livetv_update_now) to {
                     LiveTvRepository.updatePlaylistNow(d.source.id)
                     // A login with TV channels off only has On Demand to update.
@@ -2495,6 +2506,40 @@ private fun PlaylistGuidesDialog(playlistId: String, onDismiss: () -> Unit) {
             }
         }
         DialogButtons { DialogButton(text = stringResource(Res.string.action_close), onClick = onDismiss) }
+    }
+}
+
+@Composable
+private fun XtreamLineupForm(source: PlaylistSource, onDismiss: () -> Unit) {
+    var url by remember(source.id) { mutableStateOf(source.lineupM3uUrl.orEmpty()) }
+    val clean = PlaylistSource.tidyLink(url)
+    val valid = clean.isBlank() || runCatching {
+        (clean.startsWith("http://", ignoreCase = true) || clean.startsWith("https://", ignoreCase = true)) &&
+            Url(clean).host.isNotBlank()
+    }.getOrDefault(false)
+    DialogSurface(
+        onDismissRequest = onDismiss,
+        title = stringResource(Res.string.livetv_xtream_lineup_title),
+        message = stringResource(Res.string.livetv_xtream_lineup_description),
+    ) {
+        NuvioInputField(value = url, onValueChange = { url = it }, placeholder = stringResource(Res.string.livetv_xtream_lineup_url))
+        if (!valid) Text(
+            stringResource(Res.string.livetv_xtream_lineup_invalid_url),
+            color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodySmall,
+        )
+        DialogButtons {
+            DialogButton(text = stringResource(Res.string.action_cancel), onClick = onDismiss)
+            DialogButton(
+                text = stringResource(Res.string.action_save),
+                style = DialogButtonStyle.Primary,
+                enabled = valid,
+                onClick = {
+                    LiveTvRepository.setXtreamLineup(source.id, clean)
+                    onDismiss()
+                },
+            )
+        }
     }
 }
 
