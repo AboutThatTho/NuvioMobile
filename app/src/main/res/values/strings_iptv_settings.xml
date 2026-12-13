@@ -846,4 +846,7 @@
     <string name="iptv_guide_gear_cd_guide_display">"Guide display"</string>
     <string name="iptv_guide_gear_cd_multiview">"Multiview"</string>
     <string name="iptv_guide_gear_cd_recordings">"Recordings"</string>
+    <string name="iptv_side_menu_notice_pick_other_start">"Pick another page in Open the App On first"</string>
+    <string name="iptv_side_menu_notice_order_reset">"Menu order put back"</string>
+    <string name="iptv_side_menu_notice_shows_again">"Looking up your shows again"</string>
 </resources>

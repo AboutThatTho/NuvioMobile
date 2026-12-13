@@ -102,7 +102,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 else "Continue Watching, new-episode cards and your rows. Off: Home leaves the menu, and anything that would go back to Home goes to the page the app opens on.",
                 !off) {
                 if (!off && startRoute == null) {
-                    LiveTvNotice.show("Pick another page in Open the App On first")
+                    LiveTvNotice.show(context.getString(R.string.iptv_side_menu_notice_pick_other_start))
                     dialog = "start"
                 } else setHidden(id, !off)
             }
@@ -266,7 +266,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         subtitle = stringResource(R.string.iptv_side_menu_home_discover_search_library_calendar_live_tv_sports),
                         onClick = {
                             update { it.copy(sideMenuOrder = "") }
-                            LiveTvNotice.show("Menu order put back")
+                            LiveTvNotice.show(context.getString(R.string.iptv_side_menu_notice_order_reset))
                         }
                     )
                 }
@@ -479,7 +479,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                                 if (hiddenShows.isNotEmpty()) " · ${hiddenShows.size} hidden" else "",
                         onClick = {
                             calendar.refresh(force = true)
-                            LiveTvNotice.show("Looking up your shows again")
+                            LiveTvNotice.show(context.getString(R.string.iptv_side_menu_notice_shows_again))
                         }
                     )
                 }
