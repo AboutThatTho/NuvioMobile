@@ -134,6 +134,8 @@ fun GridHomeContent(
         initialFirstVisibleItemIndex = gridFocusState.verticalScrollIndex,
         initialFirstVisibleItemScrollOffset = gridFocusState.verticalScrollOffset
     )
+    // Fork: the launcher's top bar fades while the grid is scrolled under it (HomeTopBarHeader.kt).
+    ReportHomeContentScrolled(remember { derivedStateOf { gridState.firstVisibleItemIndex > 0 || gridState.firstVisibleItemScrollOffset > 0 } }.value)
     val focusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     val lastFocusedGridItemKey = remember { mutableStateOf(gridFocusState.focusedItemKey) }
     var restoredSavedGridFocus by remember { mutableStateOf(false) }

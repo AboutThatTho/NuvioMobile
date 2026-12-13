@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.content.Context
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.graphicsLayer
 import android.content.Intent
 import android.media.tv.TvContract
 import android.media.tv.TvInputInfo
@@ -92,6 +94,21 @@ object HomeTopBarFocus {
     internal var attached by mutableStateOf(false)
 }
 
+/**
+ * Grid's posters scroll up under the top bar, and the bar was drawn over them (Dec 13). While the page is
+ * scrolled away from its top the bar fades out; it comes back at the top, or as soon as it has the focus.
+ */
+object HomeTopBarScroll {
+    internal var contentScrolled by mutableStateOf(false)
+}
+
+/** Called by a Home layout whose content scrolls under the top bar. */
+@Composable
+fun ReportHomeContentScrolled(scrolled: Boolean) {
+    androidx.compose.runtime.SideEffect { HomeTopBarScroll.contentScrolled = scrolled }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { HomeTopBarScroll.contentScrolled = false } }
+}
+
 /** For the hero: Up goes into the top bar while it is on screen (none in the mobile view). */
 fun Modifier.upToHomeTopBar(): Modifier = focusProperties {
     if (HomeTopBarFocus.attached) up = HomeTopBarFocus.requester
@@ -163,9 +180,15 @@ fun HomeTopBarHeader(
         HomeTopBarFocus.attached = true
         onDispose { HomeTopBarFocus.attached = false }
     }
+    var barFocused by remember { mutableStateOf(false) }
+    val barAlpha by androidx.compose.animation.core.animateFloatAsState(
+        if (HomeTopBarScroll.contentScrolled && !barFocused) 0f else 1f, label = "topBarAlpha"
+    )
     Row(
         modifier = modifier
             .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp) // Phone edge
+            .graphicsLayer { alpha = barAlpha }
+            .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically,
