@@ -695,6 +695,7 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Calendar (`CalendarScreen.kt`, `CalendarLiveMenu.kt`): 22 places, 21 strings in the new `strings_iptv_calendar.xml`.
   - [x] Live TV player (`LiveTvPlayerScreen.kt`, `LiveTvPlayerPanel.kt`, `LiveTvOverlayMode.kt`): 24 places, 17 strings in `strings_iptv_player.xml`.
   - [x] OneTube settings (`YouTubeSettingsContent.kt`): 68 places, 65 strings in `strings_youtube.xml`.
+  - [x] Sports settings (`SportsSettingsContent.kt`): 44 places, 37 strings in `strings_sports_ui.xml`.
   - [ ] Other Settings pages and the rest (about 400 places in 30 files, Dec 13 count; the
         Settings pages YouTube, Sports, Side menu and Button capture hold over half).
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
@@ -983,6 +984,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `NetworkFolderBackupTest`, `SportsChannelProbePreferencesTest`, `VodGroupCleanupPreferencesTest` (1 each).
 - [ ] Sync (4): `SyncComparisonCacheRecoveryTest` (2), `BackupSyncCompatibilityTest`, `ProfileSettingsPluginSyncTest` (1 each).
 - [ ] `HeroMetadataFormatterTest` (2).
+- [ ] Sports settings: the rows "Preferred Channel Groups" and "Your Channel Links" are Title Case, the pages they open
+      head them in sentence case. Pick one (Step 6 consistency).
 - [ ] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
       (FileNotFoundException, its DataStore file locked by another reader), passed 3 times on its own.
 - [ ] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong.
@@ -1012,7 +1015,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 6 | Text: OneTube settings' fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: Sports settings' fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: OneTube settings' fixed text in string resources | `4abe796` |
 | 2026-12-13 | 6 | Text: the Live TV player's fixed text in string resources | `b855f7d` |
 | 2026-12-13 | 6 | Text: Calendar's fixed text in string resources; one flaky test noted | `f51be7e` |
 | 2026-12-13 | 6 | Text: the Live TV quick settings panel's fixed text in string resources | `23447cb` |
