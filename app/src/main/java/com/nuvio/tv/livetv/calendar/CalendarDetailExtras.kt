@@ -252,7 +252,7 @@ fun rememberEpisodeLiveTv(videoId: String?, season: Int?, episode: Int?): List<P
     val g = repo.bestHit(e)
     val cancelLabel = stringResource(R.string.iptv_calendar_live_cancel_recording)
     val optionsLabel = stringResource(R.string.iptv_calendar_detail_live_options)
-    val recordOn = g?.let { stringResource(R.string.iptv_calendar_detail_record_on, repo.channelLabel(it), whenLabel(it.startMs, now, false)) }
+    val recordOn = g?.let { stringResource(R.string.iptv_calendar_detail_record_on, repo.channelLabel(it), whenLabel(it.startMs, now, false, androidx.compose.ui.platform.LocalContext.current)) }
     return buildList {
         if (g != null && g.stopMs > now) {
             add(

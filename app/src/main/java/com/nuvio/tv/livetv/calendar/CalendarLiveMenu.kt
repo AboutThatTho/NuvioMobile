@@ -96,7 +96,7 @@ internal fun liveActions(
         add(
             if (st.recording) MenuAction(t(R.string.iptv_calendar_live_cancel_recording), null, h.record)
             else MenuAction(t(when (e.kind) { CalendarKind.MOVIE -> R.string.iptv_calendar_live_record_movie; CalendarKind.GAME -> R.string.iptv_calendar_live_record_game; else -> R.string.iptv_calendar_live_record_episode }),
-                t(R.string.iptv_calendar_live_on_channel_at, best.channelName, whenLabel(best.startMs, now, use24h)), h.record)
+                t(R.string.iptv_calendar_live_on_channel_at, best.channelName, whenLabel(best.startMs, now, use24h, context)), h.record)
         )
     }
     if (e.kind == CalendarKind.EPISODE) {
@@ -145,14 +145,14 @@ internal fun liveActions(
 }
 
 /** "Tonight 10:00 PM", "Tomorrow 9:00 PM", "Fri 8:00 PM", "Now". */
-internal fun whenLabel(ms: Long, now: Long, use24h: Boolean): String {
-    if (ms <= now) return "now"
+internal fun whenLabel(ms: Long, now: Long, use24h: Boolean, context: android.content.Context): String {
+    if (ms <= now) return context.getString(R.string.iptv_calendar_when_now)
     val day = java.time.Instant.ofEpochMilli(ms).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
     val d = ChronoUnit.DAYS.between(LocalDate.now(), day)
     val clock = formatClock(ms, use24h)
     return when (d) {
-        0L -> "today $clock"
-        1L -> "tomorrow $clock"
+        0L -> context.getString(R.string.iptv_calendar_when_today, clock)
+        1L -> context.getString(R.string.iptv_calendar_when_tomorrow, clock)
         in 2L..6L -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE")) + " " + clock
         else -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE MMM d")) + " " + clock
     }
@@ -246,8 +246,8 @@ internal fun ChannelPicker(
         LiveText(
             listOfNotNull(
                 entry.episodeCode,
-                entry.airMs?.let { whenLabel(it, now, use24h).replaceFirstChar { c -> c.uppercase() } },
-                if (options.isEmpty()) "not found in your guide" else "found on ${options.size} of your channels"
+                entry.airMs?.let { whenLabel(it, now, use24h, androidx.compose.ui.platform.LocalContext.current).replaceFirstChar { c -> c.uppercase() } },
+                if (options.isEmpty()) stringResource(R.string.iptv_calendar_pick_not_found) else stringResource(R.string.iptv_calendar_pick_found_on, options.size)
             ).joinToString(" · "),
             size = 13.sp, color = NuvioTheme.colors.TextSecondary
         )
@@ -459,9 +459,9 @@ internal fun liveAct(
 }
 
 /** "S2 · E5 · Tonight 10:00 PM · Comedy Central". */
-internal fun liveSubtitle(e: CalendarEntry, now: Long, use24h: Boolean): String = listOfNotNull(
+internal fun liveSubtitle(e: CalendarEntry, now: Long, use24h: Boolean, context: android.content.Context): String = listOfNotNull(
     e.episodeCode,
-    e.airMs?.takeIf { !e.streaming }?.let { whenLabel(it, now, use24h).replaceFirstChar { c -> c.uppercase() } },
+    e.airMs?.takeIf { !e.streaming }?.let { whenLabel(it, now, use24h, context).replaceFirstChar { c -> c.uppercase() } },
     e.guide?.channelName ?: e.network
 ).joinToString(" · ")
 
@@ -510,7 +510,7 @@ internal fun LiveMenuHost(state: LiveMenuState, kicker: String) {
         CalendarMenu(
             kicker = kicker,
             title = e.title,
-            subtitle = liveSubtitle(e, now, use24h),
+            subtitle = liveSubtitle(e, now, use24h, context),
             status = st,
             actions = liveActions(e, st, repo.channelsOf(e), repo.bestHit(e), now, use24h, repo.canWaitForGuide(e), h, context),
             onDismiss = close

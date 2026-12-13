@@ -99,4 +99,9 @@
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_detail_live_options">"Live TV options (record, remind, channel…)"</string>
     <string name="iptv_calendar_detail_record_on">"Record on %1$s · %2$s"</string>
+    <string name="iptv_calendar_pick_not_found">"not found in your guide"</string>
+    <string name="iptv_calendar_pick_found_on">"found on %1$d of your channels"</string>
+    <string name="iptv_calendar_when_now">"now"</string>
+    <string name="iptv_calendar_when_today">"today %1$s"</string>
+    <string name="iptv_calendar_when_tomorrow">"tomorrow %1$s"</string>
 </resources>
