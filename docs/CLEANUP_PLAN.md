@@ -703,8 +703,8 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         about 100 places in 10 files.
   - [ ] Still left: CloudSyncHost, CrashReportActivity, SportsRepository, OnDemand (play, search, downloads) and a
         few one-offs; "Unassigned channels" in `LiveTvGuideScreen.kt` (inside an `if`, which the script misses).
-  - [ ] Was: about 15 small Live TV files (recording dialog, multiview, search, fix match, backup menu…) (about 400 places in 30 files, Dec 13 count; the
-        Settings pages YouTube, Sports, Side menu and Button capture hold over half).
+    (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
+    capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
 - [ ] Loading, empty and error states on every screen that loads data.
