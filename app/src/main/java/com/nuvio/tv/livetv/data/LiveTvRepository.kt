@@ -2435,6 +2435,9 @@ class LiveTvRepository @Inject constructor(
     private fun statusText(id: Int, vararg args: Any): String =
         context.withAppLocale().getString(id, *args)
 
+    /** Notice text in the app's chosen language, for the Live TV view model. */
+    fun text(id: Int, vararg args: Any): String = statusText(id, *args)
+
     private fun readingChannelsMessage(name: String, current: Int, total: Int): String =
         if (total > 1) statusText(R.string.iptv_repository_status_reading_channels_from_numbered, name, current, total)
         else statusText(R.string.iptv_repository_status_reading_channels_from, name)

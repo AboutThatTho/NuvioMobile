@@ -69,4 +69,9 @@
     <string name="iptv_setup_sync_saved_body">"This TV has its own setup too. Combine keeps the playlists and guides from both. Use the saved setup replaces what is on this TV."</string>
     <string name="iptv_setup_sync_combine">"Combine Both"</string>
     <string name="iptv_setup_sync_use_saved">"Use the Saved Setup"</string>
+    <string name="iptv_live_notice_switched_backup">"%1$s isn\'t working right now. Switched to %2$s from %3$s."</string>
+    <string name="iptv_live_notice_not_in_favorites">"That channel isn\'t in your Favorites list anymore, so it can\'t be moved."</string>
+    <string name="iptv_live_notice_finding_in_nuvio">"Finding \"%1$s\" in Nuvio…"</string>
+    <string name="iptv_live_notice_not_in_group">"That channel isn\'t in this group anymore, so it can\'t be moved."</string>
+    <string name="iptv_live_notice_not_restarted">"Live TV closed while %1$s was starting last time, so it wasn\'t started again. Pick it to try again."</string>
 </resources>

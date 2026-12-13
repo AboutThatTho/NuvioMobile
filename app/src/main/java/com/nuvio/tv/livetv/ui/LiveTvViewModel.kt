@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.data.CatchupUrlBuilder
@@ -500,7 +501,7 @@ class LiveTvViewModel @Inject constructor(
             ?: channelByKey(failedKey) ?: return false
         val pick = backupsFor(failed).firstOrNull { it.key != failedKey && canTry(it) } ?: return false
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${failed.name} won't play: switched to ${pick.name} (${pick.group})")
-        com.nuvio.tv.livetv.record.LiveTvNotice.show("${failed.name} isn't working right now. Switched to ${pick.name} from ${pick.group}.")
+        com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_switched_backup, failed.name, pick.name, pick.group))
         preview(pick)
         return true
     }
@@ -1173,7 +1174,7 @@ class LiveTvViewModel @Inject constructor(
     fun moveFavorite(channel: LiveChannel, delta: Int) = viewModelScope.launch {
         keepShownOrder(ChannelGroup.FAVORITES)
         when (prefs.moveFavorite(channel.key, delta)) {
-            -1 -> com.nuvio.tv.livetv.record.LiveTvNotice.show("That channel isn't in your Favorites list anymore, so it can't be moved.")
+            -1 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_not_in_favorites))
             0 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(if (delta < 0) "Already at the top of Favorites." else "Already at the bottom of Favorites.")
         }
     }
@@ -1539,7 +1540,7 @@ class LiveTvViewModel @Inject constructor(
             com.nuvio.tv.livetv.data.LiveTvPosterResolver.isSports(channel, program)) { onSearch(searchTitle); return }
         viewModelScope.launch {
             val hint = com.nuvio.tv.livetv.data.LiveTvPosterResolver.typeHint(program, channel)
-            com.nuvio.tv.livetv.record.LiveTvNotice.show("Finding \"${titleMarks(program.title).title}\" in Nuvio…")
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_finding_in_nuvio, titleMarks(program.title).title))
             val looking = com.nuvio.tv.livetv.record.LiveTvNotice.current.value
             val hit = try {
                 withTimeoutOrNull(6_000) {
@@ -1747,7 +1748,7 @@ class LiveTvViewModel @Inject constructor(
     fun moveInGroup(groupId: String, channel: LiveChannel, delta: Int) = viewModelScope.launch {
         keepShownOrder(groupId)
         when (prefs.moveInCustomGroup(groupId, channel.key, delta)) {
-            -1 -> com.nuvio.tv.livetv.record.LiveTvNotice.show("That channel isn't in this group anymore, so it can't be moved.")
+            -1 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_not_in_group))
             0 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(if (delta < 0) "Already at the top of this group." else "Already at the bottom of this group.")
         }
     }
@@ -2032,7 +2033,7 @@ class LiveTvViewModel @Inject constructor(
         if (playback.crashedWhileStarting != key || session.crashNoticeShown) return false
         session.crashNoticeShown = true
         val name = displayChannels.value.firstOrNull { it.key == key }?.name ?: "the last channel"
-        com.nuvio.tv.livetv.record.LiveTvNotice.show("Live TV closed while $name was starting last time, so it wasn't started again. Pick it to try again.")
+        com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_not_restarted, name))
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Start-up: the app closed while $name was starting last time; not starting it by itself")
         return true
     }
