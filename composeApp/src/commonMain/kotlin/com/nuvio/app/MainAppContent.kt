@@ -1149,6 +1149,8 @@ internal fun MainAppContent(
             onOpenGame = { ev -> navController.navigate(LiveTvSportsGameRoute(eventId = ev.id, title = ev.title)) },
             onOpenLeague = { l -> navController.navigate(LiveTvSportsLeagueRoute(leagueId = l.id, title = l.name)) },
             onOpenMultiview = { openSportsMultiview() },
+            onPlayRecording = { rec -> openRecording(rec) },
+            onOpenAddons = { navController.navigate(AddonsSettingsRoute(addonsSettingsTitle)) { launchSingleTop = true } },
         )
 
         // Live TV hook: what Home's Live TV, Sports and On Demand rows open.

@@ -158,6 +158,10 @@ data class SportsActions(
     val onOpenGame: (SportsEvent) -> Unit,
     val onOpenLeague: (League) -> Unit,
     val onOpenMultiview: () -> Unit = {},
+    /** A finished game's own recording (Watch it again), played like Recordings plays it. */
+    val onPlayRecording: (com.nuvio.app.features.livetv.record.LiveTvRecording) -> Unit = {},
+    /** Add-ons (a finished game's "Get Nuvio Live Sports" button). */
+    val onOpenAddons: () -> Unit = {},
 )
 
 private enum class SportsTab { MINE, ALL, FOLLOWING, NETWORKS }

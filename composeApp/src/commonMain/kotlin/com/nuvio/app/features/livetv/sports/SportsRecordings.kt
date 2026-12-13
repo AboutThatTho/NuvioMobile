@@ -32,6 +32,19 @@ internal object SportsRecordings {
         return list.firstOrNull { (it.title == key || it.title == ev.title.trim()) && it.startMs in (ev.startMs - 15 * 60_000L)..(ev.startMs + 60_000L) }
     }
 
+    /**
+     * The recording made of [ev] (same title, started around its start), that has something in it to play: the game
+     * page lists it under Watch it again. The longest one if there are several.
+     */
+    fun recordingFor(ev: SportsEvent, list: List<com.nuvio.app.features.livetv.record.LiveTvRecording>): com.nuvio.app.features.livetv.record.LiveTvRecording? {
+        val key = titleKey(ev.title)
+        return list.filter { rec ->
+            rec.status != com.nuvio.app.features.livetv.record.RecordingStatus.FAILED && rec.durationSec > 0 &&
+                (titleKey(rec.title) == key || rec.title.trim() == ev.title.trim()) &&
+                (if (rec.programStartMs > 0) rec.programStartMs else rec.startedAtMs) in (ev.startMs - 30 * 60_000L)..(ev.startMs + 90 * 60_000L)
+        }.maxByOrNull { it.durationSec }
+    }
+
     /** The usual length for the sport, rounded up to the half hour (football 2:00, NFL 3:30). */
     fun defaultLength(ev: SportsEvent): Int {
         val m = SportsCatalog.league(ev.leagueId)?.minutes ?: 180

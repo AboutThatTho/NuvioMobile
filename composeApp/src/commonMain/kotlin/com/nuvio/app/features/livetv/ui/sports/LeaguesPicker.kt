@@ -1,7 +1,10 @@
 package com.nuvio.app.features.livetv.ui.sports
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.ui.DialogButton
 import com.nuvio.app.core.ui.DialogButtonStyle
+import com.nuvio.app.core.ui.Menu
+import com.nuvio.app.core.ui.MenuItem
 import com.nuvio.app.core.ui.NuvioInputField
 import com.nuvio.app.core.ui.NuvioModalBottomSheet
 import com.nuvio.app.core.ui.NuvioTokens
@@ -51,6 +56,7 @@ import nuvio.composeapp.generated.resources.livetv_sports_search_leagues
 import nuvio.composeapp.generated.resources.livetv_sports_showing_leagues
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResourcesCatalog
+import com.nuvio.app.features.livetv.sports.SportsCatalog
 import com.nuvio.app.features.livetv.sports.SportsFollows
 import com.nuvio.app.features.livetv.sports.SportsRepository
 import com.nuvio.app.features.livetv.sports.SportsSettings
@@ -58,6 +64,9 @@ import com.nuvio.app.features.livetv.sports.Sport
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.livetv_sports_leagues_all_off
 import nuvio.composeapp.generated.resources.livetv_sports_leagues_all_on
+import nuvio.composeapp.generated.resources.livetv_source_move_down
+import nuvio.composeapp.generated.resources.livetv_source_move_up
+import nuvio.composeapp.generated.resources.mgp_leagues_hold_to_move
 import org.jetbrains.compose.resources.stringResource
 
 /** The row at the top of All Events: how many leagues are showing, and the way into Edit League List. */
@@ -99,7 +108,8 @@ internal fun LeaguesSheet(onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var filter by remember { mutableStateOf("") }
     val mine = remember(follows) { repo.followedLeagueIds(follows) }
-    val ordered = remember(settings.region) { SportsCatalog.ordered(settings) }
+    // Follows your own order too (press and hold a league to move it), so a moved league is seen in its new place.
+    val ordered = remember(settings.region, settings.leagueOrder) { SportsCatalog.ordered(settings) }
     val onWhenOpened = remember { repo.activeLeagues(settings, follows).mapTo(HashSet()) { it.id } }
     val query = filter.trim()
     // Resolved in the composable body: the search runs inside remember, where stringResource can't be called.
@@ -121,7 +131,7 @@ internal fun LeaguesSheet(onDismiss: () -> Unit) {
             DialogButton(text = stringResource(Res.string.action_done), style = DialogButtonStyle.Primary, onClick = onDismiss)
         }
         Text(
-            stringResource(Res.string.livetv_sports_leagues_remove_desc),
+            stringResource(Res.string.livetv_sports_leagues_remove_desc) + " " + stringResource(Res.string.mgp_leagues_hold_to_move),
             style = MaterialTheme.typography.bodySmall, color = tokens.colors.textMuted,
             modifier = Modifier.padding(horizontal = NuvioTokens.Space.s16),
         )
@@ -176,17 +186,21 @@ private fun LeaguesHeading(text: String) {
     Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.nuvio.colors.textPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = NuvioTokens.Space.s8))
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun LeagueChoiceRow(league: League, settings: SportsSettings, followed: Set<String>) {
     val tokens = MaterialTheme.nuvio
     val following = league.id in followed
     val on = following || SportsCatalog.shown(league, settings)
+    // Press and hold: move the league up or down among its sport's leagues (its place in Sports).
+    var moveMenu by remember { mutableStateOf(false) }
+    Box {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(tokens.shapes.card)
             .background(tokens.colors.surface)
-            .clickable(enabled = !following) { SportsRepository.toggleLeagueShown(league) }
+            .combinedClickable(onLongClick = { moveMenu = true }) { if (!following) SportsRepository.toggleLeagueShown(league) }
             .padding(horizontal = NuvioTokens.Space.s12, vertical = NuvioTokens.Space.s8),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12),
@@ -201,5 +215,18 @@ private fun LeagueChoiceRow(league: League, settings: SportsSettings, followed: 
         } else {
             Checkbox(checked = on, onCheckedChange = null)
         }
+    }
+    if (moveMenu) {
+        val sportLeagues = remember(settings) { SportsCatalog.ordered(settings).filter { it.sport == league.sport } }
+        val i = sportLeagues.indexOfFirst { it.id == league.id }
+        Menu(expanded = true, onDismissRequest = { moveMenu = false }) {
+            MenuItem(stringResource(Res.string.livetv_source_move_up, league.name), enabled = i > 0, onClick = {
+                SportsRepository.updateSettings { SportsCatalog.moveLeague(league, -1, it) }; moveMenu = false
+            })
+            MenuItem(stringResource(Res.string.livetv_source_move_down, league.name), enabled = i in 0 until sportLeagues.lastIndex, onClick = {
+                SportsRepository.updateSettings { SportsCatalog.moveLeague(league, 1, it) }; moveMenu = false
+            })
+        }
+    }
     }
 }

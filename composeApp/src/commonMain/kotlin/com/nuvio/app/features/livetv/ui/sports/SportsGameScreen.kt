@@ -228,7 +228,13 @@ import nuvio.composeapp.generated.resources.iptv_sports_no_games_known
 import nuvio.composeapp.generated.resources.iptv_sports_no_replay_in_addons
 import nuvio.composeapp.generated.resources.iptv_sports_no_replay_in_sports_addons
 import nuvio.composeapp.generated.resources.iptv_sports_none_for_game
-import nuvio.composeapp.generated.resources.iptv_sports_nuvio_sports_tip
+import nuvio.composeapp.generated.resources.mgp_catchup_from
+import nuvio.composeapp.generated.resources.mgp_full_replay
+import nuvio.composeapp.generated.resources.mgp_get_nuvio_sports
+import nuvio.composeapp.generated.resources.mgp_no_replays
+import nuvio.composeapp.generated.resources.mgp_recorded_on
+import nuvio.composeapp.generated.resources.mgp_tag_recorded
+import nuvio.composeapp.generated.resources.mgp_your_recording
 import nuvio.composeapp.generated.resources.iptv_sports_open
 import nuvio.composeapp.generated.resources.iptv_sports_opening_video
 import nuvio.composeapp.generated.resources.iptv_sports_period_halves
@@ -479,8 +485,11 @@ private fun GameBody(ev: SportsEvent, gameActions: SportsActions, active: Boolea
     val videoScope = androidx.compose.runtime.rememberCoroutineScope()
     val vodAddons = repo.vodAddons.collectAsStateWithLifecycle().value[ev.id]
     val suggestNuvioSports by repo.suggestNuvioSports.collectAsStateWithLifecycle()
-    val nuvioSportsTip = if (suggestNuvioSports)
-        stringResource(Res.string.iptv_sports_nuvio_sports_tip, SportsAddonSource.NUVIO_SPORTS_NAME, SportsAddonSource.NUVIO_SPORTS_SITE) else ""
+    // Watch it again (as on the TV): the full game from your channels' catch-up, and your own recording of it.
+    val finished = ev.state == GameState.POST
+    val catchups = remember(ownChannels, finished) { if (finished) ownChannels.filter { it.catchup }.distinctBy { it.channel.key }.take(3) else emptyList() }
+    val recordedList by com.nuvio.app.features.livetv.record.LiveTvRecorder.recordings.collectAsStateWithLifecycle()
+    val ownRecording = remember(recordedList, ev.id, finished) { if (finished) SportsRecordings.recordingFor(ev, recordedList) else null }
     val reminded = follows.reminders.any { it.eventId == ev.id }
     val recording = remember(schedules, ev.id) { SportsRecordings.forEvent(ev, schedules) }
     var askRecord by remember(ev.id) { mutableStateOf(false) }
@@ -800,7 +809,18 @@ private fun GameBody(ev: SportsEvent, gameActions: SportsActions, active: Boolea
         }
         // ---- a finished game: replays and highlights first
         if (ev.state == GameState.POST) {
-            item(key = "replays-h") { SectionHeading(stringResource(Res.string.iptv_sports_replays_heading), if (replays.isNotEmpty()) replays.size.toString() else null) }
+            val againCount = replays.size + catchups.size + (if (ownRecording != null) 1 else 0)
+            item(key = "replays-h") { SectionHeading(stringResource(Res.string.iptv_sports_replays_heading), if (againCount > 0) againCount.toString() else null) }
+            // The full game from a channel's catch-up first (from its start), as on the TV.
+            items(catchups, key = { "cu:" + it.channel.key }) { m ->
+                val minutes = ((ev.endMs ?: (ev.startMs + (league?.minutes ?: 120) * 60_000L)) - ev.startMs) / 60_000L
+                AgainRow(
+                    title = stringResource(Res.string.mgp_full_replay),
+                    subtitle = listOf(stringResource(Res.string.mgp_catchup_from, m.channel.name), hoursMinutes(minutes * 60)).joinToString(" · "),
+                    tag = stringResource(Res.string.iptv_sports_replay_full_game), full = true, sides = sides,
+                    onPlay = { actions.onPlayCatchup(m.channel, catchupProgram(ev, m)) },
+                )
+            }
             if (replays.isNotEmpty()) {
                 val shown = if (moreReplays) replays else replays.take(4)
                 items(shown, key = { "r:" + it.channel.key }) { m -> ReplayRow(m, sides, onPlay = { playVideo(m) }) }
@@ -813,19 +833,49 @@ private fun GameBody(ev: SportsEvent, gameActions: SportsActions, active: Boolea
                         )
                     }
                 }
-            } else {
+            }
+            // Your own recording of the game.
+            ownRecording?.let { rec ->
+                item(key = "rec:" + rec.id) {
+                    AgainRow(
+                        title = stringResource(Res.string.mgp_your_recording),
+                        subtitle = listOfNotNull(
+                            stringResource(Res.string.mgp_recorded_on, SportsDates.weekdayLabel(rec.startedAtMs)),
+                            rec.durationSec.takeIf { it > 0 }?.let { hoursMinutes(it.toLong()) },
+                        ).joinToString(" · "),
+                        tag = stringResource(Res.string.mgp_tag_recorded), full = false, sides = sides,
+                        onPlay = { actions.onPlayRecording(rec) },
+                    )
+                }
+            }
+            val looking = vodLooked == null || official == null
+            if (againCount == 0) {
                 item(key = "replays-none") {
                     Text(
                         when {
-                            vodLooked == null || official == null -> stringResource(Res.string.iptv_sports_looking_for_replays)
+                            looking -> stringResource(Res.string.iptv_sports_looking_for_replays)
                             vodAddons != null && vodAddons.isEmpty() ->
-                                stringResource(Res.string.iptv_sports_replays_from_addons) + nuvioSportsTip
+                                stringResource(Res.string.iptv_sports_replays_from_addons)
                             else -> (vodAddons?.takeIf { it.isNotEmpty() }?.let { stringResource(Res.string.iptv_sports_no_replay_in_addons, it.joinToString(", ")) }
                                 ?: stringResource(Res.string.iptv_sports_no_replay_in_sports_addons)) +
-                                " " + stringResource(Res.string.iptv_sports_replays_added_later) + nuvioSportsTip
+                                " " + stringResource(Res.string.iptv_sports_replays_added_later)
                         },
                         style = MaterialTheme.typography.bodyMedium, color = tokens.colors.textMuted,
                     )
+                }
+            }
+            // Only for people who don't have Nuvio Live Sports, when it has nothing else to watch again: a button
+            // straight to Add-ons (the TV's card).
+            if (suggestNuvioSports && !looking && replays.isEmpty()) {
+                item(key = "nuvio-sports") {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().clip(tokens.shapes.card).background(tokens.colors.surface)
+                            .padding(horizontal = NuvioTokens.Space.s16, vertical = NuvioTokens.Space.s12),
+                        verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s10),
+                    ) {
+                        Text(stringResource(Res.string.mgp_no_replays), style = MaterialTheme.typography.bodyMedium, color = tokens.colors.textSecondary)
+                        DialogButton(text = stringResource(Res.string.mgp_get_nuvio_sports), style = DialogButtonStyle.Primary, onClick = actions.onOpenAddons)
+                    }
                 }
             }
             // Your channels, folded into one line (open it for Watch from start).
@@ -1054,6 +1104,42 @@ private fun Scoreboard(
 }
 
 private fun sport(ev: SportsEvent): Sport = SportsCatalog.league(ev.leagueId)?.sport ?: Sport.OTHER
+
+/** The programme a channel's catch-up plays for [ev]: its guide listing when it starts with the game, else the game's own times. */
+private fun catchupProgram(ev: SportsEvent, m: ChannelMatch): EpgProgram {
+    val league = SportsCatalog.league(ev.leagueId)
+    return m.program?.takeIf { it.startMs <= ev.startMs + 30 * 60_000L }
+        ?: EpgProgram(startMs = ev.startMs, stopMs = ev.endMs ?: (ev.startMs + (league?.minutes ?: 180) * 60_000L), title = ev.title)
+}
+
+/** 7500 seconds -> "2:05". */
+private fun hoursMinutes(seconds: Long): String = "${seconds / 3600}:${((seconds % 3600) / 60).toString().padStart(2, '0')}"
+
+/** A Watch it again row that isn't an add-on video (catch-up, your recording): the replay row's look. */
+@Composable
+private fun AgainRow(title: String, subtitle: String, tag: String, full: Boolean, sides: List<Side>, onPlay: () -> Unit) {
+    val tokens = MaterialTheme.nuvio
+    Row(
+        modifier = Modifier.fillMaxWidth().clip(tokens.shapes.card).background(tokens.colors.surface).clickable(onClickLabel = stringResource(Res.string.action_play), onClick = onPlay)
+            .padding(NuvioTokens.Space.s10),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s12),
+    ) {
+        Box(
+            modifier = Modifier.width(88.dp).height(50.dp).clip(RoundedCornerShape(NuvioTokens.Radius.md)).background(featuredBrush(sides, null)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size(28.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)), contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+            }
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s2)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium, color = tokens.colors.textPrimary, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, style = MaterialTheme.typography.labelSmall, color = tokens.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            SportsBadge(tag, if (full) tokens.colors.accent.copy(alpha = 0.22f) else tokens.colors.surfaceElevated, if (full) tokens.colors.accent else tokens.colors.textSecondary)
+        }
+    }
+}
 
 /** A replay or highlight: a tile in the teams' colours, its name, where it's from and how long, and a tag. */
 @Composable
