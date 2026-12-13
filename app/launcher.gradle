@@ -165,3 +165,10 @@ if (devAbi) {
     rootProject.findProject(":vpn-android")?.tasks?.matching { it.name == goTask }?.configureEach { enabled = false }
     tasks.matching { it.name == "buildRecordingComskip${otherAbi.replace("-", "_")}" }.configureEach { enabled = false }
 }
+// Unit tests: Gradle's 512 MB default heap ran out about 700 classes in (the Robolectric and Live TV tests), and an
+// OutOfMemoryError in the test worker hangs the whole run instead of failing it. A fresh test JVM every 150 classes
+// keeps what one test leaks from reaching the next ones.
+tasks.withType(Test).configureEach {
+    maxHeapSize = "3g"
+    forkEvery = 150
+}
