@@ -292,24 +292,31 @@ Record before Step 4 starts. Every later change is compared against these number
 
 Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has no KVM, so it can't run one):
 
-- [ ] Cold start to first Home frame (`scripts/perf_baseline.sh`, `StartupTiming` lines), median of 5.
+- [x] Cold start to first frame, median of 5 (Dec 13, 1080p Android TV emulator `Television_1080p`, API 36
+      x86_64 with ARM translation, 4 GB; release 1.2.5-beta.14 = `be06e6f`): `am start -W` 376 ms (364–395); the
+      first screen is the profile picker. Leave the app between runs (Home key, then force-stop): three
+      force-stops inside 90 s count as crashes and open `LauncherSafeModeActivity`.
 - [ ] Home scroll and Live TV guide scroll: dropped frames (`NuvioFrameMetricsBenchmark` in `:baselineprofile`, run by `scripts/perf_baseline.sh`).
-- [ ] Memory after 5 minutes on Home, and after opening the guide and a player.
+      Needs a release build; emulator frame numbers aren't worth much, so run it on the TiVo.
+- [x] Memory after 5 minutes on Home, and after opening the guide and a player (same emulator, Dec 13): see the table.
 - [ ] Screenshot set on a 1080p Android TV emulator: Home (Modern, Classic, Grid), Apps page, top-bar panels,
       side menu, Settings → Launcher, Button Mapper, setup wizard, Live TV guide, Live TV player, details page,
       stream list, player controls, Music, OneTube, phone layout.
+      Dec 13: 34 shots kept outside the repo (`StudioProjects/cleanup-baseline-1.2.6/`). Missing: Home Classic,
+      stream list (auto-play skips it with this setup), phone layout.
 - [ ] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
-      On since `afc1649` (`NuvioApplication.onCreate`, logcat tag `StrictMode`); the report still needs a device run.
+      Was on since `afc1649` on the old base; the move dropped it (no `StrictMode` in `app/src` on `1.2.6`). Put it back first.
 
 | Measure | Baseline (1.2.5, Dec 8) | 1.3.0 baseline (Dec 9) | Now |
 |---|---|---|---|
 | APK size, arm64-v8a (full / playstore) | 91 / 87 MB | 92 / 88 MB | |
 | APK size, armeabi-v7a (full / playstore) | 87 / 83 MB | 88 / 85 MB | |
 | APK size, universal (full / playstore) | 133 / 128 MB | 138 / 133 MB | |
-| Cold start (median) | | | |
+| Cold start (median) | | 376 ms to first frame (emulator, Dec 13) | |
 | Home scroll, dropped frames | | | |
 | Guide scroll, dropped frames | | | |
-| Memory on Home after 5 min | | | |
+| Memory on Home after 5 min | | 198 MB PSS (Java 59, native 50; emulator, Dec 13) | |
+| Memory with the guide and Live TV player open | | 224 MB PSS (Java 67, native 55; emulator, Dec 13) | |
 | Kotlin compile, full debug (min) | 9.5 (4 cores, 2 workers; Dec 8) | 6.7 | |
 | Clean debug APK build (min) | 20.2 (`clean`, no build cache, 4 cores, 2 workers) | 18.2 | 12.0 without the build cache, 3.4 from it (Dec 9) |
 | Incremental debug build, one-line change (min) | 3.7 (8 GB Gradle heap; fails at the repo's 6 GB) | 3.5 (8 GB heap) | 2.1 for a code change, 0.75 when the classes don't change (6 GB heap, Dec 9) |
@@ -937,6 +944,21 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] Regexes rebuilt on every call in `AddonChannels.cleanName`, `ChannelNameTags` and `RugbyLive`.
 - [ ] Sports: if Back still misbehaves with the hold-OK fix in, look at `SportsLaunch.dropReturn()`, which clears "Back returns to Sports" when the guide is disposed more than 5 seconds after opening.
 
+**Seen in the Step 3 screenshot run** (Dec 13, 1080p emulator; Step 6 material):
+
+- [ ] Focus not shown: setup's last page ("Almost there"), "Continue to sign in" has focus but looks unfocused
+      (grey, where the other setup buttons turn white). Grid Home after leaving Settings: no visible focus either.
+- [ ] Settings sidebar: the scroll hint arrows (up/down chevrons) are drawn over the first and last item's text
+      ("VPN profiles", "Integrations", "Advanced", "Playback").
+- [ ] Calendar: a faded copy of the hero title ("Kentucky") shows through the tab row between "Airing today" and "Following".
+- [ ] Live TV guide: the clock chip covers the last time label ("2:00" reads "2:0012:37 PM").
+- [ ] OneTube: the tab row's scroll arrow sits on top of the last tab ("Chan…").
+- [ ] Settings → Remote & Buttons: row title cut off ("Foreground only — enable Accessibility Service for gl…").
+- [ ] Beast Games S3 E1: Home says "Airs Wed Dec 16", the details page's episodes "Airs December 15, 2026" (time zone?).
+- [ ] Dead-link dialog says the link "stopped after a few minutes" when it played about 8 seconds.
+- [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
+- [ ] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
+
 **Bugs reported** (seen on a device):
 
 - [x] Sports, every tab (My Sports for one): holding OK on a tile opens its details page, then releasing OK also
@@ -954,6 +976,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-13 | 3 | Device baseline on a 1080p TV emulator: cold start, memory, 34 screenshots; 10 UI problems listed for Step 6; StrictMode found missing | this commit |
 | 2026-12-09 | 0 | NuvioPlusIPTV 1.2.0-beta.4.3 → 1.2.0-beta.5.1 brought over in one commit: its changes applied three-way on `UPSTREAM_BASE` (66 clashes resolved, no merge history). Kept ours: the remote buttons stay removed (its per-setting sharing entry too), our phone layout, Title Case, our watched-game alert hook beside its own. Taken from it: the Calendar redesign (re-check on a phone), the profile copy dialogs | this commit |
 | 2026-12-09 | 8 | Release build profiled: 23.0 min; R8 is the floor (8.5 min, all cores), lint 2.3 min | this commit |
 | 2026-12-09 | 8 | Build speed, second pass: developer build (`-PdevAbi`), library lint-vital skipped, unused BuildConfig off, CI caches; native libraries measured | `ce459a6`, `30ca068`, `6a070fa`, this commit |
