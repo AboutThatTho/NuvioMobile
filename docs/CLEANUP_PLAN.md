@@ -698,7 +698,12 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Sports settings (`SportsSettingsContent.kt`): 44 places, 37 strings in `strings_sports_ui.xml`.
   - [x] Side menu settings (`SideMenuSettingsContent.kt`): 34 places, 28 strings in `strings_iptv_settings.xml`.
   - [x] Button Mapper (`ButtonMapperScreen.kt`, `ButtonCaptureDialog.kt`): 96 places, 82 strings in `strings_launcher.xml`.
-  - [ ] The rest: about 15 small Live TV files (recording dialog, multiview, search, fix match, backup menu…) (about 400 places in 30 files, Dec 13 count; the
+  - [x] Multiview (`0a5aca2`, 51 strings, new `strings_iptv_multiview.xml`), Live TV search and backup channel menu
+        (`9919575`), Fix match and the guide's display panel (`e93970d`), Recordings and the new-recording dialog (`e0a5679`):
+        about 100 places in 10 files.
+  - [ ] Still left: CloudSyncHost, CrashReportActivity, SportsRepository, OnDemand (play, search, downloads) and a
+        few one-offs; "Unassigned channels" in `LiveTvGuideScreen.kt` (inside an `if`, which the script misses).
+  - [ ] Was: about 15 small Live TV files (recording dialog, multiview, search, fix match, backup menu…) (about 400 places in 30 files, Dec 13 count; the
         Settings pages YouTube, Sports, Side menu and Button capture hold over half).
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
@@ -1000,6 +1005,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] `HeroMetadataFormatterTest` (2).
 - [ ] Sports settings: the rows "Preferred Channel Groups" and "Your Channel Links" are Title Case, the pages they open
       head them in sentence case. Pick one (Step 6 consistency).
+- [ ] Flaky: `LiveTvSetupChangesTest` "native edit during subscription follows the initial snapshot…" timed out
+      (5 s wait) once in a full run on Dec 13, passed 3 times on its own. The class's other failure is a known one.
+- [ ] Guide display panel: the "Background color" row's value ("Match Theme") sits lower than its label.
 - [ ] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
       (FileNotFoundException, its DataStore file locked by another reader), passed 3 times on its own.
 - [ ] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong.
@@ -1029,6 +1037,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-13 | 6 | Text: Recordings and the new-recording dialog | `e0a5679` |
+| 2026-12-13 | 6 | Text: Fix match and the guide's display panel | `e93970d` |
+| 2026-12-13 | 6 | Text: Live TV search and backup channel menu | `9919575` |
+| 2026-12-13 | 6 | Text: Multiview | `0a5aca2` |
 | 2026-12-13 | 6 | Grid Home: Up from the hero reaches the top bar | `fd9acdc` |
 | 2026-12-13 | 6 | Button Mapper status title shortened to fit | `46a64dd` |
 | 2026-12-13 | 6 | Calendar header: no team name through the tab row | `a527dea` |
