@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.util.withAppLocale
 import android.content.Context
 import com.nuvio.tv.core.calendar.isPausedOrDropped
 import com.nuvio.tv.domain.model.LibraryEntry
@@ -65,6 +66,8 @@ class CalendarRepository @Inject constructor(
     /** Nuvio's own Calendar: the shows it follows for you, and the episode dates your add-ons give. */
     private val nuvioCalendar: com.nuvio.tv.core.calendar.CalendarRepository
 ) {
+    /** Text in the app's chosen language, for notices the Calendar shows. */
+    fun text(@androidx.annotation.StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val sources = CalendarSources(context)
     private val mutex = Mutex()

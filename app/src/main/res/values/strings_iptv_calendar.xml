@@ -90,4 +90,8 @@
     <string name="iptv_calendar_pick_on_now">"on now"</string>
     <string name="iptv_calendar_pick_airs_later">"airs %1$s (later)"</string>
     <string name="iptv_calendar_pick_starts">"starts %1$s"</string>
+    <string name="iptv_calendar_notice_recording_gone">"That recording isn\'t there any more"</string>
+    <string name="iptv_calendar_notice_no_replay">"This channel can\'t replay it from the start"</string>
+    <string name="iptv_calendar_notice_hidden">"%1$s is hidden from the Calendar (Hidden shows brings it back)"</string>
+    <string name="iptv_calendar_notice_forgotten">"Forgotten: the Calendar finds the channel itself again"</string>
 </resources>

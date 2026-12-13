@@ -353,7 +353,7 @@ fun CalendarScreen(
     val menuContext = androidx.compose.ui.platform.LocalContext.current
     fun ct(id: Int, vararg args: Any): String = menuContext.getString(id, *args)
     fun playRecording(e: CalendarEntry, id: String) {
-        val (url, title) = viewModel.recordingToPlay(id) ?: run { LiveTvNotice.show("That recording isn't there any more"); return }
+        val (url, title) = viewModel.recordingToPlay(id) ?: run { LiveTvNotice.show(ct(R.string.iptv_calendar_notice_recording_gone)); return }
         onPlayRecording(url, title, e.poster, id)
     }
     fun handlers(e: CalendarEntry, close: () -> Unit): LiveMenuHandlers {
@@ -365,7 +365,7 @@ fun CalendarScreen(
                 close()
                 val replay = channels(e).firstOrNull { it.catchup && it.startMs <= now }
                 if (replay != null && viewModel.watchFromStart(e, replay)) onOpenLive()
-                else LiveTvNotice.show("This channel can't replay it from the start")
+                else LiveTvNotice.show(ct(R.string.iptv_calendar_notice_no_replay))
             },
             record = { close(); act(e, record = true) },
             series = { close(); viewModel.toggleSeries(e) },
