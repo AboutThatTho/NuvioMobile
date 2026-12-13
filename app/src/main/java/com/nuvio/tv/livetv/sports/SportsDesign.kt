@@ -1240,6 +1240,8 @@ internal object ChannelNameTags {
         RegexOption.IGNORE_CASE
     )
     private const val EDGE = "[](){}|/•·,:;*-–— "
+    private val EMPTY_BRACKETS = Regex("[(\\[{]\\s*[)\\]}]")
+    private val SPACES = Regex("\\s+")
 
     /** The name without its picture-quality words; unchanged when that would leave under 2 letters. */
     fun withoutQualityWords(name: String): String {
@@ -1266,8 +1268,8 @@ internal object ChannelNameTags {
             }
         }
         val out = kept.joinToString(" ")
-            .replace(Regex("[(\\[{]\\s*[)\\]}]"), " ")      // brackets left empty
-            .replace(Regex("\\s+"), " ")
+            .replace(EMPTY_BRACKETS, " ")      // brackets left empty
+            .replace(SPACES, " ")
             .trim { it in EDGE }
         return if (out.count { it.isLetterOrDigit() } >= 2) out else name.trim()
     }
