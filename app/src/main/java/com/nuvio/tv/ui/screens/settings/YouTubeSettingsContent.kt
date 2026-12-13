@@ -90,8 +90,8 @@ internal fun YouTubeSettingsContent(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
-            title = "OneTube",
-            subtitle = "Sign in to see your subscriptions and watch history in the OneTube section"
+            title = stringResource(R.string.onetube_settings_onetube),
+            subtitle = stringResource(R.string.onetube_settings_sign_in_to_see_your_subscriptions_and_watch)
         )
 
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_account)) {
@@ -111,22 +111,22 @@ internal fun YouTubeSettingsContent(
                         modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm)
                     )
                     SettingsActionRow(
-                        title = "Cancel",
-                        subtitle = "Waiting for you to approve on your other device",
+                        title = stringResource(R.string.onetube_settings_cancel),
+                        subtitle = stringResource(R.string.onetube_settings_waiting_for_you_to_approve_on_your_other),
                         onClick = viewModel::cancelSignIn,
                         modifier = first
                     )
                 }
                 state.signedIn -> {
                     SettingsActionRow(
-                        title = "Signed In",
+                        title = stringResource(R.string.onetube_settings_signed_in),
                         subtitle = state.accountName ?: "Your OneTube account is connected",
                         onClick = {},
                         enabled = false
                     )
                     SettingsActionRow(
-                        title = "Sign Out",
-                        subtitle = "Removes the account from this device",
+                        title = stringResource(R.string.onetube_settings_sign_out),
+                        subtitle = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
                         onClick = viewModel::signOut,
                         leadingIcon = Icons.Default.Logout,
                         modifier = first
@@ -134,7 +134,7 @@ internal fun YouTubeSettingsContent(
                 }
                 else -> {
                     SettingsActionRow(
-                        title = "Sign In",
+                        title = stringResource(R.string.onetube_settings_sign_in),
                         subtitle = state.error ?: "Get a code to enter at youtube.com/activate",
                         onClick = viewModel::startSignIn,
                         leadingIcon = Icons.Default.Login,
@@ -146,8 +146,8 @@ internal fun YouTubeSettingsContent(
 
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_header)) {
             SettingsToggleRow(
-                title = "Clock",
-                subtitle = "Show the time in the OneTube header",
+                title = stringResource(R.string.onetube_settings_clock),
+                subtitle = stringResource(R.string.onetube_settings_show_the_time_in_the_onetube_header),
                 checked = clockOn,
                 onToggle = {
                     clockOn = !clockOn
@@ -167,8 +167,8 @@ internal fun YouTubeSettingsContent(
 
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_playback)) {
             SettingsToggleRow(
-                title = "Thumbnail Previews",
-                subtitle = "Play a preview when you pause on a OneTube video",
+                title = stringResource(R.string.onetube_settings_thumbnail_previews),
+                subtitle = stringResource(R.string.onetube_settings_play_a_preview_when_you_pause_on_a),
                 checked = videoPreviews,
                 onToggle = {
                     videoPreviews = !videoPreviews
@@ -177,8 +177,8 @@ internal fun YouTubeSettingsContent(
             )
             if (videoPreviews) {
                 SettingsToggleRow(
-                    title = "Thumbnail Previews Play with Sound",
-                    subtitle = "Off plays previews muted",
+                    title = stringResource(R.string.onetube_settings_thumbnail_previews_play_with_sound),
+                    subtitle = stringResource(R.string.onetube_settings_off_plays_previews_muted),
                     checked = previewSound,
                     onToggle = {
                         previewSound = !previewSound
@@ -187,8 +187,8 @@ internal fun YouTubeSettingsContent(
                 )
             }
             SettingsToggleRow(
-                title = "Automatically Select Subtitles",
-                subtitle = "Start OneTube videos with your preferred subtitles when available",
+                title = stringResource(R.string.onetube_settings_automatically_select_subtitles),
+                subtitle = stringResource(R.string.onetube_settings_start_onetube_videos_with_your_preferred_subtitles_when),
                 checked = autoSubtitles,
                 onToggle = {
                     autoSubtitles = !autoSubtitles
@@ -196,14 +196,14 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Content Region",
-                subtitle = "The country whose videos show in News and Live. Automatic follows this device.",
+                title = stringResource(R.string.onetube_settings_content_region),
+                subtitle = stringResource(R.string.onetube_settings_the_country_whose_videos_show_in_news_and),
                 value = contentRegionLabel(contentRegion),
                 onClick = { showContentRegion = true }
             )
             SettingsActionRow(
-                title = "Posters per Row",
-                subtitle = "How many videos fit across OneTube rows and grids",
+                title = stringResource(R.string.onetube_settings_posters_per_row),
+                subtitle = stringResource(R.string.onetube_settings_how_many_videos_fit_across_onetube_rows_and),
                 value = "$posterColumns",
                 onClick = {
                     posterColumns = if (posterColumns >= 5) 3 else posterColumns + 1
@@ -211,8 +211,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Autoplay Next Video",
-                subtitle = "When a video ends, play a related video, or the next one in the list",
+                title = stringResource(R.string.onetube_settings_autoplay_next_video),
+                subtitle = stringResource(R.string.onetube_settings_when_a_video_ends_play_a_related_video),
                 checked = autoplay,
                 onToggle = {
                     autoplay = !autoplay
@@ -221,7 +221,7 @@ internal fun YouTubeSettingsContent(
             )
             com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
             SettingsActionRow(
-                title = "Device Compatibility",
+                title = stringResource(R.string.onetube_settings_device_compatibility),
                 subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),
                 value = YouTubeSettings.compatibilityLabel(context, compatibility),
                 onClick = {
@@ -235,7 +235,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Video Format",
+                title = stringResource(R.string.onetube_settings_video_format),
                 subtitle = if (YouTubeSettings.compatibilityActive(context))
                     "Auto uses H.264 on this device for smoother playback. Pick H.264 if video stutters."
                 else "Auto prefers VP9, then H.264, and leaves AV1 for last. Pick H.264 if video stutters.",
@@ -257,7 +257,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Default Quality",
+                title = stringResource(R.string.onetube_settings_default_quality),
                 subtitle = if (quality <= 0 && YouTubeSettings.compatibilityActive(context))
                     "Auto currently starts at ${YouTubeSettings.compatibilityMaxHeight(context)}p on this device. You can still change it in the player."
                 else "The video size to start at. You can still change it in the player.",
@@ -286,8 +286,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Volume Offset",
-                subtitle = "Makes OneTube quieter or louder than the other sections. Negative is quieter.",
+                title = stringResource(R.string.onetube_settings_volume_offset),
+                subtitle = stringResource(R.string.onetube_settings_makes_onetube_quieter_or_louder_than_the_other),
                 value = YouTubeSettings.volumeOffsetLabel(volumeOffset),
                 onClick = {
                     val choices = YouTubeSettings.volumeOffsetChoices
@@ -298,12 +298,12 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = "DeArrow",
-            subtitle = "Community-written titles and thumbnails in place of clickbait. Takes effect the next time a page loads."
+            title = stringResource(R.string.onetube_settings_dearrow),
+            subtitle = stringResource(R.string.onetube_settings_community_written_titles_and_thumbnails_in_place_of)
         ) {
             SettingsToggleRow(
-                title = "Better Titles",
-                subtitle = "Plain titles where the community has written one",
+                title = stringResource(R.string.onetube_settings_better_titles),
+                subtitle = stringResource(R.string.onetube_settings_plain_titles_where_the_community_has_written_one),
                 checked = deTitles,
                 onToggle = {
                     deTitles = !deTitles
@@ -311,8 +311,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Better Thumbnails",
-                subtitle = "Thumbnails picked from the video itself",
+                title = stringResource(R.string.onetube_settings_better_thumbnails),
+                subtitle = stringResource(R.string.onetube_settings_thumbnails_picked_from_the_video_itself),
                 checked = deThumbs,
                 onToggle = {
                     deThumbs = !deThumbs
@@ -323,11 +323,11 @@ internal fun YouTubeSettingsContent(
 
         SettingsGroupCard(
             title = stringResource(R.string.onetube_settings_feeds),
-            subtitle = "Leave things out of the OneTube page. History always shows everything you've watched."
+            subtitle = stringResource(R.string.onetube_settings_leave_things_out_of_the_onetube_page_history)
         ) {
             SettingsToggleRow(
-                title = "Hide Shorts",
-                subtitle = "Short vertical videos",
+                title = stringResource(R.string.onetube_settings_hide_shorts),
+                subtitle = stringResource(R.string.onetube_settings_short_vertical_videos),
                 checked = hideShorts,
                 onToggle = {
                     hideShorts = !hideShorts
@@ -335,8 +335,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Hide Watched Videos",
-                subtitle = "Videos you've mostly watched, on this device or on your account",
+                title = stringResource(R.string.onetube_settings_hide_watched_videos),
+                subtitle = stringResource(R.string.onetube_settings_videos_you_ve_mostly_watched_on_this_device),
                 checked = hideWatched,
                 onToggle = {
                     hideWatched = !hideWatched
@@ -344,8 +344,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Hide Upcoming Videos",
-                subtitle = "Premieres and streams that haven't started, which can't be played yet",
+                title = stringResource(R.string.onetube_settings_hide_upcoming_videos),
+                subtitle = stringResource(R.string.onetube_settings_premieres_and_streams_that_haven_t_started_which),
                 checked = hideUpcoming,
                 onToggle = {
                     hideUpcoming = !hideUpcoming
@@ -355,14 +355,14 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = "Hidden Words and Channels",
-            subtitle = "Videos with these words in the title or channel name, and these channels, stay off the OneTube page"
+            title = stringResource(R.string.onetube_settings_hidden_words_and_channels),
+            subtitle = stringResource(R.string.onetube_settings_videos_with_these_words_in_the_title_or)
         ) {
             // The keyboard only opens once you choose to type, not when you scroll past the field.
             if (!addingWord) {
                 SettingsActionRow(
-                    title = "Add a Word or Phrase",
-                    subtitle = "Press OK to type one",
+                    title = stringResource(R.string.onetube_settings_add_a_word_or_phrase),
+                    subtitle = stringResource(R.string.onetube_settings_press_ok_to_type_one),
                     onClick = { addingWord = true }
                 )
             } else {
@@ -381,7 +381,7 @@ internal fun YouTubeSettingsContent(
                     value = newWord,
                     onValueChange = { newWord = it },
                     singleLine = true,
-                    label = { Text("Type a word or phrase, then press Done") },
+                    label = { Text(stringResource(R.string.onetube_settings_type_a_word_or_phrase_then_press_done)) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = {
                         YouTubeSettings.addHiddenKeyword(context, newWord)
@@ -405,7 +405,7 @@ internal fun YouTubeSettingsContent(
             hiddenWords.forEach { word ->
                 SettingsActionRow(
                     title = word,
-                    subtitle = "Press OK to stop hiding this word",
+                    subtitle = stringResource(R.string.onetube_settings_press_ok_to_stop_hiding_this_word),
                     onClick = {
                         YouTubeSettings.removeHiddenKeyword(context, word)
                         hiddenWords = YouTubeSettings.hiddenKeywords(context)
@@ -415,7 +415,7 @@ internal fun YouTubeSettingsContent(
             hiddenChannels.forEach { (id, name) ->
                 SettingsActionRow(
                     title = name,
-                    subtitle = "Hidden channel. Press OK to show it again",
+                    subtitle = stringResource(R.string.onetube_settings_hidden_channel_press_ok_to_show_it_again),
                     onClick = {
                         YouTubeSettings.unhideChannel(context, id)
                         hiddenChannels = YouTubeSettings.hiddenChannels(context)
@@ -424,7 +424,7 @@ internal fun YouTubeSettingsContent(
             }
             if (hiddenWords.isEmpty() && hiddenChannels.isEmpty()) {
                 Text(
-                    text = "Nothing hidden yet. Hide a channel from the OneTube panel in the player.",
+                    text = stringResource(R.string.onetube_settings_nothing_hidden_yet_hide_a_channel_from_the),
                     style = MaterialTheme.typography.bodyMedium,
                     color = NuvioTheme.colors.TextSecondary,
                     modifier = Modifier.padding(vertical = NuvioTheme.spacing.sm)
@@ -434,11 +434,11 @@ internal fun YouTubeSettingsContent(
 
         SettingsGroupCard(
             title = stringResource(R.string.onetube_settings_tabs),
-            subtitle = "Choose which tabs show along the top of the OneTube page"
+            subtitle = stringResource(R.string.onetube_settings_choose_which_tabs_show_along_the_top_of)
         ) {
             SettingsToggleRow(
-                title = "Open on the Last Tab Used",
-                subtitle = "Off: the page always opens on the first tab",
+                title = stringResource(R.string.onetube_settings_open_on_the_last_tab_used),
+                subtitle = stringResource(R.string.onetube_settings_off_the_page_always_opens_on_the_first),
                 checked = rememberTab,
                 onToggle = {
                     rememberTab = !rememberTab
@@ -446,8 +446,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Change the Order",
-                subtitle = "Pick a tab, then move it up or down",
+                title = stringResource(R.string.onetube_settings_change_the_order),
+                subtitle = stringResource(R.string.onetube_settings_pick_a_tab_then_move_it_up_or),
                 onClick = { reordering = true }
             )
             if (reordering) {
@@ -463,8 +463,8 @@ internal fun YouTubeSettingsContent(
             }
             if (!reordering) {
                 SettingsActionRow(
-                    title = "Shown Tabs",
-                    subtitle = "Pick which tabs show along the top",
+                    title = stringResource(R.string.onetube_settings_shown_tabs),
+                    subtitle = stringResource(R.string.onetube_settings_pick_which_tabs_show_along_the_top),
                     value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
                     onClick = { pickingTabs = true }
                 )
@@ -473,11 +473,11 @@ internal fun YouTubeSettingsContent(
 
         SettingsGroupCard(
             title = stringResource(R.string.onetube_settings_sponsorblock),
-            subtitle = "Skips parts of videos that viewers have marked, such as sponsor reads"
+            subtitle = stringResource(R.string.onetube_settings_skips_parts_of_videos_that_viewers_have_marked)
         ) {
             SettingsToggleRow(
-                title = "Skip Marked Segments",
-                subtitle = "Jumps past them and shows what was skipped",
+                title = stringResource(R.string.onetube_settings_skip_marked_segments),
+                subtitle = stringResource(R.string.onetube_settings_jumps_past_them_and_shows_what_was_skipped),
                 checked = sponsorOn,
                 onToggle = {
                     sponsorOn = !sponsorOn
@@ -486,8 +486,8 @@ internal fun YouTubeSettingsContent(
             )
             if (sponsorOn) {
                 SettingsToggleRow(
-                    title = "Ask Before Skipping",
-                    subtitle = "Shows a card when a marked part starts; press OK to skip it",
+                    title = stringResource(R.string.onetube_settings_ask_before_skipping),
+                    subtitle = stringResource(R.string.onetube_settings_shows_a_card_when_a_marked_part_starts),
                     checked = sponsorAsk,
                     onToggle = {
                         sponsorAsk = !sponsorAsk
@@ -495,7 +495,7 @@ internal fun YouTubeSettingsContent(
                     }
                 )
                 SettingsToggleRow(
-                    title = "Show a Notice When Skipping",
+                    title = stringResource(R.string.onetube_settings_show_a_notice_when_skipping),
                     subtitle = "A short message such as \"Skipped: Sponsor\"",
                     checked = sponsorNotice,
                     onToggle = {
@@ -506,8 +506,8 @@ internal fun YouTubeSettingsContent(
             }
             if (sponsorOn) {
                 SettingsActionRow(
-                    title = "What to Skip",
-                    subtitle = "Pick which kinds of marked segments are skipped",
+                    title = stringResource(R.string.onetube_settings_what_to_skip),
+                    subtitle = stringResource(R.string.onetube_settings_pick_which_kinds_of_marked_segments_are_skipped),
                     value = "${YouTubeSettings.sponsorCategories.count { it.first in categories }} of ${YouTubeSettings.sponsorCategories.size}",
                     onClick = { pickingSkips = true }
                 )
@@ -517,8 +517,8 @@ internal fun YouTubeSettingsContent(
 
     if (pickingTabs) {
         SettingsMultiChoiceDialog(
-            title = "Shown Tabs",
-            subtitle = "At least one tab has to stay on",
+            title = stringResource(R.string.onetube_settings_shown_tabs),
+            subtitle = stringResource(R.string.onetube_settings_at_least_one_tab_has_to_stay_on),
             options = tabOrder.map { tab ->
                 SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) "Needs a signed-in account" else null)
             },
@@ -536,7 +536,7 @@ internal fun YouTubeSettingsContent(
 
     if (pickingSkips) {
         SettingsMultiChoiceDialog(
-            title = "What to Skip",
+            title = stringResource(R.string.onetube_settings_what_to_skip),
             options = YouTubeSettings.sponsorCategories.map { (key, label) -> SettingsPickerOption(key, label) },
             selectedValues = YouTubeSettings.sponsorCategories.map { it.first }.filter { it in categories },
             onValuesSelected = { keys ->
@@ -550,8 +550,8 @@ internal fun YouTubeSettingsContent(
 
     if (showContentRegion) {
         SettingsSingleChoiceDialog(
-            title = "Content Region",
-            subtitle = "Which country's videos appear in News and Live",
+            title = stringResource(R.string.onetube_settings_content_region),
+            subtitle = stringResource(R.string.onetube_settings_which_country_s_videos_appear_in_news_and),
             options = contentRegionChoices(),
             selectedValue = contentRegion,
             onOptionSelected = { region ->
