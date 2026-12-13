@@ -28,4 +28,5 @@
     <string name="iptv_player_notice_pause_failed">"This channel couldn\'t be recorded to pause it, so it\'s back to live"</string>
     <string name="iptv_player_notice_torrent_only">"This title is only available as a peer-to-peer torrent, which list channels can\'t play yet"</string>
     <string name="iptv_player_notice_switched_same_game">"%1$s isn\'t working right now. Switched to %2$s, showing the same game."</string>
+    <string name="iptv_player_notice_thumbs_paused">"Seek thumbnails paused to keep playback smooth (low memory)"</string>
 </resources>
