@@ -336,7 +336,7 @@ internal object LiveTvRepository {
     fun playlistsWithOwnGuide(playlists: List<PlaylistSource>): Set<String> =
         playlists.filter { it.isXtream || it.isStalker || !embeddedEpgUrls[it.id].isNullOrEmpty() || hasAddonGuide(it) }.mapTo(HashSet()) { it.id }
 
-    fun addXtream(name: String, server: String, username: String, password: String, importVod: Boolean = false, importLive: Boolean = true, epgUrl: String = ""): String {
+    fun addXtream(name: String, server: String, username: String, password: String, importVod: Boolean = false, importLive: Boolean = true, epgUrl: String = "", backupHosts: List<String> = emptyList()): String {
         val id = newId()
         val fromLink = PlaylistSource.credentialsFromLink(server)
         val user = username.trim().ifBlank { fromLink?.first.orEmpty() }
@@ -346,6 +346,7 @@ internal object LiveTvRepository {
                 id = id, name = name.ifBlank { "Xtream" }, url = "",
                 xtreamServer = PlaylistSource.cleanXtreamServer(server),
                 xtreamUsername = user, xtreamPassword = pass,
+                xtreamBackupHosts = backupHosts,
                 importVod = importVod, importLive = importLive
             )
         }
@@ -963,6 +964,7 @@ internal object LiveTvRepository {
         }
         val e = viaApi.exceptionOrNull()
         if (e is XtreamLoginError) throw e
+        if (e is HttpStatusException && (e.code == 401 || e.code == 403)) throw e
         if (e is kotlinx.coroutines.CancellationException) throw e
         // The panel's API failed: the plain playlist link usually still works.
         REPORT.add("Playlist \"${pl.name}\": the Xtream API didn't answer (${e?.message?.take(120) ?: "no reason given"}); trying the plain playlist link")

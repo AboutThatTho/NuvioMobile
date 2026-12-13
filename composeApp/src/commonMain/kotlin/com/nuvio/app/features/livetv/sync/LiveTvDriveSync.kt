@@ -12,6 +12,7 @@ import com.nuvio.app.features.livetv.data.UsenetBackupCompatibility
 import com.nuvio.app.features.livetv.data.asString
 import com.nuvio.app.features.livetv.data.exportForSync
 import com.nuvio.app.features.livetv.data.exportForBackup
+import com.nuvio.app.features.livetv.data.projectXtreamBackupHosts
 import com.nuvio.app.features.livetv.data.withDeviceSettingsBackup
 import com.nuvio.app.features.livetv.data.importBackupFile
 import com.nuvio.app.features.livetv.data.liveTvJson
@@ -263,14 +264,14 @@ internal object LiveTvDriveSync {
         emptyRefused = false
         _state.value = _state.value.copy(busy = true, message = if (force) "Backing up…" else null)
         val result = runCatching {
-            var data = prefs.exportForSync()
+            var data = projectXtreamBackupHosts(prefs.exportForSync())
             var savedDeviceSettings = readBase()
             val removedHere = prefs.removedSourceIds()
             val hash0 = store.sha256(data.toString())
             if (!force && hash0 == store.getString(KEY_LAST_HASH)) return@runCatching false
             // Another device saved since we last synced: combine its changes with ours first.
             if (!replaceRemote) remoteCopy(token)?.let { remote ->
-                val remoteData = remote.optJSONObject("data")
+                val remoteData = remote.optJSONObject("data")?.let { projectXtreamBackupHosts(it) }
                 savedDeviceSettings = remoteData
                 val base = readBase()
                 if (remoteData != null && remoteData.toString() != base?.toString()) {
@@ -346,13 +347,13 @@ internal object LiveTvDriveSync {
             val json = remoteCopy(token) ?: return@runCatching null
             val savedAt = json.optLong("savedAt")
             val fromThisDevice = json.optString("deviceId") == deviceId
-            val remoteData = json.optJSONObject("data") ?: return@runCatching false
+            val remoteData = json.optJSONObject("data")?.let { projectXtreamBackupHosts(it) } ?: return@runCatching false
             val base = readBase()
             if (!force && (fromThisDevice || remoteData.toString() == base?.toString())) return@runCatching false
             // A saved copy with no playlists or guides: never let it empty this device.
             if (!prefs.syncHasSources(remoteData) && !explicitBackup) return@runCatching null
             val data = if (force) remoteData
-            else merge(base, local = prefs.exportForSync(), remote = remoteData, localWinsWithoutBase = false, removedHere = prefs.removedSourceIds())
+            else merge(base, local = projectXtreamBackupHosts(prefs.exportForSync()), remote = remoteData, localWinsWithoutBase = false, removedHere = prefs.removedSourceIds())
             applyLocally(data, explicitBackup)
             store.putLong(KEY_APPLIED_AT, savedAt)
             store.putLong(KEY_LAST_SYNC, LiveTvClock.nowMs())
@@ -389,7 +390,7 @@ internal object LiveTvDriveSync {
                 val before = prefs.exportForBackup()
                 val restored = importBackupFile(LiveTvBackup.envelope(data, 0L, "", "").toString(), prefs, repository::reloadAfterSync).getOrThrow()
                 LiveTvBackupApply.Applied(LiveTvBackup.changedKeys(before, prefs.exportForBackup()), restored.changedPlaylists)
-            } else LiveTvBackupApply.apply(data, prefs, repository::reloadAfterSync)
+            } else LiveTvBackupApply.apply(projectXtreamBackupHosts(data, playlistsBefore), prefs, repository::reloadAfterSync)
             com.nuvio.app.features.livetv.model.PlaylistServerChanges.lines(playlistsBefore, prefs.currentPlaylists())
                 .forEach { com.nuvio.app.features.livetv.model.LiveTvLoadReport.add(it) }
             com.nuvio.app.features.livetv.model.LiveTvLoadReport.add(if (applied.changedAnything) "Sync: applied a saved setup to this phone" else "Sync: the saved setup is the same as this phone's; nothing to reload")

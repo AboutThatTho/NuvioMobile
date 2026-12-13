@@ -153,7 +153,7 @@ internal class XtreamClient(
         val url = "$host/xmltv.php?username=" + user.encodeURLParameter() + "&password=" + pass.encodeURLParameter()
         return get(url, userAgent, requestTimeoutMs = 30_000, socketTimeoutMs = 15_000) { response ->
             val code = response.status.value
-            if (code !in 200..299) error(httpError(code))
+            if (code !in 200..299) throw HttpStatusException(code, httpError(code))
             val channel = response.bodyAsChannel()
             val buf = ByteArray(maxBytes)
             var n = 0
@@ -376,7 +376,7 @@ internal class XtreamClient(
     suspend fun getText(url: String, userAgent: String, maxBytes: Int = API_MAX_BYTES): String =
         get(url, userAgent) { response ->
             val code = response.status.value
-            if (code !in 200..299) error(httpError(code))
+            if (code !in 200..299) throw HttpStatusException(code, httpError(code))
             val text = readBoundedResponseBody(response.bodyAsChannel(), response.contentLength(), maxBytes)
             if (text.isEmpty()) error("Empty response")
             text
