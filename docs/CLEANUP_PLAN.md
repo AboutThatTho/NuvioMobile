@@ -701,8 +701,11 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Multiview (`0a5aca2`, 51 strings, new `strings_iptv_multiview.xml`), Live TV search and backup channel menu
         (`9919575`), Fix match and the guide's display panel (`e93970d`), Recordings and the new-recording dialog (`e0a5679`):
         about 100 places in 10 files.
-  - [ ] Still left: CloudSyncHost, CrashReportActivity, SportsRepository, OnDemand (play, search, downloads) and a
-        few one-offs; "Unassigned channels" in `LiveTvGuideScreen.kt` (inside an `if`, which the script misses).
+  - [x] (`a16bb3665`) Setup Sync, crash report, the guide's unassigned channels and Assign EPG panel, Live TV home
+        row, On Demand play and search, icon setting, player "Up next in", calendar bell: 40 strings.
+  - [x] (`ab373238f`) The rename/number/group dialog in search and the backup menu shares `iptv_channel_edit_*`.
+  - [ ] Still left: notices, error messages and player-controller text built outside the screens (they need a
+        `Context` passed in, so each is a small code change), plus SportsRepository's labels.
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
@@ -973,7 +976,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       takes focus but draws none (`HeroCarousel.kt`, same in NuvioTV dev). Upstream; report rather than patch.
 - [x] (`fd9acdc`) Grid Home: the top bar (gear, bell, score) could not be reached by remote; Up from the hero went to
       the profile button and Right went back into the hero. Up from the hero now enters the top bar.
-- [ ] Grid Home: the top bar is drawn over the posters as the grid scrolls ("Trending" and the clock overlap).
+- [x] (`a3b750f63`) Grid Home: the top bar was drawn over the posters as the grid scrolled. It now fades out while
+      the grid is scrolled and comes back at the top or on focus. Classic not checked.
 - [ ] Settings pages (e.g. Layout): the content list's scroll arrows sit over the first/last row's text. Upstream
       `SettingsScrollIndicators.kt`, same in NuvioTV; the sidebar got its own strip in `6703078`.
 - [ ] Upstream (NuvioTV has it too): `runCatching { requestFocus() }.isSuccess` in ContinueWatchingSection,
@@ -1007,7 +1011,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       head them in sentence case. Pick one (Step 6 consistency).
 - [ ] Flaky: `LiveTvSetupChangesTest` "native edit during subscription follows the initial snapshot…" timed out
       (5 s wait) once in a full run on Dec 13, passed 3 times on its own. The class's other failure is a known one.
-- [ ] Guide display panel: the "Background color" row's value ("Match Theme") sits lower than its label.
+- [x] (`e52c2e111`) Guide display panel: the "Background color" row looked misaligned. It was cut off by the
+      list's fixed height; the list now fades at the bottom edge while there is more below.
 - [ ] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
       (FileNotFoundException, its DataStore file locked by another reader), passed 3 times on its own.
 - [ ] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong.
@@ -1037,6 +1042,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-13 | 6 | Grid Home: top bar fades while the grid is scrolled | `a3b750f63` |
+| 2026-12-13 | 6 | Guide display panel: text in strings; cut-off row fades | `e52c2e111` |
+| 2026-12-13 | 6 | Text: one set of strings for the channel edit dialog | `ab373238f` |
+| 2026-12-13 | 6 | Text: Setup Sync, crash report, Assign EPG, On Demand and more (40 strings) | `a16bb3665` |
 | 2026-12-13 | 6 | Text: Recordings and the new-recording dialog | `e0a5679` |
 | 2026-12-13 | 6 | Text: Fix match and the guide's display panel | `e93970d` |
 | 2026-12-13 | 6 | Text: Live TV search and backup channel menu | `9919575` |
