@@ -693,7 +693,8 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         values (counts, names) is still in code.
   - [x] Live TV quick settings panel (`LiveTvGearPanel.kt`): 30 places, 30 strings in `strings_iptv_settings.xml`.
   - [x] Calendar (`CalendarScreen.kt`, `CalendarLiveMenu.kt`): 22 places, 21 strings in the new `strings_iptv_calendar.xml`.
-  - [ ] Live TV player, Settings pages and the rest (about 400 places in 30 files, Dec 13 count; the
+  - [x] Live TV player (`LiveTvPlayerScreen.kt`, `LiveTvPlayerPanel.kt`, `LiveTvOverlayMode.kt`): 24 places, 17 strings in `strings_iptv_player.xml`.
+  - [ ] Settings pages and the rest (about 400 places in 30 files, Dec 13 count; the
         Settings pages YouTube, Sports, Side menu and Button capture hold over half).
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
@@ -1010,7 +1011,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 6 | Text: Calendar's fixed text in string resources; one flaky test noted | this commit |
+| 2026-12-13 | 6 | Text: the Live TV player's fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: Calendar's fixed text in string resources; one flaky test noted | `f51be7e` |
 | 2026-12-13 | 6 | Text: the Live TV quick settings panel's fixed text in string resources | `23447cb` |
 | 2026-12-13 | 6 | Text: the Live TV guide's fixed text in string resources; failing unit tests listed | `63f2b9b` |
 | 2026-12-13 | 0 | Unit tests compile again; 3 GB test heap (the run hung out of memory) | `86a9cbf`, `8f23898` |

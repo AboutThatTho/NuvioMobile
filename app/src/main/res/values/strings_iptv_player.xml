@@ -7,4 +7,21 @@
     <string name="iptv_gear_screen_size">"Screen size"</string>
     <string name="iptv_gear_sleep_timer">"Sleep timer"</string>
     <string name="iptv_gear_stream_info">"Stream info"</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">"OK to play now · Back to stop"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_subtitles">"Subtitles"</string>
+    <string name="iptv_player_no_tracks_available">"No tracks available"</string>
+    <string name="iptv_player_off">"Off"</string>
+    <string name="iptv_player_backups">"Backups"</string>
+    <string name="iptv_player_watching">"Watching"</string>
+    <string name="iptv_player_stops_playback_after">"Stops playback after"</string>
+    <string name="iptv_player_tv_guide">"TV Guide"</string>
+    <string name="iptv_player_no_channels_here_yet">"No channels here yet"</string>
+    <string name="iptv_player_watching_caps">"WATCHING"</string>
+    <string name="iptv_player_clear">"Clear"</string>
+    <string name="iptv_player_close">"Close"</string>
+    <string name="iptv_player_no_program_information">"No program information"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_no_program_information_for_this_channel">"No program information for this channel"</string>
 </resources>

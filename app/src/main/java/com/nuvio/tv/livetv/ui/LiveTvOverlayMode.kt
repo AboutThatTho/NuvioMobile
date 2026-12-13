@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -693,7 +695,7 @@ private fun OverlayModeContent(
                 )
                 Spacer(Modifier.height(16.dp))
                 LiveFocusRow(modifier = Modifier.focusRequester(close), onClick = back) { f ->
-                    LiveText("Close", color = focusedTextColor(f))
+                    LiveText(stringResource(R.string.iptv_player_close), color = focusedTextColor(f))
                 }
             }
         }
@@ -968,7 +970,7 @@ private fun SchedulePreview(channel: LiveChannel, list: List<EpgProgram>, now: L
         }
         Spacer(Modifier.height(8.dp))
         if (shown.isEmpty()) {
-            LiveText("No program information", color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
+            LiveText(stringResource(R.string.iptv_player_no_program_information), color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
         }
         shown.forEach { p ->
             val live = now >= p.startMs && now < p.stopMs
@@ -987,7 +989,7 @@ private fun SchedulePreview(channel: LiveChannel, list: List<EpgProgram>, now: L
                 if (live) {
                     Spacer(Modifier.width(6.dp))
                     LiveText(
-                        "LIVE",
+                        stringResource(R.string.iptv_player_live),
                         modifier = Modifier
                             .border(1.dp, color.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
                             .padding(horizontal = 5.dp, vertical = 1.dp),
@@ -1026,7 +1028,7 @@ private fun SchedulePanel(
             }
         }
         if (rows.isEmpty()) {
-            LiveText("No program information for this channel", color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
+            LiveText(stringResource(R.string.iptv_player_no_program_information_for_this_channel), color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
         }
         LazyColumn(state = state, modifier = Modifier.fillMaxSize()) {
             itemsIndexed(rows) { i, row ->
@@ -1073,7 +1075,7 @@ private fun SchedulePanel(
                             if (live) {
                                 Spacer(Modifier.width(6.dp))
                                 LiveText(
-                                    "LIVE",
+                                    stringResource(R.string.iptv_player_live),
                                     modifier = Modifier
                                         .border(1.dp, colors.text.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
                                         .padding(horizontal = 5.dp, vertical = 1.dp),
@@ -1288,7 +1290,7 @@ private fun BackupFlyoutContent(
         PanelHeader {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    LiveText("Backups", size = osp(17f), weight = FontWeight.SemiBold)
+                    LiveText(stringResource(R.string.iptv_player_backups), size = osp(17f), weight = FontWeight.SemiBold)
                     if (gameTitle.isNotBlank() && gameChannels.isNotEmpty()) LiveText(
                         androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_also_showing, gameTitle),
                         color = NuvioTheme.colors.TextSecondary, size = osp(11f), maxLines = 1

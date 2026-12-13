@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -774,12 +776,12 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.GridView, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText("TV Guide", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText(stringResource(R.string.iptv_player_tv_guide), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
         if (recent.isEmpty()) item(key = "empty") {
             Box(Modifier.height(TILE_H).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                LiveText("No channels here yet", size = 11.sp, color = colors.TextTertiary)
+                LiveText(stringResource(R.string.iptv_player_no_channels_here_yet), size = 11.sp, color = colors.TextTertiary)
             }
         }
         recent.forEachIndexed { i, r ->
@@ -794,7 +796,7 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
                         {
                             if (showNumber) LiveText("${r.channel.number}", size = 9.sp, weight = FontWeight.Bold, color = fgDim)
                             Spacer(Modifier.weight(1f))
-                            if (watching) LiveText("WATCHING", size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else LIVE_RED)
+                            if (watching) LiveText(stringResource(R.string.iptv_player_watching_caps), size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else LIVE_RED)
                         }
                     } else null
                 ) {
@@ -812,7 +814,7 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.DeleteSweep, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText("Clear", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText(stringResource(R.string.iptv_player_clear), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
     }
@@ -852,7 +854,7 @@ private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, u
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.GridView, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText("TV Guide", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText(stringResource(R.string.iptv_player_tv_guide), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
         games.forEachIndexed { i, g ->
@@ -873,7 +875,7 @@ private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, u
                             size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else if (live) LIVE_RED else fgDim
                         )
                         Spacer(Modifier.weight(1f))
-                        if (g.watching) LiveText("WATCHING", size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else colors.Secondary)
+                        if (g.watching) LiveText(stringResource(R.string.iptv_player_watching_caps), size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else colors.Secondary)
                     }
                 ) {
                     Spacer(Modifier.height(8.dp))
