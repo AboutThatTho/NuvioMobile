@@ -231,6 +231,8 @@ private fun LiveTvGuideScreenBody(
     onOpenSportsGame: (String) -> Unit = {},
     viewModel: LiveTvViewModel = hiltViewModel()
 ) {
+    // Notices are shown from click handlers, where stringResource can't be read.
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     // Full screen happens right here, TiviMate style: the same video view grows from the
     // preview window to the whole screen and back. The picture never moves to a different
     // view, which is what froze it (or left it loading) on some TVs.
@@ -399,7 +401,7 @@ private fun LiveTvGuideScreenBody(
                 fullscreenShown = false
                 fullscreenComing = false
                 com.nuvio.tv.livetv.sports.SportsWatchLaunch.cancelSingleHandoff(handoff)
-                com.nuvio.tv.livetv.record.LiveTvNotice.show("This stream is no longer available for this profile.")
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_stream_gone))
                 return@LaunchedEffect
             }
             viewModel.preview(channel)
@@ -606,7 +608,7 @@ private fun LiveTvGuideScreenBody(
                 groupVisibilityFocus = null
                 jumpToGroup(keep?.id ?: savedGroups.defaultGroupId)
             } catch (_: java.io.IOException) {
-                com.nuvio.tv.livetv.record.LiveTvNotice.show("Could not save group visibility. Try again.")
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_visibility_not_saved))
             } finally {
                 savingGroupVisibility = false
             }
@@ -2425,7 +2427,7 @@ private fun LiveTvGuideScreenBody(
                 onRemoveRecent = {
                     viewModel.removeFromRecent(target.channel.key)
                     menuTarget = null
-                    com.nuvio.tv.livetv.record.LiveTvNotice.show("Removed from recently watched")
+                    com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_removed_recent))
                 },
                 now = now,
                 onDismiss = { menuTarget = null },
@@ -2745,7 +2747,7 @@ private fun LiveTvGuideScreenBody(
                         add("Clear recently watched" to {
                             groupMenu = null
                             viewModel.clearRecent()
-                            com.nuvio.tv.livetv.record.LiveTvNotice.show("Recently watched cleared")
+                            com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_recent_cleared))
                         })
                         return@buildList
                     }
@@ -2784,7 +2786,7 @@ private fun LiveTvGuideScreenBody(
                         groupMenu = null
                         val list = viewModel.channelsInGroup(g.id)
                         if (list.isEmpty()) {
-                            com.nuvio.tv.livetv.record.LiveTvNotice.show("No channels in ${g.title}")
+                            com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_no_channels_in, g.title))
                         } else {
                             if (ui.selectedGroupId != g.id) viewModel.selectGroup(g.id)
                             favoritesChannels = list
@@ -2800,7 +2802,7 @@ private fun LiveTvGuideScreenBody(
                         groupMenu = null
                         val list = viewModel.channelsInGroup(g.id)
                         if (list.isEmpty()) {
-                            com.nuvio.tv.livetv.record.LiveTvNotice.show("No channels in ${g.title}")
+                            com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_no_channels_in, g.title))
                         } else {
                             if (ui.selectedGroupId != g.id) viewModel.selectGroup(g.id)
                             copyPickChannels = list

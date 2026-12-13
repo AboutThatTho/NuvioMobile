@@ -125,4 +125,9 @@
     <string name="iptv_menu_dismiss">"Dismiss"</string>
     <string name="iptv_reminder_starting_in_a_minute">"Starting in a minute"</string>
     <string name="iptv_reminder_starting_now">"Starting now"</string>
+    <string name="iptv_guide_notice_stream_gone">"This stream is no longer available for this profile."</string>
+    <string name="iptv_guide_notice_visibility_not_saved">"Could not save group visibility. Try again."</string>
+    <string name="iptv_guide_notice_removed_recent">"Removed from recently watched"</string>
+    <string name="iptv_guide_notice_recent_cleared">"Recently watched cleared"</string>
+    <string name="iptv_guide_notice_no_channels_in">"No channels in %1$s"</string>
 </resources>
