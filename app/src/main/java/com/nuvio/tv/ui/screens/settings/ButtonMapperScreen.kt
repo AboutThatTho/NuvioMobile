@@ -133,12 +133,14 @@ internal fun ButtonMapperSettingsContent(
                         R.string.button_mapper_global_status_inactive
                     }
                 ),
-                subtitle = if (launcherSetup.isAccessibilityEnabled) {
-                    "Configured global button mappings work both inside Nuvio and while other apps are open when Android exposes the key."
-                } else {
-                    "While Accessibility Service is off, button mappings work inside Nuvio. Select to open Android Accessibility Settings for global support."
-                },
-                value = if (launcherSetup.isAccessibilityEnabled) "Active" else "Configure",
+                subtitle = stringResource(
+                    if (launcherSetup.isAccessibilityEnabled) R.string.button_mapper_global_status_active_hint
+                    else R.string.button_mapper_global_status_inactive_hint
+                ),
+                value = stringResource(
+                    if (launcherSetup.isAccessibilityEnabled) R.string.button_mapper_global_status_active_value
+                    else R.string.button_mapper_global_status_inactive_value
+                ),
                 onClick = launcherSetup.openAccessibilitySettings
             )
 

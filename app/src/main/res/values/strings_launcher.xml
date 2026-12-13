@@ -85,9 +85,9 @@
     
 <string name="button_mapper_delete_confirm_title">Delete Button Mapping?</string>
     
-<string name="button_mapper_global_status_active">Global button interception active (Accessibility)</string>
+<string name="button_mapper_global_status_active">Works everywhere (Accessibility on)</string>
     
-<string name="button_mapper_global_status_inactive">Foreground only — enable Accessibility Service for global button remapping</string>
+<string name="button_mapper_global_status_inactive">Works inside Nuvio only</string>
     
 <string name="button_mapper_home_customization_subtitle">When disabled, Home uses factory defaults (Single: Go to Top of Home, Double: Profile Switcher).</string>
     
@@ -478,4 +478,8 @@
     <string name="button_mapper_refresh">"Refresh"</string>
     <string name="button_mapper_confirm_this_operation">"Confirm this operation"</string>
     <string name="button_mapper_keep_current_configuration">"Keep current configuration"</string>
+    <string name="button_mapper_global_status_active_hint">"Configured global button mappings work both inside Nuvio and while other apps are open when Android exposes the key."</string>
+    <string name="button_mapper_global_status_inactive_hint">"While Accessibility Service is off, button mappings work inside Nuvio. Select to open Android Accessibility Settings for global support."</string>
+    <string name="button_mapper_global_status_active_value">"Active"</string>
+    <string name="button_mapper_global_status_inactive_value">"Configure"</string>
 </resources>
