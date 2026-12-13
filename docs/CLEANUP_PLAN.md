@@ -696,7 +696,9 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Live TV player (`LiveTvPlayerScreen.kt`, `LiveTvPlayerPanel.kt`, `LiveTvOverlayMode.kt`): 24 places, 17 strings in `strings_iptv_player.xml`.
   - [x] OneTube settings (`YouTubeSettingsContent.kt`): 68 places, 65 strings in `strings_youtube.xml`.
   - [x] Sports settings (`SportsSettingsContent.kt`): 44 places, 37 strings in `strings_sports_ui.xml`.
-  - [ ] Other Settings pages and the rest (about 400 places in 30 files, Dec 13 count; the
+  - [x] Side menu settings (`SideMenuSettingsContent.kt`): 34 places, 28 strings in `strings_iptv_settings.xml`.
+  - [x] Button Mapper (`ButtonMapperScreen.kt`, `ButtonCaptureDialog.kt`): 96 places, 82 strings in `strings_launcher.xml`.
+  - [ ] The rest: about 15 small Live TV files (recording dialog, multiview, search, fix match, backup menu…) (about 400 places in 30 files, Dec 13 count; the
         Settings pages YouTube, Sports, Side menu and Button capture hold over half).
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
@@ -1015,7 +1017,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 6 | Text: Sports settings' fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: Side menu settings' fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: Sports settings' fixed text in string resources | `10912b6` |
 | 2026-12-13 | 6 | Text: OneTube settings' fixed text in string resources | `4abe796` |
 | 2026-12-13 | 6 | Text: the Live TV player's fixed text in string resources | `b855f7d` |
 | 2026-12-13 | 6 | Text: Calendar's fixed text in string resources; one flaky test noted | `f51be7e` |
