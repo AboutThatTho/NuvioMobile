@@ -1,6 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -127,51 +130,68 @@ internal fun GuideGearPanel(
                 text.uppercase(), size = 10.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.5f),
                 modifier = Modifier.padding(start = 10.dp, top = 8.dp, bottom = 2.dp)
             )
-            Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
-                heading("Info panel")
+            // The options scroll inside 360dp; a row cut at the bottom edge looked misaligned (Dec 13), so the
+            // content fades out there while more of it is below.
+            val optionsScroll = rememberScrollState()
+            Column(
+                Modifier.heightIn(max = 360.dp)
+                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        if (optionsScroll.canScrollForward) {
+                            val fade = 36.dp.toPx()
+                            drawRect(
+                                Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = size.height - fade, endY = size.height),
+                                blendMode = androidx.compose.ui.graphics.BlendMode.DstOut
+                            )
+                        }
+                    }
+                    .verticalScroll(optionsScroll)
+            ) {
+                heading(stringResource(R.string.iptv_guide_gear_info_panel))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    toggle(Modifier.weight(1f).focusRequester(first), "Show info panel", "Off hides all of it", settings.showProgramDetails) {
+                    toggle(Modifier.weight(1f).focusRequester(first), stringResource(R.string.iptv_guide_gear_show_info_panel), stringResource(R.string.iptv_guide_gear_show_info_panel_hint), settings.showProgramDetails) {
                         onChange { it.copy(showProgramDetails = !it.showProgramDetails) }
                     }
-                    toggle(Modifier.weight(1f), "Poster", "Off: channel logo", settings.showPosters) {
+                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_poster), stringResource(R.string.iptv_guide_gear_poster_hint), settings.showPosters) {
                         onChange { it.copy(showPosters = !it.showPosters) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.CHANNEL, "Channel name & logo")
-                    part(Modifier.weight(1f), GuideInfoPart.TAGS, "Tags", "Live, catch-up")
+                    part(Modifier.weight(1f), GuideInfoPart.CHANNEL, stringResource(R.string.iptv_guide_gear_channel_name_logo))
+                    part(Modifier.weight(1f), GuideInfoPart.TAGS, stringResource(R.string.iptv_guide_gear_tags), stringResource(R.string.iptv_guide_gear_tags_hint))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.TITLE, "Show title")
-                    part(Modifier.weight(1f), GuideInfoPart.TIME, "Start – end time")
+                    part(Modifier.weight(1f), GuideInfoPart.TITLE, stringResource(R.string.iptv_guide_gear_show_title))
+                    part(Modifier.weight(1f), GuideInfoPart.TIME, stringResource(R.string.iptv_guide_gear_start_end_time))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.LEFT, "Time left")
-                    toggle(Modifier.weight(1f), "Episode number", null, settings.showEpisodeNumbers) {
+                    part(Modifier.weight(1f), GuideInfoPart.LEFT, stringResource(R.string.iptv_guide_gear_time_left))
+                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_episode_number), null, settings.showEpisodeNumbers) {
                         onChange { it.copy(showEpisodeNumbers = !it.showEpisodeNumbers) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.CATEGORY, "Category")
-                    toggle(Modifier.weight(1f), "Playlist name", null, settings.showPlaylistInInfo) {
+                    part(Modifier.weight(1f), GuideInfoPart.CATEGORY, stringResource(R.string.iptv_guide_gear_category))
+                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_playlist_name), null, settings.showPlaylistInInfo) {
                         onChange { it.copy(showPlaylistInInfo = !it.showPlaylistInInfo) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    part(Modifier.weight(1f), GuideInfoPart.PROGRESS, "Progress bar")
-                    part(Modifier.weight(1f), GuideInfoPart.DESCRIPTION, "Description")
+                    part(Modifier.weight(1f), GuideInfoPart.PROGRESS, stringResource(R.string.iptv_guide_gear_progress_bar))
+                    part(Modifier.weight(1f), GuideInfoPart.DESCRIPTION, stringResource(R.string.iptv_guide_gear_description))
                 }
-                heading("Layout")
+                heading(stringResource(R.string.iptv_guide_gear_layout))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    toggle(Modifier.weight(1f), "Preview window", "Small live video", settings.showPreview) {
+                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_preview_window), stringResource(R.string.iptv_guide_gear_preview_window_hint), settings.showPreview) {
                         onChange { it.copy(showPreview = !it.showPreview) }
                     }
-                    toggle(Modifier.weight(1f), "Smaller top", "More channels fit", settings.smallHeader) {
+                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_smaller_top), stringResource(R.string.iptv_guide_gear_smaller_top_hint), settings.smallHeader) {
                         onChange { it.copy(smallHeader = !it.smallHeader) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    toggle(Modifier.weight(1f), "24-hour clock", null, settings.use24HourClock) {
+                    toggle(Modifier.weight(1f), stringResource(R.string.iptv_guide_gear_clock_24h), null, settings.use24HourClock) {
                         onChange { it.copy(use24HourClock = !it.use24HourClock) }
                     }
                     GearRow(Modifier.weight(1f), onClick = {
@@ -245,7 +265,7 @@ internal fun GuideGearButton(modifier: Modifier = Modifier, onOpen: () -> Unit, 
     ) {
         androidx.tv.material3.Icon(
             androidx.compose.material.icons.Icons.Default.Settings,
-            contentDescription = "Guide display",
+            contentDescription = stringResource(R.string.iptv_guide_gear_cd_guide_display),
             tint = focusedTextColor(focused),
             modifier = Modifier.size(18.dp)
         )
@@ -260,10 +280,11 @@ internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> U
     val cell = liveCellColors(focused, Color.White.copy(alpha = 0.10f))
     val shape = RoundedCornerShape(10.dp)
     val tint = focusedTextColor(focused)
+    val label = stringResource(R.string.iptv_guide_gear_cd_multiview)
     Box(
         modifier.size(34.dp).clip(shape).background(cell.background)
             .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else GuideGlassEdge, shape)
-            .semantics { contentDescription = "Multiview" }
+            .semantics { contentDescription = label }
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { event ->
                 if (event.key == Key.DirectionDown) {
@@ -329,7 +350,7 @@ internal fun GuideRecordingsButton(modifier: Modifier = Modifier, onOpen: () -> 
     ) {
         androidx.tv.material3.Icon(
             androidx.compose.material.icons.Icons.Default.RadioButtonChecked,
-            contentDescription = "Recordings",
+            contentDescription = stringResource(R.string.iptv_guide_gear_cd_recordings),
             tint = if (recordingNow) LIVE_RED else focusedTextColor(focused),
             modifier = Modifier.size(18.dp)
         )
