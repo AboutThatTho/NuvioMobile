@@ -318,7 +318,7 @@ internal fun RecordedShowPage(
             ) {
                 // Same height as the Episodes line across, so the thumbnail lines up with the first episode.
                 Box(Modifier.height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {
-                    LiveText("Recordings  ›  ${show.title}", size = 14.sp, color = colors.TextSecondary)
+                    LiveText(stringResource(R.string.iptv_recordings_breadcrumb, show.title), size = 14.sp, color = colors.TextSecondary)
                 }
                 ArtThumb(
                     art[newestOf(show).id], newestOf(show).channelLogo, show.title,

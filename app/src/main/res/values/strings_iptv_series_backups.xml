@@ -23,4 +23,9 @@
     <string name="iptv_recordings_rec">"REC"</string>
     <string name="iptv_recordings_watched">"Watched"</string>
     <string name="iptv_recordings_new">"NEW"</string>
+    <string name="iptv_recordings_breadcrumb">"Recordings  ›  %1$s"</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"And %d more recording now"</item>
+        <item quantity="other">"And %d more recording now"</item>
+    </plurals>
 </resources>

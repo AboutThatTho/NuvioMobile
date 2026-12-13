@@ -130,4 +130,5 @@
     <string name="iptv_guide_notice_removed_recent">"Removed from recently watched"</string>
     <string name="iptv_guide_notice_recent_cleared">"Recently watched cleared"</string>
     <string name="iptv_guide_notice_no_channels_in">"No channels in %1$s"</string>
+    <string name="iptv_guide_shows_matching">"Shows matching “%1$s”"</string>
 </resources>

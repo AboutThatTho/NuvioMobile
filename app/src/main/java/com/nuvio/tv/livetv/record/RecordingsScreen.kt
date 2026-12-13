@@ -772,7 +772,7 @@ fun RecordingsScreen(
                         )
                     }
                     if (now.size > 2) {
-                        LiveText("And ${now.size - 2} more recording now", size = 13.sp, color = colors.TextSecondary)
+                        LiveText(androidx.compose.ui.res.pluralStringResource(R.plurals.iptv_recordings_more_now, now.size - 2, now.size - 2), size = 13.sp, color = colors.TextSecondary)
                     }
                 }
                 Spacer(Modifier.height(16.dp))
