@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.ui
 
 
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -748,7 +749,7 @@ private fun LiveTvGuideScreenBody(
             for (attempt in 0 until 4) {
                 repeat(3) { androidx.compose.runtime.withFrameNanos { } }
                 if (fullscreenComing || fullscreen) break
-                if (runCatching { groupsFocus.requestFocus() }.isSuccess) break
+                if (groupsFocus.tryRequestFocus()) break
                 runCatching { groupsListState.scrollToItem((idx - 3).coerceAtLeast(0)) }
             }
         }
@@ -1346,7 +1347,7 @@ private fun LiveTvGuideScreenBody(
                 // otherwise to the top channel.
                 onGearDown = {
                     val toSearch = groupsOpen && ui.groups.any { it.id == ChannelGroup.SEARCH } &&
-                        runCatching { groupSearchFocus.requestFocus() }.isSuccess
+                        groupSearchFocus.tryRequestFocus()
                     if (!toSearch) runCatching { gridFocus.requestFocus() }
                 },
                 onRecordings = onOpenRecordings,
@@ -3892,7 +3893,7 @@ private fun GroupColumn(
                     stepScope.launch {
                         runCatching { listState.scrollToItem(0) }
                         androidx.compose.runtime.withFrameNanos { }
-                        val toSearch = hasSearch && runCatching { searchFocusRequester!!.requestFocus() }.isSuccess
+                        val toSearch = hasSearch && searchFocusRequester!!.tryRequestFocus()
                         if (!toSearch) rowKeys.firstOrNull()?.let { k ->
                             focusedKey = k
                             runCatching { requesterFor(k).requestFocus() }

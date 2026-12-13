@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.Crossfade
@@ -336,7 +337,7 @@ fun CalendarScreen(
                 delay(150)
                 if (sidebarOpenNow) return@launch
                 if (screenFocused) return@repeat
-                if (neighbour != null && runCatching { cardFocuses.requester(neighbour).requestFocus() }.isSuccess) return@launch
+                if (neighbour != null && cardFocuses.requester(neighbour).tryRequestFocus()) return@launch
                 if (runCatching { firstItem.requestFocus() }.isFailure) runCatching { tabFocus.requestFocus() }
                 return@launch
             }

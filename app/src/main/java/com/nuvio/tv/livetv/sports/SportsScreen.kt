@@ -3,6 +3,7 @@
 package com.nuvio.tv.livetv.sports
 
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -535,8 +536,8 @@ fun SportsScreen(
             if (listState.layoutInfo.totalItemsCount > 0) runCatching { listState.scrollToItem(0) }
             if (rowsState.layoutInfo.totalItemsCount > 0) runCatching { rowsState.scrollToItem(0) }
             repeat(2) { androidx.compose.runtime.withFrameNanos { } }
-            val done = (toPage && runCatching { sportsPageChip.requestFocus() }.isSuccess) ||
-                runCatching { sportsFirstChip.requestFocus() }.isSuccess
+            val done = (toPage && sportsPageChip.tryRequestFocus()) ||
+                sportsFirstChip.tryRequestFocus()
             if (!done) openSidebar()
         }
     }
@@ -1929,9 +1930,9 @@ private fun GamePage(
             if (back > 0) {
                 runCatching { replayList.scrollToItem(back) }
                 delay(50)
-                if (runCatching { backReplay.requestFocus() }.isSuccess) { replayFocused = true; return@LaunchedEffect }
+                if (backReplay.tryRequestFocus()) { replayFocused = true; return@LaunchedEffect }
             }
-            if (runCatching { firstReplay.requestFocus() }.isSuccess) replayFocused = true
+            if (firstReplay.tryRequestFocus()) replayFocused = true
         }
     }
     val plays = rememberScoringPlays(ev, settings.hideScores, viewModel)
@@ -2001,7 +2002,7 @@ private fun GamePage(
             if (playing >= 0) {
                 runCatching { channelListState.scrollToItem(playing) }
                 androidx.compose.runtime.withFrameNanos { }
-                if (runCatching { playingRow.requestFocus() }.isSuccess) return@LaunchedEffect
+                if (playingRow.tryRequestFocus()) return@LaunchedEffect
             }
             runCatching { if (showWatch) watchFocus.requestFocus() else first.requestFocus() }
         } else runCatching { if (showWatch) watchFocus.requestFocus() else firstAction.requestFocus() }

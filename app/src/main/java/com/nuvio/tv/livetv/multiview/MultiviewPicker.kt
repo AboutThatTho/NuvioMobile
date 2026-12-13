@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.multiview
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -482,7 +483,7 @@ internal fun MultiviewChannelPicker(
                                             filtersShown -> filterFocus
                                             else -> listFocus
                                         }
-                                        if (!runCatching { target.requestFocus() }.isSuccess) runCatching { listFocus.requestFocus() }
+                                        if (!target.tryRequestFocus()) runCatching { listFocus.requestFocus() }
                                     }
                                     true
                                 } else false

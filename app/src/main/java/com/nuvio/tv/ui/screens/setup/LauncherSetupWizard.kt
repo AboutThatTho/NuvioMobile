@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.setup
 
 import android.content.Context
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -278,9 +279,14 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
     val primaryFocus = remember(current) { FocusRequester() }
     // The button may not be on screen yet (the done screen appears after the phone's setup finishes), so try again
     // for a moment instead of giving up after one attempt.
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     LaunchedEffect(current) {
         delay(150)
-        repeat(12) { if (runCatching { primaryFocus.requestFocus() }.isSuccess) return@LaunchedEffect; delay(150) }
+        // When the page's focused button goes away, Compose can hand focus to the new button in the same frame it
+        // appears, before the button follows its own focus: it then has focus but draws unfocused (seen on the
+        // last page, Dec 13). Dropping focus and taking it again lets it see the change.
+        focusManager.clearFocus(force = true)
+        repeat(12) { if (primaryFocus.tryRequestFocus()) return@LaunchedEffect; delay(150) }
     }
 
     val phoneButton: @Composable (Boolean) -> Unit = { primary ->

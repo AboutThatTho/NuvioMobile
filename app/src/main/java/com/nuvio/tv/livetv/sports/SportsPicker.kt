@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -509,7 +510,7 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
         val at = refocus ?: return@LaunchedEffect
         delay(60)
         val target = entries.getOrNull(at) ?: entries.getOrNull(at - 1)
-        val ok = target != null && runCatching { req(target.key).requestFocus() }.isSuccess
+        val ok = target != null && req(target.key).tryRequestFocus()
         if (!ok) runCatching { fallback.requestFocus() }
         refocus = null
     }

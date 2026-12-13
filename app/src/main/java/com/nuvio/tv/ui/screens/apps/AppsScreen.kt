@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.apps
 
 import androidx.compose.foundation.layout.Arrangement
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -101,7 +102,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             }
         }
         repeat(6) {
-            if (runCatching { requesterFor(pkg).requestFocus() }.isSuccess) return@LaunchedEffect
+            if (requesterFor(pkg).tryRequestFocus()) return@LaunchedEffect
             kotlinx.coroutines.delay(40)
         }
     }

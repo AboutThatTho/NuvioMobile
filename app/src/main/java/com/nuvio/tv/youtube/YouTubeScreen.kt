@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import android.text.format.DateFormat
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -322,7 +323,7 @@ fun YouTubeScreen(
             // the first frame. Keep asking across a few frames until focus actually lands.
             repeat(8) {
                 delay(30)
-                if (runCatching { selectedTabFocus.requestFocus() }.isSuccess) {
+                if (selectedTabFocus.tryRequestFocus()) {
                     focusHeaderAfterBack = false
                     return@LaunchedEffect
                 }
@@ -409,7 +410,7 @@ fun YouTubeScreen(
                                     // it actually owns focus.
                                     repeat(6) {
                                         delay(30)
-                                        if (runCatching { textFocus.requestFocus() }.isSuccess) {
+                                        if (textFocus.tryRequestFocus()) {
                                             keyboard?.show()
                                             return@LaunchedEffect
                                         }

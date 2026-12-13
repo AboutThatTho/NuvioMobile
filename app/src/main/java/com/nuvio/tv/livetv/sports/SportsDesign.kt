@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
 import androidx.compose.animation.animateContentSize
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -1303,7 +1304,7 @@ internal fun Modifier.steadyRowKeys(
         // At the end: a held button stops there (a single press still moves on, as usual).
         if (target !in 0 until count) return@onPreviewKeyEvent e.nativeKeyEvent.repeatCount > 0
         if (state.layoutInfo.visibleItemsInfo.any { it.index == target }) {
-            runCatching { requesterAt(target).requestFocus() }.isSuccess
+            requesterAt(target).tryRequestFocus()
         } else {
             scope.launch {
                 state.scrollToItem(target)
