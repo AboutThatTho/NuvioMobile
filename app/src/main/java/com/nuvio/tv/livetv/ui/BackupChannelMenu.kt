@@ -118,7 +118,7 @@ internal fun BackupChannelMenu(
                         .joinToString(" · "),
                     color = NuvioTheme.colors.TextSecondary, size = 13.sp
                 )
-                program?.let { LiveText("Now: ${titleMarks(it.title).title}", color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 1) }
+                program?.let { LiveText(stringResource(R.string.iptv_backup_menu_now, titleMarks(it.title).title), color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 1) }
                 Spacer(Modifier.height(14.dp))
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (!playing || canRestart) item { MenuHeader("Watch", first = true) }
@@ -169,9 +169,10 @@ internal fun BackupChannelMenu(
                     item { MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = { step = "rename" }) }
                     item { MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = { step = "number" }) }
                     item {
+                        val hiddenNotice = stringResource(R.string.iptv_backup_menu_hidden, channel.name)
                         MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
                             viewModel.hideChannel(channel)
-                            LiveTvNotice.show("${channel.name} hidden. It still shows in Backups.")
+                            LiveTvNotice.show(hiddenNotice)
                             onDismiss()
                         }
                     }
