@@ -20,6 +20,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -79,6 +81,21 @@ private fun launchPassthroughInput(context: Context, inputId: String): Boolean =
     context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     true
 }.getOrDefault(false)
+
+/**
+ * Up from a Home hero that covers the top bar. Grid's carousel takes the focus and spans the bar's
+ * height, so a plain Up found the profile button and Right from there went back into the hero: the gear
+ * could not be reached by remote (Dec 13). Modern's hero takes no focus, so Up already lands here.
+ */
+object HomeTopBarFocus {
+    internal val requester = FocusRequester()
+    internal var attached by mutableStateOf(false)
+}
+
+/** For the hero: Up goes into the top bar while it is on screen (none in the mobile view). */
+fun Modifier.upToHomeTopBar(): Modifier = focusProperties {
+    if (HomeTopBarFocus.attached) up = HomeTopBarFocus.requester
+}
 
 @Composable
 fun HomeTopBarHeader(
@@ -142,9 +159,15 @@ fun HomeTopBarHeader(
         }
     }
 
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        HomeTopBarFocus.attached = true
+        onDispose { HomeTopBarFocus.attached = false }
+    }
     Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Phone edge
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp) // Phone edge
+            .focusRequester(HomeTopBarFocus.requester)
+            .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {

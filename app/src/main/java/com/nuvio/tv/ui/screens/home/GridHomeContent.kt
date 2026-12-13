@@ -574,6 +574,7 @@ fun GridHomeContent(
                                 },
                                 fullWidth = gridWidth,
                                 modifier = Modifier.fillMaxWidth()
+                                    .upToHomeTopBar() // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                             )
                         }
                         else -> { /* pre-section should only contain Hero */ }
@@ -829,6 +830,7 @@ fun GridHomeContent(
                                 },
                                 fullWidth = gridWidth,
                                 modifier = Modifier.fillMaxWidth()
+                                    .upToHomeTopBar() // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                             )
                         }
 
