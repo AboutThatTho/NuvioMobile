@@ -8,6 +8,8 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 -->
 
 ## Live TV
+- Xtream logins can have backup servers: if the main address is down, the next one is used automatically
+- Xtream playlists can use a tidier channel list from an M3U link (playlist menu › Channel lineup), while still playing through Xtream
 - Changing channels now gets priority over background work, so tuning feels quicker
 - Rewind starts once the spot you picked is actually ready to play
 - Restarting an add-on channel gets a fresh link from the add-on
