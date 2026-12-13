@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">Όλες οι ρυθμίσεις αυτής της ομάδας</string>
+    <string name="sharing_group_all_note">Αλλάζει όλες τις ρυθμίσεις της ομάδας μαζί. Οι ρυθμίσεις που μένουν σε αυτή τη συσκευή δεν αλλάζουν.</string>
+    <string name="sharing_value_mixed">Μικτό</string>
+    <string name="sharing_sec_playlists">Λίστες αναπαραγωγής</string>
+    <string name="sharing_sec_backup_channels">Εφεδρικά κανάλια</string>
+    <string name="sharing_sec_channel_list_look">Εμφάνιση λίστας καναλιών</string>
+    <string name="sharing_sec_play_bar">Γραμμή αναπαραγωγής και \"Γρήγορα κανάλια\</string>
+    <string name="sharing_sec_search">Αναζήτηση</string>
+    <string name="sharing_sec_start_up">Εκκίνηση και αλλαγή καναλιών</string>
+    <string name="sharing_sec_tv_home_screen">Αρχική οθόνη τηλεόρασης</string>
+    <string name="sharing_sec_audio_output">Έξοδος ήχου</string>
+    <string name="sharing_sec_video_hdr">Βίντεο και HDR</string>
+    <string name="sharing_sec_sources_autoplay">Πηγές, αυτόματη αναπαραγωγή και επόμενο επεισόδιο</string>
+    <string name="sharing_sec_subtitle_look">Εμφάνιση υποτίτλων</string>
+</resources>

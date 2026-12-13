@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">Bu gruptaki tüm ayarlar</string>
+    <string name="sharing_group_all_note">Bu gruptaki tüm ayarları tek seferde değiştirir. Bu cihazda kalan ayarlar değişmez.</string>
+    <string name="sharing_value_mixed">Karışık</string>
+    <string name="sharing_sec_playlists">Oynatma listeleri</string>
+    <string name="sharing_sec_backup_channels">Yedek kanallar</string>
+    <string name="sharing_sec_channel_list_look">Kanal listesi görünümü</string>
+    <string name="sharing_sec_play_bar">Oynatma çubuğu ve Hızlı kanallar</string>
+    <string name="sharing_sec_search">Arama</string>
+    <string name="sharing_sec_start_up">Başlangıç ve kanal değiştirme</string>
+    <string name="sharing_sec_tv_home_screen">TV ana ekranı</string>
+    <string name="sharing_sec_audio_output">Ses çıkışı</string>
+    <string name="sharing_sec_video_hdr">Video ve HDR</string>
+    <string name="sharing_sec_sources_autoplay">Kaynaklar, otomatik oynatma ve sonraki bölüm</string>
+    <string name="sharing_sec_subtitle_look">Altyazı görünümü</string>
+</resources>

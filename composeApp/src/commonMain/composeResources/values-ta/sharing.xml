@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">இந்தக் குழுவின் எல்லா அமைப்புகளும்</string>
+    <string name="sharing_group_all_note">இந்தக் குழுவின் எல்லா அமைப்புகளையும் ஒரே நேரத்தில் மாற்றும். இந்தச் சாதனத்தில் இருக்கும் அமைப்புகள் மாறாது.</string>
+    <string name="sharing_value_mixed">கலவை</string>
+    <string name="sharing_sec_playlists">பிளேலிஸ்ட்கள்</string>
+    <string name="sharing_sec_backup_channels">மாற்று சேனல்கள்</string>
+    <string name="sharing_sec_channel_list_look">சேனல் பட்டியல் தோற்றம்</string>
+    <string name="sharing_sec_play_bar">பிளே பார் &amp; \"விரைவு சேனல்கள்\</string>
+    <string name="sharing_sec_search">தேடல்</string>
+    <string name="sharing_sec_start_up">தொடக்கம் &amp; சேனல் மாற்றம்</string>
+    <string name="sharing_sec_tv_home_screen">டிவி முகப்புத் திரை</string>
+    <string name="sharing_sec_audio_output">ஆடியோ வெளியீடு</string>
+    <string name="sharing_sec_video_hdr">வீடியோ &amp; HDR</string>
+    <string name="sharing_sec_sources_autoplay">மூலங்கள், தானியங்கி இயக்கம் &amp; அடுத்த எபிசோட்</string>
+    <string name="sharing_sec_subtitle_look">வசனத் தோற்றம்</string>
+</resources>

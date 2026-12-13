@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">Alle Einstellungen dieser Gruppe</string>
+    <string name="sharing_group_all_note">Ändert alle Einstellungen dieser Gruppe auf einmal. Einstellungen, die auf diesem Gerät bleiben, werden nicht geändert.</string>
+    <string name="sharing_value_mixed">Gemischt</string>
+    <string name="sharing_sec_playlists">Playlists</string>
+    <string name="sharing_sec_backup_channels">Ersatzsender</string>
+    <string name="sharing_sec_channel_list_look">Aussehen der Senderliste</string>
+    <string name="sharing_sec_play_bar">Wiedergabeleiste &amp; Schnellsender</string>
+    <string name="sharing_sec_search">Suche</string>
+    <string name="sharing_sec_start_up">Start &amp; Senderwechsel</string>
+    <string name="sharing_sec_tv_home_screen">TV-Startbildschirm</string>
+    <string name="sharing_sec_audio_output">Audioausgabe</string>
+    <string name="sharing_sec_video_hdr">Video &amp; HDR</string>
+    <string name="sharing_sec_sources_autoplay">Quellen, Autoplay &amp; nächste Folge</string>
+    <string name="sharing_sec_subtitle_look">Untertitel-Aussehen</string>
+</resources>

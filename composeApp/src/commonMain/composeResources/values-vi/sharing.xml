@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">Tất cả cài đặt trong nhóm này</string>
+    <string name="sharing_group_all_note">Đổi cùng lúc mọi cài đặt trong nhóm này. Cài đặt giữ trên thiết bị này không thay đổi.</string>
+    <string name="sharing_value_mixed">Hỗn hợp</string>
+    <string name="sharing_sec_playlists">Danh sách phát</string>
+    <string name="sharing_sec_backup_channels">Kênh dự phòng</string>
+    <string name="sharing_sec_channel_list_look">Giao diện danh sách kênh</string>
+    <string name="sharing_sec_play_bar">Thanh phát và Kênh nhanh</string>
+    <string name="sharing_sec_search">Tìm kiếm</string>
+    <string name="sharing_sec_start_up">Khởi động và chuyển kênh</string>
+    <string name="sharing_sec_tv_home_screen">Màn hình chính TV</string>
+    <string name="sharing_sec_audio_output">Đầu ra âm thanh</string>
+    <string name="sharing_sec_video_hdr">Video và HDR</string>
+    <string name="sharing_sec_sources_autoplay">Nguồn, tự phát và tập tiếp theo</string>
+    <string name="sharing_sec_subtitle_look">Giao diện phụ đề</string>
+</resources>

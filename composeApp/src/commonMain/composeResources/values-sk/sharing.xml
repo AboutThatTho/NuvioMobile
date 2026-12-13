@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">Všetky nastavenia v tejto skupine</string>
+    <string name="sharing_group_all_note">Zmení naraz všetky nastavenia v tejto skupine. Nastavenia, ktoré zostávajú v tomto zariadení, sa nezmenia.</string>
+    <string name="sharing_value_mixed">Rôzne</string>
+    <string name="sharing_sec_playlists">Playlisty</string>
+    <string name="sharing_sec_backup_channels">Záložné kanály</string>
+    <string name="sharing_sec_channel_list_look">Vzhľad zoznamu kanálov</string>
+    <string name="sharing_sec_play_bar">Lišta prehrávania a \"Rýchle kanály\</string>
+    <string name="sharing_sec_search">Hľadanie</string>
+    <string name="sharing_sec_start_up">Spustenie a prepínanie kanálov</string>
+    <string name="sharing_sec_tv_home_screen">Domovská obrazovka TV</string>
+    <string name="sharing_sec_audio_output">Zvukový výstup</string>
+    <string name="sharing_sec_video_hdr">Video a HDR</string>
+    <string name="sharing_sec_sources_autoplay">Zdroje, automatické prehrávanie a ďalšia časť</string>
+    <string name="sharing_sec_subtitle_look">Vzhľad titulkov</string>
+</resources>

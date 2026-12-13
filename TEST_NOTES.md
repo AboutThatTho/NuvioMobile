@@ -27,4 +27,5 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 - Team names written with dots, like "N.E.C." or "A.C. Milan", now match their usual spelling, so those games find their channels and show up when you search by name
 
 ## Other
+- Profiles & Sync › Choices for each setting: groups follow the Settings menu order, settings are listed A–Z under clearer headings, and a new "All settings in this group" row changes a whole group at once
 

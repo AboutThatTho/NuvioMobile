@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">Усі налаштування цієї групи</string>
+    <string name="sharing_group_all_note">Змінює одразу всі налаштування цієї групи. Налаштування, що залишаються на цьому пристрої, не змінюються.</string>
+    <string name="sharing_value_mixed">По-різному</string>
+    <string name="sharing_sec_playlists">Плейлисти</string>
+    <string name="sharing_sec_backup_channels">Резервні канали</string>
+    <string name="sharing_sec_channel_list_look">Вигляд списку каналів</string>
+    <string name="sharing_sec_play_bar">Панель відтворення і Швидкі канали</string>
+    <string name="sharing_sec_search">Пошук</string>
+    <string name="sharing_sec_start_up">Запуск і перемикання каналів</string>
+    <string name="sharing_sec_tv_home_screen">Головний екран телевізора</string>
+    <string name="sharing_sec_audio_output">Аудіовихід</string>
+    <string name="sharing_sec_video_hdr">Відео і HDR</string>
+    <string name="sharing_sec_sources_autoplay">Джерела, автовідтворення і наступна серія</string>
+    <string name="sharing_sec_subtitle_look">Вигляд субтитрів</string>
+</resources>

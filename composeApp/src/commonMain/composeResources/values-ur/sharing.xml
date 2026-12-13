@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_group_all">اس گروپ کی تمام ترتیبات</string>
+    <string name="sharing_group_all_note">اس گروپ کی تمام ترتیبات ایک ساتھ بدلتا ہے۔ اس ڈیوائس پر رہنے والی ترتیبات نہیں بدلتیں۔</string>
+    <string name="sharing_value_mixed">ملی جلی</string>
+    <string name="sharing_sec_playlists">پلے لسٹس</string>
+    <string name="sharing_sec_backup_channels">بیک اپ چینلز</string>
+    <string name="sharing_sec_channel_list_look">چینل فہرست کی شکل</string>
+    <string name="sharing_sec_play_bar">پلے بار اور Quick Channels</string>
+    <string name="sharing_sec_search">تلاش</string>
+    <string name="sharing_sec_start_up">آغاز اور چینل بدلنا</string>
+    <string name="sharing_sec_tv_home_screen">ٹی وی ہوم اسکرین</string>
+    <string name="sharing_sec_audio_output">آڈیو آؤٹ پٹ</string>
+    <string name="sharing_sec_video_hdr">ویڈیو اور HDR</string>
+    <string name="sharing_sec_sources_autoplay">ذرائع، آٹو پلے اور اگلی قسط</string>
+    <string name="sharing_sec_subtitle_look">سب ٹائٹل کی شکل</string>
+</resources>
