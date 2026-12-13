@@ -67,4 +67,11 @@
     <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Where Change Logo looks. Turn off the ones you don't want in the list."</string>
     <string name="iptv_guide_logo_from_your_phone">"Logo from your phone"</string>
     <string name="iptv_guide_connect_this_tv_to_wi_fi_to_send">"Connect this TV to Wi-Fi to send a logo from your phone."</string>
+    <string name="iptv_fix_match_fix_match">"Fix match"</string>
+    <string name="iptv_fix_match_name_imdb_id_tt_or_tmdb_link">"Name, IMDb ID (tt…) or TMDB link"</string>
+    <string name="iptv_fix_match_year">"Year"</string>
+    <string name="iptv_fix_match_searching">"Searching…"</string>
+    <string name="iptv_fix_match_nothing_found_try_a_shorter_name_change_all">"Nothing found. Try a shorter name, change All / Shows / Movies, clear the year, or paste the IMDb ID."</string>
+    <string name="iptv_fix_match_back_to_automatic">"Back to Automatic"</string>
+    <string name="iptv_fix_match_current">"Current"</string>
 </resources>
