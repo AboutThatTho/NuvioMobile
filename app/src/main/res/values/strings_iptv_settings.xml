@@ -812,10 +812,7 @@
     <string name="iptv_side_menu_for_airing_today_and_movie_release_dates">"For Airing Today and movie release dates"</string>
     <string name="iptv_side_menu_your_shows">"Your Shows"</string>
     <string name="iptv_side_menu_look_up_all_shows_again">"Look Up All Shows Again"</string>
-    <string name="iptv_guide_gear_guide_display">"Guide display"</string>
-    <string name="iptv_guide_gear_the_guide_changes_as_you_go">"The guide changes as you go"</string>
-    <string name="iptv_guide_gear_guide_darkness">"Guide darkness"</string>
-    <string name="iptv_guide_gear_background_color">"Background color"</string>
-    <string name="iptv_guide_gear_behind_the_guide_and_sports">"Behind the guide and Sports"</string>
-    <string name="iptv_guide_gear_all_live_tv_settings">"All Live TV settings"</string>
+    <string name="iptv_icon_show_plus_iptv">"Show \"+ IPTV\" on the icon"</string>
+    <string name="iptv_icon_on_hint">"On: the Nuvio + IPTV icon and banner in your chosen color"</string>
+    <string name="iptv_icon_off_hint">"Off: Nuvio's original icons, in your chosen color"</string>
 </resources>

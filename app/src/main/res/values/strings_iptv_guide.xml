@@ -74,4 +74,10 @@
     <string name="iptv_fix_match_nothing_found_try_a_shorter_name_change_all">"Nothing found. Try a shorter name, change All / Shows / Movies, clear the year, or paste the IMDb ID."</string>
     <string name="iptv_fix_match_back_to_automatic">"Back to Automatic"</string>
     <string name="iptv_fix_match_current">"Current"</string>
+    <string name="iptv_guide_unassigned_channels">"Unassigned channels"</string>
+    <string name="iptv_guide_unassigned_no_guide">"Unassigned: no guide (Automatic puts it back)"</string>
+    <string name="iptv_guide_assign_search">"Search"</string>
+    <string name="iptv_guide_assign_all_channels">"All channels"</string>
+    <string name="iptv_guide_assign_unassigned">"Unassigned"</string>
+    <string name="iptv_guide_assign_full_scan">"Full scan"</string>
 </resources>

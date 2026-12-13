@@ -21,4 +21,11 @@
     <string name="iptv_calendar_saved_channels">"Saved Channels"</string>
     <string name="iptv_calendar_channels_you_told_the_calendar_to_use_for">"Channels you told the Calendar to use, for a network or for one show. OK forgets one: the Calendar picks the channel itself again."</string>
     <string name="iptv_calendar_nothing_saved">"Nothing saved."</string>
+    <string name="iptv_calendar_bell_ring">"Ring the bell"</string>
+    <string name="iptv_calendar_bell_off">"Off"</string>
+    <string name="iptv_calendar_bell_on">"On"</string>
+    <string name="iptv_calendar_bell_movie_off">"Take this movie off your Calendar"</string>
+    <string name="iptv_calendar_bell_movie_on">"Ring the bell: put this movie on your Calendar"</string>
+    <string name="iptv_calendar_bell_show_off">"Turn off the bell for this show"</string>
+    <string name="iptv_calendar_bell_show_on">"Ring the bell: follow this show"</string>
 </resources>

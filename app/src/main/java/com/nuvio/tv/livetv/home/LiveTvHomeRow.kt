@@ -164,7 +164,7 @@ fun LiveTvHomeHint(modifier: Modifier = Modifier) {
         ) {
             Box(Modifier.size(7.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(0xFFE24B4A)))
             Spacer(Modifier.width(6.dp))
-            LiveText("Live TV", size = 12.sp, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary)
+            LiveText(stringResource(R.string.iptv_home_row_live_tv), size = 12.sp, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary)
             Spacer(Modifier.width(4.dp))
             androidx.tv.material3.Icon(
                 androidx.compose.material.icons.Icons.Default.KeyboardArrowUp, contentDescription = null,
@@ -369,7 +369,7 @@ private fun LiveTvHomeRowContent(
                     when (settings.homeRowSource) {
                         "recent" -> stringResource(R.string.iptv_settings_recently_watched)
                         "favorites", "" -> stringResource(R.string.iptv_settings_favorites)
-                        else -> "Live TV"
+                        else -> stringResource(R.string.iptv_home_row_live_tv)
                     }
                 }
                 if (titleStyle != null) {
@@ -512,7 +512,7 @@ private fun HomeCard(
                     Spacer(Modifier.height(3.dp))
                 }
                 val sub = if (showNext && entry.next != null) {
-                    "Next: ${formatClock(entry.next.startMs, use24h)} ${entry.next.title}"
+                    stringResource(R.string.iptv_home_row_next, formatClock(entry.next.startMs, use24h), entry.next.title)
                 } else {
                     listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(it.stopMs, now) })
                         .joinToString(" · ")

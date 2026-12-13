@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.branding
 
 import android.content.Context
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,10 +68,10 @@ fun IptvIconToggle(enabled: Boolean, busy: Boolean, onToggle: (Boolean) -> Unit)
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Show \"+ IPTV\" on the icon", color = NuvioTheme.colors.TextPrimary)
+                Text(stringResource(R.string.iptv_icon_show_plus_iptv), color = NuvioTheme.colors.TextPrimary)
                 Text(
-                    if (enabled) "On: the Nuvio + IPTV icon and banner in your chosen color"
-                    else "Off: Nuvio's original icons, in your chosen color",
+                    if (enabled) stringResource(R.string.iptv_icon_on_hint)
+                    else stringResource(R.string.iptv_icon_off_hint),
                     color = NuvioTheme.colors.TextSecondary,
                     style = androidx.tv.material3.MaterialTheme.typography.bodySmall
                 )

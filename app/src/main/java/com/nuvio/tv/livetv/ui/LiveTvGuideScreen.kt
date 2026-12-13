@@ -1528,7 +1528,7 @@ private fun LiveTvGuideScreenBody(
                         // Date and time above the channels (like TiviMate), or the Unassigned filter.
                         Row(Modifier.width(channelColWidth).padding(start = 8.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                             LiveText(
-                                if (epgUnassignedOnly) "Unassigned channels" else dayLabels.label(windowStart, now),
+                                if (epgUnassignedOnly) stringResource(R.string.iptv_guide_unassigned_channels) else dayLabels.label(windowStart, now),
                                 color = NuvioTheme.colors.TextPrimary,
                                 size = (13f * guideScale(settings)).sp,
                                 weight = FontWeight.Bold,
@@ -4543,7 +4543,7 @@ private fun EpgSidePanel(
         val filterName = sources.firstOrNull { it.sourceId == sourceFilter }?.name
         // What the channel uses now: your pick, or the automatic match (handy when a channel shows
         // the wrong listings, e.g. a guide's "Programming" placeholder).
-        val using = if (current?.isNone == true) "Unassigned: no guide (Automatic puts it back)" else (current ?: automatic)?.let { a ->
+        val using = if (current?.isNone == true) stringResource(R.string.iptv_guide_unassigned_no_guide) else (current ?: automatic)?.let { a ->
             val src = sources.firstOrNull { it.sourceId == a.sourceId }
             val name = src?.channels?.firstOrNull { it.id == a.xmltvId }?.displayName
             (if (current != null) "Assigned: " else "Automatic: ") +
@@ -4553,7 +4553,7 @@ private fun EpgSidePanel(
         val sub = statusMessage ?: listOfNotNull(
             channel.name,
             using,
-            if (unassignedOnly) "Unassigned channels" else null,
+            if (unassignedOnly) stringResource(R.string.iptv_guide_unassigned_channels) else null,
             filterName,
             query.takeIf { it.isNotBlank() }?.let { "\"$it\"" }
         ).joinToString("  ·  ")
@@ -4562,10 +4562,10 @@ private fun EpgSidePanel(
 
         // Buttons, as pills like Nuvio's menu items
         val buttons = listOf<Triple<androidx.compose.ui.graphics.vector.ImageVector, String, () -> Unit>>(
-            Triple(Icons.Default.Search, "Search") { searchOpen = true },
+            Triple(Icons.Default.Search, stringResource(R.string.iptv_guide_assign_search)) { searchOpen = true },
             // Toggles the guide's channel list and this list between everything and unassigned only.
-            Triple(Icons.Default.FilterAlt, if (unassignedOnly) "All channels" else "Unassigned") { onToggleUnassigned() },
-            Triple(Icons.Default.Refresh, "Full scan") { onFullScan() },
+            Triple(Icons.Default.FilterAlt, if (unassignedOnly) stringResource(R.string.iptv_guide_assign_all_channels) else stringResource(R.string.iptv_guide_assign_unassigned)) { onToggleUnassigned() },
+            Triple(Icons.Default.Refresh, stringResource(R.string.iptv_guide_assign_full_scan)) { onFullScan() },
             Triple(Icons.Default.LinkOff, if (current?.isNone == true) "Automatic" else "Unassign") { onUnassign() }
         )
         Row(
@@ -5503,7 +5503,7 @@ private fun LogoSidePanel(
         }
         Spacer(Modifier.height(14.dp))
         val buttons = listOf<Triple<androidx.compose.ui.graphics.vector.ImageVector, String, () -> Unit>>(
-            Triple(Icons.Default.Search, "Search") { searchOpen = true },
+            Triple(Icons.Default.Search, stringResource(R.string.iptv_guide_assign_search)) { searchOpen = true },
             Triple(Icons.Default.PhoneAndroid, "From phone") { phoneOpen = true },
             Triple(Icons.Default.Refresh, "Its own") { viewModel.setChannelLogo(channel, null) },
             Triple(Icons.Default.Tune, "Sources") { sourcesOpen = true }

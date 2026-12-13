@@ -24,4 +24,5 @@
     <string name="iptv_player_no_program_information">"No program information"</string>
     <string name="iptv_player_live">"LIVE"</string>
     <string name="iptv_player_no_program_information_for_this_channel">"No program information for this channel"</string>
+    <string name="iptv_player_up_next_in">"Up next in %1$d"</string>
 </resources>
