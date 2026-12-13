@@ -1545,11 +1545,23 @@ private fun LiveTvGuideScreenBody(
                             // The next day starts in view: a tag at midnight ("Tomorrow · Fri").
                             val midnight = nextMidnight(windowStart)
                             val showMidnight = midnight < windowStart + guideWindowMs(settings)
+                            // The clock chip at the right end covers whatever is under it: leave out a time label
+                            // that would run under the chip ("2:00" read "2:0012:37 PM", Dec 13).
+                            var clockChipWidth by remember { mutableStateOf(0.dp) }
+                            val labelMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
+                            val labelDensity = androidx.compose.ui.platform.LocalDensity.current
+                            val labelStyle = TextStyle(fontSize = (13f * guideScale(settings)).sp)
                             for (i in 0 until (guideWindowMs(settings) / SLOT_MS).toInt()) {
                                 val t = windowStart + i * SLOT_MS
                                 if (showMidnight && t == midnight) continue
+                                val label = dayLabels.dayClock(t, now, settings.use24HourClock)
+                                if (clockChipWidth > 0.dp) {
+                                    val labelEnd = w * (i * SLOT_MS / guideWindowMs(settings).toFloat()) + 6.dp +
+                                        with(labelDensity) { labelMeasurer.measure(label, labelStyle).size.width.toDp() }
+                                    if (labelEnd > w - clockChipWidth - 6.dp) continue
+                                }
                                 LiveText(
-                                    text = dayLabels.dayClock(t, now, settings.use24HourClock),
+                                    text = label,
                                     modifier = Modifier
                                         .offset(x = w * (i * SLOT_MS / guideWindowMs(settings).toFloat()))
                                         .align(Alignment.CenterStart)
@@ -1563,6 +1575,7 @@ private fun LiveTvGuideScreenBody(
                                 formatClock(now, settings.use24HourClock),
                                 modifier = Modifier
                                     .align(Alignment.CenterEnd)
+                                    .onSizeChanged { clockChipWidth = with(labelDensity) { it.width.toDp() } }
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(guideSurface())
                                     .padding(horizontal = 10.dp, vertical = 3.dp),
