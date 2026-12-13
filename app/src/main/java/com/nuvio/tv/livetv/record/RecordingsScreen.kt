@@ -3,6 +3,7 @@
 package com.nuvio.tv.livetv.record
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -725,7 +726,7 @@ fun RecordingsScreen(
                 // Recordings settings; Up or Left from the page reaches it, the page keeps the first highlight.
                 RecordingsGearButton(onClick = onOpenSettings)
                 Spacer(Modifier.width(14.dp))
-                LiveText("Recordings", size = 30.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                LiveText(stringResource(R.string.iptv_recordings_recordings), size = 30.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 val free = storage.freeBytes
                 if (free != Long.MAX_VALUE) LiveText(
                     "${sizeLabel(free)} free",
@@ -747,10 +748,10 @@ fun RecordingsScreen(
             if (recordings.isEmpty() && schedules.isEmpty() && seriesRules.isEmpty() && repeatRules.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        LiveText("No recordings yet", size = 20.sp, weight = FontWeight.SemiBold)
+                        LiveText(stringResource(R.string.iptv_recordings_no_recordings_yet), size = 20.sp, weight = FontWeight.SemiBold)
                         Spacer(Modifier.height(8.dp))
                         LiveText(
-                            "In the Live TV guide, hold OK on a show and choose Record or Record Series. Use + New Recording to schedule by time or keyword.",
+                            stringResource(R.string.iptv_recordings_in_the_live_tv_guide_hold_ok_on),
                             size = 14.sp, color = colors.TextSecondary, maxLines = 3
                         )
                     }
@@ -945,7 +946,7 @@ fun RecordingsScreen(
                 LiveText(state.title, size = 13.sp, color = colors.TextSecondary)
                 LiveText(state.message + (state.progress?.let { " · $it%" } ?: ""), size = 12.sp, color = colors.TextTertiary)
                 state.progress?.let { ProgressLine(it / 100f, colors.Secondary, Modifier.fillMaxWidth()) }
-                if (state.cancellable) LiveText("To cancel, hold OK on this recording", size = 12.sp, color = colors.TextTertiary)
+                if (state.cancellable) LiveText(stringResource(R.string.iptv_recordings_to_cancel_hold_ok_on_this_recording), size = 12.sp, color = colors.TextTertiary)
             }
         }
         // A move between drives: what's moving and how far along.
@@ -1205,7 +1206,7 @@ fun RecordingsScreen(
     if (movePick != null && moving != null) {
         val m = moving!!
         RecordingActionDialog(
-            title = "Moving recordings",
+            title = stringResource(R.string.iptv_recordings_moving_recordings),
             detail = "\"${m.title}\"" + (if (m.count > 1) " (${m.index} of ${m.count})" else "") +
                 " · " + sizeLabel(m.doneBytes) + " of " + sizeLabel(m.totalBytes) + ". " +
                 "Recordings already moved stay moved; the rest stay where they are." +
@@ -1412,7 +1413,7 @@ private fun RecTag() {
             .background(LIVE_RED)
             .padding(horizontal = 7.dp, vertical = 2.dp)
     ) {
-        LiveText("REC", size = 12.sp, weight = FontWeight.Bold, color = Color.White)
+        LiveText(stringResource(R.string.iptv_recordings_rec), size = 12.sp, weight = FontWeight.Bold, color = Color.White)
     }
 }
 

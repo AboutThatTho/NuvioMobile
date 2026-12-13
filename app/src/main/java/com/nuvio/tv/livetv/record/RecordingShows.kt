@@ -3,6 +3,8 @@
 package com.nuvio.tv.livetv.record
 
 import androidx.compose.foundation.focusGroup
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -503,11 +505,11 @@ private fun EpisodeRow(
         }
         Spacer(Modifier.width(12.dp))
         when {
-            state.watched -> LiveText("Watched", size = 13.sp, color = colors.TextTertiary)
+            state.watched -> LiveText(stringResource(R.string.iptv_recordings_watched), size = 13.sp, color = colors.TextTertiary)
             minutesLeft != null -> LiveText("$minutesLeft min left", size = 13.sp, weight = FontWeight.SemiBold)
             else -> Box(
                 Modifier.clip(RoundedCornerShape(50)).background(colors.Secondary).padding(horizontal = 10.dp, vertical = 2.dp)
-            ) { LiveText("NEW", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+            ) { LiveText(stringResource(R.string.iptv_recordings_new), size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
         }
     }
 }

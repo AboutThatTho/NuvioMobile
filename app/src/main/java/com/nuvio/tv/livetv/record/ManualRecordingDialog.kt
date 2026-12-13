@@ -150,8 +150,8 @@ internal fun ManualRecordingDialog(
     }
 
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText("Schedule a Recording", size = 20.sp, weight = FontWeight.Bold)
-        LiveText("◀ ▶ change the highlighted setting", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText(stringResource(R.string.iptv_manual_rec_schedule_a_recording), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_manual_rec_change_the_highlighted_setting), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             ValueRow("Channel", "${channel.number}  ${channel.name}", onChange = null, onClick = {})
@@ -210,8 +210,8 @@ internal fun ManualRecordingDialog(
                         problem = "That time has already passed. Pick a later day or time."
                     } else onSchedule(name, start, stop, emptySet())
                 }
-            }) { f -> LiveText("Schedule", color = focusedTextColor(f)) }
-            LiveFocusRow(onClick = onDismiss) { f -> LiveText("Cancel", color = focusedTextColor(f)) }
+            }) { f -> LiveText(stringResource(R.string.iptv_manual_rec_schedule), color = focusedTextColor(f)) }
+            LiveFocusRow(onClick = onDismiss) { f -> LiveText(stringResource(R.string.iptv_manual_rec_cancel), color = focusedTextColor(f)) }
             LiveFocusRow(modifier = Modifier.focusRequester(keywordButton), onClick = { enteringKeyword = true }) { focused ->
                 LiveText(stringResource(R.string.iptv_keyword_recording_dialog_title), color = focusedTextColor(focused))
             }
@@ -230,7 +230,7 @@ internal fun ManualRecordingDialog(
 
     when (editing) {
         "time" -> TextInputDialog(
-            title = "Start time",
+            title = stringResource(R.string.iptv_manual_rec_start_time),
             initial = timeFmt.format(Date(startMs())),
             hint = if (use24h) "20:30" else "8:30 PM",
             confirmLabel = "Set",
@@ -242,7 +242,7 @@ internal fun ManualRecordingDialog(
             }
         )
         "name" -> TextInputDialog(
-            title = "Recording name",
+            title = stringResource(R.string.iptv_manual_rec_recording_name),
             initial = customName ?: "",
             hint = defaultName,
             confirmLabel = "Set",
@@ -367,8 +367,8 @@ private fun RepeatDaysPicker(selected: Set<Int>, onToggle: (Int) -> Unit, onDone
     val first = remember { FocusRequester() }
     val names = remember { java.text.DateFormatSymbols.getInstance().weekdays }
     LiveDialog(onDismiss = onDone, width = 420.dp) {
-        LiveText("Repeat on", size = 20.sp, weight = FontWeight.Bold)
-        LiveText("OK ticks a day", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText(stringResource(R.string.iptv_manual_rec_repeat_on), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_manual_rec_ok_ticks_a_day), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             // Monday first, Sunday last.
@@ -449,14 +449,14 @@ internal fun ManualRecordingChannelPicker(
 ) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText("New Recording", size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_manual_rec_new_recording), size = 20.sp, weight = FontWeight.Bold)
         LiveText(
-            "Your favorites and recent channels. For any other channel, long-press it in the guide and choose Schedule a Recording.",
+            stringResource(R.string.iptv_manual_rec_your_favorites_and_recent_channels_for_any_other),
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
         )
         Spacer(Modifier.height(12.dp))
         if (channels.isEmpty()) {
-            LiveText("No favorites or recent channels yet.", color = NuvioTheme.colors.TextSecondary)
+            LiveText(stringResource(R.string.iptv_manual_rec_no_favorites_or_recent_channels_yet), color = NuvioTheme.colors.TextSecondary)
             Spacer(Modifier.height(8.dp))
             MenuItem("Close", Modifier.focusRequester(first), onDismiss)
         } else {
