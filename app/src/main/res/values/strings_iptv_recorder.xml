@@ -13,4 +13,6 @@
     <string name="iptv_recorder_not_enough_room">"Not enough room on %1$s: needs %2$s, has %3$s free"</string>
     <string name="iptv_recorder_title_problem">"\"%1$s\": %2$s"</string>
     <string name="iptv_recorder_deleted_oldest">"Storage is low: deleted the oldest recording, \"%1$s\""</string>
+    <string name="iptv_recorder_storage_unavailable">"storage unavailable"</string>
+    <string name="iptv_recorder_started_on">"Recording \"%1$s\" on %2$s"</string>
 </resources>
