@@ -964,8 +964,13 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] Focus not shown: setup's last page ("Almost there"), "Continue to sign in" has focus but looks unfocused
       (grey, where the other setup buttons turn white). Fixed `24e7057`, checked on the emulator. Same commit: refused
       focus requests counted as taken in 25 places (Compose 1.8+ returns false), now `tryRequestFocus()`.
-- [ ] Grid Home after leaving Settings: no visible focus. Not seen on Modern Home (Back returns to the gear); not
-      re-checked on Grid, as the test app's profile now syncs with the account. Retry with `tryRequestFocus` in.
+- [ ] Grid Home after leaving Settings: no visible focus. Checked Dec 13: focus is on the hero carousel, which
+      takes focus but draws none (`HeroCarousel.kt`, same in NuvioTV dev). Upstream; report rather than patch.
+- [x] (`fd9acdc`) Grid Home: the top bar (gear, bell, score) could not be reached by remote; Up from the hero went to
+      the profile button and Right went back into the hero. Up from the hero now enters the top bar.
+- [ ] Grid Home: the top bar is drawn over the posters as the grid scrolls ("Trending" and the clock overlap).
+- [ ] Settings pages (e.g. Layout): the content list's scroll arrows sit over the first/last row's text. Upstream
+      `SettingsScrollIndicators.kt`, same in NuvioTV; the sidebar got its own strip in `6703078`.
 - [ ] Upstream (NuvioTV has it too): `runCatching { requestFocus() }.isSuccess` in ContinueWatchingSection,
       GridContinueWatchingSection, CollectionRowSection, CalendarDayPanel, LibraryScreen, LibraryListDialogs,
       PlayerScreen, EpisodesSidePanel, StreamInfoOverlay, SearchScreen. Worth reporting to NuvioTV rather than patching.
@@ -1024,6 +1029,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-13 | 6 | Grid Home: Up from the hero reaches the top bar | `fd9acdc` |
 | 2026-12-13 | 6 | Button Mapper status title shortened to fit | `46a64dd` |
 | 2026-12-13 | 6 | Calendar header: no team name through the tab row | `a527dea` |
 | 2026-12-13 | 6 | Guide: clock no longer covers the last time label | `ee2077a` |
