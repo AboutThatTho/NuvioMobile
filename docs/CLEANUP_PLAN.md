@@ -961,14 +961,21 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Seen in the Step 3 screenshot run** (Dec 13, 1080p emulator; Step 6 material):
 
-- [ ] Focus not shown: setup's last page ("Almost there"), "Continue to sign in" has focus but looks unfocused
-      (grey, where the other setup buttons turn white). Grid Home after leaving Settings: no visible focus either.
-- [ ] Settings sidebar: the scroll hint arrows (up/down chevrons) are drawn over the first and last item's text
+- [x] Focus not shown: setup's last page ("Almost there"), "Continue to sign in" has focus but looks unfocused
+      (grey, where the other setup buttons turn white). Fixed `24e7057`, checked on the emulator. Same commit: refused
+      focus requests counted as taken in 25 places (Compose 1.8+ returns false), now `tryRequestFocus()`.
+- [ ] Grid Home after leaving Settings: no visible focus. Not seen on Modern Home (Back returns to the gear); not
+      re-checked on Grid, as the test app's profile now syncs with the account. Retry with `tryRequestFocus` in.
+- [ ] Upstream (NuvioTV has it too): `runCatching { requestFocus() }.isSuccess` in ContinueWatchingSection,
+      GridContinueWatchingSection, CollectionRowSection, CalendarDayPanel, LibraryScreen, LibraryListDialogs,
+      PlayerScreen, EpisodesSidePanel, StreamInfoOverlay, SearchScreen. Worth reporting to NuvioTV rather than patching.
+- [x] (`6703078`) Settings sidebar: the scroll hint arrows (up/down chevrons) are drawn over the first and last item's text
       ("VPN profiles", "Integrations", "Advanced", "Playback").
-- [ ] Calendar: a faded copy of the hero title ("Kentucky") shows through the tab row between "Airing today" and "Following".
-- [ ] Live TV guide: the clock chip covers the last time label ("2:00" reads "2:0012:37 PM").
-- [ ] OneTube: the tab row's scroll arrow sits on top of the last tab ("Chan…").
-- [ ] Settings → Remote & Buttons: row title cut off ("Foreground only — enable Accessibility Service for gl…").
+- [x] (`a527dea`) Calendar: a faded copy of the hero title ("Kentucky") shows through the tab row between "Airing today" and "Following".
+- [x] (`ee2077a`) Live TV guide: the clock chip covers the last time label ("2:00" reads "2:0012:37 PM").
+- [ ] OneTube: the tab row's scroll arrow sits on top of the last tab ("Chan…"). Left as is for now: it is the
+      "more this way" cue used on every OneTube row, over a tab the screen edge already cuts. A design call.
+- [x] (`46a64dd`) Settings → Remote & Buttons: row title cut off ("Foreground only — enable Accessibility Service for gl…").
 - [ ] Beast Games S3 E1: Home says "Airs Wed Dec 16", the details page's episodes "Airs December 15, 2026" (time zone?).
 - [ ] Dead-link dialog says the link "stopped after a few minutes" when it played about 8 seconds.
 - [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
@@ -1017,7 +1024,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 6 | Text: the Button Mapper's fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Button Mapper status title shortened to fit | `46a64dd` |
+| 2026-12-13 | 6 | Calendar header: no team name through the tab row | `a527dea` |
+| 2026-12-13 | 6 | Guide: clock no longer covers the last time label | `ee2077a` |
+| 2026-12-13 | 6 | Settings sidebar: scroll arrows in their own strip | `6703078` |
+| 2026-12-13 | 6 | Focus: refused requests no longer count as taken; setup's last page shows focus | `24e7057` |
+| 2026-12-13 | 6 | Text: the Button Mapper's fixed text in string resources | `56b50b9` |
 | 2026-12-13 | 6 | Text: Side menu settings' fixed text in string resources | `b802f3d` |
 | 2026-12-13 | 6 | Text: Sports settings' fixed text in string resources | `10912b6` |
 | 2026-12-13 | 6 | Text: OneTube settings' fixed text in string resources | `4abe796` |
