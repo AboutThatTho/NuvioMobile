@@ -616,4 +616,6 @@
     <string name="sportsui_settings_your_channel_links_heading">"Your Channel Links"</string>
     <string name="sportsui_settings_ok_removes_a_link_its_games_go_back">"OK removes a link. Its games go back to finding their channel by themselves."</string>
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">"No links yet. On a game, hold OK → Fix Channel, pick the right channel, then choose a network or a team to keep using it."</string>
+    <string name="sportsui_settings_notice_updating">"Updating Sports…"</string>
+    <string name="sportsui_settings_notice_removed">"Removed: %1$s"</string>
 </resources>

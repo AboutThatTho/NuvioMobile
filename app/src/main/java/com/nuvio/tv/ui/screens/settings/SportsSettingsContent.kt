@@ -291,7 +291,7 @@ fun SportsSettingsContent(
                         title = stringResource(R.string.sportsui_settings_find_channels_again),
                         subtitle = stringResource(R.string.sportsui_settings_looks_through_your_channels_and_guide_for_today),
                         leadingIcon = Icons.Default.Refresh,
-                        onClick = { viewModel.repo.refreshNow(); LiveTvNotice.show("Updating Sports…") }
+                        onClick = { viewModel.repo.refreshNow(); LiveTvNotice.show(com.nuvio.tv.livetv.sports.sportsText(R.string.sportsui_settings_notice_updating)) }
                     )
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_settings_channels_from),
@@ -552,7 +552,7 @@ private fun LinksDialog(s: SportsSettings, viewModel: SportsViewModel, onForgetA
                         modifier = Modifier.focusRequester(requesters[i]).fillMaxWidth(),
                         onClick = {
                             viewModel.repo.removeLink(l)
-                            LiveTvNotice.show("Removed: ${l.label}")
+                            LiveTvNotice.show(com.nuvio.tv.livetv.sports.sportsText(R.string.sportsui_settings_notice_removed, l.label))
                             focusAt = i
                         }
                     ) { focused ->
