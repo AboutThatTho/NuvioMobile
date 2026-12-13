@@ -1017,7 +1017,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-13 | 6 | Text: Side menu settings' fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: the Button Mapper's fixed text in string resources | this commit |
+| 2026-12-13 | 6 | Text: Side menu settings' fixed text in string resources | `b802f3d` |
 | 2026-12-13 | 6 | Text: Sports settings' fixed text in string resources | `10912b6` |
 | 2026-12-13 | 6 | Text: OneTube settings' fixed text in string resources | `4abe796` |
 | 2026-12-13 | 6 | Text: the Live TV player's fixed text in string resources | `b855f7d` |
