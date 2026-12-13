@@ -1312,9 +1312,11 @@ private fun TeamMark(t: CalendarTeam?, size: Dp, big: Boolean, compact: Boolean,
                 }
             }
         }
-        if (!compact) {
+        // The big one is the header's backdrop: its headline already names both teams, and a name under the logo
+        // lands in the fade behind the tab row ("Kentucky" showed through between the tabs, Dec 13).
+        if (!compact && !big) {
             LiveText(
-                (if (big) t?.name else t?.abbr ?: t?.name) ?: "",
+                (t?.abbr ?: t?.name) ?: "",
                 size = if (big) 16.sp else 12.sp, weight = FontWeight.Bold, color = theme.TextPrimary, shadow = true
             )
         }
