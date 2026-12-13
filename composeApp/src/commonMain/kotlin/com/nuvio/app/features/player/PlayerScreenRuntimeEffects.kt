@@ -579,7 +579,9 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
             isLoading = playbackSnapshot.isLoading,
             isEnded = playbackSnapshot.isEnded,
         )
-        if (playbackSnapshot.isPlaying) LiveTvPlayback.onPlaying(activeSourceUrl)
+        if (playbackSnapshot.isPlaying && playbackSnapshotKey == activePlaybackKey &&
+            playerControllerSourceUrl == activeSourceUrl
+        ) LiveTvPlayback.onPlaying(activeSourceUrl)
         if (playbackSnapshot.isEnded) {
             flushWatchProgress(TrackingScrobbleAction.STOP)
             previousIsPlaying = false

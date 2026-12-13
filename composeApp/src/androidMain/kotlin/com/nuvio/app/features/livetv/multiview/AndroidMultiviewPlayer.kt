@@ -60,6 +60,7 @@ internal class AndroidMultiviewPlayer(
     private var channel: LiveChannel? = null
     private var requestOverride: LivePlayRequest? = null
     private var triedTs = false
+    private var retriedOriginalAfterTs = false
     private var triedPlainTs = false
     /** How many of [FORMAT_GUESSES] a link that doesn't say what it is has been tried as. */
     private var formatGuess = 0
@@ -193,6 +194,7 @@ internal class AndroidMultiviewPlayer(
         this.channel = channel
         requestOverride = null
         triedTs = false
+        retriedOriginalAfterTs = false
         triedPlainTs = false
         formatGuess = 0
         focusSuspended = false
@@ -411,10 +413,19 @@ internal class AndroidMultiviewPlayer(
                         diagnosticReader?.failed(error.errorCode)
                         // The same stream fallbacks as the full-screen player: a link that doesn't say what
                         // it is tried as HLS then DASH, an unreadable HLS playlist as TS.
-                        val other = if (selected.drm == null && selected.stalker == null) otherFormat(error, request) else null
+                        val original = LiveTvPlayback.originalAfterFailedTs(selected, request.url)
+                        val other = if (original != null && !retriedOriginalAfterTs) {
+                            retriedOriginalAfterTs = true
+                            triedTs = true
+                            original
+                        } else if (selected.drm == null && selected.stalker == null) otherFormat(error, request) else null
                         if (other != null) {
                             com.nuvio.app.features.livetv.model.LiveTvLoadReport.add("Multiview: ${selected.name} failed (${error.errorCodeName}); trying it " +
-                                if (other.url != request.url) "with the provider's TS link" else "as ${other.streamType ?: "TS"}")
+                                when {
+                                    other.url == selected.url && other.url != request.url -> "the original link again"
+                                    other.url != request.url -> "with the provider's TS link"
+                                    else -> "as ${other.streamType ?: "TS"}"
+                                })
                             requestOverride = other
                             stopEngine()
                             startIfVisible()
