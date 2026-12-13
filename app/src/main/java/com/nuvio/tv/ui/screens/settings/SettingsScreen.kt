@@ -883,6 +883,9 @@ fun SettingsScreen(
                             // both name the item the rail was left on. It cannot restore an item that is
                             // no longer composed, which is what the retry there is for.
                             .focusRestorer()
+                            // Fork: the launcher's longer rail scrolls, so keep its scroll arrows (32dp + 2dp
+                            // inset) in a strip of their own instead of over the first and last item.
+                            .padding(vertical = 34.dp)
                             .fillMaxSize()
                             .onFocusChanged { state ->
                                 val justGainedFocus = !railHadFocus && state.hasFocus
