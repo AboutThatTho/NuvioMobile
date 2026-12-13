@@ -2,10 +2,4 @@
 <resources>
     <!-- Live TV player: backup lists (Right twice, the bar's Backups button) -->
     <string name="livetv_backups_also_showing">Also showing %1$s</string>
-    <string name="iptv_backup_menu_rename_channel">"Rename channel"</string>
-    <string name="iptv_backup_menu_leave_empty_to_use_the_playlist_name">"Leave empty to use the playlist name"</string>
-    <string name="iptv_backup_menu_channel_number">"Channel number"</string>
-    <string name="iptv_backup_menu_leave_empty_to_use_the_playlist_number">"Leave empty to use the playlist number"</string>
-    <string name="iptv_backup_menu_new_group">"New group"</string>
-    <string name="iptv_backup_menu_group_name">"Group name"</string>
 </resources>

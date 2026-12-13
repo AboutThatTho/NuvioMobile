@@ -80,4 +80,10 @@
     <string name="iptv_guide_assign_all_channels">"All channels"</string>
     <string name="iptv_guide_assign_unassigned">"Unassigned"</string>
     <string name="iptv_guide_assign_full_scan">"Full scan"</string>
+    <string name="iptv_channel_edit_rename_channel">"Rename channel"</string>
+    <string name="iptv_channel_edit_leave_empty_to_use_the_playlist_name">"Leave empty to use the playlist name"</string>
+    <string name="iptv_channel_edit_channel_number">"Channel number"</string>
+    <string name="iptv_channel_edit_leave_empty_to_use_the_playlist_number">"Leave empty to use the playlist number"</string>
+    <string name="iptv_channel_edit_new_group">"New group"</string>
+    <string name="iptv_channel_edit_group_name">"Group name"</string>
 </resources>

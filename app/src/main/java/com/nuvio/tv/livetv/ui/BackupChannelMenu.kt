@@ -52,26 +52,26 @@ internal fun BackupChannelMenu(
     val now by viewModel.now.collectAsStateWithLifecycle()
     when (step) {
         "rename" -> TextInputDialog(
-            title = stringResource(R.string.iptv_backup_menu_rename_channel),
+            title = stringResource(R.string.iptv_channel_edit_rename_channel),
             initial = channel.name,
-            hint = stringResource(R.string.iptv_backup_menu_leave_empty_to_use_the_playlist_name),
+            hint = stringResource(R.string.iptv_channel_edit_leave_empty_to_use_the_playlist_name),
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { viewModel.renameChannel(channel, it); onDismiss() }
         )
         "number" -> TextInputDialog(
-            title = stringResource(R.string.iptv_backup_menu_channel_number),
+            title = stringResource(R.string.iptv_channel_edit_channel_number),
             initial = channel.number.toString(),
-            hint = stringResource(R.string.iptv_backup_menu_leave_empty_to_use_the_playlist_number),
+            hint = stringResource(R.string.iptv_channel_edit_leave_empty_to_use_the_playlist_number),
             confirmLabel = "Save",
             numeric = true,
             onDismiss = onDismiss,
             onConfirm = { viewModel.setChannelNumber(channel, it.trim().toIntOrNull()); onDismiss() }
         )
         "newgroup" -> TextInputDialog(
-            title = stringResource(R.string.iptv_backup_menu_new_group),
+            title = stringResource(R.string.iptv_channel_edit_new_group),
             initial = "",
-            hint = stringResource(R.string.iptv_backup_menu_group_name),
+            hint = stringResource(R.string.iptv_channel_edit_group_name),
             confirmLabel = "Save",
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }
