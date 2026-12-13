@@ -704,11 +704,19 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] (`a16bb3665`) Setup Sync, crash report, the guide's unassigned channels and Assign EPG panel, Live TV home
         row, On Demand play and search, icon setting, player "Up next in", calendar bell: 40 strings.
   - [x] (`ab373238f`) The rename/number/group dialog in search and the backup menu shares `iptv_channel_edit_*`.
-  - [ ] Still left: notices, error messages and player-controller text built outside the screens (they need a
-        `Context` passed in, so each is a small code change), plus SportsRepository's labels.
+  - [x] Menus and notices (Dec 13): Live TV menus `fc14cfb8c` (39 strings, `MenuItem("...")` the script missed),
+        Calendar menus `ac38e2eea` (50), recorder notices `bf6624030` (13), Calendar tags and picker `5ff052f98`,
+        Calendar notices `bba591a15`, guide notices `da70aaf81`, Calendar detail entries and headings `36fb5c451`.
+  - [ ] Still left: `LiveTvViewModel` notices (5), `BackupChannelMenu`'s hide notice, the player controller's
+        text, Calendar's `whenLabel` ("today", "tomorrow", four callers, some outside composables),
+        SportsRepository's labels, On Demand downloads.
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
+  - [x] Checked Dec 13 with a uiautomator dump (focusable nodes with no text and no label): the guide, its header
+        buttons, the side menu and Sports have none.
+  - [ ] Live TV player: the dump shows one full-screen view and nothing else (no title, no buttons), so TalkBack
+        may read nothing there. Find out whether it is a window on top or the controls hidden from accessibility.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
 - [ ] Loading, empty and error states on every screen that loads data.
 
@@ -962,9 +970,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 **From newell00's scan of the Nuvio One code:**
 
 - [ ] Private details in info logs: SMB share hosts and paths, bad-link keys, Curio title lookups.
-- [ ] `NuvioNavHost` `onPlayDownload` uses `CoroutineScope(Dispatchers.Main).launch` outside any lifecycle, so a double press opens the player twice.
-- [ ] Duplicated helpers: five byte-size formatters, three sha1, two `countryOf`.
-- [ ] Regexes rebuilt on every call in `AddonChannels.cleanName`, `ChannelNameTags` and `RugbyLive`.
+- [x] `NuvioNavHost` `onPlayDownload` used `CoroutineScope(Dispatchers.Main).launch` outside any lifecycle. Gone
+      already (Dec 13): `playDownload()` navigates directly, no scope.
+- [x] Duplicated helpers, checked Dec 13, left as they are: the three `sha1`s cut to different lengths (16, 24,
+      full) and name files on disk, so merging them would rename the files; the byte-size formatters are mostly in
+      upstream files and each shows sizes differently; only one `countryOf` is left.
+- [x] (`4765e385c`) Regexes rebuilt on every call in `AddonChannels.cleanName`, `ChannelNameTags` and `RugbyLive`.
 - [ ] Sports: if Back still misbehaves with the hold-OK fix in, look at `SportsLaunch.dropReturn()`, which clears "Back returns to Sports" when the guide is disposed more than 5 seconds after opening.
 
 **Seen in the Step 3 screenshot run** (Dec 13, 1080p emulator; Step 6 material):
@@ -977,7 +988,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] (`fd9acdc`) Grid Home: the top bar (gear, bell, score) could not be reached by remote; Up from the hero went to
       the profile button and Right went back into the hero. Up from the hero now enters the top bar.
 - [x] (`a3b750f63`) Grid Home: the top bar was drawn over the posters as the grid scrolled. It now fades out while
-      the grid is scrolled and comes back at the top or on focus. Classic not checked.
+      the grid is scrolled and comes back at the top or on focus. Classic got the same two fixes in `e231bc8fc`.
 - [ ] Settings pages (e.g. Layout): the content list's scroll arrows sit over the first/last row's text. Upstream
       `SettingsScrollIndicators.kt`, same in NuvioTV; the sidebar got its own strip in `6703078`.
 - [ ] Upstream (NuvioTV has it too): `runCatching { requestFocus() }.isSuccess` in ContinueWatchingSection,
@@ -990,8 +1001,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] OneTube: the tab row's scroll arrow sits on top of the last tab ("Chan…"). Left as is for now: it is the
       "more this way" cue used on every OneTube row, over a tab the screen edge already cuts. A design call.
 - [x] (`46a64dd`) Settings → Remote & Buttons: row title cut off ("Foreground only — enable Accessibility Service for gl…").
-- [ ] Beast Games S3 E1: Home says "Airs Wed Dec 16", the details page's episodes "Airs December 15, 2026" (time zone?).
-- [ ] Dead-link dialog says the link "stopped after a few minutes" when it played about 8 seconds.
+- [ ] Upstream: Beast Games S3 E1: Home says "Airs Wed Dec 16", the details page's episodes "Airs December 15, 2026"
+      (time zone?). `AirDateUtils.kt` is the same as NuvioTV's, so left alone (merge policy).
+- [ ] Upstream (Nuvio One): dead-link dialog says the link "stopped after a few minutes" when it played about 8
+      seconds. `DeadLinkOverlay` and `dead_link_body` are Nuvio One's; the card shows when the link's whole length
+      is short (`PlaybackLinkCheck.onDuration`). Left alone (merge policy).
 - [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
 - [ ] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
 
@@ -1007,14 +1021,14 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `NetworkFolderBackupTest`, `SportsChannelProbePreferencesTest`, `VodGroupCleanupPreferencesTest` (1 each).
 - [ ] Sync (4): `SyncComparisonCacheRecoveryTest` (2), `BackupSyncCompatibilityTest`, `ProfileSettingsPluginSyncTest` (1 each).
 - [ ] `HeroMetadataFormatterTest` (2).
-- [ ] Sports settings: the rows "Preferred Channel Groups" and "Your Channel Links" are Title Case, the pages they open
-      head them in sentence case. Pick one (Step 6 consistency).
+- [x] (`69cfd4e10`) Sports settings: the sub-pages' headings are now Title Case like the rows that open them.
 - [ ] Flaky: `LiveTvSetupChangesTest` "native edit during subscription follows the initial snapshot…" timed out
       (5 s wait) once in a full run on Dec 13, passed 3 times on its own. The class's other failure is a known one.
 - [x] (`e52c2e111`) Guide display panel: the "Background color" row looked misaligned. It was cut off by the
       list's fixed height; the list now fades at the bottom edge while there is more below.
 - [ ] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
-      (FileNotFoundException, its DataStore file locked by another reader), passed 3 times on its own.
+      (FileNotFoundException, its DataStore file locked by another reader), passed 3 times on its own. Again Dec 13
+      ("menu choices made on one profile…", same exception); passed 3 more times on its own.
 - [ ] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong.
 
 **StrictMode report** (Dec 13, test app, first minute from a cold start to Home; 29 disk violations, no network):
@@ -1042,6 +1056,16 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-13 | 6 | Text: Calendar detail entries and menu headings | `36fb5c451` |
+| 2026-12-13 | 6 | Text: guide notices | `da70aaf81` |
+| 2026-12-13 | 6 | Text: Calendar notices | `bba591a15` |
+| 2026-12-13 | 6 | Text: Calendar status tags and channel picker lines | `5ff052f98` |
+| 2026-12-13 | 6 | Text: recorder notices | `bf6624030` |
+| 2026-12-13 | 6 | Text: Calendar Live TV and item menus | `ac38e2eea` |
+| 2026-12-13 | 6 | Text: Live TV menu entries | `fc14cfb8c` |
+| 2026-12-13 | 6 | Regexes built once | `4765e385c` |
+| 2026-12-13 | 6 | Sports settings headings in Title Case | `69cfd4e10` |
+| 2026-12-13 | 6 | Classic Home: top bar fades when scrolled, Up reaches it | `e231bc8fc` |
 | 2026-12-13 | 6 | Grid Home: top bar fades while the grid is scrolled | `a3b750f63` |
 | 2026-12-13 | 6 | Guide display panel: text in strings; cut-off row fades | `e52c2e111` |
 | 2026-12-13 | 6 | Text: one set of strings for the channel edit dialog | `ab373238f` |
