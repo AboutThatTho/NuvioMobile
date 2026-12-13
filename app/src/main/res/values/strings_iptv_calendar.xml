@@ -94,4 +94,9 @@
     <string name="iptv_calendar_notice_no_replay">"This channel can\'t replay it from the start"</string>
     <string name="iptv_calendar_notice_hidden">"%1$s is hidden from the Calendar (Hidden shows brings it back)"</string>
     <string name="iptv_calendar_notice_forgotten">"Forgotten: the Calendar finds the channel itself again"</string>
+    <string name="iptv_calendar_kicker_next_episode">"LIVE TV · NEXT EPISODE"</string>
+    <string name="iptv_calendar_kicker_this_episode">"LIVE TV · THIS EPISODE"</string>
+    <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
+    <string name="iptv_calendar_detail_live_options">"Live TV options (record, remind, channel…)"</string>
+    <string name="iptv_calendar_detail_record_on">"Record on %1$s · %2$s"</string>
 </resources>

@@ -637,7 +637,7 @@ fun CalendarScreen(
         liveCard?.let { e ->
             val close = { liveCard = null }
             CalendarMenu(
-                kicker = "LIVE TV",
+                kicker = ct(R.string.iptv_calendar_kicker_live_tv),
                 title = e.title,
                 subtitle = entryLine(e, use24h),
                 status = viewModel.status(e),

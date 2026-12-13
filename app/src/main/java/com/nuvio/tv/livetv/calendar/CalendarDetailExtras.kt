@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -212,7 +214,7 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
         Spacer(Modifier.width(8.dp))
         androidx.tv.material3.Text(text, color = Color.White, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, maxLines = 1)
     }
-    LiveMenuHost(live, kicker = "LIVE TV · NEXT EPISODE")
+    LiveMenuHost(live, kicker = stringResource(R.string.iptv_calendar_kicker_next_episode))
 }
 
 /**
@@ -238,7 +240,7 @@ fun rememberEpisodeLiveTv(videoId: String?, season: Int?, episode: Int?): List<P
         found = repo.episodeEntry(videoId, season, episode)
     }
     // The pop-ups stay up after the episode's menu closes.
-    LiveMenuHost(live, kicker = "LIVE TV · THIS EPISODE")
+    LiveMenuHost(live, kicker = stringResource(R.string.iptv_calendar_kicker_this_episode))
     if (videoId == null || SideMenuPages.CALENDAR in SideMenuPages.hidden(settings.sideMenuHidden)) return emptyList()
     val e = found?.takeIf { it.season == season } ?: return emptyList()
     val now = System.currentTimeMillis()
@@ -248,14 +250,17 @@ fun rememberEpisodeLiveTv(videoId: String?, season: Int?, episode: Int?): List<P
         repo.channelsOf(e).isNotEmpty() || st.recordedId != null || st.series
     if (!relevant) return emptyList()
     val g = repo.bestHit(e)
+    val cancelLabel = stringResource(R.string.iptv_calendar_live_cancel_recording)
+    val optionsLabel = stringResource(R.string.iptv_calendar_detail_live_options)
+    val recordOn = g?.let { stringResource(R.string.iptv_calendar_detail_record_on, repo.channelLabel(it), whenLabel(it.startMs, now, false)) }
     return buildList {
         if (g != null && g.stopMs > now) {
             add(
-                (if (st.recording) "Cancel the recording" else "Record on ${repo.channelLabel(g)} · ${whenLabel(g.startMs, now, false)}") to
+                (if (st.recording) cancelLabel else recordOn!!) to
                     { liveAct(repo, entryPoint, live, scope, e, record = true) }
             )
         }
-        add("Live TV options (record, remind, channel…)" to { live.entry = e; live.menu = true })
+        add(optionsLabel to { live.entry = e; live.menu = true })
     }
 }
 
