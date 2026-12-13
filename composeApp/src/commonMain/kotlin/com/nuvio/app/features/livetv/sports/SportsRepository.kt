@@ -1802,6 +1802,7 @@ internal object SportsRepository {
 
     /** Waits while a player screen is open; the Sports page being open ends the wait. */
     private suspend fun awaitNotWatching() {
+        if (viewers.value == 0) VideoPlaying.awaitLiveTune()
         if (viewers.value > 0 || VideoPlaying.open.value == 0) return
         val t0 = LiveTvClock.nowMs()
         combine(VideoPlaying.open, viewers) { playing, v -> v > 0 || playing == 0 }.first { it }

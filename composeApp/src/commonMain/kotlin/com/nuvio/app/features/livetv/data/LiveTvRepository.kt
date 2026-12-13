@@ -577,13 +577,14 @@ internal object LiveTvRepository {
                     if (request.rebuildChannels) rebuildLocked(matchGuide = false)
                     routineRun = routine
                     if (request.download) {
-                        val error = refreshBody(request.forcePlaylists, request.forceEpg, request.forceIds)
+                        val error = refreshBody(request.forcePlaylists, request.forceEpg, request.forceIds, routine)
                         if (firstError == null) firstError = error
                     }
                     val next = drain() ?: break
                     REPORT.add("Update: queued changes included before matching the guide")
                     request = next
                 } while (true)
+                if (routine && _channels.value.isNotEmpty()) VideoPlaying.awaitLiveTune()
                 finishGuideRefresh(forceRead, firstError)
                 REPORT.add("Update finished in ${(LiveTvClock.nowMs() - t0) / 1000} s")
             } catch (e: Exception) {
@@ -605,7 +606,7 @@ internal object LiveTvRepository {
         ))
     }
 
-    private suspend fun refreshBody(forcePlaylists: Boolean, forceEpg: Boolean, forceIds: Set<String>): String? {
+    private suspend fun refreshBody(forcePlaylists: Boolean, forceEpg: Boolean, forceIds: Set<String>, routine: Boolean): String? {
         val settings = prefs.currentSettings()
         val now = LiveTvClock.nowMs()
         val playlists = prefs.currentPlaylists().filter { it.liveEnabled }
@@ -628,6 +629,7 @@ internal object LiveTvRepository {
                 }
                 continue
             }
+            if (routine && _channels.value.isNotEmpty()) VideoPlaying.awaitLiveTune()
             setStatus(loading = true, message = "Updating playlist \"${pl.name}\"…")
             REPORT.add("Checking playlist \"${pl.name}\" for updates")
             val result = runCatching {
@@ -656,6 +658,7 @@ internal object LiveTvRepository {
         }
 
         if (changed || _channels.value.isEmpty()) {
+            if (routine && _channels.value.isNotEmpty()) VideoPlaying.awaitLiveTune()
             val adding = addingMessage(newlyAdded)
             setStatus(loading = true, message = adding ?: "Reading channels…")
             buildChannels(adding)
@@ -670,6 +673,7 @@ internal object LiveTvRepository {
             val stale = !exists || now - LiveTvFiles.lastModified(LiveTvDirs.EPG, file) > settings.epgRefreshHours.coerceAtLeast(1) * HOUR
             val forcedHere = target.sourceId in forceIds || target.playlistId in forceIds
             if (!(forceEpg || stale || forcedHere)) continue
+            if (routine && _channels.value.isNotEmpty()) VideoPlaying.awaitLiveTune()
             setStatus(loading = true, message = "Downloading guide \"${target.name}\"…")
             REPORT.add(if (target.stalkerSource != null) "Reading guide \"${target.name}\" from the portal"
                 else if (target.addonSource != null) "Reading guide \"${target.name}\" from the add-on"
@@ -780,7 +784,10 @@ internal object LiveTvRepository {
                     }
                     routineRun = true
                 }
-                if (waitForMovie) awaitMovieForStartupRead("guide")
+                if (waitForMovie) {
+                    awaitMovieForStartupRead("guide")
+                    VideoPlaying.awaitLiveTune()
+                }
                 setStatus(loading = true, message = "Matching guide data…")
                 buildPrograms(settings, targets)
             }

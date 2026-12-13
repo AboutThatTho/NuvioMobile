@@ -851,6 +851,7 @@ private fun ExoPlayerSurface(
             resolvedMediaItem.buildUpon().setSubtitleConfigurations(listOf(config)).build()
         } ?: resolvedMediaItem
         val requestedStartPositionMs = stallSession.prepareStartPositionMs(fallbackStartPositionMs)
+        if (continuousLive) com.nuvio.app.features.livetv.data.VideoPlaying.protectLiveTune()
         playbackDiagnostics.attempt += 1
         playbackDiagnostics.prepareStartedAtMs = SystemClock.elapsedRealtime()
         Log.i(
