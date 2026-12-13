@@ -78,4 +78,16 @@
     <string name="iptv_calendar_menu_because_lists">"it\'s on your lists"</string>
     <string name="iptv_calendar_menu_stays_because">"It stays on your Calendar: %1$s"</string>
     <string name="iptv_calendar_menu_bell_on_hint">"Its new episodes on Home too"</string>
+    <string name="iptv_calendar_badge_rec">"REC"</string>
+    <string name="iptv_calendar_badge_series">"SERIES"</string>
+    <string name="iptv_calendar_badge_reminder">"REMINDER"</string>
+    <string name="iptv_calendar_badge_waiting">"WAITING"</string>
+    <string name="iptv_calendar_badge_waiting_for_guide">"WAITING FOR GUIDE"</string>
+    <string name="iptv_calendar_badge_recorded">"RECORDED"</string>
+    <string name="iptv_calendar_badge_your_channel">"YOUR CHANNEL"</string>
+    <string name="iptv_calendar_pick_favorite">"Favorite"</string>
+    <string name="iptv_calendar_pick_catchup">"catch-up"</string>
+    <string name="iptv_calendar_pick_on_now">"on now"</string>
+    <string name="iptv_calendar_pick_airs_later">"airs %1$s (later)"</string>
+    <string name="iptv_calendar_pick_starts">"starts %1$s"</string>
 </resources>
