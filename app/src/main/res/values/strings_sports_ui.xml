@@ -608,12 +608,12 @@
     <string name="sportsui_settings_remind_me">"Remind Me"</string>
     <string name="sportsui_settings_forget_your_channel_fixes">"Forget your channel fixes?"</string>
     <string name="sportsui_settings_sports_goes_back_to_finding_channels_by_itself">"Sports goes back to finding channels by itself. Your teams and settings stay."</string>
-    <string name="sportsui_settings_leagues_on_the_sports_page">"Leagues on the Sports page"</string>
+    <string name="sportsui_settings_leagues_on_the_sports_page">"Leagues on the Sports Page"</string>
     <string name="sportsui_settings_ok_turns_one_on_or_off_leagues_you">"OK turns one on or off. Leagues you follow a team in always show."</string>
-    <string name="sportsui_settings_preferred_channel_groups_heading">"Preferred channel groups"</string>
+    <string name="sportsui_settings_preferred_channel_groups_heading">"Preferred Channel Groups"</string>
     <string name="sportsui_settings_ok_ticks_a_group_its_channels_go_to">"OK ticks a group. Its channels go to the top of each game's list, above channels from elsewhere. Channels you picked with Fix Channel still come first."</string>
     <string name="sportsui_settings_no_channel_groups_yet_add_a_playlist_in">"No channel groups yet. Add a playlist in Live TV first."</string>
-    <string name="sportsui_settings_your_channel_links_heading">"Your channel links"</string>
+    <string name="sportsui_settings_your_channel_links_heading">"Your Channel Links"</string>
     <string name="sportsui_settings_ok_removes_a_link_its_games_go_back">"OK removes a link. Its games go back to finding their channel by themselves."</string>
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">"No links yet. On a game, hold OK → Fix Channel, pick the right channel, then choose a network or a team to keep using it."</string>
 </resources>
