@@ -179,7 +179,7 @@ jobs:
           ALLOW_MISSING_RELEASE_KEYS: 'true'
         run: |
           chmod +x gradlew
-          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx9216m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.daemon.jvmargs="-Xmx3072m" \
+          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx10240m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.compiler.execution.strategy=in-process \
             -PlivetvBuildNumber=${{ github.run_number }} \
             -PlivetvVersionName=${{ inputs.version }}
 
