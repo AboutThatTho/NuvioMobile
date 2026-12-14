@@ -80,6 +80,7 @@ internal fun DualScreenBrowse(
                 }
             }
             Spacer(Modifier.height(8.dp))
+            Box(modifier = Modifier.padding(horizontal = 14.dp)) { OpenTitleActions(accent = accent, tap = { it() }) }
             if (sections.isEmpty()) {
                 Text(
                     text = if (home.isLoading) "Loading your rows…" else "Your home rows show up here once Home has loaded on the top screen.",

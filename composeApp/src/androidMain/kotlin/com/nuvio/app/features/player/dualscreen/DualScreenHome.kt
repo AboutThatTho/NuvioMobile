@@ -1,5 +1,17 @@
 package com.nuvio.app.features.player.dualscreen
 
+import androidx.compose.material.icons.rounded.Lock
+
+import androidx.compose.foundation.gestures.detectTapGestures
+
+import androidx.compose.ui.graphics.BlendMode
+
+import androidx.compose.ui.draw.drawWithContent
+
+import androidx.compose.ui.graphics.CompositingStrategy
+
+import androidx.compose.ui.graphics.graphicsLayer
+
 import android.content.Context
 import android.os.BatteryManager
 import android.os.SystemClock
@@ -102,6 +114,8 @@ internal fun DimmableScreen(
     val lastButton by DualScreenGamepad.lastButtonPress.collectAsState()
     val padUi by DualScreenGamepad.ui.collectAsState()
     val ambiColors by Ambilight.colors.collectAsState()
+    val nightLook by DualScreenSettings.nightLook.collectAsState()
+    val touchLocked by DualScreenSettings.touchLocked.collectAsState()
 
     LaunchedEffect(lastButton) {
         if (lastButton > 0L) {
@@ -130,7 +144,27 @@ internal fun DimmableScreen(
                 }
             },
     ) {
-        content()
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(
+                    if (nightLook) {
+                        // Night preset: warm and dim, easy on the eyes in the dark.
+                        Modifier
+                            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                            .drawWithContent {
+                                drawContent()
+                                drawRect(Color(0xFFFFA25C), blendMode = BlendMode.Multiply)
+                                drawRect(Color.Black.copy(alpha = 0.35f))
+                            }
+                    } else {
+                        Modifier
+                    },
+                ),
+        ) {
+            content()
+        }
+        if (touchLocked) TouchLockOverlay()
         if (dimmed) {
             Box(
                 modifier = Modifier
@@ -173,6 +207,8 @@ internal fun DualScreenHome(
     onBrowse: (() -> Unit)? = null,
 ) {
     var touchpad by remember { mutableStateOf(false) }
+    // My Channels page: "" is the list, otherwise a channel's id.
+    var channelsPage by remember { mutableStateOf<String?>(null) }
     val accent = MaterialTheme.colorScheme.primary
     val haptic = LocalHapticFeedback.current
     val tap: (() -> Unit) -> Unit = { action ->
@@ -187,10 +223,21 @@ internal fun DualScreenHome(
         dimAfterMs = if (touchpad) null else IDLE_DIM_MS,
         ambient = { StandByClock(now = now, battery = battery) },
     ) {
+        val page = channelsPage
         if (touchpad) {
             TouchpadPage(host = host, accent = accent, onClose = { tap { touchpad = false } })
+        } else if (page != null) {
+            MyChannelsPage(
+                channelId = page.ifEmpty { null },
+                accent = accent,
+                tap = tap,
+                onOpenChannel = { channelsPage = it ?: "" },
+                onBack = { channelsPage = null },
+            )
         } else {
             HomePage(
+                onMyChannels = { channelsPage = "" },
+                onOpenChannel = { channelsPage = it },
                 now = now,
                 battery = battery,
                 accent = accent,
@@ -214,6 +261,8 @@ private fun HomePage(
     onTouchpad: () -> Unit,
     onHide: () -> Unit,
     onBrowse: (() -> Unit)?,
+    onMyChannels: () -> Unit,
+    onOpenChannel: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val progress by WatchProgressRepository.uiState.collectAsState()
@@ -251,6 +300,11 @@ private fun HomePage(
             RoundButton(Icons.Rounded.VisibilityOff, "Hide this screen", onHide)
         }
 
+        val openTitle by DualScreenAppBridge.openTitle.collectAsState()
+        if (openTitle != null) {
+            Spacer(Modifier.height(12.dp))
+            OpenTitleActions(accent = accent, tap = tap)
+        }
         Spacer(Modifier.height(14.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
             SectionButton("Back", Icons.AutoMirrored.Rounded.ArrowBack, Modifier.weight(1f)) { tap(host::goBack) }
@@ -275,6 +329,8 @@ private fun HomePage(
         FavoriteChannelsRow(accent = accent) { channel ->
             tap { DualScreenAppBridge.navigator?.playLiveChannel(channel.key) }
         }
+        Spacer(Modifier.height(16.dp))
+        MyChannelsRow(accent = accent, tap = tap, onManage = onMyChannels, onOpenChannel = onOpenChannel)
         Spacer(Modifier.height(16.dp))
         Text("Continue watching", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(8.dp))
@@ -303,6 +359,44 @@ private fun HomePage(
         val autoTrailers by DualScreenAppBridge.autoTrailers.collectAsState()
         val ambilightOn by Ambilight.enabled.collectAsState()
         val features by DualScreenSettings.features.collectAsState()
+        val activePreset by DualScreenSettings.preset.collectAsState()
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text("Presets", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { tap { DualScreenSettings.setTouchLocked(true) } }
+                    .padding(6.dp),
+            ) {
+                Icon(Icons.Rounded.Lock, contentDescription = null, tint = accent, modifier = Modifier.size(15.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Lock touch", color = accent, fontSize = 13.sp)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            DualScreenSettings.Preset.entries.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    pair.forEach { preset ->
+                        val selected = preset == activePreset
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(if (selected) accent.copy(alpha = 0.22f) else DualSurface)
+                                .border(1.dp, if (selected) accent else Color.Transparent, RoundedCornerShape(14.dp))
+                                .clickable { tap { DualScreenSettings.applyPreset(preset) } }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                        ) {
+                            Text(preset.label, color = if (selected) accent else Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            Text(preset.blurb, color = DualMuted, fontSize = 11.sp, maxLines = 2)
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text("Thor features", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             if (onBrowse != null) {
@@ -644,5 +738,39 @@ private fun TogglePill(
         Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.width(6.dp))
         Text(if (on) "On" else "Off", color = if (on) accent else DualMuted, fontSize = 13.sp)
+    }
+}
+
+
+/** Touch lock: the bottom screen ignores touches until you hold the pill; the buttons still work. */
+@Composable
+private fun TouchLockOverlay() {
+    Box(
+        contentAlignment = Alignment.BottomCenter,
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent().changes.forEach { it.consume() }
+                    }
+                }
+            }
+            .padding(bottom = 14.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color.Black.copy(alpha = 0.75f))
+                .pointerInput(Unit) {
+                    detectTapGestures(onLongPress = { DualScreenSettings.setTouchLocked(false) })
+                }
+                .padding(horizontal = 16.dp, vertical = 9.dp),
+        ) {
+            Icon(Icons.Rounded.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("Touch locked · hold here to unlock", color = Color.White, fontSize = 13.sp)
+        }
     }
 }

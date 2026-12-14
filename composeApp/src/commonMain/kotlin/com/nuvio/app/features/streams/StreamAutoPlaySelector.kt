@@ -88,8 +88,38 @@ object StreamAutoPlaySelector {
         bingeGroupOnly: Boolean = false,
         debridEnabled: Boolean = true,
         activeResolverProviderId: String? = null,
+        applyDubPreference: Boolean = true,
     ): StreamAutoPlayEvaluation {
         if (streams.isEmpty()) return StreamAutoPlayEvaluation()
+
+        // Thor: Prefer English dub tries labeled dubs first, then unlabeled sources, and only then the
+        // rest (sub-only or other-language releases).
+        if (applyDubPreference && com.nuvio.app.features.thor.DubPreference.active) {
+            val tiers = com.nuvio.app.features.thor.DubPreference.tiers(streams)
+            tiers.forEachIndexed { index, tier ->
+                val result = evaluateAutoPlayStream(
+                    streams = tier,
+                    mode = mode,
+                    regexPattern = regexPattern,
+                    source = source,
+                    installedAddonNames = installedAddonNames,
+                    selectedAddons = selectedAddons,
+                    selectedPlugins = selectedPlugins,
+                    preferredBingeGroup = preferredBingeGroup,
+                    preferBingeGroupInSelection = preferBingeGroupInSelection,
+                    bingeGroupOnly = bingeGroupOnly,
+                    debridEnabled = debridEnabled,
+                    activeResolverProviderId = activeResolverProviderId,
+                    applyDubPreference = false,
+                )
+                if (result.stream != null) {
+                    com.nuvio.app.features.thor.DubPreference.pickReason =
+                        if (index == 0 && com.nuvio.app.features.thor.DubPreference.score(result.stream) > 0) "source labeled as an English dub" else null
+                    return result
+                }
+            }
+            com.nuvio.app.features.thor.DubPreference.pickReason = null
+        }
 
         val sourceScopedStreams = when (source) {
             StreamAutoPlaySource.ALL_SOURCES -> streams

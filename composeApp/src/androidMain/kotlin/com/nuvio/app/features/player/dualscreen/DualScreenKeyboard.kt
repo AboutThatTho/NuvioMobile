@@ -68,11 +68,42 @@ internal object DualScreenKeyboard {
     /** Called by the platform to hide the main screen's own keyboard when this one is used. */
     var hideSystemKeyboard: (() -> Unit)? = null
 
-    fun visible(): Boolean = DualScreenSearchBridge.query.value != null && DualScreenBridge.state.value == null
+    /** Typing something other than a search (a channel name): what it is and the text so far. */
+    internal class TextRequest(val placeholder: String, val doneLabel: String, val onDone: (String) -> Unit)
+    internal data class Editing(val request: TextRequest, val text: String)
+    private val mutableEditing = MutableStateFlow<Editing?>(null)
+    val editing: StateFlow<Editing?> = mutableEditing.asStateFlow()
+
+    fun startEditing(request: TextRequest, initial: String = "") {
+        mutableEditing.value = Editing(request, initial)
+        mutableUi.update { it.copy(controllerTyping = true, row = 1, column = 0) }
+    }
+
+    fun cancelEditing() {
+        mutableEditing.value = null
+    }
+
+    fun visible(): Boolean = editing.value != null ||
+        (DualScreenSearchBridge.query.value != null && DualScreenBridge.state.value == null)
 
     fun setControllerTyping(on: Boolean) = mutableUi.update { it.copy(controllerTyping = on) }
 
     fun press(key: String) {
+        mutableEditing.value?.let { edit ->
+            val text = edit.text
+            when (key) {
+                KEY_BACKSPACE -> mutableEditing.value = edit.copy(text = text.dropLast(1))
+                KEY_CLEAR -> mutableEditing.value = edit.copy(text = "")
+                KEY_SPACE -> if (text.isNotEmpty() && !text.endsWith(" ")) mutableEditing.value = edit.copy(text = "$text ")
+                KEY_DONE -> {
+                    mutableEditing.value = null
+                    edit.request.onDone(text.trim())
+                }
+                // Names start with a capital, like the rest of the app.
+                else -> mutableEditing.value = edit.copy(text = text + if (text.isEmpty() || text.endsWith(" ")) key.uppercase() else key)
+            }
+            return
+        }
         val current = DualScreenSearchBridge.query.value ?: return
         hideSystemKeyboard?.invoke()
         when (key) {
@@ -108,7 +139,13 @@ internal object DualScreenKeyboard {
 }
 
 @Composable
-internal fun DualScreenSearchKeyboard(query: String) {
+internal fun DualScreenSearchKeyboard(
+    query: String,
+    placeholder: String = "Type to search",
+    doneLabel: String = KEY_DONE,
+    showRecent: Boolean = true,
+    onCancel: (() -> Unit)? = null,
+) {
     val accent = MaterialTheme.colorScheme.primary
     val haptic = LocalHapticFeedback.current
     val ui by DualScreenKeyboard.ui.collectAsState()
@@ -137,14 +174,23 @@ internal fun DualScreenSearchKeyboard(query: String) {
                 .padding(horizontal = 14.dp),
         ) {
             Text(
-                text = if (query.isEmpty()) "Type to search" else "$query▏",
+                text = if (query.isEmpty()) placeholder else "$query▏",
                 color = if (query.isEmpty()) DualMuted else Color.White,
                 fontSize = 18.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (recent.isNotEmpty() && query.isEmpty()) {
+        if (onCancel != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Cancel",
+                color = accent,
+                fontSize = 13.sp,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { onCancel() }.padding(6.dp),
+            )
+        }
+        if (showRecent && recent.isNotEmpty() && query.isEmpty()) {
             Spacer(Modifier.height(8.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), contentPadding = PaddingValues(end = 6.dp)) {
                 items(recent.take(12)) { term ->
@@ -193,7 +239,7 @@ internal fun DualScreenSearchKeyboard(query: String) {
                                 .clickable { press(key) },
                         ) {
                             Text(
-                                text = key,
+                                text = if (action) doneLabel else key,
                                 color = if (action) Color.Black else Color.White,
                                 fontSize = if (key.length > 1) 13.sp else 18.sp,
                                 fontWeight = if (action) FontWeight.SemiBold else FontWeight.Normal,

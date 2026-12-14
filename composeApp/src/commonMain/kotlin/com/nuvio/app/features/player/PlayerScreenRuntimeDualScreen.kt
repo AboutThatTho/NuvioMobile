@@ -221,7 +221,7 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         subtitleTracks = subtitles,
         subtitlesOff = subtitles.none { it.selected },
         skipLabel = skipLabel,
-        nextEpisodeLabel = nextLabel,
+        nextEpisodeLabel = com.nuvio.app.features.thor.MyChannels.upNextLabel() ?: nextLabel,
         hasEpisodes = isSeries,
         hasSources = activeVideoId != null,
         hasChapters = chapters.isNotEmpty(),

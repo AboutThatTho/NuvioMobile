@@ -257,7 +257,17 @@ private class RemotePresentation(
                     val current = state
                     val currentDetail = detail
                     val currentQuery = searchQuery
-                    if (currentQuery != null && current == null) {
+                    val editing by DualScreenKeyboard.editing.collectAsStateWithLifecycle()
+                    val currentEditing = editing
+                    if (currentEditing != null) {
+                        DualScreenSearchKeyboard(
+                            query = currentEditing.text,
+                            placeholder = currentEditing.request.placeholder,
+                            doneLabel = currentEditing.request.doneLabel,
+                            showRecent = false,
+                            onCancel = { DualScreenKeyboard.cancelEditing() },
+                        )
+                    } else if (currentQuery != null && current == null) {
                         DualScreenSearchKeyboard(query = currentQuery)
                     } else if (currentDetail != null && current == null) {
                         DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)

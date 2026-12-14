@@ -8,6 +8,7 @@ import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Cast
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.FastForward
@@ -27,7 +28,43 @@ internal enum class RemoteTab(val label: String) {
     Subtitles("Subtitles"),
     Audio("Audio"),
     Info("Info"),
+    Lineup("Up next"),
     More("More"),
+}
+
+/** A row of the "Up next" tab: what's coming on the channel or in Up Next, and what you can do. */
+internal data class LineupRow(
+    val title: String,
+    val detail: String? = null,
+    val image: String? = null,
+    val action: String? = null,
+    val run: (() -> Unit)? = null,
+)
+
+internal fun lineupRows(): List<LineupRow> = buildList {
+    val air = com.nuvio.app.features.thor.MyChannels.onAir.value
+    val queue = com.nuvio.app.features.thor.MyChannels.data.value.queue
+    com.nuvio.app.features.thor.MyChannels.upNextLabel()?.let { next ->
+        add(LineupRow("Skip to next", next, action = "Skip") { com.nuvio.app.features.thor.MyChannels.skip() })
+    }
+    queue.forEachIndexed { index, item ->
+        add(
+            LineupRow(
+                title = item.label,
+                detail = if (index == 0) "Up Next · plays next" else "Up Next · #${index + 1}",
+                image = item.poster,
+                action = "Remove",
+            ) { com.nuvio.app.features.thor.MyChannels.removeFromQueue(item.key) },
+        )
+    }
+    if (air != null) {
+        air.upcoming.forEach { slot ->
+            add(LineupRow(slot.label, "Coming up on ${air.channelName}", image = slot.image))
+        }
+        add(LineupRow("Stop ${air.channelName}", "Turn the channel off; this video keeps playing", action = "Stop") {
+            com.nuvio.app.features.thor.MyChannels.stop()
+        })
+    }
 }
 
 /** Tabs for what's playing: Live TV gets its channel list and guide, and no Info tab. */
@@ -35,7 +72,13 @@ internal fun tabsFor(state: DualScreenPlayerState?): List<RemoteTab> =
     if (state?.liveChannelKey != null) {
         listOf(RemoteTab.Channels, RemoteTab.Guide, RemoteTab.Subtitles, RemoteTab.Audio, RemoteTab.More)
     } else {
-        listOf(RemoteTab.Subtitles, RemoteTab.Audio, RemoteTab.Info, RemoteTab.More)
+        listOfNotNull(
+            RemoteTab.Subtitles,
+            RemoteTab.Audio,
+            RemoteTab.Info,
+            RemoteTab.Lineup.takeIf { com.nuvio.app.features.thor.MyChannels.takesOverNext() },
+            RemoteTab.More,
+        )
     }
 
 internal data class MoreEntry(
@@ -95,6 +138,13 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
             },
         )
     }
+    add(
+        MoreEntry(
+            "Prefer English dub",
+            Icons.Rounded.Translate,
+            com.nuvio.app.features.thor.DubPreference.mode.value.label,
+        ) { com.nuvio.app.features.thor.DubPreference.cycle() },
+    )
     add(MoreEntry("Auto-dim", Icons.Rounded.Brightness6, DualScreenSettings.dimLabel()) { DualScreenSettings.cycleDimDelay() })
     if (state.hasEpisodes) add(MoreEntry("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { it.openEpisodes() })
     if (state.hasSources) add(MoreEntry("Sources", Icons.Default.Layers) { it.openSources() })
@@ -233,7 +283,12 @@ internal object DualScreenGamepad {
                     typing.also { if (it && !repeating) DualScreenKeyboard.pressHighlighted() }
                 KeyEvent.KEYCODE_BUTTON_X -> typing.also { if (it) DualScreenKeyboard.backspace() }
                 KeyEvent.KEYCODE_BUTTON_Y -> typing.also { if (it && !repeating) DualScreenKeyboard.space() }
-                KeyEvent.KEYCODE_BUTTON_B -> typing.also { if (it && !repeating) DualScreenKeyboard.setControllerTyping(false) }
+                KeyEvent.KEYCODE_BUTTON_B -> if (DualScreenKeyboard.editing.value != null) {
+                    if (!repeating) DualScreenKeyboard.cancelEditing()
+                    true
+                } else {
+                    typing.also { if (it && !repeating) DualScreenKeyboard.setControllerTyping(false) }
+                }
                 else -> false
             }
             if (used) consumedDownKeys += code
@@ -352,6 +407,7 @@ internal object DualScreenGamepad {
         RemoteTab.Subtitles -> 1 + state.subtitleTracks.size
         RemoteTab.Audio -> state.audioTracks.size
         RemoteTab.Info -> 0
+        RemoteTab.Lineup -> lineupRows().size
         RemoteTab.More -> moreEntries(state).size
     }
 
@@ -369,6 +425,7 @@ internal object DualScreenGamepad {
             }
             RemoteTab.Audio -> state.audioTracks.getOrNull(index)?.let { actions.selectAudio(it.key) }
             RemoteTab.Info -> Unit
+            RemoteTab.Lineup -> lineupRows().getOrNull(index)?.run?.invoke()
             RemoteTab.More -> moreEntries(state).getOrNull(index)?.run?.invoke(actions)
         }
     }

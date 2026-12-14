@@ -52,6 +52,17 @@ internal fun DualScreenTrailerSwap(
     onPlay: () -> Unit,
     blocked: Boolean,
 ) {
+    // The title open on the main screen, for the second screen's "Add to channel" / "Up Next".
+    androidx.compose.runtime.DisposableEffect(meta.id) {
+        val open = com.nuvio.app.features.player.dualscreen.OpenTitle(
+            type = meta.type,
+            id = meta.id,
+            name = meta.name,
+            poster = meta.poster ?: meta.background,
+        )
+        DualScreenAppBridge.setOpenTitle(open)
+        onDispose { DualScreenAppBridge.clearOpenTitle(open) }
+    }
     val secondScreen by DualScreenAppBridge.secondScreenActive.collectAsState()
     val autoTrailers by DualScreenAppBridge.autoTrailers.collectAsState()
     if (!secondScreen || !autoTrailers || trailer == null) return

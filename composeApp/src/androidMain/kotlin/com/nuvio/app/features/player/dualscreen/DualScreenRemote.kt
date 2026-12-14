@@ -32,8 +32,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Cast
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
@@ -233,6 +235,7 @@ internal fun DualScreenRemote(
                 }
             }
 
+            DubQuestionStrip(accent = accent, tap = tap)
             Spacer(Modifier.height(10.dp))
             TabSelector(
                 tabs = tabs,
@@ -295,19 +298,34 @@ internal fun DualScreenRemote(
                             }
                         },
                     )
-                    RemoteTab.Audio -> TrackList(
-                        rows = state.audioTracks,
+                    RemoteTab.Audio -> Column(modifier = Modifier.fillMaxSize()) {
+                        DubStatusLine(accent = accent)
+                        Box(modifier = Modifier.weight(1f)) {
+                            TrackList(
+                                rows = state.audioTracks,
+                                focusedIndex = focusedIndex,
+                                accent = accent,
+                                emptyText = "Audio tracks appear once the video has loaded.",
+                                onSelect = { index, track ->
+                                    tap {
+                                        DualScreenGamepad.touched(RemoteTab.Audio, index)
+                                        actions?.selectAudio(track.key)
+                                    }
+                                },
+                            )
+                        }
+                    }
+                    RemoteTab.Info -> InfoPanel(state = state)
+                    RemoteTab.Lineup -> LineupPanel(
                         focusedIndex = focusedIndex,
                         accent = accent,
-                        emptyText = "Audio tracks appear once the video has loaded.",
-                        onSelect = { index, track ->
+                        onSelect = { index, row ->
                             tap {
-                                DualScreenGamepad.touched(RemoteTab.Audio, index)
-                                actions?.selectAudio(track.key)
+                                DualScreenGamepad.touched(RemoteTab.Lineup, index)
+                                row.run?.invoke()
                             }
                         },
                     )
-                    RemoteTab.Info -> InfoPanel(state = state)
                     RemoteTab.More -> MoreGrid(
                         footer = listOfNotNull(
                             if (ambilightOn) "Ambilight: $ambilightStatus" else null,
@@ -362,6 +380,8 @@ private fun HeaderRow(
                 )
             }
         }
+        SmallIconButton(icon = Icons.Rounded.Lock, description = "Lock touch", onClick = { DualScreenSettings.setTouchLocked(true) })
+        Spacer(Modifier.width(6.dp))
         SmallIconButton(icon = Icons.Default.Power, description = "Turn this screen dark", onClick = onBlank)
         Spacer(Modifier.width(6.dp))
         SmallIconButton(icon = Icons.Rounded.VisibilityOff, description = "Hide remote", onClick = onHide)
@@ -1199,6 +1219,133 @@ private fun CastPicker(accent: Color, tap: (() -> Unit) -> Unit) {
             if (cast.devices.isNotEmpty()) {
                 Spacer(Modifier.height(6.dp))
                 Text("▲▼ choose · A cast · B cancel", color = RemoteMuted, fontSize = 11.sp)
+            }
+        }
+    }
+}
+
+
+/** Prefer English dub: what it found on this source. */
+@Composable
+private fun DubStatusLine(accent: Color) {
+    val mode by com.nuvio.app.features.thor.DubPreference.mode.collectAsState()
+    val status by com.nuvio.app.features.thor.DubPreference.status.collectAsState()
+    if (mode == com.nuvio.app.features.thor.DubMode.Off) return
+    val current = status ?: return
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 6.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color.White.copy(alpha = 0.06f))
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+    ) {
+        Icon(
+            Icons.Rounded.Translate,
+            contentDescription = null,
+            tint = when (current.english) {
+                true -> accent
+                false -> Color(0xFFFFB74D)
+                null -> RemoteMuted
+            },
+            modifier = Modifier.size(16.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(current.message, color = Color.White, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** "Ask me": this source has no English audio. Keep watching, or try another source? */
+@Composable
+private fun DubQuestionStrip(accent: Color, tap: (() -> Unit) -> Unit) {
+    val question by com.nuvio.app.features.thor.DubPreference.question.collectAsState()
+    val q = question ?: return
+    Spacer(Modifier.height(8.dp))
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color(0xFFFFB74D).copy(alpha = 0.16f))
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+    ) {
+        Text(q.message, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                "Try another source",
+                color = Color.Black,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(accent)
+                    .clickable { tap { com.nuvio.app.features.thor.DubPreference.answer(tryAnother = true) } }
+                    .padding(horizontal = 12.dp, vertical = 7.dp),
+            )
+            Text(
+                "Keep watching",
+                color = Color.White,
+                fontSize = 13.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color.White.copy(alpha = 0.1f))
+                    .clickable { tap { com.nuvio.app.features.thor.DubPreference.answer(tryAnother = false) } }
+                    .padding(horizontal = 12.dp, vertical = 7.dp),
+            )
+        }
+    }
+}
+
+/** The "Up next" tab: skip, Up Next, and what's coming on the channel. */
+@Composable
+private fun LineupPanel(
+    focusedIndex: Int,
+    accent: Color,
+    onSelect: (Int, LineupRow) -> Unit,
+) {
+    // Read so the list follows changes.
+    @Suppress("UNUSED_VARIABLE") val air by com.nuvio.app.features.thor.MyChannels.onAir.collectAsState()
+    @Suppress("UNUSED_VARIABLE") val data by com.nuvio.app.features.thor.MyChannels.data.collectAsState()
+    val rows = lineupRows()
+    if (rows.isEmpty()) {
+        Text("Nothing queued.", color = RemoteMuted, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
+        return
+    }
+    androidx.compose.foundation.lazy.LazyColumn(
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        items(rows.size) { index ->
+            val row = rows[index]
+            val focused = index == focusedIndex
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (focused) RemoteSurfaceRaised else RemoteSurface)
+                    .border(1.dp, if (focused) accent else Color.Transparent, RoundedCornerShape(12.dp))
+                    .then(if (row.run != null) Modifier.clickable { onSelect(index, row) } else Modifier)
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+            ) {
+                row.image?.let { url ->
+                    AsyncImage(
+                        model = url,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.size(width = 64.dp, height = 38.dp).clip(RoundedCornerShape(6.dp)),
+                    )
+                    Spacer(Modifier.width(10.dp))
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(row.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    row.detail?.let { Text(it, color = RemoteMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                }
+                row.action?.let {
+                    Spacer(Modifier.width(8.dp))
+                    Text(it, color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
         }
     }

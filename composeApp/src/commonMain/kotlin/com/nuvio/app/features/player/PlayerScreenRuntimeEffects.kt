@@ -1,5 +1,7 @@
 package com.nuvio.app.features.player
 
+import androidx.compose.runtime.collectAsState
+
 import com.nuvio.app.core.i18n.localizedSeasonEpisodeCode
 import com.nuvio.app.core.network.NetworkCondition
 import com.nuvio.app.core.network.NetworkStatusRepository
@@ -357,6 +359,12 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
         if (!playbackSnapshot.isLoading && playerController != null) {
             refreshTracks()
         }
+    }
+
+    // Thor: Prefer English dub checks each source's audio once it has loaded.
+    val dubMode by com.nuvio.app.features.thor.DubPreference.mode.collectAsState()
+    LaunchedEffect(playbackSnapshot.isLoading, audioTracks, activeSourceUrl, dubMode) {
+        if (!playbackSnapshot.isLoading) checkDubPreference()
     }
 
     LaunchedEffect(playbackSnapshot.isLoading, playerController, playerControllerSourceUrl, activeSourceUrl) {

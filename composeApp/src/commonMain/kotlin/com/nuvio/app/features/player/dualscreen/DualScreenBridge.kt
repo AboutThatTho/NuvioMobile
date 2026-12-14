@@ -131,11 +131,26 @@ interface DualScreenAppNavigator {
 
     /** Opens a title's page. */
     fun openDetails(type: String, id: String, title: String)
+
+    /** Starts a title's source search (My Channels and Up Next), in place of the player if one is open. */
+    fun openStreams(launch: com.nuvio.app.features.streams.StreamLaunch)
 }
+
+/** A title whose page is open on the main screen. */
+data class OpenTitle(val type: String, val id: String, val name: String, val poster: String?)
 
 object DualScreenAppBridge {
     var navigator: DualScreenAppNavigator? = null
         private set
+
+    private val mutableOpenTitle = MutableStateFlow<OpenTitle?>(null)
+    val openTitle: StateFlow<OpenTitle?> = mutableOpenTitle.asStateFlow()
+    fun setOpenTitle(title: OpenTitle) {
+        mutableOpenTitle.value = title
+    }
+    fun clearOpenTitle(title: OpenTitle) {
+        if (mutableOpenTitle.value == title) mutableOpenTitle.value = null
+    }
 
     /** A second screen is showing Nuvio right now (set by the platform). */
     private val mutableSecondScreenActive = MutableStateFlow(false)

@@ -593,6 +593,11 @@ internal fun PlayerScreenRuntime.switchToDownloadedEpisode(
 }
 
 internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
+    // Thor: with something in Up Next or a channel on air, "next" is theirs to decide.
+    if (com.nuvio.app.features.thor.MyChannels.takesOverNext()) {
+        com.nuvio.app.features.thor.MyChannels.skip()
+        return
+    }
     if (nextEpisodeAutoPlaySearching || nextEpisodeAutoPlayCountdown != null) return
     nextEpisodePreloadTriggered = false
     val playbackKey = activePlaybackKey

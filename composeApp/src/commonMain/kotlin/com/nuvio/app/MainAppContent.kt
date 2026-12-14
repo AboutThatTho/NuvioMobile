@@ -1696,6 +1696,22 @@ internal fun MainAppContent(
                         }
                     }
 
+                    override fun openStreams(launch: StreamLaunch) {
+                        val id = StreamLaunchStore.put(launch)
+                        val routes = navController.routes
+                        val playerOverStreams = navController.currentRoute is PlayerRoute &&
+                            routes.size >= 2 && routes[routes.size - 2] is StreamRoute
+                        navController.navigate(StreamRoute(launchId = id, title = launch.title)) {
+                            // Replace the airing that just finished, so the back stack doesn't grow.
+                            if (playerOverStreams) {
+                                popUpTo<StreamRoute> { inclusive = true }
+                            } else if (navController.currentRoute is PlayerRoute) {
+                                popUpTo<PlayerRoute> { inclusive = true }
+                            }
+                            launchSingleTop = true
+                        }
+                    }
+
                     override fun playLiveChannel(key: String) {
                         val channel = com.nuvio.app.features.livetv.ui.LiveTvViewState.list.value.visible.firstOrNull { it.key == key }
                             ?: return

@@ -132,7 +132,13 @@ object StreamsRepository {
         val playerSettings = PlayerSettingsRepository.uiState.value
         val debridSettings = DebridSettingsRepository.snapshot()
         val streamBadgeRules = StreamBadgeSettingsRepository.snapshot()
-        val autoPlayMode = playerSettings.streamAutoPlayMode
+        // Thor: a My Channels / Up Next airing always picks its source automatically.
+        val channelAutoPick = !manualSelection && com.nuvio.app.features.thor.MyChannels.autoPickVideoId == videoId
+        val autoPlayMode = playerSettings.streamAutoPlayMode.let { mode ->
+            if (channelAutoPick && (mode == StreamAutoPlayMode.MANUAL ||
+                    (mode == StreamAutoPlayMode.REGEX_MATCH && !StreamAutoPlayPolicy.isRegexSelectionConfigured(playerSettings.streamAutoPlayRegex)))
+            ) StreamAutoPlayMode.QUALITY_RANK else mode
+        }
         val isAutoPlayEnabled = !recovering && !manualSelection && autoPlayMode != StreamAutoPlayMode.MANUAL &&
             !(autoPlayMode == StreamAutoPlayMode.REGEX_MATCH &&
                 !StreamAutoPlayPolicy.isRegexSelectionConfigured(playerSettings.streamAutoPlayRegex))

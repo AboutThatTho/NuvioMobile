@@ -25,6 +25,7 @@ internal object DualScreenSettings {
     private const val PREFS = "nuvio_dual_screen"
     private const val KEY_DIM_DELAY = "dim_delay_seconds"
     private const val KEY_AUTO_TRAILERS = "auto_trailers"
+    private const val KEY_PRESET = "preset"
     private val dimChoices = listOf(5, 10, 30, 0)
 
     private var prefs: SharedPreferences? = null
@@ -35,6 +36,14 @@ internal object DualScreenSettings {
         if (prefs != null) return
         val loaded = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = loaded
+        // My Channels, Up Next and Prefer English dub keep their settings here.
+        val thorPrefs = context.applicationContext.getSharedPreferences("nuvio_thor", Context.MODE_PRIVATE)
+        com.nuvio.app.features.thor.ThorStore.install(object : com.nuvio.app.features.thor.ThorStore.Backend {
+            override fun get(key: String): String? = thorPrefs.getString(key, null)
+            override fun put(key: String, value: String) {
+                thorPrefs.edit().putString(key, value).apply()
+            }
+        })
         mutableDimDelaySeconds.value = loaded.getInt(KEY_DIM_DELAY, 5)
         DualScreenAppBridge.setAutoTrailers(loaded.getBoolean(KEY_AUTO_TRAILERS, true))
         Feature.entries.forEach { feature ->
@@ -42,6 +51,8 @@ internal object DualScreenSettings {
         }
         mutableThunderStrength.value = loaded.getInt("thunder_strength", 2).coerceIn(1, 3)
         publishFeatures()
+        mutablePreset.value = loaded.getString(KEY_PRESET, null)?.let { name -> Preset.entries.firstOrNull { it.name == name } }
+        mutableNightLook.value = mutablePreset.value == Preset.Night
     }
 
     fun setAutoTrailers(enabled: Boolean) {
@@ -95,6 +106,62 @@ internal object DualScreenSettings {
     }
 
     fun dimLabel(): String = dimDelaySeconds.value.let { if (it == 0) "Off" else "${it}s" }
+
+    fun setDimDelay(seconds: Int) {
+        mutableDimDelaySeconds.value = seconds
+        prefs?.edit()?.putInt(KEY_DIM_DELAY, seconds)?.apply()
+    }
+
+    // ---- Touch lock: the bottom screen ignores touches (buttons still work) ----
+    private val mutableTouchLocked = MutableStateFlow(false)
+    val touchLocked: StateFlow<Boolean> = mutableTouchLocked.asStateFlow()
+    fun setTouchLocked(locked: Boolean) {
+        mutableTouchLocked.value = locked
+    }
+
+    // ---- Night look: warm, dimmer bottom screen ----
+    private val mutableNightLook = MutableStateFlow(false)
+    val nightLook: StateFlow<Boolean> = mutableNightLook.asStateFlow()
+
+    // ---- Presets ----
+    enum class Preset(val label: String, val blurb: String) {
+        Cinema("Cinema", "Ambilight, glow, rings and 4D Rumble"),
+        Night("Night", "Warm, dim screen; no lights or rumble"),
+        Battery("Battery saver", "Effects off, quick dimming"),
+        Minimal("Minimal", "Bottom screen dark until touched"),
+    }
+    private val mutablePreset = MutableStateFlow<Preset?>(null)
+    val preset: StateFlow<Preset?> = mutablePreset.asStateFlow()
+
+    fun applyPreset(preset: Preset) {
+        fun set(feature: Feature, on: Boolean) = setFeature(feature, on)
+        when (preset) {
+            Preset.Cinema -> {
+                Ambilight.setEnabled(true)
+                set(Feature.GlowEverywhere, true); set(Feature.RingEffects, true); set(Feature.Thunder, true)
+                setDimDelay(5)
+            }
+            Preset.Night -> {
+                Ambilight.setEnabled(false)
+                set(Feature.GlowEverywhere, false); set(Feature.RingEffects, false); set(Feature.Thunder, false)
+                setDimDelay(10)
+            }
+            Preset.Battery -> {
+                Ambilight.setEnabled(false)
+                set(Feature.GlowEverywhere, false); set(Feature.RingEffects, false); set(Feature.Thunder, false)
+                set(Feature.BrowseMode, false)
+                setDimDelay(5)
+            }
+            Preset.Minimal -> {
+                set(Feature.GlowEverywhere, false); set(Feature.RingEffects, false)
+                setDimDelay(2)
+            }
+        }
+        mutableNightLook.value = preset == Preset.Night
+        mutablePreset.value = preset
+        prefs?.edit()?.putString(KEY_PRESET, preset.name)?.apply()
+        DualScreenFeatures.refreshAll()
+    }
 
     fun cycleDimDelay() {
         val current = dimChoices.indexOf(dimDelaySeconds.value)
