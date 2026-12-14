@@ -1,0 +1,24 @@
+name: Thor probe
+on:
+  push:
+    branches: [thor-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Find account server in official Nuvio app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list -R NuvioMedia/NuvioMobile --limit 5
+          tag=$(gh release list -R NuvioMedia/NuvioMobile --exclude-pre-releases --limit 1 --json tagName -q '.[0].tagName')
+          echo "Latest: $tag"
+          gh release view "$tag" -R NuvioMedia/NuvioMobile --json assets -q '.assets[].name'
+          mkdir -p /tmp/official && cd /tmp/official
+          gh release download "$tag" -R NuvioMedia/NuvioMobile -p '*.apk' --clobber
+          ls -l
+          apk=$(ls -S *.apk | head -1)
+          python3 -I "$GITHUB_WORKSPACE/.github/thor/find_backend.py" "$apk"
