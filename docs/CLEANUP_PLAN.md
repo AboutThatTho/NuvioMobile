@@ -1205,6 +1205,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] (`69cfd4e10`) Sports settings: the sub-pages' headings are now Title Case like the rows that open them.
 - [ ] Flaky: `LiveTvSetupChangesTest` "native edit during subscription follows the initial snapshot…" timed out
       (5 s wait) once in a full run on Dec 13, passed 3 times on its own. The class's other failure is a known one.
+      Again Dec 14 (1 of 5 full runs), passing on its own: a timing race in the test, worth a fix with the test pass.
 - [x] (`e52c2e111`) Guide display panel: the "Background color" row looked misaligned. It was cut off by the
       list's fixed height; the list now fades at the bottom edge while there is more below.
 - [ ] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
