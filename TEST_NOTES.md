@@ -16,7 +16,7 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 - Rewind starts once the spot you picked is actually ready to play
 - Restarting an add-on channel gets a fresh link from the add-on
 - A channel only remembers a switch to TS once it actually starts playing
-
+- Backups list: copies of the same channel are found even when playlists name them differently (local channels' call letters, SportsNet versions, US package prefixes, NHL team channels); channels opened from a custom group find their backups too
 
 ## Recordings
 
