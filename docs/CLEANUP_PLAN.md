@@ -795,6 +795,15 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         the info bar's icon buttons (play/pause, 30 s back/forward, sources, pin, bell, backups, settings, back)
         have labels.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
+  - [x] TV sizes checked Dec 13 on the 1080p emulator with `wm density`: 240 (a 1280x720 dp screen, as some boxes
+        report), 320 (normal) and 400 (768x432 dp, a "large" display size). A 4K TV at density 640 is the same dp as
+        1080p. Sports hub and game page, side menu, guide, player bar and gear panel fit at 240 and 320. At 400 the
+        gear panel scrolls to its last row (fine); the guide's time labels ran into each other and the Tomorrow tag
+        ran under the clock: fixed in `23162f09f`. The guide header's title then marquees, as it should.
+  - [x] Sports Watch on a game none of your channels carry said "Choose a stream from the channels" with none
+        listed; it now says none of your channels or add-ons show the game (`40e8c9273`). Focus leaves Watch for
+        about a second while it searches, then comes back to it on its own.
+  - [ ] Phone portrait and landscape: not checked yet (the phone AVD is there).
 - [ ] Loading, empty and error states on every screen that loads data.
   - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
         Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
