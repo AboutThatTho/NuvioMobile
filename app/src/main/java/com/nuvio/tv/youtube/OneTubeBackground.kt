@@ -248,8 +248,8 @@ fun OneTubeBackgroundSettingRow() {
     val context = androidx.compose.ui.platform.LocalContext.current
     var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(OneTubeBackground.enabled(context)) }
     com.nuvio.tv.ui.screens.settings.SettingsToggleRow(
-        title = "Keep playing in the background",
-        subtitle = "OneTube audio continues in the background while you navigate Nuvio.",
+        title = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.launcher_mx_onetube_bg_title),
+        subtitle = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.launcher_mx_onetube_bg_sub),
         checked = on,
         onToggle = {
             on = !on
