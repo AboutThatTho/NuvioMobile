@@ -673,11 +673,18 @@ private fun LiveTvGuideScreenBody(
             cursorMs = now
         }
     }
+    val headerMultiviewFocus = remember { FocusRequester() }
+    val headerRecordingsFocus = remember { FocusRequester() }
     // Opening Live TV from the menu: show the group list on the group you last watched in.
     // Coming back from full screen: stay on the channel.
     LaunchedEffect(Unit) {
         delay(150)
         if (fullscreenComing || fullscreen) return@LaunchedEffect
+        // Back from Multiview or Recordings: the header button that opened it.
+        when (GuideHeaderReturn.take()) {
+            GuideHeaderReturn.MULTIVIEW -> if (headerMultiviewFocus.tryRequestFocus()) return@LaunchedEffect
+            GuideHeaderReturn.RECORDINGS -> if (headerRecordingsFocus.tryRequestFocus()) return@LaunchedEffect
+        }
         val returning = viewModel.consumeReturningFromFullscreen()
         val toGroups = returning && viewModel.consumeGroupsOnReturn()
         if (returning && !toGroups) {
@@ -1348,6 +1355,8 @@ private fun LiveTvGuideScreenBody(
                 onPreviewBounds = { previewBounds = it },
                 onGlassBounds = { headerGlassBounds = it },
                 gearFocus = guideGearFocus,
+                multiviewFocus = headerMultiviewFocus,
+                recordingsFocus = headerRecordingsFocus,
                 onGear = { guideGearOpen = true },
                 // Down from the ● / ⚙ in the info bar: to Search when the group list is showing,
                 // otherwise to the top channel.
@@ -2999,6 +3008,9 @@ private fun GuideHeader(
     onGlassBounds: (androidx.compose.ui.geometry.Rect?) -> Unit = {},
     /** The ⚙ that opens the Guide display panel (Up from the first channel reaches it). */
     gearFocus: FocusRequester = FocusRequester(),
+    /** The Multiview and Recordings buttons, for Back from those screens. */
+    multiviewFocus: FocusRequester = FocusRequester(),
+    recordingsFocus: FocusRequester = FocusRequester(),
     onGear: () -> Unit = {},
     onGearDown: () -> Unit = {},
     /** Opens Recordings (the ● beside the ⚙). */
@@ -3014,9 +3026,9 @@ private fun GuideHeader(
             LiveText(stringResource(R.string.iptv_guide_live_tv), size = 16.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
             status?.let { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = 13.sp) }
             Spacer(Modifier.width(16.dp))
-            GuideMultiviewButton(onOpen = onMultiview, onDown = onGearDown)
+            GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
             Spacer(Modifier.width(6.dp))
-            GuideRecordingsButton(onOpen = onRecordings, onDown = onGearDown)
+            GuideRecordingsButton(Modifier.focusRequester(recordingsFocus), onOpen = onRecordings, onDown = onGearDown)
             Spacer(Modifier.width(6.dp))
             GuideGearButton(Modifier.focusRequester(gearFocus), onOpen = onGear, onDown = onGearDown)
             Spacer(Modifier.width(10.dp))
@@ -3172,9 +3184,9 @@ private fun GuideHeader(
         }
         // Recordings (●) and the ⚙ for the guide's display settings, in the corner of the panel.
         Row {
-            GuideMultiviewButton(onOpen = onMultiview, onDown = onGearDown)
+            GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
             Spacer(Modifier.width(6.dp))
-            GuideRecordingsButton(onOpen = onRecordings, onDown = onGearDown)
+            GuideRecordingsButton(Modifier.focusRequester(recordingsFocus), onOpen = onRecordings, onDown = onGearDown)
             Spacer(Modifier.width(6.dp))
             GuideGearButton(Modifier.focusRequester(gearFocus), onOpen = onGear, onDown = onGearDown)
         }

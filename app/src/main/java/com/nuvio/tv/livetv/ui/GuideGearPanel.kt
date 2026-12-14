@@ -294,7 +294,7 @@ internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> U
             }
             .combinedClickable(
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                indication = null, onClick = onOpen
+                indication = null, onClick = { GuideHeaderReturn.mark(GuideHeaderReturn.MULTIVIEW); onOpen() }
             ),
         contentAlignment = Alignment.Center
     ) {
@@ -307,6 +307,19 @@ internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> U
             }
         }
     }
+}
+
+/**
+ * Which guide header button opened another screen (Multiview, Recordings), so Back from that
+ * screen puts the highlight on the button again instead of the group list. The guide reads it
+ * once when it opens, like its "back from full screen" flag.
+ */
+internal object GuideHeaderReturn {
+    const val MULTIVIEW = "multiview"
+    const val RECORDINGS = "recordings"
+    @Volatile private var target: String? = null
+    fun mark(button: String) { target = button }
+    fun take(): String? = target.also { target = null }
 }
 
 /**
@@ -344,7 +357,7 @@ internal fun GuideRecordingsButton(modifier: Modifier = Modifier, onOpen: () -> 
             .combinedClickable(
                 interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
-                onClick = onOpen
+                onClick = { GuideHeaderReturn.mark(GuideHeaderReturn.RECORDINGS); onOpen() }
             ),
         contentAlignment = Alignment.Center
     ) {
