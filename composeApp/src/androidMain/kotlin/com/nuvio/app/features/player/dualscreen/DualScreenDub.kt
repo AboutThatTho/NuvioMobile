@@ -126,6 +126,24 @@ internal fun AiDubStrip(
                 )
             }
         }
+        // What it's doing, for tuning and for telling what went wrong.
+        if (status.heard > 0 || status.output != null) {
+            Spacer(Modifier.height(3.dp))
+            Text(
+                listOfNotNull(
+                    "Heard ${status.heard}",
+                    "Dubbed ${status.lines}",
+                    "Too late ${status.late}".takeIf { status.late > 0 },
+                    (String.format(java.util.Locale.US, "%.1f s/line", status.msPerLine / 1000f)).takeIf { status.msPerLine > 0 },
+                    status.script,
+                    status.output,
+                ).joinToString(" · "),
+                color = DubMuted,
+                fontSize = 10.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         status.lastLine?.takeIf { status.phase == DubEngine.Phase.Dubbing || status.phase == DubEngine.Phase.CatchingUp }?.let { line ->
             Spacer(Modifier.height(4.dp))
             Text("“$line”", color = DubMuted, fontSize = 11.sp, fontStyle = FontStyle.Italic, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -171,7 +189,8 @@ internal fun AiDubIntro(accent: Color) {
                 "• Downloads about $megabytes MB of voice models once (use Wi-Fi).\n" +
                     "• Uses a lot of battery and the Thor will run warm while dubbing.\n" +
                     "• The first English lines take about half a minute; until then you hear the original.\n" +
-                    "• Works with ExoPlayer, on shows and movies (not live channels).\n" +
+                    "• When the video has English subtitles, they become the script (best for anime); otherwise it translates by ear.\n" +
+                    "• Works with either player, on shows and movies (not live channels).\n" +
                     "• Opening and ending songs stay in the original.",
                 color = DubMuted,
                 fontSize = 13.sp,

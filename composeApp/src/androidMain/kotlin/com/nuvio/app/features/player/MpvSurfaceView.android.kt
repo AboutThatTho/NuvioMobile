@@ -62,6 +62,8 @@ internal abstract class MpvSurfaceView(context: Context, private val vo: String)
         mpv.setPropertyString("vo", vo)
         surfaceReady.complete(Unit)
         AiUpscale.attach(this)
+        com.nuvio.app.features.dub.DubVoicePlayer.duckSink = { level -> setDubDuck(level) }
+        duckOwner = this
     }
 
     /** What AI Upscale needs to decide: the video's size, the screen's, and dropped frames so far. */
@@ -73,6 +75,18 @@ internal abstract class MpvSurfaceView(context: Context, private val vo: String)
         val outputHeight = mpv.getPropertyInt("osd-height") ?: 0
         val drops = (mpv.getPropertyInt("frame-drop-count") ?: 0) + (mpv.getPropertyInt("vo-delayed-frame-count") ?: 0)
         onResult(UpscaleInfo(width, height, outputHeight, drops))
+    }
+
+    private var dubFilterAdded = false
+
+    /** AI Dub: the original's volume under an English line (1 = normal), through an mpv audio filter. */
+    fun setDubDuck(level: Float) = executeMpv {
+        if (!dubFilterAdded) {
+            if (level >= 0.999f) return@executeMpv
+            mpv.command("af", "add", "@nuviodub:lavfi=[volume=1.0]")
+            dubFilterAdded = true
+        }
+        mpv.command("af-command", "nuviodub", "volume", String.format(java.util.Locale.US, "%.3f", level))
     }
 
     /** AI Upscale's shaders (empty = off). Applied live; libmpv skips them when the video is already big enough. */
@@ -110,6 +124,10 @@ internal abstract class MpvSurfaceView(context: Context, private val vo: String)
     fun releaseMpv() {
         if (!released.compareAndSet(false, true)) return
         AiUpscale.detach(this)
+        if (duckOwner === this) {
+            com.nuvio.app.features.dub.DubVoicePlayer.duckSink = null
+            duckOwner = null
+        }
         surfaceReady.cancel()
         destroyJob = mpvScope.launch {
             try {
@@ -189,3 +207,6 @@ internal abstract class MpvSurfaceView(context: Context, private val vo: String)
         Log.w("MpvSurfaceView", "libmpv operation failed", error)
     }
 }
+
+/** The libmpv view the dub's volume control belongs to. */
+private var duckOwner: MpvSurfaceView? = null

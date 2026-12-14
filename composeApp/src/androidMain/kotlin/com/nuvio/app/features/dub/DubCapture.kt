@@ -38,11 +38,16 @@ internal class DubCapture(
     private val onAudio: (startUs: Long, samples: FloatArray) -> Unit,
     private val onEnded: () -> Unit,
     private val onFailed: (String) -> Unit,
+    /** English subtitle lines as the reader reaches them: media time (µs) and text (null = none showing). */
+    private val onSubtitle: (Long, String?) -> Unit = { _, _ -> },
 ) {
     private val thread = HandlerThread("NuvioDubCapture").apply { start() }
     private val handler = Handler(thread.looper)
     private var player: ExoPlayer? = null
     @Volatile private var released = false
+    /** The file has an English subtitle track, used as the script. */
+    @Volatile var hasEnglishSubtitles = false
+        private set
 
     fun start(positionMs: Long) = handler.post {
         if (released) return@post
@@ -57,9 +62,11 @@ internal class DubCapture(
                 CaptureSink(DefaultAudioSink.Builder(context).build())
         }.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
         val selector = DefaultTrackSelector(context)
+        // English subtitles in the file make a better script than translating by ear.
         val builder = selector.buildUponParameters()
             .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
-            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+            .setPreferredTextLanguage("en")
+            .setIgnoredTextSelectionFlags(C.SELECTION_FLAG_FORCED)
         audioLanguage?.takeIf { it.isNotBlank() }?.let { builder.setPreferredAudioLanguage(it) }
         selector.setParameters(builder.build())
         val exo = ExoPlayer.Builder(context, renderers)
@@ -71,6 +78,25 @@ internal class DubCapture(
         exo.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(state: Int) {
                 if (state == Player.STATE_ENDED) onEnded()
+            }
+
+            override fun onCues(cueGroup: androidx.media3.common.text.CueGroup) {
+                val text = cueGroup.cues
+                    // Positioned cues are mostly signs and titles, not dialogue.
+                    .filter { cue -> cue.text != null && !(cue.position != androidx.media3.common.text.Cue.DIMEN_UNSET && cue.line != androidx.media3.common.text.Cue.DIMEN_UNSET && cue.line < 0.6f) }
+                    .joinToString(" ") { it.text.toString() }
+                    .replace(Regex("\\s+"), " ")
+                    .trim()
+                    .ifBlank { null }
+                onSubtitle(cueGroup.presentationTimeUs, text)
+            }
+
+            override fun onTracksChanged(tracks: androidx.media3.common.Tracks) {
+                val english = tracks.groups.any { group ->
+                    group.type == C.TRACK_TYPE_TEXT && group.isSelected &&
+                        (0 until group.length).any { i -> group.getTrackFormat(i).language?.lowercase()?.startsWith("en") == true }
+                }
+                hasEnglishSubtitles = english
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -116,6 +142,7 @@ internal class DubCapture(
         private var chunk = FloatArray(0)
         private var chunkFrames = 0
         private var chunkStartUs = Long.MIN_VALUE
+        private val clock = com.nuvio.app.features.audiosync.PcmTimestampTracker()
 
         override fun supportsFormat(format: Format): Boolean = isPcm(format)
 
@@ -136,6 +163,7 @@ internal class DubCapture(
 
         override fun setOutputStreamOffsetUs(outputStreamOffsetUs: Long) {
             offsetUs = outputStreamOffsetUs
+            clock.reset()
         }
 
         override fun handleBuffer(buffer: ByteBuffer, presentationTimeUs: Long, encodedAccessUnitCount: Int): Boolean {
@@ -143,7 +171,11 @@ internal class DubCapture(
             val data = buffer.duplicate().order(ByteOrder.nativeOrder())
             val bytesPerFrame = channels * (if (float) 4 else 2)
             val frames = data.remaining() / bytesPerFrame
-            val startUs = presentationTimeUs - offsetUs
+            if (frames <= 0) {
+                buffer.position(buffer.limit())
+                return true
+            }
+            val startUs = clock.resolve(presentationTimeUs - offsetUs, frames, rate)
             if (chunkFrames > 0 && kotlin.math.abs(startUs - expectedUs()) > 60_000L) flushChunk()
             for (i in 0 until frames) {
                 var sum = 0f
@@ -183,6 +215,7 @@ internal class DubCapture(
         override fun handleDiscontinuity() = Unit
 
         override fun flush() {
+            clock.reset()
             chunkFrames = 0
             chunkStartUs = Long.MIN_VALUE
             endUs = AudioSink.CURRENT_POSITION_NOT_SET

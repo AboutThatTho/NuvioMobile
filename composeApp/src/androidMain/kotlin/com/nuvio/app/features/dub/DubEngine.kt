@@ -70,6 +70,15 @@ internal object DubEngine {
         val voices: Int = 0,
         /** The latest line, in English (shown on the bottom screen). */
         val lastLine: String? = null,
+        /** Lines heard, dubbed, and skipped because they came up before they were ready. */
+        val heard: Int = 0,
+        val late: Int = 0,
+        /** "English subtitles" or "AI translation". */
+        val script: String? = null,
+        /** Average time to make one line, in ms. */
+        val msPerLine: Int = 0,
+        /** The player the dub is mixed into. */
+        val output: String? = null,
     )
 
     private const val PREFS = "nuvio_dub"
@@ -108,7 +117,7 @@ internal object DubEngine {
         }
         mutableEnabled.value = on
         prefs.edit().putBoolean("enabled", on).apply()
-        if (on && !DubModels.ready(appContext)) startDownload()
+        if (on && !modelsReady()) startDownload()
         follow(DualScreenBridge.state.value)
     }
 
@@ -132,7 +141,7 @@ internal object DubEngine {
     fun cycleQuality() = setQuality(Quality.entries[(quality.value.ordinal + 1) % Quality.entries.size])
 
     fun startDownload() {
-        if (downloading || DubModels.ready(appContext)) return
+        if (downloading || modelsReady()) return
         downloading = true
         cancelDownload = false
         update { it.copy(phase = Phase.Downloading, message = "Downloading the voice models…", downloadedBytes = DubModels.downloadedBytes(appContext)) }
@@ -141,6 +150,7 @@ internal object DubEngine {
                 DubModels.download(appContext, { cancelDownload }) { done, total ->
                     update { it.copy(phase = Phase.Downloading, downloadedBytes = done, totalBytes = total) }
                 }
+                readyChecked = null
                 update { it.copy(phase = Phase.Off, message = "Ready") }
             } catch (error: Throwable) {
                 Log.w(TAG, "Download failed", error)
@@ -160,11 +170,19 @@ internal object DubEngine {
         setEnabled(false)
         downloader.execute {
             DubModels.delete(appContext)
+            readyChecked = null
             update { Status() }
         }
     }
 
-    fun modelsReady(): Boolean = ::appContext.isInitialized && DubModels.ready(appContext)
+    @Volatile private var readyChecked: Boolean? = null
+
+    /** Whether the models are all here (checked on disk once, then remembered). */
+    fun modelsReady(): Boolean {
+        if (!::appContext.isInitialized) return false
+        readyChecked?.let { return it }
+        return DubModels.ready(appContext).also { readyChecked = it }
+    }
 
     internal fun update(change: (Status) -> Status) {
         mutableStatus.value = change(mutableStatus.value)
@@ -181,9 +199,8 @@ internal object DubEngine {
             !on -> Phase.Off
             state == null -> Phase.Off
             state.liveChannelKey != null -> Phase.NotForLive
-            state.onLibmpv -> Phase.NeedsExoPlayer
             downloading -> Phase.Downloading
-            !DubModels.ready(appContext) -> Phase.NeedsModels
+            !modelsReady() -> Phase.NeedsModels
             state.castUrl.isNullOrBlank() -> Phase.Off
             else -> null
         }
@@ -194,7 +211,6 @@ internal object DubEngine {
                     phase = stop,
                     message = when (stop) {
                         Phase.NotForLive -> "AI dub works on shows and movies, not live channels"
-                        Phase.NeedsExoPlayer -> "AI dub works with the ExoPlayer player"
                         Phase.NeedsModels -> "Download the voice models to start"
                         else -> ""
                     },
@@ -217,12 +233,19 @@ internal object DubEngine {
                 quality = { quality.value },
             ).also { it.start(current.positionMs) }
         }
+        // ExoPlayer: mixed into its own audio. libmpv: played alongside, in step with its clock.
+        DubClock.update(current.positionMs, current.isPlaying, current.playbackSpeed)
+        DubTimeline.active = !current.onLibmpv
+        DubVoicePlayer.engage(current.onLibmpv)
+        update { if (it.output == null || (it.output == "libmpv") != current.onLibmpv) it.copy(output = if (current.onLibmpv) "libmpv" else "ExoPlayer") else it }
         session?.follow(current.positionMs * 1_000L, current.isPlaying)
     }
 
     private fun stopSession() {
         session?.stop()
         session = null
+        DubVoicePlayer.engage(false)
+        DubClock.reset()
         DubTimeline.active = false
         DubTimeline.clear()
     }
@@ -242,14 +265,29 @@ internal object DubEngine {
             sampleRate = RATE,
             numThreads = 1,
         )
-        val recognizer = OfflineRecognizer(
+        private val context = context
+        /** Whisper, told the spoken language when the audio track says it ("" = work it out). */
+        var language: String = ""
+            private set
+        var recognizer: OfflineRecognizer = recognizerFor("")
+            private set
+
+        fun useLanguage(code: String) {
+            if (code == language) return
+            val next = recognizerFor(code)
+            runCatching { recognizer.release() }
+            recognizer = next
+            language = code
+        }
+
+        private fun recognizerFor(code: String) = OfflineRecognizer(
             config = OfflineRecognizerConfig(
                 featConfig = FeatureConfig(sampleRate = RATE, featureDim = 80),
                 modelConfig = OfflineModelConfig(
                     whisper = OfflineWhisperModelConfig(
                         encoder = DubModels.path(context, "whisper-small-encoder.int8.onnx"),
                         decoder = DubModels.path(context, "whisper-small-decoder.int8.onnx"),
-                        language = "", // found from the audio
+                        language = code,
                         task = "translate",
                     ),
                     tokens = DubModels.path(context, "whisper-small-tokens.txt"),
@@ -322,6 +360,33 @@ internal object DubEngine {
     }
 }
 
+/** Whisper's code for a track language ("jpn", "ja", "ja-JP" → "ja"); "" when unknown. */
+internal fun whisperLanguage(trackLanguage: String?): String {
+    val code = trackLanguage?.trim()?.lowercase()?.substringBefore('-')?.substringBefore('_').orEmpty()
+    return when (code) {
+        "jpn", "ja" -> "ja"
+        "kor", "ko" -> "ko"
+        "chi", "zho", "zh", "cmn" -> "zh"
+        "spa", "es" -> "es"
+        "fre", "fra", "fr" -> "fr"
+        "ger", "deu", "de" -> "de"
+        "ita", "it" -> "it"
+        "por", "pt" -> "pt"
+        "rus", "ru" -> "ru"
+        "hin", "hi" -> "hi"
+        "tha", "th" -> "th"
+        "vie", "vi" -> "vi"
+        "ara", "ar" -> "ar"
+        "tur", "tr" -> "tr"
+        "ind", "id" -> "id"
+        "pol", "pl" -> "pl"
+        "dut", "nld", "nl" -> "nl"
+        "tgl", "fil", "tl" -> "tl"
+        "eng", "en" -> "en"
+        else -> ""
+    }
+}
+
 /**
  * One video's dub: reads ahead, finds lines, and fills [DubTimeline] with English lines in the
  * speakers' own voices, staying up to a couple of minutes ahead of where you are.
@@ -347,6 +412,8 @@ internal class DubSession(
     @Volatile private var capturedUntilUs = Long.MIN_VALUE
     @Volatile private var stopped = false
     @Volatile private var restartAtUs = -1L
+    @Volatile private var firstUs = Long.MAX_VALUE
+    @Volatile private var fatal: String? = null
     private var capture: DubCapture? = null
     private val worker = Thread({ run() }, "NuvioDub").apply { priority = Thread.NORM_PRIORITY - 1 }
 
@@ -355,15 +422,22 @@ internal class DubSession(
     private val history = FloatArray(historyRate * 240)
     private var historyEndUs = Long.MIN_VALUE
 
+    // English subtitles, when the file has them: when each one appears (µs) and its text.
+    private val script = java.util.TreeMap<Long, String?>()
+    private val usedCues = HashSet<Long>()
+
     private val speakers = ArrayList<Speaker>()
+    private var heard = 0
     private var lines = 0
+    private var late = 0
+    private var fromSubtitles = 0
+    private var totalMs = 0L
     private var lastLine: String? = null
 
     fun start(positionMs: Long) {
         playheadUs = positionMs * 1_000L
         DubTimeline.clear()
-        DubTimeline.active = true
-        DubEngine.update { it.copy(phase = DubEngine.Phase.Loading, message = "Loading the voice models…", aheadSeconds = 0, lines = 0, voices = 0, lastLine = null) }
+        DubEngine.update { it.copy(phase = DubEngine.Phase.Loading, message = "Loading the voice models…", aheadSeconds = 0, lines = 0, voices = 0, lastLine = null, heard = 0, late = 0, script = null, msPerLine = 0) }
         worker.start()
     }
 
@@ -385,13 +459,12 @@ internal class DubSession(
         DubTimeline.dropBefore(positionUs - 30_000_000L)
     }
 
-    @Volatile private var firstUs = Long.MAX_VALUE
-
     private fun startCapture(fromUs: Long) {
         capture?.release()
         queue.clear()
         capturedUntilUs = Long.MIN_VALUE
         firstUs = fromUs
+        fatal = null
         capture = DubCapture(
             context = context,
             url = url,
@@ -404,16 +477,17 @@ internal class DubSession(
                 queue.offer(Chunk(startUs, samples))
             },
             onEnded = {},
-            onFailed = { reason -> DubEngine.update { it.copy(phase = DubEngine.Phase.Error, message = "Couldn't read this video's sound ($reason)") } },
+            onFailed = { reason -> fatal = "Couldn't read this video's sound a second time ($reason). Some servers allow only one connection." },
+            onSubtitle = { timeUs, text -> synchronized(script) { script[timeUs] = text } },
         ).also { it.start(fromUs / 1_000L) }
     }
 
     private fun run() {
         val brain = try {
-            DubEngine.acquireBrain()
+            DubEngine.acquireBrain().also { it.useLanguage(whisperLanguage(audioLanguage).takeIf { code -> code != "en" }.orEmpty()) }
         } catch (error: Throwable) {
             Log.w(TAG, "Models failed to load", error)
-            DubEngine.update { it.copy(phase = DubEngine.Phase.Error, message = "The voice models couldn't load on this device") }
+            DubEngine.update { it.copy(phase = DubEngine.Phase.Error, message = "The voice models couldn't load (${error.javaClass.simpleName}). Try deleting and downloading them again.") }
             return
         }
         var vad: Vad? = null
@@ -448,7 +522,15 @@ internal class DubSession(
                         val segment = vad.front()
                         vad.pop()
                         val startUs = vadOriginUs + segment.start * 1_000_000L / DubEngine.RATE
-                        handleLine(brain, startUs, segment.samples)
+                        try {
+                            handleLine(brain, startUs, segment.samples)
+                        } catch (error: InterruptedException) {
+                            throw error
+                        } catch (error: Throwable) {
+                            // One bad line shouldn't stop the dub.
+                            Log.w(TAG, "Line failed", error)
+                        }
+                        report()
                     }
                 }
                 val now = SystemClock.elapsedRealtime()
@@ -469,18 +551,27 @@ internal class DubSession(
     }
 
     private fun report() {
+        val problem = fatal
         val lastReady = DubTimeline.lines.lastOrNull()?.dubEndUs
         val ahead = if (lastReady == null) 0 else ((lastReady - playheadUs) / 1_000_000L).toInt()
         val behind = capturedUntilUs != Long.MIN_VALUE && capturedUntilUs < playheadUs
+        val script = when {
+            fromSubtitles > 0 || capture?.hasEnglishSubtitles == true -> "English subtitles"
+            lines > 0 -> "AI translation"
+            else -> null
+        }
         DubEngine.update {
             it.copy(
                 phase = when {
+                    problem != null -> DubEngine.Phase.Error
                     lines == 0 -> DubEngine.Phase.Preparing
                     behind || ahead < 0 -> DubEngine.Phase.CatchingUp
                     else -> DubEngine.Phase.Dubbing
                 },
                 message = when {
-                    lines == 0 -> "Listening ahead… the first English lines are on their way"
+                    problem != null -> problem
+                    lines == 0 && heard == 0 -> "Listening ahead… the first English lines are on their way"
+                    lines == 0 -> "Heard $heard lines · making the first English ones"
                     behind || ahead < 0 -> "Catching up · original audio until the dub is ready"
                     else -> "English ready ${ahead}s ahead"
                 },
@@ -488,16 +579,18 @@ internal class DubSession(
                 lines = lines,
                 voices = speakers.size,
                 lastLine = lastLine,
+                heard = heard,
+                late = late,
+                script = script,
+                msPerLine = if (lines > 0) (totalMs / lines).toInt() else 0,
             )
         }
         // Too far behind to catch up: jump the reading ahead of you.
-        if (behind && playing && playheadUs - capturedUntilUs > 8_000_000L) restartAtUs = playheadUs + 4_000_000L
+        if (problem == null && behind && playing && playheadUs - capturedUntilUs > 8_000_000L) restartAtUs = playheadUs + 4_000_000L
     }
 
     private fun remember(chunk: Chunk) {
         val samples = chunk.samples
-        if (historyEndUs != Long.MIN_VALUE && abs(chunk.startUs - historyEndUs) > 80_000L) historyEndUs = Long.MIN_VALUE
-        // Shift and append (the buffer holds the most recent four minutes).
         val n = min(samples.size, history.size)
         System.arraycopy(history, n, history, 0, history.size - n)
         System.arraycopy(samples, samples.size - n, history, history.size - n, n)
@@ -513,35 +606,86 @@ internal class DubSession(
         return history.copyOfRange(startIndex, endIndex)
     }
 
+    /** The English subtitle showing over most of this stretch: its start, text and end. */
+    private fun subtitleFor(startUs: Long, endUs: Long): Triple<Long, String, Long>? {
+        synchronized(script) { return pickSubtitle(startUs, endUs) }
+    }
+
+    private fun pickSubtitle(startUs: Long, endUs: Long): Triple<Long, String, Long>? {
+        if (script.isEmpty()) return null
+        val from = script.floorKey(startUs) ?: script.ceilingKey(startUs) ?: return null
+        var best: Triple<Long, String, Long>? = null
+        var bestOverlap = 0L
+        var key: Long? = from
+        while (key != null && key <= endUs) {
+            val next = script.higherKey(key)
+            val text = script[key]
+            val cueEnd = next ?: (key + 6_000_000L)
+            val overlap = min(endUs, cueEnd) - max(startUs, key)
+            if (text != null && overlap > bestOverlap) {
+                bestOverlap = overlap
+                best = Triple(key, text, cueEnd)
+            }
+            key = next
+        }
+        val lineUs = endUs - startUs
+        return if (best == null || bestOverlap < min(400_000L, lineUs / 3)) null else best
+    }
+
     private fun handleLine(brain: DubEngine.Brain, startUs: Long, samples: FloatArray) {
         val durationUs = samples.size * 1_000_000L / DubEngine.RATE
         val endUs = startUs + durationUs
-        // Too short to be a real line, or already behind you: no time to spend on it.
-        if (durationUs < 450_000L || endUs < playheadUs + 400_000L) return
-
-        // 1. What was said, in English.
-        val stream = brain.recognizer.createStream()
-        val result = try {
-            stream.acceptWaveform(samples, DubEngine.RATE)
-            brain.recognizer.decode(stream)
-            brain.recognizer.getResult(stream)
-        } finally {
-            stream.release()
+        // Too short to be a real line.
+        if (durationUs < 450_000L) return
+        heard++
+        // Already (or about to be) behind you: making it would only waste time.
+        val typicalUs = if (lines > 0) min(totalMs * 1_000L / lines, 8_000_000L) else 2_500_000L
+        if (endUs < playheadUs + typicalUs + 300_000L) {
+            late++
+            return
         }
-        if (result.lang.trim('<', '|', '>', ' ').lowercase() == "en") return // already English
-        val text = cleanText(result.text) ?: return
-        if (endUs < playheadUs + 300_000L) return
+        val began = SystemClock.elapsedRealtime()
+
+        // 1. What was said, in English: the file's English subtitle when there is one (written
+        //    for this exact line), otherwise Whisper translating what it hears.
+        var lineEndUs = endUs
+        val text: String
+        val cue = subtitleFor(startUs, endUs)
+        val subtitled = capture?.hasEnglishSubtitles == true
+        if (cue != null) {
+            if (!usedCues.add(cue.first)) return // the rest of a subtitle already spoken
+            text = cleanText(cue.second) ?: return
+            lineEndUs = max(endUs, min(cue.third, startUs + 12_000_000L))
+            fromSubtitles++
+        } else if (subtitled && synchronized(script) { script.isNotEmpty() }) {
+            // The subtitles say nothing here: background chatter, a song, or not speech at all.
+            return
+        } else {
+            val stream = brain.recognizer.createStream()
+            val result = try {
+                stream.acceptWaveform(samples, DubEngine.RATE)
+                brain.recognizer.decode(stream)
+                brain.recognizer.getResult(stream)
+            } finally {
+                stream.release()
+            }
+            if (result.lang.trim('<', '|', '>', ' ').lowercase() == "en") return // already English
+            text = cleanText(result.text) ?: return
+        }
+        if (stopped) return
 
         // 2. Who said it.
         val speaker = speakerFor(brain, samples)
 
-        // 3. Their voice: this very line when it's long enough (it carries the emotion of the
-        //    moment), otherwise their best earlier lines, cleaned of music and noise.
+        // 3. Their voice, cleaned of music and noise. A settled sample of the voice is reused
+        //    (much faster); with time to spare, a long line lends its own emotion instead.
         val clean = runCatching { brain.denoiser.run(samples, DubEngine.RATE).samples }.getOrDefault(samples)
         if (durationUs >= 1_500_000L) addClip(speaker, clean)
+        val aheadUs = startUs - playheadUs
         val reference = when {
-            durationUs >= 3_000_000L -> clean
-            speaker.bankSeconds() >= 2.5f -> speaker.reference ?: buildReference(speaker)
+            durationUs >= 4_000_000L && aheadUs > 45_000_000L -> clean
+            speaker.bankSeconds() >= 3f -> speaker.reference ?: buildReference(speaker)
+            durationUs >= 2_500_000L -> clean
             else -> {
                 // Not much of this voice yet: widen the window around the line.
                 val wide = recent(startUs - 700_000L, endUs + 700_000L)
@@ -563,7 +707,7 @@ internal class DubSession(
         var voice = DubDsp.trimSilence(generated.samples, generated.sampleRate)
 
         // 5. Fit it to the original line: a little faster if it runs long (up to 35%).
-        val slotUs = durationUs + 350_000L
+        val slotUs = (lineEndUs - startUs) + 350_000L
         val voiceUs = voice.size * 1_000_000L / generated.sampleRate
         if (voiceUs > slotUs) {
             val factor = min(voiceUs.toFloat() / slotUs, 1.35f)
@@ -575,9 +719,11 @@ internal class DubSession(
         val spoken = DubDsp.speechLevel(voice, generated.sampleRate).coerceAtLeast(0.005f)
         val gain = (original / spoken * 1.15f).coerceIn(0.25f, 4f)
 
-        DubTimeline.add(DubLine(startUs, endUs, voice, generated.sampleRate, gain, speaker.id, text))
+        totalMs += SystemClock.elapsedRealtime() - began
+        DubTimeline.add(DubLine(startUs, lineEndUs, voice, generated.sampleRate, gain, speaker.id, text))
         lines++
         lastLine = text
+        Log.i(TAG, "line ${lines}: ${(startUs / 1000)}ms speaker ${speaker.id} ${SystemClock.elapsedRealtime() - began}ms ${if (cue != null) "subs" else "whisper"}")
         if (lines == 1) {
             android.os.Handler(android.os.Looper.getMainLooper()).post {
                 com.nuvio.app.core.ui.NuvioToastController.show("AI English dub on · voices ready", 3_000L)
@@ -618,11 +764,12 @@ internal class DubSession(
 
     private fun newSpeaker(embedding: FloatArray) = Speaker(speakers.size, embedding.copyOf(), 1).also { speakers += it }
 
-    /** Keeps the speaker's clearest lines, up to about 12 seconds of them. */
+    /** Keeps the speaker's clearest lines, up to about 8 seconds of them (enough to copy a voice). */
     private fun addClip(speaker: Speaker, clip: FloatArray) {
+        if (speaker.bankSeconds() >= 8f && speaker.clips.size >= 3) return // settled: keep the cache warm
         speaker.clips += clip
         speaker.clips.sortByDescending { DubDsp.speechLevel(it, DubEngine.RATE) * kotlin.math.sqrt(it.size.toFloat()) }
-        while (speaker.bankSeconds() > 12f && speaker.clips.size > 1) speaker.clips.removeAt(speaker.clips.lastIndex)
+        while (speaker.bankSeconds() > 8f && speaker.clips.size > 1) speaker.clips.removeAt(speaker.clips.lastIndex)
         speaker.reference = null
     }
 
@@ -638,9 +785,14 @@ internal class DubSession(
         return out.also { speaker.reference = it }
     }
 
-    /** Whisper's English, tidied; null for things not worth saying (music, sounds, its known slips). */
+    /** The English, tidied; null for things not worth saying (music, sounds, Whisper's known slips). */
     private fun cleanText(raw: String): String? {
-        var text = raw.replace(Regex("[\\[(（【][^\\])）】]*[\\])）】]"), " ").replace(Regex("\\s+"), " ").trim()
+        var text = raw.replace('\n', ' ')
+            .replace(Regex("\\{[^}]*\\}"), " ")
+            .replace(Regex("[\\[(（【][^\\])）】]*[\\])）】]"), " ")
+            .replace(Regex("<[^>]+>"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
         text = text.trimStart('-', '–', ' ').trim()
         if (text.isEmpty() || text.contains('♪') || text.contains('♫')) return null
         if (text.count { it.isLetter() } < 2) return null

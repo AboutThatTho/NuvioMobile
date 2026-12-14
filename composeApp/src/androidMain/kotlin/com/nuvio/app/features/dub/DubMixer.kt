@@ -76,6 +76,7 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
     private val lowPass = DubBiquad()
     private var duck = 0f
     private var idle = true
+    private val clock = com.nuvio.app.features.audiosync.PcmTimestampTracker()
 
     override fun configure(inputFormat: Format, specifiedBufferSize: Int, outputChannels: IntArray?) {
         val pcm = inputFormat.sampleMimeType == MimeTypes.AUDIO_RAW &&
@@ -90,31 +91,46 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
         }
         pendingIn = null
         pendingOut = null
+        clock.reset()
         super.configure(inputFormat, specifiedBufferSize, outputChannels)
     }
 
     override fun setOutputStreamOffsetUs(outputStreamOffsetUs: Long) {
         offsetUs = outputStreamOffsetUs
+        clock.reset()
         super.setOutputStreamOffsetUs(outputStreamOffsetUs)
     }
 
     override fun handleBuffer(buffer: ByteBuffer, presentationTimeUs: Long, encodedAccessUnitCount: Int): Boolean {
-        // The same buffer again (the output was full): hand over the same processed copy.
+        // The same buffer again (the output was full): it must get exactly what it got before,
+        // the same processed copy or the untouched original. The sink refuses anything else.
         val out = pendingOut
-        if (out != null && buffer === pendingIn) return forward(buffer, out, presentationTimeUs, encodedAccessUnitCount)
+        if (buffer === pendingIn) {
+            return if (out != null) forward(buffer, out, presentationTimeUs, encodedAccessUnitCount) else passThrough(buffer, presentationTimeUs, encodedAccessUnitCount)
+        }
         pendingIn = null
         pendingOut = null
-        if (channels == 0 || !DubTimeline.active || !buffer.hasRemaining()) {
-            return super.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
-        }
+        if (channels == 0 || !buffer.hasRemaining()) return super.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
+        val bytesPerFrame = channels * (if (float) 4 else 2)
+        val frames = buffer.remaining() / bytesPerFrame
+        // Several decoded buffers can share one timestamp (laced Opus): count the samples instead.
+        val startUs = if (frames > 0) clock.resolve(presentationTimeUs - offsetUs, frames, sampleRate) else presentationTimeUs - offsetUs
+        if (!DubTimeline.active) return passThrough(buffer, presentationTimeUs, encodedAccessUnitCount)
         val processed = try {
-            process(buffer, presentationTimeUs - offsetUs)
+            process(buffer, startUs)
         } catch (_: Throwable) {
             null
-        } ?: return super.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
+        } ?: return passThrough(buffer, presentationTimeUs, encodedAccessUnitCount)
         pendingIn = buffer
         pendingOut = processed
         return forward(buffer, processed, presentationTimeUs, encodedAccessUnitCount)
+    }
+
+    private fun passThrough(buffer: ByteBuffer, presentationTimeUs: Long, count: Int): Boolean {
+        val done = super.handleBuffer(buffer, presentationTimeUs, count)
+        pendingIn = if (done) null else buffer
+        pendingOut = null
+        return done
     }
 
     private fun forward(original: ByteBuffer, processed: ByteBuffer, presentationTimeUs: Long, count: Int): Boolean {
@@ -220,6 +236,7 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
     override fun flush() {
         pendingIn = null
         pendingOut = null
+        clock.reset()
         highPass.reset()
         lowPass.reset()
         duck = 0f
@@ -229,6 +246,7 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
     override fun reset() {
         pendingIn = null
         pendingOut = null
+        clock.reset()
         super.reset()
     }
 

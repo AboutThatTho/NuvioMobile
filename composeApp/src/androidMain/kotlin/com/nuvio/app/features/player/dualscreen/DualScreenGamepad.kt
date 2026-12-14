@@ -115,7 +115,6 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     add(MoreEntry("AI English dub", Icons.Rounded.RecordVoiceOver, if (dubOn) "On" else "Off") { com.nuvio.app.features.dub.DubEngine.toggle() })
     if (dubOn) {
         add(MoreEntry("Dub voices", Icons.Rounded.RecordVoiceOver, com.nuvio.app.features.dub.DubEngine.quality.value.label) { com.nuvio.app.features.dub.DubEngine.cycleQuality() })
-        if (state.onLibmpv) add(MoreEntry("Switch to ExoPlayer", Icons.Rounded.RecordVoiceOver, "AI dub mixes there") { it.switchToExoPlayer() })
     }
     if (upscale != com.nuvio.app.features.player.AiUpscale.Mode.Off && state.canSwitchToLibmpv) {
         add(MoreEntry("Switch to libmpv", Icons.Rounded.AutoAwesome, "AI Upscale runs there") { it.switchToLibmpv() })
