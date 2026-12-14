@@ -59,7 +59,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LyricAlignments.kt`: lineAlignments()
 - `LyricGaps.kt`: MIN_GAP_MS, withInstrumentalGaps()
 - `LyricLine.kt`: LyricWord, LyricSyllable, LyricAlignment, LyricLine, GrowingWord, CharGrowth
-- `LyricsHttp.kt`: LYRICS_AGENT, lyricsJson, lyricsGet(), lyricsGetBearer(), lyricsGetAuthorized()
+- `LyricsHttp.kt`: LYRICS_AGENT, lyricsJson, lyricsGet()
 - `LyricsQuery.kt`: forLyricsSearch(), artistForLyricsSearch()
 - `ProviderLyrics.kt`: ProviderLyrics, KaraokeLrc
 - `SyllableRuns.kt`: TimedRun, wordsFromRuns()
@@ -69,9 +69,9 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/main/java/com/music/bitchord/data/model
 
 - `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner
-- `Models.kt`: QueueTier, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), ROW_ART_PX, CARD_ART_PX, HEADER_ART_PX, +27
+- `Models.kt`: QueueTier, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), ROW_ART_PX, CARD_ART_PX, HEADER_ART_PX, +25
 - `PlaylistOrder.kt`: PlaylistMove, playlistMoves()
-- `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood, TopPick
+- `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood
 - `VersionTimeMap.kt`: VersionTimeMap, VersionPair
 
 ## app/src/main/java/com/music/bitchord/data/sources
@@ -243,7 +243,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsHeader()
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown
-- `MobileTuning.kt`: mobileHomeRowPadding(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileOpenLink(), mobileSeekHeight(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +6
+- `MobileTuning.kt`: mobileHomeRowPadding(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), mobileDp(), +5
 
 ## tv/music
 
