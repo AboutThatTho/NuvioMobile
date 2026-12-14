@@ -931,7 +931,11 @@ private fun LiveTvGuideScreenBody(
             if (!fullscreen) focusGuideOrGroups()
         }
     }
+    val backHeld = (androidx.compose.ui.platform.LocalContext.current as? com.nuvio.tv.MainActivity)?.longPressBackHeld
     BackHandler(enabled = !sidebarExpanded) {
+        // Fork: a Back the full-screen player already acted on reaches here again as a back
+        // callback once the player is gone (it skips the key swallow); it must not open the menu.
+        if (backHeld?.value == true) return@BackHandler
         when {
             column == GuideColumn.PROGRAM -> {
                 column = GuideColumn.CHANNEL
