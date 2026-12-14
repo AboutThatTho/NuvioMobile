@@ -49,26 +49,22 @@ expect fun rememberIsInPictureInPicture(): Boolean
 internal expect fun rememberAudioOutputKey(enabled: Boolean): String?
 
 @Composable
-fun rememberPlayerGestureController(
-    touchGesturesEnabled: Boolean,
-    rememberBrightness: Boolean,
-): PlayerGestureController? {
+fun rememberPlayerGestureController(restoreBrightness: Boolean): PlayerGestureController? {
     val controller = rememberPlatformPlayerGestureController() ?: return null
-    if (touchGesturesEnabled && rememberBrightness) {
-        DisposableEffect(controller) {
+    DisposableEffect(controller, restoreBrightness) {
+        if (restoreBrightness) {
             PlayerSettingsStorage.loadPlaybackBrightness()
                 ?.takeIf { it in 0f..1f }
                 ?.let(controller::setBrightness)
-            onDispose {}
         }
+        onDispose {}
     }
-    return remember(controller, rememberBrightness) {
+    return remember(controller) {
         object : PlayerGestureController by controller {
             override fun setBrightness(level: Float): Float? {
                 if (!level.isFinite()) return null
-                return controller.setBrightness(level.coerceIn(0f, 1f))?.also {
-                    if (rememberBrightness) PlayerSettingsStorage.savePlaybackBrightness(it)
-                }
+                return controller.setBrightness(level.coerceIn(0f, 1f))
+                    ?.also(PlayerSettingsStorage::savePlaybackBrightness)
             }
         }
     }

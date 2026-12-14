@@ -1,5 +1,9 @@
 package com.nuvio.app.features.profiles
 
+import com.nuvio.app.features.livetv.data.LiveTvPreferences
+import com.nuvio.app.features.livetv.data.MobileSetupSettings
+import com.nuvio.app.features.livetv.data.PrefValue
+
 import co.touchlab.kermit.Logger
 import com.nuvio.app.core.auth.AuthRepository
 import com.nuvio.app.core.auth.AuthState
@@ -39,7 +43,6 @@ import com.nuvio.app.features.watchprogress.ContinueWatchingPreferencesRepositor
 import com.nuvio.app.features.watchprogress.WatchProgressRepository
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.rpc
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -49,8 +52,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
@@ -75,21 +76,26 @@ object ProfileRepository {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val log = Logger.withTag("ProfileRepository")
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
-    private val profileCreationMutex = Mutex()
     private fun localizedString(resource: StringResource): String = runBlocking { getString(resource) }
 
     private val _state = MutableStateFlow(ProfileState())
     val state: StateFlow<ProfileState> = _state.asStateFlow()
 
     private var activeProfileIndex: Int = 1
+        set(value) {
+            ProfileStorage.onActiveProfileChanged(value)
+            field = value
+            // Live TV keeps favorites, hidden groups and so on per profile, like the TV app.
+            runCatching { com.nuvio.app.features.livetv.data.LiveTvPreferences.onProfileChanged(value) }
+        }
     private var loadedCacheForUserId: String? = null
 
     val activeProfileId: Int get() = activeProfileIndex
 
     fun setRememberLastProfileEnabled(enabled: Boolean) {
         if (_state.value.rememberLastProfileEnabled == enabled) return
-
         _state.value = _state.value.copy(rememberLastProfileEnabled = enabled)
+        LiveTvPreferences.edit { it[MobileSetupSettings.REMEMBER_PROFILE] = PrefValue.Bool(enabled) }
         persist()
     }
 
@@ -127,20 +133,21 @@ object ProfileRepository {
         _state.value = ProfileState()
     }
 
-    suspend fun pullProfiles(): List<NuvioProfile>? {
-        val authState = AuthRepository.state.value
-        if (authState.isAnonymous) {
+    suspend fun pullProfiles() {
+        if (AuthRepository.state.value.isAnonymous) {
             if (!_state.value.isLoaded) {
                 _state.value = _state.value.copy(isLoaded = true)
             }
-            return _state.value.profiles
+            return
         }
-        return try {
+        try {
             val result = SupabaseProvider.client.postgrest.rpc("sync_pull_profiles")
-            val profiles = result.decodeList<NuvioProfile>().sortedBy { it.profileIndex }
-            if (AuthRepository.state.value != authState) return null
+            val profiles = result.decodeList<NuvioProfile>()
+            val retainedIds = profiles.mapTo(mutableSetOf()) { it.profileIndex }
+            _state.value.profiles.filter { it.profileIndex !in retainedIds }
+                .forEach { onProfileRemoved(it.profileIndex) }
             _state.value = _state.value.copy(
-                profiles = profiles,
+                profiles = profiles.sortedBy { it.profileIndex },
                 isLoaded = true,
                 activeProfile = profiles.find { it.profileIndex == activeProfileIndex }
                     ?: profiles.firstOrNull(),
@@ -149,17 +156,12 @@ object ProfileRepository {
                 activeProfileIndex = _state.value.activeProfile!!.profileIndex
             }
             persist()
-            profiles
-        } catch (e: CancellationException) {
-            throw e
         } catch (e: Throwable) {
-            if (AuthRepository.state.value != authState) return null
-            if (AuthRepository.signOutIfSessionInvalid(e, "Profile pull")) return null
+            if (AuthRepository.signOutIfSessionInvalid(e, "Profile pull")) return
             log.e(e) { "Failed to pull profiles" }
             if (!_state.value.isLoaded) {
                 _state.value = _state.value.copy(isLoaded = true)
             }
-            null
         }
     }
 
@@ -218,10 +220,10 @@ object ProfileRepository {
         ProfileSettingsSync.onProfileChanged()
     }
 
-    private suspend fun pushProfiles(profiles: List<ProfilePushPayload>): Boolean {
+    suspend fun pushProfiles(profiles: List<ProfilePushPayload>) {
         if (AuthRepository.state.value.isAnonymous) {
             applyPayloadsLocally(profiles)
-            return true
+            return
         }
         try {
             val params = buildJsonObject {
@@ -230,37 +232,23 @@ object ProfileRepository {
                 putSyncOriginClientId()
             }
             SupabaseProvider.client.postgrest.rpc("sync_push_profiles", params)
-        } catch (e: CancellationException) {
-            throw e
+            pullProfiles()
         } catch (e: Throwable) {
-            if (!AuthRepository.signOutIfSessionInvalid(e, "Profile push")) {
-                log.e(e) { "Failed to push profiles" }
-            }
-            return false
+            if (AuthRepository.signOutIfSessionInvalid(e, "Profile push")) return
+            log.e(e) { "Failed to push profiles" }
         }
-        pullProfiles()
-        return true
     }
 
+    /** Creates a profile and returns its number, or null when it could not be created. */
     suspend fun createProfile(
         name: String,
         avatarColorHex: String,
         avatarId: String? = null,
         avatarUrl: String? = null,
         usesPrimaryAddons: Boolean = false,
-    ): ProfileCreationResult = profileCreationMutex.withLock {
-        val authState = AuthRepository.state.value as? AuthState.Authenticated
-            ?: return@withLock ProfileCreationResult.SignInRequired
-        val existing = if (authState.isAnonymous) {
-            _state.value.profiles
-        } else {
-            pullProfiles()
-        }
-        if (AuthRepository.state.value != authState) return@withLock ProfileCreationResult.SignInRequired
-        if (existing == null) return@withLock ProfileCreationResult.Failed
-        val occupiedIndexes = existing.map { it.profileIndex }.toSet()
-        val nextIndex = (1..MAX_PROFILES).firstOrNull { it !in occupiedIndexes }
-            ?: return@withLock ProfileCreationResult.LimitReached
+    ): Int? {
+        val existing = _state.value.profiles
+        val nextIndex = ((1..MAX_PROFILES).toSet() - existing.map { it.profileIndex }.toSet()).minOrNull() ?: return null
 
         val allPayloads = existing.map { profile ->
             ProfilePushPayload(
@@ -283,11 +271,8 @@ object ProfileRepository {
             avatarUrl = avatarUrl,
         )
 
-        when {
-            pushProfiles(allPayloads) -> ProfileCreationResult.Created
-            AuthRepository.state.value != authState -> ProfileCreationResult.SignInRequired
-            else -> ProfileCreationResult.Failed
-        }
+        pushProfiles(allPayloads)
+        return nextIndex.takeIf { index -> _state.value.profiles.any { it.profileIndex == index } }
     }
 
     suspend fun updateProfile(
@@ -334,6 +319,7 @@ object ProfileRepository {
         if (AuthRepository.state.value.isAnonymous) {
             val remaining = _state.value.profiles.filter { it.profileIndex != profileIndex }
             ProfilePinCacheStorage.removePayload(profileIndex)
+            onProfileRemoved(profileIndex)
             ServerRepository.removeProfile(profileIndex)
             UsenetRepository.removeProfile(profileIndex)
             _state.value = _state.value.copy(
@@ -352,6 +338,7 @@ object ProfileRepository {
                 putSyncOriginClientId()
             }
             SupabaseProvider.client.postgrest.rpc("sync_delete_profile_data", params)
+            onProfileRemoved(profileIndex)
             ServerRepository.removeProfile(profileIndex)
             UsenetRepository.removeProfile(profileIndex)
             pullProfiles()
@@ -359,6 +346,15 @@ object ProfileRepository {
             if (AuthRepository.signOutIfSessionInvalid(e, "Profile delete")) return
             log.e(e) { "Failed to delete profile $profileIndex" }
         }
+    }
+
+    private suspend fun onProfileRemoved(profileIndex: Int) {
+        com.nuvio.app.features.watchstats.WatchStatsRepository.clear(profileIndex)
+        // The profile is gone: it stops matching and its own Live TV choices go with it,
+        // the same as deleting a profile on the TV app.
+        runCatching { LiveTvPreferences.stopMatching(profileIndex, keepCopy = false) }
+            .onFailure { log.e(it) { "Failed to take out Live TV choices for removed profile $profileIndex" } }
+        ProfileStorage.onProfileRemoved(profileIndex)
     }
 
     suspend fun verifyPin(profileIndex: Int, pin: String): PinVerifyResult {

@@ -52,7 +52,6 @@ import com.nuvio.app.core.format.formatReleaseDateForDisplay
 import com.nuvio.app.core.ui.NuvioLoadingIndicator
 import com.nuvio.app.core.ui.NuvioNetworkOfflineCard
 import com.nuvio.app.core.ui.NuvioPosterWatchedOverlay
-import com.nuvio.app.features.library.LocalLibraryMembershipLookup
 import com.nuvio.app.core.ui.SkeletonPoster
 import com.nuvio.app.core.ui.nuvioCardDepth
 import com.nuvio.app.core.ui.nuvioSafeBottomPadding
@@ -210,7 +209,6 @@ fun CatalogScreen(
                         key = { item -> item.lazyKey },
                     ) { keyedItem ->
                         val item = keyedItem.value
-                        val libraryMembershipLookup = LocalLibraryMembershipLookup.current
                         CatalogPosterTile(
                             item = item,
                             cornerRadiusDp = posterCardStyle.cornerRadiusDp,
@@ -220,8 +218,6 @@ fun CatalogScreen(
                                 item = item,
                                 fullyWatchedSeriesKeys = fullyWatchedSeriesKeys,
                             ),
-                            isInLibrary = target !is CatalogTarget.Library &&
-                                libraryMembershipLookup.contains(item.id, item.type),
                             onClick = onPosterClick?.let { { it(item) } },
                             onLongClick = onPosterLongClick?.let { { it(item) } },
                         )
@@ -304,7 +300,6 @@ private fun CatalogPosterTile(
     cornerRadiusDp: Int,
     hideLabels: Boolean,
     isWatched: Boolean,
-    isInLibrary: Boolean,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
@@ -350,10 +345,7 @@ private fun CatalogPosterTile(
                     contentScale = ContentScale.Crop,
                 )
             }
-            NuvioPosterWatchedOverlay(
-                isWatched = isWatched,
-                isInLibrary = isInLibrary,
-            )
+            NuvioPosterWatchedOverlay(isWatched = isWatched)
         }
         if (!hideLabels) {
             Text(

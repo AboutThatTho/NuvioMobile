@@ -12,6 +12,7 @@ import com.nuvio.app.features.player.PlayerSettingsRepository
 import com.nuvio.app.features.plugins.PluginRepository
 import com.nuvio.app.features.profiles.ProfileRepository
 import com.nuvio.app.features.plugins.PluginsUiState
+import com.nuvio.app.features.livetv.ondemand.OnDemandStreams
 import com.nuvio.app.features.servers.ServerStreams
 import com.nuvio.app.features.usenet.BuiltInUsenetOrder
 import com.nuvio.app.features.usenet.UsenetPlayback
@@ -37,7 +38,11 @@ object StreamsRepository {
 
     private var activeJob: Job? = null
     private var activeRequestKey: String? = null
-    private var deferredBadges: DeferredStreamBadges? = null
+    private val recovery = ActiveStreamRecovery(scope) { ProfileRepository.activeProfileId }
+    private var armRecovery: (() -> Unit)? = null
+    // Add-ons failed and only On Demand copies came back: one automatic retry per open.
+    private var onDemandOnlyRetryJob: Job? = null
+    private var onDemandOnlyRetried = false
 
     init {
         // A release that just failed for good, or played, is relabelled and moved in the list on screen.
@@ -86,7 +91,9 @@ object StreamsRepository {
         )
     }
 
-    private fun load(type: String, videoId: String, parentMetaId: String?, season: Int?, episode: Int?, manualSelection: Boolean, forceRefresh: Boolean) {
+    private fun load(type: String, videoId: String, parentMetaId: String?, season: Int?, episode: Int?, manualSelection: Boolean, forceRefresh: Boolean, recovering: Boolean = false) {
+        val profile = ProfileRepository.activeProfileId
+        val recoveryRevision = StreamSourceRecovery.revision.value
         val pluginUiState = if (AppFeaturePolicy.pluginsEnabled) {
             PluginRepository.initialize()
             PluginRepository.uiState.value
@@ -103,28 +110,30 @@ object StreamsRepository {
         val requestKey = "$requestToken::pluginsGrouped=${pluginUiState.groupStreamsByRepository}"
         val currentState = _uiState.value
         if (
-            !forceRefresh &&
+            !forceRefresh && !recovering &&
             activeRequestKey == requestKey &&
             (currentState.groups.isNotEmpty() || currentState.emptyStateReason != null || currentState.isAnyLoading)
         ) {
+            armRecovery?.invoke()
             log.d { "Skipping stream reload for unchanged request type=$type id=$videoId" }
-            // Playback paused the badges of the streams shown; back on the list, they carry on.
-            deferredBadges?.resume()
             return
         }
 
         activeRequestKey = requestKey
+        recovery.cancel()
+        armRecovery = null
         activeJob?.cancel()
-        deferredBadges?.cancel()
-        deferredBadges = null
-        _uiState.value = StreamsUiState(requestToken = requestToken)
+        onDemandOnlyRetryJob?.cancel()
+        onDemandOnlyRetryJob = null
+        if (!recovering) onDemandOnlyRetried = false
+        if (!recovering) _uiState.value = StreamsUiState(requestToken = requestToken)
 
         PlayerSettingsRepository.ensureLoaded()
         val playerSettings = PlayerSettingsRepository.uiState.value
         val debridSettings = DebridSettingsRepository.snapshot()
         val streamBadgeRules = StreamBadgeSettingsRepository.snapshot()
         val autoPlayMode = playerSettings.streamAutoPlayMode
-        val isAutoPlayEnabled = !manualSelection && autoPlayMode != StreamAutoPlayMode.MANUAL &&
+        val isAutoPlayEnabled = !recovering && !manualSelection && autoPlayMode != StreamAutoPlayMode.MANUAL &&
             !(autoPlayMode == StreamAutoPlayMode.REGEX_MATCH &&
                 !StreamAutoPlayPolicy.isRegexSelectionConfigured(playerSettings.streamAutoPlayRegex))
 
@@ -144,7 +153,7 @@ object StreamsRepository {
 
         // Enable direct auto-play flow if normal auto-play is enabled,
         // OR if we have a persisted binge group in MANUAL mode
-        val bingeGroupDirectFlow = !manualSelection &&
+        val bingeGroupDirectFlow = !recovering && !manualSelection &&
             persistedBingeGroup != null &&
             autoPlayMode == StreamAutoPlayMode.MANUAL
         val isDirectAutoPlayFlow = isAutoPlayEnabled || bingeGroupDirectFlow
@@ -182,7 +191,8 @@ object StreamsRepository {
         }
 
         val isNativeServerRequest = ServerStreams.isNativeRequest(videoId)
-        val serverSources = ServerStreams.sources(type, videoId, season, episode, forceRefresh)
+        val serverSources = ServerStreams.sources(type, videoId, season, episode, forceRefresh) +
+            if (isNativeServerRequest) emptyList() else OnDemandStreams.sources(type, videoId, parentMetaId, season, episode)
         val preferredGroupIds = serverSources.filter { it.preferred }.mapTo(mutableSetOf()) { it.addonId }
         val installedAddons = if (isNativeServerRequest) emptyList() else AddonRepository.uiState.value.addons.enabledAddons()
         val pluginScrapers = if (AppFeaturePolicy.pluginsEnabled && !isNativeServerRequest) {
@@ -266,8 +276,17 @@ object StreamsRepository {
             )
         } + serverSources.map { it.loadingGroup() } + listOfNotNull(usenetSource?.loadingGroup()),
             installedAddonOrder, preferredGroupIds)
+            .let { if (recovering) it.recoveringGroups(currentState) else it }
         val isInitiallyLoading = initialGroups.any { it.isLoading }
-        _uiState.value = StreamsUiState(
+        _uiState.value = if (recovering) currentState.copy(
+            groups = initialGroups,
+            isAnyLoading = isInitiallyLoading,
+            emptyStateReason = null,
+            autoPlayStream = null,
+            autoPlayCandidates = emptyList(),
+            isDirectAutoPlayFlow = false,
+            showDirectAutoPlayOverlay = false,
+        ) else StreamsUiState(
             requestToken = requestToken,
             groups = initialGroups,
             activeAddonIds = initialGroups.map { it.addonId }.toSet(),
@@ -277,14 +296,6 @@ object StreamsRepository {
             autoPlayDecided = true,
             showDirectAutoPlayOverlay = isDirectAutoPlayFlow,
         )
-
-        val badges = DeferredStreamBadges(scope, streamBadgeRules) { matched ->
-            _uiState.update { current ->
-                val groups = StreamBadgePresentation.merge(current.groups, matched)
-                if (groups === current.groups) current else current.copy(groups = groups)
-            }
-        }
-        deferredBadges = badges
 
         activeJob = scope.launch {
             val pluginRemainingByAddonId = pluginProviderGroups
@@ -396,9 +407,10 @@ object StreamsRepository {
             fun presentStreamGroup(group: AddonStreamGroup): AddonStreamGroup {
                 // Results held from earlier predate releases tried since: label and arrange them again.
                 val arrangedGroup = UsenetPlayback.arrangeOutcomes(group)
-                val badgeGroup = badges.present(arrangedGroup) { stream ->
-                    DebridStreamPresentation.rendersBadges(stream, debridSettings)
-                }
+                val badgeGroup = StreamBadgePresentation.apply(
+                    groups = listOf(arrangedGroup),
+                    rules = streamBadgeRules,
+                ).firstOrNull() ?: arrangedGroup
                 return DebridStreamPresentation.apply(
                     groups = listOf(badgeGroup),
                     settings = debridSettings,
@@ -468,14 +480,15 @@ object StreamsRepository {
             }
 
             StreamSearchSessions.search(
-                profileId = ProfileRepository.activeProfileId,
+                profileId = profile,
                 targets = searchTargets,
                 forceRefresh = forceRefresh,
             ).collect { completion ->
+                if (activeRequestKey != requestKey || ProfileRepository.activeProfileId != profile) return@collect
                 when (completion) {
                     is StreamLoadCompletion.Addon -> {
                         val result = completion.group
-                        publishAddonGroup(presentStreamGroup(result))
+                        if (!recovering || !completion.reused) publishAddonGroup(presentStreamGroup(result))
                     }
 
                     is StreamLoadCompletion.PluginScraper -> {
@@ -491,7 +504,7 @@ object StreamsRepository {
                                     if (group.addonId != completion.addonId) {
                                         group
                                     } else {
-                                        val mergedStreams = if (completion.streams.isEmpty()) {
+                                        val mergedStreams = if (completion.streams.isEmpty() || (recovering && completion.reused)) {
                                             group.streams
                                         } else {
                                             (group.streams + completion.streams).sortedForGroupedDisplay()
@@ -556,6 +569,42 @@ object StreamsRepository {
                 settleAutoPlay(evaluateAutoPlay())
             }
             timeoutJob?.cancel()
+            noteOnDemandOnly(requestKey) {
+                load(type, videoId, parentMetaId, season, episode, manualSelection, forceRefresh = false, recovering = true)
+            }
+        }
+        val request = ActiveStreamRecovery.Request(profile, checkNotNull(activeJob), recoveryRevision,
+            hasFailures = { _uiState.value.hasSourceFailures() || StreamSearchSessions.hasFailures(profile, searchTargets) },
+            retry = { load(type, videoId, parentMetaId, season, episode, manualSelection, forceRefresh = false, recovering = true) })
+        armRecovery = {
+            if (activeRequestKey == requestKey && ProfileRepository.activeProfileId == profile) recovery.watch(request)
+        }
+        armRecovery?.invoke()
+    }
+
+    /**
+     * Your add-ons didn't answer (often a VPN address they refuse or limit for a moment), so the list
+     * holds only On Demand copies. Say so, try the add-ons once more after a short pause (nothing
+     * auto-plays from that retry), then leave Refresh for later tries.
+     */
+    private fun noteOnDemandOnly(requestKey: String, retry: () -> Unit) {
+        val state = _uiState.value
+        val withStreams = state.groups.filter { it.streams.isNotEmpty() }
+        val onlyOnDemand = withStreams.isNotEmpty() && withStreams.all { it.addonId == OnDemandStreams.GROUP_ID }
+        val addonsFailed = state.groups.any { it.addonId != OnDemandStreams.GROUP_ID && !it.error.isNullOrBlank() }
+        if (!onlyOnDemand || !addonsFailed) {
+            if (state.sourceNotice != null) _uiState.update { it.copy(sourceNotice = null) }
+            return
+        }
+        if (onDemandOnlyRetried) {
+            _uiState.update { it.copy(sourceNotice = StreamsSourceNotice.AddonsFailed) }
+            return
+        }
+        onDemandOnlyRetried = true
+        _uiState.update { it.copy(sourceNotice = StreamsSourceNotice.AddonsRetrying) }
+        onDemandOnlyRetryJob = scope.launch {
+            delay(3_000L)
+            if (activeRequestKey == requestKey) retry()
         }
     }
 
@@ -564,6 +613,8 @@ object StreamsRepository {
     }
 
     fun consumeAutoPlay() {
+        recovery.cancel()
+        armRecovery = null
         activeRequestKey = null
         _uiState.update {
             it.copy(
@@ -597,11 +648,10 @@ object StreamsRepository {
     }
 
     fun cancelLoading() {
+        recovery.cancel()
         PluginRepository.setLocalPluginSearchPaused(true)
         activeJob?.cancel()
         activeJob = null
-        // This hands over to playback: badges wait so they don't slow its start.
-        deferredBadges?.pause()
         _uiState.update { current ->
             if (!current.isAnyLoading && current.groups.none { it.isLoading }) {
                 current
@@ -623,11 +673,11 @@ object StreamsRepository {
     }
 
     fun clear() {
+        recovery.cancel()
+        armRecovery = null
         PluginRepository.setLocalPluginSearchPaused(true)
         activeJob?.cancel()
         activeJob = null
-        deferredBadges?.cancel()
-        deferredBadges = null
         activeRequestKey = null
         _uiState.value = StreamsUiState()
     }

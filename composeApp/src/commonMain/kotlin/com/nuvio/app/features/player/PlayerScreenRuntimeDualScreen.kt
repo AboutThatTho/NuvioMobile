@@ -238,6 +238,7 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         facts = facts,
         cast = cast,
         upNext = upNext,
+        liveChannelKey = if (isLiveTv) activeVideoId else null,
     )
 }
 
@@ -298,6 +299,16 @@ private fun PlayerScreenRuntime.dualScreenActions(): DualScreenPlayerActions {
         override fun exitPlayer() {
             runtime.flushWatchProgress()
             runtime.args.onBack()
+        }
+
+        override fun switchLiveChannel(key: String) {
+            val channel = com.nuvio.app.features.livetv.ui.LiveTvViewState.list.value.visible.firstOrNull { it.key == key }
+                ?: com.nuvio.app.features.livetv.data.LiveTvRepository.displayChannels.value.firstOrNull { it.key == key }
+                ?: return
+            val now = com.nuvio.app.features.livetv.model.LiveTvClock.nowMs()
+            val nowTitle = com.nuvio.app.features.livetv.data.LiveTvRepository.programs.value[key]
+                ?.firstOrNull { it.startMs <= now && it.stopMs > now }?.title
+            runtime.switchLiveChannel(channel, nowTitle)
         }
 
         override fun nudgeSubtitleDelay(deltaMs: Int) {

@@ -867,7 +867,6 @@ struct DetailComposeView: UIViewControllerRepresentable {
     let route: AppRoute
     let coordinator: TabNavigationCoordinator
     let appCoordinator: AppNavigationCoordinator
-    let libraryToolbarItem: LibraryToolbarItem
 
     func makeUIViewController(context: Context) -> UIViewController {
         let verticalBar = VerticalBar()
@@ -892,8 +891,7 @@ struct DetailComposeView: UIViewControllerRepresentable {
             },
             appGateController: appCoordinator.appGateController,
             verticalBar: verticalBar,
-            hinge: hinge,
-            libraryToolbarItem: libraryToolbarItem
+            hinge: hinge
         )
         return NuvioComposeHost.wrap(
             controller,
@@ -988,7 +986,6 @@ private struct DetailDestinationView: View {
     let wrapper: RouteWrapper
     @ObservedObject var coordinator: TabNavigationCoordinator
     @ObservedObject var appCoordinator: AppNavigationCoordinator
-    @StateObject private var libraryToolbar = LibraryToolbarModel()
 
     private var usesComposeNavigationHeader: Bool {
         wrapper.route is DetailRoute || wrapper.route is StreamRoute
@@ -1012,16 +1009,14 @@ private struct DetailDestinationView: View {
                 DetailComposeView(
                     route: wrapper.route,
                     coordinator: coordinator,
-                    appCoordinator: appCoordinator,
-                    libraryToolbarItem: libraryToolbar.item
+                    appCoordinator: appCoordinator
                 )
                 .ignoresSafeArea(.all, edges: [.horizontal, .bottom])
             } else {
                 DetailComposeView(
                     route: wrapper.route,
                     coordinator: coordinator,
-                    appCoordinator: appCoordinator,
-                    libraryToolbarItem: libraryToolbar.item
+                    appCoordinator: appCoordinator
                 )
                 .ignoresSafeArea(.all)
             }
@@ -1037,18 +1032,6 @@ private struct DetailDestinationView: View {
             if usesComposeNavigationHeader {
                 ToolbarItem(placement: .principal) {
                     Color.clear.frame(width: 1, height: 1)
-                }
-            }
-            if libraryToolbar.isVisible {
-                ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        libraryToolbar.item.toggle()
-                    } label: {
-                        Label(
-                            libraryToolbar.label,
-                            image: libraryToolbar.isSaved ? "Bookmark" : "Add"
-                        )
-                    }
                 }
             }
             if wrapper.route is CalendarRoute {
@@ -1071,23 +1054,6 @@ private struct DetailDestinationView: View {
             content.navigationSubtitle(wrapper.route.subtitle ?? "")
         } else {
             content
-        }
-    }
-}
-
-@available(iOS 16.0, *)
-private final class LibraryToolbarModel: ObservableObject {
-    let item = LibraryToolbarItem()
-    @Published private(set) var isVisible = false
-    @Published private(set) var isSaved = false
-    @Published private(set) var label = ""
-
-    init() {
-        item.observe { [weak self] in
-            guard let self else { return }
-            isVisible = item.isVisible
-            isSaved = item.isSaved
-            label = item.label
         }
     }
 }

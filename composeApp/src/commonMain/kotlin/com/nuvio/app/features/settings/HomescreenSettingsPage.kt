@@ -78,9 +78,21 @@ internal fun LazyListScope.homescreenSettingsContent(
     heroEnabled: Boolean,
     showCatalogType: Boolean,
     hideUnreleasedContent: Boolean,
+    followAddonsOrder: Boolean,
     items: List<HomeCatalogSettingsItem>,
+    isCatalogLoading: Boolean,
+    catalogErrorMessage: String?,
 ) {
     val selectedHeroSourceCount = items.count { it.heroSourceEnabled }
+    val enabledCatalogCount = items.count { it.enabled }
+    item {
+        HomescreenSummaryCard(
+            isTablet = isTablet,
+            enabledCatalogCount = enabledCatalogCount,
+            totalCatalogCount = items.size,
+            selectedHeroSourceCount = selectedHeroSourceCount,
+        )
+    }
     item {
         SettingsSection(
             title = stringResource(Res.string.settings_homescreen_section_hero),
@@ -114,7 +126,7 @@ internal fun LazyListScope.homescreenSettingsContent(
         }
     }
     item {
-        val catalogOnlyItems = items.filter { !it.isCollection }
+        val catalogOnlyItems = items.filter { !it.isCollection && !it.isLiveRow }
         if (heroEnabled && catalogOnlyItems.isNotEmpty()) {
             var heroSourcesExpanded by remember { mutableStateOf(false) }
             SettingsSection(
@@ -131,22 +143,9 @@ internal fun LazyListScope.homescreenSettingsContent(
             }
         }
     }
-}
-
-internal fun LazyListScope.catalogsSettingsContent(
-    isTablet: Boolean,
-    followAddonsOrder: Boolean,
-    items: List<HomeCatalogSettingsItem>,
-    isCatalogLoading: Boolean,
-    catalogErrorMessage: String?,
-) {
+    // Live TV hook: Add a row (Live TV channels, Sports games, On Demand titles).
     item {
-        HomescreenSummaryCard(
-            isTablet = isTablet,
-            enabledCatalogCount = items.count { it.enabled },
-            totalCatalogCount = items.size,
-            selectedHeroSourceCount = items.count { it.heroSourceEnabled },
-        )
+        com.nuvio.app.features.livetv.home.HomeRowAddButton(isTablet = isTablet)
     }
     if (isCatalogLoading && items.isEmpty()) {
         item {

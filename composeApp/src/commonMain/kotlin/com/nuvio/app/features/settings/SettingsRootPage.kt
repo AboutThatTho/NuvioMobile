@@ -27,6 +27,10 @@ internal fun LazyListScope.settingsRootContent(
                             isTablet = isTablet,
                             onPageClick = onPageClick,
                         )
+                        if(com.nuvio.app.features.sharing.SharingPlatform.available) {
+                            SettingsGroupDivider(isTablet=isTablet)
+                            SettingsPageRow(page=SettingsPage.Sharing,description=Res.string.settings_sharing_description,isTablet=isTablet,onPageClick=onPageClick)
+                        }
                         if (onSwitchProfileClick != null) {
                             SettingsGroupDivider(isTablet = isTablet)
                             SettingsNavigationRow(
@@ -77,6 +81,13 @@ internal fun LazyListScope.settingsRootContent(
                             isTablet = isTablet,
                             onPageClick = onPageClick,
                         )
+                        SettingsGroupDivider(isTablet = isTablet)
+                        SettingsPageRow(
+                            page = SettingsPage.LiveTv,
+                            description = Res.string.compose_settings_root_livetv_description,
+                            isTablet = isTablet,
+                            onPageClick = onPageClick,
+                        )
                     }
                     SettingsCategory.Services -> {
                         SettingsPageRow(
@@ -107,6 +118,7 @@ internal fun LazyListScope.settingsRootContent(
                             isTablet = isTablet,
                             onPageClick = onPageClick,
                         )
+                        PlatformVpnProfilesRow(isTablet)
                         SettingsGroupDivider(isTablet = isTablet)
                         SettingsPageRow(
                             page = SettingsPage.About,

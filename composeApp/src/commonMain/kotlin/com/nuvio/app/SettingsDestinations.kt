@@ -49,9 +49,10 @@ internal fun SettingsRootDestination(
     SettingsScreen(
         modifier = Modifier.fillMaxSize(),
         initialPageName = route.pageName,
+        initialSettingTitle = route.settingTitle,
         rootActionsEnabled = false,
-        onNavigatePage = { pageName, title ->
-            navController.navigate(SettingsPageRoute(pageName, title))
+        onNavigatePage = { pageName, title, settingTitle ->
+            navController.navigate(SettingsPageRoute(pageName, title, settingTitle))
         },
         onExternalBack = onBack,
         showInternalHeader = !useNativeNavigation,
@@ -153,7 +154,6 @@ internal fun FolderDestination(
     route: FolderDetailRoute,
     navController: NuvioNavigator,
     onCatalogClick: (HomeCatalogSection) -> Unit,
-    onPosterLongClick: (PosterActionTarget) -> Unit,
 ) {
     val onBack = rememberGuardedPopBackStack(navController, route)
     LaunchedEffect(route.collectionId, route.folderId) {
@@ -163,6 +163,5 @@ internal fun FolderDestination(
         onBack = onBack,
         onCatalogClick = onCatalogClick,
         onPosterClick = rememberOpenMeta(navController),
-        onPosterLongClick = { meta -> onPosterLongClick(PosterActionTarget(preview = meta)) },
     )
 }

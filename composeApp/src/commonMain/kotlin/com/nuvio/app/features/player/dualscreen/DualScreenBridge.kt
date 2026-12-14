@@ -50,6 +50,8 @@ data class DualScreenPlayerState(
     val facts: List<String> = emptyList(),
     val cast: List<DualScreenPerson> = emptyList(),
     val upNext: String? = null,
+    /** The Live TV channel on screen, or null when this isn't Live TV. */
+    val liveChannelKey: String? = null,
 )
 
 interface DualScreenPlayerActions {
@@ -71,6 +73,9 @@ interface DualScreenPlayerActions {
 
     /** Moves subtitles later (positive) or earlier (negative) by [deltaMs]. */
     fun nudgeSubtitleDelay(deltaMs: Int)
+
+    /** Changes to another Live TV channel in place, keeping the player open. */
+    fun switchLiveChannel(key: String)
 }
 
 object DualScreenBridge {
@@ -101,6 +106,7 @@ enum class DualScreenSection {
     Home,
     Search,
     Library,
+    LiveTv,
     Settings,
 }
 
@@ -109,6 +115,9 @@ interface DualScreenAppNavigator {
     fun openSection(section: DualScreenSection)
     fun resume(item: com.nuvio.app.features.watchprogress.ContinueWatchingItem)
     fun checkForUpdates()
+
+    /** Opens a Live TV channel from anywhere in the app. */
+    fun playLiveChannel(key: String)
 }
 
 object DualScreenAppBridge {

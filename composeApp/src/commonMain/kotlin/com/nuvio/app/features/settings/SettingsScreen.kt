@@ -24,6 +24,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.gestures.stopScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,6 +71,7 @@ import com.nuvio.app.features.debrid.DebridSettings
 import com.nuvio.app.features.debrid.DebridSettingsRepository
 import com.nuvio.app.features.home.HomeCatalogSettingsItem
 import com.nuvio.app.features.home.HomeCatalogSettingsRepository
+import com.nuvio.app.features.livetv.ui.liveTvSettingsContent
 import com.nuvio.app.features.home.buildAddonCatalogRefreshSignature
 import com.nuvio.app.features.mdblist.MdbListSettings
 import com.nuvio.app.features.mdblist.MdbListSettingsRepository
@@ -141,12 +143,12 @@ fun SettingsScreen(
     onRequestedPageConsumed: () -> Unit = {},
     rootActionsEnabled: Boolean = true,
     isSelectedTab: Boolean = true,
-    onNavigatePage: ((pageName: String, title: String) -> Unit)? = null,
+    onNavigatePage: ((pageName: String, title: String, settingTitle: String?) -> Unit)? = null,
+    initialSettingTitle: String? = null,
     onExternalBack: (() -> Unit)? = null,
     showInternalHeader: Boolean = true,
     onSwitchProfile: (() -> Unit)? = null,
     onHomescreenClick: () -> Unit = {},
-    onCatalogsClick: () -> Unit = {},
     onMetaScreenClick: () -> Unit = {},
     onContinueWatchingClick: () -> Unit = {},
     onAddonsClick: () -> Unit = {},
@@ -282,10 +284,12 @@ fun SettingsScreen(
         }
         val previousPage = page.previousPage()
 
-        fun openPage(targetPage: SettingsPage) {
+        var settingTitle by rememberSaveable(initialPageName, initialSettingTitle) { mutableStateOf(initialSettingTitle) }
+        fun openPage(targetPage: SettingsPage, rowTitle: String? = null) {
             if (!targetPage.isEnabledByPolicy()) return
             val externalNavigator = onNavigatePage
             if (externalNavigator == null) {
+                settingTitle = rowTitle
                 currentPage = targetPage.name
                 return
             }
@@ -296,7 +300,15 @@ fun SettingsScreen(
             externalNavigator(
                 targetPage.name,
                 pageTitles.getValue(targetPage),
+                rowTitle,
             )
+        }
+        val sharingLaunch by com.nuvio.app.features.sharing.SharingLaunch.pending.collectAsState()
+        LaunchedEffect(sharingLaunch) {
+            if (sharingLaunch) {
+                com.nuvio.app.features.sharing.SharingLaunch.pending.value = false
+                openPage(SettingsPage.Sharing)
+            }
         }
 
         fun navigateBack() {
@@ -304,7 +316,8 @@ fun SettingsScreen(
             if (onNavigatePage != null && onExternalBack != null) {
                 onExternalBack()
             } else {
-                currentPage = parentPage.name
+                currentPage = if (settingTitle == null) parentPage.name else SettingsPage.Root.name
+                settingTitle = null
             }
         }
 
@@ -312,11 +325,6 @@ fun SettingsScreen(
             { openPage(SettingsPage.Homescreen) }
         } else {
             onHomescreenClick
-        }
-        val openCatalogs = if (onNavigatePage != null) {
-            { openPage(SettingsPage.Catalogs) }
-        } else {
-            onCatalogsClick
         }
         val openMetaScreen = if (onNavigatePage != null) {
             { openPage(SettingsPage.MetaScreen) }
@@ -395,7 +403,9 @@ fun SettingsScreen(
                     TabletSettingsScreen(
                         page = page,
                         scrollToTopRequests = scrollToTopRequests,
-                        onPageChange = ::openPage,
+                        onPageChange = { openPage(it) },
+                        onSearchRow = { openPage(it.page, it.title) },
+                        settingTitle = settingTitle,
                         onNavigateBack = ::navigateBack,
                         showInternalHeader = showInternalHeader,
                         rememberLastProfileEnabled = profileSettingsState.rememberLastProfileEnabled,
@@ -441,7 +451,9 @@ fun SettingsScreen(
                     MobileSettingsScreen(
                         page = page,
                         scrollToTopRequests = scrollToTopRequests,
-                        onPageChange = ::openPage,
+                        onPageChange = { openPage(it) },
+                        onSearchRow = { openPage(it.page, it.title) },
+                        settingTitle = settingTitle,
                         onNavigateBack = ::navigateBack,
                         showInternalHeader = showInternalHeader,
                         rememberLastProfileEnabled = profileSettingsState.rememberLastProfileEnabled,
@@ -477,7 +489,6 @@ fun SettingsScreen(
                         posterCardStyleUiState = posterCardStyleUiState,
                         onSwitchProfile = onSwitchProfile,
                         onHomescreenClick = openHomescreen,
-                        onCatalogsClick = openCatalogs,
                         onMetaScreenClick = openMetaScreen,
                         onContinueWatchingClick = openContinueWatching,
                         onAddonsClick = openAddons,
@@ -501,6 +512,8 @@ private fun MobileSettingsScreen(
     page: SettingsPage,
     scrollToTopRequests: Flow<Unit>,
     onPageChange: (SettingsPage) -> Unit,
+    onSearchRow: (SettingsSearchTarget.Row) -> Unit,
+    settingTitle: String?,
     onNavigateBack: () -> Unit,
     showInternalHeader: Boolean,
     rememberLastProfileEnabled: Boolean,
@@ -536,7 +549,6 @@ private fun MobileSettingsScreen(
     posterCardStyleUiState: PosterCardStyleUiState,
     onSwitchProfile: (() -> Unit)? = null,
     onHomescreenClick: () -> Unit = {},
-    onCatalogsClick: () -> Unit = {},
     onMetaScreenClick: () -> Unit = {},
     onContinueWatchingClick: () -> Unit = {},
     onAddonsClick: () -> Unit = {},
@@ -549,12 +561,14 @@ private fun MobileSettingsScreen(
     onCollectionsClick: () -> Unit = {},
     onWatchPartyClick: () -> Unit = {},
 ) {
+    val sharingState=rememberSharingUiState(page==SettingsPage.Sharing)
     val saveableStateHolder = rememberSaveableStateHolder()
     saveableStateHolder.SaveableStateProvider(page.name) {
         var settingsSearchQuery by rememberSaveable { mutableStateOf("") }
         var rootSearchVisible by rememberSaveable { mutableStateOf(false) }
         var rootSearchRevealAnimating by rememberSaveable { mutableStateOf(false) }
-        val listState = rememberLazyListState()
+        val sharingLists=remember { mutableMapOf<String,androidx.compose.foundation.lazy.LazyListState>() }
+        val listState = if(page==SettingsPage.Sharing) remember(sharingState.route) {sharingLists.getOrPut(sharingState.route) {androidx.compose.foundation.lazy.LazyListState()}} else rememberLazyListState()
         ScreenActivityEffect(listState) { screenActive ->
             if (!screenActive) listState.stopScroll()
         }
@@ -575,6 +589,7 @@ private fun MobileSettingsScreen(
         }
         fun openSearchTarget(target: SettingsSearchTarget) {
             when (target) {
+                is SettingsSearchTarget.Row -> onSearchRow(target)
                 is SettingsSearchTarget.Page -> when (target.page) {
                     SettingsPage.Account -> onAccountClick()
                     SettingsPage.SupportersContributors -> {
@@ -591,7 +606,6 @@ private fun MobileSettingsScreen(
                         }
                     }
                     SettingsPage.Homescreen -> onHomescreenClick()
-                    SettingsPage.Catalogs -> onCatalogsClick()
                     SettingsPage.MetaScreen -> onMetaScreenClick()
                     else -> onPageChange(target.page)
                 }
@@ -615,6 +629,7 @@ private fun MobileSettingsScreen(
         }
 
         val watchPartyRowClick = watchPartyRow(onWatchPartyClick)
+        SettingsSearchLanding(settingTitle, listState, headerPadding = if (showInternalHeader) 68.dp else 0.dp) {
         NuvioScreen(
             modifier = Modifier.nestedScroll(rootSearchRevealConnection),
             listState = listState,
@@ -624,8 +639,8 @@ private fun MobileSettingsScreen(
                 stickyHeader {
                     val previousPage = page.previousPage()
                     NuvioScreenHeader(
-                        title = stringResource(page.titleRes),
-                        onBack = previousPage?.let { { onNavigateBack() } },
+                        title = if(page==SettingsPage.Sharing) sharingState.title() else stringResource(page.titleRes),
+                        onBack = previousPage?.let { { if(page==SettingsPage.Sharing && sharingState.busy) Unit else if(page==SettingsPage.Sharing && sharingState.canBack) sharingState.back() else onNavigateBack() } },
                     )
                 }
             } else {
@@ -663,6 +678,7 @@ private fun MobileSettingsScreen(
                         )
                     }
                 }
+                SettingsPage.Sharing -> sharingSettingsContent(sharingState,isTablet=false,onSwitchProfile=onSwitchProfile)
                 SettingsPage.Account -> accountSettingsContent(
                     isTablet = false,
                 )
@@ -710,6 +726,7 @@ private fun MobileSettingsScreen(
                     onHomescreenClick = onHomescreenClick,
                     onMetaScreenClick = onMetaScreenClick,
                     onStreamsClick = { onPageChange(SettingsPage.Streams) },
+                    onCollectionsClick = onCollectionsClick,
                     onContinueWatchingClick = onContinueWatchingClick,
                     onPosterCustomizationClick = { onPageChange(SettingsPage.PosterCustomization) },
                 )
@@ -752,8 +769,6 @@ private fun MobileSettingsScreen(
                     onAddonsClick = onAddonsClick,
                     onPluginsClick = onPluginsClick,
                     onMediaServersClick = { onPageChange(SettingsPage.MediaServers) },
-                    onCatalogsClick = onCatalogsClick,
-                    onCollectionsClick = onCollectionsClick,
                 )
                 SettingsPage.Usenet -> usenetSettingsContent(
                     isTablet = false,
@@ -779,10 +794,6 @@ private fun MobileSettingsScreen(
                     heroEnabled = homescreenHeroEnabled,
                     showCatalogType = homescreenShowCatalogType,
                     hideUnreleasedContent = homescreenHideUnreleasedContent,
-                    items = homescreenItems,
-                )
-                SettingsPage.Catalogs -> catalogsSettingsContent(
-                    isTablet = false,
                     followAddonsOrder = homescreenFollowAddonsOrder,
                     items = homescreenItems,
                     isCatalogLoading = homescreenCatalogLoading,
@@ -820,7 +831,9 @@ private fun MobileSettingsScreen(
                     mdbListConnected = mdbListConnected,
                     onCommentsEnabledChange = TraktCommentsSettings::setEnabled,
                 )
+                SettingsPage.LiveTv -> liveTvSettingsContent(isTablet = false, onOpenSync = { com.nuvio.app.features.sharing.SharingLaunch.openSection.value = SHARING_SYNC; com.nuvio.app.features.sharing.SharingLaunch.pending.value = true })
             }
+        }
         }
     }
 }
@@ -872,6 +885,8 @@ private fun TabletSettingsScreen(
     page: SettingsPage,
     scrollToTopRequests: Flow<Unit>,
     onPageChange: (SettingsPage) -> Unit,
+    onSearchRow: (SettingsSearchTarget.Row) -> Unit,
+    settingTitle: String?,
     onNavigateBack: () -> Unit,
     showInternalHeader: Boolean,
     rememberLastProfileEnabled: Boolean,
@@ -913,6 +928,7 @@ private fun TabletSettingsScreen(
     onCollectionsClick: () -> Unit = {},
     onWatchPartyClick: () -> Unit = {},
 ) {
+    val sharingState=rememberSharingUiState(page==SettingsPage.Sharing)
     var selectedCategory by rememberSaveable { mutableStateOf(SettingsCategory.Look.name) }
     val activeCategory = settingsCategoryForName(selectedCategory)
     val statusBarPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -927,6 +943,13 @@ private fun TabletSettingsScreen(
     fun openInlinePage(page: SettingsPage) {
         selectedCategory = page.category.name
         onPageChange(page)
+    }
+    val sharingLaunch by com.nuvio.app.features.sharing.SharingLaunch.pending.collectAsState()
+    LaunchedEffect(sharingLaunch) {
+        if (sharingLaunch) {
+            com.nuvio.app.features.sharing.SharingLaunch.pending.value = false
+            openInlinePage(SettingsPage.Sharing)
+        }
     }
 
     val saveableStateHolder = rememberSaveableStateHolder()
@@ -980,6 +1003,7 @@ private fun TabletSettingsScreen(
             val hapticScope = rememberCoroutineScope()
             fun openSearchTarget(target: SettingsSearchTarget) {
                 when (target) {
+                    is SettingsSearchTarget.Row -> onSearchRow(target)
                     is SettingsSearchTarget.Page -> {
                         if (target.page.isEnabledByPolicy()) {
                             openInlinePage(target.page)
@@ -991,7 +1015,8 @@ private fun TabletSettingsScreen(
                 }
             }
 
-            val listState = rememberLazyListState()
+            val sharingLists=remember { mutableMapOf<String,androidx.compose.foundation.lazy.LazyListState>() }
+    val listState = if(page==SettingsPage.Sharing) remember(sharingState.route) {sharingLists.getOrPut(sharingState.route) {androidx.compose.foundation.lazy.LazyListState()}} else rememberLazyListState()
             ScreenActivityEffect(listState) { screenActive ->
                 if (!screenActive) listState.stopScroll()
             }
@@ -1021,6 +1046,7 @@ private fun TabletSettingsScreen(
                 }
             }
             val watchPartyRowClick = watchPartyRow(onWatchPartyClick)
+            SettingsSearchLanding(settingTitle, listState, headerPadding = 0.dp) {
             NuvioReorderableLazyColumn(
                 state = listState,
                 onReorder = ::moveSettingsListRow,
@@ -1040,7 +1066,7 @@ private fun TabletSettingsScreen(
                     item {
                         val previousPage = page.previousPage()
                         TabletPageHeader(
-                            title = if (page == SettingsPage.Root) {
+                            title = if(page==SettingsPage.Sharing) sharingState.title() else if (page == SettingsPage.Root) {
                                 if (settingsSearchQuery.isBlank()) {
                                     stringResource(activeCategory.labelRes)
                                 } else {
@@ -1050,7 +1076,7 @@ private fun TabletSettingsScreen(
                                 stringResource(page.titleRes)
                             },
                             showBack = previousPage != null,
-                            onBack = onNavigateBack,
+                            onBack = { if(page==SettingsPage.Sharing && sharingState.busy) Unit else if(page==SettingsPage.Sharing && sharingState.canBack) sharingState.back() else onNavigateBack() },
                         )
                     }
                 }
@@ -1086,6 +1112,7 @@ private fun TabletSettingsScreen(
                             )
                         }
                     }
+                    SettingsPage.Sharing -> sharingSettingsContent(sharingState,isTablet=true,onSwitchProfile=onSwitchProfile)
                     SettingsPage.Account -> accountSettingsContent(
                         isTablet = true,
                     )
@@ -1133,6 +1160,7 @@ private fun TabletSettingsScreen(
                         onHomescreenClick = { openInlinePage(SettingsPage.Homescreen) },
                         onMetaScreenClick = { openInlinePage(SettingsPage.MetaScreen) },
                         onStreamsClick = { openInlinePage(SettingsPage.Streams) },
+                        onCollectionsClick = onCollectionsClick,
                         onContinueWatchingClick = { openInlinePage(SettingsPage.ContinueWatching) },
                         onPosterCustomizationClick = { openInlinePage(SettingsPage.PosterCustomization) },
                     )
@@ -1175,8 +1203,6 @@ private fun TabletSettingsScreen(
                         onAddonsClick = { openInlinePage(SettingsPage.Addons) },
                         onPluginsClick = { openInlinePage(SettingsPage.Plugins) },
                         onMediaServersClick = { openInlinePage(SettingsPage.MediaServers) },
-                        onCatalogsClick = { openInlinePage(SettingsPage.Catalogs) },
-                        onCollectionsClick = onCollectionsClick,
                     )
                     SettingsPage.Usenet -> usenetSettingsContent(
                         isTablet = true,
@@ -1202,10 +1228,6 @@ private fun TabletSettingsScreen(
                         heroEnabled = homescreenHeroEnabled,
                         showCatalogType = homescreenShowCatalogType,
                         hideUnreleasedContent = homescreenHideUnreleasedContent,
-                        items = homescreenItems,
-                    )
-                    SettingsPage.Catalogs -> catalogsSettingsContent(
-                        isTablet = true,
                         followAddonsOrder = homescreenFollowAddonsOrder,
                         items = homescreenItems,
                         isCatalogLoading = homescreenCatalogLoading,
@@ -1243,7 +1265,9 @@ private fun TabletSettingsScreen(
                         mdbListConnected = mdbListConnected,
                         onCommentsEnabledChange = TraktCommentsSettings::setEnabled,
                     )
+                    SettingsPage.LiveTv -> liveTvSettingsContent(isTablet = true, onOpenSync = { com.nuvio.app.features.sharing.SharingLaunch.openSection.value = SHARING_SYNC; com.nuvio.app.features.sharing.SharingLaunch.pending.value = true })
                 }
+            }
             }
         }
     }

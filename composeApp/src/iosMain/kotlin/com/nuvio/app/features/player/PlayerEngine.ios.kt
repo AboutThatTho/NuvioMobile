@@ -51,14 +51,17 @@ actual fun PlatformPlayerSurface(
     sourceAudioUrl: String?,
     sourceHeaders: Map<String, String>,
     sourceResponseHeaders: Map<String, String>,
+    stalkerMediaPolicy: com.nuvio.app.features.livetv.stalker.StalkerMediaPolicy?,
     clearKeys: String?,
     externalSubtitles: List<com.nuvio.app.features.streams.StreamSubtitle>,
     streamType: String?,
+    continuousLive: Boolean,
+    movieOrEpisode: Boolean,
+    correctIptvPixelAspect: Boolean,
     useYoutubeChunkedPlayback: Boolean,
     modifier: Modifier,
     playWhenReady: Boolean,
     initialPositionMs: Long?,
-    initialProgressFraction: Float?,
     initialPositionRequestKey: String?,
     resizeMode: PlayerResizeMode,
     playbackEngine: AndroidPlaybackEngine?,
@@ -516,7 +519,7 @@ private fun Color.toMpvColorString(): String {
 }
 
 private fun SubtitleStyleState.toMpvSubtitlePosition(): Int =
-    (100 - (bottomOffset / 2)).coerceIn(0, 150)
+    (100 - (bottomOffset / 2) - liveVerticalOffsetPercent).coerceIn(0, 150)
 
 private fun SubtitleStyleState.toMpvSubtitleFontSize(): Float =
     (fontSizeSp * 3f).coerceIn(18f, 96f)

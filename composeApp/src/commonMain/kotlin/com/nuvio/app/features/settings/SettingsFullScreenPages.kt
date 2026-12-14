@@ -25,7 +25,6 @@ import com.nuvio.app.features.watchprogress.ContinueWatchingPreferencesRepositor
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.compose_settings_page_account
 import nuvio.composeapp.generated.resources.compose_settings_page_addons
-import nuvio.composeapp.generated.resources.compose_settings_page_catalogs
 import nuvio.composeapp.generated.resources.compose_settings_page_continue_watching
 import nuvio.composeapp.generated.resources.compose_settings_page_homescreen
 import nuvio.composeapp.generated.resources.compose_settings_page_meta_screen
@@ -36,63 +35,16 @@ import org.jetbrains.compose.resources.stringResource
 fun HomescreenSettingsScreen(
     onBack: () -> Unit,
 ) {
-    SyncHomeCatalogSettings()
-    val homescreenSettingsUiState by HomeCatalogSettingsRepository.uiState.collectAsStateWithLifecycle()
-
-    NuvioScreen(
-        modifier = Modifier.fillMaxSize(),
-    ) {
-        stickyHeader {
-            NuvioScreenHeader(
-                title = stringResource(Res.string.compose_settings_page_homescreen),
-                onBack = onBack,
-            )
-        }
-        homescreenSettingsContent(
-            isTablet = false,
-            heroEnabled = homescreenSettingsUiState.heroEnabled,
-            showCatalogType = homescreenSettingsUiState.showCatalogType,
-            hideUnreleasedContent = homescreenSettingsUiState.hideUnreleasedContent,
-            items = homescreenSettingsUiState.items,
-        )
-    }
-}
-
-@Composable
-fun CatalogsSettingsScreen(
-    onBack: () -> Unit,
-) {
-    SyncHomeCatalogSettings()
-    val addonsUiState by AddonRepository.uiState.collectAsStateWithLifecycle()
-    val homescreenSettingsUiState by HomeCatalogSettingsRepository.uiState.collectAsStateWithLifecycle()
-
-    NuvioScreen(
-        modifier = Modifier.fillMaxSize(),
-        onReorder = ::moveSettingsListRow,
-    ) {
-        stickyHeader {
-            NuvioScreenHeader(
-                title = stringResource(Res.string.compose_settings_page_catalogs),
-                onBack = onBack,
-            )
-        }
-        catalogsSettingsContent(
-            isTablet = false,
-            followAddonsOrder = homescreenSettingsUiState.followAddonsOrder,
-            items = homescreenSettingsUiState.items,
-            isCatalogLoading = addonsUiState.addons.hasPendingEnabledManifests(),
-            catalogErrorMessage = addonsUiState.addons.firstEnabledManifestError(),
-        )
-    }
-}
-
-@Composable
-private fun SyncHomeCatalogSettings() {
     val addonsUiState by AddonRepository.uiState.collectAsStateWithLifecycle()
     val homescreenCatalogRefreshKey = remember(addonsUiState.addons) {
         buildAddonCatalogRefreshSignature(addonsUiState.addons)
     }
-    remember { HomeCatalogSettingsRepository.snapshot() }
+    val addonManifestsLoading = addonsUiState.addons.hasPendingEnabledManifests()
+    val addonManifestErrorMessage = addonsUiState.addons.firstEnabledManifestError()
+    val homescreenSettingsUiState by remember {
+        HomeCatalogSettingsRepository.snapshot()
+        HomeCatalogSettingsRepository.uiState
+    }.collectAsStateWithLifecycle()
     val collections by CollectionRepository.collections.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
@@ -109,6 +61,28 @@ private fun SyncHomeCatalogSettings() {
 
     LaunchedEffect(collections) {
         HomeCatalogSettingsRepository.syncCollections(collections)
+    }
+
+    NuvioScreen(
+        modifier = Modifier.fillMaxSize(),
+        onReorder = ::moveSettingsListRow,
+    ) {
+        stickyHeader {
+            NuvioScreenHeader(
+                title = stringResource(Res.string.compose_settings_page_homescreen),
+                onBack = onBack,
+            )
+        }
+        homescreenSettingsContent(
+            isTablet = false,
+            heroEnabled = homescreenSettingsUiState.heroEnabled,
+            showCatalogType = homescreenSettingsUiState.showCatalogType,
+            hideUnreleasedContent = homescreenSettingsUiState.hideUnreleasedContent,
+            followAddonsOrder = homescreenSettingsUiState.followAddonsOrder,
+            items = homescreenSettingsUiState.items,
+            isCatalogLoading = addonManifestsLoading,
+            catalogErrorMessage = addonManifestErrorMessage,
+        )
     }
 }
 

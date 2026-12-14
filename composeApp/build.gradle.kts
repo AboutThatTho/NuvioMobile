@@ -1,12 +1,16 @@
 import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.process.CommandLineArgumentProvider
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -18,6 +22,40 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.util.Properties
+
+// Fails the build when one language defines the same text name in two files (e.g. Nuvio's strings.xml
+// and our strings_livetv_*.xml). Compose resources don't catch this at build time; the app crashes when
+// the screen that uses the text opens.
+abstract class CheckDuplicateStringsTask : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val resourcesDir: DirectoryProperty
+
+    @TaskAction
+    fun check() {
+        val namePattern = Regex("""<(?:string|plurals|string-array)\s+name="([^"]+)"""")
+        val problems = mutableListOf<String>()
+        resourcesDir.get().asFile.listFiles { file -> file.isDirectory && file.name.startsWith("values") }
+            ?.sortedBy { it.name }
+            ?.forEach { valuesDir ->
+                val seen = linkedMapOf<String, MutableList<String>>()
+                valuesDir.listFiles { file -> file.extension == "xml" }?.sortedBy { it.name }?.forEach { file ->
+                    namePattern.findAll(file.readText()).forEach { match ->
+                        seen.getOrPut(match.groupValues[1]) { mutableListOf() }.add(file.name)
+                    }
+                }
+                seen.filterValues { it.size > 1 }.forEach { (name, files) ->
+                    problems += "${valuesDir.name}: \"$name\" in ${files.joinToString(", ")}"
+                }
+            }
+        if (problems.isNotEmpty()) {
+            throw GradleException(
+                "Duplicate text names (each must be in only one file per language):\n" +
+                    problems.joinToString("\n")
+            )
+        }
+    }
+}
 
 abstract class GenerateRuntimeConfigsTask : DefaultTask() {
     @get:OutputDirectory
@@ -50,6 +88,15 @@ abstract class GenerateRuntimeConfigsTask : DefaultTask() {
 
     @get:Input
     abstract val tmdbApiKey: Property<String>
+
+    @get:Input
+    abstract val testBuild: Property<Boolean>
+
+    @get:Input
+    abstract val testerKey: Property<String>
+
+    @get:Input
+    abstract val appKey: Property<String>
 
     @TaskAction
     fun generate() {
@@ -108,7 +155,7 @@ abstract class GenerateRuntimeConfigsTask : DefaultTask() {
                 |object TraktConfig {
                 |    const val CLIENT_ID = "${props.getProperty("TRAKT_CLIENT_ID", "")}" 
                 |    const val CLIENT_SECRET = "${props.getProperty("TRAKT_CLIENT_SECRET", "")}" 
-                |    const val REDIRECT_URI = "${props.getProperty("TRAKT_REDIRECT_URI", "nuvio://auth/trakt")}" 
+                |    const val REDIRECT_URI = "${props.getProperty("TRAKT_REDIRECT_URI", "http://localhost:8765/trakt")}" 
                 |}
                 """.trimMargin()
             )
@@ -163,6 +210,7 @@ abstract class GenerateRuntimeConfigsTask : DefaultTask() {
                 |
                 |object ImdbEpisodeRatingsConfig {
                 |    const val IMDB_RATINGS_API_BASE_URL = "${props.getProperty("IMDB_RATINGS_API_BASE_URL", "")}" 
+                |    const val IMDB_TAPFRAME_API_BASE_URL = "${props.getProperty("IMDB_TAPFRAME_API_BASE_URL", "")}" 
                 |}
                 """.trimMargin()
             )
@@ -181,6 +229,20 @@ abstract class GenerateRuntimeConfigsTask : DefaultTask() {
             )
         }
 
+        outDir.resolve("com/nuvio/app/features/livetv/sync").apply {
+            mkdirs()
+            resolve("LiveTvDriveConfig.kt").writeText(
+                """
+                |package com.nuvio.app.features.livetv.sync
+                |
+                |object LiveTvDriveConfig {
+                |    const val CLIENT_ID = "${props.getProperty("GOOGLE_DRIVE_CLIENT_ID", "")}"
+                |    const val CLIENT_SECRET = "${props.getProperty("GOOGLE_DRIVE_CLIENT_SECRET", "")}"
+                |}
+                """.trimMargin()
+            )
+        }
+
         outDir.resolve("com/nuvio/app/core/build").apply {
             mkdirs()
             resolve("AppVersionConfig.kt").writeText(
@@ -190,6 +252,22 @@ abstract class GenerateRuntimeConfigsTask : DefaultTask() {
                 |object AppVersionConfig {
                 |    const val VERSION_NAME = "${appVersionName.get()}"
                 |    const val VERSION_CODE = ${appVersionCode.get()}
+                |}
+                """.trimMargin()
+            )
+        }
+
+        outDir.resolve("com/nuvio/app/features/updater").apply {
+            mkdirs()
+            resolve("UpdateConfig.kt").writeText(
+                """
+                |package com.nuvio.app.features.updater
+                |
+                |object UpdateConfig {
+                |    const val IS_TEST_BUILD = ${testBuild.get()}
+                |    const val TEST_UPDATES_URL = "https://livetv-cloud.nuvioplusiptv.workers.dev"
+                |    const val TESTER_KEY = "${testerKey.get()}"
+                |    const val APP_KEY = "${appKey.get()}"
                 |}
                 """.trimMargin()
             )
@@ -243,8 +321,13 @@ val appVersionConfigFile = rootProject.file("iosApp/Configuration/Version.xcconf
 val releaseAppVersionName = providers.gradleProperty("nuvio.app.versionName").orNull
     ?: readXcconfigValue(appVersionConfigFile, "MARKETING_VERSION")
     ?: error("MARKETING_VERSION is missing from ${appVersionConfigFile.path}")
-val releaseAppVersionCode = readXcconfigValue(appVersionConfigFile, "CURRENT_PROJECT_VERSION")
-    ?.toIntOrNull()
+// Android version code = Nuvio's build number x 100 + this app's own release number (0 to 99), so builds
+// made between Nuvio releases always count as newer and Android accepts them as updates.
+// -Pnuvio.app.versionCode sets the whole number; without it the release number is 0.
+val releaseAppVersionCode = providers.gradleProperty("nuvio.app.versionCode").orNull?.toIntOrNull()
+    ?: readXcconfigValue(appVersionConfigFile, "CURRENT_PROJECT_VERSION")
+        ?.toIntOrNull()
+        ?.let { it * 100 }
     ?: error("CURRENT_PROJECT_VERSION is missing or invalid in ${appVersionConfigFile.path}")
 val iosDistribution = (
     providers.gradleProperty("nuvio.ios.distribution").orNull
@@ -262,7 +345,6 @@ val iosDistributionSourceDir = if (iosDistribution == "full") {
 }
 val iosFrameworkBundleId = "com.nuvio.media"
 val nuvioEngineAppleFramework = rootProject.file("../nuvio-engine/platform/apple/NuvioEngine.xcframework")
-val nuvioUsenetAppleFramework = rootProject.file("../nuvio-usenet-engine/build/ios/NuvioUsenet.xcframework")
 val fullCommonSourceDir = project.file("src/fullCommonMain/kotlin")
 val generatedRuntimeConfigDir = layout.buildDirectory.dir("generated/runtime-config/kotlin")
 val requestedGradleTasks = gradle.startParameter.taskNames.map { taskName ->
@@ -330,6 +412,13 @@ val generateRuntimeConfigs = tasks.register<GenerateRuntimeConfigsTask>("generat
     supabaseFallbackUrl.set(runtimeConfigValue("NUVIO_SUPABASE_FALLBACK_URL"))
     sentryDsn.set(runtimeConfigValue("SENTRY_DSN"))
     tmdbApiKey.set(runtimeConfigValue("TMDB_API_KEY"))
+    // Test builds (-Pnuvio.app.testBuild=true) update themselves from the private test service; the key is
+    // only ever put into a test build.
+    val isTestBuild = providers.gradleProperty("nuvio.app.testBuild").orNull == "true"
+    testBuild.set(isTestBuild)
+    testerKey.set(if (isTestBuild) runtimeConfigValue("LIVETV_TESTER_KEY") else "")
+    // Our own builds carry the app key (secret LIVETV_APP_KEY) for cloud sync and the sports files.
+    appKey.set(runtimeConfigValue("LIVETV_APP_KEY"))
     sentryEnvironment.set(
         when {
             requestedGradleTasks.any { "benchmark" in it } -> "benchmark"
@@ -339,8 +428,13 @@ val generateRuntimeConfigs = tasks.register<GenerateRuntimeConfigsTask>("generat
     )
 }
 
+val checkDuplicateStrings = tasks.register<CheckDuplicateStringsTask>("checkDuplicateStrings") {
+    resourcesDir.set(layout.projectDirectory.dir("src/commonMain/composeResources"))
+}
+
 tasks.withType<KotlinCompilationTask<*>>().configureEach {
     dependsOn(generateRuntimeConfigs)
+    dependsOn(checkDuplicateStrings)
 }
 
 abstract class DownloadAudioSyncRuntimeTask : DefaultTask() {
@@ -414,7 +508,6 @@ kotlin {
             "ios-arm64_x86_64-simulator"
         }
         val nuvioEngineSliceDirectory = nuvioEngineAppleFramework.resolve(nuvioEngineSlice)
-        val nuvioUsenetSliceDirectory = nuvioUsenetAppleFramework.resolve(nuvioEngineSlice)
         iosTarget.compilations.getByName("main") {
             cinterops {
                 create("commoncrypto") {
@@ -433,14 +526,6 @@ kotlin {
                         defFile(project.file("src/nativeInterop/cinterop/nuvioengine.def"))
                         compilerOpts("-I${nuvioEngineSliceDirectory.resolve("Headers").absolutePath}")
                         extraOpts("-libraryPath", nuvioEngineSliceDirectory.absolutePath)
-                    }
-                    check(nuvioUsenetSliceDirectory.resolve("libnuvio_usenet.a").isFile) {
-                        "Run scripts/prepare-ios-dependencies.sh for the Usenet engine XCFramework before compiling iOS Full."
-                    }
-                    create("nuviousenet") {
-                        defFile(project.file("src/nativeInterop/cinterop/nuviousenet.def"))
-                        compilerOpts("-I${nuvioUsenetSliceDirectory.resolve("Headers").absolutePath}")
-                        extraOpts("-libraryPath", nuvioUsenetSliceDirectory.absolutePath)
                     }
                 }
                 configureEach {
@@ -468,7 +553,6 @@ kotlin {
             if (iosDistribution == "full") {
                 linkerOpts(
                     "-lc++",
-                    "-lresolv",
                     "-framework", "Security",
                     "-framework", "SystemConfiguration",
                     "-framework", "CoreFoundation",
@@ -480,9 +564,6 @@ kotlin {
             val testEntitlements = project.file("src/iosTest/resources/keychain-test.entitlements")
             iosTarget.binaries.withType<TestExecutable>().configureEach {
                 linkerOpts("-sectcreate", "__TEXT", "__entitlements", testEntitlements.absolutePath)
-                if (iosDistribution == "full") {
-                    linkerOpts("-framework", "Security", "-framework", "SystemConfiguration")
-                }
                 linkTaskProvider.configure { inputs.file(testEntitlements) }
             }
         }
@@ -499,6 +580,10 @@ kotlin {
             }
 
             dependencies {
+                implementation(project(":vpn-android"))
+                implementation(project(":vpn-core"))
+                // Live TV: watching the TVs' recordings on a network folder (NAS / shared folder on a computer)
+                implementation(libs.smbj)
                 implementation(files(sherpaOnnxAar).builtBy(downloadAudioSyncRuntime))
                 implementation(libs.compose.uiToolingPreview)
                 implementation(libs.androidx.appcompat)
@@ -529,6 +614,7 @@ kotlin {
                 implementation("com.google.guava:guava:33.3.1-android")
                 implementation("androidx.media3:media3-database:1.8.0")
                 implementation("androidx.media3:media3-effect:1.8.0")
+                implementation("androidx.media3:media3-transformer:1.8.0")
                 implementation("androidx.annotation:annotation-experimental:1.3.1")
                 implementation(libs.mpv.android.lib)
                 implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("lib-*.aar"))))
@@ -540,6 +626,7 @@ kotlin {
         }
         val androidHostTest by getting {
             dependencies {
+                implementation("io.mockk:mockk:1.13.12")
                 implementation("org.robolectric:robolectric:4.16")
                 implementation("androidx.compose.ui:ui-test-junit4:${libs.versions.composeMultiplatform.get()}")
                 implementation("androidx.compose.ui:ui-test-manifest:${libs.versions.composeMultiplatform.get()}")
@@ -572,7 +659,6 @@ kotlin {
             implementation(compose.materialIconsExtended)
             implementation(libs.compose.ui)
             implementation(libs.compose.components.resources)
-            implementation(libs.compottie.lite)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)

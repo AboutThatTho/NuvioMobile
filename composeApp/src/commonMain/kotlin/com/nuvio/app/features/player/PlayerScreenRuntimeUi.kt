@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.ui.NuvioStatusModal
 import com.nuvio.app.features.details.MetaDetailsRepository
+import com.nuvio.app.features.livetv.data.LiveTvPreferences
 import com.nuvio.app.core.ui.LocalFold
 import com.nuvio.app.features.p2p.P2pStreamingState
 import com.nuvio.app.features.party.PartyRepository
@@ -204,6 +205,8 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
     ) {
         val playerSurfaceSourceUrl = if (isP2pPlaybackActive) p2pResolvedSourceUrl else activeSourceUrl
         val playbackKey = activePlaybackKey
+        val liveGeneration = livePlaybackGeneration
+        val sourcePlaybackKey = playbackKey.copy(playbackEngine = null)
         val initialPositionRequestKey = currentInitialPositionRequestKey()
 
         val resolvedAutoEngineState = remember(sourcePlaybackKey) {
@@ -224,7 +227,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
         val resolvedAutoEngine = resolvedAutoEngineState.value
 
         if (playerSurfaceSourceUrl != null) {
-            key(playbackKey) {
+            key(playbackKey, liveGeneration) {
                 val active = remember { mutableStateOf(true) }
                 DisposableEffect(Unit) {
                     onDispose { active.value = false }
@@ -232,41 +235,59 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                 PlatformPlayerSurface(
                     sourceUrl = playerSurfaceSourceUrl,
                     sourceAudioUrl = activeSourceAudioUrl,
+                    // YouTube files (a Sports highlight): read in pieces, as for trailers.
+                    useYoutubeChunkedPlayback = !activeSourceAudioUrl.isNullOrBlank() &&
+                        playerSurfaceSourceUrl.substringAfter("://").substringBefore('/').endsWith("googlevideo.com", ignoreCase = true),
                     sourceHeaders = activeSourceHeaders,
+                    stalkerMediaPolicy = activeStalkerMediaPolicy,
                     sourceResponseHeaders = activeSourceResponseHeaders,
                     clearKeys = activeStream?.behaviorHints?.clearKeys,
                     externalSubtitles = externalSubtitles,
                     streamType = activeStreamType,
+                    continuousLive = isContinuousLivePlayback,
+                    movieOrEpisode = !isLiveTv && (parentMetaType == "movie" || isSeries),
+                    correctIptvPixelAspect = com.nuvio.app.features.livetv.player.iptvPictureAspectQualified(
+                        ownsLiveTv = isLiveTv,
+                        routeProfile = profileId,
+                        currentProfile = LiveTvPreferences.activeProfile.value,
+                        channelKey = activeVideoId,
+                        registeredChannelKey = com.nuvio.app.features.livetv.player.LiveTvPlayback.bufferChannel(activeSourceUrl)?.key,
+                    ),
                     modifier = videoModifier,
                     playWhenReady = shouldPlay,
                     initialPositionMs = activeInitialPositionMs.takeIf { it > 0L },
-                    initialProgressFraction = activeInitialProgressFraction,
                     initialPositionRequestKey = initialPositionRequestKey,
                     resizeMode = if (partyPanelInset > 0.dp) PlayerResizeMode.Fit else resizeMode,
-                    playbackEngine = playbackEngineOverride ?: resolvedAutoEngine,
+                    playbackEngine = if (playingSavedPlaylistDocument) AndroidPlaybackEngine.ExoPlayer
+                        else playbackEngineOverride ?: resolvedAutoEngine,
                     onInitialPositionHandled = { key, handled ->
-                        if (active.value && playbackKey == activePlaybackKey && key == currentInitialPositionRequestKey()) {
+                        if (active.value && playbackKey == activePlaybackKey && liveGeneration == livePlaybackGeneration && key == currentInitialPositionRequestKey()) {
                             initialSeekApplied = handled
                         }
                     },
                     onControllerReady = { controller ->
-                        if (active.value && playbackKey == activePlaybackKey) {
+                        if (active.value && playbackKey == activePlaybackKey && liveGeneration == livePlaybackGeneration) {
                             playerController = controller
                             playerControllerSourceUrl = activeSourceUrl
                         }
                     },
                     onSnapshot = { snapshot ->
-                        if (!active.value || !updatePlaybackSnapshot(snapshot, playbackKey)) return@PlatformPlayerSurface
+                        if (!active.value || liveGeneration != livePlaybackGeneration || !updatePlaybackSnapshot(snapshot, playbackKey)) return@PlatformPlayerSurface
                         refreshAudioTracksIfChanged()
                         if (!snapshot.isLoading) initialLoadCompleted = true
                         if (snapshot.isPlaying && !snapshot.isLoading) UsenetPlayback.onFirstFrame(activeSourceUrl)
-                        if (snapshot.isEnded) {
-                            shouldPlay = false
-                            controlsVisible = !playerControlsLocked
+                        handleLivePlaybackEnd(snapshot, playbackKey, liveGeneration)
+                        val owner = playerController
+                        owner?.takeAdaptiveLiveBackupRequest()?.let { stillNeeded ->
+                            tryAdaptiveLiveBackup {
+                                active.value && playbackKey == activePlaybackKey && liveGeneration == livePlaybackGeneration &&
+                                    playerController === owner && stillNeeded()
+                            }
                         }
                     },
                     onError = { message ->
-                        if (!active.value || playbackKey != activePlaybackKey) return@PlatformPlayerSurface
+                        if (!active.value || playbackKey != activePlaybackKey || liveGeneration != livePlaybackGeneration) return@PlatformPlayerSurface
+                        if (message != null) cancelLiveEndReconnect()
                         if (message != null && tryRefreshExpiredLinkAfterError(message)) {
                             return@PlatformPlayerSurface
                         }
@@ -278,7 +299,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                         }
                         // Engine failover is decided here, driven by its own player setting;
                         // the engine's own decoder/MIME retries have already been tried.
-                        if (message != null && maybeFailoverPlaybackEngine(resolvedAutoEngine)) {
+                        if (message != null && !playingSavedPlaylistDocument && maybeFailoverPlaybackEngine(resolvedAutoEngine)) {
                             return@PlatformPlayerSurface
                         }
                         errorMessage = message
@@ -298,8 +319,8 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
             exit = fadeOut(animationSpec = tween(durationMillis = 180)),
         ) {
             PauseMetadataOverlay(
-                title = title,
-                logo = logo,
+                title = liveTitleOr(title),
+                logo = liveLogoOr(logo),
                 isEpisode = isEpisode,
                 seasonNumber = activeSeasonNumber,
                 episodeNumber = activeEpisodeNumber,
@@ -333,6 +354,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
         }
     }
     Box(modifier = panelModifier) {
+        RenderLiveTvChannels() // Live TV channel panel
         RenderParty(
             runtime = runtime,
             panelWidth = partyPanelWidth,
@@ -362,11 +384,8 @@ private val PlayerScreenRuntime.activeAddonLogo: String?
     }
 
 private fun PlayerScreenRuntime.currentInitialPositionRequestKey(): String? {
-    val positionMs = activeInitialPositionMs.takeIf { it > 0L }
-    val start = positionMs?.toString()
-        ?: activeInitialProgressFraction?.takeIf { it > 0f }?.let { "f$it" }
-        ?: return null
-    return "$activePlaybackIdentity:${activeVideoId.orEmpty()}:$start"
+    val positionMs = activeInitialPositionMs.takeIf { it > 0L } ?: return null
+    return "$activePlaybackIdentity:${activeVideoId.orEmpty()}:$positionMs"
 }
 
 @Composable
@@ -393,7 +412,7 @@ private fun PlayerScreenRuntime.RenderPlayerControls(
         exit = fadeOut(),
     ) {
         PlayerControlsShell(
-            title = title,
+            title = liveTitleOr(title),
             streamTitle = activeStreamTitle,
             providerName = activeProviderName,
             seasonNumber = activeSeasonNumber,
@@ -456,8 +475,8 @@ private fun PlayerScreenRuntime.RenderPlayerControls(
             chapters = chapters,
             onChaptersClick = if (chapters.isNotEmpty()) { { openChaptersPanel() } } else null,
             onOpenInExternalPlayer = args.onOpenInExternalPlayer
-                // External players cannot be handed ClearKey keys.
-                ?.takeUnless { ServerStreams.isServerSourceId(activeProviderAddonId) || activeStream?.behaviorHints?.clearKeys != null }
+                // External players cannot be handed ClearKey keys (or a portal's single-use links).
+                ?.takeUnless { activeStalkerMediaPolicy != null || ServerStreams.isServerSourceId(activeProviderAddonId) || activeStream?.behaviorHints?.clearKeys != null }
                 ?.let { openExternal ->
                 {
                     val loadedSubtitles = addonSubtitles
@@ -499,7 +518,7 @@ private fun PlayerScreenRuntime.RenderPlayerControls(
             } else {
                 null
             },
-            onSwitchEngineClick = if (playerController?.playbackEngine != null) {
+            onSwitchEngineClick = if (playerController?.playbackEngine != null && !playingSavedPlaylistDocument) {
                 { showSwitchEngineConfirm = true }
             } else {
                 null
@@ -547,6 +566,7 @@ private fun BoxScope.RenderPlaybackOverlays(
     p2pRebufferProgress: Float?,
     folded: Boolean,
 ) {
+    RecordingCommercialSkipOverlay(runtime)
     runtime.run {
         PlayerPlaybackOverlays(
             playerControlsLocked = playerControlsLocked,
@@ -676,6 +696,12 @@ private fun PlayerScreenRuntime.RenderPlayerModals(displayedPositionMs: Long) {
         selectedAddonSubtitleId = selectedAddonSubtitleId,
         isLoadingAddonSubtitles = isLoadingAddonSubtitles,
         subtitleStyle = activeSubtitleStyle,
+        liveSubtitleAppearance = liveSubtitleAppearance,
+        onLiveSubtitleAppearanceChanged = { change ->
+            LiveTvPreferences.updateSettings {
+                it.copy(subtitleAppearance = change(it.subtitleAppearance))
+            }
+        },
         subtitleDelayMs = subtitleDelayMs,
         selectedAddonSubtitle = selectedAddonSubtitle,
         subtitleAutoSyncState = subtitleAutoSyncState,

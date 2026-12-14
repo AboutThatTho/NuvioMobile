@@ -1,6 +1,5 @@
 package com.nuvio.app.features.watching.application
 
-import com.nuvio.app.core.media.isEpisodicType
 import com.nuvio.app.features.details.MetaDetails
 import com.nuvio.app.features.details.MetaDetailsRepository
 import com.nuvio.app.features.details.MetaVideo
@@ -27,7 +26,7 @@ object WatchingActions {
     private val actionScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     suspend fun togglePosterWatched(preview: MetaPreview) {
-        if (!preview.type.isEpisodicType()) {
+        if (!preview.type.isSeriesLikeType()) {
             WatchedRepository.toggleWatched(preview.toWatchedItem(markedAtEpochMs = 0L))
             return
         }
@@ -142,7 +141,7 @@ object WatchingActions {
         meta: MetaDetails,
         todayIsoDate: String = CurrentDateProvider.todayIsoDate(),
     ) {
-        if (!meta.type.isEpisodicType()) return
+        if (!meta.type.isSeriesLikeType()) return
 
         WatchedRepository.reconcileSeriesWatchedState(
             meta = meta,
@@ -192,7 +191,7 @@ object WatchingActions {
             videoId = item.videoId,
             parentMetaId = item.parentMetaId,
         )
-        if (!item.parentMetaType.isEpisodicType()) return
+        if (!item.parentMetaType.isSeriesLikeType()) return
         actionScope.launch {
             MetaDetailsRepository.fetch(type = item.parentMetaType, id = item.parentMetaId)
                 ?.let { meta -> reconcileSeriesWatchedState(meta) }
@@ -242,3 +241,6 @@ internal fun ContinueWatchingItem.toWatchedItem(markedAtEpochMs: Long = 0L): Wat
         videoId = videoId,
         markedAtEpochMs = markedAtEpochMs,
     )
+
+private fun String.isSeriesLikeType(): Boolean =
+    trim().lowercase() in setOf("series", "show", "tv", "tvshow")

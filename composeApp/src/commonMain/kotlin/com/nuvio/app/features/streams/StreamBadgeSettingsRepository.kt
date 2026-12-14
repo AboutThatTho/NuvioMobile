@@ -117,8 +117,8 @@ object StreamBadgeSettingsRepository {
                 payload = payload,
             )
             streamBadgeRules = currentRules.upsert(parsedImport, activate = true)
-            saveStreamBadgeRules()
             publish()
+            saveStreamBadgeRules()
             StreamBadgeImportResult.Success(streamBadgeRules)
         } catch (error: Exception) {
             if (error is CancellationException) throw error
@@ -132,8 +132,8 @@ object StreamBadgeSettingsRepository {
         val nextRules = currentRules.setActiveSource(sourceUrl)
         if (nextRules == currentRules) return
         streamBadgeRules = nextRules
-        saveStreamBadgeRules()
         publish()
+        saveStreamBadgeRules()
     }
 
     fun deleteStreamBadgeRulesSource(sourceUrl: String) {
@@ -142,56 +142,56 @@ object StreamBadgeSettingsRepository {
         val nextRules = currentRules.removeSource(sourceUrl)
         if (nextRules == currentRules) return
         streamBadgeRules = nextRules
-        saveStreamBadgeRules()
         publish()
+        saveStreamBadgeRules()
     }
 
     fun setShowFileSizeBadges(enabled: Boolean) {
         ensureLoaded()
         if (showFileSizeBadges == enabled) return
         showFileSizeBadges = enabled
-        StreamBadgeSettingsStorage.saveShowFileSizeBadges(enabled)
         publish()
+        StreamBadgeSettingsStorage.saveShowFileSizeBadges(enabled)
     }
 
     fun setShowAddonLogo(enabled: Boolean) {
         ensureLoaded()
         if (showAddonLogo == enabled) return
         showAddonLogo = enabled
-        StreamBadgeSettingsStorage.saveShowAddonLogo(enabled)
         publish()
+        StreamBadgeSettingsStorage.saveShowAddonLogo(enabled)
     }
 
     fun setShowInPlayer(enabled: Boolean) {
         ensureLoaded()
         if (showInPlayer == enabled) return
         showInPlayer = enabled
-        StreamBadgeSettingsStorage.saveShowInPlayer(enabled)
         publish()
+        StreamBadgeSettingsStorage.saveShowInPlayer(enabled)
     }
 
     fun setPlayerBadgeSource(source: String) {
         ensureLoaded()
         if (playerBadgeSource == source) return
         playerBadgeSource = source
-        StreamBadgeSettingsStorage.savePlayerBadgeSource(source)
         publish()
+        StreamBadgeSettingsStorage.savePlayerBadgeSource(source)
     }
 
     fun setBadgePlacement(placement: StreamBadgePlacement) {
         ensureLoaded()
         if (badgePlacement == placement) return
         badgePlacement = placement
-        StreamBadgeSettingsStorage.saveStreamBadgePlacement(placement.name)
         publish()
+        StreamBadgeSettingsStorage.saveStreamBadgePlacement(placement.name)
     }
 
     fun setBackgroundMode(mode: StreamBackgroundMode) {
         ensureLoaded()
         if (backgroundMode == mode) return
         backgroundMode = mode
-        StreamBadgeSettingsStorage.saveStreamBackgroundMode(mode.name.lowercase())
         publish()
+        StreamBadgeSettingsStorage.saveStreamBackgroundMode(mode.name.lowercase())
     }
 
     private fun loadFromDisk() {

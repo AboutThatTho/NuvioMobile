@@ -80,6 +80,7 @@ import com.nuvio.app.features.watchprogress.ContinueWatchingPreferencesUiState
 import com.nuvio.app.features.watchprogress.ContinueWatchingItem
 import com.nuvio.app.features.watchprogress.ContinueWatchingSortMode
 import com.nuvio.app.features.watchprogress.isMalformedNextUpSeedContentId
+import com.nuvio.app.features.watchprogress.isLiveTvEntry
 import com.nuvio.app.features.watchprogress.isSeriesTypeForContinueWatching
 import com.nuvio.app.features.watchprogress.nextUpDismissKey
 import com.nuvio.app.features.watchprogress.parseReleaseDateToEpochMs
@@ -134,7 +135,7 @@ fun HomeScreen(
     onContinueWatchingLongPress: ((ContinueWatchingItem) -> Unit)? = null,
     continueWatchingDisintegrationRequest: DisintegrationRequest<String>? = null,
     onFolderClick: ((collectionId: String, folderId: String) -> Unit)? = null,
-    onInitialContentRendered: (() -> Unit)? = null,
+    onFirstCatalogRendered: (() -> Unit)? = null,
 ) {
     LaunchedEffect(Unit) {
         AddonRepository.initialize()
@@ -173,6 +174,13 @@ fun HomeScreen(
     val fullyWatchedSeriesKeys by WatchedRepository.fullyWatchedSeriesKeys.collectAsStateWithLifecycle()
     val watchProgressUiState by WatchProgressRepository.uiState.collectAsStateWithLifecycle()
     val effectiveWatchProgressSource = watchProgressUiState.source
+    // Live TV channels saved by older versions (or synced in from them) are cleared out.
+    val hasLiveTvProgress = remember(watchProgressUiState.entries) {
+        watchProgressUiState.entries.any { entry -> entry.isLiveTvEntry() }
+    }
+    LaunchedEffect(hasLiveTvProgress) {
+        if (hasLiveTvProgress) WatchProgressRepository.removeLiveTvProgress()
+    }
     val cloudLibraryUiState by CloudLibraryRepository.uiState.collectAsStateWithLifecycle()
     val networkStatusUiState by NetworkStatusRepository.uiState.collectAsStateWithLifecycle()
     val trackingSettingsUiState by remember {
@@ -548,7 +556,7 @@ fun HomeScreen(
         }
     }.collectAsStateWithLifecycle(initialValue = com.nuvio.app.core.poster.CustomPosterUrlRepository.patternForScreen(com.nuvio.app.core.poster.CustomPosterScreen.CONTINUE_WATCHING))
 
-    val allContinueWatchingItems = remember(
+    val baseContinueWatchingItems = remember(
         visibleContinueWatchingEntries,
         cachedInProgressItems,
         effectivNextUpItems,
@@ -569,6 +577,38 @@ fun HomeScreen(
         ).withoutShownPremieres().let { items ->
             items.withCustomPosterUrls(cwPosterPattern)
         }
+    }
+    // Live TV Calendar: new-episode cards and the Upcoming row for shows you follow.
+    val calendarState by com.nuvio.app.features.livetv.calendar.CalendarRepository.state.collectAsStateWithLifecycle()
+    val calendarSettings by com.nuvio.app.features.livetv.data.LiveTvPreferences.settings.collectAsStateWithLifecycle()
+    com.nuvio.app.features.livetv.ui.CalendarGuideConsumer(
+        active = calendarSettings.calendarNewEpisodeCards || calendarSettings.calendarUpcomingRow,
+    )
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(6_000)
+        com.nuvio.app.features.livetv.calendar.CalendarRepository.ensureLoaded()
+        if (com.nuvio.app.features.livetv.calendar.CalendarRepository.follows.value.any { !it.isAiring }) {
+            com.nuvio.app.features.livetv.calendar.CalendarRepository.refresh()
+        }
+    }
+    val allContinueWatchingItems = remember(
+        baseContinueWatchingItems,
+        calendarState.entries,
+        calendarSettings.calendarNewEpisodeCards,
+        calendarSettings.calendarUpcomingRow,
+        continueWatchingPreferences.dismissedNextUpKeys,
+        cwPosterPattern,
+    ) {
+        val have = baseContinueWatchingItems.map { it.parentMetaId }.toSet()
+        val extra = com.nuvio.app.features.livetv.calendar.CalendarHomeFeed.items(
+            entries = calendarState.entries,
+            nowMs = WatchProgressClock.nowEpochMs(),
+            newEpisodeCards = calendarSettings.calendarNewEpisodeCards,
+            upcomingRow = calendarSettings.calendarUpcomingRow,
+            skipShows = have,
+            dismissed = continueWatchingPreferences.dismissedNextUpKeys,
+        ).withCustomPosterUrls(cwPosterPattern)
+        baseContinueWatchingItems + extra
     }
     val shuffleCandidates = remember(completedSeriesCandidates, continueWatchingPreferences.dismissedNextUpKeys) {
         completedSeriesCandidates.filter { candidate ->
@@ -917,6 +957,13 @@ fun HomeScreen(
     val addonManifestsLoading = addonSignals.manifestsLoading
     val addonManifestErrorMessage = addonSignals.manifestErrorMessage
     val isResolvingHeroSources = addonManifestsLoading || homeUiState.isLoading
+    var firstCatalogReported by remember { mutableStateOf(false) }
+
+    LaunchedEffect(homeUiState.sections.firstOrNull()?.key, onFirstCatalogRendered) {
+        if (firstCatalogReported || homeUiState.sections.isEmpty()) return@LaunchedEffect
+        firstCatalogReported = true
+        onFirstCatalogRendered?.invoke()
+    }
 
     val visibleCollections = remember(collections) {
         collections.filter { it.folders.isNotEmpty() }
@@ -955,9 +1002,13 @@ fun HomeScreen(
             resolvedBadgeInputs.value = inputs
         }
     }
-    val hasRenderableCollectionRows = remember(enabledHomeItems, collectionsMap) {
+    // Live TV hook: Live TV, Sports and On Demand rows added from Settings › Homescreen.
+    LaunchedEffect(Unit) { com.nuvio.app.features.livetv.home.HomeLiveRows.start() }
+    val emptyLiveRowIds by com.nuvio.app.features.livetv.home.HomeLiveRows.emptyRowIds.collectAsStateWithLifecycle()
+    val hasRenderableCollectionRows = remember(enabledHomeItems, collectionsMap, emptyLiveRowIds) {
         enabledHomeItems.any { item ->
-            item.isCollection && collectionsMap[item.key] != null
+            (item.isCollection && collectionsMap[item.key] != null) ||
+                (item.isLiveRow && com.nuvio.app.features.livetv.home.HomeLiveRow.idOf(item.key) !in emptyLiveRowIds)
         }
     }
     val hasRenderableHomeRows = homeUiState.sections.isNotEmpty() || hasRenderableCollectionRows
@@ -980,15 +1031,6 @@ fun HomeScreen(
         addonManifestsLoading = addonManifestsLoading,
         homeCatalogLoading = homeUiState.isLoading,
     )
-    val showNoSources = !hasActiveAddons && !hasServerLibraries && !hasRenderableCollectionRows
-    val initialContentReady = hasRenderableHomeRows || (showNoSources && !isInitialHomeContentLoading)
-    var initialContentReported by remember { mutableStateOf(false) }
-
-    LaunchedEffect(initialContentReady, onInitialContentRendered) {
-        if (initialContentReported || !initialContentReady) return@LaunchedEffect
-        initialContentReported = true
-        onInitialContentRendered?.invoke()
-    }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val homeSectionPadding = homeSectionHorizontalPaddingForWidth(maxWidth.value)
@@ -1101,7 +1143,7 @@ fun HomeScreen(
                     }
                 }
 
-                showNoSources -> {
+                !hasActiveAddons && !hasServerLibraries && !hasRenderableCollectionRows -> {
                     homeContinueWatchingSections(
                         preferences = continueWatchingPreferences,
                         continueWatchingItems = continueWatchingItems,
@@ -1209,7 +1251,17 @@ fun HomeScreen(
 
                     keyedEnabledHomeItems.forEach { keyedSettingsItem ->
                         val settingsItem = keyedSettingsItem.value
-                        if (settingsItem.isCollection) {
+                        if (settingsItem.isLiveRow) {
+                            if (com.nuvio.app.features.livetv.home.HomeLiveRow.idOf(settingsItem.key) !in emptyLiveRowIds) {
+                                item(key = keyedSettingsItem.lazyKey, contentType = "live_row") {
+                                    com.nuvio.app.features.livetv.home.HomeLiveRowSection(
+                                        rowKey = settingsItem.key,
+                                        sectionPadding = homeSectionPadding,
+                                        modifier = Modifier.padding(bottom = 12.dp),
+                                    )
+                                }
+                            }
+                        } else if (settingsItem.isCollection) {
                             val collection = collectionsMap[settingsItem.key]
                             if (collection != null) {
                                 item(key = keyedSettingsItem.lazyKey, contentType = "collection") {

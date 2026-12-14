@@ -20,7 +20,6 @@ private data class StoredPosterCardStylePreferences(
     val catalogLandscapeModeEnabled: Boolean = false,
     val hideLabelsEnabled: Boolean = false,
     val alwaysShowLandscapeClearlogo: Boolean = false,
-    val showLibraryBadge: Boolean = true,
 )
 
 data class PosterCardStyleUiState(
@@ -30,7 +29,6 @@ data class PosterCardStyleUiState(
     val catalogLandscapeModeEnabled: Boolean = false,
     val hideLabelsEnabled: Boolean = false,
     val alwaysShowLandscapeClearlogo: Boolean = false,
-    val showLibraryBadge: Boolean = true,
 )
 
 object PosterCardStyleRepository {
@@ -98,13 +96,6 @@ object PosterCardStyleRepository {
         persist()
     }
 
-    fun setShowLibraryBadge(enabled: Boolean) {
-        ensureLoaded()
-        if (_uiState.value.showLibraryBadge == enabled) return
-        _uiState.value = _uiState.value.copy(showLibraryBadge = enabled)
-        persist()
-    }
-
     fun resetToDefaults() {
         ensureLoaded()
         if (_uiState.value == PosterCardStyleUiState()) return
@@ -136,7 +127,6 @@ object PosterCardStyleRepository {
                 catalogLandscapeModeEnabled = stored.catalogLandscapeModeEnabled,
                 hideLabelsEnabled = stored.hideLabelsEnabled,
                 alwaysShowLandscapeClearlogo = stored.alwaysShowLandscapeClearlogo,
-                showLibraryBadge = stored.showLibraryBadge,
             )
         } else {
             PosterCardStyleUiState()
@@ -153,7 +143,6 @@ object PosterCardStyleRepository {
                     catalogLandscapeModeEnabled = _uiState.value.catalogLandscapeModeEnabled,
                     hideLabelsEnabled = _uiState.value.hideLabelsEnabled,
                     alwaysShowLandscapeClearlogo = _uiState.value.alwaysShowLandscapeClearlogo,
-                    showLibraryBadge = _uiState.value.showLibraryBadge,
                 ),
             ),
         )

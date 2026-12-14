@@ -8,11 +8,11 @@ import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,20 +29,15 @@ import com.nuvio.app.core.ui.nuvio
 import com.nuvio.app.features.profiles.NuvioProfile
 import com.nuvio.app.features.profiles.ProfileBackgroundBackdrop
 import com.nuvio.app.features.settings.AppBrandWordmark
-import com.nuvio.app.features.settings.AppIconOption
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.app_brand_name
 import org.jetbrains.compose.resources.stringResource
-
-internal val launchWordmarkIcon = if (isIos) AppIconOption.ORIGINAL else null
 
 @Composable
 internal fun LaunchScreen(
     profile: NuvioProfile?,
     backdropVisible: Boolean,
     showProfiles: Boolean,
-    playIntro: Boolean,
-    onIntroFinished: () -> Unit,
     onLoadingShown: () -> Unit,
     modifier: Modifier = Modifier,
     profiles: @Composable () -> Unit,
@@ -77,45 +72,44 @@ internal fun LaunchScreen(
             if (profilesVisible) {
                 profiles()
             } else {
-                LoadingContent(playIntro, onIntroFinished)
+                LoadingContent()
             }
         }
     }
 }
 
 @Composable
-private fun LoadingContent(playIntro: Boolean, onIntroFinished: () -> Unit) {
-    val initialLaunch = remember { playIntro }
-    val wordmarkHeight = 49.dp
-    val indicatorSize = NuvioTokens.Space.s40
-    val indicatorState = remember { MutableTransitionState(false) }
-    indicatorState.targetState = !playIntro
+private fun LoadingContent() {
+    val indicatorState = remember { MutableTransitionState(false).apply { targetState = true } }
     Box(
-        modifier = Modifier.fillMaxSize().then(
-            if (initialLaunch) Modifier.background(MaterialTheme.nuvio.colors.background) else Modifier,
-        ),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        if (initialLaunch) {
-            LaunchAnimation(onFinished = onIntroFinished)
-        } else {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            // Live TV fork: "Nuvio + IPTV" in the theme's colours, and what the app does (as on the TV app).
             AppBrandWordmark(
-                icon = launchWordmarkIcon,
-                contentDescription = stringResource(Res.string.app_brand_name),
-                modifier = Modifier.height(wordmarkHeight),
+                contentDescription = "Nuvio + IPTV",
+                iptv = true,
+                modifier = Modifier.height(44.dp),
             )
-        }
-        AnimatedVisibility(
-            visibleState = indicatorState,
-            modifier = Modifier.offset(y = (wordmarkHeight + indicatorSize) / 2 + MaterialTheme.nuvio.spacing.sectionGap),
-            enter = fadeIn(
-                tween(
-                    durationMillis = NuvioTokens.Motion.sheetEnterMillis,
-                    delayMillis = NuvioTokens.Motion.cinematicMillis,
+            Spacer(modifier = Modifier.height(MaterialTheme.nuvio.spacing.sectionGap))
+            androidx.compose.material3.Text(
+                text = "Live TV  ·  On Demand  ·  Streaming",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.nuvio.colors.textSecondary,
+            )
+            Spacer(modifier = Modifier.height(MaterialTheme.nuvio.spacing.sectionGap))
+            AnimatedVisibility(
+                visibleState = indicatorState,
+                enter = fadeIn(
+                    tween(
+                        durationMillis = NuvioTokens.Motion.sheetEnterMillis,
+                        delayMillis = NuvioTokens.Motion.cinematicMillis,
+                    ),
                 ),
-            ),
-        ) {
-            NuvioLoadingIndicator(size = indicatorSize)
+            ) {
+                NuvioLoadingIndicator()
+            }
         }
     }
 }

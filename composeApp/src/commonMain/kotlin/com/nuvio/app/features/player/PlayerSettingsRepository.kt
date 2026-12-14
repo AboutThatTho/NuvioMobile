@@ -42,7 +42,6 @@ data class PlayerSettingsUiState(
     val holdToSpeedEnabled: Boolean = true,
     val holdToSpeedValue: Float = 2f,
     val touchGesturesEnabled: Boolean = true,
-    val rememberBrightness: Boolean = false,
     val externalPlayerEnabled: Boolean = false,
     val externalPlayerForwardSubtitles: Boolean = false,
     val externalPlayerSendSkipSegments: Boolean = false,
@@ -77,6 +76,7 @@ data class PlayerSettingsUiState(
     val mapDV7ToHevc: Boolean = false,
     val tunnelingEnabled: Boolean = false,
     val exoNativeMemoryEnabled: Boolean = false,
+    val adaptiveVodBufferEnabled: Boolean = false,
     val bufferEngineEnabled: Boolean = false,
     val minBufferMs: Int = PlaybackBufferSettings.DEFAULT_MIN_BUFFER_MS,
     val maxBufferMs: Int = PlaybackBufferSettings.DEFAULT_MAX_BUFFER_MS,
@@ -162,7 +162,6 @@ object PlayerSettingsRepository {
     private var holdToSpeedEnabled = true
     private var holdToSpeedValue = 2f
     private var touchGesturesEnabled = true
-    private var rememberBrightness = false
     private var externalPlayerEnabled = false
     private var externalPlayerForwardSubtitles = false
     private var externalPlayerSendSkipSegments = false
@@ -197,6 +196,7 @@ object PlayerSettingsRepository {
     private var mapDV7ToHevc = false
     private var tunnelingEnabled = false
     private var exoNativeMemoryEnabled = false
+    private var adaptiveVodBufferEnabled = false
     private var bufferEngineEnabled = false
     private var minBufferMs = PlaybackBufferSettings.DEFAULT_MIN_BUFFER_MS
     private var maxBufferMs = PlaybackBufferSettings.DEFAULT_MAX_BUFFER_MS
@@ -269,7 +269,6 @@ object PlayerSettingsRepository {
         holdToSpeedEnabled = true
         holdToSpeedValue = 2f
         touchGesturesEnabled = true
-        rememberBrightness = false
         externalPlayerEnabled = false
         externalPlayerForwardSubtitles = false
         externalPlayerSendSkipSegments = false
@@ -304,6 +303,7 @@ object PlayerSettingsRepository {
         mapDV7ToHevc = false
         tunnelingEnabled = false
         exoNativeMemoryEnabled = false
+        adaptiveVodBufferEnabled = false
         bufferEngineEnabled = false
         minBufferMs = PlaybackBufferSettings.DEFAULT_MIN_BUFFER_MS
         maxBufferMs = PlaybackBufferSettings.DEFAULT_MAX_BUFFER_MS
@@ -372,7 +372,6 @@ object PlayerSettingsRepository {
         holdToSpeedEnabled = PlayerSettingsStorage.loadHoldToSpeedEnabled() ?: true
         holdToSpeedValue = PlayerSettingsStorage.loadHoldToSpeedValue() ?: 2f
         touchGesturesEnabled = PlayerSettingsStorage.loadTouchGesturesEnabled() ?: true
-        rememberBrightness = PlayerSettingsStorage.loadRememberBrightness() ?: false
         externalPlayerEnabled = PlayerSettingsStorage.loadExternalPlayerEnabled() ?: false
         externalPlayerForwardSubtitles = PlayerSettingsStorage.loadExternalPlayerForwardSubtitles() ?: false
         externalPlayerSendSkipSegments = PlayerSettingsStorage.loadExternalPlayerSendSkipSegments() ?: false
@@ -456,6 +455,7 @@ object PlayerSettingsRepository {
         vodCacheSizeMb = (PlayerSettingsStorage.loadVodCacheSizeMb() ?: VodCacheSizing.DEFAULT_SIZE_MB)
             .coerceIn(VodCacheSizing.MIN_SIZE_MB, VodCacheSizing.MAX_SIZE_MB)
         applyExoPlayerNativeMemory(exoNativeMemoryEnabled)
+        adaptiveVodBufferEnabled = PlayerSettingsStorage.loadAdaptiveVodBufferEnabled()
         bufferEngineEnabled = PlayerSettingsStorage.loadBufferEngineEnabled() ?: false
         minBufferMs = PlayerSettingsStorage.loadMinBufferMs() ?: PlaybackBufferSettings.DEFAULT_MIN_BUFFER_MS
         maxBufferMs = (PlayerSettingsStorage.loadMaxBufferMs() ?: PlaybackBufferSettings.DEFAULT_MAX_BUFFER_MS)
@@ -623,14 +623,6 @@ object PlayerSettingsRepository {
         touchGesturesEnabled = enabled
         publish()
         PlayerSettingsStorage.saveTouchGesturesEnabled(enabled)
-    }
-
-    fun setRememberBrightness(enabled: Boolean) {
-        ensureLoaded()
-        if (rememberBrightness == enabled) return
-        rememberBrightness = enabled
-        publish()
-        PlayerSettingsStorage.saveRememberBrightness(enabled)
     }
 
     fun setExternalPlayerEnabled(enabled: Boolean) {
@@ -977,6 +969,14 @@ object PlayerSettingsRepository {
         PlayerSettingsStorage.saveBufferForPlaybackAfterRebufferMs(bufferForPlaybackAfterRebufferMs)
         PlayerSettingsStorage.saveBackBufferDurationMs(backBufferDurationMs)
         PlayerSettingsStorage.saveTargetBufferSizeMb(targetBufferSizeMb)
+    }
+
+    fun setAdaptiveVodBufferEnabled(enabled: Boolean) {
+        ensureLoaded()
+        if (adaptiveVodBufferEnabled == enabled) return
+        adaptiveVodBufferEnabled = enabled
+        publish()
+        PlayerSettingsStorage.saveAdaptiveVodBufferEnabled(enabled)
     }
 
     fun setBufferEngineEnabled(enabled: Boolean) {
@@ -1464,7 +1464,6 @@ object PlayerSettingsRepository {
             holdToSpeedEnabled = holdToSpeedEnabled,
             holdToSpeedValue = holdToSpeedValue,
             touchGesturesEnabled = touchGesturesEnabled,
-            rememberBrightness = rememberBrightness,
             externalPlayerEnabled = externalPlayerEnabled,
             externalPlayerForwardSubtitles = externalPlayerForwardSubtitles,
             externalPlayerSendSkipSegments = externalPlayerSendSkipSegments,
@@ -1503,6 +1502,7 @@ object PlayerSettingsRepository {
             mapDV7ToHevc = mapDV7ToHevc,
             tunnelingEnabled = tunnelingEnabled,
             exoNativeMemoryEnabled = exoNativeMemoryEnabled,
+            adaptiveVodBufferEnabled = adaptiveVodBufferEnabled,
             bufferEngineEnabled = bufferEngineEnabled,
             minBufferMs = minBufferMs,
             maxBufferMs = maxBufferMs,

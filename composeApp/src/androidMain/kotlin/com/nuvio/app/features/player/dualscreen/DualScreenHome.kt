@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -34,6 +36,7 @@ import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -228,6 +231,7 @@ private fun HomePage(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -261,11 +265,18 @@ private fun HomePage(
             SectionButton("Library", Icons.Rounded.GridView, Modifier.weight(1f)) {
                 tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Library) }
             }
+            SectionButton("Live TV", Icons.Rounded.LiveTv, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.LiveTv) }
+            }
             SectionButton("Settings", Icons.Rounded.Settings, Modifier.weight(1f)) {
                 tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Settings) }
             }
         }
 
+        Spacer(Modifier.height(16.dp))
+        FavoriteChannelsRow(accent = accent) { channel ->
+            tap { DualScreenAppBridge.navigator?.playLiveChannel(channel.key) }
+        }
         Spacer(Modifier.height(16.dp))
         Text("Continue watching", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(8.dp))
@@ -290,7 +301,7 @@ private fun HomePage(
             }
         }
 
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(18.dp))
         val updateAvailable by DualScreenAppBridge.updateAvailable.collectAsState()
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -479,7 +490,7 @@ private fun SectionButton(
     ) {
         Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
         Spacer(Modifier.height(4.dp))
-        Text(label, color = Color.White, fontSize = 11.sp, maxLines = 1)
+        Text(label, color = Color.White, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

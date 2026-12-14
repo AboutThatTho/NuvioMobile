@@ -30,6 +30,8 @@ import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay10
@@ -95,6 +97,17 @@ internal fun DualScreenRemote(
     val tap: (() -> Unit) -> Unit = { action ->
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         action()
+    }
+
+    val isLive = state.liveChannelKey != null
+    val tabs = tabsFor(state)
+    // Live TV opens on its channel list; leaving Live TV goes back to the normal tabs.
+    LaunchedEffect(isLive) {
+        if (pad.tab !in tabs || isLive) DualScreenGamepad.selectTab(tabs.first())
+        if (!isLive) DualScreenGamepad.selectLiveGroup(null)
+    }
+    LaunchedEffect(state.liveChannelKey) {
+        DualScreenLiveTv.onChannelChanged(state.liveChannelKey)
     }
 
     LaunchedEffect(pad) {
@@ -181,6 +194,7 @@ internal fun DualScreenRemote(
 
             Spacer(Modifier.height(10.dp))
             TabSelector(
+                tabs = tabs,
                 selected = pad.tab,
                 menuOpen = pad.menuOpen,
                 accent = accent,
@@ -191,6 +205,19 @@ internal fun DualScreenRemote(
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 val focusedIndex = if (pad.menuOpen) pad.index else -1
                 when (pad.tab) {
+                    RemoteTab.Channels, RemoteTab.Guide -> LiveChannelsPanel(
+                        state = state,
+                        groupId = pad.liveGroupId,
+                        focusedIndex = focusedIndex,
+                        accent = accent,
+                        guide = pad.tab == RemoteTab.Guide,
+                        onSwitch = { index, channel ->
+                            tap {
+                                DualScreenGamepad.touched(pad.tab, index)
+                                actions?.switchLiveChannel(channel.key)
+                            }
+                        },
+                    )
                     RemoteTab.Subtitles -> TrackList(
                         rows = listOf(DualScreenTrack(key = "off", label = "Off", selected = state.subtitlesOff)) +
                             state.subtitleTracks,
@@ -231,7 +258,7 @@ internal fun DualScreenRemote(
                     )
                 }
             }
-            ControlsHint(menuOpen = pad.menuOpen)
+            ControlsHint(menuOpen = pad.menuOpen, live = isLive)
         }
 
     }
@@ -336,7 +363,14 @@ private fun TransportRow(
         horizontalArrangement = Arrangement.SpaceEvenly,
         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
     ) {
-        TransportButton(Icons.Rounded.FastRewind, "Back 30 seconds", 48.dp, "L1") { tap { actions?.seekBy(-30_000L) } }
+        val liveKey = state.liveChannelKey
+        if (liveKey != null) {
+            TransportButton(Icons.Rounded.KeyboardArrowDown, "Channel down", 48.dp, "L1") {
+                tap { DualScreenLiveTv.neighbor(liveKey, -1)?.let { actions?.switchLiveChannel(it.key) } }
+            }
+        } else {
+            TransportButton(Icons.Rounded.FastRewind, "Back 30 seconds", 48.dp, "L1") { tap { actions?.seekBy(-30_000L) } }
+        }
         TransportButton(Icons.Rounded.Replay10, "Back 10 seconds", 54.dp, "◀") { tap { actions?.seekBy(-10_000L) } }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.size(80.dp)) {
@@ -366,7 +400,13 @@ private fun TransportRow(
             ButtonBadge("A")
         }
         TransportButton(Icons.Rounded.Forward10, "Forward 10 seconds", 54.dp, "▶") { tap { actions?.seekBy(10_000L) } }
-        TransportButton(Icons.Rounded.FastForward, "Forward 30 seconds", 48.dp, "R1") { tap { actions?.seekBy(30_000L) } }
+        if (liveKey != null) {
+            TransportButton(Icons.Rounded.KeyboardArrowUp, "Channel up", 48.dp, "R1") {
+                tap { DualScreenLiveTv.neighbor(liveKey, 1)?.let { actions?.switchLiveChannel(it.key) } }
+            }
+        } else {
+            TransportButton(Icons.Rounded.FastForward, "Forward 30 seconds", 48.dp, "R1") { tap { actions?.seekBy(30_000L) } }
+        }
     }
 }
 
@@ -410,6 +450,7 @@ private fun ButtonBadge(text: String) {
 
 @Composable
 private fun TabSelector(
+    tabs: List<RemoteTab>,
     selected: RemoteTab,
     menuOpen: Boolean,
     accent: Color,
@@ -423,7 +464,7 @@ private fun TabSelector(
             .border(1.dp, if (menuOpen) accent.copy(alpha = 0.5f) else Color.Transparent, RoundedCornerShape(12.dp))
             .padding(4.dp),
     ) {
-        RemoteTab.entries.forEach { tab ->
+        tabs.forEach { tab ->
             val isSelected = tab == selected
             Box(
                 contentAlignment = Alignment.Center,
@@ -438,7 +479,8 @@ private fun TabSelector(
                     text = tab.label,
                     color = if (isSelected) accent else RemoteMuted,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                    fontSize = 14.sp,
+                    fontSize = if (tabs.size > 4) 12.sp else 14.sp,
+                    maxLines = 1,
                 )
             }
         }
@@ -593,11 +635,11 @@ private fun MoreGrid(
 }
 
 @Composable
-private fun ControlsHint(menuOpen: Boolean) {
-    val text = if (menuOpen) {
-        "▲▼ Move   ◀▶ Tab   A Choose   B Close"
-    } else {
-        "▲▼ Menu   X Skip   Y Subtitles   Select Screen off"
+private fun ControlsHint(menuOpen: Boolean, live: Boolean) {
+    val text = when {
+        menuOpen -> "▲▼ Move   ◀▶ Tab   A Choose   B Close"
+        live -> "L1/R1 Channel   X Last channel   ▲▼ Menu   Select Screen off"
+        else -> "▲▼ Menu   X Skip   Y Subtitles   Select Screen off"
     }
     Text(
         text = text,

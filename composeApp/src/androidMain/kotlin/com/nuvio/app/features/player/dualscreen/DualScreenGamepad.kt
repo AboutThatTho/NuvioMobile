@@ -18,11 +18,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 internal enum class RemoteTab(val label: String) {
+    Channels("Channels"),
+    Guide("Guide"),
     Subtitles("Subtitles"),
     Audio("Audio"),
     Info("Info"),
     More("More"),
 }
+
+/** Tabs for what's playing: Live TV gets its channel list and guide, and no Info tab. */
+internal fun tabsFor(state: DualScreenPlayerState?): List<RemoteTab> =
+    if (state?.liveChannelKey != null) {
+        listOf(RemoteTab.Channels, RemoteTab.Guide, RemoteTab.Subtitles, RemoteTab.Audio, RemoteTab.More)
+    } else {
+        listOf(RemoteTab.Subtitles, RemoteTab.Audio, RemoteTab.Info, RemoteTab.More)
+    }
 
 internal data class MoreEntry(
     val label: String,
@@ -68,6 +78,8 @@ internal data class GamepadUi(
     val tab: RemoteTab = RemoteTab.Subtitles,
     val index: Int = 0,
     val blanked: Boolean = false,
+    /** The Live TV group shown in the Channels and Guide tabs (null: the playing channel's group). */
+    val liveGroupId: String? = null,
 )
 
 /**
@@ -103,6 +115,8 @@ internal object DualScreenGamepad {
     private val consumedDownKeys = mutableSetOf<Int>()
 
     fun selectTab(tab: RemoteTab) = mutableUi.update { it.copy(tab = tab, index = 0) }
+
+    fun selectLiveGroup(groupId: String?) = mutableUi.update { it.copy(liveGroupId = groupId, index = 0) }
 
     fun closeMenu() = mutableUi.update { it.copy(menuOpen = false) }
 
@@ -146,7 +160,7 @@ internal object DualScreenGamepad {
             }
             KeyEvent.KEYCODE_DPAD_LEFT -> {
                 if (menu) {
-                    if (!repeat) moveTab(-1)
+                    if (!repeat) moveTab(-1, state)
                 } else {
                     actions.seekBy(-SEEK_SHORT_MS)
                 }
@@ -154,7 +168,7 @@ internal object DualScreenGamepad {
             }
             KeyEvent.KEYCODE_DPAD_RIGHT -> {
                 if (menu) {
-                    if (!repeat) moveTab(1)
+                    if (!repeat) moveTab(1, state)
                 } else {
                     actions.seekBy(SEEK_SHORT_MS)
                 }
@@ -170,11 +184,19 @@ internal object DualScreenGamepad {
                 }
             }
             KeyEvent.KEYCODE_BUTTON_L1 -> {
-                actions.seekBy(-SEEK_LONG_MS)
+                if (state.liveChannelKey != null) {
+                    if (!repeat) DualScreenLiveTv.neighbor(state.liveChannelKey, -1)?.let { actions.switchLiveChannel(it.key) }
+                } else {
+                    actions.seekBy(-SEEK_LONG_MS)
+                }
                 true
             }
             KeyEvent.KEYCODE_BUTTON_R1 -> {
-                actions.seekBy(SEEK_LONG_MS)
+                if (state.liveChannelKey != null) {
+                    if (!repeat) DualScreenLiveTv.neighbor(state.liveChannelKey, 1)?.let { actions.switchLiveChannel(it.key) }
+                } else {
+                    actions.seekBy(SEEK_LONG_MS)
+                }
                 true
             }
             KeyEvent.KEYCODE_BUTTON_X -> {
@@ -182,6 +204,8 @@ internal object DualScreenGamepad {
                     when {
                         state.skipLabel != null -> actions.skip()
                         state.nextEpisodeLabel != null -> actions.playNextEpisode()
+                        state.liveChannelKey != null ->
+                            DualScreenLiveTv.previousChannelKey(state.liveChannelKey)?.let(actions::switchLiveChannel)
                     }
                 }
                 true
@@ -202,9 +226,10 @@ internal object DualScreenGamepad {
 
     private fun openMenu() = mutableUi.update { it.copy(menuOpen = true, blanked = false) }
 
-    private fun moveTab(step: Int) = mutableUi.update { current ->
-        val tabs = RemoteTab.entries
-        val next = tabs[(current.tab.ordinal + step + tabs.size) % tabs.size]
+    private fun moveTab(step: Int, state: DualScreenPlayerState) = mutableUi.update { current ->
+        val tabs = tabsFor(state)
+        val position = tabs.indexOf(current.tab).coerceAtLeast(0)
+        val next = tabs[(position + step).mod(tabs.size)]
         current.copy(tab = next, index = 0)
     }
 
@@ -214,6 +239,8 @@ internal object DualScreenGamepad {
     }
 
     private fun rowCount(tab: RemoteTab, state: DualScreenPlayerState): Int = when (tab) {
+        RemoteTab.Channels, RemoteTab.Guide ->
+            DualScreenLiveTv.channelsFor(mutableUi.value.liveGroupId, state.liveChannelKey).size
         RemoteTab.Subtitles -> 1 + state.subtitleTracks.size
         RemoteTab.Audio -> state.audioTracks.size
         RemoteTab.Info -> 0
@@ -224,6 +251,10 @@ internal object DualScreenGamepad {
         val current = mutableUi.value
         val index = current.index.coerceIn(0, (rowCount(current.tab, state) - 1).coerceAtLeast(0))
         when (current.tab) {
+            RemoteTab.Channels, RemoteTab.Guide -> {
+                DualScreenLiveTv.channelsFor(current.liveGroupId, state.liveChannelKey)
+                    .getOrNull(index)?.let { actions.switchLiveChannel(it.key) }
+            }
             RemoteTab.Subtitles -> {
                 if (index == 0) actions.selectSubtitle(null)
                 else state.subtitleTracks.getOrNull(index - 1)?.let { actions.selectSubtitle(it.key) }

@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -203,24 +202,22 @@ internal fun LazyListScope.libraryVerticalContent(
                 }
             }
         }
-        CompositionLocalProvider(LocalLibraryMembershipLookup provides LibraryMembershipLookup.NONE) {
-            PosterGridRow(
-                items = resolvedItems,
-                columns = columns,
-                modifier = libraryContentTransitionModifier()
-                    .padding(horizontal = 16.dp),
-                watchedKeys = watchedKeys,
-                fullyWatchedSeriesKeys = fullyWatchedSeriesKeys,
-                onPosterClick = onPosterClick?.let { callback ->
-                    { preview -> rowEntries.findEntry(preview)?.item?.let(callback) }
-                },
-                onPosterLongClick = onPosterLongClick?.let { callback ->
-                    { preview ->
-                        rowEntries.findEntry(preview)?.let { entry -> callback(entry.item, entry.section) }
-                    }
-                },
-            )
-        }
+        PosterGridRow(
+            items = resolvedItems,
+            columns = columns,
+            modifier = libraryContentTransitionModifier()
+                .padding(horizontal = 16.dp),
+            watchedKeys = watchedKeys,
+            fullyWatchedSeriesKeys = fullyWatchedSeriesKeys,
+            onPosterClick = onPosterClick?.let { callback ->
+                { preview -> rowEntries.findEntry(preview)?.item?.let(callback) }
+            },
+            onPosterLongClick = onPosterLongClick?.let { callback ->
+                { preview ->
+                    rowEntries.findEntry(preview)?.let { entry -> callback(entry.item, entry.section) }
+                }
+            },
+        )
     }
 }
 

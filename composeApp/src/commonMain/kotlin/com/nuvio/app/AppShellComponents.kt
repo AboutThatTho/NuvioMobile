@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.nuvio.app.core.time.isEpisodeReleaseAired
 import com.nuvio.app.core.ui.DisintegrationRequest
 import com.nuvio.app.features.cloud.CloudLibraryContentType
 import com.nuvio.app.features.cloud.CloudLibraryFile
@@ -18,14 +19,21 @@ import com.nuvio.app.features.home.HomeScreen
 import com.nuvio.app.features.home.MetaPreview
 import com.nuvio.app.features.library.LibraryItem
 import com.nuvio.app.features.library.LibraryScreen
+import com.nuvio.app.features.livetv.model.EpgProgram
+import com.nuvio.app.features.livetv.model.LiveChannel
+import com.nuvio.app.features.livetv.ui.LiveTvScreen
+import com.nuvio.app.features.livetv.ui.sports.SportsScreen
+import com.nuvio.app.features.livetv.ui.sports.SportsActions
 import com.nuvio.app.features.library.LibrarySection
 import com.nuvio.app.features.library.LibrarySortOption
 import com.nuvio.app.features.search.SearchScreen
 import com.nuvio.app.features.settings.SettingsScreen
 import com.nuvio.app.features.watchprogress.ContinueWatchingItem
+import com.nuvio.app.features.watching.domain.isSeriesLikeWatchingContentType
 import com.nuvio.app.navigation.AppRoute
 import com.nuvio.app.navigation.NuvioNavigator
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 
 @Composable
 internal fun rememberGuardedPopBackStack(
@@ -63,6 +71,7 @@ internal data class AppTabRequests(
     val searchScrollToTopRequests: Flow<Unit>,
     val libraryScrollToTopRequests: Flow<Unit>,
     val settingsRootActionRequests: Flow<Unit>,
+    val liveTvScrollToTopRequests: Flow<Unit> = emptyFlow(),
 )
 
 internal data class AppTabActions(
@@ -79,9 +88,8 @@ internal data class AppTabActions(
     val onContinueWatchingClick: ((ContinueWatchingItem) -> Unit)? = null,
     val onContinueWatchingLongPress: ((ContinueWatchingItem) -> Unit)? = null,
     val onSwitchProfile: (() -> Unit)? = null,
-    val onSettingsPageClick: ((pageName: String, title: String) -> Unit)? = null,
+    val onSettingsPageClick: ((pageName: String, title: String, settingTitle: String?) -> Unit)? = null,
     val onHomescreenSettingsClick: () -> Unit = {},
-    val onCatalogsSettingsClick: () -> Unit = {},
     val onMetaScreenSettingsClick: () -> Unit = {},
     val onContinueWatchingSettingsClick: () -> Unit = {},
     val onAddonsSettingsClick: () -> Unit = {},
@@ -96,6 +104,20 @@ internal data class AppTabActions(
     val onFolderClick: ((collectionId: String, folderId: String) -> Unit)? = null,
     val onRequestedSettingsPageConsumed: () -> Unit = {},
     val onInitialHomeContentRendered: () -> Unit = {},
+    val onLiveTvPlay: (LiveChannel, String?) -> Unit = { _, _ -> },
+    val onLiveTvGuideClick: () -> Unit = {},
+    val onLiveTvSettingsClick: () -> Unit = {},
+    val onLiveTvReplay: (LiveChannel, EpgProgram) -> Unit = { _, _ -> },
+    val onLiveTvOnDemandClick: () -> Unit = {},
+    val onLiveTvRecordingsClick: () -> Unit = {},
+    val onLiveTvSportsClick: () -> Unit = {},
+    val onLiveTvManageClick: () -> Unit = {},
+    val onLiveTvCalendarClick: () -> Unit = {},
+    val onSportsBack: () -> Unit = {},
+    val sportsActions: SportsActions = SportsActions(
+        onPlay = { _, _ -> }, onPlayCatchup = { _, _ -> }, onOpenGame = {}, onOpenLeague = {},
+    ),
+    val onLiveTvMultiviewClick: () -> Unit = {},
 )
 
 @Composable
@@ -126,7 +148,7 @@ internal fun AppTabHost(
                         onContinueWatchingLongPress = actions.onContinueWatchingLongPress,
                         continueWatchingDisintegrationRequest = state.continueWatchingDisintegrationRequest,
                         onFolderClick = actions.onFolderClick,
-                        onInitialContentRendered = actions.onInitialHomeContentRendered,
+                        onFirstCatalogRendered = actions.onInitialHomeContentRendered,
                     )
                 }
             }
@@ -160,6 +182,31 @@ internal fun AppTabHost(
                 )
             }
 
+            AppScreenTab.LiveTv -> {
+                LiveTvScreen(
+                    modifier = Modifier.fillMaxSize(),
+                    scrollToTopRequests = requests.liveTvScrollToTopRequests,
+                    onPlayChannel = actions.onLiveTvPlay,
+                    onOpenGuide = actions.onLiveTvGuideClick,
+                    onOpenSettings = actions.onLiveTvSettingsClick,
+                    onPlayCatchup = actions.onLiveTvReplay,
+                    onOpenOnDemand = actions.onLiveTvOnDemandClick,
+                    onOpenRecordings = actions.onLiveTvRecordingsClick,
+                    onOpenSports = actions.onLiveTvSportsClick,
+                    onOpenMultiview = actions.onLiveTvMultiviewClick,
+                    onOpenManage = actions.onLiveTvManageClick,
+                    onOpenCalendar = actions.onLiveTvCalendarClick,
+                )
+            }
+
+            AppScreenTab.Sports -> {
+                SportsScreen(
+                    onBack = actions.onSportsBack,
+                    actions = actions.sportsActions,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+
             AppScreenTab.Settings -> {
                 SettingsScreen(
                     modifier = Modifier.fillMaxSize(),
@@ -171,7 +218,6 @@ internal fun AppTabHost(
                     onNavigatePage = actions.onSettingsPageClick,
                     onSwitchProfile = actions.onSwitchProfile,
                     onHomescreenClick = actions.onHomescreenSettingsClick,
-                    onCatalogsClick = actions.onCatalogsSettingsClick,
                     onMetaScreenClick = actions.onMetaScreenSettingsClick,
                     onContinueWatchingClick = actions.onContinueWatchingSettingsClick,
                     onAddonsClick = actions.onAddonsSettingsClick,
@@ -191,3 +237,14 @@ internal fun AppTabHost(
 
 internal fun ContinueWatchingItem.isCloudLibraryContinueWatchingItem(): Boolean =
     parentMetaType.equals(CloudLibraryContentType, ignoreCase = true)
+
+internal fun ContinueWatchingItem.canDownloadFromContinueWatching(): Boolean {
+    if (videoId.isBlank() || parentMetaId.isBlank() || shufflePlayback ||
+        isCloudLibraryContinueWatchingItem()
+    ) return false
+    if (parentMetaType.equals("movie", ignoreCase = true)) return true
+    if (!parentMetaType.isSeriesLikeWatchingContentType() ||
+        seasonNumber == null || episodeNumber == null
+    ) return false
+    return !isNextUp || isEpisodeReleaseAired(released) != false
+}

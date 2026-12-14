@@ -1,5 +1,6 @@
 package com.nuvio.app.features.details
 
+import co.touchlab.kermit.Logger
 import com.nuvio.app.features.library.LibraryClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -15,6 +16,7 @@ object ImdbEpisodeRatingsRepository {
         val expiresAtMs: Long,
     )
 
+    private val log = Logger.withTag("ImdbEpisodeRatingsRepo")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val mutex = Mutex()
     private val cache = mutableMapOf<String, CacheEntry>()
@@ -47,7 +49,10 @@ object ImdbEpisodeRatingsRepository {
         val deferred = mutex.withLock {
             inFlight[cacheKey] ?: scope.async {
                 try {
-                    fetchEpisodeRatings(tmdbId = normalizedTmdbId).also { episodes ->
+                    fetchEpisodeRatings(
+                        imdbId = normalizedImdbId,
+                        tmdbId = normalizedTmdbId,
+                    ).also { episodes ->
                         mutex.withLock {
                             cache[cacheKey] = CacheEntry(
                                 episodes = episodes,
@@ -73,7 +78,16 @@ object ImdbEpisodeRatingsRepository {
         inFlight.clear()
     }
 
-    private suspend fun fetchEpisodeRatings(tmdbId: Int?): List<ExternalEpisodeRating> {
+    private suspend fun fetchEpisodeRatings(
+        imdbId: String?,
+        tmdbId: Int?,
+    ): List<ExternalEpisodeRating> {
+        if (!imdbId.isNullOrBlank()) {
+            val primary = toEpisodeRatings(ImdbTapframeApi.getSeasonRatings(imdbId))
+            if (primary.any { it.rating != null }) return primary
+            log.w { "Primary episode ratings empty for imdbId=$imdbId, trying fallback" }
+        }
+
         if (tmdbId != null) {
             return toEpisodeRatings(SeriesGraphApi.getSeasonRatings(tmdbId))
         }
