@@ -244,6 +244,8 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         castSeparateAudio = !activeSourceAudioUrl.isNullOrBlank(),
         onLibmpv = playerController?.playbackEngine == AndroidPlaybackEngine.Libmpv,
         canSwitchToLibmpv = playerController?.playbackEngine == AndroidPlaybackEngine.ExoPlayer && !clearKeyHlsNeedsExoPlayer,
+        streamHeaders = activeSourceHeaders,
+        audioLanguage = audioSource.firstOrNull { it.index == selectedAudio }?.language,
     )
 }
 
@@ -336,6 +338,10 @@ private fun PlayerScreenRuntime.dualScreenActions(): DualScreenPlayerActions {
 
         override fun setLocalSpeed(speed: Float) {
             runtime.playerController?.setPlaybackSpeed(speed)
+        }
+
+        override fun switchToExoPlayer() {
+            if (runtime.playerController?.playbackEngine?.switchTarget == AndroidPlaybackEngine.ExoPlayer) runtime.switchPlaybackEngine()
         }
 
         override fun switchToLibmpv() {

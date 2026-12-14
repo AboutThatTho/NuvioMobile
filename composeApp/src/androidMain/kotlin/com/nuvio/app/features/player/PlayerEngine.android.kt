@@ -3754,7 +3754,7 @@ private class SubtitleOffsetRenderersFactory(
             )
             .build()
         // 4D Rumble listens here, after the decoder and before the volume, so it also works muted.
-        val sink = com.nuvio.app.features.player.dualscreen.FourDAudioTap(AudioSyncTaps.wrapAudioSink(baseAudioSink))
+        val sink = com.nuvio.app.features.player.dualscreen.FourDAudioTap(com.nuvio.app.features.dub.DubMixer(AudioSyncTaps.wrapAudioSink(baseAudioSink)))
         return liveBuffer?.trackAudio(sink, enableAudioTrackPlaybackParams) ?: sink
     }
 

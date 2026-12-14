@@ -7,6 +7,7 @@ import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Face
@@ -110,6 +111,12 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     add(MoreEntry(state.resizeModeLabel.ifBlank { "Resize" }, Icons.Rounded.Fullscreen) { it.cycleResizeMode() })
     val upscale = com.nuvio.app.features.player.AiUpscale.mode.value
     add(MoreEntry("AI Upscale", Icons.Rounded.AutoAwesome, upscale.label) { com.nuvio.app.features.player.AiUpscale.cycleMode() })
+    val dubOn = com.nuvio.app.features.dub.DubEngine.enabled.value
+    add(MoreEntry("AI English dub", Icons.Rounded.RecordVoiceOver, if (dubOn) "On" else "Off") { com.nuvio.app.features.dub.DubEngine.toggle() })
+    if (dubOn) {
+        add(MoreEntry("Dub voices", Icons.Rounded.RecordVoiceOver, com.nuvio.app.features.dub.DubEngine.quality.value.label) { com.nuvio.app.features.dub.DubEngine.cycleQuality() })
+        if (state.onLibmpv) add(MoreEntry("Switch to ExoPlayer", Icons.Rounded.RecordVoiceOver, "AI dub mixes there") { it.switchToExoPlayer() })
+    }
     if (upscale != com.nuvio.app.features.player.AiUpscale.Mode.Off && state.canSwitchToLibmpv) {
         add(MoreEntry("Switch to libmpv", Icons.Rounded.AutoAwesome, "AI Upscale runs there") { it.switchToLibmpv() })
     }
@@ -329,6 +336,17 @@ internal object DualScreenGamepad {
                     if (event.repeatCount == 0) detailActions.closeTrailer()
                     true
                 }
+                else -> false
+            }
+            if (used) consumedDownKeys += code
+            return used
+        }
+
+        // AI dub's first-time note is open: A downloads and turns it on, B doesn't.
+        if (com.nuvio.app.features.dub.DubEngine.intro.value) {
+            val used = when (code) {
+                KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER -> { if (event.repeatCount == 0) com.nuvio.app.features.dub.DubEngine.acceptIntro(); true }
+                KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> { if (event.repeatCount == 0) com.nuvio.app.features.dub.DubEngine.dismissIntro(); true }
                 else -> false
             }
             if (used) consumedDownKeys += code

@@ -178,6 +178,7 @@ internal fun DimmableScreen(
         ringSetup?.let { RingSetupOverlay(it) }
         if (whiteBalance) WhiteBalanceOverlay()
         AiUpscaleNotice(accent = MaterialTheme.colorScheme.primary)
+        AiDubIntro(accent = MaterialTheme.colorScheme.primary)
         if (dimmed) {
             Box(
                 modifier = Modifier
@@ -443,6 +444,10 @@ private fun HomePage(
         ).map { feature ->
             Triple(feature.label, feature in features) { DualScreenFeatures.toggle(feature) }
         } + listOf(
+            run {
+                val dub = com.nuvio.app.features.dub.DubEngine.enabled.collectAsState().value
+                Triple("AI English dub", dub) { com.nuvio.app.features.dub.DubEngine.toggle() }
+            },
             run {
                 val pia = com.nuvio.app.core.vpn.PiaVpn.ui.collectAsState().value
                 Triple(if (pia.active) "VPN · PIA on" else "VPN · PIA", pia.active) { com.nuvio.app.core.vpn.PiaVpn.openScreen() }

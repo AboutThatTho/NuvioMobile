@@ -60,6 +60,10 @@ data class DualScreenPlayerState(
     val onLibmpv: Boolean = false,
     /** libmpv can take over this stream (offered by AI Upscale). */
     val canSwitchToLibmpv: Boolean = false,
+    /** The request headers the stream needs (for AI Dub's reading ahead). */
+    val streamHeaders: Map<String, String> = emptyMap(),
+    /** The language of the audio track playing, when known. */
+    val audioLanguage: String? = null,
 )
 
 interface DualScreenPlayerActions {
@@ -92,6 +96,8 @@ interface DualScreenPlayerActions {
     fun setLocalSpeed(speed: Float) {}
     /** Hands playback to libmpv, keeping the position. */
     fun switchToLibmpv() {}
+    /** Hands playback to ExoPlayer, keeping the position (AI Dub mixes there). */
+    fun switchToExoPlayer() {}
 }
 
 object DualScreenBridge {

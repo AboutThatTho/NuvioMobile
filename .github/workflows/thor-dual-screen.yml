@@ -73,6 +73,41 @@ jobs:
           python3 -I .github/thor/find_backend.py "$RUNNER_TEMP"/official/*.apk \
             || echo "::warning::Could not find the Nuvio account server; sign-in won't work in this build."
 
+      # AI Dub's on-device models, published once on this repo's own release page so the app can
+      # download exactly the files it needs (about 615 MB instead of over 1 GB of archives).
+      - name: Publish AI Dub models (once)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view dub-models-v1 >/dev/null 2>&1; then
+            echo "AI Dub models already published"
+            exit 0
+          fi
+          base=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          work="$RUNNER_TEMP/dub"
+          mkdir -p "$work/out"
+          cd "$work"
+          curl -fsSL "$base/asr-models/sherpa-onnx-whisper-small.tar.bz2" | tar xjf - \
+            sherpa-onnx-whisper-small/small-encoder.int8.onnx \
+            sherpa-onnx-whisper-small/small-decoder.int8.onnx \
+            sherpa-onnx-whisper-small/small-tokens.txt
+          mv sherpa-onnx-whisper-small/small-encoder.int8.onnx out/whisper-small-encoder.int8.onnx
+          mv sherpa-onnx-whisper-small/small-decoder.int8.onnx out/whisper-small-decoder.int8.onnx
+          mv sherpa-onnx-whisper-small/small-tokens.txt out/whisper-small-tokens.txt
+          curl -fsSL "$base/tts-models/sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2" | tar xjf -
+          p=sherpa-onnx-pocket-tts-int8-2026-01-26
+          for f in lm_flow.int8.onnx lm_main.int8.onnx encoder.onnx decoder.int8.onnx text_conditioner.onnx vocab.json token_scores.json LICENSE; do
+            mv "$p/$f" "out/pocket-$f"
+          done
+          curl -fsSL -o out/silero_vad.onnx "$base/asr-models/silero_vad.onnx"
+          curl -fsSL -o out/speaker-eres2net.onnx "$base/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx"
+          curl -fsSL -o out/gtcrn_simple.onnx "$base/speech-enhancement-models/gtcrn_simple.onnx"
+          ls -l out
+          printf 'On-device models for Nuvio Thor AI Dub, unchanged from their publishers (via k2-fsa/sherpa-onnx):\n- Whisper small (OpenAI, MIT)\n- Pocket TTS (Kyutai, CC-BY-4.0, see pocket-LICENSE)\n- Silero VAD (MIT)\n- 3D-Speaker ERes2Net (Apache-2.0)\n- GTCRN (MIT)\n' > notes.md
+          gh release create dub-models-v1 out/* -R "$GITHUB_REPOSITORY" --title "AI Dub models" --notes-file notes.md --latest=false --target "$GITHUB_SHA"
+
       - name: Build APK
         run: |
           chmod +x gradlew

@@ -216,6 +216,7 @@ internal fun DualScreenRemote(
             TransportRow(state = state, accent = accent, actions = actions, tap = tap)
             CastStrip(accent = accent, tap = tap)
             AiUpscaleStrip(state = state, actions = actions, accent = accent, tap = tap)
+            AiDubStrip(state = state, actions = actions, accent = accent, tap = tap)
             }
 
             if (!expanded && (state.skipLabel != null || state.nextEpisodeLabel != null)) {
@@ -393,6 +394,8 @@ private fun HeaderRow(
             }
         }
         AiUpscaleBadge(accent = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(6.dp))
+        AiDubBadge(accent = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(6.dp))
         SmallIconButton(icon = Icons.Rounded.Lock, description = "Lock touch", onClick = { DualScreenSettings.setTouchLocked(true) })
         Spacer(Modifier.width(6.dp))
