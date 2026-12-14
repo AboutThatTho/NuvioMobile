@@ -703,12 +703,23 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         own Settings returns to the gear), the side menu end to end, Music (no dead ends; the cards cut off at the
         bottom edge show no label until scrolled into view, the visible ones are named), the player's gear panel
         pages, Multiview's bar and the New Recording dialog. No dead ends.
-        Seen, not changed yet: Left on the guide's group list goes up to the Search button instead of opening
-        the side menu (Back opens it). Multiview's first Back hides its bar, the second leaves (by design).
-  - [ ] Still to sweep: the On Demand screen itself (its settings page is done), phone layouts.
+        By design (`leftJumpsToTop`): Left on a lower group goes up to Search first, one more Left opens the
+        side menu. Multiview's first Back hides its bar, the second leaves.
+  - [x] On Demand screen: opens only from a Home row's See all, and the test profile has nothing imported, so it
+        can't be reached here. Checked in code instead: loading, "Nothing yet" with a hint, and an empty-folder note.
+  - [ ] Still to sweep: phone layouts.
 - [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
+  - [x] The player built a new app-language context for every notice and on each stream info refresh: made once
+        (`c85c25e2e`). The other `withAppLocale()` calls in our files are outside composition.
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
+  - [x] Sports (`2bda98bc3`): 79 repeated colour literals now use named colours in `SportsLook` (same values).
+        Already named elsewhere: `GuideColors`, `TeamColors`, the guide backdrops in `LiveTvComponents`, Calendar's
+        tag colours (one `when`). `LIVE_RED` (guide) and `SportsLook.Live` are the same red, kept apart.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
+  - [ ] Survey (Dec 13), waiting on a decision: our screens use three dialog frames. `LiveDialog` (43 uses, Live
+        TV), `SportsDialog` (Sports, glass with the game's colour bands on top) and upstream's `NuvioDialog` (11,
+        On Demand downloads and the Home row dialogs). Raw `Dialog` is used for full-screen pickers (Multiview,
+        Manage VOD groups, the remote tester). Making them one look changes how screens look: ask first.
 - [ ] Text: hard-coded strings moved into string resources; truncation and marquee consistent.
   - [x] Live TV guide (`LiveTvGuideScreen.kt`): 74 places, 63 strings in `strings_iptv_guide.xml`. Text built from
         values (counts, names) is still in code.
@@ -769,9 +780,10 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         Multiview, New Recording (nothing scheduled), Calendar.
         Left in English on purpose: the Android TV home-screen row names (`LiveTvLauncherRows`): the app finds
         its rows again by name, so a translated name would make a second row. The guide's group names "All
-        channels" and "Recently watched" come from `buildUi`, a plain function with nine callers: to do with
-        the group list's own text. `RepeatRule.daysLabel` (shared with the scheduler) and diagnostic report lines.
-        `LiveTvSetupChangesTest` timed out once in the full run (passes alone apart from its known failure): a flake.
+        channels" and "Recently watched" came from `buildUi`, a plain function with nine callers: done after,
+        with `SpecialGroupTitles` (`db329aaa8`). `RepeatRule.daysLabel` (shared with the scheduler) and diagnostic report lines.
+        `LiveTvSetupChangesTest` "native edit during subscription" times out in full runs (twice in a row on
+        Dec 13) and passes alone: a timing flake under load, not from these changes.
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
@@ -782,6 +794,9 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         have labels.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
 - [ ] Loading, empty and error states on every screen that loads data.
+  - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
+        Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
+        starts, well before Recordings can be opened.
 
 ## Step 7: Repo hygiene
 
@@ -1153,6 +1168,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 | 2026-12-13 | 6 | Text: New Recording dialog | `f64716657` |
 | 2026-12-13 | 6 | Text: recording and reorder notices; test context | `3ef0869d9` |
 | 2026-12-13 | 6 | Text: Calendar pills and hints, On Demand header | `d80a7f785` |
+| 2026-12-13 | 6 | Text: guide's built-in group names (`SpecialGroupTitles`) | `db329aaa8` |
+| 2026-12-13 | 6 | Theme: Sports colours named in `SportsLook` | `2bda98bc3` |
+| 2026-12-13 | 6 | Redraws: player's app-language context made once | `c85c25e2e` |
 | 2026-12-13 | 6 | Text: guide notices | `da70aaf81` |
 | 2026-12-13 | 6 | Text: Calendar notices | `bba591a15` |
 | 2026-12-13 | 6 | Text: Calendar status tags and channel picker lines | `5ff052f98` |
