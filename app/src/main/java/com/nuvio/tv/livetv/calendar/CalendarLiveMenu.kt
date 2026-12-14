@@ -300,8 +300,8 @@ internal fun ChannelPicker(
                         when {
                             h.mine -> LiveTag(stringResource(R.string.iptv_calendar_badge_your_channel), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             h.channelKey == pickedKey -> LiveTag(stringResource(R.string.iptv_calendar_badge_your_channel), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
-                            i == 0 && !h.later -> LiveTag("BEST MATCH", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
-                            h.later -> LiveTag("LATER", Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
+                            i == 0 && !h.later -> LiveTag(stringResource(R.string.iptv_calendar_badge_best_match), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
+                            h.later -> LiveTag(stringResource(R.string.iptv_calendar_badge_later), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
                             else -> Unit
                         }
                         if (h.confirmed) LiveTag(stringResource(R.string.iptv_calendar_badge_this_episode), Color(0xFF1C6B45), Color.White)
@@ -325,8 +325,8 @@ internal fun ChannelPicker(
             }
             if (options.isNotEmpty()) item {
                 LiveText(
-                    if (record) "OK records it on that channel"
-                    else "OK watches it (or records it, if it hasn't started there) · Hold OK to record",
+                    if (record) stringResource(R.string.iptv_calendar_pick_hint_record)
+                    else stringResource(R.string.iptv_calendar_pick_hint_watch),
                     size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 2,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                 )
