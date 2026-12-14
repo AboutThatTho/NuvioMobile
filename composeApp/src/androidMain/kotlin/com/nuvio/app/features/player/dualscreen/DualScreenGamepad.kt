@@ -76,7 +76,7 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
         })
     }
     val cast = ThorCast.ui.value
-    if (cast.supported) {
+    run {
         add(
             MoreEntry(
                 if (cast.casting) "Stop casting" else "Cast to TV",

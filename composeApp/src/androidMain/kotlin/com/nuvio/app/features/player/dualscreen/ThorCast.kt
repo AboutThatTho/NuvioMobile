@@ -25,6 +25,10 @@ import com.google.android.gms.cast.framework.SessionManagerListener
 import com.google.android.gms.cast.framework.SessionProvider
 import com.google.android.gms.cast.framework.media.CastMediaOptions
 import com.google.android.gms.cast.framework.media.RemoteMediaClient
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.images.WebImage
 import com.nuvio.app.features.player.dualscreen.DualScreenSettings.Feature
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -86,28 +90,71 @@ internal object ThorCast {
 
     fun casting(): Boolean = mutableUi.value.casting && client != null
 
+    private var initializing = false
+    private var attempts = 0
+    private var openPickerWhenReady = false
+
     fun attach(host: AppCompatActivity) {
         activity = host
-        if (castContext != null) return
+        initialize(host)
+    }
+
+    /**
+     * Starts Google Cast. The first start can fail while Google Play services fetches its cast
+     * module, so it retries, and says exactly what went wrong if it keeps failing.
+     */
+    private fun initialize(host: AppCompatActivity) {
+        if (castContext != null || initializing) return
+        initializing = true
+        attempts++
+        val onReady = { context: CastContext ->
+            initializing = false
+            castContext = context
+            routeSelector = MediaRouteSelector.Builder()
+                .addControlCategory(CastMediaControlIntent.categoryForCast(CastMediaControlIntent.DEFAULT_MEDIA_RECEIVER_APPLICATION_ID))
+                .build()
+            context.sessionManager.addSessionManagerListener(sessionListener, CastSession::class.java)
+            mutableUi.update { it.copy(supported = true, message = null) }
+            context.sessionManager.currentCastSession?.let { onConnected(it) }
+            if (openPickerWhenReady) {
+                openPickerWhenReady = false
+                showPicker()
+            }
+        }
         try {
-            CastContext.getSharedInstance(host, ContextCompat.getMainExecutor(host))
-                .addOnSuccessListener { context ->
-                    castContext = context
-                    routeSelector = MediaRouteSelector.Builder()
-                        .addControlCategory(CastMediaControlIntent.categoryForCast(CastMediaControlIntent.DEFAULT_MEDIA_RECEIVER_APPLICATION_ID))
-                        .build()
-                    context.sessionManager.addSessionManagerListener(sessionListener, CastSession::class.java)
-                    mutableUi.update { it.copy(supported = true) }
-                    context.sessionManager.currentCastSession?.let { onConnected(it) }
-                }
+            CastContext.getSharedInstance(host.applicationContext, ContextCompat.getMainExecutor(host))
+                .addOnSuccessListener { onReady(it) }
                 .addOnFailureListener { error ->
-                    Log.w(TAG, "Cast unavailable", error)
-                    mutableUi.update { it.copy(supported = false, message = "Casting needs Google Play services") }
+                    // Older route: the synchronous start, which some Play services versions prefer.
+                    val sync = runCatching {
+                        @Suppress("DEPRECATION")
+                        CastContext.getSharedInstance(host.applicationContext)
+                    }.getOrNull()
+                    if (sync != null) onReady(sync) else failed(host, error)
                 }
         } catch (error: Throwable) {
-            Log.w(TAG, "Cast unavailable", error)
-            mutableUi.update { it.copy(supported = false, message = "Casting needs Google Play services") }
+            failed(host, error)
         }
+    }
+
+    private fun failed(host: AppCompatActivity, error: Throwable) {
+        initializing = false
+        Log.w(TAG, "Cast start failed (attempt $attempts)", error)
+        val play = GoogleApiAvailability.getInstance()
+        val code = play.isGooglePlayServicesAvailable(host)
+        val reason = when {
+            code != ConnectionResult.SUCCESS -> "Google Play services: ${play.getErrorString(code)}"
+            error is ApiException -> "Cast error ${error.statusCode}: ${CommonStatusCodes.getStatusCodeString(error.statusCode)}"
+            else -> "${error.javaClass.simpleName}${error.message?.let { ": " + it.take(140) } ?: ""}"
+        }
+        mutableUi.update { it.copy(supported = true, message = "Casting couldn't start ($reason). Retrying…") }
+        if (code != ConnectionResult.SUCCESS && play.isUserResolvableError(code)) {
+            // Let Android update / enable Play services (it shows its own prompt on the top screen).
+            runCatching { play.makeGooglePlayServicesAvailable(host) }
+        }
+        // Try again shortly; the cast module may still be downloading.
+        if (attempts < 6) main.postDelayed({ activity?.let { initialize(it) } }, 5_000L * attempts)
+        else mutableUi.update { it.copy(message = "Casting couldn't start ($reason). Restart the app to try again.") }
     }
 
     fun detach(host: AppCompatActivity) {
@@ -119,7 +166,11 @@ internal object ThorCast {
         val host = activity ?: return
         val selector = routeSelector
         if (castContext == null || selector == null) {
-            mutableUi.update { it.copy(message = "Casting isn't available on this device") }
+            // Not started yet: start now and open the TV list as soon as it's ready.
+            openPickerWhenReady = true
+            attempts = 0
+            mutableUi.update { it.copy(message = "Starting casting…") }
+            initialize(host)
             return
         }
         if (session?.isConnected == true) {

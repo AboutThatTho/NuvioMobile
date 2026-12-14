@@ -1,5 +1,11 @@
 package com.nuvio.app.features.player.dualscreen
 
+import androidx.compose.ui.input.pointer.PointerEventPass
+
+import androidx.compose.ui.input.pointer.pointerInput
+
+import android.os.SystemClock
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -80,6 +86,7 @@ private val RemoteFaint = Color(0xFF5E666E)
 
 /** The bottom-screen menu closes by itself after this long without a button press. */
 private const val MENU_IDLE_CLOSE_MS = 10_000L
+private const val PANEL_IDLE_COLLAPSE_MS = 20_000L
 
 /**
  * The touch-and-controller remote shown on the second display while a video plays on the main one.
@@ -124,6 +131,21 @@ internal fun DualScreenRemote(
         }
     }
 
+    // Opening a tab gives it the screen: the big controls fold into a slim bar until you're done.
+    var touchExpanded by remember { mutableStateOf(false) }
+    var lastPanelTouch by remember { mutableStateOf(0L) }
+    val expanded = touchExpanded || pad.menuOpen
+    LaunchedEffect(touchExpanded, lastPanelTouch) {
+        if (touchExpanded) {
+            delay(PANEL_IDLE_COLLAPSE_MS)
+            touchExpanded = false
+        }
+    }
+    val collapse = {
+        touchExpanded = false
+        DualScreenGamepad.closeMenu()
+    }
+
     DimmableScreen(
         host = host,
         dimAfterMs = when {
@@ -163,6 +185,14 @@ internal fun DualScreenRemote(
                 .fillMaxSize()
                 .padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
+            if (expanded) {
+                CompactBar(
+                    state = state,
+                    accent = accent,
+                    onPlayPause = { tap { actions?.togglePlayback() } },
+                    onShowControls = { tap(collapse) },
+                )
+            } else {
             HeaderRow(
                 state = state,
                 onBlank = { tap { DualScreenGamepad.setBlanked(true) } },
@@ -172,8 +202,9 @@ internal fun DualScreenRemote(
             Timeline(state = state, accent = accent, onSeekTo = { actions?.seekTo(it) })
             TransportRow(state = state, accent = accent, actions = actions, tap = tap)
             CastStrip(accent = accent, tap = tap)
+            }
 
-            if (state.skipLabel != null || state.nextEpisodeLabel != null) {
+            if (!expanded && (state.skipLabel != null || state.nextEpisodeLabel != null)) {
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     state.skipLabel?.let { label ->
@@ -207,11 +238,34 @@ internal fun DualScreenRemote(
                 selected = pad.tab,
                 menuOpen = pad.menuOpen,
                 accent = accent,
-                onSelect = { tab -> tap { DualScreenGamepad.selectTab(tab) } },
+                onSelect = { tab ->
+                    tap {
+                        if (tab == pad.tab && expanded) {
+                            collapse()
+                        } else {
+                            DualScreenGamepad.selectTab(tab)
+                            touchExpanded = true
+                        }
+                    }
+                },
             )
             Spacer(Modifier.height(8.dp))
 
-            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .pointerInput(Unit) {
+                        // Any touch or scroll in the panel keeps it open.
+                        awaitPointerEventScope {
+                            while (true) {
+                                awaitPointerEvent(PointerEventPass.Initial)
+                                lastPanelTouch = SystemClock.uptimeMillis()
+                                if (!expanded) touchExpanded = true
+                            }
+                        }
+                    },
+            ) {
                 val focusedIndex = if (pad.menuOpen) pad.index else -1
                 when (pad.tab) {
                     RemoteTab.Channels, RemoteTab.Guide -> LiveChannelsPanel(
@@ -1003,5 +1057,71 @@ private fun CastStrip(accent: Color, tap: (() -> Unit) -> Unit) {
                 modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { ThorCast.clearMessage() } }.padding(6.dp),
             )
         }
+    }
+}
+
+
+/** The playback controls folded down while a tab is open: tap to bring them back. */
+@Composable
+private fun CompactBar(
+    state: DualScreenPlayerState,
+    accent: Color,
+    onPlayPause: () -> Unit,
+    onShowControls: () -> Unit,
+) {
+    val fraction = if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(RemoteSurface)
+            .clickable(onClick = onShowControls)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(Color.White)
+                .clickable(onClick = onPlayPause),
+        ) {
+            Icon(
+                imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                contentDescription = if (state.isPlaying) "Pause" else "Play",
+                tint = Color.Black,
+                modifier = Modifier.size(24.dp),
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = listOfNotNull(state.title, state.episodeLabel).joinToString(" · "),
+                color = Color.White,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(Color.White.copy(alpha = 0.18f)),
+            ) {
+                Box(modifier = Modifier.fillMaxWidth(fraction).height(3.dp).background(accent))
+            }
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(
+            text = formatTime(state.positionMs),
+            color = RemoteMuted,
+            fontSize = 12.sp,
+        )
+        Spacer(Modifier.width(6.dp))
+        Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Show controls", tint = RemoteMuted, modifier = Modifier.size(22.dp))
     }
 }
