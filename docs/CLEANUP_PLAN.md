@@ -707,7 +707,7 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         side menu. Multiview's first Back hides its bar, the second leaves.
   - [x] On Demand screen: opens only from a Home row's See all, and the test profile has nothing imported, so it
         can't be reached here. Checked in code instead: loading, "Nothing yet" with a hint, and an empty-folder note.
-  - [ ] Still to sweep: phone layouts.
+  - [x] Still to sweep: phone layouts (Dec 13, see Sizes).
 - [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
   - [x] The player built a new app-language context for every notice and on each stream info refresh: made once
         (`c85c25e2e`). The other `withAppLocale()` calls in our files are outside composition.
@@ -794,7 +794,11 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Live TV player (`d16db227a`): the full-screen view that holds the focus is named (channel, show), and
         the info bar's icon buttons (play/pause, 30 s back/forward, sources, pin, bell, backups, settings, back)
         have labels.
-- [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
+- [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape. (Overscan below;
+      the rest checked.)
+  - [ ] Overscan: the 5% safe area is 96 px a side and 54 px top and bottom at 1080p. The guide starts 112 px in on
+        the left but ends 50 px from the right; Sports and the player bar are close to that. Left for the Nuvio theme
+        pass (margins are layout), unless a TV that overscans shows it cut.
   - [x] TV sizes checked Dec 13 on the 1080p emulator with `wm density`: 240 (a 1280x720 dp screen, as some boxes
         report), 320 (normal) and 400 (768x432 dp, a "large" display size). A 4K TV at density 640 is the same dp as
         1080p. Sports hub and game page, side menu, guide, player bar and gear panel fit at 240 and 320. At 400 the
@@ -803,7 +807,15 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Sports Watch on a game none of your channels carry said "Choose a stream from the channels" with none
         listed; it now says none of your channels or add-ons show the game (`40e8c9273`). Focus leaves Watch for
         about a second while it searches, then comes back to it on its own.
-  - [ ] Phone portrait and landscape: not checked yet (the phone AVD is there).
+  - [x] Phone checked Dec 13 on Medium_Phone_API_37.0 (1080x2400). Its test app (`com.nuvio.tv.launcher.test`,
+        from a `-PlivetvTestBuild=true` build) has a newer version code than a plain debug build, so phone builds
+        need that flag to install over it with `-r`. Home, Calendar, the guide, the player (landscape) and Sports are
+        fine, with three Sports fixes: touch words for the hub hint and the empty player (`6aa22145e`), no empty gap
+        on the game page (`11064258f`), team names in the hub's small table (`6f328416c`). A phone turned sideways
+        gets the TV layout (side menu, TV hints), which looks to be by design.
+  - [ ] Asked: the phone guide keeps the group list open beside the grid, so the programme cells are mostly "…".
+  - [ ] Asked: 69 hint strings in 17 files name remote keys (OK, Hold OK, ◀ ▶); a phone shows them as they are.
+        Sports' three are done.
 - [ ] Loading, empty and error states on every screen that loads data.
   - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
         Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
