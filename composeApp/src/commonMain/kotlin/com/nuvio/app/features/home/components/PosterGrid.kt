@@ -36,6 +36,19 @@ import com.nuvio.app.features.home.MetaPreview
 import com.nuvio.app.features.home.PosterShape
 import com.nuvio.app.features.watching.application.WatchingState
 
+/**
+ * Short, wide screens (a handheld's top screen, a phone held sideways) fit more, smaller posters
+ * per row, so a whole row shows at once instead of a few giant posters.
+ */
+internal fun posterGridColumnCount(screenWidth: Dp, screenHeight: Dp): Int {
+    val base = posterGridColumnCountForWidth(screenWidth)
+    if (!isShortScreen(screenHeight) || screenWidth < screenHeight) return base
+    return maxOf(base, (screenWidth / 118.dp).toInt().coerceIn(4, 10))
+}
+
+/** A screen too short for pinned headers: they scroll away with the content instead. */
+internal fun isShortScreen(screenHeight: Dp): Boolean = screenHeight < 560.dp
+
 internal fun posterGridColumnCountForWidth(screenWidth: Dp): Int =
     when {
         screenWidth >= 1400.dp -> 7

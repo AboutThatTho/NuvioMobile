@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -215,7 +217,8 @@ internal fun CalendarScreen(
     }
     val hold: (CalendarEntry) -> Unit = { e -> menuFor = profile to e }
 
-    Column(modifier = modifier.fillMaxSize().background(tokens.colors.background).statusBarsPadding().liveTvSideInsets()) {
+    // On the Thor's short top screen the title, tabs and filters slide away as the list scrolls.
+    com.nuvio.app.core.ui.NuvioCollapsingHeader(modifier = modifier.fillMaxSize().background(tokens.colors.background).statusBarsPadding().liveTvSideInsets(), header = {
         NuvioScreenHeader(
             title = stringResource(Res.string.livetv_calendar),
             includeStatusBarPadding = false,
@@ -277,6 +280,7 @@ internal fun CalendarScreen(
                 modifier = Modifier.padding(horizontal = NuvioTokens.Space.s16, vertical = NuvioTokens.Space.s4),
             )
         }
+    }, content = {
         when (tab) {
             CalTab.UPCOMING -> when (view) {
                 CalView.LIST -> UpcomingList(pool, today, now, state.loading, open, hold)
@@ -303,12 +307,32 @@ internal fun CalendarScreen(
                     val nextFirst = SportsDates.localDate(if (m == 12) y + 1 else y, if (m == 12) 1 else m + 1, 1)
                     val count = ((nextFirst - first + DAY_MS / 2) / DAY_MS).toInt()
                     val lead = (WEEKDAYS.indexOf(SportsDates.weekdayLabel(first)) - (firstWeekday - 1) + 7) % 7
-                    GridHeader(
-                        label = SportsDates.monthLabel(first) + " " + y,
-                        onPrev = { monthOffset -= 1 }, onNext = { monthOffset += 1 },
-                    )
-                    MonthGrid(lead, count, first, byDay, today, selectedDay, firstWeekday) { selectedDay = it }
-                    DayAgenda(byDay[selectedDay].orEmpty(), selectedDay, today, now, open, hold)
+                    androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                        // Wide and short (the Thor's top screen): the month beside the day's list.
+                        if (maxWidth > maxHeight * 1.4f) {
+                            Row(modifier = Modifier.fillMaxSize()) {
+                                Column(modifier = Modifier.weight(0.5f).verticalScroll(rememberScrollState())) {
+                                    GridHeader(
+                                        label = SportsDates.monthLabel(first) + " " + y,
+                                        onPrev = { monthOffset -= 1 }, onNext = { monthOffset += 1 },
+                                    )
+                                    MonthGrid(lead, count, first, byDay, today, selectedDay, firstWeekday) { selectedDay = it }
+                                }
+                                Box(modifier = Modifier.weight(0.5f)) {
+                                    DayAgenda(byDay[selectedDay].orEmpty(), selectedDay, today, now, open, hold)
+                                }
+                            }
+                        } else {
+                            Column(modifier = Modifier.fillMaxSize()) {
+                                GridHeader(
+                                    label = SportsDates.monthLabel(first) + " " + y,
+                                    onPrev = { monthOffset -= 1 }, onNext = { monthOffset += 1 },
+                                )
+                                MonthGrid(lead, count, first, byDay, today, selectedDay, firstWeekday) { selectedDay = it }
+                                DayAgenda(byDay[selectedDay].orEmpty(), selectedDay, today, now, open, hold)
+                            }
+                        }
+                    }
                 }
             }
             CalTab.AIRING -> AiringTab(airing.entries, airing.loading, airing.problem, settings.calendarSkipNewsTalk, open, hold) { skip ->
@@ -327,7 +351,7 @@ internal fun CalendarScreen(
                 menuFor = profile to followAsEntry(f)
             })
         }
-    }
+    })
     menuFor?.takeIf { it.first == profile }?.let { (owner, e) ->
         EntrySheet(e, ownerProfile = owner, followed = CalendarRepository.isFollowed(e), hits = guideHits[e.key].orEmpty(), onDismiss = { menuFor = null }, onOpen = { open(e) })
     }

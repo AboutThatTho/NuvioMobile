@@ -62,7 +62,8 @@ import com.nuvio.app.features.home.components.HomeCatalogRowSection
 import com.nuvio.app.features.home.components.HomeEmptyStateCard
 import com.nuvio.app.features.home.components.homeSectionHorizontalPaddingForWidth
 import com.nuvio.app.features.home.components.HomeSkeletonRow
-import com.nuvio.app.features.home.components.posterGridColumnCountForWidth
+import com.nuvio.app.features.home.components.isShortScreen
+import com.nuvio.app.features.home.components.posterGridColumnCount
 import com.nuvio.app.features.livetv.data.LiveTvPreferences
 import com.nuvio.app.features.livetv.ui.liveTvSearchSections
 import com.nuvio.app.features.watched.WatchedRepository
@@ -249,9 +250,11 @@ fun SearchScreen(
     BoxWithConstraints(
         modifier = modifier.fillMaxSize(),
     ) {
-        val discoverColumns = remember(maxWidth) {
-            posterGridColumnCountForWidth(maxWidth)
+        val discoverColumns = remember(maxWidth, maxHeight) {
+            posterGridColumnCount(maxWidth, maxHeight)
         }
+        // On a short screen (the Thor's top screen) the search bar scrolls away with the results.
+        val pinHeader = !isShortScreen(maxHeight)
         val homeSectionPadding = remember(maxWidth) {
             homeSectionHorizontalPaddingForWidth(maxWidth.value)
         }
@@ -266,7 +269,7 @@ fun SearchScreen(
             listState = listState,
             modifier = Modifier.fillMaxSize(),
         ) {
-        stickyHeader {
+        val searchHeader: @Composable () -> Unit = {
             Box(modifier = Modifier.fillMaxWidth()) {
                 Box(
                     modifier = Modifier
@@ -311,6 +314,7 @@ fun SearchScreen(
                 }
             }
         }
+        if (pinHeader) stickyHeader { searchHeader() } else item(key = "search_header") { searchHeader() }
 
         if (query.isBlank()) {
             if (isSearchFocused && recentSearches.isNotEmpty()) {

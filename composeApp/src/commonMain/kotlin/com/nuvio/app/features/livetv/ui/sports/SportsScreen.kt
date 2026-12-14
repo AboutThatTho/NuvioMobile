@@ -176,7 +176,8 @@ fun SportsScreen(
     val scope = rememberCoroutineScope()
     val onHighlights: (SportsEvent) -> Unit = { ev -> playGameHighlights(ev, actions, scope) }
 
-    Column(modifier = modifier.fillMaxSize().background(tokens.colors.background).statusBarsPadding().liveTvSideInsets()) {
+    // On the Thor's short top screen the header, tabs and search slide away as the games scroll.
+    com.nuvio.app.core.ui.NuvioCollapsingHeader(modifier = modifier.fillMaxSize().background(tokens.colors.background).statusBarsPadding().liveTvSideInsets(), header = {
         SportsHubHeader(
             title = stringResource(Res.string.livetv_sports),
             time = sportsClock(now),
@@ -226,6 +227,8 @@ fun SportsScreen(
         if (withSearch) {
             SportsSearchBar(searchQuery, { searchQuery = it }, Modifier.padding(horizontal = NuvioTokens.Space.s12, vertical = NuvioTokens.Space.s4))
         }
+    }, content = {
+        val withSearch = tab == SportsTab.MINE || tab == SportsTab.ALL
         if (withSearch && searchQuery.isNotBlank()) {
             SportsSearchTab(known, follows, actions, searchQuery)
         } else when (tab) {
@@ -234,7 +237,7 @@ fun SportsScreen(
             SportsTab.FOLLOWING -> SportsFollowingTab(follows, actions, onPickTeams = { showTeamPicker = true })
             SportsTab.NETWORKS -> SportsNetworksTab(actions)
         }
-    }
+    })
 
     if (screenActive && showSettings) SportsSettingsSheet(settings, onDismiss = { showSettings = false })
     if (screenActive && showTeamPicker) PickYourTeamsSheet(settings, follows, onDismiss = { showTeamPicker = false })
@@ -542,7 +545,8 @@ private fun AllEventsTab(
         if (pick != null || day != 0) emptyList() else liveOnChannels(sections.live, matches, now)
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    // The sport and day pickers slide away with the header on the Thor's short top screen.
+    com.nuvio.app.core.ui.NuvioCollapsingHeader(modifier = Modifier.fillMaxSize(), header = {
         if (sports.isNotEmpty()) {
             LazyRow(
                 contentPadding = PaddingValues(horizontal = NuvioTokens.Space.s12, vertical = NuvioTokens.Space.s4),
@@ -577,6 +581,7 @@ private fun AllEventsTab(
             LeaguePickRow(sportLeagues, pick, onPick = { leaguePick = it })
             Spacer(Modifier.height(NuvioTokens.Space.s4))
         }
+    }, content = {
         val empty = all.isEmpty()
         val pickedLeague = pick?.let { id -> sportLeagues.firstOrNull { it.id == id } }
         LazyColumn(
@@ -683,7 +688,7 @@ private fun AllEventsTab(
                 }
             }
         }
-    }
+    })
     if (LocalScreenActive.current && choosingLeagues) LeaguesSheet(onDismiss = { choosingLeagues = false })
 }
 
