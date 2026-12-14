@@ -698,7 +698,14 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Back from Multiview or Recordings went to the group list, not the header button that opened them: fixed
         (`GuideHeaderReturn`, read once when the guide opens, like its "back from full screen" flag).
         Recordings: the gear and New Recording reach each other; no unlabelled buttons.
-  - [ ] Still to sweep: On Demand, Search, Settings pages, phone layouts.
+  - [x] Sweep 2 (Dec 13): Search (empty state, results, the Sports Channels row, Back step by step to Home),
+        all 18 Settings pages (each opens on its first row, Back returns to its sidebar entry; Back from Android's
+        own Settings returns to the gear), the side menu end to end, Music (no dead ends; the cards cut off at the
+        bottom edge show no label until scrolled into view, the visible ones are named), the player's gear panel
+        pages, Multiview's bar and the New Recording dialog. No dead ends.
+        Seen, not changed yet: Left on the guide's group list goes up to the Search button instead of opening
+        the side menu (Back opens it). Multiview's first Back hides its bar, the second leaves (by design).
+  - [ ] Still to sweep: the On Demand screen itself (its settings page is done), phone layouts.
 - [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
@@ -753,6 +760,18 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         Left in English on purpose: the phone setup page's ADB commands (`LauncherSetupCommands`, a web page that is
         English throughout), brand names (Emby, Jellyfin, Nuvio One Music), log lines.
         Not checked on screen: Recordings' cards and menus (the test profile has no recordings and must not get any).
+  - [x] Batch 6 (Dec 13): the player's gear sub-pages, quick channel lists and zoom rows, the play bar's part
+        names and tags (`BarPart.ALL` now holds string ids), Multiview's pane hints and bar, OneTube's sign-in
+        lines, the player's notices, status lines and stream info labels (87 strings in three files), the New
+        Recording dialog (19), the view model's recording and reorder notices (18; `RecordingStartTest`'s
+        repository hands out a context that fills in the values), Calendar's All pills and OK hints, the On
+        Demand grid header. Checked on screen: play bar, gear panel, Play bar layout, Audio, Stream info,
+        Multiview, New Recording (nothing scheduled), Calendar.
+        Left in English on purpose: the Android TV home-screen row names (`LiveTvLauncherRows`): the app finds
+        its rows again by name, so a translated name would make a second row. The guide's group names "All
+        channels" and "Recently watched" come from `buildUi`, a plain function with nine callers: to do with
+        the group list's own text. `RepeatRule.daysLabel` (shared with the scheduler) and diagnostic report lines.
+        `LiveTvSetupChangesTest` timed out once in the full run (passes alone apart from its known failure): a flake.
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
@@ -1129,6 +1148,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 | 2026-12-13 | 6 | Text: Sports settings | `3f53e34b8` |
 | 2026-12-13 | 6 | Text: Music, Emby, OneTube, tab order, side menu name | `a47e7031b` |
 | 2026-12-13 | 6 | Focus: Back from Multiview / Recordings to the header button | `b8909dbba` |
+| 2026-12-13 | 6 | Text: gear panel, play bar, Multiview, OneTube sign-in | `1230c0372` |
+| 2026-12-13 | 6 | Text: Live TV player notices, status lines, stream info | `4389c3215` |
+| 2026-12-13 | 6 | Text: New Recording dialog | `f64716657` |
+| 2026-12-13 | 6 | Text: recording and reorder notices; test context | `3ef0869d9` |
+| 2026-12-13 | 6 | Text: Calendar pills and hints, On Demand header | `d80a7f785` |
 | 2026-12-13 | 6 | Text: guide notices | `da70aaf81` |
 | 2026-12-13 | 6 | Text: Calendar notices | `bba591a15` |
 | 2026-12-13 | 6 | Text: Calendar status tags and channel picker lines | `5ff052f98` |
