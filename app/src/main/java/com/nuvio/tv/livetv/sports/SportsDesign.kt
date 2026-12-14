@@ -119,6 +119,12 @@ internal object SportsLook {
     /** Substitution and tactical badges. */
     val QuietBadge = Color(0xFF2A3448)
     val QuietBadgeInk = Color(0xFFC9D0DC)
+    // Match moments: booking cards and the injury badge.
+    val YellowCard = Color(0xFFF2C230)
+    val RedCard = Color(0xFFE5483C)
+    val OtherCard = Color(0xFF9AA3B2)
+    val InjuryBadge = Color(0xFF4A2A2E)
+    val InjuryBadgeInk = Color(0xFFF0B8B8)
     val Shape = RoundedCornerShape(14.dp)
     val SmallShape = RoundedCornerShape(10.dp)
 
