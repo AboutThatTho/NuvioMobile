@@ -30,6 +30,7 @@ class SportsChannelIndexTest {
 
     @Before fun setup() {
         val context = RuntimeEnvironment.getApplication()
+        SportsStrings.init(context) // match reasons ("Guide: …") come from the app's strings
         context.deleteDatabase("livetv_guide2.db")
         database = EpgDatabase(context)
         channels = (1..24).flatMap { gid -> (0..2).map { alias -> channel("$gid-$alias", "Station $gid-$alias") } }

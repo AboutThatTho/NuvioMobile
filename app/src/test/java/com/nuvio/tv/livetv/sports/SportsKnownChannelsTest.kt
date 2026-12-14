@@ -52,6 +52,7 @@ class SportsKnownChannelsTest {
     private lateinit var followsJson: MutableStateFlow<String>
 
     @Before fun createFixture() {
+        SportsStrings.init(RuntimeEnvironment.getApplication()) // match reasons come from the app's strings
         previousOnDemand = BackgroundWork.onDemandPlaying.value
         BackgroundWork.onDemandPlaying.value = false
         previousScores = SportsLive.byChannel.value
