@@ -128,6 +128,12 @@ internal object DualScreenGamepad {
     fun handle(event: KeyEvent): Boolean {
         val code = event.keyCode
         if (event.action == KeyEvent.ACTION_DOWN) mutableLastButtonPress.value = android.os.SystemClock.uptimeMillis()
+        // With the stick pointer showing, A taps where it points, anywhere in the app.
+        if (code == KeyEvent.KEYCODE_BUTTON_A && event.action == KeyEvent.ACTION_DOWN && DualScreenInput.pointerActive()) {
+            if (event.repeatCount == 0) DualScreenInput.clickAtPointer()
+            consumedDownKeys += code
+            return true
+        }
         if (code !in HANDLED_KEYS) return false
         if (event.action == KeyEvent.ACTION_UP) return consumedDownKeys.remove(code)
         if (event.action != KeyEvent.ACTION_DOWN) return false

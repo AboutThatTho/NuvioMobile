@@ -188,8 +188,17 @@ internal class TouchpadCursor(private val activity: Activity) {
 
     fun scrollBy(dx: Float, dy: Float) {
         if (scrollDownTime == 0L) return
-        scrollX += dx
-        scrollY += dy
+        val (width, height) = bounds()
+        val nextX = scrollX + dx
+        val nextY = scrollY + dy
+        if (nextX < 0f || nextY < 0f || nextX > width || nextY > height) {
+            // The drag reached the screen edge: lift and start a new one from the pointer.
+            endScroll()
+            beginScroll()
+            return
+        }
+        scrollX = nextX
+        scrollY = nextY
         inject(MotionEvent.ACTION_MOVE, scrollX, scrollY, scrollDownTime)
         show()
     }

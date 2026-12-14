@@ -109,7 +109,6 @@ internal fun DimmableScreen(
         }
     }
     LaunchedEffect(lastTouch, dimAfterMs, dimmed, padUi.menuOpen, padUi.blanked) {
-        host.setBottomDimmed(dimmed || padUi.blanked)
         if (!dimmed && dimAfterMs != null && dimAfterMs > 0L && !padUi.menuOpen) {
             delay(dimAfterMs)
             dimmed = true
@@ -135,10 +134,7 @@ internal fun DimmableScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.Black)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                    ) {
+                    .wakeOnTouch {
                         dimmed = false
                         lastTouch = SystemClock.uptimeMillis()
                     },
@@ -152,10 +148,7 @@ internal fun DimmableScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.Black)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                    ) {
+                    .wakeOnTouch {
                         DualScreenGamepad.setBlanked(false)
                         lastTouch = SystemClock.uptimeMillis()
                     },
@@ -570,3 +563,16 @@ private fun formatDate(context: Context, now: Long): String =
     android.text.format.DateFormat.format("EEE, MMM d", Date(now)).toString()
 
 private fun Color.luminanceFast(): Float = 0.2126f * red + 0.7152f * green + 0.0722f * blue
+
+/** Wakes on the first finger down anywhere, and keeps that touch from pressing what's underneath. */
+private fun Modifier.wakeOnTouch(onWake: () -> Unit): Modifier = pointerInput(Unit) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        down.consume()
+        onWake()
+        do {
+            val event = awaitPointerEvent()
+            event.changes.forEach { it.consume() }
+        } while (event.changes.any { it.pressed })
+    }
+}

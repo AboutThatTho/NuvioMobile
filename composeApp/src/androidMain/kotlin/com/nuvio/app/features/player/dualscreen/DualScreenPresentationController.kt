@@ -10,6 +10,7 @@ import android.os.Looper
 import android.util.Log
 import android.view.Display
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -62,6 +63,7 @@ internal class DualScreenPresentationController(
         hiddenForThisVideo = false
         DualScreenSettings.initialize(activity)
         if (cursor == null) cursor = TouchpadCursor(activity)
+        cursor?.let { DualScreenInput.attach(activity, it) }
         runCatching { displayManager.registerDisplayListener(this, handler) }
         val newScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         scope = newScope
@@ -92,6 +94,7 @@ internal class DualScreenPresentationController(
 
     fun onDestroy() {
         onStop()
+        cursor?.let { DualScreenInput.detach(it) }
         cursor?.release()
         cursor = null
     }
@@ -261,13 +264,23 @@ private class RemotePresentation(
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (DualScreenGamepad.handle(event)) return true
-        // Back pressed while this screen has focus acts on the player, not on this window.
+        // Back pressed while this screen has focus acts on the app, not on this window.
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
                 activity.onBackPressedDispatcher.onBackPressed()
             }
             return true
         }
+        // Touching this screen gives it the buttons; the D-pad and A still drive the main screen.
+        if (DualScreenInput.isNavigationKey(event.keyCode)) {
+            activity.window.superDispatchKeyEvent(DualScreenInput.translateForApp(event) ?: event)
+            return true
+        }
         return super.dispatchKeyEvent(event)
+    }
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        if (DualScreenInput.onGenericMotion(event)) return true
+        return super.dispatchGenericMotionEvent(event)
     }
 }

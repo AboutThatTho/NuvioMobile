@@ -192,6 +192,20 @@ private val NuvioRippleConfiguration = RippleConfiguration(
     color = Color.Black,
 )
 
+/**
+ * While a controller or keyboard is driving the app, the focused item gets a clear white
+ * highlight; the black ripple used for touch is invisible on dark screens.
+ */
+private val NuvioControllerRippleConfiguration = RippleConfiguration(
+    color = Color.White,
+    rippleAlpha = androidx.compose.material.ripple.RippleAlpha(
+        draggedAlpha = 0.16f,
+        focusedAlpha = 0.32f,
+        hoveredAlpha = 0.10f,
+        pressedAlpha = 0.24f,
+    ),
+)
+
 @Composable
 fun NuvioTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -214,7 +228,14 @@ fun NuvioTheme(
         ),
         LocalNuvioThemeTokens provides tokens,
         LocalNuvioTypeScale provides NuvioTypeTokens,
-        LocalRippleConfiguration provides NuvioRippleConfiguration,
+        LocalRippleConfiguration provides if (
+            androidx.compose.ui.platform.LocalInputModeManager.current.inputMode ==
+            androidx.compose.ui.input.InputMode.Keyboard
+        ) {
+            NuvioControllerRippleConfiguration
+        } else {
+            NuvioRippleConfiguration
+        },
         LocalAppTheme provides appTheme,
         LocalThemePalette provides palette,
     ) {
