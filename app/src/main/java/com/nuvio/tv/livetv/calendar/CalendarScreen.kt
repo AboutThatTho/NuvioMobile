@@ -99,6 +99,9 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
+/** Band and badge colour for a team the feed gives no colour. */
+private val NoTeamColor = Color(0xFF3A4150)
+
 private enum class CalTab { UPCOMING, RECENT, AIRING, FOLLOWING, HIDDEN }
 private enum class CalKind { ALL, SHOWS, MOVIES, SPORTS, ON_TV }
 
@@ -1151,7 +1154,7 @@ private fun GameArt(e: CalendarEntry, use24h: Boolean, big: Boolean, modifier: M
     val b = e.teams.getOrNull(1)
     val theme = NuvioTheme.colors
     val ink = Color(0xFF0B0C10)
-    val plain = Color(0xFF3A4150)
+    val plain = NoTeamColor
     val ca = a?.color?.let { Color(it).copy(alpha = 1f) } ?: plain
     val cb = b?.color?.let { Color(it).copy(alpha = 1f) } ?: plain
     // A team colour dark enough to sit behind white text, in a big flat area.
@@ -1251,7 +1254,7 @@ private fun GameHubCard(e: CalendarEntry, use24h: Boolean, live: Boolean, st: Ca
                 }
             }
             listOf(a, b).forEachIndexed { i, t ->
-                val c = bandColor(t?.color?.let { Color(it).copy(alpha = 1f) } ?: Color(0xFF3A4150))
+                val c = bandColor(t?.color?.let { Color(it).copy(alpha = 1f) } ?: NoTeamColor)
                 val mine = (if (i == 0) sa else sb)
                 val other = (if (i == 0) sb else sa)
                 val dim = hasScore && !tied && mine != null && other != null && mine < other
@@ -1265,7 +1268,7 @@ private fun GameHubCard(e: CalendarEntry, use24h: Boolean, live: Boolean, st: Ca
                         if (t?.logo != null) {
                             com.nuvio.tv.livetv.sports.SportsLogoImage(t.logo, logo, t.name, Modifier.fillMaxSize())
                         } else {
-                            Box(Modifier.fillMaxSize().clip(RoundedCornerShape(50)).background(t?.color?.let { Color(it).copy(alpha = 1f) } ?: Color(0xFF3A4150)), contentAlignment = Alignment.Center) {
+                            Box(Modifier.fillMaxSize().clip(RoundedCornerShape(50)).background(t?.color?.let { Color(it).copy(alpha = 1f) } ?: NoTeamColor), contentAlignment = Alignment.Center) {
                                 LiveText((t?.abbr ?: t?.name?.take(3)?.uppercase()).orEmpty(), size = 8.sp, weight = FontWeight.ExtraBold, color = Color.White)
                             }
                         }
@@ -1796,7 +1799,7 @@ private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier
                     if (e.kind == CalendarKind.GAME && e.teams.size == 2) {
                         Column(Modifier.fillMaxSize()) {
                             e.teams.forEach { t ->
-                                Box(Modifier.weight(1f).fillMaxWidth().background(t.color?.let { Color(it).copy(alpha = 1f) } ?: Color(0xFF3A4150)))
+                                Box(Modifier.weight(1f).fillMaxWidth().background(t.color?.let { Color(it).copy(alpha = 1f) } ?: NoTeamColor))
                             }
                         }
                     } else {
