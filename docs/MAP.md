@@ -435,6 +435,9 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
 - `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
+- `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
+- `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
+- `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `LocalAdbSetupDialog.kt`: LocalAdbSetupDialog()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
@@ -3021,7 +3024,10 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodesSection.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs(), EpisodesRow()
 - `FocusRestoreUtils.kt`: requestFocusAfterFrames()
 - `HeroSection.kt`: HeroContentSection(), PlayButton()
-- `MetaDetailsScreen.kt`: resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, resolveImmediateNextEpisodeId(), resolveReturnFocusStep(), MetaDetailsScreen()
+- `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
+- `MetaDetailsContent.kt`: MetaDetailsContent()
+- `MetaDetailsReturnFocus.kt`: DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, resolveImmediateNextEpisodeId(), +2
+- `MetaDetailsScreen.kt`: RestoreTarget, DetailTapScroll, RAPID_DOWN_TAP_MS, LEFT_GRADIENT_FADE_FRACTION, MetaDetailsScreen()
 - `MetaDetailsSessionState.kt`: MetaDetailsSessionState
 - `MetaDetailsUiState.kt`: MoreLikeThisSource, CommentsMode, MetaDetailsUiState, MetaDetailsEvent
 - `MetaDetailsViewModel.kt`: shouldContinueTrailerInBackgroundOnBack(), MetaDetailsViewModel
@@ -3371,9 +3377,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
 - `LicensesAttributionsScreen.kt`: LicensesAttributionsScreen()
 - `LiveTvSettingsContent.kt`: settingsLocale, LiveTvSettingsScreen(), RecordingSettingsScreen(), LiveTvSettingsContent()
-- `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
-- `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
-- `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody()
 - `MDBListSettingsViewModel.kt`: MDBListSettingsViewModel, MDBListSettingsUiState, MDBListSettingsEvent
 - `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()

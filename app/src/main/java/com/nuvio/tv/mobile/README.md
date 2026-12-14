@@ -21,7 +21,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeContent.kt` | `mobileHomeRowPadding` (side margin), `mobileHomeRowsFraction` (rows' share of the height) |
 | `ui/screens/home/HomeTopBarHeader.kt`, `ModernHomeRows.kt`, `ModernHomeRowsList.kt` | `mobileHomeRowPadding` for the header end margin, row titles, row start, Live TV row start |
 | `ui/components/LightweightCard.kt`, `ContentCard.kt`, `GridContentCard.kt` | One `.mobileTap(...)` each: TV cards only took D-pad select |
-| `ui/screens/detail/MetaDetailsScreen.kt` | `mobileScrollX()` on the details tab row, `mobileTap` on each tab, and a tap-to-close surface over the trailer (both the controls surface and the hero trailer without controls) |
+| `ui/screens/detail/MetaDetailsScreen.kt`, `MetaDetailsBackdrop.kt` | `mobileScrollX()` on the details tab row, `mobileTap` on each tab, and a tap-to-close surface over the trailer (both the controls surface and the hero trailer without controls) |
 | `ui/screens/setup/LauncherHostCompose.kt` | `LauncherSetupGate` returns early in the mobile view (and marks the setup done): no launcher setup |
 | `ui/screens/home/LauncherHomeOverlays.kt` | The Home top bar (bell, settings gear, clock) is not drawn in the mobile view |
 | `ui/screens/account/AuthQrSignInScreen.kt` | `mobileOpenLink` on the "go to nuvio.tv/link" line (a phone cannot scan its own QR), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |

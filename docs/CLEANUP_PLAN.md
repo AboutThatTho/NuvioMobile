@@ -165,7 +165,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `LiveTvSettingsSync`, `LiveTvSettingsDialogs` and `LiveTvSettingsParts` (367 to 479 lines). 2,598 left,
       almost all the one `LiveTvSettingsContent` composable (2,407), which waits for the device check.
       `SettingsNote` and `LiveDialog` stay private here.
-- [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,664)
+- [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,664; 3,825 by Dec 14). Part done Dec 14 on `1.2.6-splits`, as on the
+      old base: return-focus rules, backdrop and people tabs, and the `MetaDetailsContent` composable moved unchanged
+      to `MetaDetailsReturnFocus`, `MetaDetailsBackdrop` and `MetaDetailsContent`; the generated profiles name the
+      new files. Left over 800: `MetaDetailsScreen.kt` (985, its composable 880) and `MetaDetailsContent.kt` (one
+      2,187-line composable), which wait for the device check.
 - [x] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,534; 3,550 by Dec 14). Dec 14 on `1.2.6-splits`: 3,550 to 384
       lines; moved unchanged to `HomeViewModelCwPipeline`, `HomeViewModelNextUp`, `HomeViewModelNextUpEpisodes`,
       `HomeViewModelCwEnrichment` and `HomeViewModelCwMeta` (446 to 1,085 lines); the profiles name the new files.
@@ -1285,6 +1289,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Details screen: return focus, backdrop and content into three files (3,825 to 985 lines) | this commit |
 | 2026-12-14 | 5 | Live TV settings: sync, dialogs and parts into three files (3,818 to 2,598 lines) | this commit |
 | 2026-12-14 | 5 | Home Continue Watching: pipeline, Next Up, enrichment and metadata into five files (3,550 to 384 lines) | this commit |
 | 2026-12-14 | 5 | SportsRepository: methods into eight files by topic (3,838 to 938 lines) | this commit |
