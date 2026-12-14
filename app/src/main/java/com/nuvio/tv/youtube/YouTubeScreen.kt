@@ -125,8 +125,8 @@ import kotlinx.coroutines.launch
 import coil3.compose.AsyncImage
 import com.nuvio.tv.core.qr.QrCodeGenerator
 
-private val YtRed = Color(0xFFFF0033)
-private val CardBg = Color(0xFF1C1C1E)
+private val YtRed = OneTubeColors.Red
+private val CardBg = OneTubeColors.Card
 /** Small edge margin for the page. The side menu's own room comes from LocalForkPageInset. */
 private val YouTubeEdgeInset = 28.dp
 
@@ -1105,7 +1105,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                             showChannelList = false
                             viewModel.previewChannel(channel)
                         }
-                        .background(if (selectedChannel == channel.title) Color(0xFF2A2A2E) else CardBg)
+                        .background(if (selectedChannel == channel.title) OneTubeColors.CardSelected else CardBg)
                         .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {

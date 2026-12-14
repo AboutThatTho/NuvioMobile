@@ -73,8 +73,8 @@ private val SheetShape = RoundedCornerShape(28.dp)
 private val GlassFill = Brush.verticalGradient(listOf(Color(0xD92A2A33), Color(0xE6101014)))
 private val GlassRim = Brush.verticalGradient(listOf(Color(0x99FFFFFF), Color(0x1AFFFFFF)))
 
-private val RowBg = Color(0xFF1C1C1E)
-private val Accent = Color(0xFFFF0033)
+private val RowBg = OneTubeColors.Card
+private val Accent = OneTubeColors.Red
 
 /** One row in the panel's lists. */
 private class PanelEntry(
@@ -784,7 +784,7 @@ private fun NavigableList(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (isSelected) Color(0xFF2A2A2E) else RowBg)
+                        .background(if (isSelected) OneTubeColors.CardSelected else RowBg)
                         .border(2.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
                         .padding(8.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
