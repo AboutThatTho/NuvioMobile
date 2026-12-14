@@ -28,6 +28,7 @@ class WatchedSeriesStateHolderProfileTest {
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns tempDir
+            every { getExternalFilesDir(any()) } returns null
         }
         factory = ProfileDataStoreFactory(context)
         val profileManager = mockk<ProfileManager> {

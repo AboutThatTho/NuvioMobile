@@ -58,6 +58,7 @@ class LiveTvSetupChangesTest {
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns directory
+            every { getExternalFilesDir(any()) } returns null
         }
         val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)

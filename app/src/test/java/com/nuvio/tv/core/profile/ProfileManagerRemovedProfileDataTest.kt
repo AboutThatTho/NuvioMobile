@@ -36,6 +36,7 @@ class ProfileManagerRemovedProfileDataTest {
         tempDir = Files.createTempDirectory("profile_manager_test").toFile()
         val context = mockk<Context>(relaxed = true) {
             every { filesDir } returns tempDir
+            every { getExternalFilesDir(any()) } returns null
         }
         val profileDataStore = mockk<ProfileDataStore>(relaxed = true) {
             every { profilesList } returns storedProfiles
