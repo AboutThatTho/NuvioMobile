@@ -32,6 +32,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Cast
+import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.FastForward
@@ -329,6 +330,8 @@ internal fun DualScreenRemote(
             ControlsHint(menuOpen = pad.menuOpen, live = isLive)
         }
 
+        // The TV list, over everything while it's open.
+        CastPicker(accent = accent, tap = tap)
     }
     }
 }
@@ -1123,5 +1126,80 @@ private fun CompactBar(
         )
         Spacer(Modifier.width(6.dp))
         Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Show controls", tint = RemoteMuted, modifier = Modifier.size(22.dp))
+    }
+}
+
+
+/** Choose a TV: Chromecasts, Google TVs and Android TVs found on the Wi-Fi. */
+@Composable
+private fun CastPicker(accent: Color, tap: (() -> Unit) -> Unit) {
+    val cast by ThorCast.ui.collectAsState()
+    if (!cast.picking) return
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.82f))
+            .clickable { tap { ThorCast.closePicker() } }
+            .padding(18.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(RemoteSurface)
+                .clickable(enabled = false) {}
+                .padding(16.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Cast, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(10.dp))
+                Text("Cast to TV", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text(
+                    "Cancel",
+                    color = accent,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { ThorCast.closePicker() } }.padding(6.dp),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            if (cast.devices.isEmpty()) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 14.dp)) {
+                    androidx.compose.material3.CircularProgressIndicator(color = accent, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        "Looking for TVs on your Wi-Fi… Make sure the TV is on and on the same network.",
+                        color = RemoteMuted,
+                        fontSize = 13.sp,
+                    )
+                }
+            }
+            cast.devices.forEachIndexed { index, tv ->
+                val focused = index == cast.pickIndex
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 3.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (focused) accent.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.05f))
+                        .border(1.dp, if (focused) accent else Color.Transparent, RoundedCornerShape(12.dp))
+                        .clickable { tap { ThorCast.connect(tv) } }
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                ) {
+                    Icon(Icons.Rounded.Tv, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(tv.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        tv.model?.let { Text(it, color = RemoteMuted, fontSize = 12.sp, maxLines = 1) }
+                    }
+                    if (focused) Text("A", color = accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+            if (cast.devices.isNotEmpty()) {
+                Spacer(Modifier.height(6.dp))
+                Text("▲▼ choose · A cast · B cancel", color = RemoteMuted, fontSize = 11.sp)
+            }
+        }
     }
 }

@@ -1,64 +1,51 @@
 package com.nuvio.app.features.player.dualscreen
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
+import android.net.nsd.NsdManager
+import android.net.nsd.NsdServiceInfo
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.mediarouter.app.MediaRouteChooserDialog
-import androidx.mediarouter.app.MediaRouteControllerDialog
-import androidx.mediarouter.media.MediaRouteSelector
-import com.google.android.gms.cast.CastMediaControlIntent
-import com.google.android.gms.cast.MediaInfo
-import com.google.android.gms.cast.MediaLoadRequestData
-import com.google.android.gms.cast.MediaMetadata
-import com.google.android.gms.cast.MediaSeekOptions
-import com.google.android.gms.cast.MediaStatus
-import com.google.android.gms.cast.framework.CastContext
-import com.google.android.gms.cast.framework.CastOptions
-import com.google.android.gms.cast.framework.CastSession
-import com.google.android.gms.cast.framework.OptionsProvider
-import com.google.android.gms.cast.framework.SessionManagerListener
-import com.google.android.gms.cast.framework.SessionProvider
-import com.google.android.gms.cast.framework.media.CastMediaOptions
-import com.google.android.gms.cast.framework.media.RemoteMediaClient
-import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.GoogleApiAvailability
-import com.google.android.gms.common.api.ApiException
-import com.google.android.gms.common.api.CommonStatusCodes
-import com.google.android.gms.common.images.WebImage
 import com.nuvio.app.features.player.dualscreen.DualScreenSettings.Feature
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.ByteArrayOutputStream
+import java.io.DataInputStream
+import java.io.DataOutputStream
+import java.net.InetSocketAddress
+import java.security.SecureRandom
+import java.security.cert.X509Certificate
+import java.util.concurrent.Executors
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocket
+import javax.net.ssl.TrustManager
+import javax.net.ssl.X509TrustManager
 import kotlin.math.abs
 
 private const val TAG = "NuvioThorCast"
+private const val MEDIA_RECEIVER = "CC1AD845" // Google's Default Media Receiver
+private const val NS_CONNECTION = "urn:x-cast:com.google.cast.tp.connection"
+private const val NS_HEARTBEAT = "urn:x-cast:com.google.cast.tp.heartbeat"
+private const val NS_RECEIVER = "urn:x-cast:com.google.cast.receiver"
+private const val NS_MEDIA = "urn:x-cast:com.google.cast.media"
 
-/** Google Cast setup: Google's Default Media Receiver, so any Chromecast / Google TV can play. */
-class ThorCastOptionsProvider : OptionsProvider {
-    override fun getCastOptions(context: Context): CastOptions =
-        CastOptions.Builder()
-            .setReceiverApplicationId(CastMediaControlIntent.DEFAULT_MEDIA_RECEIVER_APPLICATION_ID)
-            .setStopReceiverApplicationWhenEndingSession(true)
-            .setCastMediaOptions(
-                // Nuvio has its own media session; the Thor's bottom screen is the cast remote.
-                CastMediaOptions.Builder()
-                    .setNotificationOptions(null)
-                    .setMediaSessionEnabled(false)
-                    .build(),
-            )
-            .build()
-
-    override fun getAdditionalSessionProviders(context: Context): List<SessionProvider>? = null
-}
+/** A TV (or Chromecast) found on the Wi-Fi. */
+internal data class CastTv(val id: String, val name: String, val model: String?, val host: String, val port: Int)
 
 internal data class CastUi(
-    val supported: Boolean = false,
+    val supported: Boolean = true,
+    /** The TV list is open on the bottom screen. */
+    val picking: Boolean = false,
+    val devices: List<CastTv> = emptyList(),
+    val pickIndex: Int = 0,
     val connecting: Boolean = false,
     /** Name of the TV, while connected. */
     val deviceName: String? = null,
@@ -72,209 +59,472 @@ internal data class CastUi(
 )
 
 /**
- * Casting from the Thor. The TV plays the stream itself; the bottom screen (touch and the Thor's
- * buttons) controls it. Optionally the Thor keeps playing the same video silently, in sync with the
- * TV, so Ambilight, ring effects and 4D Rumble keep working ("Ambilight while casting").
+ * The Cast protocol (CASTV2), spoken directly: a TLS connection to the TV on port 8009 carrying
+ * length-prefixed protobuf messages with JSON payloads. No Google Play services needed.
+ */
+private class CastChannel(
+    private val host: String,
+    private val port: Int,
+    private val onMessage: (source: String, namespace: String, payload: JSONObject) -> Unit,
+    private val onClosed: (Throwable?) -> Unit,
+) {
+    private var socket: SSLSocket? = null
+    private var output: DataOutputStream? = null
+    @Volatile private var closed = false
+
+    @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
+    fun open() {
+        // Cast devices use self-signed certificates; the connection stays on your own network.
+        val trustAll = object : X509TrustManager {
+            override fun checkClientTrusted(chain: Array<X509Certificate>?, authType: String?) = Unit
+            override fun checkServerTrusted(chain: Array<X509Certificate>?, authType: String?) = Unit
+            override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
+        }
+        val context = SSLContext.getInstance("TLS")
+        context.init(null, arrayOf<TrustManager>(trustAll), SecureRandom())
+        val s = context.socketFactory.createSocket() as SSLSocket
+        s.connect(InetSocketAddress(host, port), 6_000)
+        s.startHandshake()
+        socket = s
+        output = DataOutputStream(s.outputStream)
+        val input = DataInputStream(s.inputStream)
+        Thread({
+            var error: Throwable? = null
+            try {
+                while (!closed) {
+                    val length = input.readInt()
+                    if (length <= 0 || length > 1_000_000) throw IllegalStateException("Bad message length $length")
+                    val bytes = ByteArray(length)
+                    input.readFully(bytes)
+                    decode(bytes)?.let { (source, namespace, payload) ->
+                        runCatching { onMessage(source, namespace, JSONObject(payload)) }
+                    }
+                }
+            } catch (t: Throwable) {
+                error = t
+            }
+            if (!closed) {
+                closed = true
+                runCatching { socket?.close() }
+                onClosed(error)
+            }
+        }, "thor-cast-read").apply { isDaemon = true }.start()
+    }
+
+    @Synchronized
+    fun send(source: String, destination: String, namespace: String, payload: JSONObject) {
+        val out = output ?: return
+        val bytes = encode(source, destination, namespace, payload.toString())
+        out.writeInt(bytes.size)
+        out.write(bytes)
+        out.flush()
+    }
+
+    fun close() {
+        if (closed) return
+        closed = true
+        runCatching { socket?.close() }
+    }
+
+    private fun encode(source: String, destination: String, namespace: String, payload: String): ByteArray {
+        val b = ByteArrayOutputStream()
+        fun varint(value: Int) {
+            var v = value
+            while (v and 0x7F.inv() != 0) {
+                b.write((v and 0x7F) or 0x80)
+                v = v ushr 7
+            }
+            b.write(v)
+        }
+        fun field(tag: Int, text: String) {
+            val bytes = text.toByteArray(Charsets.UTF_8)
+            b.write(tag)
+            varint(bytes.size)
+            b.write(bytes)
+        }
+        b.write(0x08); varint(0)          // protocol_version = CASTV2_1_0
+        field(0x12, source)               // source_id
+        field(0x1A, destination)          // destination_id
+        field(0x22, namespace)            // namespace
+        b.write(0x28); varint(0)          // payload_type = STRING
+        field(0x32, payload)              // payload_utf8
+        return b.toByteArray()
+    }
+
+    private fun decode(bytes: ByteArray): Triple<String, String, String>? {
+        var i = 0
+        fun varint(): Long {
+            var result = 0L
+            var shift = 0
+            while (i < bytes.size) {
+                val b = bytes[i++].toInt() and 0xFF
+                result = result or ((b and 0x7F).toLong() shl shift)
+                if (b and 0x80 == 0) return result
+                shift += 7
+            }
+            return result
+        }
+        var source = ""
+        var namespace = ""
+        var payload: String? = null
+        while (i < bytes.size) {
+            val key = varint().toInt()
+            val fieldNumber = key ushr 3
+            when (key and 7) {
+                0 -> varint()
+                2 -> {
+                    val length = varint().toInt()
+                    if (length < 0 || i + length > bytes.size) return null
+                    val text = String(bytes, i, length, Charsets.UTF_8)
+                    i += length
+                    when (fieldNumber) {
+                        2 -> source = text
+                        4 -> namespace = text
+                        6 -> payload = text
+                    }
+                }
+                5 -> i += 4
+                1 -> i += 8
+                else -> return null
+            }
+        }
+        return payload?.let { Triple(source, namespace, it) }
+    }
+}
+
+/**
+ * Casting from the Thor to a Chromecast, Google TV or Android TV (Nvidia Shield, Sony) on the same
+ * Wi-Fi. The TV plays the stream itself; the bottom screen (touch and the Thor's buttons) controls
+ * it. Optionally the Thor keeps playing the same video silently, in sync with the TV, so Ambilight,
+ * ring effects and 4D Rumble keep working ("Ambilight while casting").
  */
 internal object ThorCast {
     private val main = Handler(Looper.getMainLooper())
-    private var castContext: CastContext? = null
-    private var activity: AppCompatActivity? = null
-    private var session: CastSession? = null
-    private var client: RemoteMediaClient? = null
-    private var loadedUrl: String? = null
-    private var routeSelector: MediaRouteSelector? = null
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "thor-cast").apply { isDaemon = true } }
+    private val senderId = "sender-thor-" + (1000..9999).random()
+    private var appContext: Context? = null
 
     private val mutableUi = MutableStateFlow(CastUi())
     val ui: StateFlow<CastUi> = mutableUi.asStateFlow()
 
-    fun casting(): Boolean = mutableUi.value.casting && client != null
+    // Connection
+    @Volatile private var channel: CastChannel? = null
+    private var device: CastTv? = null
+    private var transportId: String? = null
+    private var sessionId: String? = null
+    private var mediaSessionId: Int? = null
+    private var requestId = 1
+    private var loadedUrl: String? = null
+    private var loadAfterConnect = false
 
-    private var initializing = false
-    private var attempts = 0
-    private var openPickerWhenReady = false
+    // Where the TV is: its last reported position, extrapolated while playing.
+    private var tvPositionMs = 0L
+    private var tvPositionWallMs = 0L
+    private var tvPlaying = false
+
+    fun casting(): Boolean = mutableUi.value.casting && channel != null
 
     fun attach(host: AppCompatActivity) {
-        activity = host
-        initialize(host)
+        appContext = host.applicationContext
     }
 
-    /**
-     * Starts Google Cast. The first start can fail while Google Play services fetches its cast
-     * module, so it retries, and says exactly what went wrong if it keeps failing.
-     */
-    private fun initialize(host: AppCompatActivity) {
-        if (castContext != null || initializing) return
-        initializing = true
-        attempts++
-        val onReady = { context: CastContext ->
-            initializing = false
-            castContext = context
-            routeSelector = MediaRouteSelector.Builder()
-                .addControlCategory(CastMediaControlIntent.categoryForCast(CastMediaControlIntent.DEFAULT_MEDIA_RECEIVER_APPLICATION_ID))
-                .build()
-            context.sessionManager.addSessionManagerListener(sessionListener, CastSession::class.java)
-            mutableUi.update { it.copy(supported = true, message = null) }
-            context.sessionManager.currentCastSession?.let { onConnected(it) }
-            if (openPickerWhenReady) {
-                openPickerWhenReady = false
-                showPicker()
+    fun detach(host: AppCompatActivity) = Unit
+
+    // ---------------------------------------------------------------- finding TVs
+
+    private var nsd: NsdManager? = null
+    private var discovering = false
+    private val resolveQueue = ArrayDeque<NsdServiceInfo>()
+    private var resolving = false
+
+    private val discoveryListener = object : NsdManager.DiscoveryListener {
+        override fun onDiscoveryStarted(serviceType: String) = Unit
+        override fun onDiscoveryStopped(serviceType: String) = Unit
+        override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
+            main.post {
+                discovering = false
+                mutableUi.update { it.copy(message = "Couldn't search the Wi-Fi for TVs (error $errorCode)") }
             }
         }
-        try {
-            CastContext.getSharedInstance(host.applicationContext, ContextCompat.getMainExecutor(host))
-                .addOnSuccessListener { onReady(it) }
-                .addOnFailureListener { error ->
-                    // Older route: the synchronous start, which some Play services versions prefer.
-                    val sync = runCatching {
-                        @Suppress("DEPRECATION")
-                        CastContext.getSharedInstance(host.applicationContext)
-                    }.getOrNull()
-                    if (sync != null) onReady(sync) else failed(host, error)
+        override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) = Unit
+        override fun onServiceFound(info: NsdServiceInfo) {
+            main.post {
+                resolveQueue.addLast(info)
+                resolveNext()
+            }
+        }
+        override fun onServiceLost(info: NsdServiceInfo) {
+            main.post {
+                mutableUi.update { ui -> ui.copy(devices = ui.devices.filterNot { it.id == info.serviceName }) }
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun resolveNext() {
+        val manager = nsd ?: return
+        if (resolving) return
+        val next = resolveQueue.removeFirstOrNull() ?: return
+        resolving = true
+        manager.resolveService(next, object : NsdManager.ResolveListener {
+            override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {
+                main.post {
+                    resolving = false
+                    resolveNext()
                 }
-        } catch (error: Throwable) {
-            failed(host, error)
-        }
+            }
+
+            override fun onServiceResolved(info: NsdServiceInfo) {
+                val address = info.host?.hostAddress
+                val attributes = info.attributes
+                fun text(key: String) = attributes[key]?.let { String(it, Charsets.UTF_8) }?.takeIf { it.isNotBlank() }
+                main.post {
+                    resolving = false
+                    if (address != null) {
+                        val tv = CastTv(
+                            id = info.serviceName,
+                            name = text("fn") ?: info.serviceName.substringBeforeLast('-'),
+                            model = text("md"),
+                            host = address,
+                            port = info.port.takeIf { it > 0 } ?: 8009,
+                        )
+                        mutableUi.update { ui ->
+                            ui.copy(devices = (ui.devices.filterNot { it.id == tv.id } + tv).sortedBy { it.name.lowercase() })
+                        }
+                    }
+                    resolveNext()
+                }
+            }
+        })
     }
 
-    private fun failed(host: AppCompatActivity, error: Throwable) {
-        initializing = false
-        Log.w(TAG, "Cast start failed (attempt $attempts)", error)
-        val play = GoogleApiAvailability.getInstance()
-        val code = play.isGooglePlayServicesAvailable(host)
-        val reason = when {
-            code != ConnectionResult.SUCCESS -> "Google Play services: ${play.getErrorString(code)}"
-            error is ApiException -> "Cast error ${error.statusCode}: ${CommonStatusCodes.getStatusCodeString(error.statusCode)}"
-            else -> "${error.javaClass.simpleName}${error.message?.let { ": " + it.take(140) } ?: ""}"
-        }
-        mutableUi.update { it.copy(supported = true, message = "Casting couldn't start ($reason). Retrying…") }
-        if (code != ConnectionResult.SUCCESS && play.isUserResolvableError(code)) {
-            // Let Android update / enable Play services (it shows its own prompt on the top screen).
-            runCatching { play.makeGooglePlayServicesAvailable(host) }
-        }
-        // Try again shortly; the cast module may still be downloading.
-        if (attempts < 6) main.postDelayed({ activity?.let { initialize(it) } }, 5_000L * attempts)
-        else mutableUi.update { it.copy(message = "Casting couldn't start ($reason). Restart the app to try again.") }
+    private fun startDiscovery() {
+        val context = appContext ?: return
+        if (discovering) return
+        val manager = nsd ?: (context.getSystemService(Context.NSD_SERVICE) as? NsdManager)?.also { nsd = it } ?: return
+        discovering = true
+        runCatching { manager.discoverServices("_googlecast._tcp", NsdManager.PROTOCOL_DNS_SD, discoveryListener) }
+            .onFailure {
+                discovering = false
+                mutableUi.update { ui -> ui.copy(message = "Couldn't search the Wi-Fi for TVs") }
+            }
     }
 
-    fun detach(host: AppCompatActivity) {
-        if (activity === host) activity = null
+    private fun stopDiscovery() {
+        if (!discovering) return
+        discovering = false
+        runCatching { nsd?.stopServiceDiscovery(discoveryListener) }
+        resolveQueue.clear()
+        resolving = false
     }
 
-    /** Pick a TV, or (when connected) see it and disconnect. Opens on the top screen. */
+    // ---------------------------------------------------------------- picker
+
+    /** Opens the TV list on the bottom screen and searches the Wi-Fi. */
     fun showPicker() {
-        val host = activity ?: return
-        val selector = routeSelector
-        if (castContext == null || selector == null) {
-            // Not started yet: start now and open the TV list as soon as it's ready.
-            openPickerWhenReady = true
-            attempts = 0
-            mutableUi.update { it.copy(message = "Starting casting…") }
-            initialize(host)
+        mutableUi.update { it.copy(picking = true, pickIndex = 0, message = null) }
+        startDiscovery()
+    }
+
+    fun closePicker() {
+        mutableUi.update { it.copy(picking = false) }
+        stopDiscovery()
+    }
+
+    fun movePick(delta: Int) = mutableUi.update { ui ->
+        if (ui.devices.isEmpty()) ui else ui.copy(pickIndex = (ui.pickIndex + delta).coerceIn(0, ui.devices.lastIndex))
+    }
+
+    fun choosePick() {
+        val ui = mutableUi.value
+        ui.devices.getOrNull(ui.pickIndex)?.let { connect(it) }
+    }
+
+    /** The cast button: open the TV list, or send this video if a TV is already connected. */
+    fun castOrPick() {
+        if (channel != null && !casting()) loadCurrent() else showPicker()
+    }
+
+    // ---------------------------------------------------------------- connection
+
+    fun connect(tv: CastTv) {
+        closePicker()
+        disconnect(silent = true)
+        device = tv
+        loadAfterConnect = DualScreenBridge.state.value != null
+        mutableUi.update { it.copy(connecting = true, deviceName = tv.name, message = null) }
+        io.execute {
+            try {
+                val newChannel = CastChannel(tv.host, tv.port, ::onMessage) { error -> main.post { onClosed(error) } }
+                newChannel.open()
+                channel = newChannel
+                send("receiver-0", NS_CONNECTION, JSONObject().put("type", "CONNECT"))
+                send("receiver-0", NS_RECEIVER, request("LAUNCH").put("appId", MEDIA_RECEIVER))
+                main.post { main.removeCallbacks(heartbeat); main.postDelayed(heartbeat, 5_000) }
+            } catch (error: Throwable) {
+                Log.w(TAG, "Connect failed", error)
+                main.post {
+                    channel = null
+                    mutableUi.update {
+                        it.copy(connecting = false, deviceName = null, message = "Couldn't connect to ${tv.name} (${error.javaClass.simpleName})")
+                    }
+                }
+            }
+        }
+    }
+
+    private fun request(type: String): JSONObject = JSONObject().put("type", type).put("requestId", requestId++)
+
+    private fun send(destination: String, namespace: String, payload: JSONObject) {
+        val c = channel ?: return
+        io.execute {
+            runCatching { c.send(senderId, destination, namespace, payload) }
+                .onFailure { Log.w(TAG, "Send failed", it) }
+        }
+    }
+
+    private val heartbeat = object : Runnable {
+        override fun run() {
+            if (channel == null) return
+            send("receiver-0", NS_HEARTBEAT, JSONObject().put("type", "PING"))
+            transportId?.let { send(it, NS_MEDIA, request("GET_STATUS")) }
+            main.postDelayed(this, 5_000)
+        }
+    }
+
+    private val ticker = object : Runnable {
+        override fun run() {
+            if (!casting()) return
+            mutableUi.update { it.copy(positionMs = currentTvPositionMs()) }
+            main.postDelayed(this, 500)
+        }
+    }
+
+    /** Messages arrive on the reading thread. */
+    private fun onMessage(source: String, namespace: String, payload: JSONObject) {
+        val type = payload.optString("type")
+        if (namespace == NS_HEARTBEAT && type == "PING") {
+            send(source, NS_HEARTBEAT, JSONObject().put("type", "PONG"))
             return
         }
-        if (session?.isConnected == true) {
-            MediaRouteControllerDialog(host).show()
-        } else {
-            MediaRouteChooserDialog(host).apply { setRouteSelector(selector) }.show()
+        main.post {
+            when {
+                namespace == NS_RECEIVER && type == "RECEIVER_STATUS" -> onReceiverStatus(payload)
+                namespace == NS_CONNECTION && type == "CLOSE" -> onClosed(null)
+                namespace == NS_MEDIA && type == "MEDIA_STATUS" -> onMediaStatus(payload)
+                namespace == NS_MEDIA && (type == "LOAD_FAILED" || type == "LOAD_CANCELLED" || type == "INVALID_REQUEST" || type == "ERROR") -> {
+                    loadedUrl = null
+                    val wasCasting = mutableUi.value.casting
+                    mutableUi.update {
+                        it.copy(casting = false, buffering = false, message = "${it.deviceName ?: "The TV"} couldn't play this source. Try another source (MP4 / H.264 works best).")
+                    }
+                    if (wasCasting) CastMirror.onCastEnded(tvPositionMs, true)
+                }
+            }
         }
     }
 
-    /** Called when the cast button is pressed: connect, or send this video if already connected. */
-    fun castOrPick() {
-        if (session?.isConnected == true && !casting()) loadCurrent() else showPicker()
-    }
-
-    fun stopCasting() {
-        castContext?.sessionManager?.endCurrentSession(true)
-    }
-
-    // ---------------------------------------------------------------- session
-
-    private val sessionListener = object : SessionManagerListener<CastSession> {
-        override fun onSessionStarting(session: CastSession) {
-            mutableUi.update { it.copy(connecting = true, message = null) }
+    private fun onReceiverStatus(payload: JSONObject) {
+        val apps = payload.optJSONObject("status")?.optJSONArray("applications") ?: JSONArray()
+        var app: JSONObject? = null
+        for (i in 0 until apps.length()) {
+            val candidate = apps.optJSONObject(i) ?: continue
+            if (candidate.optString("appId") == MEDIA_RECEIVER) app = candidate
         }
-
-        override fun onSessionStarted(session: CastSession, sessionId: String) = onConnected(session)
-        override fun onSessionResumed(session: CastSession, wasSuspended: Boolean) = onConnected(session)
-        override fun onSessionResuming(session: CastSession, sessionId: String) {
-            mutableUi.update { it.copy(connecting = true) }
+        if (app == null) {
+            // Our player closed on the TV (or someone else started casting).
+            if (transportId != null) onClosed(null)
+            return
         }
-
-        override fun onSessionStartFailed(session: CastSession, error: Int) {
-            mutableUi.update { it.copy(connecting = false, message = "Couldn't connect to the TV") }
-        }
-
-        override fun onSessionResumeFailed(session: CastSession, error: Int) {
+        val transport = app.optString("transportId")
+        sessionId = app.optString("sessionId")
+        if (transport.isNotEmpty() && transport != transportId) {
+            transportId = transport
+            send(transport, NS_CONNECTION, JSONObject().put("type", "CONNECT"))
             mutableUi.update { it.copy(connecting = false) }
+            if (loadAfterConnect) {
+                loadAfterConnect = false
+                loadCurrent()
+            }
         }
-
-        override fun onSessionEnding(session: CastSession) = Unit
-        override fun onSessionEnded(session: CastSession, error: Int) = onDisconnected()
-        override fun onSessionSuspended(session: CastSession, reason: Int) = Unit
     }
 
-    private fun onConnected(newSession: CastSession) {
-        session = newSession
-        val remote = newSession.remoteMediaClient
-        client?.unregisterCallback(clientCallback)
-        client?.removeProgressListener(progressListener)
-        client = remote
-        remote?.registerCallback(clientCallback)
-        remote?.addProgressListener(progressListener, 500)
-        mutableUi.update {
-            it.copy(connecting = false, deviceName = newSession.castDevice?.friendlyName ?: "TV", message = null)
+    private fun onMediaStatus(payload: JSONObject) {
+        val status = payload.optJSONArray("status")?.optJSONObject(0) ?: return
+        mediaSessionId = status.optInt("mediaSessionId").takeIf { it > 0 } ?: mediaSessionId
+        val state = status.optString("playerState")
+        val idleReason = status.optString("idleReason")
+        if (status.has("currentTime")) {
+            tvPositionMs = (status.optDouble("currentTime", 0.0) * 1000).toLong()
+            tvPositionWallMs = SystemClock.elapsedRealtime()
         }
-        // Something playing on the Thor: send it to the TV right away.
-        if (DualScreenBridge.state.value != null && !casting()) loadCurrent()
-    }
-
-    private fun onDisconnected() {
-        val ui = mutableUi.value
-        val wasCasting = ui.casting
-        client?.unregisterCallback(clientCallback)
-        client?.removeProgressListener(progressListener)
-        client = null
-        session = null
-        loadedUrl = null
-        mutableUi.value = CastUi(supported = castContext != null)
-        if (wasCasting) CastMirror.onCastEnded(ui.positionMs, ui.playing)
-    }
-
-    private val clientCallback = object : RemoteMediaClient.Callback() {
-        override fun onStatusUpdated() = refreshStatus()
-    }
-
-    private val progressListener = RemoteMediaClient.ProgressListener { progressMs, durationMs ->
-        mutableUi.update { it.copy(positionMs = progressMs, durationMs = durationMs.takeIf { d -> d > 0 } ?: it.durationMs) }
-    }
-
-    private fun refreshStatus() {
-        val remote = client ?: return
-        val status = remote.mediaStatus
-        val state = remote.playerState
-        val idleError = state == MediaStatus.PLAYER_STATE_IDLE && remote.idleReason == MediaStatus.IDLE_REASON_ERROR
+        tvPlaying = state == "PLAYING"
+        val duration = status.optJSONObject("media")?.optDouble("duration", 0.0)?.let { (it * 1000).toLong() } ?: 0L
+        if (state == "IDLE" && idleReason == "ERROR") {
+            loadedUrl = null
+            mutableUi.update {
+                it.copy(casting = false, buffering = false, message = "${it.deviceName ?: "The TV"} couldn't play this source. Try another source (MP4 / H.264 works best).")
+            }
+            CastMirror.onCastEnded(tvPositionMs, false)
+            return
+        }
         mutableUi.update {
             it.copy(
-                positionMs = remote.approximateStreamPosition,
-                durationMs = remote.streamDuration.takeIf { d -> d > 0 } ?: it.durationMs,
-                playing = state == MediaStatus.PLAYER_STATE_PLAYING,
-                buffering = state == MediaStatus.PLAYER_STATE_BUFFERING || state == MediaStatus.PLAYER_STATE_LOADING,
-                message = if (idleError) "The TV couldn't play this source. Try another source (MP4 / H.264 works best)." else it.message,
-                casting = it.casting && status != null && !idleError,
+                positionMs = currentTvPositionMs(),
+                durationMs = duration.takeIf { d -> d > 0 } ?: it.durationMs,
+                playing = tvPlaying,
+                buffering = state == "BUFFERING" || state == "LOADING",
             )
         }
-        if (idleError) {
-            loadedUrl = null
-            CastMirror.onCastEnded(mutableUi.value.positionMs, false)
-        }
     }
+
+    private fun onClosed(error: Throwable?) {
+        if (channel == null && device == null) return
+        if (error != null) Log.w(TAG, "Connection closed", error)
+        val ui = mutableUi.value
+        val wasCasting = ui.casting
+        val lastPosition = currentTvPositionMs()
+        // Closed after anything already queued (like the STOP below) has gone out.
+        val closing = channel
+        io.execute { closing?.close() }
+        channel = null
+        device = null
+        transportId = null
+        sessionId = null
+        mediaSessionId = null
+        loadedUrl = null
+        main.removeCallbacks(heartbeat)
+        main.removeCallbacks(ticker)
+        mutableUi.value = CastUi(
+            devices = ui.devices,
+            message = if (error != null && wasCasting) "Lost the connection to ${ui.deviceName ?: "the TV"}" else null,
+        )
+        if (wasCasting) CastMirror.onCastEnded(lastPosition, tvPlaying)
+    }
+
+    private fun disconnect(silent: Boolean) {
+        if (channel == null) return
+        sessionId?.let { send("receiver-0", NS_RECEIVER, request("STOP").put("sessionId", it)) }
+        if (silent) {
+            val closing = channel
+            io.execute { closing?.close() }
+            channel = null
+            device = null
+            transportId = null
+        }
+        onClosed(null)
+    }
+
+    fun stopCasting() = disconnect(silent = false)
 
     // ---------------------------------------------------------------- loading
 
     fun loadCurrent() {
-        val remote = client ?: return
+        val transport = transportId
+        if (channel == null || transport == null) {
+            showPicker()
+            return
+        }
         val state = DualScreenBridge.state.value ?: return
         val url = state.castUrl
         if (url.isNullOrBlank()) {
@@ -288,42 +538,39 @@ internal object ThorCast {
             }
             return
         }
-        val metadata = MediaMetadata(if (state.episodeLabel != null) MediaMetadata.MEDIA_TYPE_TV_SHOW else MediaMetadata.MEDIA_TYPE_MOVIE).apply {
-            putString(MediaMetadata.KEY_TITLE, state.title)
-            state.episodeLabel?.let { putString(MediaMetadata.KEY_SUBTITLE, it) }
-            state.artworkUrl?.let { runCatching { addImage(WebImage(Uri.parse(it))) } }
-        }
         val live = state.liveChannelKey != null
-        val info = MediaInfo.Builder(url)
-            .setStreamType(if (live) MediaInfo.STREAM_TYPE_LIVE else MediaInfo.STREAM_TYPE_BUFFERED)
-            .setContentType(contentTypeFor(url))
-            .setMetadata(metadata)
-            .apply { if (!live && state.durationMs > 0) setStreamDuration(state.durationMs) }
-            .build()
+        val metadata = JSONObject()
+            .put("metadataType", if (state.episodeLabel != null) 2 else 1)
+            .put("title", state.title)
+        state.episodeLabel?.let { metadata.put("subtitle", it) }
+        state.artworkUrl?.let { metadata.put("images", JSONArray().put(JSONObject().put("url", it))) }
+        val media = JSONObject()
+            .put("contentId", url)
+            .put("contentUrl", url)
+            .put("streamType", if (live) "LIVE" else "BUFFERED")
+            .put("contentType", contentTypeFor(url))
+            .put("metadata", metadata)
+        if (!live && state.durationMs > 0) media.put("duration", state.durationMs / 1000.0)
         val startAt = if (live) 0L else state.positionMs.coerceAtLeast(0L)
-        val request = MediaLoadRequestData.Builder()
-            .setMediaInfo(info)
-            .setAutoplay(true)
-            .setCurrentTime(startAt)
-            .build()
+        val load = request("LOAD")
+            .put("sessionId", sessionId)
+            .put("media", media)
+            .put("autoplay", true)
+            .put("currentTime", startAt / 1000.0)
         val warning = when {
             state.castSeparateAudio -> "This source has separate audio, so the TV may play it silent."
             state.castNeedsHeaders -> "This source needs extra sign-in details the TV can't send; if it doesn't start, try another source."
             else -> null
         }
         loadedUrl = url
-        mutableUi.update { it.copy(casting = true, positionMs = startAt, durationMs = state.durationMs, buffering = true, message = warning) }
+        tvPositionMs = startAt
+        tvPositionWallMs = SystemClock.elapsedRealtime()
+        tvPlaying = false
+        mutableUi.update { it.copy(casting = true, positionMs = startAt, durationMs = state.durationMs, buffering = true, playing = false, message = warning) }
+        send(transport, NS_MEDIA, load)
         CastMirror.onCastStarted(state)
-        remote.load(request).setResultCallback { result ->
-            if (!result.status.isSuccess) {
-                Log.w(TAG, "Load failed: ${result.status}")
-                loadedUrl = null
-                mutableUi.update {
-                    it.copy(casting = false, message = "The TV couldn't open this source. Try another source (MP4 / H.264 works best).")
-                }
-                CastMirror.onCastEnded(startAt, true)
-            }
-        }
+        main.removeCallbacks(ticker)
+        main.post(ticker)
     }
 
     private fun contentTypeFor(url: String): String {
@@ -345,23 +592,41 @@ internal object ThorCast {
 
     // ---------------------------------------------------------------- control
 
+    private fun mediaCommand(type: String, extra: JSONObject.() -> Unit = {}) {
+        val transport = transportId ?: return
+        val session = mediaSessionId ?: return
+        send(transport, NS_MEDIA, request(type).put("mediaSessionId", session).apply(extra))
+    }
+
     fun togglePlayback() {
-        client?.togglePlayback()
+        if (tvPlaying) {
+            tvPositionMs = currentTvPositionMs()
+            tvPositionWallMs = SystemClock.elapsedRealtime()
+            tvPlaying = false
+            mediaCommand("PAUSE")
+        } else {
+            tvPositionWallMs = SystemClock.elapsedRealtime()
+            tvPlaying = true
+            mediaCommand("PLAY")
+        }
+        mutableUi.update { it.copy(playing = tvPlaying) }
     }
 
     fun seekTo(positionMs: Long) {
-        val remote = client ?: return
         val target = positionMs.coerceAtLeast(0L)
-        remote.seek(MediaSeekOptions.Builder().setPosition(target).build())
+        mediaCommand("SEEK") { put("currentTime", target / 1000.0) }
+        tvPositionMs = target
+        tvPositionWallMs = SystemClock.elapsedRealtime()
         mutableUi.update { it.copy(positionMs = target) }
         CastMirror.onTvSeek(target)
     }
 
     fun seekBy(offsetMs: Long) = seekTo(currentTvPositionMs() + offsetMs)
 
-    fun currentTvPositionMs(): Long = client?.approximateStreamPosition ?: mutableUi.value.positionMs
+    fun currentTvPositionMs(): Long =
+        if (tvPlaying) tvPositionMs + (SystemClock.elapsedRealtime() - tvPositionWallMs) else tvPositionMs
 
-    fun tvPlaying(): Boolean = client?.playerState == MediaStatus.PLAYER_STATE_PLAYING
+    fun tvPlaying(): Boolean = tvPlaying
 
     /** The remote's actions while casting: playback goes to the TV, the rest stays on the Thor. */
     fun actionsFor(local: DualScreenPlayerActions?): DualScreenPlayerActions? {

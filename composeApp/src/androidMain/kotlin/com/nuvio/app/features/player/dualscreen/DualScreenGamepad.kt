@@ -204,6 +204,19 @@ internal object DualScreenGamepad {
         }
 
         // Search open on the main screen: the controller types on the bottom-screen keyboard.
+        // The TV list is open: the D-pad picks a TV.
+        if (ThorCast.ui.value.picking) {
+            val used = when (code) {
+                KeyEvent.KEYCODE_DPAD_UP -> { ThorCast.movePick(-1); true }
+                KeyEvent.KEYCODE_DPAD_DOWN -> { ThorCast.movePick(1); true }
+                KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER -> { if (event.repeatCount == 0) ThorCast.choosePick(); true }
+                KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> { ThorCast.closePicker(); true }
+                else -> false
+            }
+            if (used) consumedDownKeys += code
+            return used
+        }
+
         if (DualScreenKeyboard.visible()) {
             val typing = DualScreenKeyboard.ui.value.controllerTyping
             val repeating = event.repeatCount > 0
