@@ -1026,16 +1026,18 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       plays on the TV never reach it. `Innertube.adoptSessionScope` (which Google account in the sign-in cookie
       requests act as) has no caller either. Wire them up, or remove them.
 
-- [ ] WeTrakr sign-in: `ExtraTrackersViewModel.onWeTrakrOpened` is the only caller of
+- [x] WeTrakr sign-in: `ExtraTrackersViewModel.onWeTrakrOpened` is the only caller of
       `WeTrakrAccount.resumePolling`, and nothing calls it, so a pending sign-in may not resume polling when
       the screen is reopened. Wire it to the screen opening, or remove both. Also
       `WeTrakrWrites.currentStatus` (a title's status on your WeTrakr lists, read from the synced copy) has no
       caller, nor at the merge.
+      Dec 14: gone; WeTrakr left with the move to the new base.
 
 - [ ] Live TV, three things with nothing wired to them: the guide's channel menu takes an `onSearch` that
       opens Nuvio search limited to live channels (`LiveTvSearchBridge.GUIDE`), but the menu has no Search
       item; `LiveTvSettingsViewModel.restoreFromFile` (restore a backup from a .json file) has no caller; and
-      `LiveTvViewModel.rememberPriority` (which channels to fill in first next time) has no caller. Wire each
+      `LiveTvViewModel.rememberPriority` (which channels to fill in first next time) has no caller. Dec 14: only the
+      Search item is left; `restoreFromFile` is gone and the guide now remembers its priority channels. Wire each
       up, or remove it.
 
 - [ ] Classic Home trailer previews: `ContentCard` takes `onRequestTrailerPreview` (Classic Home and the folder
@@ -1047,11 +1049,12 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       and the library logo backfill (`LibraryRepositoryImpl.hydrateLibraryLogos`, its `hydratedLogoIds` and
       `LibraryPreferences.updateLogo`), which nothing calls. Neither had a caller at the merge either. Wire them up, or remove them.
 
-- [ ] Network folder pieces with nothing hooked up (none had a caller at the merge either):
+- [x] Network folder pieces with nothing hooked up (none had a caller at the merge either):
       `NetworkFolderStore.bindSync` keeps the recordings network folder in step with the synced copy across
       devices; `SmbClient.listShares` lists a server's shares "so the setup dialog can offer them";
       `SmbClient.downloadTree` and `sizeOfTree` copy a recording folder down from the share. Wire them up, or
       remove them.
+      Dec 14: wired on the new base: `LiveTvRecorder` calls `bindSync`, the folder dialog lists shares; `downloadTree` is gone.
 
 - [ ] Multiview pane show times: `MultiviewPane` takes `now` and `use24h` (the screen passes its minute clock
       and the 24-hour setting, "for the panes' on now and progress"), and `multiviewShowTimes` formats a show's
@@ -1068,9 +1071,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       it (nor at the merge), so changes arrive only at the usual startup and periodic syncs. Wire it to a
       realtime subscription, or remove it and what only it reaches (such as `pullRealtimeAddons`).
 
-- [ ] Downloads, hold OK on an episode: the downloads dialog passes `onLongClick = { onDelete(episode) }` to
+- [x] Downloads, hold OK on an episode: the downloads dialog passes `onLongClick = { onDelete(episode) }` to
       `DownloadEpisodeRow`, which never uses it, so holding OK on an episode does not delete it. Hook it to the
       row's long press, or drop it.
+      Dec 14: gone on the new base (no `DownloadEpisodeRow`).
 
 - [ ] Profile PIN badge: `ProfileGrid` takes `profilePinEnabled` (which profiles have a PIN) and the profile
       screen passes it down, but the grid never draws anything from it, so PIN-protected profiles look like any
@@ -1089,9 +1093,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       `generateSyncCode`, `getSyncCode` and `claimSyncCode`) are complete, and `Screen` declares their routes, but no
       route is registered and nothing opens them (nor at the merge). Wire them into Account, or remove them.
 
-- [ ] VPN recovery: `MultiviewPlaybackSession` and `SportsProbeHost` listen for `VpnPlaybackProtection`'s
+- [x] VPN recovery: `MultiviewPlaybackSession` and `SportsProbeHost` listen for `VpnPlaybackProtection`'s
       connection-recovered events, but nothing calls `connectionRecovered()` (nor at the merge), so they never fire.
       Call it where the tunnel carries traffic again, or remove the listeners.
+      Dec 14: wired on the new base (`VpnConnectionService` calls `connectionRecovered()`).
 
 - [ ] VPN home bypass: `NetworkFolderStore` saves the recordings folder's host with `VpnHomeBypass.set` so the
       Full app VPN reaches it directly, but nothing reads `VpnHomeBypass.hosts` (its own comment says the routing
@@ -1116,9 +1121,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       - Smaller: `currentSort` (for the Sort button), `allCategories` (Manage visibility), `selectKind`,
         `OnDemandRepository.awaitContentCheck`.
 
-- [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
+- [x] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
       synced, so remove it with care.
+      Dec 14: gone; Curio left with the move to the new base.
 
 - [ ] Found Dec 14 in our files (Step 4), features with nothing wired to them:
       - Music: the song and download rows take `isPlaying` and never show it (`MusicComponents`, `MusicDownloadsScreen`);
