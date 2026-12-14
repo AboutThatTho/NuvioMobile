@@ -1196,7 +1196,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Unit tests failing on `1.2.6`** (Dec 13; the same with and without the day's changes, so from the Dec 10 base update):
 
-Dec 14: 40 → 0. A full run passes (RecordingStartTest still left out, see below). Fixed: Robolectric tests get the
+Dec 14: 40 → 0. A full run passes, RecordingStartTest included. Fixed: Robolectric tests get the
 app's resources (and a plain Application), mock contexts have no external files folder, backup and sync tests install
 SharingPolicy as the app does, Sports tests set up SportsStrings (two only passed after an earlier test had), tests
 updated where the base changed on purpose (shared Sports preview return, keep() since beta.6.2, mangled
@@ -1204,7 +1204,8 @@ buildChannels, per-profile Sports switch, performance settings that don't sync u
 observer retries an export refused mid-restore (also the flaky timeout below). App fixes found this way: Score Delay's
 English wording, and Sports guide-title exclusions in Polish (they looked for the English "Guide: ").
 
-- [ ] `RecordingStartTest` hangs even on its own (more than 10 minutes, `OutOfMemoryError`); left out of the run.
+- [x] (Dec 14) `RecordingStartTest` hangs even on its own (more than 10 minutes, `OutOfMemoryError`); left out of the run.
+      Fixed: its SportsRepository mock had no answer for `settings`; it passes and is back in the full run.
       It drives `LiveTvViewModel.startRecording` under `runTest`.
 - [ ] Sports (20 tests): `SportsKnownChannelsTest` (6, a MockK setup), `SportsMatcherPlaybackTest` (2),
       `SportsChannelIndexTest`, `SportsGuideTitleExclusionsTest`, `SportsLiveTableTest`, `SportsMatchIncidentsTest`,
