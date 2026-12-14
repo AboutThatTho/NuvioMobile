@@ -117,6 +117,19 @@ data class Side(
 
 enum class GameState { PRE, LIVE, POST, OFF }
 
+/** A live baseball game's moment: the count, outs, who's on base, and who's batting and pitching. */
+data class Diamond(
+    val balls: Int,
+    val strikes: Int,
+    val outs: Int,
+    val first: Boolean,
+    val second: Boolean,
+    val third: Boolean,
+    val batter: String? = null,
+    val pitcher: String? = null,
+    val lastPlay: String? = null,
+)
+
 /** One line of a race result or leaderboard: "1", "Kyle Larson", "-12" (golf) or null. */
 data class Standing(val pos: String, val name: String, val detail: String?)
 
@@ -159,7 +172,9 @@ data class SportsEvent(
     /** A few lines about the event (wrestling shows, from TheSportsDB). */
     val about: String? = null,
     /** A race weekend's sessions, in time order (the event itself is the next or live one). */
-    val sessions: List<EventSession> = emptyList()
+    val sessions: List<EventSession> = emptyList(),
+    /** Baseball, live: the count, outs, runners, batter and pitcher. */
+    val diamond: Diamond? = null
 ) {
     val sides: List<Side> get() = listOfNotNull(away, home)
     val hasScore: Boolean get() = (state == GameState.LIVE || state == GameState.POST) && sides.size == 2 && sides.all { !it.score.isNullOrBlank() }

@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 internal enum class RemoteTab(val label: String) {
+    Game("Game"),
     Channels("Channels"),
     Guide("Guide"),
     Subtitles("Subtitles"),
@@ -70,7 +71,15 @@ internal fun lineupRows(): List<LineupRow> = buildList {
 /** Tabs for what's playing: Live TV gets its channel list and guide, and no Info tab. */
 internal fun tabsFor(state: DualScreenPlayerState?): List<RemoteTab> =
     if (state?.liveChannelKey != null) {
-        listOf(RemoteTab.Channels, RemoteTab.Guide, RemoteTab.Subtitles, RemoteTab.Audio, RemoteTab.More)
+        // A game on this channel: its own tab first.
+        listOfNotNull(
+            RemoteTab.Game.takeIf { DualScreenSports.gameFor(state.liveChannelKey) != null },
+            RemoteTab.Channels,
+            RemoteTab.Guide,
+            RemoteTab.Subtitles,
+            RemoteTab.Audio,
+            RemoteTab.More,
+        )
     } else {
         listOfNotNull(
             RemoteTab.Subtitles,
@@ -406,7 +415,7 @@ internal object DualScreenGamepad {
             DualScreenLiveTv.channelsFor(mutableUi.value.liveGroupId, state.liveChannelKey).size
         RemoteTab.Subtitles -> 1 + state.subtitleTracks.size
         RemoteTab.Audio -> state.audioTracks.size
-        RemoteTab.Info -> 0
+        RemoteTab.Info, RemoteTab.Game -> 0
         RemoteTab.Lineup -> lineupRows().size
         RemoteTab.More -> moreEntries(state).size
     }
@@ -424,7 +433,7 @@ internal object DualScreenGamepad {
                 else state.subtitleTracks.getOrNull(index - 1)?.let { actions.selectSubtitle(it.key) }
             }
             RemoteTab.Audio -> state.audioTracks.getOrNull(index)?.let { actions.selectAudio(it.key) }
-            RemoteTab.Info -> Unit
+            RemoteTab.Info, RemoteTab.Game -> Unit
             RemoteTab.Lineup -> lineupRows().getOrNull(index)?.run?.invoke()
             RemoteTab.More -> moreEntries(state).getOrNull(index)?.run?.invoke(actions)
         }

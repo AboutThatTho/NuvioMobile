@@ -852,6 +852,33 @@ internal class SportsFeeds {
                 }
             }?.takeIf { state == GameState.LIVE }
 
+            // Baseball: the count, outs and runners (ESPN gives runners as true/false or as a player).
+            val diamond = if (league.sport == Sport.BASEBALL && state == GameState.LIVE) {
+                comp?.optJSONObject("situation")?.let { s ->
+                    fun on(key: String) = when (val v = s.opt(key)) {
+                        is Boolean -> v
+                        is JSONObject -> true
+                        else -> false
+                    }
+                    fun who(key: String) = s.optJSONObject(key)?.let { p ->
+                        p.optJSONObject("athlete")?.let { it.str("shortName") ?: it.str("displayName") } ?: p.str("summary")
+                    }
+                    Diamond(
+                        balls = s.optInt("balls", 0),
+                        strikes = s.optInt("strikes", 0),
+                        outs = s.optInt("outs", 0),
+                        first = on("onFirst"),
+                        second = on("onSecond"),
+                        third = on("onThird"),
+                        batter = who("batter"),
+                        pitcher = who("pitcher"),
+                        lastPlay = s.optJSONObject("lastPlay")?.str("text"),
+                    )
+                }
+            } else {
+                null
+            }
+
             val sep = if (league.sport.homeFirst) " v " else " at "
             val title = if (league.sport.homeFirst) "${h.team.name}$sep${a.team.name}" else "${a.team.name}$sep${h.team.name}"
             return SportsEvent(
@@ -868,7 +895,8 @@ internal class SportsFeeds {
                 broadcasts = broadcasts.toList(),
                 situation = situation,
                 progress = progress,
-                espnId = espnId
+                espnId = espnId,
+                diamond = diamond
             )
         }
 

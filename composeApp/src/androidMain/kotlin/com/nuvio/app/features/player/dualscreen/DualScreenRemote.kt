@@ -123,6 +123,12 @@ internal fun DualScreenRemote(
         if (pad.tab !in tabs || isLive) DualScreenGamepad.selectTab(tabs.first())
         if (!isLive) DualScreenGamepad.selectLiveGroup(null)
     }
+    // A game turns up on the channel (or the channel changes to one): show it; gone: leave its tab.
+    val hasGame = RemoteTab.Game in tabs
+    LaunchedEffect(hasGame, state.liveChannelKey) {
+        if (hasGame) DualScreenGamepad.selectTab(RemoteTab.Game)
+        else if (pad.tab == RemoteTab.Game) DualScreenGamepad.selectTab(tabs.first())
+    }
     LaunchedEffect(state.liveChannelKey) {
         DualScreenLiveTv.onChannelChanged(state.liveChannelKey)
     }
@@ -316,6 +322,7 @@ internal fun DualScreenRemote(
                         }
                     }
                     RemoteTab.Info -> InfoPanel(state = state)
+                    RemoteTab.Game -> state.liveChannelKey?.let { key -> SportsGamePanel(channelKey = key, accent = accent) }
                     RemoteTab.Lineup -> LineupPanel(
                         focusedIndex = focusedIndex,
                         accent = accent,
