@@ -605,7 +605,7 @@ fun MultiviewScreen(
                 enabled = fullPane != null || paneHasVideo(state.focusedPane)) {
                 showFullScreen(if (fullPane != null) null else state.focusedPane)
             }
-            MultiviewChip("Exit", onClick = onBack)
+            MultiviewChip(stringResource(R.string.iptv_bar_mv_exit), onClick = onBack)
             MultiviewBarDivider()
             LiveText(if (soundPaused) "Paused" else "Sound: P${state.focusedPane + 1}",
                 size = 11.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(end = 6.dp))

@@ -822,7 +822,7 @@ private fun ChannelsPanel(
                             LiveText(ch.name, color = colors.text, size = osp(15f), modifier = Modifier.weight(1f, fill = false), marquee = isFocused && i == restingIndex)
                             if (ch.catchup != null) {
                                 Spacer(Modifier.width(4.dp))
-                                Icon(androidx.compose.material.icons.Icons.Default.History, contentDescription = "Catch-up", tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(odp(13f)))
+                                Icon(androidx.compose.material.icons.Icons.Default.History, contentDescription = stringResource(R.string.iptv_bar_catchup), tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(odp(13f)))
                             }
                             if (ch.key in favorites) LiveText("  ★", color = NuvioTheme.colors.Rating, size = osp(12f))
                         }

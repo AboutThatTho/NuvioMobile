@@ -152,7 +152,7 @@ internal fun TopPlayersPanel(
                                 Box(Modifier.weight(lw).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(colorOf(leftId).copy(alpha = if (lBright) 1f else 0.45f)))
                                 Box(Modifier.weight(1f - lw).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(colorOf(rightId).copy(alpha = if (rBright) 1f else 0.45f)))
                             }
-                            if (lv != null && rv != null && lv == rv) LiveText("tied", color = SportsLook.Dim, size = 8.sp, modifier = Modifier.padding(top = 2.dp))
+                            if (lv != null && rv != null && lv == rv) LiveText(sportsText(R.string.iptv_bar_tied), color = SportsLook.Dim, size = 8.sp, modifier = Modifier.padding(top = 2.dp))
                         }
                         LeaderSide(r, rightId, true, rBright, colorOf(r?.teamId ?: rightId), r?.let { photoOf(it.teamId, it.name, it.photo) }, Modifier.weight(1f)) { r?.let { pick(it) } }
                     }

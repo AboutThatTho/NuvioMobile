@@ -1090,7 +1090,7 @@ private fun WideCard(
                 }
                 Box(Modifier.align(Alignment.TopEnd).padding(7.dp)) {
                     when {
-                        onNow -> LiveTag("LIVE", LIVE_RED, Color.White)
+                        onNow -> LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
                         e.watched -> LiveTag("✓", Color.Black.copy(alpha = 0.78f), Color.White)
                         e.tags.isNotEmpty() -> TagChip(e.tags.first())
                         else -> Unit
@@ -1209,7 +1209,7 @@ private fun GameArt(e: CalendarEntry, use24h: Boolean, big: Boolean, modifier: M
                 else -> LiveText(stringResource(R.string.iptv_calendar_vs), size = if (compact) 11.sp else 14.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f), shadow = true)
             }
             when {
-                e.live && standalone -> LiveTag("LIVE", LIVE_RED, Color.White)
+                e.live && standalone -> LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
                 finished && !compact -> LiveText(stringResource(R.string.iptv_calendar_final), size = if (big) 14.sp else 10.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.85f), shadow = true)
                 else -> Unit
             }
@@ -1467,7 +1467,7 @@ private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolea
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 LiveText(e.title, size = 16.sp, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
-                if (onNow) LiveTag("LIVE", LIVE_RED, Color.White)
+                if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
                 else e.tags.firstOrNull()?.let { TagChip(it) }
                 if (st != null && st != CalendarLiveStatus()) LiveBadges(st, compact = true)
             }
@@ -1530,7 +1530,7 @@ private fun MiniCard(
             }
             val airMs = e.airMs
             if (e.live || (airMs != null && now in airMs until airMs + (e.runtimeMin ?: 30) * 60_000L)) {
-                Box(Modifier.align(Alignment.TopEnd).padding(5.dp)) { LiveTag("LIVE", LIVE_RED, Color.White) }
+                Box(Modifier.align(Alignment.TopEnd).padding(5.dp)) { LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White) }
             }
         }
         LiveText(
@@ -1934,7 +1934,7 @@ private fun PanelRow(
                 size = 11.sp, color = theme.TextSecondary, marquee = focused
             )
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (onNow) LiveTag("LIVE", LIVE_RED, Color.White)
+                if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
                 e.tags.firstOrNull { it != CalendarTag.ON_TV }?.let { TagChip(it) }
                 (e.guide?.channelName)?.let { LiveTag(stringResource(R.string.iptv_calendar_on_my_tv, it).uppercase().take(26), theme.Secondary.copy(alpha = 0.22f), theme.TextPrimary) }
                 if (st != CalendarLiveStatus()) LiveBadges(st, compact = true)
@@ -2219,7 +2219,7 @@ private fun IconPill(modifier: Modifier = Modifier, onClick: () -> Unit) {
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        androidx.tv.material3.Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = colors.text, modifier = Modifier.size(16.dp))
+        androidx.tv.material3.Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.iptv_calendar_ui_refresh), tint = colors.text, modifier = Modifier.size(16.dp))
     }
 }
 

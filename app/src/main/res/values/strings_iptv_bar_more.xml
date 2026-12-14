@@ -32,4 +32,7 @@
     <string name="iptv_bar_mv_streams">Streams</string>
     <string name="iptv_bar_mv_all_panes">All panes</string>
     <string name="iptv_bar_mv_full_screen">Full screen</string>
+    <string name="iptv_bar_catchup">Catch-up</string>
+    <string name="iptv_bar_mv_exit">Exit</string>
+    <string name="iptv_bar_tied">tied</string>
 </resources>

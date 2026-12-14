@@ -258,7 +258,7 @@ internal fun GearPanel(
                             subtitleNote?.let { LiveText(it, size = 12.sp, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) }
                             val anyOn = subtitleOptions.any { it.selected } || moreSubtitleOptions.any { it.selected }
                             var showMore by remember { mutableStateOf(moreSubtitleOptions.any { it.selected }) }
-                            choice("Off", !anyOn, !anyOn || subtitleOptions.none { it.selected }) { onPickSubtitle(null) }
+                            choice(stringResource(R.string.iptv_gx_off), !anyOn, !anyOn || subtitleOptions.none { it.selected }) { onPickSubtitle(null) }
                             subtitleOptions.forEach { o -> choice(o.label, o.selected, o.selected) { onPickSubtitle(o) } }
                             val appearance = quickSettings.subtitleAppearance
                             SubtitleAdjustmentRow(
@@ -296,7 +296,7 @@ internal fun GearPanel(
                             }
                         }
                         "sleep" -> {
-                            choice("Off", false, true) { onPickSleep(null) }
+                            choice(stringResource(R.string.iptv_gx_off), false, true) { onPickSleep(null) }
                             listOf(15, 30, 45, 60, 90, 120).forEach { m ->
                                 choice(if (m < 60) "$m minutes" else if (m == 60) "1 hour" else "${m / 60.0} hours".replace(".0 ", " "), false, false) { onPickSleep(m) }
                             }

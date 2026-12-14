@@ -886,8 +886,8 @@ private fun PickerStreamRow(
                 color = NuvioTheme.colors.TextSecondary, size = 11.sp
             )
         }
-        if (playing) com.nuvio.tv.livetv.sports.PlayingBadge(text = "PLAYING")
-        else if (best) SportsBadge("BEST MATCH", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
+        if (playing) com.nuvio.tv.livetv.sports.PlayingBadge(text = stringResource(R.string.iptv_mx_tag_playing))
+        else if (best) SportsBadge(stringResource(R.string.sportsui_best_match), MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
     }
 }
 
