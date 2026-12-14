@@ -711,6 +711,11 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
 - [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
   - [x] The player built a new app-language context for every notice and on each stream info refresh: made once
         (`c85c25e2e`). The other `withAppLocale()` calls in our files are outside composition.
+  - [x] Compose compiler reports (from the Dec 14 test build's `compose-reports` artifact, run 49219797030): every
+        restartable composable in the app is skippable (strong skipping), the Live TV guide rows and cells
+        (`GuideRow`, `GuideRowStrip`, `ProgramBlock`) included. Nothing to fix there.
+  - [ ] Recomposition counts on Home, the guide and the player need Android Studio's Layout Inspector on a
+        running build: a hands-on session, not something the command line can do.
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
   - [x] Sports (`2bda98bc3`): 79 repeated colour literals now use named colours in `SportsLook` (same values).
         Already named elsewhere: `GuideColors`, `TeamColors`, the guide backdrops in `LiveTvComponents`, Calendar's
