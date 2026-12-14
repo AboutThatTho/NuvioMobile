@@ -150,7 +150,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `LiveTvGuideGrid`, `LiveTvGuideGroups`, `LiveTvGuideEpgPanel`, `LiveTvGuideLogoPanel`, `LiveTvGuideDialogs`
       and `LiveTvGuideScale` (80 to 824 lines). 2,977 left, almost all `LiveTvGuideScreenBody`, which waits for a
       device check (its state would move into a holder class).
-- [ ] `ui/screens/player/PlayerScreen.kt` (5,318)
+- [ ] `ui/screens/player/PlayerScreen.kt` (5,318; 5,274 by Dec 14). Part done Dec 14 on `1.2.6-splits`, as on the old
+      base: video surfaces and subtitle layout, the controls overlay, progress bar and seek controls, indicators,
+      and the error, speed and disc-title dialogs moved unchanged to `PlayerSurfaces`, `PlayerControlsOverlay`,
+      `PlayerProgressControls`, `PlayerIndicators` and `PlayerDialogs` (505 to 777 lines). 2,321 left, almost all
+      the `PlayerScreen` composable, which waits for a device check like the guide's.
 - [ ] `livetv/data/LiveTvRepository.kt` (4,642)
 - [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,976)
 - [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,664)
@@ -1264,6 +1268,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Player: surfaces, controls, indicators and dialogs into five files (5,274 to 2,321 lines) | this commit |
 | 2026-12-14 | 5 | Live TV guide: panels, dialogs and rows into six files (5,779 to 2,977 lines) | this commit |
 | 2026-12-13 | 6 | Text: Calendar detail entries and menu headings | `36fb5c451` |
 | 2026-12-13 | 6 | Text: Calendar today/tomorrow labels | `61dab4710` |
