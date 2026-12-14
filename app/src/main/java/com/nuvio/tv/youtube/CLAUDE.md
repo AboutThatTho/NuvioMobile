@@ -1,0 +1,10 @@
+# youtube/ (OneTube)
+
+From Nuvio One (hard fork: ours now). Files and declarations: `docs/MAP.md`. The YouTube backend (InnerTube API,
+the J2V8 JavaScript engine for stream signatures) is in the `mediaservicecore/` modules.
+
+- Browse: `YouTubeScreen` + `YouTubeViewModel` (Home, tabs, channels, search), account in `YouTubeAccountViewModel`.
+- Play: `YouTubePlayerViewModel`, the side panel `YouTubePlayerPanel`, entry from elsewhere `YouTubePlaybackEntryPoint`;
+  DASH manifests are served locally by `YouTubeMpdServer`; start-up buffering `OneTubeStartupBufferPolicy`.
+- Captions: `YouTubeCaption*`, `YouTubeAutoCaptions`; live chat `YouTubeChatOverlay`; SponsorBlock, Up Next, thumbnails.
+- Colours: `OneTubeColors`. Settings: `YouTubeSettings`. Strings: `res/values/strings_youtube.xml`.
