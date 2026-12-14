@@ -182,7 +182,13 @@ open class MainActivity : AppCompatActivity() {
         super.onStop()
     }
 
+    override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+        com.nuvio.app.features.player.dualscreen.DualScreenAppBridge.markMainInteraction(android.os.SystemClock.uptimeMillis())
+        return super.dispatchTouchEvent(event)
+    }
+
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        com.nuvio.app.features.player.dualscreen.DualScreenAppBridge.markMainInteraction(android.os.SystemClock.uptimeMillis())
         if (DualScreenGamepad.handle(event)) return true
         // A works as "select" on whatever the D-pad has highlighted.
         com.nuvio.app.features.player.dualscreen.DualScreenInput.translateForApp(event)?.let { select ->

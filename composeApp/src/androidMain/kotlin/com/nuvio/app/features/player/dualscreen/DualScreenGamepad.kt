@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -45,6 +46,9 @@ private const val SUBTITLE_NUDGE_MS = 250
 
 /** The More tab's buttons, in reading order; shared by touch and the controller. */
 internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildList {
+    add(
+        MoreEntry("Ambilight", Icons.Rounded.LightMode, if (Ambilight.enabled.value) "On" else "Off") { Ambilight.toggle() },
+    )
     add(MoreEntry("Speed " + formatSpeed(state.playbackSpeed), Icons.Rounded.Speed) { it.cycleSpeed() })
     add(MoreEntry(state.resizeModeLabel.ifBlank { "Resize" }, Icons.Rounded.Fullscreen) { it.cycleResizeMode() })
     if (!state.subtitlesOff) {
@@ -137,6 +141,28 @@ internal object DualScreenGamepad {
         if (code !in HANDLED_KEYS) return false
         if (event.action == KeyEvent.ACTION_UP) return consumedDownKeys.remove(code)
         if (event.action != KeyEvent.ACTION_DOWN) return false
+
+        // A title's trailer playing full screen: A plays the title, X pauses the trailer.
+        val detailActions = DualScreenDetailBridge.actions
+        if (DualScreenDetailBridge.state.value != null && detailActions != null) {
+            val used = when (code) {
+                KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_START, KeyEvent.KEYCODE_DPAD_CENTER -> {
+                    if (event.repeatCount == 0) detailActions.play()
+                    true
+                }
+                KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
+                    if (event.repeatCount == 0) detailActions.toggleTrailer()
+                    true
+                }
+                KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> {
+                    if (event.repeatCount == 0) detailActions.closeTrailer()
+                    true
+                }
+                else -> false
+            }
+            if (used) consumedDownKeys += code
+            return used
+        }
 
         val state = DualScreenBridge.state.value ?: return false
         val actions = DualScreenBridge.actions ?: return false

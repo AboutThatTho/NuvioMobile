@@ -124,6 +124,27 @@ object DualScreenAppBridge {
     var navigator: DualScreenAppNavigator? = null
         private set
 
+    /** A second screen is showing Nuvio right now (set by the platform). */
+    private val mutableSecondScreenActive = MutableStateFlow(false)
+    val secondScreenActive: StateFlow<Boolean> = mutableSecondScreenActive.asStateFlow()
+    fun setSecondScreenActive(active: Boolean) {
+        mutableSecondScreenActive.value = active
+    }
+
+    /** Last touch or button press on the main screen (uptime ms), for idle features. */
+    private val mutableLastMainInteraction = MutableStateFlow(0L)
+    val lastMainInteraction: StateFlow<Long> = mutableLastMainInteraction.asStateFlow()
+    fun markMainInteraction(uptimeMs: Long) {
+        mutableLastMainInteraction.value = uptimeMs
+    }
+
+    /** Play a title's trailer full screen after a few idle seconds on its page. */
+    private val mutableAutoTrailers = MutableStateFlow(true)
+    val autoTrailers: StateFlow<Boolean> = mutableAutoTrailers.asStateFlow()
+    fun setAutoTrailers(enabled: Boolean) {
+        mutableAutoTrailers.value = enabled
+    }
+
     private val mutableUpdateAvailable = MutableStateFlow(false)
     val updateAvailable: StateFlow<Boolean> = mutableUpdateAvailable.asStateFlow()
 
@@ -137,5 +158,45 @@ object DualScreenAppBridge {
 
     fun unregister(navigator: DualScreenAppNavigator) {
         if (this.navigator === navigator) this.navigator = null
+    }
+}
+
+/** A title's page while its trailer plays full screen on the main screen. */
+data class DualScreenDetailState(
+    val title: String,
+    val logoUrl: String? = null,
+    val backgroundUrl: String? = null,
+    val overview: String? = null,
+    val facts: List<String> = emptyList(),
+    val playLabel: String = "Play",
+    val trailerPlaying: Boolean = true,
+    val positionMs: Long = 0L,
+    val durationMs: Long = 0L,
+)
+
+interface DualScreenDetailActions {
+    fun play()
+    fun toggleTrailer()
+    fun closeTrailer()
+}
+
+object DualScreenDetailBridge {
+    private val mutableState = MutableStateFlow<DualScreenDetailState?>(null)
+    val state: StateFlow<DualScreenDetailState?> = mutableState.asStateFlow()
+    var actions: DualScreenDetailActions? = null
+        private set
+    private var owner: Any? = null
+
+    fun publish(owner: Any, state: DualScreenDetailState, actions: DualScreenDetailActions) {
+        this.owner = owner
+        this.actions = actions
+        mutableState.value = state
+    }
+
+    fun clear(owner: Any) {
+        if (this.owner !== owner) return
+        this.owner = null
+        actions = null
+        mutableState.value = null
     }
 }

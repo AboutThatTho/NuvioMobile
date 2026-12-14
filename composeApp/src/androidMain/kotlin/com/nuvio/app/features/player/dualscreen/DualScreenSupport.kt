@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.asStateFlow
 internal object DualScreenSettings {
     private const val PREFS = "nuvio_dual_screen"
     private const val KEY_DIM_DELAY = "dim_delay_seconds"
+    private const val KEY_AUTO_TRAILERS = "auto_trailers"
     private val dimChoices = listOf(5, 10, 30, 0)
 
     private var prefs: SharedPreferences? = null
@@ -35,6 +36,12 @@ internal object DualScreenSettings {
         val loaded = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = loaded
         mutableDimDelaySeconds.value = loaded.getInt(KEY_DIM_DELAY, 5)
+        DualScreenAppBridge.setAutoTrailers(loaded.getBoolean(KEY_AUTO_TRAILERS, true))
+    }
+
+    fun setAutoTrailers(enabled: Boolean) {
+        DualScreenAppBridge.setAutoTrailers(enabled)
+        prefs?.edit()?.putBoolean(KEY_AUTO_TRAILERS, enabled)?.apply()
     }
 
     fun dimLabel(): String = dimDelaySeconds.value.let { if (it == 0) "Off" else "${it}s" }

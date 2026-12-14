@@ -101,6 +101,7 @@ internal fun DimmableScreen(
     var dimmed by remember { mutableStateOf(false) }
     val lastButton by DualScreenGamepad.lastButtonPress.collectAsState()
     val padUi by DualScreenGamepad.ui.collectAsState()
+    val ambiColors by Ambilight.colors.collectAsState()
 
     LaunchedEffect(lastButton) {
         if (lastButton > 0L) {
@@ -119,6 +120,7 @@ internal fun DimmableScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(DualBackground)
+            .ambilightGlow(ambiColors)
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {
@@ -295,6 +297,23 @@ private fun HomePage(
         }
 
         Spacer(Modifier.height(18.dp))
+        val autoTrailers by DualScreenAppBridge.autoTrailers.collectAsState()
+        val ambilightOn by Ambilight.enabled.collectAsState()
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            TogglePill(
+                label = "Auto trailers",
+                on = autoTrailers,
+                accent = accent,
+                modifier = Modifier.weight(1f),
+            ) { tap { DualScreenSettings.setAutoTrailers(!autoTrailers) } }
+            TogglePill(
+                label = "Ambilight",
+                on = ambilightOn,
+                accent = accent,
+                modifier = Modifier.weight(1f),
+            ) { tap { Ambilight.toggle() } }
+        }
+        Spacer(Modifier.height(8.dp))
         val updateAvailable by DualScreenAppBridge.updateAvailable.collectAsState()
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -574,5 +593,29 @@ private fun Modifier.wakeOnTouch(onWake: () -> Unit): Modifier = pointerInput(Un
             val event = awaitPointerEvent()
             event.changes.forEach { it.consume() }
         } while (event.changes.any { it.pressed })
+    }
+}
+
+@Composable
+private fun TogglePill(
+    label: String,
+    on: Boolean,
+    accent: Color,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+        modifier = modifier
+            .height(42.dp)
+            .clip(RoundedCornerShape(21.dp))
+            .background(if (on) accent.copy(alpha = 0.22f) else DualSurface)
+            .border(1.dp, if (on) accent.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.08f), RoundedCornerShape(21.dp))
+            .clickable(onClick = onClick),
+    ) {
+        Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.width(6.dp))
+        Text(if (on) "On" else "Off", color = if (on) accent else DualMuted, fontSize = 13.sp)
     }
 }

@@ -92,6 +92,8 @@ internal fun DualScreenRemote(
 ) {
     val pad by DualScreenGamepad.ui.collectAsState()
     val dimSeconds by DualScreenSettings.dimDelaySeconds.collectAsState()
+    val ambilightOn by Ambilight.enabled.collectAsState()
+    val lightsReport by JoystickLights.report.collectAsState()
     val accent = MaterialTheme.colorScheme.primary
     val haptic = LocalHapticFeedback.current
     val tap: (() -> Unit) -> Unit = { action ->
@@ -130,7 +132,8 @@ internal fun DualScreenRemote(
             .fillMaxSize()
             .background(RemoteBackground),
     ) {
-        state.artworkUrl?.let { url ->
+        // With Ambilight on, the light from the video takes the artwork's place.
+        state.artworkUrl?.takeIf { !ambilightOn }?.let { url ->
             AsyncImage(
                 model = url,
                 contentDescription = null,
@@ -245,6 +248,7 @@ internal fun DualScreenRemote(
                     )
                     RemoteTab.Info -> InfoPanel(state = state)
                     RemoteTab.More -> MoreGrid(
+                        footer = if (ambilightOn) "Joystick lights: $lightsReport" else null,
                         host = host,
                         entries = moreEntries(state),
                         focusedIndex = focusedIndex,
@@ -575,6 +579,7 @@ private fun TrackRow(
 
 @Composable
 private fun MoreGrid(
+    footer: String?,
     host: DualScreenHost,
     entries: List<MoreEntry>,
     focusedIndex: Int,
@@ -621,6 +626,16 @@ private fun MoreGrid(
                     }
                 }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+        if (footer != null) {
+            item {
+                Text(
+                    text = footer,
+                    color = RemoteMuted,
+                    fontSize = 12.sp,
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
+                )
             }
         }
         item {

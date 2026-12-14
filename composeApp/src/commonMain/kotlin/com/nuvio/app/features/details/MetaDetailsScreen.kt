@@ -1548,6 +1548,15 @@ fun MetaDetailsScreen(
                             )
                         }
 
+                        // AYN Thor and other dual-screen devices: trailer on top, the page's details below.
+                        DualScreenTrailerSwap(
+                            meta = meta,
+                            trailer = heroTrailerCandidate,
+                            playLabel = playButtonLabel,
+                            onPlay = onPrimaryPlayClick,
+                            blocked = !inAppTrailerPlaybackEnabled || selectedTrailer != null || isLeavingDetails,
+                        )
+
                         TrackingListPickerDialog(
                             visible = showLibraryListPicker,
                             title = meta.name,

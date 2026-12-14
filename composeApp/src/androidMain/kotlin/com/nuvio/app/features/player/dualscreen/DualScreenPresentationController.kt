@@ -62,6 +62,8 @@ internal class DualScreenPresentationController(
         started = true
         hiddenForThisVideo = false
         DualScreenSettings.initialize(activity)
+        Ambilight.initialize(activity)
+        Ambilight.attach(activity)
         if (cursor == null) cursor = TouchpadCursor(activity)
         cursor?.let { DualScreenInput.attach(activity, it) }
         runCatching { displayManager.registerDisplayListener(this, handler) }
@@ -77,6 +79,7 @@ internal class DualScreenPresentationController(
                         reportedThisVideo = false
                     }
                     playerActive = active
+                    Ambilight.setVideoActive(active)
                     refresh()
                 }
         }
@@ -90,6 +93,8 @@ internal class DualScreenPresentationController(
         runCatching { displayManager.unregisterDisplayListener(this) }
         handler.removeCallbacks(dismissRunnable)
         dismissPresentation()
+        Ambilight.setVideoActive(false)
+        Ambilight.detach(activity)
     }
 
     fun onDestroy() {
@@ -190,6 +195,7 @@ internal class DualScreenPresentationController(
             newPresentation.show()
             presentation = newPresentation
             DualScreenGamepad.remoteVisible = true
+            DualScreenAppBridge.setSecondScreenActive(true)
             Log.i(TAG, "Remote shown on display ${display.displayId} ${display.name}")
         } catch (error: WindowManager.InvalidDisplayException) {
             Log.w(TAG, "Second display ${display.displayId} refused the remote", error)
@@ -205,6 +211,7 @@ internal class DualScreenPresentationController(
         val current = presentation ?: return
         presentation = null
         DualScreenGamepad.remoteVisible = false
+        DualScreenAppBridge.setSecondScreenActive(false)
         runCatching { current.dismiss() }
     }
 }
@@ -228,8 +235,12 @@ private class RemotePresentation(
             setContent {
                 AppEnvironment {
                     val state by DualScreenBridge.state.collectAsStateWithLifecycle()
+                    val detail by DualScreenDetailBridge.state.collectAsStateWithLifecycle()
                     val current = state
-                    if (current != null) {
+                    val currentDetail = detail
+                    if (currentDetail != null && current == null) {
+                        DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)
+                    } else if (current != null) {
                         DualScreenRemote(
                             state = current,
                             actions = DualScreenBridge.actions,
@@ -273,6 +284,7 @@ private class RemotePresentation(
         }
         // Touching this screen gives it the buttons; the D-pad and A still drive the main screen.
         if (DualScreenInput.isNavigationKey(event.keyCode)) {
+            DualScreenAppBridge.markMainInteraction(android.os.SystemClock.uptimeMillis())
             activity.window.superDispatchKeyEvent(DualScreenInput.translateForApp(event) ?: event)
             return true
         }
