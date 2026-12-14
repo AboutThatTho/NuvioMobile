@@ -17,32 +17,30 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ListAlt
-import androidx.compose.material.icons.automirrored.rounded.Toc
+import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.Forward10
-import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Power
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,27 +50,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.delay
+import java.util.Date
 
 private val RemoteBackground = Color(0xFF050607)
 private val RemoteSurface = Color(0xFF15181B)
-private val RemoteSurfaceRaised = Color(0xFF1F2327)
+private val RemoteSurfaceRaised = Color(0xFF22272C)
 private val RemoteMuted = Color(0xFF9AA1A8)
+private val RemoteFaint = Color(0xFF5E666E)
 
-private enum class RemoteTab(val label: String) {
-    Subtitles("Subtitles"),
-    Audio("Audio"),
-    More("More"),
-}
+/** The bottom-screen menu closes by itself after this long without a button press. */
+private const val MENU_IDLE_CLOSE_MS = 10_000L
 
 /**
- * The touch remote shown on the second display while a video plays on the main one.
+ * The touch-and-controller remote shown on the second display while a video plays on the main one.
  */
 @Composable
 internal fun DualScreenRemote(
@@ -80,9 +84,20 @@ internal fun DualScreenRemote(
     actions: DualScreenPlayerActions?,
     onHide: () -> Unit,
 ) {
-    var blanked by remember { mutableStateOf(false) }
-    var tab by remember { mutableStateOf(RemoteTab.Subtitles) }
+    val pad by DualScreenGamepad.ui.collectAsState()
     val accent = MaterialTheme.colorScheme.primary
+    val haptic = LocalHapticFeedback.current
+    val tap: (() -> Unit) -> Unit = { action ->
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        action()
+    }
+
+    LaunchedEffect(pad) {
+        if (pad.menuOpen) {
+            delay(MENU_IDLE_CLOSE_MS)
+            DualScreenGamepad.closeMenu()
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -94,15 +109,15 @@ internal fun DualScreenRemote(
                 model = url,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth().height(180.dp),
+                modifier = Modifier.fillMaxWidth().height(170.dp),
             )
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(181.dp)
+                    .height(171.dp)
                     .background(
                         Brush.verticalGradient(
-                            0f to RemoteBackground.copy(alpha = 0.55f),
+                            0f to RemoteBackground.copy(alpha = 0.6f),
                             1f to RemoteBackground,
                         ),
                     ),
@@ -112,17 +127,16 @@ internal fun DualScreenRemote(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
             HeaderRow(
                 state = state,
-                onBlank = { blanked = true },
-                onHide = onHide,
+                onBlank = { tap { DualScreenGamepad.setBlanked(true) } },
+                onHide = { tap(onHide) },
             )
-            Spacer(Modifier.height(10.dp))
-            Timeline(state = state, accent = accent, onSeekTo = { actions?.seekTo(it) })
             Spacer(Modifier.height(6.dp))
-            TransportRow(state = state, accent = accent, actions = actions)
+            Timeline(state = state, accent = accent, onSeekTo = { actions?.seekTo(it) })
+            TransportRow(state = state, accent = accent, actions = actions, tap = tap)
 
             if (state.skipLabel != null || state.nextEpisodeLabel != null) {
                 Spacer(Modifier.height(10.dp))
@@ -131,55 +145,81 @@ internal fun DualScreenRemote(
                         PillButton(
                             label = label,
                             icon = Icons.Rounded.FastForward,
+                            badge = "X",
                             filled = true,
                             accent = accent,
                             modifier = Modifier.weight(1f),
-                            onClick = { actions?.skip() },
+                            onClick = { tap { actions?.skip() } },
                         )
                     }
                     state.nextEpisodeLabel?.let { label ->
                         PillButton(
                             label = label,
                             icon = Icons.Rounded.SkipNext,
+                            badge = if (state.skipLabel == null) "X" else null,
                             filled = state.skipLabel == null,
                             accent = accent,
                             modifier = Modifier.weight(1f),
-                            onClick = { actions?.playNextEpisode() },
+                            onClick = { tap { actions?.playNextEpisode() } },
                         )
                     }
                 }
             }
 
-            Spacer(Modifier.height(12.dp))
-            TabSelector(selected = tab, accent = accent, onSelect = { tab = it })
+            Spacer(Modifier.height(10.dp))
+            TabSelector(
+                selected = pad.tab,
+                menuOpen = pad.menuOpen,
+                accent = accent,
+                onSelect = { tab -> tap { DualScreenGamepad.selectTab(tab) } },
+            )
             Spacer(Modifier.height(8.dp))
 
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                when (tab) {
+                val focusedIndex = if (pad.menuOpen) pad.index else -1
+                when (pad.tab) {
                     RemoteTab.Subtitles -> TrackList(
-                        tracks = state.subtitleTracks,
+                        rows = listOf(DualScreenTrack(key = "off", label = "Off", selected = state.subtitlesOff)) +
+                            state.subtitleTracks,
+                        focusedIndex = focusedIndex,
                         accent = accent,
-                        offRow = "Off",
-                        offSelected = state.subtitlesOff,
-                        emptyText = "No subtitles found for this video yet.",
-                        onOff = { actions?.selectSubtitle(null) },
-                        onSelect = { actions?.selectSubtitle(it.key) },
+                        emptyText = null,
+                        onSelect = { index, track ->
+                            tap {
+                                DualScreenGamepad.touched(RemoteTab.Subtitles, index)
+                                actions?.selectSubtitle(if (index == 0) null else track.key)
+                            }
+                        },
                     )
                     RemoteTab.Audio -> TrackList(
-                        tracks = state.audioTracks,
+                        rows = state.audioTracks,
+                        focusedIndex = focusedIndex,
                         accent = accent,
-                        offRow = null,
-                        offSelected = false,
                         emptyText = "Audio tracks appear once the video has loaded.",
-                        onOff = {},
-                        onSelect = { actions?.selectAudio(it.key) },
+                        onSelect = { index, track ->
+                            tap {
+                                DualScreenGamepad.touched(RemoteTab.Audio, index)
+                                actions?.selectAudio(track.key)
+                            }
+                        },
                     )
-                    RemoteTab.More -> MoreGrid(state = state, actions = actions)
+                    RemoteTab.More -> MoreGrid(
+                        entries = moreEntries(state),
+                        focusedIndex = focusedIndex,
+                        accent = accent,
+                        onSelect = { index, entry ->
+                            tap {
+                                DualScreenGamepad.touched(RemoteTab.More, index)
+                                actions?.let(entry.run)
+                            }
+                        },
+                    )
                 }
             }
+            ControlsHint(menuOpen = pad.menuOpen)
         }
 
-        if (blanked) {
+        if (pad.blanked) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
@@ -188,11 +228,11 @@ internal fun DualScreenRemote(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                    ) { blanked = false },
+                    ) { DualScreenGamepad.setBlanked(false) },
             ) {
                 Text(
-                    text = "Tap to wake",
-                    color = Color.White.copy(alpha = 0.18f),
+                    text = "Tap or press Select to wake",
+                    color = Color.White.copy(alpha = 0.16f),
                     fontSize = 12.sp,
                 )
             }
@@ -238,11 +278,19 @@ private fun Timeline(
     accent: Color,
     onSeekTo: (Long) -> Unit,
 ) {
+    val context = LocalContext.current
     var scrubFraction by remember { mutableStateOf<Float?>(null) }
     val duration = state.durationMs.coerceAtLeast(0L)
     val liveFraction = if (duration > 0L) (state.positionMs.toFloat() / duration).coerceIn(0f, 1f) else 0f
     val shownFraction = scrubFraction ?: liveFraction
     val shownPositionMs = if (duration > 0L) (shownFraction * duration).toLong() else state.positionMs
+    val remainingMs = (duration - shownPositionMs).coerceAtLeast(0L)
+    val endsAt = if (duration > 0L && !state.isEnded) {
+        val wallMs = (remainingMs / state.playbackSpeed.coerceAtLeast(0.1f)).toLong()
+        "Ends " + android.text.format.DateFormat.getTimeFormat(context).format(Date(System.currentTimeMillis() + wallMs))
+    } else {
+        ""
+    }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Slider(
@@ -264,11 +312,16 @@ private fun Timeline(
             ),
             modifier = Modifier.fillMaxWidth().height(32.dp),
         )
-        Row(modifier = Modifier.fillMaxWidth()) {
-            Text(formatTime(shownPositionMs), color = Color.White, fontSize = 12.sp)
-            Spacer(Modifier.weight(1f))
-            val remaining = if (duration > 0L) "-" + formatTime((duration - shownPositionMs).coerceAtLeast(0L)) else "--:--"
-            Text(remaining, color = RemoteMuted, fontSize = 12.sp)
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(formatTime(shownPositionMs), color = Color.White, fontSize = 12.sp, modifier = Modifier.weight(1f))
+            Text(endsAt, color = RemoteMuted, fontSize = 12.sp)
+            Text(
+                text = if (duration > 0L) "-" + formatTime(remainingMs) else "--:--",
+                color = RemoteMuted,
+                fontSize = 12.sp,
+                textAlign = TextAlign.End,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -278,37 +331,89 @@ private fun TransportRow(
     state: DualScreenPlayerState,
     accent: Color,
     actions: DualScreenPlayerActions?,
+    tap: (() -> Unit) -> Unit,
 ) {
     Row(
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.SpaceEvenly,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
     ) {
-        RoundIconButton(Icons.Rounded.FastRewind, "Back 30 seconds", 46) { actions?.seekBy(-30_000L) }
-        RoundIconButton(Icons.Rounded.Replay10, "Back 10 seconds", 50) { actions?.seekBy(-10_000L) }
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(72.dp)
-                .clip(CircleShape)
-                .background(accent)
-                .clickable { actions?.togglePlayback() },
-        ) {
-            Icon(
-                imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                contentDescription = if (state.isPlaying) "Pause" else "Play",
-                tint = contentColorFor(accent),
-                modifier = Modifier.size(40.dp),
-            )
+        TransportButton(Icons.Rounded.FastRewind, "Back 30 seconds", 48.dp, "L1") { tap { actions?.seekBy(-30_000L) } }
+        TransportButton(Icons.Rounded.Replay10, "Back 10 seconds", 54.dp, "◀") { tap { actions?.seekBy(-10_000L) } }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(80.dp)) {
+                if (state.isLoading && !state.isEnded) {
+                    CircularProgressIndicator(
+                        color = accent,
+                        strokeWidth = 3.dp,
+                        modifier = Modifier.size(80.dp),
+                    )
+                }
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(70.dp)
+                        .clip(CircleShape)
+                        .background(accent)
+                        .clickable { tap { actions?.togglePlayback() } },
+                ) {
+                    Icon(
+                        imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = if (state.isPlaying) "Pause" else "Play",
+                        tint = readableOn(accent),
+                        modifier = Modifier.size(40.dp),
+                    )
+                }
+            }
+            ButtonBadge("A")
         }
-        RoundIconButton(Icons.Rounded.Forward10, "Forward 10 seconds", 50) { actions?.seekBy(10_000L) }
-        RoundIconButton(Icons.Rounded.FastForward, "Forward 30 seconds", 46) { actions?.seekBy(30_000L) }
+        TransportButton(Icons.Rounded.Forward10, "Forward 10 seconds", 54.dp, "▶") { tap { actions?.seekBy(10_000L) } }
+        TransportButton(Icons.Rounded.FastForward, "Forward 30 seconds", 48.dp, "R1") { tap { actions?.seekBy(30_000L) } }
     }
+}
+
+@Composable
+private fun TransportButton(
+    icon: ImageVector,
+    description: String,
+    size: Dp,
+    badge: String,
+    onClick: () -> Unit,
+) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.height(80.dp)) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(size)
+                    .clip(CircleShape)
+                    .background(RemoteSurface)
+                    .clickable(onClick = onClick),
+            ) {
+                Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(size * 0.52f))
+            }
+        }
+        ButtonBadge(badge)
+    }
+}
+
+@Composable
+private fun ButtonBadge(text: String) {
+    Text(
+        text = text,
+        color = RemoteFaint,
+        fontSize = 10.sp,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier
+            .border(1.dp, RemoteFaint.copy(alpha = 0.6f), RoundedCornerShape(4.dp))
+            .padding(horizontal = 4.dp),
+    )
 }
 
 @Composable
 private fun TabSelector(
     selected: RemoteTab,
+    menuOpen: Boolean,
     accent: Color,
     onSelect: (RemoteTab) -> Unit,
 ) {
@@ -317,6 +422,7 @@ private fun TabSelector(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(RemoteSurface)
+            .border(1.dp, if (menuOpen) accent.copy(alpha = 0.5f) else Color.Transparent, RoundedCornerShape(12.dp))
             .padding(4.dp),
     ) {
         RemoteTab.entries.forEach { tab ->
@@ -343,26 +449,34 @@ private fun TabSelector(
 
 @Composable
 private fun TrackList(
-    tracks: List<DualScreenTrack>,
+    rows: List<DualScreenTrack>,
+    focusedIndex: Int,
     accent: Color,
-    offRow: String?,
-    offSelected: Boolean,
-    emptyText: String,
-    onOff: () -> Unit,
-    onSelect: (DualScreenTrack) -> Unit,
+    emptyText: String?,
+    onSelect: (Int, DualScreenTrack) -> Unit,
 ) {
+    val listState = rememberLazyListState()
+    LaunchedEffect(focusedIndex, rows.size) {
+        if (focusedIndex in rows.indices) listState.animateScrollToItem(focusedIndex)
+    }
     LazyColumn(
+        state = listState,
         verticalArrangement = Arrangement.spacedBy(4.dp),
         contentPadding = PaddingValues(bottom = 8.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
-        if (offRow != null) {
-            item(key = "off") {
-                TrackRow(label = offRow, detail = null, selected = offSelected, accent = accent, onClick = onOff)
-            }
+        itemsIndexed(rows) { index, track ->
+            TrackRow(
+                label = track.label,
+                detail = track.detail,
+                selected = track.selected,
+                focused = index == focusedIndex,
+                accent = accent,
+                onClick = { onSelect(index, track) },
+            )
         }
-        if (tracks.isEmpty()) {
-            item(key = "empty") {
+        if (rows.isEmpty() && emptyText != null) {
+            item {
                 Text(
                     text = emptyText,
                     color = RemoteMuted,
@@ -370,15 +484,6 @@ private fun TrackList(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
                 )
             }
-        }
-        items(tracks) { track ->
-            TrackRow(
-                label = track.label,
-                detail = track.detail,
-                selected = track.selected,
-                accent = accent,
-                onClick = { onSelect(track) },
-            )
         }
     }
 }
@@ -388,17 +493,20 @@ private fun TrackRow(
     label: String,
     detail: String?,
     selected: Boolean,
+    focused: Boolean,
     accent: Color,
     onClick: () -> Unit,
 ) {
+    val shape = RoundedCornerShape(10.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(shape)
             .background(if (selected) accent.copy(alpha = 0.16f) else RemoteSurface)
+            .focusRing(focused, accent, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 12.dp, vertical = 11.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -427,45 +535,51 @@ private fun TrackRow(
 
 @Composable
 private fun MoreGrid(
-    state: DualScreenPlayerState,
-    actions: DualScreenPlayerActions?,
+    entries: List<MoreEntry>,
+    focusedIndex: Int,
+    accent: Color,
+    onSelect: (Int, MoreEntry) -> Unit,
 ) {
-    val speedLabel = "Speed " + formatSpeed(state.playbackSpeed)
-    val moreItems = buildList {
-        add(MoreItem(speedLabel, Icons.Rounded.Speed) { actions?.cycleSpeed() })
-        add(MoreItem(state.resizeModeLabel.ifBlank { "Resize" }, Icons.Rounded.Fullscreen) { actions?.cycleResizeMode() })
-        if (state.hasEpisodes) add(MoreItem("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { actions?.openEpisodes() })
-        if (state.hasSources) add(MoreItem("Sources", Icons.Default.Layers) { actions?.openSources() })
-        if (state.hasChapters) add(MoreItem("Chapters", Icons.AutoMirrored.Rounded.Toc) { actions?.openChapters() })
-        add(MoreItem("Exit player", Icons.AutoMirrored.Rounded.ArrowBack) { actions?.exitPlayer() })
+    val rows = entries.withIndex().toList().chunked(2)
+    val listState = rememberLazyListState()
+    LaunchedEffect(focusedIndex, entries.size) {
+        if (focusedIndex in entries.indices) listState.animateScrollToItem(focusedIndex / 2)
     }
     LazyColumn(
+        state = listState,
         verticalArrangement = Arrangement.spacedBy(6.dp),
         contentPadding = PaddingValues(bottom = 8.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
-        items(moreItems.chunked(2)) { row ->
+        itemsIndexed(rows) { _, row ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                row.forEach { item ->
+                row.forEach { indexed ->
+                    val index = indexed.index
+                    val entry = indexed.value
+                    val shape = RoundedCornerShape(12.dp)
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                         modifier = Modifier
                             .weight(1f)
-                            .height(64.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .height(66.dp)
+                            .clip(shape)
                             .background(RemoteSurface)
-                            .clickable(onClick = item.onClick),
+                            .focusRing(index == focusedIndex, accent, shape)
+                            .clickable { onSelect(index, entry) },
                     ) {
-                        Icon(item.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
-                        Spacer(Modifier.height(4.dp))
-                        Text(item.label, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Icon(entry.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+                        Spacer(Modifier.height(3.dp))
+                        Text(entry.label, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        entry.detail?.let { detail ->
+                            Text(detail, color = RemoteMuted, fontSize = 11.sp, maxLines = 1)
+                        }
                     }
                 }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
-        item(key = "hint") {
+        item {
             Text(
                 text = "Episodes, Sources and Chapters open on the top screen.",
                 color = RemoteMuted,
@@ -476,56 +590,70 @@ private fun MoreGrid(
     }
 }
 
-private data class MoreItem(
-    val label: String,
-    val icon: ImageVector,
-    val onClick: () -> Unit,
-)
+@Composable
+private fun ControlsHint(menuOpen: Boolean) {
+    val text = if (menuOpen) {
+        "▲▼ Move   ◀▶ Tab   A Choose   B Close"
+    } else {
+        "▲▼ Menu   X Skip   Y Subtitles   Select Screen off"
+    }
+    Text(
+        text = text,
+        color = RemoteFaint,
+        fontSize = 11.sp,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+    )
+}
 
 @Composable
 private fun PillButton(
     label: String,
     icon: ImageVector,
+    badge: String?,
     filled: Boolean,
     accent: Color,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val background = if (filled) accent else RemoteSurface
-    val content = if (filled) contentColorFor(accent) else Color.White
+    val content = if (filled) readableOn(accent) else Color.White
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
         modifier = modifier
-            .height(44.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .height(46.dp)
+            .clip(RoundedCornerShape(23.dp))
             .background(background)
-            .border(1.dp, if (filled) Color.Transparent else Color.White.copy(alpha = 0.12f), RoundedCornerShape(22.dp))
+            .border(1.dp, if (filled) Color.Transparent else Color.White.copy(alpha = 0.12f), RoundedCornerShape(23.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp),
     ) {
         Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(6.dp))
-        Text(label, color = content, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
-private fun RoundIconButton(
-    icon: ImageVector,
-    description: String,
-    sizeDp: Int,
-    onClick: () -> Unit,
-) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .size(sizeDp.dp)
-            .clip(CircleShape)
-            .background(RemoteSurface)
-            .clickable(onClick = onClick),
-    ) {
-        Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size((sizeDp * 0.52f).dp))
+        Text(
+            text = label,
+            color = content,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        if (badge != null) {
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = badge,
+                color = content.copy(alpha = 0.7f),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .border(1.dp, content.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 4.dp),
+            )
+        }
     }
 }
 
@@ -538,7 +666,7 @@ private fun SmallIconButton(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .size(38.dp)
+            .size(40.dp)
             .clip(CircleShape)
             .background(RemoteSurface.copy(alpha = 0.85f))
             .clickable(onClick = onClick),
@@ -547,15 +675,18 @@ private fun SmallIconButton(
     }
 }
 
-private fun contentColorFor(background: Color): Color {
+private fun Modifier.focusRing(focused: Boolean, accent: Color, shape: Shape): Modifier =
+    if (focused) {
+        this
+            .border(2.dp, accent, shape)
+            .background(Color.White.copy(alpha = 0.06f))
+    } else {
+        this
+    }
+
+private fun readableOn(background: Color): Color {
     val luminance = 0.2126f * background.red + 0.7152f * background.green + 0.0722f * background.blue
     return if (luminance > 0.6f) Color.Black else Color.White
-}
-
-private fun formatSpeed(speed: Float): String {
-    val rounded = kotlin.math.round(speed * 100f) / 100f
-    val text = if (rounded % 1f == 0f) rounded.toInt().toString() else rounded.toString().trimEnd('0')
-    return text + "x"
 }
 
 private fun formatTime(ms: Long): String {

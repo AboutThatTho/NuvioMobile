@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.Display
+import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -118,7 +119,7 @@ internal class DualScreenPresentationController(
             dismissPresentation()
         }
         if (target == null) {
-            report("no second screen found. Screens: ${describeDisplays()}")
+            Log.i(TAG, "No second screen found. Screens: ${describeDisplays()}")
             return
         }
         if (presentation == null) showOn(target)
@@ -181,7 +182,8 @@ internal class DualScreenPresentationController(
         try {
             newPresentation.show()
             presentation = newPresentation
-            report("remote shown on screen #${display.displayId} ${display.name}")
+            DualScreenGamepad.remoteVisible = true
+            Log.i(TAG, "Remote shown on display ${display.displayId} ${display.name}")
         } catch (error: WindowManager.InvalidDisplayException) {
             Log.w(TAG, "Second display ${display.displayId} refused the remote", error)
             report("screen #${display.displayId} ${display.name} refused it (${error.message}). Screens: ${describeDisplays()}")
@@ -195,6 +197,7 @@ internal class DualScreenPresentationController(
         handler.removeCallbacks(dismissRunnable)
         val current = presentation ?: return
         presentation = null
+        DualScreenGamepad.remoteVisible = false
         runCatching { current.dismiss() }
     }
 }
@@ -207,6 +210,7 @@ private class RemotePresentation(
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setCancelable(false)
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         val composeView = ComposeView(context).apply {
@@ -244,5 +248,17 @@ private class RemotePresentation(
             decor.setViewTreeViewModelStoreOwner(activity)
             decor.setViewTreeSavedStateRegistryOwner(activity)
         }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (DualScreenGamepad.handle(event)) return true
+        // Back pressed while this screen has focus acts on the player, not on this window.
+        if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
+                activity.onBackPressedDispatcher.onBackPressed()
+            }
+            return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 }

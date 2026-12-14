@@ -41,6 +41,7 @@ import com.nuvio.app.features.player.ExternalPlayerPlatform
 import com.nuvio.app.features.player.SubtitleFileCache
 import com.nuvio.app.features.player.PlayerPictureInPictureManager
 import com.nuvio.app.features.player.PipRemoteActionReceiver
+import com.nuvio.app.features.player.dualscreen.DualScreenGamepad
 import com.nuvio.app.features.player.dualscreen.DualScreenPresentationController
 import com.nuvio.app.features.p2p.P2pSettingsStorage
 import com.nuvio.app.features.p2p.P2pStreamingEngine
@@ -183,6 +184,11 @@ open class MainActivity : AppCompatActivity() {
     override fun onStop() {
         dualScreenController.onStop()
         super.onStop()
+    }
+
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        if (DualScreenGamepad.handle(event)) return true
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -36,6 +36,9 @@ data class DualScreenPlayerState(
     val hasSources: Boolean = false,
     val hasChapters: Boolean = false,
     val resizeModeLabel: String = "",
+    val subtitleDelayMs: Int = 0,
+    /** A panel or dialog is open on the main screen; controller buttons are left to it. */
+    val topPanelOpen: Boolean = false,
 )
 
 interface DualScreenPlayerActions {
@@ -54,6 +57,9 @@ interface DualScreenPlayerActions {
     fun openSources()
     fun openChapters()
     fun exitPlayer()
+
+    /** Moves subtitles later (positive) or earlier (negative) by [deltaMs]. */
+    fun nudgeSubtitleDelay(deltaMs: Int)
 }
 
 object DualScreenBridge {

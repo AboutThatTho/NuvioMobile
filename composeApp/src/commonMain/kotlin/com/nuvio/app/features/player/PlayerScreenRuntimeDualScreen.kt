@@ -205,6 +205,10 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
             PlayerResizeMode.Fill -> resizeModeFillLabel
             PlayerResizeMode.Zoom -> resizeModeZoomLabel
         }.ifBlank { resizeMode.name },
+        subtitleDelayMs = subtitleDelayMs,
+        topPanelOpen = showAudioModal || showSubtitleModal || showSourcesPanel || showEpisodesPanel ||
+            showChaptersPanel || showVideoSettingsModal || showStreamInfo || showPartyPanel ||
+            showSubmitIntroModal || showSwitchEngineConfirm,
     )
 }
 
@@ -265,6 +269,11 @@ private fun PlayerScreenRuntime.dualScreenActions(): DualScreenPlayerActions {
         override fun exitPlayer() {
             runtime.flushWatchProgress()
             runtime.args.onBack()
+        }
+
+        override fun nudgeSubtitleDelay(deltaMs: Int) {
+            val next = (runtime.subtitleDelayMs + deltaMs).coerceIn(SUBTITLE_DELAY_MIN_MS, SUBTITLE_DELAY_MAX_MS)
+            runtime.setSubtitleDelay(next)
         }
     }
 }

@@ -1,0 +1,257 @@
+package com.nuvio.app.features.player.dualscreen
+
+import android.view.KeyEvent
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ListAlt
+import androidx.compose.material.icons.automirrored.rounded.Toc
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.rounded.FastForward
+import androidx.compose.material.icons.rounded.FastRewind
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.ui.graphics.vector.ImageVector
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+internal enum class RemoteTab(val label: String) {
+    Subtitles("Subtitles"),
+    Audio("Audio"),
+    More("More"),
+}
+
+internal data class MoreEntry(
+    val label: String,
+    val icon: ImageVector,
+    val detail: String? = null,
+    val run: (DualScreenPlayerActions) -> Unit,
+)
+
+private const val SUBTITLE_NUDGE_MS = 250
+
+/** The More tab's buttons, in reading order; shared by touch and the controller. */
+internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildList {
+    add(MoreEntry("Speed " + formatSpeed(state.playbackSpeed), Icons.Rounded.Speed) { it.cycleSpeed() })
+    add(MoreEntry(state.resizeModeLabel.ifBlank { "Resize" }, Icons.Rounded.Fullscreen) { it.cycleResizeMode() })
+    if (!state.subtitlesOff) {
+        val delay = formatDelay(state.subtitleDelayMs)
+        add(MoreEntry("Subs earlier", Icons.Rounded.FastRewind, delay) { it.nudgeSubtitleDelay(-SUBTITLE_NUDGE_MS) })
+        add(MoreEntry("Subs later", Icons.Rounded.FastForward, delay) { it.nudgeSubtitleDelay(SUBTITLE_NUDGE_MS) })
+    }
+    if (state.hasEpisodes) add(MoreEntry("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { it.openEpisodes() })
+    if (state.hasSources) add(MoreEntry("Sources", Icons.Default.Layers) { it.openSources() })
+    if (state.hasChapters) add(MoreEntry("Chapters", Icons.AutoMirrored.Rounded.Toc) { it.openChapters() })
+    add(MoreEntry("Exit player", Icons.AutoMirrored.Rounded.ArrowBack) { it.exitPlayer() })
+}
+
+internal fun formatSpeed(speed: Float): String {
+    val rounded = kotlin.math.round(speed * 100f) / 100f
+    val text = if (rounded % 1f == 0f) rounded.toInt().toString() else rounded.toString().trimEnd('0')
+    return text + "x"
+}
+
+internal fun formatDelay(delayMs: Int): String {
+    if (delayMs == 0) return "In sync"
+    val seconds = kotlin.math.abs(delayMs) / 1000f
+    val text = if (seconds % 1f == 0f) seconds.toInt().toString() else "%.2f".format(seconds).trimEnd('0').trimEnd('.')
+    return (if (delayMs > 0) "+" else "−") + text + "s"
+}
+
+/** What the controller is doing on the bottom screen. */
+internal data class GamepadUi(
+    val menuOpen: Boolean = false,
+    val tab: RemoteTab = RemoteTab.Subtitles,
+    val index: Int = 0,
+    val blanked: Boolean = false,
+)
+
+/**
+ * Maps the AYN Thor's buttons (or any gamepad) to the player while the dual-screen remote
+ * is active. Called from both the main window and the bottom-screen window, so the buttons
+ * work whichever screen was touched last.
+ *
+ * Playback: A / Start play-pause · D-pad left/right ±10s (hold to repeat) · L1/R1 ±30s ·
+ * X skip intro, or next episode · Y subtitles on/off · Select bottom screen dark/wake ·
+ * D-pad up/down opens the bottom-screen menu.
+ * Menu: up/down move · left/right change tab · A choose · B close.
+ */
+internal object DualScreenGamepad {
+    private const val SEEK_SHORT_MS = 10_000L
+    private const val SEEK_LONG_MS = 30_000L
+
+    private val mutableUi = MutableStateFlow(GamepadUi())
+    val ui: StateFlow<GamepadUi> = mutableUi.asStateFlow()
+
+    /** Whether the remote is on screen; the menu only exists while it is. */
+    @Volatile
+    var remoteVisible: Boolean = false
+        set(value) {
+            field = value
+            if (!value) mutableUi.update { it.copy(menuOpen = false, blanked = false) }
+        }
+
+    private var lastSubtitleKey: String? = null
+    private val consumedDownKeys = mutableSetOf<Int>()
+
+    fun selectTab(tab: RemoteTab) = mutableUi.update { it.copy(tab = tab, index = 0) }
+
+    fun closeMenu() = mutableUi.update { it.copy(menuOpen = false) }
+
+    fun setBlanked(blanked: Boolean) = mutableUi.update { it.copy(blanked = blanked) }
+
+    /** Points the controller highlight at a row the user touched, so the two stay in step. */
+    fun touched(tab: RemoteTab, index: Int) = mutableUi.update { it.copy(tab = tab, index = index) }
+
+    fun handle(event: KeyEvent): Boolean {
+        val code = event.keyCode
+        if (code !in HANDLED_KEYS) return false
+        if (event.action == KeyEvent.ACTION_UP) return consumedDownKeys.remove(code)
+        if (event.action != KeyEvent.ACTION_DOWN) return false
+
+        val state = DualScreenBridge.state.value ?: return false
+        val actions = DualScreenBridge.actions ?: return false
+        if (state.topPanelOpen) return false
+
+        val repeat = event.repeatCount > 0
+        val menu = remoteVisible && mutableUi.value.menuOpen
+        val consumed = when (code) {
+            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER -> {
+                if (!repeat) {
+                    if (menu) activateFocused(state, actions) else actions.togglePlayback()
+                }
+                true
+            }
+            KeyEvent.KEYCODE_BUTTON_START,
+            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
+                if (!repeat) actions.togglePlayback()
+                true
+            }
+            KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> {
+                if (menu) {
+                    closeMenu()
+                    true
+                } else {
+                    false
+                }
+            }
+            KeyEvent.KEYCODE_DPAD_LEFT -> {
+                if (menu) {
+                    if (!repeat) moveTab(-1)
+                } else {
+                    actions.seekBy(-SEEK_SHORT_MS)
+                }
+                true
+            }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                if (menu) {
+                    if (!repeat) moveTab(1)
+                } else {
+                    actions.seekBy(SEEK_SHORT_MS)
+                }
+                true
+            }
+            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                if (!remoteVisible) {
+                    false
+                } else {
+                    val step = if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
+                    if (menu) moveFocus(step, state) else openMenu()
+                    true
+                }
+            }
+            KeyEvent.KEYCODE_BUTTON_L1 -> {
+                actions.seekBy(-SEEK_LONG_MS)
+                true
+            }
+            KeyEvent.KEYCODE_BUTTON_R1 -> {
+                actions.seekBy(SEEK_LONG_MS)
+                true
+            }
+            KeyEvent.KEYCODE_BUTTON_X -> {
+                if (!repeat) {
+                    when {
+                        state.skipLabel != null -> actions.skip()
+                        state.nextEpisodeLabel != null -> actions.playNextEpisode()
+                    }
+                }
+                true
+            }
+            KeyEvent.KEYCODE_BUTTON_Y -> {
+                if (!repeat) toggleSubtitles(state, actions)
+                true
+            }
+            KeyEvent.KEYCODE_BUTTON_SELECT -> {
+                if (!repeat && remoteVisible) mutableUi.update { it.copy(blanked = !it.blanked, menuOpen = false) }
+                remoteVisible
+            }
+            else -> false
+        }
+        if (consumed) consumedDownKeys += code
+        return consumed
+    }
+
+    private fun openMenu() = mutableUi.update { it.copy(menuOpen = true, blanked = false) }
+
+    private fun moveTab(step: Int) = mutableUi.update { current ->
+        val tabs = RemoteTab.entries
+        val next = tabs[(current.tab.ordinal + step + tabs.size) % tabs.size]
+        current.copy(tab = next, index = 0)
+    }
+
+    private fun moveFocus(step: Int, state: DualScreenPlayerState) = mutableUi.update { current ->
+        val count = rowCount(current.tab, state)
+        if (count == 0) current else current.copy(index = (current.index + step).coerceIn(0, count - 1))
+    }
+
+    private fun rowCount(tab: RemoteTab, state: DualScreenPlayerState): Int = when (tab) {
+        RemoteTab.Subtitles -> 1 + state.subtitleTracks.size
+        RemoteTab.Audio -> state.audioTracks.size
+        RemoteTab.More -> moreEntries(state).size
+    }
+
+    private fun activateFocused(state: DualScreenPlayerState, actions: DualScreenPlayerActions) {
+        val current = mutableUi.value
+        val index = current.index.coerceIn(0, (rowCount(current.tab, state) - 1).coerceAtLeast(0))
+        when (current.tab) {
+            RemoteTab.Subtitles -> {
+                if (index == 0) actions.selectSubtitle(null)
+                else state.subtitleTracks.getOrNull(index - 1)?.let { actions.selectSubtitle(it.key) }
+            }
+            RemoteTab.Audio -> state.audioTracks.getOrNull(index)?.let { actions.selectAudio(it.key) }
+            RemoteTab.More -> moreEntries(state).getOrNull(index)?.run?.invoke(actions)
+        }
+    }
+
+    private fun toggleSubtitles(state: DualScreenPlayerState, actions: DualScreenPlayerActions) {
+        val selected = state.subtitleTracks.firstOrNull { it.selected }
+        if (selected != null) {
+            lastSubtitleKey = selected.key
+            actions.selectSubtitle(null)
+        } else {
+            val target = lastSubtitleKey?.takeIf { key -> state.subtitleTracks.any { it.key == key } }
+                ?: state.subtitleTracks.firstOrNull()?.key
+                ?: return
+            actions.selectSubtitle(target)
+        }
+    }
+
+    private val HANDLED_KEYS = setOf(
+        KeyEvent.KEYCODE_BUTTON_A,
+        KeyEvent.KEYCODE_DPAD_CENTER,
+        KeyEvent.KEYCODE_BUTTON_START,
+        KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+        KeyEvent.KEYCODE_BUTTON_B,
+        KeyEvent.KEYCODE_BACK,
+        KeyEvent.KEYCODE_DPAD_LEFT,
+        KeyEvent.KEYCODE_DPAD_RIGHT,
+        KeyEvent.KEYCODE_DPAD_UP,
+        KeyEvent.KEYCODE_DPAD_DOWN,
+        KeyEvent.KEYCODE_BUTTON_L1,
+        KeyEvent.KEYCODE_BUTTON_R1,
+        KeyEvent.KEYCODE_BUTTON_X,
+        KeyEvent.KEYCODE_BUTTON_Y,
+        KeyEvent.KEYCODE_BUTTON_SELECT,
+    )
+}
