@@ -52,6 +52,10 @@ data class DualScreenPlayerState(
     val upNext: String? = null,
     /** The Live TV channel on screen, or null when this isn't Live TV. */
     val liveChannelKey: String? = null,
+    /** What casting to a TV would hand over: the stream's address and what might stop a TV playing it. */
+    val castUrl: String? = null,
+    val castNeedsHeaders: Boolean = false,
+    val castSeparateAudio: Boolean = false,
 )
 
 interface DualScreenPlayerActions {
@@ -76,6 +80,12 @@ interface DualScreenPlayerActions {
 
     /** Changes to another Live TV channel in place, keeping the player open. */
     fun switchLiveChannel(key: String)
+
+    /** Local playback controls used while the picture is cast to a TV. */
+    fun setLocalMuted(muted: Boolean) {}
+    fun setLocalPlaying(playing: Boolean) {}
+    fun seekLocal(positionMs: Long) {}
+    fun setLocalSpeed(speed: Float) {}
 }
 
 object DualScreenBridge {

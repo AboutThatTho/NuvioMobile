@@ -60,6 +60,7 @@ internal object Ambilight {
     private var surfaceChoice = 0
     private var blackFrames = 0
     private var glowEverywhere = false
+    private var lastLuma = 0f
 
     /** Extra windows to sample, newest first (the full-screen trailer window), with their roots. */
     private val extraWindows = ArrayList<Pair<View, android.view.Window?>>()
@@ -242,6 +243,15 @@ internal object Ambilight {
         val side = (width * 0.3f).toInt()
         average(pixels, width, 0, side, 0, height, raw, EDGE_COLUMNS * 3)
         average(pixels, width, width - side, width, 0, height, raw, (EDGE_COLUMNS + 1) * 3)
+
+        // A sudden jump in brightness (explosion, muzzle flash, lightning) is evidence for 4D Rumble.
+        var luma = 0f
+        for (pixel in pixels) {
+            luma += 0.299f * ((pixel shr 16) and 0xFF) + 0.587f * ((pixel shr 8) and 0xFF) + 0.114f * (pixel and 0xFF)
+        }
+        luma /= pixels.size.coerceAtLeast(1)
+        if (luma - lastLuma > 45f && luma > 90f) FourDDirector.onScreenFlash()
+        lastLuma = luma
 
         val previous = smoothed
         val next = if (previous == null) raw else FloatArray(raw.size) { previous[it] + (raw[it] - previous[it]) * SMOOTHING }

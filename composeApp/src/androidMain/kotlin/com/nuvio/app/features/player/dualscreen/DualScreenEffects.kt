@@ -44,7 +44,6 @@ internal object DualScreenFeatures {
     fun toggle(feature: DualScreenSettings.Feature) {
         val on = !DualScreenSettings.isOn(feature)
         DualScreenSettings.setFeature(feature, on)
-        if (feature == DualScreenSettings.Feature.Thunder && on) requestAudioPermissionIfNeeded()
         refreshAll()
     }
 
@@ -55,7 +54,8 @@ internal object DualScreenFeatures {
         activity?.let { Thunder.refresh(it) }
     }
 
-    private fun requestAudioPermissionIfNeeded() {
+    /** Only the basic (libmpv) rumble needs this; the cinema engine hears the player directly. */
+    fun requestAudioPermissionIfNeeded() {
         val host = activity ?: return
         if (ContextCompat.checkSelfPermission(host, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(host, arrayOf(Manifest.permission.RECORD_AUDIO), AUDIO_PERMISSION_REQUEST)
@@ -147,11 +147,87 @@ internal object RingEffects {
 }
 
 /**
- * 4D Rumble: rumble that follows the action. Listens to what the app is playing (Android's audio
- * visualizer, which needs the audio permission but records nothing) and gives a short rumble on
- * hits in the low end: explosions, impacts, bass drops.
+ * 4D Rumble. With the ExoPlayer engine it runs the cinema engine ([FourDDirector] and
+ * [FourDRenderer]). With libmpv, whose audio it can't hear directly, it falls back to [BasicRumble].
  */
 internal object Thunder {
+    private val main = Handler(Looper.getMainLooper())
+    private var context: Context? = null
+    private var running = false
+    private var basic = false
+    private var startedAtMs = 0L
+
+    private val mutableStatus = MutableStateFlow("Off")
+    val status: StateFlow<String> = mutableStatus.asStateFlow()
+
+    fun refresh(host: Context) {
+        context = host.applicationContext
+        val want = DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder) && DualScreenBridge.state.value != null
+        if (!want) {
+            stop()
+            mutableStatus.value = if (DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder)) "Waiting for a video" else "Off"
+            return
+        }
+        if (running) {
+            if (basic) BasicRumble.refresh(host)
+            return
+        }
+        running = true
+        basic = false
+        startedAtMs = SystemClock.elapsedRealtime()
+        FourDDirector.setListening(true)
+        FourDRenderer.start(host)?.let { problem ->
+            mutableStatus.value = problem
+            return
+        }
+        main.removeCallbacks(statusTick)
+        main.post(statusTick)
+    }
+
+    fun stop() {
+        main.removeCallbacks(statusTick)
+        if (running) {
+            FourDDirector.setListening(false)
+            FourDRenderer.stop()
+            BasicRumble.stop()
+        }
+        running = false
+        basic = false
+    }
+
+    private val statusTick = object : Runnable {
+        override fun run() {
+            if (!running) return
+            val now = SystemClock.elapsedRealtime()
+            val heardRecently = now - FourDDirector.lastAudioWallMs < 3_000
+            val playing = DualScreenBridge.state.value?.isPlaying == true
+            if (!basic && !heardRecently && playing && now - startedAtMs > 5_000) {
+                // No audio reached the cinema engine: this is libmpv. Use the basic listener.
+                basic = true
+                FourDRenderer.stop()
+                FourDDirector.setListening(false)
+                DualScreenFeatures.requestAudioPermissionIfNeeded()
+                context?.let { BasicRumble.refresh(it) }
+            }
+            mutableStatus.value = if (basic) {
+                "Basic mode (libmpv player): ${BasicRumble.status.value}. Switch to ExoPlayer for the full 4D engine."
+            } else {
+                val s = FourDDirector.status.value
+                buildString {
+                    append("Cinema engine · ").append(s.source)
+                    append(" · ").append(FourDRenderer.motorDescription())
+                    s.lastCue?.let { append(" · last: ").append(it) }
+                    append("\n").append(s.cues).append(" felt, ").append(s.skipped).append(" held back")
+                    append(" · dialogue ").append((s.dialogue * 100).toInt()).append("%")
+                    append(" · music ").append((s.music * 100).toInt()).append("%")
+                }
+            }
+            main.postDelayed(this, 500)
+        }
+    }
+}
+
+internal object BasicRumble {
     private const val BASS_TOP_HZ = 150f
     private const val GAP_MS = 140L
 
@@ -167,7 +243,7 @@ internal object Thunder {
         val want = DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder) && DualScreenBridge.state.value != null
         if (!want) {
             stop()
-            mutableStatus.value = if (DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder)) "Waiting for a video" else "Off"
+            mutableStatus.value = "Off"
             return
         }
         if (visualizer != null) return

@@ -7,6 +7,7 @@ import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.FastForward
@@ -73,6 +74,26 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
         add(MoreEntry("Rumble strength", Icons.Rounded.Vibration, DualScreenSettings.thunderStrengthLabel()) {
             DualScreenSettings.cycleThunderStrength()
         })
+    }
+    val cast = ThorCast.ui.value
+    if (cast.supported) {
+        add(
+            MoreEntry(
+                if (cast.casting) "Stop casting" else "Cast to TV",
+                Icons.Rounded.Cast,
+                cast.deviceName ?: if (cast.connecting) "Connecting" else null,
+            ) { if (cast.casting) ThorCast.stopCasting() else ThorCast.castOrPick() },
+        )
+        add(
+            MoreEntry(
+                "Ambilight while casting",
+                Icons.Rounded.LightMode,
+                if (DualScreenSettings.isOn(DualScreenSettings.Feature.CastMirror)) "On" else "Off",
+            ) {
+                DualScreenFeatures.toggle(DualScreenSettings.Feature.CastMirror)
+                CastMirror.onSettingChanged()
+            },
+        )
     }
     add(MoreEntry("Auto-dim", Icons.Rounded.Brightness6, DualScreenSettings.dimLabel()) { DualScreenSettings.cycleDimDelay() })
     if (state.hasEpisodes) add(MoreEntry("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { it.openEpisodes() })
@@ -206,8 +227,8 @@ internal object DualScreenGamepad {
             return used
         }
 
-        val state = DualScreenBridge.state.value ?: return false
-        val actions = DualScreenBridge.actions ?: return false
+        val state = DualScreenBridge.state.value?.let(ThorCast::overlay) ?: return false
+        val actions = ThorCast.actionsFor(DualScreenBridge.actions) ?: return false
         if (state.topPanelOpen) return false
 
         val repeat = event.repeatCount > 0

@@ -1313,6 +1313,11 @@ private fun ExoPlayerSurface(
                     exoPlayer.setPlaybackSpeed(speed)
                 }
 
+                // Used while casting: the picture keeps playing here, silently, for Ambilight.
+                override fun setMuted(muted: Boolean) {
+                    exoPlayer.volume = if (muted) 0f else 1f
+                }
+
                 override fun userPlaybackSpeed(currentSpeed: Float): Float =
                     liveBuffer?.userSpeed(exoPlayer) ?: currentSpeed
 
@@ -3748,7 +3753,8 @@ private class SubtitleOffsetRenderersFactory(
                 ),
             )
             .build()
-        val sink = AudioSyncTaps.wrapAudioSink(baseAudioSink)
+        // 4D Rumble listens here, after the decoder and before the volume, so it also works muted.
+        val sink = com.nuvio.app.features.player.dualscreen.FourDAudioTap(AudioSyncTaps.wrapAudioSink(baseAudioSink))
         return liveBuffer?.trackAudio(sink, enableAudioTrackPlaybackParams) ?: sink
     }
 
@@ -3850,6 +3856,8 @@ private class CueNormalizingTextOutput(
     private val videoBoundsFractionProvider: () -> RectF?,
 ) : TextOutput {
     override fun onCues(cueGroup: CueGroup) {
+        // Sound descriptions like [explosion] are hints for 4D Rumble, read before SDH stripping.
+        com.nuvio.app.features.player.dualscreen.FourDDirector.onSubtitleText(cueGroup.cues.mapNotNull { it.text?.toString() })
         val processed = cueGroup.cues.mapNotNull(::processCue)
         delegate.onCues(CueGroup(presentCues(processed), cueGroup.presentationTimeUs))
     }

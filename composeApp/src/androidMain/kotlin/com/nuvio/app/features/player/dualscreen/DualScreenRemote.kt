@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.FastForward
@@ -170,6 +171,7 @@ internal fun DualScreenRemote(
             Spacer(Modifier.height(6.dp))
             Timeline(state = state, accent = accent, onSeekTo = { actions?.seekTo(it) })
             TransportRow(state = state, accent = accent, actions = actions, tap = tap)
+            CastStrip(accent = accent, tap = tap)
 
             if (state.skipLabel != null || state.nextEpisodeLabel != null) {
                 Spacer(Modifier.height(10.dp))
@@ -939,5 +941,67 @@ private fun androidx.compose.foundation.layout.BoxScope.AmbientProgress(state: D
             color = Color.White.copy(alpha = 0.2f),
             fontSize = 11.sp,
         )
+    }
+}
+
+
+/** While casting (or when there's news about casting): which TV, and a way to stop. */
+@Composable
+private fun CastStrip(accent: Color, tap: (() -> Unit) -> Unit) {
+    val cast by ThorCast.ui.collectAsState()
+    val device = cast.deviceName
+    val message = cast.message
+    if (device == null && message == null && !cast.connecting) return
+    Spacer(Modifier.height(8.dp))
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (cast.casting) accent.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.06f))
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        Icon(Icons.Rounded.Cast, contentDescription = null, tint = if (cast.casting) accent else Color.White, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = when {
+                    cast.connecting -> "Connecting to TV…"
+                    cast.casting -> "Playing on $device"
+                    device != null -> "Connected to $device"
+                    else -> "Casting"
+                },
+                color = Color.White,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            message?.let {
+                Text(it, color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        when {
+            device != null && !cast.casting && !cast.connecting -> Text(
+                "Cast",
+                color = accent,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { ThorCast.loadCurrent() } }.padding(6.dp),
+            )
+            device != null -> Text(
+                "Stop",
+                color = accent,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { ThorCast.stopCasting() } }.padding(6.dp),
+            )
+            message != null -> Text(
+                "OK",
+                color = accent,
+                fontSize = 13.sp,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { ThorCast.clearMessage() } }.padding(6.dp),
+            )
+        }
     }
 }

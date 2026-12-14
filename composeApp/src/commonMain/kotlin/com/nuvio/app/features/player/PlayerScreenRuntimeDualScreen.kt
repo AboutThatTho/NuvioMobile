@@ -239,6 +239,9 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         cast = cast,
         upNext = upNext,
         liveChannelKey = if (isLiveTv) activeVideoId else null,
+        castUrl = (playerControllerSourceUrl ?: p2pResolvedSourceUrl ?: activeSourceUrl).takeIf { it.isNotBlank() },
+        castNeedsHeaders = activeSourceHeaders.isNotEmpty(),
+        castSeparateAudio = !activeSourceAudioUrl.isNullOrBlank(),
     )
 }
 
@@ -314,6 +317,23 @@ private fun PlayerScreenRuntime.dualScreenActions(): DualScreenPlayerActions {
         override fun nudgeSubtitleDelay(deltaMs: Int) {
             val next = (runtime.subtitleDelayMs + deltaMs).coerceIn(SUBTITLE_DELAY_MIN_MS, SUBTITLE_DELAY_MAX_MS)
             runtime.setSubtitleDelay(next)
+        }
+
+        override fun setLocalMuted(muted: Boolean) {
+            runtime.playerController?.setMuted(muted)
+        }
+
+        override fun setLocalPlaying(playing: Boolean) {
+            val controller = runtime.playerController ?: return
+            if (playing) controller.play() else controller.pause()
+        }
+
+        override fun seekLocal(positionMs: Long) {
+            runtime.playerController?.seekTo(positionMs.coerceAtLeast(0L))
+        }
+
+        override fun setLocalSpeed(speed: Float) {
+            runtime.playerController?.setPlaybackSpeed(speed)
         }
     }
 }

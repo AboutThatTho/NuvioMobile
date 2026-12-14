@@ -55,6 +55,7 @@ internal object DualScreenSettings {
         GlowEverywhere("glow_everywhere", "Glow everywhere", false),
         RingEffects("ring_effects", "Ring effects", true),
         Thunder("thunder", "4D Rumble", false),
+        CastMirror("cast_mirror", "Ambilight while casting", true),
     }
 
     private val featureFlows = Feature.entries.associateWith { MutableStateFlow(it.default) }

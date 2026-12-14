@@ -582,6 +582,9 @@ kotlin {
             dependencies {
                 implementation(project(":vpn-android"))
                 implementation(project(":vpn-core"))
+                // Thor build: cast what's playing to a TV (Google Cast).
+                implementation(libs.play.services.cast.framework)
+                implementation(libs.androidx.mediarouter)
                 // Live TV: watching the TVs' recordings on a network folder (NAS / shared folder on a computer)
                 implementation(libs.smbj)
                 implementation(files(sherpaOnnxAar).builtBy(downloadAudioSyncRuntime))

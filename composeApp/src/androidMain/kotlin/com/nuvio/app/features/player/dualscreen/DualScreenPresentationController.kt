@@ -66,6 +66,7 @@ internal class DualScreenPresentationController(
         Ambilight.initialize(activity)
         Ambilight.attach(activity)
         DualScreenFeatures.attach(activity)
+        ThorCast.attach(activity)
         DualScreenKeyboard.hideSystemKeyboard = {
             val imm = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
             imm.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)
@@ -102,6 +103,7 @@ internal class DualScreenPresentationController(
         dismissPresentation()
         Ambilight.setVideoActive(false)
         DualScreenFeatures.detach(activity)
+        ThorCast.detach(activity)
         DualScreenKeyboard.hideSystemKeyboard = null
         Ambilight.detach(activity)
     }
@@ -247,6 +249,8 @@ private class RemotePresentation(
                     val detail by DualScreenDetailBridge.state.collectAsStateWithLifecycle()
                     val searchQuery by DualScreenSearchBridge.query.collectAsStateWithLifecycle()
                     val features by DualScreenSettings.features.collectAsStateWithLifecycle()
+                    // Read so the remote follows the TV while casting.
+                    @Suppress("UNUSED_VARIABLE") val castUi by ThorCast.ui.collectAsStateWithLifecycle()
                     var dashboardInstead by androidx.compose.runtime.saveable.rememberSaveable {
                         androidx.compose.runtime.mutableStateOf(false)
                     }
@@ -259,8 +263,8 @@ private class RemotePresentation(
                         DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)
                     } else if (current != null) {
                         DualScreenRemote(
-                            state = current,
-                            actions = DualScreenBridge.actions,
+                            state = ThorCast.overlay(current),
+                            actions = ThorCast.actionsFor(DualScreenBridge.actions),
                             host = host,
                             onHide = onHide,
                         )
