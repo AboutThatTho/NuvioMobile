@@ -1,0 +1,197 @@
+package com.nuvio.app.features.player.dualscreen
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlin.math.pow
+import kotlin.math.sqrt
+
+/**
+ * The AYN Thor, measured: where the picture is, where the bottom screen is and where each
+ * joystick ring sits, in millimetres. Ambilight lights each spot with the part of the picture
+ * nearest to it, the way light from the top screen would fall on the lower half if it shone.
+ *
+ * Published figures: body 150 × 94 mm; top screen 6" 1920×1080 (132.8 × 74.7 mm); bottom
+ * screen 3.92" 1240×1080 (75.1 × 65.4 mm), centred. Stick-top layout on the left (left stick
+ * high, near the hinge; D-pad below), buttons-top on the right (right stick low, below ABXY).
+ *
+ * Coordinates: x across from the left edge; y down from the hinge on the lower half. With the lid
+ * open the top screen stands above the hinge, so the picture is at negative y.
+ */
+internal object ThorLayout {
+    const val BODY_WIDTH = 150f
+
+    // The picture (top screen), centred.
+    const val TOP_WIDTH = 132.8f
+    const val TOP_HEIGHT = 74.7f
+    const val TOP_LEFT = (BODY_WIDTH - TOP_WIDTH) / 2f
+    /** From the picture's bottom edge, down the lid's lower bezel, to the hinge. */
+    const val TOP_GAP = 9f
+
+    // The bottom screen, centred.
+    const val BOTTOM_WIDTH = 75.1f
+    const val BOTTOM_HEIGHT = 65.4f
+    const val BOTTOM_LEFT = (BODY_WIDTH - BOTTOM_WIDTH) / 2f
+    const val BOTTOM_TOP = 8f
+
+    // Joystick ring centres and radius.
+    const val LEFT_STICK_X = 19f
+    const val LEFT_STICK_Y = 25f
+    const val RIGHT_STICK_X = 131f
+    const val RIGHT_STICK_Y = 62f
+    const val RING_RADIUS = 10f
+
+    /** How far "above" the lower half the light is taken to come from: softens the falloff. */
+    private const val SOFTEN = 7f
+
+    /** One place to light: (x, y) in millimetres. */
+    data class Spot(val x: Float, val y: Float)
+
+    /**
+     * Weights over a picture grid of [columns] × [rows] cells for [spot]: each cell's share of the
+     * light, falling off with distance like a glowing panel (1 / (d² + h²)^1.5), summing to 1.
+     */
+    fun weights(spot: Spot, columns: Int, rows: Int): FloatArray {
+        val w = FloatArray(columns * rows)
+        var total = 0f
+        val cellW = TOP_WIDTH / columns
+        val cellH = TOP_HEIGHT / rows
+        for (row in 0 until rows) {
+            // Row 0 is the top of the picture: furthest from the lower half.
+            val cy = -TOP_GAP - TOP_HEIGHT + (row + 0.5f) * cellH
+            for (column in 0 until columns) {
+                val cx = TOP_LEFT + (column + 0.5f) * cellW
+                val dx = spot.x - cx
+                val dy = spot.y - cy
+                val d2 = dx * dx + dy * dy + SOFTEN * SOFTEN
+                val value = 1f / (d2 * sqrt(d2))
+                w[row * columns + column] = value
+                total += value
+            }
+        }
+        if (total > 0f) for (i in w.indices) w[i] /= total
+        return w
+    }
+
+    /** Spots along the top of the bottom screen, for its glow. */
+    fun bottomEdgeSpots(count: Int): List<Spot> = List(count) { i ->
+        Spot(BOTTOM_LEFT + (i + 0.5f) * BOTTOM_WIDTH / count, BOTTOM_TOP + 3f)
+    }
+
+    /** The bottom screen's left and right sides (the side washes), a little way down. */
+    val bottomLeftSpot = Spot(BOTTOM_LEFT + 4f, BOTTOM_TOP + 14f)
+    val bottomRightSpot = Spot(BOTTOM_LEFT + BOTTOM_WIDTH - 4f, BOTTOM_TOP + 14f)
+
+    /** Where each ring's two LED halves are: from the setup, or the whole ring when not set up. */
+    fun ringSpots(right: Boolean): Pair<Spot, Spot> {
+        val cx = if (right) RIGHT_STICK_X else LEFT_STICK_X
+        val cy = if (right) RIGHT_STICK_Y else LEFT_STICK_Y
+        val side = RingSetup.sideOfLed1(right)
+        val (dx, dy) = when (side) {
+            RingSide.Top -> 0f to -RING_RADIUS
+            RingSide.Bottom -> 0f to RING_RADIUS
+            RingSide.Left -> -RING_RADIUS to 0f
+            RingSide.Right -> RING_RADIUS to 0f
+            RingSide.Whole -> 0f to 0f
+        }
+        return Spot(cx + dx, cy + dy) to Spot(cx - dx, cy - dy)
+    }
+}
+
+/** Which way LED 1 of a ring faces (LED 2 is the other half). */
+internal enum class RingSide(val label: String) {
+    Top("Top half"),
+    Bottom("Bottom half"),
+    Left("Left half"),
+    Right("Right half"),
+    Whole("The whole ring"),
+}
+
+/**
+ * Ring setup: lights LED 1 of each ring red and LED 2 blue, and asks where the red half is, so
+ * each half can take the colour of the picture nearest to it.
+ */
+internal object RingSetup {
+    private const val PREFS = "nuvio_dual_screen"
+    private var prefs: android.content.SharedPreferences? = null
+
+    data class Step(val right: Boolean)
+    private val mutableStep = MutableStateFlow<Step?>(null)
+    val step: StateFlow<Step?> = mutableStep.asStateFlow()
+    val running: Boolean get() = mutableStep.value != null
+
+    private var left = RingSide.Whole
+    private var right = RingSide.Whole
+    private val mutableVersion = MutableStateFlow(0)
+    /** Changes when the setup is saved, so layouts are worked out again. */
+    val version: StateFlow<Int> = mutableVersion.asStateFlow()
+
+    fun initialize(context: Context) {
+        if (prefs != null) return
+        val loaded = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        prefs = loaded
+        left = loaded.getString("ring_left_led1", null)?.let { name -> RingSide.entries.firstOrNull { it.name == name } } ?: RingSide.Whole
+        right = loaded.getString("ring_right_led1", null)?.let { name -> RingSide.entries.firstOrNull { it.name == name } } ?: RingSide.Whole
+    }
+
+    fun sideOfLed1(right: Boolean): RingSide = if (right) this.right else left
+
+    fun isSetUp(): Boolean = left != RingSide.Whole || right != RingSide.Whole
+
+    fun start() {
+        mutableStep.value = Step(right = false)
+        JoystickLights.showHalves(RED, BLUE, RED, BLUE, force = true)
+    }
+
+    fun answer(side: RingSide) {
+        val current = mutableStep.value ?: return
+        if (!current.right) {
+            left = side
+            mutableStep.value = Step(right = true)
+        } else {
+            right = side
+            prefs?.edit()?.putString("ring_left_led1", left.name)?.putString("ring_right_led1", right.name)?.apply()
+            mutableStep.value = null
+            mutableVersion.value++
+            JoystickLights.restore()
+        }
+    }
+
+    fun cancel() {
+        mutableStep.value = null
+        JoystickLights.restore()
+    }
+
+    private const val RED = 0xFFFF0000.toInt()
+    private const val BLUE = 0xFF0040FF.toInt()
+}
+
+/** Light-correct colour maths: average in linear light, then back to screen values. */
+internal object LinearColor {
+    /** sRGB 0–255 to linear 0–1. */
+    val toLinear = FloatArray(256) { i ->
+        val c = i / 255f
+        if (c <= 0.04045f) c / 12.92f else ((c + 0.055f) / 1.055f).pow(2.4f)
+    }
+
+    /** Linear 0–1 to sRGB 0–255. */
+    fun toSrgb(linear: Float): Float {
+        val c = linear.coerceIn(0f, 1f)
+        val s = if (c <= 0.0031308f) c * 12.92f else 1.055f * c.pow(1f / 2.4f) - 0.055f
+        return s * 255f
+    }
+
+    /**
+     * For the ring LEDs: they're linear, so screen values would look washed out on them. A
+     * gentle curve brings their mid-tones down and keeps colours rich.
+     */
+    fun forLed(color: Int): Int {
+        fun ch(v: Int) = (255f * (v / 255f).pow(1.6f)).toInt().coerceIn(0, 255)
+        return android.graphics.Color.rgb(
+            ch(android.graphics.Color.red(color)),
+            ch(android.graphics.Color.green(color)),
+            ch(android.graphics.Color.blue(color)),
+        )
+    }
+}

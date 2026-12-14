@@ -116,6 +116,7 @@ internal fun DimmableScreen(
     val ambiColors by Ambilight.colors.collectAsState()
     val nightLook by DualScreenSettings.nightLook.collectAsState()
     val touchLocked by DualScreenSettings.touchLocked.collectAsState()
+    val ringSetup by RingSetup.step.collectAsState()
 
     LaunchedEffect(lastButton) {
         if (lastButton > 0L) {
@@ -165,6 +166,7 @@ internal fun DimmableScreen(
             content()
         }
         if (touchLocked) TouchLockOverlay()
+        ringSetup?.let { RingSetupOverlay(it) }
         if (dimmed) {
             Box(
                 modifier = Modifier
@@ -420,6 +422,13 @@ private fun HomePage(
         ).map { feature ->
             Triple(feature.label, feature in features) { DualScreenFeatures.toggle(feature) }
         }
+        Text(
+            text = if (RingSetup.isSetUp()) "Ring lights set up · redo" else "Set up ring lights for Ambilight",
+            color = accent,
+            fontSize = 13.sp,
+            modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { RingSetup.start() } }.padding(vertical = 6.dp),
+        )
+        Spacer(Modifier.height(4.dp))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             toggles.chunked(2).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -771,6 +780,80 @@ private fun TouchLockOverlay() {
             Icon(Icons.Rounded.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
             Text("Touch locked · hold here to unlock", color = Color.White, fontSize = 13.sp)
+        }
+    }
+}
+
+
+/**
+ * Ring light setup: each ring shows red on one half (LED 1) and blue on the other (LED 2); you
+ * say where the red is, so Ambilight can light each half with the part of the picture nearest it.
+ */
+@Composable
+private fun RingSetupOverlay(step: RingSetup.Step) {
+    val accent = MaterialTheme.colorScheme.primary
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.9f))
+            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+            .padding(18.dp),
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+            Text("Ring light setup", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Look at the ${if (step.right) "RIGHT" else "LEFT"} stick's light ring. Part of it is red and part is blue. Where is the red?",
+                color = DualMuted,
+                fontSize = 13.sp,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+            Spacer(Modifier.height(14.dp))
+            // Picked like a compass around the stick.
+            Box(modifier = Modifier.size(210.dp)) {
+                @Composable
+                fun choice(side: RingSide, alignment: Alignment, label: String) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .align(alignment)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFFB71C1C))
+                            .clickable { RingSetup.answer(side) }
+                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                    ) {
+                        Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .size(70.dp)
+                        .clip(CircleShape)
+                        .border(6.dp, Color.White.copy(alpha = 0.35f), CircleShape),
+                )
+                choice(RingSide.Top, Alignment.TopCenter, "Top")
+                choice(RingSide.Bottom, Alignment.BottomCenter, "Bottom")
+                choice(RingSide.Left, Alignment.CenterStart, "Left")
+                choice(RingSide.Right, Alignment.CenterEnd, "Right")
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    "All red / can't tell",
+                    color = Color.White,
+                    fontSize = 13.sp,
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(DualSurfaceRaised).clickable { RingSetup.answer(RingSide.Whole) }.padding(horizontal = 12.dp, vertical = 9.dp),
+                )
+                Text(
+                    "Cancel",
+                    color = accent,
+                    fontSize = 13.sp,
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { RingSetup.cancel() }.padding(horizontal = 12.dp, vertical = 9.dp),
+                )
+            }
+            Text("Step ${if (step.right) 2 else 1} of 2", color = DualMuted, fontSize = 11.sp, modifier = Modifier.padding(top = 10.dp))
         }
     }
 }

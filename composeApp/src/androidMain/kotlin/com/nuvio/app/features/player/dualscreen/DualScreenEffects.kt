@@ -112,8 +112,19 @@ internal object RingEffects {
 
             val ambient = if (Ambilight.enabled.value) Ambilight.colors.value else null
             val fraction = if (state.durationMs > 0L) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f
-            var left = ambient?.left ?: journeyColor(fraction)
-            var right = ambient?.right ?: journeyColor(fraction)
+            var left = ambient?.ringLeft?.first ?: journeyColor(fraction)
+            var right = ambient?.ringRight?.first ?: journeyColor(fraction)
+            // Playing with Ambilight: each ring half takes the colour nearest to it.
+            if (ambient != null && now >= flashUntil && state.isPlaying) {
+                JoystickLights.showHalves(
+                    LinearColor.forLed(ambient.ringLeft.first),
+                    LinearColor.forLed(ambient.ringLeft.second),
+                    LinearColor.forLed(ambient.ringRight.first),
+                    LinearColor.forLed(ambient.ringRight.second),
+                )
+                handler.postDelayed(this, FRAME_MS)
+                return
+            }
 
             if (now < flashUntil) {
                 // Two quick white flashes.

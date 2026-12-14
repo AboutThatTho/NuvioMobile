@@ -150,6 +150,13 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     }
     add(
         MoreEntry(
+            "Ring light setup",
+            Icons.Rounded.LightMode,
+            if (RingSetup.isSetUp()) "Done" else "Not set",
+        ) { RingSetup.start() },
+    )
+    add(
+        MoreEntry(
             "Who's on screen (beta)",
             Icons.Rounded.Face,
             if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) "On" else "Off",

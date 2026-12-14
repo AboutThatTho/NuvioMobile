@@ -64,6 +64,7 @@ internal class DualScreenPresentationController(
         hiddenForThisVideo = false
         DualScreenSettings.initialize(activity)
         Ambilight.initialize(activity)
+        RingSetup.initialize(activity)
         Ambilight.attach(activity)
         DualScreenFeatures.attach(activity)
         ThorCast.attach(activity)

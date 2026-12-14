@@ -23,6 +23,9 @@ internal data class AmbiColors(
     val edge: List<Int>,
     val left: Int,
     val right: Int,
+    /** Each joystick ring's two LED halves (LED 1, LED 2), as screen colours. */
+    val ringLeft: Pair<Int, Int> = left to left,
+    val ringRight: Pair<Int, Int> = right to right,
 )
 
 /**
@@ -33,8 +36,8 @@ internal object Ambilight {
     private const val PREFS = "nuvio_dual_screen"
     private const val KEY_ENABLED = "ambilight_enabled"
     private const val SAMPLE_MS = 120L
-    private const val SAMPLE_WIDTH = 32
-    private const val SAMPLE_HEIGHT = 18
+    private const val SAMPLE_WIDTH = 48
+    private const val SAMPLE_HEIGHT = 27
     private const val EDGE_COLUMNS = 8
     private const val SMOOTHING = 0.35f
 
@@ -252,23 +255,84 @@ internal object Ambilight {
         )
     }
 
+    // Black bars (letterbox / pillarbox), in sample cells: top, bottom, left, right.
+    private var bars = IntArray(4)
+    private var barsCandidate = IntArray(4)
+    private var barsVotes = 0
+    private var weightsKey: String? = null
+    private var weights: List<FloatArray> = emptyList()
+
+    /** Finds black bars that stay put (a dark scene isn't mistaken for them). */
+    private fun updateBars(pixels: IntArray, width: Int, height: Int) {
+        fun dark(pixel: Int) = maxOf(Color.red(pixel), Color.green(pixel), Color.blue(pixel)) <= 14
+        fun rowDark(y: Int) = (0 until width).all { dark(pixels[y * width + it]) }
+        fun columnDark(x: Int) = (0 until height).all { dark(pixels[it * width + x]) }
+        var top = 0
+        while (top < height / 3 && rowDark(top)) top++
+        if (top >= height / 3) return // nearly all black: a fade, not bars
+        var bottom = 0
+        while (bottom < height / 3 && rowDark(height - 1 - bottom)) bottom++
+        var left = 0
+        while (left < width / 3 && columnDark(left)) left++
+        var right = 0
+        while (right < width / 3 && columnDark(width - 1 - right)) right++
+        // Real bars come in matching pairs.
+        val vertical = if (kotlin.math.abs(top - bottom) <= 2) minOf(top, bottom) else 0
+        val horizontal = if (kotlin.math.abs(left - right) <= 2) minOf(left, right) else 0
+        val found = intArrayOf(vertical, vertical, horizontal, horizontal)
+        if (found.contentEquals(barsCandidate)) barsVotes++ else {
+            barsCandidate = found
+            barsVotes = 1
+        }
+        if (barsVotes >= 4) bars = found
+    }
+
+    /** Where each colour is used: the bottom screen's top edge, its sides, and each ring's halves. */
+    private fun spots(): List<ThorLayout.Spot> {
+        val (l1, l2) = ThorLayout.ringSpots(right = false)
+        val (r1, r2) = ThorLayout.ringSpots(right = true)
+        return ThorLayout.bottomEdgeSpots(EDGE_COLUMNS) + listOf(ThorLayout.bottomLeftSpot, ThorLayout.bottomRightSpot, l1, l2, r1, r2)
+    }
+
     private fun process(frame: Bitmap, source: String, surfaces: Int) {
         val width = frame.width
         val height = frame.height
         val pixels = IntArray(width * height)
         frame.getPixels(pixels, 0, width, 0, 0, width, height)
 
-        // Values: EDGE_COLUMNS edge colors, then left, then right; each as r, g, b.
-        val raw = FloatArray((EDGE_COLUMNS + 2) * 3)
-        val edgeTop = (height * 0.55f).toInt()
-        for (column in 0 until EDGE_COLUMNS) {
-            val x0 = column * width / EDGE_COLUMNS
-            val x1 = (column + 1) * width / EDGE_COLUMNS
-            average(pixels, width, x0, x1, edgeTop, height, raw, column * 3)
+        // The picture without its black bars, stretched over the whole screen (as a TV's ambilight does).
+        updateBars(pixels, width, height)
+        val top = bars[0]
+        val left = bars[2]
+        val columns = (width - bars[2] - bars[3]).coerceAtLeast(4)
+        val rows = (height - bars[0] - bars[1]).coerceAtLeast(4)
+        val key = "$columns×$rows·${RingSetup.version.value}"
+        if (key != weightsKey) {
+            weights = spots().map { ThorLayout.weights(it, columns, rows) }
+            weightsKey = key
         }
-        val side = (width * 0.3f).toInt()
-        average(pixels, width, 0, side, 0, height, raw, EDGE_COLUMNS * 3)
-        average(pixels, width, width - side, width, 0, height, raw, (EDGE_COLUMNS + 1) * 3)
+
+        // Each spot's colour: the picture weighted by how near each part is, averaged as light.
+        val raw = FloatArray(weights.size * 3)
+        for ((index, w) in weights.withIndex()) {
+            var r = 0f
+            var g = 0f
+            var b = 0f
+            for (row in 0 until rows) {
+                val y = (top + row).coerceAtMost(height - 1)
+                for (column in 0 until columns) {
+                    val x = (left + column).coerceAtMost(width - 1)
+                    val pixel = pixels[y * width + x]
+                    val weight = w[row * columns + column]
+                    r += weight * LinearColor.toLinear[Color.red(pixel)]
+                    g += weight * LinearColor.toLinear[Color.green(pixel)]
+                    b += weight * LinearColor.toLinear[Color.blue(pixel)]
+                }
+            }
+            raw[index * 3] = LinearColor.toSrgb(r)
+            raw[index * 3 + 1] = LinearColor.toSrgb(g)
+            raw[index * 3 + 2] = LinearColor.toSrgb(b)
+        }
 
         // A sudden jump in brightness (explosion, muzzle flash, lightning) is evidence for 4D Rumble.
         var luma = 0f
@@ -279,7 +343,7 @@ internal object Ambilight {
         if (luma - lastLuma > 45f && luma > 90f) FourDDirector.onScreenFlash()
         lastLuma = luma
 
-        val previous = smoothed
+        val previous = smoothed?.takeIf { it.size == raw.size }
         val next = if (previous == null) raw else FloatArray(raw.size) { previous[it] + (raw[it] - previous[it]) * SMOOTHING }
         smoothed = next
 
@@ -288,11 +352,20 @@ internal object Ambilight {
             edge = List(EDGE_COLUMNS) { color(it) },
             left = color(EDGE_COLUMNS),
             right = color(EDGE_COLUMNS + 1),
+            ringLeft = color(EDGE_COLUMNS + 2) to color(EDGE_COLUMNS + 3),
+            ringRight = color(EDGE_COLUMNS + 4) to color(EDGE_COLUMNS + 5),
         )
         mutableColors.value = colors
         // With Ring effects on, they decide what the rings show (using these colors).
         // Glow everywhere alone lights only the bottom screen; the rings need Ambilight on.
-        if (!RingEffects.running && enabled.value) JoystickLights.show(colors.left, colors.right)
+        if (!RingEffects.running && enabled.value) {
+            JoystickLights.showHalves(
+                LinearColor.forLed(colors.ringLeft.first),
+                LinearColor.forLed(colors.ringLeft.second),
+                LinearColor.forLed(colors.ringRight.first),
+                LinearColor.forLed(colors.ringRight.second),
+            )
+        }
 
         val brightest = raw.maxOrNull() ?: 0f
         if (brightest < 3f) {
@@ -305,7 +378,12 @@ internal object Ambilight {
             mutableStatus.value = "Reading $source · picture is black"
         } else {
             blackFrames = 0
-            mutableStatus.value = "Reading $source · #%06X".format(colors.edge[colors.edge.size / 2] and 0xFFFFFF)
+            val barsNote = when {
+                bars[0] > 0 -> " · letterbox ignored"
+                bars[2] > 0 -> " · pillarbox ignored"
+                else -> ""
+            }
+            mutableStatus.value = "Reading $source$barsNote · #%06X".format(colors.edge[colors.edge.size / 2] and 0xFFFFFF)
         }
     }
 
@@ -362,9 +440,9 @@ internal object JoystickLights {
     @Volatile private var savedLeft: Int? = null
     @Volatile private var savedRight: Int? = null
     @Volatile private var savedOff = false
-    @Volatile private var pending: Pair<Int, Int>? = null
+    @Volatile private var pending: List<Int>? = null
     @Volatile private var lastWrite = 0L
-    @Volatile private var lastSent: Pair<Int, Int>? = null
+    @Volatile private var lastSent: List<Int>? = null
 
     private val mutableReport = MutableStateFlow("Not checked yet")
     val report: StateFlow<String> = mutableReport.asStateFlow()
@@ -374,8 +452,13 @@ internal object JoystickLights {
         writer.execute { connect() }
     }
 
-    fun show(left: Int, right: Int) {
-        pending = left to right
+    fun show(left: Int, right: Int) = showHalves(left, left, right, right)
+
+    /** Each ring's two LED halves: left LED 1 and 2, right LED 1 and 2. */
+    fun showHalves(left1: Int, left2: Int, right1: Int, right2: Int, force: Boolean = false) {
+        // While the ring setup shows its red / blue halves, nothing else may change them.
+        if (RingSetup.running && !force) return
+        pending = listOf(left1, left2, right1, right2)
         writer.execute { flush() }
     }
 
@@ -388,8 +471,8 @@ internal object JoystickLights {
             val left = savedLeft
             val right = savedRight
             when {
-                savedOff -> send(Color.BLACK, Color.BLACK)
-                left != null && right != null -> send(left, right)
+                savedOff -> send(listOf(Color.BLACK, Color.BLACK, Color.BLACK, Color.BLACK))
+                left != null && right != null -> send(listOf(left, left, right, right))
             }
         }
     }
@@ -435,20 +518,22 @@ internal object JoystickLights {
         }
         lastWrite = now
         lastSent = next
-        send(next.first, next.second)
+        send(next)
     }
 
-    private fun send(left: Int, right: Int) {
-        val command = buildString(200) {
-            for (node in listOf(LEFT_NODE to left, RIGHT_NODE to right)) {
-                val color = node.second
+    /** [colors]: left LED 1, left LED 2, right LED 1, right LED 2. */
+    private fun send(colors: List<Int>) {
+        val command = buildString(240) {
+            for ((index, node) in listOf(LEFT_NODE, LEFT_NODE, RIGHT_NODE, RIGHT_NODE).withIndex()) {
+                val color = colors[index]
                 val r = Color.red(color) * brightness / 255
                 val g = Color.green(color) * brightness / 255
                 val b = Color.blue(color) * brightness / 255
-                for (led in 1..2) {
+                val led = index % 2 + 1
+                run {
                     if (isNotEmpty()) append(" && ")
                     append("echo ").append(led).append('-').append(r).append(':').append(g).append(':').append(b)
-                        .append(":255 > ").append(node.first)
+                        .append(":255 > ").append(node)
                 }
             }
         }
