@@ -61,6 +61,28 @@ internal abstract class MpvSurfaceView(context: Context, private val vo: String)
         mpv.setOptionString("force-window", "yes")
         mpv.setPropertyString("vo", vo)
         surfaceReady.complete(Unit)
+        AiUpscale.attach(this)
+    }
+
+    /** What AI Upscale needs to decide: the video's size, the screen's, and dropped frames so far. */
+    data class UpscaleInfo(val width: Int, val height: Int, val outputHeight: Int, val drops: Int)
+
+    fun upscaleInfo(onResult: (UpscaleInfo) -> Unit) = executeMpv {
+        val width = mpv.getPropertyInt("video-params/w") ?: 0
+        val height = mpv.getPropertyInt("video-params/h") ?: 0
+        val outputHeight = mpv.getPropertyInt("osd-height") ?: 0
+        val drops = (mpv.getPropertyInt("frame-drop-count") ?: 0) + (mpv.getPropertyInt("vo-delayed-frame-count") ?: 0)
+        onResult(UpscaleInfo(width, height, outputHeight, drops))
+    }
+
+    /** AI Upscale's shaders (empty = off). Applied live; libmpv skips them when the video is already big enough. */
+    fun setUpscaleShaders(paths: List<String>) = executeMpv {
+        if (paths.isEmpty()) {
+            mpv.command("change-list", "glsl-shaders", "clr", "")
+        } else {
+            mpv.command("change-list", "glsl-shaders", "clr", "")
+            paths.forEach { mpv.command("change-list", "glsl-shaders", "append", it) }
+        }
     }
 
     private fun resize(width: Int, height: Int) = executeMpv {
@@ -87,6 +109,7 @@ internal abstract class MpvSurfaceView(context: Context, private val vo: String)
 
     fun releaseMpv() {
         if (!released.compareAndSet(false, true)) return
+        AiUpscale.detach(this)
         surfaceReady.cancel()
         destroyJob = mpvScope.launch {
             try {

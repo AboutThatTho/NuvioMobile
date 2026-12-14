@@ -215,6 +215,7 @@ internal fun DualScreenRemote(
             Timeline(state = state, accent = accent, onSeekTo = { actions?.seekTo(it) })
             TransportRow(state = state, accent = accent, actions = actions, tap = tap)
             CastStrip(accent = accent, tap = tap)
+            AiUpscaleStrip(state = state, actions = actions, accent = accent, tap = tap)
             }
 
             if (!expanded && (state.skipLabel != null || state.nextEpisodeLabel != null)) {
@@ -391,6 +392,8 @@ private fun HeaderRow(
                 )
             }
         }
+        AiUpscaleBadge(accent = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(6.dp))
         SmallIconButton(icon = Icons.Rounded.Lock, description = "Lock touch", onClick = { DualScreenSettings.setTouchLocked(true) })
         Spacer(Modifier.width(6.dp))
         SmallIconButton(icon = Icons.Default.Power, description = "Turn this screen dark", onClick = onBlank)
@@ -1158,6 +1161,8 @@ private fun CompactBar(
                 Box(modifier = Modifier.fillMaxWidth(fraction).height(3.dp).background(accent))
             }
         }
+        Spacer(Modifier.width(8.dp))
+        AiUpscaleBadge(accent = accent)
         Spacer(Modifier.width(10.dp))
         Text(
             text = formatTime(state.positionMs),

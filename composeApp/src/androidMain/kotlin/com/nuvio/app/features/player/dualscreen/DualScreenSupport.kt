@@ -132,7 +132,7 @@ internal object DualScreenSettings {
     enum class Preset(val label: String, val blurb: String) {
         Cinema("Cinema", "Ambilight, glow, rings and 4D Rumble"),
         Night("Night", "Warm, dim screen; no lights or rumble"),
-        Battery("Battery saver", "Effects off, quick dimming"),
+        Battery("Battery saver", "Effects and AI Upscale off, quick dimming"),
         Minimal("Minimal", "Bottom screen dark until touched"),
     }
     private val mutablePreset = MutableStateFlow<Preset?>(null)
@@ -144,6 +144,10 @@ internal object DualScreenSettings {
             Preset.Cinema -> {
                 Ambilight.setEnabled(true)
                 set(Feature.GlowEverywhere, true); set(Feature.RingEffects, true); set(Feature.Thunder, true)
+                // Upscaling stays the user's choice (it costs battery); Cinema only raises it if it's on.
+                if (com.nuvio.app.features.player.AiUpscale.mode.value == com.nuvio.app.features.player.AiUpscale.Mode.Balanced) {
+                    com.nuvio.app.features.player.AiUpscale.setMode(com.nuvio.app.features.player.AiUpscale.Mode.Quality)
+                }
                 setDimDelay(5)
             }
             Preset.Night -> {
@@ -155,6 +159,7 @@ internal object DualScreenSettings {
                 Ambilight.setEnabled(false)
                 set(Feature.GlowEverywhere, false); set(Feature.RingEffects, false); set(Feature.Thunder, false)
                 set(Feature.BrowseMode, false)
+                com.nuvio.app.features.player.AiUpscale.setMode(com.nuvio.app.features.player.AiUpscale.Mode.Off)
                 setDimDelay(5)
             }
             Preset.Minimal -> {

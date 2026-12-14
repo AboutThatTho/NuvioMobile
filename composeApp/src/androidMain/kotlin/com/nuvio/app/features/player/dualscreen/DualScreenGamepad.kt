@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Face
@@ -107,6 +108,11 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     )
     add(MoreEntry("Speed " + formatSpeed(state.playbackSpeed), Icons.Rounded.Speed) { it.cycleSpeed() })
     add(MoreEntry(state.resizeModeLabel.ifBlank { "Resize" }, Icons.Rounded.Fullscreen) { it.cycleResizeMode() })
+    val upscale = com.nuvio.app.features.player.AiUpscale.mode.value
+    add(MoreEntry("AI Upscale", Icons.Rounded.AutoAwesome, upscale.label) { com.nuvio.app.features.player.AiUpscale.cycleMode() })
+    if (upscale != com.nuvio.app.features.player.AiUpscale.Mode.Off && state.canSwitchToLibmpv) {
+        add(MoreEntry("Switch to libmpv", Icons.Rounded.AutoAwesome, "AI Upscale runs there") { it.switchToLibmpv() })
+    }
     if (!state.subtitlesOff) {
         val delay = formatDelay(state.subtitleDelayMs)
         add(MoreEntry("Subs earlier", Icons.Rounded.FastRewind, delay) { it.nudgeSubtitleDelay(-SUBTITLE_NUDGE_MS) })
@@ -306,6 +312,17 @@ internal object DualScreenGamepad {
                     if (event.repeatCount == 0) detailActions.closeTrailer()
                     true
                 }
+                else -> false
+            }
+            if (used) consumedDownKeys += code
+            return used
+        }
+
+        // AI Upscale's battery note is open: A turns it on, B doesn't.
+        if (com.nuvio.app.features.player.AiUpscale.notice.value) {
+            val used = when (code) {
+                KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER -> { if (event.repeatCount == 0) com.nuvio.app.features.player.AiUpscale.acceptNotice(); true }
+                KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BACK -> { if (event.repeatCount == 0) com.nuvio.app.features.player.AiUpscale.declineNotice(); true }
                 else -> false
             }
             if (used) consumedDownKeys += code

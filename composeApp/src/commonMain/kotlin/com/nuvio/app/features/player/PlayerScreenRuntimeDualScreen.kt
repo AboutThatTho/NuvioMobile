@@ -242,6 +242,8 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         castUrl = (playerControllerSourceUrl ?: p2pResolvedSourceUrl ?: activeSourceUrl).takeIf { it.isNotBlank() },
         castNeedsHeaders = activeSourceHeaders.isNotEmpty(),
         castSeparateAudio = !activeSourceAudioUrl.isNullOrBlank(),
+        onLibmpv = playerController?.playbackEngine == AndroidPlaybackEngine.Libmpv,
+        canSwitchToLibmpv = playerController?.playbackEngine == AndroidPlaybackEngine.ExoPlayer && !clearKeyHlsNeedsExoPlayer,
     )
 }
 
@@ -334,6 +336,10 @@ private fun PlayerScreenRuntime.dualScreenActions(): DualScreenPlayerActions {
 
         override fun setLocalSpeed(speed: Float) {
             runtime.playerController?.setPlaybackSpeed(speed)
+        }
+
+        override fun switchToLibmpv() {
+            if (runtime.playerController?.playbackEngine?.switchTarget == AndroidPlaybackEngine.Libmpv) runtime.switchPlaybackEngine()
         }
     }
 }

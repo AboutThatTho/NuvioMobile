@@ -56,6 +56,10 @@ data class DualScreenPlayerState(
     val castUrl: String? = null,
     val castNeedsHeaders: Boolean = false,
     val castSeparateAudio: Boolean = false,
+    /** Playing on libmpv (AI Upscale runs there). */
+    val onLibmpv: Boolean = false,
+    /** libmpv can take over this stream (offered by AI Upscale). */
+    val canSwitchToLibmpv: Boolean = false,
 )
 
 interface DualScreenPlayerActions {
@@ -86,6 +90,8 @@ interface DualScreenPlayerActions {
     fun setLocalPlaying(playing: Boolean) {}
     fun seekLocal(positionMs: Long) {}
     fun setLocalSpeed(speed: Float) {}
+    /** Hands playback to libmpv, keeping the position. */
+    fun switchToLibmpv() {}
 }
 
 object DualScreenBridge {

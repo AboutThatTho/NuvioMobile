@@ -176,6 +176,7 @@ internal fun DimmableScreen(
         if (touchLocked) TouchLockOverlay()
         ringSetup?.let { RingSetupOverlay(it) }
         if (whiteBalance) WhiteBalanceOverlay()
+        AiUpscaleNotice(accent = MaterialTheme.colorScheme.primary)
         if (dimmed) {
             Box(
                 modifier = Modifier
@@ -435,7 +436,15 @@ private fun HomePage(
             DualScreenSettings.Feature.BrowseMode,
         ).map { feature ->
             Triple(feature.label, feature in features) { DualScreenFeatures.toggle(feature) }
-        }
+        } + listOf(
+            run {
+                val upscale = com.nuvio.app.features.player.AiUpscale.mode.collectAsState().value
+                Triple(
+                    if (upscale == com.nuvio.app.features.player.AiUpscale.Mode.Off) "AI Upscale" else "AI Upscale · ${upscale.label}",
+                    upscale != com.nuvio.app.features.player.AiUpscale.Mode.Off,
+                ) { com.nuvio.app.features.player.AiUpscale.cycleMode() }
+            },
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
                 text = if (RingSetup.isSetUp()) "Ring halves set up · redo" else "Set up ring halves",

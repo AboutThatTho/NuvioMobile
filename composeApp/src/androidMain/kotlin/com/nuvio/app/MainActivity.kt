@@ -133,6 +133,8 @@ open class MainActivity : AppCompatActivity() {
         CustomPosterUrlStorage.initialize(applicationContext)
         CardDepthStyleStorage.initialize(applicationContext)
         DebridSettingsStorage.initialize(applicationContext)
+        com.nuvio.app.features.player.AiUpscale.initialize(applicationContext)
+        com.nuvio.app.features.player.AiUpscale.attachActivity(this)
         TmdbSettingsStorage.initialize(applicationContext)
         MdbListSettingsStorage.initialize(applicationContext)
         TraktAuthStorage.initialize(applicationContext)
@@ -223,6 +225,7 @@ open class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         dualScreenController.onDestroy()
+        com.nuvio.app.features.player.AiUpscale.detachActivity(this)
         EpisodeReleaseNotificationPlatform.unbindActivity(this)
         val receiver = pipRemoteActionReceiver
         if (receiver != null) {
