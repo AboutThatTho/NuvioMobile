@@ -4,13 +4,13 @@ import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlin.math.exp
 import kotlin.math.pow
-import kotlin.math.sqrt
 
 /**
  * The AYN Thor, measured: where the picture is, where the bottom screen is and where each
  * joystick ring sits, in millimetres. Ambilight lights each spot with the part of the picture
- * nearest to it, the way light from the top screen would fall on the lower half if it shone.
+ * above it, the way a TV's ambilight takes each LED's colour from the nearest edge of the picture.
  *
  * Published figures: body 150 × 94 mm; top screen 6" 1920×1080 (132.8 × 74.7 mm); bottom
  * screen 3.92" 1240×1080 (75.1 × 65.4 mm), centred. Stick-top layout on the left (left stick
@@ -42,30 +42,32 @@ internal object ThorLayout {
     const val RIGHT_STICK_Y = 62f
     const val RING_RADIUS = 10f
 
-    /** How far "above" the lower half the light is taken to come from: softens the falloff. */
-    private const val SOFTEN = 7f
-
     /** One place to light: (x, y) in millimetres. */
     data class Spot(val x: Float, val y: Float)
 
     /**
-     * Weights over a picture grid of [columns] × [rows] cells for [spot]: each cell's share of the
-     * light, falling off with distance like a glowing panel (1 / (d² + h²)^1.5), summing to 1.
+     * Weights over a picture grid of [columns] × [rows] cells for [spot], summing to 1. Like a
+     * TV's ambilight, each spot takes the stretch of picture straight above it, nearest the
+     * bottom edge first; the further the spot is from the picture, the wider and deeper the stretch
+     * (the light spreads). Tuned so each ring follows its own side: the left ring takes from about
+     * 10% across the picture (it sits at 8%), the right from about 87% (it sits at 92%), and the
+     * bottom screen's glow spans 25–75% (it sits under 22–78%).
      */
     fun weights(spot: Spot, columns: Int, rows: Int): FloatArray {
         val w = FloatArray(columns * rows)
-        var total = 0f
+        val distance = spot.y + TOP_GAP
+        val spread = 6f + 0.15f * distance
+        val depth = 10f + 0.3f * distance
         val cellW = TOP_WIDTH / columns
         val cellH = TOP_HEIGHT / rows
+        var total = 0f
         for (row in 0 until rows) {
-            // Row 0 is the top of the picture: furthest from the lower half.
-            val cy = -TOP_GAP - TOP_HEIGHT + (row + 0.5f) * cellH
+            // How far this row is above the picture's bottom edge.
+            val above = (rows - row - 0.5f) * cellH
+            val vertical = exp(-above / depth)
             for (column in 0 until columns) {
-                val cx = TOP_LEFT + (column + 0.5f) * cellW
-                val dx = spot.x - cx
-                val dy = spot.y - cy
-                val d2 = dx * dx + dy * dy + SOFTEN * SOFTEN
-                val value = 1f / (d2 * sqrt(d2))
+                val dx = spot.x - (TOP_LEFT + (column + 0.5f) * cellW)
+                val value = vertical * exp(-(dx * dx) / (2f * spread * spread))
                 w[row * columns + column] = value
                 total += value
             }
