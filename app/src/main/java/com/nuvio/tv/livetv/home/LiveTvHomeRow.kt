@@ -48,6 +48,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -294,10 +296,12 @@ private fun LiveTvHomeRowContent(
     }
     // With an update banner above the page, Up from the Live TV row goes on to the banner.
     val bannerShown by LiveTvHomeReveal.updateBannerShown.collectAsStateWithLifecycle()
+    val catcherLabel = stringResource(R.string.iptv_home_row_live_tv) // TalkBack reads the row's name, not a blank
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
+            .semantics { contentDescription = catcherLabel }
             .focusRequester(catcherRequester)
             .focusProperties { canFocus = !open && !(bannerShown && rowHasFocus) }
             .onFocusChanged {
