@@ -219,13 +219,6 @@ class LauncherAccessibilityService : AccessibilityService() {
         }
     }
 
-    /** A stock launcher's own home activity (not a dialog or settings screen in the same package). */
-    private fun isLauncherEntry(pkg: String, className: String): Boolean = runCatching {
-        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(pkg)
-        @Suppress("DEPRECATION")
-        packageManager.queryIntentActivities(home, 0).any { it.activityInfo.name == className }
-    }.getOrDefault(false)
-
     private fun isApplicationActivity(pkg: String, className: String): Boolean = runCatching {
         @Suppress("DEPRECATION")
         packageManager.getActivityInfo(ComponentName(pkg, className), 0)
