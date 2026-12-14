@@ -17,7 +17,7 @@ Read these before grepping; grep only inside the package they point to.
 | Top bar clock, weather, bell, gear panel | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `NotificationsDrawer.kt`; wiring `LauncherHomeOverlays.kt` |
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
 | Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` (+ `LauncherPanel.kt`) |
-| Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainActivity.kt` (`LegacySidebarButton`), `ModernSidebarBlurPanel.kt` |
+| Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainSidebarLegacy.kt` (`LegacySidebarButton`), `MainSidebarModern.kt`, `MainSidebarParts.kt`, `ModernSidebarBlurPanel.kt` |
 | Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
 | Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt`; Continue Watching and Next Up: `HomeViewModelContinueWatching.kt`, `HomeViewModelCw*.kt` (Pipeline, Enrichment, Meta), `HomeViewModelNextUp*.kt` |
 | Live TV on Home | `livetv/home/*` (`LiveTvHomeRow.kt`, `LiveTvHomeReveal`) |
@@ -52,7 +52,7 @@ Read these before grepping; grep only inside the package they point to.
 
 | Package | What |
 |---|---|
-| `MainActivity.kt`, `NuvioApplication.kt`, `ModernSidebarBlurPanel.kt` | Activity, app init, side menu |
+| `MainActivity.kt`, `NuvioApplication.kt`, `MainSidebar*.kt`, `ModernSidebarBlurPanel.kt` | Activity, app init, side menu |
 | `launcher/` **(L)** | Sidebar app menu, menu names, sherpa download, app icon aliases |
 | `core/launcher/` **(L)** | Home key (accessibility service), Button Mapper, phone/self-ADB setup, boot receiver, idle compile, volume keys, `LauncherHost` (all MainActivity hooks) |
 | `core/apps/` **(L)** | Installed apps, tile shape/size/art, backdrops, icon packs, hidden apps |
