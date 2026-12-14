@@ -13,6 +13,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.ComposeView
@@ -49,6 +50,7 @@ internal class DualScreenPresentationController(
     private var started = false
     private var playerActive = false
     private var hiddenForThisVideo = false
+    private var reportedThisVideo = false
     private val dismissRunnable = Runnable { dismissPresentation() }
 
     fun onStart() {
@@ -62,7 +64,10 @@ internal class DualScreenPresentationController(
                 .map { it != null }
                 .distinctUntilChanged()
                 .collect { active ->
-                    if (active && !playerActive) hiddenForThisVideo = false
+                    if (active && !playerActive) {
+                        hiddenForThisVideo = false
+                        reportedThisVideo = false
+                    }
                     playerActive = active
                     refresh()
                 }
@@ -112,7 +117,33 @@ internal class DualScreenPresentationController(
         if (current != null && (target == null || current.display.displayId != target.displayId)) {
             dismissPresentation()
         }
-        if (target != null && presentation == null) showOn(target)
+        if (target == null) {
+            report("no second screen found. Screens: ${describeDisplays()}")
+            return
+        }
+        if (presentation == null) showOn(target)
+    }
+
+    /** Test builds: says once per video, on the top screen, what happened with the second screen. */
+    private fun report(message: String) {
+        Log.i(TAG, message)
+        if (reportedThisVideo) return
+        reportedThisVideo = true
+        runCatching { Toast.makeText(activity, "Dual screen: $message", Toast.LENGTH_LONG).show() }
+    }
+
+    private fun describeDisplays(): String {
+        val ownDisplayId = currentDisplayId()
+        val displays = runCatching { displayManager.displays.toList() }.getOrDefault(emptyList())
+        if (displays.isEmpty()) return "none"
+        return displays.joinToString { display ->
+            buildString {
+                append('#').append(display.displayId).append(' ').append(display.name)
+                if (display.displayId == ownDisplayId) append(" (app)")
+                if ((display.flags and Display.FLAG_PRIVATE) != 0) append(" (private)")
+                if ((display.flags and Display.FLAG_PRESENTATION) != 0) append(" (presentation)")
+            }
+        }
     }
 
     private fun findSecondaryDisplay(): Display? {
@@ -121,8 +152,11 @@ internal class DualScreenPresentationController(
             displayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION).toList()
         }.getOrDefault(emptyList())
         val allDisplays = runCatching { displayManager.displays.toList() }.getOrDefault(emptyList())
-        return (presentationDisplays + allDisplays)
-            .firstOrNull { display -> display.displayId != ownDisplayId && display.isValid }
+        return (presentationDisplays + allDisplays).firstOrNull { display ->
+            display.displayId != ownDisplayId &&
+                display.isValid &&
+                (display.flags and Display.FLAG_PRIVATE) == 0
+        }
     }
 
     private fun currentDisplayId(): Int {
@@ -147,10 +181,13 @@ internal class DualScreenPresentationController(
         try {
             newPresentation.show()
             presentation = newPresentation
+            report("remote shown on screen #${display.displayId} ${display.name}")
         } catch (error: WindowManager.InvalidDisplayException) {
             Log.w(TAG, "Second display ${display.displayId} refused the remote", error)
+            report("screen #${display.displayId} ${display.name} refused it (${error.message}). Screens: ${describeDisplays()}")
         } catch (error: RuntimeException) {
             Log.w(TAG, "Could not show remote on display ${display.displayId}", error)
+            report("couldn't show on #${display.displayId}: ${error.javaClass.simpleName} ${error.message}")
         }
     }
 
