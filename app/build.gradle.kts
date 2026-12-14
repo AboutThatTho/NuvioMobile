@@ -394,6 +394,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // Robolectric tests read the app's own strings (Sports labels, storage names).
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
