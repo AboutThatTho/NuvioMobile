@@ -12,6 +12,7 @@ import sys
 import zipfile
 
 JWT = re.compile(rb"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}")
+PUBLISHABLE = re.compile(rb"sb_publishable_[A-Za-z0-9_-]{10,}")
 URL = re.compile(rb"https://[A-Za-z0-9.-]+(?:/[A-Za-z0-9._/-]*)?")
 
 
@@ -28,7 +29,7 @@ def main(path: str) -> int:
     blobs = []
     with zipfile.ZipFile(path) as apk:
         for name in apk.namelist():
-            if re.fullmatch(r"classes\d*\.dex", name):
+            if name.endswith((".dex", ".so", ".json", ".properties", ".xml", ".arsc", ".txt")) or name.startswith("assets/"):
                 blobs.append(apk.read(name))
     keys, urls = {}, set()
     for blob in blobs:
@@ -38,6 +39,22 @@ def main(path: str) -> int:
                 keys[token.decode()] = data
         for url in URL.findall(blob):
             urls.add(url.decode().rstrip("/"))
+    publishable = sorted({m.decode() for b in blobs for m in PUBLISHABLE.findall(b)})
+    hosts = sorted({u.split("/")[2] for u in urls if "supabase" in u or "nuvio" in u.lower()})
+    print("Hosts:", ", ".join(hosts[:15]) or "none")
+    print("Publishable keys:", len(publishable), "JWT keys:", len(keys))
+    if not keys and publishable:
+        ref_hosts = [h for h in hosts if h.endswith(".supabase.co")]
+        key = publishable[0]
+        url = f"https://{ref_hosts[0]}" if ref_hosts else ""
+        print("Using publishable key with", url or "no project address found")
+        print(f"::add-mask::{key}")
+        env = os.environ.get("GITHUB_ENV")
+        if env and url:
+            with open(env, "a") as out:
+                out.write(f"NUVIO_SUPABASE_URL={url}\n")
+                out.write(f"NUVIO_SUPABASE_ANON_KEY={key}\n")
+        return 0 if url else 1
     if not keys:
         print("No public app key found in the official APK.")
         return 1
