@@ -1189,6 +1189,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       is short (`PlaybackLinkCheck.onDuration`). Left alone (merge policy).
 - [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
 - [ ] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
+      Checked Dec 14 on a fresh install (separate app id): by design, not a fault. While an app has focus the
+      Apps-row backdrop (`AppsRowBackdrop.kt`, default: the dim glow) covers the hero, and on a fresh install the
+      Apps row is the first row, so Home opens on it. Options for the user: open Home on the first content row,
+      or show the focused app's name/artwork in the top half. Left until decided.
 
 **Unit tests failing on `1.2.6`** (Dec 13; the same with and without the day's changes, so from the Dec 10 base update):
 
@@ -1228,6 +1232,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       Fixed: the game page swallows the rest of a press that began before it opened, using the same guard
       as Sports pop-ups (`swallowPressFromBefore`, `SportsPressGuard.kt`). Check on a device.
 - [ ] Sports, My Sports: the on-screen player stays black instead of playing the item.
+      Not reproduced Dec 14 on the TV emulator: My Sports' window played (picture changing, session PLAYING),
+      and Hold OK on a game switched it. Recheck on the Onn; may depend on the channel or the device decoder.
 - [x] Sports, game page: Back from full screen returns to the game page but also opens the side menu.
       Fixed: Live TV leaves full screen on Back's key-down and marks the rest of the press to be swallowed,
       but the older side menu cleared that mark on every page change, so the key-up reached the menu's Back
