@@ -2160,7 +2160,7 @@ private fun GamePage(
                 // The heading always shows in full; the buttons take the room that's left (on a
                 // narrow window they slide along as you move through them, instead of squeezing
                 // the heading down to "YOUR CHAN…").
-                LiveText(sportsText(R.string.sportsui_your_channels), color = Color(0xFFC9CCD6), size = 11.sp, weight = FontWeight.Black, maxLines = 1)
+                LiveText(sportsText(R.string.sportsui_your_channels), color = SportsLook.Soft, size = 11.sp, weight = FontWeight.Black, maxLines = 1)
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     Row(
@@ -2338,7 +2338,7 @@ private fun GamePage(
                 val m = f()
                 item {
                     val rec = isRecording(ev)
-                    SportsAction(if (rec) sportsText(R.string.sportsui_recording_set) else sportsText(R.string.sportsui_record), modifier = m, selected = rec, dot = Color(0xFFE53935), onClick = {
+                    SportsAction(if (rec) sportsText(R.string.sportsui_recording_set) else sportsText(R.string.sportsui_record), modifier = m, selected = rec, dot = SportsLook.Live, onClick = {
                         if (rec) { viewModel.cancelRecording(ev); LiveTvNotice.show(sportsText(R.string.sportsui_recording_cancelled)) } else askRecord = true
                     })
                 }
@@ -2791,7 +2791,7 @@ private fun StandingRow(st: Standing, posWidth: androidx.compose.ui.unit.Dp = 28
     Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
         LiveText(
             st.pos, size = 11.sp, weight = FontWeight.Black, maxLines = 1,
-            color = if (st.pos == "1") Color(0xFFFFCE54) else Color.White,
+            color = if (st.pos == "1") SportsLook.Gold else Color.White,
             modifier = Modifier.width(posWidth).padding(end = if (posWidth > 28.dp) 8.dp else 0.dp)
         )
         OneLine(st.name, Color.White, 12.sp, FontWeight.Bold, modifier = Modifier.weight(1f))

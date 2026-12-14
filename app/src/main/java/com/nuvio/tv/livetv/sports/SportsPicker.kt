@@ -708,7 +708,7 @@ private fun TeamTile(team: TeamInfo, followed: Boolean, showLeague: Boolean, mod
                 )
             }
             if (followed) {
-                Box(Modifier.size(18.dp).clip(CircleShape).background(Color(0xFFF5C400)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(18.dp).clip(CircleShape).background(SportsLook.Star), contentAlignment = Alignment.Center) {
                     LiveText("★", color = Color.Black, size = 10.sp, weight = FontWeight.Black)
                 }
             }
@@ -799,7 +799,7 @@ private fun ArrangeMark(key: String, follows: SportsFollows) {
             TeamLogo(TeamInfo(t.leagueId, t.teamId, t.name, t.name, t.abbr, null, t.color, null, t.logo), 24.dp)
         }
         key.startsWith("l:") -> LeagueMark(SportsCatalog.league(key.removePrefix("l:")), 22.dp)
-        else -> LiveText("★", color = Color(0xFFF5C400), size = 14.sp)
+        else -> LiveText("★", color = SportsLook.Star, size = 14.sp)
     }
 }
 

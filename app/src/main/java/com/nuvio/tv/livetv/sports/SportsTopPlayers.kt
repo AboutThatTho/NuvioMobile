@@ -168,7 +168,7 @@ internal fun TopPlayersPanel(
                                     Spacer(Modifier.width(8.dp))
                                     Column(Modifier.weight(1f)) {
                                         LiveText(s.name, color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold, maxLines = 1)
-                                        LiveText(s.line, color = Color(0xFFC9CCD6), size = 9.sp, maxLines = 1)
+                                        LiveText(s.line, color = SportsLook.Soft, size = 9.sp, maxLines = 1)
                                     }
                                 }
                             }
@@ -239,7 +239,7 @@ private fun HeroCard(
                 LiveText(p.name, color = Color.White, size = 15.sp, weight = FontWeight.Black, maxLines = 1, align = TextAlign.Center)
                 LiveText(
                     listOfNotNull(team.ifBlank { null }, p.position, p.jersey?.let { "#$it" }).joinToString(" · "),
-                    color = Color(0xFFC9CCD6), size = 10.sp, maxLines = 1, align = TextAlign.Center
+                    color = SportsLook.Soft, size = 10.sp, maxLines = 1, align = TextAlign.Center
                 )
                 Spacer(Modifier.weight(1f))
                 val numbers = all.filter { isNumber(it.line) }.take(3)
@@ -248,7 +248,7 @@ private fun HeroCard(
                         numbers.forEach { q ->
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 LiveText(q.line, color = Color.White, size = 22.sp, weight = FontWeight.Black)
-                                LiveText(shortLabel(q.category), color = Color(0xFFC9CCD6), size = 9.sp, weight = FontWeight.Black)
+                                LiveText(shortLabel(q.category), color = SportsLook.Soft, size = 9.sp, weight = FontWeight.Black)
                             }
                         }
                     }
@@ -285,7 +285,7 @@ private fun LeaderSide(
             val text: @Composable (Modifier) -> Unit = { m ->
                 Column(m, horizontalAlignment = if (mirrored) Alignment.End else Alignment.Start) {
                     LiveText(p.name, color = Color.White, size = 12.sp, weight = FontWeight.ExtraBold, maxLines = 1)
-                    if (sub.isNotBlank()) LiveText(sub, color = Color(0xFFC9CCD6), size = 9.sp, maxLines = 1)
+                    if (sub.isNotBlank()) LiveText(sub, color = SportsLook.Soft, size = 9.sp, maxLines = 1)
                 }
             }
             val num: @Composable () -> Unit = {

@@ -456,7 +456,7 @@ internal fun StandingsLine(
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(8.dp)
     val ink = Color.White
-    val sub = Color(0xFFC9CCD6)
+    val sub = SportsLook.Soft
     val team = TeamInfo(table.leagueId, row.id, row.shortName, row.name, row.abbr, null, row.color, row.altColor, row.logo)
     // The team's colour behind its name, fading out across the row (as on the game cards).
     val band = if (row.color != null || row.altColor != null) bandColor(teamColor(team)) else null
@@ -471,7 +471,7 @@ internal fun StandingsLine(
                     band != null -> Brush.horizontalGradient(
                         0f to band.copy(alpha = if (marked) 0.95f else 0.75f), 0.55f to band.copy(alpha = 0.18f), 1f to Color.Transparent
                     )
-                    marked -> Brush.horizontalGradient(listOf(Color(0xFFFFCE54).copy(alpha = 0.16f), Color.Transparent))
+                    marked -> Brush.horizontalGradient(listOf(SportsLook.Gold.copy(alpha = 0.16f), Color.Transparent))
                     else -> Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
                 }
             )
@@ -479,7 +479,7 @@ internal fun StandingsLine(
             .border(
                 when {
                     focused -> NuvioTheme.focusRing.border(1.5.dp)
-                    marked -> androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFFFCE54))
+                    marked -> androidx.compose.foundation.BorderStroke(1.5.dp, SportsLook.Gold)
                     else -> androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent)
                 },
                 shape
@@ -497,18 +497,18 @@ internal fun StandingsLine(
         Row(Modifier.width(POS_W - 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
             LiveText("${row.pos}", color = if (band != null) Color.White.copy(alpha = 0.85f) else SportsLook.Dim, size = 11.sp, weight = FontWeight.ExtraBold)
             if (showChange) row.change?.let { c ->
-                LiveText(if (c > 0) "▲" else "▼", color = if (c > 0) Color(0xFF2E9E5B) else Color(0xFFE05A4F), size = 7.sp, modifier = Modifier.padding(start = 2.dp))
+                LiveText(if (c > 0) "▲" else "▼", color = if (c > 0) SportsLook.Win else SportsLook.Bad, size = 7.sp, modifier = Modifier.padding(start = 2.dp))
             }
         }
         TeamLogo(team, 20.dp)
         Spacer(Modifier.width(8.dp))
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             LiveText(row.shortName, color = ink, size = 12.sp, weight = FontWeight.ExtraBold, marquee = focused, modifier = Modifier.weight(1f, fill = false))
-            if (mine) LiveText(" ★", color = Color(0xFFF5C400), size = 10.sp)
+            if (mine) LiveText(" ★", color = SportsLook.Star, size = 10.sp)
             row.clincher?.let { cl ->
                 LiveText(
                     " $cl",
-                    color = if (cl == "e") Color(0xFFE05A4F) else Color(0xFF5FD38D),
+                    color = if (cl == "e") SportsLook.Bad else SportsLook.Good,
                     size = 9.sp, weight = FontWeight.Black
                 )
             }
@@ -517,8 +517,8 @@ internal fun StandingsLine(
             val v = row.values[c.key].orEmpty()
             val strong = c.key == "points" || (table.kind == StandingsKind.RECORD && c.key == "winPercent")
             val streakColor = if (c.key == "streak") when {
-                v.startsWith("W") -> Color(0xFF5FD38D)
-                v.startsWith("L") -> Color(0xFFE05A4F)
+                v.startsWith("W") -> SportsLook.Good
+                v.startsWith("L") -> SportsLook.Bad
                 else -> sub
             } else null
             LiveText(
@@ -541,7 +541,7 @@ internal fun StandingsLine(
 private fun FormDot(ch: Char) {
     Box(
         Modifier.size(11.dp).clip(RoundedCornerShape(3.dp)).background(
-            when (ch) { 'W' -> Color(0xFF2E9E5B); 'L' -> Color(0xFFC0392B); else -> Color(0xFF5A5F6E) }
+            when (ch) { 'W' -> SportsLook.Win; 'L' -> SportsLook.Loss; else -> SportsLook.Draw }
         )
     )
 }
@@ -580,7 +580,7 @@ private fun TeamSummary(table: Standings, row: StandingsRow, mine: Boolean, view
                 else -> sportsText(R.string.sportsui_next_prefix) + (if (home) "v " else "@ ") + (other ?: ev.title) + " · " + dayWord(ev.startMs, now) + " " + startLabel(ev, use24h)
             }
             Spacer(Modifier.height(2.dp))
-            OneLine(text, Color(0xFFC9CCD6), 12.sp)
+            OneLine(text, SportsLook.Soft, 12.sp)
         }
         Spacer(Modifier.height(4.dp))
         LiveText(sportsText(R.string.sportsui_ok_team_card), color = SportsLook.Faint, size = 10.sp)
@@ -628,20 +628,20 @@ private fun TableKey(table: Standings, view: StandingsView) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
                 Box(Modifier.size(width = 4.dp, height = 12.dp).clip(RoundedCornerShape(2.dp)).background(Color(z.color)))
                 Spacer(Modifier.width(8.dp))
-                LiveText(z.label, color = Color(0xFFC9CCD6), size = 11.sp)
+                LiveText(z.label, color = SportsLook.Soft, size = 11.sp)
             }
         }
         letters.forEach { (l, words) ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
-                LiveText(l, color = if (l == "e") Color(0xFFE05A4F) else Color(0xFF5FD38D), size = 11.sp, weight = FontWeight.Black, modifier = Modifier.width(16.dp))
-                LiveText(words, color = Color(0xFFC9CCD6), size = 11.sp)
+                LiveText(l, color = if (l == "e") SportsLook.Bad else SportsLook.Good, size = 11.sp, weight = FontWeight.Black, modifier = Modifier.width(16.dp))
+                LiveText(words, color = SportsLook.Soft, size = 11.sp)
             }
         }
         if (lines.isNotEmpty()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
                 Box(Modifier.size(width = 16.dp, height = 1.dp).background(NuvioTheme.colors.Secondary))
                 Spacer(Modifier.width(8.dp))
-                LiveText(lines.joinToString(" · ") { "${it.second} after ${Standings.ordinal(it.first)}" }, color = Color(0xFFC9CCD6), size = 11.sp)
+                LiveText(lines.joinToString(" · ") { "${it.second} after ${Standings.ordinal(it.first)}" }, color = SportsLook.Soft, size = 11.sp)
             }
         }
     }
@@ -835,8 +835,8 @@ private fun StatBox(label: String, value: String, modifier: Modifier) {
     ) {
         LiveText(label, color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
         val color = when {
-            label == sportsText(R.string.sportsui_stat_streak) && value.startsWith("W") -> Color(0xFF5FD38D)
-            label == sportsText(R.string.sportsui_stat_streak) && value.startsWith("L") -> Color(0xFFE05A4F)
+            label == sportsText(R.string.sportsui_stat_streak) && value.startsWith("W") -> SportsLook.Good
+            label == sportsText(R.string.sportsui_stat_streak) && value.startsWith("L") -> SportsLook.Bad
             else -> Color.White
         }
         LiveText(value, color = color, size = 16.sp, weight = FontWeight.Black)
@@ -860,7 +860,7 @@ private fun CardGame(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
             live -> SportsBadge(sportsText(R.string.sportsui_live), SportsLook.Live, Color.White)
             result != null && !hide -> Box(
                 Modifier.size(18.dp).clip(RoundedCornerShape(4.dp)).background(
-                    when (result) { 'W' -> Color(0xFF2E9E5B); 'L' -> Color(0xFFC0392B); else -> Color(0xFF5A5F6E) }
+                    when (result) { 'W' -> SportsLook.Win; 'L' -> SportsLook.Loss; else -> SportsLook.Draw }
                 ),
                 contentAlignment = Alignment.Center
             ) { LiveText(result.toString(), color = Color.White, size = 9.sp, weight = FontWeight.Black) }
@@ -934,10 +934,10 @@ internal fun PlayerProfile(p: Player, team: TeamInfo, photo: String? = p.smallPh
             val facts = listOfNotNull(
                 p.country, p.age()?.let { sportsText(R.string.sportsui_age, it) }, p.height?.let { sportsText(R.string.sportsui_height, it) }, p.weight?.let { sportsText(R.string.sportsui_weight, it) }, p.side
             )
-            if (facts.isNotEmpty()) LiveText(facts.joinToString(" · "), color = Color(0xFFC9CCD6), size = 11.sp, maxLines = 2)
+            if (facts.isNotEmpty()) LiveText(facts.joinToString(" · "), color = SportsLook.Soft, size = 11.sp, maxLines = 2)
         }
     }
-    p.bio?.let { LiveText(it, color = Color(0xFFC9CCD6), size = 12.sp, maxLines = 7, modifier = Modifier.padding(top = 10.dp)) }
+    p.bio?.let { LiveText(it, color = SportsLook.Soft, size = 12.sp, maxLines = 7, modifier = Modifier.padding(top = 10.dp)) }
 }
 
 /** All of the team's games we know of: results, then what's to come. OK opens a game's page. */

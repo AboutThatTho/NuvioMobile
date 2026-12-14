@@ -101,6 +101,24 @@ internal object SportsLook {
     val Live = Color(0xFFE53935)
     val Flash = Color(0xFFFFD54A)
     val Ink = Color(0xFF0B0C10)
+    /** Light grey for second lines (a venue, a player list, a heading that isn't live). */
+    val Soft = Color(0xFFC9CCD6)
+    /** Premium frames, first place, the marked row in a table. */
+    val Gold = Color(0xFFFFCE54)
+    /** The followed-team star. */
+    val Star = Color(0xFFF5C400)
+    /** Form chips and last-results dots: win, loss, draw. */
+    val Win = Color(0xFF2E9E5B)
+    val Loss = Color(0xFFC0392B)
+    val Draw = Color(0xFF5A5F6E)
+    /** Text that's good or bad news: on now, a win streak, a qualifying place; a loss, relegation. */
+    val Good = Color(0xFF5FD38D)
+    val Bad = Color(0xFFE05A4F)
+    /** Goals and scoring moments in the timeline, and a team moving up. */
+    val Score = Color(0xFF7FD99A)
+    /** Substitution and tactical badges. */
+    val QuietBadge = Color(0xFF2A3448)
+    val QuietBadgeInk = Color(0xFFC9D0DC)
     val Shape = RoundedCornerShape(14.dp)
     val SmallShape = RoundedCornerShape(10.dp)
 
@@ -387,7 +405,7 @@ internal fun TeamBand(
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LiveText(side.rankedName(), modifier = Modifier.weight(1f, fill = false), color = if (dim) Color.White.copy(alpha = 0.75f) else Color.White, size = name, weight = FontWeight.ExtraBold)
-                if (followed) LiveText(" ★", color = Color(0xFFF5C400), size = name * 0.8f)
+                if (followed) LiveText(" ★", color = SportsLook.Star, size = name * 0.8f)
                 if (inlineRecord) side.record?.let { LiveText("  $it", color = Color.White.copy(alpha = 0.7f), size = name * 0.82f) }
             }
             extra?.takeIf { it.isNotBlank() }?.let { LiveText(it, color = Color.White.copy(alpha = 0.6f), size = name * 0.68f, weight = FontWeight.SemiBold) }
@@ -512,7 +530,7 @@ internal fun GameCard(
             .fillMaxWidth()
             .height(86.dp)
             // Big events (WrestleMania…): a gold border, same size as every other card.
-            .sportsFrame(focused, premium, Color(0xFFFFCE54))
+            .sportsFrame(focused, premium, SportsLook.Gold)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -597,7 +615,7 @@ internal fun eventLook(ev: SportsEvent, league: League?): EventLook {
 internal fun EventBand(ev: SportsEvent, league: League?, sport: Sport, modifier: Modifier = Modifier, big: Boolean = false, scroll: Boolean = big) {
     val look = eventLook(ev, league)
     val c = bandColor(look.color)
-    val gold = Color(0xFFFFCE54)
+    val gold = SportsLook.Gold
     Row(
         modifier
             .background(
@@ -836,7 +854,7 @@ internal fun SectionHeader(
             Box(Modifier.size(8.dp).clip(CircleShape).background(SportsLook.Live))
             Spacer(Modifier.width(7.dp))
         }
-        LiveText(title, color = if (live) Color.White else Color(0xFFC9CCD6), size = 11.sp, weight = FontWeight.Black)
+        LiveText(title, color = if (live) Color.White else SportsLook.Soft, size = 11.sp, weight = FontWeight.Black)
         Spacer(Modifier.weight(1f))
         count?.let { LiveText(sportsText(R.string.sportsui_games_count, it), color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold) }
     }
@@ -1091,7 +1109,7 @@ internal fun SportsChannelRow(
                                 sportsText(R.string.sportsui_maybe),
                                 modifier = Modifier.border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(9.dp))
                                     .padding(horizontal = 7.dp, vertical = 1.dp),
-                                color = Color(0xFFC9CCD6), size = 9.sp, weight = FontWeight.Black
+                                color = SportsLook.Soft, size = 9.sp, weight = FontWeight.Black
                             )
                         }
                     }
@@ -1116,7 +1134,7 @@ internal fun SportsChannelRow(
                         // "● Live PL: Everton v Liverpool": on now needs no words, the dot says it.
                         val detail = if (focused && !m.sure) line else guide.detail ?: line
                         val text = if (guide.kind == GuideKind.NOW) detail else "${guide.text} · $detail"
-                        GuideLineText(GuideLine(guide.kind, text, guide.detail), textColor = if (guide.kind == GuideKind.NOW) Color(0xFFC9CCD6) else null)
+                        GuideLineText(GuideLine(guide.kind, text, guide.detail), textColor = if (guide.kind == GuideKind.NOW) SportsLook.Soft else null)
                     }
                     else -> LiveText(line, color = sub, size = 10.sp, maxLines = 1)
                 }
@@ -1174,7 +1192,7 @@ internal fun QualityBadge(text: String, measured: Boolean, accent: Color) {
         "4K" -> Triple(accent, NuvioTheme.colors.OnSecondary, accent)
         "FHD" -> Triple(Color(0xFFE6E9F0), Color(0xFF141821), Color(0xFFE6E9F0))
         "HD" -> Triple(Color.White.copy(alpha = 0.24f), Color.White, Color.White.copy(alpha = 0.7f))
-        else -> Triple(null, Color(0xFFC9CCD6), Color.White.copy(alpha = 0.45f))
+        else -> Triple(null, SportsLook.Soft, Color.White.copy(alpha = 0.45f))
     }
     val base = Modifier.clip(shape)
     val look = when {

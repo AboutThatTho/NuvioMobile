@@ -411,7 +411,7 @@ private fun RowHeader(row: SportsRow, follows: SportsFollows, place: String? = n
                 TeamLogo(TeamInfo(t.leagueId, t.teamId, t.name, t.name, t.abbr, null, t.color, null, t.logo), 22.dp)
             }
             SportsRow.Kind.LEAGUE -> LeagueMark(row.league, 20.dp)
-            SportsRow.Kind.WORD -> LiveText("★", color = Color(0xFFF5C400), size = 14.sp)
+            SportsRow.Kind.WORD -> LiveText("★", color = SportsLook.Star, size = 14.sp)
         }
         Spacer(Modifier.width(9.dp))
         LiveText(row.title, size = 15.sp, weight = FontWeight.Black)
@@ -473,7 +473,7 @@ internal fun RowCard(
         modifier
             .width(222.dp)
             .height(96.dp)
-            .sportsFrame(focused, premium, Color(0xFFFFCE54), radius = 12.dp)
+            .sportsFrame(focused, premium, SportsLook.Gold, radius = 12.dp)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -514,7 +514,7 @@ internal fun RowCard(
                 contentAlignment = Alignment.CenterStart
             ) {
                 Column {
-                    look.label?.let { LiveText(it, color = if (premium) Color(0xFFFFCE54) else Color.White.copy(alpha = 0.7f), size = 7.sp, weight = FontWeight.Black) }
+                    look.label?.let { LiveText(it, color = if (premium) SportsLook.Gold else Color.White.copy(alpha = 0.7f), size = 7.sp, weight = FontWeight.Black) }
                     LiveText(look.headline, color = look.text, size = 15.sp, weight = FontWeight.Black, maxLines = 1, marquee = focused)
                 }
             }
@@ -671,7 +671,7 @@ private fun HeroCard(
                     }
                 }
             } else if (look != null) {
-                look.label?.let { LiveText(it, color = if (look.premium) Color(0xFFFFCE54) else Color.White.copy(alpha = 0.75f), size = 10.sp, weight = FontWeight.Black) }
+                look.label?.let { LiveText(it, color = if (look.premium) SportsLook.Gold else Color.White.copy(alpha = 0.75f), size = 10.sp, weight = FontWeight.Black) }
                 LiveText(look.headline, color = look.text, size = 30.sp, weight = FontWeight.Black, maxLines = 1, marquee = focused)
             }
             Spacer(Modifier.weight(1f))

@@ -181,4 +181,4 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
 
 /** The red "● REC" tag. */
 @Composable
-internal fun RecBadge() = SportsBadge("● " + sportsText(R.string.sportsui_rec), Color(0xFFE53935), Color.White)
+internal fun RecBadge() = SportsBadge("● " + sportsText(R.string.sportsui_rec), SportsLook.Live, Color.White)

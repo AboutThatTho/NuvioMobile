@@ -61,7 +61,7 @@ internal class GuideLine(val kind: GuideKind, val text: String, val detail: Stri
 
 /** The colour for a [GuideKind]: green showing it, the accent later, amber something else on, grey unknown. */
 internal fun guideColor(kind: GuideKind, accent: Color): Color = when (kind) {
-    GuideKind.NOW -> Color(0xFF5FD38D)
+    GuideKind.NOW -> SportsLook.Good
     GuideKind.LATER -> accent
     GuideKind.OTHER -> Color(0xFFF0C36A)
     GuideKind.UNKNOWN, GuideKind.ENDED -> SportsLook.Dim
@@ -189,7 +189,7 @@ private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24
             val status = cornerStatus(ev, use24h, hideScores)
             LiveText(
                 if (live) "● $status" else status,
-                color = if (live) SportsLook.Live else Color(0xFFC9CCD6), size = 9.sp, weight = FontWeight.Black
+                color = if (live) SportsLook.Live else SportsLook.Soft, size = 9.sp, weight = FontWeight.Black
             )
         }
         if (sides.size == 2) {

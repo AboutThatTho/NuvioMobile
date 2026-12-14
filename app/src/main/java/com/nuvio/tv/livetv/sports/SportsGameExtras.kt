@@ -204,7 +204,7 @@ private fun FormPanel(x: GameExtras) {
                 f.results.forEach { r ->
                     Box(
                         Modifier.padding(end = 4.dp).size(18.dp).clip(RoundedCornerShape(4.dp)).background(
-                            when (r) { "W" -> Color(0xFF2E9E5B); "L" -> Color(0xFFC0392B); else -> Color(0xFF5A5F6E) }
+                            when (r) { "W" -> SportsLook.Win; "L" -> SportsLook.Loss; else -> SportsLook.Draw }
                         ),
                         contentAlignment = Alignment.Center
                     ) { LiveText(r, color = Color.White, size = 9.sp, weight = FontWeight.Black) }
@@ -238,7 +238,7 @@ private fun InfoPanel(ev: SportsEvent, x: GameExtras, us: Boolean, showOdds: Boo
             x.attendance?.let { sportsText(R.string.sportsui_attendance, it) }
         )
         lines.forEachIndexed { i, l ->
-            LiveText(l, color = if (i == 0) Color.White else Color(0xFFC9CCD6), size = 12.sp, weight = if (i == 0) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
+            LiveText(l, color = if (i == 0) Color.White else SportsLook.Soft, size = 12.sp, weight = if (i == 0) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
             Spacer(Modifier.height(2.dp))
         }
     }
@@ -256,7 +256,7 @@ private fun ChanceBar(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColo
     val parts = buildList {
         val h = Triple(x.homeWin ?: 0.0, homeColor, ev.home?.team?.abbr ?: sportsText(R.string.sportsui_home_caps))
         val a = Triple(x.awayWin ?: 0.0, awayColor, ev.away?.team?.abbr ?: sportsText(R.string.sportsui_away_caps))
-        val d = x.draw?.let { Triple(it, Color(0xFF5A5F6E), sportsText(R.string.sportsui_draw_caps)) }
+        val d = x.draw?.let { Triple(it, SportsLook.Draw, sportsText(R.string.sportsui_draw_caps)) }
         if (homeFirst) { add(h); d?.let { add(it) }; add(a) } else { add(a); d?.let { add(it) }; add(h) }
     }.filter { it.first > 0.5 }
     Row(Modifier.fillMaxWidth().height(18.dp).clip(RoundedCornerShape(5.dp))) {
@@ -295,7 +295,7 @@ private fun TablePanel(x: GameExtras, opens: Boolean) {
                 .padding(horizontal = 4.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val ink = if (r.mine) Color.White else Color(0xFFC9CCD6)
+            val ink = if (r.mine) Color.White else SportsLook.Soft
             val w = if (r.mine) FontWeight.ExtraBold else FontWeight.Normal
             LiveText(r.pos, color = SportsLook.Dim, size = 11.sp, modifier = Modifier.width(22.dp))
             LiveText(r.team, color = ink, size = 11.sp, weight = w, modifier = Modifier.weight(1f), maxLines = 1)
@@ -341,7 +341,7 @@ private fun LineupsPanel(x: GameExtras) {
             Column(Modifier.weight(1f)) {
                 LiveText(listOfNotNull(l.team, l.formation).joinToString(" · "), color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold, maxLines = 1)
                 Spacer(Modifier.height(3.dp))
-                l.players.take(11).forEach { LiveText(it, color = Color(0xFFC9CCD6), size = 10.sp, maxLines = 1) }
+                l.players.take(11).forEach { LiveText(it, color = SportsLook.Soft, size = 10.sp, maxLines = 1) }
             }
         }
     }
@@ -382,6 +382,6 @@ private fun ChancePanel(ev: SportsEvent, x: GameExtras, awayColor: Color, homeCo
     }
     x.attendance?.let {
         Spacer(Modifier.height(6.dp))
-        LiveText(listOfNotNull(x.venue, sportsText(R.string.sportsui_attendance_lc, it)).joinToString(" · "), color = Color(0xFFC9CCD6), size = 11.sp, maxLines = 1)
+        LiveText(listOfNotNull(x.venue, sportsText(R.string.sportsui_attendance_lc, it)).joinToString(" · "), color = SportsLook.Soft, size = 11.sp, maxLines = 1)
     }
 }
