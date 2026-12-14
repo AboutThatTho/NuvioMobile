@@ -32,6 +32,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      # The Live TV base builds a VPN component in Go and native code with CMake.
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.3"
+          cache-dependency-path: vpn-android/native/go.sum
+
+      - name: Make sure CMake 3.22.1 is installed
+        run: |
+          if [ ! -x "$ANDROID_HOME/cmake/3.22.1/bin/cmake" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;3.22.1" || test "${PIPESTATUS[1]}" = 0
+          fi
+          "$ANDROID_HOME/cmake/3.22.1/bin/cmake" --version
+
       - name: Prepare build properties and signing key
         run: |
           touch local.properties
@@ -46,7 +60,18 @@ jobs:
           grep -n "BUILD_NUMBER: Int" composeApp/src/commonMain/kotlin/com/nuvio/app/features/updater/ThorBuild.kt
 
       - name: Build APK
-        run: ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
+        run: |
+          chmod +x gradlew
+          sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6144M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m/; s/^kotlin\.daemon\.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx5120M/' gradle.properties
+          echo 'org.gradle.workers.max=3' >> gradle.properties
+          set -o pipefail
+          if ! ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace 2>&1 | tee build.log; then
+            # Surface the first errors as annotations, which can be read without signing in.
+            grep -E "^e: |What went wrong|error:|Execution failed" -A3 build.log | head -60 | while IFS= read -r line; do
+              echo "::error::${line//%/%25}"
+            done
+            exit 1
+          fi
 
       - name: Publish release
         env:
