@@ -813,9 +813,13 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         fine, with three Sports fixes: touch words for the hub hint and the empty player (`6aa22145e`), no empty gap
         on the game page (`11064258f`), team names in the hub's small table (`6f328416c`). A phone turned sideways
         gets the TV layout (side menu, TV hints), which looks to be by design.
-  - [ ] Asked: the phone guide keeps the group list open beside the grid, so the programme cells are mostly "…".
-  - [ ] Asked: 69 hint strings in 17 files name remote keys (OK, Hold OK, ◀ ▶); a phone shows them as they are.
-        Sports' three are done.
+  - [x] Phone guide (Dec 14, decided: phone-only changes, the TV launcher unchanged): it opens on the channels
+        with a Groups button above them (`2d5cd0db9`), and press and hold opens the show menu Hold OK opens on a TV
+        (`9615f83ab`). The phone menu still lists Add to Multiview, which a phone doesn't have (left as it was).
+  - [x] Remote-key hints on a phone (`406d6c522`): the ones a phone shows say Tap / Press and hold
+        (`mobile/MobileTouchHints.kt`); arrow- and Back-only hints are left out there. Kept in TV words: TV-only
+        screens (Multiview, the guide's move and edit modes, the Sports game strip), Settings descriptions, and On
+        Demand's tidy panel (it has no press and hold on a phone yet).
 - [ ] Loading, empty and error states on every screen that loads data.
   - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
         Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
