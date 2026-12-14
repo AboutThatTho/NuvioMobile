@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.Fullscreen
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.update
 internal enum class RemoteTab(val label: String) {
     Subtitles("Subtitles"),
     Audio("Audio"),
+    Info("Info"),
     More("More"),
 }
 
@@ -40,6 +42,7 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
         add(MoreEntry("Subs earlier", Icons.Rounded.FastRewind, delay) { it.nudgeSubtitleDelay(-SUBTITLE_NUDGE_MS) })
         add(MoreEntry("Subs later", Icons.Rounded.FastForward, delay) { it.nudgeSubtitleDelay(SUBTITLE_NUDGE_MS) })
     }
+    add(MoreEntry("Auto-dim", Icons.Rounded.Brightness6, DualScreenSettings.dimLabel()) { DualScreenSettings.cycleDimDelay() })
     if (state.hasEpisodes) add(MoreEntry("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { it.openEpisodes() })
     if (state.hasSources) add(MoreEntry("Sources", Icons.Default.Layers) { it.openSources() })
     if (state.hasChapters) add(MoreEntry("Chapters", Icons.AutoMirrored.Rounded.Toc) { it.openChapters() })
@@ -84,6 +87,10 @@ internal object DualScreenGamepad {
     private val mutableUi = MutableStateFlow(GamepadUi())
     val ui: StateFlow<GamepadUi> = mutableUi.asStateFlow()
 
+    /** Last time any controller button was pressed; wakes a dimmed second screen. */
+    private val mutableLastButtonPress = MutableStateFlow(0L)
+    val lastButtonPress: StateFlow<Long> = mutableLastButtonPress.asStateFlow()
+
     /** Whether the remote is on screen; the menu only exists while it is. */
     @Volatile
     var remoteVisible: Boolean = false
@@ -106,6 +113,7 @@ internal object DualScreenGamepad {
 
     fun handle(event: KeyEvent): Boolean {
         val code = event.keyCode
+        if (event.action == KeyEvent.ACTION_DOWN) mutableLastButtonPress.value = android.os.SystemClock.uptimeMillis()
         if (code !in HANDLED_KEYS) return false
         if (event.action == KeyEvent.ACTION_UP) return consumedDownKeys.remove(code)
         if (event.action != KeyEvent.ACTION_DOWN) return false
@@ -208,6 +216,7 @@ internal object DualScreenGamepad {
     private fun rowCount(tab: RemoteTab, state: DualScreenPlayerState): Int = when (tab) {
         RemoteTab.Subtitles -> 1 + state.subtitleTracks.size
         RemoteTab.Audio -> state.audioTracks.size
+        RemoteTab.Info -> 0
         RemoteTab.More -> moreEntries(state).size
     }
 
@@ -220,6 +229,7 @@ internal object DualScreenGamepad {
                 else state.subtitleTracks.getOrNull(index - 1)?.let { actions.selectSubtitle(it.key) }
             }
             RemoteTab.Audio -> state.audioTracks.getOrNull(index)?.let { actions.selectAudio(it.key) }
+            RemoteTab.Info -> Unit
             RemoteTab.More -> moreEntries(state).getOrNull(index)?.run?.invoke(actions)
         }
     }

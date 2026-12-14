@@ -38,8 +38,8 @@ private const val TAG = "NuvioDualScreen"
 private const val DISMISS_GRACE_MS = 2_500L
 
 /**
- * Shows [DualScreenRemote] on a second built-in display (such as the AYN Thor's bottom screen)
- * whenever the player is open, and removes it when playback ends or the display goes away.
+ * Keeps a second built-in display (such as the AYN Thor's bottom screen) in use while Nuvio is
+ * open: a home dashboard when nothing plays, and the player remote during playback.
  */
 internal class DualScreenPresentationController(
     private val activity: AppCompatActivity,
@@ -50,13 +50,18 @@ internal class DualScreenPresentationController(
     private var presentation: RemotePresentation? = null
     private var started = false
     private var playerActive = false
+    /** Set by the Hide button; cleared when a new video starts or Nuvio comes back to the front. */
     private var hiddenForThisVideo = false
     private var reportedThisVideo = false
+    private var cursor: TouchpadCursor? = null
     private val dismissRunnable = Runnable { dismissPresentation() }
 
     fun onStart() {
         if (started) return
         started = true
+        hiddenForThisVideo = false
+        DualScreenSettings.initialize(activity)
+        if (cursor == null) cursor = TouchpadCursor(activity)
         runCatching { displayManager.registerDisplayListener(this, handler) }
         val newScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         scope = newScope
@@ -87,6 +92,8 @@ internal class DualScreenPresentationController(
 
     fun onDestroy() {
         onStop()
+        cursor?.release()
+        cursor = null
     }
 
     override fun onDisplayAdded(displayId: Int) = refresh()
@@ -103,13 +110,8 @@ internal class DualScreenPresentationController(
             dismissPresentation()
             return
         }
-        val wanted = playerActive && !hiddenForThisVideo
-        if (!wanted) {
-            if (presentation != null) {
-                handler.removeCallbacks(dismissRunnable)
-                // Hiding is immediate; a stopped player waits a moment in case the next episode starts.
-                if (hiddenForThisVideo) dismissPresentation() else handler.postDelayed(dismissRunnable, DISMISS_GRACE_MS)
-            }
+        if (hiddenForThisVideo) {
+            dismissPresentation()
             return
         }
         handler.removeCallbacks(dismissRunnable)
@@ -171,9 +173,11 @@ internal class DualScreenPresentationController(
     }
 
     private fun showOn(display: Display) {
+        val touchCursor = cursor ?: TouchpadCursor(activity).also { cursor = it }
         val newPresentation = RemotePresentation(
             activity = activity,
             display = display,
+            cursor = touchCursor,
             onHide = {
                 hiddenForThisVideo = true
                 refresh()
@@ -205,8 +209,10 @@ internal class DualScreenPresentationController(
 private class RemotePresentation(
     private val activity: AppCompatActivity,
     display: Display,
+    cursor: TouchpadCursor,
     private val onHide: () -> Unit,
 ) : Presentation(activity, display, android.R.style.Theme_Black_NoTitleBar_Fullscreen) {
+    private val host: DualScreenHost = ActivityDualScreenHost(activity, cursor) { window }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -224,8 +230,11 @@ private class RemotePresentation(
                         DualScreenRemote(
                             state = current,
                             actions = DualScreenBridge.actions,
+                            host = host,
                             onHide = onHide,
                         )
+                    } else {
+                        DualScreenHome(host = host, onHide = onHide)
                     }
                 }
             }

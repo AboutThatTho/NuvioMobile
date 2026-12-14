@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,7 +24,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Power
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.Forward10
@@ -82,9 +85,11 @@ private const val MENU_IDLE_CLOSE_MS = 10_000L
 internal fun DualScreenRemote(
     state: DualScreenPlayerState,
     actions: DualScreenPlayerActions?,
+    host: DualScreenHost,
     onHide: () -> Unit,
 ) {
     val pad by DualScreenGamepad.ui.collectAsState()
+    val dimSeconds by DualScreenSettings.dimDelaySeconds.collectAsState()
     val accent = MaterialTheme.colorScheme.primary
     val haptic = LocalHapticFeedback.current
     val tap: (() -> Unit) -> Unit = { action ->
@@ -99,6 +104,14 @@ internal fun DualScreenRemote(
         }
     }
 
+    DimmableScreen(
+        host = host,
+        dimAfterMs = when {
+            state.isPlaying -> if (dimSeconds > 0) dimSeconds * 1_000L else null
+            else -> 60_000L
+        },
+        ambient = { AmbientProgress(state = state, accent = accent) },
+    ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -203,7 +216,9 @@ internal fun DualScreenRemote(
                             }
                         },
                     )
+                    RemoteTab.Info -> InfoPanel(state = state)
                     RemoteTab.More -> MoreGrid(
+                        host = host,
                         entries = moreEntries(state),
                         focusedIndex = focusedIndex,
                         accent = accent,
@@ -219,24 +234,7 @@ internal fun DualScreenRemote(
             ControlsHint(menuOpen = pad.menuOpen)
         }
 
-        if (pad.blanked) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                    ) { DualScreenGamepad.setBlanked(false) },
-            ) {
-                Text(
-                    text = "Tap or press Select to wake",
-                    color = Color.White.copy(alpha = 0.16f),
-                    fontSize = 12.sp,
-                )
-            }
-        }
+    }
     }
 }
 
@@ -535,6 +533,7 @@ private fun TrackRow(
 
 @Composable
 private fun MoreGrid(
+    host: DualScreenHost,
     entries: List<MoreEntry>,
     focusedIndex: Int,
     accent: Color,
@@ -543,7 +542,7 @@ private fun MoreGrid(
     val rows = entries.withIndex().toList().chunked(2)
     val listState = rememberLazyListState()
     LaunchedEffect(focusedIndex, entries.size) {
-        if (focusedIndex in entries.indices) listState.animateScrollToItem(focusedIndex / 2)
+        if (focusedIndex in entries.indices) listState.animateScrollToItem(focusedIndex / 2 + 1)
     }
     LazyColumn(
         state = listState,
@@ -551,6 +550,9 @@ private fun MoreGrid(
         contentPadding = PaddingValues(bottom = 8.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
+        item {
+            QuickSliders(host = host, accent = accent)
+        }
         itemsIndexed(rows) { _, row ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                 row.forEach { indexed ->
@@ -698,5 +700,179 @@ private fun formatTime(ms: Long): String {
         "%d:%02d:%02d".format(hours, minutes, seconds)
     } else {
         "%d:%02d".format(minutes, seconds)
+    }
+}
+
+/** Brightness (top screen) and volume, like the Flex mode panel. Touch only. */
+@Composable
+private fun QuickSliders(host: DualScreenHost, accent: Color) {
+    var brightness by remember { mutableStateOf(host.topBrightness()) }
+    var volume by remember { mutableStateOf(host.volumeFraction()) }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(RemoteSurface)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    ) {
+        SliderRow(icon = Icons.Rounded.LightMode, label = "Brightness", value = brightness, accent = accent) {
+            brightness = it
+            host.setTopBrightness(it)
+        }
+        SliderRow(icon = Icons.AutoMirrored.Rounded.VolumeUp, label = "Volume", value = volume, accent = accent) {
+            volume = it
+            host.setVolumeFraction(it)
+        }
+    }
+}
+
+@Composable
+private fun SliderRow(
+    icon: ImageVector,
+    label: String,
+    value: Float,
+    accent: Color,
+    onChange: (Float) -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Icon(icon, contentDescription = label, tint = Color.White, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(10.dp))
+        Slider(
+            value = value.coerceIn(0f, 1f),
+            onValueChange = onChange,
+            colors = SliderDefaults.colors(
+                thumbColor = accent,
+                activeTrackColor = accent,
+                inactiveTrackColor = Color.White.copy(alpha = 0.18f),
+            ),
+            modifier = Modifier.weight(1f).height(36.dp),
+        )
+    }
+}
+
+/** What's on screen and who's in it, like an X-Ray panel under the video. */
+@Composable
+private fun InfoPanel(state: DualScreenPlayerState) {
+    LazyColumn(
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(bottom = 10.dp),
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        if (state.facts.isNotEmpty()) {
+            item {
+                Text(
+                    text = state.facts.joinToString("  ·  "),
+                    color = RemoteMuted,
+                    fontSize = 12.sp,
+                )
+            }
+        }
+        state.overview?.let { overview ->
+            item {
+                Text(text = overview, color = Color.White, fontSize = 14.sp, lineHeight = 20.sp)
+            }
+        }
+        state.upNext?.let { next ->
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(RemoteSurface)
+                        .padding(horizontal = 12.dp, vertical = 9.dp),
+                ) {
+                    Text("Up next", color = RemoteMuted, fontSize = 11.sp)
+                    Text(next, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+        if (state.cast.isNotEmpty()) {
+            item {
+                Text("Cast", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            }
+            itemsIndexed(state.cast) { _, person ->
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(RemoteSurfaceRaised),
+                    ) {
+                        person.photoUrl?.let { photo ->
+                            AsyncImage(
+                                model = photo,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(person.name, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        person.role?.takeIf { it.isNotBlank() }?.let { role ->
+                            Text(role, color = RemoteMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
+            }
+        }
+        if (state.overview == null && state.cast.isEmpty() && state.facts.isEmpty()) {
+            item {
+                Text("Details appear once the title info has loaded.", color = RemoteMuted, fontSize = 13.sp)
+            }
+        }
+    }
+}
+
+/** Dim view while the video plays: a thin progress line and the time, easy on an OLED. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.AmbientProgress(state: DualScreenPlayerState, accent: Color) {
+    val context = LocalContext.current
+    val now by rememberClock()
+    val duration = state.durationMs.coerceAtLeast(0L)
+    val fraction = if (duration > 0L) (state.positionMs.toFloat() / duration).coerceIn(0f, 1f) else 0f
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .align(Alignment.Center)
+            .fillMaxWidth()
+            .padding(horizontal = 36.dp),
+    ) {
+        Text(
+            text = formatClock(context, now),
+            color = Color.White.copy(alpha = 0.28f),
+            fontSize = 40.sp,
+            fontWeight = FontWeight.Light,
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = state.title + (state.episodeLabel?.let { "  ·  $it" } ?: ""),
+            color = Color.White.copy(alpha = 0.22f),
+            fontSize = 12.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(10.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(3.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(Color.White.copy(alpha = 0.1f)),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(fraction)
+                    .background(accent.copy(alpha = 0.45f)),
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = formatTime(state.positionMs) + (if (duration > 0L) " / " + formatTime(duration) else ""),
+            color = Color.White.copy(alpha = 0.2f),
+            fontSize = 11.sp,
+        )
     }
 }

@@ -16,6 +16,12 @@ data class DualScreenTrack(
     val selected: Boolean = false,
 )
 
+data class DualScreenPerson(
+    val name: String,
+    val role: String? = null,
+    val photoUrl: String? = null,
+)
+
 data class DualScreenPlayerState(
     val title: String,
     val episodeLabel: String? = null,
@@ -39,6 +45,11 @@ data class DualScreenPlayerState(
     val subtitleDelayMs: Int = 0,
     /** A panel or dialog is open on the main screen; controller buttons are left to it. */
     val topPanelOpen: Boolean = false,
+    /** Info panel, like an X-Ray view: what this is and who's in it. */
+    val overview: String? = null,
+    val facts: List<String> = emptyList(),
+    val cast: List<DualScreenPerson> = emptyList(),
+    val upNext: String? = null,
 )
 
 interface DualScreenPlayerActions {
@@ -82,5 +93,32 @@ object DualScreenBridge {
         this.owner = null
         actions = null
         mutableState.value = null
+    }
+}
+
+/** Main app sections the second screen can jump to when nothing is playing. */
+enum class DualScreenSection {
+    Home,
+    Search,
+    Library,
+    Settings,
+}
+
+/** Lets the second screen drive the main app; registered by the app's root screen. */
+interface DualScreenAppNavigator {
+    fun openSection(section: DualScreenSection)
+    fun resume(item: com.nuvio.app.features.watchprogress.ContinueWatchingItem)
+}
+
+object DualScreenAppBridge {
+    var navigator: DualScreenAppNavigator? = null
+        private set
+
+    fun register(navigator: DualScreenAppNavigator) {
+        this.navigator = navigator
+    }
+
+    fun unregister(navigator: DualScreenAppNavigator) {
+        if (this.navigator === navigator) this.navigator = null
     }
 }

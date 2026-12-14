@@ -1,0 +1,536 @@
+package com.nuvio.app.features.player.dualscreen
+
+import android.content.Context
+import android.os.BatteryManager
+import android.os.SystemClock
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.filled.Power
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import com.nuvio.app.features.watchprogress.ContinueWatchingItem
+import com.nuvio.app.features.watchprogress.WatchProgressRepository
+import com.nuvio.app.features.watchprogress.toContinueWatchingItem
+import kotlinx.coroutines.delay
+import java.util.Date
+
+internal val DualBackground = Color(0xFF050607)
+internal val DualSurface = Color(0xFF15181B)
+internal val DualSurfaceRaised = Color(0xFF22272C)
+internal val DualMuted = Color(0xFF9AA1A8)
+internal val DualFaint = Color(0xFF5E666E)
+
+private const val IDLE_DIM_MS = 30_000L
+private const val TOUCHPAD_SPEED = 1.8f
+
+/**
+ * Wraps a second-screen page with auto-dim: after [dimAfterMs] without a touch or a controller
+ * button, [ambient] replaces the page on a dark screen; the next touch only wakes it.
+ */
+@Composable
+internal fun DimmableScreen(
+    host: DualScreenHost,
+    dimAfterMs: Long?,
+    ambient: @Composable BoxScope.() -> Unit,
+    content: @Composable () -> Unit,
+) {
+    var lastTouch by remember { mutableLongStateOf(SystemClock.uptimeMillis()) }
+    var dimmed by remember { mutableStateOf(false) }
+    val lastButton by DualScreenGamepad.lastButtonPress.collectAsState()
+    val padUi by DualScreenGamepad.ui.collectAsState()
+
+    LaunchedEffect(lastButton) {
+        if (lastButton > 0L) {
+            dimmed = false
+            lastTouch = SystemClock.uptimeMillis()
+        }
+    }
+    LaunchedEffect(lastTouch, dimAfterMs, dimmed, padUi.menuOpen, padUi.blanked) {
+        host.setBottomDimmed(dimmed || padUi.blanked)
+        if (!dimmed && dimAfterMs != null && dimAfterMs > 0L && !padUi.menuOpen) {
+            delay(dimAfterMs)
+            dimmed = true
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DualBackground)
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent(PointerEventPass.Initial)
+                        lastTouch = SystemClock.uptimeMillis()
+                    }
+                }
+            },
+    ) {
+        content()
+        if (dimmed) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) {
+                        dimmed = false
+                        lastTouch = SystemClock.uptimeMillis()
+                    },
+            ) {
+                ambient()
+            }
+        }
+        if (padUi.blanked) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) {
+                        DualScreenGamepad.setBlanked(false)
+                        lastTouch = SystemClock.uptimeMillis()
+                    },
+            ) {
+                Text(
+                    text = "Tap or press Select to wake",
+                    color = Color.White.copy(alpha = 0.14f),
+                    fontSize = 12.sp,
+                )
+            }
+        }
+    }
+}
+
+/** The bottom screen when nothing is playing: StandBy-style glance, shortcuts and a touchpad. */
+@Composable
+internal fun DualScreenHome(
+    host: DualScreenHost,
+    onHide: () -> Unit,
+) {
+    var touchpad by remember { mutableStateOf(false) }
+    val accent = MaterialTheme.colorScheme.primary
+    val haptic = LocalHapticFeedback.current
+    val tap: (() -> Unit) -> Unit = { action ->
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        action()
+    }
+    val now by rememberClock()
+    val battery by rememberBattery()
+
+    DimmableScreen(
+        host = host,
+        dimAfterMs = if (touchpad) null else IDLE_DIM_MS,
+        ambient = { StandByClock(now = now, battery = battery) },
+    ) {
+        if (touchpad) {
+            TouchpadPage(host = host, accent = accent, onClose = { tap { touchpad = false } })
+        } else {
+            HomePage(
+                now = now,
+                battery = battery,
+                accent = accent,
+                tap = tap,
+                host = host,
+                onTouchpad = { tap { touchpad = true; host.cursor.wake() } },
+                onHide = { tap(onHide) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomePage(
+    now: Long,
+    battery: BatteryInfo,
+    accent: Color,
+    tap: (() -> Unit) -> Unit,
+    host: DualScreenHost,
+    onTouchpad: () -> Unit,
+    onHide: () -> Unit,
+) {
+    val context = LocalContext.current
+    val progress by WatchProgressRepository.uiState.collectAsState()
+    val continueItems = remember(progress) {
+        runCatching {
+            WatchProgressRepository.continueWatching()
+                .filter { !it.isCompleted }
+                .take(10)
+                .map { it.toContinueWatchingItem() }
+        }.getOrDefault(emptyList())
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = formatClock(context, now),
+                    color = Color.White,
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.Light,
+                )
+                Text(
+                    text = formatDate(context, now) + "  ·  " + battery.label(),
+                    color = DualMuted,
+                    fontSize = 13.sp,
+                )
+            }
+            RoundButton(Icons.Default.Power, "Turn this screen dark") { tap { DualScreenGamepad.setBlanked(true) } }
+            Spacer(Modifier.width(6.dp))
+            RoundButton(Icons.Rounded.VisibilityOff, "Hide this screen", onHide)
+        }
+
+        Spacer(Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+            SectionButton("Back", Icons.AutoMirrored.Rounded.ArrowBack, Modifier.weight(1f)) { tap(host::goBack) }
+            SectionButton("Home", Icons.Rounded.Home, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Home) }
+            }
+            SectionButton("Search", Icons.Rounded.Search, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Search) }
+            }
+            SectionButton("Library", Icons.Rounded.GridView, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Library) }
+            }
+            SectionButton("Settings", Icons.Rounded.Settings, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Settings) }
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+        Text("Continue watching", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(8.dp))
+        if (continueItems.isEmpty()) {
+            Text(
+                text = "Things you start watching show up here.",
+                color = DualMuted,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(vertical = 18.dp),
+            )
+        } else {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(end = 8.dp),
+                modifier = Modifier.fillMaxWidth().height(132.dp),
+            ) {
+                items(continueItems) { item ->
+                    ContinueCard(item = item, accent = accent) {
+                        tap { DualScreenAppBridge.navigator?.resume(item) }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.weight(1f))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(54.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(DualSurface)
+                .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(14.dp))
+                .clickable(onClick = onTouchpad),
+        ) {
+            Icon(Icons.Rounded.Menu, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("Touchpad", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.width(8.dp))
+            Text("control the top screen", color = DualMuted, fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun ContinueCard(
+    item: ContinueWatchingItem,
+    accent: Color,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .width(168.dp)
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(12.dp))
+            .background(DualSurface)
+            .clickable(onClick = onClick),
+    ) {
+        Box(modifier = Modifier.fillMaxWidth().height(86.dp)) {
+            AsyncImage(
+                model = item.episodeThumbnail ?: item.background ?: item.imageUrl ?: item.poster,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(Color.Black.copy(alpha = 0.55f)),
+            ) {
+                Icon(Icons.Rounded.PlayArrow, contentDescription = "Resume", tint = Color.White, modifier = Modifier.size(22.dp))
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .background(Color.White.copy(alpha = 0.2f)),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(item.progressFraction.coerceIn(0f, 1f))
+                        .background(accent),
+                )
+            }
+        }
+        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+            Text(item.title, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.subtitle, color = DualMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun TouchpadPage(
+    host: DualScreenHost,
+    accent: Color,
+    onClose: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text("Touchpad", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back") { host.goBack() }
+            Spacer(Modifier.width(6.dp))
+            RoundButton(Icons.Rounded.Close, "Close touchpad", onClose)
+        }
+        Spacer(Modifier.height(8.dp))
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(DualSurface)
+                .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
+                .pointerInput(host) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false)
+                        val startTime = SystemClock.uptimeMillis()
+                        var travelled = 0f
+                        var scrolling = false
+                        host.cursor.wake()
+                        do {
+                            val event = awaitPointerEvent()
+                            val pressed = event.changes.filter { it.pressed }
+                            if (pressed.size >= 2) {
+                                var sumX = 0f
+                                var sumY = 0f
+                                pressed.forEach { change ->
+                                    sumX += change.position.x - change.previousPosition.x
+                                    sumY += change.position.y - change.previousPosition.y
+                                }
+                                if (!scrolling) {
+                                    scrolling = true
+                                    host.cursor.beginScroll()
+                                }
+                                host.cursor.scrollBy(sumX / pressed.size * TOUCHPAD_SPEED, sumY / pressed.size * TOUCHPAD_SPEED)
+                            } else if (pressed.size == 1 && !scrolling) {
+                                val change = pressed.first()
+                                val dx = change.position.x - change.previousPosition.x
+                                val dy = change.position.y - change.previousPosition.y
+                                travelled += kotlin.math.abs(dx) + kotlin.math.abs(dy)
+                                host.cursor.moveBy(dx * TOUCHPAD_SPEED, dy * TOUCHPAD_SPEED)
+                            }
+                            event.changes.forEach { it.consume() }
+                        } while (event.changes.any { it.pressed })
+                        if (scrolling) {
+                            host.cursor.endScroll()
+                        } else if (travelled < viewConfiguration.touchSlop && SystemClock.uptimeMillis() - startTime < 350L) {
+                            host.cursor.click()
+                        }
+                        down.consume()
+                    }
+                },
+        ) {
+            Text(
+                text = "Slide to move · Tap to select · Two fingers to scroll",
+                color = DualFaint,
+                fontSize = 12.sp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SectionButton(
+    label: String,
+    icon: ImageVector,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = modifier
+            .height(64.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(DualSurface)
+            .clickable(onClick = onClick),
+    ) {
+        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.height(4.dp))
+        Text(label, color = Color.White, fontSize = 11.sp, maxLines = 1)
+    }
+}
+
+@Composable
+private fun RoundButton(
+    icon: ImageVector,
+    description: String,
+    onClick: () -> Unit,
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .background(DualSurface)
+            .clickable(onClick = onClick),
+    ) {
+        Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(20.dp))
+    }
+}
+
+/** Dim StandBy-style clock for the idle screen. */
+@Composable
+private fun BoxScope.StandByClock(now: Long, battery: BatteryInfo) {
+    val context = LocalContext.current
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.align(Alignment.Center),
+    ) {
+        Text(
+            text = formatClock(context, now),
+            color = Color.White.copy(alpha = 0.32f),
+            fontSize = 64.sp,
+            fontWeight = FontWeight.Light,
+        )
+        Text(
+            text = formatDate(context, now) + "  ·  " + battery.label(),
+            color = Color.White.copy(alpha = 0.22f),
+            fontSize = 14.sp,
+        )
+    }
+}
+
+internal data class BatteryInfo(val percent: Int, val charging: Boolean) {
+    fun label(): String = if (percent < 0) "" else "$percent%" + if (charging) " ⚡" else ""
+}
+
+@Composable
+internal fun rememberClock() = produceState(initialValue = System.currentTimeMillis()) {
+    while (true) {
+        value = System.currentTimeMillis()
+        delay(1_000L - (value % 1_000L))
+    }
+}
+
+@Composable
+internal fun rememberBattery(): androidx.compose.runtime.State<BatteryInfo> {
+    val context = LocalContext.current
+    return produceState(initialValue = readBattery(context)) {
+        while (true) {
+            value = readBattery(context)
+            delay(30_000L)
+        }
+    }
+}
+
+private fun readBattery(context: Context): BatteryInfo {
+    val manager = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager ?: return BatteryInfo(-1, false)
+    val percent = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+    return BatteryInfo(percent = if (percent in 0..100) percent else -1, charging = manager.isCharging)
+}
+
+internal fun formatClock(context: Context, now: Long): String =
+    android.text.format.DateFormat.getTimeFormat(context).format(Date(now))
+
+private fun formatDate(context: Context, now: Long): String =
+    android.text.format.DateFormat.format("EEE, MMM d", Date(now)).toString()

@@ -6,6 +6,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import com.nuvio.app.features.player.dualscreen.DualScreenBridge
 import com.nuvio.app.features.player.dualscreen.DualScreenPlayerActions
+import com.nuvio.app.features.player.dualscreen.DualScreenPerson
 import com.nuvio.app.features.player.dualscreen.DualScreenPlayerState
 import com.nuvio.app.features.player.dualscreen.DualScreenTrack
 import com.nuvio.app.features.player.skip.SkipInterval
@@ -181,6 +182,30 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         null
     }
 
+    val meta = playerMeta
+    val currentEpisode = if (season != null && episode != null) {
+        (playerMetaVideos.ifEmpty { meta?.videos.orEmpty() })
+            .firstOrNull { it.season == season && it.episode == episode }
+    } else {
+        null
+    }
+    val overview = currentEpisode?.overview?.takeIf { it.isNotBlank() }
+        ?: activePauseDescription?.takeIf { it.isNotBlank() }
+        ?: meta?.description?.takeIf { it.isNotBlank() }
+    val facts = buildList {
+        meta?.releaseInfo?.takeIf { it.isNotBlank() }?.let(::add)
+        (currentEpisode?.runtime?.let { "$it min" } ?: meta?.runtime?.takeIf { it.isNotBlank() })?.let(::add)
+        meta?.imdbRating?.takeIf { it.isNotBlank() }?.let { add("IMDb $it") }
+        meta?.ageRating?.takeIf { it.isNotBlank() }?.let(::add)
+        addAll(meta?.genres.orEmpty().take(3))
+    }
+    val cast = meta?.cast.orEmpty().take(12).map { person ->
+        DualScreenPerson(name = person.name, role = person.role, photoUrl = person.photo)
+    }
+    val upNext = next?.let { info ->
+        "S${info.season} · E${info.episode}" + info.title.takeIf { it.isNotBlank() }?.let { "  $it" }.orEmpty()
+    }
+
     return DualScreenPlayerState(
         title = title,
         episodeLabel = episodeLabel,
@@ -209,6 +234,10 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         topPanelOpen = showAudioModal || showSubtitleModal || showSourcesPanel || showEpisodesPanel ||
             showChaptersPanel || showVideoSettingsModal || showStreamInfo || showPartyPanel ||
             showSubmitIntroModal || showSwitchEngineConfirm,
+        overview = overview,
+        facts = facts,
+        cast = cast,
+        upNext = upNext,
     )
 }
 

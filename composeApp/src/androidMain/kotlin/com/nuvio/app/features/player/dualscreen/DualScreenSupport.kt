@@ -1,0 +1,242 @@
+package com.nuvio.app.features.player.dualscreen
+
+import android.app.Activity
+import android.content.Context
+import android.content.SharedPreferences
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.InputDevice
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.FrameLayout
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** Second-screen preferences, kept on the device. */
+internal object DualScreenSettings {
+    private const val PREFS = "nuvio_dual_screen"
+    private const val KEY_DIM_DELAY = "dim_delay_seconds"
+    private val dimChoices = listOf(5, 10, 30, 0)
+
+    private var prefs: SharedPreferences? = null
+    private val mutableDimDelaySeconds = MutableStateFlow(5)
+    val dimDelaySeconds: StateFlow<Int> = mutableDimDelaySeconds.asStateFlow()
+
+    fun initialize(context: Context) {
+        if (prefs != null) return
+        val loaded = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        prefs = loaded
+        mutableDimDelaySeconds.value = loaded.getInt(KEY_DIM_DELAY, 5)
+    }
+
+    fun dimLabel(): String = dimDelaySeconds.value.let { if (it == 0) "Off" else "${it}s" }
+
+    fun cycleDimDelay() {
+        val current = dimChoices.indexOf(dimDelaySeconds.value)
+        val next = dimChoices[(current + 1).mod(dimChoices.size)]
+        mutableDimDelaySeconds.value = next
+        prefs?.edit()?.putInt(KEY_DIM_DELAY, next)?.apply()
+    }
+}
+
+/** What the second-screen UI can ask of the main screen and the device. */
+internal interface DualScreenHost {
+    val cursor: TouchpadCursor
+    fun goBack()
+    fun setBottomDimmed(dimmed: Boolean)
+    fun topBrightness(): Float
+    fun setTopBrightness(fraction: Float)
+    fun volumeFraction(): Float
+    fun setVolumeFraction(fraction: Float)
+}
+
+internal class ActivityDualScreenHost(
+    private val activity: Activity,
+    override val cursor: TouchpadCursor,
+    private val bottomWindow: () -> android.view.Window?,
+) : DualScreenHost {
+    private val audioManager = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+    override fun goBack() {
+        (activity as? androidx.activity.ComponentActivity)?.onBackPressedDispatcher?.onBackPressed()
+    }
+
+    override fun setBottomDimmed(dimmed: Boolean) {
+        val window = bottomWindow() ?: return
+        runCatching {
+            val attributes = window.attributes
+            attributes.screenBrightness = if (dimmed) 0.02f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            window.attributes = attributes
+        }
+    }
+
+    override fun topBrightness(): Float {
+        val value = activity.window.attributes.screenBrightness
+        if (value >= 0f) return value
+        val system = runCatching {
+            android.provider.Settings.System.getInt(activity.contentResolver, android.provider.Settings.System.SCREEN_BRIGHTNESS)
+        }.getOrDefault(128)
+        return (system / 255f).coerceIn(0f, 1f)
+    }
+
+    override fun setTopBrightness(fraction: Float) {
+        val attributes = activity.window.attributes
+        attributes.screenBrightness = fraction.coerceIn(0.01f, 1f)
+        activity.window.attributes = attributes
+    }
+
+    override fun volumeFraction(): Float {
+        val max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        return audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / max.toFloat()
+    }
+
+    override fun setVolumeFraction(fraction: Float) {
+        val max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        val target = kotlin.math.round(fraction.coerceIn(0f, 1f) * max).toInt()
+        runCatching { audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, target, 0) }
+    }
+}
+
+/**
+ * A pointer on the main screen driven from the bottom-screen touchpad, like the touchpad in
+ * Samsung's Flex mode panel. Taps and scrolls are delivered to Nuvio's own window only.
+ */
+internal class TouchpadCursor(private val activity: Activity) {
+    private val handler = Handler(Looper.getMainLooper())
+    private var view: CursorView? = null
+    private var x = -1f
+    private var y = -1f
+    private var scrollDownTime = 0L
+    private var scrollX = 0f
+    private var scrollY = 0f
+    private val hideRunnable = Runnable { view?.visibility = View.GONE }
+
+    private fun root(): ViewGroup? = activity.window?.decorView as? ViewGroup
+
+    private fun ensureView(): CursorView? {
+        view?.let { return it }
+        val root = root() ?: return null
+        val created = CursorView(activity).apply {
+            isClickable = false
+            isFocusable = false
+            visibility = View.GONE
+        }
+        val size = (activity.resources.displayMetrics.density * 28).toInt()
+        root.addView(created, FrameLayout.LayoutParams(size, size))
+        view = created
+        return created
+    }
+
+    private fun bounds(): Pair<Float, Float> {
+        val root = root()
+        return (root?.width?.toFloat() ?: 0f) to (root?.height?.toFloat() ?: 0f)
+    }
+
+    private fun show() {
+        val cursorView = ensureView() ?: return
+        val (width, height) = bounds()
+        if (x < 0f || y < 0f) {
+            x = width / 2f
+            y = height / 2f
+        }
+        cursorView.visibility = View.VISIBLE
+        cursorView.bringToFront()
+        cursorView.translationX = x - cursorView.width / 2f
+        cursorView.translationY = y - cursorView.height / 2f
+        handler.removeCallbacks(hideRunnable)
+        handler.postDelayed(hideRunnable, 4_000L)
+    }
+
+    fun wake() = show()
+
+    fun moveBy(dx: Float, dy: Float) {
+        val (width, height) = bounds()
+        if (x < 0f || y < 0f) {
+            x = width / 2f
+            y = height / 2f
+        }
+        x = (x + dx).coerceIn(0f, (width - 1f).coerceAtLeast(0f))
+        y = (y + dy).coerceIn(0f, (height - 1f).coerceAtLeast(0f))
+        show()
+    }
+
+    fun click() {
+        show()
+        val downTime = SystemClock.uptimeMillis()
+        val clickX = x
+        val clickY = y
+        view?.pulse()
+        inject(MotionEvent.ACTION_DOWN, clickX, clickY, downTime)
+        handler.postDelayed({ inject(MotionEvent.ACTION_UP, clickX, clickY, downTime) }, 40L)
+    }
+
+    fun beginScroll() {
+        show()
+        scrollDownTime = SystemClock.uptimeMillis()
+        scrollX = x
+        scrollY = y
+        inject(MotionEvent.ACTION_DOWN, scrollX, scrollY, scrollDownTime)
+    }
+
+    fun scrollBy(dx: Float, dy: Float) {
+        if (scrollDownTime == 0L) return
+        scrollX += dx
+        scrollY += dy
+        inject(MotionEvent.ACTION_MOVE, scrollX, scrollY, scrollDownTime)
+        show()
+    }
+
+    fun endScroll() {
+        if (scrollDownTime == 0L) return
+        inject(MotionEvent.ACTION_UP, scrollX, scrollY, scrollDownTime)
+        scrollDownTime = 0L
+    }
+
+    fun release() {
+        handler.removeCallbacksAndMessages(null)
+        endScroll()
+        view?.let { cursorView -> root()?.removeView(cursorView) }
+        view = null
+    }
+
+    private fun inject(action: Int, atX: Float, atY: Float, downTime: Long) {
+        val event = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), action, atX, atY, 0)
+        event.source = InputDevice.SOURCE_TOUCHSCREEN
+        runCatching { activity.dispatchTouchEvent(event) }
+        event.recycle()
+    }
+
+    private class CursorView(context: Context) : View(context) {
+        private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(200, 255, 255, 255) }
+        private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(220, 0, 0, 0)
+            style = Paint.Style.STROKE
+            strokeWidth = context.resources.displayMetrics.density * 2f
+        }
+        private var pulsing = false
+
+        fun pulse() {
+            pulsing = true
+            invalidate()
+            postDelayed({
+                pulsing = false
+                invalidate()
+            }, 150L)
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            super.onDraw(canvas)
+            val radius = width / 2f * (if (pulsing) 0.6f else 0.42f)
+            canvas.drawCircle(width / 2f, height / 2f, radius, fill)
+            canvas.drawCircle(width / 2f, height / 2f, radius, ring)
+        }
+    }
+}

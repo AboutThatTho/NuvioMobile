@@ -1289,6 +1289,38 @@ internal fun MainAppContent(
             }
         }
 
+        // Lets a second screen (AYN Thor's bottom display) jump between sections and resume items.
+        val latestDualScreenResume by androidx.compose.runtime.rememberUpdatedState(onContinueWatchingClick)
+        DisposableEffect(navController, ownsAppRuntime) {
+            if (!ownsAppRuntime) {
+                onDispose { }
+            } else {
+                val navigator = object : com.nuvio.app.features.player.dualscreen.DualScreenAppNavigator {
+                    override fun openSection(section: com.nuvio.app.features.player.dualscreen.DualScreenSection) {
+                        var guard = 0
+                        while (navController.currentRoute !is TabsRoute && navController.routes.size > 1 && guard < 30) {
+                            guard++
+                            if (!navController.popBackStack()) break
+                        }
+                        activateTab(
+                            when (section) {
+                                com.nuvio.app.features.player.dualscreen.DualScreenSection.Home -> AppScreenTab.Home
+                                com.nuvio.app.features.player.dualscreen.DualScreenSection.Search -> AppScreenTab.Search
+                                com.nuvio.app.features.player.dualscreen.DualScreenSection.Library -> AppScreenTab.Library
+                                com.nuvio.app.features.player.dualscreen.DualScreenSection.Settings -> AppScreenTab.Settings
+                            },
+                        )
+                    }
+
+                    override fun resume(item: ContinueWatchingItem) {
+                        latestDualScreenResume(item)
+                    }
+                }
+                com.nuvio.app.features.player.dualscreen.DualScreenAppBridge.register(navigator)
+                onDispose { com.nuvio.app.features.player.dualscreen.DualScreenAppBridge.unregister(navigator) }
+            }
+        }
+
         val onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = { item ->
             openContinueWatching(item, false, true)
         }
