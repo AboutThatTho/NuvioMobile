@@ -255,7 +255,7 @@ internal fun DualScreenRemote(
                         footer = listOfNotNull(
                             if (ambilightOn) "Ambilight: $ambilightStatus" else null,
                             if (ambilightOn || DualScreenSettings.Feature.RingEffects in featureSet) "Joystick lights: $lightsReport" else null,
-                            if (DualScreenSettings.Feature.Thunder in featureSet) "Thunder: $thunderStatus" else null,
+                            if (DualScreenSettings.Feature.Thunder in featureSet) "4D Rumble: $thunderStatus" else null,
                         ).joinToString("\n").ifEmpty { null },
                         host = host,
                         entries = moreEntries(state),

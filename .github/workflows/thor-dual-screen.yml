@@ -59,6 +59,20 @@ jobs:
             composeApp/src/commonMain/kotlin/com/nuvio/app/features/updater/ThorBuild.kt
           grep -n "BUILD_NUMBER: Int" composeApp/src/commonMain/kotlin/com/nuvio/app/features/updater/ThorBuild.kt
 
+      # Signing in to a Nuvio account needs the account server's address and public app key,
+      # which the official app ships but the open-source code doesn't. Take them from the
+      # latest official release (the key is masked in the logs).
+      - name: Get Nuvio account server details
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list -R NuvioMedia/NuvioMobile --exclude-pre-releases --limit 1 --json tagName -q '.[0].tagName')
+          mkdir -p "$RUNNER_TEMP/official"
+          gh release download "$tag" -R NuvioMedia/NuvioMobile -p '*arm64-v8a*.apk' -D "$RUNNER_TEMP/official" --clobber
+          python3 -I .github/thor/find_backend.py "$RUNNER_TEMP"/official/*.apk \
+            || echo "::warning::Could not find the Nuvio account server; sign-in won't work in this build."
+
       - name: Build APK
         run: |
           chmod +x gradlew

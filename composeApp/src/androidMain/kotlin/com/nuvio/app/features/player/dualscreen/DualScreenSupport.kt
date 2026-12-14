@@ -54,7 +54,7 @@ internal object DualScreenSettings {
         BrowseMode("browse_mode", "Browse mode", false),
         GlowEverywhere("glow_everywhere", "Glow everywhere", false),
         RingEffects("ring_effects", "Ring effects", true),
-        Thunder("thunder", "Thunder", false),
+        Thunder("thunder", "4D Rumble", false),
     }
 
     private val featureFlows = Feature.entries.associateWith { MutableStateFlow(it.default) }
@@ -77,7 +77,7 @@ internal object DualScreenSettings {
         prefs?.edit()?.putBoolean(feature.key, on)?.apply()
     }
 
-    /** Thunder strength: 1 light, 2 medium, 3 strong. */
+    /** 4D Rumble strength: 1 light, 2 medium, 3 strong. */
     private val mutableThunderStrength = MutableStateFlow(2)
     val thunderStrength: StateFlow<Int> = mutableThunderStrength.asStateFlow()
 

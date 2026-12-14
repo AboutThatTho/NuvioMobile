@@ -66,7 +66,7 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
         ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.RingEffects) },
     )
     val thunderOn = DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder)
-    add(MoreEntry("Thunder", Icons.Rounded.Vibration, if (thunderOn) "On" else "Off") {
+    add(MoreEntry("4D Rumble", Icons.Rounded.Vibration, if (thunderOn) "On" else "Off") {
         DualScreenFeatures.toggle(DualScreenSettings.Feature.Thunder)
     })
     if (thunderOn) {

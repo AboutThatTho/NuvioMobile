@@ -147,7 +147,7 @@ internal object RingEffects {
 }
 
 /**
- * Thunder: rumble that follows the action. Listens to what the app is playing (Android's audio
+ * 4D Rumble: rumble that follows the action. Listens to what the app is playing (Android's audio
  * visualizer, which needs the audio permission but records nothing) and gives a short rumble on
  * hits in the low end: explosions, impacts, bass drops.
  */
@@ -172,7 +172,7 @@ internal object Thunder {
         }
         if (visualizer != null) return
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            mutableStatus.value = "Needs the audio permission (turn Thunder off and on to be asked again)"
+            mutableStatus.value = "Needs the audio permission (turn 4D Rumble off and on to be asked again)"
             return
         }
         vibrator = findVibrator(context)
