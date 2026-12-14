@@ -40,6 +40,9 @@ class NetworkFolderBackupTest {
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns dir
+            every { getExternalFilesDir(any()) } returns null
+            // Real resources, so the TV's 12/24-hour default can be read.
+            every { resources } returns org.robolectric.RuntimeEnvironment.getApplication().resources
         }
         val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)
