@@ -257,8 +257,8 @@ class OnDemandViewModel @Inject constructor(
 
     /** The grid layout's header: "On Demand - <playlist>", for the title you're on. */
     val homeHeader: StateFlow<String> = kotlinx.coroutines.flow.combine(focusedPlaylist, playlistNames) { id, names ->
-        id?.let { names[it] }?.takeIf { it.isNotBlank() }?.let { "On Demand - $it" } ?: "On Demand"
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, "On Demand")
+        id?.let { names[it] }?.takeIf { it.isNotBlank() }?.let { str(R.string.iptv_cx_on_demand_playlist, it) } ?: str(R.string.home_rows_section_vod)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, str(R.string.home_rows_section_vod))
 
     private var groupLabels: Pair<VodGroupNames, Map<String, String>>? = null
 

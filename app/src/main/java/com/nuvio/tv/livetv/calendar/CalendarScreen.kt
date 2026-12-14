@@ -476,7 +476,7 @@ fun CalendarScreen(
                     when (tab) {
                         CalTab.UPCOMING, CalTab.RECENT -> {
                             val switchShown = tab == CalTab.RECENT && !grid
-                            Pill("All", kind == CalKind.ALL, quiet = true) { kind = CalKind.ALL; heroKey = null }
+                            Pill(stringResource(R.string.iptv_cx_all), kind == CalKind.ALL, quiet = true) { kind = CalKind.ALL; heroKey = null }
                             Pill(stringResource(R.string.iptv_calendar_ui_shows), kind == CalKind.SHOWS, quiet = true) { kind = CalKind.SHOWS; heroKey = null }
                             Pill(stringResource(R.string.iptv_calendar_ui_movies), kind == CalKind.MOVIES, quiet = true) { kind = CalKind.MOVIES; heroKey = null }
                             if (kind == CalKind.SPORTS || all.any { it.kind == CalendarKind.GAME }) Pill(stringResource(R.string.iptv_calendar_ui_sports), kind == CalKind.SPORTS, quiet = true) { kind = CalKind.SPORTS; heroKey = null }
@@ -487,7 +487,7 @@ fun CalendarScreen(
                             }
                         }
                         CalTab.AIRING -> {
-                            Pill("All", airFilter == AirFilter.ALL, quiet = true) { airFilter = AirFilter.ALL; heroKey = null }
+                            Pill(stringResource(R.string.iptv_cx_all), airFilter == AirFilter.ALL, quiet = true) { airFilter = AirFilter.ALL; heroKey = null }
                             Pill(stringResource(R.string.iptv_calendar_ui_prime_time), airFilter == AirFilter.PRIME, quiet = true) { airFilter = AirFilter.PRIME; heroKey = null }
                             Pill(stringResource(R.string.iptv_calendar_ui_streaming), airFilter == AirFilter.STREAMING, quiet = true) { airFilter = AirFilter.STREAMING; heroKey = null }
                             Pill(stringResource(R.string.iptv_calendar_ui_following), airFilter == AirFilter.FOLLOWING, quiet = true) { airFilter = AirFilter.FOLLOWING; heroKey = null }
@@ -1479,9 +1479,9 @@ private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolea
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
             LiveText(
                 when {
-                    e.kind == CalendarKind.GAME -> "OK  Open in Sports"
-                    e.guide != null -> "OK  Live TV options"
-                    else -> "OK  Show page"
+                    e.kind == CalendarKind.GAME -> stringResource(R.string.iptv_cx_ok_sports)
+                    e.guide != null -> stringResource(R.string.iptv_cx_ok_live)
+                    else -> stringResource(R.string.iptv_cx_ok_show)
                 },
                 size = 12.sp, color = theme.TextSecondary
             )
@@ -1862,7 +1862,7 @@ private fun DayPanel(
                 LiveText(stringResource(R.string.iptv_calendar_nothing_airing), size = 14.sp, color = theme.TextSecondary)
                 if (next != null) {
                     Spacer(Modifier.height(14.dp))
-                    Pill("Next: " + next.format(DateTimeFormatter.ofPattern(if (next.year == today.year) "EEE MMM d" else "EEE MMM d yyyy", locale)), false,
+                    Pill(stringResource(R.string.calendar_next_airing, next.format(DateTimeFormatter.ofPattern(if (next.year == today.year) "EEE MMM d" else "EEE MMM d yyyy", locale))), false,
                         Modifier.focusRequester(firstFocus)) { onJump(next) }
                 }
             }
@@ -1980,7 +1980,7 @@ private fun PosterCard(
                 corner?.let { LiveTag(it, Color.Black.copy(alpha = 0.78f), Color.White) }
                 Spacer(Modifier.weight(1f))
                 if (bell) Box(Modifier.size(20.dp).clip(RoundedCornerShape(50)).background(NuvioTheme.colors.Secondary), contentAlignment = Alignment.Center) {
-                    androidx.tv.material3.Icon(Icons.Default.Notifications, contentDescription = "Bell on", tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(12.dp))
+                    androidx.tv.material3.Icon(Icons.Default.Notifications, contentDescription = stringResource(R.string.iptv_cx_bell_on), tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(12.dp))
                 }
             }
             Column(Modifier.align(Alignment.BottomStart).padding(6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
