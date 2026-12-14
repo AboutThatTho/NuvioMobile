@@ -19,7 +19,7 @@ Read these before grepping; grep only inside the package they point to.
 | Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` (+ `LauncherPanel.kt`) |
 | Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainActivity.kt` (`LegacySidebarButton`), `ModernSidebarBlurPanel.kt` |
 | Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
-| Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt` |
+| Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt`; Continue Watching and Next Up: `HomeViewModelContinueWatching.kt`, `HomeViewModelCw*.kt` (Pipeline, Enrichment, Meta), `HomeViewModelNextUp*.kt` |
 | Live TV on Home | `livetv/home/*` (`LiveTvHomeRow.kt`, `LiveTvHomeReveal`) |
 | Live TV guide / player | `livetv/ui/LiveTvGuideScreen.kt` (+ `LiveTvGuide*.kt` parts), `livetv/ui/LiveTvPlayerScreen.kt`, `livetv/player/*`; playlists/EPG `livetv/data/*` |
 | Movie/series player | `ui/screens/player/PlayerScreen.kt` (+ `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs`), `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt`, `ui/screens/settings/Playback*Settings.kt` |
