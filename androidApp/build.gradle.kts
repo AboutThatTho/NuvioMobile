@@ -64,6 +64,17 @@ android {
     compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
 
     signingConfigs {
+        // Nuvio Thor: every test build is signed with the same key from the repo, so each new
+        // build installs over the last one (a random debug key each build would be refused).
+        val thorKeystore = rootProject.file(".github/thor/debug.keystore")
+        if (thorKeystore.exists()) {
+            getByName("debug") {
+                storeFile = thorKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
         create("release") {
             if (releaseKeystore != null && releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null) {
                 storeFile = releaseKeystore
