@@ -1196,14 +1196,13 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Unit tests failing on `1.2.6`** (Dec 13; the same with and without the day's changes, so from the Dec 10 base update):
 
-Dec 14: 40 → 10 in a full run. Fixed: Robolectric tests now get the app's resources (and a plain Application),
-mock contexts have no external files folder, the Live TV backup tests install SharingPolicy as the app does,
-Sports label tests read the real strings (and Score Delay's English wording, shortened on Dec 12, is back),
-tests updated where the base changed on purpose (shared Sports preview return, keep() since beta.6.2, mangled
-buildChannels, per-profile Sports switch). Still failing: ProfileSettingsPluginSyncTest (1),
-LiveTvSetupChangesTest (1, plus the flaky timeout), SportsChannelIndexTest (1), SportsGuideTitleExclusionsTest (1),
-SportsKnownChannelsTest (4), SyncComparisonCacheRecoveryTest (2). SportsMatcherPlaybackTest and
-SportsSourceChannelsTest fail alone but pass in a full run (they depend on test order).
+Dec 14: 40 → 0. A full run passes (RecordingStartTest still left out, see below). Fixed: Robolectric tests get the
+app's resources (and a plain Application), mock contexts have no external files folder, backup and sync tests install
+SharingPolicy as the app does, Sports tests set up SportsStrings (two only passed after an earlier test had), tests
+updated where the base changed on purpose (shared Sports preview return, keep() since beta.6.2, mangled
+buildChannels, per-profile Sports switch, performance settings that don't sync unless shared), and the setup-changes
+observer retries an export refused mid-restore (also the flaky timeout below). App fixes found this way: Score Delay's
+English wording, and Sports guide-title exclusions in Polish (they looked for the English "Guide: ").
 
 - [ ] `RecordingStartTest` hangs even on its own (more than 10 minutes, `OutOfMemoryError`); left out of the run.
       It drives `LiveTvViewModel.startRecording` under `runTest`.
@@ -1216,7 +1215,7 @@ SportsSourceChannelsTest fail alone but pass in a full run (they depend on test 
 - [ ] Sync (4): `SyncComparisonCacheRecoveryTest` (2), `BackupSyncCompatibilityTest`, `ProfileSettingsPluginSyncTest` (1 each).
 - [ ] `HeroMetadataFormatterTest` (2).
 - [x] (`69cfd4e10`) Sports settings: the sub-pages' headings are now Title Case like the rows that open them.
-- [ ] Flaky: `LiveTvSetupChangesTest` "native edit during subscription follows the initial snapshot…" timed out
+- [x] Flaky (fixed Dec 14, the observer now retries a refused export): `LiveTvSetupChangesTest` "native edit during subscription follows the initial snapshot…" timed out
       (5 s wait) once in a full run on Dec 13, passed 3 times on its own. The class's other failure is a known one.
       Again Dec 14 (1 of 5 full runs), passing on its own: a timing race in the test, worth a fix with the test pass.
 - [x] (`e52c2e111`) Guide display panel: the "Background color" row looked misaligned. It was cut off by the
