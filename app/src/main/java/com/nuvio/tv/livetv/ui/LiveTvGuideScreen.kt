@@ -768,7 +768,8 @@ private fun LiveTvGuideScreenBody(
      * Hold Left for Groups on, the guide itself (the group list then opens only on a held Left).
      */
     fun focusGuideOrGroups() {
-        if (!settings.groupsOnHoldLeft) { focusGroups(); return }
+        // A phone opens on the channels: the group list beside them left the shows too little room.
+        if (!settings.groupsOnHoldLeft && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { focusGroups(); return }
         groupsOpen = false
         nameFocus = settings.browseByChannelName
         scope.launch { delay(60); runCatching { gridFocus.requestFocus() } }
@@ -1542,7 +1543,9 @@ private fun LiveTvGuideScreenBody(
                     ) {
                         // Date and time above the channels (like TiviMate), or the Unassigned filter.
                         Row(Modifier.width(channelColWidth).padding(start = 8.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            LiveText(
+                            if (com.nuvio.tv.mobile.MobileMode.scaffoldShown && !epgUnassignedOnly) // Phone: the way back to the groups
+                                GuidePhoneGroupsButton(dayLabels.label(windowStart, now), guideScale(settings), onClick = { focusGroups() })
+                            else LiveText(
                                 if (epgUnassignedOnly) stringResource(R.string.iptv_guide_unassigned_channels) else dayLabels.label(windowStart, now),
                                 color = NuvioTheme.colors.TextPrimary,
                                 size = (13f * guideScale(settings)).sp,
