@@ -228,7 +228,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/ui
 
 - `LiveTvGuidePhone.kt`: GuidePhoneGroupsButton()
-- `OverlayChannelInfo.kt`: ExpandingDescription(), OverlayChannelInfoDialog()
+- `OverlayChannelInfo.kt`: ExpandingDescription()
 
 ## tv/mobile
 
