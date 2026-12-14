@@ -308,9 +308,12 @@ internal fun MultiviewPane(
             ) {
                 SportsBadge("P${pane.id + 1}", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
                 if (logo != null) ChannelLogo(logo, 16.dp)
-                Column {
+                Column(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
                     LiveText(pane.channelName ?: "Channel", size = 11.sp, weight = FontWeight.ExtraBold)
-                    show?.let { LiveText(it.title, size = 9.sp, color = NuvioTheme.colors.TextSecondary) }
+                    show?.let {
+                        LiveText(it.title + " · " + multiviewShowTimes(it, use24h), size = 9.sp, color = NuvioTheme.colors.TextSecondary)
+                        if (now > 0L) MultiviewProgress(it.progress(now), Modifier.padding(top = 3.dp))
+                    }
                     if (focused && hint != null) LiveText(hint, size = 9.sp, color = NuvioTheme.colors.TextSecondary)
                 }
             }
