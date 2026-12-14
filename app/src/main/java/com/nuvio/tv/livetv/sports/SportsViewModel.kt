@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.player.setPictureHidden
 
 @HiltViewModel
 class SportsViewModel @Inject constructor(

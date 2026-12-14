@@ -68,6 +68,14 @@ import com.nuvio.tv.livetv.data.searchAirings
 import com.nuvio.tv.livetv.data.searchListings
 import com.nuvio.tv.livetv.data.setGuideNameMatch
 import com.nuvio.tv.livetv.data.updatePlaylistNow
+import com.nuvio.tv.livetv.player.archiveOffsetMs
+import com.nuvio.tv.livetv.player.cancelCatchupLead
+import com.nuvio.tv.livetv.player.catchupSeekInStream
+import com.nuvio.tv.livetv.player.playSavedRecording
+import com.nuvio.tv.livetv.player.replaySavedMs
+import com.nuvio.tv.livetv.player.seekArchiveTo
+import com.nuvio.tv.livetv.player.setCatchupTitle
+import com.nuvio.tv.livetv.player.setSleepTimer
 
 /** Matches Nuvio's side-menu setting: classic drawer, modern floating panel, or modern with blur. */
 enum class LiveMenuStyle { CLASSIC, MODERN, MODERN_BLUR }

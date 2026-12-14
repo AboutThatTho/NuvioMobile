@@ -430,6 +430,14 @@ shared helpers: `docs/HELPERS.md`.
 - `VideoZoomDialog.kt`: VideoZoomDialog()
 - `YouTubePageScrollUi.kt`: YouTubePageScrollUi
 
+## tv/ui/screens/player/autosync
+
+- `AutoSyncRetimeActivity.kt`: targetActivityCoverageAtOffsetSegment(), scoreActivityOffsetSegment(), scoreOrCoverageActivityOffsetSegment(), discoverActivityAlignment(), fineActivitySearch(), startAgreement(), buildActivityTimeline(), countShiftedActivityIntersection(), packedActivityWindow(), activityRangeMask(), +7
+- `AutoSyncRetimeDelayOnly.kt`: findDelayOnlyAlignment(), prepareDelayOnlySearchEvidence(), scoreCoarseRangeInto(), findCoarseTieRangeMs(), buildDelayOnlySearchSeedFromScores(), findDelayOnlyAlignmentPrepared(), buildUniformDelayCues(), medianOf(), refineValidatedDelayOffset(), estimateRefinedAffineTransform(), +2
+- `AutoSyncRetimeDp.kt`: finalizeDiscoveredResult(), retimeWithSeed(), computeDpCenters(), fillBandedDp(), relaxGroup(), backtrackDpGroups(), buildRetimeResultFromGroups(), computeGroupCost()
+- `AutoSyncRetimeGroupedReply.kt`: refineGroupedReplyTiming(), hasSupportingSimpleGroup(), hasAmbiguousReferenceGap(), isValidCueInterval(), isValidRetimedCue(), rejectLocalShiftOutliers(), transplantGroupTiming(), groupCost(), lowerBoundReference(), transformTime(), +3
+- `AutoSyncRetimeSparse.kt`: canTrySparseTarget(), findSparseTargetAlignment(), searchSparseTargetAtMaxOffset(), nearestRefIndex(), evaluateSparsePeakCandidate(), lowerBoundLong(), buildDelayOnlyTimeline()
+
 ## tv/ui/screens/profile
 
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
@@ -2623,6 +2631,13 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvBufferPolicy.kt`: LiveTvBufferPolicy
 - `LiveTvDecoderFallback.kt`: LiveTvDecoderFallback
 - `LiveTvPlaybackController.kt`: LivePlaybackState, LiveTrackOption, LiveTvPlaybackController, LiveWatching
+- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
+- `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
+- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), tsLinkFor(), isMalformedManifest(), markStarting(), clearStarting(), +10
+- `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
+- `LiveTvPlaybackStall.kt`: setSleepTimer(), startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
+- `LiveTvPlaybackTracks.kt`: seekBy(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), captionsNote(), +8
+- `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
 - `LiveTvPlayerHooks.kt`: LiveTvPlayerHooks
 - `LiveTvTimeshift.kt`: LiveTvTimeshift
 - `LiveWatchStats.kt`: watchStatsActivity()
@@ -3315,11 +3330,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncPlayerContracts.kt`: AutoSyncSubtitleCandidate, AutoSyncPlayerController
 - `AutoSyncPreferences.kt`: AutoSyncPreferences
 - `AutoSyncReferenceConsistency.kt`: AutoSyncReferenceConsistency
-- `AutoSyncRetimeActivity.kt`: targetActivityCoverageAtOffsetSegment(), scoreActivityOffsetSegment(), scoreOrCoverageActivityOffsetSegment(), discoverActivityAlignment(), fineActivitySearch(), startAgreement(), buildActivityTimeline(), countShiftedActivityIntersection(), packedActivityWindow(), activityRangeMask(), +7
-- `AutoSyncRetimeDelayOnly.kt`: findDelayOnlyAlignment(), prepareDelayOnlySearchEvidence(), scoreCoarseRangeInto(), findCoarseTieRangeMs(), buildDelayOnlySearchSeedFromScores(), findDelayOnlyAlignmentPrepared(), buildUniformDelayCues(), medianOf(), refineValidatedDelayOffset(), estimateRefinedAffineTransform(), +2
-- `AutoSyncRetimeDp.kt`: finalizeDiscoveredResult(), retimeWithSeed(), computeDpCenters(), fillBandedDp(), relaxGroup(), backtrackDpGroups(), buildRetimeResultFromGroups(), computeGroupCost()
-- `AutoSyncRetimeGroupedReply.kt`: refineGroupedReplyTiming(), hasSupportingSimpleGroup(), hasAmbiguousReferenceGap(), isValidCueInterval(), isValidRetimedCue(), rejectLocalShiftOutliers(), transplantGroupTiming(), groupCost(), lowerBoundReference(), transformTime(), +3
-- `AutoSyncRetimeSparse.kt`: canTrySparseTarget(), findSparseTargetAlignment(), searchSparseTargetAtMaxOffset(), nearestRefIndex(), evaluateSparsePeakCandidate(), lowerBoundLong(), buildDelayOnlyTimeline()
 - `AutoSyncRunPolicy.kt`: AutoSyncCandidateScope, searchAfterSelectedFailed(), decideAutoSyncStart(), AutoSyncStartAction, alternativeCandidates(), usesAlternativeProvider, shouldRestoreOriginalSubtitle()
 - `AutoSyncSampledReferenceAligner.kt`: AutoSyncSampledReferenceAligner
 - `AutoSyncSdhCueFilter.kt`: AutoSyncSdhCueFilter

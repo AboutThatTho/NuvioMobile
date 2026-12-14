@@ -85,6 +85,21 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.sports.gameChannelsFor
 import com.nuvio.tv.livetv.sports.lookForStreamsOn
+import com.nuvio.tv.livetv.player.audioBadge
+import com.nuvio.tv.livetv.player.audioLabel
+import com.nuvio.tv.livetv.player.awaitRecordingPosition
+import com.nuvio.tv.livetv.player.captionsInfo
+import com.nuvio.tv.livetv.player.captionsNote
+import com.nuvio.tv.livetv.player.captionsOn
+import com.nuvio.tv.livetv.player.frameRateDiagnostics
+import com.nuvio.tv.livetv.player.moreCaptionTracks
+import com.nuvio.tv.livetv.player.ownTimelineNow
+import com.nuvio.tv.livetv.player.pickAudio
+import com.nuvio.tv.livetv.player.pickSubtitle
+import com.nuvio.tv.livetv.player.playListSource
+import com.nuvio.tv.livetv.player.shiftEarliestWallMs
+import com.nuvio.tv.livetv.player.subtitleTracks
+import com.nuvio.tv.livetv.player.toggleCaptions
 
 private enum class PlayerDialog { NONE, OPTIONS, AUDIO, SUBTITLES, SCREEN_SIZE, STREAM_INFO, SLEEP, BACKUPS, BACKUP_FLYOUT, SOURCES, MANUAL_ZOOM }
 private enum class ChannelOverlay { NONE, RECENT_CHANNELS, BROWSER, SIMPLE_GUIDE }

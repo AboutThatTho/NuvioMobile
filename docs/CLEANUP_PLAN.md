@@ -186,7 +186,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       the `AutoSyncTimelineRetimer` object's functions moved unchanged to extension functions by stage:
       `AutoSyncRetimeDp`, `AutoSyncRetimeDelayOnly`, `AutoSyncRetimeSparse`, `AutoSyncRetimeActivity`,
       `AutoSyncRetimeGroupedReply` (300 to 722 lines). 967 left: its constants, nested types and `retime` (466).
-- [ ] `livetv/player/LiveTvPlaybackController.kt` (3,241)
+- [ ] `livetv/player/LiveTvPlaybackController.kt` (3,241; 3,373 by Dec 14). Dec 14 on `1.2.6-splits`: 3,373 to 1,732 lines; 93
+      methods moved unchanged to extension functions in seven files: `LiveTvPlaybackShift`, `Recording`, `Tune`,
+      `Stall`, `Tracks`, `Engine`, `Recovery` (92 to 414 lines). 1,732 left: the state, the player listener and the
+      34 methods tests call or reach by reflection (play, checkStall, startAlwaysBuffer, buildMediaSource, ...).
 - [ ] `MainActivity.kt` (3,186)
 - [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,160)
 - [ ] `livetv/sports/SportsScreen.kt` (2,964)
@@ -1294,6 +1297,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Live TV playback controller: 93 methods into seven files (3,373 to 1,732 lines) | this commit |
 | 2026-12-14 | 5 | Subtitle retimer: stages into five files (3,461 to 967 lines) | this commit |
 | 2026-12-14 | 5 | Details view model: methods into eight files by topic (3,580 to 328 lines) | this commit |
 | 2026-12-14 | 5 | Details screen: return focus, backdrop and content into three files (3,825 to 985 lines) | this commit |
