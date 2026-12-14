@@ -7,6 +7,7 @@ import com.nuvio.app.features.livetv.data.LiveTvPreferences
 import com.nuvio.app.features.livetv.data.LiveTvRepository
 import com.nuvio.app.features.livetv.data.ServerZones
 import com.nuvio.app.features.livetv.data.XtreamClient
+import com.nuvio.app.features.livetv.model.ChannelPlacement
 import com.nuvio.app.features.livetv.model.EpgProgram
 import com.nuvio.app.features.livetv.model.LiveChannel
 import com.nuvio.app.features.livetv.model.LiveStationIndex
@@ -737,8 +738,10 @@ internal object LiveTvPlayback {
             }
         }
         val hidden = LiveTvPreferences.currentUserState()
+        val failedFeed = ChannelPlacement.baseKeyOf(failed.key)
+        val triedFeeds = if (tried.any(ChannelPlacement::isPlacement)) tried.mapTo(HashSet(), ChannelPlacement::baseKeyOf) else tried
         return candidates
-            .filter { it.key !in tried && it.key != failed.key }
+            .filter { it.key !in triedFeeds && it.key != failedFeed }
             .filter { backupVisible(it, hidden, settings) }
             // Other playlists first.
             .sortedBy { if (it.sourceId != failed.sourceId) 0 else 1 }
