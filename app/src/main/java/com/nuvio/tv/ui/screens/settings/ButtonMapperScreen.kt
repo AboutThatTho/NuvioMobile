@@ -37,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -72,7 +71,6 @@ internal fun ButtonMapperSettingsContent(
     val captureState by viewModel.captureState.collectAsStateWithLifecycle()
     val installedAppsList by viewModel.installedApps.collectAsStateWithLifecycle()
     val launcherSetup = rememberLauncherSetupState()
-    val context = LocalContext.current
 
     var showCaptureDialog by remember { mutableStateOf(false) }
     var editingButtonKeyCode by remember { mutableStateOf<Int?>(null) }

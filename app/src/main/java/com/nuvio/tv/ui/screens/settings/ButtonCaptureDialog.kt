@@ -69,7 +69,6 @@ import com.nuvio.tv.core.launcher.ButtonMappingScope
 import com.nuvio.tv.core.launcher.ButtonPressType
 import com.nuvio.tv.core.launcher.CapturedButtonInfo
 import com.nuvio.tv.core.launcher.RemoteButtonCatalog
-import com.nuvio.tv.core.launcher.RemoteButtonCategory
 import com.nuvio.tv.core.launcher.RemoteButtonDescriptor
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
