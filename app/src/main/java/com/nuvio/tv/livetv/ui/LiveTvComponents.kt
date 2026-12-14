@@ -600,7 +600,7 @@ internal fun LiveTag(text: String, background: Color, color: Color, modifier: Mo
             .background(background)
             .padding(horizontal = 6.dp, vertical = 1.dp)
     ) {
-        Text(text = text, color = color, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+        Text(text = text, color = color, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -49,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.ui.text.style.TextOverflow
 
 data class LiveSearchHit(
     val channel: LiveChannel,
@@ -307,7 +308,7 @@ fun LiveTvSearchRow(
                 text = stringResource(R.string.iptv_search_live_tv),
                 style = androidx.tv.material3.MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1
+                maxLines = 1, overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.width(18.dp))
             ViewChip(

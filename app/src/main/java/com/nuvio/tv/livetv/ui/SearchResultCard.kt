@@ -69,7 +69,7 @@ internal fun SearchResultsRow(
                 text = title,
                 style = MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1
+                maxLines = 1, overflow = TextOverflow.Ellipsis
             )
         }
         LazyRow(
