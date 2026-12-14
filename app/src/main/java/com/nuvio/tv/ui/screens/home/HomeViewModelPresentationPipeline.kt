@@ -1120,40 +1120,6 @@ private fun HomeViewModel.updateCatalogItemWithMeta(itemId: String, meta: Meta) 
     }
 }
 
-private fun HomeViewModel.updateCatalogItemArtworkOnly(itemId: String, meta: Meta) {
-    fun mergeItem(currentItem: MetaPreview): MetaPreview = currentItem.copy(
-        background = meta.backdropUrl ?: currentItem.backdropUrl,
-        logo = meta.logo ?: currentItem.logo
-    )
-
-    updateIndexedCatalogItem(itemId, ::mergeItem)
-
-    _uiState.update { state ->
-        var changed = false
-        val updatedRows = state.catalogRows.map { row ->
-            val itemIndex = row.items.indexOfFirst { it.id == itemId }
-            if (itemIndex < 0) {
-                row
-            } else {
-                val mergedItem = mergeItem(row.items[itemIndex])
-                if (mergedItem == row.items[itemIndex]) {
-                    row
-                } else {
-                    changed = true
-                    val mutableItems = row.items.toMutableList()
-                    mutableItems[itemIndex] = mergedItem
-                    row.copy(items = mutableItems)
-                }
-            }
-        }
-        if (changed) state.copy(catalogRows = updatedRows) else state
-    }
-    findCatalogItemById(itemId)?.let { enriched ->
-        _lastEnrichedPreview.value = enriched
-        addEnrichedPreview(itemId, enriched)
-    }
-}
-
 internal suspend fun HomeViewModel.enrichHeroItemsPipeline(
     items: List<MetaPreview>,
     settings: TmdbSettings

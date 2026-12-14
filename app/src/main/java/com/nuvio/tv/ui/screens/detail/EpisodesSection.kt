@@ -877,9 +877,6 @@ private fun EpisodeCard(
     val isUnavailable = remember(episode.available) { episode.available == false }
     val cardBgColor = NuvioTheme.colors.BackgroundCard
     val isFocusedState = remember { mutableStateOf(false) }
-    val cardCornerRadius = remember(cardMetrics.cornerRadius, density) {
-        with(density) { cardMetrics.cornerRadius.toPx() }
-    }
     var isFocused by isFocusedState
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
@@ -890,18 +887,6 @@ private fun EpisodeCard(
     }
     val thumbnailHeightPx = remember(cardMetrics.cardHeight, density) {
         with(density) { cardMetrics.cardHeight.roundToPx() }
-    }
-    val overlayBrush = remember {
-        Brush.verticalGradient(
-            colorStops = arrayOf(
-                0.0f to Color.Transparent,
-                0.15f to Color.Black.copy(alpha = 0.08f),
-                0.35f to Color.Black.copy(alpha = 0.28f),
-                0.60f to Color.Black.copy(alpha = 0.72f),
-                0.85f to Color.Black.copy(alpha = 0.90f),
-                1.0f to Color.Black.copy(alpha = 0.96f)
-            )
-        )
     }
     val typography = MaterialTheme.typography
     val episodeBadgeStyle = remember(typography, cardMetrics) {
