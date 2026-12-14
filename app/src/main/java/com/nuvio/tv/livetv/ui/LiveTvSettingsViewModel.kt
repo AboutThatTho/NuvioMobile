@@ -20,6 +20,28 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.nuvio.tv.livetv.data.addAddonList
+import com.nuvio.tv.livetv.data.addEpg
+import com.nuvio.tv.livetv.data.addPlaylist
+import com.nuvio.tv.livetv.data.addStalker
+import com.nuvio.tv.livetv.data.addXtream
+import com.nuvio.tv.livetv.data.forgetLearnedCatchupHls
+import com.nuvio.tv.livetv.data.movePlaylist
+import com.nuvio.tv.livetv.data.rematchEpg
+import com.nuvio.tv.livetv.data.removeEpg
+import com.nuvio.tv.livetv.data.removePlaylist
+import com.nuvio.tv.livetv.data.setEpgEnabled
+import com.nuvio.tv.livetv.data.setEpgShift
+import com.nuvio.tv.livetv.data.setGuideNameMatch
+import com.nuvio.tv.livetv.data.setPlaylistCatchupFormat
+import com.nuvio.tv.livetv.data.setPlaylistCatchupShift
+import com.nuvio.tv.livetv.data.setPlaylistCatchupZone
+import com.nuvio.tv.livetv.data.setPlaylistEnabled
+import com.nuvio.tv.livetv.data.setPlaylistGuide
+import com.nuvio.tv.livetv.data.setPlaylistGuideShift
+import com.nuvio.tv.livetv.data.setPlaylistLogoSource
+import com.nuvio.tv.livetv.data.updateEpg
+import com.nuvio.tv.livetv.data.updatePlaylist
 
 @HiltViewModel
 class LiveTvSettingsViewModel @Inject constructor(

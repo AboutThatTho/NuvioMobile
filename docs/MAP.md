@@ -382,8 +382,13 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/player
 
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
+- `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
+- `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
+- `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
+- `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), ControlButton(), SeekOverlayHost()
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
+- `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
 - `PlayerVideoZoom.kt`: VideoZoom, VideoZoomAxis, SurfaceZoomTransform, VideoZoomPolicy
 - `SevenBandEqualizerAudioProcessor.kt`: SevenBandEqualizerAudioProcessor
 - `VideoZoomDialog.kt`: VideoZoomDialog()
@@ -2430,7 +2435,16 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPosterResolver.kt`: LiveTvPosterResolver
 - `LiveTvPosterStore.kt`: LiveTvPosterStore
 - `LiveTvPreferences.kt`: LiveTvPreferences, HiddenView, HiddenEverywhere
-- `LiveTvRepository.kt`: LiveTvStatus, LiveTvRepository
+- `LiveTvRepository.kt`: LiveTvStatus, LiveTvRepository, readNBytesCompat()
+- `LiveTvRepositoryChannels.kt`: fingerprintDiff(), channelsFingerprint(), playlistSegment(), loadSavedChannels(), segmentsOf(), saveChannels(), saveSkipped(), loadSkipped(), watchHidden(), syncHidden(), +2
+- `LiveTvRepositoryDownloads.kt`: downloadGuide(), downloadM3u(), notAPlaylist(), stampFile(), contentStamp(), markChanged(), sameDecoded(), firstBytes(), getText(), httpError(), +5
+- `LiveTvRepositoryGuideBuild.kt`: buildPrograms(), scheduleSkippedGuideRetry(), buildProgramsInner(), addHit(), readGuideCollapse(), writeGuideCollapse(), clearGuideCollapse(), guideRank(), cleanListings(), resolveOverlaps(), +2
+- `LiveTvRepositoryGuideMatch.kt`: guideKeyFor(), guideKeysFor(), guideFingerprint(), nameMatchOff(), targetStamp(), tvgShiftStamp(), guideParts(), dropRemovedPlaylistsFromGuide(), guideShiftMs(), collectEpgTargets(), +6
+- `LiveTvRepositoryGuideRanges.kt`: ensureRange(), ensureBrowseRange(), releaseOffScreenGuide(), providerGuideCoverage(), ensureFullRange(), loadXtreamArchive(), loadStalkerArchive(), listingsBetween(), ensureChannelSchedule(), ensureSchedulePreview(), +5
+- `LiveTvRepositoryGuideRead.kt`: ensureEpgDetails(), liveGuideKeys(), mappedGuideKeys(), pinnedGuideWindows(), retainGuideRanges(), publishGuideBase(), guideClock(), priorityKeys(), browsingRange(), browsingNowNext(), +10
+- `LiveTvRepositoryProviders.kt`: ensureCurrentStalker(), decodeStalkerEntry(), downloadStalker(), downloadStalkerGuide(), downloadXtream(), xtreamExtension(), downloadAddonGuide(), addonListMoved(), downloadAddonList(), writeXtreamPlaylist(), +12
+- `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), setStatus(), statusText(), +9
+- `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), updatePlaylist(), renamePlaylist(), +17
 - `LogoLibrary.kt`: LogoChoice, LogoLibrary, TmdbLogos, ChannelNameCleaner
 - `M3uParser.kt`: M3uEntry, M3uPlaylist, M3uParser
 - `MemoryPressure.kt`: MemoryPressure
@@ -3122,14 +3136,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerChapters.kt`: PlayerChapter, PlayerChapters
 - `PlayerContentEndPolicy.kt`: ContentEndSegmentTypes, contentEndPercent(), CONTENT_END_TOLERANCE_SECONDS, contentEndWithTolerance(), currentContentEndPercent()
 - `PlayerControlsBrightness.kt`: playerControlsBrightness()
-- `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDebugStatsOverlay.kt`: DebugStatSeverity, DebugStat, PlayerSnapshot, PlayerDebugStatsOverlay()
-- `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDisplayModeUtils.kt`: PlayerDisplayModeUtils
 - `PlayerFirstFrameCodecRecoveryPolicy.kt`: PlayerFirstFrameCodecRecoveryPolicy
 - `PlayerFirstFrameWatchdogPolicy.kt`: PlayerFirstFrameWatchdogPolicy
 - `PlayerFrameRateHeuristics.kt`: PlayerFrameRateHeuristics
-- `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
 - `PlayerLetterboxMask.kt`: PlayerLetterboxMaskView, syncLetterboxMask(), LetterboxBar, letterboxBars()
 - `PlayerLibassCompat.kt`: buildWithAssSupportCompat(), getAssHandlerCompat(), applyAssFontScaleCompat(), releaseAssHandlerCompat()
 - `PlayerLoadingDiagnostics.kt`: PlayerLoadingDiagnosticEvent, resetLoadingDiagnostics(), setLoadingStatus(), recordLoadingDiagnosticEvent(), finishLoadingDiagnostics(), scheduleLoadingIssueReportAvailability(), buildPlaybackIssueLoadingInput()
@@ -3142,7 +3153,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerPercentResume.kt`: isPercentOnlyResume()
 - `PlayerPlaybackAnalyticsDiagnostics.kt`: PlaybackMemorySnapshot, PlayerPlaybackAnalyticsDiagnostics, queuePlaybackRawEventLine(), flushPendingPlaybackRawEventLines(), findHttpStatus(), safeBufferedPercentage()
 - `PlayerPlaybackNetworking.kt`: PlayerPlaybackNetworking
-- `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), ControlButton(), SeekOverlayHost()
 - `PlayerProgressFill.kt`: playerProgressFill()
 - `PlayerRuntimeController.kt`: PlayerRuntimeController, beginSwitchTraceSession(), logSwitchTrace()
 - `PlayerRuntimeControllerAfrPreflight.kt`: AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS, AFR_PREFLIGHT_NEXTLIB_TIMEOUT_MS, AFR_PREFLIGHT_FALLBACK_TIMEOUT_MS, AFR_PREFLIGHT_TOTAL_TIMEOUT_MS, AFR_PREFLIGHT_MIN_STAGE_MS, cancelAfrPreflight(), runAfrPreflightIfEnabled()
@@ -3190,7 +3200,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSubtitleDataSource.kt`: SubtitleRoute, SubtitleRequestTarget, subtitleRequestTarget(), subtitleRouteRequest(), SubtitleRoutingDataSourceFactory
 - `PlayerSubtitleRtlFix.kt`: PlayerSubtitleRtlFix
 - `PlayerSubtitleUtils.kt`: PlayerSubtitleUtils
-- `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
 - `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, NextEpisodeInfo, +8
 - `PlayerViewModel.kt`: PlayerViewModel
 - `PlayerWatchStats.kt`: updateWatchStatsPlayback(), updateExoWatchStats(), refreshMpvWatchStats(), pauseWatchStatsPlayback(), resetWatchStatsPlayback(), vodWatchActivity()

@@ -44,6 +44,9 @@ import java.io.File
 import java.text.Normalizer
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.nuvio.tv.livetv.data.guideShiftMs
+import com.nuvio.tv.livetv.data.learnServerZone
+import com.nuvio.tv.livetv.data.listingsBetween
 
 /** The channel a recording is set for, saved with it so it can start without loading Live TV. */
 data class ChannelSnapshot(

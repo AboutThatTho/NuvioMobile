@@ -3,7 +3,9 @@
 Came with NuvioPlusIPTV; our changes sit on top. Files and declarations: `docs/MAP.md`.
 
 ## Where things live
-- `data/`: playlists, EPG, settings (`LiveTvRepository`, `LiveTvPreferences`), `BackgroundWork` (heavy downloads and saves pause while a player is on screen).
+- `data/`: playlists, EPG, settings (`LiveTvRepository`, `LiveTvPreferences`). The repository's state is in `LiveTvRepository.kt`; its work is
+  extension functions in `LiveTvRepository<Topic>.kt`: Sources (adding and editing lists), Refresh, Downloads,
+  Providers (Xtream, Stalker, add-ons), Channels, GuideBuild, GuideMatch, GuideRead, GuideRanges; `BackgroundWork` (heavy downloads and saves pause while a player is on screen).
 - `ui/`: the guide (`LiveTvGuideScreen`, `LiveTvViewModel`; its parts in `LiveTvGuide<Part>.kt`: `Grid` rows and
   header, `Groups` column, `EpgPanel`, `LogoPanel`, `Dialogs`, `Scale`), search, gear panel, the Live TV player screen. Phone-only guide pieces: `LiveTvGuidePhone.kt`.
 - `player/`: playback (`LiveTvPlaybackController`), buffers, catch-up.

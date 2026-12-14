@@ -46,6 +46,28 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.nuvio.tv.livetv.data.applyEpgChanges
+import com.nuvio.tv.livetv.data.ensureCatchupRange
+import com.nuvio.tv.livetv.data.ensureChannelSchedule
+import com.nuvio.tv.livetv.data.ensureEpgDetails
+import com.nuvio.tv.livetv.data.ensureFullRange
+import com.nuvio.tv.livetv.data.ensureRange
+import com.nuvio.tv.livetv.data.ensureSchedulePreview
+import com.nuvio.tv.livetv.data.guideShiftMs
+import com.nuvio.tv.livetv.data.learnServerZone
+import com.nuvio.tv.livetv.data.loadChannelsNow
+import com.nuvio.tv.livetv.data.loadXtreamArchive
+import com.nuvio.tv.livetv.data.programDetails
+import com.nuvio.tv.livetv.data.recheckServerZone
+import com.nuvio.tv.livetv.data.releaseCatchupViewport
+import com.nuvio.tv.livetv.data.releaseScheduleViewport
+import com.nuvio.tv.livetv.data.rematchEpg
+import com.nuvio.tv.livetv.data.rememberPriority
+import com.nuvio.tv.livetv.data.renamePlaylist
+import com.nuvio.tv.livetv.data.searchAirings
+import com.nuvio.tv.livetv.data.searchListings
+import com.nuvio.tv.livetv.data.setGuideNameMatch
+import com.nuvio.tv.livetv.data.updatePlaylistNow
 
 /** Matches Nuvio's side-menu setting: classic drawer, modern floating panel, or modern with blur. */
 enum class LiveMenuStyle { CLASSIC, MODERN, MODERN_BLUR }

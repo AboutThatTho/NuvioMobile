@@ -30,6 +30,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.nuvio.tv.livetv.data.ensureRange
+import com.nuvio.tv.livetv.data.loadChannelsNow
 
 /**
  * The channels and what's on them for every Live TV row added to Home (one model for all of
