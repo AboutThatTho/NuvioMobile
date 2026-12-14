@@ -225,7 +225,7 @@ object YouTubeAccountScopes {
     }
 
     /** Puts [blob] into the engine, or clears the engine when there is nothing saved for this set. */
-    private fun loadLocked(context: Context, svc: YouTubeSignInService, blob: String?) {
+    private fun loadLocked(svc: YouTubeSignInService, blob: String?) {
         if (blob.isNullOrEmpty()) {
             // Nothing saved for this profile: it starts signed out, not with the previous profile's accounts.
             runCatching { svc.accounts.orEmpty().filterNotNull() }.getOrDefault(emptyList())
@@ -269,7 +269,7 @@ object YouTubeAccountScopes {
             svc.exportAccounts().takeIf { it.isNotEmpty() }?.let { p.edit().putString(blobKey(held), it).apply() }
             val savedBlob = p.getString(blobKey(want), null)
             Log.i(TAG, "switch $want: savedBlob=${savedBlob?.length ?: 0} chars")
-            loadLocked(context, svc, savedBlob)
+            loadLocked(svc, savedBlob)
             p.edit().putString(ACTIVE, want).apply()
         } else {
             // Same owner as last time, but the engine can be empty for a moment while storage is
@@ -278,7 +278,7 @@ object YouTubeAccountScopes {
             val savedBlob = p.getString(blobKey(want), null)
             if (!savedBlob.isNullOrEmpty() && svc.exportAccounts().isEmpty()) {
                 Log.i(TAG, "restore $want from its saved copy: ${savedBlob.length} chars")
-                loadLocked(context, svc, savedBlob)
+                loadLocked(svc, savedBlob)
             }
         }
         engineHolder = want

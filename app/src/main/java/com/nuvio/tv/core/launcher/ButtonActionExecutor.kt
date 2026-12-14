@@ -217,7 +217,7 @@ class ButtonActionExecutor(
 
     fun isForegroundAttached(): Boolean = foregroundRegistration?.ownerRef?.get() != null
 
-    fun executePassthroughBack(source: ButtonEventSource) {
+    fun executePassthroughBack() {
         val foreground = foregroundRegistration
         val owner = foreground?.ownerRef?.get()
         if (foreground != null && owner != null) {

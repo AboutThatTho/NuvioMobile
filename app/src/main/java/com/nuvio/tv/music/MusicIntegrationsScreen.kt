@@ -475,7 +475,6 @@ internal fun MusicIntegrationsScreen(
                                     importError = null
                                     scope.launch {
                                         MusicSpotifyImport.import(
-                                            context,
                                             spotifyUrl,
                                             onProgress = { done, total ->
                                                 withContext(Dispatchers.Main) {
