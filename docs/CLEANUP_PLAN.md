@@ -191,7 +191,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `Stall`, `Tracks`, `Engine`, `Recovery` (92 to 414 lines). 1,732 left: the state, the player listener and the
       34 methods tests call or reach by reflection (play, checkStall, startAlwaysBuffer, buildMediaSource, ...).
 - [ ] `MainActivity.kt` (3,186)
-- [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,160)
+- [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,160; 3,241 by Dec 14). Dec 14 on `1.2.6-splits`: 3,241 to
+      2,289 lines; startup audio, subtitles and loading overlay, the renderers and codec selectors, and the failure
+      checks and first-frame diagnostics moved unchanged to `PlayerRuntimeControllerStartupTracks`, `...Renderers`
+      and `...Diagnostics` (187 to 487 lines). Left: `initializePlayer`, one 2,067-line function (needs
+      restructuring). `isAudioTrackFailure` and `isAudioDrmFailure` stay private here: `...ErrorRecovery` has its own.
 - [ ] `livetv/sports/SportsScreen.kt` (2,964)
 - [ ] `data/repository/TraktProgressService.kt` (2,960)
 - [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845)
@@ -1297,6 +1301,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Player initialization: startup tracks, renderers and diagnostics into three files (3,241 to 2,289 lines) | this commit |
 | 2026-12-14 | 5 | Live TV playback controller: 93 methods into seven files (3,373 to 1,732 lines) | this commit |
 | 2026-12-14 | 5 | Subtitle retimer: stages into five files (3,461 to 967 lines) | this commit |
 | 2026-12-14 | 5 | Details view model: methods into eight files by topic (3,580 to 328 lines) | this commit |

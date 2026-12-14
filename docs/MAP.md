@@ -226,6 +226,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/player
 
+- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
+- `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
+- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), tsLinkFor(), isMalformedManifest(), markStarting(), clearStarting(), +10
+- `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
+- `LiveTvPlaybackStall.kt`: setSleepTimer(), startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
+- `LiveTvPlaybackTracks.kt`: seekBy(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), captionsNote(), +8
+- `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
 
 ## tv/livetv/sports
@@ -561,6 +568,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/launcher
 
 - `ManifestComponentNamesTest.kt`: ManifestComponentNamesTest
+
+## app/src/test/java/com/nuvio/tv/livetv
+
+- `KotlinReflection.kt`: declaredKotlinMethod()
 
 ## app/src/test/java/com/nuvio/tv/livetv/lists
 
@@ -2631,13 +2642,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvBufferPolicy.kt`: LiveTvBufferPolicy
 - `LiveTvDecoderFallback.kt`: LiveTvDecoderFallback
 - `LiveTvPlaybackController.kt`: LivePlaybackState, LiveTrackOption, LiveTvPlaybackController, LiveWatching
-- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
-- `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
-- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), tsLinkFor(), isMalformedManifest(), markStarting(), clearStarting(), +10
-- `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
-- `LiveTvPlaybackStall.kt`: setSleepTimer(), startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
-- `LiveTvPlaybackTracks.kt`: seekBy(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), captionsNote(), +8
-- `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
 - `LiveTvPlayerHooks.kt`: LiveTvPlayerHooks
 - `LiveTvTimeshift.kt`: LiveTvTimeshift
 - `LiveWatchStats.kt`: watchStatsActivity()
@@ -3205,11 +3209,12 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerAutomaticSubtitleSync.kt`: autoSyncExtractorsFactory(), prefetchAutoSyncIndex(), runSelectedAutomaticSubtitleSync(), cancelAutomaticSubtitleSync(), maybeRunAutomaticSubtitleSync()
 - `PlayerRuntimeControllerBdavAutoSync.kt`: configureBdavAutoSync(), BdavAutoSyncSources
 - `PlayerRuntimeControllerChapters.kt`: shouldReadMpvChapters(), refreshMpvChapters(), seekToChapter(), showChaptersPanel(), dismissChaptersPanel(), loadExoChapters(), recomputeChapterSkipIntervalsIfNeeded(), clearChapterSkipState(), setExternalChapters()
+- `PlayerRuntimeControllerDiagnostics.kt`: isDolbyVisionDecoderFailure(), isUnexpectedLoaderNullPointer(), isStuckPlayingNoProgress(), isMediaPeriodHolderStateCrash(), safeHost(), recordFirstFrameDiagnostics(), videoBoundsFraction()
 - `PlayerRuntimeControllerDiscTitles.kt`: showDiscTitles(), resetDiscTitles(), isPlayingDiscExtra(), isPlayingDiscExtra, loadDiscTitleLanguages(), returnToDiscFeature(), returnToFeatureAfterExtraFailure(), returnToFeatureAfterExtraEnded(), selectDiscTitle()
 - `PlayerRuntimeControllerEngineFailover.kt`: maybeAutoSwitchInternalPlayerOnStartupError(), switchToInternalPlayerEngine(), switchInternalPlayerEngineManually(), clearPendingEngineSwitchTrackPreference(), buildRememberedInternalSubtitleSelectionForEngineSwitch(), subtitleLanguageOrdinalHintForEngineSwitch()
 - `PlayerRuntimeControllerErrorRecovery.kt`: showRecoveryOverlay(), attemptStartupRecovery(), isRetryablePlaybackError(), VIDEO_DECODER_ERROR_CODES, trySoftwareVideoDecoderFallback(), toUserFacingMessage(), isPermanentHttpStatus(), shouldRenewStalkerTemporaryLink(), isAudioTrackFailure(), isAudioDrmFailure(), +12
 - `PlayerRuntimeControllerExpiredLinkRefresh.kt`: CachedSourceIdentity, tryRefreshExpiredLinkAfterError(), findCachedSourceRefreshCandidate()
-- `PlayerRuntimeControllerInitialization.kt`: StartupSubtitlePreparation, reinitializeCurrentStream(), initializePlayer(), resolveAutoInternalPlayerEngine(), resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), +2
+- `PlayerRuntimeControllerInitialization.kt`: StartupSubtitlePreparation, reinitializeCurrentStream(), initializePlayer(), resolveAutoInternalPlayerEngine()
 - `PlayerRuntimeControllerLifecycle.kt`: releasePlayer(), notifyAudioSessionUpdate()
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), showStreamSourceIndicator(), updateActiveSkipInterval(), +2
 - `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), updateMpvTracksOnTick(), +14
@@ -3218,10 +3223,12 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +67
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
+- `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
 - `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), nextSourceFallbackCandidate(), sourceFallbackKey()
 - `PlayerRuntimeControllerStartup.kt`: attachHostActivity(), startInitialPlaybackIfNeeded(), currentHostActivity()
+- `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStillWatching.kt`: shouldEnterStillWatchingPrompt(), enterStillWatchingPromptMode(), onStillWatchingContinue(), onDismissStillWatchingPrompt(), exitFromStillWatching()
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()
 - `PlayerRuntimeControllerStreams.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showEpisodesPanel(), showSourcesPanel(), buildSourceRequestKey(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), streamFilenameFromUrl(), +17
