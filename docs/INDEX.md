@@ -27,7 +27,9 @@ Read these before grepping; grep only inside the package they point to.
 | Audio sync (speech engine download) | `ui/screens/player/audiosync/`, `.../asr/AsrModel.kt`; `launcher/SherpaRuntime.kt` |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
-| Strings | ours `res/values/strings_launcher.xml`; the rest `strings.xml` and its siblings |
+| Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |
+| Phone layout (portrait phone only; the TV never sees it) | `mobile/` (`MobileMode.scaffoldShown`, its `README.md` lists the hooks); touch-worded hints `mobile/MobileTouchHints.kt`; phone guide `livetv/ui/LiveTvGuidePhone.kt` |
+| Colours of our screens | `ui/theme` (Nuvio's); named sets `livetv/sports/SportsDesign.kt` (`SportsLook`), `GuideColors` and backdrops in `livetv/ui/LiveTvComponents.kt`, `youtube/OneTubeColors.kt` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
 | Ship to Brock (Brock's newest version branch + his dev + your work branch, Claude only on conflict/failure, quick check, PR) | `.github/workflows/launcher-ship.yml`; `scripts/launcher_send_pr.sh`; quick check `scripts/launcher_quick_check.sh`, `launcher-quick-check.yml` |
 | Startup speed of our code (install-time compile list) | `app/src/main/baselineProfiles/launcher-baseline-prof.txt` (the generated profiles leave the launcher out) |
@@ -67,9 +69,10 @@ Read these before grepping; grep only inside the package they point to.
 | `data/repository/`, `data/remote/`, `data/mapper/` | Addon/catalog/meta/stream repositories, APIs, DTO mapping |
 | `data/mediaserver/` | Plex, Jellyfin, Emby, Silo |
 | `domain/` | Models and repository interfaces |
-| `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync` |
+| `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
+| `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
 | `music/` | Music section (Spotify, Emby, local, downloads) |
-| `youtube/` | YouTube player, captions, chat |
+| `youtube/` | OneTube: screen, player, captions, chat; colours `OneTubeColors` |
 | `updater/` + `src/full/.../updater/` | In-app updater; `ui/LauncherUpdateBanner.kt` **(L)** |
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |
 | `ui/theme/` | Tokens, colours, type |
