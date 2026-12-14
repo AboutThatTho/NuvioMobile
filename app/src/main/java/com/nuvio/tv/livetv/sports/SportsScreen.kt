@@ -2493,7 +2493,8 @@ private fun GamePage(
             Spacer(Modifier.height(4.dp))
             tabRow()
             Spacer(Modifier.height(6.dp))
-            tabContent(Modifier.fillMaxWidth().height(420.dp))
+            // At most this tall: a short overview no longer leaves a screen of empty space above the channels.
+            tabContent(Modifier.fillMaxWidth().heightIn(max = 420.dp))
             Spacer(Modifier.height(8.dp))
             watchOn(Modifier.fillMaxWidth().height(360.dp))
         }
