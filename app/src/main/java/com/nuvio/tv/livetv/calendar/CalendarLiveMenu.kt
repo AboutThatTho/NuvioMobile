@@ -280,7 +280,7 @@ internal fun ChannelPicker(
                         com.nuvio.tv.livetv.ui.ChannelLogo(h.channelLogo, 28.dp)
                     }
                     Column(Modifier.weight(1f)) {
-                        LiveText(h.channelName, size = 15.sp, weight = FontWeight.Bold, color = focusedTextColor(focused).copy(alpha = if (h.later && !focused) 0.65f else 1f))
+                        LiveText(label(h), size = 15.sp, weight = FontWeight.Bold, color = focusedTextColor(focused).copy(alpha = if (h.later && !focused) 0.65f else 1f))
                         LiveText(
                             listOfNotNull(
                                 h.group ?: h.playlist,
