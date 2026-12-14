@@ -418,6 +418,7 @@ fun SportsScreen(
     // Hold OK can wait for the game's first channel in the background.
     var pendingPlay by remember { mutableStateOf<SportsEvent?>(null) }
     val autoplayPickSource = stringResource(R.string.iptv_sports_autoplay_pick_source)
+    val noneShowGame = stringResource(R.string.sportsui_none_show_game)
     data class WatchRequest(val event: SportsEvent, val mode: SportsAutoplayMode, val matches: List<ChannelMatch>)
     var watchRequest by remember { mutableStateOf<WatchRequest?>(null) }
 
@@ -451,7 +452,8 @@ fun SportsScreen(
         watchRequest = null
         if (started) onOpenLive() else {
             openId = request.event.id
-            if (selected == null) LiveTvNotice.show(autoplayPickSource)
+            // Nothing found at all: say so, rather than "choose from the channels" with none listed.
+            if (selected == null) LiveTvNotice.show(if (candidates.isEmpty()) noneShowGame else autoplayPickSource)
         }
     }
 
