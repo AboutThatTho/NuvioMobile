@@ -68,6 +68,13 @@ private val PiaBackground = Color(0xFF080B0E)
 private val PiaCard = Color(0xFF12171C)
 private val PiaMuted = Color(0xFF8E979F)
 
+/** Shows the PIA screen whenever it's asked for, from anywhere in the app. */
+@Composable
+internal fun PiaVpnHost() {
+    val open by PiaVpn.open.collectAsState()
+    if (open) PiaVpnDialog(onClose = { PiaVpn.closeScreen() })
+}
+
 /** Private Internet Access: sign in, pick a region, connect. Full screen over the settings. */
 @Composable
 internal fun PiaVpnDialog(onClose: () -> Unit) {

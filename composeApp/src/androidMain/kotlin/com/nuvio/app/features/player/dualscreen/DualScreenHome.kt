@@ -444,6 +444,10 @@ private fun HomePage(
             Triple(feature.label, feature in features) { DualScreenFeatures.toggle(feature) }
         } + listOf(
             run {
+                val pia = com.nuvio.app.core.vpn.PiaVpn.ui.collectAsState().value
+                Triple(if (pia.active) "VPN · PIA on" else "VPN · PIA", pia.active) { com.nuvio.app.core.vpn.PiaVpn.openScreen() }
+            },
+            run {
                 val upscale = com.nuvio.app.features.player.AiUpscale.mode.collectAsState().value
                 Triple(
                     if (upscale == com.nuvio.app.features.player.AiUpscale.Mode.Off) "AI Upscale" else "AI Upscale · ${upscale.label}",

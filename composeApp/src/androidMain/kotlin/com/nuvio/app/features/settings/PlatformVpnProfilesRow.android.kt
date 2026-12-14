@@ -6,7 +6,6 @@ import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -41,7 +40,6 @@ internal actual fun PlatformVpnProfilesRow(isTablet: Boolean) {
         onClick = { VpnProfilesActivity.open(context, appearance) },
     )
     // Private Internet Access: sign in here instead of importing a file.
-    var showPia by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     val pia by com.nuvio.app.core.vpn.PiaVpn.ui.collectAsState()
     SettingsNavigationRow(
         title = "Private Internet Access",
@@ -52,7 +50,6 @@ internal actual fun PlatformVpnProfilesRow(isTablet: Boolean) {
         },
         icon = Icons.Default.Shield,
         isTablet = isTablet,
-        onClick = { showPia = true },
+        onClick = { com.nuvio.app.core.vpn.PiaVpn.openScreen() },
     )
-    if (showPia) com.nuvio.app.core.vpn.PiaVpnDialog(onClose = { showPia = false })
 }

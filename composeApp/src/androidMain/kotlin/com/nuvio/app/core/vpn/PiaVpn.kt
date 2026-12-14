@@ -101,6 +101,12 @@ internal object PiaVpn {
     private val mutableUi = MutableStateFlow(Ui())
     val ui: StateFlow<Ui> = mutableUi.asStateFlow()
 
+    /** The PIA screen, over whatever is on the main screen (opened from Settings or the Thor dashboard). */
+    private val mutableOpen = MutableStateFlow(false)
+    val open: StateFlow<Boolean> = mutableOpen.asStateFlow()
+    fun openScreen() { mutableOpen.value = true }
+    fun closeScreen() { mutableOpen.value = false }
+
     fun initialize(context: Context) {
         if (::appContext.isInitialized) return
         appContext = context.applicationContext

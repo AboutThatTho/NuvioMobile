@@ -174,6 +174,7 @@ open class MainActivity : AppCompatActivity() {
         setContent {
             com.nuvio.app.features.livetv.record.RecordingOptimizationAwake()
             App()
+            com.nuvio.app.core.vpn.PiaVpnHost()
         }
     }
 
