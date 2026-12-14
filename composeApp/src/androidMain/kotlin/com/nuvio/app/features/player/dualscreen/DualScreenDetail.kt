@@ -208,14 +208,16 @@ internal fun Modifier.ambilightGlow(colors: AmbiColors?): Modifier =
         drawWithContent {
             drawContent()
             val count = colors.edge.size.coerceAtLeast(1)
-            val reach = size.height * 0.6f
+            // 4D lighting: the glow swells on a hit.
+            val swell = 1f + colors.pulse * 0.7f
+            val reach = size.height * 0.6f * (1f + colors.pulse * 0.25f)
             colors.edge.forEachIndexed { index, value ->
                 val color = Color(value)
                 if (color == Color.Black) return@forEachIndexed
                 val center = Offset((index + 0.5f) * size.width / count, -reach * 0.2f)
                 drawCircle(
                     brush = Brush.radialGradient(
-                        colors = listOf(color.copy(alpha = 0.6f), color.copy(alpha = 0.18f), Color.Transparent),
+                        colors = listOf(color.copy(alpha = (0.6f * swell).coerceAtMost(1f)), color.copy(alpha = 0.18f * swell), Color.Transparent),
                         center = center,
                         radius = reach,
                     ),

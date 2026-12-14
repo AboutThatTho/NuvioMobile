@@ -1,5 +1,9 @@
 package com.nuvio.app.features.player.dualscreen
 
+import androidx.compose.ui.draw.blur
+
+import androidx.compose.ui.graphics.asImageBitmap
+
 import androidx.compose.material.icons.rounded.Lock
 
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -117,6 +121,10 @@ internal fun DimmableScreen(
     val nightLook by DualScreenSettings.nightLook.collectAsState()
     val touchLocked by DualScreenSettings.touchLocked.collectAsState()
     val ringSetup by RingSetup.step.collectAsState()
+    val whiteBalance by WhiteBalance.calibratingFlow.collectAsState()
+    val ambientStrip by Ambilight.ambientStrip.collectAsState()
+    val ambientMode by DualScreenSettings.feature(DualScreenSettings.Feature.AmbientMode).collectAsState()
+    val playing by DualScreenBridge.state.collectAsState()
 
     LaunchedEffect(lastButton) {
         if (lastButton > 0L) {
@@ -167,6 +175,7 @@ internal fun DimmableScreen(
         }
         if (touchLocked) TouchLockOverlay()
         ringSetup?.let { RingSetupOverlay(it) }
+        if (whiteBalance) WhiteBalanceOverlay()
         if (dimmed) {
             Box(
                 modifier = Modifier
@@ -177,6 +186,9 @@ internal fun DimmableScreen(
                         lastTouch = SystemClock.uptimeMillis()
                     },
             ) {
+                // Ambient mode: the picture carries on, blurred, below the top screen.
+                val strip = ambientStrip
+                if (ambientMode && strip != null && playing != null) AmbientPicture(strip)
                 ambient()
             }
         }
@@ -416,18 +428,28 @@ private fun HomePage(
             Triple("Ambilight", ambilightOn) { Ambilight.toggle() },
         ) + listOf(
             DualScreenSettings.Feature.GlowEverywhere,
+            DualScreenSettings.Feature.AmbientMode,
+            DualScreenSettings.Feature.FourDLighting,
             DualScreenSettings.Feature.RingEffects,
             DualScreenSettings.Feature.Thunder,
             DualScreenSettings.Feature.BrowseMode,
         ).map { feature ->
             Triple(feature.label, feature in features) { DualScreenFeatures.toggle(feature) }
         }
-        Text(
-            text = if (RingSetup.isSetUp()) "Ring lights set up · redo" else "Set up ring lights for Ambilight",
-            color = accent,
-            fontSize = 13.sp,
-            modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { RingSetup.start() } }.padding(vertical = 6.dp),
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(
+                text = if (RingSetup.isSetUp()) "Ring halves set up · redo" else "Set up ring halves",
+                color = accent,
+                fontSize = 13.sp,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { RingSetup.start() } }.padding(vertical = 6.dp),
+            )
+            Text(
+                text = if (WhiteBalance.isSet()) "Ring white balance · redo" else "Match ring white",
+                color = accent,
+                fontSize = 13.sp,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { WhiteBalance.start() } }.padding(vertical = 6.dp),
+            )
+        }
         Spacer(Modifier.height(4.dp))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             toggles.chunked(2).forEach { pair ->
@@ -854,6 +876,90 @@ private fun RingSetupOverlay(step: RingSetup.Step) {
                 )
             }
             Text("Step ${if (step.right) 2 else 1} of 2", color = DualMuted, fontSize = 11.sp, modifier = Modifier.padding(top = 10.dp))
+        }
+    }
+}
+
+
+/**
+ * Ambient mode's picture: the strip along the picture's bottom edge, mirrored so it continues
+ * downward, blown up and blurred, fading out toward the bottom of the screen.
+ */
+@Composable
+private fun AmbientPicture(strip: android.graphics.Bitmap) {
+    val image = remember(strip) { strip.asImageBitmap() }
+    Box(modifier = Modifier.fillMaxSize()) {
+        androidx.compose.foundation.Image(
+            bitmap = image,
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            filterQuality = androidx.compose.ui.graphics.FilterQuality.Low,
+            modifier = Modifier
+                .fillMaxSize()
+                .blur(36.dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle)
+                .graphicsLayer { alpha = 0.9f },
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.55f to Color.Black.copy(alpha = 0.35f),
+                        1f to Color.Black.copy(alpha = 0.85f),
+                    ),
+                ),
+        )
+    }
+}
+
+/** Ring white balance: the rings show white next to white on this screen; slide until they match. */
+@Composable
+private fun WhiteBalanceOverlay() {
+    val accent = MaterialTheme.colorScheme.primary
+    val warmth by WhiteBalance.warmth.collectAsState()
+    val tint by WhiteBalance.tint.collectAsState()
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black)
+            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } },
+    ) {
+        // The reference white, along the top (closest to the rings' line of sight).
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.fillMaxWidth().weight(1f).background(Color.White),
+        ) {
+            Text("Make the ring lights match this white", color = Color.Black, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        }
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp)) {
+            Text("Cooler  ⟷  Warmer", color = Color.White, fontSize = 13.sp)
+            androidx.compose.material3.Slider(
+                value = warmth,
+                onValueChange = { WhiteBalance.set(it, tint) },
+                valueRange = -1f..1f,
+            )
+            Text("Greener  ⟷  Pinker", color = Color.White, fontSize = 13.sp)
+            androidx.compose.material3.Slider(
+                value = tint,
+                onValueChange = { WhiteBalance.set(warmth, it) },
+                valueRange = -1f..1f,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    "Done",
+                    color = Color.Black,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(accent).clickable { WhiteBalance.done() }.padding(horizontal = 18.dp, vertical = 9.dp),
+                )
+                Text(
+                    "Reset",
+                    color = accent,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { WhiteBalance.reset() }.padding(horizontal = 14.dp, vertical = 9.dp),
+                )
+            }
         }
     }
 }

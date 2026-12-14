@@ -26,6 +26,8 @@ internal data class AmbiColors(
     /** Each joystick ring's two LED halves (LED 1, LED 2), as screen colours. */
     val ringLeft: Pair<Int, Int> = left to left,
     val ringRight: Pair<Int, Int> = right to right,
+    /** 4D lighting: 0 calm, up to 1 on a hit or flash (the glow swells with it). */
+    val pulse: Float = 0f,
 )
 
 /**
@@ -36,6 +38,7 @@ internal object Ambilight {
     private const val PREFS = "nuvio_dual_screen"
     private const val KEY_ENABLED = "ambilight_enabled"
     private const val SAMPLE_MS = 120L
+    private const val VIDEO_SAMPLE_MS = 40L
     private const val SAMPLE_WIDTH = 48
     private const val SAMPLE_HEIGHT = 27
     private const val EDGE_COLUMNS = 8
@@ -48,6 +51,10 @@ internal object Ambilight {
     private var running = false
     private var bitmap: Bitmap? = null
     private var smoothed: FloatArray? = null
+
+    private val mutableAmbientStrip = MutableStateFlow<Bitmap?>(null)
+    /** Ambient mode: the picture's bottom strip, mirrored (shown blurred on the bottom screen). */
+    val ambientStrip: StateFlow<Bitmap?> = mutableAmbientStrip.asStateFlow()
 
     private val mutableEnabled = MutableStateFlow(false)
     val enabled: StateFlow<Boolean> = mutableEnabled.asStateFlow()
@@ -100,16 +107,19 @@ internal object Ambilight {
         if (on) JoystickLights.prepare() else JoystickLights.restore()
         if (!on) mutableStatus.value = "Off"
         refresh()
+        DualScreenFeatures.refreshAll()
     }
 
     fun attach(host: Activity) {
         activity = host
+        RoomLight.start(host)
         refresh()
     }
 
     fun detach(host: Activity) {
         if (activity !== host) return
         activity = null
+        RoomLight.stop()
         refresh()
     }
 
@@ -120,7 +130,8 @@ internal object Ambilight {
     }
 
     private fun refresh() {
-        val shouldRun = activity != null && ((enabled.value && active) || glowEverywhere)
+        val ambientMode = DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode)
+        val shouldRun = activity != null && ((enabled.value && active) || glowEverywhere || (ambientMode && active))
         if (shouldRun && !running) {
             running = true
             surfaceChoice = 0
@@ -141,7 +152,8 @@ internal object Ambilight {
 
     private fun scheduleNext() {
         // Menus change slowly; videos get the full rate.
-        if (running) handler.postDelayed(sampleRunnable, if (active || extraWindows.isNotEmpty()) SAMPLE_MS else SAMPLE_MS * 2)
+        // A video: about 25 times a second, so the lights keep up with the picture. Menus: slower.
+        if (running) handler.postDelayed(sampleRunnable, if (active || extraWindows.isNotEmpty()) VIDEO_SAMPLE_MS else SAMPLE_MS * 2)
     }
 
     private fun sample() {
@@ -312,26 +324,16 @@ internal object Ambilight {
             weightsKey = key
         }
 
-        // Each spot's colour: the picture weighted by how near each part is, averaged as light.
+        // Each spot's colour: the picture weighted by how near each part is, as light, with the
+        // colour that dominates the area taking the lead (Vivid), and subtitles / logos left out.
+        val analysis = AmbilightAnalysis.read(pixels, width, top, left, columns, rows)
+        val vivid = DualScreenSettings.isOn(DualScreenSettings.Feature.VividColors)
         val raw = FloatArray(weights.size * 3)
-        for ((index, w) in weights.withIndex()) {
-            var r = 0f
-            var g = 0f
-            var b = 0f
-            for (row in 0 until rows) {
-                val y = (top + row).coerceAtMost(height - 1)
-                for (column in 0 until columns) {
-                    val x = (left + column).coerceAtMost(width - 1)
-                    val pixel = pixels[y * width + x]
-                    val weight = w[row * columns + column]
-                    r += weight * LinearColor.toLinear[Color.red(pixel)]
-                    g += weight * LinearColor.toLinear[Color.green(pixel)]
-                    b += weight * LinearColor.toLinear[Color.blue(pixel)]
-                }
-            }
-            raw[index * 3] = LinearColor.toSrgb(r)
-            raw[index * 3 + 1] = LinearColor.toSrgb(g)
-            raw[index * 3 + 2] = LinearColor.toSrgb(b)
+        for ((index, w) in weights.withIndex()) AmbilightAnalysis.spot(analysis, w, vivid, raw, index * 3)
+
+        // Ambient mode: the strip of picture under the bottom screen, for its blurred continuation.
+        if (DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode)) {
+            mutableAmbientStrip.value = AmbilightAnalysis.ambientStrip(pixels, width, top, left, columns, rows)
         }
 
         // A sudden jump in brightness (explosion, muzzle flash, lightning) is evidence for 4D Rumble.
@@ -343,27 +345,36 @@ internal object Ambilight {
         if (luma - lastLuma > 45f && luma > 90f) FourDDirector.onScreenFlash()
         lastLuma = luma
 
+        // Timing: jump with a scene cut; quick in action, gentle in calm scenes.
         val previous = smoothed?.takeIf { it.size == raw.size }
-        val next = if (previous == null) raw else FloatArray(raw.size) { previous[it] + (raw[it] - previous[it]) * SMOOTHING }
+        val follow = when {
+            analysis.cut > 38f -> 1f
+            else -> (0.22f + (analysis.motion / 30f).coerceIn(0f, 1f) * 0.4f)
+        }
+        val next = if (previous == null) raw else FloatArray(raw.size) { previous[it] + (raw[it] - previous[it]) * follow }
         smoothed = next
 
-        fun color(slot: Int): Int = boost(next[slot * 3], next[slot * 3 + 1], next[slot * 3 + 2])
+        fun color(slot: Int): Int = boost(next[slot * 3], next[slot * 3 + 1], next[slot * 3 + 2], vivid)
+
+        // 4D lighting: hits, explosions and flashes from the 4D engine light the rings up.
+        val pulse = if (DualScreenSettings.isOn(DualScreenSettings.Feature.FourDLighting)) FourDLighting.level() else 0f
         val colors = AmbiColors(
             edge = List(EDGE_COLUMNS) { color(it) },
             left = color(EDGE_COLUMNS),
             right = color(EDGE_COLUMNS + 1),
             ringLeft = color(EDGE_COLUMNS + 2) to color(EDGE_COLUMNS + 3),
             ringRight = color(EDGE_COLUMNS + 4) to color(EDGE_COLUMNS + 5),
+            pulse = pulse,
         )
         mutableColors.value = colors
         // With Ring effects on, they decide what the rings show (using these colors).
         // Glow everywhere alone lights only the bottom screen; the rings need Ambilight on.
         if (!RingEffects.running && enabled.value) {
             JoystickLights.showHalves(
-                LinearColor.forLed(colors.ringLeft.first),
-                LinearColor.forLed(colors.ringLeft.second),
-                LinearColor.forLed(colors.ringRight.first),
-                LinearColor.forLed(colors.ringRight.second),
+                FourDLighting.apply(LinearColor.forLed(colors.ringLeft.first), pulse),
+                FourDLighting.apply(LinearColor.forLed(colors.ringLeft.second), pulse),
+                FourDLighting.apply(LinearColor.forLed(colors.ringRight.first), pulse),
+                FourDLighting.apply(LinearColor.forLed(colors.ringRight.second), pulse),
             )
         }
 
@@ -408,11 +419,12 @@ internal object Ambilight {
     }
 
     /** Richer, brighter color for light; very dark scenes stay dark. */
-    private fun boost(r: Float, g: Float, b: Float): Int {
+    private fun boost(r: Float, g: Float, b: Float, vivid: Boolean): Int {
         val hsv = FloatArray(3)
         Color.RGBToHSV(r.toInt().coerceIn(0, 255), g.toInt().coerceIn(0, 255), b.toInt().coerceIn(0, 255), hsv)
         if (hsv[2] < 0.06f) return Color.BLACK
-        hsv[1] = (hsv[1] * 1.35f).coerceAtMost(1f)
+        // Vivid: richer colours. Natural: as the picture has them.
+        hsv[1] = (hsv[1] * if (vivid) 1.35f else 1.05f).coerceAtMost(1f)
         hsv[2] = (0.3f + hsv[2] * 0.85f).coerceAtMost(1f)
         return Color.HSVToColor(hsv)
     }
@@ -431,7 +443,7 @@ internal object JoystickLights {
     private const val PICKER_KEY = "joystick_led_light_picker_color"
     private const val BRIGHTNESS_KEY = "led_light_brightness_percent"
     private const val ENABLED_KEY = "joystick_light_enabled"
-    private const val MIN_GAP_MS = 90L
+    private const val MIN_GAP_MS = 60L
 
     private val writer = Executors.newSingleThreadExecutor { Thread(it, "NuvioJoystickLights").apply { isDaemon = true } }
     @Volatile private var service: android.os.IBinder? = null
@@ -457,7 +469,7 @@ internal object JoystickLights {
     /** Each ring's two LED halves: left LED 1 and 2, right LED 1 and 2. */
     fun showHalves(left1: Int, left2: Int, right1: Int, right2: Int, force: Boolean = false) {
         // While the ring setup shows its red / blue halves, nothing else may change them.
-        if (RingSetup.running && !force) return
+        if ((RingSetup.running || WhiteBalance.calibrating) && !force) return
         pending = listOf(left1, left2, right1, right2)
         writer.execute { flush() }
     }
@@ -471,8 +483,8 @@ internal object JoystickLights {
             val left = savedLeft
             val right = savedRight
             when {
-                savedOff -> send(listOf(Color.BLACK, Color.BLACK, Color.BLACK, Color.BLACK))
-                left != null && right != null -> send(listOf(left, left, right, right))
+                savedOff -> send(listOf(Color.BLACK, Color.BLACK, Color.BLACK, Color.BLACK), adjust = false)
+                left != null && right != null -> send(listOf(left, left, right, right), adjust = false)
             }
         }
     }
@@ -521,14 +533,21 @@ internal object JoystickLights {
         send(next)
     }
 
-    /** [colors]: left LED 1, left LED 2, right LED 1, right LED 2. */
-    private fun send(colors: List<Int>) {
+    /**
+     * [colors]: left LED 1, left LED 2, right LED 1, right LED 2. With [adjust], the rings' white
+     * balance and the room / screen brightness are applied (not when putting your own colour back).
+     */
+    private fun send(colors: List<Int>, adjust: Boolean = true) {
+        val gains = if (adjust && !RingSetup.running) WhiteBalance.gains() else floatArrayOf(1f, 1f, 1f)
+        val room = if (adjust && !RingSetup.running && !WhiteBalance.calibrating &&
+            DualScreenSettings.isOn(DualScreenSettings.Feature.AdaptiveRings)) RoomLight.scale else 1f
         val command = buildString(240) {
             for ((index, node) in listOf(LEFT_NODE, LEFT_NODE, RIGHT_NODE, RIGHT_NODE).withIndex()) {
                 val color = colors[index]
-                val r = Color.red(color) * brightness / 255
-                val g = Color.green(color) * brightness / 255
-                val b = Color.blue(color) * brightness / 255
+                fun level(channel: Int, gain: Float) = (channel * gain * room * brightness / 255f).toInt().coerceIn(0, 255)
+                val r = level(Color.red(color), gains[0])
+                val g = level(Color.green(color), gains[1])
+                val b = level(Color.blue(color), gains[2])
                 val led = index % 2 + 1
                 run {
                     if (isNotEmpty()) append(" && ")

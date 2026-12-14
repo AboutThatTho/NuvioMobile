@@ -197,3 +197,126 @@ internal object LinearColor {
         )
     }
 }
+
+
+/**
+ * The rings' white balance. RGB LEDs rarely show true white (most lean blue), so every colour on
+ * them is a little off. You match them to white on the bottom screen once, and every colour after
+ * is corrected the same way.
+ */
+internal object WhiteBalance {
+    private var prefs: android.content.SharedPreferences? = null
+    /** -1 cooler … +1 warmer. */
+    private val mutableWarmth = MutableStateFlow(0f)
+    val warmth: StateFlow<Float> = mutableWarmth.asStateFlow()
+    /** -1 greener … +1 pinker. */
+    private val mutableTint = MutableStateFlow(0f)
+    val tint: StateFlow<Float> = mutableTint.asStateFlow()
+
+    private val mutableCalibrating = MutableStateFlow(false)
+    val calibratingFlow: StateFlow<Boolean> = mutableCalibrating.asStateFlow()
+    val calibrating: Boolean get() = mutableCalibrating.value
+
+    fun initialize(context: Context) {
+        if (prefs != null) return
+        val loaded = context.applicationContext.getSharedPreferences("nuvio_dual_screen", Context.MODE_PRIVATE)
+        prefs = loaded
+        mutableWarmth.value = loaded.getFloat("ring_warmth", 0f)
+        mutableTint.value = loaded.getFloat("ring_tint", 0f)
+    }
+
+    fun isSet(): Boolean = warmth.value != 0f || tint.value != 0f
+
+    /** Red, green, blue gains (the strongest is 1). */
+    fun gains(): FloatArray {
+        val w = warmth.value
+        val t = tint.value
+        var r = 1f - 0.45f * maxOf(0f, -w)
+        var g = 1f - 0.45f * maxOf(0f, t)
+        var b = 1f - 0.55f * maxOf(0f, w)
+        if (t < 0f) {
+            r *= 1f - 0.35f * -t
+            b *= 1f - 0.35f * -t
+        }
+        val top = maxOf(r, g, b)
+        return floatArrayOf(r / top, g / top, b / top)
+    }
+
+    fun start() {
+        mutableCalibrating.value = true
+        showWhite()
+    }
+
+    fun set(warmth: Float, tint: Float) {
+        mutableWarmth.value = warmth.coerceIn(-1f, 1f)
+        mutableTint.value = tint.coerceIn(-1f, 1f)
+        showWhite()
+    }
+
+    fun done() {
+        prefs?.edit()?.putFloat("ring_warmth", warmth.value)?.putFloat("ring_tint", tint.value)?.apply()
+        mutableCalibrating.value = false
+        JoystickLights.restore()
+    }
+
+    fun reset() = set(0f, 0f)
+
+    private fun showWhite() {
+        val white = android.graphics.Color.WHITE
+        JoystickLights.showHalves(white, white, white, white, force = true)
+    }
+}
+
+/**
+ * Room-aware rings: the rings follow the top screen's brightness and the room's light (the light
+ * sensor), so they never glare in the dark or wash out in daylight.
+ */
+internal object RoomLight : android.hardware.SensorEventListener {
+    @Volatile var scale: Float = 1f
+        private set
+    private var manager: android.hardware.SensorManager? = null
+    private var activity: android.app.Activity? = null
+    private var lux = -1f
+
+    fun start(host: android.app.Activity) {
+        activity = host
+        val sensors = host.getSystemService(Context.SENSOR_SERVICE) as? android.hardware.SensorManager ?: return
+        manager = sensors
+        sensors.getDefaultSensor(android.hardware.Sensor.TYPE_LIGHT)?.let {
+            sensors.registerListener(this, it, android.hardware.SensorManager.SENSOR_DELAY_NORMAL)
+        }
+        update()
+    }
+
+    fun stop() {
+        manager?.unregisterListener(this)
+        manager = null
+        activity = null
+    }
+
+    override fun onSensorChanged(event: android.hardware.SensorEvent) {
+        val value = event.values.firstOrNull() ?: return
+        lux = if (lux < 0f) value else lux * 0.8f + value * 0.2f
+        update()
+    }
+
+    override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) = Unit
+
+    private fun update() {
+        val host = activity
+        // The top screen's brightness: the window's own, or the system setting.
+        val window = host?.window?.attributes?.screenBrightness ?: -1f
+        val screen = if (window >= 0f) window else runCatching {
+            android.provider.Settings.System.getInt(host?.contentResolver, android.provider.Settings.System.SCREEN_BRIGHTNESS) / 255f
+        }.getOrDefault(0.6f)
+        val byScreen = 0.35f + 0.65f * screen.coerceIn(0f, 1f)
+        val byRoom = when {
+            lux < 0f -> 1f
+            lux < 3f -> 0.55f
+            lux < 30f -> 0.75f
+            lux < 300f -> 0.9f
+            else -> 1f
+        }
+        scale = (byScreen * byRoom).coerceIn(0.2f, 1f)
+    }
+}

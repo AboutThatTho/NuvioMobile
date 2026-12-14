@@ -173,7 +173,10 @@ internal object Thunder {
 
     fun refresh(host: Context) {
         context = host.applicationContext
-        val want = DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder) && DualScreenBridge.state.value != null
+        val playing = DualScreenBridge.state.value != null
+        // 4D lighting reads the same engine, so it listens for either.
+        FourDDirector.setListening(playing && (DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder) || lightingWantsEngine()))
+        val want = DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder) && playing
         if (!want) {
             stop()
             mutableStatus.value = if (DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder)) "Waiting for a video" else "Off"
@@ -198,13 +201,17 @@ internal object Thunder {
     fun stop() {
         main.removeCallbacks(statusTick)
         if (running) {
-            FourDDirector.setListening(false)
+            if (!lightingWantsEngine()) FourDDirector.setListening(false)
             FourDRenderer.stop()
             BasicRumble.stop()
         }
         running = false
         basic = false
     }
+
+    private fun lightingWantsEngine(): Boolean =
+        DualScreenSettings.isOn(DualScreenSettings.Feature.FourDLighting) && Ambilight.enabled.value &&
+            DualScreenBridge.state.value != null
 
     private val statusTick = object : Runnable {
         override fun run() {
@@ -350,5 +357,30 @@ internal object BasicRumble {
             @Suppress("DEPRECATION")
             context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
         }
+    }
+}
+
+
+/**
+ * 4D lighting: the 4D engine's hits, booms and bursts (and flashes Ambilight sees on screen) light
+ * the joystick rings up and swell the bottom screen's glow, in step with the sound.
+ */
+internal object FourDLighting {
+    /** 0 calm … 1 at the peak of a hit or a flash, right now. */
+    fun level(): Float {
+        val flash = if (FourDDirector.recentFlash()) 1f else 0f
+        val nowUs = FourDClock.nowUs() ?: return flash
+        val frame = nowUs.floorDiv(10_000L)
+        val hit = maxOf(FourDDirector.amplitudeAt(frame), FourDDirector.amplitudeAt(frame + 1))
+        return maxOf(hit, flash).coerceIn(0f, 1f)
+    }
+
+    /** A ring colour lit by [pulse]: brighter, and toward white at the top of a hit. */
+    fun apply(color: Int, pulse: Float): Int {
+        if (pulse <= 0.02f) return color
+        val toWhite = (pulse - 0.5f).coerceAtLeast(0f) * 0.9f
+        val gain = 1f + pulse * 0.8f
+        fun ch(v: Int) = ((v * gain) * (1 - toWhite) + 255f * toWhite).toInt().coerceIn(0, 255)
+        return Color.rgb(ch(Color.red(color)), ch(Color.green(color)), ch(Color.blue(color)))
     }
 }

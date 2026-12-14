@@ -150,6 +150,41 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     }
     add(
         MoreEntry(
+            "Bottom screen style",
+            Icons.Rounded.LightMode,
+            if (DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode)) "Ambient" else "Glow",
+        ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.AmbientMode) },
+    )
+    add(
+        MoreEntry(
+            "Ambilight colours",
+            Icons.Rounded.LightMode,
+            if (DualScreenSettings.isOn(DualScreenSettings.Feature.VividColors)) "Vivid" else "Natural",
+        ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.VividColors) },
+    )
+    add(
+        MoreEntry(
+            "4D lighting",
+            Icons.Rounded.Bolt,
+            if (DualScreenSettings.isOn(DualScreenSettings.Feature.FourDLighting)) "On" else "Off",
+        ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.FourDLighting) },
+    )
+    add(
+        MoreEntry(
+            "Room-aware rings",
+            Icons.Rounded.Brightness6,
+            if (DualScreenSettings.isOn(DualScreenSettings.Feature.AdaptiveRings)) "On" else "Off",
+        ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.AdaptiveRings) },
+    )
+    add(
+        MoreEntry(
+            "Ring white balance",
+            Icons.Rounded.LightMode,
+            if (WhiteBalance.isSet()) "Set" else "Not set",
+        ) { WhiteBalance.start() },
+    )
+    add(
+        MoreEntry(
             "Ring light setup",
             Icons.Rounded.LightMode,
             if (RingSetup.isSetUp()) "Done" else "Not set",

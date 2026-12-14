@@ -68,6 +68,10 @@ internal object DualScreenSettings {
         Thunder("thunder", "4D Rumble", false),
         CastMirror("cast_mirror", "Ambilight while casting", true),
         OnScreenCast("on_screen_cast", "Who's on screen", true),
+        AmbientMode("ambient_mode", "Ambient mode", true),
+        VividColors("vivid_colors", "Vivid colours", true),
+        FourDLighting("fourd_lighting", "4D lighting", true),
+        AdaptiveRings("adaptive_rings", "Room-aware rings", true),
     }
 
     private val featureFlows = Feature.entries.associateWith { MutableStateFlow(it.default) }
