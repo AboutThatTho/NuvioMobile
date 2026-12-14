@@ -8,6 +8,7 @@ import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Cast
+import androidx.compose.material.icons.rounded.Face
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.Vibration
@@ -147,6 +148,13 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
             },
         )
     }
+    add(
+        MoreEntry(
+            "Who's on screen (beta)",
+            Icons.Rounded.Face,
+            if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) "On" else "Off",
+        ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.OnScreenCast) },
+    )
     add(
         MoreEntry(
             "Prefer English dub",

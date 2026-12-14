@@ -1,5 +1,9 @@
 package com.nuvio.app.features.player.dualscreen
 
+import androidx.compose.foundation.rememberScrollState
+
+import androidx.compose.foundation.horizontalScroll
+
 import androidx.compose.ui.input.pointer.PointerEventPass
 
 import androidx.compose.ui.input.pointer.pointerInput
@@ -904,11 +908,20 @@ private fun SliderRow(
 /** What's on screen and who's in it, like an X-Ray panel under the video. */
 @Composable
 private fun InfoPanel(state: DualScreenPlayerState) {
+    // Who's on screen looks only while this tab is open.
+    val onScreenOn by DualScreenSettings.feature(DualScreenSettings.Feature.OnScreenCast).collectAsState()
+    androidx.compose.runtime.DisposableEffect(onScreenOn) {
+        OnScreenCast.setWatching(onScreenOn)
+        onDispose { OnScreenCast.setWatching(false) }
+    }
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         contentPadding = PaddingValues(bottom = 10.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
+        if (onScreenOn && state.cast.isNotEmpty() && state.liveChannelKey == null) {
+            item { OnScreenRow() }
+        }
         if (state.facts.isNotEmpty()) {
             item {
                 Text(
@@ -1352,6 +1365,53 @@ private fun LineupPanel(
                 row.action?.let {
                     Spacer(Modifier.width(8.dp))
                     Text(it, color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+    }
+}
+
+
+/** Who's on screen (beta): the cast members recognised in the current shot. */
+@Composable
+private fun OnScreenRow() {
+    val people by OnScreenCast.people.collectAsState()
+    val status by OnScreenCast.status.collectAsState()
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(RemoteSurface)
+            .padding(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("On screen now", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Text("BETA", color = RemoteMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(6.dp))
+        if (people.isEmpty()) {
+            Text(status.ifBlank { "Looking for faces…" }, color = RemoteMuted, fontSize = 12.sp)
+        } else {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            ) {
+                people.forEach { person ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AsyncImage(
+                            model = person.photo,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.size(44.dp).clip(CircleShape).background(RemoteSurfaceRaised),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Column {
+                            Text(person.name, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            person.role?.takeIf { it.isNotBlank() }?.let {
+                                Text("as $it", color = RemoteMuted, fontSize = 11.sp, maxLines = 1)
+                            }
+                        }
+                    }
                 }
             }
         }

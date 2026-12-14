@@ -582,6 +582,8 @@ kotlin {
             dependencies {
                 implementation(project(":vpn-android"))
                 implementation(project(":vpn-core"))
+                // Thor build: "Who's on screen" face matching, on the device.
+                implementation(libs.tensorflow.lite)
                 // Live TV: watching the TVs' recordings on a network folder (NAS / shared folder on a computer)
                 implementation(libs.smbj)
                 implementation(files(sherpaOnnxAar).builtBy(downloadAudioSyncRuntime))

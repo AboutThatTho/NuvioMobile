@@ -1,4 +1,5 @@
 [versions]
+tensorflow-lite = "2.16.1"
 smbj = "0.15.0"
 androidx-benchmark = "1.5.0"
 androidx-uiautomator = "2.3.0"
@@ -40,6 +41,7 @@ sentry = "8.47.0"
 sentryGradle = "6.14.0"
 
 [libraries]
+tensorflow-lite = { module = "org.tensorflow:tensorflow-lite", version.ref = "tensorflow-lite" }
 smbj = { group = "com.hierynomus", name = "smbj", version.ref = "smbj" }
 androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "androidx-benchmark" }
 androidx-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "androidx-uiautomator" }

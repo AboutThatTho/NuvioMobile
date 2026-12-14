@@ -189,6 +189,32 @@ internal object Ambilight {
         }
     }
 
+    /**
+     * A full-size frame of the video (for "who's on screen"), at [width] pixels wide. Main thread;
+     * [callback] gets null when the picture can't be read.
+     */
+    fun captureVideo(width: Int, callback: (Bitmap?) -> Unit) {
+        val host = activity ?: return callback(null)
+        val candidates = extraWindows.flatMap { videoSurfaces(it.first) } + videoSurfaces(host.window?.decorView)
+        val video = if (candidates.isEmpty()) null else candidates[surfaceChoice.mod(candidates.size)]
+        if (video == null || video.width <= 0 || video.height <= 0) return callback(null)
+        val height = (width.toLong() * video.height / video.width).toInt().coerceAtLeast(2)
+        val target = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        try {
+            when (video) {
+                is TextureView -> callback(video.getBitmap(target))
+                is SurfaceView -> if (video.holder.surface?.isValid == true) {
+                    PixelCopy.request(video, target, { result -> callback(if (result == PixelCopy.SUCCESS) target else null) }, handler)
+                } else {
+                    callback(null)
+                }
+                else -> callback(null)
+            }
+        } catch (_: RuntimeException) {
+            callback(null)
+        }
+    }
+
     private fun copyError(result: Int): String = when (result) {
         PixelCopy.ERROR_SOURCE_NO_DATA -> "no picture yet"
         PixelCopy.ERROR_SOURCE_INVALID -> "surface gone"

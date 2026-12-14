@@ -34,6 +34,8 @@ The bottom screen dims on its own during playback and wakes on a touch or any bu
 - **Up Next queue**: queue episodes and movies from the bottom screen without stopping what's playing.
 - **Prefer English dub**: picks dubbed sources, switches to the English audio track and tells you why. If a source has no English audio, it can warn you, ask you, or try another source.
 - **Casting**: send what you're watching to a Chromecast, Google TV or Android TV and control it from the Thor. No Google Play services needed. **Ambilight while casting** keeps the lights and rumble in sync with the TV.
+- **Who's on screen** (beta): the Info tab names the cast members in the current shot, matched on the Thor itself against the cast's photos. Best on close-ups of live-action shows.
+- **Game tab** for live sports: score and line score, plus down and distance, the baseball diamond, leaders and stats, the fight card with the bout on now, or the wrestling card.
 - **Presets**: Cinema, Night, Battery saver and Minimal set everything in one tap. **Touch lock** stops accidental taps on the bottom screen.
 - **In-app updates** and Nuvio account sign-in, so your shows sync with Nuvio on your TV.
 
@@ -49,4 +51,4 @@ Every push to the `thor-dual-screen` branch builds the APK with GitHub Actions (
 
 ## Credits
 
-Built on [Nuvio + IPTV Mobile](https://github.com/homelessbrian/NuvioPlusIPTV-Mobile) by homelessbrian, itself built on [Nuvio Mobile](https://github.com/NuvioMedia/NuvioMobile). Joystick light control is adapted from [command-panel](https://github.com/BrianJr03/command-panel) by BrianJr03. All GPL-3.0. The base project's own README is in [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md).
+Built on [Nuvio + IPTV Mobile](https://github.com/homelessbrian/NuvioPlusIPTV-Mobile) by homelessbrian, itself built on [Nuvio Mobile](https://github.com/NuvioMedia/NuvioMobile). Face detection uses Google MediaPipe's BlazeFace and face matching uses Intel's face-reidentification-retail-0095 (both Apache-2.0, see androidApp/src/main/assets/faces/NOTICE.txt). Joystick light control is adapted from [command-panel](https://github.com/BrianJr03/command-panel) by BrianJr03. All GPL-3.0. The base project's own README is in [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md).

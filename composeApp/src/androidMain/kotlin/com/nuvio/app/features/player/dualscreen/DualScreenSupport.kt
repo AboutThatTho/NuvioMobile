@@ -67,6 +67,7 @@ internal object DualScreenSettings {
         RingEffects("ring_effects", "Ring effects", true),
         Thunder("thunder", "4D Rumble", false),
         CastMirror("cast_mirror", "Ambilight while casting", true),
+        OnScreenCast("on_screen_cast", "Who's on screen", true),
     }
 
     private val featureFlows = Feature.entries.associateWith { MutableStateFlow(it.default) }

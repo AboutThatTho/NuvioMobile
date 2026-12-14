@@ -1,0 +1,10 @@
+Face models used by Nuvio Thor's "Who's on screen" (on-device; nothing is uploaded):
+
+face_detection_short_range.tflite
+  BlazeFace short-range face detector from Google MediaPipe. Apache License 2.0.
+  https://github.com/google-ai-edge/mediapipe
+
+intel0095_float32.tflite
+  Intel Open Model Zoo face-reidentification-retail-0095, converted to TensorFlow Lite.
+  Apache License 2.0. https://github.com/openvinotoolkit/open_model_zoo
+  Converted copy from https://github.com/hugocornellier/face_detection_tflite (Apache License 2.0).
