@@ -57,6 +57,8 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
@@ -553,6 +555,10 @@ fun LiveTvPlayerScreen(
     // so it's ready when the info bar opens).
     val nowProgram = rememberShowDetails(current?.key, current?.let { ch -> programs[ch.key]?.firstOrNull { now >= it.startMs && now < it.stopMs } })
     val watchingTitle = playback.catchupTitle ?: nowProgram?.title
+    // Fork: what TalkBack reads for the full-screen player (it holds the focus, not the bar's buttons).
+    val playerLabel = current?.let { ch ->
+        watchingTitle?.let { stringResource(R.string.iptv_player_a11y_now, ch.name, it) } ?: ch.name
+    } ?: stringResource(R.string.iptv_player_tv_guide)
     // The Calendar's bell for what's on (play bar and the full-screen menu).
     val liveBell = com.nuvio.tv.livetv.calendar.rememberLiveBell(nowProgram.takeIf { playback.catchupTitle == null }, current)
     val bellInBar = liveBell != null && BarPart.BELL !in BarPart.parse(settings.barHidden)
@@ -1190,6 +1196,7 @@ fun LiveTvPlayerScreen(
                 }
             }
             .focusable()
+            .semantics { contentDescription = playerLabel } // Fork: TalkBack names the player
     ) {
         if (!embedded) LivePlayerSurface(
             player = viewModel.playback.player,
@@ -1288,7 +1295,7 @@ fun LiveTvPlayerScreen(
                     },
                 contentAlignment = Alignment.Center
             ) {
-                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.iptv_player_a11y_back), tint = Color.White)
             }
         }
         if (browseChannel != null && bannerVisible) {

@@ -389,6 +389,11 @@ internal fun LiveTvPlayerPanel(
                                         },
                                         focused = focused == c && !inRow,
                                         big = c == PanelControl.PLAY,
+                                        contentDescription = when (c) {
+                                            PanelControl.BACK -> stringResource(R.string.iptv_player_a11y_back_30)
+                                            PanelControl.FORWARD -> stringResource(R.string.iptv_player_a11y_forward_30)
+                                            else -> stringResource(if (paused) R.string.iptv_player_a11y_play else R.string.iptv_player_a11y_pause)
+                                        },
                                         onTap = onControl?.let { f -> { f(c) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
@@ -408,30 +413,32 @@ internal fun LiveTvPlayerPanel(
                             if (full) {
                                 Spacer(Modifier.width(10.dp))
                                 if (PanelControl.GAME in controls) {
-                                    PillButton(Icons.Default.Leaderboard, "Game", focused = focused == PanelControl.GAME && !inRow)
+                                    PillButton(Icons.Default.Leaderboard, stringResource(R.string.iptv_player_game), focused = focused == PanelControl.GAME && !inRow)
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.SOURCES in controls) {
-                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.SOURCES) } })
+                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_a11y_sources), onTap = onControl?.let { f -> { f(PanelControl.SOURCES) } })
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.PIN in controls) {
                                     RoundButton(
                                         if (pinOn) Icons.Default.PushPin else Icons.Outlined.PushPin,
-                                        focused = focused == PanelControl.PIN && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.PIN) } }
+                                        focused = focused == PanelControl.PIN && !inRow, big = false,
+                                        contentDescription = stringResource(if (pinOn) R.string.iptv_player_a11y_pinned else R.string.iptv_player_a11y_pin), onTap = onControl?.let { f -> { f(PanelControl.PIN) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BELL in controls) {
                                     RoundButton(
                                         if (bellOn) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-                                        focused = focused == PanelControl.BELL && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BELL) } }
+                                        focused = focused == PanelControl.BELL && !inRow, big = false,
+                                        contentDescription = stringResource(if (bellOn) R.string.iptv_player_a11y_bell_on else R.string.iptv_player_a11y_bell), onTap = onControl?.let { f -> { f(PanelControl.BELL) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BACKUPS in controls) {
                                     Box(Modifier.onGloballyPositioned { onBackupsBounds(it.boundsInWindow()) }) {
-                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BACKUPS) } })
+                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_backups), onTap = onControl?.let { f -> { f(PanelControl.BACKUPS) } })
                                     }
                                     Spacer(Modifier.width(8.dp))
                                 }
@@ -440,7 +447,7 @@ internal fun LiveTvPlayerPanel(
                                         onClick = onMultiview)
                                     Spacer(Modifier.width(8.dp))
                                 }
-                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.MORE) } })
+                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_a11y_settings), onTap = onControl?.let { f -> { f(PanelControl.MORE) } })
                             }
                         }
                     }

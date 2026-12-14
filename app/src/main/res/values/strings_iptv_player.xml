@@ -29,4 +29,17 @@
     <string name="iptv_player_notice_torrent_only">"This title is only available as a peer-to-peer torrent, which list channels can\'t play yet"</string>
     <string name="iptv_player_notice_switched_same_game">"%1$s isn\'t working right now. Switched to %2$s, showing the same game."</string>
     <string name="iptv_player_notice_thumbs_paused">"Seek thumbnails paused to keep playback smooth (low memory)"</string>
+    <string name="iptv_player_a11y_back_30">"Back 30 seconds"</string>
+    <string name="iptv_player_a11y_forward_30">"Forward 30 seconds"</string>
+    <string name="iptv_player_a11y_play">"Play"</string>
+    <string name="iptv_player_a11y_pause">"Pause"</string>
+    <string name="iptv_player_game">"Game"</string>
+    <string name="iptv_player_a11y_sources">"Sources"</string>
+    <string name="iptv_player_a11y_pin">"Pin"</string>
+    <string name="iptv_player_a11y_pinned">"Pinned"</string>
+    <string name="iptv_player_a11y_bell">"Ring the bell"</string>
+    <string name="iptv_player_a11y_bell_on">"Bell on"</string>
+    <string name="iptv_player_a11y_settings">"Player settings"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
+    <string name="iptv_player_a11y_back">"Back"</string>
 </resources>
