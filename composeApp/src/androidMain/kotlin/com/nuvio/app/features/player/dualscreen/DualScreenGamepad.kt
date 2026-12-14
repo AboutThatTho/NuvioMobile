@@ -6,7 +6,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.Toc
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Brightness6
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.LightMode
@@ -55,6 +57,22 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
         val delay = formatDelay(state.subtitleDelayMs)
         add(MoreEntry("Subs earlier", Icons.Rounded.FastRewind, delay) { it.nudgeSubtitleDelay(-SUBTITLE_NUDGE_MS) })
         add(MoreEntry("Subs later", Icons.Rounded.FastForward, delay) { it.nudgeSubtitleDelay(SUBTITLE_NUDGE_MS) })
+    }
+    add(
+        MoreEntry(
+            "Ring effects",
+            Icons.Rounded.Bolt,
+            if (DualScreenSettings.isOn(DualScreenSettings.Feature.RingEffects)) "On" else "Off",
+        ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.RingEffects) },
+    )
+    val thunderOn = DualScreenSettings.isOn(DualScreenSettings.Feature.Thunder)
+    add(MoreEntry("Thunder", Icons.Rounded.Vibration, if (thunderOn) "On" else "Off") {
+        DualScreenFeatures.toggle(DualScreenSettings.Feature.Thunder)
+    })
+    if (thunderOn) {
+        add(MoreEntry("Rumble strength", Icons.Rounded.Vibration, DualScreenSettings.thunderStrengthLabel()) {
+            DualScreenSettings.cycleThunderStrength()
+        })
     }
     add(MoreEntry("Auto-dim", Icons.Rounded.Brightness6, DualScreenSettings.dimLabel()) { DualScreenSettings.cycleDimDelay() })
     if (state.hasEpisodes) add(MoreEntry("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { it.openEpisodes() })
@@ -158,6 +176,30 @@ internal object DualScreenGamepad {
                     if (event.repeatCount == 0) detailActions.closeTrailer()
                     true
                 }
+                else -> false
+            }
+            if (used) consumedDownKeys += code
+            return used
+        }
+
+        // Search open on the main screen: the controller types on the bottom-screen keyboard.
+        if (DualScreenKeyboard.visible()) {
+            val typing = DualScreenKeyboard.ui.value.controllerTyping
+            val repeating = event.repeatCount > 0
+            val used = when (code) {
+                KeyEvent.KEYCODE_BUTTON_START -> {
+                    if (!repeating) DualScreenKeyboard.setControllerTyping(!typing)
+                    true
+                }
+                KeyEvent.KEYCODE_DPAD_UP -> typing.also { if (it) DualScreenKeyboard.move(-1, 0) }
+                KeyEvent.KEYCODE_DPAD_DOWN -> typing.also { if (it) DualScreenKeyboard.move(1, 0) }
+                KeyEvent.KEYCODE_DPAD_LEFT -> typing.also { if (it) DualScreenKeyboard.move(0, -1) }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> typing.also { if (it) DualScreenKeyboard.move(0, 1) }
+                KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER ->
+                    typing.also { if (it && !repeating) DualScreenKeyboard.pressHighlighted() }
+                KeyEvent.KEYCODE_BUTTON_X -> typing.also { if (it) DualScreenKeyboard.backspace() }
+                KeyEvent.KEYCODE_BUTTON_Y -> typing.also { if (it && !repeating) DualScreenKeyboard.space() }
+                KeyEvent.KEYCODE_BUTTON_B -> typing.also { if (it && !repeating) DualScreenKeyboard.setControllerTyping(false) }
                 else -> false
             }
             if (used) consumedDownKeys += code

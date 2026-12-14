@@ -52,6 +52,14 @@ actual fun FullscreenPlayerDialog(onDismiss: () -> Unit, content: @Composable ()
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         HidePlayerSystemBars()
+        // Lets the second screen's Glow everywhere follow what plays in this full-screen window.
+        val dialogView = LocalView.current
+        androidx.compose.runtime.DisposableEffect(dialogView) {
+            val root = dialogView.rootView
+            val window = (dialogView.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+            com.nuvio.app.features.player.dualscreen.Ambilight.addWindow(root, window)
+            onDispose { com.nuvio.app.features.player.dualscreen.Ambilight.removeWindow(root) }
+        }
         content()
     }
 }

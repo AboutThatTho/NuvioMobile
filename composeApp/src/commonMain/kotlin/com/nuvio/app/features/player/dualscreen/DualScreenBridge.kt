@@ -118,6 +118,9 @@ interface DualScreenAppNavigator {
 
     /** Opens a Live TV channel from anywhere in the app. */
     fun playLiveChannel(key: String)
+
+    /** Opens a title's page. */
+    fun openDetails(type: String, id: String, title: String)
 }
 
 object DualScreenAppBridge {
@@ -198,5 +201,31 @@ object DualScreenDetailBridge {
         this.owner = null
         actions = null
         mutableState.value = null
+    }
+}
+
+/** The search screen while it's on the main screen, so a second screen can type into it. */
+object DualScreenSearchBridge {
+    /** The query, or null when search isn't showing. */
+    private val mutableQuery = MutableStateFlow<String?>(null)
+    val query: StateFlow<String?> = mutableQuery.asStateFlow()
+    private var setter: ((String) -> Unit)? = null
+    private var owner: Any? = null
+
+    fun publish(owner: Any, query: String, onQueryChange: (String) -> Unit) {
+        this.owner = owner
+        setter = onQueryChange
+        mutableQuery.value = query
+    }
+
+    fun clear(owner: Any) {
+        if (this.owner !== owner) return
+        this.owner = null
+        setter = null
+        mutableQuery.value = null
+    }
+
+    fun setQuery(text: String) {
+        setter?.invoke(text)
     }
 }

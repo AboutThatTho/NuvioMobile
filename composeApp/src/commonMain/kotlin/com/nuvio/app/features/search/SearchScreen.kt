@@ -133,6 +133,19 @@ fun SearchScreen(
     val fullyWatchedSeriesKeys by WatchedRepository.fullyWatchedSeriesKeys.collectAsStateWithLifecycle()
     val networkStatusUiState by NetworkStatusRepository.uiState.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
+    // A second screen (AYN Thor) shows a keyboard that types into this search while it's showing.
+    val dualScreenOwner = remember { Any() }
+    val searchScreenActive = com.nuvio.app.core.ui.LocalScreenActive.current
+    androidx.compose.runtime.SideEffect {
+        if (searchScreenActive) {
+            com.nuvio.app.features.player.dualscreen.DualScreenSearchBridge.publish(dualScreenOwner, query) { query = it }
+        } else {
+            com.nuvio.app.features.player.dualscreen.DualScreenSearchBridge.clear(dualScreenOwner)
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(dualScreenOwner) {
+        onDispose { com.nuvio.app.features.player.dualscreen.DualScreenSearchBridge.clear(dualScreenOwner) }
+    }
     val liveTvSettings by LiveTvPreferences.settings.collectAsStateWithLifecycle()
     var lastRequestedQuery by rememberSaveable { mutableStateOf<String?>(null) }
     var observedOfflineState by remember { mutableStateOf(false) }

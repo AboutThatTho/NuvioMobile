@@ -37,11 +37,60 @@ internal object DualScreenSettings {
         prefs = loaded
         mutableDimDelaySeconds.value = loaded.getInt(KEY_DIM_DELAY, 5)
         DualScreenAppBridge.setAutoTrailers(loaded.getBoolean(KEY_AUTO_TRAILERS, true))
+        Feature.entries.forEach { feature ->
+            featureFlows.getValue(feature).value = loaded.getBoolean(feature.key, feature.default)
+        }
+        mutableThunderStrength.value = loaded.getInt("thunder_strength", 2).coerceIn(1, 3)
+        publishFeatures()
     }
 
     fun setAutoTrailers(enabled: Boolean) {
         DualScreenAppBridge.setAutoTrailers(enabled)
         prefs?.edit()?.putBoolean(KEY_AUTO_TRAILERS, enabled)?.apply()
+    }
+
+    /** Thor features that are simple on/off switches, saved on the device. */
+    enum class Feature(val key: String, val label: String, val default: Boolean) {
+        BrowseMode("browse_mode", "Browse mode", false),
+        GlowEverywhere("glow_everywhere", "Glow everywhere", false),
+        RingEffects("ring_effects", "Ring effects", true),
+        Thunder("thunder", "Thunder", false),
+    }
+
+    private val featureFlows = Feature.entries.associateWith { MutableStateFlow(it.default) }
+
+    private val mutableFeatures = MutableStateFlow(Feature.entries.filter { it.default }.toSet())
+    /** Every feature that is on, for the UI to watch. */
+    val features: StateFlow<Set<Feature>> = mutableFeatures.asStateFlow()
+
+    private fun publishFeatures() {
+        mutableFeatures.value = Feature.entries.filter { featureFlows.getValue(it).value }.toSet()
+    }
+
+    fun feature(feature: Feature): StateFlow<Boolean> = featureFlows.getValue(feature).asStateFlow()
+
+    fun isOn(feature: Feature): Boolean = featureFlows.getValue(feature).value
+
+    fun setFeature(feature: Feature, on: Boolean) {
+        featureFlows.getValue(feature).value = on
+        publishFeatures()
+        prefs?.edit()?.putBoolean(feature.key, on)?.apply()
+    }
+
+    /** Thunder strength: 1 light, 2 medium, 3 strong. */
+    private val mutableThunderStrength = MutableStateFlow(2)
+    val thunderStrength: StateFlow<Int> = mutableThunderStrength.asStateFlow()
+
+    fun cycleThunderStrength() {
+        val next = if (thunderStrength.value >= 3) 1 else thunderStrength.value + 1
+        mutableThunderStrength.value = next
+        prefs?.edit()?.putInt("thunder_strength", next)?.apply()
+    }
+
+    fun thunderStrengthLabel(): String = when (thunderStrength.value) {
+        1 -> "Light"
+        3 -> "Strong"
+        else -> "Medium"
     }
 
     fun dimLabel(): String = dimDelaySeconds.value.let { if (it == 0) "Off" else "${it}s" }

@@ -170,6 +170,7 @@ internal fun DimmableScreen(
 internal fun DualScreenHome(
     host: DualScreenHost,
     onHide: () -> Unit,
+    onBrowse: (() -> Unit)? = null,
 ) {
     var touchpad by remember { mutableStateOf(false) }
     val accent = MaterialTheme.colorScheme.primary
@@ -197,6 +198,7 @@ internal fun DualScreenHome(
                 host = host,
                 onTouchpad = { tap { touchpad = true; host.cursor.wake() } },
                 onHide = { tap(onHide) },
+                onBrowse = onBrowse?.let { browse -> { tap(browse) } },
             )
         }
     }
@@ -211,6 +213,7 @@ private fun HomePage(
     host: DualScreenHost,
     onTouchpad: () -> Unit,
     onHide: () -> Unit,
+    onBrowse: (() -> Unit)?,
 ) {
     val context = LocalContext.current
     val progress by WatchProgressRepository.uiState.collectAsState()
@@ -299,19 +302,43 @@ private fun HomePage(
         Spacer(Modifier.height(18.dp))
         val autoTrailers by DualScreenAppBridge.autoTrailers.collectAsState()
         val ambilightOn by Ambilight.enabled.collectAsState()
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            TogglePill(
-                label = "Auto trailers",
-                on = autoTrailers,
-                accent = accent,
-                modifier = Modifier.weight(1f),
-            ) { tap { DualScreenSettings.setAutoTrailers(!autoTrailers) } }
-            TogglePill(
-                label = "Ambilight",
-                on = ambilightOn,
-                accent = accent,
-                modifier = Modifier.weight(1f),
-            ) { tap { Ambilight.toggle() } }
+        val features by DualScreenSettings.features.collectAsState()
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text("Thor features", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            if (onBrowse != null) {
+                Text(
+                    text = "Back to Browse",
+                    color = accent,
+                    fontSize = 13.sp,
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onBrowse).padding(6.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        val toggles: List<Triple<String, Boolean, () -> Unit>> = listOf(
+            Triple("Auto trailers", autoTrailers) { DualScreenSettings.setAutoTrailers(!autoTrailers) },
+            Triple("Ambilight", ambilightOn) { Ambilight.toggle() },
+        ) + listOf(
+            DualScreenSettings.Feature.GlowEverywhere,
+            DualScreenSettings.Feature.RingEffects,
+            DualScreenSettings.Feature.Thunder,
+            DualScreenSettings.Feature.BrowseMode,
+        ).map { feature ->
+            Triple(feature.label, feature in features) { DualScreenFeatures.toggle(feature) }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            toggles.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    pair.forEach { (label, on, action) ->
+                        TogglePill(
+                            label = label,
+                            on = on,
+                            accent = accent,
+                            modifier = Modifier.weight(1f),
+                        ) { tap(action) }
+                    }
+                }
+            }
         }
         Spacer(Modifier.height(8.dp))
         val updateAvailable by DualScreenAppBridge.updateAvailable.collectAsState()

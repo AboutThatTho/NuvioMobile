@@ -240,6 +240,9 @@ open class MainActivity : AppCompatActivity() {
         if (EpisodeReleaseNotificationPlatform.handlePermissionRequestResult(requestCode, grantResults)) {
             return
         }
+        if (requestCode == com.nuvio.app.features.player.dualscreen.DualScreenFeatures.AUDIO_PERMISSION_REQUEST) {
+            com.nuvio.app.features.player.dualscreen.DualScreenFeatures.refreshAll()
+        }
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 

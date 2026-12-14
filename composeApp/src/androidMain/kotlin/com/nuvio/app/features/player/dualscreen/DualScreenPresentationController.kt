@@ -18,6 +18,7 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -64,6 +65,11 @@ internal class DualScreenPresentationController(
         DualScreenSettings.initialize(activity)
         Ambilight.initialize(activity)
         Ambilight.attach(activity)
+        DualScreenFeatures.attach(activity)
+        DualScreenKeyboard.hideSystemKeyboard = {
+            val imm = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+            imm.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)
+        }
         if (cursor == null) cursor = TouchpadCursor(activity)
         cursor?.let { DualScreenInput.attach(activity, it) }
         runCatching { displayManager.registerDisplayListener(this, handler) }
@@ -80,6 +86,7 @@ internal class DualScreenPresentationController(
                     }
                     playerActive = active
                     Ambilight.setVideoActive(active)
+                    DualScreenFeatures.refreshAll()
                     refresh()
                 }
         }
@@ -94,6 +101,8 @@ internal class DualScreenPresentationController(
         handler.removeCallbacks(dismissRunnable)
         dismissPresentation()
         Ambilight.setVideoActive(false)
+        DualScreenFeatures.detach(activity)
+        DualScreenKeyboard.hideSystemKeyboard = null
         Ambilight.detach(activity)
     }
 
@@ -236,9 +245,17 @@ private class RemotePresentation(
                 AppEnvironment {
                     val state by DualScreenBridge.state.collectAsStateWithLifecycle()
                     val detail by DualScreenDetailBridge.state.collectAsStateWithLifecycle()
+                    val searchQuery by DualScreenSearchBridge.query.collectAsStateWithLifecycle()
+                    val features by DualScreenSettings.features.collectAsStateWithLifecycle()
+                    var dashboardInstead by androidx.compose.runtime.saveable.rememberSaveable {
+                        androidx.compose.runtime.mutableStateOf(false)
+                    }
                     val current = state
                     val currentDetail = detail
-                    if (currentDetail != null && current == null) {
+                    val currentQuery = searchQuery
+                    if (currentQuery != null && current == null) {
+                        DualScreenSearchKeyboard(query = currentQuery)
+                    } else if (currentDetail != null && current == null) {
                         DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)
                     } else if (current != null) {
                         DualScreenRemote(
@@ -247,8 +264,18 @@ private class RemotePresentation(
                             host = host,
                             onHide = onHide,
                         )
+                    } else if (DualScreenSettings.Feature.BrowseMode in features && !dashboardInstead) {
+                        DualScreenBrowse(host = host, onDashboard = { dashboardInstead = true })
                     } else {
-                        DualScreenHome(host = host, onHide = onHide)
+                        DualScreenHome(
+                            host = host,
+                            onHide = onHide,
+                            onBrowse = if (DualScreenSettings.Feature.BrowseMode in features) {
+                                { dashboardInstead = false }
+                            } else {
+                                null
+                            },
+                        )
                     }
                 }
             }

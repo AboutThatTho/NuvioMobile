@@ -59,6 +59,27 @@ internal object Ambilight {
     /** Which of the video surfaces on screen is being read; moves on when one only gives black. */
     private var surfaceChoice = 0
     private var blackFrames = 0
+    private var glowEverywhere = false
+
+    /** Extra windows to sample, newest first (the full-screen trailer window), with their roots. */
+    private val extraWindows = ArrayList<Pair<View, android.view.Window?>>()
+
+    fun addWindow(root: View, window: android.view.Window?) {
+        extraWindows.removeAll { it.first === root }
+        extraWindows.add(0, root to window)
+    }
+
+    fun removeWindow(root: View) {
+        extraWindows.removeAll { it.first === root }
+    }
+
+    fun isSampling(): Boolean = running
+
+    /** Glow everywhere: follow the main screen in menus and trailers too, not only videos. */
+    fun setGlowEverywhere(on: Boolean) {
+        glowEverywhere = on
+        refresh()
+    }
 
     fun initialize(context: Context) {
         if (prefs != null) return
@@ -95,7 +116,7 @@ internal object Ambilight {
     }
 
     private fun refresh() {
-        val shouldRun = enabled.value && active && activity != null
+        val shouldRun = activity != null && ((enabled.value && active) || glowEverywhere)
         if (shouldRun && !running) {
             running = true
             surfaceChoice = 0
@@ -108,21 +129,22 @@ internal object Ambilight {
             smoothed = null
             mutableColors.value = null
             if (enabled.value) mutableStatus.value = "Waiting for a video"
-            JoystickLights.restore()
+            if (!RingEffects.running) JoystickLights.restore()
         }
     }
 
     private val sampleRunnable = Runnable { sample() }
 
     private fun scheduleNext() {
-        if (running) handler.postDelayed(sampleRunnable, SAMPLE_MS)
+        // Menus change slowly; videos get the full rate.
+        if (running) handler.postDelayed(sampleRunnable, if (active || extraWindows.isNotEmpty()) SAMPLE_MS else SAMPLE_MS * 2)
     }
 
     private fun sample() {
         if (!running) return
         val host = activity ?: return scheduleNext()
         val target = bitmap ?: Bitmap.createBitmap(SAMPLE_WIDTH, SAMPLE_HEIGHT, Bitmap.Config.ARGB_8888).also { bitmap = it }
-        val candidates = videoSurfaces(host.window?.decorView)
+        val candidates = extraWindows.flatMap { videoSurfaces(it.first) } + videoSurfaces(host.window?.decorView)
         val video = if (candidates.isEmpty()) null else candidates[surfaceChoice.mod(candidates.size)]
         val label = video?.let { "${it.javaClass.simpleName} ${it.width}×${it.height}" }
         try {
@@ -148,10 +170,10 @@ internal object Ambilight {
                     }
                 }
                 else -> {
-                    val window = host.window
+                    val window = extraWindows.firstOrNull()?.second ?: host.window
                     if (window != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         PixelCopy.request(window, target, { result ->
-                            if (result == PixelCopy.SUCCESS) process(target, "whole screen (no video surface found)", 0)
+                            if (result == PixelCopy.SUCCESS) process(target, if (active) "whole screen (no video surface found)" else "the main screen", 0)
                             scheduleNext()
                         }, handler)
                     } else {
@@ -232,7 +254,9 @@ internal object Ambilight {
             right = color(EDGE_COLUMNS + 1),
         )
         mutableColors.value = colors
-        JoystickLights.show(colors.left, colors.right)
+        // With Ring effects on, they decide what the rings show (using these colors).
+        // Glow everywhere alone lights only the bottom screen; the rings need Ambilight on.
+        if (!RingEffects.running && enabled.value) JoystickLights.show(colors.left, colors.right)
 
         val brightest = raw.maxOrNull() ?: 0f
         if (brightest < 3f) {

@@ -1690,6 +1690,12 @@ internal fun MainAppContent(
                         appUpdaterController.checkForUpdates(force = true, showNoUpdateFeedback = true)
                     }
 
+                    override fun openDetails(type: String, id: String, title: String) {
+                        navController.navigate(DetailRoute(type = type, id = id, title = title)) {
+                            launchSingleTop = true
+                        }
+                    }
+
                     override fun playLiveChannel(key: String) {
                         val channel = com.nuvio.app.features.livetv.ui.LiveTvViewState.list.value.visible.firstOrNull { it.key == key }
                             ?: return
