@@ -241,6 +241,31 @@ class YouTubeViewModel @Inject constructor(
     // Declared before init: init calls selectTab, which reads this map.
     private val tabCache = mutableMapOf<YtTab, Pair<YtUiState, Long>>()
 
+    // Declared before init, which registers it: new links when YouTube refuses the playing ones.
+    private val streamRefreshSource = object : OneTubeStreamRefresh.Source {
+        // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
+        override fun forget(videoId: String) {
+            resolved.remove(videoId)
+            runCatching { service.invalidatePlaybackCache() }
+        }
+
+        override suspend fun refresh(videoId: String): YtPlayable? {
+            val old = resolved.remove(videoId)
+            inflight.remove(videoId)?.cancel()
+            runCatching { service.invalidatePlaybackCache() }
+            return withContext(Dispatchers.IO) {
+                runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
+                    .onFailure { Log.w(TAG, "refresh $videoId failed", it) }
+                    .getOrNull()
+            }?.also { resolved[videoId] = it }
+        }
+    }
+
+    override fun onCleared() {
+        OneTubeStreamRefresh.unregister(streamRefreshSource)
+        super.onCleared()
+    }
+
     init {
         // Clear an old experiment flag: VLC's adaptive HLS path crashes on YouTube manifests.
         runCatching {
@@ -249,6 +274,7 @@ class YouTubeViewModel @Inject constructor(
         }
         selectTab(YouTubeSettings.lastTab(context))
         YouTubeMpdServer.attach(context.cacheDir)
+        OneTubeStreamRefresh.register(streamRefreshSource)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole
         // settings flow is cheap here and avoids a DataStore read for every video lookup.
         viewModelScope.launch {
@@ -1244,6 +1270,7 @@ class YouTubeViewModel @Inject constructor(
                 ?: info.urlFormats?.firstOrNull()?.url
         } ?: error(text(R.string.onetube_no_stream))
         Log.i(TAG, "ready $videoId after ${since()}ms")
+        OneTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
         // Stream URLs are tied to the client that asked for them, so the player has to present
         // the same user-agent.
         val headers = info.clientInfo?.userAgent?.takeIf { it.isNotBlank() }
@@ -1580,6 +1607,8 @@ class YouTubeViewModel @Inject constructor(
         if (info.isUnplayable) return false
         // Live HLS works from these clients; their URLs for finished videos usually give a 403.
         if (!info.isLive && info.clientInfo?.clientName in BROKEN_CLIENTS) return false
+        // YouTube refused this client's links earlier in the session (see OneTubeStreamRefresh).
+        if (!info.isLive && OneTubeStreamRefresh.isRefused(info.clientInfo?.clientName)) return false
         if (info.isLive) {
             // A live answer that only has adaptive DASH can be a dynamic manifest the player
             // can't use. Try the next client: another one usually has HLS or YouTube's own

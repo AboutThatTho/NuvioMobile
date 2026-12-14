@@ -1902,6 +1902,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                             return
                         }
 
+                        if (tryOneTubeStreamRefresh(error, userFacingError)) return
                         // A link that has likely expired is fetched again before anything else is tried on it.
                         if (tryRefreshExpiredLinkAfterError(detailedError)) {
                             return
@@ -1970,7 +1971,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         val audioHint = context.getString(R.string.player_audio_unavailable_hint)
                         _uiState.update {
                             it.copy(
-                                error = if (audioDrmFailure) "$userFacingError\n\n$audioHint" else userFacingError,
+                                error = oneTubeErrorMessage(if (audioDrmFailure) "$userFacingError\n\n$audioHint" else userFacingError),
                                 canPlayWithoutAudio = audioDrmFailure,
                                 showSwitchToMpvErrorAction = canSwitchToMpvOnFatal,
                                 showLoadingOverlay = false,
