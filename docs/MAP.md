@@ -372,6 +372,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/detail
 
+- `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
+- `MetaDetailsContent.kt`: MetaDetailsContent()
+- `MetaDetailsReturnFocus.kt`: DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, resolveImmediateNextEpisodeId(), +2
 - `SearchBeforePlay.kt`: SearchBeforePlay(), SourceLine, SourceLineRow(), SearchBeforePlayViewModel, describeSource()
 - `SeasonOptionsDialog.kt`: SeasonOptionsDialog()
 
@@ -3024,9 +3027,6 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodesSection.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs(), EpisodesRow()
 - `FocusRestoreUtils.kt`: requestFocusAfterFrames()
 - `HeroSection.kt`: HeroContentSection(), PlayButton()
-- `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
-- `MetaDetailsContent.kt`: MetaDetailsContent()
-- `MetaDetailsReturnFocus.kt`: DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, resolveImmediateNextEpisodeId(), +2
 - `MetaDetailsScreen.kt`: RestoreTarget, DetailTapScroll, RAPID_DOWN_TAP_MS, LEFT_GRADIENT_FADE_FRACTION, MetaDetailsScreen()
 - `MetaDetailsSessionState.kt`: MetaDetailsSessionState
 - `MetaDetailsUiState.kt`: MoreLikeThisSource, CommentsMode, MetaDetailsUiState, MetaDetailsEvent
