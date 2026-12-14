@@ -94,6 +94,7 @@ internal fun DualScreenRemote(
     val dimSeconds by DualScreenSettings.dimDelaySeconds.collectAsState()
     val ambilightOn by Ambilight.enabled.collectAsState()
     val lightsReport by JoystickLights.report.collectAsState()
+    val ambilightStatus by Ambilight.status.collectAsState()
     val accent = MaterialTheme.colorScheme.primary
     val haptic = LocalHapticFeedback.current
     val tap: (() -> Unit) -> Unit = { action ->
@@ -248,7 +249,7 @@ internal fun DualScreenRemote(
                     )
                     RemoteTab.Info -> InfoPanel(state = state)
                     RemoteTab.More -> MoreGrid(
-                        footer = if (ambilightOn) "Joystick lights: $lightsReport" else null,
+                        footer = if (ambilightOn) "Ambilight: $ambilightStatus\nJoystick lights: $lightsReport" else null,
                         host = host,
                         entries = moreEntries(state),
                         focusedIndex = focusedIndex,

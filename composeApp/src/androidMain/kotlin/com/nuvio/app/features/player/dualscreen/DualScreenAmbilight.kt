@@ -16,7 +16,6 @@ import android.view.ViewGroup
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.io.File
 import java.util.concurrent.Executors
 
 /** Colors taken from the main screen: across its bottom edge, and its left and right sides. */
@@ -53,6 +52,14 @@ internal object Ambilight {
     private val mutableColors = MutableStateFlow<AmbiColors?>(null)
     val colors: StateFlow<AmbiColors?> = mutableColors.asStateFlow()
 
+    /** What the sampler is doing, shown under More so problems can be reported. */
+    private val mutableStatus = MutableStateFlow("Off")
+    val status: StateFlow<String> = mutableStatus.asStateFlow()
+
+    /** Which of the video surfaces on screen is being read; moves on when one only gives black. */
+    private var surfaceChoice = 0
+    private var blackFrames = 0
+
     fun initialize(context: Context) {
         if (prefs != null) return
         val loaded = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -66,6 +73,7 @@ internal object Ambilight {
         mutableEnabled.value = on
         prefs?.edit()?.putBoolean(KEY_ENABLED, on)?.apply()
         if (on) JoystickLights.prepare() else JoystickLights.restore()
+        if (!on) mutableStatus.value = "Off"
         refresh()
     }
 
@@ -90,12 +98,16 @@ internal object Ambilight {
         val shouldRun = enabled.value && active && activity != null
         if (shouldRun && !running) {
             running = true
+            surfaceChoice = 0
+            blackFrames = 0
+            mutableStatus.value = "Starting"
             handler.post(sampleRunnable)
         } else if (!shouldRun && running) {
             running = false
             handler.removeCallbacks(sampleRunnable)
             smoothed = null
             mutableColors.value = null
+            if (enabled.value) mutableStatus.value = "Waiting for a video"
             JoystickLights.restore()
         }
     }
@@ -110,18 +122,25 @@ internal object Ambilight {
         if (!running) return
         val host = activity ?: return scheduleNext()
         val target = bitmap ?: Bitmap.createBitmap(SAMPLE_WIDTH, SAMPLE_HEIGHT, Bitmap.Config.ARGB_8888).also { bitmap = it }
-        val video = findVideoView(host.window?.decorView)
+        val candidates = videoSurfaces(host.window?.decorView)
+        val video = if (candidates.isEmpty()) null else candidates[surfaceChoice.mod(candidates.size)]
+        val label = video?.let { "${it.javaClass.simpleName} ${it.width}×${it.height}" }
         try {
             when (video) {
                 is TextureView -> {
                     video.getBitmap(target)
-                    process(target)
+                    process(target, label.orEmpty(), candidates.size)
                     scheduleNext()
                 }
                 is SurfaceView -> {
                     if (video.holder.surface?.isValid == true) {
                         PixelCopy.request(video, target, { result ->
-                            if (result == PixelCopy.SUCCESS) process(target)
+                            if (result == PixelCopy.SUCCESS) {
+                                process(target, label.orEmpty(), candidates.size)
+                            } else {
+                                mutableStatus.value = "Can't read the video picture (${copyError(result)}) from $label"
+                                surfaceChoice++
+                            }
                             scheduleNext()
                         }, handler)
                     } else {
@@ -132,7 +151,7 @@ internal object Ambilight {
                     val window = host.window
                     if (window != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         PixelCopy.request(window, target, { result ->
-                            if (result == PixelCopy.SUCCESS) process(target)
+                            if (result == PixelCopy.SUCCESS) process(target, "whole screen (no video surface found)", 0)
                             scheduleNext()
                         }, handler)
                     } else {
@@ -140,24 +159,36 @@ internal object Ambilight {
                     }
                 }
             }
-        } catch (_: RuntimeException) {
+        } catch (error: RuntimeException) {
+            mutableStatus.value = "Capture error: ${error.javaClass.simpleName}"
+            surfaceChoice++
             scheduleNext()
         }
     }
 
-    /** The biggest visible video surface, if it covers a good part of the screen. */
-    private fun findVideoView(root: View?): View? {
-        root ?: return null
+    private fun copyError(result: Int): String = when (result) {
+        PixelCopy.ERROR_SOURCE_NO_DATA -> "no picture yet"
+        PixelCopy.ERROR_SOURCE_INVALID -> "surface gone"
+        PixelCopy.ERROR_TIMEOUT -> "timed out"
+        PixelCopy.ERROR_DESTINATION_INVALID -> "bad target"
+        else -> "error $result"
+    }
+
+    /**
+     * Video surfaces covering a good part of the screen, the likeliest first. Subtitle layers
+     * (full-size but transparent) are left out; they would read as black.
+     */
+    private fun videoSurfaces(root: View?): List<View> {
+        root ?: return emptyList()
         val rootArea = (root.width.toLong() * root.height).coerceAtLeast(1L)
-        var best: View? = null
-        var bestArea = 0L
+        val found = ArrayList<View>()
         fun walk(view: View) {
             if (!view.isShown) return
             if (view is SurfaceView || view is TextureView) {
+                val name = view.javaClass.name.lowercase()
                 val area = view.width.toLong() * view.height
-                if (area > bestArea) {
-                    best = view
-                    bestArea = area
+                if (area * 4 >= rootArea && !name.contains("subtitle") && !name.contains(".ass") && !name.contains("libass")) {
+                    found += view
                 }
             }
             if (view is ViewGroup) {
@@ -165,10 +196,14 @@ internal object Ambilight {
             }
         }
         walk(root)
-        return best?.takeIf { bestArea * 4 >= rootArea }
+        // Plain platform surfaces (what video players draw to) before custom subclasses, then biggest.
+        return found.sortedWith(
+            compareBy<View>({ if (it.javaClass == SurfaceView::class.java || it.javaClass == TextureView::class.java) 0 else 1 })
+                .thenByDescending { it.width.toLong() * it.height },
+        )
     }
 
-    private fun process(frame: Bitmap) {
+    private fun process(frame: Bitmap, source: String, surfaces: Int) {
         val width = frame.width
         val height = frame.height
         val pixels = IntArray(width * height)
@@ -198,6 +233,20 @@ internal object Ambilight {
         )
         mutableColors.value = colors
         JoystickLights.show(colors.left, colors.right)
+
+        val brightest = raw.maxOrNull() ?: 0f
+        if (brightest < 3f) {
+            // Only black: likely the wrong layer. Try the next surface after a moment.
+            blackFrames++
+            if (blackFrames >= 8 && surfaces > 1) {
+                surfaceChoice++
+                blackFrames = 0
+            }
+            mutableStatus.value = "Reading $source · picture is black"
+        } else {
+            blackFrames = 0
+            mutableStatus.value = "Reading $source · #%06X".format(colors.edge[colors.edge.size / 2] and 0xFFFFFF)
+        }
     }
 
     private fun average(pixels: IntArray, width: Int, x0: Int, x1: Int, y0: Int, y1: Int, out: FloatArray, at: Int) {
@@ -232,129 +281,163 @@ internal object Ambilight {
 }
 
 /**
- * The joystick light rings. AYN doesn't publish a way for apps to set them, so this looks for
- * LED controls the system lets apps write to and uses what it finds; [report] says what that was.
+ * The AYN Thor's joystick rings. The firmware's own LED driver files are
+ * /sys/class/sn3112l/led/brightness (left) and /sys/class/sn3112r/led/brightness (right), written
+ * as "1-R:G:B:255" and "2-R:G:B:255"; only the firmware's privileged service ("PServerBinder",
+ * also used by AYN's dual-screen assistant) may write them. This sends it exactly those writes
+ * and nothing else. Approach as in BrianJr03/command-panel (GPL-3.0).
  */
 internal object JoystickLights {
-    private enum class Side { LEFT, RIGHT, BOTH }
-
-    private class Led(val dir: File, val multi: Boolean, val side: Side, val channel: Int)
+    private const val LEFT_NODE = "/sys/class/sn3112l/led/brightness"
+    private const val RIGHT_NODE = "/sys/class/sn3112r/led/brightness"
+    private const val PICKER_KEY = "joystick_led_light_picker_color"
+    private const val BRIGHTNESS_KEY = "led_light_brightness_percent"
+    private const val ENABLED_KEY = "joystick_light_enabled"
+    private const val MIN_GAP_MS = 90L
 
     private val writer = Executors.newSingleThreadExecutor { Thread(it, "NuvioJoystickLights").apply { isDaemon = true } }
-    private var leds: List<Led>? = null
-    private val original = HashMap<String, String>()
-    private var lastLeft = -1
-    private var lastRight = -1
+    @Volatile private var service: android.os.IBinder? = null
+    @Volatile private var checked = false
+    @Volatile private var brightness = 255
+    @Volatile private var savedLeft: Int? = null
+    @Volatile private var savedRight: Int? = null
+    @Volatile private var savedOff = false
+    @Volatile private var pending: Pair<Int, Int>? = null
+    @Volatile private var lastWrite = 0L
+    @Volatile private var lastSent: Pair<Int, Int>? = null
 
     private val mutableReport = MutableStateFlow("Not checked yet")
     val report: StateFlow<String> = mutableReport.asStateFlow()
 
+    /** Finds the firmware service and remembers the user's own light settings to put back later. */
     fun prepare() {
-        writer.execute {
-            if (leds == null) leds = discover()
-        }
+        writer.execute { connect() }
     }
 
     fun show(left: Int, right: Int) {
-        if (left == lastLeft && right == lastRight) return
-        lastLeft = left
-        lastRight = right
-        writer.execute {
-            val found = leds ?: discover().also { leds = it }
-            for (led in found) {
-                val color = when (led.side) {
-                    Side.LEFT -> left
-                    Side.RIGHT -> right
-                    Side.BOTH -> mix(left, right)
-                }
-                if (led.multi) {
-                    write(led.dir, "multi_intensity", "${Color.red(color)} ${Color.green(color)} ${Color.blue(color)}")
-                    val max = read(led.dir, "max_brightness")?.toIntOrNull() ?: 255
-                    write(led.dir, "brightness", max.toString())
-                } else {
-                    val value = when (led.channel) {
-                        0 -> Color.red(color)
-                        1 -> Color.green(color)
-                        else -> Color.blue(color)
-                    }
-                    val max = read(led.dir, "max_brightness")?.toIntOrNull() ?: 255
-                    write(led.dir, "brightness", (value * max / 255).toString())
-                }
-            }
-        }
+        pending = left to right
+        writer.execute { flush() }
     }
 
-    /** Puts the lights back how they were before Ambilight. */
+    /** Puts the user's own joystick light color back. */
     fun restore() {
-        lastLeft = -1
-        lastRight = -1
+        pending = null
         writer.execute {
-            original.forEach { (path, value) -> runCatching { File(path).writeText(value) } }
-        }
-    }
-
-    private fun discover(): List<Led> {
-        val root = File("/sys/class/leds")
-        val entries = root.listFiles()?.sortedBy { it.name }.orEmpty()
-        val skip = listOf("backlight", "lcd", "flash", "torch", "charging", "vibrator", "mmc", "wlan", "bt", "keyboard-backlight")
-        val found = ArrayList<Led>()
-        val seen = ArrayList<String>()
-        for (dir in entries) {
-            val name = dir.name.lowercase()
-            if (skip.any { name.contains(it) }) continue
-            seen += dir.name
-            val side = when {
-                Regex("(^|[^a-z])(l|left)([^a-z]|$)").containsMatchIn(name) -> Side.LEFT
-                Regex("(^|[^a-z])(r|right)([^a-z]|$)").containsMatchIn(name) && channelOf(name) == null -> Side.RIGHT
-                else -> Side.BOTH
+            if (service == null || lastSent == null) return@execute
+            lastSent = null
+            val left = savedLeft
+            val right = savedRight
+            when {
+                savedOff -> send(Color.BLACK, Color.BLACK)
+                left != null && right != null -> send(left, right)
             }
-            val multi = File(dir, "multi_intensity")
-            if (multi.exists() && canWrite(dir, "multi_intensity")) {
-                found += Led(dir, multi = true, side = side, channel = -1)
-                continue
+        }
+    }
+
+    private fun connect() {
+        if (checked && service?.isBinderAlive == true) return
+        checked = true
+        exemptHiddenApis()
+        service = try {
+            val manager = Class.forName("android.os.ServiceManager")
+            manager.getMethod("getService", String::class.java).invoke(null, "PServerBinder") as? android.os.IBinder
+        } catch (error: Throwable) {
+            null
+        }
+        if (service == null) {
+            mutableReport.value = "Not available: this firmware doesn't offer AYN's light service to apps"
+            return
+        }
+        // The user's own settings, to dim the same way and to put back afterwards.
+        exec("settings get system $BRIGHTNESS_KEY", wait = true)?.trim()?.toFloatOrNull()?.let { value ->
+            val fraction = if (value > 1f) value / 100f else value
+            brightness = (fraction.coerceIn(0.05f, 1f) * 255).toInt()
+        }
+        exec("settings get system $PICKER_KEY", wait = true)?.trim()?.split(',')?.let { parts ->
+            if (parts.size == 2) {
+                savedLeft = parseColor(parts[0])
+                savedRight = parseColor(parts[1])
             }
-            val channel = channelOf(name) ?: continue
-            if (canWrite(dir, "brightness")) found += Led(dir, multi = false, side = side, channel = channel)
         }
-        mutableReport.value = when {
-            found.isNotEmpty() -> "Controlling ${found.size} light control" + (if (found.size == 1) "" else "s") +
-                ": " + found.joinToString { it.dir.name }
-            entries.isEmpty() -> "Lights aren't visible to apps on this firmware"
-            else -> "Lights aren't open to apps on this firmware. Seen: " + seen.joinToString().ifBlank { "nothing" }
+        savedOff = exec("settings get system $ENABLED_KEY", wait = true)?.trim() == "0"
+        mutableReport.value = "Connected (AYN light service) · brightness ${brightness * 100 / 255}%"
+    }
+
+    private fun flush() {
+        val next = pending ?: return
+        if (service == null) connect()
+        if (service == null) return
+        val now = android.os.SystemClock.uptimeMillis()
+        if (next == lastSent) return
+        if (now - lastWrite < MIN_GAP_MS) {
+            // Too soon: the newest color goes out on the next sample.
+            return
         }
-        return found
+        lastWrite = now
+        lastSent = next
+        send(next.first, next.second)
     }
 
-    /** 0 red, 1 green, 2 blue, from names like "l:red", "left_g" or "rgb_b". */
-    private fun channelOf(name: String): Int? {
-        val tokens = name.split(':', '_', '-', '.')
-        return when {
-            tokens.any { it == "red" } || tokens.lastOrNull() == "r" && tokens.size > 1 -> 0
-            tokens.any { it == "green" } || tokens.lastOrNull() == "g" -> 1
-            tokens.any { it == "blue" } || tokens.lastOrNull() == "b" -> 2
-            else -> null
+    private fun send(left: Int, right: Int) {
+        val command = buildString(200) {
+            for (node in listOf(LEFT_NODE to left, RIGHT_NODE to right)) {
+                val color = node.second
+                val r = Color.red(color) * brightness / 255
+                val g = Color.green(color) * brightness / 255
+                val b = Color.blue(color) * brightness / 255
+                for (led in 1..2) {
+                    if (isNotEmpty()) append(" && ")
+                    append("echo ").append(led).append('-').append(r).append(':').append(g).append(':').append(b)
+                        .append(":255 > ").append(node.first)
+                }
+            }
+        }
+        if (exec(command, wait = false) == null) {
+            mutableReport.value = "Lost the connection to AYN's light service"
+            service = null
         }
     }
 
-    private fun canWrite(dir: File, file: String): Boolean {
-        val target = File(dir, file)
-        if (!target.canWrite()) return false
-        val current = read(dir, file) ?: return false
-        original.putIfAbsent(target.path, current)
-        return runCatching { target.writeText(current) }.isSuccess
+    /** Runs a command through the firmware service; only the fixed light writes above are ever sent. */
+    private fun exec(command: String, wait: Boolean): String? {
+        val binder = service ?: return null
+        val data = android.os.Parcel.obtain()
+        val reply = android.os.Parcel.obtain()
+        return try {
+            data.writeStringArray(arrayOf(command, if (wait) "1" else "0"))
+            binder.transact(0, data, reply, 0)
+            reply.createByteArray()?.let { String(it, Charsets.UTF_8) } ?: ""
+        } catch (error: Throwable) {
+            null
+        } finally {
+            data.recycle()
+            reply.recycle()
+        }
     }
 
-    private fun read(dir: File, file: String): String? = runCatching { File(dir, file).readText().trim() }.getOrNull()
-
-    private fun write(dir: File, file: String, value: String) {
-        val target = File(dir, file)
-        if (!original.containsKey(target.path)) read(dir, file)?.let { original[target.path] = it }
-        runCatching { target.writeText(value) }
+    private fun parseColor(token: String): Int? {
+        val text = token.trim()
+        if (!text.startsWith('#')) return null
+        return runCatching { text.substring(1).toLong(16).toInt() }.getOrNull()
     }
 
-    private fun mix(a: Int, b: Int): Int = Color.rgb(
-        (Color.red(a) + Color.red(b)) / 2,
-        (Color.green(a) + Color.green(b)) / 2,
-        (Color.blue(a) + Color.blue(b)) / 2,
-    )
+    /** Lets this app look up the firmware service, which Android otherwise hides from apps. */
+    private fun exemptHiddenApis() {
+        runCatching {
+            val forName = Class::class.java.getDeclaredMethod("forName", String::class.java)
+            val getDeclaredMethod = Class::class.java.getDeclaredMethod(
+                "getDeclaredMethod",
+                String::class.java,
+                arrayOf<Class<*>>()::class.java,
+            )
+            val runtimeClass = forName.invoke(null, "dalvik.system.VMRuntime") as Class<*>
+            val getRuntime = getDeclaredMethod.invoke(runtimeClass, "getRuntime", arrayOfNulls<Class<*>>(0)) as java.lang.reflect.Method
+            val setExemptions = getDeclaredMethod.invoke(
+                runtimeClass,
+                "setHiddenApiExemptions",
+                arrayOf<Class<*>>(Array<String>::class.java),
+            ) as java.lang.reflect.Method
+            setExemptions.invoke(getRuntime.invoke(null), arrayOf("L"))
+        }
+    }
 }
