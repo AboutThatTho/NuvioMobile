@@ -186,7 +186,9 @@ fun LiveTvPlayerScreen(
     // Which page the ⚙ panel opens on ("" = the main one; "audio", "subs", "sleep", "size", "info").
     var gearStart by remember { mutableStateOf("") }
     val context = androidx.compose.ui.platform.LocalContext.current
-    fun playerText(id: Int, vararg args: Any): String = context.withAppLocale().let { if (args.isEmpty()) it.getString(id) else it.getString(id, *args) }
+    // The app's language, worked out once (not on every notice or stream info refresh).
+    val textContext = remember(context) { context.withAppLocale() }
+    fun playerText(id: Int, vararg args: Any): String = if (args.isEmpty()) textContext.getString(id) else textContext.getString(id, *args)
     var numberBuffer by remember { mutableStateOf("") }
     var longPressFired by remember { mutableStateOf(false) }
     var okHoldJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
@@ -1853,7 +1855,7 @@ fun LiveTvPlayerScreen(
                     scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }
                 },
                 streamInfo = {
-                    streamInfoRows(context.withAppLocale(), viewModel.playback.player, ch, viewModel.pictureShapeOf(ch.key), viewModel.playback.captionsInfo())
+                    streamInfoRows(textContext, viewModel.playback.player, ch, viewModel.pictureShapeOf(ch.key), viewModel.playback.captionsInfo())
                 },
                 bottom = 168.dp,
                 background = settings.panelBackground,
@@ -2323,7 +2325,9 @@ private fun StreamInfoDialog(
     captions: String? = null,
     onDismiss: () -> Unit
 ) {
-    val rows = streamInfoRows(androidx.compose.ui.platform.LocalContext.current.withAppLocale(), player, channel, shape, captions)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val textContext = remember(context) { context.withAppLocale() }
+    val rows = streamInfoRows(textContext, player, channel, shape, captions)
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
         LiveText(stringResource(R.string.iptv_gear_stream_info), size = 20.sp, weight = FontWeight.Bold)
