@@ -35,8 +35,10 @@ def main(path: str) -> int:
     for blob in blobs:
         for token in JWT.findall(blob):
             data = payload(token)
-            if isinstance(data, dict) and data.get("role") == "anon" and data.get("ref"):
-                keys[token.decode()] = data
+            if isinstance(data, dict):
+                print("JWT claims:", {k: data[k] for k in ("iss", "role", "ref") if k in data})
+                if data.get("role") == "anon":
+                    keys[token.decode()] = data
         for url in URL.findall(blob):
             urls.add(url.decode().rstrip("/"))
     publishable = sorted({m.decode() for b in blobs for m in PUBLISHABLE.findall(b)})
@@ -59,8 +61,16 @@ def main(path: str) -> int:
         print("No public app key found in the official APK.")
         return 1
     key, data = next(iter(keys.items()))
-    ref = data["ref"]
-    supabase = f"https://{ref}.supabase.co"
+    ref = data.get("ref")
+    hosts_seen = {u.split("/")[2] for u in urls}
+    if ref:
+        supabase = f"https://{ref}.supabase.co"
+    elif "api.nuvio.tv" in hosts_seen:
+        supabase = "https://api.nuvio.tv"
+    else:
+        print("Key found but no server address")
+        return 1
+    fallback = "https://api-two.nuvioapp.space" if "api-two.nuvioapp.space" in hosts_seen else ""
     # Prefer a custom domain the app pairs with the project, else the project's own address.
     custom = sorted(
         u for u in urls
@@ -76,6 +86,9 @@ def main(path: str) -> int:
         with open(env, "a") as out:
             out.write(f"NUVIO_SUPABASE_URL={supabase}\n")
             out.write(f"NUVIO_SUPABASE_ANON_KEY={key}\n")
+            if fallback:
+                out.write(f"NUVIO_SUPABASE_FALLBACK_URL={fallback}\n")
+    print("Fallback:", fallback or "none")
     return 0
 
 
