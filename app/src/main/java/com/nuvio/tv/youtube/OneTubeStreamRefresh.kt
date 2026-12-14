@@ -56,6 +56,14 @@ object OneTubeStreamRefresh {
     }
 
     /**
+     * Marks the client that served [videoId] as refused, without looking anything up. Music's
+     * background player does its own lookup, and skips refused clients like OneTube does.
+     */
+    fun refuseClientOf(videoId: String) {
+        lastClient[videoId]?.let { refusedClients += it }
+    }
+
+    /**
      * Counts a refresh of [videoId] and says whether it is allowed: at most [MAX_ATTEMPTS] within
      * [ATTEMPT_WINDOW_MS], so a video YouTube refuses on every client still ends on the error screen.
      */
@@ -74,7 +82,7 @@ object OneTubeStreamRefresh {
      * OneTube view model is gone or the lookup found nothing playable.
      */
     suspend fun refresh(videoId: String): YtPlayable? {
-        lastClient[videoId]?.let { refusedClients += it }
+        refuseClientOf(videoId)
         forget(videoId)
         // The newest view model; every one skips the refused client, so any of them will do.
         return sources.lastOrNull()?.refresh(videoId)
