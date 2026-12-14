@@ -600,4 +600,5 @@
     <string name="livetv_network_location_description">Prebaci adrese za istu dijeljenu mapu.</string>
     <string name="livetv_network_location_home">Početna</string>
     <string name="livetv_network_location_away">U odsutnosti</string>
+    <string name="livetv_fix_match_guide_scope">Upotrebljava se svugdje gdje se ovaj naslov prikazuje, na svim kanalima, i za njegove snimke</string>
 </resources>

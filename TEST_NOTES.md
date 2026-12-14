@@ -8,6 +8,8 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 -->
 
 ## Live TV
+- Find in Nuvio picks the right movie when two have the same name: the listing's description now counts, not just which one is more famous
+- Show details in the guide have a Fix match button to pick the right show or movie yourself; Find in Nuvio then opens it (the same pick as Recordings' Fix match, synced with the TV)
 - Xtream logins can have backup servers: if the main address is down, the next one is used automatically
 - Xtream playlists can use a tidier channel list from an M3U link (playlist menu › Channel lineup), while still playing through Xtream
 - Changing channels now gets priority over background work, so tuning feels quicker

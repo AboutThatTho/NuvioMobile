@@ -596,4 +596,5 @@
     <string name="livetv_network_location_description">为同一共享文件夹切换地址。</string>
     <string name="livetv_network_location_home">首页</string>
     <string name="livetv_network_location_away">外出</string>
+    <string name="livetv_fix_match_guide_scope">用于此节目在所有频道的每次播出及其录制</string>
 </resources>

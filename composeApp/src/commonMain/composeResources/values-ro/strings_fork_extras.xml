@@ -600,4 +600,5 @@
     <string name="livetv_network_location_description">Schimbă adresele pentru același dosar partajat.</string>
     <string name="livetv_network_location_home">Acasă</string>
     <string name="livetv_network_location_away">Din afară</string>
+    <string name="livetv_fix_match_guide_scope">Folosit peste tot unde rulează acest titlu, pe fiecare canal, și pentru înregistrările lui</string>
 </resources>

@@ -600,4 +600,5 @@
     <string name="livetv_network_location_description">Cambia entre direcciones para la misma carpeta compartida.</string>
     <string name="livetv_network_location_home">Inicio</string>
     <string name="livetv_network_location_away">Fuera de casa</string>
+    <string name="livetv_fix_match_guide_scope">Se usa en todos los sitios donde se emite este título, en cada canal, y en sus grabaciones</string>
 </resources>

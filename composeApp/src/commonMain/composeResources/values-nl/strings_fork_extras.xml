@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">Wissel adressen voor dezelfde gedeelde map.</string>
     <string name="livetv_network_location_home">Startscherm</string>
     <string name="livetv_network_location_away">Onderweg</string>
+    <string name="livetv_fix_match_guide_scope">Wordt overal gebruikt waar deze titel wordt uitgezonden, op elk kanaal, en voor de opnames ervan</string>
 </resources>

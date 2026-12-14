@@ -600,4 +600,5 @@
     <string name="livetv_network_location_description">Alterne endereços para a mesma pasta compartilhada.</string>
     <string name="livetv_network_location_home">Tela inicial</string>
     <string name="livetv_network_location_away">Fora</string>
+    <string name="livetv_fix_match_guide_scope">Usado em todo lugar onde este título passa, em todos os canais, e nas gravações dele</string>
 </resources>

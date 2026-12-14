@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">Bytt adresser for den samme delte mappen.</string>
     <string name="livetv_network_location_home">Hjem</string>
     <string name="livetv_network_location_away">Borte</string>
+    <string name="livetv_fix_match_guide_scope">Brukes overalt der denne tittelen sendes, på alle kanaler, og for opptakene av den</string>
 </resources>

@@ -600,4 +600,5 @@
     <string name="livetv_network_location_description">החלפת כתובות לאותה תיקייה משותפת.</string>
     <string name="livetv_network_location_home">בית</string>
     <string name="livetv_network_location_away">מרוחק</string>
+    <string name="livetv_fix_match_guide_scope">משמש בכל מקום שבו הכותר הזה משודר, בכל ערוץ, ולהקלטות שלו</string>
 </resources>

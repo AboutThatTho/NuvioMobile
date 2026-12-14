@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">Превключване на адреси за една и съща споделена папка.</string>
     <string name="livetv_network_location_home">Начало</string>
     <string name="livetv_network_location_away">Отдалеч</string>
+    <string name="livetv_fix_match_guide_scope">Използва се навсякъде, където се излъчва това заглавие, на всички канали, и за записите му</string>
 </resources>

@@ -606,4 +606,5 @@
     <string name="livetv_network_location_description">بدّل العناوين للمجلد المشترك نفسه.</string>
     <string name="livetv_network_location_home">الرئيسية</string>
     <string name="livetv_network_location_away">الخارج</string>
+    <string name="livetv_fix_match_guide_scope">يُستخدم في كل مكان يُعرض فيه هذا العنوان، على كل القنوات، ولتسجيلاته</string>
 </resources>

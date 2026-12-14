@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">একই শেয়ার করা ফোল্ডারের জন্য ঠিকানা বদলান।</string>
     <string name="livetv_network_location_home">হোম</string>
     <string name="livetv_network_location_away">অ্যাওয়ে</string>
+    <string name="livetv_fix_match_guide_scope">যেখানেই এই শিরোনাম সম্প্রচারিত হয়, প্রতিটি চ্যানেলে, এবং এর রেকর্ডিংয়ে ব্যবহৃত হয়</string>
 </resources>

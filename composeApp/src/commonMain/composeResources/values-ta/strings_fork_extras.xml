@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">அதே பகிரப்பட்ட கோப்புறைக்கு முகவரிகளை மாற்றவும்.</string>
     <string name="livetv_network_location_home">முகப்பு</string>
     <string name="livetv_network_location_away">வெளியே</string>
+    <string name="livetv_fix_match_guide_scope">இந்தத் தலைப்பு ஒளிபரப்பாகும் எல்லா இடங்களிலும், ஒவ்வொரு சேனலிலும், அதன் பதிவுகளுக்கும் பயன்படுத்தப்படும்</string>
 </resources>

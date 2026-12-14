@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">Aynı paylaşılan klasör için adresleri değiştir.</string>
     <string name="livetv_network_location_home">Ana Sayfa</string>
     <string name="livetv_network_location_away">Uzak</string>
+    <string name="livetv_fix_match_guide_scope">Bu başlığın yayınlandığı her yerde, her kanalda ve kayıtlarında kullanılır</string>
 </resources>

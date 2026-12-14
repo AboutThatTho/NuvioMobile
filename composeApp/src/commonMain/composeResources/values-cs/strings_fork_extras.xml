@@ -602,4 +602,5 @@
     <string name="livetv_network_location_description">Přepínat adresy pro stejnou sdílenou složku.</string>
     <string name="livetv_network_location_home">Domů</string>
     <string name="livetv_network_location_away">Mimo domov</string>
+    <string name="livetv_fix_match_guide_scope">Použije se všude, kde se tento titul vysílá, na všech kanálech, i pro jeho nahrávky</string>
 </resources>

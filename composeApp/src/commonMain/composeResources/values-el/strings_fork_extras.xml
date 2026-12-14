@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">Αλλαγή διεύθυνσης για τον ίδιο κοινόχρηστο φάκελο.</string>
     <string name="livetv_network_location_home">Αρχική</string>
     <string name="livetv_network_location_away">Εκτός σπιτιού</string>
+    <string name="livetv_fix_match_guide_scope">Χρησιμοποιείται παντού όπου προβάλλεται αυτός ο τίτλος, σε κάθε κανάλι, και για τις εγγραφές του</string>
 </resources>

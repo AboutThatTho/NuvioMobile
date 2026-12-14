@@ -602,4 +602,5 @@
     <string name="livetv_network_location_description">Prepínanie adries pre ten istý zdieľaný priečinok.</string>
     <string name="livetv_network_location_home">Domov</string>
     <string name="livetv_network_location_away">Mimo domova</string>
+    <string name="livetv_fix_match_guide_scope">Používa sa všade, kde sa tento titul vysiela, na všetkých kanáloch, aj pre jeho nahrávky</string>
 </resources>

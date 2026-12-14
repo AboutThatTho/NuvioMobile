@@ -596,4 +596,5 @@
     <string name="livetv_network_location_description">Chuyển đổi địa chỉ cho cùng thư mục chia sẻ.</string>
     <string name="livetv_network_location_home">Trang chủ</string>
     <string name="livetv_network_location_away">Ngoài nhà</string>
+    <string name="livetv_fix_match_guide_scope">Dùng ở mọi nơi tựa này phát sóng, trên mọi kênh, và cho các bản ghi của nó</string>
 </resources>

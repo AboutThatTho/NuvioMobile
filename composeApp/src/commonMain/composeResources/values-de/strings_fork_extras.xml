@@ -598,4 +598,5 @@
     <string name="livetv_network_location_description">Adressen für denselben freigegebenen Ordner wechseln.</string>
     <string name="livetv_network_location_home">Startseite</string>
     <string name="livetv_network_location_away">Unterwegs</string>
+    <string name="livetv_fix_match_guide_scope">Wird überall verwendet, wo dieser Titel läuft, auf jedem Sender, und für seine Aufnahmen</string>
 </resources>

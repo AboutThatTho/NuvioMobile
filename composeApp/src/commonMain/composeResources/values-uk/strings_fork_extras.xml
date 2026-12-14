@@ -602,4 +602,5 @@
     <string name="livetv_network_location_description">Перемикайте адреси для тієї самої спільної папки.</string>
     <string name="livetv_network_location_home">Головна</string>
     <string name="livetv_network_location_away">Віддалена</string>
+    <string name="livetv_fix_match_guide_scope">Використовується скрізь, де йде ця назва, на всіх каналах, і для її записів</string>
 </resources>

@@ -596,4 +596,5 @@
     <string name="livetv_network_location_description">同じ共有フォルダーのアドレスを切り替えます。</string>
     <string name="livetv_network_location_home">ホーム</string>
     <string name="livetv_network_location_away">外出先</string>
+    <string name="livetv_fix_match_guide_scope">このタイトルが放送されるすべてのチャンネルと、その録画に使用</string>
 </resources>

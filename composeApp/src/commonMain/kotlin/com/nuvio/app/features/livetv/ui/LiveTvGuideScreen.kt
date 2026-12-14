@@ -131,6 +131,8 @@ import nuvio.composeapp.generated.resources.livetv_rec_series_new_only
 import nuvio.composeapp.generated.resources.livetv_replay
 import nuvio.composeapp.generated.resources.livetv_remind_me
 import nuvio.composeapp.generated.resources.livetv_find_in_nuvio
+import nuvio.composeapp.generated.resources.livetv_fix_match
+import nuvio.composeapp.generated.resources.livetv_fix_match_guide_scope
 import nuvio.composeapp.generated.resources.livetv_find_in_nuvio_finding
 import nuvio.composeapp.generated.resources.livetv_find_in_nuvio_pick
 import nuvio.composeapp.generated.resources.livetv_reminder_set
@@ -920,6 +922,9 @@ internal fun ProgramDetailsDialog(
     val findable = !fromSchedule && onOpenTitle != null && NuvioTitleFind.canLookUp(program, channel.name)
     var finding by remember(program) { mutableStateOf(false) }
     var pickFor by remember(program) { mutableStateOf<EpgProgram?>(null) }
+    /** Fix match open for this show: the pick is saved and used by Find in Nuvio (and Recordings). */
+    var fixFor by remember(program) { mutableStateOf<EpgProgram?>(null) }
+    val fixes by com.nuvio.app.features.livetv.data.TitleMatchFixes.fixes.collectAsStateWithLifecycle()
     val findScope = rememberCoroutineScope()
     fun openPick(c: com.nuvio.app.features.livetv.data.TitleMatchFixes.Candidate) {
         onOpenTitle?.invoke(if (c.series) "series" else "movie", c.tmdbId, c.name)
@@ -970,6 +975,12 @@ internal fun ProgramDetailsDialog(
                             if (match != null) openPick(match) else pickFor = full
                         }
                     },
+                )
+                // Find in Nuvio opens a different title with the same name: pick the right one.
+                if (findable) Chip(
+                    label = stringResource(Res.string.livetv_fix_match),
+                    selected = com.nuvio.app.features.livetv.data.TitleMatchFixes.recordingKey(full.title) in fixes,
+                    onClick = { fixFor = full },
                 )
                 calendarBell?.let { CalendarLiveBellChip(it) }
                 if (upcoming) {
@@ -1031,6 +1042,18 @@ internal fun ProgramDetailsDialog(
                 onDismiss = { pickFor = null },
                 heading = stringResource(Res.string.livetv_find_in_nuvio_pick),
                 onPicked = { c -> pickFor = null; openPick(c) },
+            )
+        }
+        fixFor?.let { p ->
+            val series = NuvioTitleFind.seriesHint(p)
+            FixMatchSheet(
+                title = localizedGuideTitle(p.title),
+                scopeNote = stringResource(Res.string.livetv_fix_match_guide_scope),
+                key = com.nuvio.app.features.livetv.data.TitleMatchFixes.recordingKey(p.title),
+                initialQuery = NuvioTitleFind.queryOf(p, series),
+                initialSeries = series,
+                initialYear = NuvioTitleFind.yearOf(p, series),
+                onDismiss = { fixFor = null },
             )
         }
         DialogButtons {
