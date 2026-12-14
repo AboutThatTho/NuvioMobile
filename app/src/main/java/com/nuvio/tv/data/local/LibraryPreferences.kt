@@ -141,25 +141,6 @@ class LibraryPreferences @Inject constructor(
         return getSyncState(profileId).items
     }
 
-    suspend fun updateLogo(
-        id: String,
-        type: String,
-        logo: String,
-        profileId: Int = profileManager.activeProfileId.value
-    ) {
-        store(profileId).edit { preferences ->
-            val state = preferences.toLibrarySyncState()
-            val updatedItems = state.items.map { item ->
-                if (item.id == id && item.type.equals(type, ignoreCase = true)) {
-                    item.copy(logo = logo)
-                } else {
-                    item
-                }
-            }
-            preferences.writeLibrarySyncState(state.copy(items = updatedItems))
-        }
-    }
-
     override suspend fun getSyncState(profileId: Int): LibrarySyncState {
         return store(profileId).data.first().toLibrarySyncState()
     }

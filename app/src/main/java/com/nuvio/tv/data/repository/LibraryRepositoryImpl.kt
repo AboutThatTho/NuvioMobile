@@ -1,9 +1,7 @@
 package com.nuvio.tv.data.repository
 
-import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.auth.AuthManager
-import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.sync.LibrarySyncService
 import com.nuvio.tv.core.tracking.LibraryMembershipLookup
@@ -40,7 +38,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -57,14 +54,12 @@ class LibraryRepositoryImpl @Inject constructor(
     private val traktSettingsDataStore: TraktSettingsDataStore,
     private val librarySyncService: LibrarySyncService,
     private val authManager: AuthManager,
-    private val metaRepository: MetaRepository,
     private val trackingProviders: TrackingLibraryProviderRegistry,
     private val profileManager: ProfileManager,
     private val addonEventDispatcher: AddonEventDispatcher,
 ) : LibraryRepository {
 
     private val syncScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val hydratedLogoIds = mutableSetOf<String>()
     private var syncJob: Job? = null
     private val _isSyncingFromRemote = MutableStateFlow(false)
     var isSyncingFromRemote: Boolean
@@ -415,19 +410,6 @@ class LibraryRepositoryImpl @Inject constructor(
         )
     }
 
-    private suspend fun hydrateLibraryLogos(items: List<LibraryEntry>) {
-        items.take(20).forEach { entry ->
-            hydratedLogoIds.add(entry.id)
-            runCatching {
-                val result = metaRepository.getMetaFromPrimaryAddon(entry.type, entry.id)
-                    .firstOrNull { it is NetworkResult.Success }
-                val logo = (result as? NetworkResult.Success)?.data?.logo
-                if (logo != null) {
-                    libraryPreferences.updateLogo(entry.id, entry.type, logo)
-                }
-            }.onFailure { Log.w("LibraryRepo", "Logo hydration failed for ${entry.id}", it) }
-        }
-    }
 }
 
 private val LibraryEntryInput.isServerItem: Boolean
