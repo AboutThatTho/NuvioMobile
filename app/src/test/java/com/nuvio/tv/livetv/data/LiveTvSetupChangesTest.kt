@@ -93,6 +93,17 @@ class LiveTvSetupChangesTest {
         directory.deleteRecursively()
     }
 
+    /**
+     * As sync does: an export asked for while a restore or copy holds its transaction is refused
+     * ("Sync will retry"), so try again once it has finished.
+     */
+    private suspend fun exportWhenSettled(): JSONObject {
+        repeat(500) {
+            try { return preferences.exportForSync() } catch (e: IllegalStateException) { delay(10) }
+        }
+        return preferences.exportForSync()
+    }
+
     private suspend fun CoroutineScope.observe(block: suspend (Channel<JSONObject>) -> Unit) {
         val ready = CompletableDeferred<Unit>()
         val snapshots = Channel<JSONObject>(Channel.UNLIMITED)
@@ -100,7 +111,7 @@ class LiveTvSetupChangesTest {
             var initial = true
             preferences.changes.collect {
                 if (initial) { initial = false; ready.complete(Unit) }
-                else snapshots.send(preferences.exportForSync())
+                else snapshots.send(exportWhenSettled())
             }
         }
         try {
