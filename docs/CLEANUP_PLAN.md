@@ -240,6 +240,9 @@ python3 scripts/gen_map.py      # after adding or removing a file; CI fails if d
   `TRAKT_CLIENT_SECRET` back anywhere; `TRAKT_CLIENT_ID` is enough.
 - Back on Home never exits the app (`launcherMode = { launcher.suppressAppExit() }` in `MainActivity`'s
   scaffolds); keep it when splitting `MainActivity.kt`.
+- Working files are a mix of CRLF and LF (each file consistent; commits store LF). Check line endings
+  with Python on the bytes: Git Bash's `grep -c $'\r$'` and `cat -A` report LF files as CRLF and the reverse.
+  Edit scripts must keep each file's own newline.
 - Keep the live doc in step: https://claude.ai/artifact/6iPuFJHjeWXgp1ynhCaizt mirrors this file.
 
 ### Open items for Brock
@@ -685,6 +688,12 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 Each item is checked on the TV emulator against the Step 3 screenshots, and on a phone for the screens Mobile covers.
 
 - [ ] D-pad focus on every screen: no dead ends, focus visible, Back returns focus where it came from, Home goes to the top.
+  - [x] Sweep 1 (Dec 13, uiautomator focus after each key): Sports (game page, All Events, menu), the guide
+        (groups, grid, show menu, full screen and back), Calendar, the home quick settings. No dead ends; Back
+        returns focus where it came from everywhere but the Sports full-screen case (fixed, `9401ce3ab`).
+        By design, noted: Up on the guide's top row wraps to the bottom; the guide's header buttons are not
+        reached with Up from the grid.
+  - [ ] Still to sweep: Recordings, On Demand, Search, Settings pages, phone layouts.
 - [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
@@ -713,18 +722,28 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Calendar `whenLabel` takes a Context ("now", "today %s", "tomorrow %s") `61dab4710`; picker heading,
         Always line, THIS EPISODE and notices `e9bfd8249`; Recordings breadcrumb, "And N more" (a plural), the
         guide's "Shows matching" `72279669f`.
-  - [ ] Still left: the picker's BEST MATCH / LATER tags and "OK records it" hint, Calendar's ON NOW tag,
-        SportsRepository's labels, On Demand downloads.
+  - [x] The rest (Dec 13, `ab0121e71`): Calendar tabs, filters, empty and error notes, day words ("Today",
+        "In 3 h", "2 days ago"), card times, the hero line, Following captions, the day panel (a plural) and the
+        picker's tags and hint, 82 strings; the two download toasts. SportsRepository's English is log lines and
+        error messages, nothing on screen.
+  - [x] Sports strings that need a space at an end were unquoted, so Android dropped it ("Next:v North
+        Carolina"): quoted in English and Polish (`7777744b9`). Upstream has one more (`strings.xml`
+        `error_state_prefix_no_supported_metadata`): left alone.
     Note: unit tests run without the app's resources, so a test that reaches a new `getString` needs a
     context that answers it (see `AdaptiveLiveSourceEligibilityTest`). `SportsProbeQueueTest` failed once in
     the Dec 13 full run and passed alone: a flake, like `LiveTvMenuProfilePreferencesTest`.
+    Upstream (Nuvio One), left alone: `ContinueWatchingAiringRulesTest` "excludes future mid-season episodes"
+    fails every evening in US time zones. A date-only release ("2026-12-14") is read as midnight UTC, so after
+    7 PM Eastern "tomorrow's" episode counts as aired (`isEpisodeReleaseAired`, `parseExplicitReleaseInstant`).
+    The same rule may show a not-yet-aired episode as out on Continue Watching in the evening; worth reporting.
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
   - [x] Checked Dec 13 with a uiautomator dump (focusable nodes with no text and no label): the guide, its header
         buttons, the side menu and Sports have none.
-  - [ ] Live TV player: the dump shows one full-screen view and nothing else (no title, no buttons), so TalkBack
-        may read nothing there. Find out whether it is a window on top or the controls hidden from accessibility.
+  - [x] Live TV player (`d16db227a`): the full-screen view that holds the focus is named (channel, show), and
+        the info bar's icon buttons (play/pause, 30 s back/forward, sources, pin, bell, backups, settings, back)
+        have labels.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape.
 - [ ] Loading, empty and error states on every screen that loads data.
 
@@ -815,11 +834,16 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Seen on a device, cause not found yet** (Dec 9; need a logcat of the repro):
 
-- [ ] Sports → game → full player: Back to hide the info bar, then Back again, returns to the game page with
+- [x] (`9401ce3ab`) Cause: the second Back is acted on by the player on key down, then Android delivers the same
+      press again as a back callback (skipping the key swallow), and the guide's `BackHandler` underneath opened
+      the menu. It now ignores the rest of a press already handled, like the activity's own handlers.
+      Sports → game → full player: Back to hide the info bar, then Back again, returns to the game page with
       the side menu open (a further Back reaches Sports with it still open). Waiting for the bar to go away
       first, then Back, works. Ruled out: the player's Back branches all set `longPressBackHeld`, and the
       route change collapses a menu already open, so something opens it after Sports is back.
-- [ ] Same path: the game page's mini player stays black after coming back from the full player.
+- [x] (`6d7335997`) Same path: the game page's mini player stays black after coming back from the full player.
+      Cause: while the window's spot is unmeasured the video view shrinks to a 1 dp placeholder, and its surface
+      stayed about 3 px when the spot came back. A fresh view each time the spot comes back.
 
 **Unit tests that already fail** (on `dev` and `1.2.5` before the merge too):
 
@@ -1076,6 +1100,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 | 2026-12-13 | 6 | Text: Sports settings notices | `ea1e8d149` |
 | 2026-12-13 | 6 | Text: Recordings and guide search lines | `72279669f` |
 | 2026-12-13 | 6 | Test: player test context gives notice text (no app resources in unit tests) | `d19060c58` |
+| 2026-12-13 | 6 | Text: Calendar screen and downloads, the last fixed text | `ab0121e71` |
+| 2026-12-13 | 6 | Accessibility: Live TV player labels | `d16db227a` |
+| 2026-12-13 | 6 | Sports: Back twice from full screen no longer opens the menu | `9401ce3ab` |
+| 2026-12-13 | 6 | Sports: game window no longer black after full screen | `6d7335997` |
+| 2026-12-13 | 6 | Sports text: spaces kept in Next:, Now:, the tip | `7777744b9` |
 | 2026-12-13 | 6 | Text: guide notices | `da70aaf81` |
 | 2026-12-13 | 6 | Text: Calendar notices | `bba591a15` |
 | 2026-12-13 | 6 | Text: Calendar status tags and channel picker lines | `5ff052f98` |
