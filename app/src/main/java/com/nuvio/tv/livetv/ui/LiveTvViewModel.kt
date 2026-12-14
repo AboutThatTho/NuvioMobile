@@ -595,7 +595,7 @@ class LiveTvViewModel @Inject constructor(
             if (playback.playingChannel?.key != channel.key) {
                 com.nuvio.tv.livetv.record.LiveTvNotice.showOnce(
                     "rec-connection:${rec.id}",
-                    "Recording \"${rec.title}\" is using a connection to this provider. If this channel doesn't play, your account may allow only one at a time."
+                    vmText(R.string.iptv_vm_rec_uses_connection, rec.title)
                 )
             }
         }
@@ -1090,9 +1090,13 @@ class LiveTvViewModel @Inject constructor(
     fun canWatchFromStart(channel: LiveChannel): Boolean =
         catchupStartPossible(channel) || recorder.activeFor(channel.key) != null
 
+    /** Notice and label text, in the app's language. */
+    private fun vmText(id: Int, vararg args: Any): String =
+        repository.localeContext().let { if (args.isEmpty()) it.getString(id) else it.getString(id, *args) }
+
     /** What "from the beginning" means here: the whole show (catch-up), or from where the recording began. */
     fun restartLabel(channel: LiveChannel): String =
-        if (catchupStartPossible(channel)) "Watch from the beginning" else "Watch from the start of the recording"
+        if (catchupStartPossible(channel)) vmText(R.string.iptv_gx_watch_from_beginning) else vmText(R.string.iptv_vm_watch_from_rec_start)
 
     /** Restarts the show that's on now, from its beginning (catch-up), or from the start of the running recording. */
     fun watchFromStart(channel: LiveChannel): Boolean {
@@ -1175,7 +1179,7 @@ class LiveTvViewModel @Inject constructor(
         keepShownOrder(ChannelGroup.FAVORITES)
         when (prefs.moveFavorite(channel.key, delta)) {
             -1 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_not_in_favorites))
-            0 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(if (delta < 0) "Already at the top of Favorites." else "Already at the bottom of Favorites.")
+            0 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(if (delta < 0) vmText(R.string.iptv_vm_top_favorites) else vmText(R.string.iptv_vm_bottom_favorites))
         }
     }
 
@@ -1749,7 +1753,7 @@ class LiveTvViewModel @Inject constructor(
         keepShownOrder(groupId)
         when (prefs.moveInCustomGroup(groupId, channel.key, delta)) {
             -1 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_not_in_group))
-            0 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(if (delta < 0) "Already at the top of this group." else "Already at the bottom of this group.")
+            0 -> com.nuvio.tv.livetv.record.LiveTvNotice.show(if (delta < 0) vmText(R.string.iptv_vm_top_group) else vmText(R.string.iptv_vm_bottom_group))
         }
     }
 
@@ -1785,7 +1789,7 @@ class LiveTvViewModel @Inject constructor(
     fun toggleScheduled(channel: LiveChannel, program: EpgProgram, onResult: (String) -> Unit = com.nuvio.tv.livetv.record.LiveTvNotice::show) {
         if (scheduler.isScheduled(channel.key, program)) {
             scheduler.cancel(channel.key, program.startMs)
-            onResult("Recording cancelled")
+            onResult(vmText(R.string.iptv_vm_rec_cancelled))
             return
         }
         // On now, on a channel without catch-up: record it now (sharing the connection if you're
@@ -1803,7 +1807,7 @@ class LiveTvViewModel @Inject constructor(
     fun toggleSeries(channel: LiveChannel, program: EpgProgram, newOnly: Boolean = false): String {
         scheduler.seriesFor(channel.key, titleMarks(program.title).title)?.let {
             scheduler.removeSeries(it.id)
-            return "Stopped recording \"${it.title}\""
+            return vmText(R.string.iptv_vm_series_stopped, it.title)
         }
         return scheduler.addSeries(channel, program, newOnly)
     }
@@ -1823,7 +1827,7 @@ class LiveTvViewModel @Inject constructor(
     fun toggleRecording(channel: LiveChannel, onResult: (String) -> Unit = com.nuvio.tv.livetv.record.LiveTvNotice::show) {
         recorder.activeFor(channel.key)?.let { running ->
             recorder.stop(running.id)
-            onResult("Recording stopped. It's in Recordings.")
+            onResult(vmText(R.string.iptv_vm_rec_stopped))
             return
         }
         startRecording(channel, showEndStopMs(channel) ?: (System.currentTimeMillis() + 60 * 60_000L), onResult)
@@ -1850,8 +1854,8 @@ class LiveTvViewModel @Inject constructor(
     }
 
     private fun startRecording(channel: LiveChannel, stopAtMs: Long?, show: EpgProgram?, onResult: (String) -> Unit) {
-        recorder.activeFor(channel.key)?.let { onResult("This channel is already recording"); return }
-        if (!startingRecordings.add(channel.key)) { onResult("This recording is starting"); return }
+        recorder.activeFor(channel.key)?.let { onResult(vmText(R.string.iptv_vm_already_recording)); return }
+        if (!startingRecordings.add(channel.key)) { onResult(vmText(R.string.iptv_vm_rec_is_starting)); return }
         val now = System.currentTimeMillis()
         val guideOffsetMs = settings.value.epgOffsetMinutes * 60_000L
         val untilStopped = stopAtMs == null
@@ -1859,7 +1863,7 @@ class LiveTvViewModel @Inject constructor(
         val title = show?.title?.let { titleMarks(it).title } ?: channel.name
         // Roughly 2 GB an hour in HD: say so if it may not fit (an hour's worth when it has no end).
         val needed = ((if (untilStopped) 60 * 60_000L else stopAt - now) / 3_600_000.0) * 2.0 * 1024 * 1024 * 1024
-        onResult("Starting recording \"$title\"")
+        onResult(vmText(R.string.iptv_vm_rec_starting, title))
         viewModelScope.launch {
             val request = coroutineContext.job
             var prepared: com.nuvio.tv.livetv.record.LiveTvRecorder.PreparedStorage? = null
@@ -1894,11 +1898,11 @@ class LiveTvViewModel @Inject constructor(
                         if (rec.isRecording) playback.playFromRecording(recorder.playlistFile(rec))
                         else playback.resumeAfterRecordingFailure()
                     }
-                    val until = if (untilStopped) "you stop it" else formatClock(stopAt, settings.value.use24HourClock)
+                    val until = if (untilStopped) vmText(R.string.iptv_vm_until_you_stop) else formatClock(stopAt, settings.value.use24HourClock)
                     if (request.isActive) onResult(when {
-                        !rec.isRecording -> rec.problem ?: "The recording could not start"
-                        freeBytes < needed -> "Recording \"$title\" until $until. Storage is low, so it may stop early."
-                        else -> "Recording \"$title\" until $until"
+                        !rec.isRecording -> rec.problem ?: vmText(R.string.iptv_vm_rec_not_started)
+                        freeBytes < needed -> vmText(R.string.iptv_vm_rec_until_low, title, until)
+                        else -> vmText(R.string.iptv_vm_rec_until, title, until)
                     })
                 }
             } catch (cancelled: CancellationException) {
@@ -1906,7 +1910,7 @@ class LiveTvViewModel @Inject constructor(
             } catch (failure: Exception) {
                 if (request.isActive) {
                     if (handedOver && recorder.activeFor(channel.key) == null && playback.playingChannel?.key == channel.key) playback.resumeAfterRecordingFailure()
-                    onResult("Couldn't start recording \"$title\": ${failure.message ?: "storage unavailable"}")
+                    onResult(vmText(R.string.iptv_vm_rec_start_failed, title, failure.message ?: vmText(R.string.iptv_vm_storage_unavailable)))
                 }
             } finally {
                 startingRecordings.remove(channel.key)
