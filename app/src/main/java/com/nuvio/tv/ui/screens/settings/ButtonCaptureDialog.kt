@@ -151,7 +151,7 @@ internal fun ButtonCaptureDialog(
                                     modifier = Modifier.size(36.dp)
                                 )
                                 Text(
-                                    text = "Listening for remote button press… (${remainingSeconds}s)",
+                                    text = stringResource(R.string.button_mapper_x_listening, remainingSeconds),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = NuvioTheme.colors.TextPrimary
                                 )
@@ -320,8 +320,8 @@ private fun CapturedButtonConfigurationDialog(
 
     NuvioDialog(
         onDismiss = onCancel,
-        title = if (info.isSystemReserved) "System-Reserved Button" else "Configure ${draftMapping.displayName}",
-        subtitle = "Key code: ${info.keyCodeLabel} • Category: ${formatCategoryName(info.descriptor.category)}",
+        title = if (info.isSystemReserved) stringResource(R.string.button_mapper_x_system_reserved_button) else stringResource(R.string.button_mapper_x_configure, draftMapping.displayName),
+        subtitle = stringResource(R.string.button_mapper_x_key_code_category, info.keyCodeLabel, formatCategoryName(info.descriptor.category)),
         width = 600.dp
     ) {
         Column(
@@ -343,14 +343,17 @@ private fun CapturedButtonConfigurationDialog(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "Status: ${formatCapabilityBadge(info.capabilityStatus)}",
+                        text = stringResource(R.string.button_mapper_x_status, formatCapabilityBadge(info.capabilityStatus)),
                         style = MaterialTheme.typography.labelLarge,
                         color = NuvioTheme.colors.TextPrimary,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Available in Nuvio: ${if (info.availableInNuvio) "Yes" else "Unverified"} • " +
-                            "Available Globally: ${if (info.availableGlobally) "Yes" else "Requires Accessibility / Firmware Support"}",
+                        text = stringResource(
+                            R.string.button_mapper_x_availability,
+                            if (info.availableInNuvio) stringResource(R.string.button_mapper_x_yes) else stringResource(R.string.button_mapper_x_unverified),
+                            if (info.availableGlobally) stringResource(R.string.button_mapper_x_yes) else stringResource(R.string.button_mapper_x_needs_support)
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary
                     )
@@ -393,7 +396,7 @@ private fun CapturedButtonConfigurationDialog(
                         DialogOptionCard(
                             title = stringResource(R.string.button_mapper_single_click),
                             subtitle = formatButtonActionLabel(draftMapping.singleAction, installedApps),
-                            trailing = "Edit",
+                            trailing = stringResource(R.string.button_mapper_x_edit),
                             modifier = Modifier.focusRequester(primaryFocusRequester),
                             onClick = { editingPressType = ButtonPressType.SINGLE_PRESS }
                         )
@@ -402,7 +405,7 @@ private fun CapturedButtonConfigurationDialog(
                         DialogOptionCard(
                             title = stringResource(R.string.button_mapper_double_click),
                             subtitle = formatButtonActionLabel(draftMapping.doubleAction, installedApps),
-                            trailing = "Edit",
+                            trailing = stringResource(R.string.button_mapper_x_edit),
                             onClick = { editingPressType = ButtonPressType.DOUBLE_PRESS }
                         )
                     }
@@ -410,15 +413,15 @@ private fun CapturedButtonConfigurationDialog(
                         DialogOptionCard(
                             title = stringResource(R.string.button_mapper_long_press),
                             subtitle = formatButtonActionLabel(draftMapping.longAction, installedApps),
-                            trailing = "Edit",
+                            trailing = stringResource(R.string.button_mapper_x_edit),
                             onClick = { editingPressType = ButtonPressType.LONG_PRESS }
                         )
                     }
                     item {
                         DialogOptionCard(
                             title = stringResource(R.string.button_mapper_save_mapping),
-                            subtitle = "Save ${draftMapping.displayName} assignments to Button Mapper",
-                            trailing = "Confirm",
+                            subtitle = stringResource(R.string.button_mapper_x_save_assignments, draftMapping.displayName),
+                            trailing = stringResource(R.string.button_mapper_x_confirm),
                             highlighted = true,
                             onClick = { onConfirmSave(draftMapping) }
                         )
@@ -492,7 +495,7 @@ internal fun KnownRemoteButtonPickerDialog(
                     }
                     DialogOptionCard(
                         title = descriptor.displayName,
-                        subtitle = descriptor.note ?: "KeyCode ${descriptor.keyCode}",
+                        subtitle = descriptor.note ?: stringResource(R.string.button_mapper_x_key_code, descriptor.keyCode),
                         trailing = "#${descriptor.keyCode}",
                         modifier = modifier,
                         onClick = { onSelectButton(descriptor.keyCode) }
@@ -546,9 +549,9 @@ internal fun ButtonActionPickerDialog(
     }
 
     val pressTitle = when (pressType) {
-        ButtonPressType.SINGLE_PRESS -> "Single Click"
-        ButtonPressType.DOUBLE_PRESS -> "Double Click"
-        ButtonPressType.LONG_PRESS -> "Long Press"
+        ButtonPressType.SINGLE_PRESS -> stringResource(R.string.button_mapper_single_click)
+        ButtonPressType.DOUBLE_PRESS -> stringResource(R.string.button_mapper_double_click)
+        ButtonPressType.LONG_PRESS -> stringResource(R.string.button_mapper_long_press)
     }
 
     val defaultAction = remember(keyCode, pressType) {
@@ -570,7 +573,7 @@ internal fun ButtonActionPickerDialog(
         ) {
             // Other (Do Nothing / Restore Default)
             item(key = "cat_other") {
-                CategorySectionLabel("Other")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_other))
             }
             item(key = "act_none") {
                 DialogOptionCard(
@@ -584,14 +587,14 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_restore_default") {
                 DialogOptionCard(
                     title = stringResource(R.string.button_mapper_restore_default),
-                    subtitle = "Reset to default (${formatButtonActionLabel(defaultAction, installedApps)})",
+                    subtitle = stringResource(R.string.button_mapper_x_reset_to_default, formatButtonActionLabel(defaultAction, installedApps)),
                     onClick = { onSelectAction(ButtonAction.RestoreDefault) }
                 )
             }
 
             // Nuvio Navigation
             item(key = "cat_nuvio_nav") {
-                CategorySectionLabel("Nuvio Navigation")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_nuvio_navigation))
             }
             item(key = "act_top_home") {
                 DialogOptionCard(
@@ -636,7 +639,7 @@ internal fun ButtonActionPickerDialog(
 
             // Profiles
             item(key = "cat_profiles") {
-                CategorySectionLabel("Profiles")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_profiles))
             }
             item(key = "act_profile_switcher") {
                 DialogOptionCard(
@@ -649,7 +652,7 @@ internal fun ButtonActionPickerDialog(
 
             // Launcher
             item(key = "cat_launcher") {
-                CategorySectionLabel("Launcher")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_launcher))
             }
             item(key = "act_open_apps") {
                 DialogOptionCard(
@@ -670,7 +673,7 @@ internal fun ButtonActionPickerDialog(
 
             // Live TV
             item(key = "cat_live_tv") {
-                CategorySectionLabel("Live TV")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_live_tv))
             }
             item(key = "act_live_tv") {
                 DialogOptionCard(
@@ -691,19 +694,19 @@ internal fun ButtonActionPickerDialog(
 
             // Applications
             item(key = "cat_applications") {
-                CategorySectionLabel("Applications")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_applications))
             }
             item(key = "act_launch_app") {
                 val appSubtitle = if (currentAction is ButtonAction.LaunchApp) {
-                    "Currently selected: ${formatButtonActionLabel(currentAction, installedApps)}"
+                    stringResource(R.string.button_mapper_x_currently_selected, formatButtonActionLabel(currentAction, installedApps))
                 } else {
-                    "Choose any installed application on this device"
+                    stringResource(R.string.button_mapper_x_choose_any_app)
                 }
                 DialogOptionCard(
                     title = stringResource(R.string.button_mapper_launch_installed_application),
                     subtitle = appSubtitle,
                     selected = currentAction is ButtonAction.LaunchApp,
-                    trailing = "Browse",
+                    trailing = stringResource(R.string.button_mapper_x_browse),
                     onClick = {
                         onRefreshApps()
                         showAppPicker = true
@@ -713,7 +716,7 @@ internal fun ButtonActionPickerDialog(
 
             // Media
             item(key = "cat_media") {
-                CategorySectionLabel("Media")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_media))
             }
             item(key = "act_media_play_pause") {
                 DialogOptionCard(
@@ -766,7 +769,7 @@ internal fun ButtonActionPickerDialog(
 
             // Android
             item(key = "cat_android") {
-                CategorySectionLabel("Android")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_android))
             }
             item(key = "act_android_settings") {
                 DialogOptionCard(
@@ -907,7 +910,7 @@ internal fun InstalledAppSelectorDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh installed applications",
+                            contentDescription = stringResource(R.string.button_mapper_x_refresh_apps),
                             tint = NuvioTheme.colors.TextPrimary,
                             modifier = Modifier.size(18.dp)
                         )
@@ -929,9 +932,9 @@ internal fun InstalledAppSelectorDialog(
                 ) {
                     Text(
                         text = if (installedApps.isEmpty()) {
-                            "Loading installed applications…"
+                            stringResource(R.string.button_mapper_x_loading_apps)
                         } else {
-                            "No installed applications match \"$searchQuery\"."
+                            stringResource(R.string.button_mapper_x_no_apps_match, searchQuery)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = NuvioTheme.colors.TextSecondary
@@ -1186,13 +1189,4 @@ internal fun DialogOptionCard(
             }
         }
     }
-}
-
-internal fun formatCategoryName(category: RemoteButtonCategory): String = when (category) {
-    RemoteButtonCategory.NAVIGATION -> "Navigation"
-    RemoteButtonCategory.MEDIA -> "Media Controls"
-    RemoteButtonCategory.APP_SHORTCUT -> "App Shortcut Buttons"
-    RemoteButtonCategory.TV_CONTROL -> "TV Controls"
-    RemoteButtonCategory.COLORED -> "Colored Buttons"
-    RemoteButtonCategory.OTHER -> "Other Buttons"
 }

@@ -168,11 +168,11 @@ internal fun ButtonMapperSettingsContent(
                 SettingsActionRow(
                     title = stringResource(R.string.button_mapper_home_default_active),
                     subtitle = if (persistedState.homeCustomizationEnabled) {
-                        "Home mapping was removed. Select to restore default Home button assignments."
+                        stringResource(R.string.button_mapper_x_home_removed)
                     } else {
-                        "Single: Go to Top of Home • Double: Profile Switcher • Long: Not Assigned"
+                        stringResource(R.string.button_mapper_x_home_defaults)
                     },
-                    value = "Restore",
+                    value = stringResource(R.string.button_mapper_x_restore),
                     leadingIcon = Icons.Default.Home,
                     onClick = { viewModel.restoreHomeDefaults() }
                 )
@@ -190,9 +190,9 @@ internal fun ButtonMapperSettingsContent(
                     nativeHomeActive = launcherSetup.isDefaultHome
                 )
                 val statusLabel = when {
-                    !persistedState.masterEnabled -> "Mapper Disabled"
-                    mapping.isHomeButton() && !persistedState.homeCustomizationEnabled -> "Factory Default"
-                    !effectiveMapping.enabled -> "Disabled"
+                    !persistedState.masterEnabled -> stringResource(R.string.button_mapper_x_mapper_disabled)
+                    mapping.isHomeButton() && !persistedState.homeCustomizationEnabled -> stringResource(R.string.button_mapper_x_factory_default)
+                    !effectiveMapping.enabled -> stringResource(R.string.button_mapper_x_disabled)
                     else -> formatCapabilityBadge(capabilityStatus)
                 }
                 val singleLabel = formatButtonActionLabel(
@@ -210,7 +210,7 @@ internal fun ButtonMapperSettingsContent(
 
                 SettingsActionRow(
                     title = effectiveMapping.displayName,
-                    subtitle = "Single: $singleLabel • Double: $doubleLabel • Long: $longLabel",
+                    subtitle = stringResource(R.string.button_mapper_x_single_double_long, singleLabel, doubleLabel, longLabel),
                     value = statusLabel,
                     leadingIcon = iconForRemoteButton(effectiveMapping.keyCode),
                     enabled = persistedState.masterEnabled,
@@ -347,7 +347,7 @@ internal fun ButtonMapperSettingsContent(
         ConfirmButtonMapperActionDialog(
             title = stringResource(R.string.button_mapper_delete_confirm_title),
             message = stringResource(R.string.button_mapper_delete_confirm_message, deleteTarget.displayName),
-            confirmText = "Delete Mapping",
+            confirmText = stringResource(R.string.button_mapper_delete_mapping),
             onConfirm = {
                 viewModel.deleteMapping(deleteTarget.keyCode)
                 pendingDeleteMapping = null
@@ -417,15 +417,15 @@ private fun EditButtonMappingDialog(
     }
 
     val scopeLabel = when (mapping.scope) {
-        ButtonMappingScope.FOREGROUND_AND_GLOBAL -> "In Nuvio & Globally"
-        ButtonMappingScope.FOREGROUND_ONLY -> "Only While Nuvio is Open"
-        ButtonMappingScope.GLOBAL_ONLY -> "Only Outside Nuvio (Global)"
+        ButtonMappingScope.FOREGROUND_AND_GLOBAL -> stringResource(R.string.button_mapper_x_scope_both)
+        ButtonMappingScope.FOREGROUND_ONLY -> stringResource(R.string.button_mapper_x_scope_foreground)
+        ButtonMappingScope.GLOBAL_ONLY -> stringResource(R.string.button_mapper_x_scope_global)
     }
 
     NuvioDialog(
         onDismiss = onDismiss,
-        title = "Edit ${mapping.displayName}",
-        subtitle = "KeyCode ${mapping.keyCode} • $capabilityBadge",
+        title = stringResource(R.string.button_mapper_x_edit_title, mapping.displayName),
+        subtitle = stringResource(R.string.button_mapper_x_key_code_badge, mapping.keyCode, capabilityBadge),
         width = 600.dp
     ) {
         LazyColumn(
@@ -439,7 +439,7 @@ private fun EditButtonMappingDialog(
                 DialogOptionCard(
                     title = stringResource(R.string.button_mapper_single_click),
                     subtitle = formatButtonActionLabel(mapping.singleAction, installedApps),
-                    trailing = "Change",
+                    trailing = stringResource(R.string.button_mapper_x_change),
                     modifier = Modifier.focusRequester(firstFocusRequester),
                     onClick = { selectingPressType = ButtonPressType.SINGLE_PRESS }
                 )
@@ -458,7 +458,7 @@ private fun EditButtonMappingDialog(
                 DialogOptionCard(
                     title = stringResource(R.string.button_mapper_double_click),
                     subtitle = formatButtonActionLabel(mapping.doubleAction, installedApps),
-                    trailing = "Change",
+                    trailing = stringResource(R.string.button_mapper_x_change),
                     onClick = { selectingPressType = ButtonPressType.DOUBLE_PRESS }
                 )
             }
@@ -476,7 +476,7 @@ private fun EditButtonMappingDialog(
                 DialogOptionCard(
                     title = stringResource(R.string.button_mapper_long_press),
                     subtitle = formatButtonActionLabel(mapping.longAction, installedApps),
-                    trailing = "Change",
+                    trailing = stringResource(R.string.button_mapper_x_change),
                     onClick = { selectingPressType = ButtonPressType.LONG_PRESS }
                 )
             }
@@ -494,20 +494,20 @@ private fun EditButtonMappingDialog(
                 DialogOptionCard(
                     title = stringResource(R.string.button_mapper_active_scope),
                     subtitle = scopeLabel,
-                    trailing = "Cycle",
+                    trailing = stringResource(R.string.button_mapper_x_cycle),
                     onClick = onCycleScope
                 )
             }
 
             item(key = "edit_enabled") {
                 DialogOptionCard(
-                    title = if (mapping.enabled) "Disable Mapping" else "Enable Mapping",
+                    title = if (mapping.enabled) stringResource(R.string.button_mapper_x_disable_mapping) else stringResource(R.string.button_mapper_x_enable_mapping),
                     subtitle = if (mapping.enabled) {
-                        "Temporarily disable custom actions for ${mapping.displayName}"
+                        stringResource(R.string.button_mapper_x_disable_for, mapping.displayName)
                     } else {
-                        "Re-enable custom actions for ${mapping.displayName}"
+                        stringResource(R.string.button_mapper_x_enable_for, mapping.displayName)
                     },
-                    trailing = if (mapping.enabled) "Enabled" else "Disabled",
+                    trailing = if (mapping.enabled) stringResource(R.string.button_mapper_x_enabled) else stringResource(R.string.button_mapper_x_disabled),
                     onClick = { onToggleEnabled(!mapping.enabled) }
                 )
             }
@@ -515,14 +515,14 @@ private fun EditButtonMappingDialog(
             item(key = "edit_restore") {
                 DialogOptionCard(
                     title = if (mapping.isHomeButton()) {
-                        "Restore Default Home Assignments"
+                        stringResource(R.string.button_mapper_restore_home_defaults)
                     } else {
-                        "Restore Default Behavior"
+                        stringResource(R.string.button_mapper_x_restore_default_behavior)
                     },
                     subtitle = if (mapping.isHomeButton()) {
-                        "Single: Go to Top of Home • Double: Profile Switcher • Long: Not Assigned"
+                        stringResource(R.string.button_mapper_x_home_defaults)
                     } else {
-                        "Clear all custom actions for ${mapping.displayName}"
+                        stringResource(R.string.button_mapper_x_clear_all_for, mapping.displayName)
                     },
                     onClick = onRestoreDefault
                 )
@@ -531,7 +531,7 @@ private fun EditButtonMappingDialog(
             item(key = "edit_delete") {
                 DialogOptionCard(
                     title = stringResource(R.string.button_mapper_delete_mapping),
-                    subtitle = "Remove ${mapping.displayName} from the configured buttons list",
+                    subtitle = stringResource(R.string.button_mapper_x_remove_from_list, mapping.displayName),
                     onClick = onRequestDelete
                 )
             }
