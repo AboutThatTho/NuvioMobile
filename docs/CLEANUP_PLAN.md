@@ -1188,7 +1188,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       seconds. `DeadLinkOverlay` and `dead_link_body` are Nuvio One's; the card shows when the link's whole length
       is short (`PlaybackLinkCheck.onDuration`). Left alone (merge policy).
 - [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
-- [ ] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
+- [x] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
+      Decided Dec 14: open Home on the first content row. Done (`HomeStartRow.kt`): the start row skips Live TV
+      rows and the Apps row, and if the Apps row took focus before the poster rows loaded, focus moves to the first
+      poster row when it arrives, unless the user has moved off the first app. Checked on the emulator (fresh app
+      id): opens on Popular - Movie with the hero; Up reaches the Apps row and stays there.
       Checked Dec 14 on a fresh install (separate app id): by design, not a fault. While an app has focus the
       Apps-row backdrop (`AppsRowBackdrop.kt`, default: the dim glow) covers the hero, and on a fresh install the
       Apps row is the first row, so Home opens on it. Options for the user: open Home on the first content row,
