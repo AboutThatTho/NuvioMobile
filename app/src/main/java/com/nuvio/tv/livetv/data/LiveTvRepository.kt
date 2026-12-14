@@ -2435,6 +2435,9 @@ class LiveTvRepository @Inject constructor(
     private fun statusText(id: Int, vararg args: Any): String =
         context.withAppLocale().getString(id, *args)
 
+    /** A context in the app's chosen language, for labels built outside the screens. */
+    fun localeContext(): Context = context.withAppLocale()
+
     /** Notice text in the app's chosen language, for the Live TV view model. */
     fun text(id: Int, vararg args: Any): String = statusText(id, *args)
 
