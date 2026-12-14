@@ -788,12 +788,20 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         Dec 13) and passes alone: a timing flake under load, not from these changes.
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
+  - [x] Button Mapper (`fd1c85dfb`): about 90 places in ButtonMapperScreen and ButtonCaptureDialog, and the action,
+        status and category labels (moved out of the ViewModel into `ButtonMapperLabels.kt`); 69 new strings.
+  - [x] Scan again Dec 14: what's left in our files is data (league and network names, SQL, log lines), not UI.
+        Left on purpose: `SideMenuSettingsContent.kt` (about 50 descriptions) is an upstream file with our changes
+        on top, so its text stays for the merge policy.
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
   - [x] Checked Dec 13 with a uiautomator dump (focusable nodes with no text and no label): the guide, its header
         buttons, the side menu and Sports have none.
   - [x] Live TV player (`d16db227a`): the full-screen view that holds the focus is named (channel, show), and
         the info bar's icon buttons (play/pause, 30 s back/forward, sources, pin, bell, backups, settings, back)
         have labels.
+  - [x] Dec 14, same check on Home, Calendar, Recordings, Multiview, OneTube and Music. Home: the Live TV row's
+        one-pixel focus spot had no name; it now reads "Live TV" (`81bab7778`). Music: only the cards cut off at the
+        bottom edge (upstream, noted above). The rest have none.
 - [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape. (Overscan below;
       the rest checked.)
   - [ ] Overscan: the 5% safe area is 96 px a side and 54 px top and bottom at 1080p. The guide starts 112 px in on
