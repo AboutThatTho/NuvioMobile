@@ -27,7 +27,10 @@ object SentryInitializer {
     fun start(application: Application, settings: SentrySettingsDataStore) {
         if (started) return
         started = true
-        // The first value arrives through the collector below, so startup doesn't wait on a DataStore read.
+        val initialEnabled = runBlocking(Dispatchers.IO) {
+            settings.enabled.first()
+        }
+        applyEnabled(application, initialEnabled)
         scope.launch {
             settings.enabled.distinctUntilChanged().collect { enabled ->
                 applyEnabled(application, enabled)

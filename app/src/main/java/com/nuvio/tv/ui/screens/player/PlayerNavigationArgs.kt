@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.lifecycle.SavedStateHandle
+import com.nuvio.tv.domain.model.toStreamClearKeys
 import org.json.JSONArray
 import java.net.URLDecoder
 
@@ -39,13 +40,12 @@ internal data class PlayerNavigationArgs(
     val profileId: Int?,
     val audioDelayMs: Int? = null,
     val audioDelayLanguage: String? = null,
-    val audioSlaveUrl: String? = null,
-    val youtubeLive: Boolean = false,
+    val youtubeLive: Boolean = false, // OneTube
     val fromLinkCache: Boolean = false,
-    /** A saved download playing from disk. Only then is the engine chosen by file type. */
-    val localDownload: Boolean = false,
     /** The source was picked by auto source selection (or reused from the link cache). */
-    val autoPlayNav: Boolean = false
+    val autoPlayNav: Boolean = false,
+    val streamType: String? = null,
+    val clearKeys: String? = null
 ) {
     val torrentTrackers: List<String>
         get() {
@@ -73,19 +73,7 @@ internal data class PlayerNavigationArgs(
             }
 
             return PlayerNavigationArgs(
-                // A local file arrives as a bare path (see Screen.Player.createRoute): a file://
-                // URI cannot survive a nav argument, because the router percent-decodes it and a
-                // %20 in a saved filename becomes a literal space. The scheme is put back here,
-                // once, so everything downstream only ever sees a real URI.
-                streamUrl = (savedStateHandle.get<String>("streamUrl") ?: "").let { raw ->
-                    if (savedStateHandle.get<String>("fileLocal")?.toBooleanStrictOrNull() == true &&
-                        raw.isNotEmpty() && !raw.startsWith("file://", ignoreCase = true)
-                    ) {
-                        "file://$raw"
-                    } else {
-                        raw
-                    }
-                },
+                streamUrl = savedStateHandle.get<String>("streamUrl") ?: "",
                 title = decodedOrNull("title") ?: "",
                 streamName = decodedOrNull("streamName"),
                 year = decodedOrNull("year"),
@@ -120,11 +108,12 @@ internal data class PlayerNavigationArgs(
                 profileId = savedStateHandle.get<String>("profileId")?.toIntOrNull(),
                 audioDelayMs = savedStateHandle.get<String>("audioDelayMs")?.toIntOrNull(),
                 audioDelayLanguage = decodedOrNull("audioDelayLanguage"),
-                audioSlaveUrl = savedStateHandle.get<String>("audioSlaveUrl")?.takeIf { it.isNotEmpty() },
                 youtubeLive = savedStateHandle.get<String>("youtubeLive")?.toBooleanStrictOrNull() == true,
                 fromLinkCache = savedStateHandle.get<String>("fromLinkCache")?.toBooleanStrictOrNull() == true,
-                localDownload = savedStateHandle.get<String>("localDownload")?.toBooleanStrictOrNull() == true,
-                autoPlayNav = savedStateHandle.get<String>("autoPlayNav")?.toBooleanStrictOrNull() == true
+                autoPlayNav = savedStateHandle.get<String>("autoPlayNav")?.toBooleanStrictOrNull() == true,
+                streamType = decodedOrNull("streamType"),
+                // Re-normalized: the route is restored from saved state.
+                clearKeys = decodedOrNull("clearKeys").toStreamClearKeys()
             )
         }
     }

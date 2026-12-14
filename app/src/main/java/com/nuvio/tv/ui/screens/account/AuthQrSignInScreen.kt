@@ -102,10 +102,10 @@ fun AuthQrSignInScreen(
     val fullAccount = uiState.authState as? AuthState.FullAccount
     val isSignedIn = fullAccount != null
     val isOnboardingMode = onContinue != null
-    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: email and password on a phone, no QR
+    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Email and password on a phone, no QR
     val useEmailLogin = viewModel.usesEmailPasswordLogin || phoneView
     val useQrLogin = !useEmailLogin
-    var linkRequested by remember { mutableStateOf(false) } // Fork: phone "Sign In with Link"
+    var linkRequested by remember { mutableStateOf(false) } // Phone "Sign In with Link"
     val isApproved = remember(uiState.qrLoginStatus) {
         uiState.qrLoginStatus?.contains("approved", ignoreCase = true) == true
     }
@@ -136,7 +136,7 @@ fun AuthQrSignInScreen(
     BackHandler {
         leaveAuthScreen()
     }
-    // Fork: the first-run phone setup offers this sign-in (its link) and Skip on the phone (PhoneSignInBridge).
+    // The first-run phone setup offers this sign-in (its link) and Skip on the phone (PhoneSignInBridge).
     com.nuvio.tv.core.launcher.PhoneSignInBridge.Hook(uiState.qrLoginUrl, isSignedIn, isOnboardingMode) { continueFromAuthScreen() }
 
     DisposableEffect(Unit) {
@@ -383,7 +383,7 @@ private fun AuthQrLoginPane(
                 onSignIn = onSignIn,
                 initialFocusRequester = initialFocusRequester
             )
-            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: sign in with a link, like Nuvio
+            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Sign in with a link, like Nuvio
                 Spacer(modifier = Modifier.height(20.dp))
                 MobileLinkSignIn(uiState, linkRequested, onStartLink, onCancelLink)
             }
@@ -401,7 +401,7 @@ private fun AuthQrLoginPane(
                     onClick = onRefreshOrSignOut,
                     enabled = !uiState.isLoading,
                     modifier = (if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier)
-                        .mobileTap(onClick = { if (!uiState.isLoading) onRefreshOrSignOut() }), // Fork: a finger tap in the mobile view
+                        .mobileTap(onClick = { if (!uiState.isLoading) onRefreshOrSignOut() }), // A finger tap in the mobile view
                     colors = ButtonDefaults.colors(
                         containerColor = AuthSecondaryButtonBackground,
                         focusedContainerColor = Color.White,
@@ -431,7 +431,7 @@ private fun AuthQrLoginPane(
                     Modifier.focusRequester(initialFocusRequester)
                 } else {
                     Modifier
-                }).mobileTap(onBackOrContinue), // Fork: a finger tap in the mobile view
+                }).mobileTap(onBackOrContinue), // A finger tap in the mobile view
                 colors = ButtonDefaults.colors(
                     containerColor = AuthSecondaryButtonBackground,
                     focusedContainerColor = Color.White,
@@ -531,7 +531,7 @@ private fun AuthEmailLoginForm(
         Button(
             onClick = submit,
             enabled = canSignIn,
-            modifier = Modifier.fillMaxWidth().mobileTap(onClick = { if (canSignIn) submit() }), // Fork: a finger tap in the mobile view
+            modifier = Modifier.fillMaxWidth().mobileTap(onClick = { if (canSignIn) submit() }), // A finger tap in the mobile view
             colors = ButtonDefaults.colors(
                 containerColor = Color.White,
                 focusedContainerColor = Color.White,
@@ -650,7 +650,7 @@ private fun AuthQrManualCodeDetails(
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.auth_qr_manual_instruction, displayVerificationUri(displayUri)),
-                modifier = Modifier.mobileOpenLink(displayUri), // Fork: tap opens the link in the mobile view
+                modifier = Modifier.mobileOpenLink(displayUri), // Tap opens the link in the mobile view
                 style = MaterialTheme.typography.bodyMedium,
                 color = AuthTextSecondary,
                 textAlign = TextAlign.Center

@@ -11,10 +11,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
 
 /**
- * Launcher: settings, notifications and TV inputs at the top right of Home, and the two panels they open.
+ * Settings, notifications and TV inputs at the top right of Home, and the two panels they open.
  * `HomeScreen` makes one call to this from inside its content `Box`; the state lives here, not in `HomeScreen`.
  * Downloads is no longer here: Nuvio One moved it into Library. Home (the Home key, [scrollToTopTrigger]) closes the panels.
  */
@@ -30,12 +29,12 @@ fun BoxScope.LauncherHomeOverlays(
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
     var settingsDrawerInApps by remember { mutableStateOf(false) }
     // A remote button mapped to "Open Apps": the panel opens on its apps list.
-    val gearAppsRequested by com.nuvio.tv.core.launcher.GearPanelRequest.pending.collectAsState()
-    LaunchedEffect(gearAppsRequested) {
-        if (!gearAppsRequested) return@LaunchedEffect
+    val gearRequested by com.nuvio.tv.core.launcher.GearPanelRequest.pending.collectAsState()
+    LaunchedEffect(gearRequested) {
+        val opens = gearRequested ?: return@LaunchedEffect
         com.nuvio.tv.core.launcher.GearPanelRequest.consume()
         showNotificationsDrawer = false
-        settingsDrawerInApps = true
+        settingsDrawerInApps = opens == com.nuvio.tv.core.launcher.GearPanelRequest.Opens.APPS
         showSettingsDrawer = true
     }
 
@@ -48,7 +47,7 @@ fun BoxScope.LauncherHomeOverlays(
         }
     }
 
-    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no top bar in the mobile view
+    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No top bar in the mobile view
         HomeTopBarHeader(
             onNotificationsClick = { showNotificationsDrawer = true },
             onSettingsClick = { settingsDrawerInApps = false; showSettingsDrawer = true },

@@ -11,7 +11,6 @@ import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.resolveContentLanguage
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.data.local.AudioLanguageOption
-import com.nuvio.tv.livetv.ondemand.VodHomeIds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -19,9 +18,6 @@ import kotlinx.coroutines.launch
 
 internal fun PlayerRuntimeController.fetchMetaDetails(id: String?, type: String?) {
     if (id.isNullOrBlank() || type.isNullOrBlank()) return
-    // Provider-only On Demand IDs are not catalog-addon IDs. Looking them up here returns the
-    // addon's raw validation error instead of useful player metadata.
-    if (VodHomeIds.isOnDemandContentId(id)) return
 
     metaFetchJob = scope.launch {
         when (
@@ -65,6 +61,9 @@ internal fun PlayerRuntimeController.initializeCloudPlaybackSequence() {
 internal fun PlayerRuntimeController.applyMetaDetails(meta: Meta) {
     metaVideos = meta.videos
     metaGenres = meta.genres
+    watchStatsActivity?.let { activity ->
+        if (activity.genres != meta.genres) watchStatsActivity = activity.copy(genres = meta.genres)
+    }
     metaCountry = meta.country
     // Fill in content language from meta if not provided via navigation args.
     if (contentLanguage == null) {
@@ -341,22 +340,6 @@ private fun PlayerRuntimeController.applyRecomputedNextEpisode(
     }
 }
 
-private const val THROUGHPUT_SAMPLE_INTERVAL_MS = 10_000L
-private var lastThroughputSampleMs = 0L
-
-/** Records how fast this source is delivering data, while the picture is playing and not waiting on the network. */
-private fun PlayerRuntimeController.sampleThroughput() {
-    val meter = throughputMeter ?: return
-    val state = _uiState.value
-    if (!state.isPlaying || state.isBuffering) return
-    val now = android.os.SystemClock.elapsedRealtime()
-    if (now - lastThroughputSampleMs < THROUGHPUT_SAMPLE_INTERVAL_MS) return
-    lastThroughputSampleMs = now
-    val bps = meter.bitrateEstimate
-    if (bps <= 0L) return
-    com.nuvio.tv.core.player.StreamThroughputStore.record(currentAddonName, bps / 1_000_000.0)
-}
-
 internal fun PlayerRuntimeController.resetPostPlayOverlayState(clearEpisode: Boolean = false) {
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = null
@@ -374,10 +357,26 @@ internal fun PlayerRuntimeController.resetPostPlayOverlayState(clearEpisode: Boo
     }
 }
 
+private const val THROUGHPUT_SAMPLE_INTERVAL_MS = 10_000L
+private var lastThroughputSampleMs = 0L
+
+/** Records how fast this source is delivering data, while the picture is playing and not waiting on the network. */
+private fun PlayerRuntimeController.sampleThroughput() {
+    val meter = throughputMeter ?: return
+    val state = _uiState.value
+    if (!state.isPlaying || state.isBuffering) return
+    val now = android.os.SystemClock.elapsedRealtime()
+    if (now - lastThroughputSampleMs < THROUGHPUT_SAMPLE_INTERVAL_MS) return
+    lastThroughputSampleMs = now
+    val bps = meter.bitrateEstimate
+    if (bps <= 0L) return
+    com.nuvio.tv.core.player.StreamThroughputStore.record(currentAddonName, bps / 1_000_000.0)
+}
+
 internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionMs: Long, durationMs: Long) {
     if (_playbackTimeline.value.isLive) return
-    // A link far shorter than its title is a placeholder: mark it so Play best skips it next time.
-    // The card offers the next best source; the link stays marked, so Play best skips it too.
+    // A link far shorter than its title is a placeholder: it's marked so Best quality skips it next time,
+    // and the card offers the next best source.
     if (com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
     sampleThroughput()
     if (!hasRenderedFirstFrame) return
@@ -399,6 +398,8 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
         endDetectionArmed = true
     }
     if (!_uiState.value.error.isNullOrBlank()) return
+    // The end of a disc extra is not the episode's.
+    if (isPlayingDiscExtra()) return
 
     val state = _uiState.value
     if (state.nextEpisode == null || nextEpisodeVideo == null) {
@@ -425,7 +426,13 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
         )
         val shouldPreloadByEnd = effectiveDuration > 0L &&
             (effectiveDuration - positionMs) <= preloadLeadMs
-        if (shouldPreloadByCard || shouldPreloadByEnd) {
+        val postCreditsSkipStartMs = PlayerNextEpisodeRules.postCreditsSkipStartMs(
+            skipIntervals = skipIntervals,
+            durationMs = effectiveDuration
+        )
+        val shouldPreloadByPostCreditsSkip = postCreditsSkipStartMs != null &&
+            positionMs + preloadLeadMs >= postCreditsSkipStartMs
+        if (shouldPreloadByCard || shouldPreloadByEnd || shouldPreloadByPostCreditsSkip) {
             preloadNextEpisodeSources()
         }
     }
@@ -551,6 +558,8 @@ private fun SkipInterval.autoSkipKey(): String =
 
 internal fun PlayerRuntimeController.tryShowParentalGuide() {
     val state = _uiState.value
+    if (!state.isPlaying || state.playbackEnded) return
+    if (isUsingMpvEngine() && (!hasRenderedFirstFrame || state.isBuffering)) return
     if (!state.parentalGuideHasShown && state.parentalWarnings.isNotEmpty() && !playbackStartedForParentalGuide) {
         playbackStartedForParentalGuide = true
         _uiState.update { it.copy(showParentalGuide = true, parentalGuideHasShown = true) }

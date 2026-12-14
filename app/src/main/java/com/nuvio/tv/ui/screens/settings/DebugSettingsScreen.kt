@@ -304,7 +304,7 @@ private fun DebugToggleCard(
 ) {
     Card(
         onClick = { onToggle(!checked) },
-        modifier = Modifier.mobileTap(onClick = { onToggle(!checked) }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onToggle(!checked) }) // A finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.Switch
@@ -370,7 +370,7 @@ private fun DebugActionCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -415,7 +415,7 @@ private fun DebugDialogButton(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(

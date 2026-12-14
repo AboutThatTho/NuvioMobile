@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.AVAILABLE_SUBTITLE_LANGUAGES
 import com.nuvio.tv.data.local.LibassRenderScale
@@ -74,10 +73,16 @@ internal fun PlaybackSubtitlesSection(
     )
     SettingsToggleRow(
         title = stringResource(R.string.sub_show_only_preferred_languages),
-        subtitle = stringResource(R.string.sub_show_only_preferred_languages_desc),
-        checked = style.showOnlyPreferredLanguages,
-        onToggle = { onUpdate { setSubtitleShowOnlyPreferredLanguages(!style.showOnlyPreferredLanguages) } },
-        enabled = enabled
+        subtitle = stringResource(
+            if (style.hasPreferredSubtitleLanguage) {
+                R.string.sub_show_only_preferred_languages_desc
+            } else {
+                R.string.sub_show_only_preferred_languages_needs_language
+            }
+        ),
+        checked = style.filtersToPreferredLanguages,
+        onToggle = { onUpdate { setSubtitleShowOnlyPreferredLanguages(!style.filtersToPreferredLanguages) } },
+        enabled = enabled && style.hasPreferredSubtitleLanguage
     )
     SettingsToggleRow(
         title = stringResource(R.string.sub_strip_sdh),

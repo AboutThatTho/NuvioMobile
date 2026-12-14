@@ -22,19 +22,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
-
-      # Nuvio One's native parts (DVR, Usenet) build with this NDK and CMake 3.22.1, which the runner image lacks.
-      - name: Set up Android NDK and CMake
-        run: |
-          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
+      # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
+      - name: Set up the Android build
+        uses: ./.github/actions/android-setup
 
       - name: Prepare local properties
         env:

@@ -1,4 +1,4 @@
-# One click: Brock's newest version branch + his dev + the latest Nuvio One release + the branch you run it from,
+# One click: Brock's newest version branch + his dev + the branch you run it from,
 # checked, pushed to Brock's repo as prep/<version> and sent as a pull request into dev. His "PR Full Debug Build"
 # posts the test APK on the PR; he releases with his Release workflow (steps are in the PR description).
 # Run it from your work branch ("Use workflow from"). Claude (your subscription) runs only on a conflict or a
@@ -18,7 +18,6 @@ permissions:
 
 env:
   BROCK: Br0ck25/NuvioTVLauncher
-  NUVIO_ONE: zoga2o3-ops/Nuvio-One
 
 jobs:
   ship:
@@ -29,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          # Pushing a branch that brings in Nuvio One's workflow files needs the workflow scope.
+          # Pushing a branch that changes workflow files needs the workflow scope.
           token: ${{ secrets.LAUNCHER_PR_TOKEN }}
 
       # Conflicts resolved once are replayed by git (rerere) on every later run.
@@ -39,20 +38,11 @@ jobs:
           key: rr-cache-${{ github.run_id }}
           restore-keys: rr-cache-
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
+      # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
+      - name: Set up the Android build
+        uses: ./.github/actions/android-setup
 
-      # Nuvio One's native parts (DVR, Usenet) build with this NDK and CMake 3.22.1, which the runner image lacks.
-      - name: Set up Android NDK and CMake
-        run: |
-          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
-
-      - name: Brock's newest version branch, his dev, and the latest Nuvio One release
+      - name: Brock's newest version branch and his dev
         id: setup
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,7 +52,6 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git config rerere.enabled true
           git config rerere.autoupdate true
-          bash scripts/setup-merge-drivers.sh
           target=$(git ls-remote --heads "https://github.com/$BROCK.git" | sed 's#.*refs/heads/##' \
             | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           [ -n "$target" ] || { echo "::error::No version branch (like 1.2.5) in $BROCK."; exit 1; }
@@ -70,17 +59,9 @@ jobs:
             "+refs/heads/dev:refs/remotes/brock/dev"
           branch="prep/$target"
           git switch -C "$branch" "brock/$target"
-          base=$(cut -d' ' -f2 NUVIO_ONE_BASE)
-          latest=$(gh api "repos/$NUVIO_ONE/releases?per_page=30" --jq '.[] | select(.draft == false) | .tag_name' \
-            | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -1)
-          nuvio=""
-          if [ -n "$latest" ] && [ "$latest" != "$base" ] && [ "$(printf '%s\n%s\n' "$base" "$latest" | sort -V | tail -1)" = "$latest" ]; then
-            nuvio="$latest"
-          fi
           echo "target=$target" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
-          echo "nuvio=$nuvio" >> "$GITHUB_OUTPUT"
-          echo "Target $BROCK@$target; Nuvio One base $base, latest ${latest:-?}; work branch $WORK" >> "$GITHUB_STEP_SUMMARY"
+          echo "Target $BROCK@$target; work branch $WORK" >> "$GITHUB_STEP_SUMMARY"
 
       # The pull request goes into dev, so anything on dev that the version branch lacks comes in first.
       - name: Merge Brock's dev
@@ -108,40 +89,6 @@ jobs:
 
       - name: Finish the dev merge
         if: steps.dev.outputs.conflict == 'true'
-        run: |
-          if git grep -nE '^(<<<<<<<|>>>>>>>) ' --cached; then echo "::error::Conflict markers left."; exit 1; fi
-          git commit --no-edit
-
-      - name: Merge Nuvio One
-        id: nuvio
-        if: steps.setup.outputs.nuvio != ''
-        env:
-          TAG: ${{ steps.setup.outputs.nuvio }}
-        run: |
-          git fetch --no-tags "https://github.com/$NUVIO_ONE.git" "+refs/tags/$TAG:refs/tags/$TAG"
-          if git merge --no-edit -m "Merge Nuvio One $TAG" "refs/tags/$TAG"; then exit 0; fi
-          # rerere may have resolved everything already.
-          if [ -z "$(git diff --name-only --diff-filter=U)" ]; then git commit --no-edit; exit 0; fi
-          echo "conflict=true" >> "$GITHUB_OUTPUT"
-
-      - name: Claude resolves the Nuvio One conflicts
-        if: steps.nuvio.outputs.conflict == 'true'
-        uses: anthropics/claude-code-action@v1
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ github.token }}
-          prompt: |
-            A git merge stopped on conflicts (`git diff --name-only --diff-filter=U`). Resolve every one per
-            LAUNCHER_RULES.md section 5: take the incoming Nuvio One / Brock version, then re-apply our hook as
-            LAUNCHER_TOUCHPOINTS.md describes it. Wholly-ours files keep ours. Remove all markers, `git add` each
-            file, don't commit. Change nothing outside the conflicts. At the end, list each file and what you kept.
-          claude_args: |
-            --model claude-sonnet-5-5
-            --max-turns 40
-            --allowedTools "Bash,Read,Edit,Write,Glob,Grep"
-
-      - name: Finish the Nuvio One merge
-        if: steps.nuvio.outputs.conflict == 'true'
         run: |
           if git grep -nE '^(<<<<<<<|>>>>>>>) ' --cached; then echo "::error::Conflict markers left."; exit 1; fi
           git commit --no-edit
@@ -177,17 +124,7 @@ jobs:
           if git grep -nE '^(<<<<<<<|>>>>>>>) ' --cached; then echo "::error::Conflict markers left."; exit 1; fi
           git commit --no-edit
 
-      - name: Record the Nuvio One base
-        if: steps.setup.outputs.nuvio != ''
-        env:
-          TAG: ${{ steps.setup.outputs.nuvio }}
-        run: |
-          echo "$(git rev-parse "refs/tags/$TAG^{commit}") $TAG" > NUVIO_ONE_BASE
-          python3 scripts/gen_map.py
-          git add -f NUVIO_ONE_BASE docs/MAP.md
-          git commit -m "Nuvio One base $TAG; regenerate code map" || true
-
-      # Up to three quick checks (code map, touchpoints, Kotlin compile); Claude fixes between them.
+      # Up to three quick checks (code map, Kotlin compile); Claude fixes between them.
       - name: Quick check 1
         id: q1
         continue-on-error: true
@@ -201,9 +138,7 @@ jobs:
           github_token: ${{ github.token }}
           prompt: |
             `bash scripts/launcher_quick_check.sh` failed after merging; its output is in quick.log (read the end).
-            Fix the cause with the smallest change, following CLAUDE.md, LAUNCHER_RULES.md and LAUNCHER_TOUCHPOINTS.md.
-            A touchpoint failure from a merge shifting our recorded hooks: re-check the hook, update its
-            LAUNCHER_TOUCHPOINTS.md entry if needed, then run `python3 scripts/check_touchpoints.py --update`.
+            Fix the cause with the smallest change, following CLAUDE.md and LAUNCHER_RULES.md.
             Code map out of date: run `python3 scripts/gen_map.py`. Don't commit. Say what you changed and why.
           claude_args: |
             --model claude-sonnet-5-5
@@ -228,9 +163,7 @@ jobs:
           github_token: ${{ github.token }}
           prompt: |
             `bash scripts/launcher_quick_check.sh` failed after merging; its output is in quick.log (read the end).
-            Fix the cause with the smallest change, following CLAUDE.md, LAUNCHER_RULES.md and LAUNCHER_TOUCHPOINTS.md.
-            A touchpoint failure from a merge shifting our recorded hooks: re-check the hook, update its
-            LAUNCHER_TOUCHPOINTS.md entry if needed, then run `python3 scripts/check_touchpoints.py --update`.
+            Fix the cause with the smallest change, following CLAUDE.md and LAUNCHER_RULES.md.
             Code map out of date: run `python3 scripts/gen_map.py`. Don't commit. Say what you changed and why.
           claude_args: |
             --model claude-sonnet-5-5
@@ -250,7 +183,6 @@ jobs:
           GH_TOKEN: ${{ secrets.LAUNCHER_PR_TOKEN }}
           BRANCH: ${{ steps.setup.outputs.branch }}
           TARGET: ${{ steps.setup.outputs.target }}
-          NUVIO: ${{ steps.setup.outputs.nuvio }}
         run: |
           git push -f "https://github.com/$BROCK.git" "HEAD:refs/heads/$BRANCH"
-          bash scripts/launcher_send_pr.sh "$BRANCH" "$TARGET" "$NUVIO"
+          bash scripts/launcher_send_pr.sh "$BRANCH" "$TARGET"

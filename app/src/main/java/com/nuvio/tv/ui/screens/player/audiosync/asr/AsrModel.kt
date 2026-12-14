@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 internal object AsrModel {
     const val TOKENS = "tokens.txt"
-    const val DOWNLOAD_MB = 74 + 10 // Launcher: + the speech engine (SherpaRuntime)
+    const val DOWNLOAD_MB = 74 + 10 // + the speech engine (SherpaRuntime)
 
     private const val ONNX_VERSION = "gigaspeech-2023-12-12"
     private const val ORT_VERSION = "$ONNX_VERSION-ort-v1"
@@ -86,7 +86,7 @@ internal object AsrModel {
     }
 
     fun isReady(context: Context): Boolean =
-        com.nuvio.tv.launcher.SherpaRuntime.isReady(context) && ( // Launcher: the speech engine is downloaded too
+        com.nuvio.tv.launcher.SherpaRuntime.isReady(context) && ( // The speech engine is downloaded too
         AsrModelFiles.isComplete(ortDirectory(context), AsrModelFiles.optimized) ||
             AsrModelFiles.isComplete(onnxDirectory(context), AsrModelFiles.legacy))
 
@@ -98,7 +98,7 @@ internal object AsrModel {
     private fun publish(context: Context, progress: Float = 0f, error: String? = null) {
         SubtitleSyncStatus.publishSpeechModel(
             SpeechModelState(
-                supported = com.nuvio.tv.launcher.SherpaRuntime.supported(), // Launcher: ARM TVs (the engine is downloaded per chip type)
+                supported = com.nuvio.tv.launcher.SherpaRuntime.supported(), // ARM TVs (the engine is downloaded per chip type)
                 sizeMb = DOWNLOAD_MB,
                 downloaded = isReady(context),
                 downloading = downloading.get(),
@@ -122,7 +122,7 @@ internal object AsrModel {
         var error: String? = null
         try {
             publish(context)
-            // Launcher: the speech engine first (about 10 MB), from sherpa-onnx's own release.
+            // The speech engine first (about 10 MB), from sherpa-onnx's own release.
             val engineBytes = com.nuvio.tv.launcher.SherpaRuntime.missingBytes(context).coerceAtLeast(1)
             com.nuvio.tv.launcher.SherpaRuntime.download(context) { publish(context, progress = 0.12f * it / engineBytes) }?.let { error = it; return false }
             val ortHost = ORT_DOWNLOAD

@@ -68,20 +68,9 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "number=$N" >> "$GITHUB_OUTPUT"
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
-
-      # The DV7 bridge is native code. The build asks for this NDK version, so make
-      # sure the runner has it instead of relying on the image.
-      - name: Set up Android NDK
-        run: |
-          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1"
+      # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
+      - name: Set up the Android build
+        uses: ./.github/actions/android-setup
 
       - name: Write app keys
         env:

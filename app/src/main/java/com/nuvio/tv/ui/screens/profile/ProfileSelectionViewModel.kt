@@ -200,13 +200,12 @@ class ProfileSelectionViewModel @Inject constructor(
         viewModelScope.launch {
             _isCreating.value = true
             val result = try {
-                val profile = profileManager.createProfile(
+                val profile = profileSyncService.createProfile(
                     name = name,
                     avatarColorHex = avatarColorHex,
                     avatarId = avatarId
                 )
                 if (profile != null) {
-                    profileSyncService.pushToRemote()
                     copyFromProfileId?.let { sourceProfileId ->
                         copyLiveTvChoices(sourceProfileId, profile.id, keepMatched)
                     }
@@ -296,7 +295,6 @@ class ProfileSelectionViewModel @Inject constructor(
     fun deleteProfile(id: Int) {
         viewModelScope.launch {
             runCatching { liveTvPreferences.stopMatching(id, keepCopy = false) }
-            liveTvPreferences.removeProfileData(id)
             profileManager.deleteProfile(id)
             profileSyncService.deleteProfileData(id)
             profileSyncService.pushToRemote()

@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -60,21 +59,18 @@ import android.widget.Toast
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import com.nuvio.tv.core.profile.ProfileLocale
+import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
-import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.accentBrush
@@ -263,7 +259,7 @@ fun ThemeSettingsContent(
                 }
             }
 
-            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // Fork: a phone has one settings look
+            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // A phone has one settings look
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_settings_style),
@@ -271,7 +267,7 @@ fun ThemeSettingsContent(
             ) {
                 val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
                     ?: SettingsUiStyle.entries.first()
-                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: stacked in the mobile view
+                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Stacked in the mobile view
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -312,8 +308,6 @@ fun ThemeSettingsContent(
                     }
                 }
             }
-
-            SectionScalingSettingsCard()
 
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -395,8 +389,9 @@ fun ThemeSettingsContent(
             onOptionSelected = { tag ->
                 val previousTag = selectedTag
                 val newTag = tag ?: ""
-                // Saved for the active profile only.
-                ProfileLocale.setTag(context, newTag)
+                context.getSharedPreferences("app_locale", android.content.Context.MODE_PRIVATE)
+                    .edit().putString("locale_tag", newTag).apply()
+                LocaleCache.localeTag = newTag
                 selectedTag = tag
                 showLanguageDialog = false
                 if (previousTag != tag) {
@@ -462,7 +457,7 @@ private fun ThemeSwatchChip(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .width(96.dp)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
@@ -536,7 +531,7 @@ private fun SettingsStyleOptionCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {

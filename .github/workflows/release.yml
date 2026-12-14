@@ -67,25 +67,9 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
-      # The native code needs these. The DV7 bridge and the VPN HTTP tunnel (vpn-android) are built with the Android NDK,
-      # and the tunnel is Go compiled with CGO. Install the exact versions the build asks for instead of relying on the runner image.
-      - name: Set up Android NDK
-        run: |
-          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1"
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: vpn-android/native/go.mod
-          # Keeps Go's downloaded modules and compiled packages between runs (the tunnel is built for four CPU types).
-          cache: true
-          cache-dependency-path: vpn-android/native/go.sum
+      # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
+      - name: Set up the Android build
+        uses: ./.github/actions/android-setup
 
       # The app's keys. Starts from the LOCAL_PROPERTIES_BASE64 secret (a base64 copy of local.properties:
       # the Nuvio sign-in server and the other service keys), then any individual secret below replaces
@@ -108,7 +92,6 @@ jobs:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-          SPOTIFY_LINK_BASE_URL: ${{ secrets.SPOTIFY_LINK_BASE_URL }}
           IMDB_RATINGS_API_BASE_URL: ${{ secrets.IMDB_RATINGS_API_BASE_URL }}
           IMDB_TAPFRAME_API_BASE_URL: ${{ secrets.IMDB_TAPFRAME_API_BASE_URL }}
           INTRODB_API_URL: ${{ secrets.INTRODB_API_URL }}
@@ -157,8 +140,6 @@ jobs:
           set_prop LASTFM_API_KEY "$LASTFM_API_KEY"
           set_prop LASTFM_SECRET "$LASTFM_SECRET"
           set_prop SPOTIFY_CLIENT_ID "$SPOTIFY_CLIENT_ID"
-          # The phone page for Spotify linking is served by this repo's GitHub Pages (site/spotify-link).
-          set_prop SPOTIFY_LINK_BASE_URL "${SPOTIFY_LINK_BASE_URL:-https://br0ck25.github.io/NuvioTVLauncher/spotify-link}"
           set_prop IMDB_RATINGS_API_BASE_URL "$IMDB_RATINGS_API_BASE_URL"
           set_prop IMDB_TAPFRAME_API_BASE_URL "$IMDB_TAPFRAME_API_BASE_URL"
           set_prop DEBUG_REPORT_DISCORD_WEBHOOK "$DEBUG_REPORT_DISCORD_WEBHOOK"
@@ -198,7 +179,7 @@ jobs:
           ALLOW_MISSING_RELEASE_KEYS: 'true'
         run: |
           chmod +x gradlew
-          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.daemon.jvmargs="-Xmx6144m" \
+          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx10240m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.compiler.execution.strategy=in-process \
             -PlivetvBuildNumber=${{ github.run_number }} \
             -PlivetvVersionName=${{ inputs.version }}
 

@@ -178,7 +178,7 @@ internal fun settingsRowColors(): CardColors = if (isFlatSettingsStyle()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no focus ring on a phone
+): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
 } else {
     CardDefaults.border(
@@ -338,7 +338,7 @@ internal fun SettingsWorkspaceSurface(
     classicContainer: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
-    if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no framed container on the phone
+    if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // No framed container on the phone
         Box(
             modifier = modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
             content = content
@@ -757,9 +757,10 @@ internal fun SettingsToggleRow(
         onClick = {
             if (enabled) onToggle()
         },
-        modifier = modifier.mobileTap(onClick = { if (enabled) onToggle() })
+        modifier = modifier
+            .settingsSearchTarget(title, enabled)
+            .mobileTap(onClick = { if (enabled) onToggle() })
             .fillMaxWidth()
-            .heightIn(min = 62.dp)
             .focusProperties { canFocus = enabled }
             .semantics {
                 if (!enabled) disabled()
@@ -779,8 +780,11 @@ internal fun SettingsToggleRow(
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
+            // The minimum height on the row itself (as on action rows), so a title with no line
+            // under it sits in the middle instead of at the top of a taller card.
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 62.dp)
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -791,7 +795,7 @@ internal fun SettingsToggleRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -840,16 +844,16 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary,
-    /** A logo kept as a normal drawable (a PNG or vector), for artwork that is not an SVG. */
-    @androidx.annotation.DrawableRes leadingDrawableRes: Int? = null
+    valueColor: Color = NuvioTheme.colors.TextSecondary
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
     var isFocused by remember { mutableStateOf(false) }
 
     Card(
         onClick = { if (enabled) onClick() },
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() })
+        modifier = modifier
+            .settingsSearchTarget(title, enabled)
+            .mobileTap(onClick = { if (enabled) onClick() })
             .padding(top = NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.xxs)
             .fillMaxWidth()
             .focusProperties { canFocus = enabled }
@@ -876,17 +880,7 @@ internal fun SettingsActionRow(
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (leadingDrawableRes != null) {
-                Image(
-                    painter = androidx.compose.ui.res.painterResource(leadingDrawableRes),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(leadingArtworkSize)
-                        .alpha(contentAlpha),
-                    contentScale = ContentScale.Fit
-                )
-                Spacer(modifier = Modifier.width(NuvioTheme.spacing.lg))
-            } else if (leadingRawIconRes != null) {
+            if (leadingRawIconRes != null) {
                 Image(
                     painter = rememberRawSvgPainter(leadingRawIconRes, leadingArtworkSize),
                     contentDescription = null,
@@ -906,7 +900,7 @@ internal fun SettingsActionRow(
                         text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Fork: long titles wrap on a phone
+                        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 2 else 1, // Long titles wrap on a phone
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -1071,7 +1065,7 @@ internal fun <T> SettingsMultiChoiceDialog(
     width: Dp = 520.dp,
     maxHeight: Dp = 420.dp,
     maxSelections: Int? = null,
-    showSelectAll: Boolean = false
+    preserveSelectionOrder: Boolean = false
 ) {
     val focusRequester = remember { FocusRequester() }
     val selected = remember(selectedValues) { mutableStateListOf<T>().also { it.addAll(selectedValues) } }
@@ -1170,22 +1164,16 @@ internal fun <T> SettingsMultiChoiceDialog(
                 }
             }
             SettingsDialogActionRow {
-                if (showSelectAll) {
-                    SettingsDialogActionButton(
-                        text = stringResource(R.string.action_select_all),
-                        onClick = {
-                            selected.clear()
-                            selected.addAll(options.map { it.value })
-                        }
-                    )
-                }
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_clear),
                     onClick = { selected.clear() }
                 )
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_save),
-                    onClick = { onValuesSelected(options.map { it.value }.filter { selected.contains(it) }) },
+                    onClick = {
+                        onValuesSelected(if (preserveSelectionOrder) selected.toList()
+                            else options.map { it.value }.filter { it in selected })
+                    },
                     primary = true
                 )
             }

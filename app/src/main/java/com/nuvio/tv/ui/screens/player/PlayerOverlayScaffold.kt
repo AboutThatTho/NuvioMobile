@@ -8,7 +8,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,7 +25,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.pointer.pointerInput
 
 @Composable
 internal fun PlayerOverlayScaffold(
@@ -39,10 +37,6 @@ internal fun PlayerOverlayScaffold(
     overlayTint: Color = Color.Black.copy(alpha = 0.34f),
     contentPadding: PaddingValues = PaddingValues(),
     topEndContent: (@Composable () -> Unit)? = null,
-    /** Side drawer: the scrim fades in from the right edge only, so the video stays visible on the left. */
-    drawerEnd: Boolean = false,
-    /** Pause screen: the vertical scrim darkens the bottom, where the title sits, not the top. */
-    scrimFromBottom: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
     AnimatedVisibility(
@@ -110,46 +104,31 @@ internal fun PlayerOverlayScaffold(
                 modifier = Modifier
                     .fillMaxSize()
                     .drawWithCache {
-                        val horizontalGradient = if (drawerEnd) {
-                            Brush.horizontalGradient(
-                                colors = listOf(
-                                    Color.Transparent,
-                                    Color.Black.copy(alpha = 0.78f)
-                                )
+                        // The scrim is darkest behind the content, which sits at the start edge:
+                        // the left in LTR, the right in RTL (drawing is not mirrored automatically).
+                        val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+                        val horizontalGradient = Brush.horizontalGradient(
+                            colors = listOf(
+                                Color.Black.copy(alpha = 0.88f),
+                                Color.Transparent
+                            ),
+                            startX = if (rtl) size.width else 0f,
+                            endX = if (rtl) 0f else size.width
+                        )
+                        val verticalGradient = Brush.verticalGradient(
+                            colorStops = arrayOf(
+                                0f to Color.Black.copy(alpha = 0.6f),
+                                0.3f to Color.Black.copy(alpha = 0.4f),
+                                0.6f to Color.Black.copy(alpha = 0.2f),
+                                1f to Color.Transparent
                             )
-                        } else {
-                            Brush.horizontalGradient(
-                                colors = listOf(
-                                    Color.Black.copy(alpha = 0.88f),
-                                    Color.Transparent
-                                )
-                            )
-                        }
-                        val verticalGradient = if (scrimFromBottom) {
-                            Brush.verticalGradient(
-                                colorStops = arrayOf(
-                                    0f to Color.Transparent,
-                                    0.45f to Color.Black.copy(alpha = 0.25f),
-                                    1f to Color.Black.copy(alpha = 0.7f)
-                                )
-                            )
-                        } else {
-                            Brush.verticalGradient(
-                                colorStops = arrayOf(
-                                    0f to Color.Black.copy(alpha = 0.6f),
-                                    0.3f to Color.Black.copy(alpha = 0.4f),
-                                    0.6f to Color.Black.copy(alpha = 0.2f),
-                                    1f to Color.Transparent
-                                )
-                            )
-                        }
+                        )
                         onDrawBehind {
                             drawRect(brush = horizontalGradient)
                             if (overlayTint.alpha > 0f) {
                                 drawRect(color = overlayTint)
                             }
-                            // A drawer keeps the top and bottom of the screen clear of the scrim.
-                            if (!drawerEnd) drawRect(brush = verticalGradient)
+                            drawRect(brush = verticalGradient)
                         }
                     }
                     .padding(contentPadding)

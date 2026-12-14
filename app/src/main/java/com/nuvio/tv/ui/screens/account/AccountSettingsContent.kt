@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -29,12 +28,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +59,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.AuthState
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import kotlinx.coroutines.launch
+import com.nuvio.tv.core.util.firstGraphemeOrNull
 
 @Composable
 fun AccountSettingsContent(
@@ -66,11 +70,21 @@ fun AccountSettingsContent(
     onNavigateToAuthQrSignIn: () -> Unit = {},
     initialFocusRequester: FocusRequester? = null
 ) {
+    val statsFocus = remember { FocusRequester() }
+    val scope = rememberCoroutineScope()
+    var showWatchStats by remember { mutableStateOf(false) }
+    if (showWatchStats) {
+        WatchStatsDialog(onDismiss = {
+            showWatchStats = false
+            scope.launch { statsFocus.requestFocusAfterFrames() }
+        })
+    }
     if (uiState.authState is AuthState.FullAccount) {
         SignedInAccountSettingsContent(
             uiState = uiState,
             viewModel = viewModel,
-            initialFocusRequester = initialFocusRequester
+            initialFocusRequester = initialFocusRequester,
+            watchStatsEntry = { WatchStatsEntry(statsFocus) { showWatchStats = true } },
         )
         return
     }
@@ -119,6 +133,7 @@ fun AccountSettingsContent(
                         }
                     )
                 }
+                item(key = "account_watch_stats") { WatchStatsEntry(statsFocus) { showWatchStats = true } }
             }
 
             is AuthState.FullAccount -> Unit
@@ -131,7 +146,8 @@ fun AccountSettingsContent(
 private fun SignedInAccountSettingsContent(
     uiState: AccountUiState,
     viewModel: AccountViewModel,
-    initialFocusRequester: FocusRequester?
+    initialFocusRequester: FocusRequester?,
+    watchStatsEntry: @Composable () -> Unit,
 ) {
     val listState = rememberLazyListState()
     var showSignOutConfirmation by remember { mutableStateOf(false) }
@@ -155,6 +171,7 @@ private fun SignedInAccountSettingsContent(
             item(key = "account_sync_note_signed_in") {
                 AccountInlineNote(text = stringResource(R.string.account_sync_restart_note))
             }
+            item(key = "account_watch_stats") { watchStatsEntry() }
 
             val overview = uiState.syncOverview
             if (overview != null) {
@@ -183,6 +200,17 @@ private fun SignedInAccountSettingsContent(
             onDismiss = { showSignOutConfirmation = false }
         )
     }
+}
+
+@Composable
+private fun WatchStatsEntry(focus: FocusRequester, onClick: () -> Unit) {
+    SettingsActionButton(
+        icon = Icons.Default.BarChart,
+        title = stringResource(R.string.watch_stats_title),
+        subtitle = stringResource(R.string.watch_stats_entry_detail),
+        onClick = onClick,
+        modifier = Modifier.focusRequester(focus),
+    )
 }
 
 @Composable
@@ -225,7 +253,7 @@ private fun SyncOverviewCard(overview: SyncOverview) {
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.Secondary,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(100.dp, 44.dp)) // Fork: narrower in the mobile view
+                    modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(100.dp, 44.dp)) // Narrower in the mobile view
                 )
                 Row(
                     modifier = Modifier.weight(1f),
@@ -298,7 +326,7 @@ private fun ProfileSyncRow(profile: ProfileSyncStats) {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = profile.profileName.firstOrNull()?.uppercase() ?: "?",
+                text = profile.profileName.firstGraphemeOrNull()?.uppercase() ?: "?",
                 color = Color.White,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
@@ -316,7 +344,7 @@ private fun ProfileSyncRow(profile: ProfileSyncStats) {
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(70.dp, 44.dp)) // Fork: narrower in the mobile view
+            modifier = Modifier.width(com.nuvio.tv.mobile.mobileDp(70.dp, 44.dp)) // Narrower in the mobile view
         )
 
         Row(
@@ -344,7 +372,7 @@ private fun ProfileStatValue(count: Int, label: String) {
         Text(
             text = label,
             fontSize = 8.sp,
-            maxLines = 1, softWrap = false, // Fork: labels stay on one line
+            maxLines = 1, softWrap = false, // Labels stay on one line
             color = NuvioTheme.colors.TextTertiary
         )
     }
@@ -382,7 +410,7 @@ private fun SettingsActionButton(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(

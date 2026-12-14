@@ -60,7 +60,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -657,7 +656,7 @@ private fun AddRepositoryInline(
                     },
                     enabled = !isLoading && url.isNotBlank(),
                     modifier = Modifier
-                        .focusProperties { right = FocusRequester.Cancel }
+                        .focusProperties { end = FocusRequester.Cancel }
                         .semantics { role = Role.Button },
                     colors = ButtonDefaults.colors(
                         containerColor = NuvioTheme.colors.Secondary,
@@ -694,7 +693,7 @@ private fun ManageFromPhoneCard(
     onClick: () -> Unit,
     focusRequester: FocusRequester
 ) {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: the phone cannot scan its own QR code
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // The phone cannot scan its own QR code
     var isFocused by remember { mutableStateOf(false) }
 
     Surface(
@@ -1425,7 +1424,7 @@ private fun ScraperCard(
                         onClick = onTest,
                         enabled = !isTesting && scraper.enabled,
                         modifier = Modifier
-                            .focusProperties { left = FocusRequester.Cancel }
+                            .focusProperties { start = FocusRequester.Cancel }
                             .onFocusChanged { isTestFocused = it.isFocused }
                             .semantics { role = Role.Button },
                         colors = ButtonDefaults.colors(

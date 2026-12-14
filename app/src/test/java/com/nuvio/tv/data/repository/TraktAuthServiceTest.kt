@@ -7,7 +7,9 @@ import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.remote.api.TraktApi
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
+import io.mockk.spyk
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertFalse
@@ -27,12 +29,7 @@ class TraktAuthServiceTest {
         coEvery { authSessionNoticeDataStore.markTraktReconnectRequired() } returns Unit
         coEvery { traktApi.refreshToken(any()) } returns Response.error(400, "invalid_grant".toResponseBody())
 
-        val service = TraktAuthService(
-            context = mockk<Context>(relaxed = true),
-            traktApi = traktApi,
-            traktAuthDataStore = traktAuthDataStore,
-            authSessionNoticeDataStore = authSessionNoticeDataStore
-        )
+        val service = service(traktApi, traktAuthDataStore, authSessionNoticeDataStore)
 
         assertFalse(service.refreshTokenIfNeeded(force = true))
         assertFalse(service.refreshTokenIfNeeded(force = true))
@@ -52,12 +49,7 @@ class TraktAuthServiceTest {
         coEvery { traktAuthDataStore.getCurrentState() } returns authState
         coEvery { traktApi.refreshToken(any()) } returns Response.error(503, "unavailable".toResponseBody())
 
-        val service = TraktAuthService(
-            context = mockk<Context>(relaxed = true),
-            traktApi = traktApi,
-            traktAuthDataStore = traktAuthDataStore,
-            authSessionNoticeDataStore = authSessionNoticeDataStore
-        )
+        val service = service(traktApi, traktAuthDataStore, authSessionNoticeDataStore)
 
         assertFalse(service.refreshTokenIfNeeded(force = true))
         assertFalse(service.refreshTokenIfNeeded(force = true))
@@ -66,6 +58,20 @@ class TraktAuthServiceTest {
         coVerify(exactly = 0) { authSessionNoticeDataStore.markTraktReconnectRequired() }
         coVerify(exactly = 0) { traktAuthDataStore.clearAuth() }
     }
+
+    /** The build's Trakt client ID is unset in CI and local test runs, so the tests supply one. */
+    private fun service(
+        traktApi: TraktApi,
+        traktAuthDataStore: TraktAuthDataStore,
+        authSessionNoticeDataStore: AuthSessionNoticeDataStore
+    ) = spyk(
+        TraktAuthService(
+            context = mockk<Context>(relaxed = true),
+            traktApi = traktApi,
+            traktAuthDataStore = traktAuthDataStore,
+            authSessionNoticeDataStore = authSessionNoticeDataStore
+        )
+    ) { every { hasRequiredCredentials() } returns true }
 
     private fun authenticatedState(): TraktAuthState {
         return TraktAuthState(
