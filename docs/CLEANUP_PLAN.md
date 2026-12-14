@@ -720,6 +720,10 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Sports (`2bda98bc3`): 79 repeated colour literals now use named colours in `SportsLook` (same values).
         Already named elsewhere: `GuideColors`, `TeamColors`, the guide backdrops in `LiveTvComponents`, Calendar's
         tag colours (one `when`). `LIVE_RED` (guide) and `SportsLook.Live` are the same red, kept apart.
+  - [x] Dec 14, the rest of our screens: colours written out more than once are named, same values. Sports'
+        booking cards and injury badge (`SportsLook`, `a2eb03ae3`), Calendar's no-team colour (`b81794dc3`), OneTube's
+        red and card colours shared by its screen and player panel (`OneTubeColors`, `aa642d035`). The colours left
+        inline are used once each; spacing, corners and type go with the Nuvio theme pass.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
   - [x] Decided Dec 13: after the cleanup, the whole app moves to Nuvio's own theme, layout and colours, and
         every dialog uses upstream's `NuvioDialog`. So no dialog or restyle changes during the cleanup; theme
@@ -798,6 +802,9 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Scan again Dec 14: what's left in our files is data (league and network names, SQL, log lines), not UI.
         Left on purpose: `SideMenuSettingsContent.kt` (about 50 descriptions) is an upstream file with our changes
         on top, so its text stays for the merge policy.
+  - [x] Truncation (Dec 14, `52dde0fc0`): 11 one-line texts in our screens had no overflow, so long names were cut
+        mid-letter; they end in "..." now. Left as they are: the recording title that shrinks to fit, the Sports
+        score and one-letter thumbnails. Marquee stays where it is (focused titles in the guide header and rows).
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
   - [x] Checked Dec 13 with a uiautomator dump (focusable nodes with no text and no label): the guide, its header
         buttons, the side menu and Sports have none.
@@ -1174,6 +1181,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       but the older side menu cleared that mark on every page change, so the key-up reached the menu's Back
       handler on Sports. A new Back press now clears a leftover mark itself, and the page-change reset is
       gone. Check on a device.
+- Dec 14: `LiveTvMenuProfilePreferencesTest` failed once in a full run with "file used by another process" on its
+  own temp DataStore file (Windows), and passes alone. Like `ContinueWatchingAiringRulesTest` (time of day), a
+  one-off, not from the clean-up; worth a look if it repeats.
 
 ## Log
 
