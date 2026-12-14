@@ -3350,7 +3350,6 @@ internal object AutoSyncTimelineRetimer {
 
     private val EMPTY_INT_ARRAY = IntArray(0)
 
-    private const val DP_CODE_UNREACHABLE: Byte = 0
     private const val DP_CODE_START: Byte = 1
     private const val DP_CODE_SKIP_REF: Byte = 2
     private const val DP_CODE_SKIP_TGT: Byte = 3
