@@ -85,8 +85,12 @@ what's left to do on the new base.
           `7711a75a3`); the overlay Channel info dialog (`37a54088d`); 5 unused parameters (`1d2e6df11`). Several had
           been removed on Dec 8 and came back with the move to the new base. Unwired features found on the way are
           under "Found along the way" (Dec 14), not removed.
-    - [ ] Upstream files (the rest): 39 unused private functions, 83 properties, 4 classes and 37 imports.
-          Waiting on Brock's decision (Dec 14): remove, or leave as upstream code.
+    - [x] Upstream files, Dec 14 (Brock agreed): the 39 unused private functions, 4 classes and 37 imports, plus the
+          plain-leftover properties (constants, unused locals, a Mutex), and what they alone used, in seven commits
+          (`e3beac352` to `57e35c954`).
+    - [ ] Left on purpose: properties that do something when created (`SourceNetworkRecovery.vpnSubscription`
+          registers the VPN recovery listener; a comment now says so), loop variables (the loop still runs),
+          injected constructor parameters nothing uses, and properties set by a call. About 50; not worth the risk.
 - [ ] Step 5: large files split again, 149 files over about 800 lines. Next; see "Files to split next" in the
       Handoff section.
 - [ ] Steps 6 to 9 as written below, against the new code.
@@ -1015,16 +1019,18 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **Dead code** (for its package pass):
 
-- [ ] **Decision: Usenet.** Nuvio One ships a Usenet engine (`native/usenet`), but its Kotlin side never came over;
+- [x] **Decision: Usenet.** Nuvio One ships a Usenet engine (`native/usenet`), but its Kotlin side never came over;
       `app/launcher.gradle` leaves the engine out until `core/usenet` appears in `src/main`, which only a merge would
       have brought. As a hard fork, either copy Usenet's Kotlin side over by hand, or remove `native/usenet`, that
       Gradle switch, the two Usenet tests in `app/src/androidTest` (they use card classes that don't exist) and
       the 384 Usenet strings and 4 plurals.
+      Dec 14: settled by the beta.6.2 base, which brought the Kotlin side (`core/usenet`, Settings → Usenet), so the engine is built in again. A feature now: keep. The comment in `app/launcher.gradle` about it is out of date.
 
-- [ ] **Decision: YouTube Music play reporting.** `Innertube.playbackTracking`, `pingPlayback`, `pingWatchtime`,
+- [x] **Decision: YouTube Music play reporting.** `Innertube.playbackTracking`, `pingPlayback`, `pingWatchtime`,
       `pingAtr` and `newCpn` register a play in the account's YouTube Music history, and nothing calls them, so
       plays on the TV never reach it. `Innertube.adoptSessionScope` (which Google account in the sign-in cookie
       requests act as) has no caller either. Wire them up, or remove them.
+      Dec 14, decided: leave as Nuvio One has it (it doesn't report plays either); reporting would send play history to Google.
 
 - [x] WeTrakr sign-in: `ExtraTrackersViewModel.onWeTrakrOpened` is the only caller of
       `WeTrakrAccount.resumePolling`, and nothing calls it, so a pending sign-in may not resume polling when
@@ -1033,21 +1039,24 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       caller, nor at the merge.
       Dec 14: gone; WeTrakr left with the move to the new base.
 
-- [ ] Live TV, three things with nothing wired to them: the guide's channel menu takes an `onSearch` that
+- [x] Live TV, three things with nothing wired to them: the guide's channel menu takes an `onSearch` that
       opens Nuvio search limited to live channels (`LiveTvSearchBridge.GUIDE`), but the menu has no Search
       item; `LiveTvSettingsViewModel.restoreFromFile` (restore a backup from a .json file) has no caller; and
       `LiveTvViewModel.rememberPriority` (which channels to fill in first next time) has no caller. Dec 14: only the
       Search item is left; `restoreFromFile` is gone and the guide now remembers its priority channels. Wire each
       up, or remove it.
+      Dec 14: the Search item is in the channel menu's Guide section.
 
-- [ ] Classic Home trailer previews: `ContentCard` takes `onRequestTrailerPreview` (Classic Home and the folder
+- [x] Classic Home trailer previews: `ContentCard` takes `onRequestTrailerPreview` (Classic Home and the folder
       screen pass it down) and has a 140 ms focus debounce for it, but never calls it, so focusing a card there
       may never ask for a preview. Modern Home asks on its own. Wire it to card focus, or remove both.
+      Dec 14, decided: NuvioTV's `ContentCard` doesn't call it either; left as upstream has it.
 
-- [ ] Two data paths with nothing on the other end: `WatchProgressRepository.observeOptimisticContinueWatchingUpdates`
+- [x] Two data paths with nothing on the other end: `WatchProgressRepository.observeOptimisticContinueWatchingUpdates`
       (three places emit a just-watched item so Continue Watching can update at once, and nothing collects it),
       and the library logo backfill (`LibraryRepositoryImpl.hydrateLibraryLogos`, its `hydratedLogoIds` and
       `LibraryPreferences.updateLogo`), which nothing calls. Neither had a caller at the merge either. Wire them up, or remove them.
+      Dec 14: the logo backfill is removed (`e3beac352`). The optimistic Continue Watching flow is uncollected in NuvioTV too: left as upstream has it.
 
 - [x] Network folder pieces with nothing hooked up (none had a caller at the merge either):
       `NetworkFolderStore.bindSync` keeps the recordings network folder in step with the synced copy across
@@ -1056,15 +1065,17 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       remove them.
       Dec 14: wired on the new base: `LiveTvRecorder` calls `bindSync`, the folder dialog lists shares; `downloadTree` is gone.
 
-- [ ] Multiview pane show times: `MultiviewPane` takes `now` and `use24h` (the screen passes its minute clock
+- [x] Multiview pane show times: `MultiviewPane` takes `now` and `use24h` (the screen passes its minute clock
       and the 24-hour setting, "for the panes' on now and progress"), and `multiviewShowTimes` formats a show's
       times, but the pane's label shows only the title and nothing calls `multiviewShowTimes` (nor at the
       merge). Wire the times and progress into the pane label, or remove them.
+      Dec 14: the pane label shows the show's times and a progress bar.
 
-- [ ] Calendar channel picker label: `ChannelPicker` takes `label` ("a channel's name, with its group when
+- [x] Calendar channel picker label: `ChannelPicker` takes `label` ("a channel's name, with its group when
       another of yours has the same name") and both callers pass `CalendarRepository.channelLabel`, but each
       option is drawn with `h.channelName`, so two channels with the same name look alike. Use `label(h)`
       there (a one-word fix), or drop the parameter.
+      Dec 14: the picker draws `label(h)`.
 
 - [ ] Realtime sync pulls: `StartupSyncService.requestRealtimeSurfacePull` pulls one surface (addons, plugins,
       library, watch progress, watched items, profiles) when told another device changed it, and nothing calls
@@ -1076,9 +1087,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       row's long press, or drop it.
       Dec 14: gone on the new base (no `DownloadEpisodeRow`).
 
-- [ ] Profile PIN badge: `ProfileGrid` takes `profilePinEnabled` (which profiles have a PIN) and the profile
+- [x] Profile PIN badge: `ProfileGrid` takes `profilePinEnabled` (which profiles have a PIN) and the profile
       screen passes it down, but the grid never draws anything from it, so PIN-protected profiles look like any
       other until picked. Draw a lock on them, or drop the parameter.
+      Dec 14, decided: NuvioTV draws no lock either; left as upstream has it.
 
 - [ ] Parental locks with no way in: `LiveTvSettings.lockLogins` has no setting, so `loginsLocked`, `hideLogins`
       and `unlockLogins` never apply; and nothing calls `unlockAdult` or `adultLocked`, so On Demand adult content
@@ -1102,8 +1114,9 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       Full app VPN reaches it directly, but nothing reads `VpnHomeBypass.hosts` (its own comment says the routing
       is not wired yet). Exclude those hosts from the Full app tunnel, or remove both.
 
-- [ ] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
+- [x] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
+      Dec 14, decided: NuvioTV leaves it unwired too; left as upstream has it.
 
 - [ ] **Decision: On Demand pieces with nothing hooked up** (none had a caller at the merge either; their callers,
       where there were any, sat in files nothing referenced, deleted in `774d3c0`). Check each on a device first:
@@ -1126,13 +1139,14 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       synced, so remove it with care.
       Dec 14: gone; Curio left with the move to the new base.
 
-- [ ] Found Dec 14 in our files (Step 4), features with nothing wired to them:
+- [x] Found Dec 14 in our files (Step 4), features with nothing wired to them:
       - Music: the song and download rows take `isPlaying` and never show it (`MusicComponents`, `MusicDownloadsScreen`);
         Explore's `onPlayShelfItem` is never offered; `MusicGeminiCard` ignores the `modifier` it's given;
         `withoutRepeatsOf` (drops Home shelves already shown) has no caller; bitchord's `lyricsGetBearer`,
         `lyricsGetAuthorized`, `DetailPage` and `TopPick` have none either.
       - Phone: `mobileSeekHeight` (a taller seek bar touch area in the phone view) has no caller.
       - OneTube: `YouTubePlayerPanel`'s `onScrollFractionChange` is never called.
+      Dec 14: `isPlaying` matches Nuvio One (unused there too), left. Gemini `modifier` dropped (no caller passed one). The Music leftovers are removed (unused in Nuvio One too). `mobileSeekHeight` removed: the player already sets the taller phone seek bar inline. Explore's play action and OneTube's scroll report: later.
 
 **From newell00's scan of the Nuvio One code:**
 
