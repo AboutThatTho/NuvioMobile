@@ -451,11 +451,11 @@ private fun OverlayModeContent(
             when (level) {
                 OverlayLevel.GROUPS -> {
                     GroupsPanel(groups, groupRows, groupIndex, headingAt, settings.showGroupCounts, playlistNames, collapsed)
-                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: "Channels",
+                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: stringResource(R.string.iptv_mx_channels),
                         channels, chIndex, focused = false, playingRow, programs, now, user.favorites, settings.showChannelNumbers, settings.showChannelLogos)
                 }
                 OverlayLevel.CHANNELS -> {
-                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: "Channels",
+                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: stringResource(R.string.iptv_mx_channels),
                         channels, chIndex, focused = true, playingRow, programs, now, user.favorites, settings.showChannelNumbers, settings.showChannelLogos)
                     if (settings.overlayShowDetails) settledChannel?.let { SchedulePreview(it, programs[it.key].orEmpty(), now, use24h) }
                 }
@@ -591,14 +591,14 @@ private fun OverlayModeContent(
         val onNow = now >= p.startMs && now < p.stopMs
         val recordingNow = recordingsList.any { it.channelKey == ch.key && it.isRecording }
         val recordLabel = when {
-            onNow && recordingNow -> "Stop recording"
-            schedulesList.any { it.channel.key == ch.key && it.startMs == p.startMs } -> "Cancel recording"
-            p.stopMs <= now -> if (CatchupUrlBuilder.isAvailable(ch, p, now)) "Save to Recordings" else null
-            else -> "Record"
+            onNow && recordingNow -> stringResource(R.string.iptv_gx_rec_stop)
+            schedulesList.any { it.channel.key == ch.key && it.startMs == p.startMs } -> stringResource(R.string.iptv_gx_rec_cancel)
+            p.stopMs <= now -> if (CatchupUrlBuilder.isAvailable(ch, p, now)) stringResource(R.string.iptv_gx_rec_save) else null
+            else -> stringResource(R.string.iptv_gx_rec_record)
         }
         val seriesLabel = if (p.stopMs <= now) null else {
             val n = com.nuvio.tv.livetv.data.LiveTvRepository.normalize(titleMarks(p.title).title)
-            if (seriesList.any { !it.matchKeyword && it.channel.key == ch.key && it.norm == n }) "Stop recording series" else "Record series"
+            if (seriesList.any { !it.matchKeyword && it.channel.key == ch.key && it.norm == n }) stringResource(R.string.iptv_gx_rec_series_stop) else stringResource(R.string.iptv_gx_rec_series)
         }
         LiveDialog(onDismiss = { recordMenu = null; activity++ }, width = 460.dp) {
             LiveText(titleMarks(p.title).title, size = osp(20f), weight = FontWeight.Bold, maxLines = 2)
@@ -618,7 +618,7 @@ private fun OverlayModeContent(
                     recordMenu = null
                     activity++
                 }
-                if (seriesLabel == "Record series") MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
+                if (seriesLabel == stringResource(R.string.iptv_gx_rec_series)) MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
                     com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p, newOnly = true))
                     recordMenu = null
                     activity++
@@ -846,7 +846,7 @@ private fun ChannelsPanel(
                         }
                     }
                     if (ch.key == playingKey) {
-                        Icon(Icons.Default.PlayArrow, contentDescription = "Playing", tint = accent, modifier = Modifier.size(odp(20f)))
+                        Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.iptv_mx_a11y_playing), tint = accent, modifier = Modifier.size(odp(20f)))
                     }
                 }
             }
@@ -908,7 +908,7 @@ private fun GroupsPanel(
                     ) {
                         LiveText(if (isCollapsed) "▸" else "▾", color = colors.text, size = osp(13f), modifier = Modifier.width(18.dp))
                         LiveText(
-                            (playlistNames[src] ?: "Playlist").uppercase(),
+                            (playlistNames[src] ?: stringResource(R.string.iptv_gx_playlist)).uppercase(),
                             color = colors.text, size = osp(12f), weight = FontWeight.Bold,
                             modifier = Modifier.weight(1f), marquee = focused
                         )
@@ -1437,7 +1437,7 @@ private fun FlyoutRow(
             }
         }
         if (ch.key == playingKey) {
-            Icon(Icons.Default.PlayArrow, contentDescription = "Playing", tint = accent, modifier = Modifier.size(odp(20f)))
+            Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.iptv_mx_a11y_playing), tint = accent, modifier = Modifier.size(odp(20f)))
         }
     }
 }
