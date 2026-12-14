@@ -3030,7 +3030,15 @@ shared helpers: `docs/HELPERS.md`.
 - `MetaDetailsScreen.kt`: RestoreTarget, DetailTapScroll, RAPID_DOWN_TAP_MS, LEFT_GRADIENT_FADE_FRACTION, MetaDetailsScreen()
 - `MetaDetailsSessionState.kt`: MetaDetailsSessionState
 - `MetaDetailsUiState.kt`: MoreLikeThisSource, CommentsMode, MetaDetailsUiState, MetaDetailsEvent
-- `MetaDetailsViewModel.kt`: shouldContinueTrailerInBackgroundOnBack(), MetaDetailsViewModel
+- `MetaDetailsViewModel.kt`: TAG, shouldContinueTrailerInBackgroundOnBack(), MetaDetailsViewModel
+- `MetaDetailsViewModelComments.kt`: loadComments(), supportsComments(), loadMoreComments(), openCommentOverlay(), advanceCommentOverlay(), dismissCommentOverlay(), cancelCommentsRequests(), selectCommentsMode(), selectCommentsEpisode(), currentCommentsEpisodeTarget(), +1
+- `MetaDetailsViewModelLibrary.kt`: toggleLibrary(), openListPicker(), togglePickerMembership(), savePickerMembership(), dismissListPicker(), confirmPickerRemoval(), confirmDefaultLibraryRemoval(), cancelPickerRemoval(), completePickerSave()
+- `MetaDetailsViewModelLoad.kt`: loadMeta(), tryApplyTmdbFallbackMeta(), resolveMetaLookupId(), buildMetaLoadErrorMessage(), syncEffectiveContentId(), applyMeta(), applyMetaWithEnrichment(), cachedMdbListRatings(), loadMDBListRatings(), loadEpisodeRatingsAsync(), +3
+- `MetaDetailsViewModelNextToWatch.kt`: selectSeason(), getEpisodesForSeason(), reevaluateSeriesWatchedBadge(), calculateNextToWatch(), latestCompletedCanonicalMark(), computeNextToWatch(), buildNextToWatchFromLatestProgress(), findPreferredDefaultEpisode(), shouldResumeProgress()
+- `MetaDetailsViewModelObserve.kt`: observeRewatchRuns(), refreshRewatchEpisodes(), rewatchRunFor(), observeHideUnreleasedContent(), observeMetaViewSettings(), observeTraktCommentsAvailability(), setTrailerPlaybackState(), updateNextToWatch(), observeTrailerAutoplaySettings(), observeLibraryState(), +12
+- `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
+- `MetaDetailsViewModelTrailer.kt`: applyTrailerHandoff(), withHandoffTrailer(), fetchTrailerUrl(), startIdleTimer(), handlePlayButtonFocused(), handleUserInteraction(), handleLifecyclePause(), handleTrailerButtonClick(), handleTrailerEnded(), handleTrailerBackPress(), +5
+- `MetaDetailsViewModelWatched.kt`: toggleMovieWatched(), toggleSeriesWatched(), toggleEpisodeWatched(), markEpisodeRewatched(), unmarkEpisodeRewatched(), markSeasonWatched(), markSeasonUnwatched(), markPreviousEpisodesWatched(), markPreviousSeasonsWatched(), resolveFallbackVideoId(), +6
 - `MoreLikeThisSection.kt`: MoreLikeThisSection()
 - `NextToWatchProgress.kt`: resolveNextToWatchLatestProgress()
 - `RatingActionButton.kt`: RatingActionButton()

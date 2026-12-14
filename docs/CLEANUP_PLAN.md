@@ -179,7 +179,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       Updates, Fetch, Matching, Scores, Settings, Games, Events, Lifecycle (131 to 741 lines). Members tests mock or
       call stay (activeLeagues, dayStart, runMatch, requiredDuringPlayback, start, touch, updateSettings, ...).
 - [ ] `core/server/AddonWebPage.kt` (3,479)
-- [ ] `ui/screens/detail/MetaDetailsViewModel.kt` (3,473)
+- [x] `ui/screens/detail/MetaDetailsViewModel.kt` (3,473; 3,580 by Dec 14). Dec 14 on `1.2.6-splits`: 3,580 to 328 lines; its methods
+      moved unchanged to extension functions in eight files: Observe, Load, Comments, Related, NextToWatch, Library,
+      Watched, Trailer (158 to 642 lines); the generated profiles name the new files. Public methods stay members.
 - [ ] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (3,406)
 - [ ] `livetv/player/LiveTvPlaybackController.kt` (3,241)
 - [ ] `MainActivity.kt` (3,186)
@@ -1289,6 +1291,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Details view model: methods into eight files by topic (3,580 to 328 lines) | this commit |
 | 2026-12-14 | 5 | Details screen: return focus, backdrop and content into three files (3,825 to 985 lines) | this commit |
 | 2026-12-14 | 5 | Live TV settings: sync, dialogs and parts into three files (3,818 to 2,598 lines) | this commit |
 | 2026-12-14 | 5 | Home Continue Watching: pipeline, Next Up, enrichment and metadata into five files (3,550 to 384 lines) | this commit |
