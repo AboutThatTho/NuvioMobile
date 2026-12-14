@@ -40,7 +40,7 @@ internal object AppUpdaterRepository {
     suspend fun getLatestChannelUpdate(channel: UpdateChannel): Result<AppUpdate> = runCatching {
         val response = httpRequestRaw(
             method = "GET",
-            url = "https://api.github.com/repos/NuvioMedia/NuvioMobile/${releasePath(channel)}",
+            url = ThorBuild.RELEASE_API_URL,
             headers = mapOf(
                 "Accept" to "application/vnd.github+json",
                 "User-Agent" to "NuvioMobile",
@@ -52,8 +52,29 @@ internal object AppUpdaterRepository {
         if (response.status !in 200..299) {
             error(getString(Res.string.updates_github_api_error, response.status))
         }
-        selectUpdate(response.body, channel, AppUpdaterPlatform.getSupportedAbis())
+        selectThorUpdate(response.body, AppUpdaterPlatform.getSupportedAbis())
             ?: throw NoChannelReleaseException()
+    }
+
+    /** The fork's single "thor-latest" release, whatever update channel is chosen in settings. */
+    internal fun selectThorUpdate(
+        responseBody: String,
+        supportedAbis: List<String>,
+    ): AppUpdate? {
+        val release = json.decodeFromString<GitHubReleaseDto>(responseBody)
+        if (release.draft) return null
+        val buildNumber = ThorBuild.buildNumberFrom(release.name) ?: return null
+        val asset = chooseBestApkAsset(release.assets, supportedAbis) ?: return null
+        val tag = ThorBuild.tagFor(buildNumber)
+        return AppUpdate(
+            tag = tag,
+            title = release.name?.takeIf { it.isNotBlank() } ?: "Nuvio Thor build $buildNumber",
+            notes = release.body.orEmpty(),
+            releaseUrl = release.htmlUrl,
+            assetName = asset.name,
+            assetUrl = asset.browserDownloadUrl,
+            assetSizeBytes = asset.size,
+        )
     }
 
     internal fun releasePath(channel: UpdateChannel): String = when (channel) {

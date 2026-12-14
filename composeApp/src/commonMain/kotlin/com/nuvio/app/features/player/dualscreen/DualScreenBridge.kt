@@ -108,11 +108,19 @@ enum class DualScreenSection {
 interface DualScreenAppNavigator {
     fun openSection(section: DualScreenSection)
     fun resume(item: com.nuvio.app.features.watchprogress.ContinueWatchingItem)
+    fun checkForUpdates()
 }
 
 object DualScreenAppBridge {
     var navigator: DualScreenAppNavigator? = null
         private set
+
+    private val mutableUpdateAvailable = MutableStateFlow(false)
+    val updateAvailable: StateFlow<Boolean> = mutableUpdateAvailable.asStateFlow()
+
+    fun setUpdateAvailable(available: Boolean) {
+        mutableUpdateAvailable.value = available
+    }
 
     fun register(navigator: DualScreenAppNavigator) {
         this.navigator = navigator

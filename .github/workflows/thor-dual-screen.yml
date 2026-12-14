@@ -39,6 +39,12 @@ jobs:
           mkdir -p "$HOME/.android"
           cp .github/thor/debug.keystore "$HOME/.android/debug.keystore"
 
+      - name: Stamp build number
+        run: |
+          sed -i "s/const val BUILD_NUMBER: Int = 0/const val BUILD_NUMBER: Int = ${GITHUB_RUN_NUMBER}/" \
+            composeApp/src/commonMain/kotlin/com/nuvio/app/features/updater/ThorBuild.kt
+          grep -n "BUILD_NUMBER: Int" composeApp/src/commonMain/kotlin/com/nuvio/app/features/updater/ThorBuild.kt
+
       - name: Build APK
         run: ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
 
@@ -48,7 +54,9 @@ jobs:
         run: |
           cp androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk Nuvio-Thor-DualScreen.apk
           gh release delete thor-latest --yes --cleanup-tag || true
+          git log -1 --pretty=%B > release-notes.md
+          printf '\nBuild %s from %s.\n' "${GITHUB_RUN_NUMBER}" "${GITHUB_SHA::7}" >> release-notes.md
           gh release create thor-latest Nuvio-Thor-DualScreen.apk \
-            --title "Nuvio Thor dual-screen (test build)" \
-            --notes "Built from ${GITHUB_SHA::7}. Install Nuvio-Thor-DualScreen.apk on the AYN Thor." \
+            --title "Nuvio Thor build ${GITHUB_RUN_NUMBER}" \
+            --notes-file release-notes.md \
             --target "${GITHUB_SHA}"

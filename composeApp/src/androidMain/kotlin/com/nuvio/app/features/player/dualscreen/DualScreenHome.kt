@@ -37,6 +37,7 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.Icon
@@ -290,6 +291,28 @@ private fun HomePage(
         }
 
         Spacer(Modifier.weight(1f))
+        val updateAvailable by DualScreenAppBridge.updateAvailable.collectAsState()
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(46.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(if (updateAvailable) accent else DualSurface)
+                .clickable { tap { DualScreenAppBridge.navigator?.checkForUpdates() } },
+        ) {
+            val content = if (updateAvailable && accent.luminanceFast() > 0.6f) Color.Black else Color.White
+            Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = if (updateAvailable) "Update available · tap to install" else "Check for updates",
+                color = content,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
@@ -534,3 +557,5 @@ internal fun formatClock(context: Context, now: Long): String =
 
 private fun formatDate(context: Context, now: Long): String =
     android.text.format.DateFormat.format("EEE, MMM d", Date(now)).toString()
+
+private fun Color.luminanceFast(): Float = 0.2126f * red + 0.7152f * green + 0.0722f * blue

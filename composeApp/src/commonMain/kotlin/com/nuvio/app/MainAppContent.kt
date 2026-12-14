@@ -1289,6 +1289,12 @@ internal fun MainAppContent(
             }
         }
 
+        LaunchedEffect(appUpdaterController) {
+            appUpdaterController.uiState.collect { updaterState ->
+                com.nuvio.app.features.player.dualscreen.DualScreenAppBridge.setUpdateAvailable(updaterState.isUpdateAvailable)
+            }
+        }
+
         // Lets a second screen (AYN Thor's bottom display) jump between sections and resume items.
         val latestDualScreenResume by androidx.compose.runtime.rememberUpdatedState(onContinueWatchingClick)
         DisposableEffect(navController, ownsAppRuntime) {
@@ -1314,6 +1320,10 @@ internal fun MainAppContent(
 
                     override fun resume(item: ContinueWatchingItem) {
                         latestDualScreenResume(item)
+                    }
+
+                    override fun checkForUpdates() {
+                        appUpdaterController.checkForUpdates(force = true, showNoUpdateFeedback = true)
                     }
                 }
                 com.nuvio.app.features.player.dualscreen.DualScreenAppBridge.register(navigator)
