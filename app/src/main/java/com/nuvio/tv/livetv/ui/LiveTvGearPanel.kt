@@ -211,7 +211,7 @@ internal fun GearPanel(
                 val hint = when (page) {
                     "sleep" -> stringResource(R.string.iptv_gp_sleep_hint); "audio" -> stringResource(R.string.iptv_gp_audio_hint)
                     "subs" -> stringResource(R.string.settings_card_depth_fine_tune_hint_tv)
-                    "record" -> stringResource(R.string.iptv_gp_record_hint); "recordTime" -> stringResource(R.string.iptv_gp_record_time_hint)
+                    "record" -> stringResource(R.string.iptv_gp_record_hint); "recordTime" -> if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.iptv_gp_record_time_hint) else null
                     "zoom" -> com.nuvio.tv.ui.screens.player.VideoZoomPolicy.scaleLabel(zoom); else -> null
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {

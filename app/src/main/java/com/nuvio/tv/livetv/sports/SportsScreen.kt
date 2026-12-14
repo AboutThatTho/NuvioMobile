@@ -1687,7 +1687,7 @@ private fun NowPlayingPanel(
     if (ev == null) {
         Box(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(14.dp)) {
             LiveText(
-                if (playingKey == null) sportsText(R.string.sportsui_hold_ok_browse)
+                if (playingKey == null) sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_hold_ok_browse, R.string.sportsui_hold_ok_browse_touch))
                 else sportsText(R.string.sportsui_channel_not_game),
                 color = SportsLook.Dim, size = 12.sp, maxLines = 3
             )

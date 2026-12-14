@@ -157,7 +157,7 @@ internal fun ManualRecordingDialog(
 
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
         LiveText(stringResource(R.string.iptv_manual_rec_schedule_a_recording), size = 20.sp, weight = FontWeight.Bold)
-        LiveText(stringResource(R.string.iptv_manual_rec_change_the_highlighted_setting), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_manual_rec_change_the_highlighted_setting), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             ValueRow(stringResource(R.string.iptv_recui_info_channel), "${channel.number}  ${channel.name}", onChange = null, onClick = {})

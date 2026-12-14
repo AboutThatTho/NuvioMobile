@@ -604,7 +604,7 @@ fun CalendarScreen(
                                     onClick = { viewModel.unhide(h); focusAfterRemoving(null) }
                                 ) { focused ->
                                     LiveText(h.name.ifBlank { h.id }, size = 17.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused), modifier = Modifier.weight(1f))
-                                    LiveText(stringResource(R.string.iptv_calendar_ok_show_it_on_the_calendar_again), size = 12.sp, color = focusedTextColor(focused).copy(alpha = 0.7f))
+                                    LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_ok_show_it_on_the_calendar_again, R.string.iptv_calendar_show_again_touch)), size = 12.sp, color = focusedTextColor(focused).copy(alpha = 0.7f))
                                 }
                             }
                         }
@@ -1485,7 +1485,7 @@ private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolea
                 },
                 size = 12.sp, color = theme.TextSecondary
             )
-            LiveText(stringResource(R.string.iptv_calendar_hold_ok_more_options), size = 12.sp, color = theme.TextSecondary)
+            LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_hold_ok_more_options, R.string.iptv_calendar_hold_more_touch)), size = 12.sp, color = theme.TextSecondary)
         }
     }
 }

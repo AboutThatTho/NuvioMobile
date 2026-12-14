@@ -259,7 +259,7 @@ internal fun ChannelPicker(
                 LiveFocusRow(modifier = Modifier.fillMaxWidth().focusRequester(first), onClick = { onForget?.invoke() }) { focused ->
                     Column(Modifier.weight(1f)) {
                         LiveText(savedText, size = 13.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused), maxLines = 2)
-                        LiveText(stringResource(R.string.iptv_calendar_ok_forget_it_the_calendar_picks_the_channel), size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
+                        LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_ok_forget_it_the_calendar_picks_the_channel, R.string.iptv_calendar_forget_touch)), size = 11.sp, color = focusedTextColor(focused).copy(alpha = 0.65f))
                     }
                 }
             }
@@ -326,7 +326,7 @@ internal fun ChannelPicker(
             if (options.isNotEmpty()) item {
                 LiveText(
                     if (record) stringResource(R.string.iptv_calendar_pick_hint_record)
-                    else stringResource(R.string.iptv_calendar_pick_hint_watch),
+                    else stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_pick_hint_watch, R.string.iptv_calendar_pick_hint_watch_touch)),
                     size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 2,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                 )

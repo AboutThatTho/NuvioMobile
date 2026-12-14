@@ -386,7 +386,7 @@ fun BoxScope.YouTubePlayerPanel(
             }
             if (mode == PanelMode.COMMENTS && entries.isNotEmpty()) {
                 Text(
-                    if (state.signedIn) stringResource(R.string.onetube_hold_ok_like) else stringResource(R.string.onetube_sign_in_like_comments),
+                    if (state.signedIn) stringResource(com.nuvio.tv.mobile.touchHint(R.string.onetube_hold_ok_like, R.string.onetube_hold_like_touch)) else stringResource(R.string.onetube_sign_in_like_comments),
                     color = Color.Gray, fontSize = 12.sp
                 )
             }
@@ -672,7 +672,7 @@ private fun SortBar(sort: Int, focused: Boolean) {
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
-        if (focused) Text(stringResource(R.string.onetube_switch_hint), color = Color.Gray, fontSize = 11.sp)
+        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), color = Color.Gray, fontSize = 11.sp)
     }
 }
 

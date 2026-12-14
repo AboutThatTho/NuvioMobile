@@ -1947,7 +1947,7 @@ private fun LiveTvGuideScreenBody(
                             )
                             channels.isEmpty() && ui.selectedGroupId == ChannelGroup.SEARCH -> EmptyGuideMessage(
                                 title = if (ui.searchQuery.isBlank()) noticeContext.getString(R.string.iptv_gx_search_channels) else noticeContext.getString(R.string.iptv_gx_no_channels_match, ui.searchQuery),
-                                body = noticeContext.getString(R.string.iptv_gx_empty_search),
+                                body = noticeContext.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_gx_empty_search, R.string.iptv_gx_empty_search_touch)),
                                 action = null
                             )
                             channels.isEmpty() -> EmptyGuideMessage(

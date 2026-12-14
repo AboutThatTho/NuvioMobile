@@ -254,7 +254,7 @@ internal fun TablesPage(
             }
         }
         LiveText(
-            sportsText(R.string.sportsui_tables_hint),
+            sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_tables_hint, R.string.sportsui_team_card_touch)),
             color = NuvioTheme.colors.TextTertiary, size = 10.sp,
             modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
         )
@@ -583,7 +583,7 @@ private fun TeamSummary(table: Standings, row: StandingsRow, mine: Boolean, view
             OneLine(text, SportsLook.Soft, 12.sp)
         }
         Spacer(Modifier.height(4.dp))
-        LiveText(sportsText(R.string.sportsui_ok_team_card), color = SportsLook.Faint, size = 10.sp)
+        LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_ok_team_card, R.string.sportsui_team_card_touch)), color = SportsLook.Faint, size = 10.sp)
     }
 }
 

@@ -258,7 +258,7 @@ internal fun LiveGamePanel(
                     color = if (zone == 2) SportsLook.Ink else Color.White, size = 12.sp, weight = FontWeight.ExtraBold
                 )
                 Spacer(Modifier.weight(1f))
-                LiveText(sportsText(R.string.sportsui_tabs_hint), color = SportsLook.Dim, size = 11.sp)
+                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(sportsText(R.string.sportsui_tabs_hint), color = SportsLook.Dim, size = 11.sp)
             }
         }
     }

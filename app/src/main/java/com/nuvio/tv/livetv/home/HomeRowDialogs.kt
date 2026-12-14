@@ -724,7 +724,7 @@ fun HomeRowOptionsDialog(
                 item(key = "ok") {
                     SettingsActionRow(
                         title = stringResource(R.string.home_rows_option_ok),
-                        subtitle = stringResource(if (row.playsGame) R.string.home_rows_option_ok_plays_game_hint else R.string.home_rows_option_ok_page_hint),
+                        subtitle = stringResource(if (row.playsGame) com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok_plays_game_hint, R.string.home_rows_option_hold_page_touch) else com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok_page_hint, R.string.home_rows_option_hold_play_touch)),
                         value = stringResource(if (row.playsGame) R.string.home_rows_option_ok_plays_game else R.string.home_rows_option_ok_page),
                         onClick = { choosing = "ok_game" }
                     )

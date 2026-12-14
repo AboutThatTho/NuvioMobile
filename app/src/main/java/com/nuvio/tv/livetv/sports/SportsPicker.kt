@@ -541,7 +541,7 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
             }
         }
         if (entries.isNotEmpty()) {
-            LiveText(sportsText(R.string.sportsui_ok_stop_following), color = colors.TextTertiary, size = 10.sp, modifier = Modifier.padding(start = 12.dp, top = 3.dp))
+            LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_ok_stop_following, R.string.sportsui_ok_stop_following_touch)), color = colors.TextTertiary, size = 10.sp, modifier = Modifier.padding(start = 12.dp, top = 3.dp))
         }
     }
 }

@@ -113,7 +113,7 @@ internal fun HubIdlePanel(
         if (ev == null) {
             Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(16.dp)) {
                 LiveText(sportsText(R.string.sportsui_pick_game), color = Color.White, size = 14.sp, weight = FontWeight.Bold)
-                LiveText(sportsText(R.string.sportsui_hold_ok_watch_here), color = SportsLook.Dim, size = 11.sp)
+                LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_hold_ok_watch_here, R.string.sportsui_hold_ok_watch_here_touch)), color = SportsLook.Dim, size = 11.sp)
             }
             return@Column
         }
@@ -128,10 +128,10 @@ internal fun HubIdlePanel(
         LiveText(
             when {
                 !hasChannels -> sportsText(R.string.sportsui_no_playlist_yet)
-                ms.isEmpty() && ev.state == GameState.POST -> sportsText(R.string.sportsui_finished_ok_results)
-                ms.isEmpty() -> sportsText(R.string.sportsui_not_found_ok_page)
-                ms.size == 1 -> sportsText(R.string.sportsui_on_channel_hold, ms[0].channel.name)
-                else -> sportsText(R.string.sportsui_on_n_channels_hold, ms.size)
+                ms.isEmpty() && ev.state == GameState.POST -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_finished_ok_results, R.string.sportsui_finished_ok_results_touch))
+                ms.isEmpty() -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_not_found_ok_page, R.string.sportsui_not_found_ok_page_touch))
+                ms.size == 1 -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_on_channel_hold, R.string.sportsui_on_channel_hold_touch), ms[0].channel.name)
+                else -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_on_n_channels_hold, R.string.sportsui_on_n_channels_hold_touch), ms.size)
             },
             color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold, maxLines = 1,
             modifier = Modifier.padding(start = 4.dp)
@@ -185,7 +185,7 @@ internal fun GameTablePanel(
 private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: SportsViewModel, now: Long, use24h: Boolean) {
     if (ms.isEmpty()) {
         LiveText(
-            if (ev.state == GameState.POST) sportsText(R.string.sportsui_finished_ok_results) else sportsText(R.string.sportsui_not_found_yet),
+            if (ev.state == GameState.POST) sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_finished_ok_results, R.string.sportsui_finished_ok_results_touch)) else sportsText(R.string.sportsui_not_found_yet),
             color = SportsLook.Dim, size = 11.sp, modifier = Modifier.padding(start = 4.dp)
         )
         return

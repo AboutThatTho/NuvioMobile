@@ -322,7 +322,7 @@ internal fun LeagueNetworksPage(
             }
         }
         LiveText(
-            sportsText(if (videoOn) R.string.sportsui_networks_hint_window else R.string.sportsui_networks_hint),
+            sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_networks_hint_touch else if (videoOn) R.string.sportsui_networks_hint_window else R.string.sportsui_networks_hint),
             color = NuvioTheme.colors.TextTertiary, size = 10.sp,
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
         )

@@ -751,7 +751,7 @@ fun RecordingsScreen(
                         LiveText(stringResource(R.string.iptv_recordings_no_recordings_yet), size = 20.sp, weight = FontWeight.SemiBold)
                         Spacer(Modifier.height(8.dp))
                         LiveText(
-                            stringResource(R.string.iptv_recordings_in_the_live_tv_guide_hold_ok_on),
+                            stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recordings_in_the_live_tv_guide_hold_ok_on, R.string.iptv_recordings_guide_hold_touch)),
                             size = 14.sp, color = colors.TextSecondary, maxLines = 3
                         )
                     }
@@ -842,7 +842,7 @@ fun RecordingsScreen(
                         }
                     }
                     TAB_SCHEDULED -> {
-                        if (schedules.isEmpty()) EmptyNote(stringResource(R.string.iptv_recui_empty_scheduled))
+                        if (schedules.isEmpty()) EmptyNote(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recui_empty_scheduled, R.string.iptv_recui_empty_scheduled_touch)))
                         else ScheduledByDay(
                             schedules = schedules,
                             posterOf = { titlePosters[posterKey(it.title)] },
@@ -868,7 +868,7 @@ fun RecordingsScreen(
                         )
                     }
                     else -> {
-                        if (!hasSeries) EmptyNote(stringResource(R.string.iptv_recui_empty_series))
+                        if (!hasSeries) EmptyNote(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recui_empty_series, R.string.iptv_recui_empty_series_touch)))
                         else LazyVerticalGrid(
                             columns = GridCells.Fixed(POSTER_COLUMNS),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -946,7 +946,7 @@ fun RecordingsScreen(
                 LiveText(state.title, size = 13.sp, color = colors.TextSecondary)
                 LiveText(state.message + (state.progress?.let { " · $it%" } ?: ""), size = 12.sp, color = colors.TextTertiary)
                 state.progress?.let { ProgressLine(it / 100f, colors.Secondary, Modifier.fillMaxWidth()) }
-                if (state.cancellable) LiveText(stringResource(R.string.iptv_recordings_to_cancel_hold_ok_on_this_recording), size = 12.sp, color = colors.TextTertiary)
+                if (state.cancellable) LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recordings_to_cancel_hold_ok_on_this_recording, R.string.iptv_recordings_cancel_hold_touch)), size = 12.sp, color = colors.TextTertiary)
             }
         }
         // A move between drives: what's moving and how far along.
