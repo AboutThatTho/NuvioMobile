@@ -716,10 +716,12 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         Already named elsewhere: `GuideColors`, `TeamColors`, the guide backdrops in `LiveTvComponents`, Calendar's
         tag colours (one `when`). `LIVE_RED` (guide) and `SportsLook.Live` are the same red, kept apart.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
-  - [ ] Survey (Dec 13), waiting on a decision: our screens use three dialog frames. `LiveDialog` (43 uses, Live
+  - [x] Decided Dec 13: after the cleanup, the whole app moves to Nuvio's own theme, layout and colours, and
+        every dialog uses upstream's `NuvioDialog`. So no dialog or restyle changes during the cleanup; theme
+        work here only names existing values. Survey for that later pass: our screens use three dialog frames. `LiveDialog` (43 uses, Live
         TV), `SportsDialog` (Sports, glass with the game's colour bands on top) and upstream's `NuvioDialog` (11,
         On Demand downloads and the Home row dialogs). Raw `Dialog` is used for full-screen pickers (Multiview,
-        Manage VOD groups, the remote tester). Making them one look changes how screens look: ask first.
+        Manage VOD groups, the remote tester). Replacing `LiveDialog` and `SportsDialog` is part of that later pass.
 - [ ] Text: hard-coded strings moved into string resources; truncation and marquee consistent.
   - [x] Live TV guide (`LiveTvGuideScreen.kt`): 74 places, 63 strings in `strings_iptv_guide.xml`. Text built from
         values (counts, names) is still in code.
