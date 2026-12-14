@@ -110,17 +110,17 @@ internal object BarPart {
     const val BELL = "bell"
 
     /** In the order the toggles show, with what each is called there. */
-    val ALL: List<Triple<String, String, String?>> = listOf(
-        Triple(POSTER, "Poster", null),
-        Triple(CHANNEL, "Channel name & logo", null),
-        Triple(GROUP, "Group name", "On the bar and in the backups lists"),
-        Triple(TAGS, "Tags", "Live, quality, sound, catch-up"),
-        Triple(DESCRIPTION, "Description", null),
-        Triple(PROGRESS, "Progress bar", "Always shown while paused"),
-        Triple(CLOCK, "Clock", null),
-        Triple(NEXT, "Up next", null),
-        Triple(RECENT, "Quick channels tab", "The tab under the bar (▼ opens it)"),
-        Triple(BELL, "Bell", "Follow the show, or put the movie on your Calendar")
+    val ALL: List<Triple<String, Int, Int?>> = listOf(
+        Triple(POSTER, R.string.iptv_bar_poster, null),
+        Triple(CHANNEL, R.string.iptv_bar_channel, null),
+        Triple(GROUP, R.string.iptv_bar_group, R.string.iptv_bar_group_hint),
+        Triple(TAGS, R.string.iptv_bar_tags, R.string.iptv_bar_tags_hint),
+        Triple(DESCRIPTION, R.string.iptv_bar_description, null),
+        Triple(PROGRESS, R.string.iptv_bar_progress, R.string.iptv_bar_progress_hint),
+        Triple(CLOCK, R.string.iptv_bar_clock, null),
+        Triple(NEXT, R.string.iptv_bar_up_next, null),
+        Triple(RECENT, R.string.iptv_bar_quick_tab, R.string.iptv_bar_quick_tab_hint),
+        Triple(BELL, R.string.iptv_bar_bell, R.string.iptv_bar_bell_hint)
     )
 
     fun parse(raw: String): Set<String> = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
@@ -353,9 +353,9 @@ internal fun LiveTvPlayerPanel(
                             }
                             if (showTags) {
                                 when (mode) {
-                                    PanelMode.LIVE -> LiveTag("● LIVE", LIVE_RED, Color.White)
-                                    PanelMode.CATCHUP -> LiveTag("CATCH-UP", accent, colors.OnSecondary)
-                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: "PAUSED LIVE", Color.White.copy(alpha = 0.22f), Color.White)
+                                    PanelMode.LIVE -> LiveTag(stringResource(R.string.iptv_bar_tag_live), LIVE_RED, Color.White)
+                                    PanelMode.CATCHUP -> LiveTag(stringResource(R.string.iptv_bar_tag_catchup), accent, colors.OnSecondary)
+                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: stringResource(R.string.iptv_bar_tag_paused), Color.White.copy(alpha = 0.22f), Color.White)
                                 }
                                 // The score first, so a long line of chips can't push it off the bar.
                                 if (mode == PanelMode.LIVE) com.nuvio.tv.livetv.sports.SportsScoreTag(channel.key)
@@ -463,7 +463,7 @@ internal fun LiveTvPlayerPanel(
                         if (showNext) {
                             if (showClock) Spacer(Modifier.height(4.dp))
                             LiveText(
-                                "UP NEXT" + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
+                                stringResource(R.string.iptv_bar_up_next_heading) + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
                                 size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary
                             )
                             LiveText(nextTitle!!, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)

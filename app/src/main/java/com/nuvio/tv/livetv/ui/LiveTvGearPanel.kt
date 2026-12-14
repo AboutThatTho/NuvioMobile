@@ -205,13 +205,13 @@ internal fun GearPanel(
             } else if (page != "") {
                 // ---- Audio, Subtitles, Sleep timer, Stream info: one page each, like the others
                 val title = when (page) {
-                    "audio" -> "Audio"; "subs" -> "Subtitles"; "sleep" -> "Sleep timer"
-                    "record" -> "Record"; "recordTime" -> "Record until"; "zoom" -> "Manual zoom"; else -> "Stream info"
+                    "audio" -> stringResource(R.string.iptv_player_audio); "subs" -> stringResource(R.string.iptv_player_subtitles); "sleep" -> stringResource(R.string.iptv_gear_sleep_timer)
+                    "record" -> stringResource(R.string.iptv_gx_rec_record); "recordTime" -> stringResource(R.string.iptv_gp_record_until); "zoom" -> stringResource(R.string.iptv_gear_manual_zoom); else -> stringResource(R.string.iptv_gear_stream_info)
                 }
                 val hint = when (page) {
-                    "sleep" -> "Stops playback after"; "audio" -> "Applies to this channel"
+                    "sleep" -> stringResource(R.string.iptv_gp_sleep_hint); "audio" -> stringResource(R.string.iptv_gp_audio_hint)
                     "subs" -> stringResource(R.string.settings_card_depth_fine_tune_hint_tv)
-                    "record" -> "Hold Record to skip this"; "recordTime" -> "◀ ▶ change the time"
+                    "record" -> stringResource(R.string.iptv_gp_record_hint); "recordTime" -> stringResource(R.string.iptv_gp_record_time_hint)
                     "zoom" -> com.nuvio.tv.ui.screens.player.VideoZoomPolicy.scaleLabel(zoom); else -> null
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
@@ -290,7 +290,7 @@ internal fun GearPanel(
                             }
                             if (moreSubtitleOptions.isNotEmpty()) {
                                 GearRow(Modifier.fillMaxWidth(), onClick = { showMore = !showMore }) { focused ->
-                                    LiveText((if (showMore) "▾  " else "▸  ") + "More caption tracks", size = 13.sp, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
+                                    LiveText((if (showMore) "▾  " else "▸  ") + stringResource(R.string.iptv_gp_more_captions), size = 13.sp, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
                                 }
                                 if (showMore) moreSubtitleOptions.forEach { o -> choice(o.label, o.selected, false, indent = true) { onPickSubtitle(o) } }
                             }
@@ -302,7 +302,7 @@ internal fun GearPanel(
                             }
                         }
                         "record" -> {
-                            choice("Until I stop it", false, true) { page = ""; onStartRecording(null) }
+                            choice(stringResource(R.string.iptv_gp_until_i_stop), false, true) { page = ""; onStartRecording(null) }
                             showEndStopMs?.let { end ->
                                 GearRow(Modifier.fillMaxWidth(), onClick = { page = ""; onStartRecording(end) }) { focused ->
                                     LiveText(stringResource(R.string.iptv_gear_until_the_show_ends), size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
@@ -351,11 +351,11 @@ internal fun GearPanel(
                                 { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Width, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Width, 1) })
                             ZoomLine("Height", pct(z.scaleY), Modifier,
                                 { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Height, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Height, 1) })
-                            ZoomLine("Horizontal position", signed(z.panX), Modifier,
+                            ZoomLine(stringResource(R.string.player_zoom_position_horizontal), signed(z.panX), Modifier,
                                 { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanX, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanX, 1) })
-                            ZoomLine("Vertical position", signed(z.panY), Modifier,
+                            ZoomLine(stringResource(R.string.player_zoom_position_vertical), signed(z.panY), Modifier,
                                 { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanY, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanY, 1) })
-                            choice("Reset zoom", false, false) { onZoomReset() }
+                            choice(stringResource(R.string.player_zoom_reset), false, false) { onZoomReset() }
                         }
                         else -> {
                             val rows = remember { streamInfo() }
@@ -473,8 +473,8 @@ internal fun GearPanel(
                                 val on = key !in hidden
                                 GearRow(Modifier.weight(1f).then(f()), onClick = { onToggle(key) }) { focused ->
                                     Column(Modifier.weight(1f)) {
-                                        LiveText(entry.second as String, size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
-                                        (entry.third as String?)?.let { LiveText(it, size = 10.sp, color = gearText(focused, dim = true)) }
+                                        LiveText(stringResource(entry.second as Int), size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
+                                        (entry.third as Int?)?.let { LiveText(stringResource(it), size = 10.sp, color = gearText(focused, dim = true)) }
                                     }
                                     Switch(on, focused)
                                 }
@@ -692,7 +692,7 @@ private fun QuickChannelsPages(
         ) {
             var lastHeading: String? = null
             groups.forEachIndexed { i, g ->
-                val heading = g.playlist ?: "My groups"
+                val heading = g.playlist ?: stringResource(R.string.iptv_gp_my_groups)
                 if (heading != lastHeading) {
                     lastHeading = heading
                     LiveText(
@@ -741,7 +741,7 @@ private fun QuickChannelsPages(
                 LiveText(stringResource(R.string.iptv_gear_opens_on), size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
                 LiveText(stringResource(R.string.iptv_gear_the_list_it_shows_first), size = 10.sp, color = gearText(focused, dim = true))
             }
-            LiveText(if (settings.panelRowOpens == "first") "First list" else "Last one used", size = 13.sp, weight = FontWeight.Medium, color = gearText(focused))
+            LiveText(if (settings.panelRowOpens == "first") stringResource(R.string.iptv_gp_first_list) else stringResource(R.string.iptv_gp_last_used), size = 13.sp, weight = FontWeight.Medium, color = gearText(focused))
         }
         LiveText(
             stringResource(R.string.iptv_gear_lists_ok_turns_one_on_or_off_the),
@@ -752,10 +752,10 @@ private fun QuickChannelsPages(
         // list that took its place, where a second press moved that one back).
         lists.forEachIndexed { index, l -> androidx.compose.runtime.key(l.id) {
             val (title, subtitle) = when (l.id) {
-                PanelRowLists.RECENT -> "Recently Watched" to "Built in"
-                PanelRowLists.FAVORITES -> "Favorites" to "Built in"
-                else -> names[l.id]?.let { g -> g.name to (g.playlist?.let { "$it · playlist group" } ?: "Your group") }
-                    ?: ("Group not found" to "Not in your playlists right now")
+                PanelRowLists.RECENT -> stringResource(R.string.iptv_quick_channels_recent) to stringResource(R.string.iptv_quick_channels_built_in)
+                PanelRowLists.FAVORITES -> stringResource(R.string.iptv_quick_channels_favorites) to stringResource(R.string.iptv_quick_channels_built_in)
+                else -> names[l.id]?.let { g -> g.name to (g.playlist?.let { stringResource(R.string.iptv_gp_playlist_group, it) } ?: stringResource(R.string.iptv_gp_your_group)) }
+                    ?: (stringResource(R.string.iptv_gp_group_not_found) to stringResource(R.string.iptv_gp_not_in_playlists))
             }
             fun move(by: Int) {
                 val j = index + by
@@ -772,8 +772,8 @@ private fun QuickChannelsPages(
                     }
                     Switch(l.on, focused)
                 }
-                GearArrow(Icons.Default.KeyboardArrowUp, "Move up", enabled = index > 0) { move(-1) }
-                GearArrow(Icons.Default.KeyboardArrowDown, "Move down", enabled = index < lists.lastIndex) { move(1) }
+                GearArrow(Icons.Default.KeyboardArrowUp, stringResource(R.string.cd_move_up), enabled = index > 0) { move(-1) }
+                GearArrow(Icons.Default.KeyboardArrowDown, stringResource(R.string.cd_move_down), enabled = index < lists.lastIndex) { move(1) }
             }
         } }
         GearRow(Modifier.fillMaxWidth(), onClick = onAdd) { focused ->
@@ -866,8 +866,8 @@ private fun BackupOrderPage(
                     subtitle?.let { LiveText(it, size = 10.sp, color = gearText(focused, dim = true), maxLines = 1) }
                 }
             }
-            GearArrow(Icons.Default.KeyboardArrowUp, "Move up", enabled = index > 0) { onMove(-1) }
-            GearArrow(Icons.Default.KeyboardArrowDown, "Move down", enabled = index < size - 1) { onMove(1) }
+            GearArrow(Icons.Default.KeyboardArrowUp, stringResource(R.string.cd_move_up), enabled = index > 0) { onMove(-1) }
+            GearArrow(Icons.Default.KeyboardArrowDown, stringResource(R.string.cd_move_down), enabled = index < size - 1) { onMove(1) }
         }
     }
     fun <T> moved(l: List<T>, i: Int, by: Int): List<T>? {

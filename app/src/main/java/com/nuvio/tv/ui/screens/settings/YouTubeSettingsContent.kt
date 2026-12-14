@@ -99,7 +99,7 @@ internal fun YouTubeSettingsContent(
             when {
                 state.code != null -> {
                     Text(
-                        text = "On your phone or computer, go to ${state.url} and enter:",
+                        text = stringResource(R.string.iptv_gp_onetube_go_to, state.url.orEmpty()),
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextSecondary,
                         modifier = Modifier.padding(vertical = NuvioTheme.spacing.sm)
@@ -120,7 +120,7 @@ internal fun YouTubeSettingsContent(
                 state.signedIn -> {
                     SettingsActionRow(
                         title = stringResource(R.string.onetube_settings_signed_in),
-                        subtitle = state.accountName ?: "Your OneTube account is connected",
+                        subtitle = state.accountName ?: stringResource(R.string.iptv_gp_onetube_connected),
                         onClick = {},
                         enabled = false
                     )
@@ -135,7 +135,7 @@ internal fun YouTubeSettingsContent(
                 else -> {
                     SettingsActionRow(
                         title = stringResource(R.string.onetube_settings_sign_in),
-                        subtitle = state.error ?: "Get a code to enter at youtube.com/activate",
+                        subtitle = state.error ?: stringResource(R.string.iptv_gp_onetube_get_code),
                         onClick = viewModel::startSignIn,
                         leadingIcon = Icons.Default.Login,
                         modifier = first
