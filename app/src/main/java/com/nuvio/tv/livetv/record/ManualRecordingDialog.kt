@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveFocusRow
@@ -96,6 +97,8 @@ internal fun ManualRecordingDialog(
     var repeat by remember { mutableIntStateOf(0) }
     var customDays by remember { mutableStateOf(setOf<Int>()) }
     var pickingDays by remember { mutableStateOf(false) }
+    val baseContext = androidx.compose.ui.platform.LocalContext.current
+    val textCtx = remember(baseContext) { baseContext.withAppLocale() }
     fun repeatDays(): Set<Int> = when (REPEATS[repeat]) {
         "Every day" -> (1..7).toSet()
         "Weekdays" -> setOf(2, 3, 4, 5, 6)
@@ -104,8 +107,11 @@ internal fun ManualRecordingDialog(
         else -> emptySet()
     }
     fun repeatLabel(): String = when (REPEATS[repeat]) {
-        "Custom" -> if (customDays.isEmpty()) "Pick days" else RepeatRule.daysLabel(customDays)
-        else -> REPEATS[repeat]
+        "Custom" -> if (customDays.isEmpty()) textCtx.getString(R.string.iptv_mr_pick_days) else RepeatRule.daysLabel(customDays)
+        "Every day" -> textCtx.getString(R.string.iptv_mr_every_day)
+        "Weekdays" -> textCtx.getString(R.string.iptv_mr_weekdays)
+        "Weekends" -> textCtx.getString(R.string.iptv_mr_weekends)
+        else -> textCtx.getString(R.string.iptv_settings_never)
     }
 
     fun startMs(): Long = Calendar.getInstance().apply {
@@ -119,14 +125,14 @@ internal fun ManualRecordingDialog(
     val timeFmt = remember(use24h) { SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", Locale.getDefault()) }
     val dayFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
     fun dayLabel(offset: Int): String = when (offset) {
-        0 -> "Today"
-        1 -> "Tomorrow"
+        0 -> textCtx.getString(R.string.iptv_mr_today)
+        1 -> textCtx.getString(R.string.iptv_mr_tomorrow)
         else -> dayFmt.format(Date(now + offset * 86_400_000L))
     }
     fun lengthLabel(m: Int): String = when {
-        m < 60 -> "$m min"
-        m % 60 == 0 -> "${m / 60} h"
-        else -> "${m / 60} h ${m % 60} min"
+        m < 60 -> textCtx.getString(R.string.iptv_mr_len_min, m)
+        m % 60 == 0 -> textCtx.getString(R.string.iptv_mr_len_h, m / 60)
+        else -> textCtx.getString(R.string.iptv_mr_len_h_min, m / 60, m % 60)
     }
     val defaultName = if (repeat == 0) "${channel.name} — ${SimpleDateFormat("EEE", Locale.getDefault()).format(Date(startMs()))} ${timeFmt.format(Date(startMs()))}"
         else "${channel.name} — ${timeFmt.format(Date(startMs()))}"
@@ -154,9 +160,9 @@ internal fun ManualRecordingDialog(
         LiveText(stringResource(R.string.iptv_manual_rec_change_the_highlighted_setting), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            ValueRow("Channel", "${channel.number}  ${channel.name}", onChange = null, onClick = {})
+            ValueRow(stringResource(R.string.iptv_recui_info_channel), "${channel.number}  ${channel.name}", onChange = null, onClick = {})
             ValueRow(
-                "Repeat", repeatLabel(),
+                stringResource(R.string.iptv_mr_repeat), repeatLabel(),
                 onChange = { d -> repeat = Math.floorMod(repeat + d, REPEATS.size); problem = null },
                 onClick = {
                     if (REPEATS[repeat] == "Custom") pickingDays = true
@@ -165,27 +171,27 @@ internal fun ManualRecordingDialog(
             )
             // Repeating: it starts on the next day picked, so there's no day to choose.
             if (repeat == 0) ValueRow(
-                "Day", dayLabel(dayOffset),
+                stringResource(R.string.iptv_mr_day), dayLabel(dayOffset),
                 modifier = Modifier.focusRequester(first),
                 onChange = { d -> dayOffset = (dayOffset + d).coerceIn(0, 7); problem = null },
                 onClick = { dayOffset = (dayOffset + 1) % 8; problem = null }
             )
             ValueRow(
-                "Start time", timeFmt.format(Date(startMs())),
+                stringResource(R.string.iptv_manual_rec_start_time), timeFmt.format(Date(startMs())),
                 onChange = { d -> minuteOfDay = Math.floorMod(minuteOfDay + d * 5, 24 * 60); problem = null },
                 onClick = { editing = "time" }
             )
             ValueRow(
-                "Length", lengthLabel(lengthMin),
+                stringResource(R.string.iptv_mr_length), lengthLabel(lengthMin),
                 onChange = { d -> lengthMin = (lengthMin + d * 30).coerceIn(30, 8 * 60) },
                 onClick = { lengthMin = if (lengthMin >= 8 * 60) 30 else lengthMin + 30 }
             )
-            ValueRow("Name", name, onChange = null, onClick = { editing = "name" })
+            ValueRow(stringResource(R.string.iptv_mr_name), name, onChange = null, onClick = { editing = "name" })
         }
         Spacer(Modifier.height(6.dp))
         LiveText(
-            "Ends at ${timeFmt.format(Date(startMs() + lengthMin * 60_000L))}. Your Start Early and Keep Recording After times are added." +
-                if (repeat != 0) " Records every week on these days until you stop it in Recordings." else "",
+            stringResource(R.string.iptv_mr_ends_at, timeFmt.format(Date(startMs() + lengthMin * 60_000L))) +
+                if (repeat != 0) " " + stringResource(R.string.iptv_mr_repeat_note) else "",
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
         )
         problem?.let {
@@ -197,7 +203,7 @@ internal fun ManualRecordingDialog(
             LiveFocusRow(onClick = {
                 val days = repeatDays()
                 if (repeat != 0) {
-                    if (days.isEmpty()) problem = "Pick at least one day to repeat on."
+                    if (days.isEmpty()) problem = textCtx.getString(R.string.iptv_mr_need_day)
                     else {
                         // The first airing: today's time if it's still to come, else the next day picked.
                         val start = nextAiring(System.currentTimeMillis(), minuteOfDay, days)
@@ -207,7 +213,7 @@ internal fun ManualRecordingDialog(
                     val start = startMs()
                     val stop = start + lengthMin * 60_000L
                     if (stop <= System.currentTimeMillis()) {
-                        problem = "That time has already passed. Pick a later day or time."
+                        problem = textCtx.getString(R.string.iptv_mr_time_passed)
                     } else onSchedule(name, start, stop, emptySet())
                 }
             }) { f -> LiveText(stringResource(R.string.iptv_manual_rec_schedule), color = focusedTextColor(f)) }
@@ -233,11 +239,11 @@ internal fun ManualRecordingDialog(
             title = stringResource(R.string.iptv_manual_rec_start_time),
             initial = timeFmt.format(Date(startMs())),
             hint = if (use24h) "20:30" else "8:30 PM",
-            confirmLabel = "Set",
+            confirmLabel = stringResource(R.string.iptv_mr_set),
             onDismiss = { editing = null },
             onConfirm = { text ->
                 parseTime(text)?.let { minuteOfDay = it; problem = null }
-                    ?: run { problem = "Couldn't read \"$text\" as a time. Try 8:30 PM or 20:30." }
+                    ?: run { problem = textCtx.getString(R.string.iptv_mr_bad_time, text) }
                 editing = null
             }
         )
@@ -245,7 +251,7 @@ internal fun ManualRecordingDialog(
             title = stringResource(R.string.iptv_manual_rec_recording_name),
             initial = customName ?: "",
             hint = defaultName,
-            confirmLabel = "Set",
+            confirmLabel = stringResource(R.string.iptv_mr_set),
             onDismiss = { editing = null },
             onConfirm = { text -> customName = text.trim().ifBlank { null }; editing = null }
         )
