@@ -1008,6 +1008,12 @@ object MusicPlayer {
         playCurrent()
     }
 
+    /** A track is loaded but an error stopped it (play() alone does nothing then). */
+    private fun stoppedByError(): Boolean {
+        val p = player ?: return false
+        return p.playbackState == Player.STATE_IDLE && p.mediaItemCount > 0
+    }
+
     /** Saves the current queue and playhead without waiting for the next tick. */
     fun persistNow() {
         persistQueue()
@@ -1078,6 +1084,14 @@ object MusicPlayer {
                 previous()
                 SessionResult.RESULT_SUCCESS
             }
+            // Play from the system's media controls after an error: look the track up again
+            // instead of replaying the refused links (not RESULT_SUCCESS, so the default is skipped).
+            Player.COMMAND_PLAY_PAUSE -> if (stoppedByError()) {
+                toggle()
+                SessionResult.RESULT_INFO_SKIPPED
+            } else {
+                super.onPlayerCommandRequest(session, controller, command)
+            }
             else -> super.onPlayerCommandRequest(session, controller, command)
         }
 
@@ -1095,6 +1109,15 @@ object MusicPlayer {
                 KeyEvent.KEYCODE_MEDIA_PREVIOUS -> {
                     if (event.action == KeyEvent.ACTION_DOWN) previous()
                     true
+                }
+                // The remote's play/pause key after an error: same as Play on screen.
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+                KeyEvent.KEYCODE_MEDIA_PLAY,
+                KeyEvent.KEYCODE_HEADSETHOOK -> if (stoppedByError()) {
+                    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) toggle()
+                    true
+                } else {
+                    super.onMediaButtonEvent(session, controller, intent)
                 }
                 else -> super.onMediaButtonEvent(session, controller, intent)
             }
