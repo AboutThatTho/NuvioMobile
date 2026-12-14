@@ -497,8 +497,7 @@ fun ModernHomeContent(
             }
 
             val resolvedRow = savedRowKey?.let { rowByKey.map[it] }
-                ?: carouselRows.list.firstOrNull { !com.nuvio.tv.livetv.home.isLiveHomeRowKey(it.key) }
-                ?: carouselRows.list.firstOrNull()
+                ?: carouselRows.list.homeStartRow { it.key }
             if (resolvedRow != null) {
                 val savedItemKey = focusState.focusedItemKeyByRow[resolvedRow.key]
                 val resolvedIndex = if (savedItemKey != null) {
@@ -525,12 +524,22 @@ fun ModernHomeContent(
         }
 
         val hadActiveRow = focusHolder.activeRowKey != null
+        // Start on the first poster row, not on a Live TV row or the Apps row (HomeStartRow.kt).
+        val firstRow = carouselRows.list.homeStartRow { it.key }
+        // Focus is on the Apps row's first app without the user having moved it: there because it is the first thing
+        // that takes focus, or because Home put it there when nothing else had loaded yet. Move on to the first poster
+        // row once there is one.
+        val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+        if (!restoredFromSavedState.value && !focusState.hasSavedFocus && focusHolder.activeRowKey == appsKey) {
+            initialAutoSelectedKey = appsKey
+        }
+        val handOff = initialAutoSelectedKey == appsKey && focusHolder.activeRowKey == appsKey && (focusedItemByRow[appsKey] ?: 0) == 0 &&
+            firstRow != null && isHomeStartRow(firstRow.key)
+        if (handOff) focusHolder.activeRowKey = null
         val existingActive = focusHolder.activeRowKey?.let { rowByKey[it] }
-        // Start on the first poster row, not on a Live TV row (it has no posters).
-        val firstRow = carouselRows.list.firstOrNull { !com.nuvio.tv.livetv.home.isLiveHomeRowKey(it.key) }
-            ?: carouselRows.list.firstOrNull()
 
         val resolvedActive = when {
+            handOff -> firstRow
             existingActive != null -> existingActive
             hadActiveRow -> null // Wait for data to reappear
             else -> firstRow.let { first -> if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: first else first } // The phone's hero is the first catalog title, not Continue Watching
@@ -548,7 +557,7 @@ fun ModernHomeContent(
             heroItem.value = resolvedActive.items.getOrNull(resolvedIndex)?.heroPreview
                 ?: resolvedActive.items.firstOrNull()?.heroPreview
 
-            if (!focusState.hasSavedFocus && !hadActiveRow) {
+            if ((!focusState.hasSavedFocus && !hadActiveRow) || handOff) {
                 initialAutoSelectedKey = resolvedActive.key
                 pendingRowFocusKey.value = resolvedActive.key
                 pendingRowFocusIndex.value = resolvedIndex
