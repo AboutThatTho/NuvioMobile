@@ -80,6 +80,13 @@ what's left to do on the new base.
   - [ ] In each package's pass (detekt, Dec 9): 4 unused private classes, 45 unused private functions, 85 unused
         private properties, 185 unused parameters. All are unused in NuvioPlusIPTV's code or ours before the move
         too, so none is a call the merge lost.
+    - [x] Our files, Dec 14 (detekt 1.23.8 again, then a scan for internal/public declarations nothing names):
+          14 unused private members and 5 imports, then what they alone used, in five commits (`f19eab3dc` to
+          `7711a75a3`); the overlay Channel info dialog (`37a54088d`); 5 unused parameters (`1d2e6df11`). Several had
+          been removed on Dec 8 and came back with the move to the new base. Unwired features found on the way are
+          under "Found along the way" (Dec 14), not removed.
+    - [ ] Upstream files (the rest): 39 unused private functions, 83 properties, 4 classes and 37 imports.
+          Waiting on Brock's decision (Dec 14): remove, or leave as upstream code.
 - [ ] Step 5: large files split again, 149 files over about 800 lines. Next; see "Files to split next" in the
       Handoff section.
 - [ ] Steps 6 to 9 as written below, against the new code.
@@ -1112,6 +1119,14 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [ ] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
       synced, so remove it with care.
+
+- [ ] Found Dec 14 in our files (Step 4), features with nothing wired to them:
+      - Music: the song and download rows take `isPlaying` and never show it (`MusicComponents`, `MusicDownloadsScreen`);
+        Explore's `onPlayShelfItem` is never offered; `MusicGeminiCard` ignores the `modifier` it's given;
+        `withoutRepeatsOf` (drops Home shelves already shown) has no caller; bitchord's `lyricsGetBearer`,
+        `lyricsGetAuthorized`, `DetailPage` and `TopPick` have none either.
+      - Phone: `mobileSeekHeight` (a taller seek bar touch area in the phone view) has no caller.
+      - OneTube: `YouTubePlayerPanel`'s `onScrollFractionChange` is never called.
 
 **From newell00's scan of the Nuvio One code:**
 
