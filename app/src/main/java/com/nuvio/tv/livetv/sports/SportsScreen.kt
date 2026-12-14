@@ -853,7 +853,7 @@ private fun VideoLayer(
                 LiveText("▶", color = SportsLook.Dim, size = 26.sp)
                 Spacer(Modifier.height(6.dp))
                 LiveText(sportsText(R.string.sportsui_pick_game_here), color = Color.White, size = 14.sp, weight = FontWeight.Bold)
-                LiveText(sportsText(R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = 11.sp)
+                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = 11.sp)
             }
         }
     }
@@ -1310,7 +1310,8 @@ private fun SportsHub(
                 onPick = onPick
             )
             LiveText(
-                sportsText(if (videoOn) R.string.sportsui_hint_row_window else R.string.sportsui_hint_row),
+                sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+                    else if (videoOn) R.string.sportsui_hint_row_window else R.string.sportsui_hint_row),
                 color = NuvioTheme.colors.TextTertiary, size = 10.sp,
                 modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
             )
@@ -1368,7 +1369,8 @@ private fun SportsHub(
         }
     }
     LiveText(
-        sportsText(if (videoOn) R.string.sportsui_hint_window else R.string.sportsui_hint_watch),
+        sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+            else if (videoOn) R.string.sportsui_hint_window else R.string.sportsui_hint_watch),
         color = NuvioTheme.colors.TextTertiary, size = 10.sp,
         modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
     )
