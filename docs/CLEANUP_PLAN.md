@@ -243,6 +243,8 @@ python3 scripts/gen_map.py      # after adding or removing a file; CI fails if d
 - Working files are a mix of CRLF and LF (each file consistent; commits store LF). Check line endings
   with Python on the bytes: Git Bash's `grep -c $'\r$'` and `cat -A` report LF files as CRLF and the reverse.
   Edit scripts must keep each file's own newline.
+- The TV emulator can restart on another port (5556 became 5554 on Dec 13): check `adb devices` and
+  `adb -s <id> emu avd name` (Television_1080p) before blaming the app.
 - Keep the live doc in step: https://claude.ai/artifact/6iPuFJHjeWXgp1ynhCaizt mirrors this file.
 
 ### Open items for Brock
@@ -693,7 +695,10 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         returns focus where it came from everywhere but the Sports full-screen case (fixed, `9401ce3ab`).
         By design, noted: Up on the guide's top row wraps to the bottom; the guide's header buttons are not
         reached with Up from the grid.
-  - [ ] Still to sweep: Recordings, On Demand, Search, Settings pages, phone layouts.
+  - [x] Back from Multiview or Recordings went to the group list, not the header button that opened them: fixed
+        (`GuideHeaderReturn`, read once when the guide opens, like its "back from full screen" flag).
+        Recordings: the gear and New Recording reach each other; no unlabelled buttons.
+  - [ ] Still to sweep: On Demand, Search, Settings pages, phone layouts.
 - [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
@@ -736,6 +741,18 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
     fails every evening in US time zones. A date-only release ("2026-12-14") is read as midnight UTC, so after
     7 PM Eastern "tomorrow's" episode counts as aired (`isEpisodeReleaseAired`, `parseExplicitReleaseInstant`).
     The same rule may show a not-yet-aired episode as out on Continue Watching in the evening; worth reporting.
+  - [x] Batch 5 (Dec 13). A wider search (any capitalised literal, one-word labels too) found screens marked done
+        above that still had much fixed English: Recordings (114 strings, new `strings_iptv_recordings_ui.xml`; the
+        day and length helpers now take a Context, the player's "Up next" gets one from `LiveTvRepository.localeContext()`),
+        the recording notification and HEVC panel with its "Kept original" reasons (25), the guide's menus, empty
+        notes, hints, tags, Assign EPG and logo picker (127, `strings_iptv_guide_more.xml`), search results, the
+        backup channel menu and the player overlay (11), Sports settings (48), Music settings and Emby sign-in,
+        OneTube background play, the YouTube tab order hint, the side menu name dialog (40).
+        The record menus compared their label with "Record series" to add "Record new episodes only": they now
+        compare with the same string resource (checked on screen).
+        Left in English on purpose: the phone setup page's ADB commands (`LauncherSetupCommands`, a web page that is
+        English throughout), brand names (Emby, Jellyfin, Nuvio One Music), log lines.
+        Not checked on screen: Recordings' cards and menus (the test profile has no recordings and must not get any).
     (The Dec 13 count was about 400 places in 30 files; the Settings pages YouTube, Sports, Side menu and Button
     capture held over half.)
 - [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
@@ -1105,6 +1122,13 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 | 2026-12-13 | 6 | Sports: Back twice from full screen no longer opens the menu | `9401ce3ab` |
 | 2026-12-13 | 6 | Sports: game window no longer black after full screen | `6d7335997` |
 | 2026-12-13 | 6 | Sports text: spaces kept in Next:, Now:, the tip | `7777744b9` |
+| 2026-12-13 | 6 | Text: Recordings screen | `512bc89a4` |
+| 2026-12-13 | 6 | Text: recording notification and HEVC messages | `046f5634b` |
+| 2026-12-13 | 6 | Text: guide menus, notes, hints, pickers | `d12121afb` |
+| 2026-12-13 | 6 | Text: search, backup menu, overlay; record menus compare with the string | `77d70e57b` |
+| 2026-12-13 | 6 | Text: Sports settings | `3f53e34b8` |
+| 2026-12-13 | 6 | Text: Music, Emby, OneTube, tab order, side menu name | `a47e7031b` |
+| 2026-12-13 | 6 | Focus: Back from Multiview / Recordings to the header button | `b8909dbba` |
 | 2026-12-13 | 6 | Text: guide notices | `da70aaf81` |
 | 2026-12-13 | 6 | Text: Calendar notices | `bba591a15` |
 | 2026-12-13 | 6 | Text: Calendar status tags and channel picker lines | `5ff052f98` |
