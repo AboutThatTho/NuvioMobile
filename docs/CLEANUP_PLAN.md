@@ -160,7 +160,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       split (`c8ae7c0`): Sources, Refresh, Downloads, Providers, Channels, GuideBuild, GuideMatch, GuideRead,
       GuideRanges (267 to 760 lines). What stays: the state, the companion, member extensions, and the members tests
       mock or reach by reflection (`download`, `openMaybeGzip`, `buildChannels`, `recordingProgramDetails`, ...).
-- [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,976)
+- [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,976; 3,818 by Dec 14). Part done Dec 14 on `1.2.6-splits`, as on the
+      old base: backup and add-from cards and dialogs, source dialogs, and labels and small parts moved unchanged to
+      `LiveTvSettingsSync`, `LiveTvSettingsDialogs` and `LiveTvSettingsParts` (367 to 479 lines). 2,598 left,
+      almost all the one `LiveTvSettingsContent` composable (2,407), which waits for the device check.
+      `SettingsNote` and `LiveDialog` stay private here.
 - [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,664)
 - [x] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,534; 3,550 by Dec 14). Dec 14 on `1.2.6-splits`: 3,550 to 384
       lines; moved unchanged to `HomeViewModelCwPipeline`, `HomeViewModelNextUp`, `HomeViewModelNextUpEpisodes`,
@@ -1281,6 +1285,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Live TV settings: sync, dialogs and parts into three files (3,818 to 2,598 lines) | this commit |
 | 2026-12-14 | 5 | Home Continue Watching: pipeline, Next Up, enrichment and metadata into five files (3,550 to 384 lines) | this commit |
 | 2026-12-14 | 5 | SportsRepository: methods into eight files by topic (3,838 to 938 lines) | this commit |
 | 2026-12-14 | 5 | LiveTvRepository: methods into nine files by topic (4,926 to 1,164 lines) | this commit |
