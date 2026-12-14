@@ -163,7 +163,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,976)
 - [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,664)
 - [ ] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,534)
-- [ ] `livetv/sports/SportsRepository.kt` (3,482)
+- [x] `livetv/sports/SportsRepository.kt` (3,482; 3,838 by Dec 14). Dec 14 on `1.2.6-splits`: 3,838 to 938 lines; its
+      methods moved unchanged to extension functions in eight files, grouped as in the old-base split (`4f8a1be`):
+      Updates, Fetch, Matching, Scores, Settings, Games, Events, Lifecycle (131 to 741 lines). Members tests mock or
+      call stay (activeLeagues, dayStart, runMatch, requiredDuringPlayback, start, touch, updateSettings, ...).
 - [ ] `core/server/AddonWebPage.kt` (3,479)
 - [ ] `ui/screens/detail/MetaDetailsViewModel.kt` (3,473)
 - [ ] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (3,406)
@@ -1275,6 +1278,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | SportsRepository: methods into eight files by topic (3,838 to 938 lines) | this commit |
 | 2026-12-14 | 5 | LiveTvRepository: methods into nine files by topic (4,926 to 1,164 lines) | this commit |
 | 2026-12-14 | 5 | Player: surfaces, controls, indicators and dialogs into five files (5,274 to 2,321 lines) | this commit |
 | 2026-12-14 | 5 | Live TV guide: panels, dialogs and rows into six files (5,779 to 2,977 lines) | this commit |

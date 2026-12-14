@@ -32,6 +32,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.nuvio.tv.livetv.data.ensureRange
 import com.nuvio.tv.livetv.data.loadChannelsNow
+import com.nuvio.tv.livetv.sports.wantAllSavedScores
 
 /**
  * The channels and what's on them for every Live TV row added to Home (one model for all of
