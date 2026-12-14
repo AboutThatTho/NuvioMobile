@@ -120,28 +120,6 @@ class AppIconManager @Inject constructor(
         return AppIconOption.ORIGINAL
     }
 
-    private fun restoreDefaultIfNeeded() {
-        val packageManager = context.packageManager
-        val hasEnabledComponent = launcherClasses.values.any { className ->
-            packageManager.getComponentEnabledSetting(component(className)) ==
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-        }
-        if (hasEnabledComponent) return
-
-        val defaultClass = launcherClasses.getValue(AppIconOption.ORIGINAL)
-        if (
-            packageManager.getComponentEnabledSetting(component(defaultClass)) !=
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-        ) {
-            return
-        }
-        packageManager.setComponentEnabledSetting(
-            component(defaultClass),
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-            PackageManager.DONT_KILL_APP
-        )
-    }
-
     private fun activate(option: AppIconOption, iptv: Boolean = iptvBranding()): Boolean {
         val selectedClass = classFor(option, iptv)
         val packageManager = context.packageManager

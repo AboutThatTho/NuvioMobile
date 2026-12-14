@@ -278,23 +278,6 @@ private fun SyncOverviewCard(overview: SyncOverview) {
 }
 
 @Composable
-private fun SyncStatChip(label: String, value: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyMedium,
-            color = NuvioTheme.colors.Secondary,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = label,
-            fontSize = 9.sp,
-            color = NuvioTheme.colors.TextTertiary
-        )
-    }
-}
-
-@Composable
 private fun ProfileSyncRow(profile: ProfileSyncStats) {
     val color = runCatching { Color(android.graphics.Color.parseColor(profile.avatarColorHex)) }
         .getOrDefault(NuvioPrimitives.blue500)
