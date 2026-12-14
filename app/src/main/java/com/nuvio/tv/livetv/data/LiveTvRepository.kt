@@ -1818,6 +1818,7 @@ class LiveTvRepository @Inject constructor(
     private val fullRangeChannels = java.util.Collections.synchronizedSet(HashSet<String>())
 
     init {
+        com.nuvio.tv.livetv.model.SpecialGroupTitles.init(context)
         // Memory nearly full, or the app left the screen: keep now/next for every channel, but
         // let go of the extra guide hours of channels that aren't on screen. They're read from
         // the stored guide again when their group is opened.
