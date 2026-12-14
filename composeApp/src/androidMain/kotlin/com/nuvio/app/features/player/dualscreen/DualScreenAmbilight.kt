@@ -144,7 +144,7 @@ internal object Ambilight {
             smoothed = null
             mutableColors.value = null
             if (enabled.value) mutableStatus.value = "Waiting for a video"
-            if (!RingEffects.running) JoystickLights.restore()
+            if (!RingEffects.running && !RadioRings.running) JoystickLights.restore()
         }
     }
 
@@ -369,7 +369,7 @@ internal object Ambilight {
         mutableColors.value = colors
         // With Ring effects on, they decide what the rings show (using these colors).
         // Glow everywhere alone lights only the bottom screen; the rings need Ambilight on.
-        if (!RingEffects.running && enabled.value) {
+        if (!RingEffects.running && !RadioRings.running && enabled.value) {
             JoystickLights.showHalves(
                 FourDLighting.apply(LinearColor.forLed(colors.ringLeft.first), pulse),
                 FourDLighting.apply(LinearColor.forLed(colors.ringLeft.second), pulse),

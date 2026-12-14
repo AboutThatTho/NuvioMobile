@@ -135,6 +135,8 @@ open class MainActivity : AppCompatActivity() {
         DebridSettingsStorage.initialize(applicationContext)
         com.nuvio.app.features.player.AiUpscale.initialize(applicationContext)
         com.nuvio.app.features.player.AiUpscale.attachActivity(this)
+        com.nuvio.app.features.radio.AndroidRadio.initialize(applicationContext)
+        com.nuvio.app.features.player.dualscreen.RadioRings.start()
         TmdbSettingsStorage.initialize(applicationContext)
         MdbListSettingsStorage.initialize(applicationContext)
         TraktAuthStorage.initialize(applicationContext)

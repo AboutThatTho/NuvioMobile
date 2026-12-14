@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -92,8 +93,10 @@ internal fun MainTabsDestination(
         val sportsSettings by remember { SportsRepository.settings }.collectAsStateWithLifecycle()
         val showSportsTab = sportsSettings.showInSidebar && !useNativeNavigation
         val sportsLabel = stringResource(Res.string.livetv_sports)
-        LaunchedEffect(rootRouteActive, selectedTab, showSportsTab, showLiveTvTab) {
-            val availableTab = sportsNavigationFallback(selectedTab, showSportsTab, showLiveTvTab)
+        val showRadioTab = com.nuvio.app.features.radio.Radio.engine != null && !useNativeNavigation
+        LaunchedEffect(rootRouteActive, selectedTab, showSportsTab, showLiveTvTab, showRadioTab) {
+            val availableTab = if (selectedTab == AppScreenTab.Radio && !showRadioTab) AppScreenTab.Home
+                else sportsNavigationFallback(selectedTab, showSportsTab, showLiveTvTab)
             if (rootRouteActive && availableTab != selectedTab) onTabSelected(availableTab)
         }
         val floatingNavigationItems = listOfNotNull(
@@ -126,6 +129,12 @@ internal fun MainTabsDestination(
                 onClick = { onTabSelected(AppScreenTab.Sports) },
                 icon = Icons.Filled.SportsSoccer,
                 label = sportsLabel,
+            ) else null,
+            if (showRadioTab) FloatingNavigationItem(
+                selected = selectedTab == AppScreenTab.Radio,
+                onClick = { onTabSelected(AppScreenTab.Radio) },
+                icon = Icons.Filled.Radio,
+                label = "Radio",
             ) else null,
             FloatingNavigationItem(
                 selected = selectedTab == AppScreenTab.Settings,
@@ -185,6 +194,14 @@ internal fun MainTabsDestination(
                                 onClick = { onTabSelected(AppScreenTab.Sports) },
                                 icon = Icons.Filled.SportsSoccer,
                                 contentDescription = sportsLabel,
+                            )
+                        }
+                        if (showRadioTab) {
+                            NavItem(
+                                selected = selectedTab == AppScreenTab.Radio,
+                                onClick = { onTabSelected(AppScreenTab.Radio) },
+                                icon = Icons.Filled.Radio,
+                                contentDescription = "Radio",
                             )
                         }
                         NavItem(

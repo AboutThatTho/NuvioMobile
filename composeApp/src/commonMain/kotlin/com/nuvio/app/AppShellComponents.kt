@@ -207,6 +207,10 @@ internal fun AppTabHost(
                 )
             }
 
+            AppScreenTab.Radio -> {
+                com.nuvio.app.features.radio.RadioScreen(modifier = Modifier.fillMaxSize())
+            }
+
             AppScreenTab.Settings -> {
                 SettingsScreen(
                     modifier = Modifier.fillMaxSize(),

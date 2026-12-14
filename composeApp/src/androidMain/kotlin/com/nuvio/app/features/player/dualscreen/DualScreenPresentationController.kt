@@ -257,6 +257,11 @@ private class RemotePresentation(
                     var dashboardInstead by androidx.compose.runtime.saveable.rememberSaveable {
                         androidx.compose.runtime.mutableStateOf(false)
                     }
+                    val radio by com.nuvio.app.features.radio.Radio.now.collectAsStateWithLifecycle()
+                    // The dashboard was asked for while the radio plays; a new station brings the radio back.
+                    val radioDashboard by RadioBottom.dashboard.collectAsStateWithLifecycle()
+                    val radioStationId = radio?.station?.id
+                    androidx.compose.runtime.LaunchedEffect(radioStationId) { RadioBottom.dashboard.value = false }
                     val current = state
                     val currentDetail = detail
                     val currentQuery = searchQuery
@@ -280,6 +285,13 @@ private class RemotePresentation(
                             actions = ThorCast.actionsFor(DualScreenBridge.actions),
                             host = host,
                             onHide = onHide,
+                        )
+                    } else if (radio != null && !radioDashboard) {
+                        DualScreenRadio(
+                            now = radio!!,
+                            host = host,
+                            onHide = onHide,
+                            onDashboard = { RadioBottom.dashboard.value = true },
                         )
                     } else if (DualScreenSettings.Feature.BrowseMode in features && !dashboardInstead) {
                         DualScreenBrowse(host = host, onDashboard = { dashboardInstead = true })

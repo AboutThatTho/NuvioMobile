@@ -55,6 +55,7 @@ import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VisibilityOff
@@ -315,6 +316,8 @@ private fun HomePage(
             RoundButton(Icons.Rounded.VisibilityOff, "Hide this screen", onHide)
         }
 
+        Spacer(Modifier.height(12.dp))
+        RadioReturnStrip(accent = accent)
         val openTitle by DualScreenAppBridge.openTitle.collectAsState()
         if (openTitle != null) {
             Spacer(Modifier.height(12.dp))
@@ -334,6 +337,9 @@ private fun HomePage(
             }
             SectionButton("Live TV", Icons.Rounded.LiveTv, Modifier.weight(1f)) {
                 tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.LiveTv) }
+            }
+            SectionButton("Radio", Icons.Rounded.Radio, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Radio) }
             }
             SectionButton("Settings", Icons.Rounded.Settings, Modifier.weight(1f)) {
                 tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Settings) }

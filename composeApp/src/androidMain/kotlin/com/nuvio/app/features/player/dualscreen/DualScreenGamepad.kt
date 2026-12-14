@@ -296,6 +296,23 @@ internal object DualScreenGamepad {
         if (event.action == KeyEvent.ACTION_UP) return consumedDownKeys.remove(code)
         if (event.action != KeyEvent.ACTION_DOWN) return false
 
+        // The radio on the bottom screen: L1 / R1 change station; media keys work too.
+        if (DualScreenBridge.state.value == null && com.nuvio.app.features.radio.Radio.now.value != null) {
+            val radioScreen = !RadioBottom.dashboard.value
+            val used = when (code) {
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> { if (event.repeatCount == 0) com.nuvio.app.features.radio.Radio.togglePause(); true }
+                KeyEvent.KEYCODE_MEDIA_NEXT -> { if (event.repeatCount == 0) com.nuvio.app.features.radio.Radio.next(); true }
+                KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { if (event.repeatCount == 0) com.nuvio.app.features.radio.Radio.previous(); true }
+                KeyEvent.KEYCODE_BUTTON_R1 -> radioScreen.also { if (it && event.repeatCount == 0) com.nuvio.app.features.radio.Radio.next() }
+                KeyEvent.KEYCODE_BUTTON_L1 -> radioScreen.also { if (it && event.repeatCount == 0) com.nuvio.app.features.radio.Radio.previous() }
+                else -> false
+            }
+            if (used) {
+                consumedDownKeys += code
+                return true
+            }
+        }
+
         // A title's trailer playing full screen: A plays the title, X pauses the trailer.
         val detailActions = DualScreenDetailBridge.actions
         if (DualScreenDetailBridge.state.value != null && detailActions != null) {
@@ -524,6 +541,8 @@ internal object DualScreenGamepad {
         KeyEvent.KEYCODE_DPAD_CENTER,
         KeyEvent.KEYCODE_BUTTON_START,
         KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+        KeyEvent.KEYCODE_MEDIA_NEXT,
+        KeyEvent.KEYCODE_MEDIA_PREVIOUS,
         KeyEvent.KEYCODE_BUTTON_B,
         KeyEvent.KEYCODE_BACK,
         KeyEvent.KEYCODE_DPAD_LEFT,

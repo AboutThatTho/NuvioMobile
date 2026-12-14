@@ -123,6 +123,7 @@ enum class DualScreenSection {
     Search,
     Library,
     LiveTv,
+    Radio,
     Settings,
 }
 
