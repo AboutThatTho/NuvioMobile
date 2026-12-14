@@ -283,7 +283,7 @@ fix and more).
 - [x] **Brock:** the scheduled `sync-upstream` (every 6 h) and `sync-nuvio-releases` (hourly; it merges a Nuvio
       release and publishes a release in this repo) still run from `dev`, the default branch. Disable them in
       the Actions tab, or make `1.2.5` the default branch. Both disabled.
-- [ ] Decide what happens to `apply-livetv-kit.yml` (unpacks an uploaded Live TV kit zip over the repo). Kept for now.
+- [x] Decide what happens to `apply-livetv-kit.yml` (unpacks an uploaded Live TV kit zip over the repo): deleted Dec 14 (Step 7).
 - [x] Upstream watch for fixes to copy by hand: a weekly scheduled task (newell00, Sundays 6:41 PM Eastern) lists new
       Nuvio One and Nuvio + IPTV releases and commits, whether we have each, and how hard it is to bring over.
 - [ ] Point that upstream watch at `1.2.5` once it is the main branch.
@@ -847,11 +847,18 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
 
 ## Step 7: Repo hygiene
 
-- [ ] Root Markdown files (`ACCESSIBILITY_HANDOVER`, `BUILT_IN_USENET`, `CONTROLS`, `MUSIC-PORTING`,
-      `MUSIC_RELEASE_NOTES`, `STREAM_FALLBACK`, `TEST_NOTES`, ...): move the ones still useful into `docs/`, delete the rest.
-- [ ] Workflows nothing uses anymore (check each one's last run first).
+- [x] Root Markdown files (Dec 14). Ours and done with, deleted (Brock agreed): `MUSIC-PORTING`, `MUSIC_RELEASE_NOTES`
+      and `design/music-ui` (`fc95fa152`). The rest (`ACCESSIBILITY_HANDOVER`, `BUILT_IN_USENET`, `CONTROLS`,
+      `CONTRIBUTING`, `README`, `RELEASE_NOTES`, `STREAM_FALLBACK`, `TEST_NOTES`) came with the NuvioPlusIPTV base,
+      so they stay for the merge policy. Ours and kept: `CLAUDE.md`, `LAUNCHER_RULES.md`, `PRIVACY.md`.
+- [x] Workflows (Dec 14): the three that had never run are deleted (`fce28ed82`): `apply-livetv-kit` (its kit zip is
+      gone), `setup-live-tv-issues` (one-time setup), `release-livetv-update` (replaced by `release.yml`). The rest run.
 - [ ] `docs/INDEX.md` and `docs/MAP.md` match the final layout.
-- [ ] Root folders that aren't part of the build (`org/`, `tools/`, `design/`, `nuvio-livetv.patch`, ...): keep, move or delete.
+  - [x] Dec 14: INDEX gains the `mobile/` package, the phone layout and colour rows, the smaller `livetv/` packages and
+        today's string files. MAP is generated and CI checks it. Check both again at the end of the clean-up.
+- [x] Root folders that aren't part of the build (Dec 14): `design/` went with the Music mock-up. `org/` (a libtorrent4j
+      class), `tools/` (the commercial detector script), `tests/` (a Usenet prebuilts check) and `nuvio-livetv.patch`
+      came with the base, so they stay.
 
 ## Step 8: Build speed
 
