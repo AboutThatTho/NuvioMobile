@@ -238,7 +238,9 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
         val columns = remember(all, maxWidth) {
             val room = maxWidth - POS_W - 34.dp - 100.dp
             var cols = all
-            while (cols.size > 2 && cols.fold(0.dp) { a, c -> a + cellWidth(c.key) } > room) cols = cols.drop(1)
+            // A phone's panel is narrow: down to one column there, so the team names still show.
+            val fewest = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) 1 else 2
+            while (cols.size > fewest && cols.fold(0.dp) { a, c -> a + cellWidth(c.key) } > room) cols = cols.drop(1)
             cols
         }
         Column {
