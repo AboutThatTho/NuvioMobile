@@ -1,0 +1,80 @@
+package com.nuvio.app.features.player.dualscreen
+
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * Bridge between the running player screen and a second display (for example the bottom
+ * screen of an AYN Thor). The player publishes what it is playing and the actions it accepts;
+ * the platform shows a remote on the other display that reads [state] and calls [actions].
+ */
+data class DualScreenTrack(
+    val key: String,
+    val label: String,
+    val detail: String? = null,
+    val selected: Boolean = false,
+)
+
+data class DualScreenPlayerState(
+    val title: String,
+    val episodeLabel: String? = null,
+    val artworkUrl: String? = null,
+    val positionMs: Long = 0L,
+    val durationMs: Long = 0L,
+    val bufferedMs: Long = 0L,
+    val isPlaying: Boolean = false,
+    val isLoading: Boolean = true,
+    val isEnded: Boolean = false,
+    val playbackSpeed: Float = 1f,
+    val audioTracks: List<DualScreenTrack> = emptyList(),
+    val subtitleTracks: List<DualScreenTrack> = emptyList(),
+    val subtitlesOff: Boolean = true,
+    val skipLabel: String? = null,
+    val nextEpisodeLabel: String? = null,
+    val hasEpisodes: Boolean = false,
+    val hasSources: Boolean = false,
+    val hasChapters: Boolean = false,
+    val resizeModeLabel: String = "",
+)
+
+interface DualScreenPlayerActions {
+    fun togglePlayback()
+    fun seekBy(offsetMs: Long)
+    fun seekTo(positionMs: Long)
+    fun selectAudio(key: String)
+
+    /** Selects a subtitle by its track key, or turns subtitles off when [key] is null. */
+    fun selectSubtitle(key: String?)
+    fun skip()
+    fun playNextEpisode()
+    fun cycleSpeed()
+    fun cycleResizeMode()
+    fun openEpisodes()
+    fun openSources()
+    fun openChapters()
+    fun exitPlayer()
+}
+
+object DualScreenBridge {
+    private val mutableState = MutableStateFlow<DualScreenPlayerState?>(null)
+    val state: StateFlow<DualScreenPlayerState?> = mutableState.asStateFlow()
+
+    var actions: DualScreenPlayerActions? = null
+        private set
+
+    private var owner: Any? = null
+
+    fun publish(owner: Any, state: DualScreenPlayerState, actions: DualScreenPlayerActions) {
+        this.owner = owner
+        this.actions = actions
+        mutableState.value = state
+    }
+
+    fun clear(owner: Any) {
+        if (this.owner !== owner) return
+        this.owner = null
+        actions = null
+        mutableState.value = null
+    }
+}

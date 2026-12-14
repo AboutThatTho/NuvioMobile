@@ -1,0 +1,54 @@
+name: Build Thor Dual-Screen APK
+
+# Builds the dual-screen test version of Nuvio and publishes the APK as a GitHub release,
+# so it can be downloaded straight from a browser on the AYN Thor.
+on:
+  push:
+    branches: [thor-dual-screen]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thor-dual-screen
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Prepare build properties and signing key
+        run: |
+          touch local.properties
+          # Same key every build, so new versions install over old ones.
+          mkdir -p "$HOME/.android"
+          cp .github/thor/debug.keystore "$HOME/.android/debug.keystore"
+
+      - name: Build APK
+        run: ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk Nuvio-Thor-DualScreen.apk
+          gh release delete thor-latest --yes --cleanup-tag || true
+          gh release create thor-latest Nuvio-Thor-DualScreen.apk \
+            --title "Nuvio Thor dual-screen (test build)" \
+            --notes "Built from ${GITHUB_SHA::7}. Install Nuvio-Thor-DualScreen.apk on the AYN Thor." \
+            --target "${GITHUB_SHA}"

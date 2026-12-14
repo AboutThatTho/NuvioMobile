@@ -1,0 +1,211 @@
+package com.nuvio.app.features.player.dualscreen
+
+import android.app.Presentation
+import android.content.Context
+import android.hardware.display.DisplayManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.view.Display
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.FrameLayout
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.nuvio.app.AppEnvironment
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+private const val TAG = "NuvioDualScreen"
+
+/** How long the remote stays up after playback stops, so switching episodes doesn't flicker it. */
+private const val DISMISS_GRACE_MS = 2_500L
+
+/**
+ * Shows [DualScreenRemote] on a second built-in display (such as the AYN Thor's bottom screen)
+ * whenever the player is open, and removes it when playback ends or the display goes away.
+ */
+internal class DualScreenPresentationController(
+    private val activity: AppCompatActivity,
+) : DisplayManager.DisplayListener {
+    private val displayManager = activity.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+    private val handler = Handler(Looper.getMainLooper())
+    private var scope: CoroutineScope? = null
+    private var presentation: RemotePresentation? = null
+    private var started = false
+    private var playerActive = false
+    private var hiddenForThisVideo = false
+    private val dismissRunnable = Runnable { dismissPresentation() }
+
+    fun onStart() {
+        if (started) return
+        started = true
+        runCatching { displayManager.registerDisplayListener(this, handler) }
+        val newScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        scope = newScope
+        newScope.launch {
+            DualScreenBridge.state
+                .map { it != null }
+                .distinctUntilChanged()
+                .collect { active ->
+                    if (active && !playerActive) hiddenForThisVideo = false
+                    playerActive = active
+                    refresh()
+                }
+        }
+    }
+
+    fun onStop() {
+        if (!started) return
+        started = false
+        scope?.cancel()
+        scope = null
+        runCatching { displayManager.unregisterDisplayListener(this) }
+        handler.removeCallbacks(dismissRunnable)
+        dismissPresentation()
+    }
+
+    fun onDestroy() {
+        onStop()
+    }
+
+    override fun onDisplayAdded(displayId: Int) = refresh()
+
+    override fun onDisplayRemoved(displayId: Int) {
+        if (presentation?.display?.displayId == displayId) dismissPresentation()
+        refresh()
+    }
+
+    override fun onDisplayChanged(displayId: Int) = refresh()
+
+    private fun refresh() {
+        if (!started || activity.isFinishing || activity.isDestroyed) {
+            dismissPresentation()
+            return
+        }
+        val wanted = playerActive && !hiddenForThisVideo
+        if (!wanted) {
+            if (presentation != null) {
+                handler.removeCallbacks(dismissRunnable)
+                // Hiding is immediate; a stopped player waits a moment in case the next episode starts.
+                if (hiddenForThisVideo) dismissPresentation() else handler.postDelayed(dismissRunnable, DISMISS_GRACE_MS)
+            }
+            return
+        }
+        handler.removeCallbacks(dismissRunnable)
+        val target = findSecondaryDisplay()
+        val current = presentation
+        if (current != null && (target == null || current.display.displayId != target.displayId)) {
+            dismissPresentation()
+        }
+        if (target != null && presentation == null) showOn(target)
+    }
+
+    private fun findSecondaryDisplay(): Display? {
+        val ownDisplayId = currentDisplayId()
+        val presentationDisplays = runCatching {
+            displayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION).toList()
+        }.getOrDefault(emptyList())
+        val allDisplays = runCatching { displayManager.displays.toList() }.getOrDefault(emptyList())
+        return (presentationDisplays + allDisplays)
+            .firstOrNull { display -> display.displayId != ownDisplayId && display.isValid }
+    }
+
+    private fun currentDisplayId(): Int {
+        val display = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            runCatching { activity.display }.getOrNull()
+        } else {
+            @Suppress("DEPRECATION")
+            activity.windowManager.defaultDisplay
+        }
+        return display?.displayId ?: Display.DEFAULT_DISPLAY
+    }
+
+    private fun showOn(display: Display) {
+        val newPresentation = RemotePresentation(
+            activity = activity,
+            display = display,
+            onHide = {
+                hiddenForThisVideo = true
+                refresh()
+            },
+        )
+        try {
+            newPresentation.show()
+            presentation = newPresentation
+        } catch (error: WindowManager.InvalidDisplayException) {
+            Log.w(TAG, "Second display ${display.displayId} refused the remote", error)
+        } catch (error: RuntimeException) {
+            Log.w(TAG, "Could not show remote on display ${display.displayId}", error)
+        }
+    }
+
+    private fun dismissPresentation() {
+        handler.removeCallbacks(dismissRunnable)
+        val current = presentation ?: return
+        presentation = null
+        runCatching { current.dismiss() }
+    }
+}
+
+private class RemotePresentation(
+    private val activity: AppCompatActivity,
+    display: Display,
+    private val onHide: () -> Unit,
+) : Presentation(activity, display, android.R.style.Theme_Black_NoTitleBar_Fullscreen) {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+        val composeView = ComposeView(context).apply {
+            id = View.generateViewId()
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
+            setContent {
+                AppEnvironment {
+                    val state by DualScreenBridge.state.collectAsStateWithLifecycle()
+                    val current = state
+                    if (current != null) {
+                        DualScreenRemote(
+                            state = current,
+                            actions = DualScreenBridge.actions,
+                            onHide = onHide,
+                        )
+                    }
+                }
+            }
+        }
+        // A container with its own id keeps this ComposeView's saved state apart from the
+        // activity's main content, which shares the same SavedStateRegistry.
+        val container = FrameLayout(context).apply {
+            id = View.generateViewId()
+            addView(
+                composeView,
+                FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
+            )
+        }
+        container.setViewTreeLifecycleOwner(activity)
+        container.setViewTreeViewModelStoreOwner(activity)
+        container.setViewTreeSavedStateRegistryOwner(activity)
+        setContentView(container)
+        window?.decorView?.let { decor ->
+            decor.setViewTreeLifecycleOwner(activity)
+            decor.setViewTreeViewModelStoreOwner(activity)
+            decor.setViewTreeSavedStateRegistryOwner(activity)
+        }
+    }
+}
