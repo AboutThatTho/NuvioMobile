@@ -4377,6 +4377,7 @@ private fun ChannelContextMenu(
             item { MenuItem(stringResource(R.string.iptv_menu_manage_visibility), onClick = onManageVisibility) }
             if (canReorder) item { MenuItem(stringResource(R.string.iptv_menu_reorder_channels), onClick = onReorder) }
             item { MenuHeader(stringResource(R.string.iptv_gx_h_guide)) }
+            item { MenuItem(stringResource(R.string.iptv_gx_search), onClick = onSearch) }
             item { MenuItem(stringResource(R.string.iptv_menu_update_playlists_and_epg), onClick = onRefresh) }
             item { MenuItem(stringResource(R.string.iptv_menu_guide_display_info_panel_preview), onClick = onGuideDisplay) }
             item { MenuItem(stringResource(R.string.iptv_menu_live_tv_settings), onClick = onSettings) }
