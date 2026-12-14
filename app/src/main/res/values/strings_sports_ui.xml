@@ -278,7 +278,7 @@
     <string name="sportsui_next_at">Next: %1$s</string>
     <string name="sportsui_next_for">NEXT FOR %1$s · %2$s</string>
     <string name="sportsui_next_match_day">Showing the next match day: %1$s</string>
-    <string name="sportsui_next_prefix">Next: </string>
+    <string name="sportsui_next_prefix">"Next: "</string>
     <string name="sportsui_no_channel_names">No channel names match.</string>
     <string name="sportsui_no_channels_matched">No channels matched this game. You can still pick one by name.</string>
     <string name="sportsui_no_games_found">No games found for %1$s yet. They show here as soon as the schedule has them.</string>
@@ -328,8 +328,8 @@
     <string name="sportsui_nothing_yet">Nothing yet: pick a team below.</string>
     <string name="sportsui_now">NOW</string>
     <string name="sportsui_now_caps">NOW</string>
-    <string name="sportsui_now_prefix">Now: </string>
-    <string name="sportsui_nuvio_sports_tip"> Tip: %1$s (%2$s) has replays of most games: add it in Add-ons.</string>
+    <string name="sportsui_now_prefix">"Now: "</string>
+    <string name="sportsui_nuvio_sports_tip">" Tip: %1$s (%2$s) has replays of most games: add it in Add-ons."</string>
     <string name="sportsui_nxt">NXT</string>
     <string name="sportsui_off_player">Off: %1$s</string>
     <string name="sportsui_ok_follow">OK TO FOLLOW</string>

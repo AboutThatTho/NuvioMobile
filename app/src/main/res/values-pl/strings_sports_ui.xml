@@ -278,7 +278,7 @@
     <string name="sportsui_next_at">Następny: %1$s</string>
     <string name="sportsui_next_for">NASTĘPNY: %1$s · %2$s</string>
     <string name="sportsui_next_match_day">Pokazuję następny dzień meczowy: %1$s</string>
-    <string name="sportsui_next_prefix">Następny: </string>
+    <string name="sportsui_next_prefix">"Następny: "</string>
     <string name="sportsui_no_channel_names">Żadna nazwa kanału nie pasuje.</string>
     <string name="sportsui_no_channels_matched">Żaden kanał nie pasuje do tego meczu. Nadal możesz wybrać kanał po nazwie.</string>
     <string name="sportsui_no_games_found">Nie znaleziono meczów: %1$s. Pojawią się tutaj, gdy tylko będą w terminarzu.</string>
@@ -328,8 +328,8 @@
     <string name="sportsui_nothing_yet">Na razie nic: wybierz drużynę poniżej.</string>
     <string name="sportsui_now">TERAZ</string>
     <string name="sportsui_now_caps">TERAZ</string>
-    <string name="sportsui_now_prefix">Teraz: </string>
-    <string name="sportsui_nuvio_sports_tip"> Wskazówka: %1$s (%2$s) ma powtórki większości meczów: dodaj go w Dodatkach.</string>
+    <string name="sportsui_now_prefix">"Teraz: "</string>
+    <string name="sportsui_nuvio_sports_tip">" Wskazówka: %1$s (%2$s) ma powtórki większości meczów: dodaj go w Dodatkach."</string>
     <string name="sportsui_nxt">NAST.</string>
     <string name="sportsui_off_player">Zjeżdża: %1$s</string>
     <string name="sportsui_ok_follow">OK, ABY OBSERWOWAĆ</string>
