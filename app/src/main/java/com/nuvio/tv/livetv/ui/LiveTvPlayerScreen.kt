@@ -157,7 +157,6 @@ fun LiveTvPlayerScreen(
     KeepScreenAwake(true)
 
     val rootFocus = remember { FocusRequester() }
-    val listFocus = remember { FocusRequester() }
     var bannerVisible by remember { mutableStateOf(true) }
     var bannerToken by remember { mutableIntStateOf(0) }
     var channelOverlay by remember { mutableStateOf(ChannelOverlay.NONE) }

@@ -526,15 +526,6 @@ private fun LiveSearchCard(
     }
 }
 
-private fun startsInLabel(ms: Long): String {
-    val min = (ms / 60_000L).coerceAtLeast(1)
-    return when {
-        min < 60 -> "in $min min"
-        min < 24 * 60 -> "in ${min / 60}h ${min % 60}m"
-        else -> "in ${min / (24 * 60)} days"
-    }
-}
-
 /**
  * Hands a program title from Live TV to Nuvio's search screen, which picks it up once and
  * runs the search. From there the normal detail page streams it through your addons / debrid.

@@ -1395,9 +1395,6 @@ class LiveTvRecorder @Inject constructor(
     private fun open(url: String, headers: Map<String, String>): HttpURLConnection =
         com.nuvio.tv.livetv.player.LiveHttp.open(url, headers, 30_000)
 
-    private fun fetchText(url: String, headers: Map<String, String>): String =
-        open(url, headers).inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
-
 
     private companion object {
         const val TAG = "LiveTvRecorder"
