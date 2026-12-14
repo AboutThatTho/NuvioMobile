@@ -56,13 +56,12 @@ internal class DubCapture(
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
                 CaptureSink(DefaultAudioSink.Builder(context).build())
         }.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
-        val selector = DefaultTrackSelector(context).apply {
-            parameters = buildUponParameters()
-                .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
-                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
-                .apply { audioLanguage?.takeIf { it.isNotBlank() }?.let { setPreferredAudioLanguage(it) } }
-                .build()
-        }
+        val selector = DefaultTrackSelector(context)
+        val builder = selector.buildUponParameters()
+            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+        audioLanguage?.takeIf { it.isNotBlank() }?.let { builder.setPreferredAudioLanguage(it) }
+        selector.setParameters(builder.build())
         val exo = ExoPlayer.Builder(context, renderers)
             .setLooper(thread.looper)
             .setTrackSelector(selector)
