@@ -26,7 +26,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/LauncherHomeOverlays.kt` | The Home top bar (bell, settings gear, clock) is not drawn in the mobile view |
 | `ui/screens/account/AuthQrSignInScreen.kt` | `mobileOpenLink` on the "go to nuvio.tv/link" line (a phone cannot scan its own QR), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
 | `ui/screens/ExperienceModeSelectionScreen.kt` | `mobileTap` on the two cards, `mobileHomeRowPadding` for the side margin |
-| `ui/screens/player/PlayerScreen.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileTap` on the shared control, overlay and dialog buttons and the option cards; `SkipIntroButton.kt` has one too; `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
+| `ui/screens/player/PlayerScreen.kt`, `PlayerProgressControls.kt`, `PlayerIndicators.kt`, `PlayerDialogs.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileTap` on the shared control, overlay and dialog buttons and the option cards; `SkipIntroButton.kt` has one too; `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
 | `ui/screens/settings/SettingsDesignSystem.kt`, `SettingsValueRows.kt` | `mobileTap` on the shared settings cards (rail items, tabs, toggle, action, option, multi-select and value rows), so most settings pages take taps |
 | `ui/screens/settings/SettingsScrollIndicators.kt` | The horizontal scroll arrows over the tab rail are not drawn in the mobile view |
 | `ui/screens/profile/ProfileSelectionScreen.kt` | `mobileTitleLineHeight` on the "Who's watching?" title so it does not overlap when it wraps; `MobileWrapRow` in place of the tiles' `Row` so all profiles and the + tile show (two per line) |
@@ -50,7 +50,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt`, `MetaDetailsScreen.kt` | phone detail page: tall picture, centred logo and genres, full-width Play (`MobileActionRow`), meta line before the description, back arrow (`MobileBackArrow`) |
-| `livetv/calendar/CalendarScreen.kt`, `livetv/sports/SportsScreen.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
+| `livetv/calendar/CalendarScreen.kt`, `livetv/sports/SportsScreen.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvGuideGrid.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
 | `ui/screens/settings/SettingsScreen.kt` | Horizon (top-tab) style on the phone, plus: the phone shows a grouped section list first (`MobileSettingsList.kt`), the opened section gets a back header (`MobileSettingsHeader`), the tab rail is zero height, a search hit opens its section, and the Default launcher and Remote buttons sections are hidden |
 
 ## Checking the hooks
@@ -64,7 +64,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `livetv/sports/SportsScreen.kt` | Phone: Follow Teams in the scrolling chip bar, player stacked under the bars, no Multiview chip |
 | `livetv/sports/SportsMyTeams.kt` | Phone: player sits under the hero card at full width |
 | `livetv/sports/SportsPicker.kt` | Phone: stacked header, sports as a chip row, 2-wide team grid, status-bar padding |
-| `livetv/ui/LiveTvGuideScreen.kt` | Phone: logos-only channel column, small header, no preview, 90-minute window |
+| `livetv/ui/LiveTvGuideScreen.kt`, `LiveTvGuideGrid.kt`, `LiveTvGuideScale.kt` | Phone: logos-only channel column, small header, no preview, 90-minute window |
 | `youtube/YouTubeScreen.kt` | Phone: header is mark + search/settings/account; no clock, bug button or scroll arrows |
 | `music/MusicScreen.kt`, `music/MusicHomeScreen.kt` | Phone: tab pill scrolls beside the buttons; smaller hero record; hero buttons wrap |
 | `mobile/MobileTuning.kt` | New `mobileSp(tv, mobile)` text-size helper |

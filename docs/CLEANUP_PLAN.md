@@ -230,6 +230,9 @@ git ls-files 'app/src/main/*.kt' 'app/src/full/*.kt' 'app/src/playstore/*.kt' | 
 5. Imports: add what each new file needs, drop what the old one no longer uses (detekt's `UnusedImports`).
 6. Baseline and startup profiles name classes: if a split moves a function into a new file class (`...Kt`), the
    generated `baseline-prof.txt` lines for it go stale; note it in the commit, it's regenerated in Step 8.
+7. Finding the parts: `scripts/gen_map.py` lists the new files in `docs/MAP.md` (stage them first: it reads
+   only tracked files). Hand-written pointers that name the file (`docs/INDEX.md`, the package's `CLAUDE.md`,
+   `mobile/README.md`; `grep -rn <File>.kt --include=*.md`) get the new parts added in the same commit.
 
 ### Checking a change
 

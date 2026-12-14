@@ -4,7 +4,8 @@ Came with NuvioPlusIPTV; our changes sit on top. Files and declarations: `docs/M
 
 ## Where things live
 - `data/`: playlists, EPG, settings (`LiveTvRepository`, `LiveTvPreferences`), `BackgroundWork` (heavy downloads and saves pause while a player is on screen).
-- `ui/`: the guide (`LiveTvGuideScreen`, `LiveTvViewModel`), search, gear panel, the Live TV player screen. Phone-only guide pieces: `LiveTvGuidePhone.kt`.
+- `ui/`: the guide (`LiveTvGuideScreen`, `LiveTvViewModel`; its parts in `LiveTvGuide<Part>.kt`: `Grid` rows and
+  header, `Groups` column, `EpgPanel`, `LogoPanel`, `Dialogs`, `Scale`), search, gear panel, the Live TV player screen. Phone-only guide pieces: `LiveTvGuidePhone.kt`.
 - `player/`: playback (`LiveTvPlaybackController`), buffers, catch-up.
 - `home/`: the Live TV rows on Home. `multiview/`, `record/` (recorder, schedules, Recordings screen), `calendar/`,
   `sports/` (hub, game page, feeds, matcher; `probe/` checks which channels carry a game), `ondemand/` (VOD),
