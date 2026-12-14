@@ -1121,6 +1121,11 @@ private fun LiveTvGuideScreenBody(
     }
 
     LaunchedEffect(tapNonce) { if (tapNonce > 0) activate() } // Fork
+    // Phone: press and hold a show or channel for the menu Hold OK opens on a TV (Record, Record series...).
+    var holdNonce by remember { mutableIntStateOf(0) }
+    LaunchedEffect(holdNonce) {
+        if (holdNonce > 0) focusedChannel?.let { menuOnInfo = false; menuTarget = MenuTarget(it, focusedBlock) }
+    }
 
     fun moveRow(delta: Int) {
         if (channels.isEmpty()) return
@@ -1968,8 +1973,9 @@ private fun LiveTvGuideScreenBody(
                                     modifier = Modifier.fillMaxSize()
                                     // Tap a channel to play it, tap a show to play it (or open its info)
                                     .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(channels, windowStart, channelColWidth, programAreaWidth) {
-                                        detectTapGestures { pos ->
-                                            val hit = listState.layoutInfo.visibleItemsInfo.firstOrNull { pos.y >= it.offset && pos.y < it.offset + it.size } ?: return@detectTapGestures
+                                        // Puts the cursor where the finger is; false off the rows.
+                                        fun pointAt(pos: androidx.compose.ui.geometry.Offset): Boolean {
+                                            val hit = listState.layoutInfo.visibleItemsInfo.firstOrNull { pos.y >= it.offset && pos.y < it.offset + it.size } ?: return false
                                             val colPx = channelColWidth.toPx()
                                             row = hit.index
                                             if (pos.x < colPx || programAreaWidth == null) {
@@ -1978,8 +1984,12 @@ private fun LiveTvGuideScreenBody(
                                                 column = GuideColumn.PROGRAM
                                                 cursorMs = windowStart + ((pos.x - colPx) / programAreaWidth.toPx() * guideWindowMs(settings)).toLong()
                                             }
-                                            tapNonce++
+                                            return true
                                         }
+                                        detectTapGestures(
+                                            onLongPress = { pos -> if (pointAt(pos)) holdNonce++ },
+                                            onTap = { pos -> if (pointAt(pos)) tapNonce++ }
+                                        )
                                     } else Modifier).onSizeChanged {
                                         if (it.width != gridWidthPx) gridWidthPx = it.width
                                         if (it.height != gridHeightPx) gridHeightPx = it.height
