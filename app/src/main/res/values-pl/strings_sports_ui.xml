@@ -83,6 +83,7 @@
     <string name="sportsui_countries_football">Kraje: obserwuj jeden, aby widzieć wszystkie jego mecze, od eliminacji i Ligi Narodów po towarzyskie, mistrzostwa świata i Europy.</string>
     <string name="sportsui_countries_rugby">Kraje: obserwuj jeden, aby widzieć wszystkie jego mecze, od Pucharu Sześciu Narodów i Nations Championship po Puchar Świata.</string>
     <string name="sportsui_countries_women">Kraje: obserwuj jeden, aby widzieć wszystkie jego mecze, od towarzyskich i Ligi Narodów po mistrzostwa Europy i świata.</string>
+    <string name="sportsui_delay_minute">1 min</string>
     <string name="sportsui_delay_minutes">%1$d min</string>
     <string name="sportsui_delay_off">Wyłączone</string>
     <string name="sportsui_delay_seconds">%1$d s</string>
