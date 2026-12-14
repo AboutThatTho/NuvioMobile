@@ -145,7 +145,11 @@ Paste this as the first message of a new AI coding session on this repo:
 Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and `playstore` (vendored
 `com/k2fsa` excluded). These are the 54 over 1,500; list the rest with the command after the list.
 
-- [ ] `livetv/ui/LiveTvGuideScreen.kt` (5,549)
+- [ ] `livetv/ui/LiveTvGuideScreen.kt` (5,549; 5,779 by Dec 14). Part done Dec 14 on `1.2.6-splits`, as on the old base:
+      rows and header, group column, Assign EPG panel, logo panel, dialogs and scale helpers moved unchanged to
+      `LiveTvGuideGrid`, `LiveTvGuideGroups`, `LiveTvGuideEpgPanel`, `LiveTvGuideLogoPanel`, `LiveTvGuideDialogs`
+      and `LiveTvGuideScale` (80 to 824 lines). 2,977 left, almost all `LiveTvGuideScreenBody`, which waits for a
+      device check (its state would move into a holder class).
 - [ ] `ui/screens/player/PlayerScreen.kt` (5,318)
 - [ ] `livetv/data/LiveTvRepository.kt` (4,642)
 - [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,976)
@@ -1260,6 +1264,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Live TV guide: panels, dialogs and rows into six files (5,779 to 2,977 lines) | this commit |
 | 2026-12-13 | 6 | Text: Calendar detail entries and menu headings | `36fb5c451` |
 | 2026-12-13 | 6 | Text: Calendar today/tomorrow labels | `61dab4710` |
 | 2026-12-13 | 6 | Text: Calendar picker and notices | `e9bfd8249` |
