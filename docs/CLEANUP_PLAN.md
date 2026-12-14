@@ -1244,9 +1244,9 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
       selects whatever is highlighted. The release that ends a hold must not count as a press.
       Fixed: the game page swallows the rest of a press that began before it opened, using the same guard
       as Sports pop-ups (`swallowPressFromBefore`, `SportsPressGuard.kt`). Check on a device.
-- [ ] Sports, My Sports: the on-screen player stays black instead of playing the item.
+- [x] Sports, My Sports: the on-screen player stays black instead of playing the item.
       Not reproduced Dec 14 on the TV emulator: My Sports' window played (picture changing, session PLAYING),
-      and Hold OK on a game switched it. Recheck on the Onn; may depend on the channel or the device decoder.
+      and Hold OK on a game switched it. Brock, Dec 14: appears fixed on the device.
 - [x] Sports, game page: Back from full screen returns to the game page but also opens the side menu.
       Fixed: Live TV leaves full screen on Back's key-down and marks the rest of the press to be swallowed,
       but the older side menu cleared that mark on every page change, so the key-up reached the menu's Back
