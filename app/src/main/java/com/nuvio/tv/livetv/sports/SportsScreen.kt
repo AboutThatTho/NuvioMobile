@@ -814,9 +814,13 @@ private fun VideoLayer(
             .offset { IntOffset((slot!!.left - root!!.left).toInt(), (slot.top - root.top).toInt()) }
             .size(slot!!.width.toDp(), slot.height.toDp())
     } else Modifier.size(1.dp)
-    if (!hidden || placed) LivePlayerSurface(
-        player = player, subtitleAppearance = subtitleAppearance, useSurfaceView = true, modifier = place, onAttached = onAttached
-    )
+    // A fresh view each time the window gets its spot back: a video surface shrunk to the 1 dp
+    // placeholder (back from full screen, before the spot is measured) stays that small, black.
+    if (!hidden || placed) androidx.compose.runtime.key(placed) {
+        LivePlayerSurface(
+            player = player, subtitleAppearance = subtitleAppearance, useSurfaceView = true, modifier = place, onAttached = onAttached
+        )
+    }
     if (!placed) return
     val bg = NuvioTheme.colors.Background
     val backdropResolved = com.nuvio.tv.livetv.ui.resolveBackdrop(backdrop)
