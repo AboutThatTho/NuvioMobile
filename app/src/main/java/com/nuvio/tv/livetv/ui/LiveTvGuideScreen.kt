@@ -1561,20 +1561,30 @@ private fun LiveTvGuideScreenBody(
                             val midnight = nextMidnight(windowStart)
                             val showMidnight = midnight < windowStart + guideWindowMs(settings)
                             // The clock chip at the right end covers whatever is under it: leave out a time label
-                            // that would run under the chip ("2:00" read "2:0012:37 PM", Dec 13).
+                            // that would run under the chip ("2:00" read "2:0012:37 PM", Dec 13). On a narrow
+                            // guide (a large display size), a label that would run into the one before it or
+                            // into the Tomorrow tag is left out too, and the tag gives way to the clock.
                             var clockChipWidth by remember { mutableStateOf(0.dp) }
+                            var midnightTagWidth by remember { mutableStateOf(0.dp) }
                             val labelMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
                             val labelDensity = androidx.compose.ui.platform.LocalDensity.current
                             val labelStyle = TextStyle(fontSize = (13f * guideScale(settings)).sp)
+                            val midnightX = w * ((midnight - windowStart) / guideWindowMs(settings).toFloat()) + 4.dp
+                            val clockStart = if (clockChipWidth > 0.dp) w - clockChipWidth - 6.dp else w
+                            val midnightShown = showMidnight && (midnightTagWidth == 0.dp || midnightX + midnightTagWidth <= clockStart)
+                            var lastLabelEnd = (-1000).dp
                             for (i in 0 until (guideWindowMs(settings) / SLOT_MS).toInt()) {
                                 val t = windowStart + i * SLOT_MS
                                 if (showMidnight && t == midnight) continue
                                 val label = dayLabels.dayClock(t, now, settings.use24HourClock)
-                                if (clockChipWidth > 0.dp) {
-                                    val labelEnd = w * (i * SLOT_MS / guideWindowMs(settings).toFloat()) + 6.dp +
-                                        with(labelDensity) { labelMeasurer.measure(label, labelStyle).size.width.toDp() }
-                                    if (labelEnd > w - clockChipWidth - 6.dp) continue
-                                }
+                                val labelStart = w * (i * SLOT_MS / guideWindowMs(settings).toFloat()) + 6.dp
+                                val labelEnd = labelStart +
+                                    with(labelDensity) { labelMeasurer.measure(label, labelStyle).size.width.toDp() }
+                                if (labelEnd > clockStart) continue
+                                if (labelStart < lastLabelEnd + 8.dp) continue
+                                if (midnightShown && midnightTagWidth > 0.dp &&
+                                    labelEnd > midnightX - 4.dp && labelStart < midnightX + midnightTagWidth + 4.dp) continue
+                                lastLabelEnd = labelEnd
                                 LiveText(
                                     text = label,
                                     modifier = Modifier
@@ -1598,14 +1608,15 @@ private fun LiveTvGuideScreenBody(
                                 size = (14f * guideScale(settings)).sp,
                                 weight = FontWeight.Bold
                             )
-                            if (showMidnight) {
+                            if (midnightShown) {
                                 LiveTag(
                                     dayLabels.midnightBadge(midnight, now),
                                     NuvioTheme.colors.FocusBackground,
                                     NuvioTheme.colors.FocusRing,
                                     Modifier
-                                        .offset(x = w * ((midnight - windowStart) / guideWindowMs(settings).toFloat()) + 4.dp)
+                                        .offset(x = midnightX)
                                         .align(Alignment.CenterStart)
+                                        .onSizeChanged { midnightTagWidth = with(labelDensity) { it.width.toDp() } }
                                 )
                             }
                         }
