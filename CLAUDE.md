@@ -10,7 +10,7 @@ Read `docs/INDEX.md` (task → files, packages) and `docs/MAP.md` (every app fil
 - A clean-up is in progress: `docs/CLEANUP_PLAN.md`. Work from it, and tick each item there in the same commit that finishes it.
 - Changes must work from a plain APK install (no ADB) and need nothing hosted in this repo.
 - APK size trims live in `app/launcher.gradle`, and CI fails if they regress (`LAUNCHER_RULES.md` section 3).
-- After adding or removing a file, or changing a shared helper, run `scripts/gen_map.py`. CI fails if `docs/MAP.md` or `docs/HELPERS.md` is stale, or a file of ours passes 1,500 lines (or grows past its size in `scripts/file_size_baseline.txt`; after a split, `scripts/gen_map.py --sizes-update`).
+- After adding or removing a file, or changing a shared helper, run `scripts/gen_map.py`. CI fails if `docs/MAP.md` or `docs/HELPERS.md` is stale, or any source file passes 1,500 lines (or grows past its size in `scripts/file_size_baseline.txt`; after a split, `scripts/gen_map.py --sizes-update`).
 - Don't trigger builds or push unless asked.
 
 ## Working rules
