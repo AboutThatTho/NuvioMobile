@@ -280,6 +280,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), StandingRow(), +2
 - `SportsGamePage.kt`: GamePage()
 - `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
+- `SportsMatcherGuide.kt`: showsOnAt(), guideEvents(), guideListingsDays(), guideEventsFrom(), mergeSameSession(), sessionWords(), otherSport(), guideHitsBySlot(), guideHitsBySlotOnce(), hitsBySlot(), +1
+- `SportsMatcherStore.kt`: esc(), unesc(), saveLines(), loadLines(), writeShow(), readShow(), saveSlots(), loadSlots(), saveDays(), loadDays()
+- `SportsMatcherTable.kt`: scanGuideText(), readRows(), configureTable(), tableNote(), rejectTable(), canonicalHits(), takeTableNotes(), refreshTable(), pickSource(), tableCovers(), +2
+- `SportsMatcherTerms.kt`: wrestlingTitle(), nameNorm(), fillerOrLoop(), termsFor()
 - `SportsPressGuard.kt`: swallowPressFromBefore()
 - `SportsRepositoryEvents.kt`: guideEvents(), publishGuide(), selectedListingContext(), selectedFixtureEvents(), reminderEvents(), matchingInputEvents(), restFingerprint(), plainEvents(), timed(), sameShowShifted(), +5
 - `SportsRepositoryFetch.kt`: updateTsdb(), applyTsdbIndex(), fetchScoreboard(), fetchViaSharedCache(), fetchWeekViaSharedCache(), describe(), coroutineScopeFetch(), updateTeamColors(), updateTv(), teamPlayers(), +11
@@ -528,6 +532,12 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncRetimeSparse.kt`: canTrySparseTarget(), findSparseTargetAlignment(), searchSparseTargetAtMaxOffset(), nearestRefIndex(), evaluateSparsePeakCandidate(), lowerBoundLong(), buildDelayOnlyTimeline()
 - `AutoSyncSubtitleLoading.kt`: loadSelectedSubtitle(), downloadSubtitleTextWithSingle429Retry(), requestSubtitle(), validatedSubtitleBody(), awaitNearCompleteLiveReferences()
 - `EmbeddedSubtitleCueStore.kt`: EmbeddedSubtitleCueStore
+- `EmbeddedSubtitleCues.kt`: findAndParseCuesNearFileEnd(), findSegment(), findInitialTopLevelPositions(), parseSeekHead(), parseTimestampScaleNs(), parseSubtitleTracks(), parseSubtitleCueTimelines(), sortAndDeduplicateInPlace()
+- `EmbeddedSubtitleEbml.kt`: forEachEbmlChild(), vintLengthInt(), readRawId(), readVintSize(), readUnsignedInline(), buildFallbackTrackLabel(), ticksToMs(), findElementIdOffsets(), elementIdBytes(), forEachChild(), +5
+- `EmbeddedSubtitleFetch.kt`: extractElementFromInitialProbe(), fetchElementAt(), fetchRange(), parseContentRange()
+- `EmbeddedSubtitleMatroska.kt`: loadMatroskaCueIndex()
+- `EmbeddedSubtitleMp4.kt`: loadMp4SampleTableIndex(), findMp4Moov(), parseMp4MoovTextTracks(), parseMp4Container(), addMp4Leaf(), isMp4TextTrack(), buildMp4ReferenceTrack(), isSupportedIndexedMp4SubtitleMime(), isEmptyMp4SubtitleSample(), isQuickTimeContainer(), +10
+- `EmbeddedSubtitlePgs.kt`: buildPgsIndexedTimelinePrimitive(), emitPgsRunCues(), pgsDurationPenalty(), buildDefaultIndexedTimelinePrimitive()
 
 ## tv/ui/screens/profile
 
@@ -3438,12 +3448,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
 - `AutoSyncTimelineTimeMapper.kt`: AutoSyncTimelineTimeMapper
 - `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
-- `EmbeddedSubtitleCues.kt`: findAndParseCuesNearFileEnd(), findSegment(), findInitialTopLevelPositions(), parseSeekHead(), parseTimestampScaleNs(), parseSubtitleTracks(), parseSubtitleCueTimelines(), sortAndDeduplicateInPlace()
-- `EmbeddedSubtitleEbml.kt`: forEachEbmlChild(), vintLengthInt(), readRawId(), readVintSize(), readUnsignedInline(), buildFallbackTrackLabel(), ticksToMs(), findElementIdOffsets(), elementIdBytes(), forEachChild(), +5
-- `EmbeddedSubtitleFetch.kt`: extractElementFromInitialProbe(), fetchElementAt(), fetchRange(), parseContentRange()
-- `EmbeddedSubtitleMatroska.kt`: loadMatroskaCueIndex()
-- `EmbeddedSubtitleMp4.kt`: loadMp4SampleTableIndex(), findMp4Moov(), parseMp4MoovTextTracks(), parseMp4Container(), addMp4Leaf(), isMp4TextTrack(), buildMp4ReferenceTrack(), isSupportedIndexedMp4SubtitleMime(), isEmptyMp4SubtitleSample(), isQuickTimeContainer(), +10
-- `EmbeddedSubtitlePgs.kt`: buildPgsIndexedTimelinePrimitive(), emitPgsRunCues(), pgsDurationPenalty(), buildDefaultIndexedTimelinePrimitive()
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
 
