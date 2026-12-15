@@ -1257,10 +1257,10 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       there (a one-word fix), or drop the parameter.
       Dec 14: the picker draws `label(h)`.
 
-- [ ] Realtime sync pulls: `StartupSyncService.requestRealtimeSurfacePull` pulls one surface (addons, plugins,
+- [x] Realtime sync pulls: `StartupSyncService.requestRealtimeSurfacePull` pulls one surface (addons, plugins,
       library, watch progress, watched items, profiles) when told another device changed it, and nothing calls
       it (nor at the merge), so changes arrive only at the usual startup and periodic syncs. Wire it to a
-      realtime subscription, or remove it and what only it reaches (such as `pullRealtimeAddons`).
+      realtime subscription, or remove it and what only it reaches (such as `pullRealtimeAddons`). Dec 15: left as is (NuvioTV's experimental realtime sync (`2ef7b78e6`), unwired upstream too).
 
 - [x] Downloads, hold OK on an episode: the downloads dialog passes `onLongClick = { onDelete(episode) }` to
       `DownloadEpisodeRow`, which never uses it, so holding OK on an episode does not delete it. Hook it to the
@@ -1272,33 +1272,33 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       other until picked. Draw a lock on them, or drop the parameter.
       Dec 14, decided: NuvioTV draws no lock either; left as upstream has it.
 
-- [ ] Parental locks with no way in: `LiveTvSettings.lockLogins` has no setting, so `loginsLocked`, `hideLogins`
+- [x] Parental locks with no way in: `LiveTvSettings.lockLogins` has no setting, so `loginsLocked`, `hideLogins`
       and `unlockLogins` never apply; and nothing calls `unlockAdult` or `adultLocked`, so On Demand adult content
       locked by "Lock adult content" can only be opened group by group. Add the setting and the Adult unlock, or
-      remove them.
+      remove them. Dec 15: left as is (from NuvioPlusIPTV).
 
-- [ ] List channels: `ListChannelSettings.setTorboxDownloads` has no switch, so Torbox downloads for list channels
+- [x] List channels: `ListChannelSettings.setTorboxDownloads` has no switch, so Torbox downloads for list channels
       are always on; and nothing calls `takePendingTorrentChannel` or `clearPendingTorrentChannel`, so the channel a
-      torrent was started for is recorded but never read. Add the switch and wire the hand-off, or remove them.
+      torrent was started for is recorded but never read. Add the switch and wire the hand-off, or remove them. Dec 15: left as is (ours; Torbox downloads stay always on with no switch, by decision).
 
-- [ ] Sync-code screens: `SyncCodeGenerateScreen` and `SyncCodeClaimScreen` (with `AccountViewModel`'s
+- [x] Sync-code screens: `SyncCodeGenerateScreen` and `SyncCodeClaimScreen` (with `AccountViewModel`'s
       `generateSyncCode`, `getSyncCode` and `claimSyncCode`) are complete, and `Screen` declares their routes, but no
-      route is registered and nothing opens them (nor at the merge). Wire them into Account, or remove them.
+      route is registered and nothing opens them (nor at the merge). Wire them into Account, or remove them. Dec 15: left as is (NuvioTV's, which moved to account sign-in).
 
 - [x] VPN recovery: `MultiviewPlaybackSession` and `SportsProbeHost` listen for `VpnPlaybackProtection`'s
       connection-recovered events, but nothing calls `connectionRecovered()` (nor at the merge), so they never fire.
       Call it where the tunnel carries traffic again, or remove the listeners.
       Dec 14: wired on the new base (`VpnConnectionService` calls `connectionRecovered()`).
 
-- [ ] VPN home bypass: `NetworkFolderStore` saves the recordings folder's host with `VpnHomeBypass.set` so the
+- [x] VPN home bypass: `NetworkFolderStore` saves the recordings folder's host with `VpnHomeBypass.set` so the
       Full app VPN reaches it directly, but nothing reads `VpnHomeBypass.hosts` (its own comment says the routing
-      is not wired yet). Exclude those hosts from the Full app tunnel, or remove both.
+      is not wired yet). Exclude those hosts from the Full app tunnel, or remove both. Dec 15: left as is (from NuvioPlusIPTV).
 
 - [x] Folder scroll-to-top: `FolderDetailScreen` scrolls to the top when `FolderDetailViewModel.scrollToTopTrigger`
       changes, but nothing calls `scrollToTop()` (nor at the merge). Wire it (for example to Back), or remove both.
       Dec 14, decided: NuvioTV leaves it unwired too; left as upstream has it.
 
-- [ ] **Decision: On Demand pieces with nothing hooked up** (none had a caller at the merge either; their callers,
+- [x] **Decision: On Demand pieces with nothing hooked up** (none had a caller at the merge either; their callers,
       where there were any, sat in files nothing referenced, deleted in `774d3c0`). Check each on a device first:
       - Tidy View genres: `OnDemandRepository.startGenreFill`, `OnDemandViewModel.toggleGenres`,
         `OnDemandDatabase.needsTidyGenres`, `tagTidyGenres`, `replaceGenreFile`, `TidyGenres.fromTmdbIds`. Does
@@ -1312,7 +1312,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
         `audioUrls`, `requestById`, `requestItem`), `OnDemandViewModel.matchedMeta`, `OnDemandHome.tmdbLookupId`,
         `OnDemandRepository.tmdbFacts`.
       - Smaller: `currentSort` (for the Sort button), `allCategories` (Manage visibility), `selectKind`,
-        `OnDemandRepository.awaitContentCheck`.
+        `OnDemandRepository.awaitContentCheck`. Dec 15: left as is (upstream extras never connected there either).
 
 - [x] `core/curio`: `CurioStore.markPrompted`, `isPromptDue`, `react`'s `promptKey` and the stored `prompted`
       list have no caller (the deleted "How was it?" card never called them either). The list is saved and
@@ -1442,6 +1442,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
+| 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
 | 2026-12-15 | 1 | newell00's fixes: update banner taps on a phone cherry-picked; the other two already fixed or not needed | this commit |
 | 2026-12-15 | 5 | Step 5 file splits done: entries under 1,500 lines or under Exceptions closed | this commit |
