@@ -3463,7 +3463,7 @@
     <string name="player_mark_dead_message">This link will be marked as dead on this TV. It leaves the source list, and Best quality auto-play skips it from now on. This can\'t be undone on this TV.</string>
     <string name="player_mark_dead_confirm">Mark as Dead</string>
     <string name="dead_link_title">This Link Isn\'t Working</string>
-    <string name="dead_link_body">It stopped after a few minutes, so it looks like a placeholder. It won\'t be picked again.</string>
+    <string name="dead_link_body">This video is much shorter than the title should be, so it looks like a placeholder. It won\'t be picked again.</string>
     <string name="dead_link_play_next_best">Play Next Best Match</string>
     <string name="dead_link_keep_watching">Keep Watching</string>
 </resources>
