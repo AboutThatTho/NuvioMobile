@@ -7,7 +7,6 @@
 1433 app/src/main/java/com/nuvio/tv/music/MusicNowPlayingScreen.kt
 1286 app/src/main/java/com/music/bitchord/data/innertube/Innertube.kt
 1257 app/src/main/java/com/music/bitchord/data/YtMusicRepository.kt
-1256 app/src/main/java/com/nuvio/tv/music/MusicLibraryScreen.kt
 1229 app/src/main/java/com/nuvio/tv/music/MusicScreen.kt
 1191 app/src/main/java/com/nuvio/tv/ui/screens/settings/ButtonCaptureDialog.kt
 1189 mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/V8Array.java

@@ -337,7 +337,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [ ] `ui/screens/search/SearchScreen.kt` (1,578)
 - [ ] `music/MusicLibraryScreen.kt` (1,515)
 - [ ] `ui/screens/detail/EpisodesSection.kt` (1,513)
-- [ ] `data/repository/WatchProgressRepositoryImpl.kt` (1,509)
+- [x] `data/repository/WatchProgressRepositoryImpl.kt` (1,509). Dec 15 on `1.2.6-splits`: 1,509 to 893 lines; its private
+      helpers moved unchanged to extension functions in `WatchProgressRepositorySync`, `Metadata`, `Providers`,
+      `History`. Left: the `WatchProgressRepository` overrides (they can't be extensions) and the member
+      extensions `toServerWatchMark` and friends; under 900, so no further split planned.
 
 Paths are under `app/src/main/java/com/nuvio/tv/` unless they start with `com/`. The full list:
 
@@ -1411,6 +1414,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Watch progress repository: private helpers into four files (1,509 to 893 lines) | this commit |
 | 2026-12-15 | 5 | Calendar repository: methods into six files (1,764 to 301 lines) | this commit |
 | 2026-12-15 | 5 | External playback tracker: methods into five files (1,633 to 363 lines) | this commit |
 | 2026-12-15 | 5 | YouTube view model: methods into five files (1,650 to 325 lines) | this commit |
