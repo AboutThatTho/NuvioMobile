@@ -450,10 +450,13 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
 - `PlayerRuntimeControllerDiagnostics.kt`: isDolbyVisionDecoderFailure(), isUnexpectedLoaderNullPointer(), isStuckPlayingNoProgress(), isMediaPeriodHolderStateCrash(), safeHost(), recordFirstFrameDiagnostics(), videoBoundsFraction()
+- `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
 - `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
+- `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitPauseScrobbleForCurrentProgress(), +4
+- `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
@@ -2880,8 +2883,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvGuideScreen.kt`: WINDOW_MS, GuideColumn, GuideBlock, MenuTarget, titleForGuide(), infoTitleForGuide(), LiveTvGuideScreen(), LiveTvFullscreen, LONG_PRESS_MS
 - `LiveTvLoadingHost.kt`: LoadingEntryPoint, LiveTvLoadingHost(), LoadingSpinner()
 - `LiveTvOverlayMode.kt`: LiveTvOverlayMode(), LiveTvBackupFlyout()
+- `LiveTvPlayerFrameRate.kt`: MatchFrameRate()
 - `LiveTvPlayerPanel.kt`: PanelMode, PanelControl, PanelTimeline, BarPart, panelControls(), glassColor(), guideInfoGlass(), GLASS_SHAPE, glass(), LiveTvPlayerPanel(), +4
 - `LiveTvPlayerScreen.kt`: aspectModeOf(), LiveTvPlayerScreen()
+- `LiveTvPlayerScreenDialogs.kt`: TrackDialog(), BackupChannelsDialog(), ScreenSizeDialog(), formatDuration(), StreamInfoDialog(), streamInfoRows(), SleepTimerDialog()
 - `LiveTvPlayerView.kt`: LiveTvPlayerView
 - `LiveTvSearch.kt`: LiveSearchHit, LiveTvSearchResults, rememberLiveTvSearchResults(), LiveTvSearchRow(), LiveTvSearchPreview(), LiveTvSearchBridge, SearchScope, SEARCH_SECTIONS, parseSearchOrder(), rememberSearchScope()
 - `LiveTvSettingsScreen.kt`
@@ -3247,7 +3252,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerChapters.kt`: shouldReadMpvChapters(), refreshMpvChapters(), seekToChapter(), showChaptersPanel(), dismissChaptersPanel(), loadExoChapters(), recomputeChapterSkipIntervalsIfNeeded(), clearChapterSkipState(), setExternalChapters()
 - `PlayerRuntimeControllerDiscTitles.kt`: showDiscTitles(), resetDiscTitles(), isPlayingDiscExtra(), isPlayingDiscExtra, loadDiscTitleLanguages(), returnToDiscFeature(), returnToFeatureAfterExtraFailure(), returnToFeatureAfterExtraEnded(), selectDiscTitle()
 - `PlayerRuntimeControllerEngineFailover.kt`: maybeAutoSwitchInternalPlayerOnStartupError(), switchToInternalPlayerEngine(), switchInternalPlayerEngineManually(), clearPendingEngineSwitchTrackPreference(), buildRememberedInternalSubtitleSelectionForEngineSwitch(), subtitleLanguageOrdinalHintForEngineSwitch()
-- `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
 - `PlayerRuntimeControllerErrorRecovery.kt`: showRecoveryOverlay(), attemptStartupRecovery(), isRetryablePlaybackError(), VIDEO_DECODER_ERROR_CODES, trySoftwareVideoDecoderFallback(), toUserFacingMessage(), isPermanentHttpStatus(), shouldRenewStalkerTemporaryLink(), isAudioTrackFailure(), isAudioDrmFailure(), +12
 - `PlayerRuntimeControllerExpiredLinkRefresh.kt`: CachedSourceIdentity, tryRefreshExpiredLinkAfterError(), findCachedSourceRefreshCandidate()
 - `PlayerRuntimeControllerInitialization.kt`: StartupSubtitlePreparation, reinitializeCurrentStream(), initializePlayer(), resolveAutoInternalPlayerEngine()
@@ -3255,7 +3259,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), showStreamSourceIndicator(), updateActiveSkipInterval(), +2
 - `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), updateMpvTracksOnTick(), +14
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
-- `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: WATCH_PROGRESS_SAVE_INTERVAL_MS, skipActiveInterval(), skipInterval(), resetPostPlayStateAfterPlaybackEnded(), shouldResetPostPlayStateAfterPlaybackEnded(), shouldTreatAsNaturalPlaybackCompletion(), isShortPlaceholderDuration(), skipYouTubeSponsorSegment(), captureOnDemandPlaybackMemorySnapshot(), capturePlaybackMemorySnapshot(), +8
@@ -3263,7 +3266,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
 - `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), nextSourceFallbackCandidate(), sourceFallbackKey()
-- `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
 - `PlayerRuntimeControllerStartup.kt`: attachHostActivity(), startInitialPlaybackIfNeeded(), currentHostActivity()
 - `PlayerRuntimeControllerStillWatching.kt`: shouldEnterStillWatchingPrompt(), enterStillWatchingPromptMode(), onStillWatchingContinue(), onDismissStillWatchingPrompt(), exitFromStillWatching()
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()
