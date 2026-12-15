@@ -22,7 +22,7 @@ Read these before grepping; grep only inside the package they point to.
 | Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt`; Continue Watching and Next Up: `HomeViewModelContinueWatching.kt`, `HomeViewModelCw*.kt` (Pipeline, Enrichment, Meta), `HomeViewModelNextUp*.kt` |
 | Live TV on Home | `livetv/home/*` (`LiveTvHomeRow.kt`, `LiveTvHomeReveal`) |
 | Live TV guide / player | `livetv/ui/LiveTvGuideScreen.kt` (+ `LiveTvGuide*.kt` parts), `livetv/ui/LiveTvPlayerScreen.kt` (dialogs in `LiveTvPlayerScreenDialogs.kt`, frame-rate matching in `LiveTvPlayerFrameRate.kt`), `livetv/player/*`; playlists/EPG `livetv/data/*` |
-| Movie/series player | `ui/screens/player/PlayerScreen.kt` (+ `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs`), `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt`, `ui/screens/settings/Playback*Settings.kt` |
+| Movie/series player | `ui/screens/player/PlayerScreen.kt` (+ `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs`), `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt` (+ `PlayerSettingsDataStore<Topic>`, `PlayerSettingsTypes`), `ui/screens/settings/Playback*Settings.kt` |
 | Subtitles | `ui/screens/player/Subtitle*.kt`, `PlayerLibassCompat.kt`; style `ui/screens/settings/SubtitleAppearanceEditor.kt` |
 | Audio sync (speech engine download) | `ui/screens/player/audiosync/`, `.../asr/AsrModel.kt`; `launcher/SherpaRuntime.kt` |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |

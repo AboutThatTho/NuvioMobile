@@ -14,6 +14,26 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import com.nuvio.tv.data.local.resetAssSubtitleAppearance
+import com.nuvio.tv.data.local.resetSubtitleAppearance
+import com.nuvio.tv.data.local.setAudioAmplificationDb
+import com.nuvio.tv.data.local.setCenterMixLevelDb
+import com.nuvio.tv.data.local.setNightMode
+import com.nuvio.tv.data.local.setPersistAudioAmplification
+import com.nuvio.tv.data.local.setSubtitleBackgroundColor
+import com.nuvio.tv.data.local.setSubtitleBackgroundRadius
+import com.nuvio.tv.data.local.setSubtitleBold
+import com.nuvio.tv.data.local.setSubtitleCustomizeAss
+import com.nuvio.tv.data.local.setSubtitleFontId
+import com.nuvio.tv.data.local.setSubtitleHdrBrightness
+import com.nuvio.tv.data.local.setSubtitleHdrTextColor
+import com.nuvio.tv.data.local.setSubtitleOutlineColor
+import com.nuvio.tv.data.local.setSubtitleOutlineEnabled
+import com.nuvio.tv.data.local.setSubtitleShadowEnabled
+import com.nuvio.tv.data.local.setSubtitleShadowOpacity
+import com.nuvio.tv.data.local.setSubtitleShadowSize
+import com.nuvio.tv.data.local.setSubtitleTextColor
+import com.nuvio.tv.data.local.setSubtitleVerticalOffset
 
 internal const val WATCH_PROGRESS_SAVE_INTERVAL_MS = 90_000L
 

@@ -11,5 +11,7 @@ Came with NuvioPlusIPTV (from NuvioTV). Files and declarations: `docs/MAP.md`.
   (`Mpv*`, `NuvioMpvSurfaceView`); `PlayerRuntimeControllerEngineFailover` switches between them.
 - Overlays and side panels: `*Overlay.kt`, `*SidePanel.kt`; subtitles `Subtitle*.kt`, `PlayerLibassCompat.kt`.
 - `audiosync/` (subtitle timing from speech), `autosync/` (subtitle timing from other subtitle tracks).
-- Settings it reads: `data/local/PlayerSettingsDataStore.kt`.
+- Settings it reads: `data/local/PlayerSettingsDataStore.kt` (keys, flows, `migrateProfile`; its setters in
+  `PlayerSettingsDataStore<Topic>.kt`: Audio, Playback, AutoPlay, Languages, Decoder, Subtitles, Buffer; the
+  settings types and enums in `PlayerSettingsTypes.kt`).
 - Live TV has its own player in `livetv/player/` and `livetv/ui/LiveTvPlayerScreen.kt`; OneTube in `youtube/`.

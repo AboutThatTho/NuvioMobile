@@ -244,7 +244,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       just fits the Kotlin daemon's 6 GB (`kotlin.daemon.jvmargs`); after interrupted builds a cold compile can
       run out and thrash (Dec 14 night). A cold compile at the last commit took about 6 minutes.
 - [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292)
-- [ ] `data/local/PlayerSettingsDataStore.kt` (2,288)
+- [ ] `data/local/PlayerSettingsDataStore.kt` (2,288; 2,344 by Dec 15). Dec 15 on `1.2.6-splits`: 2,344 to 806 lines; 128
+      setters and helpers moved unchanged to extension functions in `PlayerSettingsDataStoreAudio`, `Playback`,
+      `AutoPlay`, `Languages`, `Decoder`, `Subtitles`, `Buffer` (46 to 200 lines), and the settings types and enums to
+      `PlayerSettingsTypes.kt`. Left: keys, flows, `migrateProfile` (mocked by `TvPreferenceSettingsSyncTest`) and the
+      setters `PlayerSettingsDiagnosticsIsolationTest` calls.
 - [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214)
 - [ ] `livetv/ui/LiveTvViewModel.kt` (2,178; 2,437 by Dec 15). Dec 15 on `1.2.6-splits`: 2,437 to 706 lines; 143
       methods moved unchanged to extension functions in `LiveTvViewModelControls`, `Backups`, `Channels`,
@@ -1351,6 +1355,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Player settings store: 128 setters into seven files, types into one (2,344 to 806 lines) | this commit |
 | 2026-12-15 | 5 | Live TV view model: 143 methods into ten files, helpers into two (2,437 to 706 lines) | this commit |
 | 2026-12-14 | 5 | On Demand view model: 122 methods into seven files (2,459 to 1,007 lines) | this commit |
 | 2026-12-14 | 5 | Automatic subtitle sync: 38 helpers into four files, cue store into its own (2,461 to 1,311 lines) | this commit |
