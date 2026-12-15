@@ -910,6 +910,9 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         red and card colours shared by its screen and player panel (`OneTubeColors`, `aa642d035`). The colours left
         inline are used once each; spacing, corners and type go with the Nuvio theme pass.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
+  - [ ] Decided Dec 15: Nuvio's theme everywhere, except that every menu of actions (long-press, options, context
+        menus) uses the launcher menu style, `LauncherMenuDialog` + `LauncherRow`, as the app tile's menu does.
+        Written up in `docs/THEME.md`, with the seven menus still drawn their own way (its section 6).
   - [x] Decided Dec 13: after the cleanup, the whole app moves to Nuvio's own theme, layout and colours, and
         every dialog uses upstream's `NuvioDialog`. So no dialog or restyle changes during the cleanup; theme
         work here only names existing values. Survey for that later pass: our screens use three dialog frames. `LiveDialog` (43 uses, Live
@@ -1472,6 +1475,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 | 2026-12-15 | 3 | Screenshot set: Home Classic and the stream list added | this commit |
 | 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
+| 2026-12-15 | 6 | Theme rules written (`docs/THEME.md`): Nuvio theme, launcher menu style for every menu; rules for people and AI tools in `CLAUDE.md`, `AGENTS.md` | this commit |
 | 2026-12-15 | 5 | Upstream bugs fixed in the fork: Grid Home hero focus, refused focus requests, episode air dates from the Calendar, dead-link wording, plain dates at local midnight, a lost space in 33 languages | this commit |
 | 2026-12-15 | 2 | Upstream watch stays on `dev`, the default branch | this commit |
 | 2026-12-15 | 7 | INDEX and MAP checked against the final layout | this commit |
