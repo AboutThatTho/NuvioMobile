@@ -1,5 +1,15 @@
 package com.nuvio.tv.livetv.calendar
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.filled.RemoveCircleOutline
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.Icons
 import androidx.activity.compose.BackHandler
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.R
@@ -27,11 +37,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.focusGroup
@@ -608,7 +616,7 @@ fun CalendarScreen(
                 actions = liveList(e, close) + listOfNotNull(MenuAction(
                     if (e.kind == CalendarKind.MOVIE) ct(R.string.iptv_calendar_menu_open_movie_page) else ct(R.string.iptv_calendar_menu_show_page),
                     if (e.kind == CalendarKind.EPISODE) ct(R.string.iptv_calendar_menu_show_page_hint) else null
-                ) { close(); page(e) }.takeIf { hasPage(e) }),
+                , icon = Icons.Default.Info) { close(); page(e) }.takeIf { hasPage(e) }),
                 onDismiss = close
             )
         }
@@ -620,11 +628,11 @@ fun CalendarScreen(
             val followed = isFollowed(e)
             val extra = buildList {
                 if (e.kind == CalendarKind.GAME) {
-                    add(MenuAction(ct(R.string.iptv_calendar_menu_open_in_sports)) { close(); page(e) })
+                    add(MenuAction(ct(R.string.iptv_calendar_menu_open_in_sports), icon = Icons.Default.EmojiEvents) { close(); page(e) })
                     return@buildList
                 }
                 if (e.kind == CalendarKind.EPISODE && e.videoId != null && whenOf(e) <= now) {
-                    add(MenuAction(ct(R.string.iptv_calendar_menu_find_sources)) { close(); onFindSources(e) })
+                    add(MenuAction(ct(R.string.iptv_calendar_menu_find_sources), icon = Icons.Default.Search) { close(); onFindSources(e) })
                 }
                 if ((e.contentId.startsWith("tt") || e.kind == CalendarKind.EPISODE) && hasPage(e)) {
                     add(MenuAction(
@@ -633,19 +641,19 @@ fun CalendarScreen(
                             e.episode != null && !fromAiringToday -> ct(R.string.iptv_calendar_menu_open_show_page_at_episode)
                             else -> ct(R.string.iptv_calendar_menu_open_show_page)
                         }
-                    ) { close(); page(e) })
+                    , icon = Icons.Default.Info) { close(); page(e) })
                 }
                 if (e.kind == CalendarKind.EPISODE) {
                     add(MenuAction(if (followed) ct(R.string.iptv_calendar_menu_bell_off) else ct(R.string.iptv_calendar_menu_bell_on),
-                        if (followed) null else ct(R.string.iptv_calendar_menu_bell_on_hint_follow)) { close(); viewModel.toggleFollow(e) })
+                        if (followed) null else ct(R.string.iptv_calendar_menu_bell_on_hint_follow), icon = Icons.Default.NotificationsActive) { close(); viewModel.toggleFollow(e) })
                 }
                 when {
-                    airingFollow -> add(MenuAction(ct(R.string.iptv_calendar_menu_take_off)) { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
+                    airingFollow -> add(MenuAction(ct(R.string.iptv_calendar_menu_take_off), icon = Icons.Default.RemoveCircleOutline) { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
                     // Airing Today lists every show on today: nothing there is yours to take off.
                     fromAiringToday -> Unit
-                    e.kind == CalendarKind.MOVIE && followed -> add(MenuAction(ct(R.string.iptv_calendar_menu_bell_off)) { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
+                    e.kind == CalendarKind.MOVIE && followed -> add(MenuAction(ct(R.string.iptv_calendar_menu_bell_off), icon = Icons.Default.NotificationsOff) { val n = neighbourOf(e); close(); viewModel.toggleFollow(e); focusAfterRemoving(n) })
                     else -> add(MenuAction(if (e.kind == CalendarKind.MOVIE) ct(R.string.iptv_calendar_menu_hide_movie) else ct(R.string.iptv_calendar_menu_hide_show),
-                        ct(R.string.iptv_calendar_menu_hide_hint)) { val n = neighbourOf(e); close(); viewModel.hide(e); focusAfterRemoving(n) })
+                        ct(R.string.iptv_calendar_menu_hide_hint), icon = Icons.Default.VisibilityOff) { val n = neighbourOf(e); close(); viewModel.hide(e); focusAfterRemoving(n) })
                 }
             }
             CalendarMenu(
@@ -665,7 +673,7 @@ fun CalendarScreen(
                 kicker = null, title = f.name, subtitle = fe?.let { entryLine(it, use24h, menuContext) }, status = fe?.let { viewModel.status(it) },
                 actions = buildList {
                     if (fe != null) addAll(liveList(fe, close))
-                    if ((!f.isAiring || f.imdbId != null) && !f.id.startsWith("tvmaze:")) add(MenuAction(if (f.type == "series") ct(R.string.iptv_calendar_menu_open_show_page) else ct(R.string.iptv_calendar_menu_open_movie_page)) {
+                    if ((!f.isAiring || f.imdbId != null) && !f.id.startsWith("tvmaze:")) add(MenuAction(if (f.type == "series") ct(R.string.iptv_calendar_menu_open_show_page) else ct(R.string.iptv_calendar_menu_open_movie_page), icon = Icons.Default.Info) {
                         close()
                         if (f.isAiring) onOpenDetail(f.imdbId!!, "movie", null, null, null) else onOpenDetail(f.id, f.type, f.addonBaseUrl, null, null)
                     })
@@ -682,12 +690,12 @@ fun CalendarScreen(
                             else -> ct(R.string.iptv_calendar_menu_because_lists)
                         }
                         add(MenuAction(if (f.isAiring) ct(R.string.iptv_calendar_menu_take_off) else ct(R.string.iptv_calendar_menu_bell_off),
-                            if (stays) ct(R.string.iptv_calendar_menu_stays_because, because) else null) {
+                            if (stays) ct(R.string.iptv_calendar_menu_stays_because, because) else null, icon = Icons.Default.NotificationsOff) {
                             close(); viewModel.toggleFollow(f); if (!stays) focusAfterRemoving(n)
                         })
                     } else {
-                        add(MenuAction(ct(R.string.iptv_calendar_menu_bell_on), ct(R.string.iptv_calendar_menu_bell_on_hint)) { close(); viewModel.toggleFollow(f) })
-                        add(MenuAction(ct(R.string.iptv_calendar_menu_take_off), ct(R.string.iptv_calendar_menu_hide_hint)) {
+                        add(MenuAction(ct(R.string.iptv_calendar_menu_bell_on), ct(R.string.iptv_calendar_menu_bell_on_hint), icon = Icons.Default.NotificationsActive) { close(); viewModel.toggleFollow(f) })
+                        add(MenuAction(ct(R.string.iptv_calendar_menu_take_off), ct(R.string.iptv_calendar_menu_hide_hint), icon = Icons.Default.VisibilityOff) {
                             close(); viewModel.hide(f); focusAfterRemoving(n)
                         })
                     }
