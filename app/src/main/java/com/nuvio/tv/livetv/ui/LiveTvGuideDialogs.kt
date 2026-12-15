@@ -1,5 +1,42 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.CreateNewFolder
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FiberManualRecord
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.FolderOff
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.HistoryToggleOff
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LibraryAdd
+import androidx.compose.material.icons.filled.NewReleases
+import androidx.compose.material.icons.filled.Pin
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RemoveCircleOutline
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Stream
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.TravelExplore
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -28,11 +65,9 @@ import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -127,75 +162,70 @@ internal fun ChannelContextMenu(
     // The Calendar's bell: follow this show, or put this movie's airing on the Calendar.
     val bell = if (generated) null else com.nuvio.tv.livetv.calendar.rememberLiveBell(program ?: streamProgram, ch)
     val recordSeriesText = stringResource(R.string.iptv_gx_rec_series)
-    LiveDialog(onDismiss = onDismiss, width = 460.dp) {
-        LiveText("${ch.number}  $channelName", size = 20.sp, weight = FontWeight.Bold)
-        LiveText(ch.group, color = NuvioTheme.colors.TextSecondary, size = 13.sp)
-        Spacer(Modifier.height(14.dp))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            item { MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true) }
-            item { MenuItem(stringResource(R.string.iptv_menu_watch_full_screen), Modifier.focusRequester(first), onWatch) }
-            if (streamCount > 1) item {
-                MenuItem(
-                    androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_choose_stream) + " · " +
-                        androidx.compose.ui.res.pluralStringResource(com.nuvio.tv.R.plurals.iptv_grouped_stream_count, streamCount, streamCount),
-                    onClick = onChooseStream
-                )
-            }
-            item { MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(ch.key); onDismiss() }) }
-            // On now, with catch-up or a recording running: start it over (right under Watch).
-            if (!generated && canRestart && (program == null || (now >= program.startMs && now < program.stopMs))) item {
-                MenuItem(restartLabel, onClick = onRestart)
-            }
-            if (canCatchup) item { MenuItem(stringResource(R.string.iptv_menu_play_from_archive, titleMarks(program!!.titleForGuide(englishEvent)).title), onClick = { onCatchup(program!!) }) }
-            if (program != null || streamProgram != null) {
-                item { MenuHeader(stringResource(R.string.iptv_gx_h_this_show)) }
-                if (program != null) item { MenuItem(stringResource(R.string.iptv_menu_program_info), Modifier.focusRequester(infoItem), onClick = onProgramInfo) }
-                if (bell != null) item { MenuItem(bell.label, onClick = { bell.toggle(); onDismiss() }) }
-                if (streamProgram != null) {
-                    item { MenuItem(stringResource(R.string.iptv_menu_find_and_stream_title_in_nuvio, titleMarks(streamProgram.titleForGuide(englishEvent)).title), onClick = { onFindInNuvio(streamProgram) }) }
-                }
-                // Upcoming show: Remind me (or Cancel reminder), right in the long-press menu.
-                if (!generated && program != null && program.startMs > now) item {
-                    MenuItem(if (reminderSet) stringResource(R.string.iptv_gx_cancel_reminder) else stringResource(R.string.iptv_gx_remind_me), onClick = { onRemind(program) })
-                }
-            }
-            item { MenuHeader(stringResource(R.string.iptv_gx_h_record)) }
-            if (program != null && recordLabel != null) item { MenuItem(recordLabel, onClick = { onRecord(program) }) }
-            if (program != null && seriesLabel != null) item { MenuItem(seriesLabel, onClick = { onSeries(program) }) }
-            if (program != null && seriesLabel == recordSeriesText) item { MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only), onClick = { onSeriesNew(program) }) }
-            item { MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), onClick = onScheduleRecording) }
-            item { MenuHeader(stringResource(R.string.iptv_gx_h_favorites_groups)) }
-            if (inRecentGroup) item { MenuItem(stringResource(R.string.iptv_menu_remove_from_recently_watched), onClick = onRemoveRecent) }
-            item { MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite), onClick = onToggleFavorite) }
-            if (!inFavoritesGroup) item { MenuItem(stringResource(R.string.iptv_menu_pick_favorites_in_this_group), onClick = onPickFavorites) }
-            if (isFavorite && inFavoritesGroup) {
-                item { MenuItem(stringResource(R.string.iptv_menu_move_up_in_favorites), onClick = { onMoveFavorite(-1) }) }
-                item { MenuItem(stringResource(R.string.iptv_menu_move_down_in_favorites), onClick = { onMoveFavorite(1) }) }
-            }
-            if (customGroupId != null) {
-                item { MenuItem(stringResource(R.string.iptv_menu_move_up_in_this_group), onClick = { onMoveInGroup(customGroupId, -1) }) }
-                item { MenuItem(stringResource(R.string.iptv_menu_move_down_in_this_group), onClick = { onMoveInGroup(customGroupId, 1) }) }
-                item { MenuItem(stringResource(R.string.iptv_menu_remove_from_this_group), onClick = { onRemoveFromGroup(customGroupId) }) }
-            }
-            item { MenuItem(stringResource(R.string.iptv_menu_copy_to_group), onClick = onCopy) }
-            item { MenuItem(stringResource(R.string.iptv_menu_copy_several_to_group), onClick = onCopyMany) }
-            if (isCopyHere) item { MenuItem(stringResource(R.string.iptv_menu_remove_copy_from_this_group), onClick = onRemoveCopy) }
-            item { MenuHeader(stringResource(R.string.iptv_gx_h_edit_channel)) }
-            item { MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = onRename) }
-            item { MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = onRenumber) }
-            item { MenuItem(stringResource(R.string.iptv_menu_assign_epg), onClick = onChangeEpg) }
-            item { MenuItem(stringResource(R.string.iptv_menu_change_logo), onClick = onChangeLogo) }
-            item { MenuHeader(stringResource(R.string.iptv_gx_h_hide_arrange)) }
-            item { MenuItem(stringResource(R.string.iptv_menu_hide_channel), onClick = onHide) }
-            item { MenuItem(stringResource(R.string.iptv_menu_hide_group_name, ch.group), onClick = onHideGroup) }
-            item { MenuItem(stringResource(R.string.iptv_menu_manage_visibility), onClick = onManageVisibility) }
-            if (canReorder) item { MenuItem(stringResource(R.string.iptv_menu_reorder_channels), onClick = onReorder) }
-            item { MenuHeader(stringResource(R.string.iptv_gx_h_guide)) }
-            item { MenuItem(stringResource(R.string.iptv_gx_search), onClick = onSearch) }
-            item { MenuItem(stringResource(R.string.iptv_menu_update_playlists_and_epg), onClick = onRefresh) }
-            item { MenuItem(stringResource(R.string.iptv_menu_guide_display_info_panel_preview), onClick = onGuideDisplay) }
-            item { MenuItem(stringResource(R.string.iptv_menu_live_tv_settings), onClick = onSettings) }
+    com.nuvio.tv.ui.components.LauncherMenuDialog(title = "${ch.number}  $channelName", subtitle = ch.group.takeIf { it.isNotBlank() }, onDismiss = onDismiss) {
+        MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true)
+        MenuItem(stringResource(R.string.iptv_menu_watch_full_screen), MenuIcon.PlayArrow, Modifier.focusRequester(first), onClick = onWatch)
+        if (streamCount > 1) {
+            MenuItem(
+                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_choose_stream) + " · " +
+                    androidx.compose.ui.res.pluralStringResource(com.nuvio.tv.R.plurals.iptv_grouped_stream_count, streamCount, streamCount), MenuIcon.Stream,
+                onClick = onChooseStream
+            )
         }
+        MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), MenuIcon.GridView, onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(ch.key); onDismiss() })
+        // On now, with catch-up or a recording running: start it over (right under Watch).
+        if (!generated && canRestart && (program == null || (now >= program.startMs && now < program.stopMs))) {
+            MenuItem(restartLabel, MenuIcon.Replay, onClick = onRestart)
+        }
+        if (canCatchup) MenuItem(stringResource(R.string.iptv_menu_play_from_archive, titleMarks(program!!.titleForGuide(englishEvent)).title), MenuIcon.History, onClick = { onCatchup(program!!) })
+        if (program != null || streamProgram != null) {
+            MenuHeader(stringResource(R.string.iptv_gx_h_this_show))
+            if (program != null) MenuItem(stringResource(R.string.iptv_menu_program_info), MenuIcon.Info, Modifier.focusRequester(infoItem), onClick = onProgramInfo)
+            if (bell != null) MenuItem(bell.label, MenuIcon.NotificationsActive, onClick = { bell.toggle(); onDismiss() })
+            if (streamProgram != null) {
+                MenuItem(stringResource(R.string.iptv_menu_find_and_stream_title_in_nuvio, titleMarks(streamProgram.titleForGuide(englishEvent)).title), MenuIcon.TravelExplore, onClick = { onFindInNuvio(streamProgram) })
+            }
+            // Upcoming show: Remind me (or Cancel reminder), right in the long-press menu.
+            if (!generated && program != null && program.startMs > now) {
+                MenuItem(if (reminderSet) stringResource(R.string.iptv_gx_cancel_reminder) else stringResource(R.string.iptv_gx_remind_me), MenuIcon.Alarm, onClick = { onRemind(program) })
+            }
+        }
+        MenuHeader(stringResource(R.string.iptv_gx_h_record))
+        if (program != null && recordLabel != null) MenuItem(recordLabel, MenuIcon.FiberManualRecord, onClick = { onRecord(program) })
+        if (program != null && seriesLabel != null) MenuItem(seriesLabel, MenuIcon.VideoLibrary, onClick = { onSeries(program) })
+        if (program != null && seriesLabel == recordSeriesText) MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only), MenuIcon.NewReleases, onClick = { onSeriesNew(program) })
+        MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), MenuIcon.Schedule, onClick = onScheduleRecording)
+        MenuHeader(stringResource(R.string.iptv_gx_h_favorites_groups))
+        if (inRecentGroup) MenuItem(stringResource(R.string.iptv_menu_remove_from_recently_watched), MenuIcon.HistoryToggleOff, onClick = onRemoveRecent)
+        MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite), MenuIcon.Star, onClick = onToggleFavorite)
+        if (!inFavoritesGroup) MenuItem(stringResource(R.string.iptv_menu_pick_favorites_in_this_group), MenuIcon.Checklist, onClick = onPickFavorites)
+        if (isFavorite && inFavoritesGroup) {
+            MenuItem(stringResource(R.string.iptv_menu_move_up_in_favorites), MenuIcon.ArrowUpward, onClick = { onMoveFavorite(-1) })
+            MenuItem(stringResource(R.string.iptv_menu_move_down_in_favorites), MenuIcon.ArrowDownward, onClick = { onMoveFavorite(1) })
+        }
+        if (customGroupId != null) {
+            MenuItem(stringResource(R.string.iptv_menu_move_up_in_this_group), MenuIcon.ArrowUpward, onClick = { onMoveInGroup(customGroupId, -1) })
+            MenuItem(stringResource(R.string.iptv_menu_move_down_in_this_group), MenuIcon.ArrowDownward, onClick = { onMoveInGroup(customGroupId, 1) })
+            MenuItem(stringResource(R.string.iptv_menu_remove_from_this_group), MenuIcon.RemoveCircleOutline, onClick = { onRemoveFromGroup(customGroupId) })
+        }
+        MenuItem(stringResource(R.string.iptv_menu_copy_to_group), MenuIcon.ContentCopy, onClick = onCopy)
+        MenuItem(stringResource(R.string.iptv_menu_copy_several_to_group), MenuIcon.LibraryAdd, onClick = onCopyMany)
+        if (isCopyHere) MenuItem(stringResource(R.string.iptv_menu_remove_copy_from_this_group), MenuIcon.Delete, onClick = onRemoveCopy)
+        MenuHeader(stringResource(R.string.iptv_gx_h_edit_channel))
+        MenuItem(stringResource(R.string.iptv_menu_rename_channel), MenuIcon.Edit, onClick = onRename)
+        MenuItem(stringResource(R.string.iptv_menu_change_channel_number), MenuIcon.Pin, onClick = onRenumber)
+        MenuItem(stringResource(R.string.iptv_menu_assign_epg), MenuIcon.DateRange, onClick = onChangeEpg)
+        MenuItem(stringResource(R.string.iptv_menu_change_logo), MenuIcon.Image, onClick = onChangeLogo)
+        MenuHeader(stringResource(R.string.iptv_gx_h_hide_arrange))
+        MenuItem(stringResource(R.string.iptv_menu_hide_channel), MenuIcon.VisibilityOff, onClick = onHide)
+        MenuItem(stringResource(R.string.iptv_menu_hide_group_name, ch.group), MenuIcon.FolderOff, onClick = onHideGroup)
+        MenuItem(stringResource(R.string.iptv_menu_manage_visibility), MenuIcon.Visibility, onClick = onManageVisibility)
+        if (canReorder) MenuItem(stringResource(R.string.iptv_menu_reorder_channels), MenuIcon.SwapVert, onClick = onReorder)
+        MenuHeader(stringResource(R.string.iptv_gx_h_guide))
+        MenuItem(stringResource(R.string.iptv_gx_search), MenuIcon.Search, onClick = onSearch)
+        MenuItem(stringResource(R.string.iptv_menu_update_playlists_and_epg), MenuIcon.Refresh, onClick = onRefresh)
+        MenuItem(stringResource(R.string.iptv_menu_guide_display_info_panel_preview), MenuIcon.Tune, onClick = onGuideDisplay)
+        MenuItem(stringResource(R.string.iptv_menu_live_tv_settings), MenuIcon.Settings, onClick = onSettings)
     }
     LaunchedEffect(Unit) {
         delay(60)
@@ -222,13 +252,9 @@ internal fun GroupPickerDialog(
     title: String = stringResource(R.string.iptv_gx_add_to, channel?.name.orEmpty())
 ) {
     val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 460.dp) {
-        LiveText(title, size = 20.sp, weight = FontWeight.Bold)
-        Spacer(Modifier.height(14.dp))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            item { MenuItem(stringResource(R.string.iptv_menu_new_group), Modifier.focusRequester(first), onNewGroup) }
-            items(groups, key = { it.id }) { g -> MenuItem(g.title, onClick = { onPick(g) }) }
-        }
+    com.nuvio.tv.ui.components.LauncherMenuDialog(title = title, onDismiss = onDismiss) {
+        MenuItem(stringResource(R.string.iptv_menu_new_group), MenuIcon.CreateNewFolder, Modifier.focusRequester(first), onClick = onNewGroup)
+        groups.forEach { g -> androidx.compose.runtime.key(g.id) { MenuItem(g.title, MenuIcon.Folder, onClick = { onPick(g) }) } }
     }
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
 }
@@ -236,13 +262,9 @@ internal fun GroupPickerDialog(
 @Composable
 internal fun ActionMenuDialog(title: String, actions: List<Pair<String, () -> Unit>>, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 420.dp) {
-        LiveText(title, size = 20.sp, weight = FontWeight.Bold)
-        Spacer(Modifier.height(14.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            actions.forEachIndexed { i, (label, action) ->
-                MenuItem(label, if (i == 0) Modifier.focusRequester(first) else Modifier, action)
-            }
+    com.nuvio.tv.ui.components.LauncherMenuDialog(title = title, onDismiss = onDismiss) {
+        actions.forEachIndexed { i, (label, action) ->
+            MenuItem(label, if (i == 0) Modifier.focusRequester(first) else Modifier, action)
         }
     }
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
@@ -260,23 +282,25 @@ internal object GuideInfoPart {
     const val DESCRIPTION = "description"
 }
 
-/** A small heading that groups the items under it in a menu. */
+/** The menu rows' icons. */
+private val MenuIcon = androidx.compose.material.icons.Icons.Default
+
+/** A small heading that groups the items under it in a menu (the launcher menu style, docs/THEME.md). */
 @Composable
 internal fun MenuHeader(title: String, first: Boolean = false) {
-    LiveText(
-        title.uppercase(),
-        size = 11.sp,
-        weight = FontWeight.Bold,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.padding(start = 14.dp, top = if (first) 0.dp else 12.dp, bottom = 2.dp)
-    )
+    com.nuvio.tv.ui.components.LauncherSectionLabel(title)
 }
 
+/** One action of a Live TV menu or list: a [com.nuvio.tv.ui.components.LauncherRow], as every menu draws them. */
 @Composable
 internal fun MenuItem(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    LiveFocusRow(modifier = modifier.fillMaxWidth(), onClick = onClick) { f ->
-        LiveText(label, color = focusedTextColor(f), size = 16.sp)
-    }
+    com.nuvio.tv.ui.components.LauncherRow(label, onClick = onClick, modifier = modifier)
+}
+
+/** The same with its icon: menus of actions give every row one (docs/THEME.md). */
+@Composable
+internal fun MenuItem(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier, chevron: Boolean = false, onClick: () -> Unit) {
+    com.nuvio.tv.ui.components.LauncherRow(label, onClick = onClick, modifier = modifier, icon = icon, chevron = chevron)
 }
 
 @Composable
