@@ -85,6 +85,8 @@ fun LauncherMenuDialog(
     /** A small line under the name (what Play would do: "Resume S1E3"). */
     subtitle: String? = null,
     onHome: (() -> Unit)? = null,
+    /** More under the name, before the rows (a second line, status badges). */
+    details: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     NuvioDialog(
@@ -93,6 +95,7 @@ fun LauncherMenuDialog(
         containerBorderColor = Color.White.copy(alpha = 0.12f)
     ) {
         LauncherPanelHeader(title = title, overline = subtitle)
+        details?.invoke(this)
         Column(
             modifier = Modifier
                 .weight(1f, fill = false)
