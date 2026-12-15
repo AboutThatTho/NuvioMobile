@@ -176,6 +176,7 @@ open class MainActivity : AppCompatActivity() {
             com.nuvio.app.features.livetv.record.RecordingOptimizationAwake()
             App()
             com.nuvio.app.core.vpn.PiaVpnHost()
+            com.nuvio.app.features.player.dualscreen.ThorDiagnosticsOverlay(top = true)
         }
     }
 

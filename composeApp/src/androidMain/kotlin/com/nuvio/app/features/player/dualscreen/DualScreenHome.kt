@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
@@ -461,7 +462,7 @@ private fun HomePage(
                 ) { com.nuvio.app.features.player.AiUpscale.cycleMode() }
             },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
             Text(
                 text = if (RingSetup.isSetUp()) "Ring halves set up · redo" else "Set up ring halves",
                 color = accent,
@@ -473,12 +474,6 @@ private fun HomePage(
                 color = accent,
                 fontSize = 13.sp,
                 modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { WhiteBalance.start() } }.padding(vertical = 6.dp),
-            )
-            Text(
-                text = "Diagnostics",
-                color = accent,
-                fontSize = 13.sp,
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { ThorDiagnostics.show() } }.padding(vertical = 6.dp),
             )
         }
         Spacer(Modifier.height(4.dp))
@@ -496,6 +491,14 @@ private fun HomePage(
                 }
             }
         }
+        Spacer(Modifier.height(8.dp))
+        TogglePill(
+            label = "Diagnostics & account sync",
+            on = false,
+            accent = accent,
+            modifier = Modifier.fillMaxWidth(),
+            showState = false,
+        ) { tap { ThorDiagnostics.show() } }
         Spacer(Modifier.height(8.dp))
         val updateAvailable by DualScreenAppBridge.updateAvailable.collectAsState()
         Row(
@@ -785,6 +788,7 @@ private fun TogglePill(
     on: Boolean,
     accent: Color,
     modifier: Modifier,
+    showState: Boolean = true,
     onClick: () -> Unit,
 ) {
     Row(
@@ -798,8 +802,10 @@ private fun TogglePill(
             .clickable(onClick = onClick),
     ) {
         Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.width(6.dp))
-        Text(if (on) "On" else "Off", color = if (on) accent else DualMuted, fontSize = 13.sp)
+        if (showState) {
+            Spacer(Modifier.width(6.dp))
+            Text(if (on) "On" else "Off", color = if (on) accent else DualMuted, fontSize = 13.sp)
+        }
     }
 }
 

@@ -2,6 +2,7 @@ package com.nuvio.app.features.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.runtime.collectAsState
@@ -51,5 +52,13 @@ internal actual fun PlatformVpnProfilesRow(isTablet: Boolean) {
         icon = Icons.Default.Shield,
         isTablet = isTablet,
         onClick = { com.nuvio.app.core.vpn.PiaVpn.openScreen() },
+    )
+    // Nuvio Thor: what the Thor features and your account sync are doing, to share when something breaks.
+    SettingsNavigationRow(
+        title = "Diagnostics",
+        description = "Check your add-ons and account sync, AI dub, casting · Sync account · Share report",
+        icon = Icons.Default.BugReport,
+        isTablet = isTablet,
+        onClick = { com.nuvio.app.features.player.dualscreen.ThorDiagnostics.show(onTop = true, context = context) },
     )
 }

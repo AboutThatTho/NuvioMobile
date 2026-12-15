@@ -11,6 +11,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -68,6 +71,9 @@ internal object ThorDiagnostics {
 
     private val mutableOpen = MutableStateFlow(false)
     val open: StateFlow<Boolean> = mutableOpen.asStateFlow()
+    /** Which screen shows the report: the top screen (from Settings) or the bottom one. */
+    private val mutableOnTop = MutableStateFlow(false)
+    val onTop: StateFlow<Boolean> = mutableOnTop.asStateFlow()
     private val mutableText = MutableStateFlow("")
     val text: StateFlow<String> = mutableText.asStateFlow()
 
@@ -81,7 +87,9 @@ internal object ThorDiagnostics {
         appContext = context.applicationContext
     }
 
-    fun show() {
+    fun show(onTop: Boolean = false, context: Context? = null) {
+        context?.let(::attach)
+        mutableOnTop.value = onTop
         mutableOpen.value = true
         refresh()
     }
@@ -224,19 +232,23 @@ internal object ThorDiagnostics {
 
 /** The report on the bottom screen: read, refresh, copy or share it. */
 @Composable
-internal fun ThorDiagnosticsOverlay() {
+internal fun ThorDiagnosticsOverlay(top: Boolean = false) {
     val open by ThorDiagnostics.open.collectAsState()
-    if (!open) return
+    val onTop by ThorDiagnostics.onTop.collectAsState()
+    if (!open || onTop != top) return
+    if (top) androidx.activity.compose.BackHandler { ThorDiagnostics.close() }
     val text by ThorDiagnostics.text.collectAsState()
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .then(if (top) Modifier.background(Color(0xF2080A0D)).windowInsetsPadding(WindowInsets.safeDrawing) else Modifier)
             .background(Color(0xF2080A0D))
             .clickable(enabled = false) {}
             .padding(12.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            Text("Diagnostics", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(top = 6.dp))
+        Text("Diagnostics", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             listOf(
                 "Refresh" to { ThorDiagnostics.refresh() },
                 "Sync account" to { ThorDiagnostics.syncAccount() },
@@ -262,7 +274,7 @@ internal fun ThorDiagnosticsOverlay() {
                 .horizontalScroll(rememberScrollState())
                 .padding(8.dp),
         ) {
-            Text(text, color = Color(0xFFB8C4CC), fontSize = 9.sp, fontFamily = FontFamily.Monospace, lineHeight = 11.sp)
+            Text(text, color = Color(0xFFB8C4CC), fontSize = if (top) 11.sp else 9.sp, fontFamily = FontFamily.Monospace, lineHeight = if (top) 14.sp else 11.sp)
         }
     }
 }
