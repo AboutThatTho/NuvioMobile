@@ -169,6 +169,7 @@ class BackupSyncCompatibilityTest {
             verify(exactly = 1) { repository.reloadAfterSync(any()) }
             assertTrue(LiveTvLoadReport.lines.value.last().contains("nothing to reload"))
         } finally {
+            preferences.close() // Stop its stores and jobs before the folder goes
             unmockkStatic(VpnBackup::class)
             directory.deleteRecursively()
         }
