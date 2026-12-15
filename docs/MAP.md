@@ -639,6 +639,11 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
 - `ProfileSelectionPin.kt`: isProfileSelectKey(), ProfileUnlockDialog(), ProfilePinOverlay()
 
+## tv/ui/screens/search
+
+- `SearchInputField.kt`: SearchInputField()
+- `SearchRecent.kt`: RecentSearchesSection()
+
 ## tv/ui/screens/settings
 
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
@@ -3578,8 +3583,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverScreen.kt`: DiscoverScreen()
 - `SearchDiscoverSection.kt`: DiscoverSection(), DiscoverGrid()
 - `SearchEvent.kt`: SearchEvent
-- `SearchInputField.kt`: SearchInputField()
-- `SearchRecent.kt`: RecentSearchesSection()
 - `SearchScreen.kt`: SearchScreen()
 - `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), shouldShowDiscoverInSearch(), SearchUiState, DiscoverCatalog
 - `SearchViewModel.kt`: SearchViewModel, resolveDiscoverCatalog()
