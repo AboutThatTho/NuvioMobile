@@ -223,7 +223,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       episode (preload, auto-next, cloud library) moved unchanged to `PlayerRuntimeControllerSourcePanel` (592),
       `...EpisodesPanel` (474) and `...NextEpisode` (569). Left: switching streams and episodes.
 - [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,615)
-- [ ] `ui/navigation/NuvioNavHost.kt` (2,609)
+- [ ] `ui/navigation/NuvioNavHost.kt` (2,609; 2,656 by Dec 14). Checked Dec 14: 2,453 of its lines are one function,
+      `PlaybackNavHost`, so there is nothing to move as is. Splitting it means turning groups of its routes into
+      `NavGraphBuilder` extension functions, passing in the values they share (restructuring, not a move).
 - [ ] `livetv/data/LiveTvPreferences.kt` (2,461; 2,938 by Dec 14). Dec 14 on `1.2.6-splits`: 2,938 to 1,210 lines; 126
       methods moved unchanged to extension functions in eight files: `LiveTvPreferencesProfiles`, `Sources`,
       `Calendar`, `Channels`, `ChannelState`, `Extras` (Sports, reminders, On Demand), `Sync`, `Json` (49 to 441
@@ -1333,6 +1335,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | NuvioNavHost checked: one 2,453-line function, needs restructuring before a split | this commit |
 | 2026-12-14 | 5 | Player streams: sources panel, episodes panel and next episode into three files (2,629 to 1,033 lines) | this commit |
 | 2026-12-14 | 5 | Stream screen view model: 51 methods into six files (2,777 to 1,279 lines) | this commit |
 | 2026-12-14 | 5 | Player playback events: six topic files (2,810 to 1,464 lines) | this commit |
