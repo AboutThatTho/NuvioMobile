@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.screens.home.continueWatchingItemKey
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -171,7 +172,7 @@ fun ContinueWatchingSection(
             for (attempt in 0 until 3) {
                 withFrameNanos { }
                 val requester = focusRequesters[focusedItemIndex] ?: continue
-                focused = runCatching { requester.requestFocus() }.isSuccess
+                focused = requester.tryRequestFocus()
                 if (focused) break
             }
             if (focused) {
@@ -339,7 +340,7 @@ fun ContinueWatchingSection(
                 var focused = false
                 for (attempt in 0 until 3) {
                     withFrameNanos { }
-                    focused = runCatching { requester.requestFocus() }.isSuccess
+                    focused = requester.tryRequestFocus()
                     if (focused) break
                 }
                 if (focused) {
