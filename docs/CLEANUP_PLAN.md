@@ -258,7 +258,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `kotlin.daemon.jvmargs` went from 6 GB to 8 GB; the cold compile peaked near 7.7 GB.
 - [ ] `livetv/sports/SportsFeeds.kt` (2,137)
 - [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063)
-- [ ] `livetv/calendar/CalendarScreen.kt` (2,054)
+- [ ] `livetv/calendar/CalendarScreen.kt` (2,054; 2,312 by Dec 15). Dec 15 on `1.2.6-splits`: 2,312 to 738 lines; its
+      composables moved unchanged to `CalendarHero`, `CalendarDayRows`, `CalendarGames`, `CalendarWeek`,
+      `CalendarMonth`, `CalendarGrids`, `CalendarParts` (167 to 458 lines). Left: the focus helpers and the
+      `CalendarScreen` composable itself (about 610 lines, one function).
 - [ ] `ui/screens/addon/AddonManagerScreen.kt` (2,024)
 - [ ] `livetv/record/RecordingsScreen.kt` (2,008)
 - [ ] `livetv/sports/SportsMatcher.kt` (2,006)
@@ -1355,6 +1358,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Calendar screen: composables into seven files (2,312 to 738 lines) | this commit |
 | 2026-12-15 | 5 | Player settings store: 128 setters into seven files, types into one (2,344 to 806 lines) | this commit |
 | 2026-12-15 | 5 | Live TV view model: 143 methods into ten files, helpers into two (2,437 to 706 lines) | this commit |
 | 2026-12-14 | 5 | On Demand view model: 122 methods into seven files (2,459 to 1,007 lines) | this commit |
