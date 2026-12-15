@@ -435,8 +435,11 @@ fix and more).
       `dev` or on `1.2.5` before the merge, 3 are Robolectric's download refused in the build machine, and
       1 passes on its own but not after a sibling test (listed under "Found along the way").
 - [x] Duplicate Curio row in side-menu settings removed: Nuvio One has its own since beta.5.1.
-- [ ] newell00's three bug fixes land on `1.2.5` as their own pull request: Sports hold-OK into the guide,
-      Home at interface size below 100%, update banner buttons on a phone.
+- [x] newell00's three bug fixes land on `1.2.5` as their own pull request: Sports hold-OK into the guide,
+      Home at interface size below 100%, update banner buttons on a phone. Dec 15, from newell00's
+      `fix/1.2.5-testing-bugs`: the banner fix (`eb6369d39`) cherry-picked onto `1.2.6`. Sports hold-OK was
+      already fixed another way (`2c79e26a4`). The Home one isn't needed: the interface-size setting
+      (`SectionScalingHost`) went away with the move to NuvioPlusIPTV (`075e8bf92`), so Home always draws at full size.
 - [ ] Check on a device: Mobile layout, phone-first setup, TV-is-never-a-phone, Live TV reveal from Home, Curio Home rows next to the Apps row.
 
 ## Step 2: Make the hard fork official
@@ -1439,6 +1442,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
+| 2026-12-15 | 1 | newell00's fixes: update banner taps on a phone cherry-picked; the other two already fixed or not needed | this commit |
 | 2026-12-15 | 5 | Step 5 file splits done: entries under 1,500 lines or under Exceptions closed | this commit |
 | 2026-12-15 | 5 | Live TV playback controller: player listener into its own file (1,732 to 1,420 lines) | this commit |
 | 2026-12-15 | 5 | MainActivity left as is under the 1,500 limit (Exceptions) | this commit |
