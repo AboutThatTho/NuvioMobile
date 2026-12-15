@@ -1177,7 +1177,7 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       published; the fixture's Application now answers it, `5e50c84`), `AutoSyncReliabilityAndEdgeCasesTest` (7: subtitle
       loads go through `VpnHttpClient.wrap`, which refuses calls without the VPN layer; the shared `VpnPassThroughRule`
       hands them straight through, `faed959`).
-- [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI.
+- [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI. Dec 15: they downloaded and passed in the full local run.
 
 **Build** (for Step 8):
 
@@ -1391,14 +1391,14 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 - [x] (Dec 14) `RecordingStartTest` hangs even on its own (more than 10 minutes, `OutOfMemoryError`); left out of the run.
       Fixed: its SportsRepository mock had no answer for `settings`; it passes and is back in the full run.
       It drives `LiveTvViewModel.startRecording` under `runTest`.
-- [ ] Sports (20 tests): `SportsKnownChannelsTest` (6, a MockK setup), `SportsMatcherPlaybackTest` (2),
+- [x] Sports (20 tests): `SportsKnownChannelsTest` (6, a MockK setup), `SportsMatcherPlaybackTest` (2),
       `SportsChannelIndexTest`, `SportsGuideTitleExclusionsTest`, `SportsLiveTableTest`, `SportsMatchIncidentsTest`,
-      `SportsPreviewReturnTest`, `SportsScoreDelayTest`, `SportsSourceChannelsTest`, `SportsStaleTest`, `SportsProbeOrderTest` (1 each).
-- [ ] Live TV data (17): `RecordingOptimizationPreferencesTest` (6), `LiveTvPlaylistStreamingTest` (3, NoSuchElement),
+      `SportsPreviewReturnTest`, `SportsScoreDelayTest`, `SportsSourceChannelsTest`, `SportsStaleTest`, `SportsProbeOrderTest` (1 each). Dec 15: the full run passes (5,789 tests, 0 failed); fixed with the Dec 14 test pass.
+- [x] Live TV data (17): `RecordingOptimizationPreferencesTest` (6), `LiveTvPlaylistStreamingTest` (3, NoSuchElement),
       `AdaptiveLiveBufferPreferencesTest` (2), `VodDownloadAppFolderTest` (2), `LiveTvSetupChangesTest`,
-      `NetworkFolderBackupTest`, `SportsChannelProbePreferencesTest`, `VodGroupCleanupPreferencesTest` (1 each).
-- [ ] Sync (4): `SyncComparisonCacheRecoveryTest` (2), `BackupSyncCompatibilityTest`, `ProfileSettingsPluginSyncTest` (1 each).
-- [ ] `HeroMetadataFormatterTest` (2).
+      `NetworkFolderBackupTest`, `SportsChannelProbePreferencesTest`, `VodGroupCleanupPreferencesTest` (1 each). Dec 15: the full run passes (5,789 tests, 0 failed); fixed with the Dec 14 test pass.
+- [x] Sync (4): `SyncComparisonCacheRecoveryTest` (2), `BackupSyncCompatibilityTest`, `ProfileSettingsPluginSyncTest` (1 each). Dec 15: the full run passes (5,789 tests, 0 failed); fixed with the Dec 14 test pass.
+- [x] `HeroMetadataFormatterTest` (2). Dec 15: the full run passes (5,789 tests, 0 failed); fixed with the Dec 14 test pass.
 - [x] (`69cfd4e10`) Sports settings: the sub-pages' headings are now Title Case like the rows that open them.
 - [x] Flaky (fixed Dec 14, the observer now retries a refused export): `LiveTvSetupChangesTest` "native edit during subscription follows the initial snapshot…" timed out
       (5 s wait) once in a full run on Dec 13, passed 3 times on its own. The class's other failure is a known one.
@@ -1442,6 +1442,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
+| 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
 | 2026-12-15 | 1 | newell00's fixes: update banner taps on a phone cherry-picked; the other two already fixed or not needed | this commit |
 | 2026-12-15 | 5 | Step 5 file splits done: entries under 1,500 lines or under Exceptions closed | this commit |
 | 2026-12-15 | 5 | Live TV playback controller: player listener into its own file (1,732 to 1,420 lines) | this commit |
