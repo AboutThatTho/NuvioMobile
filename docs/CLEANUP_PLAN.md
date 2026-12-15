@@ -907,10 +907,12 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         times a press (the card losing focus, the one gaining it, cards scrolling in); the hero's crossfade and
         `ModernHomeContent`'s isolated read scope are by design. Live TV playback: no recomposition in 15 s.
         Player overlay: the banner's slide animation only. Guide idle: the clock tick reaches each row once.
-  - [ ] Guide: every visible row's item block (`LiveTvGuideScreen.kt`, `itemsIndexed` in the channel list)
-        re-runs on each key press, because it reads the focused row, column and block directly: 209 runs in 22
-        presses, about 17 ms a press on the emulator. The rows themselves skip (84 recomposed). Fix: read the
-        per-row focus through `derivedStateOf`, so only the two rows whose focus changed re-run.
+  - [x] Guide: every visible row's item block (`LiveTvGuideScreen.kt`, `itemsIndexed` in the channel list)
+        re-ran on each key press, because it read the focused row, column and block directly: 209 runs in 22
+        presses where only 84 rows changed. Dec 15: the row's focus is read through `derivedStateOf`
+        (`GuideRowFocus.kt`), and re-measured the same way: 84 runs, one per changed row. The time saved is small,
+        about 1.5 ms a press on the emulator: most of a press's cost is the rows that change and the header, which
+        are real updates. Focus, Back and the side panel checked against a build without the change: the same.
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
   - [x] Sports (`2bda98bc3`): 79 repeated colour literals now use named colours in `SportsLook` (same values).
         Already named elsewhere: `GuideColors`, `TeamColors`, the guide backdrops in `LiveTvComponents`, Calendar's
@@ -1485,6 +1487,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 | 2026-12-15 | 3 | Screenshot set: Home Classic and the stream list added | this commit |
 | 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
+| 2026-12-15 | 6 | Guide: only the rows whose focus changed re-run on a key press (209 to 84 runs in the test) | this commit |
 | 2026-12-15 | 6 | Recomposition counts on Home, the guide and the player (Perfetto composition tracing); one guide fix found | this commit |
 | 2026-12-15 | 6 | Theme rules written (`docs/THEME.md`): Nuvio theme, launcher menu style for every menu; rules for people and AI tools in `CLAUDE.md`, `AGENTS.md` | this commit |
 | 2026-12-15 | 5 | Upstream bugs fixed in the fork: Grid Home hero focus, refused focus requests, episode air dates from the Calendar, dead-link wording, plain dates at local midnight, a lost space in 33 languages | this commit |
