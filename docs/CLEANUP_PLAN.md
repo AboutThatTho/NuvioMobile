@@ -218,7 +218,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       51 methods moved unchanged to extension functions in `StreamScreenBadges`, `SourceChips`, `Filter`, `Resolve`,
       `Playback`, `External` (78 to 483 lines); profiles name the new files. Left: state, `onEvent`, and
       `loadStreams` (742 lines, one function).
-- [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617)
+- [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617; 2,629 by Dec 14). Dec 14 on `1.2.6-splits`: 2,629 to 1,033
+      lines; the sources panel (loading, filters, chips), the episodes panel and its stream loading, and next
+      episode (preload, auto-next, cloud library) moved unchanged to `PlayerRuntimeControllerSourcePanel` (592),
+      `...EpisodesPanel` (474) and `...NextEpisode` (569). Left: switching streams and episodes.
 - [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,615)
 - [ ] `ui/navigation/NuvioNavHost.kt` (2,609)
 - [ ] `livetv/data/LiveTvPreferences.kt` (2,461; 2,938 by Dec 14). Dec 14 on `1.2.6-splits`: 2,938 to 1,210 lines; 126
@@ -1330,6 +1333,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Player streams: sources panel, episodes panel and next episode into three files (2,629 to 1,033 lines) | this commit |
 | 2026-12-14 | 5 | Stream screen view model: 51 methods into six files (2,777 to 1,279 lines) | this commit |
 | 2026-12-14 | 5 | Player playback events: six topic files (2,810 to 1,464 lines) | this commit |
 | 2026-12-14 | 5 | Profile screen: grid, editor and PIN into three files (2,856 to 791 lines) | this commit |
