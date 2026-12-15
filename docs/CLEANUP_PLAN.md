@@ -191,10 +191,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       methods moved unchanged to extension functions in seven files: `LiveTvPlaybackShift`, `Recording`, `Tune`,
       `Stall`, `Tracks`, `Engine`, `Recovery` (92 to 414 lines). 1,732 left: the state, the player listener and the
       34 methods tests call or reach by reflection (play, checkStall, startAlwaysBuffer, buildMediaSource, ...).
-- [ ] `MainActivity.kt` (3,186; 3,220 by Dec 14). Part done Dec 14 on `1.2.6-splits`: 3,220 to 1,781 lines; the Legacy and
+- [x] `MainActivity.kt` (3,186; 3,220 by Dec 14). Part done Dec 14 on `1.2.6-splits`: 3,220 to 1,781 lines; the Legacy and
       Modern side-menu scaffolds and their shared parts moved unchanged to `MainSidebarLegacy`, `MainSidebarModern`
       and `MainSidebarParts` (140 to 728 lines), Back-on-Home guard (`launcherMode`) included; profiles name the new
-      files. Left: the activity class (about 1,530 lines), to split by its members in a later pass.
+      files. Left: the activity class (about 1,530 lines), to split by its members in a later pass. Left as is (Dec 15; see Exceptions).
 - [x] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,160; 3,241 by Dec 14). Dec 14 on `1.2.6-splits`: 3,241 to Left as is (Dec 15 decision; see Exceptions).
       2,289 lines; startup audio, subtitles and loading overlay, the renderers and codec selectors, and the failure
       checks and first-frame diagnostics moved unchanged to `PlayerRuntimeControllerStartupTracks`, `...Renderers`
@@ -806,7 +806,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       into constants and `AddonWebPageValues` extensions beside it; the script's values (strings, the three
       "allow" flags, tabs) come from that class under the same names. The page it builds is unchanged: the
       parts put back into the template give the old template text exactly.
-- [ ] `MainActivity.kt` (3,347)
+- [x] `MainActivity.kt` (3,347). Left as is: see the entry above.
 - [x] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290) Done: see the entry above.
 - [ ] `livetv/player/LiveTvPlaybackController.kt` (3,274)
 - [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,185)
@@ -1121,6 +1121,7 @@ Files allowed over the 1,500-line limit, and dead-code reports deliberately kept
 | `core/player/dvmkv/MatroskaExtractor.java` | Modified copy of the player library's MKV extractor; kept close to the original to follow its updates |
 | `com/music/bitchord/data/innertube/InnertubeParser.kt`, `Innertube.kt` | Bundled YouTube Music library code |
 | `core/server/AddonWebPage.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `ui/navigation/NuvioNavHost.kt`, `ui/screens/settings/LiveTvSettingsContent.kt`, `ui/screens/player/PlayerScreen.kt`, `ui/screens/detail/MetaDetailsScreen.kt`, `ui/screens/player/PlayerRuntimeControllerInitialization.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Decided Dec 15: left as they are. Each is mostly one very large function, so getting it under the limit means restructuring code rather than moving it, which needs device testing for each. (`MetaDetailsScreen` stands for `MetaDetailsContent.kt` too.) |
+| `MainActivity.kt` (1,786) | Same kind, decided Dec 15: an upstream file whose `onCreate` holds one 1,160-line composable lambda using its local values; what could move unchanged is about 230 lines, short of the 287 needed, so it stays as it is. |
 
 ## Found along the way
 
@@ -1429,6 +1430,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | MainActivity left as is under the 1,500 limit (Exceptions) | this commit |
 | 2026-12-15 | 5 | File-size limit raised to 1,500 lines; the eight restructure files left as they are (Exceptions) | this commit |
 | 2026-12-15 | 5 | Index: split-files table; plan entries ticked for files now under 800 lines | this commit |
 | 2026-12-15 | 5 | Search screen: recent searches and input field into two files (1,619 to 1,082 lines) | this commit |
