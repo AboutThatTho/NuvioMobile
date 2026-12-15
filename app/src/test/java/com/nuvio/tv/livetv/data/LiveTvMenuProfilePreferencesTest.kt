@@ -57,6 +57,9 @@ class LiveTvMenuProfilePreferencesTest {
 
     @After
     fun tearDown() {
+        // Stop its stores and background jobs first: left running, they kept its files open (Windows can't delete
+        // or replace an open file) and slowed the next test.
+        kotlinx.coroutines.runBlocking { preferences.close() }
         unmockkStatic(VpnBackup::class)
         tempDir.deleteRecursively()
     }
