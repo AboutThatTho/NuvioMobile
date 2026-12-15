@@ -262,7 +262,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       top-level `buildUi` and backup-name helpers to `LiveTvViewModelBuildUi` and `LiveTvViewModelBackupNames`. Left:
       state, the overrides, and `startRecording`/`currentProgram`, which `RecordingStartTest` drives. Before this split
       `kotlin.daemon.jvmargs` went from 6 GB to 8 GB; the cold compile peaked near 7.7 GB.
-- [ ] `livetv/sports/SportsFeeds.kt` (2,137)
+- [x] `livetv/sports/SportsFeeds.kt` (2,137; 2,193 by Dec 15). Dec 15 on `1.2.6-splits`: 2,193 to 426 lines.
+      `OtherFeeds` (cricket, HockeyTech, MiLB) to `SportsOtherFeeds.kt`; the companion's 28 ESPN/TSDB parsers moved
+      unchanged to `SportsFeeds.Companion` extension functions in `SportsFeedsFootball`, `Wrestling`, `Espn`, `Races`,
+      `Summary`, so callers still write `SportsFeeds.parseScoreboard(...)`.
 - [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063; 2,048 by Dec 15). Dec 15 on `1.2.6-splits`: 2,048 to
       790 lines; 41 functions moved unchanged to `PlayerRuntimeControllerVideoFormat` (HDR, Dolby Vision, frame-rate
       probe), `TrackRestore`, `SubtitleMatching`, `SubtitleAutoSelect`. Left: `updateAvailableTracks`,
@@ -1371,6 +1374,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Sports feeds: OtherFeeds to its own file, 28 parsers into five files (2,193 to 426 lines) | this commit |
 | 2026-12-15 | 5 | Sports matcher: 38 methods into four files (2,054 to 1,259 lines) | this commit |
 | 2026-12-15 | 5 | Embedded subtitle loader: 52 helpers into six files (2,204 to 371 lines) | this commit |
 | 2026-12-15 | 5 | Player tracks: 41 functions into four files (2,048 to 790 lines) | this commit |

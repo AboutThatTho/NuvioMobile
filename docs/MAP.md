@@ -2815,7 +2815,12 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsEventListings.kt`: SportsListingSource, SportsEventListings
 - `SportsExtras.kt`: StatLine, Performer, Standout, FormRow, Meeting, TableRow, Lineup, MomentKind, GameMoment, GameExtras, +1
 - `SportsFeedCache.kt`: SportsFeedCache
-- `SportsFeeds.kt`: ScoringPlay, SportsFeeds, OtherFeeds
+- `SportsFeeds.kt`: ScoringPlay, SportsFeeds
+- `SportsFeedsEspn.kt`: parseIso(), hexColor(), team(), pickLogo(), parseTeams(), brandLogo(), parseSchedule(), parseScoreboard(), overallRecord(), offensiveTeam(), +1
+- `SportsFeedsFootball.kt`: safeFileId(), clubColor(), clubAbbr(), parseFootballIndex(), clubTeam(), parseFootballLeague(), tsdbSummary()
+- `SportsFeedsRaces.kt`: sessionOf(), raceWeekend(), standingsOf(), matchesOf(), progressOf()
+- `SportsFeedsSummary.kt`: parseSummary(), periodLabel(), parseFixtures()
+- `SportsFeedsWrestling.kt`: wrestlingLeague(), parseWrestling()
 - `SportsFetchPlan.kt`: SportsFetchPlan
 - `SportsGameExtras.kt`: rememberGameExtras(), ExtrasPanel, gameExtrasPanels(), gameExtrasTabs(), ExtrasBox(), ExtrasRow()
 - `SportsGamePanel.kt`: GamePanelTab, LiveGamePanel(), EventsView(), GoalPopup()
@@ -2834,6 +2839,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsMatchingEvents.kt`: SportsMatchingEvents
 - `SportsModels.kt`: Sport, LeagueKind, League, TeamInfo, Side, GameState, Standing, EventSession, EventSource, SportsEvent, +9
 - `SportsMyTeams.kt`: dayWord(), whenLabel(), MyTeamsRows(), RowCard(), LeagueChip(), ChipGap()
+- `SportsOtherFeeds.kt`: OtherFeeds
 - `SportsPageLists.kt`: prepareSportsPages(), sportsPageFor(), SportsPageQuery, DaySections, SportsPageData, SportsPageLists
 - `SportsPickedChannels.kt`: SportsPickedChannels
 - `SportsPicker.kt`: SportsPicker(), ExcludedGuideTitlesDialog(), SportsListingSourceChoices()

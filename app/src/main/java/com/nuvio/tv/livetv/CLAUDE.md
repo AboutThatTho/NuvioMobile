@@ -15,7 +15,7 @@ Came with NuvioPlusIPTV; our changes sit on top. Files and declarations: `docs/M
 - `player/`: playback (`LiveTvPlaybackController`; its work also in `LiveTvPlayback<Topic>.kt`: Shift, Recording,
   Tune, Stall, Tracks, Engine, Recovery), buffers, catch-up.
 - `home/`: the Live TV rows on Home. `multiview/`, `record/` (recorder, schedules, Recordings screen), `calendar/`,
-  `sports/` (hub, game page, feeds, matcher; `SportsRepository` state in its own file, its work in
+  `sports/` (hub, game page, feeds (`SportsFeeds`, parsers in `SportsFeeds<Topic>.kt`, `SportsOtherFeeds`), matcher; `SportsRepository` state in its own file, its work in
   `SportsRepository<Topic>.kt`: Updates, Fetch, Matching, Scores, Settings, Games, Events, Lifecycle; `SportsMatcher` with its
   Guide, Table, Store and Terms work in `SportsMatcher<Topic>.kt`; `probe/` checks which channels carry a game), `ondemand/` (VOD),
   `stalker/`, `sync/` (backups), `thumbs/` (channel previews), `crash/`.
