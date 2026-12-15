@@ -214,7 +214,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       controls and subtitle-delay overlays, and stream info moved unchanged to `PlayerRuntimeControllerAudioDelay`,
       `...WatchProgress`, `...ScrobbleEvents` (`...Scrobble` was taken), `...IssueReport`, `...Overlays`,
       `...StreamInfo` (98 to 437 lines). Left: `onEvent` (911 lines) and `startProgressUpdates` (270).
-- [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,718)
+- [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,718; 2,777 by Dec 14). Dec 14 on `1.2.6-splits`: 2,777 to 1,279 lines;
+      51 methods moved unchanged to extension functions in `StreamScreenBadges`, `SourceChips`, `Filter`, `Resolve`,
+      `Playback`, `External` (78 to 483 lines); profiles name the new files. Left: state, `onEvent`, and
+      `loadStreams` (742 lines, one function).
 - [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617)
 - [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,615)
 - [ ] `ui/navigation/NuvioNavHost.kt` (2,609)
@@ -1327,6 +1330,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Stream screen view model: 51 methods into six files (2,777 to 1,279 lines) | this commit |
 | 2026-12-14 | 5 | Player playback events: six topic files (2,810 to 1,464 lines) | this commit |
 | 2026-12-14 | 5 | Profile screen: grid, editor and PIN into three files (2,856 to 791 lines) | this commit |
 | 2026-12-14 | 5 | Live TV settings class: 126 methods into eight files (2,938 to 1,210 lines) | this commit |
