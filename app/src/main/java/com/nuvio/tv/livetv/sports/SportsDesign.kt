@@ -941,7 +941,7 @@ internal fun SportsAction(
     )
 }
 
-/** A line in a Sports pop-up: white when highlighted, like the cards. */
+/** A line in a Sports pop-up, in the launcher menu style. */
 @Composable
 internal fun SportsMenuRow(
     label: String,
@@ -950,36 +950,26 @@ internal fun SportsMenuRow(
     /** A small button at the end of the line, reached with Right (for example "Turn all off"). */
     action: String? = null,
     onAction: () -> Unit = {},
+    /** For a menu of actions, where every row has one (docs/THEME.md). */
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     onClick: () -> Unit
 ) {
     if (action == null) {
-        SportsMenuLine(label, modifier.fillMaxWidth(), detail, onClick)
+        SportsMenuLine(label, modifier.fillMaxWidth(), detail, icon, onClick)
         return
     }
     // The line and its button are two separate things to highlight (Right goes from one to the other).
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        SportsMenuLine(label, modifier.weight(1f), detail, onClick)
+        SportsMenuLine(label, modifier.weight(1f), detail, icon, onClick)
         Spacer(Modifier.width(10.dp))
         SportsAction(action, onClick = onAction)
     }
 }
 
+/** The launcher menu row (docs/THEME.md), the detail at its end. */
 @Composable
-private fun SportsMenuLine(label: String, modifier: Modifier, detail: String?, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier
-            .clip(SportsLook.SmallShape)
-            .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        LiveText(label, color = Color.White, size = 15.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        detail?.let { LiveText(it, color = SportsLook.Dim, size = 12.sp) }
-    }
+private fun SportsMenuLine(label: String, modifier: Modifier, detail: String?, icon: androidx.compose.ui.graphics.vector.ImageVector?, onClick: () -> Unit) {
+    com.nuvio.tv.ui.components.LauncherRow(label, onClick = onClick, modifier = modifier, icon = icon, value = detail)
 }
 
 /**
