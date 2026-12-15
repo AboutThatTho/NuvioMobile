@@ -83,12 +83,16 @@ class LiveTvSetupChangesTest {
         val deviceField = LiveTvPreferences::class.java.getDeclaredField("deviceStore").apply { isAccessible = true }
         @Suppress("UNCHECKED_CAST")
         val deviceStore = deviceField.get(preferences) as DataStore<Preferences>
-        // Finish the constructor's one-time migration before assertions start observing changes.
-        withTimeout(5_000) { deviceStore.data.first { it[booleanPreferencesKey("group_playlist_turned_on_once")] == true } }
+        // Finish the constructor's one-time migration before assertions start observing changes. Run it here rather
+        // than wait for the background copy: that one sometimes missed a 5 s wait on a busy machine. It is safe twice
+        // (it stops once the flag is set, and the same values written again change nothing).
+        preferences.turnOnPlaylistGroupsOnce()
+        assertEquals(true, deviceStore.data.first()[booleanPreferencesKey("group_playlist_turned_on_once")])
         Unit
     }
 
     @After fun tearDown() {
+        runBlocking { preferences.close() } // Its stores and background jobs, before the folder goes
         unmockkStatic(VpnBackup::class, VpnPlaybackProtection::class)
         directory.deleteRecursively()
     }
