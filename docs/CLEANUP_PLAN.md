@@ -260,7 +260,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       state, the overrides, and `startRecording`/`currentProgram`, which `RecordingStartTest` drives. Before this split
       `kotlin.daemon.jvmargs` went from 6 GB to 8 GB; the cold compile peaked near 7.7 GB.
 - [ ] `livetv/sports/SportsFeeds.kt` (2,137)
-- [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063)
+- [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063; 2,048 by Dec 15). Dec 15 on `1.2.6-splits`: 2,048 to
+      790 lines; 41 functions moved unchanged to `PlayerRuntimeControllerVideoFormat` (HDR, Dolby Vision, frame-rate
+      probe), `TrackRestore`, `SubtitleMatching`, `SubtitleAutoSelect`. Left: `updateAvailableTracks`,
+      `applyPersistedTrackPreference` and the ASS/libass track checks.
 - [ ] `livetv/calendar/CalendarScreen.kt` (2,054; 2,312 by Dec 15). Dec 15 on `1.2.6-splits`: 2,312 to 738 lines; its
       composables moved unchanged to `CalendarHero`, `CalendarDayRows`, `CalendarGames`, `CalendarWeek`,
       `CalendarMonth`, `CalendarGrids`, `CalendarParts` (167 to 458 lines). Left: the focus helpers and the
@@ -1361,6 +1364,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Player tracks: 41 functions into four files (2,048 to 790 lines) | this commit |
 | 2026-12-15 | 5 | Subtitle selection overlay: into six files (2,281 to 580 lines) | this commit |
 | 2026-12-15 | 5 | Calendar screen: composables into seven files (2,312 to 738 lines) | this commit |
 | 2026-12-15 | 5 | Player settings store: 128 setters into seven files, types into one (2,344 to 806 lines) | this commit |
