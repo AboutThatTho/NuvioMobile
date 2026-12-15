@@ -498,6 +498,10 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
+- `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
+- `PlayerRuntimeControllerSubtitleMatching.kt`: subtitleLanguageTargets(), findBestInternalSubtitleTrackIndex(), selectedAudioMatchesResolvedPreferredAudio(), selectedAudioTrackForSubtitleMatching(), selectedAudioLanguageTarget(), addonSubtitleIsForced(), addonSubtitleMatchesLanguage(), addonSubtitleMatchesSelectedAudioLanguage(), findBrazilianPortugueseInGenericPtTracks(), breakPortugueseSubtitleTie(), +4
+- `PlayerRuntimeControllerTrackRestore.kt`: normalizeTrackMatchValue(), maybeRestorePendingAudioSelectionAfterSubtitleRefresh(), findMatchingTrackIndex(), findMatchingTrackIndexForEngineSwitchToMpv(), describeTrackInfoForRestoreLog(), describeTrackCandidatesForRestoreLog(), describeRememberedTrackForSwitchTrace(), describeRememberedSubtitleForSwitchTrace(), hasSparseMpvSubtitleMetadataForEngineSwitch()
+- `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
 - `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
 - `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
@@ -3319,15 +3323,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()
 - `PlayerRuntimeControllerStreams.kt`: isReadyForDebridPreparation(), streamFilenameFromUrl(), recordDistinctPluginPlay(), handleStreamRedirect(), switchToSourceStream(), switchToEpisodeStream(), resolveYouTubeStream(), resolveDirectDebridStreamIfNeeded()
 - `PlayerRuntimeControllerStyledSubtitles.kt`: presentExoCues(), refreshStyledSubtitles(), syncMpvStyledSubtitles()
-- `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
-- `PlayerRuntimeControllerSubtitleMatching.kt`: subtitleLanguageTargets(), findBestInternalSubtitleTrackIndex(), selectedAudioMatchesResolvedPreferredAudio(), selectedAudioTrackForSubtitleMatching(), selectedAudioLanguageTarget(), addonSubtitleIsForced(), addonSubtitleMatchesLanguage(), addonSubtitleMatchesSelectedAudioLanguage(), findBrazilianPortugueseInGenericPtTracks(), breakPortugueseSubtitleTie(), +4
 - `PlayerRuntimeControllerSubtitleTiming.kt`: subtitleHttpClient, subtitleUnvalidatedTlsHttpClient, showSubtitleTimingDialog(), dismissSubtitleTimingDialog(), captureSubtitleAutoSyncTime(), applySubtitleAutoSyncCue(), reloadSubtitleAutoSyncCues(), resetSubtitleAutoSyncState(), downloadSubtitleBody(), playingSubtitleEpisode(), +10
 - `PlayerRuntimeControllerTorrent.kt`: startTorrentStream(), stopTorrentStream(), observeTorrentState(), launchTorrentSourceStream()
-- `PlayerRuntimeControllerTrackRestore.kt`: normalizeTrackMatchValue(), maybeRestorePendingAudioSelectionAfterSubtitleRefresh(), findMatchingTrackIndex(), findMatchingTrackIndexForEngineSwitchToMpv(), describeTrackInfoForRestoreLog(), describeTrackCandidatesForRestoreLog(), describeRememberedTrackForSwitchTrace(), describeRememberedSubtitleForSwitchTrace(), hasSparseMpvSubtitleMetadataForEngineSwitch()
 - `PlayerRuntimeControllerTrackSelection.kt`: filterEpisodeStreamsByAddon(), showControlsTemporarily(), showSeekOverlayTemporarily(), selectAudioTrack(), rememberAudioSelection(), applyAddonSubtitleOverride(), applyAddonSubtitleOverrideByLanguage(), selectSubtitleTrack(), rememberInternalSubtitleSelection(), disableSubtitles(), +12
 - `PlayerRuntimeControllerTracks.kt`: updateAvailableTracks(), maybeAdjustLibassPipelineForTracks(), H265_NAL_UNIT_TYPE_SPS, applyPersistedTrackPreference()
 - `PlayerRuntimeControllerUsenet.kt`: resolveUsenetForSwitch()
-- `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerScreen.kt`: playerBackTreatsSkipAsAutoPlay(), playerBackOpensCurrentEpisodeStreams(), PlayerScreen(), formatTime()
 - `PlayerScrobblePolicy.kt`: trackingActionForNonPlayingState(), shouldSendPauseScrobble(), shouldSendStopScrobble(), isSessionlessStop(), shouldSendStartAboveCompletionBar()
 - `PlayerScrubRates.kt`: PlayerScrubRates
@@ -3438,6 +3438,12 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
 - `AutoSyncTimelineTimeMapper.kt`: AutoSyncTimelineTimeMapper
 - `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
+- `EmbeddedSubtitleCues.kt`: findAndParseCuesNearFileEnd(), findSegment(), findInitialTopLevelPositions(), parseSeekHead(), parseTimestampScaleNs(), parseSubtitleTracks(), parseSubtitleCueTimelines(), sortAndDeduplicateInPlace()
+- `EmbeddedSubtitleEbml.kt`: forEachEbmlChild(), vintLengthInt(), readRawId(), readVintSize(), readUnsignedInline(), buildFallbackTrackLabel(), ticksToMs(), findElementIdOffsets(), elementIdBytes(), forEachChild(), +5
+- `EmbeddedSubtitleFetch.kt`: extractElementFromInitialProbe(), fetchElementAt(), fetchRange(), parseContentRange()
+- `EmbeddedSubtitleMatroska.kt`: loadMatroskaCueIndex()
+- `EmbeddedSubtitleMp4.kt`: loadMp4SampleTableIndex(), findMp4Moov(), parseMp4MoovTextTracks(), parseMp4Container(), addMp4Leaf(), isMp4TextTrack(), buildMp4ReferenceTrack(), isSupportedIndexedMp4SubtitleMime(), isEmptyMp4SubtitleSample(), isQuickTimeContainer(), +10
+- `EmbeddedSubtitlePgs.kt`: buildPgsIndexedTimelinePrimitive(), emitPgsRunCues(), pgsDurationPenalty(), buildDefaultIndexedTimelinePrimitive()
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
 

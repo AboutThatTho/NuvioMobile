@@ -252,7 +252,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `AutoPlay`, `Languages`, `Decoder`, `Subtitles`, `Buffer` (46 to 200 lines), and the settings types and enums to
       `PlayerSettingsTypes.kt`. Left: keys, flows, `migrateProfile` (mocked by `TvPreferenceSettingsSyncTest`) and the
       setters `PlayerSettingsDiagnosticsIsolationTest` calls.
-- [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214)
+- [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214; 2,204 by Dec 15). Dec 15 on `1.2.6-splits`: 2,204
+      to 371 lines; 52 of the object's helpers moved unchanged to extension functions in `EmbeddedSubtitleMatroska`,
+      `Mp4`, `Cues`, `Pgs`, `Ebml`, `Fetch` (190 to 528 lines). Left: cache, `prefetch`, `load`, `loadAndCache`, the
+      private data classes, and `isMatroskaAssCodec`, which tests call.
 - [ ] `livetv/ui/LiveTvViewModel.kt` (2,178; 2,437 by Dec 15). Dec 15 on `1.2.6-splits`: 2,437 to 706 lines; 143
       methods moved unchanged to extension functions in `LiveTvViewModelControls`, `Backups`, `Channels`,
       `RecordingPlayback`, `Catchup`, `Editing`, `Guide`, `Details`, `Recording`, `Zap` (55 to 279 lines), and the
@@ -1364,6 +1367,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Embedded subtitle loader: 52 helpers into six files (2,204 to 371 lines) | this commit |
 | 2026-12-15 | 5 | Player tracks: 41 functions into four files (2,048 to 790 lines) | this commit |
 | 2026-12-15 | 5 | Subtitle selection overlay: into six files (2,281 to 580 lines) | this commit |
 | 2026-12-15 | 5 | Calendar screen: composables into seven files (2,312 to 738 lines) | this commit |
