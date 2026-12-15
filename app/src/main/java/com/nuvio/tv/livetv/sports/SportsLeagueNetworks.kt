@@ -1,5 +1,10 @@
 package com.nuvio.tv.livetv.sports
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -438,14 +443,15 @@ private fun NetworkMenu(
             onDismiss = { mode = "menu" }
         )
         else -> {
-            SportsDialog(onDismiss = onDismiss, width = 460.dp) {
-                LiveText(net.name, size = 18.sp, weight = FontWeight.Bold, maxLines = 1)
-                LiveText(listOf(lead.name, lead.group).filter { it.isNotBlank() }.joinToString(" · "), color = SportsLook.Dim, size = 12.sp, maxLines = 1)
-                Spacer(Modifier.height(8.dp))
-                SportsMenuRow(sportsText(R.string.sportsui_watch_full_screen), Modifier.focusRequester(first)) { onDismiss(); onWatchFull(lead) }
-                if (tile.others.isNotEmpty()) SportsMenuRow(sportsText(R.string.sportsui_other_copies), detail = "${tile.others.size}") { mode = "copies" }
-                SportsMenuRow(sportsText(R.string.sportsui_pick_different_channel)) { mode = "pick" }
-                if (tile.picked) SportsMenuRow(sportsText(R.string.sportsui_reset_automatic)) {
+            com.nuvio.tv.ui.components.LauncherMenuDialog(
+                title = net.name,
+                subtitle = listOf(lead.name, lead.group).filter { it.isNotBlank() }.joinToString(" · ").ifBlank { null },
+                onDismiss = onDismiss
+            ) {
+                SportsMenuRow(sportsText(R.string.sportsui_watch_full_screen), Modifier.focusRequester(first), icon = Icons.Default.PlayArrow) { onDismiss(); onWatchFull(lead) }
+                if (tile.others.isNotEmpty()) SportsMenuRow(sportsText(R.string.sportsui_other_copies), detail = "${tile.others.size}", icon = Icons.Default.Layers) { mode = "copies" }
+                SportsMenuRow(sportsText(R.string.sportsui_pick_different_channel), icon = Icons.Default.LiveTv) { mode = "pick" }
+                if (tile.picked) SportsMenuRow(sportsText(R.string.sportsui_reset_automatic), icon = Icons.Default.Restore) {
                     viewModel.repo.resetLeagueNetwork(net.id)
                     LiveTvNotice.show(sportsText(R.string.sportsui_is_automatic, net.name))
                     onDismiss()
