@@ -49,7 +49,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `livetv/ui/LiveTvViewModel` | BackupNames, Backups, BuildUi, Catchup, Channels, Controls, Details, Editing, Guide, Recording, RecordingPlayback, Zap |
 | `livetv/ui/LiveTvGuideScreen` | `LiveTvGuide`: Dialogs, EpgPanel, Grid, Groups, LogoPanel, Scale |
 | `livetv/ui/LiveTvPlayerScreen` | `LiveTvPlayerScreenDialogs`, `LiveTvPlayerFrameRate` |
-| `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Recording, Recovery, Shift, Stall, Tracks, Tune |
+| `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Listener (the player listener), Recording, Recovery, Shift, Stall, Tracks, Tune |
 | `livetv/ondemand/OnDemandViewModel` | Browse, HomeActions, HomeCache, HomePaging, HomeRows, Match, Tidy |
 | `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries |
 | `livetv/sports/SportsRepository` | Events, Fetch, Games, Lifecycle, Matching, Scores, Settings, Updates |

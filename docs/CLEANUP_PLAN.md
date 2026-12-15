@@ -187,7 +187,8 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       the `AutoSyncTimelineRetimer` object's functions moved unchanged to extension functions by stage:
       `AutoSyncRetimeDp`, `AutoSyncRetimeDelayOnly`, `AutoSyncRetimeSparse`, `AutoSyncRetimeActivity`,
       `AutoSyncRetimeGroupedReply` (300 to 722 lines). 967 left: its constants, nested types and `retime` (466).
-- [ ] `livetv/player/LiveTvPlaybackController.kt` (3,241; 3,373 by Dec 14). Dec 14 on `1.2.6-splits`: 3,373 to 1,732 lines; 93
+- [x] `livetv/player/LiveTvPlaybackController.kt` (3,241; 3,373 by Dec 14). Dec 15: the player listener (313 lines)
+      moved unchanged to `LiveTvPlaybackListener` as `playerListener()`, so 1,420 lines left, under the 1,500 limit. Dec 14 on `1.2.6-splits`: 3,373 to 1,732 lines; 93
       methods moved unchanged to extension functions in seven files: `LiveTvPlaybackShift`, `Recording`, `Tune`,
       `Stall`, `Tracks`, `Engine`, `Recovery` (92 to 414 lines). 1,732 left: the state, the player listener and the
       34 methods tests call or reach by reflection (play, checkStall, startAlwaysBuffer, buildMediaSource, ...).
@@ -808,7 +809,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       parts put back into the template give the old template text exactly.
 - [x] `MainActivity.kt` (3,347). Left as is: see the entry above.
 - [x] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290) Done: see the entry above.
-- [ ] `livetv/player/LiveTvPlaybackController.kt` (3,274)
+- [x] `livetv/player/LiveTvPlaybackController.kt` (3,274). Done: see the entry above.
 - [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,185)
 - [ ] `livetv/sports/SportsScreen.kt` (3,009)
 - [x] `data/repository/TraktProgressService.kt` (2,961). Gone: upstream removed it in the NuvioPlusIPTV 1.2.0-beta.6.2 port (364d1b105).
@@ -1438,6 +1439,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
+| 2026-12-15 | 5 | Live TV playback controller: player listener into its own file (1,732 to 1,420 lines) | this commit |
 | 2026-12-15 | 5 | MainActivity left as is under the 1,500 limit (Exceptions) | this commit |
 | 2026-12-15 | 5 | File-size limit raised to 1,500 lines; the eight restructure files left as they are (Exceptions) | this commit |
 | 2026-12-15 | 5 | Index: split-files table; plan entries ticked for files now under 800 lines | this commit |
