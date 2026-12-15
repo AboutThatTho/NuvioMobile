@@ -9,6 +9,8 @@ import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 import zipfile
 
 JWT = re.compile(rb"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}")
@@ -23,6 +25,45 @@ def payload(token: bytes):
         return json.loads(base64.urlsafe_b64decode(part))
     except Exception:
         return None
+
+
+def probe(url: str, key: str):
+    """Asks the server's sign-in service for its public settings with this key: (status, settings)."""
+    request = urllib.request.Request(url.rstrip("/") + "/auth/v1/settings", headers={"apikey": key, "User-Agent": "NuvioThorBuild"})
+    if key.startswith("eyJ"):
+        request.add_header("Authorization", "Bearer " + key)
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            return response.status, json.loads(response.read() or b"{}")
+    except urllib.error.HTTPError as error:
+        return error.code, None
+    except Exception as error:  # network trouble: unknown
+        return str(type(error).__name__), None
+
+
+def choose(candidates_urls, candidate_keys):
+    """The first address and key the server accepts, with what it reports about sign-in."""
+    for url in candidate_urls_ordered(candidates_urls):
+        for index, key in enumerate(candidate_keys):
+            status, settings = probe(url, key)
+            print(f"Check {url} with key #{index + 1}: {status}")
+            if status == 200:
+                if isinstance(settings, dict):
+                    external = settings.get("external") or {}
+                    enabled = sorted(k for k, v in external.items() if v is True)
+                    print("Sign-in methods enabled:", ", ".join(enabled) or "none listed",
+                          "| signups disabled:", settings.get("disable_signup"))
+                return url, key
+    return None, None
+
+
+def candidate_urls_ordered(urls):
+    seen, ordered = set(), []
+    for u in urls:
+        if u and u not in seen:
+            seen.add(u)
+            ordered.append(u)
+    return ordered
 
 
 def main(path: str) -> int:
@@ -63,6 +104,27 @@ def main(path: str) -> int:
     key, data = next(iter(keys.items()))
     ref = data.get("ref")
     hosts_seen = {u.split("/")[2] for u in urls}
+    # Several keys can ship in the app (other services too): keep the one the account server accepts.
+    project_urls = [f"https://{h}" for h in sorted(hosts_seen) if h.endswith(".supabase.co")]
+    for claims in keys.values():
+        if claims.get("ref"):
+            project_urls.append(f"https://{claims['ref']}.supabase.co")
+    order = (["https://api.nuvio.tv"] if "api.nuvio.tv" in hosts_seen else []) + project_urls + \
+        (["https://api-two.nuvioapp.space"] if "api-two.nuvioapp.space" in hosts_seen else [])
+    chosen_url, chosen_key = choose(order, list(keys.keys()) + publishable)
+    if chosen_key:
+        print(f"::add-mask::{chosen_key}")
+        env = os.environ.get("GITHUB_ENV")
+        fallback = "https://api-two.nuvioapp.space" if ("api-two.nuvioapp.space" in hosts_seen and chosen_url != "https://api-two.nuvioapp.space") else ""
+        if env:
+            with open(env, "a") as out:
+                out.write(f"NUVIO_SUPABASE_URL={chosen_url}\n")
+                out.write(f"NUVIO_SUPABASE_ANON_KEY={chosen_key}\n")
+                if fallback:
+                    out.write(f"NUVIO_SUPABASE_FALLBACK_URL={fallback}\n")
+        print("::notice::Account server:", chosen_url, "(key accepted)")
+        return 0
+    print("::warning::No key was accepted by the account server; using the first one found")
     if ref:
         supabase = f"https://{ref}.supabase.co"
     elif "api.nuvio.tv" in hosts_seen:

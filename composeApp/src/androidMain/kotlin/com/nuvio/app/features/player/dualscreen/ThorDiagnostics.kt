@@ -55,7 +55,7 @@ internal object ThorDiagnostics {
     val text: StateFlow<String> = mutableText.asStateFlow()
 
     private val tags = listOf(
-        "NuvioDub", "NuvioThorCast", "NuvioOnScreen", "NuvioAiUpscale", "NuvioRadio", "NuvioPia",
+        "AuthRepository", "DeviceLink", "Supabase", "Auth", "NuvioDub", "NuvioThorCast", "NuvioOnScreen", "NuvioAiUpscale", "NuvioRadio", "NuvioPia",
         "sherpa", "AndroidRuntime", "ExoPlayerImpl", "MediaCodecAudioRenderer", "DefaultAudioSink", "mpv", "tflite", "Nsd",
     )
 
@@ -122,6 +122,12 @@ internal object ThorDiagnostics {
         })
         val cast = ThorCast.ui.value
         appendLine("Cast: TVs=${cast.devices.joinToString { "${it.name}(${it.model ?: "?"})" }.ifBlank { "none found" }} · connecting=${cast.connecting} · casting=${cast.casting} · tv=${cast.deviceName ?: "-"} · ${cast.message ?: ""}")
+        val server = runCatching { com.nuvio.app.core.network.ServerConfigurationRepository.active.value }.getOrNull()
+        appendLine(
+            "Account: server=${hostOf(server?.backendUrl)} custom=${server?.isCustom} key=${if (com.nuvio.app.core.network.SupabaseConfig.ANON_KEY.isBlank()) "missing" else "present"} · " +
+                "state=${runCatching { com.nuvio.app.core.auth.AuthRepository.state.value::class.simpleName }.getOrNull()} · " +
+                "error=${runCatching { com.nuvio.app.core.auth.AuthRepository.error.value }.getOrNull() ?: "-"}",
+        )
         appendLine("Who's on screen: ${if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) "on" else "off"} · ${OnScreenCast.status.value.ifBlank { "-" }} · cast photos ${player?.cast?.count { !it.photoUrl.isNullOrBlank() } ?: 0} · matched ${OnScreenCast.people.value.joinToString { it.name }.ifBlank { "nobody" }}")
         appendLine()
         appendLine("Recent log:")
