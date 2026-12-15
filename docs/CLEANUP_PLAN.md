@@ -288,7 +288,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `youtube/YouTubeScreen.kt` (1,934; 1,954 by Dec 15). Dec 15 on `1.2.6-splits`: 1,954 to 715 lines; its
       content rows, panels (sign-in, accounts), chips, item menu and cards moved unchanged to `YouTubeScreenContent`,
       `Panels`, `Chips`, `Menu`, `Cards`.
-- [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,868)
+- [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,868). Dec 15 on `1.2.6-splits`: 1,868 to 1,190 lines;
+      `PrefetchWindowStore` to its own file, and 19 private methods moved unchanged to extension functions in
+      `ParallelRangeInFlight`, `Chunks`, `Reads`. Left: `open` and the two `read`s (about 380 lines), the companion
+      (session buffer pool, HUD counters) and the nested buffer classes. `ParallelRangeChunkLeaseTest`'s reflection
+      helper now also matches the module-mangled name of an internal method.
 - [ ] `core/tmdb/TmdbMetadataService.kt` (1,864)
 - [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
 - [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,777)
@@ -1380,6 +1384,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Parallel range data source: store to its own file, 19 methods into three files (1,868 to 1,190 lines) | this commit |
 | 2026-12-15 | 5 | YouTube screen: parts into five files (1,954 to 715 lines) | this commit |
 | 2026-12-15 | 5 | Add-on manager screen: parts into three files (2,043 to 866 lines) | this commit |
 | 2026-12-15 | 5 | Recordings screen: view model to its own file, parts into five files (2,084 to 797 lines) | this commit |

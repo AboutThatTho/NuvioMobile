@@ -634,6 +634,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, YouTubeScreen()
+- `YouTubeScreenCards.kt`: RowScrollCues(), RowScrollCue(), ItemCard()
+- `YouTubeScreenChips.kt`: TabChip(), IconChip(), HeaderClock(), AccountChip()
+- `YouTubeScreenContent.kt`: Content()
+- `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
+- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionList(), AccountsPanel(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
@@ -3290,7 +3295,10 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioBaseMpvView.kt`: NuvioBaseMpvView
 - `NuvioExoPlayerPerformanceHelper.kt`: NuvioExoPlayerPerformanceHelper
 - `NuvioMpvSurfaceView.kt`: MPV_TRACK_LIST_PROPERTY, MPV_CHAPTER_LIST_PROPERTY, MPV_SID_PROPERTY, MPV_SUB_TEXT_PROPERTY, MPV_WATCH_STATS_PLAYBACK_PROPERTIES, NuvioMpvSurfaceView, MpvTrackSnapshot, MpvTrack, mpvPathBaselineForRequest(), isMpvPositionFromMediaRequest(), +4
-- `ParallelRangeDataSource.kt`: ParallelRangeDataSource, PrefetchWindowStore
+- `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
+- `ParallelRangeDataSource.kt`: ParallelRangeDataSource
+- `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
+- `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `ParallelRangeRetryAfter.kt`: ParallelRangeRetryAfter
 - `ParentalGuideOverlay.kt`: ParentalGuideOverlay()
 - `PauseOverlay.kt`: PauseOverlay(), mergePauseCast()
@@ -3383,6 +3391,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PostPlayRecommendationPlayerWindow.kt`: PostPlayRecommendationPlayerWindow()
 - `PostPlayRecommendationState.kt`: PostPlayRecommendation, PostPlayRecommendationUiState, returnToPlayer(), blocksPostPlayRecommendation(), POST_PLAY_RECOMMENDATION_PREFETCH_PROGRESS, POST_PLAY_RECOMMENDATION_PREFETCH_REMAINING_MS, POST_PLAY_RECOMMENDATION_TRAILER_COUNTDOWN_SECONDS, POST_PLAY_RECOMMENDATION_TRANSITION_MS, shouldPrefetchPostPlayRecommendation(), postPlayRecommendationCountdownSeconds(), +4
 - `PostPlayRecommendationTiming.kt`: postPlayRecommendationPrefetchProgress(), shouldShowPostPlayRecommendation()
+- `PrefetchWindowStore.kt`: PrefetchWindowStore
 - `RewrappableExtractor.kt`: RewrappableExtractor, replaceInnermostExtractor()
 - `SafeMediaSessionPlayer.kt`: SafeMediaSessionPlayer
 - `SkipIntroButton.kt`: SkipIntroButton()
@@ -3665,14 +3674,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBannerPolicy.kt`: UpdateBannerPolicy
 - `UpdateChannel.kt`: UpdateChannel
 - `VersionUtils.kt`: SemanticVersion, VersionUtils
-
-## tv/youtube
-
-- `YouTubeScreenCards.kt`: RowScrollCues(), RowScrollCue(), ItemCard()
-- `YouTubeScreenChips.kt`: TabChip(), IconChip(), HeaderClock(), AccountChip()
-- `YouTubeScreenContent.kt`: Content()
-- `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionList(), AccountsPanel(), Message()
 
 ## app/src/main/java/com/nuvio/vpn/android
 
