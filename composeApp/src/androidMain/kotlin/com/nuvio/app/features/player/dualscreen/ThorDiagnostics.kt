@@ -39,6 +39,23 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
 import java.util.concurrent.Executors
+import com.nuvio.app.core.network.SupabaseProvider
+import com.nuvio.app.core.sync.SyncManager
+import com.nuvio.app.features.addons.AddonRepository
+import com.nuvio.app.features.profiles.ProfileRepository
+import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.query.Columns
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+private data class DiagnosticsAddonRow(
+    val url: String = "",
+    @SerialName("profile_id") val profileId: Int = 0,
+    val enabled: Boolean = true,
+)
 
 /**
  * A report of what the Thor features are doing (AI dub, casting, Who's on screen, the players),
@@ -56,6 +73,7 @@ internal object ThorDiagnostics {
 
     private val tags = listOf(
         "AuthRepository", "DeviceLink", "Supabase", "Auth", "NuvioDub", "NuvioThorCast", "NuvioOnScreen", "NuvioAiUpscale", "NuvioRadio", "NuvioPia",
+        "AddonRepository", "SyncManager", "ProfileRepository", "StreamsRepository", "PluginRepository",
         "sherpa", "AndroidRuntime", "ExoPlayerImpl", "MediaCodecAudioRenderer", "DefaultAudioSink", "mpv", "tflite", "Nsd",
     )
 
@@ -85,6 +103,17 @@ internal object ThorDiagnostics {
             .putExtra(Intent.EXTRA_SUBJECT, "Nuvio Thor diagnostics")
             .putExtra(Intent.EXTRA_TEXT, body)
         context.startActivity(Intent.createChooser(send, "Share diagnostics").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /** Pulls add-ons, plugins and settings from the account again, then refreshes the report. */
+    fun syncAccount() {
+        mutableText.value = "Syncing your account…"
+        runCatching { SyncManager.pullAllForProfile(ProfileRepository.activeProfileId) }
+        worker.execute {
+            Thread.sleep(8000)
+            val context = appContext ?: return@execute
+            mutableText.value = runCatching { build(context) }.getOrElse { "Couldn't collect: $it" }
+        }
     }
 
     fun copy() {
@@ -128,6 +157,7 @@ internal object ThorDiagnostics {
                 "state=${runCatching { com.nuvio.app.core.auth.AuthRepository.state.value::class.simpleName }.getOrNull()} · " +
                 "error=${runCatching { com.nuvio.app.core.auth.AuthRepository.error.value }.getOrNull() ?: "-"}",
         )
+        appendAddons()
         appendLine("Who's on screen: ${if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) "on" else "off"} · ${OnScreenCast.status.value.ifBlank { "-" }} · cast photos ${player?.cast?.count { !it.photoUrl.isNullOrBlank() } ?: 0} · matched ${OnScreenCast.people.value.joinToString { it.name }.ifBlank { "nobody" }}")
         appendLine()
         appendLine("Recent log:")
@@ -138,6 +168,52 @@ internal object ThorDiagnostics {
         log.filter { line -> tags.any { line.contains(it, ignoreCase = true) } || line.contains(" E/") || line.contains(" F/") }
             .takeLast(220)
             .forEach { appendLine(redact(it)) }
+    }
+
+    private fun StringBuilder.appendAddons() {
+        val profiles = runCatching { ProfileRepository.state.value }.getOrNull()
+        val active = profiles?.activeProfile
+        appendLine(
+            "Profile: active=${ProfileRepository.activeProfileId}" +
+                (active?.let { " \"${it.name}\" usesPrimaryAddons=${it.usesPrimaryAddons}" } ?: " (no profile object)") +
+                " · profiles=" + (profiles?.profiles?.joinToString { "${it.profileIndex}:${it.name}${if (it.usesPrimaryAddons) "(primary add-ons)" else ""}" }?.ifBlank { "none" } ?: "?"),
+        )
+        val local = AddonRepository.uiState.value.addons
+        appendLine("Add-ons on this device: ${local.size}")
+        local.forEach { addon ->
+            val manifest = addon.manifest
+            val state = when {
+                !addon.enabled -> "disabled"
+                addon.isRefreshing -> "loading"
+                manifest == null -> "FAILED: ${addon.errorMessage ?: "no manifest"}"
+                else -> "ok"
+            }
+            val streams = manifest?.resources?.any { it.name == "stream" }
+            appendLine(
+                "  · ${addon.displayTitle} <${hostOf(addon.manifestUrl)}> $state" +
+                    (if (manifest != null) " · streams=${if (streams == true) "yes" else "no"} · types=${manifest.types.joinToString("/")}" +
+                        " · ids=${(manifest.idPrefixes + manifest.resources.flatMap { it.idPrefixes }).distinct().joinToString("/").ifBlank { "any" }}" else ""),
+            )
+        }
+        val server = runCatching {
+            runBlocking {
+                withTimeout(10_000) {
+                    SupabaseProvider.client.postgrest.from("addons")
+                        .select(Columns.list("url", "profile_id", "enabled"))
+                        .decodeList<DiagnosticsAddonRow>()
+                }
+            }
+        }
+        server.onSuccess { rows ->
+            val byProfile = rows.groupBy { it.profileId }.toSortedMap()
+            appendLine(
+                "Add-ons on your account: ${rows.size} · " +
+                    byProfile.entries.joinToString(" · ") { (profile, list) -> "profile $profile: ${list.size} (${list.count { it.enabled }} on)" }.ifBlank { "none" },
+            )
+            byProfile.forEach { (profile, list) ->
+                appendLine("  profile $profile: " + list.joinToString(", ") { hostOf(it.url) })
+            }
+        }.onFailure { appendLine("Add-ons on your account: couldn't read (${it::class.simpleName}: ${it.message?.take(160)})") }
     }
 
     private fun hostOf(url: String?): String = url?.let { runCatching { android.net.Uri.parse(it).host }.getOrNull() } ?: "-"
@@ -163,6 +239,7 @@ internal fun ThorDiagnosticsOverlay() {
             Text("Diagnostics", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(top = 6.dp))
             listOf(
                 "Refresh" to { ThorDiagnostics.refresh() },
+                "Sync account" to { ThorDiagnostics.syncAccount() },
                 "Copy" to { ThorDiagnostics.copy() },
                 "Share" to { ThorDiagnostics.share() },
                 "Close" to { ThorDiagnostics.close() },
