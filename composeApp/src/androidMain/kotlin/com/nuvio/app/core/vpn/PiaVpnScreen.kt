@@ -317,11 +317,11 @@ private fun ConnectionCard(ui: PiaVpn.Ui, modifier: Modifier) {
         }
         Spacer(Modifier.height(14.dp))
         if (ui.active) {
-            BigButton("Reconnect", PiaGreen, enabled = !ui.busy) { PiaVpn.connect() }
+            BigButton("Reconnect", PiaGreen, enabled = !ui.busy) { PiaAutoConnect.manualChange(); PiaVpn.connect() }
             Spacer(Modifier.height(8.dp))
-            BigButton("Turn off", Color.White.copy(alpha = 0.12f), enabled = !ui.busy) { PiaVpn.disconnect() }
+            BigButton("Turn off", Color.White.copy(alpha = 0.12f), enabled = !ui.busy) { PiaAutoConnect.manualChange(); PiaVpn.disconnect() }
         } else {
-            BigButton("Connect", PiaGreen, enabled = !ui.busy) { PiaVpn.connect() }
+            BigButton("Connect", PiaGreen, enabled = !ui.busy) { PiaAutoConnect.manualChange(); PiaVpn.connect() }
         }
         Spacer(Modifier.height(16.dp))
         Text("What goes through PIA", color = PiaMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
@@ -351,6 +351,8 @@ private fun ConnectionCard(ui: PiaVpn.Ui, modifier: Modifier) {
                 }
             }
         }
+        Spacer(Modifier.height(16.dp))
+        AutoConnectSection()
         Spacer(Modifier.height(14.dp))
         Text(
             "Sign out",
@@ -470,5 +472,138 @@ private fun RegionRow(flag: String, name: String, detail: String?, latency: Int?
             Spacer(Modifier.width(8.dp))
             Icon(Icons.Rounded.Check, contentDescription = "Chosen", tint = PiaGreen, modifier = Modifier.size(18.dp))
         }
+    }
+}
+
+
+@Composable
+private fun AutoConnectSection() {
+    val auto by PiaAutoConnect.state.collectAsState()
+    val askPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions(),
+    ) { PiaAutoConnect.permissionChanged() }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.White.copy(alpha = 0.04f))
+            .padding(12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.weight(1f)) {
+                Text("Auto-connect", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Text("Turns PIA on and off by itself as you change networks.", color = PiaMuted, fontSize = 12.sp)
+            }
+            Spacer(Modifier.width(8.dp))
+            Switch(on = auto.enabled) { PiaAutoConnect.setEnabled(!auto.enabled) }
+        }
+        if (!auto.enabled) return@Column
+        Spacer(Modifier.height(10.dp))
+        if (!auto.canSeeWifiName) {
+            Text(
+                "To tell your networks apart, Nuvio needs to see the Wi-Fi name. Android only shares it with apps allowed location access; Nuvio doesn't use your location.",
+                color = PiaMuted,
+                fontSize = 12.sp,
+            )
+            Spacer(Modifier.height(8.dp))
+            BigButton("Allow Wi-Fi names", Color.White.copy(alpha = 0.12f)) {
+                askPermission.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
+            }
+            Spacer(Modifier.height(10.dp))
+        }
+        val name = auto.wifiName
+        when {
+            name != null -> {
+                Text("This network: $name", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(6.dp))
+                val rule = auto.rules[name]
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Chip("Always use PIA here", rule == PiaAutoConnect.Rule.Always) {
+                        PiaAutoConnect.setRule(name, if (rule == PiaAutoConnect.Rule.Always) null else PiaAutoConnect.Rule.Always)
+                    }
+                    Chip("Never here", rule == PiaAutoConnect.Rule.Never) {
+                        PiaAutoConnect.setRule(name, if (rule == PiaAutoConnect.Rule.Never) null else PiaAutoConnect.Rule.Never)
+                    }
+                }
+            }
+            auto.onWifi && auto.canSeeWifiName -> Text(
+                "On Wi-Fi, but Android isn't sharing its name. Check that Location is turned on in the Thor's quick settings.",
+                color = PiaMuted,
+                fontSize = 12.sp,
+            )
+            !auto.onWifi -> Text("On mobile data or offline.", color = PiaMuted, fontSize = 12.sp)
+        }
+        val saved = auto.rules.filterKeys { it != name }
+        if (saved.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            Text("Saved networks", color = PiaMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            saved.forEach { (network, rule) ->
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+                    Text(network, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Text(
+                        if (rule == PiaAutoConnect.Rule.Always) "Always PIA" else "Never",
+                        color = if (rule == PiaAutoConnect.Rule.Always) PiaGreen else PiaMuted,
+                        fontSize = 12.sp,
+                    )
+                    Text(
+                        "Remove",
+                        color = Color(0xFFFF8A80),
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(start = 10.dp).clip(RoundedCornerShape(8.dp)).clickable { PiaAutoConnect.setRule(network, null) }.padding(6.dp),
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Text("Any other Wi-Fi", color = PiaMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(4.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PiaAutoConnect.Fallback.entries.forEach { option ->
+                Chip(option.label, auto.otherWifi == option) { PiaAutoConnect.setOtherWifi(option) }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text("Mobile data", color = PiaMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(4.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PiaAutoConnect.Fallback.entries.forEach { option ->
+                Chip(option.label, auto.mobileData == option) { PiaAutoConnect.setMobileData(option) }
+            }
+        }
+        auto.lastAction?.let {
+            Spacer(Modifier.height(8.dp))
+            Text("Last: $it", color = PiaMuted.copy(alpha = 0.8f), fontSize = 11.sp)
+        }
+    }
+}
+
+@Composable
+private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Text(
+        label,
+        color = if (selected) Color.Black else Color.White,
+        fontSize = 12.sp,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (selected) PiaGreen else Color.White.copy(alpha = 0.10f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 7.dp),
+    )
+}
+
+@Composable
+private fun Switch(on: Boolean, onClick: () -> Unit) {
+    Box(
+        contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
+        modifier = Modifier
+            .width(46.dp)
+            .height(26.dp)
+            .clip(RoundedCornerShape(50))
+            .background(if (on) PiaGreen else Color.White.copy(alpha = 0.18f))
+            .clickable(onClick = onClick)
+            .padding(3.dp),
+    ) {
+        Box(Modifier.size(20.dp).clip(CircleShape).background(Color.White))
     }
 }

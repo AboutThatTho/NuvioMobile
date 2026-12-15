@@ -119,7 +119,9 @@ internal object PiaVpn {
             scope = Scope.entries.firstOrNull { it.name == prefs.getString("scope", null) } ?: Scope.WholeApp,
             connectedRegion = prefs.getString("connected_region", null),
             renewedAt = prefs.getLong("renewed_at", 0L),
+            active = runCatching { ProviderProfiles.isActive(appContext, PROFILE_ID) }.getOrDefault(false),
         )
+        PiaAutoConnect.initialize(appContext)
         // Renew the connection once the app has settled, when it's due.
         worker.execute {
             SystemClock.sleep(20_000L)
@@ -195,6 +197,29 @@ internal object PiaVpn {
                 update { it.copy(busy = false, status = null, error = describe(error, signingIn = false)) }
             }
             refreshActive()
+        }
+    }
+
+    /**
+     * Auto-connect: turns on the saved PIA connection straight away when it's recent (no network
+     * needed, so a network that blocks PIA's website can't stop it), else makes a fresh one.
+     */
+    fun autoConnect() {
+        val ui = mutableUi.value
+        if (!ui.signedIn || ui.busy) return
+        val recent = System.currentTimeMillis() - prefs.getLong("renewed_at", 0L) < 20L * 60 * 60 * 1000
+        if (!recent) return connect()
+        update { it.copy(busy = true, error = null, status = "Turning PIA on…") }
+        worker.execute {
+            try {
+                ProviderProfiles.select(appContext, PROFILE_ID, mutableUi.value.scope.mode)
+                update { it.copy(busy = false, status = "Connected to ${it.connectedRegion ?: "PIA"}") }
+                refreshActive()
+            } catch (error: Throwable) {
+                Log.w(TAG, "Saved connection unusable; making a new one", error)
+                update { it.copy(busy = false, status = null) }
+                connect()
+            }
         }
     }
 

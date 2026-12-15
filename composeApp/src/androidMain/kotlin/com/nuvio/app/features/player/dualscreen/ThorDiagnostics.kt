@@ -79,7 +79,7 @@ internal object ThorDiagnostics {
 
     private val tags = listOf(
         "AuthRepository", "DeviceLink", "Supabase", "Auth", "NuvioDub", "NuvioThorCast", "NuvioOnScreen", "NuvioAiUpscale", "NuvioRadio", "NuvioPia",
-        "AddonRepository", "SyncManager", "ProfileRepository", "StreamsRepository", "StreamsRepo", "StreamSearch", "PluginRepository", "NuvioPia",
+        "AddonRepository", "SyncManager", "ProfileRepository", "StreamsRepository", "StreamsRepo", "StreamSearch", "PluginRepository", "NuvioPia", "NuvioPiaAuto",
         "sherpa", "AndroidRuntime", "ExoPlayerImpl", "MediaCodecAudioRenderer", "DefaultAudioSink", "mpv", "tflite", "Nsd",
     )
 
