@@ -440,7 +440,11 @@ fix and more).
       `fix/1.2.5-testing-bugs`: the banner fix (`eb6369d39`) cherry-picked onto `1.2.6`. Sports hold-OK was
       already fixed another way (`2c79e26a4`). The Home one isn't needed: the interface-size setting
       (`SectionScalingHost`) went away with the move to NuvioPlusIPTV (`075e8bf92`), so Home always draws at full size.
-- [ ] Check on a device: Mobile layout, phone-first setup, TV-is-never-a-phone, Live TV reveal from Home, Curio Home rows next to the Apps row.
+- [x] Check on a device: Mobile layout, phone-first setup, TV-is-never-a-phone, Live TV reveal from Home, Curio Home rows next to the Apps row.
+      Dec 15, emulators: the phone layout (bottom bar, hero, rows, Live TV full screen in landscape) and the TV
+      layout on the TV are right. Live TV reveal works on the TV (Up); on the phone nothing opened it, so a tap on
+      the hint now does (`832d1975d`). Not checked: phone-first setup (needs a fresh install) and Curio rows
+      (none set up on the test profile).
 
 ## Step 2: Make the hard fork official
 
