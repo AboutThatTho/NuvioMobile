@@ -925,6 +925,12 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [ ] Decided Dec 15: Nuvio's theme everywhere, except that every menu of actions (long-press, options, context
         menus) uses the launcher menu style, `LauncherMenuDialog` + `LauncherRow`, as the app tile's menu does.
         Written up in `docs/THEME.md`, with the seven menus still drawn their own way (its section 6).
+    - [x] Dec 15, batch 1: every menu of actions moved but one. The guide's channel menu, action menus and group
+          picker, the backup channel menu, the Calendar's menu, the Live TV overlay's record and future-show
+          menus, the Sports network menu and pop-up rows, server options. Each action has an icon.
+          `LauncherMenuDialog` gained `details` (a line or badges under the name). Home row options is a settings
+          sheet, so it stays a `NuvioDialog`. Left: episode options, which has its own style setting; removing
+          that setting is the owner's call.
   - [x] Decided Dec 13: after the cleanup, the whole app moves to Nuvio's own theme, layout and colours, and
         every dialog uses upstream's `NuvioDialog`. So no dialog or restyle changes during the cleanup; theme
         work here only names existing values. Survey for that later pass: our screens use three dialog frames. `LiveDialog` (43 uses, Live
@@ -1487,6 +1493,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 6 | Menus of actions in the launcher menu style, with icons (all but episode options) | this commit |
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
 | 2026-12-15 | 5 | Found along the way: logs, main-thread reads, device tests compile; StrictMode and cold start measured | `aa8463eda` to `d2c3e64ae` |
