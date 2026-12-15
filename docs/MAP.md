@@ -570,6 +570,12 @@ shared helpers: `docs/HELPERS.md`.
 - `EmbeddedSubtitleMp4.kt`: loadMp4SampleTableIndex(), findMp4Moov(), parseMp4MoovTextTracks(), parseMp4Container(), addMp4Leaf(), isMp4TextTrack(), buildMp4ReferenceTrack(), isSupportedIndexedMp4SubtitleMime(), isEmptyMp4SubtitleSample(), isQuickTimeContainer(), +10
 - `EmbeddedSubtitlePgs.kt`: buildPgsIndexedTimelinePrimitive(), emitPgsRunCues(), pgsDurationPenalty(), buildDefaultIndexedTimelinePrimitive()
 
+## tv/ui/screens/plugin
+
+- `PluginCards.kt`: PluginStreamGroupingCard(), PluginsEnabledCard(), AddRepositoryInline(), ManageFromPhoneCard()
+- `PluginDialogs.kt`: QrCodeOverlay(), ConfirmRepoChangesDialog(), ConfirmScraperEnableDialog()
+- `PluginRepos.kt`: RepositoryCard(), ScraperCard(), EmptyState(), MessageOverlay()
+
 ## tv/ui/screens/profile
 
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
@@ -3489,9 +3495,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/plugin
 
-- `PluginCards.kt`: PluginStreamGroupingCard(), PluginsEnabledCard(), AddRepositoryInline(), ManageFromPhoneCard()
-- `PluginDialogs.kt`: QrCodeOverlay(), ConfirmRepoChangesDialog(), ConfirmScraperEnableDialog()
-- `PluginRepos.kt`: RepositoryCard(), ScraperCard(), EmptyState(), MessageOverlay()
 - `PluginScreen.kt`: PluginScreen(), PluginScreenContent()
 - `PluginUiState.kt`: PluginUiState, PendingRepoChangeInfo, PendingScraperEnableInfo, PluginUiEvent
 - `PluginViewModel.kt`: PluginViewModel
@@ -3628,6 +3631,10 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamProviderGrouping.kt`: groupStreamsByProvider(), streamProviderHeader()
 - `StreamResumeProgress.kt`: streamResumeProgress()
 - `StreamScreen.kt`: StreamScreen()
+- `StreamScreenBackdrop.kt`: StreamBackdrop()
+- `StreamScreenCard.kt`: StreamCard(), PlayerChoiceDialog()
+- `StreamScreenList.kt`: LoadingState(), ErrorState(), EmptyState(), StreamsList()
+- `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
 - `StreamScreenUiState.kt`: StreamScreenUiState, StreamScreenEvent, SharedStream
 - `StreamScreenViewModel.kt`: TAG, STREAM_FILTER_PAGE_SIZE, StreamScreenViewModel, badgeMergeKey(), StreamPlaybackInfo, DebridResolveFailure, playbackUrlFor(), formatSpeed(), formatMB()
 

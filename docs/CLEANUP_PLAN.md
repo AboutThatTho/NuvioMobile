@@ -300,7 +300,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `fetchEnrichment` (mocked by `HomeEnrichmentRetryTest`) and the shared helpers.
 - [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
 - [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,777)
-- [ ] `ui/screens/stream/StreamScreen.kt` (1,724)
+- [x] `ui/screens/stream/StreamScreen.kt` (1,724; 1,748 by Dec 15). Dec 15 on `1.2.6-splits`: 1,748 to 554 lines; its
+      backdrop, side sections, list (with loading/error/empty states) and stream card moved unchanged to
+      `StreamScreenBackdrop`, `Sections`, `List`, `Card`. Left: the `StreamScreen` composable.
 - [x] `ui/screens/plugin/PluginScreen.kt` (1,708; 1,707 by Dec 15). Dec 15 on `1.2.6-splits`: 1,707 to 352 lines; its
       cards, dialogs and repository/scraper cards moved unchanged to `PluginCards`, `PluginDialogs`, `PluginRepos`.
 - [ ] `livetv/data/EpgDatabase.kt` (1,701)
@@ -1389,6 +1391,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Stream screen: parts into four files (1,748 to 554 lines) | this commit |
 | 2026-12-15 | 5 | Plugin screen: parts into three files (1,707 to 352 lines) | this commit |
 | 2026-12-15 | 5 | TMDB metadata service: 28 methods into five files, types into one (1,849 to 712 lines) | this commit |
 | 2026-12-15 | 5 | Parallel range data source: store to its own file, 19 methods into three files (1,868 to 1,190 lines) | this commit |
