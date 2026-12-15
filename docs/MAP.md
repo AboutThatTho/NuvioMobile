@@ -274,6 +274,15 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
 
+## tv/livetv/record
+
+- `RecordingsCards.kt`: SectionTitle(), EmptyNote(), cardColors(), ArtThumb(), ProgressLine(), RecordingNowCard(), PillButton(), RecordingsGearButton()
+- `RecordingsDialogs.kt`: RecordingActionDialog(), RecordingInfoDialog(), savedOnLabel()
+- `RecordingsLabels.kt`: dateLabel(), shortDayLabel(), dayOffset(), durationLabel(), sizeLabel(), repeatTime()
+- `RecordingsSchedule.kt`: ScheduledByDay()
+- `RecordingsTabs.kt`: posterKey(), RecordingsTab(), PosterThumb(), SeriesPosterCard(), RecordedCard()
+- `RecordingsViewModel.kt`: RecordingArt, RecordingsViewModel
+
 ## tv/livetv/sports
 
 - `SportsChannelDialogs.kt`: FixChannelDialog(), ChannelLine(), EndedGameChannelsDialog(), ChannelPickerDialog()
@@ -2788,13 +2797,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RecordingShows.kt`: RecordedEntry, SingleRecording, RecordedShow, RECORDING_EPISODE_NUMBERS, recordingAbout(), recordingShowPart(), recordingTitleRest(), groupRecorded(), EpisodeState, episodeLabel(), +3
 - `RecordingStorage.kt`: RecordingStorage, RecordingResume
 - `RecordingTitles.kt`: RecordingTitles
-- `RecordingsCards.kt`: SectionTitle(), EmptyNote(), cardColors(), ArtThumb(), ProgressLine(), RecordingNowCard(), PillButton(), RecordingsGearButton()
-- `RecordingsDialogs.kt`: RecordingActionDialog(), RecordingInfoDialog(), savedOnLabel()
-- `RecordingsLabels.kt`: dateLabel(), shortDayLabel(), dayOffset(), durationLabel(), sizeLabel(), repeatTime()
-- `RecordingsSchedule.kt`: ScheduledByDay()
 - `RecordingsScreen.kt`: RecordingsScreen(), TAB_RECORDED, TAB_SCHEDULED, TAB_SERIES
-- `RecordingsTabs.kt`: posterKey(), RecordingsTab(), PosterThumb(), SeriesPosterCard(), RecordedCard()
-- `RecordingsViewModel.kt`: RecordingArt, RecordingsViewModel
 - `SmbDiscovery.kt`: SmbShare, SmbDiscovery
 - `SmbFolder.kt`: NetworkFolderConfig, SmbFolder, NetworkFolderException
 - `SmbSecurity.kt`: SmbSecurity
@@ -3101,7 +3104,10 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/addon
 
 - `AddonManagementAccess.kt`: AddonManagementAccess
-- `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), addonManagerFocusRestorer(), AddonManagerScreen(), AddonMessageOverlay(), QrCodeOverlay(), ConfirmAddonChangesDialog()
+- `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
+- `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
+- `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), CatalogOrderEntryCard(), CollectionsEntryCard(), RefreshAddonsEntryCard()
+- `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), addonManagerFocusRestorer(), AddonManagerScreen()
 - `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
 - `CatalogOrderScreen.kt`: CatalogOrderScreen()

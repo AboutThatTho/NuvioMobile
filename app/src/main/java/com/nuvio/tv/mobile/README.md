@@ -41,7 +41,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/settings/*` and `ui/screens/account/*` (31 files with their own cards, buttons and dialogs) | `mobileTap` next to each `onClick` on Card/Button/Surface |
 | `ui/screens/settings/ThemeSettingsScreen.kt`, `SectionScalingSettingsCard.kt` | Settings Style cards and Section scaling controls/preview stack vertically in mobile |
 | `ui/screens/account/InputField.kt` | focus sets editing so the cursor shows after a finger tap |
-| `ui/screens/addon/AddonManagerScreen.kt`, `ui/screens/plugin/PluginScreen.kt` | "Manage from phone" QR card renders nothing in mobile |
+| `ui/screens/addon/AddonManagerEntryCards.kt` (`ManageFromPhoneCard`), `ui/screens/plugin/PluginScreen.kt` | "Manage from phone" QR card renders nothing in mobile |
 | `MainActivity.kt` (third hook) | `LocalLandscapePosterMode` is forced off on the phone, so posters are always vertical |
 | `MainActivity.kt` (second hook) | passes the active profile to `MobileScaffold` for the bar avatar |
 | `ui/screens/settings/SettingsDesignSystem.kt` (`SettingsWorkspaceSurface`) | no rounded frame on the phone; `SettingsScreen` outer padding is zero there |

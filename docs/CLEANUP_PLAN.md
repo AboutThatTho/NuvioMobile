@@ -274,7 +274,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       composables moved unchanged to `CalendarHero`, `CalendarDayRows`, `CalendarGames`, `CalendarWeek`,
       `CalendarMonth`, `CalendarGrids`, `CalendarParts` (167 to 458 lines). Left: the focus helpers and the
       `CalendarScreen` composable itself (about 610 lines, one function).
-- [ ] `ui/screens/addon/AddonManagerScreen.kt` (2,024)
+- [ ] `ui/screens/addon/AddonManagerScreen.kt` (2,024; 2,043 by Dec 15). Dec 15 on `1.2.6-splits`: 2,043 to 866 lines;
+      its entry cards, dialogs (QR, confirm changes) and add-on cards moved unchanged to `AddonManagerEntryCards`,
+      `Dialogs`, `Cards`. Left: the `AddonManagerScreen` composable itself (about 700 lines, one function).
 - [x] `livetv/record/RecordingsScreen.kt` (2,008; 2,084 by Dec 15). Dec 15 on `1.2.6-splits`: 2,084 to 797 lines.
       `RecordingsViewModel` (with `RecordingArt`) to its own file; the composables and labels moved unchanged to
       `RecordingsCards`, `Tabs`, `Schedule`, `Dialogs`, `Labels`.
@@ -1376,6 +1378,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Add-on manager screen: parts into three files (2,043 to 866 lines) | this commit |
 | 2026-12-15 | 5 | Recordings screen: view model to its own file, parts into five files (2,084 to 797 lines) | this commit |
 | 2026-12-15 | 5 | Sports feeds: OtherFeeds to its own file, 28 parsers into five files (2,193 to 426 lines) | this commit |
 | 2026-12-15 | 5 | Sports matcher: 38 methods into four files (2,054 to 1,259 lines) | this commit |
