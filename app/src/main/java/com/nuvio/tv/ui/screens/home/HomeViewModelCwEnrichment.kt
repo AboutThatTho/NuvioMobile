@@ -312,7 +312,10 @@ private suspend fun HomeViewModel.enrichNextUpItem(
         null
     }
     val released = selectEpisodeReleaseValue(
-        addonReleased = video?.released ?: item.info.released,
+        addonReleased = com.nuvio.tv.livetv.calendar.CalendarHomeFeed.releaseFor(
+            item.info.contentId, video?.season ?: item.info.season, video?.episode ?: item.info.episode,
+            video?.released ?: item.info.released
+        ),
         tmdbAirDate = tmdbData?.airDate,
         useTmdbReleaseDates = false
     )
