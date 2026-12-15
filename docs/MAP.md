@@ -82,6 +82,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `WebDavAuth.kt`: WebDavAuth
 
+## tv
+
+- `MainSidebarLegacy.kt`: LegacySidebarScaffold()
+- `MainSidebarModern.kt`: ModernSidebarScaffold()
+- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
+
 ## tv/core/apps
 
 - `AppBackgroundStore.kt`: AppBackgroundStore
@@ -237,6 +243,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/sports
 
+- `SportsChannelDialogs.kt`: FixChannelDialog(), ChannelLine(), EndedGameChannelsDialog(), ChannelPickerDialog()
+- `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), StandingRow(), +2
+- `SportsGamePage.kt`: GamePage()
+- `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
 - `SportsPressGuard.kt`: swallowPressFromBefore()
 - `SportsRepositoryEvents.kt`: guideEvents(), publishGuide(), selectedListingContext(), selectedFixtureEvents(), reminderEvents(), matchingInputEvents(), restFingerprint(), plainEvents(), timed(), sameShowShifted(), +5
 - `SportsRepositoryFetch.kt`: updateTsdb(), applyTsdbIndex(), fetchScoreboard(), fetchViaSharedCache(), fetchWeekViaSharedCache(), describe(), coroutineScopeFetch(), updateTeamColors(), updateTv(), teamPlayers(), +11
@@ -1645,9 +1655,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +4
-- `MainSidebarLegacy.kt`: LegacySidebarScaffold()
-- `MainSidebarModern.kt`: ModernSidebarScaffold()
-- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
@@ -2751,7 +2758,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsRepository.kt`: SportsRepository, SportsAlert, LIKELY_SCORE, SportsLive
 - `SportsRows.kt`: SportsRow, MyTeamsPage, SportsRows
 - `SportsScoreDelay.kt`: SportsScoreDelay
-- `SportsScreen.kt`: SportsLaunch, CHIP_MINE, CHIP_LIVE, CHIP_ALL, CHIP_LEAGUE, SportsScreen(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill(), +4
+- `SportsScreen.kt`: SportsLaunch, CHIP_MINE, CHIP_LIVE, CHIP_ALL, CHIP_LEAGUE, CHIP_SPORT, CHIP_TABLES, CHIP_NETWORKS, LIST_WIDTH, SportsScreen(), +1
 - `SportsStale.kt`: SportsStale
 - `SportsStandings.kt`: StandingsColumn, StandingsZone, StandingsRow, StandingsGroup, StandingsView, StandingsKind, Standings
 - `SportsTables.kt`: TableRequest, POS_W, cellWidth(), TablesPage(), StandingsLine(), TeamCard(), PlayerProfile(), teamSelectable()

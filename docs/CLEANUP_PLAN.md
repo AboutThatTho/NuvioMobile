@@ -199,7 +199,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       checks and first-frame diagnostics moved unchanged to `PlayerRuntimeControllerStartupTracks`, `...Renderers`
       and `...Diagnostics` (187 to 487 lines). Left: `initializePlayer`, one 2,067-line function (needs
       restructuring). `isAudioTrackFailure` and `isAudioDrmFailure` stay private here: `...ErrorRecovery` has its own.
-- [ ] `livetv/sports/SportsScreen.kt` (2,964)
+- [ ] `livetv/sports/SportsScreen.kt` (2,964; 3,130 by Dec 14). Dec 14 on `1.2.6-splits`: 3,130 to 815 lines; the hub
+      (game list, leagues, now playing, scoreboard), the game page, its score and details parts, and the channel
+      dialogs moved unchanged to `SportsHub` (1,026), `SportsGamePage` (795), `SportsGameDetails` (387) and
+      `SportsChannelDialogs` (316). `SportsHub` (526) and `GamePage` (717) are single composables.
 - [ ] `data/repository/TraktProgressService.kt` (2,960)
 - [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845)
 - [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,726)
@@ -1304,6 +1307,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Sports screen: hub, game page, details and channel dialogs into four files (3,130 to 815 lines) | this commit |
 | 2026-12-14 | 5 | MainActivity: side-menu scaffolds into three files (3,220 to 1,781 lines) | this commit |
 | 2026-12-14 | 5 | Player initialization: startup tracks, renderers and diagnostics into three files (3,241 to 2,289 lines) | this commit |
 | 2026-12-14 | 5 | Live TV playback controller: 93 methods into seven files (3,373 to 1,732 lines) | this commit |

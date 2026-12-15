@@ -50,7 +50,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt`, `MetaDetailsScreen.kt` | phone detail page: tall picture, centred logo and genres, full-width Play (`MobileActionRow`), meta line before the description, back arrow (`MobileBackArrow`) |
-| `livetv/calendar/CalendarScreen.kt`, `livetv/sports/SportsScreen.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvGuideGrid.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
+| `livetv/calendar/CalendarScreen.kt`, `livetv/sports/SportsHub.kt`, `livetv/sports/SportsGamePage.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvGuideGrid.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
 | `ui/screens/settings/SettingsScreen.kt` | Horizon (top-tab) style on the phone, plus: the phone shows a grouped section list first (`MobileSettingsList.kt`), the opened section gets a back header (`MobileSettingsHeader`), the tab rail is zero height, a search hit opens its section, and the Default launcher and Remote buttons sections are hidden |
 
 ## Checking the hooks
@@ -61,7 +61,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeContent.kt` | Phone hero is static: first catalog row's first title; full-width centred text; asks for its artwork once |
 | `ui/screens/collection/FolderDetailScreen.kt` | Back arrow over the collection page on a phone (Modern layout) |
 | `livetv/calendar/CalendarScreen.kt` | Phone: centred hero, scrolling tab and filter rows, 3-wide poster grids |
-| `livetv/sports/SportsScreen.kt` | Phone: Follow Teams in the scrolling chip bar, player stacked under the bars, no Multiview chip |
+| `livetv/sports/SportsScreen.kt`, `SportsHub.kt`, `SportsGamePage.kt` | Phone: Follow Teams in the scrolling chip bar, player stacked under the bars, no Multiview chip |
 | `livetv/sports/SportsMyTeams.kt` | Phone: player sits under the hero card at full width |
 | `livetv/sports/SportsPicker.kt` | Phone: stacked header, sports as a chip row, 2-wide team grid, status-bar padding |
 | `livetv/ui/LiveTvGuideScreen.kt`, `LiveTvGuideGrid.kt`, `LiveTvGuideScale.kt` | Phone: logos-only channel column, small header, no preview, 90-minute window |
