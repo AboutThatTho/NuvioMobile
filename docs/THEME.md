@@ -72,17 +72,19 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 
 ## 6. Menus still to move to the menu style (Step 6)
 
-These menus draw their own look today:
-
 | Menu | File |
 |---|---|
-| Live TV guide channel menu, action menus | `livetv/ui/LiveTvGuideDialogs.kt` (`ChannelContextMenu`, `ActionMenuDialog`, `MenuItem`) |
-| Backup channel menu | `livetv/ui/BackupChannelMenu.kt` |
-| Calendar's live menu | `livetv/calendar/CalendarLiveMenu.kt` (`CalendarMenu`, `LiveMenuHost`) |
-| Home row options | `livetv/home/HomeRowDialogs.kt` (`HomeRowOptionsDialog`) |
-| Sports menus | `livetv/sports/SportsDesign.kt` (`SportsMenuRow`), `SportsLeagueNetworks.kt` (`NetworkMenu`) |
-| Server options | `ui/screens/account/ServerConnectionDialogs.kt` (`ServerOptionsMenuHost`) |
-| Episode options | `ui/screens/detail/EpisodeOptionsOverlay.kt` (has its own style setting; decide in Step 6) |
+| Episode options | `ui/screens/detail/EpisodeOptionsOverlay.kt` (has its own style setting; the owner decides) |
 
 Already in the menu style: apps (Home, Apps page, side menu), posters, Home posters, Continue Watching,
-seasons, Play manual override.
+seasons, Play manual override, the Live TV guide's channel menu and action menus (`MenuItem` and
+`MenuHeader` are `LauncherRow` and `LauncherSectionLabel`), the backup channel menu, the Calendar's
+menu, the Live TV overlay's record and future-show menus, Sports pop-up rows and the network menu,
+and server options.
+
+Home row options is a settings sheet (values and switches), so it stays a `NuvioDialog` with
+settings rows. Choice lists (audio track, screen size, sleep timer) move to `NuvioDialog` with the
+dialog pass (`LiveDialog`, `SportsDialog`).
+
+A menu row that needs a second line uses `LauncherRow(description = ...)`; more under the menu's
+name (a time, badges) goes in `LauncherMenuDialog(details = { ... })`.
