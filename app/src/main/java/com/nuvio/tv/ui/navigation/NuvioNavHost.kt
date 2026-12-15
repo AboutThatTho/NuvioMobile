@@ -90,6 +90,12 @@ import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import com.nuvio.tv.youtube.activate
+import com.nuvio.tv.youtube.openChannel
+import com.nuvio.tv.youtube.playById
+import com.nuvio.tv.youtube.playNext
+import com.nuvio.tv.youtube.playPrevious
+import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 
 /** The player route for a YouTube video; used from the page and when autoplay moves on. */
 private fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =

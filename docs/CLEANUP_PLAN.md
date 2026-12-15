@@ -323,7 +323,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `ui/screens/home/ModernHomeRows.kt` (1,639; 1,666 by Dec 15). Dec 15 on `1.2.6-splits`: 1,666 to 766 lines; the
       Continue Watching and catalog row items moved unchanged to `ModernHomeRowItems`, and the carousel card with its
       animated-width modifier to `ModernHomeCarouselCard`. Left: `ModernRowSection`.
-- [ ] `youtube/YouTubeViewModel.kt` (1,633)
+- [x] `youtube/YouTubeViewModel.kt` (1,633; 1,650 by Dec 15). Dec 15 on `1.2.6-splits`: 1,650 to 325 lines; its methods
+      moved unchanged to extension functions in `YouTubeViewModelBrowse`, `Rows`, `Menu`, `Items`, `Playback`. Left:
+      the models, state and constructor.
 - [ ] `core/player/ExternalPlaybackTracker.kt` (1,633)
 - [ ] `livetv/calendar/CalendarRepository.kt` (1,625)
 - [ ] `ui/screens/library/LibraryScreen.kt` (1,593)
@@ -820,7 +822,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [ ] `ui/screens/plugin/PluginScreen.kt` (1,708)
 - [ ] `livetv/calendar/CalendarRepository.kt` (1,693)
 - [x] `ui/screens/home/ModernHomeRows.kt` (1,666). Done Dec 15: see the entry above.
-- [ ] `youtube/YouTubeViewModel.kt` (1,650)
+- [x] `youtube/YouTubeViewModel.kt` (1,650). Done Dec 15: see the entry above.
 - [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
 - [ ] `core/player/FrameRateUtils.kt` (1,648)
 - [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,647)
@@ -1404,6 +1406,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | YouTube view model: methods into five files (1,650 to 325 lines) | this commit |
 | 2026-12-15 | 5 | Modern home rows: row items and carousel card into two files (1,666 to 766 lines) | this commit |
 | 2026-12-15 | 5 | Debrid settings screen: parts into three files (1,654 to 741 lines) | this commit |
 | 2026-12-15 | 5 | Frame-rate utils: into six files (1,650 to 101 lines) | this commit |
