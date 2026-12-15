@@ -29,6 +29,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.nuvio.app.features.tmdb.TmdbService
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 object StreamsRepository {
     private val log = Logger.withTag("StreamsRepo")
@@ -65,9 +68,35 @@ object StreamsRepository {
     ): String =
         "$type::$videoId::$season::$episode::$manualSelection"
 
+    // TMDB title → its IMDb ID, for addons that only know IMDb IDs (Torrentio and most others).
+    private val imdbForTmdb = mutableMapOf<String, String>()
+
+    private fun tmdbBase(videoId: String): String? =
+        videoId.takeIf { it.startsWith("tmdb:", ignoreCase = true) }?.split(':')?.take(2)?.joinToString(":")
+
+    /** The IMDb form of a TMDB video ID ("tmdb:1399:1:5" → "tt0944947:1:5"), once it's known. */
+    private fun imdbEquivalent(videoId: String): String? {
+        val base = tmdbBase(videoId) ?: return null
+        val imdb = imdbForTmdb[base] ?: return null
+        return (listOf(imdb) + videoId.split(':').drop(2)).joinToString(":")
+    }
+
+    /** Looks up the IMDb ID of a TMDB title first (briefly), then runs [then] on the main thread. */
+    private fun withImdbId(type: String, videoId: String, then: () -> Unit) {
+        val base = tmdbBase(videoId)
+        if (base == null || base in imdbForTmdb) return then()
+        scope.launch {
+            val tmdbId = base.substringAfter(':').toIntOrNull()
+            val imdb = tmdbId?.let { runCatching { withTimeoutOrNull(6_000L) { TmdbService.tmdbToImdb(it, type) } }.getOrNull() }
+            if (imdb != null && imdb.startsWith("tt")) imdbForTmdb[base] = imdb
+            log.d { "TMDB $base → IMDb ${imdb ?: "not found"}" }
+            withContext(Dispatchers.Main) { then() }
+        }
+    }
+
     fun load(type: String, videoId: String, parentMetaId: String? = null, season: Int? = null, episode: Int? = null, manualSelection: Boolean = false) {
         PluginRepository.setLocalPluginSearchPaused(false)
-        load(
+        withImdbId(type, videoId) { load(
             type = type,
             videoId = videoId,
             parentMetaId = parentMetaId,
@@ -75,12 +104,12 @@ object StreamsRepository {
             episode = episode,
             manualSelection = manualSelection,
             forceRefresh = false,
-        )
+        ) }
     }
 
     fun reload(type: String, videoId: String, parentMetaId: String? = null, season: Int? = null, episode: Int? = null, manualSelection: Boolean = false) {
         PluginRepository.setLocalPluginSearchPaused(false)
-        load(
+        withImdbId(type, videoId) { load(
             type = type,
             videoId = videoId,
             parentMetaId = parentMetaId,
@@ -88,7 +117,7 @@ object StreamsRepository {
             episode = episode,
             manualSelection = manualSelection,
             forceRefresh = true,
-        )
+        ) }
     }
 
     private fun load(type: String, videoId: String, parentMetaId: String?, season: Int?, episode: Int?, manualSelection: Boolean, forceRefresh: Boolean, recovering: Boolean = false) {
@@ -223,20 +252,27 @@ object StreamsRepository {
             return
         }
 
+        val imdbVideoId = imdbEquivalent(videoId)
         val streamAddons = installedAddons
             .mapNotNull { addon ->
                 val manifest = addon.manifest ?: return@mapNotNull null
-                if (!manifest.supportsStream(type, videoId)) return@mapNotNull null
+                // An addon that doesn't know TMDB IDs is asked with the title's IMDb ID instead.
+                val idOverride = when {
+                    manifest.supportsStream(type, videoId) -> null
+                    imdbVideoId != null && manifest.supportsStream(type, imdbVideoId) -> imdbVideoId
+                    else -> return@mapNotNull null
+                }
 
                 InstalledStreamAddonTarget(
                     addonName = addon.displayTitle.ifBlank { manifest.name },
                     addonId = addon.streamAddonInstanceId(manifest.id),
                     manifest = manifest,
                     manifestUrl = addon.manifestUrl,
+                    idOverride = idOverride,
                 )
             }
 
-        log.d { "Found ${streamAddons.size} addons for stream type=$type id=$videoId" }
+        log.i { "Found ${streamAddons.size} addons for stream type=$type id=$videoId${imdbVideoId?.let { " (IMDb $it)" } ?: ""}" }
 
         if (streamAddons.isEmpty() && pluginProviderGroups.isEmpty() && serverSources.isEmpty() && usenetSource == null) {
             _uiState.value = StreamsUiState(

@@ -317,7 +317,7 @@ private fun CoroutineScope.launchStreamSearchTasks(
                 manifestUrl = addon.manifest.transportUrl,
                 resource = "stream",
                 type = targets.type,
-                id = targets.videoId,
+                id = addon.idOverride ?: targets.videoId,
             )
             log.d { "Fetching streams from: $url" }
             val result = runCatchingUnlessCancelled {
