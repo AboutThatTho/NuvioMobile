@@ -209,7 +209,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       moved unchanged to `ProfileSelectionGrid` (693), `ProfileSelectionEditor` (961) and `ProfileSelectionPin`
       (568); profiles name the new files. `ProfileSelectionScreen` (663) and `EditProfileOverlay` (367) are single
       composables.
-- [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,726)
+- [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,726; 2,810 by Dec 14). Dec 14 on `1.2.6-splits`: 2,810
+      to 1,464 lines; audio delay and levels, watch progress saving, scrobble events, the issue report, the
+      controls and subtitle-delay overlays, and stream info moved unchanged to `PlayerRuntimeControllerAudioDelay`,
+      `...WatchProgress`, `...ScrobbleEvents` (`...Scrobble` was taken), `...IssueReport`, `...Overlays`,
+      `...StreamInfo` (98 to 437 lines). Left: `onEvent` (911 lines) and `startProgressUpdates` (270).
 - [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,718)
 - [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617)
 - [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,615)
@@ -1323,6 +1327,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Player playback events: six topic files (2,810 to 1,464 lines) | this commit |
 | 2026-12-14 | 5 | Profile screen: grid, editor and PIN into three files (2,856 to 791 lines) | this commit |
 | 2026-12-14 | 5 | Live TV settings class: 126 methods into eight files (2,938 to 1,210 lines) | this commit |
 | 2026-12-14 | 5 | Sports screen: hub, game page, details and channel dialogs into four files (3,130 to 815 lines) | this commit |

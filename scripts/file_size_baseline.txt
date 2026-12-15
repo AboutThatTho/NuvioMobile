@@ -23,6 +23,7 @@
 1005 mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/V8Object.java
 1004 app/src/main/java/com/nuvio/tv/music/MusicPartyScreen.kt
 990 app/src/main/java/com/nuvio/tv/music/MusicComponents.kt
+961 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSelectionEditor.kt
 936 app/src/main/java/com/nuvio/tv/music/MusicVideoPlayerScreen.kt
 922 mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/querystringparser/UrlEncodedQueryStringBase.java
 841 app/src/main/java/com/nuvio/tv/music/MusicAddons.kt
