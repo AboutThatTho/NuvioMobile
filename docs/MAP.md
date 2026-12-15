@@ -465,6 +465,15 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsScreen.kt`: AppsScreen()
 
+## tv/ui/screens/collection
+
+- `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
+- `FolderDetailViewModelLayout.kt`: rebuildAllTab(), rebuildFollowLayoutState()
+- `FolderDetailViewModelLoad.kt`: observeWatchedStatusCombined(), loadFolder()
+- `FolderDetailViewModelPaging.kt`: onFocusedRowChanged(), scheduleMdbBatchPrefetch(), roundRobinMerge(), loadSourceForTab(), loadAddonCatalogForTab(), loadMoreItems(), loadMoreForCatalog()
+- `FolderDetailViewModelPreview.kt`: onItemFocused(), requestTrailerPreview(), beginTrailerHandoff(), extractYear(), publishEnrichedPreview(), updateItemInTabs(), scrollToTop(), preloadAdjacentItem()
+- `FolderDetailViewModelSources.kt`: loadTmdbSourceForTab(), loadTraktSourceForTab(), buildAddonTabLabels(), buildTmdbTypeLabel(), buildTraktTypeLabel(), buildTmdbSourceKey(), buildTraktSourceKey(), buildCatalogExtraArgs()
+
 ## tv/ui/screens/detail
 
 - `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
@@ -2623,7 +2632,12 @@ shared helpers: `docs/HELPERS.md`.
 - `ChannelDisplayChanges.kt`: displayChannelUserChanges(), displayChannelSettingsChanges()
 - `DnsFallbackResolver.kt`: DnsFallbackAnswer, DnsFallbackResolver
 - `DownloadContent.kt`: DownloadContent
-- `EpgDatabase.kt`: EpgDatabase
+- `EpgDatabase.kt`: EpgDatabase, HOUR_MS, MAX_SHOW_MS, LIGHT_COLUMNS, FULL_COLUMNS, LISTING_VALUES, GID_CHUNK, PURGE_BATCH, LINK_PAGE, LINK_READ_TRIES, +3
+- `EpgDatabaseReads.kt`: links(), readStableLinks(), forEachLinkRow(), readLinks(), groups(), allGroups(), readAllGroups(), mappedChannels(), range(), nowNext(), +12
+- `EpgDatabaseRevisions.kt`: addColumnIfMissing(), putFingerprint(), parts(), revision(), putRevision(), newRevision(), fingerprint(), hasPendingTitleMigration()
+- `EpgDatabaseSources.kt`: startSource(), markUnfinishedDead(), sourceState(), sourceExtraIds(), sourceChannels(), guideChannels(), releaseUnused(), applyGuide(), putAuto(), forgetSource(), +3
+- `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows()
+- `EpgDatabaseWrites.kt`: putChannelRange(), deleteChannels(), purgeDead(), purgeDeadNow(), emptyOut(), emptyOutNow(), gently(), clearUpLater(), tidy(), bindListing(), +3
 - `ForgivingTls.kt`: ForgivingTls
 - `ForkDns.kt`: DnsChoice, ForkDns
 - `ForkDnsLookup.kt`: ForkDnsLookup
@@ -2722,7 +2736,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DownloadsEntry.kt`: rememberHasDownloads(), DownloadsLaunch
 - `ManageVodGroupsPanel.kt`: ManageVodGroupsPanel()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
-- `OnDemandDatabase.kt`: VodKind, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
+- `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
 - `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
 - `OnDemandLanguages.kt`: OnDemandLanguages
@@ -3184,12 +3198,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionManagementViewModel.kt`: ImportMode, CollectionManagementUiState, CollectionManagementViewModel
 - `FolderDetailScreen.kt`: FolderDetailScreen()
 - `FolderDetailViewModel.kt`: FolderDetailUiState, FolderTab, FolderDetailGridFocusState, TRAILER_PREVIEW_DEBOUNCE_MS, FolderDetailViewModel, filteredForRelease()
-- `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
-- `FolderDetailViewModelLayout.kt`: rebuildAllTab(), rebuildFollowLayoutState()
-- `FolderDetailViewModelLoad.kt`: observeWatchedStatusCombined(), loadFolder()
-- `FolderDetailViewModelPaging.kt`: onFocusedRowChanged(), scheduleMdbBatchPrefetch(), roundRobinMerge(), loadSourceForTab(), loadAddonCatalogForTab(), loadMoreItems(), loadMoreForCatalog()
-- `FolderDetailViewModelPreview.kt`: onItemFocused(), requestTrailerPreview(), beginTrailerHandoff(), extractYear(), publishEnrichedPreview(), updateItemInTabs(), scrollToTop(), preloadAdjacentItem()
-- `FolderDetailViewModelSources.kt`: loadTmdbSourceForTab(), loadTraktSourceForTab(), buildAddonTabLabels(), buildTmdbTypeLabel(), buildTraktTypeLabel(), buildTmdbSourceKey(), buildTraktSourceKey(), buildCatalogExtraArgs()
 
 ## tv/ui/screens/detail
 
@@ -3540,7 +3548,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ChannelRowSettings.kt`: ChannelRowDialog()
 - `ContentDiscoverySettingsContent.kt`: ContentDiscoverySettingsContent()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
-- `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog(), selectionCountLabel(), sizeRangeLabel(), DebridStreamPicker
+- `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
 - `DebridSettingsViewModel.kt`: DebridSettingsViewModel, DebridSettingsUiState, DebridSettingsEvent
 - `DebugMemberTierCard.kt`: DebugMemberTierCard()
 - `DebugSettingsScreen.kt`: DebugSettingsContent()

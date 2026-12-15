@@ -12,6 +12,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
+import com.nuvio.tv.livetv.data.putChannelRange
+import com.nuvio.tv.livetv.data.revision
+import com.nuvio.tv.livetv.data.sportsRowsInfo
+import com.nuvio.tv.livetv.data.startSportsRows
 
 /** Real SQLite index/reference parity; all channels, programmes and events are synthetic. */
 @RunWith(RobolectricTestRunner::class)

@@ -50,6 +50,9 @@ import com.nuvio.tv.livetv.data.editCalendarFollows
 import com.nuvio.tv.livetv.data.editCalendarHiddenShows
 import com.nuvio.tv.livetv.data.editCalendarPlans
 import com.nuvio.tv.livetv.data.removeReminder
+import com.nuvio.tv.livetv.data.channelRange
+import com.nuvio.tv.livetv.data.findByWords
+import com.nuvio.tv.livetv.data.program
 
 /**
  * The Calendar: when the next episodes of your shows come out (shows whose bell you rang, shows

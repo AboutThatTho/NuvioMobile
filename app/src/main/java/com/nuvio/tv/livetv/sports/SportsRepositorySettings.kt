@@ -14,6 +14,8 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.ALERT_GAME_KEEP
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.DAY
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.HOUR
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.MINUTE
+import com.nuvio.tv.livetv.data.nowNext
+import com.nuvio.tv.livetv.data.range
 
 fun SportsRepository.updateFollows(transform: (SportsFollows) -> SportsFollows) {
     scope.launch {

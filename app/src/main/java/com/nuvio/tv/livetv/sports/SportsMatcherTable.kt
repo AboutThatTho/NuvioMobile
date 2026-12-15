@@ -8,6 +8,9 @@ import com.nuvio.tv.livetv.sports.SportsMatcher.Pacer
 import com.nuvio.tv.livetv.sports.SportsMatcher.TableRequest
 import com.nuvio.tv.livetv.sports.SportsMatcher.TableState
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.HOUR
+import com.nuvio.tv.livetv.data.sportsRowsInfo
+import com.nuvio.tv.livetv.data.sportsRowsWords
+import com.nuvio.tv.livetv.data.startSportsRows
 
 internal fun SportsMatcher.scanGuideText(
     from: Long, to: Long, minStop: Long, wantDesc: Boolean, gentle: Boolean, words: Collection<String>,

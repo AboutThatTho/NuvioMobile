@@ -8,6 +8,7 @@ import com.nuvio.tv.livetv.sports.SportsCatalog.hasWord
 import com.nuvio.tv.livetv.sports.SportsCatalog.norm
 import java.io.File
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.data.revision
 
 /**
  * Finds which of your channels show each game, in four ways (best first):

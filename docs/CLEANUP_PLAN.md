@@ -307,7 +307,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `StreamScreenBackdrop`, `Sections`, `List`, `Card`. Left: the `StreamScreen` composable.
 - [x] `ui/screens/plugin/PluginScreen.kt` (1,708; 1,707 by Dec 15). Dec 15 on `1.2.6-splits`: 1,707 to 352 lines; its
       cards, dialogs and repository/scraper cards moved unchanged to `PluginCards`, `PluginDialogs`, `PluginRepos`.
-- [ ] `livetv/data/EpgDatabase.kt` (1,701)
+- [x] `livetv/data/EpgDatabase.kt` (1,701; 1,739 by Dec 15). Dec 15 on `1.2.6-splits`: 1,739 to 667 lines; 63 methods
+      moved unchanged to extension functions in `EpgDatabaseRevisions`, `Reads`, `Sources`, `Writes`, `Sports`. Left:
+      schema, the `SourceWriter` and `SportsRowsWriter` inner classes, and `scanListingsGrouped` and `scanSportsRows`,
+      which the Sports tests find on the call stack by `EpgDatabase` class name.
 - [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
 - [ ] `core/player/FrameRateUtils.kt` (1,650)
 - [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,644)
@@ -1393,6 +1396,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | EPG database: 63 methods into five files (1,739 to 667 lines) | this commit |
 | 2026-12-15 | 5 | Folder detail view model: 42 methods into six files (1,780 to 213 lines) | this commit |
 | 2026-12-15 | 5 | Stream screen: parts into four files (1,748 to 554 lines) | this commit |
 | 2026-12-15 | 5 | Plugin screen: parts into three files (1,707 to 352 lines) | this commit |

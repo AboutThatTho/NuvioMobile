@@ -17,6 +17,9 @@ import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.SESSION_WORDS
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.SPORT_NAMES
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.cleanTitle
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.isLive
+import com.nuvio.tv.livetv.data.nowNext
+import com.nuvio.tv.livetv.data.range
+import com.nuvio.tv.livetv.data.revision
 
 /**
  * The show on at [atMs] (guide time) on each of [keys]: the earliest-starting show that's
