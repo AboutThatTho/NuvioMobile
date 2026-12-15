@@ -899,8 +899,18 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Compose compiler reports (from the Dec 14 test build's `compose-reports` artifact, run 49219797030): every
         restartable composable in the app is skippable (strong skipping), the Live TV guide rows and cells
         (`GuideRow`, `GuideRowStrip`, `ProgramBlock`) included. Nothing to fix there.
-  - [ ] Recomposition counts on Home, the guide and the player need Android Studio's Layout Inspector on a
+  - [x] Recomposition counts on Home, the guide and the player need Android Studio's Layout Inspector on a
         running build: a hands-on session, not something the command line can do.
+        Done Dec 15 without it: Compose composition tracing in a Perfetto trace (TV emulator, test build made
+        profileable with `tracing-perfetto-binary` for the run only, not committed), counted per composable.
+        Home idle: 8 frames in 15 s, one Live TV card's tick. Home scrolling (23 presses): cards recompose about 6
+        times a press (the card losing focus, the one gaining it, cards scrolling in); the hero's crossfade and
+        `ModernHomeContent`'s isolated read scope are by design. Live TV playback: no recomposition in 15 s.
+        Player overlay: the banner's slide animation only. Guide idle: the clock tick reaches each row once.
+  - [ ] Guide: every visible row's item block (`LiveTvGuideScreen.kt`, `itemsIndexed` in the channel list)
+        re-runs on each key press, because it reads the focused row, column and block directly: 209 runs in 22
+        presses, about 17 ms a press on the emulator. The rows themselves skip (84 recomposed). Fix: read the
+        per-row focus through `derivedStateOf`, so only the two rows whose focus changed re-run.
 - [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
   - [x] Sports (`2bda98bc3`): 79 repeated colour literals now use named colours in `SportsLook` (same values).
         Already named elsewhere: `GuideColors`, `TeamColors`, the guide backdrops in `LiveTvComponents`, Calendar's
@@ -1475,6 +1485,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 | 2026-12-15 | 3 | Screenshot set: Home Classic and the stream list added | this commit |
 | 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
+| 2026-12-15 | 6 | Recomposition counts on Home, the guide and the player (Perfetto composition tracing); one guide fix found | this commit |
 | 2026-12-15 | 6 | Theme rules written (`docs/THEME.md`): Nuvio theme, launcher menu style for every menu; rules for people and AI tools in `CLAUDE.md`, `AGENTS.md` | this commit |
 | 2026-12-15 | 5 | Upstream bugs fixed in the fork: Grid Home hero focus, refused focus requests, episode air dates from the Calendar, dead-link wording, plain dates at local midnight, a lost space in 33 languages | this commit |
 | 2026-12-15 | 2 | Upstream watch stays on `dev`, the default branch | this commit |
