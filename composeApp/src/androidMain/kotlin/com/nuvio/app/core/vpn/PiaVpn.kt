@@ -60,6 +60,7 @@ internal object PiaVpn {
         val wgIp: String,
         val wgCn: String,
         val metaIp: String,
+        val metaCn: String = "",
         val virtual: Boolean,
         val latencyMs: Int? = null,
     ) {
@@ -284,8 +285,54 @@ internal object PiaVpn {
         return all.map { byId[it.id] ?: it }
     }
 
-    /** A token for the account (valid a day). */
-    private fun token(user: String, password: String): String {
+    /**
+     * A token for the account (valid a day). From PIA's website; when a network blocks that (work
+     * and school networks often do), from one of PIA's own VPN servers instead, the way PIA's apps do.
+     */
+    private fun token(user: String, password: String): String =
+        try {
+            websiteToken(user, password)
+        } catch (refused: SignInRefused) {
+            throw refused
+        } catch (blocked: IOException) {
+            Log.i(TAG, "PIA's website unreachable (${blocked.javaClass.simpleName}); signing in through PIA's servers")
+            serverToken(user, password, blocked)
+        }
+
+    private fun serverToken(user: String, password: String, original: IOException): String {
+        val regions = runCatching { mutableUi.value.regions.ifEmpty { fetchRegions() } }.getOrNull()
+            ?.filter { it.metaCn.isNotBlank() }
+            ?.sortedWith(compareBy<Region>({ it.virtual }, { it.latencyMs ?: Int.MAX_VALUE }))
+            ?.distinctBy { it.metaIp }
+            .orEmpty()
+        if (regions.isEmpty()) throw original
+        val auth = "Basic " + android.util.Base64.encodeToString("$user:$password".toByteArray(), android.util.Base64.NO_WRAP)
+        val factory = piaSslFactory()
+        var last: Throwable = original
+        for (region in regions.take(6)) {
+            try {
+                val (code, text) = raw(InetAddress.getByName(region.metaIp), 443, region.metaCn, "/authv3/generateToken", "GET", mapOf("Authorization" to auth), null, factory) { session ->
+                    val cert = session.peerCertificates.firstOrNull() as? X509Certificate
+                    commonName(cert?.subjectX500Principal) == region.metaCn
+                }
+                if (code == 401 || code == 403) throw SignInRefused()
+                if (code !in 200..299) throw IOException("PIA sign-in failed (HTTP $code).")
+                val token = JSONObject(text).optString("token")
+                if (token.isNotBlank()) {
+                    Log.i(TAG, "Signed in through ${region.name}")
+                    return token
+                }
+            } catch (refused: SignInRefused) {
+                throw refused
+            } catch (error: Throwable) {
+                Log.i(TAG, "Sign-in through ${region.name} failed (${error.javaClass.simpleName})")
+                last = error
+            }
+        }
+        throw (last as? IOException) ?: original
+    }
+
+    private fun websiteToken(user: String, password: String): String {
         val boundary = "----NuvioThor" + System.nanoTime()
         val body = buildString {
             listOf("username" to user, "password" to password).forEach { (name, value) ->
@@ -307,10 +354,19 @@ internal object PiaVpn {
     }
 
     private fun fetchRegions(): List<Region> {
-        val (code, text) = request(URL("https://serverlist.piaservers.net/vpninfo/servers/v6"), "GET", emptyMap(), null)
-        if (code !in 200..299) throw IOException("Couldn't get PIA's server list (HTTP $code).")
-        // The list is one line of JSON, then PIA's signature.
-        val json = JSONObject(text.substringBefore('\n'))
+        // PIA's server list, kept from the last time it loaded so a network that blocks it doesn't
+        // stop PIA from working.
+        val cache = appContext.getSharedPreferences("$PREFS-cache", Context.MODE_PRIVATE)
+        val line = try {
+            val (code, text) = request(URL("https://serverlist.piaservers.net/vpninfo/servers/v6"), "GET", emptyMap(), null)
+            if (code !in 200..299) throw IOException("Couldn't get PIA's server list (HTTP $code).")
+            // The list is one line of JSON, then PIA's signature.
+            text.substringBefore('\n').also { JSONObject(it); cache.edit().putString("serverlist", it).apply() }
+        } catch (error: IOException) {
+            cache.getString("serverlist", null)?.also { Log.i(TAG, "Using the saved server list (${error.javaClass.simpleName})") }
+                ?: throw error
+        }
+        val json = JSONObject(line)
         val array = json.getJSONArray("regions")
         val regions = ArrayList<Region>()
         for (i in 0 until array.length()) {
@@ -326,6 +382,7 @@ internal object PiaVpn {
                 wgIp = wg.getString("ip"),
                 wgCn = wg.getString("cn"),
                 metaIp = meta?.optString("ip").orEmpty().ifBlank { wg.getString("ip") },
+                metaCn = meta?.optString("cn").orEmpty(),
                 virtual = r.optBoolean("geo"),
             )
         }
@@ -540,7 +597,12 @@ internal object PiaVpn {
     private fun describe(error: Throwable, signingIn: Boolean): String = when (error) {
         is SignInRefused -> "PIA didn't accept that username and password. Use your PIA username (it starts with p), not your email."
         is java.net.UnknownHostException, is java.net.SocketTimeoutException, is java.net.ConnectException ->
-            if (signingIn) "Couldn't reach PIA. Check the Wi-Fi and try again." else "Couldn't reach PIA's servers. Try again or pick another region."
+            if (signingIn) {
+                "Couldn't reach PIA. This network may block VPN sign-in (work and school networks often do). " +
+                    "Sign in once on another network, or with the PIA app connected, and it will work here after that."
+            } else {
+                "Couldn't reach PIA's servers. This network may block them: try another region, or another network."
+            }
         is javax.net.ssl.SSLException -> "The connection to PIA couldn't be verified, so it was stopped."
         else -> error.message ?: "Something went wrong with PIA."
     }
