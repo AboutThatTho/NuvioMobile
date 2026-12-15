@@ -279,6 +279,8 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvGuideLogoPanel.kt`: LogoSidePanel()
 - `LiveTvGuidePhone.kt`: GuidePhoneGroupsButton()
 - `LiveTvGuideScale.kt`: guideRowHeight(), guideScale(), LocalGuideScale, gsp(), gdp(), guideWindowMs(), BoxPart(), ColumnPart(), RowPart()
+- `LiveTvPlayerFrameRate.kt`: MatchFrameRate()
+- `LiveTvPlayerScreenDialogs.kt`: TrackDialog(), BackupChannelsDialog(), ScreenSizeDialog(), formatDuration(), StreamInfoDialog(), streamInfoRows(), SleepTimerDialog()
 - `OverlayChannelInfo.kt`: ExpandingDescription()
 
 ## tv/mobile
@@ -2883,10 +2885,8 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvGuideScreen.kt`: WINDOW_MS, GuideColumn, GuideBlock, MenuTarget, titleForGuide(), infoTitleForGuide(), LiveTvGuideScreen(), LiveTvFullscreen, LONG_PRESS_MS
 - `LiveTvLoadingHost.kt`: LoadingEntryPoint, LiveTvLoadingHost(), LoadingSpinner()
 - `LiveTvOverlayMode.kt`: LiveTvOverlayMode(), LiveTvBackupFlyout()
-- `LiveTvPlayerFrameRate.kt`: MatchFrameRate()
 - `LiveTvPlayerPanel.kt`: PanelMode, PanelControl, PanelTimeline, BarPart, panelControls(), glassColor(), guideInfoGlass(), GLASS_SHAPE, glass(), LiveTvPlayerPanel(), +4
 - `LiveTvPlayerScreen.kt`: aspectModeOf(), LiveTvPlayerScreen()
-- `LiveTvPlayerScreenDialogs.kt`: TrackDialog(), BackupChannelsDialog(), ScreenSizeDialog(), formatDuration(), StreamInfoDialog(), streamInfoRows(), SleepTimerDialog()
 - `LiveTvPlayerView.kt`: LiveTvPlayerView
 - `LiveTvSearch.kt`: LiveSearchHit, LiveTvSearchResults, rememberLiveTvSearchResults(), LiveTvSearchRow(), LiveTvSearchPreview(), LiveTvSearchBridge, SearchScope, SEARCH_SECTIONS, parseSearchOrder(), rememberSearchScope()
 - `LiveTvSettingsScreen.kt`
@@ -3375,17 +3375,22 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncPlayerContracts.kt`: AutoSyncSubtitleCandidate, AutoSyncPlayerController
 - `AutoSyncPreferences.kt`: AutoSyncPreferences
 - `AutoSyncReferenceConsistency.kt`: AutoSyncReferenceConsistency
+- `AutoSyncReferencePrepare.kt`: prepareIndexedReferences(), prepareIndexedReferencesOnWorker(), filterOutliersAndDeduplicate()
+- `AutoSyncReferenceProfiles.kt`: groupEquivalentReferenceTimelines(), referenceTimingFingerprint(), sameReferenceTiming(), buildReferenceProfile(), isSparseTarget(), orderReferenceProfiles(), isForcedReferenceTrack(), isCommentaryReferenceTrack(), isDescriptiveReferenceTrack(), isDialogueLikeReferenceCue(), +9
+- `AutoSyncReferenceRanking.kt`: evaluatePair(), constantTimelineShiftMs(), reuseShiftEquivalentMatch(), deduplicateReferenceTracks(), promotePreferredReference(), rankReferenceCandidates(), referenceCueRatio(), referenceSuitabilityScore(), cheapReferenceAffinity(), evenlySampleCueStarts(), +1
 - `AutoSyncRunPolicy.kt`: AutoSyncCandidateScope, searchAfterSelectedFailed(), decideAutoSyncStart(), AutoSyncStartAction, alternativeCandidates(), usesAlternativeProvider, shouldRestoreOriginalSubtitle()
 - `AutoSyncSampledReferenceAligner.kt`: AutoSyncSampledReferenceAligner
 - `AutoSyncSdhCueFilter.kt`: AutoSyncSdhCueFilter
 - `AutoSyncSidecarBridge.kt`: applyAutoSyncSidecarTimeline(), replaceAutoSyncSidecarSubtitle()
 - `AutoSyncSubtitleCueParser.kt`: AutoSyncSubtitleCueParser
 - `AutoSyncSubtitleHttp.kt`: AutoSyncSubtitleHttp, AutoSyncRawHttpResponse
+- `AutoSyncSubtitleLoading.kt`: loadSelectedSubtitle(), downloadSubtitleTextWithSingle429Retry(), requestSubtitle(), validatedSubtitleBody(), awaitNearCompleteLiveReferences()
 - `AutoSyncSubtitleTextRetimer.kt`: AutoSyncSubtitleTextRetimer
 - `AutoSyncSyncedLabel.kt`: AutoSyncState, AutoSyncSyncedSubtitle, AutoSyncedChip(), AutoSyncStatusIndicator()
 - `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
 - `AutoSyncTimelineTimeMapper.kt`: AutoSyncTimelineTimeMapper
-- `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack, EmbeddedSubtitleCueStore
+- `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
+- `EmbeddedSubtitleCueStore.kt`: EmbeddedSubtitleCueStore
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
 

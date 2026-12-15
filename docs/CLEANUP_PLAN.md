@@ -233,7 +233,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       methods moved unchanged to extension functions in eight files: `LiveTvPreferencesProfiles`, `Sources`,
       `Calendar`, `Channels`, `ChannelState`, `Extras` (Sports, reminders, On Demand), `Sync`, `Json` (49 to 441
       lines). Left: the stored settings flows and the 35 methods tests call or mock; the companion is now internal.
-- [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,450)
+- [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,450; 2,461 by Dec 14). Dec 14 on `1.2.6-splits`: 2,461 to
+      1,311 lines; 38 of the object's helpers moved unchanged to extension functions in `AutoSyncReferencePrepare`,
+      `AutoSyncReferenceRanking`, `AutoSyncSubtitleLoading` and `AutoSyncReferenceProfiles` (125 to 317 lines), and
+      `EmbeddedSubtitleCueStore` to its own file. Left: caches and `findTimelineRetime` (1,012 lines, one function).
 - [ ] `livetv/ondemand/OnDemandViewModel.kt` (2,421)
 - [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292)
 - [ ] `data/local/PlayerSettingsDataStore.kt` (2,288)
@@ -1338,6 +1341,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Automatic subtitle sync: 38 helpers into four files, cue store into its own (2,461 to 1,311 lines) | this commit |
 | 2026-12-14 | 5 | Live TV player screen: dialogs and frame-rate matching into two files (2,581 to 2,109 lines) | this commit |
 | 2026-12-14 | 5 | NuvioNavHost checked: one 2,453-line function, needs restructuring before a split | this commit |
 | 2026-12-14 | 5 | Player streams: sources panel, episodes panel and next episode into three files (2,629 to 1,033 lines) | this commit |
