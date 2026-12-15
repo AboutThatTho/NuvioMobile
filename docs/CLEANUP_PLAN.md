@@ -275,7 +275,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `CalendarMonth`, `CalendarGrids`, `CalendarParts` (167 to 458 lines). Left: the focus helpers and the
       `CalendarScreen` composable itself (about 610 lines, one function).
 - [ ] `ui/screens/addon/AddonManagerScreen.kt` (2,024)
-- [ ] `livetv/record/RecordingsScreen.kt` (2,008)
+- [x] `livetv/record/RecordingsScreen.kt` (2,008; 2,084 by Dec 15). Dec 15 on `1.2.6-splits`: 2,084 to 797 lines.
+      `RecordingsViewModel` (with `RecordingArt`) to its own file; the composables and labels moved unchanged to
+      `RecordingsCards`, `Tabs`, `Schedule`, `Dialogs`, `Labels`.
 - [ ] `livetv/sports/SportsMatcher.kt` (2,006; 2,054 by Dec 15). Dec 15 on `1.2.6-splits`: 2,054 to 1,259 lines; 38
       methods moved unchanged to extension functions in `SportsMatcherGuide`, `Table`, `Store`, `Terms` (80 to 426
       lines). Left: `match` (488 lines, one function) with its inline `forNamed`, the companion (about 390 lines of
@@ -1374,6 +1376,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Recordings screen: view model to its own file, parts into five files (2,084 to 797 lines) | this commit |
 | 2026-12-15 | 5 | Sports feeds: OtherFeeds to its own file, 28 parsers into five files (2,193 to 426 lines) | this commit |
 | 2026-12-15 | 5 | Sports matcher: 38 methods into four files (2,054 to 1,259 lines) | this commit |
 | 2026-12-15 | 5 | Embedded subtitle loader: 52 helpers into six files (2,204 to 371 lines) | this commit |

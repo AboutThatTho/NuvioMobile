@@ -277,6 +277,11 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/sports
 
 - `SportsChannelDialogs.kt`: FixChannelDialog(), ChannelLine(), EndedGameChannelsDialog(), ChannelPickerDialog()
+- `SportsFeedsEspn.kt`: parseIso(), hexColor(), team(), pickLogo(), parseTeams(), brandLogo(), parseSchedule(), parseScoreboard(), overallRecord(), offensiveTeam(), +1
+- `SportsFeedsFootball.kt`: safeFileId(), clubColor(), clubAbbr(), parseFootballIndex(), clubTeam(), parseFootballLeague(), tsdbSummary()
+- `SportsFeedsRaces.kt`: sessionOf(), raceWeekend(), standingsOf(), matchesOf(), progressOf()
+- `SportsFeedsSummary.kt`: parseSummary(), periodLabel(), parseFixtures()
+- `SportsFeedsWrestling.kt`: wrestlingLeague(), parseWrestling()
 - `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), StandingRow(), +2
 - `SportsGamePage.kt`: GamePage()
 - `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
@@ -284,6 +289,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsMatcherStore.kt`: esc(), unesc(), saveLines(), loadLines(), writeShow(), readShow(), saveSlots(), loadSlots(), saveDays(), loadDays()
 - `SportsMatcherTable.kt`: scanGuideText(), readRows(), configureTable(), tableNote(), rejectTable(), canonicalHits(), takeTableNotes(), refreshTable(), pickSource(), tableCovers(), +2
 - `SportsMatcherTerms.kt`: wrestlingTitle(), nameNorm(), fillerOrLoop(), termsFor()
+- `SportsOtherFeeds.kt`: OtherFeeds
 - `SportsPressGuard.kt`: swallowPressFromBefore()
 - `SportsRepositoryEvents.kt`: guideEvents(), publishGuide(), selectedListingContext(), selectedFixtureEvents(), reminderEvents(), matchingInputEvents(), restFingerprint(), plainEvents(), timed(), sameShowShifted(), +5
 - `SportsRepositoryFetch.kt`: updateTsdb(), applyTsdbIndex(), fetchScoreboard(), fetchViaSharedCache(), fetchWeekViaSharedCache(), describe(), coroutineScopeFetch(), updateTeamColors(), updateTv(), teamPlayers(), +11
@@ -2782,7 +2788,13 @@ shared helpers: `docs/HELPERS.md`.
 - `RecordingShows.kt`: RecordedEntry, SingleRecording, RecordedShow, RECORDING_EPISODE_NUMBERS, recordingAbout(), recordingShowPart(), recordingTitleRest(), groupRecorded(), EpisodeState, episodeLabel(), +3
 - `RecordingStorage.kt`: RecordingStorage, RecordingResume
 - `RecordingTitles.kt`: RecordingTitles
-- `RecordingsScreen.kt`: RecordingArt, RecordingsViewModel, RecordingsScreen(), SectionTitle(), cardColors(), ArtThumb(), ProgressLine(), PillButton(), TAB_RECORDED, TAB_SCHEDULED, +10
+- `RecordingsCards.kt`: SectionTitle(), EmptyNote(), cardColors(), ArtThumb(), ProgressLine(), RecordingNowCard(), PillButton(), RecordingsGearButton()
+- `RecordingsDialogs.kt`: RecordingActionDialog(), RecordingInfoDialog(), savedOnLabel()
+- `RecordingsLabels.kt`: dateLabel(), shortDayLabel(), dayOffset(), durationLabel(), sizeLabel(), repeatTime()
+- `RecordingsSchedule.kt`: ScheduledByDay()
+- `RecordingsScreen.kt`: RecordingsScreen(), TAB_RECORDED, TAB_SCHEDULED, TAB_SERIES
+- `RecordingsTabs.kt`: posterKey(), RecordingsTab(), PosterThumb(), SeriesPosterCard(), RecordedCard()
+- `RecordingsViewModel.kt`: RecordingArt, RecordingsViewModel
 - `SmbDiscovery.kt`: SmbShare, SmbDiscovery
 - `SmbFolder.kt`: NetworkFolderConfig, SmbFolder, NetworkFolderException
 - `SmbSecurity.kt`: SmbSecurity
@@ -2816,11 +2828,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsExtras.kt`: StatLine, Performer, Standout, FormRow, Meeting, TableRow, Lineup, MomentKind, GameMoment, GameExtras, +1
 - `SportsFeedCache.kt`: SportsFeedCache
 - `SportsFeeds.kt`: ScoringPlay, SportsFeeds
-- `SportsFeedsEspn.kt`: parseIso(), hexColor(), team(), pickLogo(), parseTeams(), brandLogo(), parseSchedule(), parseScoreboard(), overallRecord(), offensiveTeam(), +1
-- `SportsFeedsFootball.kt`: safeFileId(), clubColor(), clubAbbr(), parseFootballIndex(), clubTeam(), parseFootballLeague(), tsdbSummary()
-- `SportsFeedsRaces.kt`: sessionOf(), raceWeekend(), standingsOf(), matchesOf(), progressOf()
-- `SportsFeedsSummary.kt`: parseSummary(), periodLabel(), parseFixtures()
-- `SportsFeedsWrestling.kt`: wrestlingLeague(), parseWrestling()
 - `SportsFetchPlan.kt`: SportsFetchPlan
 - `SportsGameExtras.kt`: rememberGameExtras(), ExtrasPanel, gameExtrasPanels(), gameExtrasTabs(), ExtrasBox(), ExtrasRow()
 - `SportsGamePanel.kt`: GamePanelTab, LiveGamePanel(), EventsView(), GoalPopup()
@@ -2839,7 +2846,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsMatchingEvents.kt`: SportsMatchingEvents
 - `SportsModels.kt`: Sport, LeagueKind, League, TeamInfo, Side, GameState, Standing, EventSession, EventSource, SportsEvent, +9
 - `SportsMyTeams.kt`: dayWord(), whenLabel(), MyTeamsRows(), RowCard(), LeagueChip(), ChipGap()
-- `SportsOtherFeeds.kt`: OtherFeeds
 - `SportsPageLists.kt`: prepareSportsPages(), sportsPageFor(), SportsPageQuery, DaySections, SportsPageData, SportsPageLists
 - `SportsPickedChannels.kt`: SportsPickedChannels
 - `SportsPicker.kt`: SportsPicker(), ExcludedGuideTitlesDialog(), SportsListingSourceChoices()
