@@ -78,7 +78,7 @@ what's left to do on the new base.
   - [x] Unused resources: 344 strings in every language, 9 drawables, 4 raw icons (`48be114`). None belongs to a
         feature the move lost (each checked against our code before the move).
   - [x] Unused imports: 743 in 192 files (detekt, `f0a2471`).
-  - [ ] In each package's pass (detekt, Dec 9): 4 unused private classes, 45 unused private functions, 85 unused
+  - [x] In each package's pass (detekt, Dec 9): 4 unused private classes, 45 unused private functions, 85 unused
         private properties, 185 unused parameters. All are unused in NuvioPlusIPTV's code or ours before the move
         too, so none is a call the merge lost.
     - [x] Our files, Dec 14 (detekt 1.23.8 again, then a scan for internal/public declarations nothing names):
@@ -94,7 +94,7 @@ what's left to do on the new base.
           injected constructor parameters nothing uses, and properties set by a call. About 50; not worth the risk. Dec 15: decided, left as they are.
 - [x] Step 5: large files split again, to under 1,500 lines (149 files were over 800 on Dec 9). See "Files to
       split next" in the Handoff section. Done Dec 15: every file over 1,500 is split or listed under Exceptions.
-- [ ] Steps 6 to 9 as written below, against the new code.
+- [ ] Steps 6 to 9 as written below, against the new code. Dec 15: Steps 7, 8 and 9 done; Step 6 (UI) is what is left.
 - [x] Unit tests: get the full run back to green (failures from before the move are listed below). Dec 9: 5,214 run, all pass, 1 skipped.
 - [x] Unit tests again after the beta.6.2 update (Dec 10): the test sources stopped compiling, so nothing ran. Dec 13:
       compiling again (`86a9cbf`), test heap fixed (`8f23898`); 5,784 run, 40 fail in 23 classes, 2 skipped,
@@ -461,7 +461,8 @@ fix and more).
 - [x] Decide what happens to `apply-livetv-kit.yml` (unpacks an uploaded Live TV kit zip over the repo): deleted Dec 14 (Step 7).
 - [x] Upstream watch for fixes to copy by hand: a weekly scheduled task (newell00, Sundays 6:41 PM Eastern) lists new
       Nuvio One and Nuvio + IPTV releases and commits, whether we have each, and how hard it is to bring over.
-- [ ] Point that upstream watch at `1.2.5` once it is the main branch.
+- [x] Point that upstream watch at `1.2.5` once it is the main branch. Decided Dec 15: `dev` stays the default
+      branch, so the watch stays on `dev`; nothing to change.
 
 ## Step 3: Baseline
 
@@ -946,14 +947,15 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         error messages, nothing on screen.
   - [x] Sports strings that need a space at an end were unquoted, so Android dropped it ("Next:v North
         Carolina"): quoted in English and Polish (`7777744b9`). Upstream has one more (`strings.xml`
-        `error_state_prefix_no_supported_metadata`): left alone.
+        `error_state_prefix_no_supported_metadata`): quoted in all 33 languages that end it with a space (Dec 15, `88638cab2`).
     Note: unit tests run without the app's resources, so a test that reaches a new `getString` needs a
     context that answers it (see `AdaptiveLiveSourceEligibilityTest`). `SportsProbeQueueTest` failed once in
     the Dec 13 full run and passed alone: a flake, like `LiveTvMenuProfilePreferencesTest`.
-    Upstream (Nuvio One), left alone: `ContinueWatchingAiringRulesTest` "excludes future mid-season episodes"
-    fails every evening in US time zones. A date-only release ("2026-12-14") is read as midnight UTC, so after
-    7 PM Eastern "tomorrow's" episode counts as aired (`isEpisodeReleaseAired`, `parseExplicitReleaseInstant`).
-    The same rule may show a not-yet-aired episode as out on Continue Watching in the evening; worth reporting.
+    Fixed Dec 15 (upstream, NuvioTV dev has it too): `ContinueWatchingAiringRulesTest` "excludes future mid-season
+    episodes" failed every evening in US time zones. A date-only release ("2026-12-14") was read as midnight UTC,
+    so after 7 PM Eastern tomorrow's episode counted as out, on Continue Watching too. Plain dates now start at the
+    viewer's local midnight (`parseEpisodeReleaseInstant`, `c876f1cd0`); NuvioTV's test for the UTC rule and three
+    others are changed to match (`7bdd39e5f` to `4968e20f2`), and pass in New York, Los Angeles and Tokyo time.
   - [x] Batch 5 (Dec 13). A wider search (any capitalised literal, one-word labels too) found screens marked done
         above that still had much fixed English: Recordings (114 strings, new `strings_iptv_recordings_ui.xml`; the
         day and length helpers now take a Context, the player's "Up next" gets one from `LiveTvRepository.localeContext()`),
@@ -1046,7 +1048,8 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
       so they stay for the merge policy. Ours and kept: `CLAUDE.md`, `LAUNCHER_RULES.md`, `PRIVACY.md`.
 - [x] Workflows (Dec 14): the three that had never run are deleted (`fce28ed82`): `apply-livetv-kit` (its kit zip is
       gone), `setup-live-tv-issues` (one-time setup), `release-livetv-update` (replaced by `release.yml`). The rest run.
-- [ ] `docs/INDEX.md` and `docs/MAP.md` match the final layout.
+- [x] `docs/INDEX.md` and `docs/MAP.md` match the final layout. Dec 15: MAP regenerated and checked; every file
+      and folder INDEX names exists.
   - [x] Dec 14: INDEX gains the `mobile/` package, the phone layout and colour rows, the smaller `livetv/` packages and
         today's string files. MAP is generated and CI checks it. Check both again at the end of the clean-up.
 - [x] Root folders that aren't part of the build (Dec 14): `design/` went with the Music mock-up. `org/` (a libtorrent4j
@@ -1101,7 +1104,13 @@ split comes after Step 5, whose file splits show where the module boundaries are
 - [x] Turn off Android build features nothing uses (AIDL, RenderScript, shaders, BuildConfig in modules that don't read it).
       BuildConfig is off in `youtubeapi` and `mediaserviceinterfaces`, which never read it (`sharedutils` does, and
       keeps it). AIDL, RenderScript and shaders were already off: Android Gradle Plugin 8 turns them off by default.
-- [ ] Feature modules: split `app` into modules (`livetv`, `player`, `music`, `youtube`, `launcher`, shared `core` and `ui`), so a change recompiles only its module and modules compile in parallel.
+- [x] Feature modules: split `app` into modules (`livetv`, `player`, `music`, `youtube`, `launcher`, shared `core` and `ui`), so a change recompiles only its module and modules compile in parallel.
+      Decided Dec 15: not split. A one-file change now builds in 95 s (Kotlin 12 s, KSP 18 s, dexing 11.5 s, the
+      rest fixed costs), so modules could save about 20 s. Against that, the code depends on itself in loops:
+      `livetv` imports `ui` 227 times and the rest of the app reaches into `livetv` 571 times; `launcher` and
+      `youtube` both use `livetv`. Splitting means untangling upstream files, and NuvioTV's changes would then land
+      in moved files at every merge. Music (103 files, 24 references from outside) is the only clean candidate,
+      and too small to matter.
 
 ## Step 9: Finding and reusing code
 
@@ -1119,11 +1128,15 @@ without reading whole files. Most of the saving comes from Step 5's file splits:
 - [x] `CLAUDE.md` points to the catalog: check it before writing a new helper or component.
       Dec 14 (`9b795fd9f`), and to the package guides.
 - [x] A check that fails when a file goes past the limit (800, 1,500 since Dec 15), so the splits from Step 5 stay split.
+      Dec 15: now every Kotlin and Java file, the base's included (Step 5 is done). The 13 still past 1,500 are
+      the Exceptions, recorded in `scripts/file_size_baseline.txt` so they can't grow.
       Dec 14: `gen_map.py --check` (CI's Code map step, the quick check) fails when a file of ours passes 800 lines
       or one of the 26 already past it grows (`scripts/file_size_baseline.txt`; `--sizes-update` after a split).
       Files that came with the base aren't checked yet: 134 of them are past 800, and Step 5 splits them.
       Add them once Step 5 is done.
-- [ ] A per-module check that compiles and tests only what changed (needs Step 8's modules). Until then, `scripts/launcher_quick_check.sh` compiles the whole app.
+- [x] A per-module check that compiles and tests only what changed (needs Step 8's modules). Until then, `scripts/launcher_quick_check.sh` compiles the whole app.
+      Dec 15: not needed, since there are no modules (Step 8). The quick check stays; Gradle's build cache
+      and incremental Kotlin already recompile only what a change touches.
 
 ---
 
@@ -1350,17 +1363,19 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] Focus not shown: setup's last page ("Almost there"), "Continue to sign in" has focus but looks unfocused
       (grey, where the other setup buttons turn white). Fixed `24e7057`, checked on the emulator. Same commit: refused
       focus requests counted as taken in 25 places (Compose 1.8+ returns false), now `tryRequestFocus()`.
-- [ ] Grid Home after leaving Settings: no visible focus. Checked Dec 13: focus is on the hero carousel, which
-      takes focus but draws none (`HeroCarousel.kt`, same in NuvioTV dev). Upstream; report rather than patch.
+- [x] Grid Home after leaving Settings: no visible focus. Checked Dec 13: focus is on the hero carousel, which
+      takes focus but draws none (`HeroCarousel.kt`, same in NuvioTV dev). Dec 15 (`aa85c3bab`, `08c57ebcc`): the
+      carousel draws the theme's focus ring when asked, and Grid Home asks; Classic and Modern unchanged.
 - [x] (`fd9acdc`) Grid Home: the top bar (gear, bell, score) could not be reached by remote; Up from the hero went to
       the profile button and Right went back into the hero. Up from the hero now enters the top bar.
 - [x] (`a3b750f63`) Grid Home: the top bar was drawn over the posters as the grid scrolled. It now fades out while
       the grid is scrolled and comes back at the top or on focus. Classic got the same two fixes in `e231bc8fc`.
 - [x] Settings pages (e.g. Layout): the content list's scroll arrows sit over the first/last row's text. Upstream
       `SettingsScrollIndicators.kt`, same in NuvioTV; the sidebar got its own strip in `6703078`. Dec 15: moved to Step 6 (one look for panels).
-- [ ] Upstream (NuvioTV has it too): `runCatching { requestFocus() }.isSuccess` in ContinueWatchingSection,
+- [x] Upstream (NuvioTV has it too): `runCatching { requestFocus() }.isSuccess` in ContinueWatchingSection,
       GridContinueWatchingSection, CollectionRowSection, CalendarDayPanel, LibraryScreen, LibraryListDialogs,
-      PlayerScreen, EpisodesSidePanel, StreamInfoOverlay, SearchScreen. Worth reporting to NuvioTV rather than patching.
+      PlayerScreen, EpisodesSidePanel, StreamInfoOverlay, SearchScreen. Dec 15: all 15 now `tryRequestFocus()`
+      (`167aaa051` to `16b80d32b`, one commit per file; PlayerScreen's was in PlayerDialogs after the split).
 - [x] (`6703078`) Settings sidebar: the scroll hint arrows (up/down chevrons) are drawn over the first and last item's text
       ("VPN profiles", "Integrations", "Advanced", "Playback").
 - [x] (`a527dea`) Calendar: a faded copy of the hero title ("Kentucky") shows through the tab row between "Airing today" and "Following".
@@ -1368,11 +1383,16 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] OneTube: the tab row's scroll arrow sits on top of the last tab ("Chan…"). Left as is for now: it is the
       "more this way" cue used on every OneTube row, over a tab the screen edge already cuts. A design call. Dec 15: moved to Step 6 (one look for panels).
 - [x] (`46a64dd`) Settings → Remote & Buttons: row title cut off ("Foreground only — enable Accessibility Service for gl…").
-- [ ] Upstream: Beast Games S3 E1: Home says "Airs Wed Dec 16", the details page's episodes "Airs December 15, 2026"
-      (time zone?). `AirDateUtils.kt` is the same as NuvioTV's, so left alone (merge policy).
-- [ ] Upstream (Nuvio One): dead-link dialog says the link "stopped after a few minutes" when it played about 8
+- [x] Upstream: Beast Games S3 E1: Home says "Airs Wed Dec 16", the details page's episodes "Airs December 15, 2026"
+      (time zone?). Cause: the add-on sends a day as midnight UTC, the evening before in America. NuvioTV reads
+      midnight UTC as a real time on purpose (US evening shows are 00:00Z), so the parser stays. Dec 15
+      (`a8eb3aea7`, `6537b4b09`, `08d2361f2`): when the add-on's value is exactly midnight UTC and our Calendar has
+      the episode, its TVmaze air time is used (`CalendarHomeFeed.releaseFor`). Checked: Home "Airs Tomorrow",
+      details Episodes 1 to 3 "Airs December 16, 2026", also right after a cold start.
+- [x] Upstream (Nuvio One): dead-link dialog says the link "stopped after a few minutes" when it played about 8
       seconds. `DeadLinkOverlay` and `dead_link_body` are Nuvio One's; the card shows when the link's whole length
-      is short (`PlaybackLinkCheck.onDuration`). Left alone (merge policy).
+      is short (`PlaybackLinkCheck.onDuration`). Dec 15 (`de858fac4`): it now says the video is much shorter than
+      the title should be.
 - [x] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup. Dec 15: moved to Step 6 (D-pad focus and one look for panels).
 - [x] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
       Decided Dec 14: open Home on the first content row. Done (`HomeStartRow.kt`): the start row skips Live TV
@@ -1452,6 +1472,11 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 | 2026-12-15 | 3 | Screenshot set: Home Classic and the stream list added | this commit |
 | 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
+| 2026-12-15 | 5 | Upstream bugs fixed in the fork: Grid Home hero focus, refused focus requests, episode air dates from the Calendar, dead-link wording, plain dates at local midnight, a lost space in 33 languages | this commit |
+| 2026-12-15 | 2 | Upstream watch stays on `dev`, the default branch | this commit |
+| 2026-12-15 | 7 | INDEX and MAP checked against the final layout | this commit |
+| 2026-12-15 | 8 | Feature modules: decided not to split (about 20 s to gain, loops between packages, merge cost) | this commit |
+| 2026-12-15 | 9 | File-size check covers every source file; per-module check not needed without modules | this commit |
 | 2026-12-15 | 1 | newell00's fixes: update banner taps on a phone cherry-picked; the other two already fixed or not needed | this commit |
 | 2026-12-15 | 5 | Step 5 file splits done: entries under 1,500 lines or under Exceptions closed | this commit |
 | 2026-12-15 | 5 | Live TV playback controller: player listener into its own file (1,732 to 1,420 lines) | this commit |
