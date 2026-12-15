@@ -299,7 +299,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `TMDB_API_KEY` stay private, one copy per file, as `TmdbService` and `MetaPreviewEnricher` have their own. Left:
       `fetchEnrichment` (mocked by `HomeEnrichmentRetryTest`) and the shared helpers.
 - [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
-- [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,777)
+- [x] `ui/screens/collection/FolderDetailViewModel.kt` (1,777; 1,780 by Dec 15). Dec 15 on `1.2.6-splits`: 1,780 to 213
+      lines; 42 methods moved unchanged to extension functions in `FolderDetailViewModelLoad`, `Layout`, `Paging`,
+      `FocusState`, `Sources`, `Preview` (88 to 515 lines). Left: state and constructor.
 - [x] `ui/screens/stream/StreamScreen.kt` (1,724; 1,748 by Dec 15). Dec 15 on `1.2.6-splits`: 1,748 to 554 lines; its
       backdrop, side sections, list (with loading/error/empty states) and stream card moved unchanged to
       `StreamScreenBackdrop`, `Sections`, `List`, `Card`. Left: the `StreamScreen` composable.
@@ -1391,6 +1393,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Folder detail view model: 42 methods into six files (1,780 to 213 lines) | this commit |
 | 2026-12-15 | 5 | Stream screen: parts into four files (1,748 to 554 lines) | this commit |
 | 2026-12-15 | 5 | Plugin screen: parts into three files (1,707 to 352 lines) | this commit |
 | 2026-12-15 | 5 | TMDB metadata service: 28 methods into five files, types into one (1,849 to 712 lines) | this commit |

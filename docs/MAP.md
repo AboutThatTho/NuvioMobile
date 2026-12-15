@@ -614,11 +614,15 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/stream
 
 - `StreamBestPick.kt`: StreamBestPickViewModel, StreamBestPickCard()
+- `StreamScreenBackdrop.kt`: StreamBackdrop()
 - `StreamScreenBadges.kt`: updateUiStateIfChanged(), scheduleStreamBadgePresentation()
+- `StreamScreenCard.kt`: StreamCard(), PlayerChoiceDialog()
 - `StreamScreenExternal.kt`: getResumePositionMs(), launchExternalPlayer(), launchExternalPlayerPrepared(), abortExternalHandoff(), fetchSubtitlesForExternalPlayer(), buildScrobbleItem(), buildCurrentMediaScrobbleItem()
 - `StreamScreenFilter.kt`: arrangeUsenetOutcomes(), filterByAddon(), viewOf(), scheduleListOrder(), expandFilteredStreamsIfNeeded(), abandonPendingUsenetPlayback()
+- `StreamScreenList.kt`: LoadingState(), ErrorState(), EmptyState(), StreamsList()
 - `StreamScreenPlayback.kt`: rememberPlayedPlugin(), onInternalPlayerLaunching(), isExternalPlayerActive(), isExternalPlayerAutoLaunch(), isAutoNextContinuationAborted(), consumeAbortedAutoNextContinuation(), dismissExternalAutoNextOverlay(), onHostStopped(), prefetchTopUsenet(), stopExternalPlayerTracking(), +7
 - `StreamScreenResolve.kt`: resolveStreamForPlayback(), resolveForPlayback(), resolveAutoPlayStreamForPlayback(), prepareServerStream(), resolveYouTubeStreamForPlayback(), onPlaybackErrorShown(), preparePlayback(), preparePlaybackForStream()
+- `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
 - `StreamScreenSourceChips.kt`: shouldAttemptEmbeddedMetaStreamLookup(), updateSourceChipsForFetchStart(), updateSourceChipsForEmbedded(), mergeSourceChipStatuses(), noteOnDemandOnly(), markRemainingSourceChipsAsError(), scheduleErrorChipRemoval(), getEmbeddedStreamsFromMeta(), loadMissingMetaDetailsIfNeeded(), extractRuntimeMinutes()
 
 ## tv/ui/util
@@ -3180,6 +3184,12 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionManagementViewModel.kt`: ImportMode, CollectionManagementUiState, CollectionManagementViewModel
 - `FolderDetailScreen.kt`: FolderDetailScreen()
 - `FolderDetailViewModel.kt`: FolderDetailUiState, FolderTab, FolderDetailGridFocusState, TRAILER_PREVIEW_DEBOUNCE_MS, FolderDetailViewModel, filteredForRelease()
+- `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
+- `FolderDetailViewModelLayout.kt`: rebuildAllTab(), rebuildFollowLayoutState()
+- `FolderDetailViewModelLoad.kt`: observeWatchedStatusCombined(), loadFolder()
+- `FolderDetailViewModelPaging.kt`: onFocusedRowChanged(), scheduleMdbBatchPrefetch(), roundRobinMerge(), loadSourceForTab(), loadAddonCatalogForTab(), loadMoreItems(), loadMoreForCatalog()
+- `FolderDetailViewModelPreview.kt`: onItemFocused(), requestTrailerPreview(), beginTrailerHandoff(), extractYear(), publishEnrichedPreview(), updateItemInTabs(), scrollToTop(), preloadAdjacentItem()
+- `FolderDetailViewModelSources.kt`: loadTmdbSourceForTab(), loadTraktSourceForTab(), buildAddonTabLabels(), buildTmdbTypeLabel(), buildTraktTypeLabel(), buildTmdbSourceKey(), buildTraktSourceKey(), buildCatalogExtraArgs()
 
 ## tv/ui/screens/detail
 
@@ -3631,10 +3641,6 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamProviderGrouping.kt`: groupStreamsByProvider(), streamProviderHeader()
 - `StreamResumeProgress.kt`: streamResumeProgress()
 - `StreamScreen.kt`: StreamScreen()
-- `StreamScreenBackdrop.kt`: StreamBackdrop()
-- `StreamScreenCard.kt`: StreamCard(), PlayerChoiceDialog()
-- `StreamScreenList.kt`: LoadingState(), ErrorState(), EmptyState(), StreamsList()
-- `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
 - `StreamScreenUiState.kt`: StreamScreenUiState, StreamScreenEvent, SharedStream
 - `StreamScreenViewModel.kt`: TAG, STREAM_FILTER_PAGE_SIZE, StreamScreenViewModel, badgeMergeKey(), StreamPlaybackInfo, DebridResolveFailure, playbackUrlFor(), formatSpeed(), formatMB()
 
