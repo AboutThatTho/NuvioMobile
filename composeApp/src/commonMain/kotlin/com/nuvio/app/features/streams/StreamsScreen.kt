@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Download
@@ -134,6 +135,8 @@ fun StreamsScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     downloadMode: Boolean = false,
+    /** Opens the show's page (all its seasons and episodes), or the movie's details; null hides the button. */
+    onOpenShow: (() -> Unit)? = null,
 ) {
     val useNativeNavigation = LocalUseNativeNavigation.current
     val repositoryState by StreamsRepository.uiState.collectAsStateWithLifecycle()
@@ -382,6 +385,30 @@ fun StreamsScreen(
                 containerColor = MaterialTheme.colorScheme.background.copy(alpha = 0.45f),
                 contentColor = MaterialTheme.colorScheme.onBackground,
             )
+            if (onOpenShow != null) {
+                Row(
+                    modifier = Modifier
+                        .height(40.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(MaterialTheme.colorScheme.background.copy(alpha = 0.45f))
+                        .clickable(onClick = onOpenShow)
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ListAlt,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Text(
+                        text = if (isEpisode) "All episodes" else "Details",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                }
+            }
         }
 
 

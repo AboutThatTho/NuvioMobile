@@ -53,6 +53,7 @@ import com.nuvio.app.features.streams.StreamsUiState
 import com.nuvio.app.features.streams.YouTubeStreamResolver
 import com.nuvio.app.features.watchprogress.WatchProgressRepository
 import com.nuvio.app.navigation.*
+import com.nuvio.app.core.ui.PlatformBackHandler
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import nuvio.composeapp.generated.resources.*
@@ -1073,6 +1074,36 @@ internal fun StreamDestination(
             ?.let { SharedStream(label = sharedLabel, stream = it.toStreamItem()) }
     }
 
+    // The show's page (every season and episode), so links opened straight from Home or Continue
+    // Watching can still reach the rest of the show. Back from an episode's links goes there too,
+    // unless the links were opened from that page, where Back already returns to it.
+    val showPage = remember(route.launchId) {
+        val metaType = launch.parentMetaType ?: launch.type
+        val metaId = launch.parentMetaId?.takeIf { it.isNotBlank() }
+            ?: launch.videoId.takeIf { launch.seasonNumber == null }
+        metaId
+            ?.takeIf { launch.seasonNumber != null || it.startsWith("tt") || it.startsWith("tmdb:") }
+            ?.let { DetailRoute(type = metaType, id = it, title = launch.title) }
+    }
+    val openedFromShowPage = remember(route.launchId) {
+        val routes = navController.routes
+        val index = routes.indexOfLast { it == route }
+        index > 0 && routes[index - 1] is DetailRoute
+    }
+    val openShow: (() -> Unit)? = showPage?.let { page ->
+        {
+            if (navController.currentRoute == route) {
+                if (openedFromShowPage) {
+                    onBack()
+                } else {
+                    navController.navigate(page) { popUpTo<StreamRoute> { inclusive = true } }
+                }
+            }
+        }
+    }
+    val backToShow = openShow?.takeIf { launch.seasonNumber != null && !openedFromShowPage }
+    PlatformBackHandler(enabled = backToShow != null) { backToShow?.invoke() }
+
     Box(modifier = Modifier.fillMaxSize()) {
         CompositionLocalProvider(
             LocalStreamHighlight provides streamHighlight,
@@ -1115,7 +1146,8 @@ internal fun StreamDestination(
                         forceInternal = !openExternally,
                     )
                 },
-                onBack = onBack,
+                onBack = backToShow ?: onBack,
+                onOpenShow = openShow,
                 modifier = Modifier.fillMaxSize(),
             )
         }
