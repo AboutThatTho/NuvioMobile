@@ -30,6 +30,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -70,8 +72,14 @@ class LiveTvPreferences @Inject internal constructor(
         publish()
     }
 
+    /** The stores and the background jobs started below run here; [close] stops them all (tests). */
+    private val background = CoroutineScope(Dispatchers.IO + SupervisorJob())
+
+    /** Stops the stores and background jobs and waits for them. The app's instance lives as long as the app; tests call this before deleting its folder. */
+    internal suspend fun close() = background.coroutineContext.job.cancelAndJoin()
+
     internal val rawStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
+        scope = background,
         produceFile = { context.preferencesDataStoreFile("live_tv") }
     )
 
@@ -82,7 +90,7 @@ class LiveTvPreferences @Inject internal constructor(
      * kept apart so saving it doesn't rewrite and re-read the main settings every time.
      */
     internal val deviceStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
+        scope = background,
         produceFile = { context.preferencesDataStoreFile("live_tv_device") }
     )
 
@@ -484,17 +492,17 @@ class LiveTvPreferences @Inject internal constructor(
                 profile, playlists.first(), userState.first(), settings.first()
             )
         }
-        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+        background.launch {
             runCatching { turnOnPlaylistGroupsOnce() }
         }
-        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+        background.launch {
             runCatching { mergeProfilePlaylistsOnce() }
         }
-        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+        background.launch {
             profileManager.activeProfileId.collect { id -> runCatching { seedProfile(id) } }
         }
         // Keeps the matched-profiles list current (it also arrives with a cloud restore).
-        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+        background.launch {
             runCatching { store.data.collect { groupsOf(it) } }
         }
     }
