@@ -1446,9 +1446,15 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
       Again Dec 14 (1 of 5 full runs), passing on its own: a timing race in the test, worth a fix with the test pass.
 - [x] (`e52c2e111`) Guide display panel: the "Background color" row looked misaligned. It was cut off by the
       list's fixed height; the list now fades at the bottom edge while there is more below.
-- [ ] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
+- [x] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
       (FileNotFoundException, its DataStore file locked by another reader), passed 3 times on its own. Again Dec 13
-      ("menu choices made on one profile…", same exception); passed 3 more times on its own. Dec 15: failed again once (same Windows file lock), passes on Linux CI. Windows only; left.
+      ("menu choices made on one profile…", same exception); passed 3 more times on its own. Dec 15: failed again once (same Windows file lock), passes on Linux CI.
+      Fixed Dec 15: `LiveTvPreferences` started its stores and five background jobs on scopes nothing stopped, so
+      every test's instance kept running, holding files in folders tear-down was deleting (Windows can't delete or
+      replace an open file) and crowding the next test. One scope now, with `close()`; the 11 test classes that
+      create one close it before deleting the folder. `LiveTvSetupChangesTest` (the same cause: its setup sometimes
+      missed a 5 s wait for that background migration) now runs the migration itself. 8 runs of all Live TV tests
+      (one hit the old setup wait, before its change) and 10 runs of the data, Stalker and sync tests: all pass.
 - [x] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong. Dec 15: done, all pass.
 
 **StrictMode report** (Dec 13, test app, first minute from a cold start to Home; 29 disk violations, no network):
@@ -1487,6 +1493,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 | 2026-12-15 | 3 | Screenshot set: Home Classic and the stream list added | this commit |
 | 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
+| 2026-12-15 | 5 | Flaky Live TV settings tests: one stoppable scope in `LiveTvPreferences`, closed by every test | this commit |
 | 2026-12-15 | 6 | Guide: only the rows whose focus changed re-run on a key press (209 to 84 runs in the test) | this commit |
 | 2026-12-15 | 6 | Recomposition counts on Home, the guide and the player (Perfetto composition tracing); one guide fix found | this commit |
 | 2026-12-15 | 6 | Theme rules written (`docs/THEME.md`): Nuvio theme, launcher menu style for every menu; rules for people and AI tools in `CLAUDE.md`, `AGENTS.md` | this commit |
