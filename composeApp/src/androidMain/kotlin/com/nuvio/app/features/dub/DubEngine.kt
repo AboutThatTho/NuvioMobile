@@ -325,7 +325,7 @@ internal object DubEngine {
                         vocabJson = DubModels.path(context, "pocket-vocab.json"),
                         tokenScoresJson = DubModels.path(context, "pocket-token_scores.json"),
                     ),
-                    numThreads = 2,
+                    numThreads = 3,
                 ),
             ),
         )
@@ -438,6 +438,25 @@ internal class DubSession(
     private var capture: DubCapture? = null
     private val worker = Thread({ run() }, "NuvioDub").apply { priority = Thread.NORM_PRIORITY - 1 }
 
+    /** A line understood (text, speaker, voice sample), waiting to be spoken in English. */
+    private class PendingLine(
+        val startUs: Long,
+        val lineEndUs: Long,
+        val text: String,
+        val speaker: Int,
+        val reference: FloatArray,
+        val clean: FloatArray,
+        val subtitled: Boolean,
+        val began: Long,
+    )
+    // Two stages at once: while one line is being spoken in English, the next is already being
+    // understood, so the dub keeps up instead of falling behind and going quiet.
+    private val voiceQueue = java.util.concurrent.ArrayBlockingQueue<PendingLine>(4)
+    @Volatile private var voiceGeneration = 0
+    private val voiceWorker = Thread({ runVoices() }, "NuvioDubVoice").apply { priority = Thread.NORM_PRIORITY - 1 }
+    @Volatile private var voiceMs = 0L
+    @Volatile private var voiced = 0
+
     // Recent sound, to take voice samples a little wider than a line.
     private val historyRate = DubEngine.RATE
     private val history = FloatArray(historyRate * 240)
@@ -448,12 +467,12 @@ internal class DubSession(
     private val usedCues = HashSet<Long>()
 
     private val speakers = ArrayList<Speaker>()
-    private var heard = 0
-    private var lines = 0
-    private var late = 0
-    private var fromSubtitles = 0
-    private var totalMs = 0L
-    private var lastLine: String? = null
+    @Volatile private var heard = 0
+    @Volatile private var lines = 0
+    @Volatile private var late = 0
+    @Volatile private var fromSubtitles = 0
+    @Volatile private var totalMs = 0L
+    @Volatile private var lastLine: String? = null
 
     fun start(positionMs: Long) {
         playheadUs = positionMs * 1_000L
@@ -467,6 +486,8 @@ internal class DubSession(
         capture?.release()
         capture = null
         worker.interrupt()
+        voiceWorker.interrupt()
+        voiceQueue.clear()
     }
 
     /** Where you are now. Seeking outside what's been read starts reading again there. */
@@ -513,6 +534,7 @@ internal class DubSession(
         }
         var vad: Vad? = null
         try {
+            voiceWorker.start()
             vad = Vad(config = brain.vadConfig)
             startCapture(playheadUs)
             DubEngine.update { it.copy(phase = DubEngine.Phase.Preparing, message = "Listening ahead…") }
@@ -523,6 +545,8 @@ internal class DubSession(
                 val restart = restartAtUs
                 if (restart >= 0) {
                     restartAtUs = -1L
+                    voiceGeneration++
+                    voiceQueue.clear()
                     vad.reset()
                     vadOriginUs = Long.MIN_VALUE
                     startCapture(restart)
@@ -567,6 +591,30 @@ internal class DubSession(
             DubEngine.update { it.copy(phase = DubEngine.Phase.Error, message = "AI dub stopped: ${error.message ?: error.javaClass.simpleName}") }
         } finally {
             runCatching { vad?.release() }
+            voiceWorker.interrupt()
+            runCatching { voiceWorker.join(4_000L) }
+            DubEngine.releaseBrain()
+        }
+    }
+
+    /** Stage two: speaks each understood line in English, in its speaker's voice. */
+    private fun runVoices() {
+        val brain = try { DubEngine.acquireBrain() } catch (_: Throwable) { return }
+        try {
+            while (!stopped) {
+                val line = voiceQueue.take()
+                val generation = voiceGeneration
+                try {
+                    speak(brain, line, generation)
+                } catch (error: InterruptedException) {
+                    throw error
+                } catch (error: Throwable) {
+                    Log.w(TAG, "Voice failed", error)
+                }
+            }
+        } catch (_: InterruptedException) {
+            // stopped
+        } finally {
             DubEngine.releaseBrain()
         }
     }
@@ -714,37 +762,54 @@ internal class DubSession(
             }
         }
 
+        // 4–6 happen on the voice thread, while this one moves on to the next line.
+        val queued = PendingLine(startUs, lineEndUs, text, speaker.id, reference, clean, cue != null, began)
+        while (!stopped && restartAtUs < 0 && !voiceQueue.offer(queued, 200, TimeUnit.MILLISECONDS)) {
+            // The voice thread is busy: wait, but drop the line if it can no longer be ready in time.
+            if (lineEndUs < playheadUs + 1_500_000L) { late++; return }
+        }
+    }
+
+    private fun speak(brain: DubEngine.Brain, line: PendingLine, generation: Int) {
+        // Still worth saying? Not if it would only be ready after it's been said.
+        val typicalVoiceUs = if (voiced > 0) min(voiceMs * 1_000L / voiced, 8_000_000L) else 1_500_000L
+        if (line.lineEndUs < playheadUs + typicalVoiceUs + 200_000L) { late++; return }
+        val began = SystemClock.elapsedRealtime()
+
         // 4. Say it in English in that voice.
         val generated = brain.tts.generateWithConfig(
-            text,
+            line.text,
             GenerationConfig(
-                referenceAudio = reference,
+                referenceAudio = line.reference,
                 referenceSampleRate = DubEngine.RATE,
                 numSteps = quality().steps,
                 extra = mapOf("temperature" to "0.6"),
             ),
         )
-        if (generated.samples.isEmpty() || stopped) return
+        if (generated.samples.isEmpty() || stopped || generation != voiceGeneration) return
         var voice = DubDsp.trimSilence(generated.samples, generated.sampleRate)
 
         // 5. Fit it to the original line: a little faster if it runs long (up to 35%).
-        val slotUs = (lineEndUs - startUs) + 350_000L
+        val slotUs = (line.lineEndUs - line.startUs) + 350_000L
         val voiceUs = voice.size * 1_000_000L / generated.sampleRate
         if (voiceUs > slotUs) {
             val factor = min(voiceUs.toFloat() / slotUs, 1.35f)
             voice = DubDsp.timeStretch(voice, generated.sampleRate, factor)
         }
 
-        // 6. As loud as the original voice was (a shout stays a shout).
-        val original = DubDsp.speechLevel(clean, DubEngine.RATE).coerceAtLeast(0.01f)
+        // 6. As loud as the original voice was (a shout stays a shout), a touch above it so it leads.
+        val original = DubDsp.speechLevel(line.clean, DubEngine.RATE).coerceAtLeast(0.01f)
         val spoken = DubDsp.speechLevel(voice, generated.sampleRate).coerceAtLeast(0.005f)
-        val gain = (original / spoken * 1.15f).coerceIn(0.25f, 4f)
+        val gain = (original / spoken * 1.3f).coerceIn(0.3f, 4f)
 
-        totalMs += SystemClock.elapsedRealtime() - began
-        DubTimeline.add(DubLine(startUs, lineEndUs, voice, generated.sampleRate, gain, speaker.id, text))
+        val now = SystemClock.elapsedRealtime()
+        voiceMs += now - began
+        voiced++
+        totalMs += now - line.began
+        DubTimeline.add(DubLine(line.startUs, line.lineEndUs, voice, generated.sampleRate, gain, line.speaker, line.text))
         lines++
-        lastLine = text
-        Log.i(TAG, "line ${lines}: ${(startUs / 1000)}ms speaker ${speaker.id} ${SystemClock.elapsedRealtime() - began}ms ${if (cue != null) "subs" else "whisper"}")
+        lastLine = line.text
+        Log.i(TAG, "line ${lines}: ${(line.startUs / 1000)}ms speaker ${line.speaker} ${now - line.began}ms (voice ${now - began}ms) ${if (line.subtitled) "subs" else "whisper"} ahead ${(line.startUs - playheadUs) / 1000}ms")
         if (lines == 1) {
             android.os.Handler(android.os.Looper.getMainLooper()).post {
                 com.nuvio.app.core.ui.NuvioToastController.show("AI English dub on · voices ready", 3_000L)

@@ -60,7 +60,7 @@ internal object DubVoicePlayer {
     /** A first guess at the output's delay; the timestamps correct it. */
     private const val START_LATENCY_US = 80_000L
     /** How much the original is turned down under an English line (libmpv turns everything down). */
-    private const val DUCK = 0.32f
+    private const val DUCK = 0.12f
 
     @Volatile private var engaged = false
     private var thread: Thread? = null

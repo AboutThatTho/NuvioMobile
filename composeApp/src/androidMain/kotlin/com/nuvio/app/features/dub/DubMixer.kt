@@ -35,7 +35,7 @@ internal object DubTimeline {
     /** Opening and ending songs: leave the original alone. */
     @Volatile var suppressed = false
     /** How strongly the original voices are turned down under the dub (0..1). */
-    @Volatile var duckDepth = 0.88f
+    @Volatile var duckDepth = 0.96f
 
     @Synchronized
     fun add(line: DubLine) {
@@ -61,8 +61,10 @@ internal object DubTimeline {
 /**
  * In ExoPlayer's audio output: turns the original dialogue down while an English line plays and
  * mixes the English voice in, sample-accurately at the line's media time (so it follows pauses,
- * seeks and speed changes). Stereo: the voice band of the centre (mid) is lowered, so music and
- * effects stay. 5.1 and up: the centre channel, where dialogue lives, takes the dub.
+ * seeks and speed changes). Stereo: everything above the bass in the centre (mid), where voices
+ * sit, drops by about 28 dB and the sides by half, so the original voices give way while the
+ * music's low end and width stay. 5.1 and up: the centre channel, where dialogue lives, takes
+ * the dub and the fronts come down partway.
  */
 internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
     private var channels = 0
@@ -72,8 +74,9 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
     private var pendingIn: ByteBuffer? = null
     private var pendingOut: ByteBuffer? = null
     private var scratch: ByteBuffer? = null
-    private val highPass = DubBiquad()
-    private val lowPass = DubBiquad()
+    // Below ~160 Hz (bass, rumble, music's low end) the original stays; voices sit above it.
+    private var lowAlpha = 0f
+    private val low = FloatArray(8)
     private var duck = 0f
     private var idle = true
     private val clock = com.nuvio.app.features.audiosync.PcmTimestampTracker()
@@ -85,10 +88,8 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
         channels = if (pcm) inputFormat.channelCount else 0
         sampleRate = if (pcm) inputFormat.sampleRate else 0
         float = inputFormat.pcmEncoding == C.ENCODING_PCM_FLOAT
-        if (pcm) {
-            highPass.highPass(sampleRate, 220.0)
-            lowPass.lowPass(sampleRate, 4200.0)
-        }
+        if (pcm) lowAlpha = (1.0 - kotlin.math.exp(-2.0 * Math.PI * 160.0 / sampleRate)).toFloat()
+        low.fill(0f)
         pendingIn = null
         pendingOut = null
         clock.reset()
@@ -160,9 +161,8 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
             return null
         }
         if (idle) {
-            // Coming back from untouched audio: start the voice-band filters fresh.
-            highPass.reset()
-            lowPass.reset()
+            // Coming back from untouched audio: start the split fresh.
+            low.fill(0f)
             idle = false
         }
 
@@ -199,22 +199,39 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
             // Smooth the duck so it glides rather than switches.
             duck += (wanted - duck) * (if (wanted > duck) 0.004f else 0.0015f)
             val cut = duck * depth
+            // The low end is split off exactly (what's above it is the signal minus the low part,
+            // so nothing is lost when the duck is off) and only what's above it is turned down.
             when {
                 channels >= 3 -> {
-                    // Front centre carries the dialogue.
-                    frameValues[2] = frameValues[2] * (1f - cut) + voice
+                    // Front centre carries the dialogue: almost all of it goes. Front left and right
+                    // often carry some of it too, so they come down partway.
+                    for (c in 0 until channels) {
+                        val amount = when (c) {
+                            2 -> cut
+                            0, 1 -> cut * 0.5f
+                            3 -> 0f // LFE
+                            else -> cut * 0.25f
+                        }
+                        low[c] += (frameValues[c] - low[c]) * lowAlpha
+                        if (amount > 0f) frameValues[c] = low[c] + (frameValues[c] - low[c]) * (1f - amount)
+                    }
+                    frameValues[2] += voice
+                    frameValues[0] += voice * 0.15f
+                    frameValues[1] += voice * 0.15f
                 }
                 channels == 2 -> {
+                    // Voices sit in the middle of a stereo mix; music and effects spread wide.
                     val mid = (frameValues[0] + frameValues[1]) * 0.5f
                     val side = (frameValues[0] - frameValues[1]) * 0.5f
-                    val band = lowPass.process(highPass.process(mid))
-                    val newMid = mid - band * cut + voice * 0.9f
-                    frameValues[0] = newMid + side
-                    frameValues[1] = newMid - side
+                    low[0] += (mid - low[0]) * lowAlpha
+                    val newMid = low[0] + (mid - low[0]) * (1f - cut) + voice * 0.9f
+                    val newSide = side * (1f - cut * 0.55f)
+                    frameValues[0] = newMid + newSide
+                    frameValues[1] = newMid - newSide
                 }
                 else -> {
-                    val band = lowPass.process(highPass.process(frameValues[0]))
-                    frameValues[0] = frameValues[0] - band * cut + voice
+                    low[0] += (frameValues[0] - low[0]) * lowAlpha
+                    frameValues[0] = low[0] + (frameValues[0] - low[0]) * (1f - cut * 0.9f) + voice
                 }
             }
             for (c in 0 until channels) {
@@ -237,8 +254,7 @@ internal class DubMixer(sink: AudioSink) : ForwardingAudioSink(sink) {
         pendingIn = null
         pendingOut = null
         clock.reset()
-        highPass.reset()
-        lowPass.reset()
+        low.fill(0f)
         duck = 0f
         super.flush()
     }
