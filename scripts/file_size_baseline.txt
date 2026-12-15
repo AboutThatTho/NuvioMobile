@@ -4,7 +4,6 @@
 2292 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
 1839 app/src/main/java/com/music/bitchord/data/innertube/InnertubeParser.kt
 1699 mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/V8.java
-1633 app/src/main/java/com/nuvio/tv/youtube/YouTubeViewModel.kt
 1433 app/src/main/java/com/nuvio/tv/music/MusicNowPlayingScreen.kt
 1286 app/src/main/java/com/music/bitchord/data/innertube/Innertube.kt
 1257 app/src/main/java/com/music/bitchord/data/YtMusicRepository.kt
