@@ -471,11 +471,16 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/player/autosync
 
+- `AutoSyncReferencePrepare.kt`: prepareIndexedReferences(), prepareIndexedReferencesOnWorker(), filterOutliersAndDeduplicate()
+- `AutoSyncReferenceProfiles.kt`: groupEquivalentReferenceTimelines(), referenceTimingFingerprint(), sameReferenceTiming(), buildReferenceProfile(), isSparseTarget(), orderReferenceProfiles(), isForcedReferenceTrack(), isCommentaryReferenceTrack(), isDescriptiveReferenceTrack(), isDialogueLikeReferenceCue(), +9
+- `AutoSyncReferenceRanking.kt`: evaluatePair(), constantTimelineShiftMs(), reuseShiftEquivalentMatch(), deduplicateReferenceTracks(), promotePreferredReference(), rankReferenceCandidates(), referenceCueRatio(), referenceSuitabilityScore(), cheapReferenceAffinity(), evenlySampleCueStarts(), +1
 - `AutoSyncRetimeActivity.kt`: targetActivityCoverageAtOffsetSegment(), scoreActivityOffsetSegment(), scoreOrCoverageActivityOffsetSegment(), discoverActivityAlignment(), fineActivitySearch(), startAgreement(), buildActivityTimeline(), countShiftedActivityIntersection(), packedActivityWindow(), activityRangeMask(), +7
 - `AutoSyncRetimeDelayOnly.kt`: findDelayOnlyAlignment(), prepareDelayOnlySearchEvidence(), scoreCoarseRangeInto(), findCoarseTieRangeMs(), buildDelayOnlySearchSeedFromScores(), findDelayOnlyAlignmentPrepared(), buildUniformDelayCues(), medianOf(), refineValidatedDelayOffset(), estimateRefinedAffineTransform(), +2
 - `AutoSyncRetimeDp.kt`: finalizeDiscoveredResult(), retimeWithSeed(), computeDpCenters(), fillBandedDp(), relaxGroup(), backtrackDpGroups(), buildRetimeResultFromGroups(), computeGroupCost()
 - `AutoSyncRetimeGroupedReply.kt`: refineGroupedReplyTiming(), hasSupportingSimpleGroup(), hasAmbiguousReferenceGap(), isValidCueInterval(), isValidRetimedCue(), rejectLocalShiftOutliers(), transplantGroupTiming(), groupCost(), lowerBoundReference(), transformTime(), +3
 - `AutoSyncRetimeSparse.kt`: canTrySparseTarget(), findSparseTargetAlignment(), searchSparseTargetAtMaxOffset(), nearestRefIndex(), evaluateSparsePeakCandidate(), lowerBoundLong(), buildDelayOnlyTimeline()
+- `AutoSyncSubtitleLoading.kt`: loadSelectedSubtitle(), downloadSubtitleTextWithSingle429Retry(), requestSubtitle(), validatedSubtitleBody(), awaitNearCompleteLiveReferences()
+- `EmbeddedSubtitleCueStore.kt`: EmbeddedSubtitleCueStore
 
 ## tv/ui/screens/profile
 
@@ -2625,7 +2630,14 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandSearch.kt`: OnDemandSearchResults, rememberOnDemandSearchResults(), OnDemandSearchRow()
 - `OnDemandSeeAll.kt`: OnDemandSeeAll()
 - `OnDemandStreams.kt`: OnDemandEntryPoint, onDemandRepository(), OnDemandStreams
-- `OnDemandViewModel.kt`: OnDemandSection, OnDemandUiState, OnDemandTarget, OnDemandViewModel, interleaveByPlaylist()
+- `OnDemandViewModel.kt`: OnDemandSection, OnDemandUiState, OnDemandTarget, OnDemandViewModel, rethrowCancel(), interleaveByPlaylist()
+- `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +9
+- `OnDemandViewModelHomeActions.kt`: optionsForItem(), requestTrailer(), stopTrailers(), continueWatching(), withoutRemovedFromHome(), removeFromHome(), continueTarget(), resetGroups(), loadItems()
+- `OnDemandViewModelHomeCache.kt`: excluded(), discardHomeCard(), rememberHomeMatch(), forgetHomeMatch(), homeMatchId(), markHomeChanged(), setHomeItems(), appendHomeItems(), homeWorkingRowKeys(), homeWorkingItems(), +9
+- `OnDemandViewModelHomePaging.kt`: requestHomeWindow(), loadInitialHomeRow(), loadNextHomeRow(), resetHomePageFocus(), dedupe(), sortOf(), currentSort(), defaultSortLabel(), str(), setGroupSort(), +7
+- `OnDemandViewModelHomeRows.kt`: primePosters(), updateHomeRows(), pendingHomeKinds(), homeRowKey(), readHomeScreenRows(), readHomeRow(), publishHomeScreenRows(), homeCard(), buildHomeRows(), mergeMatched(), +7
+- `OnDemandViewModelMatch.kt`: pinned(), pinnedNow(), searchMatches(), pickMatch(), imdbFor(), matchTitle(), matchTitles(), matchAny(), matchAnswered(), tmdbMatch(), +5
+- `OnDemandViewModelTidy.kt`: isTidyFolderLocked(), unlockAdult(), adultFilter(), tidySettings(), canHideTidyFolder(), hideTidyFolder(), saveTidyHidden(), readHomePage(), tidyFolderRows(), tidyFolderName(), +8
 - `PlaylistDownloadActions.kt`: PlaylistDownloadPick, PlaylistDownloadActionState, CatalogDownloadActionState, activeDownloadProfile(), rememberMatchedDownloadAction(), rememberPlaylistDownloadAction(), rememberCatalogDownloadAction()
 - `PlaylistDownloadFolderPicker.kt`: PlaylistDownloadFolderPicker()
 - `PlaylistDownloadsScreen.kt`: PlaylistDownloadsScreen(), VodDownloadShown, shown(), DownloadedShow, groupShows()
@@ -3375,22 +3387,17 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncPlayerContracts.kt`: AutoSyncSubtitleCandidate, AutoSyncPlayerController
 - `AutoSyncPreferences.kt`: AutoSyncPreferences
 - `AutoSyncReferenceConsistency.kt`: AutoSyncReferenceConsistency
-- `AutoSyncReferencePrepare.kt`: prepareIndexedReferences(), prepareIndexedReferencesOnWorker(), filterOutliersAndDeduplicate()
-- `AutoSyncReferenceProfiles.kt`: groupEquivalentReferenceTimelines(), referenceTimingFingerprint(), sameReferenceTiming(), buildReferenceProfile(), isSparseTarget(), orderReferenceProfiles(), isForcedReferenceTrack(), isCommentaryReferenceTrack(), isDescriptiveReferenceTrack(), isDialogueLikeReferenceCue(), +9
-- `AutoSyncReferenceRanking.kt`: evaluatePair(), constantTimelineShiftMs(), reuseShiftEquivalentMatch(), deduplicateReferenceTracks(), promotePreferredReference(), rankReferenceCandidates(), referenceCueRatio(), referenceSuitabilityScore(), cheapReferenceAffinity(), evenlySampleCueStarts(), +1
 - `AutoSyncRunPolicy.kt`: AutoSyncCandidateScope, searchAfterSelectedFailed(), decideAutoSyncStart(), AutoSyncStartAction, alternativeCandidates(), usesAlternativeProvider, shouldRestoreOriginalSubtitle()
 - `AutoSyncSampledReferenceAligner.kt`: AutoSyncSampledReferenceAligner
 - `AutoSyncSdhCueFilter.kt`: AutoSyncSdhCueFilter
 - `AutoSyncSidecarBridge.kt`: applyAutoSyncSidecarTimeline(), replaceAutoSyncSidecarSubtitle()
 - `AutoSyncSubtitleCueParser.kt`: AutoSyncSubtitleCueParser
 - `AutoSyncSubtitleHttp.kt`: AutoSyncSubtitleHttp, AutoSyncRawHttpResponse
-- `AutoSyncSubtitleLoading.kt`: loadSelectedSubtitle(), downloadSubtitleTextWithSingle429Retry(), requestSubtitle(), validatedSubtitleBody(), awaitNearCompleteLiveReferences()
 - `AutoSyncSubtitleTextRetimer.kt`: AutoSyncSubtitleTextRetimer
 - `AutoSyncSyncedLabel.kt`: AutoSyncState, AutoSyncSyncedSubtitle, AutoSyncedChip(), AutoSyncStatusIndicator()
 - `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
 - `AutoSyncTimelineTimeMapper.kt`: AutoSyncTimelineTimeMapper
 - `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
-- `EmbeddedSubtitleCueStore.kt`: EmbeddedSubtitleCueStore
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
 

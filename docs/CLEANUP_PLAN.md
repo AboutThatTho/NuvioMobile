@@ -237,7 +237,12 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       1,311 lines; 38 of the object's helpers moved unchanged to extension functions in `AutoSyncReferencePrepare`,
       `AutoSyncReferenceRanking`, `AutoSyncSubtitleLoading` and `AutoSyncReferenceProfiles` (125 to 317 lines), and
       `EmbeddedSubtitleCueStore` to its own file. Left: caches and `findTimelineRetime` (1,012 lines, one function).
-- [ ] `livetv/ondemand/OnDemandViewModel.kt` (2,421)
+- [ ] `livetv/ondemand/OnDemandViewModel.kt` (2,421; 2,459 by Dec 14). Dec 15 on `1.2.6-splits`: 2,459 to 1,007 lines; 122
+      methods moved unchanged to extension functions in `OnDemandViewModelMatch`, `Browse`, `HomeCache`, `Tidy`,
+      `HomePaging`, `HomeRows`, `HomeActions` (137 to 384 lines). Left: state, `loadHome`, `buildTidy` with its
+      inline `tidyTry`, and the methods `OnDemandHomeViewModelTest` calls or spies on. Note: the module compile only
+      just fits the Kotlin daemon's 6 GB (`kotlin.daemon.jvmargs`); after interrupted builds a cold compile can
+      run out and thrash (Dec 14 night). A cold compile at the last commit took about 6 minutes.
 - [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292)
 - [ ] `data/local/PlayerSettingsDataStore.kt` (2,288)
 - [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214)
@@ -1341,6 +1346,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | On Demand view model: 122 methods into seven files (2,459 to 1,007 lines) | this commit |
 | 2026-12-14 | 5 | Automatic subtitle sync: 38 helpers into four files, cue store into its own (2,461 to 1,311 lines) | this commit |
 | 2026-12-14 | 5 | Live TV player screen: dialogs and frame-rate matching into two files (2,581 to 2,109 lines) | this commit |
 | 2026-12-14 | 5 | NuvioNavHost checked: one 2,453-line function, needs restructuring before a split | this commit |
