@@ -901,6 +901,15 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         (`mobile/MobileTouchHints.kt`); arrow- and Back-only hints are left out there. Kept in TV words: TV-only
         screens (Multiview, the guide's move and edit modes, the Sports game strip), Settings descriptions, and On
         Demand's tidy panel (it has no press and hold on a phone yet).
+- [ ] Translations of our strings (asked Dec 14: later, not now). The English is all in string files, but most of
+      our files have no translations, so other languages show English there. Missing in French on Dec 14: Sports
+      550, launcher 342, Calendar 189, guide 257 (two files), Recordings 115, Live TV settings 97, Button Mapper 69
+      (2,237 in all); other languages miss about the same set, 2,200 to 6,100 strings each across 38 languages
+      (Polish has Sports). Plan: machine-translate our own string files, one commit per file, starting with the
+      languages that already have the most (fr, pl, it, ar, nl, tr). Leave alone: upstream's `strings.xml` gaps
+      (German misses 1,304, upstream's own) and the Usenet strings (waiting on the Usenet decision). Quote strings
+      that start or end with a space (see the Sports note above). Count the gaps again first: a script that lists,
+      per language, the names in `values/*.xml` (translatable) missing from `values-<lang>/`.
 - [ ] Loading, empty and error states on every screen that loads data.
   - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
         Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
