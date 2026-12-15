@@ -556,6 +556,7 @@ fun GridHomeContent(
                                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                                 mdbListRatingOrder = uiState.mdbListRatingOrder,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
+                                showFocusRing = true,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
                                     lastFocusedGridItemKey.value = "hero"
@@ -812,6 +813,7 @@ fun GridHomeContent(
                                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                                 mdbListRatingOrder = uiState.mdbListRatingOrder,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
+                                showFocusRing = true,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
                                     lastFocusedGridItemKey.value = "hero"
