@@ -167,6 +167,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/player
 
 - `DeviceMatchScore.kt`: DeviceMatchScore
+- `FrameRateCache.kt`: sanitizeHeaders(), streamHeadersForAfrProbe(), extractorProbeHeaders(), hasNextLibBlockingHeaders(), buildCacheKey(), getCachedFrameRate(), cacheFrameRate(), clearFrameRateCache()
+- `FrameRateContainers.kt`: isMp4Source(), parseContentRangeTotalLength(), patchMdatHeaderForCompactMp4(), hasFtypAtom(), hasEbmlHeader(), hasMoovAtom(), resolveMp4TailStartAfterMdat(), walkMp4BoxesForMdatEnd(), findNextBoxOffsetAfterMdat(), fetchHttpRangeToFile(), +1
+- `FrameRateDetect.kt`: snapToStandardRate(), averageSampleDurationUs(), snapProbeRateByFrameDuration(), isValidVideoFrameRate(), warmHttpOriginForAfrProbe(), detectFrameRateFromSource(), detectFrameRateFromNextLib(), detectFrameRateFromExtractor()
+- `FrameRateDisplay.kt`: matchesTargetRefresh(), pickBestForTarget(), refreshError(), refreshWeight(), recordOriginalMode(), refineFrameRateForDisplay(), chooseBestModeForFrameRate(), hasValidVideoSize(), normalizedSize(), resolutionCandidateGroups(), +5
+- `FrameRateHttpProbe.kt`: detectFrameRateWithOkHttpProbe(), probeMkvFromHeadAndSparseTracks()
+- `FrameRateLocal.kt`: allowMkvLocalTimestampSampling(), detectFrameRateFromLocalFile(), detectFrameRateWithNextLibFromLocalFile(), detectFrameRateWithNextLib(), detectFrameRateWithExtractor(), shouldUseNextLibProbe(), isLiveStreamUrl(), isMkvSource(), parseUriScheme(), parseUriHost(), +2
 - `PlaybackLinkCheck.kt`: PlaybackLinkCheck
 - `StreamThroughputStore.kt`: StreamThroughputStore
 
@@ -1953,12 +1959,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ExternalPlayerLauncher.kt`: ExternalPlayerLauncher
 - `ExternalPlayerResultContract.kt`: SubtitleInput, ExternalPlayerInput, ExternalPlayerResult, ExternalPlayerResultContract
 - `FilenameEpisodeMatcher.kt`: FilenameEpisodeMatcher
-- `FrameRateCache.kt`: sanitizeHeaders(), streamHeadersForAfrProbe(), extractorProbeHeaders(), hasNextLibBlockingHeaders(), buildCacheKey(), getCachedFrameRate(), cacheFrameRate(), clearFrameRateCache()
-- `FrameRateContainers.kt`: isMp4Source(), parseContentRangeTotalLength(), patchMdatHeaderForCompactMp4(), hasFtypAtom(), hasEbmlHeader(), hasMoovAtom(), resolveMp4TailStartAfterMdat(), walkMp4BoxesForMdatEnd(), findNextBoxOffsetAfterMdat(), fetchHttpRangeToFile(), +1
-- `FrameRateDetect.kt`: snapToStandardRate(), averageSampleDurationUs(), snapProbeRateByFrameDuration(), isValidVideoFrameRate(), warmHttpOriginForAfrProbe(), detectFrameRateFromSource(), detectFrameRateFromNextLib(), detectFrameRateFromExtractor()
-- `FrameRateDisplay.kt`: matchesTargetRefresh(), pickBestForTarget(), refreshError(), refreshWeight(), recordOriginalMode(), refineFrameRateForDisplay(), chooseBestModeForFrameRate(), hasValidVideoSize(), normalizedSize(), resolutionCandidateGroups(), +5
-- `FrameRateHttpProbe.kt`: detectFrameRateWithOkHttpProbe(), probeMkvFromHeadAndSparseTracks()
-- `FrameRateLocal.kt`: allowMkvLocalTimestampSampling(), detectFrameRateFromLocalFile(), detectFrameRateWithNextLibFromLocalFile(), detectFrameRateWithNextLib(), detectFrameRateWithExtractor(), shouldUseNextLibProbe(), isLiveStreamUrl(), isMkvSource(), parseUriScheme(), parseUriHost(), +2
 - `FrameRateUtils.kt`: FrameRateUtils
 - `HevcDvRpuStripper.kt`: ExposedByteArrayOutputStream, HevcDvRpuStripper
 - `HevcHdr10PlusStripper.kt`: HevcHdr10PlusStripper
@@ -3560,6 +3560,9 @@ shared helpers: `docs/HELPERS.md`.
 - `ChannelRowSettings.kt`: ChannelRowDialog()
 - `ContentDiscoverySettingsContent.kt`: ContentDiscoverySettingsContent()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
+- `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
+- `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
+- `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
 - `DebridSettingsViewModel.kt`: DebridSettingsViewModel, DebridSettingsUiState, DebridSettingsEvent
 - `DebugMemberTierCard.kt`: DebugMemberTierCard()
