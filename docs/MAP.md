@@ -3052,6 +3052,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideGearPanel.kt`: GuideGearPanel(), GuideGearButton(), GuideMultiviewButton(), GuideHeaderReturn, GuideRecordingsButton()
 - `GuidePresentation.kt`: EnglishEventLabel, EventName, preferredEnglishEventTitle(), GuidePresentation, GuideEventChannels, englishEventGuide()
 - `GuidePrograms.kt`: NO_GUIDE_TITLE, prepareGuidePrograms()
+- `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
 - `GuideRowStrip.kt`: StripItem, GuideRowStrip()
 - `GuideStationChecks.kt`: stationChecks()
 - `GuideStationIdentity.kt`: GuideStationIdentity
