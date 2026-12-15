@@ -204,7 +204,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       dialogs moved unchanged to `SportsHub` (1,026), `SportsGamePage` (795), `SportsGameDetails` (387) and
       `SportsChannelDialogs` (316). `SportsHub` (526) and `GamePage` (717) are single composables.
 - [ ] `data/repository/TraktProgressService.kt` (2,960)
-- [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845)
+- [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845; 2,856 by Dec 14). Dec 14 on `1.2.6-splits`: 2,856 to 791
+      lines; the background, grid and cards, the create and edit overlays, and the PIN overlay and unlock dialog
+      moved unchanged to `ProfileSelectionGrid` (693), `ProfileSelectionEditor` (961) and `ProfileSelectionPin`
+      (568); profiles name the new files. `ProfileSelectionScreen` (663) and `EditProfileOverlay` (367) are single
+      composables.
 - [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,726)
 - [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,718)
 - [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617)
@@ -1319,6 +1323,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Profile screen: grid, editor and PIN into three files (2,856 to 791 lines) | this commit |
 | 2026-12-14 | 5 | Live TV settings class: 126 methods into eight files (2,938 to 1,210 lines) | this commit |
 | 2026-12-14 | 5 | Sports screen: hub, game page, details and channel dialogs into four files (3,130 to 815 lines) | this commit |
 | 2026-12-14 | 5 | MainActivity: side-menu scaffolds into three files (3,220 to 1,781 lines) | this commit |
