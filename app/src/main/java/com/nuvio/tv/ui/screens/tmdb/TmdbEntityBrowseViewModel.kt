@@ -21,6 +21,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.net.URLDecoder
 import javax.inject.Inject
+import com.nuvio.tv.core.tmdb.fetchEntityBrowse
+import com.nuvio.tv.core.tmdb.fetchEntityRailPage
 
 @HiltViewModel
 class TmdbEntityBrowseViewModel @Inject constructor(

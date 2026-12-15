@@ -12,6 +12,8 @@ import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.nuvio.tv.core.tmdb.fetchMoreLikeThis
+import com.nuvio.tv.core.tmdb.fetchMovieCollection
 
 internal fun MetaDetailsViewModel.loadMoreLikeThisAsync(meta: Meta) {
     moreLikeThisJob?.cancel()

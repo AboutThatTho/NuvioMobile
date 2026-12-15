@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.detail.MetaDetailsViewModel.CachedMdbListRatings
+import com.nuvio.tv.core.tmdb.fetchEpisodeEnrichment
 
 internal fun MetaDetailsViewModel.loadMeta() {
     viewModelScope.launch {

@@ -293,7 +293,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `ParallelRangeInFlight`, `Chunks`, `Reads`. Left: `open` and the two `read`s (about 380 lines), the companion
       (session buffer pool, HUD counters) and the nested buffer classes. `ParallelRangeChunkLeaseTest`'s reflection
       helper now also matches the module-mangled name of an internal method.
-- [ ] `core/tmdb/TmdbMetadataService.kt` (1,864)
+- [x] `core/tmdb/TmdbMetadataService.kt` (1,864; 1,849 by Dec 15). Dec 15 on `1.2.6-splits`: 1,849 to 712 lines; 28
+      methods moved unchanged to extension functions in `TmdbMetadataTrailers`, `Related` (episodes, more like this,
+      collections), `Entity`, `Images`, `People`, and the result types to `TmdbMetadataModels.kt`. `TAG` and
+      `TMDB_API_KEY` stay private, one copy per file, as `TmdbService` and `MetaPreviewEnricher` have their own. Left:
+      `fetchEnrichment` (mocked by `HomeEnrichmentRetryTest`) and the shared helpers.
 - [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
 - [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,777)
 - [ ] `ui/screens/stream/StreamScreen.kt` (1,724)
@@ -1384,6 +1388,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | TMDB metadata service: 28 methods into five files, types into one (1,849 to 712 lines) | this commit |
 | 2026-12-15 | 5 | Parallel range data source: store to its own file, 19 methods into three files (1,868 to 1,190 lines) | this commit |
 | 2026-12-15 | 5 | YouTube screen: parts into five files (1,954 to 715 lines) | this commit |
 | 2026-12-15 | 5 | Add-on manager screen: parts into three files (2,043 to 866 lines) | this commit |

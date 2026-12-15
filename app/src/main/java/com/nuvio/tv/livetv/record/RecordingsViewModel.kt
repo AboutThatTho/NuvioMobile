@@ -23,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
+import com.nuvio.tv.core.tmdb.fetchEpisodeEnrichment
 
 /**
  * A recording's artwork: the show's backdrop, and its title logo to put over it; plus the
