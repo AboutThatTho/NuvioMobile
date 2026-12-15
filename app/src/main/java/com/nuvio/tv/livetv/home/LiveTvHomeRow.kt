@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.home
 
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -158,6 +159,8 @@ fun LiveTvHomeHint(modifier: Modifier = Modifier) {
         Row(
             modifier = Modifier
                 .padding(start = 12.dp)
+                // A phone has no Up key: a tap on the hint opens the row.
+                .mobileTap(onClick = { LiveTvHomeReveal.revealFromBelow() })
                 .clip(shape)
                 .background(Color.White.copy(alpha = 0.10f))
                 .border(1.dp, Color.White.copy(alpha = 0.18f), shape)

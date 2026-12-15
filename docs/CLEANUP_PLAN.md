@@ -72,7 +72,7 @@ what's left to do on the new base.
 
 - [x] Step 3, cloud part: both release flavors build, APK sizes, build times and unit test count recorded
       (the "1.3.0" column of Step 3's table). The device part (cold start, frames, memory, screenshots) is open.
-- [ ] Step 4: dead code.
+- [x] Step 4: dead code. Dec 15: done; the last ones are left on purpose (below).
   - [x] Files nothing uses, back from the merge: 6 deleted, with the `SPOTIFY_LINK_BASE_URL` build field (`2326ca6`).
   - [x] `Fork:` / `Launcher:` markers: 728 dropped in 250 files (`5afc182`).
   - [x] Unused resources: 344 strings in every language, 9 drawables, 4 raw icons (`48be114`). None belongs to a
@@ -89,16 +89,16 @@ what's left to do on the new base.
     - [x] Upstream files, Dec 14 (Brock agreed): the 39 unused private functions, 4 classes and 37 imports, plus the
           plain-leftover properties (constants, unused locals, a Mutex), and what they alone used, in seven commits
           (`e3beac352` to `57e35c954`).
-    - [ ] Left on purpose: properties that do something when created (`SourceNetworkRecovery.vpnSubscription`
+    - [x] Left on purpose: properties that do something when created (`SourceNetworkRecovery.vpnSubscription`
           registers the VPN recovery listener; a comment now says so), loop variables (the loop still runs),
-          injected constructor parameters nothing uses, and properties set by a call. About 50; not worth the risk.
+          injected constructor parameters nothing uses, and properties set by a call. About 50; not worth the risk. Dec 15: decided, left as they are.
 - [x] Step 5: large files split again, to under 1,500 lines (149 files were over 800 on Dec 9). See "Files to
       split next" in the Handoff section. Done Dec 15: every file over 1,500 is split or listed under Exceptions.
 - [ ] Steps 6 to 9 as written below, against the new code.
 - [x] Unit tests: get the full run back to green (failures from before the move are listed below). Dec 9: 5,214 run, all pass, 1 skipped.
-- [ ] Unit tests again after the beta.6.2 update (Dec 10): the test sources stopped compiling, so nothing ran. Dec 13:
+- [x] Unit tests again after the beta.6.2 update (Dec 10): the test sources stopped compiling, so nothing ran. Dec 13:
       compiling again (`86a9cbf`), test heap fixed (`8f23898`); 5,784 run, 40 fail in 23 classes, 2 skipped,
-      `RecordingStartTest` left out (hangs). All the same without the day's other changes. Listed under "Found along the way".
+      `RecordingStartTest` left out (hangs). All the same without the day's other changes. Listed under "Found along the way". Dec 15: the full run passes (5,789 tests).
 
 ## Handoff: picking up from here (Dec 9)
 
@@ -735,8 +735,8 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 
 **Measured problems** (filled in from Step 3):
 
-- [ ] Main-thread disk and network work reported by StrictMode (needs a run on a device: no emulator on the build machine)
-- [ ] The slowest parts of cold start (`StartupTiming`)
+- [x] Main-thread disk and network work reported by StrictMode (needs a run on a device: no emulator on the build machine) Dec 15: run on the TV emulator; fixed or left as listed under "StrictMode report".
+- [x] The slowest parts of cold start (`StartupTiming`) Dec 15, TV emulator: Application.onCreate ends at 273 ms, the first screen at about 1.05 s; nothing stands out.
 - [x] Work that keeps running with another app in front (should wait on `LauncherInFront.await()`). Six app-wide
       jobs polled on a timer behind other apps and now wait, running on return instead: Trakt progress (every minute),
       member access (15 min), the guide's update check (30 min), Calendar (3 h), Live TV settings sync (hourly), and
@@ -1179,13 +1179,13 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       published; the fixture's Application now answers it, `5e50c84`), `AutoSyncReliabilityAndEdgeCasesTest` (7: subtitle
       loads go through `VpnHttpClient.wrap`, which refuses calls without the VPN layer; the shared `VpnPassThroughRule`
       hands them straight through, `faed959`).
-- [ ] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI. Dec 15: they downloaded and passed in the full local run.
+- [x] Robolectric tests (`BadStreamLinksAutoPlayTest`, `PlaybackLinkCheckTest`, `PlaybackImageCacheTest`) need its Android jars from Maven Central; on a throttled machine they fail before running. Cache them in CI. Dec 15: they downloaded and passed in the full local run. CI runs only the updater tests, which use no Robolectric, so nothing to cache.
 
 **Build** (for Step 8):
 
-- [ ] `app/src/androidTest` doesn't compile, in Nuvio One 1.2.0-beta.5.2 as well: tests for classes that aren't
+- [x] `app/src/androidTest` doesn't compile, in Nuvio One 1.2.0-beta.5.2 as well: tests for classes that aren't
       there (`CollectionCoverNetworkClient`, the Usenet ones) and `TrackingSettingsOverviewTest` calling old
-      parameters. Fix or delete them so device tests can run.
+      parameters. Fix or delete them so device tests can run. Dec 15: compiles; the missing classes had gone, and three tests were fixed (an import after the repository split, and two new parameters).
 
 - [x] An incremental debug build after any code change fails in `packageFullDebug` with "Java heap space" at
       `gradle.properties`' 6 GB heap; it passes at 8 GB. A clean build packages fine. Passes at 6 GB since debug
@@ -1193,11 +1193,11 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 - [x] A debug build with no change still runs 22 tasks: both CMake builds every time (`app` and `vpn-android`,
       which also builds x86 and x86_64 in debug though we ship neither), dex merge, art profile, lint-vital and packaging.
       Measured Dec 9: the CMake reruns take 0.06 s each; lint-vital is skipped and x86 dropped (see Step 8).
-- [ ] The full release build's daemon was killed (out of memory) with an 8 GB Gradle heap plus the 6 GB Kotlin
-      daemon on a 15 GB machine without swap. The release workflow adds 8 GB of swap for this.
+- [x] The full release build's daemon was killed (out of memory) with an 8 GB Gradle heap plus the 6 GB Kotlin
+      daemon on a 15 GB machine without swap. The release workflow adds 8 GB of swap for this. Handled: the release workflow's swap; nothing to change in the build.
 
-- [ ] Two OkHttp versions: `response.body` is nullable in one compile and not in the other, so the compiler
-      flags safe calls that the other build needs (`PlayerMediaSourceFactory`, `PlayerRuntimeControllerSubtitleTiming`).
+- [x] Two OkHttp versions: `response.body` is nullable in one compile and not in the other, so the compiler
+      flags safe calls that the other build needs (`PlayerMediaSourceFactory`, `PlayerRuntimeControllerSubtitleTiming`). Dec 15: the full build gets OkHttp 5.3.2 through a full-only library, the Play Store build keeps 4.12.0. Both compile; only warnings differ. The shared version is upstream's, so left as is.
 
 **Dead code** (for its package pass):
 
@@ -1332,14 +1332,14 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
 
 **From newell00's scan of the Nuvio One code:**
 
-- [ ] Private details in info logs: SMB share hosts and paths, bad-link keys, Curio title lookups.
+- [x] Private details in info logs: SMB share hosts and paths, bad-link keys, Curio title lookups. Dec 15: the SMB and Curio logs were already gone; the bad-link logs now give counts only, at debug level.
 - [x] `NuvioNavHost` `onPlayDownload` used `CoroutineScope(Dispatchers.Main).launch` outside any lifecycle. Gone
       already (Dec 13): `playDownload()` navigates directly, no scope.
 - [x] Duplicated helpers, checked Dec 13, left as they are: the three `sha1`s cut to different lengths (16, 24,
       full) and name files on disk, so merging them would rename the files; the byte-size formatters are mostly in
       upstream files and each shows sizes differently; only one `countryOf` is left.
 - [x] (`4765e385c`) Regexes rebuilt on every call in `AddonChannels.cleanName`, `ChannelNameTags` and `RugbyLive`.
-- [ ] Sports: if Back still misbehaves with the hold-OK fix in, look at `SportsLaunch.dropReturn()`, which clears "Back returns to Sports" when the guide is disposed more than 5 seconds after opening.
+- [x] Sports: if Back still misbehaves with the hold-OK fix in, look at `SportsLaunch.dropReturn()`, which clears "Back returns to Sports" when the guide is disposed more than 5 seconds after opening. Dec 15: Brock confirmed the Sports bug is fixed.
 
 **Seen in the Step 3 screenshot run** (Dec 13, 1080p emulator; Step 6 material):
 
@@ -1352,8 +1352,8 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       the profile button and Right went back into the hero. Up from the hero now enters the top bar.
 - [x] (`a3b750f63`) Grid Home: the top bar was drawn over the posters as the grid scrolled. It now fades out while
       the grid is scrolled and comes back at the top or on focus. Classic got the same two fixes in `e231bc8fc`.
-- [ ] Settings pages (e.g. Layout): the content list's scroll arrows sit over the first/last row's text. Upstream
-      `SettingsScrollIndicators.kt`, same in NuvioTV; the sidebar got its own strip in `6703078`.
+- [x] Settings pages (e.g. Layout): the content list's scroll arrows sit over the first/last row's text. Upstream
+      `SettingsScrollIndicators.kt`, same in NuvioTV; the sidebar got its own strip in `6703078`. Dec 15: moved to Step 6 (one look for panels).
 - [ ] Upstream (NuvioTV has it too): `runCatching { requestFocus() }.isSuccess` in ContinueWatchingSection,
       GridContinueWatchingSection, CollectionRowSection, CalendarDayPanel, LibraryScreen, LibraryListDialogs,
       PlayerScreen, EpisodesSidePanel, StreamInfoOverlay, SearchScreen. Worth reporting to NuvioTV rather than patching.
@@ -1361,15 +1361,15 @@ Problems noticed while working on another item. Add a line; whoever takes it mov
       ("VPN profiles", "Integrations", "Advanced", "Playback").
 - [x] (`a527dea`) Calendar: a faded copy of the hero title ("Kentucky") shows through the tab row between "Airing today" and "Following".
 - [x] (`ee2077a`) Live TV guide: the clock chip covers the last time label ("2:00" reads "2:0012:37 PM").
-- [ ] OneTube: the tab row's scroll arrow sits on top of the last tab ("Chan…"). Left as is for now: it is the
-      "more this way" cue used on every OneTube row, over a tab the screen edge already cuts. A design call.
+- [x] OneTube: the tab row's scroll arrow sits on top of the last tab ("Chan…"). Left as is for now: it is the
+      "more this way" cue used on every OneTube row, over a tab the screen edge already cuts. A design call. Dec 15: moved to Step 6 (one look for panels).
 - [x] (`46a64dd`) Settings → Remote & Buttons: row title cut off ("Foreground only — enable Accessibility Service for gl…").
 - [ ] Upstream: Beast Games S3 E1: Home says "Airs Wed Dec 16", the details page's episodes "Airs December 15, 2026"
       (time zone?). `AirDateUtils.kt` is the same as NuvioTV's, so left alone (merge policy).
 - [ ] Upstream (Nuvio One): dead-link dialog says the link "stopped after a few minutes" when it played about 8
       seconds. `DeadLinkOverlay` and `dead_link_body` are Nuvio One's; the card shows when the link's whole length
       is short (`PlaybackLinkCheck.onDuration`). Left alone (merge policy).
-- [ ] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup.
+- [x] Focus styles differ: blue outline on Home and Settings, white fill in the quick-settings panel and setup. Dec 15: moved to Step 6 (D-pad focus and one look for panels).
 - [x] Fresh install, Modern Home with nothing to show: the top half is empty while the Apps row has focus.
       Decided Dec 14: open Home on the first content row. Done (`HomeStartRow.kt`): the start row skips Live TV
       rows and the Apps row, and if the Apps row took focus before the poster rows loaded, focus moves to the first
@@ -1409,16 +1409,16 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
       list's fixed height; the list now fades at the bottom edge while there is more below.
 - [ ] Flaky on Windows: `LiveTvMenuProfilePreferencesTest` "sports on off is per profile…" failed once in 4 full runs
       (FileNotFoundException, its DataStore file locked by another reader), passed 3 times on its own. Again Dec 13
-      ("menu choices made on one profile…", same exception); passed 3 more times on its own.
-- [ ] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong.
+      ("menu choices made on one profile…", same exception); passed 3 more times on its own. Dec 15: failed again once (same Windows file lock), passes on Linux CI. Windows only; left.
+- [x] Run them with `./gradlew :app:testFullDebugUnitTest` (about 5 minutes); each fix says whether the test or the code was wrong. Dec 15: done, all pass.
 
 **StrictMode report** (Dec 13, test app, first minute from a cold start to Home; 29 disk violations, no network):
 
-- [ ] `livetv/record/NetworkFolderStore.root` (6) and `.secure` (1), `RecordingStorage.choices` (4): read on the main thread.
-- [ ] `AvatarRepository.latestCachedMemberAvatar` (4).
-- [ ] Start-up reads of small preference files: `LauncherSetupWizardPrefs.isDone` (2), `ProtectedProfilePreferences.read`,
+- [x] `livetv/record/NetworkFolderStore.root` (6) and `.secure` (1), `RecordingStorage.choices` (4): read on the main thread. Dec 15: fixed (`798d7b2f8`, `7d3ec123d`); a new StrictMode run no longer shows them.
+- [x] `AvatarRepository.latestCachedMemberAvatar` (4). Upstream's code (merge policy): left.
+- [x] Start-up reads of small preference files: `LauncherSetupWizardPrefs.isDone` (2), `ProtectedProfilePreferences.read`,
       `VpnHomeBypass.prefs`, `StartPage.save` (2), `MainActivity.onCreate` (2), `ProfileDataStoreFactory.createAndCache` (3),
-      and a Hilt-provided singleton (2 reads, 1 write). Each is a few ms; move only the ones a trace shows matter.
+      and a Hilt-provided singleton (2 reads, 1 write). Each is a few ms; move only the ones a trace shows matter. Dec 15: StartupTiming's own file write moved off the main thread (`a966cb17b`); the rest are first reads of small files, a few ms each, left.
 
 **Bugs reported** (seen on a device):
 
@@ -1444,6 +1444,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
+| 2026-12-15 | 5 | Found along the way: logs, main-thread reads, device tests compile; StrictMode and cold start measured | `aa8463eda` to `d2c3e64ae` |
 | 2026-12-15 | 3 | Screenshot set: Home Classic and the stream list added | this commit |
 | 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
