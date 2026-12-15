@@ -63555,9 +63555,9 @@ HSPLcom/nuvio/tv/core/player/ExternalPlayerResultContract;-><clinit>()V
 HSPLcom/nuvio/tv/core/player/ExternalPlayerResultContract;-><init>()V
 PLcom/nuvio/tv/core/player/FrameRateUtils;-><clinit>()V
 PLcom/nuvio/tv/core/player/FrameRateUtils;-><init>()V
-PLcom/nuvio/tv/core/player/FrameRateUtils;->cleanupDisplayListener()V
-PLcom/nuvio/tv/core/player/FrameRateUtils;->clearOriginalDisplayMode()V
-PLcom/nuvio/tv/core/player/FrameRateUtils;->restoreOriginalDisplayMode(Landroid/app/Activity;)Z
+PLcom/nuvio/tv/core/player/FrameRateDisplayKt;->cleanupDisplayListener(Lcom/nuvio/tv/core/player/FrameRateUtils;)V
+PLcom/nuvio/tv/core/player/FrameRateDisplayKt;->clearOriginalDisplayMode(Lcom/nuvio/tv/core/player/FrameRateUtils;)V
+PLcom/nuvio/tv/core/player/FrameRateDisplayKt;->restoreOriginalDisplayMode(Lcom/nuvio/tv/core/player/FrameRateUtils;Landroid/app/Activity;)Z
 PLcom/nuvio/tv/core/player/FrameRateUtils$$ExternalSyntheticLambda0;-><init>()V
 PLcom/nuvio/tv/core/player/FrameRateUtils$$ExternalSyntheticLambda1;-><init>()V
 PLcom/nuvio/tv/core/player/FrameRateUtils$frameRateCache$1;-><init>()V

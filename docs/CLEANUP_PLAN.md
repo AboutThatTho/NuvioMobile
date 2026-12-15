@@ -314,7 +314,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `livetv/ondemand/OnDemandDatabase.kt` (1,650). Dec 15 on `1.2.6-splits`: 1,650 to 624 lines; its methods moved
       unchanged to extension functions in `OnDemandDatabaseLearning`, `Posters`, `Import`, `Genres`, `Episodes`,
       `Queries`. Left: schema, the browse cache and `items` (mocked by `OnDemandRepositoryCancellationTest`).
-- [ ] `core/player/FrameRateUtils.kt` (1,650)
+- [x] `core/player/FrameRateUtils.kt` (1,650). Dec 15 on `1.2.6-splits`: 1,650 to 101 lines; the object's functions moved
+      unchanged to `FrameRateUtils` extension functions in `FrameRateCache`, `Display`, `Detect`, `Containers`,
+      `HttpProbe`, `Local`, so callers still write `FrameRateUtils.x(...)` (importing it outside the package).
 - [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,644)
 - [ ] `ui/screens/home/ModernHomeRows.kt` (1,639)
 - [ ] `youtube/YouTubeViewModel.kt` (1,633)
@@ -1398,6 +1400,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Frame-rate utils: into six files (1,650 to 101 lines) | this commit |
 | 2026-12-15 | 5 | On Demand database: methods into six files (1,650 to 624 lines) | this commit |
 | 2026-12-15 | 5 | EPG database: 63 methods into five files (1,739 to 667 lines) | this commit |
 | 2026-12-15 | 5 | Folder detail view model: 42 methods into six files (1,780 to 213 lines) | this commit |

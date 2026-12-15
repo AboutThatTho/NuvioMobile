@@ -100,6 +100,9 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.graphicsLayer
+import com.nuvio.tv.core.player.cleanupDisplayListener
+import com.nuvio.tv.core.player.clearOriginalDisplayMode
+import com.nuvio.tv.core.player.restoreOriginalDisplayMode
 
 private const val PLAYER_CONTROLS_FADE_DURATION_MS = 200
 
