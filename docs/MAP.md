@@ -358,6 +358,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/ui
 
+- `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
 - `LiveTvGuideDialogs.kt`: ChannelContextMenu(), TextPrompt, GroupPickerDialog(), ActionMenuDialog(), GuideInfoPart, MenuHeader(), MenuItem(), ProgramInfoDialog(), SearchDialog(), GuideShowResults(), +2
 - `LiveTvGuideEpgPanel.kt`: EpgSidePanel(), epgTileColors(), EpgPanelButton(), epgClosestRow(), epgSearchSeed()
 - `LiveTvGuideGrid.kt`: channelColumnWidth(), channelNameScheduleLabel(), GuideHeader(), ProgressBar(), GuideRow(), ProgramArea(), EmptyGuideMessage()
@@ -3052,7 +3053,6 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideGearPanel.kt`: GuideGearPanel(), GuideGearButton(), GuideMultiviewButton(), GuideHeaderReturn, GuideRecordingsButton()
 - `GuidePresentation.kt`: EnglishEventLabel, EventName, preferredEnglishEventTitle(), GuidePresentation, GuideEventChannels, englishEventGuide()
 - `GuidePrograms.kt`: NO_GUIDE_TITLE, prepareGuidePrograms()
-- `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
 - `GuideRowStrip.kt`: StripItem, GuideRowStrip()
 - `GuideStationChecks.kt`: stationChecks()
 - `GuideStationIdentity.kt`: GuideStationIdentity
