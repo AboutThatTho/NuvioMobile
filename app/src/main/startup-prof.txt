@@ -23570,7 +23570,7 @@ HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->$r8$lambda$uQ-O7HpD9wVkIz
 HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->$r8$lambda$uhoa9_1bnbzM92XznAp939btM6o(Landroidx/compose/runtime/MutableState;Landroidx/compose/runtime/MutableState;)Lkotlin/Unit;
 HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->$r8$lambda$vufuqlR2FvaUmCA_7BujP-SwAzs(Landroidx/compose/runtime/State;Lcom/nuvio/tv/ui/screens/home/HomeUiState;)Z
 HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->$r8$lambda$wuGQFVBgUpTJNxzDUPnwvaxEbfA(Landroidx/compose/runtime/State;)F
-HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->ModernHeroSection(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;IILandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V
+HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentHelpersKt;->ModernHeroSection(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;IILandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V
 HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->ModernHomeContent$lambda$15$0(Landroidx/compose/foundation/lazy/LazyListState;)Z
 HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->ModernHomeContent$lambda$29(Landroidx/compose/runtime/MutableState;Ljava/lang/String;)V
 HSPLcom/nuvio/tv/ui/screens/home/ModernHomeContentKt;->ModernHomeContent$lambda$44(Landroidx/compose/runtime/MutableState;Ljava/lang/String;)V

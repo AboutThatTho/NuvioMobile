@@ -853,6 +853,9 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [x] `ui/screens/settings/SettingsScreen.kt` (1,527, over the new limit). Dec 15: 1,527 to 1,036 lines; the detail pane
       (with the Essential/Advanced and account parts) and the Integrations section moved unchanged to
       `SettingsDetailPane` and `SettingsIntegrations`.
+- [x] `ui/screens/home/ModernHomeContent.kt` (1,502, over the new limit). Dec 15: 1,502 to 1,453 lines; the hero
+      section and the small helpers around the main composable moved unchanged to `ModernHomeContentHelpers`. The
+      rest is the `ModernHomeContent` composable itself.
 - [x] Launcher files already past 800: `ui/screens/settings/ButtonCaptureDialog.kt` (1,197), `livetv/lists/ListChannels.kt` (1,020).
       Not needed: both are under the 1,500 limit set Dec 15.
 
@@ -1434,6 +1437,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 | Date | Step | What | Commit |
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
+| 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
 | 2026-12-15 | 5 | MainActivity left as is under the 1,500 limit (Exceptions) | this commit |
 | 2026-12-15 | 5 | File-size limit raised to 1,500 lines; the eight restructure files left as they are (Exceptions) | this commit |
 | 2026-12-15 | 5 | Index: split-files table; plan entries ticked for files now under 800 lines | this commit |

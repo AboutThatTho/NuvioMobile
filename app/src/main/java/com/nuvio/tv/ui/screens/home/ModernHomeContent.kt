@@ -63,33 +63,17 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.ContinueWatchingOptionsDialog
 import com.nuvio.tv.LocalSidebarExpanded
 import com.nuvio.tv.LocalContentFocusRequester
-import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
 import com.nuvio.tv.ui.util.StableList
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.asStable
 import com.nuvio.tv.ui.util.formatHeroRuntime
-import com.nuvio.tv.ui.util.recompositionHighlighter
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // Height of the wide card as a fraction of its width, matching the 2.5:1 shape of the mobile card.
 private const val WIDE_CARD_HEIGHT_RATIO = 0.4f
-
-private class ItemIdentitySnapshot(
-    var byRow: Map<String, StableList<String>> = emptyMap()
-)
-
-internal fun findRelocatedItemIndex(
-    previousIdentities: List<String>?,
-    currentIdentities: List<String>,
-    storedIndex: Int?
-): Int? {
-    if (storedIndex == null) return null
-    val previousIdentity = previousIdentities?.getOrNull(storedIndex) ?: return null
-    return currentIdentities.indexOf(previousIdentity).takeIf { it >= 0 }
-}
 
 @Composable
 fun ModernHomeContent(
@@ -1466,37 +1450,4 @@ fun ModernHomeContent(
             showDetails = !com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(selectedOptionsItem.contentId())
         )
     }
-}
-@Composable
-private fun ModernHeroSection(
-    heroSceneState: () -> ModernHeroSceneState,
-    isFullScreen: () -> Boolean,
-    heroMediaWidthPx: Int,
-    heroMediaHeightPx: Int,
-    modifier: Modifier,
-    onTrailerEnded: () -> Unit,
-    onFirstFrameRendered: () -> Unit
-) {
-    val highlighterEnabled = LocalRecompositionHighlighterEnabled.current
-    val bgColor = NuvioTheme.colors.Background
-    ModernHeroScene(
-        state = heroSceneState,
-        isFullScreen = isFullScreen,
-        bgColor = bgColor,
-        modifier = modifier.then(if (highlighterEnabled) Modifier.recompositionHighlighter() else Modifier),
-        requestWidthPx = heroMediaWidthPx,
-        requestHeightPx = heroMediaHeightPx,
-        onTrailerEnded = onTrailerEnded,
-        onFirstFrameRendered = onFirstFrameRendered,
-    )
-}
-
-/**
- * Runs [content] in its own recompose scope. Snapshot state read inside it recomposes only this
- * block when it changes, instead of the composable that calls it. ModernHomeContent is large, and
- * several of its effects key on focus state that changes on every D-pad press.
- */
-@Composable
-private fun IsolatedReadScope(content: @Composable () -> Unit) {
-    content()
 }

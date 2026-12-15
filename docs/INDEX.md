@@ -74,6 +74,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/detail/EpisodesSection` | `Episodes`: SeasonTabs, Card |
 | `ui/screens/home/HomeViewModel` (Continue Watching) | `HomeViewModelCw`: Pipeline, Enrichment, Meta; `HomeViewModelNextUp`, `NextUpEpisodes` |
 | `ui/screens/home/ModernHomeRows` | `ModernHome`: RowItems, CarouselCard |
+| `ui/screens/home/ModernHomeContent` | `ModernHomeContentHelpers` (hero section, item relocation, read scope) |
 | `ui/screens/stream/StreamScreen` | Backdrop, Sections, List, Card |
 | `ui/screens/stream/StreamScreenViewModel` | `StreamScreen`: Badges, External, Filter, Playback, Resolve, SourceChips |
 | `ui/screens/collection/FolderDetailViewModel` | Load, Layout, Paging, FocusState, Sources, Preview |
