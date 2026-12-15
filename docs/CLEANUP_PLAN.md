@@ -335,7 +335,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `Recording`, `Live`. Left: state, constructor, `start`.
 - [ ] `ui/screens/library/LibraryScreen.kt` (1,593)
 - [ ] `ui/screens/search/SearchScreen.kt` (1,578)
-- [ ] `music/MusicLibraryScreen.kt` (1,515)
+- [x] `music/MusicLibraryScreen.kt` (1,515; 1,256 by Dec 15). Dec 15 on `1.2.6-splits`: 1,256 to 574 lines; the rail
+      (account, filters, new-playlist button), the hero and tile grid, and the local playlist screen moved unchanged
+      to `MusicLibraryRail`, `MusicLibraryTiles`, `MusicLibraryPlaylist`.
 - [ ] `ui/screens/detail/EpisodesSection.kt` (1,513)
 - [x] `data/repository/WatchProgressRepositoryImpl.kt` (1,509). Dec 15 on `1.2.6-splits`: 1,509 to 893 lines; its private
       helpers moved unchanged to extension functions in `WatchProgressRepositorySync`, `Metadata`, `Providers`,
@@ -837,7 +839,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [ ] `ui/screens/search/SearchScreen.kt` (1,597)
 - [ ] `ui/components/ContinueWatchingSection.kt` (1,585)
 - [x] `core/player/ExternalPlaybackTracker.kt` (1,542). Done Dec 15: see the entry above.
-- [ ] `music/MusicLibraryScreen.kt` (1,515)
+- [x] `music/MusicLibraryScreen.kt` (1,515). Done Dec 15: see the entry above.
 - [ ] Then the files between 800 and 1,500 lines (list made when the ones above are done)
 - [ ] Launcher files already past 800: `ui/screens/settings/ButtonCaptureDialog.kt` (1,197), `livetv/lists/ListChannels.kt` (1,020)
 
@@ -1414,6 +1416,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Music library screen: parts into three files (1,256 to 574 lines) | this commit |
 | 2026-12-15 | 5 | Watch progress repository: private helpers into four files (1,509 to 893 lines) | this commit |
 | 2026-12-15 | 5 | Calendar repository: methods into six files (1,764 to 301 lines) | this commit |
 | 2026-12-15 | 5 | External playback tracker: methods into five files (1,633 to 363 lines) | this commit |

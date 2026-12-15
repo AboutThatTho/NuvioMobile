@@ -211,6 +211,13 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ServerExternalPlayback.kt`: ServerExternalPlayback
 
+## tv/data/repository
+
+- `WatchProgressRepositoryHistory.kt`: addonEpisodeVideoId(), resolveAddonContentType(), removeFromHistoryInternal(), removeFromHistoryBatchInternal(), emitAddonWatchedEvents(), markAsCompletedInternal(), markAsCompletedBatchInternal(), resolveRemoteDeleteKeys()
+- `WatchProgressRepositoryMetadata.kt`: canAttemptMetadata(), recordMetadataAttempt(), hydrateMetadata(), fetchContentMetadata(), enrichWithMetadata(), hydrateProgressArtwork(), parseRuntimeToMs()
+- `WatchProgressRepositoryProviders.kt`: acknowledgeReportedProviderMarks(), pendingMarksReportedBy(), activeProgressProviderFlow(), profileProgressProviderFlow(), activeProgressProvider(), connectedProgressProviders(), isMalformedNextUpSeedContentId()
+- `WatchProgressRepositorySync.kt`: triggerRemoteSync(), triggerWatchedItemsSync(), syncServerWatched(), restoreServerWatched(), broadcastHistoryAdd(), broadcastHistoryRemoval()
+
 ## tv/data/trailer
 
 - `OneTubeTrailerFallback.kt`: TrailerStreamHeaders, OneTubeTrailerFallback
@@ -2477,11 +2484,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktTrackingProgressProvider.kt`: TraktTrackingProgressProvider, withinContinueWatchingWindow(), shouldRetainTraktLocalProgress(), shouldRetainTraktLocalWatchedEpisode(), traktContinueWatchingCutoffEpochMs(), shouldUseTraktNextUpSeed()
 - `TraktTrackingProvider.kt`: TraktTrackingProvider
 - `TraktTrackingScrobbler.kt`: TraktTrackingScrobbler
-- `WatchProgressRepositoryHistory.kt`: addonEpisodeVideoId(), resolveAddonContentType(), removeFromHistoryInternal(), removeFromHistoryBatchInternal(), emitAddonWatchedEvents(), markAsCompletedInternal(), markAsCompletedBatchInternal(), resolveRemoteDeleteKeys()
 - `WatchProgressRepositoryImpl.kt`: RemoteProgressWriteDeduplicator, resolveProviderEpisodeProgress(), WatchProgressRepositoryImpl
-- `WatchProgressRepositoryMetadata.kt`: canAttemptMetadata(), recordMetadataAttempt(), hydrateMetadata(), fetchContentMetadata(), enrichWithMetadata(), hydrateProgressArtwork(), parseRuntimeToMs()
-- `WatchProgressRepositoryProviders.kt`: acknowledgeReportedProviderMarks(), pendingMarksReportedBy(), activeProgressProviderFlow(), profileProgressProviderFlow(), activeProgressProvider(), connectedProgressProviders(), isMalformedNextUpSeedContentId()
-- `WatchProgressRepositorySync.kt`: triggerRemoteSync(), triggerWatchedItemsSync(), syncServerWatched(), restoreServerWatched(), broadcastHistoryAdd(), broadcastHistoryRemoval()
 
 ## tv/data/simkl
 
@@ -3059,6 +3062,12 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchResultCard.kt`: SearchResultsRow(), SearchResultCard(), SearchResultWideCard(), SearchResultListRow()
 - `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
+
+## tv/music
+
+- `MusicLibraryPlaylist.kt`: MusicLocalPlaylistScreen()
+- `MusicLibraryRail.kt`: LibraryRailAccount(), LibraryFilterRow(), RailNewPlaylistButton()
+- `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
 
 ## tv/settings/sharing
 
