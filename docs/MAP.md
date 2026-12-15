@@ -210,6 +210,16 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 
+## tv/livetv/calendar
+
+- `CalendarDayRows.kt`: DayRows(), seasonDrop()
+- `CalendarGames.kt`: GameArt(), GameHubCard()
+- `CalendarGrids.kt`: PosterGrid(), FollowingGrid()
+- `CalendarHero.kt`: entryLine(), HeroBackdrop(), Hero()
+- `CalendarMonth.kt`: MonthView()
+- `CalendarParts.kt`: Pill(), TabPill(), SwitchPill(), Segmented(), Divider(), IconPill(), TagChip(), EmptyNote(), whenOf(), cardTime(), +3
+- `CalendarWeek.kt`: WeekView()
+
 ## tv/livetv/data
 
 - `LiveTvPreferencesCalendar.kt`: mineOrShared(), editMine(), editCalendarFollows(), editCalendarHiddenShows(), editCalendarChannelPicks(), editTitleMatchFixes(), editRecordingWatched(), editCalendarPlans(), saveListChannelDefs(), writeSettings()
@@ -2514,26 +2524,19 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/calendar
 
 - `CalendarBuildWork.kt`: CalendarBuildWork
-- `CalendarDayRows.kt`: DayRows(), seasonDrop()
 - `CalendarDetailExtras.kt`: CalendarBell, rememberCalendarBell(), rememberShowBell(), CalendarNextLine(), rememberEpisodeLiveTv()
 - `CalendarEntryPoint.kt`: CalendarEntryPoint
-- `CalendarGames.kt`: GameArt(), GameHubCard()
-- `CalendarGrids.kt`: PosterGrid(), FollowingGrid()
 - `CalendarGuideWork.kt`: CalendarGuideWork
-- `CalendarHero.kt`: entryLine(), HeroBackdrop(), Hero()
 - `CalendarHomeFeed.kt`: CalendarHomeFeed
 - `CalendarLists.kt`: AirFilter, CalendarPeriods, rememberCalendarKindEntries(), rememberCalendarPeriods(), rememberCalendarAiring(), rememberCalendarWeekDays(), calendarWhenOf()
 - `CalendarLiveBell.kt`: LiveBell, rememberLiveBell()
 - `CalendarLiveMenu.kt`: MenuAction, LiveMenuHandlers, liveActions(), whenLabel(), LiveBadges(), CalendarMenu(), ChannelPicker(), SwitchMark(), ShowChannelPicker(), LiveMenuState, +5
 - `CalendarModels.kt`: CalendarFollow, CalendarFollowing, CalendarHidden, CalendarKind, CalendarTag, CalendarGuideHit, CalendarTeam, CalendarPlan, CalendarLiveStatus, CalendarReason, +7
-- `CalendarMonth.kt`: MonthView()
 - `CalendarNav.kt`: CalendarNav
-- `CalendarParts.kt`: Pill(), TabPill(), SwitchPill(), Segmented(), Divider(), IconPill(), TagChip(), EmptyNote(), whenOf(), cardTime(), +3
 - `CalendarRepository.kt`: CalendarRepository
 - `CalendarScreen.kt`: NoTeamColor, CARD_W, HELD_ROW_MS, HERO_H, FOCUS_SCALE, focusRing(), homeMark(), cardFocus(), keepFocusIn(), dayKey(), +1
 - `CalendarSources.kt`: CalendarSources
 - `CalendarViewModel.kt`: CalendarViewModel
-- `CalendarWeek.kt`: WeekView()
 
 ## tv/livetv/crash
 
@@ -3359,7 +3362,13 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleLiftRules.kt`: computeSubtitleLiftPx(), SUBTITLE_LIFT_DROP_TIMEOUT_MS, shouldApplySubtitleLiftImmediately(), SubtitleLiftDecision, nextSubtitleLift(), SubtitleTextMetrics, forStyledRenderer(), subtitleBlockWidthPx(), subtitleClearsTitle(), effectiveSubtitleControlsClearancePx()
 - `SubtitleMojibakeSanitizer.kt`: SubtitleMojibakeSanitizer
 - `SubtitleSdhFilter.kt`: SubtitleSdhFilter, SdhFilteringTextOutput
-- `SubtitleSelectionOverlay.kt`: SubtitleSelectionOverlay(), OverlaySectionCard(), StepperRow(), ToggleChip(), ColorChipRow(), StyleFocusKey
+- `SubtitleSelectionCards.kt`: SubtitleLanguageCard(), SubtitleOptionCard(), OverlayLoadingCard(), OverlayEmptyCard(), OverlaySectionCard()
+- `SubtitleSelectionControls.kt`: StepperRow(), ToggleChip(), ColorChipRow(), overlayCardColors(), overlayCardBorder()
+- `SubtitleSelectionFocus.kt`: StyleFocusKey, OverlayFocusRail, isHdrBrightnessFocusKey(), isAssAlwaysEnabledFocusKey(), styleListIndexForFocusKey(), rememberFocusRequesterMap(), rememberStyleFocusRequesters(), preferredVisibleStartIndex()
+- `SubtitleSelectionItems.kt`: SubtitleLanguageRailItem, SubtitleOptionKind, SubtitleOptionRailItem, buildSubtitleLanguageRailItems(), buildSubtitleOptionRailItems(), selectedSubtitleLanguageKey(), selectedSubtitleOptionId(), subtitleFormatBadge()
+- `SubtitleSelectionOverlay.kt`: SubtitleOffLanguageKey, SubtitleUnknownLanguageKey, SubtitleFocusTag, RailFadeDurationMs, SubtitleSelectionOverlay(), scrollItemIntoView()
+- `SubtitleSelectionRails.kt`: RailFadeIn(), SubtitleLanguageRail(), SubtitleOptionsRail(), RailColumn()
+- `SubtitleSelectionStyleRail.kt`: SubtitleStyleRail()
 - `SubtitleStyleRailCards.kt`: SubtitleFontStyleCard(), SubtitleBackgroundStyleCard(), SubtitleShadowStyleCard()
 - `SubtitleStyleSidePanel.kt`: SubtitleStyleSidePanel()
 - `SubtitleTimingDialog.kt`: SubtitleTimingDialog(), subtitleCueListItemKey(), selectAutoSyncVisibleCues()

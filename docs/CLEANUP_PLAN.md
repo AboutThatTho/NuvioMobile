@@ -243,7 +243,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       inline `tidyTry`, and the methods `OnDemandHomeViewModelTest` calls or spies on. Note: the module compile only
       just fits the Kotlin daemon's 6 GB (`kotlin.daemon.jvmargs`); after interrupted builds a cold compile can
       run out and thrash (Dec 14 night). A cold compile at the last commit took about 6 minutes.
-- [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292)
+- [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292; 2,281 by Dec 15). Dec 15 on `1.2.6-splits`: 2,281 to 580
+      lines; its rails, cards, controls, focus helpers and list builders moved unchanged to `SubtitleSelectionRails`,
+      `StyleRail`, `Cards`, `Controls`, `Focus`, `Items`. `formatSubtitleDelay` stays private in `StyleRail`, its only
+      caller (`PlayerIndicators` has a different private one). Left: the `SubtitleSelectionOverlay` composable.
 - [ ] `data/local/PlayerSettingsDataStore.kt` (2,288; 2,344 by Dec 15). Dec 15 on `1.2.6-splits`: 2,344 to 806 lines; 128
       setters and helpers moved unchanged to extension functions in `PlayerSettingsDataStoreAudio`, `Playback`,
       `AutoPlay`, `Languages`, `Decoder`, `Subtitles`, `Buffer` (46 to 200 lines), and the settings types and enums to
@@ -1358,6 +1361,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Subtitle selection overlay: into six files (2,281 to 580 lines) | this commit |
 | 2026-12-15 | 5 | Calendar screen: composables into seven files (2,312 to 738 lines) | this commit |
 | 2026-12-15 | 5 | Player settings store: 128 setters into seven files, types into one (2,344 to 806 lines) | this commit |
 | 2026-12-15 | 5 | Live TV view model: 143 methods into ten files, helpers into two (2,437 to 706 lines) | this commit |
