@@ -3173,7 +3173,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionManagementScreen.kt`: CollectionManagementScreen(), ImportContent()
 - `CollectionManagementViewModel.kt`: ImportMode, CollectionManagementUiState, CollectionManagementViewModel
 - `FolderDetailScreen.kt`: FolderDetailScreen()
-- `FolderDetailViewModel.kt`: FolderDetailUiState, FolderTab, FolderDetailGridFocusState, FolderDetailViewModel
+- `FolderDetailViewModel.kt`: FolderDetailUiState, FolderTab, FolderDetailGridFocusState, TRAILER_PREVIEW_DEBOUNCE_MS, FolderDetailViewModel, filteredForRelease()
 
 ## tv/ui/screens/detail
 
@@ -3489,6 +3489,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/plugin
 
+- `PluginCards.kt`: PluginStreamGroupingCard(), PluginsEnabledCard(), AddRepositoryInline(), ManageFromPhoneCard()
+- `PluginDialogs.kt`: QrCodeOverlay(), ConfirmRepoChangesDialog(), ConfirmScraperEnableDialog()
+- `PluginRepos.kt`: RepositoryCard(), ScraperCard(), EmptyState(), MessageOverlay()
 - `PluginScreen.kt`: PluginScreen(), PluginScreenContent()
 - `PluginUiState.kt`: PluginUiState, PendingRepoChangeInfo, PendingScraperEnableInfo, PluginUiEvent
 - `PluginViewModel.kt`: PluginViewModel
@@ -3624,7 +3627,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DirectAutoPlayWatchdogPolicy.kt`: DirectAutoPlayWatchdogPolicy
 - `StreamProviderGrouping.kt`: groupStreamsByProvider(), streamProviderHeader()
 - `StreamResumeProgress.kt`: streamResumeProgress()
-- `StreamScreen.kt`: StreamScreen(), StreamBackdrop(), PlayerChoiceDialog()
+- `StreamScreen.kt`: StreamScreen()
 - `StreamScreenUiState.kt`: StreamScreenUiState, StreamScreenEvent, SharedStream
 - `StreamScreenViewModel.kt`: TAG, STREAM_FILTER_PAGE_SIZE, StreamScreenViewModel, badgeMergeKey(), StreamPlaybackInfo, DebridResolveFailure, playbackUrlFor(), formatSpeed(), formatMB()
 
