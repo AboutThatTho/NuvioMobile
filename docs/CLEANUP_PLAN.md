@@ -92,8 +92,8 @@ what's left to do on the new base.
     - [ ] Left on purpose: properties that do something when created (`SourceNetworkRecovery.vpnSubscription`
           registers the VPN recovery listener; a comment now says so), loop variables (the loop still runs),
           injected constructor parameters nothing uses, and properties set by a call. About 50; not worth the risk.
-- [ ] Step 5: large files split again, to under 1,500 lines (149 files were over 800 on Dec 9). See "Files to
-      split next" in the Handoff section.
+- [x] Step 5: large files split again, to under 1,500 lines (149 files were over 800 on Dec 9). See "Files to
+      split next" in the Handoff section. Done Dec 15: every file over 1,500 is split or listed under Exceptions.
 - [ ] Steps 6 to 9 as written below, against the new code.
 - [x] Unit tests: get the full run back to green (failures from before the move are listed below). Dec 9: 5,214 run, all pass, 1 skipped.
 - [ ] Unit tests again after the beta.6.2 update (Dec 10): the test sources stopped compiling, so nothing ran. Dec 13:
@@ -183,10 +183,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `ui/screens/detail/MetaDetailsViewModel.kt` (3,473; 3,580 by Dec 14). Dec 14 on `1.2.6-splits`: 3,580 to 328 lines; its methods
       moved unchanged to extension functions in eight files: Observe, Load, Comments, Related, NextToWatch, Library,
       Watched, Trailer (158 to 642 lines); the generated profiles name the new files. Public methods stay members.
-- [ ] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (3,406; 3,461 by Dec 14). Dec 14 on `1.2.6-splits`: 3,461 to 967 lines;
+- [x] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (3,406; 3,461 by Dec 14). Dec 14 on `1.2.6-splits`: 3,461 to 967 lines;
       the `AutoSyncTimelineRetimer` object's functions moved unchanged to extension functions by stage:
       `AutoSyncRetimeDp`, `AutoSyncRetimeDelayOnly`, `AutoSyncRetimeSparse`, `AutoSyncRetimeActivity`,
-      `AutoSyncRetimeGroupedReply` (300 to 722 lines). 967 left: its constants, nested types and `retime` (466).
+      `AutoSyncRetimeGroupedReply` (300 to 722 lines). 967 left: its constants, nested types and `retime` (466). Under the 1,500 limit set Dec 15 (967 lines); done.
 - [x] `livetv/player/LiveTvPlaybackController.kt` (3,241; 3,373 by Dec 14). Dec 15: the player listener (313 lines)
       moved unchanged to `LiveTvPlaybackListener` as `playerListener()`, so 1,420 lines left, under the 1,500 limit. Dec 14 on `1.2.6-splits`: 3,373 to 1,732 lines; 93
       methods moved unchanged to extension functions in seven files: `LiveTvPlaybackShift`, `Recording`, `Tune`,
@@ -201,29 +201,29 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       checks and first-frame diagnostics moved unchanged to `PlayerRuntimeControllerStartupTracks`, `...Renderers`
       and `...Diagnostics` (187 to 487 lines). Left: `initializePlayer`, one 2,067-line function (needs
       restructuring). `isAudioTrackFailure` and `isAudioDrmFailure` stay private here: `...ErrorRecovery` has its own.
-- [ ] `livetv/sports/SportsScreen.kt` (2,964; 3,130 by Dec 14). Dec 14 on `1.2.6-splits`: 3,130 to 815 lines; the hub
+- [x] `livetv/sports/SportsScreen.kt` (2,964; 3,130 by Dec 14). Dec 14 on `1.2.6-splits`: 3,130 to 815 lines; the hub
       (game list, leagues, now playing, scoreboard), the game page, its score and details parts, and the channel
       dialogs moved unchanged to `SportsHub` (1,026), `SportsGamePage` (795), `SportsGameDetails` (387) and
-      `SportsChannelDialogs` (316). `SportsHub` (526) and `GamePage` (717) are single composables.
+      `SportsChannelDialogs` (316). `SportsHub` (526) and `GamePage` (717) are single composables. Under the 1,500 limit set Dec 15 (815 lines); done.
 - [x] `data/repository/TraktProgressService.kt` (2,960). Gone: upstream removed it in the NuvioPlusIPTV 1.2.0-beta.6.2 port (364d1b105).
 - [x] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845; 2,856 by Dec 14). Dec 14 on `1.2.6-splits`: 2,856 to 791
       lines; the background, grid and cards, the create and edit overlays, and the PIN overlay and unlock dialog
       moved unchanged to `ProfileSelectionGrid` (693), `ProfileSelectionEditor` (961) and `ProfileSelectionPin`
       (568); profiles name the new files. `ProfileSelectionScreen` (663) and `EditProfileOverlay` (367) are single
       composables.
-- [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,726; 2,810 by Dec 14). Dec 14 on `1.2.6-splits`: 2,810
+- [x] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,726; 2,810 by Dec 14). Dec 14 on `1.2.6-splits`: 2,810
       to 1,464 lines; audio delay and levels, watch progress saving, scrobble events, the issue report, the
       controls and subtitle-delay overlays, and stream info moved unchanged to `PlayerRuntimeControllerAudioDelay`,
       `...WatchProgress`, `...ScrobbleEvents` (`...Scrobble` was taken), `...IssueReport`, `...Overlays`,
-      `...StreamInfo` (98 to 437 lines). Left: `onEvent` (911 lines) and `startProgressUpdates` (270).
-- [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,718; 2,777 by Dec 14). Dec 14 on `1.2.6-splits`: 2,777 to 1,279 lines;
+      `...StreamInfo` (98 to 437 lines). Left: `onEvent` (911 lines) and `startProgressUpdates` (270). Under the 1,500 limit set Dec 15 (1,484 lines); done.
+- [x] `ui/screens/stream/StreamScreenViewModel.kt` (2,718; 2,777 by Dec 14). Dec 14 on `1.2.6-splits`: 2,777 to 1,279 lines;
       51 methods moved unchanged to extension functions in `StreamScreenBadges`, `SourceChips`, `Filter`, `Resolve`,
       `Playback`, `External` (78 to 483 lines); profiles name the new files. Left: state, `onEvent`, and
-      `loadStreams` (742 lines, one function).
-- [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617; 2,629 by Dec 14). Dec 14 on `1.2.6-splits`: 2,629 to 1,033
+      `loadStreams` (742 lines, one function). Under the 1,500 limit set Dec 15 (1,281 lines); done.
+- [x] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617; 2,629 by Dec 14). Dec 14 on `1.2.6-splits`: 2,629 to 1,033
       lines; the sources panel (loading, filters, chips), the episodes panel and its stream loading, and next
       episode (preload, auto-next, cloud library) moved unchanged to `PlayerRuntimeControllerSourcePanel` (592),
-      `...EpisodesPanel` (474) and `...NextEpisode` (569). Left: switching streams and episodes.
+      `...EpisodesPanel` (474) and `...NextEpisode` (569). Left: switching streams and episodes. Under the 1,500 limit set Dec 15 (1,033 lines); done.
 - [x] `livetv/ui/LiveTvPlayerScreen.kt` (2,615; 2,581 by Dec 14). Part done Dec 14 on `1.2.6-splits`: 2,581 to 2,109 lines; Left as is (Dec 15 decision; see Exceptions).
       the dialogs (tracks, backup channels, screen size, stream info, sleep timer) and frame-rate matching moved
       unchanged to `LiveTvPlayerScreenDialogs` (365) and `LiveTvPlayerFrameRate` (161). Left: `LiveTvPlayerScreen`,
@@ -231,29 +231,29 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `ui/navigation/NuvioNavHost.kt` (2,609; 2,656 by Dec 14). Checked Dec 14: 2,453 of its lines are one function, Left as is (Dec 15 decision; see Exceptions).
       `PlaybackNavHost`, so there is nothing to move as is. Splitting it means turning groups of its routes into
       `NavGraphBuilder` extension functions, passing in the values they share (restructuring, not a move).
-- [ ] `livetv/data/LiveTvPreferences.kt` (2,461; 2,938 by Dec 14). Dec 14 on `1.2.6-splits`: 2,938 to 1,210 lines; 126
+- [x] `livetv/data/LiveTvPreferences.kt` (2,461; 2,938 by Dec 14). Dec 14 on `1.2.6-splits`: 2,938 to 1,210 lines; 126
       methods moved unchanged to extension functions in eight files: `LiveTvPreferencesProfiles`, `Sources`,
       `Calendar`, `Channels`, `ChannelState`, `Extras` (Sports, reminders, On Demand), `Sync`, `Json` (49 to 441
-      lines). Left: the stored settings flows and the 35 methods tests call or mock; the companion is now internal.
-- [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,450; 2,461 by Dec 14). Dec 14 on `1.2.6-splits`: 2,461 to
+      lines). Left: the stored settings flows and the 35 methods tests call or mock; the companion is now internal. Under the 1,500 limit set Dec 15 (1,210 lines); done.
+- [x] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,450; 2,461 by Dec 14). Dec 14 on `1.2.6-splits`: 2,461 to
       1,311 lines; 38 of the object's helpers moved unchanged to extension functions in `AutoSyncReferencePrepare`,
       `AutoSyncReferenceRanking`, `AutoSyncSubtitleLoading` and `AutoSyncReferenceProfiles` (125 to 317 lines), and
-      `EmbeddedSubtitleCueStore` to its own file. Left: caches and `findTimelineRetime` (1,012 lines, one function).
-- [ ] `livetv/ondemand/OnDemandViewModel.kt` (2,421; 2,459 by Dec 14). Dec 15 on `1.2.6-splits`: 2,459 to 1,007 lines; 122
+      `EmbeddedSubtitleCueStore` to its own file. Left: caches and `findTimelineRetime` (1,012 lines, one function). Under the 1,500 limit set Dec 15 (1,311 lines); done.
+- [x] `livetv/ondemand/OnDemandViewModel.kt` (2,421; 2,459 by Dec 14). Dec 15 on `1.2.6-splits`: 2,459 to 1,007 lines; 122
       methods moved unchanged to extension functions in `OnDemandViewModelMatch`, `Browse`, `HomeCache`, `Tidy`,
       `HomePaging`, `HomeRows`, `HomeActions` (137 to 384 lines). Left: state, `loadHome`, `buildTidy` with its
       inline `tidyTry`, and the methods `OnDemandHomeViewModelTest` calls or spies on. Note: the module compile only
       just fits the Kotlin daemon's 6 GB (`kotlin.daemon.jvmargs`); after interrupted builds a cold compile can
-      run out and thrash (Dec 14 night). A cold compile at the last commit took about 6 minutes.
+      run out and thrash (Dec 14 night). A cold compile at the last commit took about 6 minutes. Under the 1,500 limit set Dec 15 (1,007 lines); done.
 - [x] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292; 2,281 by Dec 15). Dec 15 on `1.2.6-splits`: 2,281 to 580
       lines; its rails, cards, controls, focus helpers and list builders moved unchanged to `SubtitleSelectionRails`,
       `StyleRail`, `Cards`, `Controls`, `Focus`, `Items`. `formatSubtitleDelay` stays private in `StyleRail`, its only
       caller (`PlayerIndicators` has a different private one). Left: the `SubtitleSelectionOverlay` composable.
-- [ ] `data/local/PlayerSettingsDataStore.kt` (2,288; 2,344 by Dec 15). Dec 15 on `1.2.6-splits`: 2,344 to 806 lines; 128
+- [x] `data/local/PlayerSettingsDataStore.kt` (2,288; 2,344 by Dec 15). Dec 15 on `1.2.6-splits`: 2,344 to 806 lines; 128
       setters and helpers moved unchanged to extension functions in `PlayerSettingsDataStoreAudio`, `Playback`,
       `AutoPlay`, `Languages`, `Decoder`, `Subtitles`, `Buffer` (46 to 200 lines), and the settings types and enums to
       `PlayerSettingsTypes.kt`. Left: keys, flows, `migrateProfile` (mocked by `TvPreferenceSettingsSyncTest`) and the
-      setters `PlayerSettingsDiagnosticsIsolationTest` calls.
+      setters `PlayerSettingsDiagnosticsIsolationTest` calls. Under the 1,500 limit set Dec 15 (806 lines); done.
 - [x] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214; 2,204 by Dec 15). Dec 15 on `1.2.6-splits`: 2,204
       to 371 lines; 52 of the object's helpers moved unchanged to extension functions in `EmbeddedSubtitleMatroska`,
       `Mp4`, `Cues`, `Pgs`, `Ebml`, `Fetch` (190 to 528 lines). Left: cache, `prefetch`, `load`, `loadAndCache`, the
@@ -276,31 +276,31 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       composables moved unchanged to `CalendarHero`, `CalendarDayRows`, `CalendarGames`, `CalendarWeek`,
       `CalendarMonth`, `CalendarGrids`, `CalendarParts` (167 to 458 lines). Left: the focus helpers and the
       `CalendarScreen` composable itself (about 610 lines, one function).
-- [ ] `ui/screens/addon/AddonManagerScreen.kt` (2,024; 2,043 by Dec 15). Dec 15 on `1.2.6-splits`: 2,043 to 866 lines;
+- [x] `ui/screens/addon/AddonManagerScreen.kt` (2,024; 2,043 by Dec 15). Dec 15 on `1.2.6-splits`: 2,043 to 866 lines;
       its entry cards, dialogs (QR, confirm changes) and add-on cards moved unchanged to `AddonManagerEntryCards`,
-      `Dialogs`, `Cards`. Left: the `AddonManagerScreen` composable itself (about 700 lines, one function).
+      `Dialogs`, `Cards`. Left: the `AddonManagerScreen` composable itself (about 700 lines, one function). Under the 1,500 limit set Dec 15 (866 lines); done.
 - [x] `livetv/record/RecordingsScreen.kt` (2,008; 2,084 by Dec 15). Dec 15 on `1.2.6-splits`: 2,084 to 797 lines.
       `RecordingsViewModel` (with `RecordingArt`) to its own file; the composables and labels moved unchanged to
       `RecordingsCards`, `Tabs`, `Schedule`, `Dialogs`, `Labels`.
-- [ ] `livetv/sports/SportsMatcher.kt` (2,006; 2,054 by Dec 15). Dec 15 on `1.2.6-splits`: 2,054 to 1,259 lines; 38
+- [x] `livetv/sports/SportsMatcher.kt` (2,006; 2,054 by Dec 15). Dec 15 on `1.2.6-splits`: 2,054 to 1,259 lines; 38
       methods moved unchanged to extension functions in `SportsMatcherGuide`, `Table`, `Store`, `Terms` (80 to 426
       lines). Left: `match` (488 lines, one function) with its inline `forNamed`, the companion (about 390 lines of
       shared sorting and capping that tests call as `SportsMatcher.x`), and the methods tests call. Going further
-      means breaking up `match` or moving the companion to top-level functions; not done.
+      means breaking up `match` or moving the companion to top-level functions; not done. Under the 1,500 limit set Dec 15 (1,260 lines); done.
 - [x] `youtube/YouTubeScreen.kt` (1,934; 1,954 by Dec 15). Dec 15 on `1.2.6-splits`: 1,954 to 715 lines; its
       content rows, panels (sign-in, accounts), chips, item menu and cards moved unchanged to `YouTubeScreenContent`,
       `Panels`, `Chips`, `Menu`, `Cards`.
-- [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,868). Dec 15 on `1.2.6-splits`: 1,868 to 1,190 lines;
+- [x] `ui/screens/player/ParallelRangeDataSource.kt` (1,868). Dec 15 on `1.2.6-splits`: 1,868 to 1,190 lines;
       `PrefetchWindowStore` to its own file, and 19 private methods moved unchanged to extension functions in
       `ParallelRangeInFlight`, `Chunks`, `Reads`. Left: `open` and the two `read`s (about 380 lines), the companion
       (session buffer pool, HUD counters) and the nested buffer classes. `ParallelRangeChunkLeaseTest`'s reflection
-      helper now also matches the module-mangled name of an internal method.
+      helper now also matches the module-mangled name of an internal method. Under the 1,500 limit set Dec 15 (1,190 lines); done.
 - [x] `core/tmdb/TmdbMetadataService.kt` (1,864; 1,849 by Dec 15). Dec 15 on `1.2.6-splits`: 1,849 to 712 lines; 28
       methods moved unchanged to extension functions in `TmdbMetadataTrailers`, `Related` (episodes, more like this,
       collections), `Entity`, `Images`, `People`, and the result types to `TmdbMetadataModels.kt`. `TAG` and
       `TMDB_API_KEY` stay private, one copy per file, as `TmdbService` and `MetaPreviewEnricher` have their own. Left:
       `fetchEnrichment` (mocked by `HomeEnrichmentRetryTest`) and the shared helpers.
-- [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
+- [x] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839) Left as is (Dec 15; see Exceptions).
 - [x] `ui/screens/collection/FolderDetailViewModel.kt` (1,777; 1,780 by Dec 15). Dec 15 on `1.2.6-splits`: 1,780 to 213
       lines; 42 methods moved unchanged to extension functions in `FolderDetailViewModelLoad`, `Layout`, `Paging`,
       `FocusState`, `Sources`, `Preview` (88 to 515 lines). Left: state and constructor.
@@ -338,10 +338,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `ui/screens/library/LibraryScreen.kt` (1,593). Dec 15 on `1.2.6-splits`: 1,593 to 701 lines; the cloud library
       parts (selectors, search, cards, file picker) moved unchanged to `LibraryCloud`, and the view-mode row,
       selectors, dropdown picker, actions row and delete dialog to `LibrarySelectors`.
-- [ ] `ui/screens/search/SearchScreen.kt` (1,578; 1,619 by Dec 15). Dec 15 on `1.2.6-splits`: 1,619 to 1,082 lines;
+- [x] `ui/screens/search/SearchScreen.kt` (1,578; 1,619 by Dec 15). Dec 15 on `1.2.6-splits`: 1,619 to 1,082 lines;
       the recent searches section and the input field moved unchanged to `SearchRecent` and `SearchInputField`.
       Left: the `SearchScreen` composable itself (about 1,000 lines, one function); getting it under 800 means
-      breaking that function up, which is restructuring, not a move.
+      breaking that function up, which is restructuring, not a move. Under the 1,500 limit set Dec 15 (1,082 lines); done.
 - [x] `music/MusicLibraryScreen.kt` (1,515; 1,256 by Dec 15). Dec 15 on `1.2.6-splits`: 1,256 to 574 lines; the rail
       (account, filters, new-playlist button), the hero and tile grid, and the local playlist screen moved unchanged
       to `MusicLibraryRail`, `MusicLibraryTiles`, `MusicLibraryPlaylist`.
@@ -760,36 +760,36 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 
 **Files over 1,500 lines** (split by responsibility to under about 800 each; one file per commit):
 
-- [ ] `livetv/ui/LiveTvGuideScreen.kt` (5,780)
+- [x] `livetv/ui/LiveTvGuideScreen.kt` (5,780)
       Part done: its rows and header, group and playlist columns, Assign EPG panel, logo panel, dialogs and scale
       helpers moved to `LiveTvGuideGrid`, `LiveTvGuideGroups`, `LiveTvGuideEpgPanel`, `LiveTvGuideLogoPanel`,
       `LiveTvGuideDialogs` and `LiveTvGuideScale` (each under about 800). 2,822 lines are left, almost all one
       composable, `LiveTvGuideScreenBody`: about 150 pieces of state and 25 local functions that its layout and
       key handling share. Splitting that needs the state moved into a holder class, which changes how the guide
-      redraws, so it waits for a device check.
-- [ ] `ui/screens/player/PlayerScreen.kt` (5,744)
+      redraws, so it waits for a device check. Left as is (Dec 15; see Exceptions).
+- [x] `ui/screens/player/PlayerScreen.kt` (5,744)
       Part done: the video surfaces and subtitle layout, the controls overlay, the progress bar and seek controls,
       the indicators and the error and speed dialogs moved to `PlayerSurfaces`, `PlayerControlsOverlay`,
       `PlayerProgressControls`, `PlayerIndicators` and `PlayerDialogs`. 2,464 lines are left, almost all the one
       `PlayerScreen` composable (2,324), whose state its overlays and key handling share; like the guide, that
-      waits for a device check. `PlayerControlsOverlay` is one 853-line composable.
+      waits for a device check. `PlayerControlsOverlay` is one 853-line composable. Left as is (Dec 15; see Exceptions).
 - [x] `livetv/data/LiveTvRepository.kt` (4,802)
       Done: 756 lines. Its methods moved, unchanged, to `internal fun LiveTvRepository.…` extensions in nine files
       beside it (downloads, providers, guide build, guide matching, guide reading, guide ranges, channels, refresh,
       sources), as the player controller already does. The fields stay in the class; the private ones those files
       use are internal now. `recordingProgramDetails` and `upcomingListings` stay members because tests mock them.
       Two tests that reached private methods by reflection now call them directly.
-- [ ] `ui/screens/settings/LiveTvSettingsContent.kt` (3,982)
+- [x] `ui/screens/settings/LiveTvSettingsContent.kt` (3,982)
       Part done: the sync cards and phone dialogs, the source dialogs, and the shared labels and small parts moved to
       `LiveTvSettingsSync`, `LiveTvSettingsDialogs` and `LiveTvSettingsParts`. 2,314 lines are left, almost all the
       one `LiveTvSettingsContent` composable (2,221); it waits for the same device check as the guide.
-      `SettingsNote` stays private here: the package has another one, which an internal copy would override.
-- [ ] `ui/screens/detail/MetaDetailsScreen.kt` (3,663)
+      `SettingsNote` stays private here: the package has another one, which an internal copy would override. Left as is (Dec 15; see Exceptions).
+- [x] `ui/screens/detail/MetaDetailsScreen.kt` (3,663)
       Part done: 970 lines. The return-focus rules, the backdrop and people tabs, and the `MetaDetailsContent`
       composable moved to `MetaDetailsReturnFocus`, `MetaDetailsBackdrop` and `MetaDetailsContent`. Left over
       800: the `MetaDetailsScreen` composable (867) and `MetaDetailsContent.kt` (one 2,004-line composable), which
       wait for the same device check as the guide. The generated baseline and startup profiles now name the files
-      the moved player and details functions live in, so they keep their ahead-of-time compiling.
+      the moved player and details functions live in, so they keep their ahead-of-time compiling. Left as is (Dec 15; see Exceptions).
 - [x] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,614) Done: see the entry above.
       Part done: 486 lines. Next Up, enrichment, metadata and badges, and the loading pipeline moved to
       `HomeViewModelNextUp`, `HomeViewModelCwEnrichment`, `HomeViewModelCwMeta` and `HomeViewModelCwPipeline`, and
@@ -810,31 +810,31 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [x] `MainActivity.kt` (3,347). Left as is: see the entry above.
 - [x] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290) Done: see the entry above.
 - [x] `livetv/player/LiveTvPlaybackController.kt` (3,274). Done: see the entry above.
-- [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,185)
-- [ ] `livetv/sports/SportsScreen.kt` (3,009)
+- [x] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,185) Left as is (Dec 15; see Exceptions).
+- [x] `livetv/sports/SportsScreen.kt` (3,009) Done: see the entry above.
 - [x] `data/repository/TraktProgressService.kt` (2,961). Gone: upstream removed it in the NuvioPlusIPTV 1.2.0-beta.6.2 port (364d1b105).
-- [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,847)
+- [x] `ui/screens/stream/StreamScreenViewModel.kt` (2,847) Done: see the entry above.
 - [x] `ui/screens/profile/ProfileSelectionScreen.kt` (2,821) Done: see the entry above.
-- [ ] `ui/navigation/NuvioNavHost.kt` (2,750)
-- [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,609)
-- [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,607)
-- [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,543)
-- [ ] `livetv/data/LiveTvPreferences.kt` (2,541)
+- [x] `ui/navigation/NuvioNavHost.kt` (2,750) Left as is (Dec 15; see Exceptions).
+- [x] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,609) Done: see the entry above.
+- [x] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,607) Done: see the entry above.
+- [x] `livetv/ui/LiveTvPlayerScreen.kt` (2,543) Left as is (Dec 15; see Exceptions).
+- [x] `livetv/data/LiveTvPreferences.kt` (2,541) Done: see the entry above.
 - [x] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,506) Done: see the entry above.
-- [ ] `data/local/PlayerSettingsDataStore.kt` (2,433)
-- [ ] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (2,365)
+- [x] `data/local/PlayerSettingsDataStore.kt` (2,433) Done: see the entry above.
+- [x] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (2,365) Done: see the entry above.
 - [x] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,205) Done: see the entry above.
-- [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,203)
+- [x] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,203) Done: see the entry above.
 - [x] `livetv/ui/LiveTvViewModel.kt` (2,197) Done: see the entry above.
 - [x] `livetv/sports/SportsFeeds.kt` (2,140) Done: see the entry above.
 - [x] `livetv/calendar/CalendarScreen.kt` (2,059) Done: see the entry above.
-- [ ] `livetv/sports/SportsMatcher.kt` (2,006)
+- [x] `livetv/sports/SportsMatcher.kt` (2,006) Done: see the entry above.
 - [x] `youtube/YouTubeScreen.kt` (1,955) Done: see the entry above.
 - [x] `ui/screens/stream/StreamScreen.kt` (1,952) Done: see the entry above.
-- [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,870)
+- [x] `ui/screens/player/ParallelRangeDataSource.kt` (1,870) Done: see the entry above.
 - [x] `core/tmdb/TmdbMetadataService.kt` (1,865) Done: see the entry above.
-- [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
-- [ ] `ui/screens/addon/AddonManagerScreen.kt` (1,820)
+- [x] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839) Left as is (Dec 15; see Exceptions).
+- [x] `ui/screens/addon/AddonManagerScreen.kt` (1,820) Done: see the entry above.
 - [x] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (1,788) Done: see the entry above.
 - [x] `ui/screens/collection/FolderDetailViewModel.kt` (1,751) Done: see the entry above.
 - [x] `livetv/data/EpgDatabase.kt` (1,741) Done: see the entry above.
@@ -847,7 +847,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [x] `core/player/FrameRateUtils.kt` (1,648) Done: see the entry above.
 - [x] `ui/screens/settings/DebridSettingsScreen.kt` (1,647) Done: see the entry above.
 - [x] `ui/screens/search/SearchScreen.kt` (1,597). Done Dec 15: see the entry above.
-- [ ] `ui/components/ContinueWatchingSection.kt` (1,585)
+- [x] `ui/components/ContinueWatchingSection.kt` (1,585) Under the 1,500 limit set Dec 15 (1,156 lines); done.
 - [x] `core/player/ExternalPlaybackTracker.kt` (1,542). Done Dec 15: see the entry above.
 - [x] `music/MusicLibraryScreen.kt` (1,515). Done Dec 15: see the entry above.
 - [x] Then the files between 800 and 1,500 lines. Not needed: Dec 15 the limit became 1,500 lines.
@@ -1439,6 +1439,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
+| 2026-12-15 | 5 | Step 5 file splits done: entries under 1,500 lines or under Exceptions closed | this commit |
 | 2026-12-15 | 5 | Live TV playback controller: player listener into its own file (1,732 to 1,420 lines) | this commit |
 | 2026-12-15 | 5 | MainActivity left as is under the 1,500 limit (Exceptions) | this commit |
 | 2026-12-15 | 5 | File-size limit raised to 1,500 lines; the eight restructure files left as they are (Exceptions) | this commit |
