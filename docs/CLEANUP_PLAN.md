@@ -333,7 +333,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `livetv/calendar/CalendarRepository.kt` (1,625; 1,764 by Dec 15). Dec 15 on `1.2.6-splits`: 1,764 to 301 lines; its
       methods moved unchanged to extension functions in `CalendarRepositoryFollow`, `Build`, `Episodes`, `Guide`,
       `Recording`, `Live`. Left: state, constructor, `start`.
-- [ ] `ui/screens/library/LibraryScreen.kt` (1,593)
+- [x] `ui/screens/library/LibraryScreen.kt` (1,593). Dec 15 on `1.2.6-splits`: 1,593 to 701 lines; the cloud library
+      parts (selectors, search, cards, file picker) moved unchanged to `LibraryCloud`, and the view-mode row,
+      selectors, dropdown picker, actions row and delete dialog to `LibrarySelectors`.
 - [ ] `ui/screens/search/SearchScreen.kt` (1,578)
 - [x] `music/MusicLibraryScreen.kt` (1,515; 1,256 by Dec 15). Dec 15 on `1.2.6-splits`: 1,256 to 574 lines; the rail
       (account, filters, new-playlist button), the hero and tile grid, and the local playlist screen moved unchanged
@@ -831,7 +833,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (1,788)
 - [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,751)
 - [ ] `livetv/data/EpgDatabase.kt` (1,741)
-- [ ] `ui/screens/library/LibraryScreen.kt` (1,721)
+- [x] `ui/screens/library/LibraryScreen.kt` (1,721). Done Dec 15: see the entry above.
 - [ ] `ui/screens/plugin/PluginScreen.kt` (1,708)
 - [x] `livetv/calendar/CalendarRepository.kt` (1,693). Done Dec 15: see the entry above.
 - [x] `ui/screens/home/ModernHomeRows.kt` (1,666). Done Dec 15: see the entry above.
@@ -1419,6 +1421,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Library screen: cloud parts and selectors into two files (1,593 to 701 lines) | this commit |
 | 2026-12-15 | 5 | Episodes section: season tabs and episode card into two files (1,495 to 378 lines) | this commit |
 | 2026-12-15 | 5 | Music library screen: parts into three files (1,256 to 574 lines) | this commit |
 | 2026-12-15 | 5 | Watch progress repository: private helpers into four files (1,509 to 893 lines) | this commit |

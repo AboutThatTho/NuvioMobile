@@ -36,7 +36,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt` | `mobileTap` on the Play button and the action icon buttons (library, notify, watched, trailer, shuffle); `RatingActionButton.kt` the same for the rate button |
 | `ui/screens/player/` (`AudioSelectionOverlay`, `SubtitleSelectionOverlay` (+ `SubtitleSelection*`), `SubtitleStyle*`, `SubtitleTimingDialog`, `VideoZoomDialog`, `ChaptersSidePanel`, `EpisodesSidePanel`, `StreamComponents`, `StreamInfoOverlay`, `PostPlayRecommendationOverlay`, `VodDownloadDialog`) | `mobileTap` on their cards and buttons; the audio and subtitle panels get narrower rails (`mobileDp`) and scroll sideways (`mobileScrollX`) |
-| `ui/screens/library/LibraryScreen.kt` | `mobileTap` on the filter dropdowns and Saved/Cloud tabs; 140dp adaptive grid and status-bar padding in mobile |
+| `ui/screens/library/LibraryScreen.kt`, `LibrarySelectors.kt` | `mobileTap` on the filter dropdowns and Saved/Cloud tabs; 140dp adaptive grid and status-bar padding in mobile |
 | `ui/screens/detail/EpisodesSeasonTabs.kt` | `mobileTap` on the season tabs |
 | `ui/screens/settings/*` and `ui/screens/account/*` (31 files with their own cards, buttons and dialogs) | `mobileTap` next to each `onClick` on Card/Button/Surface |
 | `ui/screens/settings/ThemeSettingsScreen.kt`, `SectionScalingSettingsCard.kt` | Settings Style cards and Section scaling controls/preview stack vertically in mobile |
