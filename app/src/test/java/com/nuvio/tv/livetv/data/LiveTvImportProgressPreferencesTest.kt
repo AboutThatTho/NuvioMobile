@@ -48,6 +48,7 @@ class LiveTvImportProgressPreferencesTest {
     @After
     fun tearDown() {
         unmockkStatic(VpnBackup::class)
+        kotlinx.coroutines.runBlocking { preferences.close() } // Stop its stores and jobs before the folder goes
         tempDir.deleteRecursively()
     }
 
