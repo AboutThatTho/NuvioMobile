@@ -478,11 +478,13 @@ Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has
 - [ ] Home scroll and Live TV guide scroll: dropped frames (`NuvioFrameMetricsBenchmark` in `:baselineprofile`, run by `scripts/perf_baseline.sh`).
       Needs a release build; emulator frame numbers aren't worth much, so run it on the TiVo.
 - [x] Memory after 5 minutes on Home, and after opening the guide and a player (same emulator, Dec 13): see the table.
-- [ ] Screenshot set on a 1080p Android TV emulator: Home (Modern, Classic, Grid), Apps page, top-bar panels,
+- [x] Screenshot set on a 1080p Android TV emulator: Home (Modern, Classic, Grid), Apps page, top-bar panels,
       side menu, Settings → Launcher, Button Mapper, setup wizard, Live TV guide, Live TV player, details page,
       stream list, player controls, Music, OneTube, phone layout.
       Dec 13: 34 shots kept outside the repo (`StudioProjects/cleanup-baseline-1.2.6/`). Missing: Home Classic,
       stream list (auto-play skips it with this setup), phone layout.
+      Dec 15: added `40-home-classic`, `40b-home-classic-rows` and `41-stream-list` (sync paused while the layout
+      and stream selection were switched, then put back). The phone layout moves to the Step 1 device check.
 - [x] Turn on StrictMode in debug builds (disk and network on the main thread), and list what it reports under "Found along the way".
       The move had dropped `afc1649`; back in `core/launcher/DebugStrictMode.kt` (checks `IS_DEBUG_BUILD`: debug builds
       aren't debuggable without `-Pdebuggable`, so `BuildConfig.DEBUG` is false there). First report: Dec 13, below.
@@ -1442,6 +1444,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 |---|---|---|---|
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
+| 2026-12-15 | 3 | Screenshot set: Home Classic and the stream list added | this commit |
 | 2026-12-15 | 6 | Decisions: upstream leftovers left as upstream has them; Torbox list-channel downloads stay on with no switch | this commit |
 | 2026-12-15 | 0 | Full unit test run: 5,789 tests, 0 failed; the old failing lists closed | this commit |
 | 2026-12-15 | 1 | newell00's fixes: update banner taps on a phone cherry-picked; the other two already fixed or not needed | this commit |
