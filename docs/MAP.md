@@ -449,6 +449,12 @@ shared helpers: `docs/HELPERS.md`.
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 
+## tv/ui/screens/addon
+
+- `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
+- `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
+- `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), CatalogOrderEntryCard(), CollectionsEntryCard(), RefreshAddonsEntryCard()
+
 ## tv/ui/screens/apps
 
 - `AppsScreen.kt`: AppsScreen()
@@ -627,7 +633,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubePlayerPanel.kt`: YouTubePlayerPanel()
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
-- `YouTubeScreen.kt`: YouTubeScreen()
+- `YouTubeScreen.kt`: YtRed, CardBg, YouTubeScreen()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
@@ -3104,9 +3110,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/addon
 
 - `AddonManagementAccess.kt`: AddonManagementAccess
-- `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
-- `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
-- `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), CatalogOrderEntryCard(), CollectionsEntryCard(), RefreshAddonsEntryCard()
 - `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), addonManagerFocusRestorer(), AddonManagerScreen()
 - `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
@@ -3662,6 +3665,14 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBannerPolicy.kt`: UpdateBannerPolicy
 - `UpdateChannel.kt`: UpdateChannel
 - `VersionUtils.kt`: SemanticVersion, VersionUtils
+
+## tv/youtube
+
+- `YouTubeScreenCards.kt`: RowScrollCues(), RowScrollCue(), ItemCard()
+- `YouTubeScreenChips.kt`: TabChip(), IconChip(), HeaderClock(), AccountChip()
+- `YouTubeScreenContent.kt`: Content()
+- `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
+- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionList(), AccountsPanel(), Message()
 
 ## app/src/main/java/com/nuvio/vpn/android
 

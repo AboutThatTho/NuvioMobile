@@ -285,7 +285,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       lines). Left: `match` (488 lines, one function) with its inline `forNamed`, the companion (about 390 lines of
       shared sorting and capping that tests call as `SportsMatcher.x`), and the methods tests call. Going further
       means breaking up `match` or moving the companion to top-level functions; not done.
-- [ ] `youtube/YouTubeScreen.kt` (1,934)
+- [x] `youtube/YouTubeScreen.kt` (1,934; 1,954 by Dec 15). Dec 15 on `1.2.6-splits`: 1,954 to 715 lines; its
+      content rows, panels (sign-in, accounts), chips, item menu and cards moved unchanged to `YouTubeScreenContent`,
+      `Panels`, `Chips`, `Menu`, `Cards`.
 - [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,868)
 - [ ] `core/tmdb/TmdbMetadataService.kt` (1,864)
 - [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
@@ -1378,6 +1380,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | YouTube screen: parts into five files (1,954 to 715 lines) | this commit |
 | 2026-12-15 | 5 | Add-on manager screen: parts into three files (2,043 to 866 lines) | this commit |
 | 2026-12-15 | 5 | Recordings screen: view model to its own file, parts into five files (2,084 to 797 lines) | this commit |
 | 2026-12-15 | 5 | Sports feeds: OtherFeeds to its own file, 28 parsers into five files (2,193 to 426 lines) | this commit |

@@ -2,7 +2,6 @@
 # grows past it, or another file of ours passes 800. After a split, run gen_map.py --sizes-update.
 2444 mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/helpers/Helpers.java
 2292 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
-1954 app/src/main/java/com/nuvio/tv/youtube/YouTubeScreen.kt
 1839 app/src/main/java/com/music/bitchord/data/innertube/InnertubeParser.kt
 1699 mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/V8.java
 1633 app/src/main/java/com/nuvio/tv/youtube/YouTubeViewModel.kt
