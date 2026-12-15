@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Writes docs/MAP.md (every app code file with its top-level declarations) and docs/HELPERS.md (the shared
-helpers and components, one line each), and checks that our files stay under MAX_LINES.
+helpers and components, one line each), and checks that files stay under MAX_LINES.
 
 "Ours" = files added since the NuvioPlusIPTV commit in UPSTREAM_BASE, the release the code was last synced with.
 They come first in the map; the files that came with NuvioPlusIPTV follow in their own part.
   scripts/gen_map.py                  regenerate docs/MAP.md and docs/HELPERS.md
-  scripts/gen_map.py --check          exit 1 if either is out of date, or a file of ours is too long (CI)
+  scripts/gen_map.py --check          exit 1 if either is out of date, or a file is too long (CI)
   scripts/gen_map.py --sizes-update   rewrite scripts/file_size_baseline.txt after a split
 """
 import re, subprocess, sys
@@ -149,11 +149,13 @@ def render_helpers():
 
 
 def line_counts():
-    return {f: len(read(f).splitlines()) for f in ours() if f.endswith((".kt", ".java"))}
+    """Every Kotlin and Java file in the repository (ours and the base's alike, since Step 5 is done)."""
+    files = git("ls-files", "*.kt", "*.java").splitlines()
+    return {f: len(read(f).splitlines()) for f in files if (ROOT / f).exists()}
 
 
 def size_problems():
-    """Our files over MAX_LINES that are new, or grew past the size recorded in the baseline."""
+    """Files over MAX_LINES that are new, or grew past the size recorded in the baseline."""
     known = {}
     if BASELINE.exists():
         for l in BASELINE.read_text(encoding="utf-8").splitlines():
@@ -171,8 +173,9 @@ def size_problems():
 def write_baseline():
     big = sorted(((n, f) for f, n in line_counts().items() if n > MAX_LINES), key=lambda x: (-x[0], x[1]))
     BASELINE.write_text(
-        f"# Files of ours already over {MAX_LINES} lines, with their size when recorded. gen_map.py --check fails if one\n"
-        f"# grows past it, or another file of ours passes {MAX_LINES}. After a split, run gen_map.py --sizes-update.\n"
+        f"# Files already over {MAX_LINES} lines (the Exceptions in docs/CLEANUP_PLAN.md), with their size when recorded.\n"
+        f"# gen_map.py --check fails if one grows past it, or another file passes {MAX_LINES}. After a split, run\n"
+        f"# gen_map.py --sizes-update.\n"
         + "".join(f"{n} {f}\n" for n, f in big), encoding="utf-8")
     print(f"Wrote {BASELINE.relative_to(ROOT)}: {len(big)} files over {MAX_LINES} lines")
 
