@@ -695,6 +695,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtUiState, YtItemMenu, YtPlayable, uniqueKey(), cardKey(), YouTubeViewModel
+- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), refreshNow(), search(), open(), openChannel(), openPlaylistById(), pushPage(), back(), +4
+- `YouTubeViewModelItems.kt`: toItems(), allowed(), toItem(), resolveBlocking(), lookup(), lookupById()
+- `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
+- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
+- `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
 
 ## playstore/tv/core/launcher
 
@@ -1959,7 +1964,12 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeShufflePlayback.kt`: PlaybackShuffleState, EpisodeShufflePlayback
 - `ExternalAutoNextNavigationEvents.kt`: ExternalAutoNextNavigationEvents
 - `ExternalAutoNextPolicy.kt`: ExternalAutoNextPolicy
+- `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
 - `ExternalPlaybackKeepAliveService.kt`: ExternalPlaybackKeepAliveService
+- `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
+- `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
+- `ExternalPlaybackProgress.kt`: startZidooMonitor(), getResumePosition(), saveProgress(), saveCloudProgress(), buildScrobbleItem()
+- `ExternalPlaybackResult.kt`: onActivityResult(), processResult(), resolveFallbackDurationMs(), currentSavedProgress(), fetchRuntimeMsFromMeta()
 - `ExternalPlaybackTracker.kt`: shouldSendSkipSegments(), EXTERNAL_CONTENT_END_TYPES, EXTERNAL_CONTENT_END_TOLERANCE_SECONDS, externalSkipIntervals(), ExternalPlaybackMetadata, ExternalAutoNextEpisode, ExternalAutoNextOverlay, ExternalNextEpisodeSnapshot, resolveExternalNextEpisodeSnapshot(), ExternalPlaybackTracker
 - `ExternalPlayerLauncher.kt`: ExternalPlayerLauncher
 - `ExternalPlayerResultContract.kt`: SubtitleInput, ExternalPlayerInput, ExternalPlayerResult, ExternalPlayerResultContract
@@ -3721,14 +3731,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBannerPolicy.kt`: UpdateBannerPolicy
 - `UpdateChannel.kt`: UpdateChannel
 - `VersionUtils.kt`: SemanticVersion, VersionUtils
-
-## tv/youtube
-
-- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), refreshNow(), search(), open(), openChannel(), openPlaylistById(), pushPage(), back(), +4
-- `YouTubeViewModelItems.kt`: toItems(), allowed(), toItem(), resolveBlocking(), lookup(), lookupById()
-- `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
-- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
-- `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
 
 ## app/src/main/java/com/nuvio/vpn/android
 

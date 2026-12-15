@@ -154,6 +154,10 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import com.nuvio.tv.core.player.dismissAutoNextOverlay
+import com.nuvio.tv.core.player.onActivityResult
+import com.nuvio.tv.core.player.onExternalPlayerCoveredApp
+import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
 
 val LocalSidebarExpanded = compositionLocalOf { false }
 val LocalRootContentInset = compositionLocalOf { 0.dp }

@@ -18719,7 +18719,7 @@ HSPLcom/nuvio/tv/core/player/ExternalPlaybackTracker;-><clinit>()V
 HSPLcom/nuvio/tv/core/player/ExternalPlaybackTracker;-><init>(Landroid/content/Context;Lcom/nuvio/tv/domain/repository/WatchProgressRepository;Lcom/nuvio/tv/data/repository/TraktScrobbleService;Lcom/nuvio/tv/data/repository/TraktEpisodeMappingService;Lcom/nuvio/tv/data/repository/TraktAuthService;Lcom/nuvio/tv/domain/repository/MetaRepository;Lcom/nuvio/tv/data/local/PlayerSettingsDataStore;)V
 HSPLcom/nuvio/tv/core/player/ExternalPlaybackTracker;->getAutoNextOverlay()Lkotlinx/coroutines/flow/StateFlow;
 HSPLcom/nuvio/tv/core/player/ExternalPlaybackTracker;->getAutoPlayNext()Lkotlinx/coroutines/flow/SharedFlow;
-HSPLcom/nuvio/tv/core/player/ExternalPlaybackTracker;->raiseAutoNextOverlayOnReturn()V
+HSPLcom/nuvio/tv/core/player/ExternalPlaybackAutoNextKt;->raiseAutoNextOverlayOnReturn(Lcom/nuvio/tv/core/player/ExternalPlaybackTracker;)V
 HSPLcom/nuvio/tv/core/player/ExternalPlaybackTracker;->setActivityLauncher(Landroidx/activity/result/ActivityResultLauncher;)V
 Lcom/nuvio/tv/core/player/ExternalPlaybackTracker$$ExternalSyntheticLambda0;
 HSPLcom/nuvio/tv/core/player/ExternalPlaybackTracker$$ExternalSyntheticLambda0;-><init>(Lcom/nuvio/tv/core/player/ExternalPlaybackTracker;)V

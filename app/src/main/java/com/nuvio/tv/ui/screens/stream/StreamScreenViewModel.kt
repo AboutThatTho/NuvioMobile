@@ -64,6 +64,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.nuvio.tv.core.player.releaseAutoNextOverlay
+import com.nuvio.tv.core.player.updateAutoNextOverlayStatus
 
 internal const val TAG = "StreamScreenViewModel"
 private const val DIRECT_AUTOPLAY_HARD_TIMEOUT_MS = 60_000L

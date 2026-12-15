@@ -326,7 +326,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `youtube/YouTubeViewModel.kt` (1,633; 1,650 by Dec 15). Dec 15 on `1.2.6-splits`: 1,650 to 325 lines; its methods
       moved unchanged to extension functions in `YouTubeViewModelBrowse`, `Rows`, `Menu`, `Items`, `Playback`. Left:
       the models, state and constructor.
-- [ ] `core/player/ExternalPlaybackTracker.kt` (1,633)
+- [x] `core/player/ExternalPlaybackTracker.kt` (1,633). Dec 15 on `1.2.6-splits`: 1,633 to 363 lines; its methods moved
+      unchanged to extension functions in `ExternalPlaybackLaunch`, `Result`, `Persist`, `AutoNext`, `Progress`.
+      Left: the models, state, `startTracking`. `StreamScreenPlayback` has same-named wrappers, so it imports the
+      tracker functions it calls by name.
 - [ ] `livetv/calendar/CalendarRepository.kt` (1,625)
 - [ ] `ui/screens/library/LibraryScreen.kt` (1,593)
 - [ ] `ui/screens/search/SearchScreen.kt` (1,578)
@@ -828,7 +831,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,647)
 - [ ] `ui/screens/search/SearchScreen.kt` (1,597)
 - [ ] `ui/components/ContinueWatchingSection.kt` (1,585)
-- [ ] `core/player/ExternalPlaybackTracker.kt` (1,542)
+- [x] `core/player/ExternalPlaybackTracker.kt` (1,542). Done Dec 15: see the entry above.
 - [ ] `music/MusicLibraryScreen.kt` (1,515)
 - [ ] Then the files between 800 and 1,500 lines (list made when the ones above are done)
 - [ ] Launcher files already past 800: `ui/screens/settings/ButtonCaptureDialog.kt` (1,197), `livetv/lists/ListChannels.kt` (1,020)
@@ -1406,6 +1409,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | External playback tracker: methods into five files (1,633 to 363 lines) | this commit |
 | 2026-12-15 | 5 | YouTube view model: methods into five files (1,650 to 325 lines) | this commit |
 | 2026-12-15 | 5 | Modern home rows: row items and carousel card into two files (1,666 to 766 lines) | this commit |
 | 2026-12-15 | 5 | Debrid settings screen: parts into three files (1,654 to 741 lines) | this commit |

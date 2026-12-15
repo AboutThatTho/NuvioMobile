@@ -8,6 +8,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.nuvio.tv.core.player.dismissOverlayOnly
+import com.nuvio.tv.core.player.releaseAutoNextOverlay
+import com.nuvio.tv.core.player.stopTracking
+import com.nuvio.tv.core.player.consumeAbortedAutoNextContinuation
+import com.nuvio.tv.core.player.isAutoNextContinuationAborted
 
 fun StreamScreenViewModel.rememberPlayedPlugin(bingeGroup: String?) {
     pluginManager.recordPluginProviderPlay(bingeGroup)

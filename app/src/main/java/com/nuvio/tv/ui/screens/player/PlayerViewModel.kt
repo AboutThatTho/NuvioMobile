@@ -48,6 +48,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
+import com.nuvio.tv.core.player.launchPlayer
+import com.nuvio.tv.core.player.resolveNextEpisodeSnapshot
 
 @HiltViewModel
 class PlayerViewModel @Inject constructor(

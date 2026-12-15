@@ -19,6 +19,9 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import com.nuvio.tv.core.player.launchPlayer
+import com.nuvio.tv.core.player.releaseAutoNextOverlay
+import com.nuvio.tv.core.player.resolveNextEpisodeSnapshot
 
 /**
  * Get the resume position (in ms) for the given playback info.

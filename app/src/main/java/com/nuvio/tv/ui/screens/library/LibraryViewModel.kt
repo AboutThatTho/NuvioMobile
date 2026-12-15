@@ -53,6 +53,7 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.R
 import java.util.Locale
 import javax.inject.Inject
+import com.nuvio.tv.core.player.launchPlayer
 
 private val YEAR_REGEX = Regex("""\b(19|20)\d{2}\b""")
 
