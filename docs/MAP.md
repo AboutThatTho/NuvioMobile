@@ -235,6 +235,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/ondemand
 
+- `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +9
+- `OnDemandViewModelHomeActions.kt`: optionsForItem(), requestTrailer(), stopTrailers(), continueWatching(), withoutRemovedFromHome(), removeFromHome(), continueTarget(), resetGroups(), loadItems()
+- `OnDemandViewModelHomeCache.kt`: excluded(), discardHomeCard(), rememberHomeMatch(), forgetHomeMatch(), homeMatchId(), markHomeChanged(), setHomeItems(), appendHomeItems(), homeWorkingRowKeys(), homeWorkingItems(), +9
+- `OnDemandViewModelHomePaging.kt`: requestHomeWindow(), loadInitialHomeRow(), loadNextHomeRow(), resetHomePageFocus(), dedupe(), sortOf(), currentSort(), defaultSortLabel(), str(), setGroupSort(), +7
+- `OnDemandViewModelHomeRows.kt`: primePosters(), updateHomeRows(), pendingHomeKinds(), homeRowKey(), readHomeScreenRows(), readHomeRow(), publishHomeScreenRows(), homeCard(), buildHomeRows(), mergeMatched(), +7
+- `OnDemandViewModelMatch.kt`: pinned(), pinnedNow(), searchMatches(), pickMatch(), imdbFor(), matchTitle(), matchTitles(), matchAny(), matchAnswered(), tmdbMatch(), +5
+- `OnDemandViewModelTidy.kt`: isTidyFolderLocked(), unlockAdult(), adultFilter(), tidySettings(), canHideTidyFolder(), hideTidyFolder(), saveTidyHidden(), readHomePage(), tidyFolderRows(), tidyFolderName(), +8
 - `OnDemandVisibility.kt`: OnDemandVisibility
 - `VodTitleMatch.kt`: VodTitleMatch, VodExtras
 
@@ -2631,13 +2638,6 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandSeeAll.kt`: OnDemandSeeAll()
 - `OnDemandStreams.kt`: OnDemandEntryPoint, onDemandRepository(), OnDemandStreams
 - `OnDemandViewModel.kt`: OnDemandSection, OnDemandUiState, OnDemandTarget, OnDemandViewModel, rethrowCancel(), interleaveByPlaylist()
-- `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +9
-- `OnDemandViewModelHomeActions.kt`: optionsForItem(), requestTrailer(), stopTrailers(), continueWatching(), withoutRemovedFromHome(), removeFromHome(), continueTarget(), resetGroups(), loadItems()
-- `OnDemandViewModelHomeCache.kt`: excluded(), discardHomeCard(), rememberHomeMatch(), forgetHomeMatch(), homeMatchId(), markHomeChanged(), setHomeItems(), appendHomeItems(), homeWorkingRowKeys(), homeWorkingItems(), +9
-- `OnDemandViewModelHomePaging.kt`: requestHomeWindow(), loadInitialHomeRow(), loadNextHomeRow(), resetHomePageFocus(), dedupe(), sortOf(), currentSort(), defaultSortLabel(), str(), setGroupSort(), +7
-- `OnDemandViewModelHomeRows.kt`: primePosters(), updateHomeRows(), pendingHomeKinds(), homeRowKey(), readHomeScreenRows(), readHomeRow(), publishHomeScreenRows(), homeCard(), buildHomeRows(), mergeMatched(), +7
-- `OnDemandViewModelMatch.kt`: pinned(), pinnedNow(), searchMatches(), pickMatch(), imdbFor(), matchTitle(), matchTitles(), matchAny(), matchAnswered(), tmdbMatch(), +5
-- `OnDemandViewModelTidy.kt`: isTidyFolderLocked(), unlockAdult(), adultFilter(), tidySettings(), canHideTidyFolder(), hideTidyFolder(), saveTidyHidden(), readHomePage(), tidyFolderRows(), tidyFolderName(), +8
 - `PlaylistDownloadActions.kt`: PlaylistDownloadPick, PlaylistDownloadActionState, CatalogDownloadActionState, activeDownloadProfile(), rememberMatchedDownloadAction(), rememberPlaylistDownloadAction(), rememberCatalogDownloadAction()
 - `PlaylistDownloadFolderPicker.kt`: PlaylistDownloadFolderPicker()
 - `PlaylistDownloadsScreen.kt`: PlaylistDownloadsScreen(), VodDownloadShown, shown(), DownloadedShow, groupShows()
@@ -2903,7 +2903,19 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSearch.kt`: LiveSearchHit, LiveTvSearchResults, rememberLiveTvSearchResults(), LiveTvSearchRow(), LiveTvSearchPreview(), LiveTvSearchBridge, SearchScope, SEARCH_SECTIONS, parseSearchOrder(), rememberSearchScope()
 - `LiveTvSettingsScreen.kt`
 - `LiveTvSettingsViewModel.kt`: LiveTvSettingsViewModel, RowGroupOption, buildRowGroupOptions()
-- `LiveTvViewModel.kt`: LiveMenuStyle, LiveTvAppOpens, LiveTvSession, LiveTvUiState, LiveTvViewModel, backupQuality(), backupName(), stationNote(), sameForLiveTvLists(), buildUi(), +1
+- `LiveTvViewModel.kt`: LiveMenuStyle, LiveTvAppOpens, LiveTvSession, LiveTvUiState, LiveTvViewModel, ROW_LIST_MAX, CONTINUE_MS, ZONE_WAIT_MS, zoneWarned, toMeta(), +1
+- `LiveTvViewModelBackupNames.kt`: backupQuality(), backupName(), stationNote()
+- `LiveTvViewModelBackups.kt`: switchToBackup(), backupsFor(), guideBackupLanguage(), canOfferAsBackup(), watchStationFeeds(), prepareStationFeed()
+- `LiveTvViewModelBuildUi.kt`: sameForLiveTvLists(), buildUi(), channelInGroup()
+- `LiveTvViewModelCatchup.kt`: playCatchup(), startCatchup(), warnZoneUnknown(), catchupPrefersHls(), followCatchup(), catchupStartPossible(), canWatchFromStart(), vmText(), restartLabel(), watchFromStart(), +4
+- `LiveTvViewModelChannels.kt`: previewGuideChannel(), preview(), isAdultChannel(), recentForPanel(), clearRecent(), removeFromRecent(), releaseRecentOrder(), rowListChannels(), channelsWithHidden(), groupsWithHidden(), +12
+- `LiveTvViewModelControls.kt`: pictureShapeOf(), setPictureShape(), sameForLists(), selectGroup(), setSleepTimer(), recordQuality(), toggleReminder(), parentalEnabled(), unlockGroup(), isGroupLockSet(), +6
+- `LiveTvViewModelDetails.kt`: posterFor(), recordingPosterFor(), details(), channelAbout(), showNames247(), channelPoster(), findInNuvio(), rememberPriority(), renameChannel(), setChannelLogo(), +2
+- `LiveTvViewModelEditing.kt`: toggleFavorite(), moveFavorite(), channelsInGroup(), saveFavorites(), hideChannel(), hideGroup(), refresh(), ensureEpgLists(), releaseEpgLists(), setChannelNumber(), +26
+- `LiveTvViewModelGuide.kt`: ensureGuideRange(), searchGuideAirings(), searchUpcomingGuide(), ensureGroupFullRange(), ensureChannelSchedule(), ensureSchedulePreview(), releaseScheduleViewport(), loadCatchupArchive(), loadMissingListings(), ensureEpgDetails(), +7
+- `LiveTvViewModelRecording.kt`: toggleScheduled(), toggleSeries(), isSeries(), toggleRecording(), showEndStopMs()
+- `LiveTvViewModelRecordingPlayback.kt`: recordingStillStarting(), playRecording(), stopRecordingPlayback(), nextInFolder(), playNextRecording(), saveRecordingSpot()
+- `LiveTvViewModelZap.kt`: nextProgram(), zapList(), zap(), channelByNumber(), previousChannel(), resumeCandidate(), skipCrashed(), autoPlayCandidate()
 - `LoadReportDialog.kt`: LoadReportDialog()
 - `NuvioTitleFind.kt`: NuvioTitle, guideSeasonEpisode()
 - `OkTapOrHold.kt`: okTapOrHold()

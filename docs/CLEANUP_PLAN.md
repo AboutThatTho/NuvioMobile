@@ -246,7 +246,12 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292)
 - [ ] `data/local/PlayerSettingsDataStore.kt` (2,288)
 - [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214)
-- [ ] `livetv/ui/LiveTvViewModel.kt` (2,178)
+- [ ] `livetv/ui/LiveTvViewModel.kt` (2,178; 2,437 by Dec 15). Dec 15 on `1.2.6-splits`: 2,437 to 706 lines; 143
+      methods moved unchanged to extension functions in `LiveTvViewModelControls`, `Backups`, `Channels`,
+      `RecordingPlayback`, `Catchup`, `Editing`, `Guide`, `Details`, `Recording`, `Zap` (55 to 279 lines), and the
+      top-level `buildUi` and backup-name helpers to `LiveTvViewModelBuildUi` and `LiveTvViewModelBackupNames`. Left:
+      state, the overrides, and `startRecording`/`currentProgram`, which `RecordingStartTest` drives. Before this split
+      `kotlin.daemon.jvmargs` went from 6 GB to 8 GB; the cold compile peaked near 7.7 GB.
 - [ ] `livetv/sports/SportsFeeds.kt` (2,137)
 - [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063)
 - [ ] `livetv/calendar/CalendarScreen.kt` (2,054)
@@ -1346,6 +1351,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Live TV view model: 143 methods into ten files, helpers into two (2,437 to 706 lines) | this commit |
 | 2026-12-14 | 5 | On Demand view model: 122 methods into seven files (2,459 to 1,007 lines) | this commit |
 | 2026-12-14 | 5 | Automatic subtitle sync: 38 helpers into four files, cue store into its own (2,461 to 1,311 lines) | this commit |
 | 2026-12-14 | 5 | Live TV player screen: dialogs and frame-rate matching into two files (2,581 to 2,109 lines) | this commit |

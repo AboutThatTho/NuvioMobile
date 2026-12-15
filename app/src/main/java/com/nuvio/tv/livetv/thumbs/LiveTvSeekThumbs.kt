@@ -13,6 +13,7 @@ import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import kotlinx.coroutines.delay
 import com.nuvio.tv.livetv.player.catchupIsHls
 import com.nuvio.tv.livetv.player.shiftEarliestWallMs
+import com.nuvio.tv.livetv.ui.catchupPositionMs
 
 /**
  * Seek thumbnails in the Live TV player: saved recordings (from their pieces on this box),
