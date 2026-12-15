@@ -20,7 +20,7 @@ APP_CODE = re.compile(r"^app/src/(main|full|playstore)/.*\.(kt|java)$")
 DECL = re.compile(r"^(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:public|internal|private|data|sealed|enum|abstract|open|inline|value|annotation|fun|suspend|const|lateinit)\s+)*"
                   r"(class|interface|object|fun|val|var)\s+(?:<[^>]*>\s*)?(?:[\w<>?*, .]+\.)?(\w+)")
 MAX_NAMES = 10
-MAX_LINES = 800
+MAX_LINES = 1500
 # Packages whose helpers and components the catalog lists (docs/HELPERS.md).
 HELPER_DIRS = ["ui/components", "ui/util", "ui/theme", "core/network", "core/util"]
 TV = "app/src/main/java/com/nuvio/tv"

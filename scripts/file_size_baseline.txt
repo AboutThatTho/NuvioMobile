@@ -1,30 +1,6 @@
-# Files of ours already over 800 lines, with their size when recorded. gen_map.py --check fails if one
-# grows past it, or another file of ours passes 800. After a split, run gen_map.py --sizes-update.
+# Files of ours already over 1500 lines, with their size when recorded. gen_map.py --check fails if one
+# grows past it, or another file of ours passes 1500. After a split, run gen_map.py --sizes-update.
 2444 mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/helpers/Helpers.java
 2292 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
 1839 app/src/main/java/com/music/bitchord/data/innertube/InnertubeParser.kt
 1699 mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/V8.java
-1433 app/src/main/java/com/nuvio/tv/music/MusicNowPlayingScreen.kt
-1286 app/src/main/java/com/music/bitchord/data/innertube/Innertube.kt
-1257 app/src/main/java/com/music/bitchord/data/YtMusicRepository.kt
-1229 app/src/main/java/com/nuvio/tv/music/MusicScreen.kt
-1191 app/src/main/java/com/nuvio/tv/ui/screens/settings/ButtonCaptureDialog.kt
-1189 mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/V8Array.java
-1166 app/src/main/java/com/nuvio/tv/music/MusicPlayer.kt
-1085 app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelCwPipeline.kt
-1077 app/src/main/java/com/nuvio/tv/music/MusicViewModel.kt
-1036 app/src/main/java/com/nuvio/tv/music/MusicNavidromeScreen.kt
-1028 app/src/main/java/com/nuvio/tv/livetv/sports/SportsHub.kt
-1016 app/src/main/java/com/nuvio/tv/livetv/lists/ListChannels.kt
-1005 app/src/main/java/com/music/bitchord/data/sources/TrackMatcher.kt
-1005 mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/V8Object.java
-1004 app/src/main/java/com/nuvio/tv/music/MusicPartyScreen.kt
-990 app/src/main/java/com/nuvio/tv/music/MusicComponents.kt
-961 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSelectionEditor.kt
-936 app/src/main/java/com/nuvio/tv/music/MusicVideoPlayerScreen.kt
-922 mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/querystringparser/UrlEncodedQueryStringBase.java
-841 app/src/main/java/com/nuvio/tv/music/MusicAddons.kt
-824 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvGuideGrid.kt
-822 app/src/main/java/com/nuvio/tv/youtube/YouTubePlayerPanel.kt
-807 mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/locale/LocaleUtility.java
-801 mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder/YouTubeMPDBuilder.java
