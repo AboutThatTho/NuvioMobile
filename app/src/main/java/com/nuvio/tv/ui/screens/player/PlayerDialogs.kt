@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
@@ -186,7 +187,7 @@ internal fun ErrorOverlay(
                     else -> false
                 }
                 if (!isDirection || hasOverlayFocus) return@onPreviewKeyEvent false
-                runCatching { targetFocusRequester.requestFocus() }.isSuccess
+                targetFocusRequester.tryRequestFocus()
             },
         contentAlignment = Alignment.Center
     ) {
