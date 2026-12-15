@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.nuvio.tv.mobile.rememberIsMobileView
 import android.view.KeyEvent as AndroidKeyEvent
@@ -194,15 +195,15 @@ fun LibraryScreen(
                 if (gridState.firstVisibleItemIndex == 0 && gridState.firstVisibleItemScrollOffset == 0) {
                     runCatching { gridState.scrollToItem(restoreIndex) }
                 }
-                focused = runCatching { restoreRequester.requestFocus() }.isSuccess
+                focused = restoreRequester.tryRequestFocus()
                 if (!focused) {
                     delay(16)
-                    focused = runCatching { restoreRequester.requestFocus() }.isSuccess
+                    focused = restoreRequester.tryRequestFocus()
                 }
             }
 
             if (!focused) {
-                focused = runCatching { primaryFocusRequester.requestFocus() }.isSuccess
+                focused = primaryFocusRequester.tryRequestFocus()
             }
             if (!focused) {
                 delay(16)
@@ -219,7 +220,7 @@ fun LibraryScreen(
         var focused = false
         repeat(6) {
             focused = posterFocusRequesters[targetKey]
-                ?.let { requester -> runCatching { requester.requestFocus() }.isSuccess }
+                ?.let { requester -> requester.tryRequestFocus() }
                 ?: false
             if (focused) return@LaunchedEffect
             delay(24)
