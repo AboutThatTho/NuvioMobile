@@ -75,7 +75,7 @@
     <string name="error_state_fix_retry_soon">pokušajte ponovo za trenutak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Ovaj ID nije mogao učitati detalje jer nijedan instalirani addon nije vratio metapodatke.</string>
     <string name="error_state_fix_no_metadata_any_addon">probajte drugi addon, onemogućite "Preferiraj eksterni meta addon" u postavkama rasporeda, ili potvrdite da instalirani addon podržava ovaj ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nijedan instalirani addon ne podržava metapodatke za </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nijedan instalirani addon ne podržava metapodatke za "</string>
     <string name="error_state_prefix_no_addon_for_id">Nijedan instalirani addon ne može pružiti metapodatke za ID=</string>
     <string name="error_state_fix_no_supported_metadata">instalirajte ili ažurirajte addon koji podržava ovaj tip sadržaja, pa pokušajte ponovo.</string>
     <string name="error_state_prefix_tried_meta_addons">Pokušani meta addoni:</string>

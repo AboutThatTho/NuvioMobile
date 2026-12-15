@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">しばらくしてから再試行してください</string>
     <string name="error_state_issue_no_metadata_any_addon">インストール済みアドオンのいずれもメタデータを返さなかったため、このIDの詳細を読み込めませんでした</string>
     <string name="error_state_fix_no_metadata_any_addon">別のアドオンを試すか、レイアウト設定で「外部メタアドオンを優先」を無効にするか、インストール済みアドオンがこのIDに対応しているか確認してください</string>
-    <string name="error_state_prefix_no_supported_metadata">インストール済みアドオンでメタデータに対応しているものがありません: </string>
+    <string name="error_state_prefix_no_supported_metadata">"インストール済みアドオンでメタデータに対応しているものがありません: "</string>
     <string name="error_state_prefix_no_addon_for_id">インストール済みアドオンでこのIDのメタデータを提供できるものがありません: id=</string>
     <string name="error_state_fix_no_supported_metadata">このコンテンツタイプに対応したアドオンをインストールまたはアップデートして、再試行してください</string>
     <string name="error_state_prefix_tried_meta_addons">試したメタアドオン:</string>

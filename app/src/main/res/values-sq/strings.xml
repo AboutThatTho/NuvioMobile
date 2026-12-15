@@ -105,7 +105,7 @@
     <string name="error_state_fix_retry_soon">provoni përsëri pas pak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Ky id nuk mundi të ngarkojë detajet sepse asnjë nga shtesat e instaluara nuk ktheu metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">provoni një shtesë tjetër, çaktivizoni \"Prefer external meta addon\" te cilësimet e paraqitjes, ose konfirmoni që një shtesë e instaluar e mbështet këtë id.</string>
-    <string name="error_state_prefix_no_supported_metadata">Asnjë shtesë e instaluar nuk mbështet metadata për </string>
+    <string name="error_state_prefix_no_supported_metadata">"Asnjë shtesë e instaluar nuk mbështet metadata për "</string>
     <string name="error_state_prefix_no_addon_for_id">Asnjë shtesë e instaluar nuk mundi të japë metadata për id=</string>
     <string name="error_state_fix_no_supported_metadata">instaloni ose përditësoni një shtesë që e mbështet këtë lloj përmbajtjeje, pastaj provoni përsëri.</string>
     <string name="error_state_prefix_tried_meta_addons">Shtesat meta të provuara:</string>

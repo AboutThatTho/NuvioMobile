@@ -111,7 +111,7 @@
     <string name="error_state_fix_retry_soon">حاول مجددًا بعد قليل.</string>
     <string name="error_state_issue_no_metadata_any_addon">تعذر تحميل تفاصيل هذا المُعرِّف لأن أيًّا من الإضافات المثبتة لم توفر بيانات وصفية.</string>
     <string name="error_state_fix_no_metadata_any_addon">جرب إضافة أخرى، أو عطّل تفضيل جلب بيانات الإضافات الخارجية في إعدادات التخطيط، أو تأكد أن هناك إضافة مثبتة تدعم هذا المُعرِّف.</string>
-    <string name="error_state_prefix_no_supported_metadata">لا توجد إضافة مثبتة تدعم البيانات الوصفية لـ </string>
+    <string name="error_state_prefix_no_supported_metadata">"لا توجد إضافة مثبتة تدعم البيانات الوصفية لـ "</string>
     <string name="error_state_prefix_no_addon_for_id">لا توجد إضافة مثبتة قادرة على توفير بيانات وصفية للمُعرِّف=</string>
     <string name="error_state_fix_no_supported_metadata">ثبت أو حدث إضافة تدعم هذا النوع من المحتوى، ثم أعد المحاولة.</string>
     <string name="error_state_prefix_tried_meta_addons">تمت تجربة إضافات البيانات الوصفية:</string>

@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">zkuste to znovu za chvíli.</string>
     <string name="error_state_issue_no_metadata_any_addon">Toto ID nemohlo načíst podrobnosti, protože žádný z nainstalovaných doplňků nevrátil metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">zkuste jiný doplněk, vypněte \"Preferovat externí meta doplněk\" v nastavení rozvržení nebo ověřte, že nainstalovaný doplněk podporuje toto ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Žádný nainstalovaný doplněk nepodporuje metadata pro </string>
+    <string name="error_state_prefix_no_supported_metadata">"Žádný nainstalovaný doplněk nepodporuje metadata pro "</string>
     <string name="error_state_prefix_no_addon_for_id">Žádný nainstalovaný doplněk nemohl poskytnout metadata pro id=</string>
     <string name="error_state_fix_no_supported_metadata">nainstalujte nebo aktualizujte doplněk, který podporuje tento typ obsahu, a zkuste to znovu.</string>
     <string name="error_state_prefix_tried_meta_addons">Vyzkoušené meta doplňky:</string>

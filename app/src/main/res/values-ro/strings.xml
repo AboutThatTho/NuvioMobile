@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">încearcă din nou peste câteva momente.</string>
     <string name="error_state_issue_no_metadata_any_addon">Nu s-au putut încărca detaliile pentru acest ID deoarece niciun addon instalat nu a returnat metadate.</string>
     <string name="error_state_fix_no_metadata_any_addon">încearcă alt addon, dezactivează \"Preferă addon-ul extern de metadate\" în setările de Aranjament sau verifică dacă un addon instalat suportă acest ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Niciun addon instalat nu suportă metadate pentru </string>
+    <string name="error_state_prefix_no_supported_metadata">"Niciun addon instalat nu suportă metadate pentru "</string>
     <string name="error_state_prefix_no_addon_for_id">Niciun addon instalat nu a putut oferi metadate pentru id=</string>
     <string name="error_state_fix_no_supported_metadata">instalează sau actualizează un addon care suportă acest tip de conținut, apoi reîncearcă.</string>
     <string name="error_state_prefix_tried_meta_addons">Addon-uri de metadate încercate:</string>

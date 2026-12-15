@@ -111,7 +111,7 @@
     <string name="error_state_fix_retry_soon">biraz bekleyip tekrar deneyin.</string>
     <string name="error_state_issue_no_metadata_any_addon">Yüklü eklentilerin hiçbiri bilgi döndürmediği için bu içeriğin detaylarını yükleyemedik.</string>
     <string name="error_state_fix_no_metadata_any_addon">başka eklenti deneyin, Düzen menüsünden \"Harici meta eklentisini tercih et\" ayarını kapatın veya yüklü eklentinizden birinin bu içeriği desteklediğinden emin olun.</string>
-    <string name="error_state_prefix_no_supported_metadata">Bunun için detayları destekleyen kurulu bir eklenti yok: </string>
+    <string name="error_state_prefix_no_supported_metadata">"Bunun için detayları destekleyen kurulu bir eklenti yok: "</string>
     <string name="error_state_prefix_no_addon_for_id">Şu kimlik için bilgi sağlayabilen bir eklenti bulunamadı: id=</string>
     <string name="error_state_fix_no_supported_metadata">bu içerik türünü destekleyen bir eklenti yükleyin veya güncelleyip tekrar deneyin.</string>
     <string name="error_state_prefix_tried_meta_addons">Denenen bilgi eklentileri:</string>

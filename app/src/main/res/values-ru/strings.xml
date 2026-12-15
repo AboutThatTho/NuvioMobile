@@ -75,7 +75,7 @@
     <string name="error_state_fix_retry_soon">попробуйте снова через минуту.</string>
     <string name="error_state_issue_no_metadata_any_addon">Не удалось загрузить данные для этого ID, так как ни один из установленных аддонов не вернул метаданные.</string>
     <string name="error_state_fix_no_metadata_any_addon">попробуйте другой аддон, отключите \"Предпочитать внешний аддон метаданных\" в настройках интерфейса или убедитесь, что установленный аддон поддерживает этот ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ни один установленный аддон не поддерживает метаданные для </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ни один установленный аддон не поддерживает метаданные для "</string>
     <string name="error_state_prefix_no_addon_for_id">Ни один установленный аддон не смог предоставить метаданные для id=</string>
     <string name="error_state_fix_no_supported_metadata">установите или обновите аддон, который поддерживает этот тип контента, затем повторите попытку.</string>
     <string name="error_state_prefix_tried_meta_addons">Проверены аддоны метаданных:</string>

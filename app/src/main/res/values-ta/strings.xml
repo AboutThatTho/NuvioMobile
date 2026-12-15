@@ -111,7 +111,7 @@
     <string name="error_state_fix_retry_soon">சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_state_issue_no_metadata_any_addon">நிறுவப்பட்ட எந்த ஆடானும் metadata வழங்காததால் இந்த id விவரங்களை ஏற்ற முடியவில்லை.</string>
     <string name="error_state_fix_no_metadata_any_addon">வேறு ஆடானை முயற்சிக்கவும், \"Prefer external meta addon\" ஐ Layout settings-ல் முடக்கவும், அல்லது நிறுவப்பட்ட ஆடான் இந்த id-ஐ ஆதரிக்கிறதா உறுதிப்படுத்தவும்.</string>
-    <string name="error_state_prefix_no_supported_metadata">நிறுவப்பட்ட எந்த ஆடானும் metadata-ஐ ஆதரிக்கவில்லை </string>
+    <string name="error_state_prefix_no_supported_metadata">"நிறுவப்பட்ட எந்த ஆடானும் metadata-ஐ ஆதரிக்கவில்லை "</string>
     <string name="error_state_prefix_no_addon_for_id">நிறுவப்பட்ட எந்த ஆடானும் id-க்கு metadata வழங்க முடியவில்லை=</string>
     <string name="error_state_fix_no_supported_metadata">இந்த உள்ளடக்க வகையை ஆதரிக்கும் ஆடானை நிறுவவும் அல்லது புதுப்பிக்கவும், பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_state_prefix_tried_meta_addons">முயற்சித்த meta ஆடான்கள்:</string>

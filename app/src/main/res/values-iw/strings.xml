@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">אפשר לנסות שוב בעוד רגע.</string>
     <string name="error_state_issue_no_metadata_any_addon">לא ניתן לטעון פרטים עבור פריט זה כי אף אחד מהתוספים המותקנים לא סיפק עליו מידע.</string>
     <string name="error_state_fix_no_metadata_any_addon">אפשר לנסות תוסף אחר, לבטל את \"העדפת מטא-דאטה מתוסף חיצוני\" בהגדרות התצוגה, או לבדוק שתוסף מותקן תומך במזהה זה.</string>
-    <string name="error_state_prefix_no_supported_metadata">אין תוסף מותקן שתומך במטא-דאטה עבור </string>
+    <string name="error_state_prefix_no_supported_metadata">"אין תוסף מותקן שתומך במטא-דאטה עבור "</string>
     <string name="error_state_prefix_no_addon_for_id">אף תוסף מותקן לא הצליח לספק מטא-דאטה עבור מזהה:</string>
     <string name="error_state_fix_no_supported_metadata">יש להתקין או לעדכן תוסף שתומך בסוג תוכן זה, ואז לנסות שוב.</string>
     <string name="error_state_prefix_tried_meta_addons">תוספי מטא-דאטה שנוסו:</string>

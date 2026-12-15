@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">спробуйте знову через хвилину.</string>
     <string name="error_state_issue_no_metadata_any_addon">Не вдалося завантажити дані для цього ID, оскільки жоден із встановлених адонів не повернув метадані.</string>
     <string name="error_state_fix_no_metadata_any_addon">спробуйте інший адон, вимкніть «Надавати перевагу зовнішньому адону метаданих» у налаштуваннях інтерфейсу або переконайтеся, що встановлений адон підтримує цей ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Жоден встановлений адон не підтримує метадані для </string>
+    <string name="error_state_prefix_no_supported_metadata">"Жоден встановлений адон не підтримує метадані для "</string>
     <string name="error_state_prefix_no_addon_for_id">Жоден встановлений адон не зміг надати метадані для id=</string>
     <string name="error_state_fix_no_supported_metadata">встановіть або оновіть адон, який підтримує цей тип контенту, і повторіть спробу.</string>
     <string name="error_state_prefix_tried_meta_addons">Перевірено адони метаданих:</string>

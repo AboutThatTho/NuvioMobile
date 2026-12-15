@@ -108,7 +108,7 @@
 <string name="error_state_fix_retry_soon">riprova tra un attimo.</string>
 <string name="error_state_issue_no_metadata_any_addon">Impossibile caricare i dettagli per questo ID: nessun addon installato ha restituito metadati.</string>
 <string name="error_state_fix_no_metadata_any_addon">prova un altro addon, disattiva \"Preferisci meta da addon esterni\" nelle impostazioni Layout o verifica che un addon installato supporti questo ID.</string>
-<string name="error_state_prefix_no_supported_metadata">Nessun addon installato supporta i metadati per </string>
+<string name="error_state_prefix_no_supported_metadata">"Nessun addon installato supporta i metadati per "</string>
 <string name="error_state_prefix_no_addon_for_id">Nessun addon installato può fornire metadati per id=</string>
 <string name="error_state_fix_no_supported_metadata">installa o aggiorna un addon che supporti questo tipo di contenuto, poi riprova.</string>
 <string name="error_state_prefix_tried_meta_addons">Addon meta provati:</string>

@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">prøv igen om et øjeblik.</string>
     <string name="error_state_issue_no_metadata_any_addon">Dette id kunne ikke indlæse detaljer, fordi ingen af de installerede addons returnerede metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">prøv en anden addon, deaktivér \"Foretræk ekstern meta-addon\" i layoutindstillinger, eller bekræft at en installeret addon understøtter dette id.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ingen installeret addon understøtter metadata for </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ingen installeret addon understøtter metadata for "</string>
     <string name="error_state_prefix_no_addon_for_id">Ingen installeret addon kunne levere metadata for id=</string>
     <string name="error_state_fix_no_supported_metadata">installer eller opdater en addon der understøtter denne indholdstype, og prøv derefter igen.</string>
     <string name="error_state_prefix_tried_meta_addons">Afprøvede meta-addons:</string>

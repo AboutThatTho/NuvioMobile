@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">Vuelve a intentarlo en unos instantes.</string>
     <string name="error_state_issue_no_metadata_any_addon">Este ID no pudo cargar detalles porque ninguno de los complementos instalados devolvió metadatos.</string>
     <string name="error_state_fix_no_metadata_any_addon">prueba con otro complemento, desactiva \"Preferir complemento de metadatos externo\" en los ajustes de Diseño, o confirma que un complemento instalado admita este ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ningún complemento instalado admite metadatos para </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ningún complemento instalado admite metadatos para "</string>
     <string name="error_state_prefix_no_addon_for_id">Ningún complemento instalado pudo proporcionar metadatos para id=</string>
     <string name="error_state_fix_no_supported_metadata">instala o actualiza un complemento compatible con este tipo de contenido y vuelve a intentarlo.</string>
     <string name="error_state_prefix_tried_meta_addons">Complementos de metadatos probados:</string>

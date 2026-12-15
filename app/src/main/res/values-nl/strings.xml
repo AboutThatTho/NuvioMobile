@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">probeer het zo meteen opnieuw.</string>
     <string name="error_state_issue_no_metadata_any_addon">De details van dit id konden niet worden geladen omdat geen enkele geïnstalleerde add-on metadata heeft geretourneerd.</string>
     <string name="error_state_fix_no_metadata_any_addon">probeer een andere add-on, schakel \"Externe meta-add-on verkiezen\" uit bij de indelingsinstellingen, of controleer of een geïnstalleerde add-on dit id ondersteunt.</string>
-    <string name="error_state_prefix_no_supported_metadata">Geen enkele geïnstalleerde add-on ondersteunt metadata voor </string>
+    <string name="error_state_prefix_no_supported_metadata">"Geen enkele geïnstalleerde add-on ondersteunt metadata voor "</string>
     <string name="error_state_prefix_no_addon_for_id">Geen enkele geïnstalleerde add-on kon metadata leveren voor id=</string>
     <string name="error_state_fix_no_supported_metadata">installeer of werk een add-on bij die dit inhoudstype ondersteunt en probeer het opnieuw.</string>
     <string name="error_state_prefix_tried_meta_addons">Geprobeerde meta-add-ons:</string>

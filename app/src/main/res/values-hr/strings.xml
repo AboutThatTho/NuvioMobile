@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">pokušaj ponovno za trenutak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Za ovaj ID nije moguće učitati detalje jer nijedan instalirani dodatak nije vratio metapodatke.</string>
     <string name="error_state_fix_no_metadata_any_addon">pokušaj s drugim dodatkom, isključi \"Preferiraj metapodatke vanjskog dodatka\" u postavkama izgleda ili provjeri podržava li instalirani dodatak ovaj ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nijedan instalirani dodatak ne podržava metapodatke za </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nijedan instalirani dodatak ne podržava metapodatke za "</string>
     <string name="error_state_prefix_no_addon_for_id">Nijedan instalirani dodatak nije mogao dati metapodatke za id=</string>
     <string name="error_state_fix_no_supported_metadata">instaliraj ili ažuriraj dodatak koji podržava ovu vrstu sadržaja, zatim pokušaj ponovno.</string>
     <string name="error_state_prefix_tried_meta_addons">Isprobani dodaci za metapodatke:</string>

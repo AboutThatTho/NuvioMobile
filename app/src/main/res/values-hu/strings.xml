@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">próbáld újra egy pillanat múlva.</string>
     <string name="error_state_issue_no_metadata_any_addon">Nem sikerült betölteni a részleteket ehhez az azonosítóhoz, mert egyik telepített kiegészítő sem küldött vissza metaadatot.</string>
     <string name="error_state_fix_no_metadata_any_addon">próbálj meg egy másik kiegészítőt, kapcsold ki a \"Külső kiegészítő metaadatainak előnyben részesítése\" opciót az Elrendezés beállításokban, vagy győződj meg róla, hogy egy telepített kiegészítő támogatja ezt az azonosítót.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nincs olyan telepített kiegészítő, amely támogatná a metaadatokat ehhez: </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nincs olyan telepített kiegészítő, amely támogatná a metaadatokat ehhez: "</string>
     <string name="error_state_prefix_no_addon_for_id">Nincs olyan telepített kiegészítő, amely metaadatot tudott volna biztosítani a következő azonosítóhoz: id=</string>
     <string name="error_state_fix_no_supported_metadata">telepíts vagy frissíts egy olyan kiegészítőt, amely támogatja ezt a tartalomtípust, majd próbáld újra.</string>
     <string name="error_state_prefix_tried_meta_addons">Kipróbált meta kiegészítők:</string>

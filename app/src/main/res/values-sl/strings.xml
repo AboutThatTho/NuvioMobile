@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">poskusite znova čez trenutek.</string>
     <string name="error_state_issue_no_metadata_any_addon">Podatkov o tem ID-ju ni bilo mogoče naložiti, ker nobeden od nameščenih dodatkov ni vrnil metapodatkov.</string>
     <string name="error_state_fix_no_metadata_any_addon">poskusite z drugim dodatkom, onemogočite možnost \"Prednost zunanjemu meta dodatku\" v nastavitvah postavitve ali preverite, ali nameščeni dodatek podpira ta ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Noben nameščen dodatek ne podpira metapodatkov za </string>
+    <string name="error_state_prefix_no_supported_metadata">"Noben nameščen dodatek ne podpira metapodatkov za "</string>
     <string name="error_state_prefix_no_addon_for_id">Noben nameščen dodatek ni mogel zagotoviti metapodatkov za id=</string>
     <string name="error_state_fix_no_supported_metadata">namestite ali posodobite dodatek, ki podpira to vrsto vsebine, in poskusite znova.</string>
     <string name="error_state_prefix_tried_meta_addons">Preizkušeni meta dodatki:</string>

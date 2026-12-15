@@ -111,7 +111,7 @@
     <string name="error_state_fix_retry_soon">coba lagi sebentar.</string>
     <string name="error_state_issue_no_metadata_any_addon">Detail tidak dapat dimuat karena tidak ada addon terpasang yang menyediakan metadata untuk ID ini.</string>
     <string name="error_state_fix_no_metadata_any_addon">coba addon lain, nonaktifkan \"Utamakan addon meta eksternal\" di pengaturan Tata Letak, atau pastikan addon yang terpasang mendukung ID ini.</string>
-    <string name="error_state_prefix_no_supported_metadata">Tidak ada addon terpasang yang mendukung metadata untuk </string>
+    <string name="error_state_prefix_no_supported_metadata">"Tidak ada addon terpasang yang mendukung metadata untuk "</string>
     <string name="error_state_prefix_no_addon_for_id">Tidak ada addon terpasang yang bisa menyediakan metadata untuk id=</string>
     <string name="error_state_fix_no_supported_metadata">pasang atau perbarui addon yang mendukung tipe konten ini, lalu coba lagi.</string>
     <string name="error_state_prefix_tried_meta_addons">Dicoba addon meta:</string>

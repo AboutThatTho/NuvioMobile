@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">réessayez dans un instant.</string>
     <string name="error_state_issue_no_metadata_any_addon">Impossible de charger les détails de cet ID, car aucun des addons installés n’a renvoyé de métadonnées.</string>
     <string name="error_state_fix_no_metadata_any_addon">essayez un autre addon, désactivez «&#160;Préférer les métadonnées de l’addon externe&#160;» dans les paramètres de disposition, ou vérifiez qu’un addon installé prend en charge cet ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Aucun addon installé ne fournit de métadonnées pour </string>
+    <string name="error_state_prefix_no_supported_metadata">"Aucun addon installé ne fournit de métadonnées pour "</string>
     <string name="error_state_prefix_no_addon_for_id">Aucun addon installé n’a pu fournir de métadonnées pour l’ID=</string>
     <string name="error_state_fix_no_supported_metadata">installez ou mettez à jour un addon prenant en charge ce type de contenu, puis réessayez.</string>
     <string name="error_state_prefix_tried_meta_addons">Addons de métadonnées essayés&#160;:</string>

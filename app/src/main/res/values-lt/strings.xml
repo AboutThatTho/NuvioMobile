@@ -16,7 +16,7 @@
     <string name="error_state_fix_retry_soon">pabandykite dar kartą po akimirkos.</string>
     <string name="error_state_issue_no_metadata_any_addon">Šis ID negalėjo įkelti informacijos, nes nė vienas iš įdiegtų priedų negrąžino metaduomenų.</string>
     <string name="error_state_fix_no_metadata_any_addon">išbandykite kitą priedą, „Išdėstymo“ nustatymuose išjunkite „Teikti pirmenybę išoriniam metaduomenų priedui“ arba patikrinkite, ar įdiegtas priedas palaiko šį ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nė vienas įdiegtas priedas nepalaiko metaduomenų, skirtų </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nė vienas įdiegtas priedas nepalaiko metaduomenų, skirtų "</string>
     <string name="error_state_prefix_no_addon_for_id">Nė vienas įdiegtas priedas negalėjo pateikti metaduomenų, kurių ID=</string>
     <string name="error_state_fix_no_supported_metadata">įdiekite arba atnaujinkite priedą, palaikantį šį turinio tipą, tada bandykite dar kartą.</string>
     <string name="error_state_prefix_tried_meta_addons">Išbandyti meta priedai:</string>

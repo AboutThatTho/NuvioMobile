@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">tenta novamente dentro de instantes.</string>
     <string name="error_state_issue_no_metadata_any_addon">Não foi possível carregar os detalhes deste ID porque nenhuma das extensões instaladas devolveu metadados.</string>
     <string name="error_state_fix_no_metadata_any_addon">experimenta outra extensão, desativa \"Preferir extensão de metadados externa\" nas definições de Disposição ou confirma se alguma extensão instalada suporta este ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nenhuma extensão instalada suporta metadados para </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nenhuma extensão instalada suporta metadados para "</string>
     <string name="error_state_prefix_no_addon_for_id">Nenhuma extensão instalada conseguiu fornecer metadados para id=</string>
     <string name="error_state_fix_no_supported_metadata">instala ou atualiza uma extensão que suporte este tipo de conteúdo e tenta novamente.</string>
     <string name="error_state_prefix_tried_meta_addons">Extensões de metadados testadas:</string>
