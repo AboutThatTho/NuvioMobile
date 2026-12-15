@@ -429,7 +429,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicIntegrationsScreen.kt`: MusicIntegrationsScreen()
 - `MusicLaunchRequest.kt`: MusicLaunchRequest
 - `MusicLibrary.kt`: StoredSong, StoredPlaylist, MusicLibrary
+- `MusicLibraryPlaylist.kt`: MusicLocalPlaylistScreen()
+- `MusicLibraryRail.kt`: LibraryRailAccount(), LibraryFilterRow(), RailNewPlaylistButton()
 - `MusicLibraryScreen.kt`: MusicLibraryScreen()
+- `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
 - `MusicListeningStore.kt`: MusicTrackListen, MusicArtistListen, MusicListeningStore
 - `MusicLocalScreen.kt`: MusicLocalScreen()
 - `MusicLosslessOutput.kt`: MusicLosslessOutput
@@ -3063,12 +3066,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
 
-## tv/music
-
-- `MusicLibraryPlaylist.kt`: MusicLocalPlaylistScreen()
-- `MusicLibraryRail.kt`: LibraryRailAccount(), LibraryFilterRow(), RailNewPlaylistButton()
-- `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
-
 ## tv/settings/sharing
 
 - `SettingsSharing.kt`: SharingCategory, SharingField, SharingScope, SharingRules, SharingJson, SharingProfile, SharingCopyPreview, SharingValues, SharingCopy
@@ -3260,6 +3257,8 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeShuffleDialog.kt`: EpisodeShuffleDialog()
 - `EpisodeShufflePreview.kt`: EpisodeShufflePreview()
 - `EpisodeWatchedProjection.kt`: resolveEpisodeWatchedState()
+- `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
+- `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
 - `EpisodesSection.kt`: EPISODE_SCROLL_REPEAT_THROTTLE_MS, EPISODE_OVERLAY_PREFETCH_DELAY_MS, SEASON_POSTER_ASPECT, EpisodesRow()
 - `FocusRestoreUtils.kt`: requestFocusAfterFrames()
 - `HeroSection.kt`: HeroContentSection(), PlayButton()

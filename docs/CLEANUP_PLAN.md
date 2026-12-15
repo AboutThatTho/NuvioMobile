@@ -338,7 +338,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `music/MusicLibraryScreen.kt` (1,515; 1,256 by Dec 15). Dec 15 on `1.2.6-splits`: 1,256 to 574 lines; the rail
       (account, filters, new-playlist button), the hero and tile grid, and the local playlist screen moved unchanged
       to `MusicLibraryRail`, `MusicLibraryTiles`, `MusicLibraryPlaylist`.
-- [ ] `ui/screens/detail/EpisodesSection.kt` (1,513)
+- [x] `ui/screens/detail/EpisodesSection.kt` (1,513; 1,495 by Dec 15). Dec 15 on `1.2.6-splits`: 1,495 to 378 lines;
+      the season tabs and the episode card (with its metrics and date/runtime labels) moved unchanged to
+      `EpisodesSeasonTabs` and `EpisodesCard`, each keeping a private `isSelectKey` (three other files in the
+      package have their own). Left: `EpisodesRow`.
 - [x] `data/repository/WatchProgressRepositoryImpl.kt` (1,509). Dec 15 on `1.2.6-splits`: 1,509 to 893 lines; its private
       helpers moved unchanged to extension functions in `WatchProgressRepositorySync`, `Metadata`, `Providers`,
       `History`. Left: the `WatchProgressRepository` overrides (they can't be extensions) and the member
@@ -1416,6 +1419,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Episodes section: season tabs and episode card into two files (1,495 to 378 lines) | this commit |
 | 2026-12-15 | 5 | Music library screen: parts into three files (1,256 to 574 lines) | this commit |
 | 2026-12-15 | 5 | Watch progress repository: private helpers into four files (1,509 to 893 lines) | this commit |
 | 2026-12-15 | 5 | Calendar repository: methods into six files (1,764 to 301 lines) | this commit |
