@@ -294,7 +294,13 @@ internal fun MetaDetailsViewModel.applyMeta(
 }
 internal suspend fun MetaDetailsViewModel.applyMetaWithEnrichment(meta: Meta) {
     if (!isServerItem) loadMoreLikeThisAsync(meta)
-    val enriched = if (isServerItem) meta else enrichMeta(meta)
+    val enriched = (if (isServerItem) meta else enrichMeta(meta)).let { m ->
+        // Episodes an add-on dates by day only: the Calendar's air time, so the dates agree with Home and the Calendar.
+        m.copy(videos = m.videos.map { v ->
+            val r = com.nuvio.tv.livetv.calendar.CalendarHomeFeed.releaseFor(m.id, v.season, v.episode, v.released)
+            if (r == v.released) v else v.copy(released = r)
+        })
+    }
 
     syncEffectiveContentId(enriched)
     val cachedNextToWatch = metaDetailsSessionState.getNextToWatch(
