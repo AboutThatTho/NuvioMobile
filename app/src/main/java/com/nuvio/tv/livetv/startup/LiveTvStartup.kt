@@ -9,6 +9,7 @@ import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.data.editRecordingWatched
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)

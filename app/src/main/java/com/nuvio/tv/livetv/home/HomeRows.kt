@@ -27,6 +27,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.nuvio.tv.livetv.data.editHomeRows
 
 /**
  * A Live TV, Sports or On Demand row on Nuvio's home screen, added from Reorder Home Catalogs (Add a row).

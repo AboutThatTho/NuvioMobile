@@ -37,6 +37,8 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.data.pruneReminders
+import com.nuvio.tv.livetv.data.removeReminder
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)

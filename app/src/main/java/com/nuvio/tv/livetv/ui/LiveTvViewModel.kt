@@ -76,6 +76,39 @@ import com.nuvio.tv.livetv.player.replaySavedMs
 import com.nuvio.tv.livetv.player.seekArchiveTo
 import com.nuvio.tv.livetv.player.setCatchupTitle
 import com.nuvio.tv.livetv.player.setSleepTimer
+import com.nuvio.tv.livetv.data.addManyToCustomGroup
+import com.nuvio.tv.livetv.data.addReminder
+import com.nuvio.tv.livetv.data.addToCustomGroup
+import com.nuvio.tv.livetv.data.copyChannel
+import com.nuvio.tv.livetv.data.copyChannels
+import com.nuvio.tv.livetv.data.createCustomGroup
+import com.nuvio.tv.livetv.data.deleteCustomGroup
+import com.nuvio.tv.livetv.data.markOwnOrder
+import com.nuvio.tv.livetv.data.moveFavorite
+import com.nuvio.tv.livetv.data.moveGroup
+import com.nuvio.tv.livetv.data.moveInCustomGroup
+import com.nuvio.tv.livetv.data.removeChannelCopy
+import com.nuvio.tv.livetv.data.removeFromCustomGroup
+import com.nuvio.tv.livetv.data.removeRecent
+import com.nuvio.tv.livetv.data.removeReminder
+import com.nuvio.tv.livetv.data.setChannelHidden
+import com.nuvio.tv.livetv.data.setChannelLogo
+import com.nuvio.tv.livetv.data.setChannelName
+import com.nuvio.tv.livetv.data.setChannelNumber
+import com.nuvio.tv.livetv.data.setChannelOrder
+import com.nuvio.tv.livetv.data.setChannelQuality
+import com.nuvio.tv.livetv.data.setCollapsedPlaylists
+import com.nuvio.tv.livetv.data.setCustomGroupOrder
+import com.nuvio.tv.livetv.data.setEpgOverride
+import com.nuvio.tv.livetv.data.setFavoritesIn
+import com.nuvio.tv.livetv.data.setFavoritesOrder
+import com.nuvio.tv.livetv.data.setGroupFavorite
+import com.nuvio.tv.livetv.data.setGroupHidden
+import com.nuvio.tv.livetv.data.setGroupLocked
+import com.nuvio.tv.livetv.data.setGroupName
+import com.nuvio.tv.livetv.data.setPictureShape
+import com.nuvio.tv.livetv.data.updateHiddenChannels
+import com.nuvio.tv.livetv.data.updateHiddenGroups
 
 /** Matches Nuvio's side-menu setting: classic drawer, modern floating panel, or modern with blur. */
 enum class LiveMenuStyle { CLASSIC, MODERN, MODERN_BLUR }

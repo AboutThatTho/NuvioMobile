@@ -210,7 +210,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,617)
 - [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,615)
 - [ ] `ui/navigation/NuvioNavHost.kt` (2,609)
-- [ ] `livetv/data/LiveTvPreferences.kt` (2,461)
+- [ ] `livetv/data/LiveTvPreferences.kt` (2,461; 2,938 by Dec 14). Dec 14 on `1.2.6-splits`: 2,938 to 1,210 lines; 126
+      methods moved unchanged to extension functions in eight files: `LiveTvPreferencesProfiles`, `Sources`,
+      `Calendar`, `Channels`, `ChannelState`, `Extras` (Sports, reminders, On Demand), `Sync`, `Json` (49 to 441
+      lines). Left: the stored settings flows and the 35 methods tests call or mock; the companion is now internal.
 - [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,450)
 - [ ] `livetv/ondemand/OnDemandViewModel.kt` (2,421)
 - [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292)
@@ -1307,6 +1310,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-14 | 5 | Live TV settings class: 126 methods into eight files (2,938 to 1,210 lines) | this commit |
 | 2026-12-14 | 5 | Sports screen: hub, game page, details and channel dialogs into four files (3,130 to 815 lines) | this commit |
 | 2026-12-14 | 5 | MainActivity: side-menu scaffolds into three files (3,220 to 1,781 lines) | this commit |
 | 2026-12-14 | 5 | Player initialization: startup tracks, renderers and diagnostics into three files (3,241 to 2,289 lines) | this commit |

@@ -27,6 +27,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withPermit
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import com.nuvio.tv.livetv.data.hideVodOnHome
+import com.nuvio.tv.livetv.data.setGroupLocked
+import com.nuvio.tv.livetv.data.setVodPlaylist
+import com.nuvio.tv.livetv.data.setVodSort
+import com.nuvio.tv.livetv.data.setVodSorts
+import com.nuvio.tv.livetv.data.setVodTidy
+import com.nuvio.tv.livetv.data.setVodTidyHidden
+import com.nuvio.tv.livetv.data.updateVodHiddenCategories
 
 /** The left-hand list: "All", "Recently added", then the providers' categories. */
 sealed interface OnDemandSection {

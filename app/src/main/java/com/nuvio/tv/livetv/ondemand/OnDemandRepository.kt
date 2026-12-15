@@ -36,6 +36,8 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 import com.nuvio.tv.livetv.data.ForkHttp
+import com.nuvio.tv.livetv.data.onDemandImportTimes
+import com.nuvio.tv.livetv.data.setOnDemandImportTime
 
 /** What the provider reports about the file itself (from its own media scan). */
 data class VodTech(

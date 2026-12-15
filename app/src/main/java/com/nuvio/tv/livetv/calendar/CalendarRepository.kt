@@ -44,6 +44,12 @@ import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.nuvio.tv.livetv.data.addReminder
+import com.nuvio.tv.livetv.data.editCalendarChannelPicks
+import com.nuvio.tv.livetv.data.editCalendarFollows
+import com.nuvio.tv.livetv.data.editCalendarHiddenShows
+import com.nuvio.tv.livetv.data.editCalendarPlans
+import com.nuvio.tv.livetv.data.removeReminder
 
 /**
  * The Calendar: when the next episodes of your shows come out (shows whose bell you rang, shows

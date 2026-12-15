@@ -42,6 +42,20 @@ import com.nuvio.tv.livetv.data.setPlaylistGuideShift
 import com.nuvio.tv.livetv.data.setPlaylistLogoSource
 import com.nuvio.tv.livetv.data.updateEpg
 import com.nuvio.tv.livetv.data.updatePlaylist
+import com.nuvio.tv.livetv.data.clearChannelCopies
+import com.nuvio.tv.livetv.data.clearEpgOverrides
+import com.nuvio.tv.livetv.data.clearHiddenChannels
+import com.nuvio.tv.livetv.data.clearHiddenGroups
+import com.nuvio.tv.livetv.data.clearOwnOrder
+import com.nuvio.tv.livetv.data.clearVodHiddenCategories
+import com.nuvio.tv.livetv.data.deleteCustomGroup
+import com.nuvio.tv.livetv.data.removeReminder
+import com.nuvio.tv.livetv.data.resetChannelEdits
+import com.nuvio.tv.livetv.data.resetChannelOrder
+import com.nuvio.tv.livetv.data.resetGroupEdits
+import com.nuvio.tv.livetv.data.setChannelHidden
+import com.nuvio.tv.livetv.data.setGroupHidden
+import com.nuvio.tv.livetv.data.setPlaylistShownOn
 
 @HiltViewModel
 class LiveTvSettingsViewModel @Inject constructor(
