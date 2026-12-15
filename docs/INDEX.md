@@ -37,6 +37,57 @@ Read these before grepping; grep only inside the package they point to.
 
 ## Packages
 
+## Split files (Dec 2026, `1.2.6-splits`)
+
+A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A class's methods become `internal fun Class.method()` extensions there, so `vm.load()` still reads the same; an object's or companion's become `Obj.fn` extensions (callers outside the package import them by name). Look in the main file for state and the constructor, and in the parts for behaviour.
+
+| Main file | Parts (`<Name><Part>.kt`, same folder) |
+|---|---|
+| `livetv/data/LiveTvRepository` | Channels, Downloads, GuideBuild, GuideMatch, GuideRanges, GuideRead, Providers, Refresh, Sources |
+| `livetv/data/LiveTvPreferences` | Calendar, ChannelState, Channels, Extras, Json, Profiles, Sources, Sync |
+| `livetv/data/EpgDatabase` | Revisions, Reads, Sources, Writes, Sports (`scanListingsGrouped`, `scanSportsRows` stay in the class: Sports tests look for them on the call stack) |
+| `livetv/ui/LiveTvViewModel` | BackupNames, Backups, BuildUi, Catchup, Channels, Controls, Details, Editing, Guide, Recording, RecordingPlayback, Zap |
+| `livetv/ui/LiveTvGuideScreen` | `LiveTvGuide`: Dialogs, EpgPanel, Grid, Groups, LogoPanel, Scale |
+| `livetv/ui/LiveTvPlayerScreen` | `LiveTvPlayerScreenDialogs`, `LiveTvPlayerFrameRate` |
+| `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Recording, Recovery, Shift, Stall, Tracks, Tune |
+| `livetv/ondemand/OnDemandViewModel` | Browse, HomeActions, HomeCache, HomePaging, HomeRows, Match, Tidy |
+| `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries |
+| `livetv/sports/SportsRepository` | Events, Fetch, Games, Lifecycle, Matching, Scores, Settings, Updates |
+| `livetv/sports/SportsMatcher` | Guide, Store, Table, Terms |
+| `livetv/sports/SportsFeeds` | Football, Wrestling, Espn, Races, Summary; other feeds `SportsOtherFeeds` |
+| `livetv/sports/SportsScreen` | `SportsHub`, `SportsGamePage`, `SportsGameDetails`, `SportsChannelDialogs` |
+| `livetv/calendar/CalendarScreen` | `Calendar`: DayRows, Games, Grids, Hero, Month, Parts, Week |
+| `livetv/calendar/CalendarRepository` | Follow, Build, Episodes, Guide, Recording, Live |
+| `livetv/record/RecordingsScreen` | `RecordingsViewModel`; `Recordings`: Cards, Tabs, Schedule, Dialogs, Labels |
+| `ui/screens/player/PlayerScreen` | `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs` |
+| `ui/screens/player/PlayerRuntimeController*` | Tracks: SubtitleAutoSelect, SubtitleMatching, TrackRestore, VideoFormat. Events: AudioDelay, IssueReport, Overlays, ScrobbleEvents, StreamInfo, WatchProgress. Stream switching: EpisodesPanel, NextEpisode, SourcePanel. Initialization: Diagnostics, Renderers, StartupTracks |
+| `ui/screens/player/SubtitleSelectionOverlay` | `SubtitleSelection`: Cards, Controls, Focus, Items, Rails, StyleRail |
+| `ui/screens/player/ParallelRangeDataSource` | `ParallelRange`: Chunks, InFlight, Reads; `PrefetchWindowStore` |
+| `ui/screens/player/autosync/*` | `AutoSyncRetime`: Activity, DelayOnly, Dp, GroupedReply, Sparse. `AutoSyncReference`: Prepare, Profiles, Ranking; `AutoSyncSubtitleLoading`, `EmbeddedSubtitleCueStore`. `EmbeddedSubtitleTimelineLoader` → `EmbeddedSubtitle`: Cues, Ebml, Fetch, Matroska, Mp4, Pgs |
+| `core/player/FrameRateUtils` | `FrameRate`: Cache, Display, Detect, Containers, HttpProbe, Local |
+| `core/player/ExternalPlaybackTracker` | `ExternalPlayback`: Launch, Result, Persist, AutoNext, Progress |
+| `core/tmdb/TmdbMetadataService` | `TmdbMetadata`: Trailers, Related, Entity, Images, People, Models |
+| `data/local/PlayerSettingsDataStore` | Audio, AutoPlay, Buffer, Decoder, Languages, Playback, Subtitles; `PlayerSettingsTypes` |
+| `data/repository/WatchProgressRepositoryImpl` | `WatchProgressRepository`: Sync, Metadata, Providers, History |
+| `ui/screens/detail/MetaDetailsViewModel` | Comments, Library, Load, NextToWatch, Observe, Related, Trailer, Watched |
+| `ui/screens/detail/MetaDetailsScreen` | `MetaDetails`: Backdrop, Content, ReturnFocus |
+| `ui/screens/detail/EpisodesSection` | `Episodes`: SeasonTabs, Card |
+| `ui/screens/home/HomeViewModel` (Continue Watching) | `HomeViewModelCw`: Pipeline, Enrichment, Meta; `HomeViewModelNextUp`, `NextUpEpisodes` |
+| `ui/screens/home/ModernHomeRows` | `ModernHome`: RowItems, CarouselCard |
+| `ui/screens/stream/StreamScreen` | Backdrop, Sections, List, Card |
+| `ui/screens/stream/StreamScreenViewModel` | `StreamScreen`: Badges, External, Filter, Playback, Resolve, SourceChips |
+| `ui/screens/collection/FolderDetailViewModel` | Load, Layout, Paging, FocusState, Sources, Preview |
+| `ui/screens/library/LibraryScreen` | `Library`: Cloud, Selectors |
+| `ui/screens/search/SearchScreen` | `Search`: Recent, InputField |
+| `ui/screens/addon/AddonManagerScreen` | `AddonManager`: EntryCards, Dialogs, Cards |
+| `ui/screens/plugin/PluginScreen` | `Plugin`: Cards, Dialogs, Repos |
+| `ui/screens/profile/ProfileSelectionScreen` | `ProfileSelection`: Grid, Editor, Pin |
+| `ui/screens/settings/LiveTvSettingsContent` | `LiveTvSettings`: Dialogs, Parts, Sync |
+| `ui/screens/settings/DebridSettingsScreen` | `DebridSettings`: Dialogs, Rules, Auth |
+| `youtube/YouTubeScreen` / `YouTubeViewModel` | Screen: Content, Panels, Chips, Menu, Cards. View model: Browse, Rows, Menu, Items, Playback |
+| `music/MusicLibraryScreen` | `MusicLibrary`: Rail, Tiles, Playlist |
+| `MainActivity` (side menu) | `MainSidebarLegacy`, `MainSidebarModern`, `MainSidebarParts` |
+
 ## Modules (`settings.gradle.kts`)
 
 | Module | What |

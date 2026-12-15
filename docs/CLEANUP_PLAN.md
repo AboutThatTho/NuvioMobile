@@ -203,8 +203,8 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       (game list, leagues, now playing, scoreboard), the game page, its score and details parts, and the channel
       dialogs moved unchanged to `SportsHub` (1,026), `SportsGamePage` (795), `SportsGameDetails` (387) and
       `SportsChannelDialogs` (316). `SportsHub` (526) and `GamePage` (717) are single composables.
-- [ ] `data/repository/TraktProgressService.kt` (2,960)
-- [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845; 2,856 by Dec 14). Dec 14 on `1.2.6-splits`: 2,856 to 791
+- [x] `data/repository/TraktProgressService.kt` (2,960). Gone: upstream removed it in the NuvioPlusIPTV 1.2.0-beta.6.2 port (364d1b105).
+- [x] `ui/screens/profile/ProfileSelectionScreen.kt` (2,845; 2,856 by Dec 14). Dec 14 on `1.2.6-splits`: 2,856 to 791
       lines; the background, grid and cards, the create and edit overlays, and the PIN overlay and unlock dialog
       moved unchanged to `ProfileSelectionGrid` (693), `ProfileSelectionEditor` (961) and `ProfileSelectionPin`
       (568); profiles name the new files. `ProfileSelectionScreen` (663) and `EditProfileOverlay` (367) are single
@@ -243,7 +243,7 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       inline `tidyTry`, and the methods `OnDemandHomeViewModelTest` calls or spies on. Note: the module compile only
       just fits the Kotlin daemon's 6 GB (`kotlin.daemon.jvmargs`); after interrupted builds a cold compile can
       run out and thrash (Dec 14 night). A cold compile at the last commit took about 6 minutes.
-- [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292; 2,281 by Dec 15). Dec 15 on `1.2.6-splits`: 2,281 to 580
+- [x] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,292; 2,281 by Dec 15). Dec 15 on `1.2.6-splits`: 2,281 to 580
       lines; its rails, cards, controls, focus helpers and list builders moved unchanged to `SubtitleSelectionRails`,
       `StyleRail`, `Cards`, `Controls`, `Focus`, `Items`. `formatSubtitleDelay` stays private in `StyleRail`, its only
       caller (`PlayerIndicators` has a different private one). Left: the `SubtitleSelectionOverlay` composable.
@@ -252,11 +252,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `AutoPlay`, `Languages`, `Decoder`, `Subtitles`, `Buffer` (46 to 200 lines), and the settings types and enums to
       `PlayerSettingsTypes.kt`. Left: keys, flows, `migrateProfile` (mocked by `TvPreferenceSettingsSyncTest`) and the
       setters `PlayerSettingsDiagnosticsIsolationTest` calls.
-- [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214; 2,204 by Dec 15). Dec 15 on `1.2.6-splits`: 2,204
+- [x] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (2,214; 2,204 by Dec 15). Dec 15 on `1.2.6-splits`: 2,204
       to 371 lines; 52 of the object's helpers moved unchanged to extension functions in `EmbeddedSubtitleMatroska`,
       `Mp4`, `Cues`, `Pgs`, `Ebml`, `Fetch` (190 to 528 lines). Left: cache, `prefetch`, `load`, `loadAndCache`, the
       private data classes, and `isMatroskaAssCodec`, which tests call.
-- [ ] `livetv/ui/LiveTvViewModel.kt` (2,178; 2,437 by Dec 15). Dec 15 on `1.2.6-splits`: 2,437 to 706 lines; 143
+- [x] `livetv/ui/LiveTvViewModel.kt` (2,178; 2,437 by Dec 15). Dec 15 on `1.2.6-splits`: 2,437 to 706 lines; 143
       methods moved unchanged to extension functions in `LiveTvViewModelControls`, `Backups`, `Channels`,
       `RecordingPlayback`, `Catchup`, `Editing`, `Guide`, `Details`, `Recording`, `Zap` (55 to 279 lines), and the
       top-level `buildUi` and backup-name helpers to `LiveTvViewModelBuildUi` and `LiveTvViewModelBackupNames`. Left:
@@ -266,11 +266,11 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       `OtherFeeds` (cricket, HockeyTech, MiLB) to `SportsOtherFeeds.kt`; the companion's 28 ESPN/TSDB parsers moved
       unchanged to `SportsFeeds.Companion` extension functions in `SportsFeedsFootball`, `Wrestling`, `Espn`, `Races`,
       `Summary`, so callers still write `SportsFeeds.parseScoreboard(...)`.
-- [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063; 2,048 by Dec 15). Dec 15 on `1.2.6-splits`: 2,048 to
+- [x] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,063; 2,048 by Dec 15). Dec 15 on `1.2.6-splits`: 2,048 to
       790 lines; 41 functions moved unchanged to `PlayerRuntimeControllerVideoFormat` (HDR, Dolby Vision, frame-rate
       probe), `TrackRestore`, `SubtitleMatching`, `SubtitleAutoSelect`. Left: `updateAvailableTracks`,
       `applyPersistedTrackPreference` and the ASS/libass track checks.
-- [ ] `livetv/calendar/CalendarScreen.kt` (2,054; 2,312 by Dec 15). Dec 15 on `1.2.6-splits`: 2,312 to 738 lines; its
+- [x] `livetv/calendar/CalendarScreen.kt` (2,054; 2,312 by Dec 15). Dec 15 on `1.2.6-splits`: 2,312 to 738 lines; its
       composables moved unchanged to `CalendarHero`, `CalendarDayRows`, `CalendarGames`, `CalendarWeek`,
       `CalendarMonth`, `CalendarGrids`, `CalendarParts` (167 to 458 lines). Left: the focus helpers and the
       `CalendarScreen` composable itself (about 610 lines, one function).
@@ -788,7 +788,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       800: the `MetaDetailsScreen` composable (867) and `MetaDetailsContent.kt` (one 2,004-line composable), which
       wait for the same device check as the guide. The generated baseline and startup profiles now name the files
       the moved player and details functions live in, so they keep their ahead-of-time compiling.
-- [ ] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,614)
+- [x] `ui/screens/home/HomeViewModelContinueWatching.kt` (3,614) Done: see the entry above.
       Part done: 486 lines. Next Up, enrichment, metadata and badges, and the loading pipeline moved to
       `HomeViewModelNextUp`, `HomeViewModelCwEnrichment`, `HomeViewModelCwMeta` and `HomeViewModelCwPipeline`, and
       the baseline and startup profiles follow them. Left over 800: `HomeViewModelCwPipeline.kt` is one 945-line
@@ -806,44 +806,44 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
       "allow" flags, tabs) come from that class under the same names. The page it builds is unchanged: the
       parts put back into the template give the old template text exactly.
 - [ ] `MainActivity.kt` (3,347)
-- [ ] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290)
+- [x] `ui/screens/detail/MetaDetailsViewModel.kt` (3,290) Done: see the entry above.
 - [ ] `livetv/player/LiveTvPlaybackController.kt` (3,274)
 - [ ] `ui/screens/player/PlayerRuntimeControllerInitialization.kt` (3,185)
 - [ ] `livetv/sports/SportsScreen.kt` (3,009)
-- [ ] `data/repository/TraktProgressService.kt` (2,961)
+- [x] `data/repository/TraktProgressService.kt` (2,961). Gone: upstream removed it in the NuvioPlusIPTV 1.2.0-beta.6.2 port (364d1b105).
 - [ ] `ui/screens/stream/StreamScreenViewModel.kt` (2,847)
-- [ ] `ui/screens/profile/ProfileSelectionScreen.kt` (2,821)
+- [x] `ui/screens/profile/ProfileSelectionScreen.kt` (2,821) Done: see the entry above.
 - [ ] `ui/navigation/NuvioNavHost.kt` (2,750)
 - [ ] `ui/screens/player/PlayerRuntimeControllerStreams.kt` (2,609)
 - [ ] `ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt` (2,607)
 - [ ] `livetv/ui/LiveTvPlayerScreen.kt` (2,543)
 - [ ] `livetv/data/LiveTvPreferences.kt` (2,541)
-- [ ] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,506)
+- [x] `ui/screens/player/SubtitleSelectionOverlay.kt` (2,506) Done: see the entry above.
 - [ ] `data/local/PlayerSettingsDataStore.kt` (2,433)
 - [ ] `ui/screens/player/autosync/AutoSyncTimelineRetime.kt` (2,365)
-- [ ] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,205)
+- [x] `ui/screens/player/PlayerRuntimeControllerTracks.kt` (2,205) Done: see the entry above.
 - [ ] `ui/screens/player/autosync/AutomaticSubtitleSync.kt` (2,203)
-- [ ] `livetv/ui/LiveTvViewModel.kt` (2,197)
-- [ ] `livetv/sports/SportsFeeds.kt` (2,140)
-- [ ] `livetv/calendar/CalendarScreen.kt` (2,059)
+- [x] `livetv/ui/LiveTvViewModel.kt` (2,197) Done: see the entry above.
+- [x] `livetv/sports/SportsFeeds.kt` (2,140) Done: see the entry above.
+- [x] `livetv/calendar/CalendarScreen.kt` (2,059) Done: see the entry above.
 - [ ] `livetv/sports/SportsMatcher.kt` (2,006)
-- [ ] `youtube/YouTubeScreen.kt` (1,955)
-- [ ] `ui/screens/stream/StreamScreen.kt` (1,952)
+- [x] `youtube/YouTubeScreen.kt` (1,955) Done: see the entry above.
+- [x] `ui/screens/stream/StreamScreen.kt` (1,952) Done: see the entry above.
 - [ ] `ui/screens/player/ParallelRangeDataSource.kt` (1,870)
-- [ ] `core/tmdb/TmdbMetadataService.kt` (1,865)
+- [x] `core/tmdb/TmdbMetadataService.kt` (1,865) Done: see the entry above.
 - [ ] `com/music/bitchord/data/innertube/InnertubeParser.kt` (1,839)
 - [ ] `ui/screens/addon/AddonManagerScreen.kt` (1,820)
-- [ ] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (1,788)
-- [ ] `ui/screens/collection/FolderDetailViewModel.kt` (1,751)
-- [ ] `livetv/data/EpgDatabase.kt` (1,741)
+- [x] `ui/screens/player/autosync/EmbeddedSubtitleTimelineLoader.kt` (1,788) Done: see the entry above.
+- [x] `ui/screens/collection/FolderDetailViewModel.kt` (1,751) Done: see the entry above.
+- [x] `livetv/data/EpgDatabase.kt` (1,741) Done: see the entry above.
 - [x] `ui/screens/library/LibraryScreen.kt` (1,721). Done Dec 15: see the entry above.
-- [ ] `ui/screens/plugin/PluginScreen.kt` (1,708)
+- [x] `ui/screens/plugin/PluginScreen.kt` (1,708) Done: see the entry above.
 - [x] `livetv/calendar/CalendarRepository.kt` (1,693). Done Dec 15: see the entry above.
 - [x] `ui/screens/home/ModernHomeRows.kt` (1,666). Done Dec 15: see the entry above.
 - [x] `youtube/YouTubeViewModel.kt` (1,650). Done Dec 15: see the entry above.
-- [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
-- [ ] `core/player/FrameRateUtils.kt` (1,648)
-- [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,647)
+- [x] `livetv/ondemand/OnDemandDatabase.kt` (1,650) Done: see the entry above.
+- [x] `core/player/FrameRateUtils.kt` (1,648) Done: see the entry above.
+- [x] `ui/screens/settings/DebridSettingsScreen.kt` (1,647) Done: see the entry above.
 - [x] `ui/screens/search/SearchScreen.kt` (1,597). Done Dec 15: see the entry above.
 - [ ] `ui/components/ContinueWatchingSection.kt` (1,585)
 - [x] `core/player/ExternalPlaybackTracker.kt` (1,542). Done Dec 15: see the entry above.
@@ -1424,6 +1424,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Index: split-files table; plan entries ticked for files now under 800 lines | this commit |
 | 2026-12-15 | 5 | Search screen: recent searches and input field into two files (1,619 to 1,082 lines) | this commit |
 | 2026-12-15 | 5 | Library screen: cloud parts and selectors into two files (1,593 to 701 lines) | this commit |
 | 2026-12-15 | 5 | Episodes section: season tabs and episode card into two files (1,495 to 378 lines) | this commit |
