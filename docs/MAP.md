@@ -561,6 +561,11 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
 - `NotificationsDrawer.kt`: NotificationsDrawer()
 
+## tv/ui/screens/library
+
+- `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
+- `LibrarySelectors.kt`: LibraryViewModeRow(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
+
 ## tv/ui/screens/player
 
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
@@ -3313,11 +3318,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/library
 
-- `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
 - `LibraryListDialogs.kt`: ManageListsDialog(), ListEditorDialog()
 - `LibraryProviderOrder.kt`: LibraryProviderOrder
 - `LibraryScreen.kt`: LibraryViewMode, localizedTypeLabel(), LibraryScreen()
-- `LibrarySelectors.kt`: LibraryViewModeRow(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
 - `LibraryServerContent.kt`: libraryServerContent()
 - `LibraryServersViewModel.kt`: LibraryServerShelf, LibraryServersViewModel
 - `LibraryViewModel.kt`: LibraryTypeTab, LibrarySortOption, LibraryWatchedFilter, FilterOption, LibraryListEditorState, LibraryUiState, LibraryViewModel
@@ -3575,6 +3578,8 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverScreen.kt`: DiscoverScreen()
 - `SearchDiscoverSection.kt`: DiscoverSection(), DiscoverGrid()
 - `SearchEvent.kt`: SearchEvent
+- `SearchInputField.kt`: SearchInputField()
+- `SearchRecent.kt`: RecentSearchesSection()
 - `SearchScreen.kt`: SearchScreen()
 - `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), shouldShowDiscoverInSearch(), SearchUiState, DiscoverCatalog
 - `SearchViewModel.kt`: SearchViewModel, resolveDiscoverCatalog()

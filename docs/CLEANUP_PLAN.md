@@ -336,7 +336,10 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
 - [x] `ui/screens/library/LibraryScreen.kt` (1,593). Dec 15 on `1.2.6-splits`: 1,593 to 701 lines; the cloud library
       parts (selectors, search, cards, file picker) moved unchanged to `LibraryCloud`, and the view-mode row,
       selectors, dropdown picker, actions row and delete dialog to `LibrarySelectors`.
-- [ ] `ui/screens/search/SearchScreen.kt` (1,578)
+- [ ] `ui/screens/search/SearchScreen.kt` (1,578; 1,619 by Dec 15). Dec 15 on `1.2.6-splits`: 1,619 to 1,082 lines;
+      the recent searches section and the input field moved unchanged to `SearchRecent` and `SearchInputField`.
+      Left: the `SearchScreen` composable itself (about 1,000 lines, one function); getting it under 800 means
+      breaking that function up, which is restructuring, not a move.
 - [x] `music/MusicLibraryScreen.kt` (1,515; 1,256 by Dec 15). Dec 15 on `1.2.6-splits`: 1,256 to 574 lines; the rail
       (account, filters, new-playlist button), the hero and tile grid, and the local playlist screen moved unchanged
       to `MusicLibraryRail`, `MusicLibraryTiles`, `MusicLibraryPlaylist`.
@@ -841,7 +844,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
 - [ ] `core/player/FrameRateUtils.kt` (1,648)
 - [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,647)
-- [ ] `ui/screens/search/SearchScreen.kt` (1,597)
+- [x] `ui/screens/search/SearchScreen.kt` (1,597). Done Dec 15: see the entry above.
 - [ ] `ui/components/ContinueWatchingSection.kt` (1,585)
 - [x] `core/player/ExternalPlaybackTracker.kt` (1,542). Done Dec 15: see the entry above.
 - [x] `music/MusicLibraryScreen.kt` (1,515). Done Dec 15: see the entry above.
@@ -1421,6 +1424,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Search screen: recent searches and input field into two files (1,619 to 1,082 lines) | this commit |
 | 2026-12-15 | 5 | Library screen: cloud parts and selectors into two files (1,593 to 701 lines) | this commit |
 | 2026-12-15 | 5 | Episodes section: season tabs and episode card into two files (1,495 to 378 lines) | this commit |
 | 2026-12-15 | 5 | Music library screen: parts into three files (1,256 to 574 lines) | this commit |
