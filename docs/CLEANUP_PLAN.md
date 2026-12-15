@@ -330,7 +330,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       unchanged to extension functions in `ExternalPlaybackLaunch`, `Result`, `Persist`, `AutoNext`, `Progress`.
       Left: the models, state, `startTracking`. `StreamScreenPlayback` has same-named wrappers, so it imports the
       tracker functions it calls by name.
-- [ ] `livetv/calendar/CalendarRepository.kt` (1,625)
+- [x] `livetv/calendar/CalendarRepository.kt` (1,625; 1,764 by Dec 15). Dec 15 on `1.2.6-splits`: 1,764 to 301 lines; its
+      methods moved unchanged to extension functions in `CalendarRepositoryFollow`, `Build`, `Episodes`, `Guide`,
+      `Recording`, `Live`. Left: state, constructor, `start`.
 - [ ] `ui/screens/library/LibraryScreen.kt` (1,593)
 - [ ] `ui/screens/search/SearchScreen.kt` (1,578)
 - [ ] `music/MusicLibraryScreen.kt` (1,515)
@@ -823,7 +825,7 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 - [ ] `livetv/data/EpgDatabase.kt` (1,741)
 - [ ] `ui/screens/library/LibraryScreen.kt` (1,721)
 - [ ] `ui/screens/plugin/PluginScreen.kt` (1,708)
-- [ ] `livetv/calendar/CalendarRepository.kt` (1,693)
+- [x] `livetv/calendar/CalendarRepository.kt` (1,693). Done Dec 15: see the entry above.
 - [x] `ui/screens/home/ModernHomeRows.kt` (1,666). Done Dec 15: see the entry above.
 - [x] `youtube/YouTubeViewModel.kt` (1,650). Done Dec 15: see the entry above.
 - [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
@@ -1409,6 +1411,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | Calendar repository: methods into six files (1,764 to 301 lines) | this commit |
 | 2026-12-15 | 5 | External playback tracker: methods into five files (1,633 to 363 lines) | this commit |
 | 2026-12-15 | 5 | YouTube view model: methods into five files (1,650 to 325 lines) | this commit |
 | 2026-12-15 | 5 | Modern home rows: row items and carousel card into two files (1,666 to 766 lines) | this commit |

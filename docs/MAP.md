@@ -167,6 +167,11 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/player
 
 - `DeviceMatchScore.kt`: DeviceMatchScore
+- `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
+- `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
+- `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
+- `ExternalPlaybackProgress.kt`: startZidooMonitor(), getResumePosition(), saveProgress(), saveCloudProgress(), buildScrobbleItem()
+- `ExternalPlaybackResult.kt`: onActivityResult(), processResult(), resolveFallbackDurationMs(), currentSavedProgress(), fetchRuntimeMsFromMeta()
 - `FrameRateCache.kt`: sanitizeHeaders(), streamHeadersForAfrProbe(), extractorProbeHeaders(), hasNextLibBlockingHeaders(), buildCacheKey(), getCachedFrameRate(), cacheFrameRate(), clearFrameRateCache()
 - `FrameRateContainers.kt`: isMp4Source(), parseContentRangeTotalLength(), patchMdatHeaderForCompactMp4(), hasFtypAtom(), hasEbmlHeader(), hasMoovAtom(), resolveMp4TailStartAfterMdat(), walkMp4BoxesForMdatEnd(), findNextBoxOffsetAfterMdat(), fetchHttpRangeToFile(), +1
 - `FrameRateDetect.kt`: snapToStandardRate(), averageSampleDurationUs(), snapProbeRateByFrameDuration(), isValidVideoFrameRate(), warmHttpOriginForAfrProbe(), detectFrameRateFromSource(), detectFrameRateFromNextLib(), detectFrameRateFromExtractor()
@@ -1964,12 +1969,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeShufflePlayback.kt`: PlaybackShuffleState, EpisodeShufflePlayback
 - `ExternalAutoNextNavigationEvents.kt`: ExternalAutoNextNavigationEvents
 - `ExternalAutoNextPolicy.kt`: ExternalAutoNextPolicy
-- `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
 - `ExternalPlaybackKeepAliveService.kt`: ExternalPlaybackKeepAliveService
-- `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
-- `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
-- `ExternalPlaybackProgress.kt`: startZidooMonitor(), getResumePosition(), saveProgress(), saveCloudProgress(), buildScrobbleItem()
-- `ExternalPlaybackResult.kt`: onActivityResult(), processResult(), resolveFallbackDurationMs(), currentSavedProgress(), fetchRuntimeMsFromMeta()
 - `ExternalPlaybackTracker.kt`: shouldSendSkipSegments(), EXTERNAL_CONTENT_END_TYPES, EXTERNAL_CONTENT_END_TOLERANCE_SECONDS, externalSkipIntervals(), ExternalPlaybackMetadata, ExternalAutoNextEpisode, ExternalAutoNextOverlay, ExternalNextEpisodeSnapshot, resolveExternalNextEpisodeSnapshot(), ExternalPlaybackTracker
 - `ExternalPlayerLauncher.kt`: ExternalPlayerLauncher
 - `ExternalPlayerResultContract.kt`: SubtitleInput, ExternalPlayerInput, ExternalPlayerResult, ExternalPlayerResultContract
@@ -2641,6 +2641,12 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarModels.kt`: CalendarFollow, CalendarFollowing, CalendarHidden, CalendarKind, CalendarTag, CalendarGuideHit, CalendarTeam, CalendarPlan, CalendarLiveStatus, CalendarReason, +7
 - `CalendarNav.kt`: CalendarNav
 - `CalendarRepository.kt`: CalendarRepository
+- `CalendarRepositoryBuild.kt`: build(), buildCheckpoint(), buildLocked(), gamesFingerprint(), followedEventLeagues(), withGames(), gameEntries()
+- `CalendarRepositoryEpisodes.kt`: cachedTvmazeId(), stale(), episodesOf(), nuvioEpisodesOf(), moviesOf(), loadAiring()
+- `CalendarRepositoryFollow.kt`: text(), start(), refresh(), isFollowed(), toggleFollow(), hide(), unhide(), dropped(), candidates(), seenEpisodes()
+- `CalendarRepositoryGuide.kt`: matchGuide(), matchGuideNow(), pickKey(), rematch(), rematchNow(), channelLabel(), episodeEntry(), episodeEntryNow(), savedChoice(), savedChannels(), +12
+- `CalendarRepositoryLive.kt`: liveKey(), knownLiveTitle(), liveTitle(), isLiveBellOn(), toggleLiveBell(), showInfo(), movieDates(), publishHome()
+- `CalendarRepositoryRecording.kt`: isRecording(), record(), channelOf(), channelFor(), episodeKey(), channelsOf(), bestHit(), recordingOf(), recordingById(), recordingUrl(), +7
 - `CalendarScreen.kt`: NoTeamColor, CARD_W, HELD_ROW_MS, HERO_H, FOCUS_SCALE, focusRing(), homeMark(), cardFocus(), keepFocusIn(), dayKey(), +1
 - `CalendarSources.kt`: CalendarSources
 - `CalendarViewModel.kt`: CalendarViewModel

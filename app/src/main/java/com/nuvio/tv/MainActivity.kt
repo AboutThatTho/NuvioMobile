@@ -158,6 +158,7 @@ import com.nuvio.tv.core.player.dismissAutoNextOverlay
 import com.nuvio.tv.core.player.onActivityResult
 import com.nuvio.tv.core.player.onExternalPlayerCoveredApp
 import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
+import com.nuvio.tv.livetv.calendar.start
 
 val LocalSidebarExpanded = compositionLocalOf { false }
 val LocalRootContentInset = compositionLocalOf { 0.dp }
