@@ -507,6 +507,7 @@ internal object SharingStrings {
         "live/sports#hideScores" to Res.string.livetv_sports_hide_scores,
         "live/sports#leagueNetworkChannels" to Res.string.sharing_f_live_sports_leaguenetworkchannels,
         "live/sports#networkChannels" to Res.string.sharing_f_live_sports_networkchannels,
+        "live/sports#includeHiddenGroups" to Res.string.livetv_sports_include_hidden_groups,
         "live/sports#onlyOnMyChannels" to Res.string.livetv_sports_only_my_channels,
         "live/sports#preferredGroups" to Res.string.livetv_sports_preferred_groups,
         "live/sports#leagueChannels" to Res.string.sharing_f_live_sports_leaguechannels,

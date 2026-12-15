@@ -484,6 +484,8 @@ internal fun SportsSettingsSheet(settings: SportsSettings, onDismiss: () -> Unit
             SettingsGroupDivider(isTablet = false)
             SettingsSwitchRow(title = stringResource(Res.string.livetv_sports_only_my_channels), description = stringResource(Res.string.livetv_sports_only_my_channels_description), checked = settings.onlyOnMyChannels, isTablet = false, onCheckedChange = { on -> update { it.copy(onlyOnMyChannels = on) } })
             SettingsGroupDivider(isTablet = false)
+            SettingsSwitchRow(title = stringResource(Res.string.livetv_sports_include_hidden_groups), description = stringResource(Res.string.livetv_sports_include_hidden_groups_description), checked = settings.includeHiddenGroups, isTablet = false, onCheckedChange = { on -> update { it.copy(includeHiddenGroups = on) } })
+            SettingsGroupDivider(isTablet = false)
             SettingsNavigationRow(title = stringResource(Res.string.livetv_sports_region), description = stringResource(SportsCatalog.regionName(SportsCatalog.regionOf(settings))), isTablet = false, onClick = { pickRegion = true })
             SettingsGroupDivider(isTablet = false)
             SettingsNavigationRow(title = stringResource(Res.string.livetv_sports_channels_from), description = stringResource(ChannelRegions.name(settings.channelRegion)), isTablet = false, onClick = { pickChannels = true })
