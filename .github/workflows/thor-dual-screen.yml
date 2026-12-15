@@ -109,6 +109,9 @@ jobs:
           gh release create dub-models-v1 out/* -R "$GITHUB_REPOSITORY" --title "AI Dub models" --notes-file notes.md --latest=false --target "$GITHUB_SHA"
 
       - name: Build APK
+        env:
+          # Your own free TMDB key, saved as a repository secret (Settings > Secrets > Actions).
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           chmod +x gradlew
           sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6144M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m/; s/^kotlin\.daemon\.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx5120M/' gradle.properties

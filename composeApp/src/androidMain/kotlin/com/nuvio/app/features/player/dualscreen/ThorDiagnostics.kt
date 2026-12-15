@@ -165,6 +165,13 @@ internal object ThorDiagnostics {
                 "state=${runCatching { com.nuvio.app.core.auth.AuthRepository.state.value::class.simpleName }.getOrNull()} · " +
                 "error=${runCatching { com.nuvio.app.core.auth.AuthRepository.error.value }.getOrNull() ?: "-"}",
         )
+        val tmdbOwn = runCatching { com.nuvio.app.features.tmdb.TmdbSettingsRepository.snapshot().apiKey.isNotBlank() }.getOrDefault(false)
+        val tmdbBuilt = com.nuvio.app.features.tmdb.TmdbConfig.API_KEY.isNotBlank()
+        appendLine("TMDB key: " + when {
+            tmdbOwn -> "your own (Settings)"
+            tmdbBuilt -> "built in"
+            else -> "MISSING: Discover collections and cast photos can't load. Add yours in Settings > TMDB."
+        })
         appendAddons()
         appendLine("Who's on screen: ${if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) "on" else "off"} · ${OnScreenCast.status.value.ifBlank { "-" }} · cast photos ${player?.cast?.count { !it.photoUrl.isNullOrBlank() } ?: 0} · matched ${OnScreenCast.people.value.joinToString { it.name }.ifBlank { "nobody" }}")
         appendLine()
