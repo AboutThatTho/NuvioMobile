@@ -970,7 +970,7 @@ private fun LiveTvGuideScreenBody(
     val focusedBlock: GuideBlock? = focusedChannel?.let {
         if (column == GuideColumn.PROGRAM) blockAt(focusedPrograms, cursorMs) else blockAt(focusedPrograms, now)
     }
-
+    val focusedBlockState = androidx.compose.runtime.rememberUpdatedState(focusedBlock) // Read by the focused guide row only
     // A future portal listing may gain its archive id only after it airs. Refresh the
     // selected past schedule when browsing it; opening the guide does not fan out requests.
     LaunchedEffect(focusedChannel?.key, focusedBlock?.program?.startMs, focusedBlock?.program?.channelNameSchedule,
@@ -1960,6 +1960,7 @@ private fun LiveTvGuideScreenBody(
                                     userScrollEnabled = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Swipe the list on a phone
                                 ) {
                                     itemsIndexed(channels, key = { _, c -> c.key }) { index, ch ->
+                                        val rowFocus by rememberGuideRowFocus(index, { row }) { guideRowFocus(column, focusedBlockState.value, gridFocused, epgPickerFor != null || logoPickerFor != null, nameFocus, reorderActive, reorderActive && reorderKey == null) }
                                         androidx.compose.runtime.CompositionLocalProvider(LocalGuideScale provides guideScale(settings)) { GuideRow(
                                             channel = ch,
                                             channelName = guideChannelName(ch),
@@ -1975,8 +1976,8 @@ private fun LiveTvGuideScreenBody(
                                             isFavorite = if (favoritesMode) ch.key in pendingFavorites else ch.key in user.favorites,
                                             // Preview window off: nothing plays behind the guide, so mark the channel last watched.
                                             isPlaying = ch.key == ui.rowKey(playback.channelKey ?: if (!settings.showPreview) user.lastChannelKey else null),
-                                            focusColumn = if (index == row && (gridFocused || epgPickerFor != null || logoPickerFor != null) && !nameFocus && !reorderActive) column else null,
-                                            focusedBlock = if (index == row) focusedBlock else null,
+                                            focusColumn = rowFocus?.column,
+                                            focusedBlock = rowFocus?.block,
                                             visible = if (visibilityMode) ch.key !in pendingHidden else null,
                                             picked = if (copyPickMode) ch.key in copyPicked else null,
                                             onToggleVisibility = if (visibilityMode) ({
@@ -1986,8 +1987,7 @@ private fun LiveTvGuideScreenBody(
                                             }) else null,
                                             moving = reorderKey == ch.key,
                                             reorderMode = reorderActive,
-                                            nameFocused = (index == row && gridFocused && nameFocus) ||
-                                                (reorderActive && reorderKey == null && index == row),
+                                            nameFocused = rowFocus?.nameFocused == true,
                                             quality = if (settings.showQualityBadges) user.channelQuality[ch.key]
                                                 ?: user.channelQuality[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)] else null,
                                             reminderStarts = (reminderStartsByChannel[ch.key]
