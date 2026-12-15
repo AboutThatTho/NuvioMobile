@@ -311,7 +311,9 @@ Over 800 lines on the new base (Dec 9): 149 files in `app/src/main`, `full` and 
       moved unchanged to extension functions in `EpgDatabaseRevisions`, `Reads`, `Sources`, `Writes`, `Sports`. Left:
       schema, the `SourceWriter` and `SportsRowsWriter` inner classes, and `scanListingsGrouped` and `scanSportsRows`,
       which the Sports tests find on the call stack by `EpgDatabase` class name.
-- [ ] `livetv/ondemand/OnDemandDatabase.kt` (1,650)
+- [x] `livetv/ondemand/OnDemandDatabase.kt` (1,650). Dec 15 on `1.2.6-splits`: 1,650 to 624 lines; its methods moved
+      unchanged to extension functions in `OnDemandDatabaseLearning`, `Posters`, `Import`, `Genres`, `Episodes`,
+      `Queries`. Left: schema, the browse cache and `items` (mocked by `OnDemandRepositoryCancellationTest`).
 - [ ] `core/player/FrameRateUtils.kt` (1,650)
 - [ ] `ui/screens/settings/DebridSettingsScreen.kt` (1,644)
 - [ ] `ui/screens/home/ModernHomeRows.kt` (1,639)
@@ -1396,6 +1398,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 5 | On Demand database: methods into six files (1,650 to 624 lines) | this commit |
 | 2026-12-15 | 5 | EPG database: 63 methods into five files (1,739 to 667 lines) | this commit |
 | 2026-12-15 | 5 | Folder detail view model: 42 methods into six files (1,780 to 213 lines) | this commit |
 | 2026-12-15 | 5 | Stream screen: parts into four files (1,748 to 554 lines) | this commit |
