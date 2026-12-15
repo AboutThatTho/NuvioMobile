@@ -84,6 +84,7 @@ class NetworkFolderBackupTest {
             verify(exactly = 1) { NetworkFolderStore.restoreFromBackup(context, folder) }
             assertEquals(seed, prefs.networkFolderJson.first())
         } finally {
+            prefs.close() // Stop its stores and jobs before the folder goes
             unmockkStatic(VpnBackup::class)
             unmockkObject(NetworkFolderStore, SharingPolicy)
             dir.deleteRecursively()
