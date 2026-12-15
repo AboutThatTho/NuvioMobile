@@ -177,6 +177,7 @@ internal fun DimmableScreen(
         if (touchLocked) TouchLockOverlay()
         ringSetup?.let { RingSetupOverlay(it) }
         if (whiteBalance) WhiteBalanceOverlay()
+        ThorDiagnosticsOverlay()
         AiUpscaleNotice(accent = MaterialTheme.colorScheme.primary)
         AiDubIntro(accent = MaterialTheme.colorScheme.primary)
         if (dimmed) {
@@ -472,6 +473,12 @@ private fun HomePage(
                 color = accent,
                 fontSize = 13.sp,
                 modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { WhiteBalance.start() } }.padding(vertical = 6.dp),
+            )
+            Text(
+                text = "Diagnostics",
+                color = accent,
+                fontSize = 13.sp,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { tap { ThorDiagnostics.show() } }.padding(vertical = 6.dp),
             )
         }
         Spacer(Modifier.height(4.dp))

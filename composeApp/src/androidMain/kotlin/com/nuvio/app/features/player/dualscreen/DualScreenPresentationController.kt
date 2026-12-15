@@ -70,6 +70,7 @@ internal class DualScreenPresentationController(
         DualScreenFeatures.attach(activity)
         ThorCast.attach(activity)
         OnScreenCast.attach(activity)
+        ThorDiagnostics.attach(activity)
         DualScreenKeyboard.hideSystemKeyboard = {
             val imm = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
             imm.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)

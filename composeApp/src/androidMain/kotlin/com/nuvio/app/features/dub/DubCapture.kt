@@ -77,6 +77,7 @@ internal class DubCapture(
         exo.volume = 0f
         exo.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(state: Int) {
+                Log.i(TAG, "Reader state $state")
                 if (state == Player.STATE_ENDED) onEnded()
             }
 
@@ -97,6 +98,7 @@ internal class DubCapture(
                         (0 until group.length).any { i -> group.getTrackFormat(i).language?.lowercase()?.startsWith("en") == true }
                 }
                 hasEnglishSubtitles = english
+                Log.i(TAG, "Tracks: english subtitles=$english, audio=" + tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO && it.isSelected }.joinToString { g -> g.getTrackFormat(0).let { f -> "${f.language}/${f.sampleMimeType}/${f.channelCount}ch" } })
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -107,6 +109,7 @@ internal class DubCapture(
         val item = MediaItem.Builder().setUri(url).apply {
             if (url.substringBefore('?').endsWith(".m3u8", true)) setMimeType(MimeTypes.APPLICATION_M3U8)
         }.build()
+        Log.i(TAG, "Reading ahead from ${positionMs / 1000}s (audio=${audioLanguage ?: "default"})")
         exo.setMediaItem(item, positionMs.coerceAtLeast(0L))
         exo.prepare()
         exo.playWhenReady = true

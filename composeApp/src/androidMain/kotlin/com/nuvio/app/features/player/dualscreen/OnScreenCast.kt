@@ -111,6 +111,7 @@ internal object OnScreenCast {
             Ambilight.captureVideo(640) { frame ->
                 if (frame == null) {
                     busy = false
+                    Log.w(TAG, "No video frame (protected video, or no picture yet)")
                     mutableStatus.value = "Can't read the picture"
                     return@captureVideo
                 }
@@ -169,12 +170,15 @@ internal object OnScreenCast {
         }
         gallery = learned
         galleryKey = key
+        Log.i(TAG, "Learned ${learned.size} of ${cast.size} cast faces for '$key'")
         recent.clear()
         mutableStatus.value = if (learned.isEmpty()) "Couldn't find faces in the cast photos" else "Looking for faces…"
     }
 
     private fun download(url: String): Bitmap? = runCatching {
-        val connection = URL(url).openConnection() as HttpURLConnection
+        // A bigger photo gives the face detector more to go on.
+        val sized = url.replace(Regex("/t/p/w(45|92|154|185)/"), "/t/p/w300/")
+        val connection = URL(sized).openConnection() as HttpURLConnection
         connection.connectTimeout = 8_000
         connection.readTimeout = 8_000
         try {
@@ -206,6 +210,9 @@ internal object OnScreenCast {
                 val name = best.first.person.name
                 if ((seen[name]?.second ?: 0f) < best.second) seen[name] = best.first.person to best.second
             }
+        }
+        if (faces.isNotEmpty()) {
+            Log.i(TAG, "faces=${faces.size} best=" + faces.mapNotNull { f -> embed(frame, f)?.let { v -> gallery.maxOfOrNull { cosine(v, it.vector) } } }.joinToString { String.format(java.util.Locale.US, "%.2f", it) })
         }
         // Steady: someone shows after two of the last three looks (or one very sure look).
         recent.addLast(seen.keys)
@@ -330,7 +337,8 @@ internal object OnScreenCast {
             drawColor(Color.BLACK)
             drawBitmap(source, m, Paint(Paint.FILTER_BITMAP_FLAG))
         }
-        val tensor = toTensor(crop, size)
+        // The re-identification model was trained on raw BGR pixels (0–255), unlike BlazeFace.
+        val tensor = toTensor(crop, size, bgrRaw = true)
         crop.recycle()
         val dim = model.getOutputTensor(0).shape().last()
         val out = Array(1) { FloatArray(dim) }
@@ -365,15 +373,20 @@ internal object OnScreenCast {
         return floatArrayOf(a, -b, tx, b, a, ty)
     }
 
-    /** RGB, scaled to -1…1, as [1, size, size, 3]. */
-    private fun toTensor(bitmap: Bitmap, size: Int): ByteBuffer {
+    /** As [1, size, size, 3]: RGB scaled to -1…1 (BlazeFace), or BGR 0–255 ([bgrRaw], the OpenVINO model). */
+    private fun toTensor(bitmap: Bitmap, size: Int, bgrRaw: Boolean = false): ByteBuffer {
         val pixels = IntArray(size * size)
         bitmap.getPixels(pixels, 0, size, 0, 0, size, size)
         val buffer = ByteBuffer.allocateDirect(size * size * 3 * 4).order(ByteOrder.nativeOrder())
         for (pixel in pixels) {
-            buffer.putFloat(((pixel shr 16) and 0xFF) / 127.5f - 1f)
-            buffer.putFloat(((pixel shr 8) and 0xFF) / 127.5f - 1f)
-            buffer.putFloat((pixel and 0xFF) / 127.5f - 1f)
+            val r = ((pixel shr 16) and 0xFF).toFloat()
+            val g = ((pixel shr 8) and 0xFF).toFloat()
+            val b = (pixel and 0xFF).toFloat()
+            if (bgrRaw) {
+                buffer.putFloat(b); buffer.putFloat(g); buffer.putFloat(r)
+            } else {
+                buffer.putFloat(r / 127.5f - 1f); buffer.putFloat(g / 127.5f - 1f); buffer.putFloat(b / 127.5f - 1f)
+            }
         }
         buffer.rewind()
         return buffer

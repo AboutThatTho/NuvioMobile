@@ -111,6 +111,7 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     add(MoreEntry(state.resizeModeLabel.ifBlank { "Resize" }, Icons.Rounded.Fullscreen) { it.cycleResizeMode() })
     val upscale = com.nuvio.app.features.player.AiUpscale.mode.value
     add(MoreEntry("AI Upscale", Icons.Rounded.AutoAwesome, upscale.label) { com.nuvio.app.features.player.AiUpscale.cycleMode() })
+    add(MoreEntry("Diagnostics", Icons.Rounded.AutoAwesome, "What the Thor features are doing") { ThorDiagnostics.show() })
     val dubOn = com.nuvio.app.features.dub.DubEngine.enabled.value
     add(MoreEntry("AI English dub", Icons.Rounded.RecordVoiceOver, if (dubOn) "On" else "Off") { com.nuvio.app.features.dub.DubEngine.toggle() })
     if (dubOn) {

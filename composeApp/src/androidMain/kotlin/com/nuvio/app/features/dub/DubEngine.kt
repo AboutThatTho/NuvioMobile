@@ -185,7 +185,10 @@ internal object DubEngine {
     }
 
     internal fun update(change: (Status) -> Status) {
-        mutableStatus.value = change(mutableStatus.value)
+        val before = mutableStatus.value
+        val after = change(before)
+        mutableStatus.value = after
+        if (after.phase != before.phase || after.message != before.message) Log.i(TAG, "${after.phase}: ${after.message}")
     }
 
     /** Follows what's playing: starts, moves or stops the dub. Main thread. */
@@ -253,6 +256,9 @@ internal object DubEngine {
     // ------------------------------------------------------------------ the models, loaded once
 
     internal class Brain(context: Context) {
+        init {
+            Log.i(TAG, "Loading models: VAD, Whisper, speaker, denoiser, Pocket TTS")
+        }
         val vadConfig = VadModelConfig(
             sileroVadModelConfig = SileroVadModelConfig(
                 model = DubModels.path(context, "silero_vad.onnx"),
@@ -324,6 +330,10 @@ internal object DubEngine {
             ),
         )
 
+        init {
+            Log.i(TAG, "All models loaded")
+        }
+
         fun release() {
             runCatching { recognizer.release() }
             runCatching { speakers.release() }
@@ -339,7 +349,18 @@ internal object DubEngine {
     /** The models, loaded on first use (a few seconds) and kept while dubbing. */
     internal fun acquireBrain(): Brain = synchronized(brainLock) {
         brainUsers++
-        brain ?: Brain(appContext).also { brain = it }
+        brain ?: run {
+            val started = SystemClock.elapsedRealtime()
+            try {
+                Brain(appContext).also {
+                    brain = it
+                    Log.i(TAG, "Models ready in ${SystemClock.elapsedRealtime() - started} ms")
+                }
+            } catch (error: Throwable) {
+                brainUsers--
+                throw error
+            }
+        }
     }
 
     internal fun releaseBrain() = synchronized(brainLock) {

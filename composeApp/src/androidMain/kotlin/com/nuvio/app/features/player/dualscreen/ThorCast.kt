@@ -238,7 +238,9 @@ internal object ThorCast {
     private var resolving = false
 
     private val discoveryListener = object : NsdManager.DiscoveryListener {
-        override fun onDiscoveryStarted(serviceType: String) = Unit
+        override fun onDiscoveryStarted(serviceType: String) {
+            Log.i(TAG, "Searching the Wi-Fi for TVs")
+        }
         override fun onDiscoveryStopped(serviceType: String) = Unit
         override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
             main.post {
@@ -268,6 +270,7 @@ internal object ThorCast {
         resolving = true
         manager.resolveService(next, object : NsdManager.ResolveListener {
             override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {
+                Log.w(TAG, "Couldn't resolve ${info.serviceName} (error $errorCode)")
                 main.post {
                     resolving = false
                     resolveNext()
@@ -288,6 +291,7 @@ internal object ThorCast {
                             host = address,
                             port = info.port.takeIf { it > 0 } ?: 8009,
                         )
+                        Log.i(TAG, "Found ${tv.name} (${tv.model}) at ${tv.host}:${tv.port}")
                         mutableUi.update { ui ->
                             ui.copy(devices = (ui.devices.filterNot { it.id == tv.id } + tv).sortedBy { it.name.lowercase() })
                         }
@@ -358,9 +362,16 @@ internal object ThorCast {
                 val newChannel = CastChannel(tv.host, tv.port, ::onMessage) { error -> main.post { onClosed(error) } }
                 newChannel.open()
                 channel = newChannel
-                send("receiver-0", NS_CONNECTION, JSONObject().put("type", "CONNECT"))
+                Log.i(TAG, "Connected to ${tv.name} (${tv.host}:${tv.port}), launching the media receiver")
+                send("receiver-0", NS_CONNECTION, connectMessage())
                 send("receiver-0", NS_RECEIVER, request("LAUNCH").put("appId", MEDIA_RECEIVER))
-                main.post { main.removeCallbacks(heartbeat); main.postDelayed(heartbeat, 5_000) }
+                main.post {
+                    main.removeCallbacks(heartbeat)
+                    main.postDelayed(heartbeat, 5_000)
+                    // The TV should answer within seconds; if it never does, say so instead of spinning.
+                    main.removeCallbacks(connectWatchdog)
+                    main.postDelayed(connectWatchdog, 15_000)
+                }
             } catch (error: Throwable) {
                 Log.w(TAG, "Connect failed", error)
                 main.post {
@@ -374,6 +385,21 @@ internal object ThorCast {
     }
 
     private fun request(type: String): JSONObject = JSONObject().put("type", type).put("requestId", requestId++)
+
+    private fun connectMessage(): JSONObject = JSONObject()
+        .put("type", "CONNECT")
+        .put("origin", JSONObject())
+        .put("userAgent", "NuvioThor")
+        .put("senderInfo", JSONObject().put("sdkType", 2).put("version", "15.605.1.3").put("platform", 4).put("connectionType", 1))
+
+    private val connectWatchdog = Runnable {
+        if (mutableUi.value.connecting) {
+            Log.w(TAG, "No answer from ${device?.name} after LAUNCH")
+            val name = device?.name ?: "The TV"
+            disconnect(silent = true)
+            mutableUi.update { it.copy(connecting = false, deviceName = null, message = "$name didn't answer. Check it's on and on the same Wi-Fi, then try again.") }
+        }
+    }
 
     private fun send(destination: String, namespace: String, payload: JSONObject) {
         val c = channel ?: return
@@ -410,9 +436,17 @@ internal object ThorCast {
         main.post {
             when {
                 namespace == NS_RECEIVER && type == "RECEIVER_STATUS" -> onReceiverStatus(payload)
+                namespace == NS_RECEIVER && type == "LAUNCH_ERROR" -> {
+                    Log.w(TAG, "Launch refused: $payload")
+                    val name = mutableUi.value.deviceName ?: "The TV"
+                    main.removeCallbacks(connectWatchdog)
+                    disconnect(silent = true)
+                    mutableUi.update { it.copy(connecting = false, message = "$name refused to open its cast player (${payload.optString("reason", "unknown reason")}).") }
+                }
                 namespace == NS_CONNECTION && type == "CLOSE" -> onClosed(null)
                 namespace == NS_MEDIA && type == "MEDIA_STATUS" -> onMediaStatus(payload)
                 namespace == NS_MEDIA && (type == "LOAD_FAILED" || type == "LOAD_CANCELLED" || type == "INVALID_REQUEST" || type == "ERROR") -> {
+                    Log.w(TAG, "TV refused the video: $payload")
                     loadedUrl = null
                     val wasCasting = mutableUi.value.casting
                     mutableUi.update {
@@ -440,7 +474,9 @@ internal object ThorCast {
         sessionId = app.optString("sessionId")
         if (transport.isNotEmpty() && transport != transportId) {
             transportId = transport
-            send(transport, NS_CONNECTION, JSONObject().put("type", "CONNECT"))
+            Log.i(TAG, "Media receiver running (transport $transport)")
+            send(transport, NS_CONNECTION, connectMessage())
+            main.removeCallbacks(connectWatchdog)
             mutableUi.update { it.copy(connecting = false) }
             if (loadAfterConnect) {
                 loadAfterConnect = false
@@ -461,6 +497,7 @@ internal object ThorCast {
         tvPlaying = state == "PLAYING"
         val duration = status.optJSONObject("media")?.optDouble("duration", 0.0)?.let { (it * 1000).toLong() } ?: 0L
         if (state == "IDLE" && idleReason == "ERROR") {
+            Log.w(TAG, "TV stopped with an error: $status")
             loadedUrl = null
             mutableUi.update {
                 it.copy(casting = false, buffering = false, message = "${it.deviceName ?: "The TV"} couldn't play this source. Try another source (MP4 / H.264 works best).")
@@ -480,7 +517,8 @@ internal object ThorCast {
 
     private fun onClosed(error: Throwable?) {
         if (channel == null && device == null) return
-        if (error != null) Log.w(TAG, "Connection closed", error)
+        if (error != null) Log.w(TAG, "Connection closed", error) else Log.i(TAG, "Connection closed")
+        main.removeCallbacks(connectWatchdog)
         val ui = mutableUi.value
         val wasCasting = ui.casting
         val lastPosition = currentTvPositionMs()
@@ -562,6 +600,7 @@ internal object ThorCast {
             state.castNeedsHeaders -> "This source needs extra sign-in details the TV can't send; if it doesn't start, try another source."
             else -> null
         }
+        Log.i(TAG, "LOAD ${contentTypeFor(url)} at ${startAt}ms on ${device?.name}: ${url.take(80)}")
         loadedUrl = url
         tvPositionMs = startAt
         tvPositionWallMs = SystemClock.elapsedRealtime()
