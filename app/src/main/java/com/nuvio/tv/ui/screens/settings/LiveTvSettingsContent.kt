@@ -76,22 +76,6 @@ import java.util.Date
 internal val Context.settingsLocale: java.util.Locale
     get() = resources.configuration.locales[0]
 
-private val LIVE_TV_TITLE = R.string.iptv_settings_live_tv
-private val LIVE_TV_SUBTITLE = R.string.iptv_settings_playlists_tv_guide_and_channel_options
-
-/** Standalone version, opened from the guide's long-press menu. */
-@Composable
-fun LiveTvSettingsScreen(
-    onBack: () -> Unit = {},
-    /** Opens Settings › Profiles & Sync (Sync & backups). */
-    onOpenSharing: (() -> Unit)? = null,
-    viewModel: LiveTvSettingsViewModel = hiltViewModel()
-) {
-    val context = LocalContext.current
-    SettingsStandaloneScaffold(title = context.getString(LIVE_TV_TITLE), subtitle = context.getString(LIVE_TV_SUBTITLE)) {
-        LiveTvSettingsContent(viewModel = viewModel, page = LiveTvPage.ALL, onOpenSharing = onOpenSharing)
-    }
-}
 
 /**
  * Recordings settings on their own, opened from the gear on the Recordings page; Back goes
@@ -184,7 +168,7 @@ private fun openGroupLabel(context: Context, group: OpenGroup): String = when (g
 internal fun LiveTvSettingsContent(
     viewModel: LiveTvSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
-    page: LiveTvPage = LiveTvPage.ALL,
+    page: LiveTvPage,
     /** Opens Settings › Profiles & Sync, where Setup Sync and backups live. */
     onOpenSharing: (() -> Unit)? = null
 ) {
@@ -194,8 +178,8 @@ internal fun LiveTvSettingsContent(
     val jump = LocalSettingsSearchJump.current
     var tab by remember(jump) { mutableStateOf(jump?.destination?.livePage ?: LiveTvPage.MAIN) }
     @Suppress("NAME_SHADOWING") val page = if (hub) tab else page
-    fun show(p: LiveTvPage) = page == LiveTvPage.ALL || page == p
-    val flat = page != LiveTvPage.ALL && page != LiveTvPage.MAIN
+    fun show(p: LiveTvPage) = page == p
+    val flat = page != LiveTvPage.MAIN
     /** The first section takes the focus when you come in from the list on the left (the tab row does, in a hub). */
     val firstRequester = if (hub) null else initialFocusRequester
     fun firstFocus(p: LiveTvPage): FocusRequester? = firstRequester.takeIf { page == p }
