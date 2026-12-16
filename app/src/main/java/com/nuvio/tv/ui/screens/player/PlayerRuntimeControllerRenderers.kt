@@ -118,6 +118,7 @@ internal class SubtitleOffsetRenderersFactory(
             bluetoothForcePcm -> {
                 DefaultAudioSink.Builder()
                     .setAudioCapabilities(AudioOutputRouteDetector.bluetoothPcmOnlyCapabilities())
+                    .setAudioTrackBufferSizeProvider(BluetoothAudioTrackBufferSizing.createProvider())
             }
             forceOpticalPassthrough -> {
                 @Suppress("DEPRECATION")
