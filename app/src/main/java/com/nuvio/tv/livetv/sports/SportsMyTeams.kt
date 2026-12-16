@@ -469,10 +469,12 @@ internal fun RowCard(
     val look = if (sides.size != 2) eventLook(ev, league) else null
     val premium = look?.premium == true
     val (round, place) = remember(ev.subtitle) { splitSubtitle(ev) }
+    // The size of Home's wide cards.
+    val size = com.nuvio.tv.livetv.ui.rememberHomeWideCardSize()
     Column(
         modifier
-            .width(222.dp)
-            .height(96.dp)
+            .width(size.width)
+            .height(size.height)
             .sportsFrame(focused, premium, SportsLook.Gold, radius = 12.dp)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
@@ -499,7 +501,8 @@ internal fun RowCard(
                     showScore = showScore,
                     dim = showScore && !tied && side != lead,
                     followed = follows.followsTeam(ev.leagueId, side.team.id),
-                    modifier = Modifier.height(24.dp),
+                    // The bands take the card's height between its top and bottom lines.
+                    modifier = Modifier.weight(1f),
                     logo = 18.dp, name = 11.sp, score = 14.sp, extra = null,
                     offenseSport = sport.takeIf { ev.state == GameState.LIVE && !hideScores },
                     inlineRecord = sport == Sport.AMERICAN_FOOTBALL && !hideScores
@@ -508,7 +511,7 @@ internal fun RowCard(
         } else if (look != null) {
             val c = bandColor(look.color)
             Box(
-                Modifier.fillMaxWidth().height(48.dp)
+                Modifier.fillMaxWidth().weight(1f)
                     .background(Brush.horizontalGradient(0f to c.copy(alpha = 0.92f), 0.72f to c.copy(alpha = 0.25f), 1f to c.copy(alpha = 0.04f)))
                     .padding(horizontal = 10.dp),
                 contentAlignment = Alignment.CenterStart
@@ -519,7 +522,7 @@ internal fun RowCard(
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().weight(1f).padding(start = 8.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(24.dp).padding(start = 8.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             LiveText(whenLabel(ev, now, use24h, hideScores), color = Color.White, size = 9.sp, weight = FontWeight.Black)
             Box(Modifier.weight(1f)) {
                 (place ?: ev.note)?.let { OneLine(" · $it", SportsLook.Dim, 9.sp) }
