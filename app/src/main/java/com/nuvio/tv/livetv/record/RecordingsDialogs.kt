@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -39,25 +37,16 @@ internal fun RecordingActionDialog(
 ) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(80); runCatching { first.requestFocus() } }
-    // The same dark glass menu as the guide's.
-    com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = onDismiss, width = 480.dp) {
-        LiveText(title, size = 20.sp, weight = FontWeight.Bold, maxLines = 2)
-        if (!detail.isNullOrBlank()) {
-            Spacer(Modifier.height(4.dp))
+    // The launcher menu (docs/THEME.md); it scrolls when the choices don't all fit.
+    com.nuvio.tv.ui.components.NuvioMenuDialog(
+        title = title,
+        onDismiss = onDismiss,
+        details = if (detail.isNullOrBlank()) null else ({
             LiveText(detail, size = 13.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 6)
-        }
-        Spacer(Modifier.height(14.dp))
-        // Scrolls when the choices don't all fit (the last ones used to sit off the bottom of
-        // the screen, out of reach).
-        Column(
-            modifier = Modifier
-                .heightIn(max = 340.dp)
-                .verticalScroll(androidx.compose.foundation.rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            actions.forEachIndexed { i, (label, action) ->
-                com.nuvio.tv.livetv.ui.MenuItem(label, if (i == 0) Modifier.focusRequester(first) else Modifier, action)
-            }
+        })
+    ) {
+        actions.forEachIndexed { i, (label, action) ->
+            com.nuvio.tv.ui.components.NuvioMenuRow(label, onClick = action, modifier = if (i == 0) Modifier.focusRequester(first) else Modifier)
         }
     }
 }
