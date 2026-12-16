@@ -346,8 +346,11 @@ data class TrackInfo(
     val channelCount: Int? = null,
     val isForced: Boolean = false,
     val isSelected: Boolean = false,
-    val sampleRate: Int? = null
+    val sampleRate: Int? = null,
+    val role: TrackRole? = null
 )
+
+enum class TrackRole { COMMENTARY, AUDIO_DESCRIPTION }
 
 data class NextEpisodeInfo(
     val videoId: String,

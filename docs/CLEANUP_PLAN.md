@@ -1235,6 +1235,7 @@ Files allowed over the 1,500-line limit, and dead-code reports deliberately kept
 | `com/k2fsa/sherpa/onnx/*` | Vendored sherpa-onnx API; must match the downloaded library version |
 | `core/player/dvmkv/MatroskaExtractor.java` | Modified copy of the player library's MKV extractor; kept close to the original to follow its updates |
 | `com/music/bitchord/data/innertube/InnertubeParser.kt`, `Innertube.kt` | Bundled YouTube Music library code |
+| `ui/screens/player/iec/IecPassthroughAudioSink.kt` | Ported from Nuvio Arc's lossless audio; kept close to the original to follow its fixes |
 | `core/server/AddonWebPage.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `ui/navigation/NuvioNavHost.kt`, `ui/screens/settings/LiveTvSettingsContent.kt`, `ui/screens/player/PlayerScreen.kt`, `ui/screens/detail/MetaDetailsScreen.kt`, `ui/screens/player/PlayerRuntimeControllerInitialization.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Decided Dec 15: left as they are. Each is mostly one very large function, so getting it under the limit means restructuring code rather than moving it, which needs device testing for each. (`MetaDetailsScreen` stands for `MetaDetailsContent.kt` too.) |
 | `MainActivity.kt` (1,786) | Same kind, decided Dec 15: an upstream file whose `onCreate` holds one 1,160-line composable lambda using its local values; what could move unchanged is about 230 lines, short of the 287 needed, so it stays as it is. |
 

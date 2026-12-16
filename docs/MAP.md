@@ -471,6 +471,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyImport.kt`: SpotifyImportResult, SpotifySyncResult, MusicSpotifyImport
 - `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSession
 - `MusicSpotifyWebSync.kt`: SpotifyWebSyncState, MusicSpotifyWebSync
+- `MusicStreamRecovery.kt`: MusicStreamRecovery
 - `MusicStreamResolver.kt`: ResolvedMusicStream, MusicStreamResolver
 - `MusicVideoPlayerScreen.kt`: MusicVideoPlayerScreen()
 - `MusicViewModel.kt`: MusicTab, MusicHomeState, MusicSearchState, MusicDetailState, MusicExploreState, MusicAccountLibraryState, MusicUiState, MusicViewModel
@@ -577,6 +578,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/player
 
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
+- `OneTubeFake403.kt`: OneTubeFake403
 - `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
@@ -590,6 +592,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
 - `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
+- `PlayerRuntimeControllerOneTubeRefresh.kt`: oneTubeVideoId(), tryOneTubeStreamRefresh(), oneTubeErrorMessage()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitPauseScrobbleForCurrentProgress(), +4
@@ -708,6 +711,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
 - `OneTubeColors.kt`: OneTubeColors
 - `OneTubeStartupBufferPolicy.kt`: OneTubeStartupBufferPolicy
+- `OneTubeStreamRefresh.kt`: OneTubeStreamRefresh
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAccountViewModel.kt`: YtAccount, YouTubeAccountState, YouTubeAccountViewModel
 - `YouTubeAudioTracks.kt`: YouTubeAudioTracks
@@ -822,6 +826,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
+- `MusicStreamRecoveryTest.kt`: MusicStreamRecoveryTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
@@ -831,6 +836,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/youtube
 
 - `OneTubeStartupBufferPolicyTest.kt`: OneTubeStartupBufferPolicyTest
+- `OneTubeStreamRefreshTest.kt`: OneTubeStreamRefreshTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
 - `YouTubeAutoCaptionsTest.kt`: YouTubeAutoCaptionsTest
 - `YouTubeCaptionLanguageTest.kt`: YouTubeCaptionLanguageTest
@@ -2048,6 +2054,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ChunkIndexProvider.java`: ChunkIndexProvider
 - `DefaultEbmlReader.java`
 - `DolbyVisionCompatibility.java`
+- `DtsStreamType.java`
 - `DtsUtil.java`
 - `EbmlProcessor.java`: EbmlProcessor
 - `EbmlReader.java`
@@ -3087,10 +3094,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
 
-## tv/music
-
-- `MusicStreamRecovery.kt`: MusicStreamRecovery
-
 ## tv/settings/sharing
 
 - `SettingsSharing.kt`: SharingCategory, SharingField, SharingScope, SharingRules, SharingJson, SharingProfile, SharingCopyPreview, SharingValues, SharingCopy
@@ -3365,6 +3368,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BdavM2tsDataSource.kt`: BdavM2tsDataSource, BdavM2tsDataSourceFactory
 - `BdavPgsReader.kt`: BdavPgsReader
 - `BdavTrueHdReader.kt`: BdavTsPayloadReaderFactory, BdavTrueHdReader
+- `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
 - `BlurayClipInfo.kt`: BlurayClipInfo
 - `BlurayPlaylistResolver.kt`: BlurayPlaylistResolver
 - `BufferedReadDataSource.kt`: BufferedReadDataSource
@@ -3384,6 +3388,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LivePlaybackUiPolicy.kt`: LivePlaybackUiPolicy, LivePlaybackWatchClock
 - `LoadingOverlay.kt`: LoadingOverlay()
 - `LoggingDataSource.kt`: LoggingDataSource, LoggingDataSourceFactory
+- `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `MatroskaChapterLoader.kt`: MatroskaChapterLoader, MatroskaChapterParser
 - `MpvHi10pFallback.kt`: shouldUseMpvHi10pGnextSoftwareFallback(), mpvPlaybackHintsIndicateHi10p()
 - `MpvMediaSessionPlayer.kt`: MpvMediaSessionSnapshot, MpvMediaSessionCommandTarget, MpvMediaSessionPlayer
@@ -3397,10 +3402,10 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioBaseMpvView.kt`: NuvioBaseMpvView
 - `NuvioExoPlayerPerformanceHelper.kt`: NuvioExoPlayerPerformanceHelper
 - `NuvioMpvSurfaceView.kt`: MPV_TRACK_LIST_PROPERTY, MPV_CHAPTER_LIST_PROPERTY, MPV_SID_PROPERTY, MPV_SUB_TEXT_PROPERTY, MPV_WATCH_STATS_PLAYBACK_PROPERTIES, NuvioMpvSurfaceView, MpvTrackSnapshot, MpvTrack, mpvPathBaselineForRequest(), isMpvPositionFromMediaRequest(), +4
-- `OneTubeFake403.kt`: OneTubeFake403
 - `ParallelRangeDataSource.kt`: ParallelRangeDataSource
 - `ParallelRangeRetryAfter.kt`: ParallelRangeRetryAfter
 - `ParentalGuideOverlay.kt`: ParentalGuideOverlay()
+- `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
 - `PauseOverlay.kt`: PauseOverlay(), mergePauseCast()
 - `PeakLimiter.kt`: PeakLimiter
 - `PlaybackConnectionEvents.kt`: PlaybackConnectionEventListener, PlaybackConnectionEvents
@@ -3451,7 +3456,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), updateMpvTracksOnTick(), +14
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
-- `PlayerRuntimeControllerOneTubeRefresh.kt`: oneTubeVideoId(), tryOneTubeStreamRefresh(), oneTubeErrorMessage()
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: WATCH_PROGRESS_SAVE_INTERVAL_MS, skipActiveInterval(), skipInterval(), resetPostPlayStateAfterPlaybackEnded(), shouldResetPostPlayStateAfterPlaybackEnded(), shouldTreatAsNaturalPlaybackCompletion(), isShortPlaceholderDuration(), skipYouTubeSponsorSegment(), captureOnDemandPlaybackMemorySnapshot(), capturePlaybackMemorySnapshot(), +8
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
@@ -3482,7 +3486,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSubtitleDataSource.kt`: SubtitleRoute, SubtitleRequestTarget, subtitleRequestTarget(), subtitleRouteRequest(), SubtitleRoutingDataSourceFactory
 - `PlayerSubtitleRtlFix.kt`: PlayerSubtitleRtlFix
 - `PlayerSubtitleUtils.kt`: PlayerSubtitleUtils
-- `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, NextEpisodeInfo, +8
+- `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, TrackRole, +9
 - `PlayerViewModel.kt`: PlayerViewModel
 - `PlayerWatchStats.kt`: updateWatchStatsPlayback(), updateExoWatchStats(), refreshMpvWatchStats(), pauseWatchStatsPlayback(), resetWatchStatsPlayback(), vodWatchActivity()
 - `PostPlayOverlay.kt`: PostPlayOverlay()
@@ -3580,6 +3584,31 @@ shared helpers: `docs/HELPERS.md`.
 - `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
+
+## tv/ui/screens/player/iec
+
+- `DirectOpenProbeLock.kt`: DirectOpenProbeLock
+- `DtsHdFrameDurationEstimator.kt`: DtsHdFrameDurationEstimator
+- `DtsSilence.kt`: DtsSilence
+- `Iec61937Packer.kt`: DtsHdPackResult, Iec61937Packer
+- `IecAudioTimestampClock.kt`: IecAudioTimestampSample, IecClockReading, IecAudioTimestampClock
+- `IecAudioTrack.kt`: HbrPayload, iecPathName(), IecAudioTrack, IEC_MAX_OUTPUT_LATENCY_US, iecOutputLatencyUs(), IecAudioTrackFactory, PlatformIecAudioTrackFactory, FULL_SIZE_OPEN_ATTEMPTS, FULL_SIZE_RETRY_MS, openIecTrackStepped(), +7
+- `IecFallbackStartWatch.kt`: IecFallbackStartWatch
+- `IecFlushSettleGate.kt`: IecFlushSettleGate
+- `IecHeadRateCheck.kt`: IecHeadRateCheck
+- `IecKeepAliveLedger.kt`: IecKeepAliveLedger
+- `IecKeepAliveLevels.kt`: IecKeepAliveLevels
+- `IecOutputRoutePolicy.kt`: IecOutputRoutePolicy
+- `IecOutputStallWatch.kt`: IecOutputStallWatch
+- `IecPassthroughAudioSink.kt`: IecPassthroughAudioSink, OffRateStep, offRateNextStep(), iecKeepAliveFor(), IecSteadyPlan, iecSteadyPlan(), iecSteadyGuard(), iecSteadyFromStart(), isAmlogicBox()
+- `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
+- `IecStallMargin.kt`: IecStallMargin
+- `IecSteadyHeadClock.kt`: IecSteadyHeadClock
+- `LiveDirectAudioPlayback.kt`: LiveDirectAudioPlayback
+- `SourceCopyPool.kt`: SourceCopyPool
+- `TrueHdKeepAliveFiller.kt`: TrueHdKeepAliveFiller
+- `TrueHdMatPacker.kt`: TrueHdMatPacker
+- `TrueHdSilence.kt`: TrueHdSilence, TrueHdSilenceFeeder
 
 ## tv/ui/screens/plugin
 
@@ -3774,10 +3803,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBannerPolicy.kt`: UpdateBannerPolicy
 - `UpdateChannel.kt`: UpdateChannel
 - `VersionUtils.kt`: SemanticVersion, VersionUtils
-
-## tv/youtube
-
-- `OneTubeStreamRefresh.kt`: OneTubeStreamRefresh
 
 ## app/src/main/java/com/nuvio/vpn/android
 
