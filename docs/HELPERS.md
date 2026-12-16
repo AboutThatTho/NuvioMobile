@@ -46,7 +46,7 @@ to change a line, change the KDoc.
 - `ContentCard.kt`
   - `ContentCard()`
 - `ContinueWatchingOptionsDialog.kt`
-  - `ContinueWatchingOptionsDialog()`: A Continue Watching card's long-hold menu (both layouts), in the launcher's menu look ([LauncherMenuDialog]).
+  - `ContinueWatchingOptionsDialog()`: A Continue Watching card's long-hold menu (both layouts), in the launcher's menu look ([NuvioMenuDialog]).
 - `ContinueWatchingProgressLabel.kt`
   - `formatContinueWatchingProgressLabel()`
 - `ContinueWatchingSection.kt`
@@ -111,7 +111,6 @@ to change a line, change the KDoc.
 - `LauncherPanel.kt`
   - `LauncherPanelHeader()`: The panel's title, with an optional small overline (APPEARANCE, APP) and something at its left (an app icon).
   - `LauncherGlass`: The gear panel's dark glass: near-black grey, slightly see-through.
-  - `LauncherMenuDialog()`: A long-hold menu: the item's name, then one [LauncherRow] per action, scrolling (focus carries it) when there are more than fit.
   - `LauncherSectionLabel()`: A small heading over a group of rows.
   - `LauncherRow()`: One option.
 - `LauncherSetupState.kt`
@@ -148,6 +147,10 @@ to change a line, change the KDoc.
   - `MonochromePosterPlaceholder()`
 - `NuvioDialog.kt`
   - `NuvioDialog()`
+- `NuvioMenu.kt`
+  - `NuvioMenuDialog()`: A long-press menu.
+  - `NuvioMenuHeading()`: A small heading over a group of rows.
+  - `NuvioMenuRow()`: One action: a Nuvio button.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `P2pConsentDialog.kt`
