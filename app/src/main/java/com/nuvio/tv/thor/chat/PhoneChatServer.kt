@@ -113,6 +113,12 @@ object PhoneChatServer {
                     respond(200, "application/json", JSONObject().put("ok", ok).toString())
                 }
                 path == "/api/room" -> respond(200, "application/json", PartyChat.roomJson().toString())
+                path == "/anime" && method == "GET" -> respond(200, "text/html; charset=utf-8", ANIME_PAGE)
+                path == "/api/anime/token" && method == "POST" -> {
+                    val token = runCatching { JSONObject(body).optString("token") }.getOrDefault("").trim()
+                    com.nuvio.tv.thor.media.AnimeData.token = token.ifBlank { null }
+                    respond(200, "application/json", JSONObject().put("ok", true).toString())
+                }
                 path.startsWith("/nuvitar/") && method == "GET" -> {
                     // The Nuvitar models (and their catalog), straight from the app's assets.
                     val file = path.removePrefix("/nuvitar/")
@@ -170,6 +176,26 @@ object PhoneChatServer {
             }
         }
     }
+
+    private val ANIME_PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime dub schedule</title>
+<style>body{margin:0;background:#0e1014;color:#fff;font:16px/1.45 -apple-system,system-ui,sans-serif;padding:22px}
+h1{font-size:21px;margin:0 0 8px}p{color:#b4bac4}ol{color:#b4bac4;padding-left:20px}a{color:#f5c451}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid #333;background:#1a1d24;color:#fff;margin:10px 0}
+button{font:inherit;border:0;border-radius:999px;padding:12px 18px;background:#f5c451;color:#1a1300;font-weight:700;width:100%}
+#msg{margin-top:12px;color:#f5c451}</style></head><body>
+<h1>English dub schedule</h1>
+<p>Nuvio TV Thor gets the dub schedule from AnimeSchedule.net. If it asks for a key, add your own free one:</p>
+<ol><li>Make a free account at <a href="https://animeschedule.net" target="_blank">animeschedule.net</a></li>
+<li>Open your account settings, then the API tab, and create an app</li><li>Copy its <b>app token</b> and paste it here</li></ol>
+<input id="t" placeholder="App token" autocomplete="off"><button id="s">Save to my TV</button><div id="msg"></div>
+<script>
+const k=new URLSearchParams(location.search).get('k');
+document.getElementById('s').onclick=async()=>{const t=document.getElementById('t').value.trim();
+const r=await fetch('/api/anime/token?k='+k,{method:'POST',body:JSON.stringify({token:t})}).then(r=>r.json()).catch(()=>({ok:false}));
+document.getElementById('msg').textContent=r.ok?(t?'Saved. Open Anime on the TV again.':'Removed.'):'Couldn\'t reach the TV.'};
+</script></body></html>"""
 
     private val LIVE_PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

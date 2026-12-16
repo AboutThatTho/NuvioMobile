@@ -97,6 +97,8 @@ object ThorLinkTv {
         if (app != null) return
         app = application
         com.nuvio.tv.thor.avatar.NuvitarSync.start(application)
+        com.nuvio.tv.thor.media.RadioTv.init(application)
+        com.nuvio.tv.thor.media.AnimeData.init(application)
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) { anyActivity = WeakReference(activity) }
             override fun onActivityStarted(activity: Activity) = Unit
@@ -200,6 +202,7 @@ object ThorLinkTv {
     fun attachPlayer(viewModel: PlayerViewModel) {
         player = viewModel
         com.nuvio.tv.thor.live.LiveZap.attached()
+        com.nuvio.tv.thor.media.RadioTv.onVideoStarted()
         playerJob?.cancel()
         playerJob = scope.launch {
             viewModel.controller.uiState.collect { state -> onPlayerState(state) }

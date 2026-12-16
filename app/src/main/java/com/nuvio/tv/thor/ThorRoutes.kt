@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.SportsFootball
 import androidx.compose.runtime.Composable
@@ -24,18 +26,22 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.LocalRootContentInset
 
-/** Nuvio TV Thor's own sections in the sidebar: Live TV, Sports and your avatar. */
+/** Nuvio TV Thor's own sections in the sidebar: Live TV, Sports, Anime, Radio and your Nuvitar. */
 object ThorRoutes {
     const val LIVE = "thor_live"
     const val SPORTS = "thor_sports"
     const val AVATAR = "thor_avatar"
+    const val ANIME = "thor_anime"
+    const val RADIO = "thor_radio"
 
-    val roots = listOf(LIVE, SPORTS, AVATAR)
+    val roots = listOf(LIVE, SPORTS, ANIME, RADIO, AVATAR)
 
     /** Right after Home. */
     fun topItems(): List<DrawerItem> = listOf(
         DrawerItem(route = LIVE, label = "Live TV", icon = Icons.Default.LiveTv),
         DrawerItem(route = SPORTS, label = "Sports", icon = Icons.Default.SportsFootball),
+        DrawerItem(route = ANIME, label = "Anime", icon = Icons.Default.AutoAwesome),
+        DrawerItem(route = RADIO, label = "Radio", icon = Icons.Default.Radio),
     )
 
     /** Just before Settings. */
@@ -45,6 +51,8 @@ object ThorRoutes {
         composable(LIVE) { Root { com.nuvio.tv.thor.live.LiveTvScreen(nav) } }
         composable(SPORTS) { Root { com.nuvio.tv.thor.live.SportsScreen(nav) } }
         composable(AVATAR) { Root { AvatarHome() } }
+        composable(ANIME) { Root { com.nuvio.tv.thor.media.AnimeScreen(nav) } }
+        composable(RADIO) { Root { com.nuvio.tv.thor.media.RadioScreen() } }
     }
 
     @Composable
