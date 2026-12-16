@@ -1,0 +1,125 @@
+name: Follow upstream (Nuvio Thor and Nuvio TV Thor)
+
+# Every two hours: brings the projects our two apps are built on into our branches, and builds them.
+#   Nuvio Thor (AYN Thor)      thor-dual-screen  <- homelessbrian/NuvioPlusIPTV-Mobile dev (the Live TV base, which follows Nuvio Mobile)
+#   Nuvio TV Thor (Shield, TV) tv-thor           <- Br0ck25/TV-Launcher dev (Nuvio TV Launcher) and NuvioMedia/NuvioTV's newest tag
+# Our own work lives in our own files with one-line hooks into theirs, so most updates merge by themselves. When one
+# doesn't, nothing is pushed: an issue lists the clashing files and the apps stay on their last good build.
+# Their workflow files are never taken over (ours stay as they are).
+# GitHub runs scheduled workflows only from the default branch, so this file lives here.
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: follow-upstream-thor
+  cancel-in-progress: false
+
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Nuvio Thor
+            branch: thor-dual-screen
+            workflow: thor-dual-screen.yml
+          - app: Nuvio TV Thor
+            branch: tv-thor
+            workflow: thor-tv.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APP: ${{ matrix.app }}
+      BRANCH: ${{ matrix.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+          fetch-depth: 0
+          # A token with the "workflow" scope, saved as SYNC_TOKEN, lets updates that touch upstream workflow files through.
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - name: Merge what's new upstream
+        id: merge
+        run: |
+          set -euo pipefail
+          git config user.name "Nuvio Thor follow"
+          git config user.email "noreply@github.com"
+          changed=false
+          problem=""
+          sources=()
+          if [ "$BRANCH" = thor-dual-screen ]; then
+            git remote add base https://github.com/homelessbrian/NuvioPlusIPTV-Mobile.git
+            git fetch -q base dev
+            sources+=("base/dev|the Live TV base")
+          else
+            git remote add launcher https://github.com/Br0ck25/TV-Launcher.git
+            git fetch -q launcher dev
+            sources+=("launcher/dev|Nuvio TV Launcher")
+            git remote add nuviotv https://github.com/NuvioMedia/NuvioTV.git
+            tag=$(git ls-remote --tags --refs nuviotv | sed 's#.*refs/tags/##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$' | sort -V | tail -n 1)
+            git fetch -q nuviotv "+refs/tags/$tag:refs/upstream-tags/$tag"
+            sources+=("refs/upstream-tags/$tag|Nuvio TV $tag")
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+          for entry in "${sources[@]}"; do
+            ref="${entry%%|*}"; name="${entry#*|}"
+            if git merge-base --is-ancestor "$ref" HEAD; then echo "Up to date with $name"; continue; fi
+            if git merge --no-commit --no-ff "$ref" >/dev/null 2>&1; then
+              # Keep our own workflow files.
+              git checkout HEAD -- .github/workflows 2>/dev/null || true
+              git commit -q -m "Merge $name"
+              changed=true
+              echo "Merged $name"
+            else
+              files=$(git diff --name-only --diff-filter=U | sed 's/^/- /')
+              git merge --abort
+              problem="$problem"$'\n'"**$name** clashes with our changes in:"$'\n'"$files"$'\n'
+            fi
+          done
+          if [ "$changed" = true ] && [ "$BRANCH" = tv-thor ] && [ -n "${tag:-}" ]; then
+            if git merge-base --is-ancestor "refs/upstream-tags/$tag" HEAD; then
+              echo "$tag" > .github/thor-tv/base-version
+              git add .github/thor-tv/base-version
+              git commit -q -m "Nuvio TV Thor follows Nuvio TV $tag" || true
+            fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          {
+            echo "problem<<EOF"
+            echo "$problem"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Push and build
+        if: steps.merge.outputs.changed == 'true'
+        run: |
+          if ! git push origin "HEAD:refs/heads/$BRANCH"; then
+            title="$APP: an upstream update couldn't be saved"
+            if [ "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq length)" = "0" ]; then
+              gh issue create --title "$title" --body "The update merged cleanly but GitHub refused to save it (most likely it touches upstream workflow files, which needs a token with the workflow scope saved as the SYNC_TOKEN secret)." || true
+            fi
+            exit 1
+          fi
+          # Pushes made here don't start other workflows by themselves, so start the build.
+          gh workflow run "${{ matrix.workflow }}" --ref "$BRANCH"
+
+      - name: Report what needs a hand
+        if: steps.merge.outputs.problem != ''
+        env:
+          PROBLEM: ${{ steps.merge.outputs.problem }}
+        run: |
+          title="$APP: an upstream update needs a hand"
+          if [ "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq length)" != "0" ]; then
+            echo "Already reported."; exit 0
+          fi
+          body="The $APP branch ($BRANCH) couldn't take in an upstream update by itself."$'\n'"$PROBLEM"$'\n'"The app stays on its last good build until this is merged by hand. Close this issue once it's done."
+          gh issue create --title "$title" --body "$body" || echo "Couldn't open an issue (issues may be off for this repository)."
