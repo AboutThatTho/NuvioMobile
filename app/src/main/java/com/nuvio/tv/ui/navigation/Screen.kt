@@ -169,7 +169,6 @@ sealed class Screen(val route: String) {
     data object LiveTvPlayer : Screen("live_tv_player")
     data object LiveTvMultiview : Screen("live_tv_multiview")
     data object SportsMultiview : Screen("sports_multiview")
-    data object LiveTvSettings : Screen("live_tv_settings")
     data object OnDemand : Screen("on_demand")
     /** Recorded shows. */
     data object Recordings : Screen("recordings")
