@@ -44,6 +44,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -172,11 +173,8 @@ fun AvatarStudio3D(onClose: () -> Unit) {
                     }
                 }
                 // The avatar.
-                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.BottomCenter) {
-                    Box(
-                        Modifier.fillMaxWidth(0.8f).height(40.dp).align(Alignment.BottomCenter)
-                            .background(Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.45f), Color.Transparent))),
-                    )
+                Box(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 16.dp).clip(RoundedCornerShape(24.dp)), contentAlignment = Alignment.BottomCenter) {
+                    StageBackdrop(NuvitarStages.DEFAULT, Modifier.matchParentSize())
                     Avatar3DView(
                         looks = listOf(look),
                         modifier = Modifier.fillMaxSize(),
@@ -372,7 +370,9 @@ fun AvatarHome() {
     Row(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xFF1A2036), Ink))).padding(start = 24.dp, end = 32.dp, top = 24.dp)) {
         Column(Modifier.width(340.dp).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
             val body = profile.body
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            val homeStage = com.nuvio.tv.thor.chat.PartyChat.settings.collectAsState().value.stage
+            Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(24.dp)), contentAlignment = Alignment.Center) {
+                StageBackdrop(homeStage, Modifier.matchParentSize())
                 when {
                     has3d && body != null -> Avatar3DView(listOf(body), Modifier.fillMaxSize(), yaw = 0.2f, onStage = { stage = it })
                     profile.look != null -> Avatar(profile.look!!, Modifier.fillMaxWidth(0.8f).aspectRatio(200f / 240f), mood = AvatarMood.Happy)
@@ -413,29 +413,87 @@ fun PartyLineup3D(party: ActiveParty, seen: Map<String, PartyAvatars.Seen>, mine
         }
         lastCount = withBodies.size
     }
-    Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(bottom = 12.dp)) {
-        Column {
-            Avatar3DView(
-                looks = withBodies.map { it.second },
-                modifier = Modifier.size(width = (130 * withBodies.size).dp, height = 220.dp),
-                onStage = { stage = it },
-            )
-            Row {
-                withBodies.forEach { (m, _) ->
-                    val level = if (m.id == party.memberId) mine.level else seen[m.id]?.level
-                    Column(Modifier.width(130.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(if (m.id == party.memberId) "You" else m.displayName, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (level != null) Text("Lv $level", color = Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+    val stageId = com.nuvio.tv.thor.chat.PartyChat.settings.collectAsState().value.stage
+    val light = NuvitarStages.of(stageId).light
+    Column(Modifier.padding(bottom = 12.dp)) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Box(Modifier.clip(RoundedCornerShape(18.dp))) {
+                StageBackdrop(stageId, Modifier.matchParentSize())
+                Column {
+                    Avatar3DView(
+                        looks = withBodies.map { it.second },
+                        modifier = Modifier.size(width = (140 * withBodies.size.coerceAtLeast(2)).dp, height = 250.dp),
+                        onStage = { stage = it },
+                    )
+                    Row(Modifier.width((140 * withBodies.size.coerceAtLeast(2)).dp).padding(bottom = 8.dp)) {
+                        withBodies.forEach { (m, _) ->
+                            val level = if (m.id == party.memberId) mine.level else seen[m.id]?.level
+                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    if (m.id == party.memberId) "You" else m.displayName,
+                                    color = if (light) Color(0xFF15181F) else Color.White,
+                                    fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                )
+                                if (level != null) Text("Lv $level", color = if (light) Color(0xFF8A6512) else Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
                 }
             }
+            members.forEachIndexed { i, m ->
+                if (withBodies.none { it.first.id == m.id }) {
+                    Spacer(Modifier.width(12.dp))
+                    fallback(i)
+                }
+            }
         }
-        members.forEachIndexed { i, m ->
-            if (withBodies.none { it.first.id == m.id }) {
-                Spacer(Modifier.width(12.dp))
-                fallback(i)
+        Spacer(Modifier.height(10.dp))
+        StagePicker(stageId) { id -> com.nuvio.tv.thor.chat.PartyChat.update { it.copy(stage = id) } }
+    }
+    return true
+}
+
+
+// ====================================================================== stages
+
+/** A stage picture filling its box, anchored to the floor (bottom centre), like a theatre backdrop. */
+@Composable
+fun StageBackdrop(stageId: String, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val bitmap = remember(stageId) { NuvitarStages.bitmap(context, stageId)?.asImageBitmap() }
+    if (bitmap != null) {
+        androidx.compose.foundation.Image(bitmap, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, alignment = Alignment.BottomCenter, modifier = modifier)
+    } else {
+        Box(modifier.background(Color(0xFFEEF2F6)))
+    }
+}
+
+/** Stage thumbnails: move onto one to try it, the room changes as you go. */
+@Composable
+fun StagePicker(current: String, onPick: (String) -> Unit) {
+    val context = LocalContext.current
+    Column {
+        Text("Stage · ${NuvitarStages.of(current).label}", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(6.dp))
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(NuvitarStages.ALL.size) { i ->
+                val st = NuvitarStages.ALL[i]
+                var focused by remember { mutableStateOf(false) }
+                val thumb = remember(st.id) { NuvitarStages.bitmap(context, st.id, thumb = true)?.asImageBitmap() }
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(104.dp)) {
+                    Box(
+                        Modifier
+                            .size(width = 104.dp, height = 58.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .border(if (focused) 3.dp else 2.dp, if (focused) Color.White else if (st.id == current) Gold else Color.Transparent, RoundedCornerShape(10.dp))
+                            .onFocusChanged { focused = it.isFocused; if (it.isFocused) onPick(st.id) }
+                            .clickable { onPick(st.id) },
+                    ) {
+                        if (thumb != null) androidx.compose.foundation.Image(thumb, null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    }
+                    Text(st.label, color = if (focused || st.id == current) Color.White else Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
     }
-    return true
 }

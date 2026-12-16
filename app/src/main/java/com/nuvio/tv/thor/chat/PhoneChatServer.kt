@@ -116,10 +116,10 @@ object PhoneChatServer {
                 path.startsWith("/nuvitar/") && method == "GET" -> {
                     // The Nuvitar models (and their catalog), straight from the app's assets.
                     val file = path.removePrefix("/nuvitar/")
-                    val ok = file == "catalog.json" || Regex("^(Male|Female)/[A-Za-z0-9_]+\\.glb$").matches(file)
+                    val ok = file == "catalog.json" || Regex("^(Male|Female)/[A-Za-z0-9_]+\\.glb$").matches(file) || Regex("^stages/[a-z]+\\.jpg$").matches(file)
                     val bytes = if (ok) runCatching { PartyChat.assets()?.open("thor_avatar/$file")?.use { it.readBytes() } }.getOrNull() else null
                     if (bytes == null) respond(404, "text/plain", "Not found")
-                    else respondBytes(if (file.endsWith(".json")) "application/json" else "model/gltf-binary", bytes)
+                    else respondBytes(when { file.endsWith(".json") -> "application/json"; file.endsWith(".jpg") -> "image/jpeg"; else -> "model/gltf-binary" }, bytes)
                 }
                 path == "/api/state" -> respond(200, "application/json", PartyChat.stateJson(query["since"]?.toLongOrNull() ?: 0L).toString())
                 path == "/api/send" && method == "POST" -> {
@@ -229,7 +229,15 @@ button.primary{background:var(--gold);color:#1a1300;font-weight:700}
 .tabs button.sel{background:var(--gold);color:#1a1300}
 main{position:absolute;top:58px;bottom:var(--barh,118px);left:0;right:0}
 #room,#log{position:absolute;inset:0}
-#room{background:radial-gradient(ellipse at 50% 35%,#2a3350 0%,#151824 55%,#0e1014 100%)}
+#room{background:#eef2f6 center bottom/cover no-repeat}
+#room.light .tag b{color:#15181f}#room.light .tag span{color:#4a5260}#room.light #note{color:#4a5260}#room.light .person{color:#15181f}
+#stageBtn{position:absolute;right:10px;top:10px;z-index:2;background:rgba(0,0,0,.45);color:#fff;font-size:13px;padding:7px 12px;backdrop-filter:blur(6px)}
+#stages{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:6}
+#stages .panel{position:absolute;left:0;right:0;bottom:0;background:#14171d;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:80%;overflow:auto}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.sgrid button{padding:0;border-radius:12px;overflow:hidden;background:#000;display:block;position:relative;aspect-ratio:16/10;border:3px solid transparent;background-size:cover;background-position:center bottom}
+.sgrid button.on{border-color:var(--gold)}
+.sgrid span{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:3px 4px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;text-align:left}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block}
 #tags,#bubbles{position:absolute;inset:0;pointer-events:none}
 .tag{position:absolute;transform:translate(-50%,0);text-align:center;white-space:nowrap}
@@ -263,10 +271,11 @@ h3{margin:6px 0 0;font-size:14px;color:var(--muted);font-weight:600}
 </head><body>
 <header><h1 id="title">Watch Together</h1><div class="tabs"><button id="tRoom" class="sel">Room</button><button id="tChat">Chat</button></div><button id="opts" aria-label="TV chat settings">⚙︎</button></header>
 <main>
-<div id="room"><canvas id="stage"></canvas><div id="tags"></div><div id="bubbles"></div><div id="people"></div><div id="note"></div></div>
+<div id="room"><button id="stageBtn">Stage ▾</button><canvas id="stage"></canvas><div id="tags"></div><div id="bubbles"></div><div id="people"></div><div id="note"></div></div>
 <div id="log"><div class="empty">Messages show up here and on the TV.</div></div>
 </main>
 <div id="bottom"><div id="react"></div><div id="bar"><input id="text" placeholder="Say something to the room" maxlength="280" autocomplete="off"><button class="primary" id="send">Send</button></div></div>
+<div id="stages"><div class="panel"><h3>Stage</h3><div class="sgrid" id="sgrid"></div><button class="primary" id="sdone" style="width:100%;margin-top:12px">Done</button></div></div>
 <div id="sheet"><div class="panel">
 <h3>Where the chat sits on the TV</h3><div class="grid" id="pos"></div>
 <h3>Nuvitars on the TV</h3><div class="row" id="av"></div>
@@ -316,6 +325,14 @@ if(v===''){b.style.visibility='hidden'}if(settings[key]===v)b.className='on';b.o
 function render(){opts('pos',P,'position');opts('av',AV,'avatars');opts('size',SZ,'size');opts('fade',FD,'fadeSeconds');opts('en',EN,'enabled')}
 el('opts').onclick=()=>{el('sheet').style.display='block';render()};
 el('done').onclick=()=>el('sheet').style.display='none';
+const STAGES=[['white','White Stage',1],['theater','Movie Theater',0],['rooftop','Rooftop at Night',0],['beach','Sunset Beach',0],['arcade','Neon Arcade',0],['livingroom','Living Room',0],['space','Deep Space',0],['campfire','Campfire',0],['snow','Snow Day',1],['midnight','Midnight',0],['sky','Sky',1],['mint','Mint',1],['peach','Peach',1],['lavender','Lavender',1],['rose','Rose',1],['gold','Gold',1]];
+let stageId='white';try{stageId=localStorage.getItem('nuvitarStage')||'white'}catch(e){}
+function setStage(id){const st=STAGES.find(x=>x[0]===id)||STAGES[0];stageId=st[0];try{localStorage.setItem('nuvitarStage',stageId)}catch(e){}
+  el('room').style.backgroundImage='url(/nuvitar/stages/'+stageId+'.jpg?k='+k+')';el('room').classList.toggle('light',!!st[2]);el('stageBtn').textContent='Stage · '+st[1]+' ▾';
+  [...el('sgrid').children].forEach(b=>b.classList.toggle('on',b.dataset.id===stageId))}
+STAGES.forEach(([id,label])=>{const b=document.createElement('button');b.dataset.id=id;b.style.backgroundImage='url(/nuvitar/stages/'+id+'.jpg?k='+k+')';b.innerHTML='<span>'+label+'</span>';b.onclick=()=>setStage(id);el('sgrid').appendChild(b)});
+el('stageBtn').onclick=()=>{el('stages').style.display='block'};el('sdone').onclick=()=>{el('stages').style.display='none'};
+setStage(stageId);
 tab(false);poll();pollRoom();
 </script>
 <script type="module">
@@ -328,39 +345,44 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.NeutralToneMapping;
 const scene=new THREE.Scene();
-scene.add(new THREE.HemisphereLight(0xdfe6ff,0x2a2230,1.6));
-const sun=new THREE.DirectionalLight(0xfff4e6,2.2);sun.position.set(-1.5,3,3);scene.add(sun);
-const rim=new THREE.DirectionalLight(0xffe7c4,1.2);rim.position.set(1,2,-3);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8090a0,1.9));
+const sun=new THREE.DirectionalLight(0xfff6ea,2.0);sun.position.set(-2,4,4);scene.add(sun);
+const rim=new THREE.DirectionalLight(0xcfe3ff,1.6);rim.position.set(2.5,3,-3);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffffff,0.6);fill.position.set(3,1,3);scene.add(fill);
+// Nuvitar proportions (Option D): big head, shorter legs.
+const HEAD=1.7,LEGS=0.82;
 const camera=new THREE.PerspectiveCamera(26,1,0.05,60);
-const catalog=await fetch('/nuvitar/catalog.json?k='+k).then(r=>r.json());
+const catalog=await fetch('/nuvitar/catalog.json?v=d&k='+k).then(r=>r.json());
 const loader=new GLTFLoader();const files={};
-const file=id=>files[id]||(files[id]=loader.loadAsync('/nuvitar/'+id+'.glb?k='+k));
+const file=id=>files[id]||(files[id]=loader.loadAsync('/nuvitar/'+id+'.glb?v=d&k='+k));
 const HAIR=new Set(['Hair','Hair_Black','Hair_Blond','Hair_Brown','Hair_White','Moustache']);
 const SLOTS=['head','body','legs','feet'];
 function shade(hex,f){const c=new THREE.Color(hex);c.multiplyScalar(f);return c}
 async function build(look){
-  const group=new THREE.Group();const mixers=[];const actions={};
+  const group=new THREE.Group();const mixers=[];const actions={};const bones=[];
   for(const slot of SLOTS){
     const id=look[slot];const outfit=catalog[id];if(!outfit||!outfit.parts[slot])continue;
-    const keep=outfit.parts[slot].node;
+    const part=outfit.parts[slot];const keep=part.node;const extra=slot==='head'?part.face:slot==='body'?part.shadow:null;
     const gltf=await file(id);const piece=SkeletonUtils.clone(gltf.scene);
     piece.traverse(o=>{
       if(!o.isMesh)return;
-      let p=o,kept=false;while(p){if(p.name===keep){kept=true;break}p=p.parent}
+      let p=o,kept=false;while(p){if(p.name===keep||(extra&&p.name===extra)){kept=true;break}p=p.parent}
       o.visible=kept;o.frustumCulled=false;if(!kept)return;
       const mats=Array.isArray(o.material)?o.material:[o.material];
       const out=mats.map(m=>{const c=m.clone();const n=m.name;let hex=null;
-        if(n==='Skin')hex=look.skin;else if(n==='Skin_Darker'){c.color.copy(shade(look.skin,0.86));return c}
+        if(n==='Iris')hex=look.eyes;else if(['Eye_White','Pupil','Eye_Shine','Mouth','Shadow'].includes(n))return c;
+        else if(n==='Skin')hex=look.skin;else if(n==='Skin_Darker'){c.color.copy(shade(look.skin,0.86));return c}
         else if(HAIR.has(n))hex=look.hair;else if(n==='Eye')hex=look.eyes;else if(n==='Eyebrows')hex=look.brows;
         else if(look.colors&&look.colors[slot+':'+n])hex=look.colors[slot+':'+n];
         if(hex)c.color.set(hex);return c});
       o.material=Array.isArray(o.material)?out:out[0];
     });
     group.add(piece);
+    piece.traverse(o=>{if(!o.isBone)return;if(o.name==='Head')bones.push([o,HEAD,HEAD,HEAD]);else if(/^(UpperLeg|LowerLeg)/.test(o.name))bones.push([o,1,LEGS,1])});
     const mixer=new THREE.AnimationMixer(piece);mixers.push(mixer);
     gltf.animations.forEach(clip=>{(actions[clip.name]=actions[clip.name]||[]).push(mixer.clipAction(clip))});
   }
-  return {group,mixers,actions};
+  return {group,mixers,actions,bones};
 }
 const rigs=new Map();// member id -> {key, rig, x}
 let order=[];
@@ -390,11 +412,11 @@ let spacing=1;
 function layout(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   renderer.setSize(w,h,false);camera.aspect=w/h;
-  const n=Math.max(order.length,1),vh=2.15;spacing=Math.max(vh*camera.aspect/n,0.95);
+  const n=Math.max(order.length,1),vh=2.3;spacing=Math.max(vh*camera.aspect/n,0.95);
   order.forEach((id,i)=>{rigs.get(id).rig.group.position.x=-(n-1)*spacing/2+i*spacing});
   const t=Math.tan(THREE.MathUtils.degToRad(13));const width=n*spacing+0.1;
   const dist=Math.max((vh/2)/t,(width/2)/(t*camera.aspect))+0.3;
-  camera.position.set(0,1.0,dist);camera.lookAt(0,0.98,0);camera.updateProjectionMatrix();
+  camera.position.set(0,1.08,dist);camera.lookAt(0,1.04,0);camera.updateProjectionMatrix();
 }
 addEventListener('resize',layout);new ResizeObserver(layout).observe(canvas);
 window.nuvitar.onRoom=r=>{sync(r).catch(e=>console.warn(e))};
@@ -406,12 +428,12 @@ function screen(x,y){v.set(x,y,0).project(camera);return [(v.x+1)/2*canvas.clien
 let lastHtml='';
 function frame(){
   requestAnimationFrame(frame);
-  const dt=clock.getDelta();for(const e of rigs.values())e.rig.mixers.forEach(mx=>mx.update(dt));
+  const dt=clock.getDelta();for(const e of rigs.values()){e.rig.mixers.forEach(mx=>mx.update(dt));e.rig.bones.forEach(([b,x,y,z])=>b.scale.set(x,y,z))}
   renderer.render(scene,camera);
   let t='',b='';const now=Date.now();
   order.forEach(id=>{const e=rigs.get(id);if(!e)return;const x=e.rig.group.position.x;const m=e.m;
     const [fx,fy]=screen(x,-0.02);t+='<div class="tag" style="left:'+fx+'px;top:'+Math.min(fy,canvas.clientHeight-40)+'px"><b>'+(room.host===id?'👑 ':'')+escapeHtml(m.mine?'You':m.name)+'</b><span>'+escapeHtml(statusOf(m))+'</span></div>';
-    const s=talk[id];if(s&&now-s.at<7000){const [bx,by]=screen(x,2.02);const big=[...s.text].length<=3;
+    const s=talk[id];if(s&&now-s.at<7000){const [bx,by]=screen(x,2.12);const big=[...s.text].length<=3;
       b+='<div class="bub'+(big?' big':'')+'" style="left:'+bx+'px;top:'+Math.max(by,40)+'px">'+escapeHtml(s.text)+'</div>'}});
   if(t+b!==lastHtml){tags.innerHTML=t;bubbles.innerHTML=b;lastHtml=t+b}
 }

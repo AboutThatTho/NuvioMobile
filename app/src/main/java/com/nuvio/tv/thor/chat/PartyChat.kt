@@ -52,10 +52,12 @@ object PartyChat {
         /** Seconds a message stays on screen; 0 keeps the latest ones up. */
         val fadeSeconds: Int = 12,
         val background: Float = 0.55f,
+        /** The stage the Nuvitars stand on in the TV's Watch Together panel (see NuvitarStages). */
+        val stage: String = com.nuvio.tv.thor.avatar.NuvitarStages.DEFAULT,
     ) {
         fun toJson(): JSONObject = JSONObject()
             .put("enabled", enabled).put("position", position.name).put("avatars", avatars.name)
-            .put("size", size).put("fadeSeconds", fadeSeconds).put("background", background.toDouble())
+            .put("size", size).put("fadeSeconds", fadeSeconds).put("background", background.toDouble()).put("stage", stage)
 
         companion object {
             fun fromJson(j: JSONObject, base: Settings = Settings()): Settings = Settings(
@@ -65,6 +67,7 @@ object PartyChat {
                 size = if (j.has("size")) j.optInt("size").coerceIn(0, 2) else base.size,
                 fadeSeconds = if (j.has("fadeSeconds")) j.optInt("fadeSeconds").coerceIn(0, 120) else base.fadeSeconds,
                 background = if (j.has("background")) j.optDouble("background").toFloat().coerceIn(0f, 1f) else base.background,
+                stage = j.optString("stage").takeIf { s -> com.nuvio.tv.thor.avatar.NuvitarStages.ALL.any { it.id == s } } ?: base.stage,
             )
         }
     }
