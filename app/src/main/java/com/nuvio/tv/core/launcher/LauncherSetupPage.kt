@@ -132,7 +132,8 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 
 <div id="work" class="hide">
 <p class="small">Setting up</p><h1>Almost done</h1>
-<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote.</div>
+<div class="ask hide" id="tunnel">Your TV is showing a <b>Connection request</b> from Nuvio. It only lets the setup reach this TV and closes when setup ends. On the remote, press <b>Down</b>, then <b>OK</b>.</div>
+<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote. If nothing is highlighted, press <b>Down</b> first.</div>
 <div class="steps">
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
 <div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
@@ -179,9 +180,9 @@ function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','signin','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
 function runSetup(code){asked=true;setupDone=false;post('/api/setup',code?('code='+code):'').then(function(d){if(d.state==='failed'&&code){el('codeErr').textContent=d.message;asked=false}})}
-function ticks(step){var i=steps.indexOf(step==='allow'?'connect':step);
+function ticks(step){var i=steps.indexOf(step==='allow'||step==='tunnel'?'connect':step);
  document.querySelectorAll('.step').forEach(function(row,n){row.className='step'+(n<i?' ok':(n===i?' now':''))});
- el('allow').classList.toggle('hide',step!=='allow')}
+ el('allow').classList.toggle('hide',step!=='allow');el('tunnel').classList.toggle('hide',step!=='tunnel')}
 function render(d){
  last=d.state==='working'?(d.step||'connect'):d.state;
  el('gtv').classList.toggle('hide',!d.stockTools);

@@ -16,7 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +36,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.launcher.DebuggingStatus
 import com.nuvio.tv.core.launcher.PhonePairingSession
 import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.core.player.ExternalPlaybackKeepAliveService
@@ -66,12 +69,21 @@ internal fun PhoneSetupWelcome(
             onDone()
         }
     }
+    var preflight by remember { mutableStateOf(false) }
+    if (preflight) {
+        PreflightChecklist(onClose = { preflight = false })
+        return
+    }
+    // A brand-new TV (Developer options still hidden) starts on the pre-flight checklist button.
+    val needsPreflight = remember { !DebuggingStatus.developerOptionsOn(context) }
     val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { delay(150); runCatching { first.requestFocus() } }
+    val preflightFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { delay(150); runCatching { (if (needsPreflight) preflightFocus else first).requestFocus() } }
 
     val progress = when (val s = state) {
         is PhonePairingSession.State.Working -> stringResource(
             when (s.step) {
+                SetupStep.TUNNEL -> R.string.self_setup_step_tunnel
                 SetupStep.ALLOW_ON_TV -> R.string.self_setup_step_allow
                 SetupStep.HOME -> R.string.self_setup_step_home
                 SetupStep.NOTIFICATIONS -> R.string.self_setup_step_notifications
@@ -94,10 +106,14 @@ internal fun PhoneSetupWelcome(
             )
             Spacer(Modifier.height(20.dp))
             Text(
-                stringResource(R.string.wizard_welcome_points),
+                stringResource(R.string.preflight_button_hint),
                 style = MaterialTheme.typography.bodyLarge,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextSecondary
             )
+            Spacer(Modifier.height(20.dp))
+            OutlinedButton(onClick = { preflight = true }, modifier = Modifier.focusRequester(preflightFocus)) {
+                Text(stringResource(R.string.preflight_button))
+            }
         },
         right = {
             Text(

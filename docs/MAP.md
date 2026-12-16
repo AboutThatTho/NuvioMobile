@@ -1852,6 +1852,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppFeaturePolicy.kt`: AppFeaturePolicy
 
+## full/tv/core/launcher
+
+- `AdbTunnelConsentActivity.kt`: AdbTunnelConsentActivity
+- `AdbTunnelVpnService.kt`: AdbTunnelVpnService
+
 ## full/tv/core/plugin
 
 - `FetchResponseHeaders.kt`: toPluginResponseHeaders(), truncateString()
@@ -3750,6 +3755,10 @@ shared helpers: `docs/HELPERS.md`.
 - `UsenetStatsCard.kt`: usenetStatsCardItems(), SearchYield, searchYield(), averageResponseMs(), completion(), averageFirstByteMs(), StatsBarSource, StatsBar, statsBars()
 - `VpnOpenedFile.kt`: VpnOpenedFile
 - `VpnSettingsContent.kt`: VpnSettingsContent()
+
+## tv/ui/screens/setup
+
+- `PreflightChecklist.kt`: PreflightChecklist()
 
 ## tv/ui/screens/stream
 
