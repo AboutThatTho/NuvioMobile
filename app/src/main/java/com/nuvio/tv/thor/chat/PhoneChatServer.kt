@@ -100,6 +100,13 @@ object PhoneChatServer {
             }
             when {
                 path == "/" && method == "GET" -> respond(200, "text/html; charset=utf-8", PAGE)
+                path == "/live" && method == "GET" -> respond(200, "text/html; charset=utf-8", LIVE_PAGE)
+                path == "/api/live" -> respond(200, "application/json", liveJson().toString())
+                path == "/api/live/add" && method == "POST" -> {
+                    val j = runCatching { JSONObject(body) }.getOrDefault(JSONObject())
+                    val ok = addFromPhone(j)
+                    respond(200, "application/json", JSONObject().put("ok", ok).toString())
+                }
                 path == "/api/state" -> respond(200, "application/json", PartyChat.stateJson(query["since"]?.toLongOrNull() ?: 0L).toString())
                 path == "/api/send" && method == "POST" -> {
                     val text = runCatching { JSONObject(body).optString("text") }.getOrDefault("")
@@ -114,6 +121,73 @@ object PhoneChatServer {
             }
         }
     }
+
+    private fun liveJson(): JSONObject {
+        val setup = com.nuvio.tv.thor.live.LiveRepository.setup.value
+        return JSONObject()
+            .put("playlists", org.json.JSONArray(setup.playlists.map { JSONObject().put("name", it.name).put("kind", if (it.isXtream) "Xtream" else "M3U") }))
+            .put("epg", org.json.JSONArray(setup.epgUrls))
+            .put("status", com.nuvio.tv.thor.live.LiveRepository.status.value)
+    }
+
+    private fun addFromPhone(j: JSONObject): Boolean {
+        val epg = j.optString("epg").trim()
+        if (epg.startsWith("http")) com.nuvio.tv.thor.live.LiveRepository.addEpg(epg)
+        val name = j.optString("name").trim()
+        return when (j.optString("type")) {
+            "xtream" -> {
+                val server = j.optString("server").trim()
+                if (server.isBlank() || j.optString("username").isBlank()) return epg.startsWith("http")
+                com.nuvio.tv.thor.live.LiveRepository.addPlaylist(
+                    com.nuvio.tv.thor.live.LivePlaylist(
+                        id = "x" + System.currentTimeMillis().toString(36), name = name.ifBlank { server.substringAfter("://").substringBefore('/') },
+                        server = server.trimEnd('/'), username = j.optString("username").trim(), password = j.optString("password"),
+                    ),
+                )
+                true
+            }
+            else -> {
+                val url = j.optString("url").trim()
+                if (!url.startsWith("http")) return epg.startsWith("http")
+                com.nuvio.tv.thor.live.LiveRepository.addPlaylist(
+                    com.nuvio.tv.thor.live.LivePlaylist(id = "m" + System.currentTimeMillis().toString(36), name = name.ifBlank { "Playlist" }, url = url),
+                )
+                true
+            }
+        }
+    }
+
+    private val LIVE_PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live TV setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1014;color:#fff;font:16px/1.4 -apple-system,system-ui,Roboto,sans-serif;padding:18px}
+h1{font-size:22px;margin:0 0 4px}p{color:#b4bac4;margin:0 0 16px}
+label{display:block;font-size:13px;color:#b4bac4;margin:12px 0 4px}
+input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #333;background:#1a1d24;color:#fff}
+.seg{display:flex;gap:8px;margin:8px 0}.seg button{flex:1}
+button{font:inherit;border:0;border-radius:999px;padding:12px 16px;background:#1a1d24;color:#fff}
+button.on,button.primary{background:#f5c451;color:#1a1300;font-weight:700}
+#done{color:#5ad27c;margin-top:12px;min-height:1.4em}.list{margin-top:22px;color:#b4bac4;font-size:14px}
+</style></head><body>
+<h1>Live TV for your TV</h1><p>Add a playlist and its guide. It goes straight to Nuvio TV Thor.</p>
+<div class="seg"><button id="m3u" class="on">M3U link</button><button id="xt">Xtream login</button></div>
+<label>Name</label><input id="name" placeholder="My TV">
+<div id="m3uf"><label>Playlist link (M3U)</label><input id="url" placeholder="http://…" autocapitalize="off" autocorrect="off"></div>
+<div id="xtf" style="display:none"><label>Server</label><input id="server" placeholder="http://server:port" autocapitalize="off" autocorrect="off">
+<label>Username</label><input id="user" autocapitalize="off" autocorrect="off"><label>Password</label><input id="pass" type="password"></div>
+<label>Guide link (XMLTV, optional)</label><input id="epg" placeholder="http://…/epg.xml" autocapitalize="off" autocorrect="off">
+<button class="primary" id="add" style="width:100%;margin-top:18px">Add to the TV</button>
+<div id="done"></div><div class="list" id="list"></div>
+<script>
+const k=new URLSearchParams(location.search).get('k');let type='m3u';const $=id=>document.getElementById(id);
+$('m3u').onclick=()=>{type='m3u';$('m3u').className='on';$('xt').className='';$('m3uf').style.display='';$('xtf').style.display='none'};
+$('xt').onclick=()=>{type='xtream';$('xt').className='on';$('m3u').className='';$('xtf').style.display='';$('m3uf').style.display='none'};
+async function list(){const r=await fetch('/api/live?k='+k).then(r=>r.json());$('list').innerHTML='<b>On the TV</b><br>'+(r.playlists.map(p=>p.name+' ('+p.kind+')').join('<br>')||'No playlists yet')+(r.epg.length?'<br>'+r.epg.length+' guide link(s)':'')+'<br>'+r.status}
+$('add').onclick=async()=>{const body={type,name:$('name').value,url:$('url').value,server:$('server').value,username:$('user').value,password:$('pass').value,epg:$('epg').value};
+const r=await fetch('/api/live/add?k='+k,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json());$('done').textContent=r.ok?'Added. The TV is loading your channels.':'Check the link or login.';setTimeout(list,1500)};
+list();setInterval(list,5000);
+</script></body></html>"""
 
     private fun readLine(input: InputStream): String? {
         val bytes = ByteArrayOutputStream()

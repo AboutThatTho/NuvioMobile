@@ -115,6 +115,7 @@ object ThorLinkTv {
         io.execute { runServer() }
         com.nuvio.tv.thor.avatar.AvatarStore.init(application)
         com.nuvio.tv.thor.chat.PartyChat.init(application)
+        com.nuvio.tv.thor.live.LiveRepository.init(application)
     }
 
     private fun runServer() {
@@ -246,6 +247,7 @@ object ThorLinkTv {
 
         fun close() {
             if (clients.remove(this)) Log.i(TAG, "$name disconnected")
+            thorConnected.value = clients.isNotEmpty()
             runCatching { socket.close() }
             writer.shutdown()
         }
@@ -258,6 +260,14 @@ object ThorLinkTv {
         .put("device", deviceName())
         .put("version", runCatching { app?.packageManager?.getPackageInfo(app!!.packageName, 0)?.versionName }.getOrNull() ?: "")
 
+    /** A Thor is linked right now (for "Copy setup from my Thor"). */
+    val thorConnected = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    fun requestLiveSetup() {
+        broadcast(JSONObject().put("t", "liveSetupRequest"))
+        toast("Asked your Thor for its Live TV setup…")
+    }
+
     private fun broadcast(message: JSONObject) {
         clients.forEach { it.send(message) }
     }
@@ -266,6 +276,7 @@ object ThorLinkTv {
         when (message.optString("t")) {
             "hello" -> {
                 client.name = message.optString("name", "Thor")
+                thorConnected.value = true
                 Log.i(TAG, "${client.name} connected (protocol ${message.optInt("v")})")
                 toast("${client.name} connected")
                 com.nuvio.tv.thor.avatar.AvatarStore.grantBadge("thor")
@@ -280,6 +291,10 @@ object ThorLinkTv {
             "cmd" -> command(message)
             "ping" -> client.send(JSONObject().put("t", "pong"))
             "chatSend" -> com.nuvio.tv.thor.chat.PartyChat.post(message.optString("text"), via = "thor")
+            "liveSetup" -> {
+                com.nuvio.tv.thor.live.LiveRepository.importSetup(message)
+                toast("Live TV setup copied from your Thor. Loading channels…")
+            }
             "chatSettings" -> message.optJSONObject("settings")?.let { com.nuvio.tv.thor.chat.PartyChat.applyJson(it) }
         }
     }

@@ -1364,6 +1364,8 @@ private fun PlaybackNavHost(
             )
         }
 
+        with(com.nuvio.tv.thor.ThorRoutes) { thorDestinations(navController) } // Nuvio TV Thor
+
         // Launcher: every app installed on the TV.
         rootComposable(Screen.Apps.route) {
             com.nuvio.tv.ui.screens.apps.AppsScreen()

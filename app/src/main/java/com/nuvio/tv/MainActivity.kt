@@ -1159,6 +1159,7 @@ open class MainActivity : ComponentActivity() {
                                 add(Screen.Calendar.route)
                             }
                             add(Screen.Apps.route) // Launcher
+                            addAll(com.nuvio.tv.thor.ThorRoutes.roots) // Nuvio TV Thor
                             add(Screen.Settings.route)
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 add(Screen.Discover.route)
@@ -1192,6 +1193,7 @@ open class MainActivity : ComponentActivity() {
                                     icon = Icons.Default.Home
                                 )
                             )
+                            addAll(com.nuvio.tv.thor.ThorRoutes.topItems()) // Nuvio TV Thor
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 add(
                                     DrawerItem(
@@ -1225,6 +1227,7 @@ open class MainActivity : ComponentActivity() {
                                 )
                             }
                             add(DrawerItem(route = Screen.Apps.route, label = strNavApps, icon = com.nuvio.tv.core.launcher.launcherAppsIcon())) // Launcher
+                            addAll(com.nuvio.tv.thor.ThorRoutes.bottomItems()) // Nuvio TV Thor
                             add(
                                 DrawerItem(
                                     route = Screen.Settings.route,
