@@ -3,7 +3,11 @@
 Every screen, dialog and menu follows these rules, whoever writes it (a person or an AI). If something you need
 isn't covered, extend the shared piece named here instead of drawing your own.
 
-## 1. The base is Nuvio's theme
+## 1. Nuvio's stock theme, for everything
+
+Owner, Dec 15: the app uses Nuvio's stock theme for everything, with no exceptions. Upstream screens stay as
+upstream draws them; our screens, menus, dialogs and panels are drawn the way Nuvio draws its own. When in doubt,
+find the nearest upstream screen and match it.
 
 - Colours, spacing, corner radii, shapes, text styles, sizes and the focus ring come from `NuvioTheme`
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
@@ -12,46 +16,45 @@ isn't covered, extend the shared piece named here instead of drawing your own.
   until Step 6 of `docs/CLEANUP_PLAN.md` folds those into the theme.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
-## 2. Menus use the launcher menu style
+## 2. Menus are Nuvio's menus
 
-This is the one exception to "Nuvio's look everywhere". Every menu of actions looks like the app tile's
-long-press menu:
+Every menu of actions is drawn the way Nuvio draws its own (upstream's Profile Options is the model). The owner
+tried the app tile's launcher style for menus on Dec 15 and chose stock Nuvio: don't bring it back.
 
-- A dark glass panel with a thin light edge, centred. The item's name at the top in large bold type, with an
-  optional small line under it.
-- One full-width rounded row per action, stacked with a small gap. Each row: a square icon tile at the left,
-  the label, and at the right a chevron (`›`) when the row opens another menu, or a short value in small capitals.
-- The focused row gets the theme's blue focus ring (2 dp) and a faint blue fill. It doesn't grow. The first row
-  has focus when the menu opens.
-- The list scrolls when there are more rows than fit, and focus carries the scroll.
+- A `NuvioDialog`: the item's name as its title, an optional line under it.
+- One full-width Nuvio button per action (card colour; white with dark text when focused), stacked with a gap.
+  Text only, no icons. An optional short value at the end, an optional short line under the label.
+- The first row has focus when the menu opens. The list scrolls when there are more rows than fit, and focus
+  carries the scroll.
 
-**Use it, don't redraw it:** `LauncherMenuDialog` with one `LauncherRow` per action, in
-`ui/components/LauncherPanel.kt`. `InstalledAppActionsDialog.kt` is the model to copy.
+**Use it, don't redraw it:** `NuvioMenuDialog` with one `NuvioMenuRow` per action, and `NuvioMenuHeading` over a
+group, in `ui/components/NuvioMenu.kt`. `InstalledAppActionsDialog.kt` is the model to copy.
 
 ```kotlin
-LauncherMenuDialog(title = item.name, onDismiss = onDismiss) {
-    LauncherRow(stringResource(R.string.action_play), icon = Icons.Default.PlayArrow,
-        onClick = { onDismiss(); onPlay() }, modifier = Modifier.focusRequester(first))
-    LauncherRow(stringResource(R.string.action_more), icon = Icons.Default.Tune, chevron = true,
-        onClick = { showMore = true })
+NuvioMenuDialog(title = item.name, onDismiss = onDismiss) {
+    NuvioMenuRow(stringResource(R.string.action_play), onClick = { onDismiss(); onPlay() },
+        modifier = Modifier.focusRequester(first))
+    NuvioMenuRow(stringResource(R.string.action_more), onClick = { showMore = true })
 }
 ```
 
 What counts as a menu: long-press (hold OK) menus, options and "⋯" menus, context menus on a channel, poster,
-episode, app or row, and short lists of choices opened from one of those (Change icon, Change background).
+episode, app or row. Episode options is upstream's own full-screen overlay and stays as upstream draws it.
 
 What isn't: settings pages (Nuvio's settings rows), confirmations, text entry and forms (`NuvioDialog`), and
-full-screen pickers.
+full-screen pickers. The launcher's own panels (Change icon, the phone setup) still use `LauncherPanel.kt`;
+they move to stock Nuvio in Step 6 like everything else. Don't use `LauncherPanel.kt` for anything new.
 
 Menu rules:
 
-- Every action row has an icon. Labels are short, in Title Case (`CLAUDE.md`), one line.
-- A row that opens another menu has `chevron = true` and opens another `LauncherMenuDialog`. Back returns to the
-  menu it came from with that row focused. The parent stays drawn in place; it doesn't reload or jump to the top.
+- Labels are short, in Title Case (`CLAUDE.md`), one line.
+- A row that opens another menu opens another `NuvioMenuDialog`. Back returns to the menu it came from with that
+  row focused. The parent stays drawn in place; it doesn't reload or jump to the top.
 - An action that leaves the menu calls `onDismiss()` first, then does its work.
 - Pass `onHome` so the Home key closes the menu.
-- Missing something (a toggle, a badge)? Add a parameter to `LauncherRow`. Don't copy it into a new row.
-  `LauncherRow` already has `value`, `valueContent`, `description`, `enabled` and `onLongClick`.
+- More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
+- Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
+  Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).
 
 ## 3. Other dialogs use `NuvioDialog`
 
@@ -70,21 +73,15 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Phone-only changes are gated with `MobileMode.scaffoldShown`; taps use `Modifier.mobileTap`. The TV must not
   change (`mobile/README.md`).
 
-## 6. Menus still to move to the menu style (Step 6)
+## 6. Menus moved (Step 6)
 
-| Menu | File |
-|---|---|
-| Episode options | `ui/screens/detail/EpisodeOptionsOverlay.kt` (has its own style setting; the owner decides) |
+Every menu of actions is a `NuvioMenuDialog`: apps (Home, Apps page, side menu), posters, Home posters,
+Continue Watching, seasons, Play manual override, profile options, the Live TV guide's channel menu and action
+menus (`MenuItem` and `MenuHeader` are `NuvioMenuRow` and `NuvioMenuHeading`), Live TV search's channel menu,
+the backup channel menu, the Recordings menu (`RecordingActionDialog`), the Calendar's menu, the Live TV
+overlay's record and future-show menus, On Demand's download menu, the Sports network menu, server options, a
+network recording place, and Usenet source options.
 
-Already in the menu style: apps (Home, Apps page, side menu), posters, Home posters, Continue Watching,
-seasons, Play manual override, the Live TV guide's channel menu and action menus (`MenuItem` and
-`MenuHeader` are `LauncherRow` and `LauncherSectionLabel`), the backup channel menu, the Calendar's
-menu, the Live TV overlay's record and future-show menus, Sports pop-up rows and the network menu,
-and server options.
-
-Home row options is a settings sheet (values and switches), so it stays a `NuvioDialog` with
-settings rows. Choice lists (audio track, screen size, sleep timer) move to `NuvioDialog` with the
-dialog pass (`LiveDialog`, `SportsDialog`).
-
-A menu row that needs a second line uses `LauncherRow(description = ...)`; more under the menu's
-name (a time, badges) goes in `LauncherMenuDialog(details = { ... })`.
+Home row options is a settings sheet (values and switches), so it stays a `NuvioDialog` with settings rows.
+Choice lists (audio track, screen size, sleep timer) and Sports' pop-ups move to `NuvioDialog` with the dialog
+pass (`LiveDialog`, `SportsDialog`).
