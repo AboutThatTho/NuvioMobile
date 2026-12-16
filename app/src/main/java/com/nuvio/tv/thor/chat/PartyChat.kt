@@ -116,11 +116,13 @@ object PartyChat {
             .put("me", party?.memberId ?: "")
             .put("host", party?.hostMemberId ?: "")
             .put("title", party?.media?.let { runCatching { it.title }.getOrNull() } ?: "")
+            .put("unlocked", JSONArray(com.nuvio.tv.thor.avatar.NuvitarRewards.unlockedIds(mine)))
             .put("members", JSONArray().apply {
                 party?.members?.take(8)?.forEach { m ->
                     val me = m.id == party.memberId
                     val body = if (me) mine.body else seen[m.id]?.body
                     val level = if (me) mine.level else seen[m.id]?.level
+                    val title = if (me) com.nuvio.tv.thor.avatar.AvatarStore.displayTitle(mine) else seen[m.id]?.title
                     put(
                         JSONObject()
                             .put("id", m.id)
@@ -130,6 +132,7 @@ object PartyChat {
                             .put("color", "#%06X".format(colorFor(m.id, party) and 0xFFFFFF))
                             .put("status", if (me) "" else party.presence[m.id]?.status?.name ?: "")
                             .apply { level?.let { put("level", it) } }
+                            .apply { title?.let { put("title", it) } }
                             .apply { body?.let { put("body", it.toJson()) } },
                     )
                 }

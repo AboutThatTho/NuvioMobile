@@ -77,6 +77,8 @@ private enum class Section(val group: String, val label: String, val slot: Strin
     Shoes("Clothes", "Shoes", slot = "feet"),
     ShoeColors("Clothes", "Shoe colours", slot = "feet"),
     Moves("Fun", "Moves"),
+    Title("Fun", "Title"),
+    Store("Fun", "Cred Store"),
 }
 
 private val MOVES = listOf(
@@ -109,6 +111,8 @@ fun AvatarStudio3D(onClose: () -> Unit) {
     var yaw by remember { mutableFloatStateOf(0.25f) }
     var stage by remember { mutableStateOf<AvatarStage?>(null) }
     var saving by remember { mutableStateOf(false) }
+    var hint by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(section) { hint = null }
     val firstFocus = remember { FocusRequester() }
     BackHandler { onClose() }
     LaunchedEffect(Unit) { runCatching { firstFocus.requestFocus() } }
@@ -146,6 +150,10 @@ fun AvatarStudio3D(onClose: () -> Unit) {
                 Spacer(Modifier.width(8.dp))
                 Pill(if (saving) "Saving…" else "Save", primary = true) {
                     if (saving) return@Pill
+                    if (!NuvitarRewards.lookAllowed(look, AvatarStore.profile.value)) {
+                        hint = "Some of this is still locked: see the Cred Store."
+                        return@Pill
+                    }
                     saving = true
                     scope.launch {
                         val face = AvatarPortraits.get(context, look, Framing.Head, 192)?.toFace()
@@ -186,8 +194,9 @@ fun AvatarStudio3D(onClose: () -> Unit) {
                 // Options.
                 Column(Modifier.width(500.dp).fillMaxHeight()) {
                     Text(section.label, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(10.dp))
-                    Options(section, look, starts, onTry = { change(it) }, onMove = { stage?.play(it) })
+                    Text(hint ?: " ", color = Gold, fontSize = 13.sp, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
+                    Spacer(Modifier.height(8.dp))
+                    Options(section, look, starts, onTry = { change(it) }, onMove = { stage?.play(it) }, onHint = { hint = it })
                 }
             }
         }
@@ -195,8 +204,11 @@ fun AvatarStudio3D(onClose: () -> Unit) {
 }
 
 @Composable
-private fun Options(section: Section, look: Avatar3DLook, starts: List<Avatar3DLook>, onTry: (Avatar3DLook) -> Unit, onMove: (String) -> Unit) {
+private fun Options(section: Section, look: Avatar3DLook, starts: List<Avatar3DLook>, onTry: (Avatar3DLook) -> Unit, onMove: (String) -> Unit, onHint: (String?) -> Unit = {}) {
     val pack = AvatarCatalog.outfits[look.body]?.pack ?: "Male"
+    val profile = AvatarStore.profile.collectAsState().value
+    fun lockedHint(r: NuvitarRewards.Reward?): String? =
+        r?.takeIf { !NuvitarRewards.unlocked(it, profile) }?.let { "\uD83D\uDD12 ${it.name}: ${NuvitarRewards.howToGet(it)}" }
     when (section) {
         Section.Start -> Grid(4) {
             items(starts.size) { i -> PictureTile(starts[i], Framing.Full, "", selected = starts[i] == look) { onTry(starts[i]) } }
@@ -211,7 +223,10 @@ private fun Options(section: Section, look: Avatar3DLook, starts: List<Avatar3DL
             }
         }
         Section.Skin -> Swatches(AvatarColors.SKIN, look.skin) { onTry(look.copy(skin = it)) }
-        Section.HairColor -> Swatches(AvatarColors.HAIR, look.hair) { onTry(look.copy(hair = it)) }
+        Section.HairColor -> {
+            val wild = NuvitarRewards.coloursUnlocked("wildhair", profile)
+            Swatches(AvatarColors.HAIR, look.hair, locked = { !wild && it.lowercase() in AvatarColors.WILD_HAIR }, onLocked = { onHint(lockedHint(NuvitarRewards.forColours("wildhair"))) }) { onHint(null); onTry(look.copy(hair = it)) }
+        }
         Section.EyeColor -> Swatches(AvatarColors.EYES, look.eyes) { onTry(look.copy(eyes = it)) }
         Section.Brows -> Swatches(AvatarColors.HAIR, look.brows) { onTry(look.copy(brows = it)) }
         Section.Head, Section.Top, Section.Bottoms, Section.Shoes -> {
@@ -220,7 +235,11 @@ private fun Options(section: Section, look: Avatar3DLook, starts: List<Avatar3DL
             Grid(if (slot == "head") 4 else 3) {
                 items(outfits, key = { it.id }) { o ->
                     val tried = look.withSlot(slot, o.id)
-                    PictureTile(tried, if (slot == "head") Framing.Head else Framing.Full, o.label, selected = look.slot(slot) == o.id) { onTry(tried) }
+                    val hint = lockedHint(NuvitarRewards.forOutfit(o.id))
+                    PictureTile(tried, if (slot == "head") Framing.Head else Framing.Full, o.label, selected = look.slot(slot) == o.id, locked = hint != null) {
+                        onHint(hint)
+                        if (hint == null) onTry(tried)
+                    }
                 }
             }
         }
@@ -237,8 +256,14 @@ private fun Options(section: Section, look: Avatar3DLook, starts: List<Avatar3DL
                         item(span = { GridItemSpan(maxLineSpan) }) {
                             Text("Colour ${n + 1}", color = Muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
                         }
-                        items((listOf(original) + AvatarColors.CLOTHES).distinctBy { it.lowercase() }) { hex ->
+                        val neon = NuvitarRewards.coloursUnlocked("neon", profile)
+                        items((listOf(original) + AvatarColors.CLOTHES + NuvitarRewards.NEON).distinctBy { it.lowercase() }) { hex ->
+                            if (!neon && hex.lowercase() in NuvitarRewards.NEON) {
+                                Swatch(hex, selected = false, locked = true) { onHint(lockedHint(NuvitarRewards.forColours("neon"))) }
+                                return@items
+                            }
                             Swatch(hex, selected = (look.colors[key] ?: original).equals(hex, true)) {
+                                onHint(null)
                                 onTry(look.copy(colors = if (hex == original) look.colors - key else look.colors + (key to hex)))
                             }
                         }
@@ -248,20 +273,83 @@ private fun Options(section: Section, look: Avatar3DLook, starts: List<Avatar3DL
         }
         Section.Moves -> Grid(3) {
             items(MOVES) { (anim, label) ->
+                val hint = lockedHint(NuvitarRewards.forMove(anim))
                 var focused by remember { mutableStateOf(false) }
                 Box(
                     Modifier
                         .clip(RoundedCornerShape(14.dp))
                         .background(if (focused) Color.White.copy(alpha = 0.16f) else Card)
                         .border(2.dp, if (focused) Gold else Color.Transparent, RoundedCornerShape(14.dp))
-                        .onFocusChanged { focused = it.isFocused; if (it.isFocused) onMove(anim) }
-                        .clickable { onMove(anim) }
+                        .onFocusChanged { focused = it.isFocused; if (it.isFocused) { onHint(hint); if (hint == null) onMove(anim) } }
+                        .clickable { if (hint == null) onMove(anim) }
                         .padding(vertical = 22.dp),
                     contentAlignment = Alignment.Center,
-                ) { Text(label, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
+                ) { Text((if (hint != null) "\uD83D\uDD12 " else "") + label, color = if (hint != null) Muted else Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
+            }
+        }
+        Section.Title -> Grid(2) {
+            val earned = listOf<String?>(null) + AvatarStore.BADGES.map { it.id }.filter { it in profile.badges }
+            items(earned) { id ->
+                val label = id?.let { AvatarStore.badge(it)?.title } ?: AvatarStore.titleFor(profile.level) + " (your level)"
+                TextTile(label, selected = profile.titleBadge == id, sub = id?.let { AvatarStore.badge(it)?.description }) { AvatarStore.setTitle(id) }
+            }
+            if (earned.size == 1) item(span = { GridItemSpan(maxLineSpan) }) {
+                Text("Earn badges to show their titles under your name.", color = Muted, fontSize = 13.sp)
+            }
+        }
+        Section.Store -> CredStore(profile)
+    }
+}
+
+@Composable
+private fun TextTile(label: String, selected: Boolean, sub: String? = null, dim: Boolean = false, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Column(
+        Modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (focused) Color.White.copy(alpha = 0.16f) else Card)
+            .border(2.dp, if (focused) Gold else if (selected) Gold.copy(alpha = 0.6f) else Color.Transparent, RoundedCornerShape(14.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        Text(label, color = if (dim) Muted else Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (sub != null) Text(sub, color = Muted, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** The Cred Store: every reward, what it takes, and a button to buy it with Screen Cred. */
+@Composable
+private fun CredStore(profile: AvatarProfile) {
+    val context = LocalContext.current
+    val balance = NuvitarRewards.balance(profile)
+    var message by remember { mutableStateOf<String?>(null) }
+    Column {
+        Text("You have $balance Cred to spend · ${profile.screenCred} Screen Cred earned", color = Gold, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text("Buying never lowers your Screen Cred score.", color = Muted, fontSize = 12.sp)
+        message?.let { Text(it, color = Color.White, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp)) }
+        Spacer(Modifier.height(8.dp))
+        LazyVerticalGrid(GridCells.Fixed(2), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(NuvitarRewards.ALL, key = { it.id }) { r ->
+                val have = NuvitarRewards.unlocked(r, profile)
+                val canBuy = !have && r.cost != null && balance >= r.cost
+                TextTile(
+                    label = (if (have) "\u2713 " else "\uD83D\uDD12 ") + r.name + " · " + r.kind.label,
+                    selected = have,
+                    sub = if (have) (if (r.id in profile.owned) "Bought" else if (NuvitarRewards.inSeason(r)) r.seasonLabel ?: "Unlocked" else "Unlocked") else NuvitarRewards.howToGet(r),
+                    dim = !have && !canBuy,
+                ) {
+                    message = when {
+                        have -> "${r.name} is already yours."
+                        AvatarStore.buy(r.id) -> "Unlocked ${r.name}!"
+                        r.cost == null -> "${r.name} can't be bought: ${NuvitarRewards.howToGet(r)}."
+                        else -> "You need ${r.cost - balance} more Cred for ${r.name}."
+                    }
+                }
             }
         }
     }
+    @Suppress("UNUSED_VARIABLE") val unused = context
 }
 
 @Composable
@@ -270,7 +358,7 @@ private fun Grid(columns: Int, content: androidx.compose.foundation.lazy.grid.La
 }
 
 @Composable
-private fun PictureTile(look: Avatar3DLook, framing: Framing, label: String, selected: Boolean, onFocus: () -> Unit) {
+private fun PictureTile(look: Avatar3DLook, framing: Framing, label: String, selected: Boolean, locked: Boolean = false, onFocus: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -287,6 +375,11 @@ private fun PictureTile(look: Avatar3DLook, framing: Framing, label: String, sel
                 .background(Brush.verticalGradient(listOf(Color(0xFF2C3550), Color(0xFF181B26)))),
         ) {
             AvatarPicture(look, Modifier.fillMaxSize(), framing = framing, size = if (framing == Framing.Full) 220 else 160)
+            if (locked) {
+                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+                    Text("\uD83D\uDD12", fontSize = 26.sp)
+                }
+            }
         }
         if (label.isNotEmpty()) {
             Spacer(Modifier.height(4.dp))
@@ -296,16 +389,19 @@ private fun PictureTile(look: Avatar3DLook, framing: Framing, label: String, sel
 }
 
 @Composable
-private fun Swatches(colors: List<String>, current: String, onPick: (String) -> Unit) {
+private fun Swatches(colors: List<String>, current: String, locked: (String) -> Boolean = { false }, onLocked: () -> Unit = {}, onPick: (String) -> Unit) {
     LazyVerticalGrid(GridCells.Fixed(6), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        items(colors) { hex -> Swatch(hex, selected = hex.equals(current, true)) { onPick(hex) } }
+        items(colors) { hex ->
+            if (locked(hex)) Swatch(hex, selected = false, locked = true) { onLocked() }
+            else Swatch(hex, selected = hex.equals(current, true)) { onPick(hex) }
+        }
     }
 }
 
 @Composable
-private fun Swatch(hex: String, selected: Boolean, onFocus: () -> Unit) {
+private fun Swatch(hex: String, selected: Boolean, locked: Boolean = false, onFocus: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val color = runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Color.Gray)
+    val color = runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Color.Gray).let { if (locked) it.copy(alpha = 0.35f) else it }
     Box(
         Modifier
             .aspectRatio(1f)
@@ -434,7 +530,8 @@ fun PartyLineup3D(party: ActiveParty, seen: Map<String, PartyAvatars.Seen>, mine
                                     color = if (light) Color(0xFF15181F) else Color.White,
                                     fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
-                                if (level != null) Text("Lv $level", color = if (light) Color(0xFF8A6512) else Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                val title = if (m.id == party.memberId) AvatarStore.displayTitle(mine) else seen[m.id]?.title
+                                if (level != null) Text(listOfNotNull("Lv $level", title).joinToString(" · "), color = if (light) Color(0xFF8A6512) else Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -472,12 +569,15 @@ fun StageBackdrop(stageId: String, modifier: Modifier = Modifier) {
 @Composable
 fun StagePicker(current: String, onPick: (String) -> Unit) {
     val context = LocalContext.current
+    val profile = AvatarStore.profile.collectAsState().value
     Column {
         Text("Stage · ${NuvitarStages.of(current).label}", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(6.dp))
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(NuvitarStages.ALL.size) { i ->
                 val st = NuvitarStages.ALL[i]
+                val reward = NuvitarRewards.forStage(st.id)
+                val open = NuvitarRewards.unlocked(reward, profile)
                 var focused by remember { mutableStateOf(false) }
                 val thumb = remember(st.id) { NuvitarStages.bitmap(context, st.id, thumb = true)?.asImageBitmap() }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(104.dp)) {
@@ -486,12 +586,16 @@ fun StagePicker(current: String, onPick: (String) -> Unit) {
                             .size(width = 104.dp, height = 58.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .border(if (focused) 3.dp else 2.dp, if (focused) Color.White else if (st.id == current) Gold else Color.Transparent, RoundedCornerShape(10.dp))
-                            .onFocusChanged { focused = it.isFocused; if (it.isFocused) onPick(st.id) }
-                            .clickable { onPick(st.id) },
+                            .onFocusChanged { focused = it.isFocused; if (it.isFocused && open) onPick(st.id) }
+                            .clickable { if (open) onPick(st.id) },
                     ) {
                         if (thumb != null) androidx.compose.foundation.Image(thumb, null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                        if (!open) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)), contentAlignment = Alignment.Center) { Text("\uD83D\uDD12", fontSize = 18.sp) }
                     }
-                    Text(st.label, color = if (focused || st.id == current) Color.White else Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        if (!open && focused && reward != null) NuvitarRewards.howToGet(reward) else st.label,
+                        color = if (focused || st.id == current) Color.White else Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }

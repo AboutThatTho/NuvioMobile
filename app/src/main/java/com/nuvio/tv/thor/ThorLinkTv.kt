@@ -96,6 +96,7 @@ object ThorLinkTv {
     fun start(application: Application) {
         if (app != null) return
         app = application
+        com.nuvio.tv.thor.avatar.NuvitarSync.start(application)
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) { anyActivity = WeakReference(activity) }
             override fun onActivityStarted(activity: Activity) = Unit
@@ -155,6 +156,7 @@ object ThorLinkTv {
             setAttribute("v", PROTOCOL.toString())
             setAttribute("fn", deviceName())
             setAttribute("app", "nuvio-tv-thor")
+            setAttribute("sid", com.nuvio.tv.thor.avatar.NuvitarSync.selfId)
         }
         runCatching {
             manager.registerService(info, NsdManager.PROTOCOL_DNS_SD, object : NsdManager.RegistrationListener {
@@ -296,6 +298,19 @@ object ThorLinkTv {
                 sendVolume()
             }
             "frames" -> { client.miniFrames = message.optBoolean("on", true); startFrames() }
+            // Another Nuvio TV Thor at home keeping your Nuvitar in step.
+            "nuvitarPeer" -> com.nuvio.tv.thor.avatar.NuvitarSync.onPeer(message)?.let { client.send(it) }
+            // The Thor checking in: what you watched on it, then your Nuvitar back.
+            "nuvitarSync" -> {
+                val finished = message.optJSONArray("finished")?.let { a ->
+                    (0 until a.length()).mapNotNull { a.optJSONObject(it) }.map { f ->
+                        Triple(f.optString("key"), f.optBoolean("episode"), f.optString("show").ifBlank { null })
+                    }.filter { it.first.isNotBlank() }
+                }.orEmpty()
+                com.nuvio.tv.thor.avatar.AvatarStore.creditRemote(message.optInt("minutes"), finished)
+                client.send(JSONObject().put("t", "nuvitarSyncAck").put("batch", message.optString("batch")))
+                client.send(me())
+            }
             "snapshot" -> snapshot(client, message.optInt("w", 640))
             "play" -> play(message)
             "cmd" -> command(message)

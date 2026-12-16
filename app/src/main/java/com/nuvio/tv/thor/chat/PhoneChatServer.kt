@@ -298,7 +298,7 @@ let first=true;
 async function poll(){try{const s=await q('/api/state?since='+since);settings=s.settings;me=s.me;
 if(!s.inParty){log.innerHTML='<div class="empty">Join or start a Watch Together party on the TV to chat.</div>';since=0}
 s.messages.forEach(m=>{add(m,!first);since=Math.max(since,m.at)});first=false;render()}catch(e){}setTimeout(poll,1500)}
-async function pollRoom(){try{room=await q('/api/room');el('title').textContent=room.title||'Watch Together';drawPeople();window.nuvitar.onRoom&&window.nuvitar.onRoom(room)}catch(e){}setTimeout(pollRoom,4000)}
+async function pollRoom(){try{room=await q('/api/room');el('title').textContent=room.title||'Watch Together';drawPeople();if(typeof markStages==='function')markStages();window.nuvitar.onRoom&&window.nuvitar.onRoom(room)}catch(e){}setTimeout(pollRoom,4000)}
 async function send(t){t=(t||'').trim();if(!t)return;el('text').value='';await q('/api/send',{method:'POST',body:JSON.stringify({text:t})})}
 el('send').onclick=()=>send(el('text').value);
 el('text').addEventListener('keydown',e=>{if(e.key==='Enter')send(e.target.value)});
@@ -307,7 +307,7 @@ function tab(chat){el('tRoom').className=chat?'':'sel';el('tChat').className=cha
 document.documentElement.style.setProperty('--barh',el('bottom').offsetHeight+'px');if(chat)log.scrollTop=log.scrollHeight}
 el('tRoom').onclick=()=>tab(false);el('tChat').onclick=()=>tab(true);
 const ST={Ready:'Watching',Loading:'Loading…',Buffering:'Buffering…',Behind:'Catching up',Browsing:'Browsing'};
-window.statusOf=m=>[m.level?'Lv '+m.level:'',ST[m.status]||''].filter(Boolean).join(' · ');
+window.statusOf=m=>[m.level?'Lv '+m.level:'',m.title||'',ST[m.status]||''].filter(Boolean).join(' · ');
 let shown3d=new Set();
 function drawPeople(){const box=el('people');box.innerHTML='';const n=el('note');
 if(!room.inParty){n.textContent='Join or start a Watch Together party on the TV. Everyone in it shows up here.';return}
@@ -325,12 +325,15 @@ if(v===''){b.style.visibility='hidden'}if(settings[key]===v)b.className='on';b.o
 function render(){opts('pos',P,'position');opts('av',AV,'avatars');opts('size',SZ,'size');opts('fade',FD,'fadeSeconds');opts('en',EN,'enabled')}
 el('opts').onclick=()=>{el('sheet').style.display='block';render()};
 el('done').onclick=()=>el('sheet').style.display='none';
-const STAGES=[['white','White Stage',1],['theater','Movie Theater',0],['rooftop','Rooftop at Night',0],['beach','Sunset Beach',0],['arcade','Neon Arcade',0],['livingroom','Living Room',0],['space','Deep Space',0],['campfire','Campfire',0],['snow','Snow Day',1],['midnight','Midnight',0],['sky','Sky',1],['mint','Mint',1],['peach','Peach',1],['lavender','Lavender',1],['rose','Rose',1],['gold','Gold',1]];
+const STAGES=[['white','White Stage',1],['theater','Movie Theater',0],['rooftop','Rooftop at Night',0],['beach','Sunset Beach',0],['arcade','Neon Arcade',0],['livingroom','Living Room',0],['space','Deep Space',0],['campfire','Campfire',0],['snow','Snow Day',1],['holiday','Holiday Lights',0],['midnight','Midnight',0],['sky','Sky',1],['mint','Mint',1],['peach','Peach',1],['lavender','Lavender',1],['rose','Rose',1],['gold','Gold',1]];
 let stageId='white';try{stageId=localStorage.getItem('nuvitarStage')||'white'}catch(e){}
-function setStage(id){const st=STAGES.find(x=>x[0]===id)||STAGES[0];stageId=st[0];try{localStorage.setItem('nuvitarStage',stageId)}catch(e){}
+const REWARD_STAGES=['holiday','snow','space','arcade','campfire','rooftop','beach','gold'];
+const stageLocked=id=>REWARD_STAGES.includes(id)&&room&&room.unlocked&&!room.unlocked.includes('stage:'+id);
+function setStage(id){if(stageLocked(id))return;const st=STAGES.find(x=>x[0]===id)||STAGES[0];stageId=st[0];try{localStorage.setItem('nuvitarStage',stageId)}catch(e){}
   el('room').style.backgroundImage='url(/nuvitar/stages/'+stageId+'.jpg?k='+k+')';el('room').classList.toggle('light',!!st[2]);el('stageBtn').textContent='Stage · '+st[1]+' ▾';
-  [...el('sgrid').children].forEach(b=>b.classList.toggle('on',b.dataset.id===stageId))}
-STAGES.forEach(([id,label])=>{const b=document.createElement('button');b.dataset.id=id;b.style.backgroundImage='url(/nuvitar/stages/'+id+'.jpg?k='+k+')';b.innerHTML='<span>'+label+'</span>';b.onclick=()=>setStage(id);el('sgrid').appendChild(b)});
+  markStages()}
+function markStages(){[...el('sgrid').children].forEach(b=>{b.classList.toggle('on',b.dataset.id===stageId);const l=stageLocked(b.dataset.id);b.style.opacity=l?0.45:1;b.querySelector('span').textContent=(l?'🔒 ':'')+b.dataset.label})}
+STAGES.forEach(([id,label])=>{const b=document.createElement('button');b.dataset.id=id;b.dataset.label=label;b.style.backgroundImage='url(/nuvitar/stages/'+id+'.jpg?k='+k+')';b.innerHTML='<span>'+label+'</span>';b.onclick=()=>setStage(id);el('sgrid').appendChild(b)});
 el('stageBtn').onclick=()=>{el('stages').style.display='block'};el('sdone').onclick=()=>{el('stages').style.display='none'};
 setStage(stageId);
 tab(false);poll();pollRoom();

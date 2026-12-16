@@ -30,6 +30,12 @@ data class AvatarProfile(
     val parties: Int = 0,
     val streakDays: Int = 0,
     val bestStreak: Int = 0,
+    /** Rewards bought in the Cred Store (ids from NuvitarRewards). */
+    val owned: Set<String> = emptySet(),
+    /** The badge whose title shows under your name. */
+    val titleBadge: String? = null,
+    /** When the Nuvitar was last changed (for keeping two TVs in step). */
+    val bodyAt: Long = 0L,
 ) {
     val level: Int get() = AvatarStore.levelFor(xp)
     val screenCred: Int get() = badges.keys.sumOf { id -> AvatarStore.badge(id)?.cred ?: 0 } + (level - 1) * 5
@@ -139,6 +145,9 @@ object AvatarStore {
             parties = json.optInt("parties"),
             streakDays = json.optInt("streakDays"),
             bestStreak = json.optInt("bestStreak"),
+            owned = set("owned"),
+            titleBadge = json.optString("titleBadge").ifBlank { null },
+            bodyAt = json.optLong("bodyAt"),
         )
     }
 
@@ -154,6 +163,9 @@ object AvatarStore {
             .put("parties", profile.parties)
             .put("streakDays", profile.streakDays)
             .put("bestStreak", profile.bestStreak)
+            .put("owned", JSONArray(profile.owned.toList()))
+            .put("bodyAt", profile.bodyAt)
+        profile.titleBadge?.let { json.put("titleBadge", it) }
         profile.look?.let { json.put("look", it.toJson()) }
         profile.body?.let { json.put("body", it.toJson()) }
         profile.face?.let { json.put("face", it) }
@@ -170,6 +182,12 @@ object AvatarStore {
         if (after.level > before.level) {
             push(Unlock("Level ${after.level}", titleFor(after.level), 5, level = after.level))
         }
+        // Rewards that a level, a badge or a purchase just opened up.
+        val opened = NuvitarRewards.unlockedIds(after) - NuvitarRewards.unlockedIds(before).toSet()
+        opened.mapNotNull { NuvitarRewards.reward(it) }.forEach { r ->
+            push(Unlock("New ${r.kind.label.lowercase()}: ${r.name}", "Ready in your Nuvitar studio", 0))
+        }
+        NuvitarSync.changed()
         com.nuvio.tv.thor.ThorLinkTv.onAvatarChanged()
     }
 
@@ -192,8 +210,80 @@ object AvatarStore {
     /** Saves the 3D avatar; [face] is its head shot, once drawn. */
     fun saveBody(body: Avatar3DLook, face: String?) = update { p ->
         val first = p.look == null && p.body == null
-        p.copy(body = body, face = face ?: p.face.takeIf { p.body == body }).let { if (first) grant(it, "avatar") else it }
+        p.copy(body = body, face = face ?: p.face.takeIf { p.body == body }, bodyAt = if (p.body == body) p.bodyAt else System.currentTimeMillis())
+            .let { if (first) grant(it, "avatar") else it }
     }
+
+    /** Buys a Cred Store reward; false when it isn't for sale or you can't afford it. */
+    fun buy(id: String): Boolean {
+        val r = NuvitarRewards.reward(id) ?: return false
+        val p = profile.value
+        val cost = r.cost ?: return false
+        if (id in p.owned || NuvitarRewards.balance(p) < cost) return false
+        update { it.copy(owned = it.owned + id) }
+        return true
+    }
+
+    /** Shows an earned badge's title under your name (null: your level title). */
+    fun setTitle(badgeId: String?) = update { it.copy(titleBadge = badgeId?.takeIf { b -> b in it.badges }) }
+
+    /** The title under your name. */
+    fun displayTitle(p: AvatarProfile = profile.value): String = p.titleBadge?.let { badge(it)?.title } ?: titleFor(p.level)
+
+    /**
+     * Another TV's copy of this profile (or the Thor's watching): keeps both in step. Counters take the higher number,
+     * badges, shows, friends and purchases are combined, and the newer Nuvitar wins.
+     */
+    fun mergeRemote(j: JSONObject) = update { p ->
+        fun set(key: String): Set<String> = j.optJSONArray(key)?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }.orEmpty()
+        val theirBadges = j.optJSONObject("badges")?.let { b -> b.keys().asSequence().associateWith { b.optLong(it) } }.orEmpty()
+        val badges = (p.badges.keys + theirBadges.keys).associateWith { k -> listOfNotNull(p.badges[k], theirBadges[k]).min() }
+        val theirBodyAt = j.optLong("bodyAt")
+        val theirs = Avatar3DLook.fromJson(j.optJSONObject("body"))
+        val takeBody = theirs != null && theirBodyAt > p.bodyAt
+        p.copy(
+            xp = maxOf(p.xp, j.optLong("xp")),
+            minutes = maxOf(p.minutes, j.optLong("minutes")),
+            episodes = maxOf(p.episodes, j.optInt("episodes")),
+            movies = maxOf(p.movies, j.optInt("movies")),
+            parties = maxOf(p.parties, j.optInt("parties")),
+            streakDays = maxOf(p.streakDays, j.optInt("streakDays")),
+            bestStreak = maxOf(p.bestStreak, j.optInt("bestStreak")),
+            badges = badges,
+            shows = (p.shows + set("shows")).toList().takeLast(500).toSet(),
+            partyMates = p.partyMates + set("partyMates"),
+            owned = p.owned + set("owned"),
+            titleBadge = if (takeBody) j.optString("titleBadge").ifBlank { null } ?: p.titleBadge else p.titleBadge,
+            body = if (takeBody) theirs else p.body,
+            face = if (takeBody) j.optString("face").ifBlank { null } ?: p.face else p.face,
+            bodyAt = maxOf(p.bodyAt, theirBodyAt),
+        )
+    }
+
+    /** The whole profile as JSON (for another TV). */
+    fun fullJson(): JSONObject {
+        val p = profile.value
+        return JSONObject()
+            .put("xp", p.xp).put("minutes", p.minutes).put("episodes", p.episodes).put("movies", p.movies)
+            .put("parties", p.parties).put("streakDays", p.streakDays).put("bestStreak", p.bestStreak)
+            .put("badges", JSONObject(p.badges as Map<*, *>))
+            .put("shows", JSONArray(p.shows.toList().takeLast(500)))
+            .put("partyMates", JSONArray(p.partyMates.toList()))
+            .put("owned", JSONArray(p.owned.toList()))
+            .put("bodyAt", p.bodyAt)
+            .apply { p.titleBadge?.let { put("titleBadge", it) } }
+            .apply { p.body?.let { put("body", it.toJson()) } }
+            .apply { p.face?.let { put("face", it) } }
+    }
+
+    /** Watching done on the Thor (sent over the link): counts like watching here. */
+    fun creditRemote(minutes: Int, finished: List<Triple<String, Boolean, String?>>) {
+        repeat(minutes.coerceIn(0, 24 * 60)) { minuteWatched() }
+        finished.take(50).forEach { (key, episode, show) ->
+            if (finishedRemote.add(key)) finished(episode, show)
+        }
+    }
+    private val finishedRemote = HashSet<String>()
 
     val hasAvatar: Boolean get() = profile.value.let { it.body != null || it.look != null }
 
@@ -331,12 +421,14 @@ object AvatarStore {
         val p = profile.value
         return JSONObject()
             .put("level", p.level)
-            .put("title", titleFor(p.level))
             .put("xp", p.xp)
             .put("nextLevelXp", xpForLevel(p.level + 1))
             .put("levelXp", xpForLevel(p.level))
             .put("cred", p.screenCred)
             .put("badges", p.badges.size)
+            .put("balance", NuvitarRewards.balance(p))
+            .put("title", displayTitle(p))
+            .put("unlocked", JSONArray(NuvitarRewards.unlockedIds(p)))
             .apply { p.look?.let { put("look", it.toJson()) } }
             .apply { p.body?.let { put("body", it.toJson()) } }
             .apply { p.face?.let { put("face", it) } }

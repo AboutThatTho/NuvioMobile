@@ -40,7 +40,7 @@ import kotlinx.serialization.json.jsonObject
  * ("thor_avatar"), which other Nuvio apps ignore; people without it are shown with their profile picture.
  */
 object PartyAvatars {
-    data class Seen(val look: AvatarLook?, val level: Int?, val body: Avatar3DLook? = null)
+    data class Seen(val look: AvatarLook?, val level: Int?, val body: Avatar3DLook? = null, val title: String? = null)
 
     val members = MutableStateFlow<Map<String, Seen>>(emptyMap())
 
@@ -52,6 +52,7 @@ object PartyAvatars {
             profile.look?.let { put("look", kotlinx.serialization.json.Json.parseToJsonElement(it.toJson().toString())) }
             profile.body?.let { put("body", kotlinx.serialization.json.Json.parseToJsonElement(it.toJson().toString())) }
             put("level", JsonPrimitive(profile.level))
+            put("title", JsonPrimitive(AvatarStore.displayTitle(profile)))
         }
         return JsonObject(presence + ("thor_avatar" to extra))
     }
@@ -64,7 +65,8 @@ object PartyAvatars {
         val look = AvatarLook.fromJsonString(extra["look"]?.toString())
         val level = (extra["level"] as? JsonPrimitive)?.intOrNull
         val body = Avatar3DLook.fromJsonString(extra["body"]?.toString())
-        members.value = members.value + (id to Seen(look, level, body))
+        val title = (extra["title"] as? JsonPrimitive)?.contentOrNull
+        members.value = members.value + (id to Seen(look, level, body, title))
     }
 }
 
