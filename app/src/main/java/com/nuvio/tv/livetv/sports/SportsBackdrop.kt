@@ -18,19 +18,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * The Sports pages' background: a two-colour glow (as on Home's Apps row, but at full strength) in the highlighted
  * game's two team colours; on Tables in the highlighted team's colour; with no game, in the theme's colours.
- * Each glow is painted once into a half-size picture (full-screen gradients every frame were ~100 ms a frame on the
- * Onn), and a change cross-fades from the old picture to the new one. The video window paints its rounded corners
+ * Each glow is painted once, off the main thread, into a quarter-size picture (full-screen gradients every frame
+ * were ~100 ms a frame on the Onn); drawing only copies it, and a change cross-fades from the old picture to the new. The video window paints its rounded corners
  * from the same pictures ([drawAt]).
  */
 @Stable
@@ -38,12 +41,21 @@ internal class SportsBackdropPainter {
     private var current by mutableStateOf<Pair<Color, Color>?>(null)
     private var previous by mutableStateOf<Pair<Color, Color>?>(null)
     private val fade = Animatable(1f)
+    // Only touched on the main thread; pictures are painted elsewhere and put in here when done.
     private val pictures = LinkedHashMap<Pair<Color, Color>, ImageBitmap>()
     private var pictureSize = IntSize.Zero
 
-    /** Shows the glow in [style]'s two colours (left, right), fading from what was there. */
+    /**
+     * Shows the glow in [style]'s two colours (left, right), fading from what was there. Its picture is painted
+     * off the main thread first, so no frame waits on it, and nothing is redrawn until it's ready.
+     */
     suspend fun show(style: Pair<Color, Color>) {
         if (style == current) return
+        val size = pictureSize
+        if (size != IntSize.Zero && style !in pictures) {
+            val bmp = withContext(Dispatchers.Default) { paint(style, size) }
+            if (size == pictureSize) keep(style, bmp)
+        }
         if (current == null) { current = style; return }
         previous = current
         current = style
@@ -52,7 +64,7 @@ internal class SportsBackdropPainter {
         previous = null
     }
 
-    /** The background over a [w] x [h] area at this scope's origin (the whole screen). */
+    /** The background over a [w] x [h] area at this scope's origin (the whole screen): only copies pictures. */
     fun DrawScope.drawAt(w: Float, h: Float) {
         val size = IntSize(w.toInt().coerceAtLeast(1), h.toInt().coerceAtLeast(1))
         if (size != pictureSize) { pictures.clear(); pictureSize = size }
@@ -62,20 +74,33 @@ internal class SportsBackdropPainter {
         current?.let { drawImage(picture(it, size), dstSize = size, alpha = if (previous != null) alpha else 1f) }
     }
 
-    private fun DrawScope.picture(style: Pair<Color, Color>, size: IntSize): ImageBitmap = pictures.getOrPut(style) {
-        if (pictures.size >= MAX_PICTURES) pictures.remove(pictures.keys.first())
-        val bw = (size.width / 2).coerceAtLeast(1)
-        val bh = (size.height / 2).coerceAtLeast(1)
-        ImageBitmap(bw, bh).also { bmp ->
-            CanvasDrawScope().draw(this, LayoutDirection.Ltr, Canvas(bmp), Size(bw.toFloat(), bh.toFloat())) {
-                drawSportsGlow(style.first, style.second, bw.toFloat(), bh.toFloat())
-            }
-        }
+    // Painted here only the first time, before the screen's size is known, or after it changes.
+    private fun picture(style: Pair<Color, Color>, size: IntSize): ImageBitmap =
+        pictures[style] ?: paint(style, size).also { keep(style, it) }
+
+    private fun keep(style: Pair<Color, Color>, bmp: ImageBitmap) {
+        pictures.remove(style)
+        while (pictures.size >= MAX_PICTURES) pictures.remove(pictures.keys.first())
+        pictures[style] = bmp
     }
 
     private companion object {
         const val FADE_MS = 450
-        const val MAX_PICTURES = 8
+        // The current and last glows, and a couple more for moving back and forth along a row.
+        const val MAX_PICTURES = 4
+        // A quarter of the screen each way: the glow has no edges, so it looks the same scaled up.
+        const val SCALE = 4
+
+        /** A [size] picture of the glow, at 1/[SCALE] size. Safe off the main thread (a picture of its own). */
+        fun paint(style: Pair<Color, Color>, size: IntSize): ImageBitmap {
+            val bw = (size.width / SCALE).coerceAtLeast(1)
+            val bh = (size.height / SCALE).coerceAtLeast(1)
+            return ImageBitmap(bw, bh).also { bmp ->
+                CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bmp), Size(bw.toFloat(), bh.toFloat())) {
+                    drawSportsGlow(style.first, style.second, bw.toFloat(), bh.toFloat())
+                }
+            }
+        }
     }
 }
 
