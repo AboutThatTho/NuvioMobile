@@ -111,7 +111,8 @@ Read this first; the rest of the Handoff below is from Dec 9 and is kept as hist
 no longer the work branch).
 
 - **Branch:** `1.2.6`, pushed. Commit and push there only. `1.2.6-splits` is retired (same code); leave it on
-  GitHub unless the owner asks to delete it.
+  GitHub unless the owner asks to delete it. `dev` was merged in on Dec 15 (`2d6dfa476`); if `dev` gets new commits,
+  merge it in again, putting changes to files split on `1.2.6` where that code now lives.
 - **What we're doing:** Step 6, moving the whole app to Nuvio's stock theme (`docs/THEME.md`, owner's decision,
   no exceptions). Done: every long-press menu (`NuvioMenuDialog`), the pop-up frames (`LiveDialog`, `SportsDialog`),
   the launcher's own panels, and the theme-token pass on **Sports** (no written-out text sizes or colours left).
@@ -1557,6 +1558,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | - | `dev` merged into `1.2.6` (16 commits: OneTube and Music new links when YouTube refuses one, new README); 5,796 tests | `2d6dfa476` |
 | 2026-12-15 | 6 | Launcher app tiles: ring over neighbours, hidden app's ring whole, focus after hiding an app, hidden badges in pills and circles | this push |
 | 2026-12-15 | 6 | Sports background: team-colour glow, painted off the main thread | `7203db2ea` to `f6270a63e` |
 | 2026-12-15 | 6 | Sports on Nuvio's type scale and colours (`SportsType`, `SportsLook`); baseline lowered | `3df4b4abc` to `efb5815bd` |
