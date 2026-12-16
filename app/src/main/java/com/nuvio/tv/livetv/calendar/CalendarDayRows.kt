@@ -194,7 +194,8 @@ private fun WideCard(
     now: Long,
     st: CalendarLiveStatus,
     modifier: Modifier = Modifier,
-    width: Dp = CARD_W,
+    /** Home's wide card size, so Calendar, Sports and Home cards match. */
+    width: Dp = com.nuvio.tv.livetv.ui.rememberHomeWideCardSize().width,
     /** One line under the card (the month's strip is short on room). */
     compactCaption: Boolean = false,
     /** Width divided by height of the picture (shows and movies). */
