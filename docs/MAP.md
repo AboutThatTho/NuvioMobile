@@ -665,6 +665,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/player/autosync
 
 - `AutoSyncLocalAlignment.kt`: AutoSyncLocalAlignment
+- `AutoSyncModels.kt`: AutoSyncSearchDiagnostics, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
 - `AutoSyncProgressivePolicy.kt`: AutoSyncSubtitleKey, AutoSyncContentDigest, AutoSyncProgressiveProposal, AutoSyncProposalSignature, AutoSyncUpgradeDecision, AutoSyncFinalStatus, AutoSyncProgressivePolicy
 - `AutoSyncProgressiveSession.kt`: AutoSyncProgressiveMetrics, AutoSyncSessionSummary, AutoSyncProgressiveSession
 - `AutoSyncReferencePrepare.kt`: prepareIndexedReferences(), prepareIndexedReferencesOnWorker(), filterOutliersAndDeduplicate()
@@ -2965,7 +2966,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncSyncedLabel.kt`: AutoSyncState, AutoSyncVia, AutoSyncSegment, AutoSyncDetails, toAutoSyncDetails(), AutoSyncSyncedSubtitle, AutoSyncedChip(), AutoSyncStatusIndicator()
 - `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimingEdit, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
 - `AutoSyncTimelineTimeMapper.kt`: AutoSyncTimelineTimeMapper
-- `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncSearchDiagnostics, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
+- `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
 
