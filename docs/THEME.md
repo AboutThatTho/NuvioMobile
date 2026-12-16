@@ -42,8 +42,8 @@ What counts as a menu: long-press (hold OK) menus, options and "⋯" menus, cont
 episode, app or row. Episode options is upstream's own full-screen overlay and stays as upstream draws it.
 
 What isn't: settings pages (Nuvio's settings rows), confirmations, text entry and forms (`NuvioDialog`), and
-full-screen pickers. The launcher's own panels (Change icon, the phone setup) still use `LauncherPanel.kt`;
-they move to stock Nuvio in Step 6 like everything else. Don't use `LauncherPanel.kt` for anything new.
+full-screen pickers. The launcher's own panels (Change icon, the phone setup) are `NuvioDialog`s with
+`NuvioMenuRow` buttons; the old launcher panel look (`LauncherPanel.kt`) is gone.
 
 Menu rules:
 
