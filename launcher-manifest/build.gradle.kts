@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id("com.android.library") // Nuvio TV Thor: no version (AGP is already on the classpath from the root build)
 }
 
 // Nuvio TV Launcher: holds only the launcher's manifest entries and the two resources they use. The app depends on
