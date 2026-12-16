@@ -8,6 +8,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -52,6 +53,8 @@ internal object ThorAvatar {
         val look: AvatarLook?,
         /** The TV's head shot of your 3D avatar. */
         val face: androidx.compose.ui.graphics.ImageBitmap? = null,
+        /** Your full-body 3D avatar, drawn on the Thor too. */
+        val body: Avatar3DLook? = null,
         val level: Int,
         val title: String,
         val xp: Long,
@@ -66,6 +69,8 @@ internal object ThorAvatar {
     data class Unlock(val title: String, val subtitle: String, val cred: Int, val level: Int?)
 
     val me = MutableStateFlow<Me?>(null)
+    /** The big "you" panel on the top screen (tap your chip). */
+    val spotlight = MutableStateFlow(false)
     val unlocks = MutableStateFlow<List<Unlock>>(emptyList())
 
     fun onMe(m: JSONObject) {
@@ -77,6 +82,7 @@ internal object ThorAvatar {
                     android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
                 }.getOrNull()
             } ?: me.value?.face.takeIf { m.optString("face").isBlank() && m.has("body") },
+            body = Avatar3DLook.fromJson(m.optJSONObject("body")),
             level = m.optInt("level", 1),
             title = m.optString("title"),
             xp = m.optLong("xp"),
@@ -106,7 +112,9 @@ internal fun ThorAvatarChip(accent: Color) {
     val m = me ?: return
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.35f)).padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.35f))
+            .clickable { ThorAvatar.spotlight.value = !ThorAvatar.spotlight.value }
+            .padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
     ) {
         Box(Modifier.size(30.dp).clip(CircleShape).background(accent.copy(alpha = 0.3f))) {
             val face = m.face
@@ -145,6 +153,16 @@ internal fun ThorUnlockToast() {
             exit = slideOutVertically(tween(300)) { it } + fadeOut(tween(300)),
         ) {
             val unlock = current ?: return@AnimatedVisibility
+            val body = me?.body
+            Row(verticalAlignment = Alignment.Bottom) {
+            if (body != null) {
+                Avatar3DView(
+                    looks = listOf(body),
+                    modifier = Modifier.size(width = 110.dp, height = 170.dp),
+                    yaw = 0.3f,
+                    onStage = { stage -> stage.play(if (unlock.level != null) "Wave" else "Interact") },
+                )
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -168,6 +186,71 @@ internal fun ThorUnlockToast() {
                 }
                 Spacer(Modifier.width(16.dp))
                 Text("+${unlock.cred} cred", color = Gold, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            }
+            }
+        }
+    }
+}
+
+
+/** Tap your chip on the top screen: you, full size in 3D, with your level, Screen Cred and badges. */
+@Composable
+internal fun ThorAvatarSpotlight() {
+    val open by ThorAvatar.spotlight.collectAsState()
+    val me by ThorAvatar.me.collectAsState()
+    val m = me
+    AnimatedVisibility(visible = open && m != null, enter = fadeIn(tween(250)), exit = fadeOut(tween(200))) {
+        val you = m ?: return@AnimatedVisibility
+        var stage by remember { mutableStateOf<AvatarStage?>(null) }
+        var yaw by remember { mutableStateOf(0.25f) }
+        LaunchedEffect(stage) { delay(300); stage?.play("Wave") }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Brush.horizontalGradient(listOf(Color(0xF2141A2C), Color(0xE60E1014))))
+                .clickable { ThorAvatar.spotlight.value = false },
+        ) {
+            Row(Modifier.fillMaxSize().padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                    val body = you.body
+                    if (body != null) {
+                        Avatar3DView(listOf(body), Modifier.fillMaxSize(), yaw = yaw, onStage = { stage = it })
+                    } else if (you.look != null) {
+                        Avatar(you.look, Modifier.size(width = 200.dp, height = 240.dp), mood = AvatarMood.Happy)
+                    }
+                }
+                Column(Modifier.weight(1f)) {
+                    Text("Level ${you.level}", color = Gold, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(you.title, color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(10.dp))
+                    Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.15f))) {
+                        Box(Modifier.fillMaxWidth(you.progress).fillMaxHeight().background(Gold))
+                    }
+                    Text("${you.xp - you.levelXp} / ${you.nextLevelXp - you.levelXp} XP to level ${you.level + 1}", color = Color(0xFFB4BAC4), fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+                    Spacer(Modifier.height(12.dp))
+                    Text("${you.cred} Screen Cred · ${you.badges} badges", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(18.dp))
+                    if (you.body != null) {
+                        Row {
+                            listOf("Wave" to "Wave", "Interact" to "Thumbs up", "Run" to "Run", "Roll" to "Roll").forEach { (anim, label) ->
+                                Text(
+                                    label,
+                                    color = Color.White,
+                                    fontSize = 13.sp,
+                                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.12f))
+                                        .clickable { stage?.play(anim) }.padding(horizontal = 12.dp, vertical = 7.dp),
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Row {
+                            Text("◀ Turn", color = Color.White, fontSize = 13.sp, modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.12f)).clickable { yaw -= 0.6f }.padding(horizontal = 12.dp, vertical = 7.dp))
+                            Text("Turn ▶", color = Color.White, fontSize = 13.sp, modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.12f)).clickable { yaw += 0.6f }.padding(horizontal = 12.dp, vertical = 7.dp))
+                        }
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Text("Change your avatar on Nuvio TV Thor (Avatar in the sidebar). Tap anywhere to close.", color = Color(0xFF8A919A), fontSize = 12.sp)
+                }
             }
         }
     }
