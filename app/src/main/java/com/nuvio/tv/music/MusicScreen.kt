@@ -1,10 +1,11 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -836,6 +836,8 @@ private fun MusicTopNavigation(
                 )
             )
     ) {
+        // The tabs leave room on the right for the card and the buttons, and slide over when a song appears.
+        val reserve by animateDpAsState(if (playback.song != null) MusicTopBarReserveWithCard else MusicTopBarReserve)
         Box(
             Modifier
                 .fillMaxWidth()
@@ -850,14 +852,19 @@ private fun MusicTopNavigation(
                 onOpenIntegrations = onOpenIntegrations,
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
-                // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
-                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
+                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = reserve) else Modifier.align(Alignment.Center).padding(end = reserve)
             )
             Column(
                 modifier = Modifier.align(Alignment.CenterEnd),
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                // The card sits in the top right corner, as in Home's top bar.
+                MusicNowPlayingCard(
+                    playback = playback,
+                    onOpen = onOpenNowPlaying,
+                    onStop = onStopAndClear
+                )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -868,13 +875,6 @@ private fun MusicTopNavigation(
                         onClick = onOpenAccount
                     )
                     MusicSettingsButton(onClick = onOpenSettings)
-                }
-                if (playback.song != null) {
-                    NowPlayingChip(
-                        playback = playback,
-                        onClick = onOpenNowPlaying,
-                        onLongClick = onStopAndClear
-                    )
                 }
             }
         }
@@ -899,7 +899,7 @@ private fun MusicNavigationPill(
             .clip(shape)
             .background(MusicLook.surface.copy(alpha = 0.96f))
             .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
-            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier) // Fork
+            .horizontalScroll(rememberScrollState()) // Scrolls when the tabs don't fit beside the card and buttons
             .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp)

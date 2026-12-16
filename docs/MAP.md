@@ -553,7 +553,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `HomeMusicPill.kt`: HomeMusicPill()
-- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardButton()
+- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardHost(), NowPlayingCardButton()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()

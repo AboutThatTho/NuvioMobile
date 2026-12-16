@@ -96,13 +96,17 @@ D-pad and Back; Back returns focus where it came from.
 
 ## Mini player
 
-Music's mini player is `HomeNowPlayingCard` itself (reused, not copied): the same card, look and behaviour as in
-Home's top bar, in the **top right** of Music's top bar. It replaces `NowPlayingChip` and Revived's floating
-bottom pill.
+Music's mini player is Home's Now Playing card itself (reused, not copied): `NowPlayingCardHost`
+(`HomeNowPlayingCard.kt`), fed by Music's own player (`MusicNowPlayingCard`), so it shows whenever a song is loaded,
+paused or not. Same look and behaviour as in Home's top bar, in the **top right** of Music's top bar. It replaces
+Music's own chip and Revived's floating bottom pill. (`NowPlayingChip` stays for Home's fallback Music pill, shown
+when the Home card is switched off in Settings.)
 
-- Placed as on Home. If nothing else sits to its right in Music's top bar, it moves to the right edge.
-- Going between Home and Music, the card slides smoothly to its new place instead of jumping (offset animation
-  only, no relayout per frame). It never flickers or re-fades when both places show it.
+- Top right corner, the account and settings buttons under it. The tabs scroll and slide left to make room when a
+  song appears; with no song the buttons stay on the right edge.
+- Done: the card slides in from the right edge in Music. Not done: sliding between Home and Music as one element.
+  The two are separate screens, so that needs a shared-element transition in `NuvioNavHost`, which is over the size
+  cap and can't grow; it needs the host split first.
 - What a TV doesn't need is dropped: picture-in-picture, output picker, volume (the TV's own).
 - Lyrics and queue shortcuts: from Now Playing (OK on the card opens it).
 
@@ -178,8 +182,9 @@ Each phase is small commits that build and pass `gen_map.py --check` and `check_
       Nuvio's focus ring on the shared cards, rows and pills; `artworkColor()` (`ui/components`) and
       `MusicArtColors`; Now Playing's background and record take the cover's colour. New components (tall card,
       mood tile, stat card, pill tabs) come with the phase that first uses them, not ahead of it.
-- [ ] P2: shell: pill tabs (add New and Radio), Library chips, side-menu handoff on Left, `HomeNowPlayingCard` in
-      the top right with the slide between Home and Music; `NowPlayingChip` deleted.
+- [x] P2 (Dec 16): the card in the top right (`MusicNowPlayingCard` on the shared `NowPlayingCardHost`), tabs scroll
+      and make room for it. The side-menu handoff on Left (first tab) was already there. Moved to later phases: the
+      New and Radio tabs (P3, with their screens: a tab with no screen is a dead end) and Library chips (P6).
 - [ ] P2.5: pin BitChord's `shared` as a submodule, move our edits out, switch `com.music.bitchord` imports.
       Before P3, so the new screens are written against code that stays.
 - [ ] P3: Home (tall art-tinted card), New, Search and moods (mood tile), Radio. Home's hero still uses
