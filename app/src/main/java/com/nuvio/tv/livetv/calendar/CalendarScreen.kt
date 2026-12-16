@@ -67,7 +67,6 @@ internal val NoTeamColor = Color(0xFF3A4150)
 private enum class CalTab { UPCOMING, RECENT, AIRING, FOLLOWING, HIDDEN }
 private enum class CalKind { ALL, SHOWS, MOVIES, SPORTS, ON_TV }
 
-internal val CARD_W = 208.dp
 /** Holding Up/Down in the List view moves one row this often (ms). */
 internal const val HELD_ROW_MS = 180L
 internal const val HERO_H = 212
