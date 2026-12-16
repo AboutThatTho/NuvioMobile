@@ -100,6 +100,7 @@ internal fun MetaDetailsViewModel.toggleEpisodeWatched(video: Video) {
     val pendingKey = episodePendingKey(video)
     if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
 
+    seasonSelectionMode = seasonSelectionMode.afterEpisodeWatchedChange()
     viewModelScope.launch {
         _uiState.update {
             it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
@@ -145,6 +146,7 @@ internal fun MetaDetailsViewModel.markEpisodeRewatched(video: Video) {
     val pendingKey = episodePendingKey(video)
     if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
 
+    seasonSelectionMode = seasonSelectionMode.afterEpisodeWatchedChange()
     viewModelScope.launch {
         _uiState.update {
             it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
@@ -216,6 +218,7 @@ internal fun MetaDetailsViewModel.unmarkEpisodeRewatched(video: Video) {
     val pendingKey = episodePendingKey(video)
     if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
 
+    seasonSelectionMode = seasonSelectionMode.afterEpisodeWatchedChange()
     viewModelScope.launch {
         _uiState.update {
             it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
@@ -263,7 +266,7 @@ internal fun MetaDetailsViewModel.unmarkEpisodeRewatched(video: Video) {
 }
 internal fun MetaDetailsViewModel.markSeasonWatched(season: Int) {
     val meta = _uiState.value.meta ?: return
-    suppressSeasonAutoSwitch = true
+    seasonSelectionMode = SeasonSelectionMode.MANUAL
     viewModelScope.launch {
         val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
             _uiState.value.episodesForSeason.filter { it.season == season && it.episode != null }
@@ -307,7 +310,7 @@ internal fun MetaDetailsViewModel.markSeasonWatched(season: Int) {
 }
 internal fun MetaDetailsViewModel.markSeasonUnwatched(season: Int) {
     val meta = _uiState.value.meta ?: return
-    suppressSeasonAutoSwitch = true
+    seasonSelectionMode = SeasonSelectionMode.MANUAL
     viewModelScope.launch {
         val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
             _uiState.value.episodesForSeason.filter { it.season == season && it.episode != null }
@@ -379,6 +382,7 @@ internal fun MetaDetailsViewModel.markPreviousEpisodesWatched(video: Video) {
             return@launch
         }
 
+            seasonSelectionMode = seasonSelectionMode.afterEpisodeWatchedChange()
         val optimisticKeys = unwatched.map { it.season!! to it.episode!! }.toSet()
         _optimisticUnmarks -= optimisticKeys
         _optimisticMarks += optimisticKeys
@@ -404,7 +408,7 @@ internal fun MetaDetailsViewModel.markPreviousEpisodesWatched(video: Video) {
 }
 internal fun MetaDetailsViewModel.markPreviousSeasonsWatched(targetSeason: Int) {
     val meta = _uiState.value.meta ?: return
-    suppressSeasonAutoSwitch = true
+    seasonSelectionMode = SeasonSelectionMode.MANUAL
     viewModelScope.launch {
         val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
             _uiState.value.episodesForSeason.filter { it.season != null && it.season < targetSeason && it.season > 0 && it.episode != null }

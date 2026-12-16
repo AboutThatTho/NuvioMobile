@@ -167,7 +167,7 @@ internal fun MetaDetailsViewModel.updateNextToWatch(nextToWatch: NextToWatch) {
         if (state.nextToWatch == nextToWatch) return@update state
         val nextSeason = nextToWatch.nextSeason
         val meta = state.meta
-        val shouldSwitchSeason = !suppressSeasonAutoSwitch &&
+        val shouldSwitchSeason = seasonSelectionMode == SeasonSelectionMode.FOLLOW_PROGRESS &&
             nextSeason != null &&
             nextSeason != state.selectedSeason &&
             meta != null &&
@@ -284,7 +284,7 @@ internal fun MetaDetailsViewModel.observeWatchProgress() {
                 // For "other" type, videos lack season/episode.
                 // Build progress map by matching video IDs to their
                 // position in the meta video list.
-                watchProgressRepository.allProgress.map { allProgress ->
+                episodeSources.resolvedProfile { _ -> watchProgressRepository.allProgress }.map { (profileId, allProgress) ->
                     val meta = _uiState.value.meta
                     val videos = meta?.videos ?: emptyList()
                     val progressByVideoId = allProgress
@@ -298,14 +298,15 @@ internal fun MetaDetailsViewModel.observeWatchProgress() {
                             result[1 to (index + 1)] = progress
                         }
                     }
-                    result as Map<Pair<Int, Int>, WatchProgress>
+                    ProfileScoped(profileId, result as Map<Pair<Int, Int>, WatchProgress>)
                 }
             } else {
-                watchProgressRepository.getAllEpisodeProgress(cid)
+                episodeSources.episodeProgress(cid)
             }
         }
             .distinctUntilChanged()
-            .collectLatest { progressMap ->
+            .collectLatest { (profileId, progressMap) ->
+            episodeProgressProfileId = profileId
             _uiState.update { state ->
                 if (state.episodeProgressMap == progressMap) {
                     state
@@ -313,7 +314,7 @@ internal fun MetaDetailsViewModel.observeWatchProgress() {
                     state.copy(episodeProgressMap = progressMap)
                 }
             }
-            revalidateLocalWatchedEpisodesAgainstActiveProvider(progressMap)
+            revalidateLocalWatchedEpisodesAgainstActiveProvider(profileId, progressMap)
             // Recalculate next to watch when progress changes
             reevaluateSeriesWatchedBadge()
             calculateNextToWatch()
@@ -330,7 +331,13 @@ internal fun MetaDetailsViewModel.observeMovieResumeProgress() {
             .collectLatest { calculateNextToWatch() }
     }
 }
+/**
+ * Unmarks [profileId]'s locally watched episodes that the active provider's [providerProgressMap] does not
+ * have as completed. [providerProgressMap] was read for [profileId]; nothing runs once another profile is
+ * active, so one profile's episodes are never pruned by another profile's provider map.
+ */
 internal fun MetaDetailsViewModel.revalidateLocalWatchedEpisodesAgainstActiveProvider(
+    profileId: Int,
     providerProgressMap: Map<Pair<Int, Int>, WatchProgress>
 ) {
     if (itemType.equals("other", ignoreCase = true)) return
@@ -338,7 +345,7 @@ internal fun MetaDetailsViewModel.revalidateLocalWatchedEpisodesAgainstActivePro
     if (providerProgressMap.isEmpty()) return
     val hasCompletedEntries = providerProgressMap.values.any { it.isCompleted() }
     if (!hasCompletedEntries) return
-    val profileId = profileManager.activeProfileId.value
+    if (profileManager.activeProfileId.value != profileId) return
 
     viewModelScope.launch(Dispatchers.IO) {
         if (!watchProgressRepository.activeProviderOwnsCompletedHistoryProjection()) return@launch
@@ -371,16 +378,16 @@ internal fun MetaDetailsViewModel.observeWatchedEpisodes() {
     viewModelScope.launch {
         _effectiveContentId.flatMapLatest { cid ->
             combine(
-                watchedItemsPreferences.getWatchedEpisodesForContent(cid),
-                watchProgressRepository.getAllEpisodeProgress(cid),
+                episodeSources.watchedEpisodes(cid),
                 _uiState.map { it.meta?.videos }.distinctUntilChanged(),
-            ) { localWatched, progressMap, videos ->
+            ) { (profileId, episodes), videos ->
+                val (localWatched, progressMap) = episodes
                 val fromProgress = progressMap.filterValues { it.isCompleted() }.keys
                 val merged = (localWatched + fromProgress).toMutableSet()
                 // Remove optimistic unmarks — episodes the user just batch-unmarked
                 // that may still linger in localWatched/fromProgress briefly.
                 merged -= _optimisticUnmarks
-                if (videos.isNullOrEmpty()) return@combine merged
+                if (videos.isNullOrEmpty()) return@combine ProfileScoped(profileId, merged as Set<Pair<Int, Int>>)
                 for (video in videos) {
                     val s = video.season ?: continue
                     val e = video.episode ?: continue
@@ -395,11 +402,13 @@ internal fun MetaDetailsViewModel.observeWatchedEpisodes() {
                     )
                     if (isWatched) merged += key else merged -= key
                 }
-                merged as Set<Pair<Int, Int>>
+                ProfileScoped(profileId, merged as Set<Pair<Int, Int>>)
             }
         }
+            // With the profile: a switch to a profile with the same episodes still emits.
             .distinctUntilChanged()
-            .collectLatest { watchedSet ->
+            .collectLatest { (profileId, watchedSet) ->
+            watchedEpisodesProfileId = profileId
             _uiState.update { state ->
                 if (state.watchedEpisodes == watchedSet) {
                     state

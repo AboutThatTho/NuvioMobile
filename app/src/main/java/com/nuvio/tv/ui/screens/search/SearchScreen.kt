@@ -49,6 +49,8 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
+import com.nuvio.tv.ui.util.ImeTeardownKeyBypass
+import com.nuvio.tv.ui.util.imeTeardownKeyBypass
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
@@ -486,10 +488,18 @@ fun SearchScreen(
         pendingFocusMoveToResultsQuery = null
         pendingFocusMoveSawSearching = false
         pendingFocusMoveHadExistingSearchRows = false
-        viewModel.onEvent(SearchEvent.QueryChanged(nextQuery, cleared))
+        viewModel.onEvent(if (cleared) SearchEvent.ClearQuery else SearchEvent.QueryChanged(nextQuery))
         if (selectedSuggestion) {
             submitCurrentQuery(trimmedNextQuery)
         }
+    }
+    val handleQueryCleared: () -> Unit = {
+        backToFieldLatched = false
+        focusResults = false
+        pendingFocusMoveToResultsQuery = null
+        pendingFocusMoveSawSearching = false
+        pendingFocusMoveHadExistingSearchRows = false
+        viewModel.onEvent(SearchEvent.ClearQuery)
     }
     val submitRecentSearch: (String) -> Unit = { recentQuery ->
         val trimmedRecentQuery = recentQuery.trim()
@@ -610,9 +620,12 @@ fun SearchScreen(
         }
     }
 
+    val imeTeardownKeyBypass = remember { ImeTeardownKeyBypass() }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .imeTeardownKeyBypass(imeTeardownKeyBypass)
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN &&
                     keyEvent.nativeKeyEvent.keyCode in NAVIGATION_KEYS
@@ -694,10 +707,12 @@ fun SearchScreen(
                     searchFocusRequester = searchFocusRequester,
                     onSearchFieldFocusChanged = { focused ->
                         isSearchFieldFocused = focused
+                        imeTeardownKeyBypass.onTextFieldFocusChanged(focused)
                         if (focused) lastInputWasVoice = false
                     },
                     onVoiceFocusChanged = { focused -> if (focused) lastInputWasVoice = true },
                     onQueryChanged = handleQueryChanged,
+                    onQueryCleared = handleQueryCleared,
                     onSubmit = {
                         submitCurrentQuery(uiState.query.trim())
                     },

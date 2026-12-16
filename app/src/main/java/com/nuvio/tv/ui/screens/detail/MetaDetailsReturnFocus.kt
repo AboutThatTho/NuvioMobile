@@ -1,8 +1,15 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.navigation.DetailEntryEpisodeFocus
+
 import androidx.compose.ui.semantics.selected
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Video
+
+/** The episode Details opens on (Next Up from Home): matched by id, else by season and episode. */
+internal fun DetailEntryEpisodeFocus.resolveEpisode(videos: List<Video>): Video? =
+    videos.firstOrNull { videoId.isNotBlank() && it.id == videoId && it.season != null }
+        ?: videos.firstOrNull { it.season == season && it.episode == episode }
 
 internal data class DetailReturnEpisodeFocusRequest(
     val season: Int?,

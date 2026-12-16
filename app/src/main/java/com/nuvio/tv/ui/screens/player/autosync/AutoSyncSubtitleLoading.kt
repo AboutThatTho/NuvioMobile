@@ -24,11 +24,12 @@ internal suspend fun AutomaticSubtitleSync.loadSelectedSubtitle(
     languageHint: String? = null,
     downloadSemaphore: Semaphore? = null,
     parseSemaphore: Semaphore? = null,
+    bypassParsedCache: Boolean = false,
     episode: SubtitleEpisode? = null,
 ): LoadedSubtitle? {
     // A season pack can sit behind the same URL for every episode, so the episode is part of the key.
     val cacheKey = ParsedSubtitleCacheKey(url, stableHeaderIdentity(headers), episode)
-    if (rawBodyOverride == null) {
+    if (rawBodyOverride == null && !bypassParsedCache) {
         synchronized(parsedSubtitleCacheLock) {
             parsedSubtitleCache[cacheKey]
         }?.let { cached ->
@@ -148,8 +149,8 @@ internal suspend fun AutomaticSubtitleSync.awaitNearCompleteLiveReferences(
     val targetSpan = referenceSpanMs(target).coerceAtLeast(1L)
     val started = SystemClock.elapsedRealtime()
     var lastSignature = ""
-    var forcedFallback: List<ReferenceProfile> = emptyList()
     var lowDensityFallback: List<ReferenceProfile> = emptyList()
+    var forcedFallback: List<ReferenceProfile> = emptyList()
 
     while (true) {
         currentCoroutineContext().ensureActive()
@@ -158,13 +159,12 @@ internal suspend fun AutomaticSubtitleSync.awaitNearCompleteLiveReferences(
             .map { track -> track.copy(cues = deduplicateReferenceCues(track.cues)) }
 
         val profiles = prepared.map(::buildReferenceProfile)
-        val eligibleProfiles = profiles.filter { profile ->
-            profile.fullDialogueCandidate &&
-                profile.cueCount >= MIN_LIVE_REFERENCE_CUES &&
-                profile.spanMs.toDouble() / targetSpan.toDouble() >= MIN_LIVE_REFERENCE_SPAN_RATIO
-        }
         val ready = orderReferenceProfiles(
-            eligibleProfiles.filter { profile -> profile.fullDialogue },
+            profiles.filter { profile ->
+                profile.fullDialogue &&
+                    profile.cueCount >= MIN_LIVE_REFERENCE_CUES &&
+                    profile.spanMs.toDouble() / targetSpan.toDouble() >= MIN_LIVE_REFERENCE_SPAN_RATIO
+            },
         )
         val sparseReady = if (allowSparseLiveReference) {
             orderReferenceProfiles(
@@ -222,11 +222,11 @@ internal suspend fun AutomaticSubtitleSync.awaitNearCompleteLiveReferences(
     }
 
     if (lowDensityFallback.isNotEmpty()) {
-        val lowDensityKeys = lowDensityFallback.mapTo(hashSetOf()) { it.track.key }
+        val keys = lowDensityFallback.mapTo(hashSetOf()) { it.track.key }
         return ReferenceSelection(
             primary = lowDensityFallback.map { it.track.copy(cues = it.track.cues.toList()) },
             forcedFallback = forcedFallback
-                .filterNot { it.track.key in lowDensityKeys }
+                .filterNot { it.track.key in keys }
                 .map { it.track.copy(cues = it.track.cues.toList()) },
         )
     }

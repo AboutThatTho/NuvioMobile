@@ -474,10 +474,10 @@ internal fun HomeViewModel.persistLocalContinueWatchingMetadata(
         }
 
         if (nextUpSnapshot.isNotEmpty()) {
-            runCatching { cwEnrichmentCache.saveNextUpSnapshot(nextUpSnapshot, force = true) }
+            runCatching { cwEnrichmentCache.saveNextUpSnapshot(nextUpSnapshot, force = true, profileId = pipelineProfileId) }
         }
         if (inProgressSnapshot.isNotEmpty()) {
-            runCatching { cwEnrichmentCache.saveInProgressSnapshot(inProgressSnapshot, force = true) }
+            runCatching { cwEnrichmentCache.saveInProgressSnapshot(inProgressSnapshot, force = true, profileId = pipelineProfileId) }
         }
         val persistable = localItems.filter { it.hasRenderableMetadata() }
         if (persistable.isEmpty()) return@launch
@@ -493,7 +493,7 @@ internal fun HomeViewModel.persistLocalContinueWatchingMetadata(
         val stillVisible = persistable.filter { it.contentId in visibleContentIds }
         if (stillVisible.isEmpty()) return@launch
         runCatching {
-            watchProgressRepository.saveProgressBatch(stillVisible, syncRemote = false)
+            watchProgressRepository.saveProgressBatch(stillVisible, syncRemote = false, profileId = pipelineProfileId)
         }
     }
 }
@@ -512,7 +512,8 @@ internal fun extractImdbIdFromContentId(contentId: String): String? {
 }
 
 internal fun HomeViewModel.publishBadgeUpdate(
-    allWatchedEpisodes: Map<String, Set<Pair<Int, Int>>>
+    allWatchedEpisodes: Map<String, Set<Pair<Int, Int>>>,
+    pipelineProfileId: Int
 ) {
     val validatedNotFullyWatched = mutableSetOf<String>()
     val updatedFullyWatched = allWatchedEpisodes.keys
@@ -579,7 +580,7 @@ internal fun HomeViewModel.publishBadgeUpdate(
             put(contentId, Long.MAX_VALUE)
         }
     }
-    fullyWatchedSeriesIds.updateWithValidation(merged, allValidatedIds, revalidateAt)
+    fullyWatchedSeriesIds.updateWithValidation(merged, allValidatedIds, revalidateAt, profileId = pipelineProfileId)
 }
 
 internal fun String?.normalizeImageUrl(): String? = this

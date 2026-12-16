@@ -17,7 +17,6 @@ internal fun HomePosterOptionsDialog(
     title: String,
     isInLibrary: Boolean,
     isLibraryPending: Boolean,
-    showManageLists: Boolean,
     isWatched: Boolean,
     isWatchedPending: Boolean,
     onDismiss: () -> Unit,
@@ -25,6 +24,7 @@ internal fun HomePosterOptionsDialog(
     downloadLabel: Int,
     onDownload: (() -> Unit)?,
     onToggleLibrary: () -> Unit,
+    onManageLists: () -> Unit,
     onToggleWatched: () -> Unit,
     /** Live TV fork: On Demand cards can be taken off Home (or off Continue Watching). */
     onRemoveFromHome: (() -> Unit)? = null,
@@ -38,14 +38,11 @@ internal fun HomePosterOptionsDialog(
         onRemoveFromHome?.let { NuvioMenuRow(stringResource(removeLabel), onClick = it) }
         onDownload?.let { NuvioMenuRow(stringResource(downloadLabel), onClick = it) }
         NuvioMenuRow(
-            when {
-                showManageLists -> stringResource(R.string.library_manage_lists)
-                isInLibrary -> stringResource(R.string.hero_remove_from_library)
-                else -> stringResource(R.string.hero_add_to_library)
-            },
+            stringResource(if (isInLibrary) R.string.hero_remove_from_library else R.string.hero_add_to_library),
             enabled = !isLibraryPending,
             onClick = onToggleLibrary
         )
+        NuvioMenuRow(stringResource(R.string.library_manage_lists), onClick = onManageLists)
         NuvioMenuRow(
             stringResource(if (isWatched) R.string.hero_mark_unwatched else R.string.hero_mark_watched),
             enabled = !isWatchedPending,

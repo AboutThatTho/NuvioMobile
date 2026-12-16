@@ -140,13 +140,15 @@ fun FrameRateUtils.detectFrameRateFromNextLib(
 fun FrameRateUtils.detectFrameRateFromExtractor(
     context: Context,
     sourceUrl: String,
-    headers: Map<String, String> = emptyMap()
+    headers: Map<String, String> = emptyMap(),
+    isCancelled: () -> Boolean = NEVER_CANCELLED
 ): FrameRateDetection? {
     if (isResolveProxyUrl(sourceUrl)) {
         val embeddedResolveUrl = extractEmbeddedResolveUrl(sourceUrl)
         if (!embeddedResolveUrl.isNullOrBlank()) {
-            detectFrameRateWithExtractor(context, embeddedResolveUrl, headers)?.let { return it }
+            detectFrameRateWithExtractor(context, embeddedResolveUrl, headers, isCancelled = isCancelled)
+                ?.let { return it }
         }
     }
-    return detectFrameRateWithExtractor(context, sourceUrl, headers)
+    return detectFrameRateWithExtractor(context, sourceUrl, headers, isCancelled = isCancelled)
 }

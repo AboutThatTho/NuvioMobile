@@ -24,6 +24,19 @@ object FrameRateUtils {
     internal const val RESOLUTION_MATCH_MIN_SHORT_SIDE = 720
     internal val CLEAN_REFRESH_MULTIPLES = listOf(3f, 4f, 5f, 6f)
     internal const val REFRESH_ERROR_SLACK = 0.0001f
+    internal const val HLS_PLAYLIST_MAX_BYTES = 4L * 1024 * 1024
+    // fMP4 segments go through MediaExtractor timestamp sampling which needs ~50+ samples;
+    // at ~16 Mbps that is ~4s of video, so 2.5MB was not enough for high-bitrate streams.
+    internal const val HLS_SEGMENT_PROBE_MAX_BYTES = 8L * 1024 * 1024
+    internal const val HLS_INIT_SEGMENT_MAX_BYTES = 1024L * 1024
+    internal const val HLS_MAX_SEGMENTS_TO_PROBE = 3
+    internal const val HLS_TS_CHUNK_BYTES = 512L * 1024
+    internal const val HLS_TS_PES_TARGET_SAMPLES = 64
+    internal const val HLS_PROBE_PREFIX_FALLBACK_MAX_BYTES = 32L * 1024 * 1024
+    internal const val HLS_MIN_PES_SAMPLES = 40
+    internal const val HLS_MAX_PES_SAMPLES = 400
+    internal const val TS_PACKET_SIZE = 188
+    internal const val TS_SYNC_BYTE = 0x47
 
     data class DisplayModeSwitchResult(
         val appliedMode: Display.Mode

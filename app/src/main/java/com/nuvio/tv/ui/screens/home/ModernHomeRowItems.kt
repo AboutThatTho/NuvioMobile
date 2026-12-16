@@ -29,13 +29,18 @@ import com.nuvio.tv.ui.components.LocalLibraryMembershipLookup
 import com.nuvio.tv.LocalSidebarExpanded
 import kotlinx.coroutines.delay
 import com.nuvio.tv.ui.util.StableMap
-
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun ModernContinueWatchingRowItem(
     payload: ModernPayload.ContinueWatching,
+    rowKey: String,
+    itemIndex: Int,
     requester: FocusRequester,
-    isTargetItem: Boolean = false,
+    targetFocusStore: TargetFocusStore,
     cardWidth: Dp,
     imageHeight: Dp,
     blurUnwatchedEpisodes: Boolean,
@@ -50,27 +55,17 @@ internal fun ModernContinueWatchingRowItem(
     val item = payload.item
     val onClick = remember(item) { { onContinueWatchingClick(item) } }
     val onLongPress = remember(item) { { onShowOptions(item) } }
-    var focusEventId by remember { mutableIntStateOf(0) }
     var isCardFocused by remember { mutableStateOf(false) }
-    val latestOnFocused by rememberUpdatedState(onFocused)
+    val isCardFocusedRef = remember { booleanArrayOf(false) }
+    val latestOnFocused = rememberUpdatedState(onFocused)
 
-    LaunchedEffect(focusEventId, isCardFocused) {
-        if (focusEventId == 0 || !isCardFocused) return@LaunchedEffect
-        
-        // Update global focus state immediately so "self-claiming" logic in other items
-        // knows this item is now the one in charge.
-        latestOnFocused()
-
-        val targetEventId = focusEventId
-        delay(MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS)
-        if (!isCardFocused || focusEventId != targetEventId) return@LaunchedEffect
-    }
-
-    LaunchedEffect(isTargetItem) {
-        if (isTargetItem && !isCardFocused) {
-            runCatching { requester.requestFocus() }
-        }
-    }
+    FocusTargetClaimEffect(
+        store = targetFocusStore,
+        rowKey = rowKey,
+        index = itemIndex,
+        requester = requester,
+        isCardFocusedRef = isCardFocusedRef
+    )
 
     ContinueWatchingCard(
         item = item,
@@ -86,9 +81,10 @@ internal fun ModernContinueWatchingRowItem(
         modifier = modifier
             .focusRequester(requester)
             .onFocusChanged {
+                isCardFocusedRef[0] = it.isFocused
                 isCardFocused = it.isFocused
                 if (it.isFocused) {
-                    focusEventId += 1
+                    latestOnFocused.value()
                 }
             }
     )
@@ -99,8 +95,10 @@ internal fun ModernContinueWatchingRowItem(
 internal fun ModernCatalogRowItem(
     item: ModernCarouselItem,
     payload: ModernPayload,
+    rowKey: String,
+    itemIndex: Int,
     requester: FocusRequester,
-    isTargetItem: Boolean = false,
+    targetFocusStore: TargetFocusStore,
     useLandscapePosters: Boolean,
     alwaysShowLandscapeClearlogo: Boolean = false,
     showLabels: Boolean,
@@ -118,7 +116,6 @@ internal fun ModernCatalogRowItem(
     expandedTrailerPreviewUrl: () -> String?,
     expandedTrailerPreviewAudioUrl: () -> String?,
     isCatalogItemWatched: (MetaPreview) -> Boolean,
-    isFocusTarget: Boolean = false,
     onFocused: () -> Unit,
     onItemFocus: (MetaPreview) -> Unit,
     onPreloadAdjacentItem: () -> Unit,
@@ -128,7 +125,7 @@ internal fun ModernCatalogRowItem(
     onLongPress: () -> Unit,
     onBackdropInteraction: () -> Unit,
     onExpandedCatalogFocusKeyChange: (String?) -> Unit,
-    enrichedPreviews: State<StableMap<String, MetaPreview>>,
+    enrichedCardArtStore: EnrichedCardArtStore,
     modifier: Modifier = Modifier
 ) {
     val focusKey = when (payload) {
@@ -141,94 +138,118 @@ internal fun ModernCatalogRowItem(
     val isWatched = metaPreview?.let { isCatalogItemWatched(it) } ?: false
     val libraryMembershipLookup = LocalLibraryMembershipLookup.current.value
     val isInLibrary = metaPreview?.let { libraryMembershipLookup.contains(it.id, it.apiType) } ?: false
-    val enrichedMeta by remember {
-        derivedStateOf { (payload as? ModernPayload.Catalog)?.itemId?.let { enrichedPreviews.value.map[it] } }
+    val catalogItemId = (payload as? ModernPayload.Catalog)?.itemId
+    val enrichedArtState = if (catalogItemId != null) {
+        val state = remember(enrichedCardArtStore, catalogItemId) {
+            mutableStateOf(enrichedCardArtStore.currentArt(catalogItemId))
+        }
+        DisposableEffect(enrichedCardArtStore, catalogItemId) {
+            enrichedCardArtStore.register(catalogItemId, state)
+            onDispose { enrichedCardArtStore.unregister(catalogItemId, state) }
+        }
+        state
+    } else {
+        null
     }
-    val enrichedLogoUrl = enrichedMeta?.logo
-    val enrichedBackdropUrl = enrichedMeta?.backdropUrl
+    val enrichedArt = enrichedArtState?.value
+    val enrichedLogoUrl = enrichedArt?.logo
+    val enrichedBackdropUrl = enrichedArt?.backdropUrl
 
-    var focusEventId by remember { mutableIntStateOf(0) }
-    var isCardFocused by remember { mutableStateOf(false) }
-    val latestOnFocused by rememberUpdatedState(onFocused)
-    val latestOnItemFocus by rememberUpdatedState(onItemFocus)
-    val latestOnPreloadAdjacentItem by rememberUpdatedState(onPreloadAdjacentItem)
-    val latestOnCatalogSelectionFocused by rememberUpdatedState(onCatalogSelectionFocused)
+    val isCardFocusedRef = remember { booleanArrayOf(false) }
+    val isCardFocusedState = remember { mutableStateOf(false) }
+    val focusJobRef = remember { arrayOfNulls<Job>(1) }
+    val cardCoroutineScope = rememberCoroutineScope()
+    val latestItem = rememberUpdatedState(item)
+    val latestPayload = rememberUpdatedState(payload)
+    val latestFocusKey = rememberUpdatedState(focusKey)
+    val latestOnFocused = rememberUpdatedState(onFocused)
+    val latestOnItemFocus = rememberUpdatedState(onItemFocus)
+    val latestOnPreloadAdjacentItem = rememberUpdatedState(onPreloadAdjacentItem)
+    val latestOnCatalogSelectionFocused = rememberUpdatedState(onCatalogSelectionFocused)
 
-    // Bump focusEventId to re-trigger selection reporting.
-    //LaunchedEffect(focusKey, isTargetItem) {
-    //    if (isTargetItem && isCardFocused) {
-    //        focusEventId++
-    //    }
-    //}
-
-    LaunchedEffect(focusEventId, isCardFocused, focusKey) {
-        if (focusEventId == 0 || !isCardFocused) {
-            return@LaunchedEffect
-        }
-
-        // Update global focus state immediately so "self-claiming" logic in other items
-        // knows this item is now the one in charge.
-        latestOnFocused()
-
-        val targetEventId = focusEventId
-        delay(MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS)
-        if (!isCardFocused || focusEventId != targetEventId) {
-            return@LaunchedEffect
-        }
-
-        // Heavy "settled" work (trailers, enrichment) remains debounced.
-        item.metaPreview?.let { latestOnItemFocus(it) }
-        latestOnPreloadAdjacentItem()
-        when (payload) {
-            is ModernPayload.Catalog -> {
-                if (!payload.itemId.startsWith("__placeholder_")) {
-                    latestOnCatalogSelectionFocused(
-                        FocusedCatalogSelection(
-                            focusKey = focusKey,
-                            payload = payload
+    val scheduleSettledFocus = remember(cardCoroutineScope) {
+        {
+            focusJobRef[0]?.cancel()
+            focusJobRef[0] = cardCoroutineScope.launch {
+                delay(MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS)
+                if (!isCardFocusedRef[0]) return@launch
+                latestItem.value.metaPreview?.let { latestOnItemFocus.value(it) }
+                latestOnPreloadAdjacentItem.value()
+                when (val currentPayload = latestPayload.value) {
+                    is ModernPayload.Catalog -> {
+                        if (!currentPayload.itemId.startsWith("__placeholder_")) {
+                            latestOnCatalogSelectionFocused.value(
+                                FocusedCatalogSelection(
+                                    focusKey = latestFocusKey.value,
+                                    payload = currentPayload
+                                )
+                            )
+                        }
+                    }
+                    is ModernPayload.CollectionFolder -> {
+                        latestOnCatalogSelectionFocused.value(
+                            FocusedCatalogSelection(
+                                focusKey = latestFocusKey.value,
+                                payload = currentPayload
+                            )
                         )
-                    )
+                    }
+                    is ModernPayload.ContinueWatching, is ModernPayload.InstalledApp -> Unit
                 }
             }
-            is ModernPayload.CollectionFolder -> {
-                latestOnCatalogSelectionFocused(
-                    FocusedCatalogSelection(
-                        focusKey = focusKey,
-                        payload = payload
-                    )
-                )
-            }
-            is ModernPayload.ContinueWatching, is ModernPayload.InstalledApp -> Unit
         }
     }
 
-    LaunchedEffect(isTargetItem) {
-        if (isTargetItem && !isCardFocused) {
-            runCatching { requester.requestFocus() }
+    // Re-fire settled-focus callbacks when the focused slot swaps in place
+    // (e.g. a pinned loading placeholder replaced by real catalog data).
+    LaunchedEffect(focusKey) {
+        if (isCardFocusedRef[0]) {
+            latestOnFocused.value()
+            scheduleSettledFocus()
         }
     }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            focusJobRef[0]?.cancel()
+            focusJobRef[0] = null
+        }
+    }
+
+    FocusTargetClaimEffect(
+        store = targetFocusStore,
+        rowKey = rowKey,
+        index = itemIndex,
+        requester = requester,
+        isCardFocusedRef = isCardFocusedRef
+    )
 
     val suppressCardExpansionForHeroTrailer =
         effectiveAutoplayEnabled &&
                 trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.HERO_MEDIA_NO_EXPAND
     // Expansion is armed from a parent-level focusKey timer that can outlive real
-    // card focus (e.g. user moves left into the sidebar). Never show the expanded
-    // backdrop on a card that is not actually focused (#2815).
-    val effectiveBackdropExpanded by remember(isBackdropExpanded, suppressCardExpansionForHeroTrailer) {
-        derivedStateOf {
-            isCardFocused && isBackdropExpanded() && !suppressCardExpansionForHeroTrailer
+    // card focus (e.g. user moves left into the sidebar or onto a placeholder row).
+    // Checking isBackdropExpanded() first short-circuits non-candidate cards so
+    // ordinary focus moves still do not subscribe to or recompose on isCardFocusedState (#2815).
+    val effectiveBackdropExpanded = if (effectiveExpandEnabled && !suppressCardExpansionForHeroTrailer) {
+        val state = remember(isBackdropExpanded) {
+            derivedStateOf { isBackdropExpanded() && isCardFocusedState.value }
         }
+        state.value
+    } else {
+        false
     }
 
-    val isSidebarExpanded = LocalSidebarExpanded.current
     val playTrailerInExpandedCard =
         effectiveAutoplayEnabled &&
-            !isSidebarExpanded &&
-            isCardFocused &&
             trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD &&
-            effectiveBackdropExpanded
-    val trailerUrl = expandedTrailerPreviewUrl()
-    val trailerPreviewUrl = if (playTrailerInExpandedCard) trailerUrl else null
+            effectiveBackdropExpanded &&
+            !LocalSidebarExpanded.current
+    val trailerPreviewUrl = if (playTrailerInExpandedCard) {
+        expandedTrailerPreviewUrl()
+    } else {
+        null
+    }
     val trailerPreviewAudioUrl = if (playTrailerInExpandedCard) {
         expandedTrailerPreviewAudioUrl()
     } else {
@@ -272,15 +293,25 @@ internal fun ModernCatalogRowItem(
         enrichedLogoUrl = enrichedLogoUrl,
         enrichedBackdropUrl = enrichedBackdropUrl,
         focusRequester = requester,
-        onFocused = {
-            focusEventId += 1
+        onFocused = remember(scheduleSettledFocus) {
+            {
+                latestOnFocused.value()
+                scheduleSettledFocus()
+            }
         },
-        onFocusStateChanged = { focused ->
-            isCardFocused = focused
+        onFocusStateChanged = remember {
+            { focused: Boolean ->
+                isCardFocusedRef[0] = focused
+                isCardFocusedState.value = focused
+                if (!focused) {
+                    focusJobRef[0]?.cancel()
+                    focusJobRef[0] = null
+                }
+            }
         },
         onClick = {
-            latestOnFocused()
-            item.metaPreview?.let { latestOnItemFocus(it) }
+            onFocused()
+            item.metaPreview?.let { onItemFocus(it) }
             when (payload) {
                 is ModernPayload.Catalog -> {
                     if (!payload.itemId.startsWith("__placeholder_")) {

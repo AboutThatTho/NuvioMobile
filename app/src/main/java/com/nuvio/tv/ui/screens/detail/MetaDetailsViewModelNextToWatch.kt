@@ -12,9 +12,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.nuvio.tv.R
 
-internal fun MetaDetailsViewModel.selectSeason(season: Int) {
+internal fun MetaDetailsViewModel.selectEntryEpisodeSeason(season: Int) {
+    selectSeason(season, SeasonSelectionMode.ENTRY_EPISODE)
+}
+
+internal fun MetaDetailsViewModel.selectSeason(season: Int, mode: SeasonSelectionMode = SeasonSelectionMode.MANUAL) {
     val meta = _uiState.value.meta ?: return
-    suppressSeasonAutoSwitch = true
+    seasonSelectionMode = mode
     val episodes = getEpisodesForSeason(meta, season)
     _uiState.update {
         it.copy(
@@ -47,13 +51,23 @@ internal fun MetaDetailsViewModel.getEpisodesForSeason(meta: Meta, season: Int):
     return emptyList()
 }
 internal fun MetaDetailsViewModel.reevaluateSeriesWatchedBadge() {
+    val badge = currentSeriesWatchedBadge() ?: return
+    // The saved badge ids change once the profile is resolved and its ids are loaded, from the
+    // episodes as they are then; a newer call replaces this one.
+    seriesBadgeSync.sync { currentSeriesWatchedBadge() }
+    _uiState.update { state ->
+        if (state.isMovieWatched == badge.allWatched) state else state.copy(isMovieWatched = badge.allWatched)
+    }
+}
+
+/** The series' badge from the episodes Details shows now, or null when it is not a series with episodes. */
+internal fun MetaDetailsViewModel.currentSeriesWatchedBadge(): SeriesWatchedBadge? {
     val contentId = _effectiveContentId.value
-    val meta = _uiState.value.meta ?: return
-    val isSeries = isSeriesLikeType(meta.apiType)
-    if (!isSeries) return
+    val meta = _uiState.value.meta ?: return null
+    if (!isSeriesLikeType(meta.apiType)) return null
 
     val episodes = meta.watchableEpisodes()
-    if (episodes.isEmpty()) return
+    if (episodes.isEmpty()) return null
 
     val watchedEpisodes = _uiState.value.watchedEpisodes
     val progressMap = _uiState.value.episodeProgressMap
@@ -63,19 +77,14 @@ internal fun MetaDetailsViewModel.reevaluateSeriesWatchedBadge() {
         key in watchedEpisodes || progressMap[key]?.isCompleted() == true
     }
 
-    val current = watchedSeriesStateHolder.fullyWatchedSeriesIds.value
     val allIds = buildSet {
         add(contentId)
         meta.id.takeIf { it.isNotBlank() && it != contentId }?.let { add(it) }
         itemId.takeIf { it.isNotBlank() && it != contentId }?.let { add(it) }
     }
-    val updated = if (allWatched) current + allIds else current - allIds
-    if (updated != current) {
-        watchedSeriesStateHolder.updateWithValidation(updated, allIds)
-    }
-    _uiState.update { state ->
-        if (state.isMovieWatched == allWatched) state else state.copy(isMovieWatched = allWatched)
-    }
+    // Both inputs must come from one profile; until both have been read, the badge belongs to none.
+    val episodesProfileId = watchedEpisodesProfileId?.takeIf { it == episodeProgressProfileId }
+    return SeriesWatchedBadge(allIds, allWatched, episodesProfileId)
 }
 internal fun MetaDetailsViewModel.calculateNextToWatch() {
     refreshRewatchEpisodes()

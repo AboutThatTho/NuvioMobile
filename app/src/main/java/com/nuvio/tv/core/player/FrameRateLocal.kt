@@ -19,15 +19,18 @@ internal fun FrameRateUtils.allowMkvLocalTimestampSampling(file: java.io.File): 
 internal fun FrameRateUtils.detectFrameRateFromLocalFile(
     context: Context,
     file: java.io.File,
-    allowTimestampSampling: Boolean = true
+    allowTimestampSampling: Boolean = true,
+    isCancelled: () -> Boolean = NEVER_CANCELLED
 ): FrameRateDetection? {
+    if (isCancelled()) return null
     detectFrameRateWithNextLibFromLocalFile(context, file)?.let { return it }
 
     return detectFrameRateWithExtractor(
         context = context,
         sourceUrl = file.absolutePath,
         headers = emptyMap(),
-        allowTimestampSampling = allowTimestampSampling
+        allowTimestampSampling = allowTimestampSampling,
+        isCancelled = isCancelled
     )
 }
 internal fun FrameRateUtils.detectFrameRateWithNextLibFromLocalFile(
@@ -113,7 +116,8 @@ internal fun FrameRateUtils.detectFrameRateWithExtractor(
     context: Context,
     sourceUrl: String,
     headers: Map<String, String>,
-    allowTimestampSampling: Boolean = true
+    allowTimestampSampling: Boolean = true,
+    isCancelled: () -> Boolean = NEVER_CANCELLED
 ): FrameRateDetection? {
     val safeHeaders = headers
     val extractor = MediaExtractor()
@@ -171,6 +175,7 @@ internal fun FrameRateUtils.detectFrameRateWithExtractor(
         val targetSamples = 350 + ignoreSamples
 
         while (timestamps.size < targetSamples) {
+            if (isCancelled()) return null
             val ts = extractor.sampleTime
             if (ts < 0) break
             timestamps.add(ts)
@@ -249,9 +254,16 @@ internal fun FrameRateUtils.parseUriScheme(sourceUrl: String): String? {
         null
     }
     if (!fromUri.isNullOrBlank()) return fromUri
-    val schemeEnd = sourceUrl.indexOf("://")
-    if (schemeEnd <= 0) return null
-    return sourceUrl.substring(0, schemeEnd).lowercase(Locale.ROOT)
+    val colon = sourceUrl.indexOf(':')
+    if (colon <= 1) return null
+    val candidate = sourceUrl.substring(0, colon)
+    // RFC 3986 scheme = ALPHA *( ALPHA / DIGIT / "+" / "-" / "." )
+    if (!candidate[0].isLetter() ||
+        candidate.any { !it.isLetterOrDigit() && it != '+' && it != '-' && it != '.' }
+    ) {
+        return null
+    }
+    return candidate.lowercase(Locale.ROOT)
 }
 /** Host extraction that tolerates missing/stub Android Uri in JVM unit tests. */
 internal fun FrameRateUtils.parseUriHost(url: String): String {

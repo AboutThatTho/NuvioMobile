@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.domain.model.libraryToggleMessage
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
@@ -37,12 +38,7 @@ internal fun MetaDetailsViewModel.toggleLibrary() {
             }
             pendingDefaultLibraryToggle = null
             _uiState.update { it.copy(defaultLibraryTogglePending = false) }
-            val message = if (wasInLibrary || wasInWatchlist) {
-                localizedContext.getString(R.string.detail_removed_from_library)
-            } else {
-                localizedContext.getString(R.string.detail_added_to_library)
-            }
-            showMessage(message)
+            showMessage(localizedContext.libraryToggleMessage(wasInLibrary || wasInWatchlist, result.addedStatus))
         }.onFailure { error ->
             pendingDefaultLibraryToggle = null
             _uiState.update { it.copy(defaultLibraryTogglePending = false) }

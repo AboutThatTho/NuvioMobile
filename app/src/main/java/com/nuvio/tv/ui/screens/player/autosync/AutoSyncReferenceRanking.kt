@@ -27,9 +27,6 @@ internal suspend fun AutomaticSubtitleSync.evaluatePair(
         preparedTargetActivity ?: AutoSyncTimelineRetimer.prepareUnitActivity(target)
     val track = rankedReference.track
 
-    preflightHint?.let { hint ->
-    }
-
     val preparedReference = if (track.sampled) {
         null
     } else {
@@ -53,7 +50,38 @@ internal suspend fun AutomaticSubtitleSync.evaluatePair(
         return@withContext PairEvaluation(match = null)
     }
 
-    val match = TimelineRetimeMatch(track, timeline)
+        fun validate(result: AutoSyncTimelineRetimeResult) =
+            AutoSyncLocalAlignment.validate(track.cues, target, result, track.estimatedEndStartsMs) {
+                evaluationContext.ensureActive()
+            }
+        var checked = if (track.sampled) timeline else validate(timeline)
+        // A preflight delay can hide a small frame-rate difference (e.g. 23.976 vs 24.000)
+        // or local cue-start jitter/drift. Retry the full affine + DP path without delay-only
+        // shortcut whenever local starts contradict or leave a loose median residual.
+        val looseDelay = checked.alignmentSource == "delay-only-validated" &&
+            checked.medianGroupResidualMs > 175.0
+        if ((!checked.confident || looseDelay) && timeline.confident && !track.sampled) {
+            buildTimelineRetimeResult(
+                track, target, preparedReference, targetActivity,
+                delayOnlyEvidence = preflightEvidence,
+                allowPrecomputedDelayFastPath = false,
+                allowDelayOnly = false,
+                cancellationCheck = { evaluationContext.ensureActive() },
+            )?.let { retry ->
+                val refined = validate(retry)
+                val postDpResidual = outputMedianGroupResidualMs(track.cues, refined)
+                val improvedScale = refined.confident &&
+                    abs(refined.alignmentScale - 1.0) > 0.0005 &&
+                    refined.medianGroupResidualMs + 60.0 < checked.medianGroupResidualMs
+                val improvedOutput = refined.confident &&
+                    refined.targetCoverage >= checked.targetCoverage - 0.02 &&
+                    postDpResidual + 80.0 < checked.medianGroupResidualMs
+                if (!checked.confident || improvedScale || improvedOutput) {
+                    checked = refined
+                }
+            }
+        }
+        val match = TimelineRetimeMatch(track, checked)
 
     PairEvaluation(match = match)
 }
@@ -95,37 +123,12 @@ internal fun AutomaticSubtitleSync.reuseShiftEquivalentMatch(
                     originalEndTimeMs = targetCue.endTimeMs,
                 )
             },
+            edits = timeline.edits.map { it.copy(startMs = it.startMs + shiftMs) },
             alignmentInterceptMs =
                 timeline.alignmentInterceptMs -
                     timeline.alignmentScale * shiftMs.toDouble(),
         ),
     )
-}
-internal fun AutomaticSubtitleSync.deduplicateReferenceTracks(
-    referenceTracks: List<ReferenceTrack>,
-): List<ReferenceTrack> {
-    if (referenceTracks.size <= 1) return referenceTracks
-    return groupEquivalentReferenceTimelines(referenceTracks)
-        .mapNotNull { group ->
-            group.members.minWithOrNull(
-                compareBy<ReferenceTrack> { isSdhReferenceTrack(it) }
-                    .thenBy { it.key },
-            )
-        }
-}
-internal fun AutomaticSubtitleSync.promotePreferredReference(
-    rankedReferences: List<RankedReferenceCandidate>,
-    preferredReferenceKey: String?,
-): List<RankedReferenceCandidate> {
-    if (preferredReferenceKey == null || rankedReferences.size <= 1) return rankedReferences
-    val idx = rankedReferences.indexOfFirst { it.track.key == preferredReferenceKey }
-    if (idx <= 0) return rankedReferences
-    val out = ArrayList<RankedReferenceCandidate>(rankedReferences.size)
-    out += rankedReferences[idx]
-    for (i in rankedReferences.indices) {
-        if (i != idx) out += rankedReferences[i]
-    }
-    return out
 }
 internal fun AutomaticSubtitleSync.rankReferenceCandidates(
     target: List<SubtitleSyncCue>,

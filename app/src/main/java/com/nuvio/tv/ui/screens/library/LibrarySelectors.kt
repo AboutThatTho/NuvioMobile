@@ -112,7 +112,6 @@ internal fun LibraryViewModeRow(
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 internal fun LibrarySelectorsRow(
-    sourceMode: LibrarySourceMode,
     listTabs: List<LibraryListTab>,
     typeTabs: List<LibraryTypeTab>,
     sortOptions: List<LibrarySortOption>,
@@ -153,30 +152,22 @@ internal fun LibrarySelectorsRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            if (sourceMode != LibrarySourceMode.LOCAL) {
-                LibraryDropdownPicker(
-                    modifier = Modifier
-                        .weight(1f)
-                        .focusRequester(primaryFocusRequester),
-                    upFocusRequester = upFocusRequester,
-                    title = stringResource(R.string.library_filter_list),
-                    value = selectedListLabel,
-                    selectedValue = selectedListKey,
-                    expanded = expandedPicker == "list",
-                    options = listTabs.map { LibraryOption(it.localizedTitle(), it.key) },
-                    onExpandedChange = { onExpandedChange("list", it) },
-                    onSelect = { onSelectList(it.value) }
-                )
-            }
+            LibraryDropdownPicker(
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(primaryFocusRequester),
+                upFocusRequester = upFocusRequester,
+                title = stringResource(R.string.library_filter_list),
+                value = selectedListLabel,
+                selectedValue = selectedListKey,
+                expanded = expandedPicker == "list",
+                options = listTabs.map { LibraryOption(it.localizedTitle(), it.key) },
+                onExpandedChange = { onExpandedChange("list", it) },
+                onSelect = { onSelectList(it.value) }
+            )
 
             LibraryDropdownPicker(
-                modifier = if (sourceMode != LibrarySourceMode.LOCAL) {
-                    Modifier.weight(1f)
-                } else {
-                    Modifier
-                        .weight(1f)
-                        .focusRequester(primaryFocusRequester)
-                },
+                modifier = Modifier.weight(1f),
                 upFocusRequester = upFocusRequester,
                 title = stringResource(R.string.library_filter_type),
                 value = selectedTypeLabel,
