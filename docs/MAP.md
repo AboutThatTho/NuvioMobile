@@ -353,6 +353,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), isReminded(), toggleReminder(), +14
 - `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), readGames(), memoryTight(), noteSkipped(), +12
 - `SportsStrings.kt`: SportsStrings, sportsText()
+- `SportsType.kt`: SportsType
 
 ## tv/livetv/sync
 
