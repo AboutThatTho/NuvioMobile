@@ -85,19 +85,27 @@ jobs:
           sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
           free -h
 
-      - name: Build the APKs
-        timeout-minutes: 70
+      - name: Check the Thor Link core matches the Thor app's copy
+        run: |
+          git fetch --depth=1 origin thor-main
+          git show FETCH_HEAD:composeApp/src/commonMain/kotlin/com/nuvio/thorlink/ThorLinkCore.kt > /tmp/thor-core.kt
+          if ! diff -u /tmp/thor-core.kt app/src/main/java/com/nuvio/thorlink/ThorLinkCore.kt; then
+            echo "::warning::ThorLinkCore.kt differs between tv-thor and thor-main. Copy the newer one across."
+          fi
+
+      - name: Test Thor Link, then build the APKs
+        timeout-minutes: 80
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --max-workers=2 \
+          ./gradlew --console=plain :app:testFullReleaseUnitTest --tests 'com.nuvio.thorlink.*' :app:assembleFullRelease --stacktrace --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
             -Pkotlin.daemon.jvmargs="-Xmx6144m" 2>&1 | tee build.log
 
-      - name: Show compile errors
+      - name: Show compile errors and failed tests
         if: failure()
         run: |
-          grep -E "^e: |error:|What went wrong" -A3 build.log | head -80 || true
+          grep -E "^e: |error:|What went wrong|FAILED|AssertionError" -A3 build.log | head -100 || true
 
       - name: Collect the APKs
         run: |

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.LiveTv
@@ -33,8 +34,9 @@ object ThorRoutes {
     const val AVATAR = "thor_avatar"
     const val ANIME = "thor_anime"
     const val RADIO = "thor_radio"
+    const val LINK = "thor_link"
 
-    val roots = listOf(LIVE, SPORTS, ANIME, RADIO, AVATAR)
+    val roots = listOf(LIVE, SPORTS, ANIME, RADIO, AVATAR, LINK)
 
     /** Right after Home. */
     fun topItems(): List<DrawerItem> = listOf(
@@ -45,7 +47,10 @@ object ThorRoutes {
     )
 
     /** Just before Settings. */
-    fun bottomItems(): List<DrawerItem> = listOf(DrawerItem(route = AVATAR, label = "Nuvitar", icon = Icons.Default.Face))
+    fun bottomItems(): List<DrawerItem> = listOf(
+        DrawerItem(route = AVATAR, label = "Nuvitar", icon = Icons.Default.Face),
+        DrawerItem(route = LINK, label = "Thor Link", icon = Icons.Default.Devices),
+    )
 
     fun NavGraphBuilder.thorDestinations(nav: NavHostController) {
         composable(LIVE) { Root { com.nuvio.tv.thor.live.LiveTvScreen(nav) } }
@@ -53,6 +58,7 @@ object ThorRoutes {
         composable(AVATAR) { Root { AvatarHome() } }
         composable(ANIME) { Root { com.nuvio.tv.thor.media.AnimeScreen(nav) } }
         composable(RADIO) { Root { com.nuvio.tv.thor.media.RadioScreen() } }
+        composable(LINK) { Root { com.nuvio.tv.thor.link.ThorLinkScreen() } }
     }
 
     @Composable

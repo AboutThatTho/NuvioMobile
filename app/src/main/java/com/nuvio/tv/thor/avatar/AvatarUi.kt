@@ -74,6 +74,7 @@ fun AvatarOverlays() {
     com.nuvio.tv.thor.media.RadioMiniPlayer()
     NuvitarFaceRefresh()
     com.nuvio.tv.thor.chat.PartyChatOverlay()
+    com.nuvio.tv.thor.link.PairingPrompt()
     if (open) {
         val context = androidx.compose.ui.platform.LocalContext.current
         val has3d = remember { AvatarEngine.ensure(context) }
