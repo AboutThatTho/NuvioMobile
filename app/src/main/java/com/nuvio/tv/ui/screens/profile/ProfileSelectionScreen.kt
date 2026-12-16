@@ -1,8 +1,11 @@
 package com.nuvio.tv.ui.screens.profile
 
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
-import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioMotion
 
@@ -576,43 +579,29 @@ fun ProfileSelectionScreen(
                 repeat(2) { withFrameNanos { } }
                 runCatching { primaryDialogFocusRequester.requestFocus() }
             }
-            NuvioDialog(
-                onDismiss = { longPressedProfile = null },
+            NuvioMenuDialog(
                 title = stringResource(R.string.profile_selection_options_title),
-                width = 360.dp,
+                onDismiss = { longPressedProfile = null },
                 suppressFirstKeyUp = suppressOptionsDialogFirstKeyUp
             ) {
-                com.nuvio.tv.mobile.MobileButton(
+                NuvioMenuRow(
+                    stringResource(R.string.profile_edit_label),
+                    modifier = Modifier.focusRequester(primaryDialogFocusRequester),
                     onClick = {
                         longPressedProfile = null
                         profileToEdit = profile
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(primaryDialogFocusRequester),
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    )
-                ) {
-                    Text(stringResource(R.string.profile_edit_label))
-                }
+                    }
+                )
 
                 if (profiles.size > 1) {
-                    com.nuvio.tv.mobile.MobileButton(
+                    NuvioMenuRow(
+                        stringResource(R.string.profile_copy_settings_label),
                         onClick = {
                             longPressedProfile = null
                             settingsCopyError = null
                             settingsCopyTarget = profile
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(R.string.profile_copy_settings_label))
-                    }
+                        }
+                    )
                 }
 
                 // Matched profiles (kept the same as each other).
@@ -620,15 +609,12 @@ fun ProfileSelectionScreen(
                     ?.let { group -> profiles.filter { it.id in group && it.id != profile.id } }
                     .orEmpty()
                 if (matchedWith.isNotEmpty()) {
-                    Text(
-                        text = stringResource(
+                    NuvioMenuRow(
+                        stringResource(R.string.profile_stop_matching),
+                        description = stringResource(
                             R.string.profile_matched_with,
                             matchedWith.joinToString(", ") { it.name }
                         ),
-                        color = NuvioTheme.colors.TextSecondary,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    com.nuvio.tv.mobile.MobileButton(
                         onClick = {
                             longPressedProfile = null
                             viewModel.stopMatching(profile.id)
@@ -636,18 +622,16 @@ fun ProfileSelectionScreen(
                                 R.string.profile_stopped_matching,
                                 profile.name
                             )
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(R.string.profile_stop_matching))
-                    }
+                        }
+                    )
                 }
 
-                com.nuvio.tv.mobile.MobileButton(
+                NuvioMenuRow(
+                    if (profilePinEnabled[profile.id] == true) {
+                        stringResource(R.string.profile_pin_change)
+                    } else {
+                        stringResource(R.string.profile_pin_set)
+                    },
                     onClick = {
                         longPressedProfile = null
                         pinOverlayError = null
@@ -656,41 +640,23 @@ fun ProfileSelectionScreen(
                         } else {
                             ProfilePinOverlayState.Set(profile)
                         }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    )
-                ) {
-                    Text(
-                        if (profilePinEnabled[profile.id] == true) {
-                            stringResource(R.string.profile_pin_change)
-                        } else {
-                            stringResource(R.string.profile_pin_set)
-                        }
-                    )
-                }
+                    }
+                )
 
                 if (profilePinEnabled[profile.id] == true) {
-                    com.nuvio.tv.mobile.MobileButton(
+                    NuvioMenuRow(
+                        stringResource(R.string.profile_pin_remove),
                         onClick = {
                             longPressedProfile = null
                             pinOverlayError = null
                             pinOverlayState = ProfilePinOverlayState.VerifyCurrentForRemove(profile)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(R.string.profile_pin_remove))
-                    }
+                        }
+                    )
                 }
 
                 if (!profile.isPrimary) {
-                    com.nuvio.tv.mobile.MobileButton(
+                    NuvioMenuRow(
+                        stringResource(R.string.profile_delete),
                         onClick = {
                             longPressedProfile = null
                             if (profilePinEnabled[profile.id] == true) {
@@ -699,15 +665,8 @@ fun ProfileSelectionScreen(
                             } else {
                                 profileToDelete = profile
                             }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.colors(
-                            containerColor = Color(0xFF4A2323),
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(R.string.profile_delete))
-                    }
+                        }
+                    )
                 }
             }
         }
