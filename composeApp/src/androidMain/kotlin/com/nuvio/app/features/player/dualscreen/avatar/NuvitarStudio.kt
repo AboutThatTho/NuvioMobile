@@ -123,7 +123,8 @@ fun NuvitarStudioScreen(onClose: () -> Unit) {
                     onClose()
                 }
             }
-            Box(Modifier.weight(0.46f).fillMaxWidth()) {
+            Box(Modifier.weight(0.46f).fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(18.dp))) {
+                StageBackdrop(NuvitarStages.DEFAULT, Modifier.matchParentSize())
                 Avatar3DView(
                     looks = listOf(look),
                     modifier = Modifier.fillMaxSize(),

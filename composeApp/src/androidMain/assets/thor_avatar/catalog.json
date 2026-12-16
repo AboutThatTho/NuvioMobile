@@ -14,7 +14,8 @@
      "Skin": "#cdac85",
      "Green": "#47422a",
      "LightGreen": "#595339"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Adventurer_Feet",
@@ -32,15 +33,14 @@
     "materials": [
      "Skin",
      "Eyebrows",
-     "Hair",
-     "Eye"
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Eyebrows": "#40372d",
-     "Hair": "#4b321e",
-     "Eye": "#352921"
-    }
+     "Hair": "#4b321e"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Adventurer_Legs",
@@ -79,7 +79,8 @@
     "colors": {
      "Skin": "#cdac85",
      "LightBrown": "#958f82"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Beach_Feet",
@@ -97,17 +98,16 @@
     "materials": [
      "Skin",
      "Eyebrows",
-     "Eye",
      "Hair",
      "Earrings"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Eyebrows": "#40372d",
-     "Eye": "#352921",
      "Hair": "#4b321e",
      "Earrings": "#ae864a"
-    }
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Beach_Legs",
@@ -148,7 +148,8 @@
     "colors": {
      "Skin": "#cdac85",
      "LightBrown": "#958f82"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Casual2_Feet",
@@ -165,18 +166,16 @@
     "node": "Casual2_Head",
     "materials": [
      "Skin",
-     "Skin_Darker",
-     "Eyebrows",
      "Hair",
-     "Eye"
+     "Eyebrows",
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Skin_Darker": "#b89a78",
-     "Eyebrows": "#40372d",
      "Hair": "#4b321e",
-     "Eye": "#352921"
-    }
+     "Eyebrows": "#40372d"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Casual2_Legs",
@@ -213,7 +212,8 @@
     "colors": {
      "Skin": "#cdac85",
      "Purple": "#493a5b"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Casual_Feet",
@@ -231,15 +231,14 @@
     "materials": [
      "Skin",
      "Eyebrows",
-     "Eye",
      "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Eyebrows": "#40372d",
-     "Eye": "#352921",
      "Hair": "#4b321e"
-    }
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Casual_Legs",
@@ -282,7 +281,8 @@
      "LightBlue": "#364149",
      "Brown": "#756442",
      "Beige": "#9b967b"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Farmer_Feet",
@@ -301,16 +301,15 @@
      "Skin",
      "Eyebrows",
      "Beige",
-     "Red",
-     "Eye"
+     "Red"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Eyebrows": "#40372d",
      "Beige": "#9b967b",
-     "Red": "#7b1724",
-     "Eye": "#352921"
-    }
+     "Red": "#7b1724"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Farmer_Pants",
@@ -353,7 +352,8 @@
      "Metal": "#636463",
      "Beige": "#9b967b",
      "Metal_Dark": "#505150"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "King_Feet",
@@ -368,16 +368,15 @@
     "node": "King_Head",
     "materials": [
      "Skin",
-     "Hair_White",
-     "Gold",
-     "Eye"
+     "Hair",
+     "Gold"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Hair_White": "#c0c0c0",
-     "Gold": "#8f733b",
-     "Eye": "#352921"
-    }
+     "Hair": "#c0c0c0",
+     "Gold": "#8f733b"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "King_Legs",
@@ -420,7 +419,8 @@
      "Skin": "#cdac85",
      "White": "#b3b3b3",
      "Black": "#292929"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Punk_Feet",
@@ -437,20 +437,18 @@
     "node": "Punk_Head",
     "materials": [
      "Skin",
-     "Eye",
      "Eyebrows",
-     "Red_Dark",
-     "Red",
+     "Hair",
+     "Hair",
      "Earrings"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Eye": "#352921",
      "Eyebrows": "#40372d",
-     "Red_Dark": "#7c2b37",
-     "Red": "#7b1724",
+     "Hair": "#7c2b37",
      "Earrings": "#ae864a"
-    }
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Punk_Legs",
@@ -493,7 +491,8 @@
      "SciFi_Light_Accent": "#a25e34",
      "SciFi_Main": "#445553",
      "SciFi_MainDark": "#333e41"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "SpaceSuit_Feet",
@@ -564,7 +563,8 @@
      "Tie": "#4a505a",
      "Suit": "#262c32",
      "White": "#b3b3b3"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Suit_Feet",
@@ -580,15 +580,14 @@
     "materials": [
      "Skin",
      "Eyebrows",
-     "Hair",
-     "Eye"
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Eyebrows": "#40372d",
-     "Hair": "#4b321e",
-     "Eye": "#352921"
-    }
+     "Hair": "#4b321e"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Suit_Legs",
@@ -627,7 +626,8 @@
      "Skin": "#cdac85",
      "Swat": "#50545a",
      "Swat_Black": "#34322f"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Swat_Feet",
@@ -692,7 +692,8 @@
      "Worker_Yellow": "#b3931a",
      "Worker_Vest": "#b8642e",
      "LightBrown": "#958f82"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Worker_Feet",
@@ -711,16 +712,15 @@
      "Skin",
      "Eyebrows",
      "Worker_Yellow",
-     "Moustache",
-     "Eye"
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Eyebrows": "#40372d",
      "Worker_Yellow": "#b3931a",
-     "Moustache": "#70430c",
-     "Eye": "#352921"
-    }
+     "Hair": "#70430c"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Worker_Legs",
@@ -767,7 +767,8 @@
      "LightGreen": "#595339",
      "Gold": "#ae864a",
      "Green": "#47422a"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Adventurer_Feet",
@@ -784,14 +785,13 @@
     "node": "Adventurer_Head",
     "materials": [
      "Skin",
-     "Hair_Brown",
-     "Brown"
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Hair_Brown": "#40372d",
-     "Brown": "#352921"
-    }
+     "Hair": "#40372d"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Adventurer_Legs",
@@ -838,7 +838,8 @@
     "colors": {
      "Skin": "#cdac85",
      "White": "#b3b3b3"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Casual_Feet",
@@ -855,16 +856,15 @@
     "node": "Casual_Head",
     "materials": [
      "Skin",
-     "Hair_Brown",
-     "Brown",
-     "Hair_Blond"
+     "Eyebrows",
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Hair_Brown": "#40372d",
-     "Brown": "#352921",
-     "Hair_Blond": "#8a7548"
-    }
+     "Eyebrows": "#40372d",
+     "Hair": "#8a7548"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Casual_Legs",
@@ -896,14 +896,15 @@
     "node": "Formad_Head",
     "materials": [
      "Skin",
-     "Brown",
-     "Red"
+     "Eyebrows",
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Brown": "#352921",
-     "Red": "#682714"
-    }
+     "Eyebrows": "#352921",
+     "Hair": "#682714"
+    },
+    "face": "Nuvitar_Face"
    },
    "body": {
     "node": "Formal_Body",
@@ -916,7 +917,8 @@
      "Skin": "#cdac85",
      "LimeGreen": "#486845",
      "Gold": "#ae864a"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Formal_Feet",
@@ -974,7 +976,8 @@
      "LightBrown": "#6e4729",
      "Black": "#34322f",
      "Metal": "#737373"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Medieval_Feet",
@@ -991,18 +994,17 @@
     "node": "Medieval_Head",
     "materials": [
      "Skin",
-     "White",
-     "Brown",
+     "Hair",
      "DarkBrown",
      "Black"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "White": "#b3b3b3",
-     "Brown": "#352921",
+     "Hair": "#b3b3b3",
      "DarkBrown": "#4b321e",
      "Black": "#34322f"
-    }
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Medieval_Legs",
@@ -1041,7 +1043,8 @@
      "Skin": "#cdac85",
      "Pink": "#682265",
      "Black": "#34322f"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Punk_Feet",
@@ -1058,18 +1061,17 @@
     "node": "Punk_Head",
     "materials": [
      "Skin",
-     "Pink",
+     "Hair",
      "Black",
-     "Hair_Brown",
-     "Brown"
+     "Eyebrows"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Pink": "#682265",
+     "Hair": "#682265",
      "Black": "#34322f",
-     "Hair_Brown": "#40372d",
-     "Brown": "#352921"
-    }
+     "Eyebrows": "#40372d"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Punk_Legs",
@@ -1114,7 +1116,8 @@
      "Metal": "#737373",
      "LightBlue": "#267a93",
      "Blue": "#174f6c"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "SciFi_Feet",
@@ -1132,17 +1135,15 @@
     "materials": [
      "Skin",
      "Black",
-     "Brown",
-     "Hair_Black",
-     "Blue"
+     "Hair",
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Black": "#34322f",
-     "Brown": "#352921",
-     "Hair_Black": "#2d2c2d",
-     "Blue": "#174f6c"
-    }
+     "Hair": "#2d2c2d"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "SciFi_Legs",
@@ -1185,7 +1186,8 @@
      "Black": "#34322f",
      "Swat": "#50545a",
      "Skin": "#cdac85"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Soldier_Feet",
@@ -1202,14 +1204,13 @@
     "node": "Soldier_Head",
     "materials": [
      "Skin",
-     "Hair_Brown",
-     "Brown"
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Hair_Brown": "#40372d",
-     "Brown": "#352921"
-    }
+     "Hair": "#40372d"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Soldier_Legs",
@@ -1252,7 +1253,8 @@
      "Skin": "#cdac85",
      "Black": "#34322f",
      "White": "#b3b3b3"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Suit_Feet",
@@ -1269,16 +1271,15 @@
     "node": "Suit_Head",
     "materials": [
      "Skin",
-     "Hair_Brown",
-     "Brown",
-     "Hair_Blond"
+     "Eyebrows",
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "Hair_Brown": "#40372d",
-     "Brown": "#352921",
-     "Hair_Blond": "#8a7548"
-    }
+     "Eyebrows": "#40372d",
+     "Hair": "#8a7548"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Suit_Legs",
@@ -1319,7 +1320,8 @@
      "Brown2": "#5c4f35",
      "Purple": "#441f68",
      "Gold": "#ae864a"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Witch_Feet",
@@ -1335,17 +1337,16 @@
     "materials": [
      "Skin",
      "Purple",
-     "Brown",
      "Gold",
-     "Hair_Black"
+     "Hair"
     ],
     "colors": {
      "Skin": "#cdac85",
      "Purple": "#441f68",
-     "Brown": "#352921",
      "Gold": "#ae864a",
-     "Hair_Black": "#2d2c2d"
-    }
+     "Hair": "#2d2c2d"
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Witch_Legs",
@@ -1390,7 +1391,8 @@
      "Worker_Vest": "#b8642e",
      "White": "#b3b3b3",
      "Worker_Yellow": "#b3931a"
-    }
+    },
+    "shadow": "Nuvitar_Shadow"
    },
    "feet": {
     "node": "Worker_Feet",
@@ -1407,16 +1409,15 @@
     "node": "Worker_Head",
     "materials": [
      "Skin",
-     "DarkBrown",
-     "Brown",
+     "Hair",
      "Worker_Yellow"
     ],
     "colors": {
      "Skin": "#cdac85",
-     "DarkBrown": "#4b321e",
-     "Brown": "#352921",
+     "Hair": "#4b321e",
      "Worker_Yellow": "#b3931a"
-    }
+    },
+    "face": "Nuvitar_Face"
    },
    "legs": {
     "node": "Worker_Legs",

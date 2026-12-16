@@ -110,7 +110,7 @@ internal fun PartyRoom(
                 if (ThorAvatar.me.collectAsState().value?.body == null) "Make your Nuvitar" else "Edit mine",
                 color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 112.dp, end = 18.dp)
-                    .clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.12f))
+                    .clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.45f))
                     .clickable { com.nuvio.app.features.player.dualscreen.avatar.NuvitarStudio.open.value = true }
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             )
@@ -237,6 +237,11 @@ private fun NuvitarLineup(party: ActiveParty, accent: Color) {
         lastCount = withBodies.size
     }
 
+    val stageId by com.nuvio.app.features.player.dualscreen.avatar.ThorStage.current.collectAsState()
+    val light = com.nuvio.app.features.player.dualscreen.avatar.NuvitarStages.of(stageId).light
+    var picking by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp))) {
+    com.nuvio.app.features.player.dualscreen.avatar.StageBackdrop(stageId, Modifier.matchParentSize())
     Column(Modifier.fillMaxSize()) {
         if (withBodies.isNotEmpty()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -256,16 +261,16 @@ private fun NuvitarLineup(party: ActiveParty, accent: Color) {
                 }
                 Row(Modifier.fillMaxWidth().align(Alignment.BottomCenter)) {
                     withBodies.forEach { (m, _) ->
-                        NameTag(party, m, others, Modifier.weight(1f), talking = bubbles[m.id]?.let { tick - it.second < BUBBLE_MS } == true, accent = accent)
+                        NameTag(party, m, others, Modifier.weight(1f), talking = bubbles[m.id]?.let { tick - it.second < BUBBLE_MS } == true, accent = accent, light = light)
                     }
                 }
             }
         } else {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text(
-                    if (has3d) "No Nuvitars in the room yet. Make yours on Nuvio TV Thor (Nuvitar in the sidebar) and it stands here with everyone else's."
+                    if (has3d) "No Nuvitars in the room yet. Make yours with \"Make your Nuvitar\" (or on Nuvio TV Thor) and it stands here with everyone else's."
                     else "Nuvitars need 3D, which isn't available here.",
-                    color = DualMuted, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(24.dp),
+                    color = if (light) Color(0xFF3A404A) else DualMuted, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(24.dp),
                 )
             }
         }
@@ -288,7 +293,7 @@ private fun NuvitarLineup(party: ActiveParty, accent: Color) {
                                 AsyncImage(model = m.avatarUrl, contentDescription = m.displayName, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                             }
                         }
-                        Text(if (m.id == party.memberId) "You" else m.displayName, color = Color.White, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(if (m.id == party.memberId) "You" else m.displayName, color = if (light) Color(0xFF15181F) else Color.White, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         bubbles[m.id]?.takeIf { talking }?.let {
                             Text(it.first, color = Gold, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
@@ -297,10 +302,20 @@ private fun NuvitarLineup(party: ActiveParty, accent: Color) {
             }
         }
     }
+    Text(
+        "Stage ▾",
+        color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.align(Alignment.TopStart).padding(8.dp).clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.45f))
+            .clickable { picking = true }.padding(horizontal = 12.dp, vertical = 6.dp),
+    )
+    if (picking) {
+        com.nuvio.app.features.player.dualscreen.avatar.StageSheet(stageId, onPick = { com.nuvio.app.features.player.dualscreen.avatar.ThorStage.set(it) }, onClose = { picking = false })
+    }
+    }
 }
 
 @Composable
-private fun NameTag(party: ActiveParty, m: PartyMember, others: Map<String, kotlinx.serialization.json.JsonObject>, modifier: Modifier, talking: Boolean, accent: Color) {
+private fun NameTag(party: ActiveParty, m: PartyMember, others: Map<String, kotlinx.serialization.json.JsonObject>, modifier: Modifier, talking: Boolean, accent: Color, light: Boolean = false) {
     val level = if (m.id == party.memberId) ThorAvatar.me.value?.level
     else (others[m.id]?.get("level") as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull()
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier.padding(bottom = 2.dp)) {
@@ -308,14 +323,14 @@ private fun NameTag(party: ActiveParty, m: PartyMember, others: Map<String, kotl
             if (m.id == party.hostMemberId) Text("👑 ", fontSize = 11.sp)
             Text(
                 if (m.id == party.memberId) "You" else m.displayName,
-                color = if (talking) Gold else Color.White,
+                color = if (talking) (if (light) Color(0xFFB07A00) else Gold) else if (light) Color(0xFF15181F) else Color.White,
                 fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
         val status = if (m.id == party.memberId) null else party.presence[m.id]?.status
         Text(
             listOfNotNull(level?.let { "Lv $it" }, statusLabel(status).ifBlank { null }).joinToString(" · "),
-            color = if (status == PartyMemberStatus.Buffering || status == PartyMemberStatus.Behind) accent else DualMuted,
+            color = if (status == PartyMemberStatus.Buffering || status == PartyMemberStatus.Behind) accent else if (light) Color(0xFF4A5260) else DualMuted,
             fontSize = 10.sp, maxLines = 1,
         )
     }

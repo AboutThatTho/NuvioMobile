@@ -139,7 +139,10 @@ class AvatarStage private constructor(
     var featured = -1
         set(value) { field = value; rigs.forEachIndexed { i, r -> r.targetForward = if (i == value) 0.5f else 0f } }
 
-    private class Piece(val asset: FilamentAsset, val slot: String)
+    /** One outfit piece, and the bones Nuvitar proportions change (entity, rest pose, scale x/y/z). */
+    private class Piece(val asset: FilamentAsset, val slot: String) {
+        val bones = ArrayList<Triple<Int, FloatArray, FloatArray>>()
+    }
 
     private inner class Rig(var look: Avatar3DLook) {
         var x = 0f
@@ -155,7 +158,9 @@ class AvatarStage private constructor(
             listOf("head", "body", "legs", "feet").forEach { slot ->
                 val outfitId = look.slot(slot)
                 val outfit = AvatarCatalog.outfits[outfitId] ?: return@forEach
-                val keep = outfit.parts[slot]?.node ?: return@forEach
+                val part = outfit.parts[slot] ?: return@forEach
+                val keep = part.node
+                val extra = setOfNotNull(part.face.takeIf { slot == "head" }, part.shadow.takeIf { slot == "body" })
                 val buffer = AvatarEngine.file(outfitId) ?: return@forEach
                 val asset = AvatarEngine.loader.createAsset(buffer) ?: return@forEach
                 AvatarEngine.resources.loadResources(asset)
@@ -163,13 +168,23 @@ class AvatarStage private constructor(
                 asset.entities.forEach { e ->
                     if (!rm.hasComponent(e)) {
                         scene.addEntity(e)
-                    } else if (asset.getName(e) == keep) {
+                    } else if (asset.getName(e) == keep || asset.getName(e) in extra) {
                         // Skinned: the pose moves it beyond its bind-pose bounds.
                         rm.setCulling(rm.getInstance(e), false)
                         scene.addEntity(e)
                     }
                 }
-                pieces += Piece(asset, slot)
+                val piece = Piece(asset, slot)
+                val tm = engine.transformManager
+                fun bone(name: String, scale: FloatArray) {
+                    val e = asset.getFirstEntityByName(name)
+                    if (e == 0 || !tm.hasComponent(e)) return
+                    piece.bones += Triple(e, tm.getTransform(tm.getInstance(e), FloatArray(16)), scale)
+                }
+                val h = NuvitarStyle.HEAD_SCALE
+                bone("Head", floatArrayOf(h, h, h))
+                NuvitarStyle.LEG_BONES.forEach { bone(it, floatArrayOf(1f, NuvitarStyle.LEG_SCALE, 1f)) }
+                pieces += piece
             }
             colour()
         }
@@ -178,7 +193,9 @@ class AvatarStage private constructor(
             pieces.forEach { piece ->
                 piece.asset.instance.materialInstances.forEach { mi ->
                     val name = mi.name ?: return@forEach
+                    if (name in AvatarColors.FACE_MATERIALS && name != "Iris") return@forEach
                     val hex = when {
+                        name == "Iris" -> look.eyes
                         name == "Skin" -> look.skin
                         name == "Skin_Darker" -> shade(look.skin, 0.86f)
                         name in AvatarColors.HAIR_MATERIALS -> look.hair
@@ -218,6 +235,7 @@ class AvatarStage private constructor(
             val m = floatArrayOf(c, 0f, -s, 0f, 0f, 1f, 0f, 0f, s, 0f, c, 0f, x, 0f, forward, 1f)
             pieces.forEach { p ->
                 tm.setTransform(tm.getInstance(p.asset.root), m)
+                p.bones.forEach { (e, rest, _) -> tm.setTransform(tm.getInstance(e), rest) }
                 val animator = p.asset.instance.animator
                 val count = animator.animationCount
                 fun find(n: String) = (0 until count).firstOrNull { animator.getAnimationName(it) == n } ?: -1
@@ -234,6 +252,13 @@ class AvatarStage private constructor(
                         t = 0f
                     }
                     animator.applyAnimation(index, if (once != null) t else t % animator.getAnimationDuration(index).coerceAtLeast(0.01f))
+                }
+                // Nuvitar proportions: scale the bones after the pose (column-major: column i times scale i).
+                p.bones.forEach { (e, _, scale) ->
+                    val inst = tm.getInstance(e)
+                    val t = tm.getTransform(inst, FloatArray(16))
+                    for (c in 0..2) for (r in 0..2) t[c * 4 + r] *= scale[c]
+                    tm.setTransform(inst, t)
                 }
                 animator.updateBoneMatrices()
             }
@@ -328,7 +353,7 @@ class AvatarStage private constructor(
     private fun layout() {
         val n = rigs.size.coerceAtLeast(1)
         val aspect = width.toFloat() / height
-        val viewHeight = 2.15f
+        val viewHeight = 2.3f
         spacing = (viewHeight * aspect / n).coerceAtLeast(0.95f)
         val start = -(n - 1) * spacing / 2f
         rigs.forEachIndexed { i, r -> r.x = start + i * spacing }
@@ -342,14 +367,14 @@ class AvatarStage private constructor(
         camera.setProjection(fov, aspect, 0.05, 60.0, Camera.Fov.VERTICAL)
         val t = tan(Math.toRadians(fov / 2))
         when (framing) {
-            Framing.Head -> camera.lookAt(0.0, 1.66, 0.62 / t / 2 + 0.25, 0.0, 1.64, 0.0, 0.0, 1.0, 0.0)
-            Framing.Bust -> camera.lookAt(0.0, 1.5, 1.0 / t / 2 + 0.25, 0.0, 1.48, 0.0, 0.0, 1.0, 0.0)
+            Framing.Head -> camera.lookAt(0.0, 1.8, 0.95 / t / 2 + 0.3, 0.0, 1.78, 0.0, 0.0, 1.0, 0.0)
+            Framing.Bust -> camera.lookAt(0.0, 1.6, 1.45 / t / 2 + 0.3, 0.0, 1.58, 0.0, 0.0, 1.0, 0.0)
             Framing.Full -> {
-                // Characters are about 1.85 tall, feet at 0.
-                val h = 2.15
+                // Nuvitars are about 2.05 tall with the big head, feet at 0.
+                val h = 2.3
                 val w = n * spacing + 0.1
                 val dist = maxOf((h / 2) / t, (w / 2) / (t * aspect)) + 0.3
-                camera.lookAt(0.0, 1.0, dist, 0.0, 0.98, 0.0, 0.0, 1.0, 0.0)
+                camera.lookAt(0.0, 1.08, dist, 0.0, 1.04, 0.0, 0.0, 1.0, 0.0)
             }
         }
     }

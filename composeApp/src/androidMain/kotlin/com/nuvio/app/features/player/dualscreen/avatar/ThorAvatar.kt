@@ -75,6 +75,7 @@ internal object ThorAvatar {
 
     /** Shows the Nuvitar we last heard about, before the TV is around (MainActivity). */
     fun restore() {
+        ThorStage.load()
         if (me.value != null) return
         com.nuvio.app.features.thor.Nuvitars.meJson.value?.let { runCatching { apply(JSONObject(it)) } }
     }
@@ -224,7 +225,8 @@ internal fun ThorAvatarSpotlight() {
                 .clickable { ThorAvatar.spotlight.value = false },
         ) {
             Row(Modifier.fillMaxSize().padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
+                    StageBackdrop(ThorStage.current.collectAsState().value, Modifier.matchParentSize())
                     val body = you.body
                     if (body != null) {
                         Avatar3DView(listOf(body), Modifier.fillMaxSize(), yaw = yaw, onStage = { stage = it })

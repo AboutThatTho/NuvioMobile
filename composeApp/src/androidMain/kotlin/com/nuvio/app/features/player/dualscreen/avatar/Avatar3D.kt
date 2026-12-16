@@ -6,7 +6,8 @@ import kotlin.random.Random
 
 /** One outfit's pieces (head, body, legs, feet), from the bundled CC0 Quaternius character packs. */
 data class Outfit(val id: String, val pack: String, val name: String, val parts: Map<String, Part>) {
-    data class Part(val node: String, val materials: List<String>, val colors: Map<String, String>)
+    /** [face]: the cartoon eyes and smile riding on the head bone; [shadow]: the soft floor shadow (body only). */
+    data class Part(val node: String, val materials: List<String>, val colors: Map<String, String>, val face: String? = null, val shadow: String? = null)
 
     val label: String get() = name.replace('_', ' ').replace("Casual 2", "Casual").replace("SciFi", "Sci-fi")
 }
@@ -88,7 +89,9 @@ object AvatarColors {
     val HAIR_MATERIALS = setOf("Hair", "Hair_Black", "Hair_Blond", "Hair_Brown", "Hair_White", "Moustache")
     val SKIN_MATERIALS = setOf("Skin", "Skin_Darker")
     /** Not clothes: picked under their own headings, or left as they are (metal, visor…). */
-    val FIXED_MATERIALS = HAIR_MATERIALS + SKIN_MATERIALS + setOf("Eye", "Eyebrows", "Metal", "Metal_Dark", "Visor", "Gold", "Earrings", "SciFi_Light", "SciFi_Light_Accent")
+    /** The baked face and shadow (Option D): only the iris takes a colour (the eye colour). */
+    val FACE_MATERIALS = setOf("Eye_White", "Iris", "Pupil", "Eye_Shine", "Mouth", "Shadow")
+    val FIXED_MATERIALS = HAIR_MATERIALS + SKIN_MATERIALS + FACE_MATERIALS + setOf("Eye", "Eyebrows", "Metal", "Metal_Dark", "Visor", "Gold", "Earrings", "SciFi_Light", "SciFi_Light_Accent")
 }
 
 /** The outfits that ship with the app (assets/thor_avatar/catalog.json). */
@@ -109,7 +112,10 @@ object AvatarCatalog {
                         val p = parts.getJSONObject(slot)
                         val mats = p.getJSONArray("materials").let { a -> (0 until a.length()).map { a.getString(it) } }
                         val cols = p.optJSONObject("colors")
-                        Outfit.Part(p.getString("node"), mats, cols?.keys()?.asSequence()?.associateWith { cols.getString(it) }.orEmpty())
+                        Outfit.Part(
+                            p.getString("node"), mats, cols?.keys()?.asSequence()?.associateWith { cols.getString(it) }.orEmpty(),
+                            face = p.optString("face").ifBlank { null }, shadow = p.optString("shadow").ifBlank { null },
+                        )
                     },
                 )
             }
@@ -124,4 +130,55 @@ object AvatarCatalog {
 
     fun defaultColor(look: Avatar3DLook, slot: String, material: String): String =
         outfits[look.slot(slot)]?.parts?.get(slot)?.colors?.get(material) ?: "#888888"
+}
+
+
+/**
+ * Nuvitar proportions (Option D, "big head"): head bone scaled up, legs shortened. The eyes and smile are baked into
+ * the models on the head bone, so they grow with it.
+ */
+object NuvitarStyle {
+    const val HEAD_SCALE = 1.7f
+    const val LEG_SCALE = 0.82f
+    val LEG_BONES = setOf("UpperLeg.L", "UpperLeg.R", "LowerLeg.L", "LowerLeg.R")
+}
+
+/** Backdrops for Watch Together (and the Nuvitar pages): painted scenes and colour stages, in assets/thor_avatar/stages. */
+object NuvitarStages {
+    data class Stage(val id: String, val label: String, val light: Boolean, val scene: Boolean)
+
+    val ALL = listOf(
+        Stage("white", "White Stage", light = true, scene = false),
+        Stage("theater", "Movie Theater", light = false, scene = true),
+        Stage("rooftop", "Rooftop at Night", light = false, scene = true),
+        Stage("beach", "Sunset Beach", light = false, scene = true),
+        Stage("arcade", "Neon Arcade", light = false, scene = true),
+        Stage("livingroom", "Living Room", light = false, scene = true),
+        Stage("space", "Deep Space", light = false, scene = true),
+        Stage("campfire", "Campfire", light = false, scene = true),
+        Stage("snow", "Snow Day", light = true, scene = true),
+        Stage("midnight", "Midnight", light = false, scene = false),
+        Stage("sky", "Sky", light = true, scene = false),
+        Stage("mint", "Mint", light = true, scene = false),
+        Stage("peach", "Peach", light = true, scene = false),
+        Stage("lavender", "Lavender", light = true, scene = false),
+        Stage("rose", "Rose", light = true, scene = false),
+        Stage("gold", "Gold", light = true, scene = false),
+    )
+    const val DEFAULT = "white"
+
+    fun of(id: String?): Stage = ALL.firstOrNull { it.id == id } ?: ALL.first()
+
+    private val cache = android.util.LruCache<String, android.graphics.Bitmap>(6)
+
+    /** The stage picture ([thumb]: small, for pickers). */
+    fun bitmap(context: Context, id: String, thumb: Boolean = false): android.graphics.Bitmap? {
+        val key = id + if (thumb) ":t" else ""
+        cache.get(key)?.let { return it }
+        return runCatching {
+            context.assets.open("thor_avatar/stages/${of(id).id}.jpg").use {
+                android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = if (thumb) 8 else 1 })
+            }
+        }.getOrNull()?.also { cache.put(key, it) }
+    }
 }
