@@ -1,0 +1,171 @@
+# Music redesign
+
+Music is being redrawn to look like BitChord Desktop, Revived (`Bntagaaa/BitChord-Desktop-Revived`, GPL-3.0),
+adapted for a TV remote. The playback and data layers stay; the screens are rebuilt one at a time. Revived is a
+design reference, not a dependency (its README: revival in progress, test builds only). Its desktop Compose
+assumes a mouse, so expect to rewrite for focus, 10-foot sizes and `tv-material`.
+
+Owner screenshots of Revived (20, Dec 16) show the owner's account and playlists: **never commit them.** Ask for
+them when a screen's design needs them.
+
+## Decisions
+
+| ID | Decision |
+|---|---|
+| D1 | **A middle ground between Nuvio's theme and BitChord's look** (owner, Dec 16; exception in `docs/THEME.md` section 1). Nuvio supplies the structure and the user's choices; the album art supplies the colour. See "Look". |
+| D2 | Keep the data and playback layer (`MusicPlayer`, `MusicPlaybackService`, `MusicQueueStore`, `MusicViewModel` state, `com.music.bitchord`). Rebuild the UI screen by screen. |
+| D3 | No Nuvio One code. Its TV concepts are kept as requirements ("TV requirements") and written fresh. |
+| D4 | No relay server or hosted service. The listening party stays on the LAN. |
+| D5 | Revived's source add-ons (JioSaavn, add-on lossless, Dolby Atmos source choice) are out of scope. |
+| D6 | **Performance comes first.** Every effect has a cheap version and a lighter one for low-memory TVs (`MemoryBudget.isLowRamTier`). See "Effects". |
+| D7 | **The mini player is Nuvio's Now Playing card** (`HomeNowPlayingCard`), top right, as on Home (owner, Dec 16). See "Mini player". |
+
+## Look
+
+From Nuvio, so Music follows Settings → Appearance and stays one app:
+
+- Accent: the user's theme colour (`NuvioTheme.colors`: `secondary`, `accentGradient`, `focusRing`) for the selected
+  tab bar, progress, toggles and focus. Music's own purple goes.
+- Font: the user's app font (`AppFont`). `MusicSans` / `MusicDisplay` go; Music's display feel comes from larger,
+  heavier title styles built on `NuvioTheme.textStyles`.
+- Surfaces: Nuvio's background, card, panel and field colours. Menus are `NuvioMenuDialog`, dialogs `NuvioDialog`,
+  settings pages Nuvio's settings rows.
+
+Music's own, in a named set `MusicLook` (like `SportsLook`: built on `NuvioColors` / `NuvioPrimitives`, no
+literals in screens). It replaces `MusicPalette` (`MusicComponents.kt`):
+
+- **Art colour:** each cover's main colour tints its card gradient, its glow, the Now Playing background and the
+  detail page header. It changes with every song, so it never fights the user's accent.
+- **Shapes and sizes:** large page titles, rounder cards, pill tabs and buttons, a white pill for the main action
+  (Play), circular buttons for the rest. Shapes cost nothing to draw.
+
+Art colour: computed once per image from a tiny decode (about 32 px), off the main thread, cached by image URL.
+No palette library (APK size, `scripts/check-apk-size.sh`).
+
+## Effects
+
+| Revived | Here | Low-memory TVs |
+|---|---|---|
+| Blurred art behind Now Playing | The cover loaded at about 48 px and scaled up with filtering: reads as a soft blur, drawn once per song. No `RenderEffect`. | A two-stop gradient in the art colour |
+| Coloured glow around covers | A static radial gradient in the art colour | Same |
+| Lyrics blurred by distance from the current line | Alpha and a slight scale falloff | Alpha only, no animation |
+| Colour shift on a new song | Animate the one gradient colour | Switch at once |
+| Frosted mini player | Nuvio's Now Playing card (solid) | Same |
+| Art-tinted tall cards | Image plus one gradient drawn over it | Same |
+
+Also: focus scale only through `graphicsLayer`; `LazyRow` / grids with keys; images requested at their drawn size;
+idle screens draw no frames (check with `dumpsys gfxinfo`, as for Sports).
+
+## Navigation
+
+Nuvio's side menu is the only left-hand menu. Revived's sidebar maps to:
+
+| Revived sidebar | Here |
+|---|---|
+| Home, New, Search, Radio, Library | The top pill tabs (`MusicNavigationPill`). Today's `MusicTab`: Home, Discover, Explore, Library, Local, Search. New and Radio are added; Discover, Explore and Local are folded in where their content fits (decide per screen). |
+| History, Downloads, Local Music | Chips inside Library (History is today's Recents) |
+| Playlists, Spotify playlists | Library → Playlists, grouped by source (YouTube Music, Spotify, local) |
+| Sign in / account, Settings | The top bar's account and gear buttons; the QR sign-in is unchanged (`YouTubeAccountViewModel`, `AccountScope.MUSIC`) |
+| Collapse, window controls | Dropped |
+
+Left on the first item of a row or tab opens Nuvio's side menu (`LocalOpenSidebar`). Every screen leaves with the
+D-pad and Back; Back returns focus where it came from.
+
+## Mini player
+
+Music's mini player is `HomeNowPlayingCard` itself (reused, not copied): the same card, look and behaviour as in
+Home's top bar, in the **top right** of Music's top bar. It replaces `NowPlayingChip` and Revived's floating
+bottom pill.
+
+- Placed as on Home. If nothing else sits to its right in Music's top bar, it moves to the right edge.
+- Going between Home and Music, the card slides smoothly to its new place instead of jumping (offset animation
+  only, no relayout per frame). It never flickers or re-fades when both places show it.
+- What a TV doesn't need is dropped: picture-in-picture, output picker, volume (the TV's own).
+- Lyrics and queue shortcuts: from Now Playing (OK on the card opens it).
+
+## Screens
+
+For each: Revived screenshot numbers (owner's set), then the TV version. Check the existing file first.
+
+- **Home** (#11, #20): Top Picks as tall art-tinted portrait cards; Recents as a two-column compact list ("..." is
+  hold OK or the Menu key, opening a `NuvioMenuDialog`); Find Your Mood tiles with Show All. `MusicHomeScreen`,
+  `MusicHomeRows`.
+- **New** (#12): New albums & singles (square art), Trending (two columns), New music videos (wide cards). Look at
+  `MusicExploreScreen`, `MusicDiscoverScreen`.
+- **Search and moods** (#17, #16): centred search pill, Moods & moments and Genres as art-tinted tiles; a mood opens
+  shelves of square cards. Keep today's typeahead, filters and TV keyboard. `MusicSearchScreen`, `MusicExploreScreen`.
+- **Radio** (#5): six large mix tiles, Your Mixes, themed shelves. Ship with what `YtMusicRepository` and the
+  account home return; verify before promising each row.
+- **Library** (#3): pill tabs (Playlists, Albums, Artists, Subscriptions) replace `MusicLibraryRail` (330 dp, the
+  only second left menu in Music); four stat cards (minutes, top artist, song, album; verify `MusicListeningStore`);
+  Sort as a `NuvioMenuDialog`; grid below. In-library search can wait.
+- **Playlist / album** (#1, #18): large cover with an art-colour glow (2×2 collage for mixed playlists), title, type
+  line, shuffle (circle), Play (white pill), download (circle), more; then Song, Artist, Album, Time rows.
+  `MusicDetailScreen`.
+- **Artist** (#14, #15): photo header fading into the page, name centred, follow, Play, shuffle; Latest Release,
+  Top Songs (three columns), Albums, Singles & EPs.
+- **Now Playing** (#2, #13): art-colour background (see Effects); cover, "Playing from", title, artist · album,
+  like, more; progress with times; shuffle, previous, play/pause, next, repeat; synced lyrics at the right, current
+  line large. Tabs: Lyrics, Queue (Output dropped). `MusicNowPlayingScreen` is 1,433 lines: split before adding.
+- **Settings** (#4, #19, #9, #10): grouped sections with labels, Nuvio's settings rows; sub-pages with a back row and
+  large title. Groups: Account & integrations, Listen together, Music sources, Audio quality, Downloads, Playback,
+  Content preferences, Appearance, Performance, Local Music. Settings search is optional. `MusicSettingsScreen`.
+- **Account & integrations** (#6): YouTube Music accounts, Spotify, scrobbling (Last.fm; ListenBrainz token and a
+  custom server are new). Typing goes through the phone link (QR). No Discord (no client on Android TV).
+- **Listen together** (#7): reskin `MusicPartyScreen`; keep the LAN model (D4). Its 360 dp left column holds the
+  QR and status cards, not navigation; it can stay.
+- **First run** (#20): a `NuvioDialog`: Connect YouTube Music, Connect Spotify (both start the existing QR flows),
+  Skip For Now, and a line that both can be done later in Settings.
+
+Keep, though Revived has none: Navidrome, Emby, WebDAV, Spotify import, Gemini picks, downloads and offline play,
+Google Drive upload and the LAN share page, the party, local scanning. Their home: Library chips, Settings,
+Integrations.
+
+Dropped (desktop only): window controls, picture-in-picture window, WASAPI/ASIO and Windows audio settings, Cross
+Control, Discord rich presence, hover states. Automix and true crossfade need overlapping playback and analysis:
+not part of the redesign.
+
+## TV requirements (Nuvio One concepts, written fresh)
+
+- Everything works with the D-pad: settings rows change with Left/Right, move with Up/Down; focus ring on every item.
+- Now Playing card in Music's and Home's top bars (`HomeTopBarPlayingSlot`).
+- Background playback with a media session; remote and Bluetooth Next/Previous go to the queue.
+- Queue, song, position, repeat and shuffle survive a restart; reopening shows the song paused.
+- Screen kept awake while music plays.
+- Phone link for typing credentials: a short-lived LAN page, QR code, one-shot token.
+- Offline playback from downloads, including a cold start with no network.
+
+## Audit (Dec 16, P0)
+
+- Left-hand panes: only `MusicLibraryRail` is navigation. Settings, Integrations, Downloads, Sources, Navidrome,
+  Emby, WebDAV and Account are a header row over one column. Party's left column is content.
+- Hard-coding baseline: 27 music files, 28 text, 380 sizes, 201 colours. Each rebuilt screen lowers it
+  (`check_hardcoded.py --update`); `MusicLook` replaces `MusicPalette`.
+- Files near the cap: `MusicNowPlayingScreen` 1,433, `MusicScreen` 1,229, `MusicPlayer` 1,217,
+  `MusicViewModel` 1,077, `MusicNavidromeScreen` 1,036, `MusicPartyScreen` 1,004.
+
+## Phases
+
+Each phase is small commits that build and pass `gen_map.py --check` and `check_hardcoded.py`.
+
+- [x] P0: decisions and audit (this file).
+- [ ] P1: `MusicLook`, art-colour helper, shared pieces in new files: tall card, square card, mood tile, compact
+      row, pill tabs, section header, stat card, screen scaffold.
+- [ ] P2: shell: pill tabs (add New and Radio), Library chips, side-menu handoff on Left, `HomeNowPlayingCard` in
+      the top right with the slide between Home and Music; `NowPlayingChip` deleted.
+- [ ] P3: Home, New, Search and moods, Radio.
+- [ ] P4: playlist / album, artist.
+- [ ] P5: Now Playing and lyrics (split the file first).
+- [ ] P6: Library: rail removed, pill tabs, Albums and Subscriptions, stat cards.
+- [ ] P7: settings and integrations, party reskin, ListenBrainz and custom scrobbling, first run.
+- [ ] P8: replaced screens and `MusicPalette` / `MusicSans` deleted; `docs/MUSIC.md`, `docs/INDEX.md` and
+      `music/CLAUDE.md` updated; baseline profile; low-memory pass; manual test list in `docs/MUSIC.md`.
+
+Done for every screen: reachable with the D-pad, no dead ends, Back returns focus, Home key works, strings in
+resources, no new hard-coding, no file over the cap, replaced code deleted.
+
+## Credits
+
+BitChord by kushagrasinghx (GPL-3.0); BitChord Desktop, Revived by Bntagaaa (GPL-3.0, not endorsed by the original
+author). Add Revived to the README credits next to BitChord. Anything copied by hand from Revived names its tag or
+commit in the commit message (`LAUNCHER_RULES.md` section 0).

@@ -12,3 +12,4 @@ is the YouTube Music client it uses (`data/innertube`, `auth`).
 - Extras: Gemini picks (`MusicGemini*`, `MusicCurator`), lyrics, scrobbling, downloads, listening party (`MusicParty*`),
   phone link (`MusicPhoneLinkPanel`, `MusicShareServer`).
 - Strings: `res/values/strings_music*.xml`.
+- Redesign in progress: `docs/MUSIC_REDESIGN.md` (look, effects, phases). Read it before changing a screen.

@@ -15,6 +15,9 @@ find the nearest upstream screen and match it.
   or, for a single feature's palette, into that feature's named set (`SportsLook`, `GuideColors`, `OneTubeColors`)
   until Step 6 of `docs/CLEANUP_PLAN.md` folds those into the theme.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
+- **Exception, Music** (owner, Dec 16): Music takes the user's accent, font, surfaces, menus and dialogs from Nuvio
+  like every screen, and adds its own look on top: album-art colour, larger titles, pill tabs and buttons, rounder
+  cards, in the named set `MusicLook`. `docs/MUSIC_REDESIGN.md` has the rules.
 
 ## 2. Menus are Nuvio's menus
 
