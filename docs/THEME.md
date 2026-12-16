@@ -83,5 +83,20 @@ overlay's record and future-show menus, On Demand's download menu, the Sports ne
 network recording place, and Usenet source options.
 
 Home row options is a settings sheet (values and switches), so it stays a `NuvioDialog` with settings rows.
-Choice lists (audio track, screen size, sleep timer) and Sports' pop-ups move to `NuvioDialog` with the dialog
-pass (`LiveDialog`, `SportsDialog`).
+Choice lists (audio track, screen size, sleep timer) and Sports' pop-ups use `LiveDialog` and `SportsDialog`,
+which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on top).
+
+## 7. No new hard-coding (checked)
+
+`scripts/check_hardcoded.py` runs in the CI test build and fails when a Kotlin file gains any of:
+
+- **text**: English written into the UI (`Text("…")`, `label = "…"`, `contentDescription = "…"`, a toast). Use a
+  string resource.
+- **sizes**: a text size written out (`14.sp`). Use `MaterialTheme.typography`.
+- **colours**: a colour written out (`Color(0xFF…)`, `Color.White`). Use `NuvioTheme.colors`.
+
+What's already there is the baseline (`scripts/hardcoded_baseline.txt`, counts per file); the theme pass removes
+it screen by screen, then `python scripts/check_hardcoded.py --update` lowers the baseline. Never raise it to
+let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): mark the line
+`// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.
+Run it before committing a UI change: `python scripts/check_hardcoded.py`.
