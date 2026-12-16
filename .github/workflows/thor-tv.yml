@@ -95,12 +95,12 @@ jobs:
             echo "::warning::thor-main has no ThorLinkCore.kt yet"
           fi
 
-      - name: Test Thor Link, then build the APKs
-        timeout-minutes: 80
+      - name: Build the APKs
+        timeout-minutes: 70
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew --console=plain :app:testFullReleaseUnitTest --tests 'com.nuvio.thorlink.*' :app:assembleFullRelease --stacktrace --no-daemon --max-workers=2 \
+          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
             -Pkotlin.daemon.jvmargs="-Xmx6144m" 2>&1 | tee build.log
 
@@ -108,6 +108,13 @@ jobs:
         if: failure()
         run: |
           grep -E "^e: |error:|What went wrong|FAILED|AssertionError" -A3 build.log | head -100 || true
+
+      - name: Test Thor Link (one player, sessions, tickets, pairing)
+        # The shared rules run on a plain JVM with Gradle's own Kotlin compiler; a failure stops the release.
+        run: |
+          chmod +x .github/thor-link-test/run.sh
+          .github/thor-link-test/run.sh app/src/main/java/com/nuvio/thorlink/ThorLinkCore.kt \
+            app/src/test/java/com/nuvio/thorlink/ThorLinkCoreTest.kt
 
       - name: Collect the APKs
         run: |
