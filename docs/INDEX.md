@@ -97,7 +97,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | Module | What |
 |---|---|
 | `app` | The app. Flavors: `src/full` (sideload: updater, plugins, self-ADB), `src/playstore` (stubs). `src/launcher/AndroidManifest.xml` **(L)** merged into every variant; `app/launcher.gradle` **(L)** Gradle overrides |
-| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils); pinning plan in `docs/ONETUBE_ENGINE.md` |
+| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils): SmartTube's, pinned in `third_party/MediaServiceCore`, our changes in `*/ours/`; see `docs/ONETUBE_ENGINE.md` |
 | `vpn-core`, `vpn-android` | Playback VPN (OpenVPN native) |
 | `ffmpeg-decoder-downmix` | FFmpeg audio decoder with downmix |
 | `baselineprofile` | Baseline profile generator |

@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          submodules: recursive # SmartTube's engine, pinned
           fetch-depth: 0
           # Pushing a branch that changes workflow files needs the workflow scope.
           token: ${{ secrets.LAUNCHER_PR_TOKEN }}

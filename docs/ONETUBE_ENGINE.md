@@ -20,11 +20,27 @@ Since then we deleted 92 unused upstream files (cleanup pass, `73eaf6d`) and cha
 | Ours only | multi-profile `exportAccounts`/`importAccounts`, `YouTubeMediaItem.fromIds`, public `AppClient`, `resetPlaybackClient`, region override, "Liked music" title for Music | Patch for good, or move into app code where the API allows |
 | Unclear | `WatchNextHelper`, `MediaItemMetadataImpl`, `CommonItems` lack upstream's newer subscribe-button parsing | Check whether we reverted it on purpose |
 
-## Plan
+## How it works (step 1 done, Dec 16)
 
-1. Submodules `third_party/MediaServiceCore` (with its `SharedModules`) at a recent upstream commit, never edited.
-2. Our Gradle files stay in `mediaservicecore/<module>/` and point their sources at the submodule.
-3. Our changes become `mediaservicecore/patches/*.patch`, applied to a build copy before compiling. A patch that no
-   longer applies fails the build with its name, so a bump never ships half-patched.
-4. Moving the pin: bump the submodule, build, fix any patch that failed, test OneTube and Music, release.
-5. Offer the general fixes upstream; drop each patch once it's in a pinned commit.
+- `third_party/MediaServiceCore` is a git submodule at `4010903f` (it pins SharedModules `5b6b5d1` itself). Never edit
+  it. Clone with submodules (GitHub Desktop does; on the command line `git submodule update --init --recursive`).
+- `mediaservicecore/<module>/` keeps our Gradle file, manifest, resources, assets and native libraries. Its Java and
+  Kotlin come from the pin.
+- Our changed files (40) and our one added file live in `mediaservicecore/<module>/ours/`, at the same paths.
+  `mediaservicecore/engine-files.txt` lists them, each with a fingerprint of the SmartTube file ours was made from,
+  plus the 73 SmartTube files we don't compile.
+- `prepareEngineSources` (root `build.gradle.kts`) puts the pin's sources, minus those, plus `ours/`, in
+  `build/engine/<module>`, which the modules compile. If SmartTube's copy of a file we changed no longer matches its
+  fingerprint, the build stops and names it. No git or other tool is needed at build time.
+- Step 1 compiles exactly the sources we had before (checked file by file), so nothing should behave differently.
+
+## Moving the pin
+
+1. In `third_party/MediaServiceCore`, check out the new commit (and `git submodule update` for SharedModules).
+2. Build. For each file the build names: merge SmartTube's change into ours, put the new fingerprint (the build
+   prints it) on its line. A file SmartTube removed or moved shows as "missing".
+3. If a new SmartTube file doesn't compile because it needs one we don't compile, take it off the `removed` list.
+4. Test OneTube and Music (sign-in, playback, comments, Liked Music), then release.
+
+Next: step 2, the first bump to SmartTube's latest. Files that would then be ours for no reason (the OkHttp 4
+syntax, `RxHelper`, the cache reset upstream now has) can go back to SmartTube's.
