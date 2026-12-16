@@ -73,7 +73,18 @@ internal object ThorAvatar {
     val spotlight = MutableStateFlow(false)
     val unlocks = MutableStateFlow<List<Unlock>>(emptyList())
 
+    /** Shows the Nuvitar we last heard about, before the TV is around (MainActivity). */
+    fun restore() {
+        if (me.value != null) return
+        com.nuvio.app.features.thor.Nuvitars.meJson.value?.let { runCatching { apply(JSONObject(it)) } }
+    }
+
     fun onMe(m: JSONObject) {
+        apply(m)
+        com.nuvio.app.features.thor.Nuvitars.setMe(m.toString())
+    }
+
+    private fun apply(m: JSONObject) {
         me.value = Me(
             look = AvatarLook.fromJson(m.optJSONObject("look")),
             face = m.optString("face").takeIf { it.isNotBlank() }?.let { b64 ->
@@ -118,7 +129,9 @@ internal fun ThorAvatarChip(accent: Color) {
     ) {
         Box(Modifier.size(30.dp).clip(CircleShape).background(accent.copy(alpha = 0.3f))) {
             val face = m.face
+            val body = m.body
             if (face != null) androidx.compose.foundation.Image(face, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+            else if (body != null) AvatarPicture(body, Modifier.fillMaxSize(), framing = Framing.Head, size = 96)
             else m.look?.let { Avatar(it, Modifier.fillMaxSize()) }
         }
         Spacer(Modifier.width(8.dp))
@@ -249,7 +262,15 @@ internal fun ThorAvatarSpotlight() {
                         }
                     }
                     Spacer(Modifier.height(14.dp))
-                    Text("Change your avatar on Nuvio TV Thor (Avatar in the sidebar). Tap anywhere to close.", color = Color(0xFF8A919A), fontSize = 12.sp)
+                    Text(
+                        if (you.body == null) "Make your Nuvitar" else "Edit Nuvitar",
+                        color = Color.Black, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(Gold)
+                            .clickable { ThorAvatar.spotlight.value = false; NuvitarStudio.open.value = true }
+                            .padding(horizontal = 16.dp, vertical = 9.dp),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text("Changes reach Nuvio TV Thor when they're linked. Tap anywhere else to close.", color = Color(0xFF8A919A), fontSize = 12.sp)
                 }
             }
         }

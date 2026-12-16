@@ -14,6 +14,7 @@ object ThorStore {
         this.backend = backend
         DubPreference.load()
         MyChannels.load()
+        Nuvitars.load()
         com.nuvio.app.features.radio.Radio.load()
     }
 

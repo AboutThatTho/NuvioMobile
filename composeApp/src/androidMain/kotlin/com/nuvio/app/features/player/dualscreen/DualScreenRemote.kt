@@ -106,6 +106,13 @@ internal fun DualScreenRemote(
     host: DualScreenHost,
     onHide: () -> Unit,
 ) {
+    // Thor: in a Watch Together room the bottom screen is the room (Nuvitars or chat) unless you pick the remote.
+    val partyNow = com.nuvio.app.features.party.PartyRepository.state.collectAsState().value.party
+    val roomMode by PartyRoomUi.mode.collectAsState()
+    if (partyNow != null && roomMode != PartyRoomUi.Mode.Remote) {
+        PartyRoom(party = partyNow, state = state, actions = actions)
+        return
+    }
     val pad by DualScreenGamepad.ui.collectAsState()
     val dimSeconds by DualScreenSettings.dimDelaySeconds.collectAsState()
     val ambilightOn by Ambilight.enabled.collectAsState()
@@ -364,6 +371,7 @@ internal fun DualScreenRemote(
 
         // The TV list, over everything while it's open.
         CastPicker(accent = accent, tap = tap)
+        if (partyNow != null) BoxScopeRoomPill(accent = accent, modifier = Modifier.align(Alignment.TopCenter).padding(top = 6.dp))
     }
     }
 }

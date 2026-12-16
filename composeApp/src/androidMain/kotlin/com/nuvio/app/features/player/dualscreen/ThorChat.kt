@@ -183,7 +183,7 @@ internal fun ThorChatControls(surface: Color, text: Color, muted: Color) {
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-            listOf("Beside" to "Avatars beside", "Row" to "Avatars above", "Off" to "Names only").forEach { (v, l) ->
+            listOf("Beside" to "Nuvitars beside", "Row" to "Nuvitars above", "Off" to "Names only").forEach { (v, l) ->
                 ChatChip(l, state.avatars == v) { ThorChat.set { put("avatars", v) } }
             }
         }

@@ -406,6 +406,7 @@ internal fun CastStageHost() {
             CastStage(cast, state, look, pictureSync)
             com.nuvio.app.features.player.dualscreen.avatar.ThorUnlockToast()
             com.nuvio.app.features.player.dualscreen.avatar.ThorAvatarSpotlight()
+            com.nuvio.app.features.player.dualscreen.avatar.NuvitarStudioHost()
             if (asleep) StageSleep(cast, state, onWake = { asleep = false; lastTouch = SystemClock.uptimeMillis() })
         }
     }

@@ -140,6 +140,8 @@ open class MainActivity : AppCompatActivity() {
         com.nuvio.app.core.lights.SmartLights.initialize(applicationContext)
         com.nuvio.app.features.player.dualscreen.CastSubtitles.initialize(applicationContext)
         com.nuvio.app.features.player.dualscreen.CastBedtime.initialize(applicationContext)
+        com.nuvio.app.features.player.dualscreen.DualScreenSettings.initialize(applicationContext)
+        com.nuvio.app.features.player.dualscreen.avatar.ThorAvatar.restore()
         com.nuvio.app.features.dub.DubEngine.initialize(applicationContext)
         com.nuvio.app.features.player.dualscreen.RadioRings.start()
         TmdbSettingsStorage.initialize(applicationContext)

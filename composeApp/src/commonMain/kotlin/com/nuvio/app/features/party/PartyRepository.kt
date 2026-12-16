@@ -341,7 +341,7 @@ object PartyRepository {
                 val current = _playback.value ?: return
                 runCatching { channel?.send("state", encodePlayback(current)) }
             }
-            "status" -> decode(payload, PartyPresence.serializer())?.let(::applyStatus)
+            "status" -> { com.nuvio.app.features.thor.Nuvitars.seen(null, payload); decode(payload, PartyPresence.serializer())?.let(::applyStatus) } // Thor: Nuvitars
             "control" -> {
                 val hostOnly = (payload["host_only"] as? JsonPrimitive)?.booleanOrNull ?: return
                 if (party.hostOnly == hostOnly) return
@@ -380,6 +380,7 @@ object PartyRepository {
         val left = leaves.keys.filter { it != party.memberId && it !in joins }
         presence -= left.toSet()
         joins.forEach { (key, value) ->
+            com.nuvio.app.features.thor.Nuvitars.seen(key, value.state) // Thor: Nuvitars
             if (key == party.memberId || key in presence) return@forEach
             val decoded = decode(value.state, PartyPresence.serializer()) ?: PartyPresence(memberId = key)
             presence[key] = decoded.copy(memberId = key)
@@ -667,7 +668,7 @@ object PartyRepository {
         PartyApi.json.encodeToJsonElement(PartyPlayback.serializer(), playback).jsonObject
 
     private fun encodePresence(presence: PartyPresence): JsonObject =
-        PartyApi.json.encodeToJsonElement(PartyPresence.serializer(), presence).jsonObject
+        com.nuvio.app.features.thor.Nuvitars.withOwn(PartyApi.json.encodeToJsonElement(PartyPresence.serializer(), presence).jsonObject) // Thor: Nuvitars
 
     private fun <T> decode(element: JsonElement, serializer: KSerializer<T>): T? =
         runCatching { PartyApi.json.decodeFromJsonElement(serializer, element) }.getOrNull()

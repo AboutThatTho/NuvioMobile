@@ -72,7 +72,7 @@ data class Avatar3DLook(
             )
         }
 
-        /** "Choose an avatar as a starting point": a varied line-up. */
+        /** "Choose a Nuvitar as a starting point": a varied line-up. */
         fun startingPoints(): List<Avatar3DLook> = (0 until 8).map { i -> random(seed = 1_000L + i * 7919L, pack = if (i % 2 == 0) "Male" else "Female") }
     }
 }

@@ -267,6 +267,7 @@ internal fun DualScreenHome(
                 onBrowse = onBrowse?.let { browse -> { tap(browse) } },
             )
         }
+        com.nuvio.app.features.player.dualscreen.avatar.NuvitarStudioHost()
     }
 }
 
@@ -499,6 +500,14 @@ private fun HomePage(
             modifier = Modifier.fillMaxWidth(),
             showState = false,
         ) { tap { com.nuvio.app.core.lights.SmartLights.openScreen() } }
+        Spacer(Modifier.height(8.dp))
+        TogglePill(
+            label = "Nuvitar",
+            on = false,
+            accent = accent,
+            modifier = Modifier.fillMaxWidth(),
+            showState = false,
+        ) { tap { com.nuvio.app.features.player.dualscreen.avatar.NuvitarStudio.open.value = true } }
         Spacer(Modifier.height(8.dp))
         TogglePill(
             label = "Diagnostics & account sync",
