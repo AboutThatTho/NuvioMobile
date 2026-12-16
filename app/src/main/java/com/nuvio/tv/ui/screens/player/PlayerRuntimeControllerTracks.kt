@@ -118,7 +118,12 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
                             codec = codecName,
                             channelCount = format.channelCount.takeIf { it > 0 },
                             isSelected = isSelected,
-                            sampleRate = format.sampleRate.takeIf { it > 0 }
+                            sampleRate = format.sampleRate.takeIf { it > 0 },
+                            role = when {
+                                format.roleFlags and C.ROLE_FLAG_COMMENTARY != 0 -> TrackRole.COMMENTARY
+                                format.roleFlags and C.ROLE_FLAG_DESCRIBES_VIDEO != 0 -> TrackRole.AUDIO_DESCRIPTION
+                                else -> null
+                            }
                         )
                     )
                 }
