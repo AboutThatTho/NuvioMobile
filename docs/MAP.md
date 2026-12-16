@@ -460,6 +460,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNavidrome.kt`: NavidromeConfig, NavidromeAlbum, NavidromePlaylist, NavidromeAlbumDetail, NavidromePlaylistDetail, MusicNavidrome, MusicNavidromeSync
 - `MusicNavidromeScreen.kt`: MusicNavidromeScreen()
 - `MusicNavidromeSetup.kt`: NavidromeSetupState, MusicNavidromeSetup
+- `MusicNowPlayingCard.kt`: MusicNowPlayingCard(), MusicTopBarReserveWithCard, MusicTopBarReserve
 - `MusicNowPlayingScreen.kt`: MusicNowPlayingScreen()
 - `MusicPartyScreen.kt`: MusicPartyScreen()
 - `MusicPartyServer.kt`: PartyPendingRequest, MusicPartyState, MusicPartyManager
