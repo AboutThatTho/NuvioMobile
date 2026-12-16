@@ -789,6 +789,12 @@ private fun VideoLayer(
                 translate(-dx, -dy) {
                     drawGuideBackdrop(backdropResolved, root.width, root.height)
                     drawThemeGlow(accent, glowTop, root.width, SPORTS_GLOW_HEIGHT.toPx(), backdropResolved)
+                    // A game page's team colours (they'd be missing from the top corners).
+                    val wash = SportsPageWash.colors
+                    val washAt = SportsPageWash.bounds
+                    if (wash != null && washAt != null) {
+                        drawTeamWash(wash.first, wash.second, washAt.topLeft - root.topLeft, washAt.size)
+                    }
                 }
                 drawRoundRect(
                     color = Color.Black,
