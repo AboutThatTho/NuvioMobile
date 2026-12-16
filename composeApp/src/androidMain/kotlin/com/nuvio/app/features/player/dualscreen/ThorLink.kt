@@ -152,6 +152,8 @@ internal object ThorLink {
                 main.post { listener?.onLinkPlayerClosed() }
             }
             "mini" -> onMini(message)
+            "me" -> main.post { com.nuvio.app.features.player.dualscreen.avatar.ThorAvatar.onMe(message) }
+            "unlock" -> main.post { com.nuvio.app.features.player.dualscreen.avatar.ThorAvatar.onUnlock(message) }
             "snapshot" -> {
                 val bitmap = if (message.optBoolean("ok")) {
                     runCatching {

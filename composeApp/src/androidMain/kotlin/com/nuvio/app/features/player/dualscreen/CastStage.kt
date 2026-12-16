@@ -404,6 +404,7 @@ internal fun CastStageHost() {
             },
         ) {
             CastStage(cast, state, look, pictureSync)
+            com.nuvio.app.features.player.dualscreen.avatar.ThorUnlockToast()
             if (asleep) StageSleep(cast, state, onWake = { asleep = false; lastTouch = SystemClock.uptimeMillis() })
         }
     }
@@ -469,6 +470,8 @@ private fun CastStage(cast: CastUi, state: DualScreenPlayerState, look: CastLook
                     modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { CastStageUi.browse() }.padding(vertical = 4.dp),
                 )
                 Spacer(Modifier.weight(1f))
+                com.nuvio.app.features.player.dualscreen.avatar.ThorAvatarChip(look.accent)
+                Spacer(Modifier.width(12.dp))
                 StatusChip(cast, look)
                 Spacer(Modifier.width(16.dp))
                 Text(wallClock(now), color = look.text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)

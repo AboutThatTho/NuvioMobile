@@ -1223,7 +1223,7 @@ internal object ThorCast {
         }
     }
 
-    private val linkRejoinAttempt = Runnable {
+    private val linkRejoinAttempt: Runnable = Runnable {
         val tv = linkTv ?: return@Runnable
         if (SystemClock.elapsedRealtime() > linkRejoinUntil) {
             endLink(null, quiet = false, reason = "Couldn't reach ${tv.name} again")
@@ -1232,7 +1232,7 @@ internal object ThorCast {
         if (ThorLink.isOpen()) return@Runnable
         ThorLink.connect(tv.host, tv.port, linkListener) { main.postDelayed(linkRejoinAttemptAgain, 3_000L) }
     }
-    private val linkRejoinAttemptAgain = Runnable { linkRejoinAttempt.run() }
+    private val linkRejoinAttemptAgain: Runnable = Runnable { linkRejoinAttempt.run() }
 
     /** The TV's player shows another title than the Thor's (it moved on to the next episode): show what the TV shows. */
     private fun followTvTitle(status: ThorLink.Status) {
