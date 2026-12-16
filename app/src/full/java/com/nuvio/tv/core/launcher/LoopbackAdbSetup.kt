@@ -67,7 +67,7 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                         check(connect(it, connectPort, onStep)) { "Could not connect to the TV's debugging." }
                         applyGrants(it, onStep)
                     } finally {
-                        AdbTunnelVpnService.stop(context)
+                        releaseTunnel()
                     }
                 }
                 LauncherSelfSetup.markSetUpFromPhone(context)
@@ -92,7 +92,7 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                         check(connected) { "Could not reach the TV's debugging. Is it still switched on?" }
                         perform(manager, action)
                     } finally {
-                        AdbTunnelVpnService.stop(context)
+                        releaseTunnel()
                     }
                 }
             }.onFailure { Log.w(TAG, "Loopback ADB action $action failed", it) }
@@ -136,6 +136,7 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
      * [AdbTunnelVpnService]; the TV then asks "Allow debugging?" as usual. The tunnel closes when the run ends.
      */
     private fun connectThroughTunnel(manager: AbsAdbConnectionManager, onStep: (SetupStep) -> Unit): Boolean {
+        if (!usingTunnel) { usingTunnel = true; AdbTunnelVpnService.acquire() }
         check(!AdbTunnelVpnService.otherVpnUp()) { "Turn off the VPN on this TV for a moment, then try again: Fire TV setup needs to open its own local connection." }
         if (!AdbTunnelVpnService.startIfAllowed(context)) {
             onStep(SetupStep.TUNNEL)
@@ -152,6 +153,13 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         }
         onStep(SetupStep.ALLOW_ON_TV)
         return manager.connect(AdbTunnelVpnService.VIRT_ADBD, DebuggingStatus.NETWORK_DEBUGGING_PORT)
+    }
+
+    /** This run holds the tunnel (one run at a time per instance: PhonePairingSession.begin). */
+    @Volatile private var usingTunnel = false
+
+    private fun releaseTunnel() {
+        if (usingTunnel) { usingTunnel = false; AdbTunnelVpnService.release(context) }
     }
 
     private fun findPairingPort(): Int? {
@@ -184,6 +192,9 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
             LauncherSelfSetup.finish(context)
         } else {
             enableOverride(manager)
+        }
+        if (DebuggingStatus.family(context) == TvFamily.FIRE_TV) {
+            DeviceCommands.fireAlarmNow.forEach { runCatching { shell(manager, it) } }
         }
         onStep(SetupStep.NOTIFICATIONS)
         allowNotifications(manager)
@@ -257,6 +268,9 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                 "No other launcher found on this TV (the stock one may be turned off; turn it back on first)."
             } else {
                 shell(manager, DeviceCommands.setHome(other))
+                if (DebuggingStatus.family(context) == TvFamily.FIRE_TV) {
+                    DeviceCommands.fireAlarmDefault.forEach { runCatching { shell(manager, it) } }
+                }
                 "The Home button now opens $other."
             }
         }

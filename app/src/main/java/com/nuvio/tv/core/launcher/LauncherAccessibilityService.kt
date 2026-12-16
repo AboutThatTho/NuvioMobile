@@ -21,6 +21,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     private var boundAtElapsed = 0L
     private val mainHandler = Handler(Looper.getMainLooper())
     private var recheckPending = false
+    /** Fire TV only: covers Amazon's home and launches past Android's 5-second hold (see [FireTvHomeCover]). */
+    private var fireCover: FireTvHomeCover? = null
     private val recheckHome = Runnable {
         recheckPending = false
         if (HomeForegroundDelivery.isResumed) return@Runnable
@@ -54,6 +56,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             info.feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
             info.flags = AccessibilityServiceInfo.DEFAULT or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
             serviceInfo = info
+            fireCover = FireTvHomeCover.forThisTv(this)?.also { it.attach() }
             LauncherSetup.observeNativeHome(this, LauncherSetup.isDefaultHome(this))
             operational.value = true
             LauncherSetup.noteOverrideWasOn(this)
@@ -76,7 +79,9 @@ class LauncherAccessibilityService : AccessibilityService() {
     private fun openAfterBoot() {
         if (SystemClock.elapsedRealtime() > BOOT_WINDOW_MS) return
         if (LauncherSetup.isDefaultHome(this) || !LauncherSetup.accessibilityFallbackAllowed(this)) return
-        Handler(Looper.getMainLooper()).postDelayed({ launchHome(SystemClock.uptimeMillis()) }, BOOT_OPEN_DELAY_MS)
+        Handler(Looper.getMainLooper()).postDelayed({
+            fireCover?.onWindow(FireTvHomeCover.AMAZON_LAUNCHER) ?: launchHome(SystemClock.uptimeMillis())
+        }, BOOT_OPEN_DELAY_MS)
     }
 
     /**
@@ -179,6 +184,11 @@ class LauncherAccessibilityService : AccessibilityService() {
             delivery.onOtherApplicationWindow()
             return
         }
+        fireCover?.let { cover ->
+            // Fire TV never makes this the Home app: Amazon's home is always covered and replaced.
+            if (LauncherSetup.accessibilityFallbackAllowed(this)) cover.onWindow(pkg)
+            return
+        }
         // Runs for every window change in every app, on the main thread. When Nuvio is the native
         // HOME (the normal case) nothing below applies, so do one cheap resolver check and stop
         // before the full capability scan (several PackageManager/RoleManager binder calls).
@@ -229,6 +239,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     override fun onInterrupt() {}
 
     override fun onUnbind(intent: Intent?): Boolean {
+        fireCover?.detach()
+        fireCover = null
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {
@@ -243,6 +255,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     }
 
     override fun onDestroy() {
+        fireCover?.detach()
+        fireCover = null
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {

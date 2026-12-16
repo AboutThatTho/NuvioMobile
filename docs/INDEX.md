@@ -8,7 +8,7 @@ Read these before grepping; grep only inside the package they point to.
 
 | Task | Start in |
 |---|---|
-| Home key, Apps key, key handling | `core/launcher/LauncherHost.kt` (all `MainActivity` hooks), `LauncherAccessibilityService.kt`, `HomeKeyGesture.kt` |
+| Home key, Apps key, key handling | `core/launcher/LauncherHost.kt` (all `MainActivity` hooks), `LauncherAccessibilityService.kt` (Fire TV: `FireTvHomeCover.kt`), `HomeKeyGesture.kt` |
 | Button Mapper | `core/launcher/ButtonMapping*.kt`, `ButtonActionExecutor.kt`; UI `ui/screens/settings/ButtonMapper*` |
 | Phone / ADB setup, grants, compile | `core/launcher/LauncherSetupPage.kt` (phone page), `PhonePairingSession.kt`, `LocalAdbSetup.kt`; `src/full/.../LoopbackAdbSetup.kt` (Fire TV: `AdbTunnelVpnService`, since Fire OS refuses the TV's own connection); TV popup `ui/screens/settings/LocalAdbSetupDialog.kt` |
 | Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt`; QR first screen `PhoneSetupWelcome.kt`, its `PreflightChecklist.kt` |

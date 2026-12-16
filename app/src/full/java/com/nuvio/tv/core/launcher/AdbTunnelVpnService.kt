@@ -132,8 +132,15 @@ class AdbTunnelVpnService : VpnService() {
             return true
         }
 
-        /** Closing the interface is what brings it down; the service then stops. */
-        fun stop(context: Context) {
+        /** Setup runs using the tunnel (the compile can still be going when a phone-page tool starts). */
+        private val users = java.util.concurrent.atomic.AtomicInteger()
+
+        fun acquire() { users.incrementAndGet() }
+
+        /** The last run to finish closes the tunnel: closing the interface brings it down, then the service stops. */
+        fun release(context: Context) {
+            if (users.decrementAndGet() > 0) return
+            users.set(0)
             instance?.teardown()
             runCatching { context.stopService(Intent(context, AdbTunnelVpnService::class.java)) }
         }

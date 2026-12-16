@@ -127,6 +127,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebugStrictMode.kt`: DebugStrictMode
 - `DebuggingStatus.kt`: TvFamily, DebuggingStatus
 - `DeviceCommands.kt`: DeviceAction, DeviceCommands
+- `FireTvHomeCover.kt`: FireTvHomeCover
 - `GearPanelRequest.kt`: GearPanelRequest
 - `HomeCapabilityPolicy.kt`: HomeMechanism, NativeHomeRestriction, HomeCapabilityPolicy, HomeFallbackPolicy
 - `HomeForegroundDelivery.kt`: HomeForegroundDelivery
@@ -573,6 +574,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
 - `NotificationsDrawer.kt`: NotificationsDrawer()
+- `SetupCompileCover.kt`: SetupCompileCover()
 
 ## tv/ui/screens/library
 
