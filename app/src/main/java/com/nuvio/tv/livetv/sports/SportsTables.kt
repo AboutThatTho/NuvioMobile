@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -147,6 +148,14 @@ internal fun TablesPage(
 
     var card by remember { mutableStateOf<StandingsRow?>(null) }
     var focusedRow by remember { mutableStateOf<StandingsRow?>(null) }
+    // The page's background takes the highlighted team's colour (SportsBackdrop); the theme's once off this page.
+    LaunchedEffect(focusedRow, leagueId) {
+        val row = focusedRow
+        SportsTableGlow.color = row?.takeIf { leagueId != null && (it.color != null || it.altColor != null) }?.let {
+            teamColor(TeamInfo(leagueId.orEmpty(), it.id, it.shortName, it.name, it.abbr, null, it.color, it.altColor, it.logo))
+        }
+    }
+    DisposableEffect(Unit) { onDispose { SportsTableGlow.color = null } }
     card?.let { row ->
         val lid = leagueId ?: return@let
         TeamCard(
