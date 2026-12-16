@@ -71,6 +71,9 @@ fun rememberArtworkBackedFocusGlow(
     }
 }
 
+/** The main colour of a loaded cover, kept readable on a dark page, or null if it can't be read; call it off the main thread. */
+fun artworkColor(image: Image): Color? = (image as? BitmapImage)?.let { sampleCoverGlow(it.bitmap) }?.copy(alpha = 1f)
+
 private fun sampleCoverGlow(bitmap: Bitmap): Color? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || bitmap.config != Bitmap.Config.HARDWARE) {
         return sampledGlowColor(bitmap)

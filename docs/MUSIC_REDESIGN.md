@@ -155,14 +155,19 @@ not part of the redesign.
 Each phase is small commits that build and pass `gen_map.py --check` and `check_hardcoded.py`.
 
 - [x] P0: decisions and audit (this file).
-- [ ] P1: `MusicLook`, art-colour helper, shared pieces in new files: tall card, square card, mood tile, compact
-      row, pill tabs, section header, stat card, screen scaffold.
+- [x] P1 (Dec 16): `MusicLook` replaces `MusicPalette` in every Music file (teal → `positive`, coral → `error`);
+      the Music font (Schibsted Grotesk) and its four font files removed, so Music uses the user's app font;
+      Nuvio's focus ring on the shared cards, rows and pills; `artworkColor()` (`ui/components`) and
+      `MusicArtColors`; Now Playing's background and record take the cover's colour. New components (tall card,
+      mood tile, stat card, pill tabs) come with the phase that first uses them, not ahead of it.
 - [ ] P2: shell: pill tabs (add New and Radio), Library chips, side-menu handoff on Left, `HomeNowPlayingCard` in
       the top right with the slide between Home and Music; `NowPlayingChip` deleted.
-- [ ] P3: Home, New, Search and moods, Radio.
+- [ ] P3: Home (tall art-tinted card), New, Search and moods (mood tile), Radio. Home's hero still uses
+      `musicAuroraColors`: give it the cover's colour.
 - [ ] P4: playlist / album, artist.
 - [ ] P5: Now Playing and lyrics (split the file first).
-- [ ] P6: Library: rail removed, pill tabs, Albums and Subscriptions, stat cards.
+- [ ] P6: Library: rail removed, pill tabs, Albums and Subscriptions, stat cards. Per-screen white focus borders
+      move to Nuvio's ring as each screen is rebuilt (P3 to P7).
 - [ ] P7: settings and integrations, party reskin, ListenBrainz and custom scrobbling, first run.
 - [ ] P8: replaced screens and `MusicPalette` / `MusicSans` deleted; `docs/MUSIC.md`, `docs/INDEX.md` and
       `music/CLAUDE.md` updated; baseline profile; low-memory pass; manual test list in `docs/MUSIC.md`.

@@ -154,15 +154,14 @@ internal fun MusicDetailScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.music_p2_popular),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
+                        color = MusicLook.text,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = state.songs.size.toString(),
-                        color = MusicPalette.textMuted,
+                        color = MusicLook.textMuted,
                         fontSize = 11.5.sp
                     )
                 }
@@ -213,7 +212,7 @@ internal fun MusicDetailScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             androidx.compose.material3.CircularProgressIndicator(
-                                color = MusicPalette.accent,
+                                color = MusicLook.accent,
                                 strokeWidth = 2.dp,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -269,10 +268,10 @@ private fun MusicDetailHeader(
                 Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(if (backFocused) Color.White else MusicPalette.surfaceRaised)
+                    .background(if (backFocused) Color.White else MusicLook.surfaceRaised)
                     .border(
                         2.dp,
-                        if (backFocused) Color.White else MusicPalette.border,
+                        if (backFocused) Color.White else MusicLook.border,
                         RoundedCornerShape(50)
                     )
                     .onFocusChanged { backFocused = it.isFocused }
@@ -282,7 +281,7 @@ private fun MusicDetailHeader(
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.music_p2_back),
-                    tint = if (backFocused) MusicPalette.background else MusicPalette.text,
+                    tint = if (backFocused) MusicLook.background else MusicLook.text,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -294,7 +293,7 @@ private fun MusicDetailHeader(
                     BrowseType.PLAYLIST -> "Playlist"
                     BrowseType.OTHER -> "Music"
                 }.uppercase(),
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -314,8 +313,7 @@ private fun MusicDetailHeader(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = state.title,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
+                    color = MusicLook.text,
                     fontSize = 40.sp,
                     lineHeight = 45.sp,
                     fontWeight = FontWeight.Bold,
@@ -327,7 +325,7 @@ private fun MusicDetailHeader(
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = detailSubtitle,
-                        color = MusicPalette.textSecondary,
+                        color = MusicLook.textSecondary,
                         fontSize = 16.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -337,7 +335,7 @@ private fun MusicDetailHeader(
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = "${state.songs.size} track" + if (state.songs.size == 1) "" else "s",
-                        color = MusicPalette.textMuted,
+                        color = MusicLook.textMuted,
                         fontSize = 13.sp
                     )
                 }
@@ -347,7 +345,7 @@ private fun MusicDetailHeader(
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = state.description,
-                        color = MusicPalette.textSecondary,
+                        color = MusicLook.textSecondary,
                         fontSize = 12.5.sp,
                         lineHeight = 17.sp,
                         maxLines = 3,
@@ -360,11 +358,11 @@ private fun MusicDetailHeader(
                         Modifier
                             .clip(RoundedCornerShape(50))
                             .background(
-                                if (playFocused) MusicPalette.text else MusicPalette.accent
+                                if (playFocused) MusicLook.text else MusicLook.accent
                             )
                             .border(
                                 2.dp,
-                                if (playFocused) MusicPalette.text else Color.Transparent,
+                                if (playFocused) MusicLook.text else Color.Transparent,
                                 RoundedCornerShape(50)
                             )
                             .focusRequester(playFocus)
@@ -384,12 +382,12 @@ private fun MusicDetailHeader(
                         Icon(
                             Icons.Default.PlayArrow,
                             contentDescription = null,
-                            tint = if (playFocused) MusicPalette.background else Color.White,
+                            tint = if (playFocused) MusicLook.background else Color.White,
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
                             text = stringResource(R.string.music_action_play),
-                            color = if (playFocused) MusicPalette.background else Color.White,
+                            color = if (playFocused) MusicLook.background else Color.White,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -399,17 +397,17 @@ private fun MusicDetailHeader(
                             .clip(RoundedCornerShape(50))
                             .background(
                                 when {
-                                    allDownloaded -> MusicPalette.accentSoft
-                                    downloadFocused -> MusicPalette.text
-                                    else -> MusicPalette.surfaceRaised
+                                    allDownloaded -> MusicLook.accentSoft
+                                    downloadFocused -> MusicLook.text
+                                    else -> MusicLook.surfaceRaised
                                 }
                             )
                             .border(
                                 2.dp,
                                 when {
-                                    downloadFocused -> MusicPalette.text
-                                    allDownloaded -> MusicPalette.accent.copy(alpha = 0.55f)
-                                    else -> MusicPalette.border
+                                    downloadFocused -> MusicLook.text
+                                    allDownloaded -> MusicLook.accent.copy(alpha = 0.55f)
+                                    else -> MusicLook.border
                                 },
                                 RoundedCornerShape(50)
                             )
@@ -432,11 +430,11 @@ private fun MusicDetailHeader(
                                         .background(
                                             when {
                                                 allDownloaded ->
-                                                    MusicPalette.accent.copy(alpha = 0.30f)
+                                                    MusicLook.accent.copy(alpha = 0.30f)
                                                 downloadFocused ->
-                                                    MusicPalette.accent.copy(alpha = 0.55f)
+                                                    MusicLook.accent.copy(alpha = 0.55f)
                                                 else ->
-                                                    MusicPalette.accent.copy(alpha = 0.35f)
+                                                    MusicLook.accent.copy(alpha = 0.35f)
                                             }
                                         )
                                 )
@@ -452,9 +450,9 @@ private fun MusicDetailHeader(
                                 else Icons.Default.Download,
                                 contentDescription = null,
                                 tint = when {
-                                    downloadFocused -> MusicPalette.background
-                                    allDownloaded -> MusicPalette.accent
-                                    else -> MusicPalette.text
+                                    downloadFocused -> MusicLook.background
+                                    allDownloaded -> MusicLook.accent
+                                    else -> MusicLook.text
                                 },
                                 modifier = Modifier.size(20.dp)
                             )
@@ -473,9 +471,9 @@ private fun MusicDetailHeader(
                                     else -> stringResource(R.string.music_p2_download_all)
                                 },
                                 color = when {
-                                    downloadFocused -> MusicPalette.background
-                                    allDownloaded -> MusicPalette.accent
-                                    else -> MusicPalette.text
+                                    downloadFocused -> MusicLook.background
+                                    allDownloaded -> MusicLook.accent
+                                    else -> MusicLook.text
                                 },
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold

@@ -416,7 +416,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicAccountRepository.kt`: MusicAccountPlaylist, MusicAccountArtist, MusicAccountRepository
 - `MusicAccountScreen.kt`: MusicAccountScreen()
 - `MusicAddons.kt`: MusicAddonConfig, MusicAddonOption, MusicAddonSetting, MusicAddonManifest, MusicAddonTrack, MusicAddonStream, MusicAddonSearchHit, resolvedMimeType(), MusicAddonClient, MusicAddonRegistry, +1
-- `MusicComponents.kt`: MusicPalette, MusicSans, MusicDisplay, musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, +15
+- `MusicComponents.kt`: musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, MusicArtwork(), MusicCard(), MusicShelfRow(), +12
 - `MusicCurator.kt`: MusicCuratedMix, MusicCuratedFeed, MusicRelease, MusicRelatedArtist, MusicCuration, MusicCurator
 - `MusicDetailScreen.kt`: MusicDetailScreen()
 - `MusicDiscoverScreen.kt`: MusicDiscoverScreen()
@@ -3164,7 +3164,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BrandWordmark.kt`: BrandWordmark()
 - `CardDepthEffect.kt`: LocalCardDepthStyle, nuvioCardDepth(), cardDepthVisual()
 - `CatalogRowSection.kt`: CatalogRowSection()
-- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow()
+- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow(), artworkColor()
 - `CollectionFolderCardMedia.kt`: collectionFolderCardImageUrl(), rememberCollectionFolderCover(), TextFolderCardFace()
 - `CollectionRowSection.kt`: CollectionRowSection()
 - `ContentCard.kt`: ContentCard()

@@ -66,8 +66,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -77,6 +75,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -86,39 +85,13 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.abs
 import kotlin.math.max
-
-/** Nuvio One's Music palette: an ink canvas with album-derived violet/cyan light. */
-internal object MusicPalette {
-    val background = Color(0xFF08070B)
-    val backgroundTop = Color(0xFF0E0C14)
-    val surface = Color(0xFF14111C)
-    val surfaceRaised = Color(0xFF1C1826)
-    val surfaceFocused = Color(0xFF271F35)
-    val border = Color(0xFF2A2436)
-    val text = Color(0xFFF8F6FF)
-    val textSecondary = Color(0xFFA9A4B8)
-    val textMuted = Color(0xFF6D677E)
-    val accent = Color(0xFFA78BFA)
-    val accentPurple = Color(0xFF7C3AED)
-    val accentSoft = Color(0xFF231A33)
-    val accentTeal = Color(0xFF5EEAD4)
-    val accentCoral = Color(0xFFFB7185)
-    val error = Color(0xFFFF6B6B)
-}
-
-/** Schibsted Grotesk: the Music section's single sans family, close to the streaming apps. */
-internal val MusicSans = FontFamily(
-    Font(R.font.schibsted_grotesk_regular, FontWeight.Normal),
-    Font(R.font.schibsted_grotesk_medium, FontWeight.Medium),
-    Font(R.font.schibsted_grotesk_semibold, FontWeight.SemiBold),
-    Font(R.font.schibsted_grotesk_bold, FontWeight.Bold)
-)
-
-/** The display face is the same family, so headings and lyrics share one voice. */
-internal val MusicDisplay = MusicSans
 
 private val MusicAuroraPairs = listOf(
     Color(0xFF7C3AED) to Color(0xFF22D3EE),
@@ -181,16 +154,19 @@ internal fun MusicVinyl(
 /** A soft two-colour wash for the hero and the Now Playing screen. */
 @Composable
 internal fun MusicAuroraBackground(
-    seed: String?,
+    colors: Pair<Color, Color>,
     modifier: Modifier = Modifier
 ) {
-    val (first, second) = musicAuroraColors(seed)
+    // A new song fades to its colours; low-memory TVs switch at once (docs/MUSIC_REDESIGN.md, "Effects").
+    val spec = tween<Color>(if (MemoryBudget.isLowRamTier) 0 else 600)
+    val first by animateColorAsState(colors.first, spec)
+    val second by animateColorAsState(colors.second, spec)
     Box(
         modifier.background(
             Brush.linearGradient(
                 colors = listOf(
                     first.copy(alpha = 0.20f),
-                    MusicPalette.background,
+                    MusicLook.background,
                     second.copy(alpha = 0.13f)
                 )
             )
@@ -213,12 +189,12 @@ internal fun String.withoutMusicServiceBrand(): String = replace(
     .trim()
 
 @Composable
-internal fun MusicTag(text: String, color: Color = MusicPalette.textSecondary) {
+internal fun MusicTag(text: String, color: Color = MusicLook.textSecondary) {
     Box(
         Modifier
             .clip(RoundedCornerShape(50))
-            .background(MusicPalette.surfaceRaised.copy(alpha = 0.8f))
-            .border(1.dp, MusicPalette.border, RoundedCornerShape(50))
+            .background(MusicLook.surfaceRaised.copy(alpha = 0.8f))
+            .border(1.dp, MusicLook.border, RoundedCornerShape(50))
             .padding(horizontal = 8.dp, vertical = 4.dp)
     ) {
         Text(
@@ -246,9 +222,12 @@ internal fun MusicArtwork(
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 10.dp,
     iconSize: Dp = 30.dp,
-    artworkPx: Int = 480
+    artworkPx: Int = 480,
+    /** Called with the cover's colour ([MusicArtColors]) once it has loaded. */
+    onArtColor: ((Color) -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(cornerRadius)
+    val scope = rememberCoroutineScope()
     val (first, second) = musicAuroraColors(url)
     // YouTube serves every size from the same image URL. Ask for a sharp source instead of
     // the 60-120px shelf hint, otherwise the hero and Now Playing upscale a thumbnail.
@@ -261,7 +240,7 @@ internal fun MusicArtwork(
                     listOf(
                         first.copy(alpha = 0.62f),
                         second.copy(alpha = 0.40f),
-                        Color(0xFF101015)
+                        MusicLook.surface
                     )
                 )
             )
@@ -272,7 +251,7 @@ internal fun MusicArtwork(
             Icon(
                 Icons.Default.MusicNote,
                 contentDescription = null,
-                tint = MusicPalette.text.copy(alpha = 0.75f),
+                tint = MusicLook.text.copy(alpha = 0.75f),
                 modifier = Modifier.size(iconSize)
             )
         } else {
@@ -280,6 +259,9 @@ internal fun MusicArtwork(
                 model = imageUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
+                onSuccess = if (onArtColor == null) null else { state ->
+                    scope.launch { MusicArtColors.sample(imageUrl, state.result.image)?.let(onArtColor) }
+                },
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -309,12 +291,8 @@ internal fun MusicCard(
             }
             .onFocusChanged { focused = it.isFocused }
             .clip(cardShape)
-            .background(if (focused) MusicPalette.surfaceRaised else Color.Transparent)
-            .border(
-                width = 2.dp,
-                color = if (focused) Color.White else Color.Transparent,
-                shape = cardShape
-            )
+            .background(if (focused) MusicLook.surfaceRaised else Color.Transparent)
+            .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(2.dp), cardShape) else Modifier)
             .clickable(onClick = onClick)
             .padding(6.dp)
     ) {
@@ -334,7 +312,7 @@ internal fun MusicCard(
                 Box(
                     Modifier
                         .matchParentSize()
-                        .border(2.dp, Color.White.copy(alpha = 0.85f), artShape)
+                        .border(NuvioTheme.focusRing.border(2.dp), artShape)
                 )
             }
             // The mockup only reveals the play affordance on the focused card.
@@ -361,7 +339,7 @@ internal fun MusicCard(
         Spacer(Modifier.height(8.dp))
         Text(
             text = item.title,
-            color = MusicPalette.text,
+            color = MusicLook.text,
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -372,7 +350,7 @@ internal fun MusicCard(
             Spacer(Modifier.height(3.dp))
             Text(
                 text = subtitle,
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 10.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -391,8 +369,7 @@ internal fun MusicShelfRow(
         Column(Modifier.padding(horizontal = 26.dp)) {
             Text(
                 text = shelf.title,
-                color = MusicPalette.text,
-                fontFamily = MusicDisplay,
+                color = MusicLook.text,
                 fontSize = 21.sp,
                 lineHeight = 24.sp,
                 fontWeight = FontWeight.Bold
@@ -402,7 +379,7 @@ internal fun MusicShelfRow(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = shelfSubtitle,
-                    color = MusicPalette.textSecondary,
+                    color = MusicLook.textSecondary,
                     fontSize = 10.5.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -441,8 +418,8 @@ internal fun MusicTrackRow(
     var focused by remember { mutableStateOf(false) }
     val background by animateColorAsState(
         targetValue = when {
-            focused -> MusicPalette.surfaceFocused
-            isCurrent -> MusicPalette.accentSoft
+            focused -> MusicLook.surfaceFocused
+            isCurrent -> MusicLook.accentSoft
             else -> Color.Transparent
         },
         animationSpec = tween(120),
@@ -456,11 +433,7 @@ internal fun MusicTrackRow(
             .clickable(onClick = onClick)
             .clip(RoundedCornerShape(10.dp))
             .background(background)
-            .border(
-                width = 2.dp,
-                color = if (focused) Color.White else Color.Transparent,
-                shape = RoundedCornerShape(10.dp)
-            )
+            .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(2.dp), RoundedCornerShape(10.dp)) else Modifier)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -470,13 +443,13 @@ internal fun MusicTrackRow(
                 Icon(
                     Icons.Default.GraphicEq,
                     contentDescription = null,
-                    tint = MusicPalette.accent,
+                    tint = MusicLook.accent,
                     modifier = Modifier.size(20.dp)
                 )
             } else {
                 Text(
                     text = (index + 1).toString(),
-                    color = if (focused) MusicPalette.textSecondary else MusicPalette.textMuted,
+                    color = if (focused) MusicLook.textSecondary else MusicLook.textMuted,
                     fontSize = 13.sp
                 )
             }
@@ -492,7 +465,7 @@ internal fun MusicTrackRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = song.title,
-                color = if (isCurrent) MusicPalette.accent else MusicPalette.text,
+                color = if (isCurrent) MusicLook.accent else MusicLook.text,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -507,7 +480,7 @@ internal fun MusicTrackRow(
                         append(song.albumName)
                     }
                 },
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 11.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -516,7 +489,7 @@ internal fun MusicTrackRow(
         song.durationText?.takeIf { it.isNotBlank() }?.let { duration ->
             Text(
                 text = duration,
-                color = MusicPalette.textMuted,
+                color = MusicLook.textMuted,
                 fontSize = 11.sp
             )
         }
@@ -540,12 +513,8 @@ internal fun MusicBrowseRow(
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
-            .border(
-                width = 2.dp,
-                color = if (focused) Color.White else Color.Transparent,
-                shape = RoundedCornerShape(10.dp)
-            )
+            .background(if (focused) MusicLook.surfaceFocused else Color.Transparent)
+            .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(2.dp), RoundedCornerShape(10.dp)) else Modifier)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -561,7 +530,7 @@ internal fun MusicBrowseRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
@@ -571,7 +540,7 @@ internal fun MusicBrowseRow(
             if (cleanSubtitle.isNotBlank()) {
                 Text(
                     text = cleanSubtitle,
-                    color = MusicPalette.textSecondary,
+                    color = MusicLook.textSecondary,
                     fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -585,7 +554,7 @@ internal fun MusicBrowseRow(
                 BrowseType.PLAYLIST -> stringResource(R.string.music_screen_playlist)
                 BrowseType.OTHER -> ""
             },
-            color = MusicPalette.textMuted,
+            color = MusicLook.textMuted,
             fontSize = 11.sp
         )
     }
@@ -607,9 +576,9 @@ internal fun MusicPill(
     )
     val background by animateColorAsState(
         targetValue = when {
-            selected -> MusicPalette.text
-            focused -> MusicPalette.surfaceFocused
-            else -> MusicPalette.surface
+            selected -> MusicLook.text
+            focused -> MusicLook.surfaceFocused
+            else -> MusicLook.surface
         },
         animationSpec = tween(140),
         label = "musicPillBackground"
@@ -622,15 +591,7 @@ internal fun MusicPill(
             }
             .clip(RoundedCornerShape(50))
             .background(background)
-            .border(
-                width = 2.dp,
-                color = when {
-                    !focused -> Color.Transparent
-                    selected -> MusicPalette.accent
-                    else -> MusicPalette.text
-                },
-                shape = RoundedCornerShape(50)
-            )
+            .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(2.dp), RoundedCornerShape(50)) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
             .padding(
@@ -641,7 +602,7 @@ internal fun MusicPill(
     ) {
         Text(
             text = label,
-            color = if (selected) MusicPalette.background else MusicPalette.text,
+            color = if (selected) MusicLook.background else MusicLook.text,
             fontSize = if (compact) 12.sp else 14.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1
@@ -658,8 +619,7 @@ internal fun MusicSectionHeader(
     Column(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
         Text(
             text = title,
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
+            color = MusicLook.text,
             fontSize = 21.sp,
             lineHeight = 24.sp,
             fontWeight = FontWeight.Bold
@@ -668,7 +628,7 @@ internal fun MusicSectionHeader(
             Spacer(Modifier.height(4.dp))
             Text(
                 text = subtitle,
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 10.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -681,7 +641,7 @@ internal fun MusicSectionHeader(
 internal fun MusicLoading(modifier: Modifier = Modifier) {
     Box(modifier, contentAlignment = Alignment.Center) {
         androidx.compose.material3.CircularProgressIndicator(
-            color = MusicPalette.accent,
+            color = MusicLook.accent,
             strokeWidth = 3.dp,
             modifier = Modifier.size(38.dp)
         )
@@ -702,24 +662,24 @@ internal fun MusicErrorState(
     ) {
         Text(
             text = stringResource(R.string.music_error_something),
-            color = MusicPalette.text,
+            color = MusicLook.text,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(8.dp))
         Text(
             text = message,
-            color = MusicPalette.textSecondary,
+            color = MusicLook.textSecondary,
             fontSize = 14.sp
         )
         Spacer(Modifier.height(20.dp))
         Row(
             Modifier
                 .clip(RoundedCornerShape(50))
-                .background(if (focused) MusicPalette.text else MusicPalette.surfaceRaised)
+                .background(if (focused) MusicLook.text else MusicLook.surfaceRaised)
                 .border(
                     2.dp,
-                    if (focused) MusicPalette.text else MusicPalette.border,
+                    if (focused) MusicLook.text else MusicLook.border,
                     RoundedCornerShape(50)
                 )
                 .onFocusChanged { focused = it.isFocused }
@@ -731,12 +691,12 @@ internal fun MusicErrorState(
             Icon(
                 Icons.Default.Refresh,
                 contentDescription = null,
-                tint = if (focused) MusicPalette.background else MusicPalette.text,
+                tint = if (focused) MusicLook.background else MusicLook.text,
                 modifier = Modifier.size(18.dp)
             )
             Text(
                 text = stringResource(R.string.music_error_try_again),
-                color = if (focused) MusicPalette.background else MusicPalette.text,
+                color = if (focused) MusicLook.background else MusicLook.text,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -759,27 +719,27 @@ internal fun MusicEmptyState(
             Modifier
                 .size(84.dp)
                 .clip(CircleShape)
-                .background(MusicPalette.surfaceRaised),
+                .background(MusicLook.surfaceRaised),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 Icons.Default.MusicNote,
                 contentDescription = null,
-                tint = MusicPalette.textSecondary,
+                tint = MusicLook.textSecondary,
                 modifier = Modifier.size(36.dp)
             )
         }
         Spacer(Modifier.height(18.dp))
         Text(
             text = title,
-            color = MusicPalette.text,
+            color = MusicLook.text,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(6.dp))
         Text(
             text = message,
-            color = MusicPalette.textSecondary,
+            color = MusicLook.textSecondary,
             fontSize = 14.sp
         )
     }
@@ -845,7 +805,7 @@ internal fun MusicPlayingIndicator(playing: Boolean, modifier: Modifier = Modifi
                     .width(2.5.dp)
                     .fillMaxHeight(fraction.coerceIn(0.2f, 1f))
                     .clip(RoundedCornerShape(2.dp))
-                    .background(MusicPalette.accentTeal)
+                    .background(MusicLook.accent)
             )
         }
     }
@@ -872,7 +832,7 @@ internal fun MusicTextField(
     Column(modifier) {
         Text(
             text = label,
-            color = MusicPalette.textMuted,
+            color = MusicLook.textMuted,
             fontSize = 10.sp,
             letterSpacing = 1.sp,
             fontWeight = FontWeight.Bold
@@ -882,10 +842,10 @@ internal fun MusicTextField(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(MusicPalette.backgroundTop)
+                .background(MusicLook.backgroundTop)
                 .border(
                     2.dp,
-                    if (focused) MusicPalette.accent else MusicPalette.border,
+                    if (focused) MusicLook.accent else MusicLook.border,
                     RoundedCornerShape(10.dp)
                 )
                 .padding(horizontal = 12.dp, vertical = 11.dp)
@@ -896,11 +856,11 @@ internal fun MusicTextField(
                 singleLine = true,
                 readOnly = !editing,
                 textStyle = TextStyle(
-                    color = MusicPalette.text,
+                    color = MusicLook.text,
                     fontSize = fontSize,
-                    fontFamily = MusicSans
+                    fontFamily = LocalTextStyle.current.fontFamily
                 ),
-                cursorBrush = SolidColor(MusicPalette.accent),
+                cursorBrush = SolidColor(MusicLook.accent),
                 visualTransformation = if (password) {
                     PasswordVisualTransformation()
                 } else {
@@ -966,7 +926,7 @@ internal fun MusicTextField(
                     if (value.isEmpty()) {
                         Text(
                             text = placeholder,
-                            color = MusicPalette.textMuted,
+                            color = MusicLook.textMuted,
                             fontSize = 12.sp
                         )
                     }

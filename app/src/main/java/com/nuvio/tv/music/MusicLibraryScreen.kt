@@ -98,8 +98,7 @@ internal fun MusicLibraryScreen(
         Column(Modifier.width(330.dp).fillMaxHeight()) {
             Text(
                 text = stringResource(R.string.music_tab_library),
-                color = MusicPalette.text,
-                fontFamily = MusicDisplay,
+                color = MusicLook.text,
                 fontSize = 40.sp,
                 lineHeight = 43.sp,
                 fontWeight = FontWeight.Bold
@@ -107,7 +106,7 @@ internal fun MusicLibraryScreen(
             Spacer(Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.music_p2_your_likes_playlists_and_listening),
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 13.sp,
                 lineHeight = 18.sp
             )
@@ -180,7 +179,7 @@ internal fun MusicLibraryScreen(
                 } else {
                     stringResource(R.string.music_p2_nothing_downloaded_yet)
                 },
-                color = MusicPalette.textMuted,
+                color = MusicLook.textMuted,
                 fontSize = 10.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

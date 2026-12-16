@@ -51,8 +51,8 @@ internal fun LibraryRailAccount(
             .fillMaxWidth()
             .height(88.dp)
             .clip(shape)
-            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
-            .border(2.dp, if (focused) Color.White else MusicPalette.border, shape)
+            .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
+            .border(2.dp, if (focused) Color.White else MusicLook.border, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable { if (accountName == null) onSignIn() else onManage() }
             .padding(horizontal = 14.dp),
@@ -63,20 +63,20 @@ internal fun LibraryRailAccount(
             Modifier
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(MusicPalette.accentSoft),
+                .background(MusicLook.accentSoft),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 Icons.Default.AccountCircle,
                 contentDescription = null,
-                tint = MusicPalette.accent,
+                tint = MusicLook.accent,
                 modifier = Modifier.size(22.dp)
             )
         }
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.music_p2_youtube_music_account),
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -85,7 +85,7 @@ internal fun LibraryRailAccount(
             Spacer(Modifier.height(2.dp))
             Text(
                 text = if (accountName == null) stringResource(R.string.music_p2_sign_in_to_youtube_music) else accountName,
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 11.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -93,7 +93,7 @@ internal fun LibraryRailAccount(
         }
         Text(
             text = stringResource(if (accountName == null) R.string.music_account_sign_in else R.string.music_account_manage),
-            color = if (focused) MusicPalette.text else MusicPalette.accent,
+            color = if (focused) MusicLook.text else MusicLook.accent,
             fontSize = 10.5.sp,
             fontWeight = FontWeight.SemiBold
         )
@@ -119,16 +119,16 @@ internal fun LibraryFilterRow(
             .background(
                 when {
                     selected -> Color.White
-                    focused -> MusicPalette.surfaceFocused
-                    else -> MusicPalette.surface.copy(alpha = 0.55f)
+                    focused -> MusicLook.surfaceFocused
+                    else -> MusicLook.surface.copy(alpha = 0.55f)
                 }
             )
             .border(
                 2.dp,
                 when {
-                    focused -> MusicPalette.accent
+                    focused -> MusicLook.accent
                     selected -> Color.Transparent
-                    else -> MusicPalette.border.copy(alpha = 0.55f)
+                    else -> MusicLook.border.copy(alpha = 0.55f)
                 },
                 shape
             )
@@ -141,12 +141,12 @@ internal fun LibraryFilterRow(
         Icon(
             icon,
             contentDescription = null,
-            tint = if (selected) MusicPalette.background else MusicPalette.accent,
+            tint = if (selected) MusicLook.background else MusicLook.accent,
             modifier = Modifier.size(18.dp)
         )
         Text(
             text = label,
-            color = if (selected) MusicPalette.background else MusicPalette.text,
+            color = if (selected) MusicLook.background else MusicLook.text,
             fontSize = 14.5.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -156,16 +156,16 @@ internal fun LibraryFilterRow(
         Text(
             text = count.toString(),
             color = if (selected) {
-                MusicPalette.background.copy(alpha = 0.55f)
+                MusicLook.background.copy(alpha = 0.55f)
             } else {
-                MusicPalette.textMuted
+                MusicLook.textMuted
             },
             fontSize = 11.5.sp
         )
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = if (selected) MusicPalette.background.copy(alpha = 0.55f) else MusicPalette.textMuted,
+            tint = if (selected) MusicLook.background.copy(alpha = 0.55f) else MusicLook.textMuted,
             modifier = Modifier.size(15.dp)
         )
     }
@@ -179,10 +179,10 @@ internal fun RailNewPlaylistButton(onClick: () -> Unit) {
             .fillMaxWidth()
             .height(46.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) Color.White else MusicLook.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) Color.White else MusicLook.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -193,13 +193,13 @@ internal fun RailNewPlaylistButton(onClick: () -> Unit) {
         Icon(
             Icons.Default.Add,
             contentDescription = null,
-            tint = if (focused) MusicPalette.background else MusicPalette.text,
+            tint = if (focused) MusicLook.background else MusicLook.text,
             modifier = Modifier.size(18.dp)
         )
         Spacer(Modifier.width(7.dp))
         Text(
             text = stringResource(R.string.music_action_new_playlist),
-            color = if (focused) MusicPalette.background else MusicPalette.text,
+            color = if (focused) MusicLook.background else MusicLook.text,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold
         )

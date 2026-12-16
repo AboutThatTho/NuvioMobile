@@ -66,9 +66,9 @@ internal fun LibraryHero(model: LibraryHeroModel) {
             .background(
                 Brush.linearGradient(
                     listOf(
-                        MusicPalette.accent.copy(alpha = 0.28f),
-                        MusicPalette.surface,
-                        MusicPalette.background
+                        MusicLook.accent.copy(alpha = 0.28f),
+                        MusicLook.surface,
+                        MusicLook.background
                     )
                 )
             )
@@ -87,7 +87,7 @@ internal fun LibraryHero(model: LibraryHeroModel) {
         Column(Modifier.weight(1f)) {
             Text(
                 text = model.badge,
-                color = MusicPalette.accentTeal,
+                color = MusicLook.accent,
                 fontSize = 9.5.sp,
                 letterSpacing = 1.7.sp,
                 fontWeight = FontWeight.Bold
@@ -95,8 +95,7 @@ internal fun LibraryHero(model: LibraryHeroModel) {
             Spacer(Modifier.height(4.dp))
             Text(
                 text = model.title,
-                color = MusicPalette.text,
-                fontFamily = MusicDisplay,
+                color = MusicLook.text,
                 fontSize = 30.sp,
                 lineHeight = 33.sp,
                 fontWeight = FontWeight.Bold,
@@ -106,7 +105,7 @@ internal fun LibraryHero(model: LibraryHeroModel) {
             Spacer(Modifier.height(3.dp))
             Text(
                 text = model.subtitle,
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 12.5.sp,
                 lineHeight = 17.sp,
                 maxLines = 2,
@@ -185,7 +184,7 @@ private fun LibraryTileCard(
                 scaleY = scale
             }
             .clip(shape)
-            .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
+            .background(if (focused) MusicLook.surfaceFocused else Color.Transparent)
             .border(2.dp, if (focused) Color.White else Color.Transparent, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = item.onClick)
@@ -197,14 +196,14 @@ private fun LibraryTileCard(
                     .fillMaxWidth()
                     .aspectRatio(1f)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(MusicPalette.surfaceRaised)
-                    .border(1.dp, MusicPalette.border, RoundedCornerShape(12.dp)),
+                    .background(MusicLook.surfaceRaised)
+                    .border(1.dp, MusicLook.border, RoundedCornerShape(12.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     Icons.Default.Add,
                     contentDescription = null,
-                    tint = MusicPalette.accent,
+                    tint = MusicLook.accent,
                     modifier = Modifier.size(30.dp)
                 )
             }
@@ -220,7 +219,7 @@ private fun LibraryTileCard(
         Spacer(Modifier.height(8.dp))
         Text(
             text = item.title,
-            color = MusicPalette.text,
+            color = MusicLook.text,
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -229,7 +228,7 @@ private fun LibraryTileCard(
         Spacer(Modifier.height(2.dp))
         Text(
             text = item.subtitle,
-            color = MusicPalette.textSecondary,
+            color = MusicLook.textSecondary,
             fontSize = 11.5.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -253,19 +252,18 @@ internal fun LibrarySectionHeader(
         Icon(
             icon,
             contentDescription = null,
-            tint = MusicPalette.accent,
+            tint = MusicLook.accent,
             modifier = Modifier.size(20.dp)
         )
         Text(
             text = title,
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
+            color = MusicLook.text,
             fontSize = 21.sp,
             fontWeight = FontWeight.Bold
         )
         Text(
             text = count.toString(),
-            color = MusicPalette.textMuted,
+            color = MusicLook.textMuted,
             fontSize = 11.5.sp
         )
         Spacer(Modifier.weight(1f))
@@ -290,7 +288,7 @@ internal fun LibraryHint(
             .fillMaxWidth()
             .padding(horizontal = horizontalPadding)
             .clip(RoundedCornerShape(12.dp))
-            .background(MusicPalette.surface)
+            .background(MusicLook.surface)
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -298,12 +296,12 @@ internal fun LibraryHint(
         Icon(
             icon,
             contentDescription = null,
-            tint = MusicPalette.textMuted,
+            tint = MusicLook.textMuted,
             modifier = Modifier.size(24.dp)
         )
         Text(
             text = text,
-            color = MusicPalette.textSecondary,
+            color = MusicLook.textSecondary,
             fontSize = 14.sp
         )
     }
@@ -324,11 +322,11 @@ internal fun DownloadsLibraryRow(
             .height(72.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(
-                if (focused) MusicPalette.surfaceFocused else MusicPalette.surface
+                if (focused) MusicLook.surfaceFocused else MusicLook.surface
             )
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) Color.White else MusicLook.border,
                 RoundedCornerShape(12.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -341,20 +339,20 @@ internal fun DownloadsLibraryRow(
             Modifier
                 .size(44.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(MusicPalette.accentSoft),
+                .background(MusicLook.accentSoft),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 Icons.Default.Download,
                 contentDescription = null,
-                tint = MusicPalette.accent,
+                tint = MusicLook.accent,
                 modifier = Modifier.size(23.dp)
             )
         }
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.music_downloads_title),
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 15.5.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -366,7 +364,7 @@ internal fun DownloadsLibraryRow(
                         " · ${formatDownloadBytes(bytes)} · plays offline"
                     else -> stringResource(R.string.music_p2_save_albums_and_playlists_for)
                 },
-                color = if (count > 0) MusicPalette.accentTeal else MusicPalette.textSecondary,
+                color = if (count > 0) MusicLook.accent else MusicLook.textSecondary,
                 fontSize = 11.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -375,7 +373,7 @@ internal fun DownloadsLibraryRow(
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = stringResource(R.string.music_action_open_downloads),
-            tint = if (focused) MusicPalette.text else MusicPalette.textMuted,
+            tint = if (focused) MusicLook.text else MusicLook.textMuted,
             modifier = Modifier.size(22.dp)
         )
     }
@@ -392,10 +390,10 @@ internal fun LibraryActionButton(
     Row(
         modifier
             .clip(RoundedCornerShape(50))
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) Color.White else MusicLook.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) Color.White else MusicLook.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -407,12 +405,12 @@ internal fun LibraryActionButton(
         Icon(
             icon,
             contentDescription = null,
-            tint = if (focused) MusicPalette.background else MusicPalette.text,
+            tint = if (focused) MusicLook.background else MusicLook.text,
             modifier = Modifier.size(18.dp)
         )
         Text(
             text = label,
-            color = if (focused) MusicPalette.background else MusicPalette.text,
+            color = if (focused) MusicLook.background else MusicLook.text,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold
         )

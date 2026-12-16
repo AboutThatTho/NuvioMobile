@@ -37,6 +37,7 @@ to change a line, change the KDoc.
 - `CollectionCardGlow.kt`
   - `rememberArtworkBackedCardGlow()`
   - `rememberArtworkBackedFocusGlow()`: The focused [Glow] of [rememberArtworkBackedCardGlow], for cards that take a plain [Glow].
+  - `artworkColor()`: The main colour of a loaded cover, kept readable on a dark page, or null if it can't be read; call it off the main thread.
 - `CollectionFolderCardMedia.kt`
   - `collectionFolderCardImageUrl()`
   - `rememberCollectionFolderCover()`
