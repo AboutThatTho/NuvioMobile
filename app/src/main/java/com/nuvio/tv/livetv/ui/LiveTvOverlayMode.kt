@@ -1,14 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
-import androidx.compose.material.icons.filled.TravelExplore
-import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.Stream
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -556,35 +548,34 @@ private fun OverlayModeContent(
     futurePrompt?.let { (ch, p) ->
         val first = remember { FocusRequester() }
         val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(p, ch)
-        com.nuvio.tv.ui.components.LauncherMenuDialog(titleMarks(p.title).title, onDismiss = { futurePrompt = null; activity++ }, details = {
+        com.nuvio.tv.ui.components.NuvioMenuDialog(titleMarks(p.title).title, onDismiss = { futurePrompt = null; activity++ }, details = {
             LiveText(
                 "${dayLabels.label(p.startMs, now, fullWeekday = true)}, ${formatRange(p.startMs, p.stopMs, use24h)} · ${ch.name}",
                 color = NuvioTheme.colors.TextSecondary, size = osp(13f)
             )
         }) {
-            MenuItem(stringResource(R.string.iptv_menu_find_and_stream_in_nuvio), Icons.Default.TravelExplore, Modifier.focusRequester(first)) {
+            MenuItem(stringResource(R.string.iptv_menu_find_and_stream_in_nuvio), Modifier.focusRequester(first)) {
                 futurePrompt = null
                 onFindInNuvio(p, ch)
             }
             MenuItem(
-                if (user.reminders.any { it.channelKey == ch.key && it.startMs == p.startMs }) stringResource(R.string.iptv_gx_cancel_reminder) else stringResource(R.string.iptv_gx_remind_me),
-                Icons.Default.Alarm
+                if (user.reminders.any { it.channelKey == ch.key && it.startMs == p.startMs }) stringResource(R.string.iptv_gx_cancel_reminder) else stringResource(R.string.iptv_gx_remind_me)
             ) {
                 viewModel.toggleReminder(ch, p)
                 futurePrompt = null
                 activity++
             }
-            if (bell != null) MenuItem(bell.label, Icons.Default.NotificationsActive) {
+            if (bell != null) MenuItem(bell.label) {
                 bell.toggle()
                 futurePrompt = null
                 activity++
             }
-            MenuItem(stringResource(R.string.iptv_menu_watch_this_channel_now), Icons.Default.PlayArrow) {
+            MenuItem(stringResource(R.string.iptv_menu_watch_this_channel_now)) {
                 futurePrompt = null
                 viewModel.preview(ch)
                 onClose()
             }
-            MenuItem(stringResource(R.string.iptv_menu_close), Icons.Default.Close) { futurePrompt = null; activity++ }
+            MenuItem(stringResource(R.string.iptv_menu_close)) { futurePrompt = null; activity++ }
         }
         LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
     }
@@ -606,23 +597,23 @@ private fun OverlayModeContent(
             val n = com.nuvio.tv.livetv.data.LiveTvRepository.normalize(titleMarks(p.title).title)
             if (seriesList.any { !it.matchKeyword && it.channel.key == ch.key && it.norm == n }) stringResource(R.string.iptv_gx_rec_series_stop) else stringResource(R.string.iptv_gx_rec_series)
         }
-        com.nuvio.tv.ui.components.LauncherMenuDialog(titleMarks(p.title).title, onDismiss = { recordMenu = null; activity++ }, details = {
+        com.nuvio.tv.ui.components.NuvioMenuDialog(titleMarks(p.title).title, onDismiss = { recordMenu = null; activity++ }, details = {
             LiveText(
                 "${dayLabels.label(p.startMs, now, fullWeekday = true)}, ${formatRange(p.startMs, p.stopMs, use24h)} · ${ch.name}",
                 color = NuvioTheme.colors.TextSecondary, size = osp(13f)
             )
         }) {
-            if (recordLabel != null) MenuItem(recordLabel, Icons.Default.FiberManualRecord, Modifier.focusRequester(first)) {
+            if (recordLabel != null) MenuItem(recordLabel, Modifier.focusRequester(first)) {
                 if (onNow && recordingNow) viewModel.toggleRecording(ch) else viewModel.toggleScheduled(ch, p)
                 recordMenu = null
                 activity++
             }
-            if (seriesLabel != null) MenuItem(seriesLabel, Icons.Default.VideoLibrary) {
+            if (seriesLabel != null) MenuItem(seriesLabel) {
                 com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p))
                 recordMenu = null
                 activity++
             }
-            if (seriesLabel == stringResource(R.string.iptv_gx_rec_series)) MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only), Icons.Default.NewReleases) {
+            if (seriesLabel == stringResource(R.string.iptv_gx_rec_series)) MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
                 com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p, newOnly = true))
                 recordMenu = null
                 activity++
@@ -630,18 +621,17 @@ private fun OverlayModeContent(
             val streams = ui.alternatives(ch.key).size
             if (streams > 1 && onNow) MenuItem(
                 androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_choose_stream) + " · " +
-                    androidx.compose.ui.res.pluralStringResource(com.nuvio.tv.R.plurals.iptv_grouped_stream_count, streams, streams),
-                Icons.Default.Stream
+                    androidx.compose.ui.res.pluralStringResource(com.nuvio.tv.R.plurals.iptv_grouped_stream_count, streams, streams)
             ) {
                 recordMenu = null
                 stationPicker = ch
             }
-            MenuItem(stringResource(R.string.iptv_menu_program_info), Icons.Default.Info, Modifier.focusRequester(infoItem)) {
+            MenuItem(stringResource(R.string.iptv_menu_program_info), Modifier.focusRequester(infoItem)) {
                 recordMenu = null
                 infoMenu = ch to p
                 activity++
             }
-            MenuItem(stringResource(R.string.iptv_menu_close), Icons.Default.Close, if (recordLabel == null && seriesLabel == null) Modifier.focusRequester(first) else Modifier) {
+            MenuItem(stringResource(R.string.iptv_menu_close), if (recordLabel == null && seriesLabel == null) Modifier.focusRequester(first) else Modifier) {
                 recordMenu = null
                 activity++
             }
