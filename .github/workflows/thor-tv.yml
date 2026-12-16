@@ -87,10 +87,12 @@ jobs:
 
       - name: Check the Thor Link core matches the Thor app's copy
         run: |
-          git fetch --depth=1 origin thor-main
-          git show FETCH_HEAD:composeApp/src/commonMain/kotlin/com/nuvio/thorlink/ThorLinkCore.kt > /tmp/thor-core.kt
-          if ! diff -u /tmp/thor-core.kt app/src/main/java/com/nuvio/thorlink/ThorLinkCore.kt; then
-            echo "::warning::ThorLinkCore.kt differs between tv-thor and thor-main. Copy the newer one across."
+          git fetch --depth=1 origin thor-main || true
+          if git show FETCH_HEAD:composeApp/src/commonMain/kotlin/com/nuvio/thorlink/ThorLinkCore.kt > /tmp/thor-core.kt 2>/dev/null; then
+            diff -u /tmp/thor-core.kt app/src/main/java/com/nuvio/thorlink/ThorLinkCore.kt \
+              || echo "::warning::ThorLinkCore.kt differs between tv-thor and thor-main. Copy the newer one across."
+          else
+            echo "::warning::thor-main has no ThorLinkCore.kt yet"
           fi
 
       - name: Test Thor Link, then build the APKs
