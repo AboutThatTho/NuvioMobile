@@ -63,10 +63,15 @@ internal val Muted = Color(0xFFB4BAC4)
 internal fun clockText(ms: Long): String = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(ms))
 
 /** Plays a Live TV channel in Nuvio's player. */
-fun playChannel(nav: NavHostController, c: LiveChannel) {
+fun playChannel(nav: NavHostController, c: LiveChannel, list: List<LiveChannel> = emptyList()) {
+    LiveZap.started(c, list)
+    nav.navigate(channelRoute(c))
+}
+
+/** The player route for a channel. */
+fun channelRoute(c: LiveChannel): String {
     LiveRepository.played(c)
-    nav.navigate(
-        Screen.Player.createRoute(
+    return Screen.Player.createRoute(
             streamUrl = c.url,
             title = c.name,
             streamName = c.playlist,
@@ -74,8 +79,7 @@ fun playChannel(nav: NavHostController, c: LiveChannel) {
             logo = c.logo,
             poster = c.logo,
             addonName = "Live TV",
-        ),
-    )
+        )
 }
 
 @Composable
@@ -193,7 +197,7 @@ private fun ChannelsPane(nav: NavHostController, channels: List<LiveChannel>) {
                     Modifier.fillMaxWidth(),
                     onFocus = { focused = c },
                     onLongClick = { LiveRepository.toggleFavorite(c) },
-                    onClick = { playChannel(nav, c) },
+                    onClick = { playChannel(nav, c, list) },
                 ) { f ->
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(10.dp)) {
                         Text("${c.number}", color = Muted, fontSize = 14.sp, modifier = Modifier.width(44.dp))

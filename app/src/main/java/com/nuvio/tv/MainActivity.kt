@@ -1502,6 +1502,7 @@ open class MainActivity : ComponentActivity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (com.nuvio.tv.thor.live.LiveZap.onKey(event)) return true // Thor
         if (launcher.onKeyEarly(event)) return true
         if (ambientIdleController.consumeKeyEvent(event)) return true
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {

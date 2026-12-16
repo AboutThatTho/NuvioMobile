@@ -197,6 +197,7 @@ object ThorLinkTv {
     /** The player opened: follow it and accept the Thor's commands for it. */
     fun attachPlayer(viewModel: PlayerViewModel) {
         player = viewModel
+        com.nuvio.tv.thor.live.LiveZap.attached()
         playerJob?.cancel()
         playerJob = scope.launch {
             viewModel.controller.uiState.collect { state -> onPlayerState(state) }
@@ -207,9 +208,18 @@ object ThorLinkTv {
     fun detachPlayer(viewModel: PlayerViewModel) {
         if (player !== viewModel) return
         player = null
+        com.nuvio.tv.thor.live.LiveZap.detached()
         playerJob?.cancel()
         playerJob = null
         broadcast(JSONObject().put("t", "closed"))
+    }
+
+    /** The player that's open now, if any. */
+    internal val openPlayer: PlayerViewModel? get() = player
+
+    /** Swaps the open player for [route] (or opens it). */
+    fun replacePlayer(route: String) {
+        routes.trySend(route)
     }
 
     // ---------------------------------------------------------------- clients
