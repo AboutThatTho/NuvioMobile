@@ -349,6 +349,10 @@
 <string name="launcher_settings_menu_tile_style_desc">How apps look on the Apps page and in the gear panel.</string>
 <string name="launcher_settings_app_names_desc">When names show under the apps on Home.</string>
 <string name="launcher_settings_row_size">Apps Row Card Size</string>
+<string name="launcher_settings_row_orientation">Apps Row Orientation</string>
+<string name="launcher_settings_row_orientation_desc">Landscape or portrait app tiles on Home\'s Apps row and the Apps page, whatever the poster cards use.</string>
+<string name="launcher_settings_row_orientation_landscape">Landscape</string>
+<string name="launcher_settings_row_orientation_portrait">Portrait</string>
 <string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are, at the poster cards\' sizes.</string>
 <string name="launcher_settings_background_custom">Custom</string>
 <string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colours.</string>
