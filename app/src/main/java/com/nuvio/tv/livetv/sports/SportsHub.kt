@@ -371,7 +371,18 @@ internal fun SportsHub(
         // Pages (with their names) and your sports on the left; the round buttons on the right,
         // each showing its name only while it has the highlight.
         Row(m.keepFocusWhileHeld(vertical = false).onFocusChanged { onTopBarFocus(it.hasFocus) }, verticalAlignment = Alignment.CenterVertically) {
-            LazyRow(Modifier.weight(1f), state = topBarState, horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically, contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)) {
+            // Coming up from the page lands on the page you're on, not the nearest button.
+            // (Only while its button is laid out: a requester with nothing behind it can't take focus.)
+            LazyRow(
+                Modifier.weight(1f)
+                    .focusProperties {
+                        enter = {
+                            val shown = topBarState.layoutInfo.visibleItemsInfo.any { it.key == effectiveChip }
+                            if (shown) pageChip else FocusRequester.Default
+                        }
+                    }
+                    .focusGroup(),
+                state = topBarState, horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically, contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)) {
                 item(key = CHIP_MINE) { FilterIcon("", sportsText(R.string.sportsui_my_sports), effectiveChip == CHIP_MINE, Modifier.focusRequester(firstChip).then(on(CHIP_MINE)), withLabel = true, labelPadding = labelPadding, vector = Icons.Outlined.StarOutline) { pickChip(CHIP_MINE) } }
                 // Everything on, day by day (live games first), with how many are on now.
                 item(key = CHIP_ALL) {
@@ -396,9 +407,8 @@ internal fun SportsHub(
                     viewModel.repo.updateSettings { it.copy(hideScores = !it.hideScores) }
                 }
                 if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
-                if (rowsPage || com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // On a phone Follow Teams is always in the bar
-                    FilterIcon("", sportsText(R.string.sportsui_follow_teams_leagues), false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
-                }
+                // Follow Teams & Leagues, on every page.
+                FilterIcon("", sportsText(R.string.sportsui_follow_teams_leagues), false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
             }
         }
     }
