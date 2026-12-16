@@ -57,7 +57,11 @@ object NuvitarStudio {
         base.put("body", look.toJson())
         base.remove("face") // the TV draws a new head shot and sends it back
         ThorAvatar.onMe(base)
-        com.nuvio.app.features.player.dualscreen.ThorLink.send(JSONObject().put("t", "nuvitarSave").put("body", look.toJson()))
+        if (com.nuvio.app.features.player.dualscreen.ThorLink.isOpen()) {
+            com.nuvio.app.features.player.dualscreen.ThorLink.send(JSONObject().put("t", "nuvitarSave").put("body", look.toJson()))
+        } else {
+            NuvitarLink.savePending(look.toJson())
+        }
     }
 }
 
@@ -91,6 +95,8 @@ fun NuvitarStudioScreen(onClose: () -> Unit) {
     var part by remember { mutableStateOf(if (me?.body == null) Part.Start else Part.Head) }
     var yaw by remember { mutableFloatStateOf(0.25f) }
     var stage by remember { mutableStateOf<AvatarStage?>(null) }
+    var hint by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(part) { hint = null }
     BackHandler { onClose() }
     LaunchedEffect(stage) { delay(400); stage?.play("Wave") }
 
@@ -119,6 +125,10 @@ fun NuvitarStudioScreen(onClose: () -> Unit) {
                 Chip("Cancel") { onClose() }
                 Text("Nuvitar studio", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
                 Chip("Save", primary = true) {
+                    if (!NuvitarRewards.lookAllowed(look, me?.unlocked.orEmpty())) {
+                        hint = "Some of this is still locked. Unlock it on your TV (Nuvitar → Cred Store)."
+                        return@Chip
+                    }
                     NuvitarStudio.save(look)
                     onClose()
                 }
@@ -150,17 +160,19 @@ fun NuvitarStudioScreen(onClose: () -> Unit) {
                     )
                 }
             }
-            Spacer(Modifier.height(8.dp))
+            Text(hint ?: " ", color = Gold, fontSize = 12.sp, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
             Box(Modifier.weight(0.54f).fillMaxWidth()) {
-                PartOptions(part, look, starts, onTry = { change(it) }, onMove = { stage?.play(it) })
+                PartOptions(part, look, starts, me?.unlocked.orEmpty(), onTry = { change(it) }, onMove = { stage?.play(it) }, onHint = { hint = it })
             }
         }
     }
 }
 
 @Composable
-private fun PartOptions(part: Part, look: Avatar3DLook, starts: List<Avatar3DLook>, onTry: (Avatar3DLook) -> Unit, onMove: (String) -> Unit) {
+private fun PartOptions(part: Part, look: Avatar3DLook, starts: List<Avatar3DLook>, unlocked: Set<String>, onTry: (Avatar3DLook) -> Unit, onMove: (String) -> Unit, onHint: (String?) -> Unit) {
     val pack = AvatarCatalog.outfits[look.body]?.pack ?: "Male"
+    fun lockedHint(r: NuvitarRewards.Reward?): String? =
+        r?.takeIf { !NuvitarRewards.unlocked(it, unlocked) }?.let { "\uD83D\uDD12 ${it.name}: ${NuvitarRewards.howToGet(it)}" }
     when (part) {
         Part.Start -> Grid(4) { items(starts) { s -> Tile(s, Framing.Full, "", s == look) { onTry(s) } } }
         Part.Build -> Grid(3) {
@@ -172,7 +184,12 @@ private fun PartOptions(part: Part, look: Avatar3DLook, starts: List<Avatar3DLoo
             }
         }
         Part.Skin -> Swatches(AvatarColors.SKIN, look.skin) { onTry(look.copy(skin = it)) }
-        Part.HairColor -> Swatches(AvatarColors.HAIR, look.hair) { onTry(look.copy(hair = it)) }
+        Part.HairColor -> {
+            val wildHint = lockedHint(NuvitarRewards.forColours("wildhair"))
+            Swatches(AvatarColors.HAIR, look.hair) {
+                if (wildHint != null && it.lowercase() in AvatarColors.WILD_HAIR) onHint(wildHint) else { onHint(null); onTry(look.copy(hair = it)) }
+            }
+        }
         Part.EyeColor -> Swatches(AvatarColors.EYES, look.eyes) { onTry(look.copy(eyes = it)) }
         Part.Brows -> Swatches(AvatarColors.HAIR, look.brows) { onTry(look.copy(brows = it)) }
         Part.Head, Part.Top, Part.Bottoms, Part.Shoes -> {
@@ -181,7 +198,11 @@ private fun PartOptions(part: Part, look: Avatar3DLook, starts: List<Avatar3DLoo
             Grid(if (slot == "head") 4 else 3) {
                 items(outfits, key = { it.id }) { o ->
                     val tried = look.withSlot(slot, o.id)
-                    Tile(tried, if (slot == "head") Framing.Head else Framing.Full, o.label, look.slot(slot) == o.id) { onTry(tried) }
+                    val h = lockedHint(NuvitarRewards.forOutfit(o.id))
+                    Tile(tried, if (slot == "head") Framing.Head else Framing.Full, (if (h != null) "\uD83D\uDD12 " else "") + o.label, look.slot(slot) == o.id) {
+                        onHint(h)
+                        if (h == null) onTry(tried)
+                    }
                 }
             }
         }
@@ -198,8 +219,11 @@ private fun PartOptions(part: Part, look: Avatar3DLook, starts: List<Avatar3DLoo
                         item(span = { GridItemSpan(maxLineSpan) }) {
                             Text("Colour ${n + 1}", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
                         }
-                        items((listOf(original) + AvatarColors.CLOTHES).distinctBy { it.lowercase() }) { hex ->
+                        val neonHint = lockedHint(NuvitarRewards.forColours("neon"))
+                        items((listOf(original) + AvatarColors.CLOTHES + NuvitarRewards.NEON).distinctBy { it.lowercase() }) { hex ->
                             Swatch(hex, (look.colors[key] ?: original).equals(hex, true)) {
+                                if (neonHint != null && hex.lowercase() in NuvitarRewards.NEON) { onHint(neonHint); return@Swatch }
+                                onHint(null)
                                 onTry(look.copy(colors = if (hex == original) look.colors - key else look.colors + (key to hex)))
                             }
                         }
@@ -209,10 +233,11 @@ private fun PartOptions(part: Part, look: Avatar3DLook, starts: List<Avatar3DLoo
         }
         Part.Moves -> Grid(4) {
             items(MOVES) { (anim, label) ->
+                val h = lockedHint(NuvitarRewards.forMove(anim))
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Card).clickable { onMove(anim) }.padding(vertical = 18.dp),
-                ) { Text(label, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Card).clickable { onHint(h); if (h == null) onMove(anim) }.padding(vertical = 18.dp),
+                ) { Text((if (h != null) "\uD83D\uDD12 " else "") + label, color = if (h != null) Muted else Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
             }
         }
     }

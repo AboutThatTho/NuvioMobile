@@ -18,6 +18,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,20 +66,27 @@ fun StageBackdrop(stageId: String, modifier: Modifier = Modifier) {
 @Composable
 fun StageGrid(current: String, columns: Int = 3, onPick: (String) -> Unit) {
     val context = LocalContext.current
+    val unlocked = ThorAvatar.me.collectAsState().value?.unlocked.orEmpty()
+    var hint by remember { mutableStateOf<String?>(null) }
+    Column {
+    hint?.let { Text(it, color = Color(0xFFF5C451), fontSize = 12.sp, modifier = Modifier.padding(bottom = 6.dp)) }
     LazyVerticalGrid(GridCells.Fixed(columns), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         items(NuvitarStages.ALL) { st ->
             val thumb = remember(st.id) { NuvitarStages.bitmap(context, st.id, thumb = true)?.asImageBitmap() }
+            val reward = NuvitarRewards.forStage(st.id)
+            val open = NuvitarRewards.unlocked(reward, unlocked)
             Box(
                 Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(12.dp))
                     .border(3.dp, if (st.id == current) Color(0xFFF5C451) else Color.Transparent, RoundedCornerShape(12.dp))
-                    .clickable { onPick(st.id) },
+                    .clickable { if (open) { hint = null; onPick(st.id) } else hint = "\uD83D\uDD12 ${st.label}: ${NuvitarRewards.howToGet(reward!!)}" },
             ) {
-                if (thumb != null) Image(thumb, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                if (thumb != null) Image(thumb, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize(), alpha = if (open) 1f else 0.4f)
                 Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))))) {
-                    Text(st.label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp))
+                    Text((if (open) "" else "\uD83D\uDD12 ") + st.label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp))
                 }
             }
         }
+    }
     }
 }
 

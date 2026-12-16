@@ -57,6 +57,9 @@ internal object ThorAvatar {
         val body: Avatar3DLook? = null,
         val level: Int,
         val title: String,
+        /** Rewards the TV says are unlocked (ids from NuvitarRewards), and the Cred left to spend. */
+        val unlocked: Set<String> = emptySet(),
+        val balance: Int = 0,
         val xp: Long,
         val levelXp: Long,
         val nextLevelXp: Long,
@@ -97,6 +100,8 @@ internal object ThorAvatar {
             body = Avatar3DLook.fromJson(m.optJSONObject("body")),
             level = m.optInt("level", 1),
             title = m.optString("title"),
+            unlocked = m.optJSONArray("unlocked")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }.orEmpty(),
+            balance = m.optInt("balance"),
             xp = m.optLong("xp"),
             levelXp = m.optLong("levelXp"),
             nextLevelXp = m.optLong("nextLevelXp", 100),

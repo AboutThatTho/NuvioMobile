@@ -318,6 +318,8 @@ private fun NuvitarLineup(party: ActiveParty, accent: Color) {
 private fun NameTag(party: ActiveParty, m: PartyMember, others: Map<String, kotlinx.serialization.json.JsonObject>, modifier: Modifier, talking: Boolean, accent: Color, light: Boolean = false) {
     val level = if (m.id == party.memberId) ThorAvatar.me.value?.level
     else (others[m.id]?.get("level") as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull()
+    val title = if (m.id == party.memberId) ThorAvatar.me.value?.title?.ifBlank { null }
+    else (others[m.id]?.get("title") as? kotlinx.serialization.json.JsonPrimitive)?.content
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier.padding(bottom = 2.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (m.id == party.hostMemberId) Text("👑 ", fontSize = 11.sp)
@@ -329,7 +331,7 @@ private fun NameTag(party: ActiveParty, m: PartyMember, others: Map<String, kotl
         }
         val status = if (m.id == party.memberId) null else party.presence[m.id]?.status
         Text(
-            listOfNotNull(level?.let { "Lv $it" }, statusLabel(status).ifBlank { null }).joinToString(" · "),
+            listOfNotNull(level?.let { "Lv $it" }, title, statusLabel(status).ifBlank { null }).joinToString(" · "),
             color = if (status == PartyMemberStatus.Buffering || status == PartyMemberStatus.Behind) accent else if (light) Color(0xFF4A5260) else DualMuted,
             fontSize = 10.sp, maxLines = 1,
         )

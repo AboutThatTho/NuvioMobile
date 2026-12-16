@@ -41,6 +41,7 @@ object Nuvitars {
             look?.let { put("look", it) }
             body?.let { put("body", it) }
             me["level"]?.let { put("level", it) }
+            me["title"]?.let { put("title", it) }
         })
     }
 

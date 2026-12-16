@@ -61,7 +61,8 @@ data class Avatar3DLook(
         fun random(seed: Long = System.nanoTime(), pack: String? = null): Avatar3DLook {
             val r = Random(seed)
             val p = pack ?: if (r.nextBoolean()) "Male" else "Female"
-            val outfits = AvatarCatalog.outfits.values.filter { it.pack == p }.map { it.id }.ifEmpty { listOf("Male/Casual_Hoodie") }
+            // Rewards (King, Spacesuit…) are earned, so random looks leave them out.
+            val outfits = AvatarCatalog.outfits.values.filter { it.pack == p && NuvitarRewards.forOutfit(it.id) == null }.map { it.id }.ifEmpty { listOf("Male/Casual_Hoodie") }
             val main = outfits[r.nextInt(outfits.size)]
             fun maybe() = if (r.nextInt(3) == 0) outfits[r.nextInt(outfits.size)] else main
             return Avatar3DLook(
@@ -86,6 +87,8 @@ object AvatarColors {
         "#1e2a44", "#c8283b", "#2f5bd3", "#2e6b3f", "#e3b232", "#3a3d44", "#ededed", "#f07a2b",
         "#b39deb", "#1f9c9c", "#7a2333", "#ff5fa8", "#111111", "#6b4a2b", "#9fd3ff", "#c6e377",
     )
+    /** The last four hair colours come with the "Wild Hair Colours" reward. */
+    val WILD_HAIR: Set<String> get() = HAIR.drop(8).map { it.lowercase() }.toSet()
     val HAIR_MATERIALS = setOf("Hair", "Hair_Black", "Hair_Blond", "Hair_Brown", "Hair_White", "Moustache")
     val SKIN_MATERIALS = setOf("Skin", "Skin_Darker")
     /** Not clothes: picked under their own headings, or left as they are (metal, visor…). */
@@ -157,6 +160,7 @@ object NuvitarStages {
         Stage("space", "Deep Space", light = false, scene = true),
         Stage("campfire", "Campfire", light = false, scene = true),
         Stage("snow", "Snow Day", light = true, scene = true),
+        Stage("holiday", "Holiday Lights", light = false, scene = true),
         Stage("midnight", "Midnight", light = false, scene = false),
         Stage("sky", "Sky", light = true, scene = false),
         Stage("mint", "Mint", light = true, scene = false),
