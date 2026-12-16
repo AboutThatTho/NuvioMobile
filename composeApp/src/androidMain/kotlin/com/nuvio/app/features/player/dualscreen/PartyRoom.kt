@@ -250,17 +250,7 @@ private fun NuvitarLineup(party: ActiveParty, accent: Color) {
                     withBodies.forEach { (m, _) ->
                         Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
                             val bubble = bubbles[m.id]?.takeIf { tick - it.second < BUBBLE_MS }
-                            androidx.compose.animation.AnimatedVisibility(visible = bubble != null, enter = scaleIn(tween(180)) + fadeIn(tween(180)), exit = fadeOut(tween(300))) {
-                                Text(
-                                    bubble?.first.orEmpty(),
-                                    color = Color.Black,
-                                    fontSize = if ((bubble?.first?.length ?: 0) <= 4) 22.sp else 13.sp,
-                                    maxLines = 3,
-                                    overflow = TextOverflow.Ellipsis,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.padding(4.dp).clip(RoundedCornerShape(14.dp)).background(Color.White).padding(horizontal = 10.dp, vertical = 6.dp),
-                                )
-                            }
+                            SpeechBubble(bubble?.first)
                         }
                     }
                 }
@@ -384,4 +374,19 @@ internal fun BoxScopeRoomPill(accent: Color, modifier: Modifier = Modifier) {
             .clickable { PartyRoomUi.mode.value = PartyRoomUi.Mode.Room }
             .padding(horizontal = 14.dp, vertical = 8.dp),
     )
+}
+
+@Composable
+private fun SpeechBubble(text: String?) {
+    AnimatedVisibility(visible = text != null, enter = scaleIn(tween(180)) + fadeIn(tween(180)), exit = fadeOut(tween(300))) {
+        Text(
+            text.orEmpty(),
+            color = Color.Black,
+            fontSize = if ((text?.length ?: 0) <= 4) 22.sp else 13.sp,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(4.dp).clip(RoundedCornerShape(14.dp)).background(Color.White).padding(horizontal = 10.dp, vertical = 6.dp),
+        )
+    }
 }
