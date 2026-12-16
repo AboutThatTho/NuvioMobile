@@ -16,6 +16,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -140,6 +148,26 @@ internal fun LiveChannelsPanel(
     }
     fun programsOf(key: String): List<EpgProgram>? = fetched[key]?.takeIf { it.isNotEmpty() } ?: livePrograms[key]
 
+    var query by remember { mutableStateOf("") }
+    var searching by remember { mutableStateOf(false) }
+    var picked by remember { mutableStateOf<Pair<LiveChannel, EpgProgram>?>(null) }
+    // Search looks through every channel (name, number, or what's on now), not just this group.
+    val shown = remember(channels, listState, query, fetched, livePrograms, now / 60_000L) {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) channels
+        else listState.visible.filter { c ->
+            c.name.lowercase().contains(q) || c.number.toString() == q ||
+                DualScreenLiveTv.nowAndNext(programsOf(c.key), now).first?.title?.lowercase()?.contains(q) == true
+        }.take(MAX_GUIDE_CHANNELS)
+    }
+    if (query.isNotBlank()) {
+        LaunchedEffect(shown.map { it.key }.take(100)) {
+            val missing = shown.map { it.key }.filter { fetched[it] == null }.take(100)
+            if (missing.isNotEmpty()) runCatching { LiveTvRepository.programsIn(missing, now - GUIDE_BEHIND_MS, now + GUIDE_AHEAD_MS) }
+                .getOrNull()?.let { fetched = fetched + it }
+        }
+    }
+
     if (channels.isEmpty()) {
         Text(
             text = "No channels yet. Add a playlist under Live TV in Settings.",
@@ -151,46 +179,92 @@ internal fun LiveChannelsPanel(
     }
 
     val rows = rememberLazyListState()
-    val playingIndex = channels.indexOfFirst { it.key == state.liveChannelKey }
-    LaunchedEffect(section?.group?.id, guide) {
-        if (playingIndex >= 0) rows.scrollToItem((playingIndex - 1).coerceAtLeast(0))
+    val playingIndex = shown.indexOfFirst { it.key == state.liveChannelKey }
+    LaunchedEffect(section?.group?.id, guide, query.isBlank()) {
+        if (playingIndex >= 0 && query.isBlank()) rows.scrollToItem((playingIndex - 1).coerceAtLeast(0)) else rows.scrollToItem(0)
     }
     LaunchedEffect(focusedIndex) {
-        if (focusedIndex in channels.indices) rows.animateScrollToItem((focusedIndex - 1).coerceAtLeast(0))
+        if (focusedIndex in shown.indices) rows.animateScrollToItem((focusedIndex - 1).coerceAtLeast(0))
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        if (sections.size > 1) {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(bottom = 6.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                items(sections) { group ->
-                    val selected = group.group.id == section?.group?.id
-                    Text(
-                        text = group.group.title,
-                        color = if (selected) accent else DualMuted,
-                        fontSize = 12.sp,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                        maxLines = 1,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(if (selected) DualSurfaceRaised else DualSurface)
-                            .clickable { DualScreenGamepad.selectLiveGroup(group.group.id) }
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                    )
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
+            if (searching) {
+                LiveSearchField(query = query, accent = accent, onQuery = { query = it }, onClose = { query = ""; searching = false }, modifier = Modifier.weight(1f))
+            } else {
+                Text(
+                    text = "Search",
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(DualSurfaceRaised)
+                        .clickable { searching = true }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                if (sections.size > 1) {
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        items(sections) { group ->
+                            val selected = group.group.id == section?.group?.id
+                            Text(
+                                text = group.group.title,
+                                color = if (selected) accent else DualMuted,
+                                fontSize = 12.sp,
+                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                maxLines = 1,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(if (selected) DualSurfaceRaised else DualSurface)
+                                    .clickable { DualScreenGamepad.selectLiveGroup(group.group.id) }
+                                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                            )
+                        }
+                    }
                 }
             }
         }
 
+        if (shown.isEmpty()) {
+            Text("Nothing matches \"$query\".", color = DualMuted, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
+            return@Column
+        }
+
         if (guide) {
-            val playing = channels.firstOrNull { it.key == state.liveChannelKey }
-            if (playing != null) {
-                val (current, _) = DualScreenLiveTv.nowAndNext(programsOf(playing.key), now)
-                NowOnCard(channel = playing, program = current, now = now, accent = accent, context = context)
+            val focus = picked ?: shown.firstOrNull { it.key == state.liveChannelKey }?.let { c ->
+                DualScreenLiveTv.nowAndNext(programsOf(c.key), now).first?.let { c to it }
+            }
+            if (focus != null) {
+                ProgramCard(
+                    channel = focus.first,
+                    program = focus.second,
+                    now = now,
+                    accent = accent,
+                    context = context,
+                    playing = focus.first.key == state.liveChannelKey,
+                    onWatch = { onSwitch(channels.indexOf(focus.first), focus.first); picked = null },
+                )
                 Spacer(Modifier.height(6.dp))
             }
+            GuideGrid(
+                channels = shown,
+                programsOf = ::programsOf,
+                now = now,
+                rows = rows,
+                playingKey = state.liveChannelKey,
+                focusedIndex = focusedIndex,
+                pickedStart = picked?.let { it.first.key to it.second.startMs },
+                accent = accent,
+                onChannel = { c -> onSwitch(channels.indexOf(c), c) },
+                onProgram = { c, p ->
+                    if (p.startMs <= now && p.stopMs > now && picked?.second == p) onSwitch(channels.indexOf(c), c)
+                    else picked = c to p
+                },
+            )
+            return@Column
         }
 
         LazyColumn(
@@ -199,20 +273,219 @@ internal fun LiveChannelsPanel(
             contentPadding = PaddingValues(bottom = 8.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
-            itemsIndexed(channels) { index, channel ->
+            itemsIndexed(shown) { index, channel ->
                 val (current, next) = DualScreenLiveTv.nowAndNext(programsOf(channel.key), now)
                 ChannelRow(
                     channel = channel,
                     current = current,
-                    next = next.takeIf { guide },
+                    next = next,
                     now = now,
                     playing = channel.key == state.liveChannelKey,
                     focused = index == focusedIndex,
                     accent = accent,
                     context = context,
-                    onClick = { onSwitch(index, channel) },
+                    onClick = { onSwitch(channels.indexOf(channel), channel) },
                 )
             }
+        }
+    }
+}
+
+private const val DP_PER_MIN = 3.2f
+private const val ROW_HEIGHT = 50
+
+/** A search box for channels; typing on the Thor's own keyboard. */
+@Composable
+private fun LiveSearchField(query: String, accent: Color, onQuery: (String) -> Unit, onClose: () -> Unit, modifier: Modifier) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(DualSurfaceRaised)
+            .border(1.dp, accent.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    ) {
+        Box(Modifier.weight(1f)) {
+            if (query.isEmpty()) Text("Channel or show", color = DualMuted, fontSize = 13.sp)
+            BasicTextField(
+                value = query,
+                onValueChange = onQuery,
+                singleLine = true,
+                textStyle = TextStyle(color = Color.White, fontSize = 13.sp),
+                cursorBrush = SolidColor(accent),
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            )
+        }
+        Text("Close", color = accent, fontSize = 12.sp, modifier = Modifier.clickable { onClose() }.padding(start = 8.dp))
+    }
+}
+
+/**
+ * The guide as a real grid: channels down the side, time across (half-hour marks and a "now" line), every
+ * programme a block you can tap. One tap shows it above; tapping what's on now again switches to it.
+ */
+@Composable
+private fun GuideGrid(
+    channels: List<LiveChannel>,
+    programsOf: (String) -> List<EpgProgram>?,
+    now: Long,
+    rows: androidx.compose.foundation.lazy.LazyListState,
+    playingKey: String?,
+    focusedIndex: Int,
+    pickedStart: Pair<String, Long>?,
+    accent: Color,
+    onChannel: (LiveChannel) -> Unit,
+    onProgram: (LiveChannel, EpgProgram) -> Unit,
+) {
+    val context = LocalContext.current
+    val start = remember(now / (30 * 60_000L)) { (now / (30 * 60_000L)) * 30 * 60_000L - 30 * 60_000L }
+    val end = start + GUIDE_AHEAD_MS + 30 * 60_000L
+    val totalWidth = ((end - start) / 60_000f * DP_PER_MIN).dp
+    val scroll = rememberScrollState()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    LaunchedEffect(start) {
+        // Open on "now", with a little of what just started showing.
+        scroll.scrollTo(with(density) { ((now - start - 10 * 60_000L).coerceAtLeast(0) / 60_000f * DP_PER_MIN).dp.roundToPx() })
+    }
+    val labelWidth = 58.dp
+    val nowX = ((now - start) / 60_000f * DP_PER_MIN).dp
+    Column(Modifier.fillMaxSize()) {
+        // Time ruler.
+        Row(Modifier.fillMaxWidth().height(20.dp)) {
+            Spacer(Modifier.width(labelWidth + 4.dp))
+            Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(scroll)) {
+                Box(Modifier.width(totalWidth).fillMaxHeight()) {
+                    var t = start
+                    while (t < end) {
+                        Text(
+                            formatClock(context, t),
+                            color = DualMuted,
+                            fontSize = 10.sp,
+                            modifier = Modifier.offset(x = ((t - start) / 60_000f * DP_PER_MIN).dp + 3.dp),
+                        )
+                        t += 30 * 60_000L
+                    }
+                    Box(Modifier.offset(x = nowX).width(2.dp).fillMaxHeight().background(accent))
+                }
+            }
+        }
+        LazyColumn(state = rows, verticalArrangement = Arrangement.spacedBy(3.dp), contentPadding = PaddingValues(bottom = 8.dp), modifier = Modifier.fillMaxSize()) {
+            itemsIndexed(channels) { index, c ->
+                val playing = c.key == playingKey
+                Row(Modifier.fillMaxWidth().height(ROW_HEIGHT.dp)) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .width(labelWidth)
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(if (playing) accent.copy(alpha = 0.22f) else DualSurfaceRaised)
+                            .then(if (index == focusedIndex) Modifier.border(2.dp, accent, RoundedCornerShape(8.dp)) else Modifier)
+                            .clickable { onChannel(c) },
+                    ) {
+                        if (!c.logo.isNullOrBlank()) {
+                            AsyncImage(model = c.logo, contentDescription = c.name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(5.dp))
+                        } else {
+                            Text(c.name.take(6), color = Color.White, fontSize = 10.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(3.dp))
+                        }
+                        Text("${c.number}", color = DualMuted, fontSize = 8.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(2.dp))
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(scroll)) {
+                        Box(Modifier.width(totalWidth).fillMaxHeight()) {
+                            val list = programsOf(c.key).orEmpty().filter { it.stopMs > start && it.startMs < end }.sortedBy { it.startMs }
+                            if (list.isEmpty()) {
+                                Box(
+                                    contentAlignment = Alignment.CenterStart,
+                                    modifier = Modifier.offset(x = 0.dp).width(totalWidth).fillMaxHeight()
+                                        .clip(RoundedCornerShape(8.dp)).background(DualSurface).clickable { onChannel(c) }.padding(horizontal = 8.dp),
+                                ) { Text(c.name + " · no guide", color = DualMuted, fontSize = 12.sp, maxLines = 1) }
+                            }
+                            list.forEach { p ->
+                                val from = maxOf(p.startMs, start)
+                                val to = minOf(p.stopMs, end)
+                                val x = ((from - start) / 60_000f * DP_PER_MIN).dp
+                                val w = ((to - from) / 60_000f * DP_PER_MIN).dp - 2.dp
+                                val airing = p.startMs <= now && p.stopMs > now
+                                val isPicked = pickedStart?.first == c.key && pickedStart.second == p.startMs
+                                Column(
+                                    verticalArrangement = Arrangement.Center,
+                                    modifier = Modifier
+                                        .offset(x = x)
+                                        .width(w.coerceAtLeast(2.dp))
+                                        .fillMaxHeight()
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(
+                                            when {
+                                                airing && playing -> accent.copy(alpha = 0.35f)
+                                                airing -> DualSurfaceRaised
+                                                else -> DualSurface
+                                            },
+                                        )
+                                        .then(if (isPicked) Modifier.border(2.dp, accent, RoundedCornerShape(8.dp)) else Modifier)
+                                        .clickable { onProgram(c, p) }
+                                        .padding(horizontal = 6.dp),
+                                ) {
+                                    Text(p.title, color = if (airing) Color.White else Color.White.copy(alpha = 0.78f), fontSize = 12.sp, fontWeight = if (airing) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(formatClock(context, p.startMs), color = DualMuted, fontSize = 10.sp, maxLines = 1)
+                                }
+                            }
+                            Box(Modifier.offset(x = nowX).width(2.dp).fillMaxHeight().background(accent.copy(alpha = 0.8f)))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The programme you picked in the guide (or what's on now): title, time, progress, description, Watch. */
+@Composable
+private fun ProgramCard(
+    channel: LiveChannel,
+    program: EpgProgram,
+    now: Long,
+    accent: Color,
+    context: android.content.Context,
+    playing: Boolean,
+    onWatch: () -> Unit,
+) {
+    val airing = program.startMs <= now && program.stopMs > now
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(DualSurface)
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                (if (airing) "Now" else if (program.startMs > now) "Later" else "Earlier") + " on ${channel.name}",
+                color = DualMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            Text(program.title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(timeRange(context, program) + listOfNotNull(program.episode, program.category).joinToString("") { "  ·  $it" }, color = DualMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (airing) {
+                Spacer(Modifier.height(4.dp))
+                ProgramProgress(program = program, now = now, accent = accent)
+            }
+            program.description?.takeIf { it.isNotBlank() }?.let {
+                Spacer(Modifier.height(4.dp))
+                Text(it, color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (!playing && airing) {
+            Spacer(Modifier.width(10.dp))
+            Text(
+                "Watch",
+                color = Color.Black,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clip(RoundedCornerShape(50)).background(accent).clickable { onWatch() }.padding(horizontal = 14.dp, vertical = 8.dp),
+            )
         }
     }
 }
