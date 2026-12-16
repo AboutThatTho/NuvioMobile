@@ -100,6 +100,39 @@ object PartyChat {
         fun syncClientIdentity(): com.nuvio.tv.core.sync.SyncClientIdentity
     }
 
+    /** The app's assets (the Nuvitar models the phone page loads). */
+    internal fun assets(): android.content.res.AssetManager? = appContext?.assets
+
+    /** Everyone in the party with their Nuvitar, level and status, for the phone page's room. */
+    fun roomJson(): JSONObject {
+        val party = mutableParty.value
+        val seen = com.nuvio.tv.thor.avatar.PartyAvatars.members.value
+        val mine = com.nuvio.tv.thor.avatar.AvatarStore.profile.value
+        return JSONObject()
+            .put("inParty", inParty())
+            .put("me", party?.memberId ?: "")
+            .put("host", party?.hostMemberId ?: "")
+            .put("title", party?.media?.let { runCatching { it.title }.getOrNull() } ?: "")
+            .put("members", JSONArray().apply {
+                party?.members?.take(8)?.forEach { m ->
+                    val me = m.id == party.memberId
+                    val body = if (me) mine.body else seen[m.id]?.body
+                    val level = if (me) mine.level else seen[m.id]?.level
+                    put(
+                        JSONObject()
+                            .put("id", m.id)
+                            .put("name", m.displayName)
+                            .put("mine", me)
+                            .put("photo", m.avatarUrl ?: "")
+                            .put("color", "#%06X".format(colorFor(m.id, party) and 0xFFFFFF))
+                            .put("status", if (me) "" else party.presence[m.id]?.status?.name ?: "")
+                            .apply { level?.let { put("level", it) } }
+                            .apply { body?.let { put("body", it.toJson()) } },
+                    )
+                }
+            })
+    }
+
     private fun deps(): Deps? = appContext?.let { runCatching { dagger.hilt.android.EntryPointAccessors.fromApplication(it, Deps::class.java) }.getOrNull() }
 
     private suspend fun rpc(function: String, params: JsonObject): JsonObject? {

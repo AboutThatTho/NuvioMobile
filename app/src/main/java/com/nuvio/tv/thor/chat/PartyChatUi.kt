@@ -196,7 +196,7 @@ fun PartyChatCard() {
             Column(Modifier.weight(1f)) {
                 Text("Chat", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Text(
-                    if (qr != null) "Scan to chat from your phone (same Wi-Fi). Type on your AYN Thor too. Chat settings are on the phone and the Thor as well."
+                    if (qr != null) "Scan with your phone (same Wi-Fi) to see the room: everyone's Nuvitar in 3D, chat bubbles and reactions. You can chat from your AYN Thor too, and change the TV chat settings on either."
                     else "Connect the TV to Wi-Fi to chat from your phone.",
                     color = Color(0xFFB4BAC4), fontSize = 12.sp,
                 )

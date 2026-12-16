@@ -94,6 +94,11 @@ object PhoneChatServer {
                 out.write(bytes)
                 out.flush()
             }
+            fun respondBytes(type: String, bytes: ByteArray) {
+                out.write("HTTP/1.1 200 OK\r\nContent-Type: $type\r\nContent-Length: ${bytes.size}\r\nCache-Control: max-age=86400\r\nConnection: close\r\n\r\n".toByteArray())
+                out.write(bytes)
+                out.flush()
+            }
             if (query["k"] != key) {
                 respond(403, "text/plain", "Scan the QR code on your TV to open the chat.")
                 return
@@ -106,6 +111,15 @@ object PhoneChatServer {
                     val j = runCatching { JSONObject(body) }.getOrDefault(JSONObject())
                     val ok = addFromPhone(j)
                     respond(200, "application/json", JSONObject().put("ok", ok).toString())
+                }
+                path == "/api/room" -> respond(200, "application/json", PartyChat.roomJson().toString())
+                path.startsWith("/nuvitar/") && method == "GET" -> {
+                    // The Nuvitar models (and their catalog), straight from the app's assets.
+                    val file = path.removePrefix("/nuvitar/")
+                    val ok = file == "catalog.json" || Regex("^(Male|Female)/[A-Za-z0-9_]+\\.glb$").matches(file)
+                    val bytes = if (ok) runCatching { PartyChat.assets()?.open("thor_avatar/$file")?.use { it.readBytes() } }.getOrNull() else null
+                    if (bytes == null) respond(404, "text/plain", "Not found")
+                    else respondBytes(if (file.endsWith(".json")) "application/json" else "model/gltf-binary", bytes)
                 }
                 path == "/api/state" -> respond(200, "application/json", PartyChat.stateJson(query["since"]?.toLongOrNull() ?: 0L).toString())
                 path == "/api/send" && method == "POST" -> {
@@ -202,23 +216,41 @@ list();setInterval(list,5000);
 
     private val PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Watch Together chat</title>
+<title>Watch Together</title>
 <style>
 :root{--bg:#0e1014;--card:#1a1d24;--text:#fff;--muted:#b4bac4;--gold:#f5c451}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
-header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #222}
-header h1{font-size:18px;margin:0;flex:1}
-button{font:inherit;border:0;border-radius:999px;padding:10px 16px;background:var(--card);color:var(--text)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #222;height:58px}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;border:0;border-radius:999px;padding:9px 14px;background:var(--card);color:var(--text)}
 button.primary{background:var(--gold);color:#1a1300;font-weight:700}
-#log{position:absolute;top:58px;bottom:76px;left:0;right:0;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.tabs{display:flex;background:var(--card);border-radius:999px;padding:3px}
+.tabs button{padding:7px 12px;background:transparent;font-size:14px;font-weight:600}
+.tabs button.sel{background:var(--gold);color:#1a1300}
+main{position:absolute;top:58px;bottom:var(--barh,118px);left:0;right:0}
+#room,#log{position:absolute;inset:0}
+#room{background:radial-gradient(ellipse at 50% 35%,#2a3350 0%,#151824 55%,#0e1014 100%)}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tags,#bubbles{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,0);text-align:center;white-space:nowrap}
+.tag b{display:block;font-size:14px}.tag span{font-size:11px;color:var(--muted)}
+.bub{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#111;border-radius:16px;padding:6px 11px;max-width:42vw;font-size:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.4);animation:pop .18s ease-out}
+.bub.big{font-size:26px;padding:4px 10px}
+@keyframes pop{from{transform:translate(-50%,-100%) scale(.6);opacity:0}to{transform:translate(-50%,-100%) scale(1);opacity:1}}
+#people{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:8px 12px;overflow-x:auto}
+.person{width:64px;text-align:center;font-size:11px;flex:none}
+.face{width:48px;height:48px;border-radius:50%;margin:0 auto 3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;background-size:cover;background-position:center;border:3px solid transparent}
+.face.talk{border-color:var(--gold)}
+#note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:30px}
+#log{overflow-y:auto;padding:12px 16px;display:none;flex-direction:column;gap:8px}
 .msg{max-width:85%;padding:8px 12px;border-radius:16px;background:var(--card)}
 .msg.mine{align-self:flex-end;background:#2a3142}
 .msg b{display:block;font-size:13px}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid #222}
-#text{flex:1;font:inherit;padding:12px 14px;border-radius:999px;border:1px solid #333;background:var(--card);color:var(--text)}
-#quick{display:flex;gap:6px;padding:0 16px 8px}
-#quick button{padding:6px 10px}
-#sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none}
+#bottom{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid #222;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+#react{display:flex;gap:6px;margin-bottom:8px}#react button{flex:1;padding:6px 0;font-size:20px;border-radius:12px}
+#bar{display:flex;gap:8px}
+#text{flex:1;font:inherit;padding:11px 14px;border-radius:999px;border:1px solid #333;background:var(--card);color:var(--text);min-width:0}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:5}
 #sheet .panel{position:absolute;left:0;right:0;bottom:0;background:#14171d;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:85%;overflow:auto}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 14px}
 .grid button,.row button{padding:10px 6px;border-radius:12px}
@@ -226,38 +258,165 @@ button.primary{background:var(--gold);color:#1a1300;font-weight:700}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
 h3{margin:6px 0 0;font-size:14px;color:var(--muted);font-weight:600}
 .empty{color:var(--muted);text-align:center;margin-top:30%}
-</style></head><body>
-<header><h1>Watch Together</h1><button id="opts">Chat on TV</button></header>
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<header><h1 id="title">Watch Together</h1><div class="tabs"><button id="tRoom" class="sel">Room</button><button id="tChat">Chat</button></div><button id="opts" aria-label="TV chat settings">⚙︎</button></header>
+<main>
+<div id="room"><canvas id="stage"></canvas><div id="tags"></div><div id="bubbles"></div><div id="people"></div><div id="note"></div></div>
 <div id="log"><div class="empty">Messages show up here and on the TV.</div></div>
-<div id="bar"><input id="text" placeholder="Say something…" maxlength="280" autocomplete="off"><button class="primary" id="send">Send</button></div>
+</main>
+<div id="bottom"><div id="react"></div><div id="bar"><input id="text" placeholder="Say something to the room" maxlength="280" autocomplete="off"><button class="primary" id="send">Send</button></div></div>
 <div id="sheet"><div class="panel">
 <h3>Where the chat sits on the TV</h3><div class="grid" id="pos"></div>
-<h3>Nuvitars</h3><div class="row" id="av"></div>
+<h3>Nuvitars on the TV</h3><div class="row" id="av"></div>
 <h3>Size</h3><div class="row" id="size"></div>
 <h3>Messages stay</h3><div class="row" id="fade"></div>
 <h3>Chat on the TV</h3><div class="row" id="en"></div>
 <button class="primary" id="done" style="width:100%;margin-top:6px">Done</button>
 </div></div>
 <script>
-const k=new URLSearchParams(location.search).get('k');let since=0,settings={},me='';const log=document.getElementById('log');
+const k=new URLSearchParams(location.search).get('k');let since=0,settings={},me='',room={members:[]};
+const el=id=>document.getElementById(id);const log=el('log');
 const q=(p,o)=>fetch(p+(p.includes('?')?'&':'?')+'k='+k,o).then(r=>r.json());
 function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
-function add(m){const e=log.querySelector('.empty');if(e)e.remove();const d=document.createElement('div');d.className='msg'+(m.mine?' mine':'');
-d.innerHTML='<b style="color:'+m.color+'">'+esc(m.mine?'You':m.name)+'</b>'+esc(m.text);log.appendChild(d);log.scrollTop=log.scrollHeight}
+const talk={};// member id -> {text, at}
+window.nuvitar={onMessage:()=>{}};
+function add(m,fresh){const e=log.querySelector('.empty');if(e)e.remove();const d=document.createElement('div');d.className='msg'+(m.mine?' mine':'');
+d.innerHTML='<b style="color:'+m.color+'">'+esc(m.mine?'You':m.name)+'</b>'+esc(m.text);log.appendChild(d);log.scrollTop=log.scrollHeight;
+if(fresh){talk[m.member]={text:m.text,at:Date.now()};window.nuvitar.onMessage(m)}}
+let first=true;
 async function poll(){try{const s=await q('/api/state?since='+since);settings=s.settings;me=s.me;
 if(!s.inParty){log.innerHTML='<div class="empty">Join or start a Watch Together party on the TV to chat.</div>';since=0}
-s.messages.forEach(m=>{add(m);since=Math.max(since,m.at)});render()}catch(e){}setTimeout(poll,1500)}
-async function send(t){t=(t||'').trim();if(!t)return;document.getElementById('text').value='';await q('/api/send',{method:'POST',body:JSON.stringify({text:t})})}
-document.getElementById('send').onclick=()=>send(document.getElementById('text').value);
-document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')send(e.target.value)});
+s.messages.forEach(m=>{add(m,!first);since=Math.max(since,m.at)});first=false;render()}catch(e){}setTimeout(poll,1500)}
+async function pollRoom(){try{room=await q('/api/room');el('title').textContent=room.title||'Watch Together';drawPeople();window.nuvitar.onRoom&&window.nuvitar.onRoom(room)}catch(e){}setTimeout(pollRoom,4000)}
+async function send(t){t=(t||'').trim();if(!t)return;el('text').value='';await q('/api/send',{method:'POST',body:JSON.stringify({text:t})})}
+el('send').onclick=()=>send(el('text').value);
+el('text').addEventListener('keydown',e=>{if(e.key==='Enter')send(e.target.value)});
+['👍','😂','😮','🔥','👏','😭'].forEach(r=>{const b=document.createElement('button');b.textContent=r;b.onclick=()=>send(r);el('react').appendChild(b)});
+function tab(chat){el('tRoom').className=chat?'':'sel';el('tChat').className=chat?'sel':'';el('room').style.display=chat?'none':'block';log.style.display=chat?'flex':'none';el('react').style.display=chat?'none':'flex';
+document.documentElement.style.setProperty('--barh',el('bottom').offsetHeight+'px');if(chat)log.scrollTop=log.scrollHeight}
+el('tRoom').onclick=()=>tab(false);el('tChat').onclick=()=>tab(true);
+const ST={Ready:'Watching',Loading:'Loading…',Buffering:'Buffering…',Behind:'Catching up',Browsing:'Browsing'};
+window.statusOf=m=>[m.level?'Lv '+m.level:'',ST[m.status]||''].filter(Boolean).join(' · ');
+let shown3d=new Set();
+function drawPeople(){const box=el('people');box.innerHTML='';const n=el('note');
+if(!room.inParty){n.textContent='Join or start a Watch Together party on the TV. Everyone in it shows up here.';return}
+const without=room.members.filter(m=>!(m.body&&shown3d.has(m.id)));
+n.textContent='';
+without.forEach(m=>{const t=talk[m.id];const talking=t&&Date.now()-t.at<7000;const d=document.createElement('div');d.className='person';
+const f=document.createElement('div');f.className='face'+(talking?' talk':'');f.style.background=m.color;if(m.photo)f.style.backgroundImage='url('+JSON.stringify(m.photo)+')';else f.textContent=(m.name||'?').charAt(0).toUpperCase();
+d.appendChild(f);d.insertAdjacentHTML('beforeend','<div>'+esc(m.mine?'You':m.name)+'</div>'+(talking?'<div style="color:var(--gold)">'+esc(t.text)+'</div>':'<div style="color:var(--muted)">'+esc(statusOf(m))+'</div>'));box.appendChild(d)})}
+window.setShown3d=s=>{shown3d=s;drawPeople()};
 const P=[['TopLeft','↖'],['Top','↑'],['TopRight','↗'],['Left','←'],['',''],['Right','→'],['BottomLeft','↙'],['Bottom','↓'],['BottomRight','↘']];
 const AV=[['Beside','Beside messages'],['Row','Above the chat'],['Off','Names only']];
 const SZ=[[0,'Small'],[1,'Medium'],[2,'Large']];const FD=[[6,'6 s'],[12,'12 s'],[30,'30 s'],[0,'Always']];const EN=[[true,'On'],[false,'Off']];
-function opts(id,list,key){const el=document.getElementById(id);el.innerHTML='';list.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;
-if(v===''){b.style.visibility='hidden'}if(settings[key]===v)b.className='on';b.onclick=async()=>{const p={};p[key]=v;settings=await q('/api/settings',{method:'POST',body:JSON.stringify(p)});render()};el.appendChild(b)})}
+function opts(id,list,key){const e=el(id);e.innerHTML='';list.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;
+if(v===''){b.style.visibility='hidden'}if(settings[key]===v)b.className='on';b.onclick=async()=>{const p={};p[key]=v;settings=await q('/api/settings',{method:'POST',body:JSON.stringify(p)});render()};e.appendChild(b)})}
 function render(){opts('pos',P,'position');opts('av',AV,'avatars');opts('size',SZ,'size');opts('fade',FD,'fadeSeconds');opts('en',EN,'enabled')}
-document.getElementById('opts').onclick=()=>{document.getElementById('sheet').style.display='block';render()};
-document.getElementById('done').onclick=()=>document.getElementById('sheet').style.display='none';
-poll();
+el('opts').onclick=()=>{el('sheet').style.display='block';render()};
+el('done').onclick=()=>el('sheet').style.display='none';
+tab(false);poll();pollRoom();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+const k=new URLSearchParams(location.search).get('k');
+const canvas=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.NeutralToneMapping;
+const scene=new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xdfe6ff,0x2a2230,1.6));
+const sun=new THREE.DirectionalLight(0xfff4e6,2.2);sun.position.set(-1.5,3,3);scene.add(sun);
+const rim=new THREE.DirectionalLight(0xffe7c4,1.2);rim.position.set(1,2,-3);scene.add(rim);
+const camera=new THREE.PerspectiveCamera(26,1,0.05,60);
+const catalog=await fetch('/nuvitar/catalog.json?k='+k).then(r=>r.json());
+const loader=new GLTFLoader();const files={};
+const file=id=>files[id]||(files[id]=loader.loadAsync('/nuvitar/'+id+'.glb?k='+k));
+const HAIR=new Set(['Hair','Hair_Black','Hair_Blond','Hair_Brown','Hair_White','Moustache']);
+const SLOTS=['head','body','legs','feet'];
+function shade(hex,f){const c=new THREE.Color(hex);c.multiplyScalar(f);return c}
+async function build(look){
+  const group=new THREE.Group();const mixers=[];const actions={};
+  for(const slot of SLOTS){
+    const id=look[slot];const outfit=catalog[id];if(!outfit||!outfit.parts[slot])continue;
+    const keep=outfit.parts[slot].node;
+    const gltf=await file(id);const piece=SkeletonUtils.clone(gltf.scene);
+    piece.traverse(o=>{
+      if(!o.isMesh)return;
+      let p=o,kept=false;while(p){if(p.name===keep){kept=true;break}p=p.parent}
+      o.visible=kept;o.frustumCulled=false;if(!kept)return;
+      const mats=Array.isArray(o.material)?o.material:[o.material];
+      const out=mats.map(m=>{const c=m.clone();const n=m.name;let hex=null;
+        if(n==='Skin')hex=look.skin;else if(n==='Skin_Darker'){c.color.copy(shade(look.skin,0.86));return c}
+        else if(HAIR.has(n))hex=look.hair;else if(n==='Eye')hex=look.eyes;else if(n==='Eyebrows')hex=look.brows;
+        else if(look.colors&&look.colors[slot+':'+n])hex=look.colors[slot+':'+n];
+        if(hex)c.color.set(hex);return c});
+      o.material=Array.isArray(o.material)?out:out[0];
+    });
+    group.add(piece);
+    const mixer=new THREE.AnimationMixer(piece);mixers.push(mixer);
+    gltf.animations.forEach(clip=>{(actions[clip.name]=actions[clip.name]||[]).push(mixer.clipAction(clip))});
+  }
+  return {group,mixers,actions};
+}
+const rigs=new Map();// member id -> {key, rig, x}
+let order=[];
+function play(r,name,once){
+  const list=r.actions[name]||r.actions['Idle_Neutral']||r.actions['Idle'];if(!list)return;
+    Object.values(r.actions).flat().forEach(a=>{if(!list.includes(a))a.fadeOut(0.25)});
+  list.forEach(a=>{a.reset();a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat);a.clampWhenFinished=false;a.fadeIn(0.25).play()});
+  if(once){const d=list[0].getClip().duration;clearTimeout(r.back);r.back=setTimeout(()=>play(r,'Idle_Neutral',false),d*1000-150)}
+}
+async function sync(room){
+  if(!room.inParty){for(const [id,e] of rigs){scene.remove(e.rig.group)}rigs.clear();order=[];window.setShown3d(new Set());return}
+  const want=room.members.filter(m=>m.body&&catalog[m.body.body]);
+  for(const [id,e] of rigs){if(!want.some(m=>m.id===id)){scene.remove(e.rig.group);rigs.delete(id)}}
+  for(const m of want){
+    const key=JSON.stringify(m.body);const have=rigs.get(m.id);
+    if(have&&have.key===key)continue;
+    const rig=await build(m.body);
+    if(have)scene.remove(have.rig.group);
+    scene.add(rig.group);rigs.set(m.id,{key,rig,m});play(rig,'Idle_Neutral',false);
+    if(!have)setTimeout(()=>play(rig,'Wave',true),300);
+  }
+  for(const m of want){const e=rigs.get(m.id);if(e)e.m=m}
+  order=want.map(m=>m.id).filter(id=>rigs.has(id));
+  layout();window.setShown3d(new Set(order));
+}
+let spacing=1;
+function layout(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);camera.aspect=w/h;
+  const n=Math.max(order.length,1),vh=2.15;spacing=Math.max(vh*camera.aspect/n,0.95);
+  order.forEach((id,i)=>{rigs.get(id).rig.group.position.x=-(n-1)*spacing/2+i*spacing});
+  const t=Math.tan(THREE.MathUtils.degToRad(13));const width=n*spacing+0.1;
+  const dist=Math.max((vh/2)/t,(width/2)/(t*camera.aspect))+0.3;
+  camera.position.set(0,1.0,dist);camera.lookAt(0,0.98,0);camera.updateProjectionMatrix();
+}
+addEventListener('resize',layout);new ResizeObserver(layout).observe(canvas);
+window.nuvitar.onRoom=r=>{sync(r).catch(e=>console.warn(e))};
+window.nuvitar.onMessage=m=>{const e=rigs.get(m.member);if(!e)return;
+  const short=[...m.text].length<=3&&!/[a-z0-9]/i.test(m.text);play(e.rig,short?'Interact':'Wave',true)};
+const tags=document.getElementById('tags'),bubbles=document.getElementById('bubbles');
+const v=new THREE.Vector3();const clock=new THREE.Clock();
+function screen(x,y){v.set(x,y,0).project(camera);return [(v.x+1)/2*canvas.clientWidth,(1-v.y)/2*canvas.clientHeight]}
+let lastHtml='';
+function frame(){
+  requestAnimationFrame(frame);
+  const dt=clock.getDelta();for(const e of rigs.values())e.rig.mixers.forEach(mx=>mx.update(dt));
+  renderer.render(scene,camera);
+  let t='',b='';const now=Date.now();
+  order.forEach(id=>{const e=rigs.get(id);if(!e)return;const x=e.rig.group.position.x;const m=e.m;
+    const [fx,fy]=screen(x,-0.02);t+='<div class="tag" style="left:'+fx+'px;top:'+Math.min(fy,canvas.clientHeight-40)+'px"><b>'+(room.host===id?'👑 ':'')+escapeHtml(m.mine?'You':m.name)+'</b><span>'+escapeHtml(statusOf(m))+'</span></div>';
+    const s=talk[id];if(s&&now-s.at<7000){const [bx,by]=screen(x,2.02);const big=[...s.text].length<=3;
+      b+='<div class="bub'+(big?' big':'')+'" style="left:'+bx+'px;top:'+Math.max(by,40)+'px">'+escapeHtml(s.text)+'</div>'}});
+  if(t+b!==lastHtml){tags.innerHTML=t;bubbles.innerHTML=b;lastHtml=t+b}
+}
+function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+layout();frame();
+if(room&&room.inParty)sync(room).catch(()=>{});
 </script></body></html>"""
 }
