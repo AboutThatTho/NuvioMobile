@@ -1,5 +1,6 @@
 package com.nuvio.app.features.player
 
+import com.nuvio.app.features.player.skip.NextEpisodeInfo
 import com.nuvio.app.core.ui.NuvioToastController
 import com.nuvio.app.features.debrid.DirectDebridPlayableResult
 import com.nuvio.app.features.debrid.DirectDebridPlaybackResolver
@@ -652,6 +653,50 @@ internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
     )?.let { job ->
         nextEpisodeAutoPlayJob = job
     }
+}
+
+/** Thor remote: plays a chosen episode, its source picked the way the next episode's is. */
+internal fun PlayerScreenRuntime.playChosenEpisode(videoId: String) {
+    val video = playerMetaVideos.firstOrNull { it.id == videoId } ?: return
+    val playbackKey = activePlaybackKey
+    val info = NextEpisodeInfo(
+        videoId = video.id,
+        season = video.season ?: return,
+        episode = video.episode ?: return,
+        title = video.title,
+        thumbnail = video.thumbnail,
+        overview = video.overview,
+        released = video.released,
+        hasAired = true,
+        isWatched = false,
+        unairedMessage = null,
+    )
+    scope.launchPlayerNextEpisodeAutoPlay(
+        previousJob = nextEpisodeAutoPlayJob,
+        nextEpisodeInfo = info,
+        allEpisodes = playerMetaVideos,
+        parentMetaId = parentMetaId,
+        parentMetaType = parentMetaType,
+        contentType = contentType,
+        settings = playerSettingsUiState,
+        currentStreamBingeGroup = currentStreamBingeGroup,
+        onDownloadedEpisodeSelected = { item, episode ->
+            if (playbackKey == activePlaybackKey) switchToDownloadedEpisode(item, episode, isAutoPlay = false)
+        },
+        onEpisodeStreamSelected = { stream, episode, tried ->
+            if (playbackKey == activePlaybackKey) switchToEpisodeStream(stream, episode, isAutoPlay = false, autoSelection = tried)
+        },
+        onManualSelectionRequired = { chosen ->
+            if (playbackKey == activePlaybackKey) {
+                episodeStreamsPanelState = EpisodeStreamsPanelState(showStreams = true, selectedEpisode = chosen)
+                showEpisodesPanel = true
+            }
+        },
+        onSearchingChanged = { if (playbackKey == activePlaybackKey) nextEpisodeAutoPlaySearching = it },
+        onSourceNameChanged = { if (playbackKey == activePlaybackKey) nextEpisodeAutoPlaySourceName = it },
+        onCountdownChanged = { if (playbackKey == activePlaybackKey) nextEpisodeAutoPlayCountdown = it },
+        onNextEpisodeCardVisibleChanged = { if (playbackKey == activePlaybackKey) showNextEpisodeCard = it },
+    )?.let { job -> nextEpisodeAutoPlayJob = job }
 }
 
 internal fun PlayerScreenRuntime.openSourcesPanel() {

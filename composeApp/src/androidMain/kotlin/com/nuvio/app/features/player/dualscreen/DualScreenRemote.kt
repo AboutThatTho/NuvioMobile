@@ -11,6 +11,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import android.os.SystemClock
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -1197,6 +1198,8 @@ private fun CastPicker(accent: Color, tap: (() -> Unit) -> Unit) {
                 .clip(RoundedCornerShape(18.dp))
                 .background(RemoteSurface)
                 .clickable(enabled = false) {}
+                // Many TVs, or a small screen: the list scrolls.
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {

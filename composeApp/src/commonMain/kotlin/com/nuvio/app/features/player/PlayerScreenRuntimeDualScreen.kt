@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import com.nuvio.app.features.player.dualscreen.DualScreenBridge
+import com.nuvio.app.features.player.dualscreen.DualScreenEpisode
 import com.nuvio.app.features.player.dualscreen.DualScreenPlayerActions
 import com.nuvio.app.features.player.dualscreen.DualScreenPerson
 import com.nuvio.app.features.player.dualscreen.DualScreenPlayerState
@@ -246,6 +247,28 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         canSwitchToLibmpv = playerController?.playbackEngine == AndroidPlaybackEngine.ExoPlayer && !clearKeyHlsNeedsExoPlayer,
         streamHeaders = activeSourceHeaders,
         audioLanguage = audioSource.firstOrNull { it.index == selectedAudio }?.language,
+        logoUrl = meta?.logo?.takeIf { it.isNotBlank() },
+        backdropUrl = (meta?.background ?: args.background)?.takeIf { it.isNotBlank() },
+        stillUrl = currentEpisode?.thumbnail?.takeIf { it.isNotBlank() } ?: args.episodeThumbnail,
+        kind = when {
+            isLiveTv -> "live"
+            meta?.genres.orEmpty().any { it.equals("Anime", true) } ||
+                (meta?.genres.orEmpty().any { it.equals("Animation", true) } && meta?.language?.startsWith("ja", true) == true) ||
+                (meta?.type ?: "").equals("anime", true) -> "anime"
+            isSeries -> "series"
+            else -> "movie"
+        },
+        seasonNumber = season,
+        episodeNumber = episode,
+        episodes = if (isSeries) {
+            (playerMetaVideos.ifEmpty { meta?.videos.orEmpty() }).mapNotNull { video ->
+                val s = video.season ?: return@mapNotNull null
+                val e = video.episode ?: return@mapNotNull null
+                DualScreenEpisode(video.id, s, e, video.title, video.thumbnail, video.runtime)
+            }
+        } else {
+            emptyList()
+        },
     )
 }
 
@@ -285,6 +308,10 @@ private fun PlayerScreenRuntime.dualScreenActions(): DualScreenPlayerActions {
 
         override fun playNextEpisode() {
             if (!runtime.partyBlocksControl()) runtime.playNextEpisode()
+        }
+
+        override fun playEpisode(videoId: String) {
+            if (!runtime.partyBlocksControl()) runtime.playChosenEpisode(videoId)
         }
 
         override fun cycleSpeed() = runtime.cyclePlaybackSpeed()

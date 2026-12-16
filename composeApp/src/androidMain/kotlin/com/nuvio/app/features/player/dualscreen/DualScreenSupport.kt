@@ -70,6 +70,7 @@ internal object DualScreenSettings {
         // Picture Sync: while casting, the Thor plays a hidden, muted copy for X-Ray, picture lights and 4D Rumble.
         CastMirror("cast_mirror_v2", "Picture Sync", false),
         CastStage("cast_stage", "Remote mode while casting", true),
+        ThemeToContent("theme_to_content", "Theme to what's playing", true),
         OnScreenCast("on_screen_cast", "Who's on screen", true),
         AmbientMode("ambient_mode", "Ambient mode", true),
         VividColors("vivid_colors", "Vivid colours", true),

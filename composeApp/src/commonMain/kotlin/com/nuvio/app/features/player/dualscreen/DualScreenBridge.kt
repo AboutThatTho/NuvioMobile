@@ -64,6 +64,25 @@ data class DualScreenPlayerState(
     val streamHeaders: Map<String, String> = emptyMap(),
     /** The language of the audio track playing, when known. */
     val audioLanguage: String? = null,
+    /** Artwork for themed screens: the title's logo, its wide background, and this episode's still. */
+    val logoUrl: String? = null,
+    val backdropUrl: String? = null,
+    val stillUrl: String? = null,
+    /** "movie", "series", "anime" or "live": what the remote puts first. */
+    val kind: String = "movie",
+    val seasonNumber: Int? = null,
+    val episodeNumber: Int? = null,
+    /** The show's episodes, for picking one from the remote. */
+    val episodes: List<DualScreenEpisode> = emptyList(),
+)
+
+data class DualScreenEpisode(
+    val videoId: String,
+    val season: Int,
+    val episode: Int,
+    val title: String,
+    val thumbnail: String? = null,
+    val runtimeMin: Int? = null,
 )
 
 interface DualScreenPlayerActions {
@@ -76,6 +95,8 @@ interface DualScreenPlayerActions {
     fun selectSubtitle(key: String?)
     fun skip()
     fun playNextEpisode()
+    /** Plays one of [DualScreenPlayerState.episodes] (its source is picked automatically). */
+    fun playEpisode(videoId: String) {}
     fun cycleSpeed()
     fun cycleResizeMode()
     fun openEpisodes()
