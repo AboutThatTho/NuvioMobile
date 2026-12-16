@@ -94,6 +94,22 @@ fun InstalledAppsHomeRow(
             }
         }
     }
+    // An app hidden from the row: once it's gone, the app that slid into its place (or the new last one) takes the
+    // focus. Left alone, the focus went to the app after that one.
+    var hiddenFrom by remember { androidx.compose.runtime.mutableStateOf<Pair<String, Int>?>(null) }
+    val shownPackages = apps.map { it.packageName }
+    androidx.compose.runtime.LaunchedEffect(hiddenFrom, shownPackages) {
+        val (gone, at) = hiddenFrom ?: return@LaunchedEffect
+        if (gone in shownPackages) return@LaunchedEffect
+        hiddenFrom = null
+        val pkg = shownPackages.getOrNull(at.coerceAtMost(shownPackages.lastIndex)) ?: return@LaunchedEffect
+        repeat(30) {
+            androidx.compose.runtime.withFrameNanos { }
+            if ((requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }).tryRequestFocus()) {
+                return@LaunchedEffect
+            }
+        }
+    }
     if (apps.isEmpty()) return
 
     Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 12.dp)) {
@@ -148,7 +164,10 @@ fun InstalledAppsHomeRow(
             onAppInfo = { viewModel.openAppInfo(app) },
             onRename = { viewModel.rename(app, it) },
             iconChooser = viewModel.iconChooser(app),
-            onSetHidden = { viewModel.setHidden(app, it) },
+            onSetHidden = {
+                if (it) hiddenFrom = app.packageName to index
+                viewModel.setHidden(app, it)
+            },
             onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }
