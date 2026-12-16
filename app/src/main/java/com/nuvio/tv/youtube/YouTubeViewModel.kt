@@ -227,6 +227,31 @@ class YouTubeViewModel @Inject constructor(
     // Declared before init: init calls selectTab, which reads this map.
     internal val tabCache = mutableMapOf<YtTab, Pair<YtUiState, Long>>()
 
+    // Declared before init, which registers it: new links when YouTube refuses the playing ones.
+    private val streamRefreshSource = object : OneTubeStreamRefresh.Source {
+        // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
+        override fun forget(videoId: String) {
+            resolved.remove(videoId)
+            runCatching { service.invalidatePlaybackCache() }
+        }
+
+        override suspend fun refresh(videoId: String): YtPlayable? {
+            val old = resolved.remove(videoId)
+            inflight.remove(videoId)?.cancel()
+            runCatching { service.invalidatePlaybackCache() }
+            return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
+                    .onFailure { android.util.Log.w(TAG, "refresh $videoId failed", it) }
+                    .getOrNull()
+            }?.also { resolved[videoId] = it }
+        }
+    }
+
+    override fun onCleared() {
+        OneTubeStreamRefresh.unregister(streamRefreshSource)
+        super.onCleared()
+    }
+
     init {
         // Clear an old experiment flag: VLC's adaptive HLS path crashes on YouTube manifests.
         runCatching {
@@ -235,6 +260,7 @@ class YouTubeViewModel @Inject constructor(
         }
         selectTab(YouTubeSettings.lastTab(context))
         YouTubeMpdServer.attach(context.cacheDir)
+        OneTubeStreamRefresh.register(streamRefreshSource)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole
         // settings flow is cheap here and avoids a DataStore read for every video lookup.
         viewModelScope.launch {

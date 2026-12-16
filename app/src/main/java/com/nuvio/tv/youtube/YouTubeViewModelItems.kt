@@ -146,6 +146,7 @@ internal fun YouTubeViewModel.resolveBlocking(videoId: String, title: String, th
             ?: info.urlFormats?.firstOrNull()?.url
     } ?: error(text(R.string.onetube_no_stream))
     Log.i(TAG, "ready $videoId after ${since()}ms")
+    OneTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
     // Stream URLs are tied to the client that asked for them, so the player has to present
     // the same user-agent.
     val headers = info.clientInfo?.userAgent?.takeIf { it.isNotBlank() }

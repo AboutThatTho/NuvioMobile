@@ -272,6 +272,8 @@ internal fun YouTubeViewModel.playable(info: MediaItemFormatInfo): Boolean {
     if (info.isUnplayable) return false
     // Live HLS works from these clients; their URLs for finished videos usually give a 403.
     if (!info.isLive && info.clientInfo?.clientName in BROKEN_CLIENTS) return false
+    // YouTube refused this client's links earlier in the session (see OneTubeStreamRefresh).
+    if (!info.isLive && OneTubeStreamRefresh.isRefused(info.clientInfo?.clientName)) return false
     if (info.isLive) {
         // A live answer that only has adaptive DASH can be a dynamic manifest the player
         // can't use. Try the next client: another one usually has HLS or YouTube's own

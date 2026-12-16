@@ -312,6 +312,7 @@ internal object PlayerPlaybackNetworking {
                 chain.proceed(next.build())
             }
         }
+        OneTubeFake403.install(builder)
         val http1Client = builder
             .let { NuvioExoPlayerPerformanceHelper.applyNetworkOptimizations(it) }
             .build()
