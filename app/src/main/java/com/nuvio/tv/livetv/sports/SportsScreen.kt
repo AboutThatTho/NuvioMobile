@@ -2,6 +2,10 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
+
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.tryRequestFocus
 
@@ -565,9 +569,9 @@ fun SportsScreen(
                     videoSlot = videoSlot,
                     header = {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 2.dp)) {
-                            LiveText("‹  " + (opened?.title ?: sportsText(R.string.sportsui_sports)), color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
+                            LiveText("‹  " + (opened?.title ?: sportsText(R.string.sportsui_sports)), color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
                             Spacer(Modifier.width(10.dp))
-                            LiveText(sportsText(R.string.sportsui_tables), size = 22.sp, weight = FontWeight.Black)
+                            LiveText(sportsText(R.string.sportsui_tables), size = SportsType.Headline, weight = FontWeight.Black)
                         }
                     },
                     request = tableReq,
@@ -700,12 +704,12 @@ fun SportsScreen(
     watchRequest?.let { request ->
         if (request.mode == SportsAutoplayMode.CHECK || request.matches.isEmpty()) {
             com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = { watchRequest = null }, width = 440.dp) {
-                LiveText(request.event.title, size = 18.sp, weight = FontWeight.Bold)
+                LiveText(request.event.title, size = SportsType.Large, weight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 LiveText(
                     stringResource(if (request.mode == SportsAutoplayMode.CHECK) R.string.iptv_sports_autoplay_checking
                         else R.string.iptv_sports_autoplay_finding),
-                    size = 12.sp, color = SportsLook.Dim,
+                    size = SportsType.Small, color = SportsLook.Dim,
                 )
             }
         } else BackHandler { watchRequest = null }
@@ -734,7 +738,7 @@ private fun VideoSlot(modifier: Modifier, onBounds: (Rect?) -> Unit) {
     Box(
         modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(Color.Black)
+            .background(NuvioPrimitives.black)
             .onGloballyPositioned { onBounds(it.boundsInRoot()) }
     )
 }
@@ -797,7 +801,7 @@ private fun VideoLayer(
                     }
                 }
                 drawRoundRect(
-                    color = Color.Black,
+                    color = NuvioPrimitives.black,
                     cornerRadius = CornerRadius(14.dp.toPx(), 14.dp.toPx()),
                     blendMode = androidx.compose.ui.graphics.BlendMode.Clear
                 )
@@ -806,10 +810,10 @@ private fun VideoLayer(
     ) {
         if (!playing) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(20.dp)) {
-                LiveText("▶", color = SportsLook.Dim, size = 26.sp)
+                LiveText("▶", color = SportsLook.Dim, size = SportsType.Big)
                 Spacer(Modifier.height(6.dp))
-                LiveText(sportsText(R.string.sportsui_pick_game_here), color = Color.White, size = 14.sp, weight = FontWeight.Bold)
-                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = 11.sp)
+                LiveText(sportsText(R.string.sportsui_pick_game_here), color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Bold)
+                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = SportsType.Small)
             }
         }
     }
