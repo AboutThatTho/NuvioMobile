@@ -25,6 +25,7 @@ import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.upstream.BandwidthMeter
 import com.nuvio.tv.core.player.DolbyVisionCodecFallback
 import com.nuvio.tv.core.player.MovieStartupTrace
+import com.nuvio.tv.ui.screens.player.iec.IecPassthroughAudioSink
 
 internal class SubtitleOffsetRenderersFactory(
     context: Context,
@@ -129,13 +130,27 @@ internal class SubtitleOffsetRenderersFactory(
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
             .setAudioProcessors(arrayOf(gainAudioProcessor, nightModeAudioProcessor))
         val baseAudioSink = builder.build()
-        // Audio sync hook: tap the base sink so the returned sink stays a PlaybackSpeedAwareAudioSink
-        // and buildAudioRenderers keeps installing PlaybackSpeedAwareAudioRenderer.
-        val playbackSpeedAwareAudioSink = PlaybackSpeedAwareAudioSink(
+        // Arc-style HBR output: TrueHD is packed as Dolby MAT (or IEC 61937 MAT bursts),
+        // and DTS-HD is packaged into IEC 61937 bursts on a compatible HDMI route.
+        // The inner sink retains DefaultAudioSink as its safe decode/PCM fallback.
+        var speedAwareSink: PlaybackSpeedAwareAudioSink? = null
+        val iecAudioSink = IecPassthroughAudioSink(
             sink = AudioSyncTaps.wrapAudioSink(baseAudioSink),
+            hbrIecEnabled = !bluetoothForcePcm && !forceOpticalPassthrough,
+            outputRouteKey = { AudioOutputRouteDetector.detect(context)?.key },
+            onIecBecameReady = {
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    speedAwareSink?.notifyAudioProcessingRequirementChanged()
+                }
+            }
+        )
+        // Keep the existing PCM/speed/Bluetooth policy as the outer sink wrapper.
+        val playbackSpeedAwareAudioSink = PlaybackSpeedAwareAudioSink(
+            sink = iecAudioSink,
             initialForcePcm = initialForcePcm,
             forcePcmForBluetooth = bluetoothForcePcm
         )
+        speedAwareSink = playbackSpeedAwareAudioSink
         playbackSpeedAwareAudioSink.setInitialPlaybackSpeed(playbackSpeedProvider())
         onPlaybackSpeedAwareAudioSinkCreated(playbackSpeedAwareAudioSink)
         return playbackSpeedAwareAudioSink
