@@ -306,7 +306,7 @@ private fun rememberNow(stepMs: Long = 1_000L): Long {
 
 /** Which page the top screen shows while casting, and whether it's tucked away for browsing. */
 internal object CastStageUi {
-    enum class Tab(val label: String) { NowPlaying("Now playing"), XRay("X-Ray"), Episodes("Episodes"), UpNext("Up next") }
+    enum class Tab(val label: String) { NowPlaying("Now playing"), XRay("X-Ray"), Episodes("Episodes"), UpNext("Up next"), Chat("Chat") }
 
     val minimized = MutableStateFlow(false)
     val tab = MutableStateFlow(Tab.NowPlaying)
@@ -414,7 +414,10 @@ internal fun CastStageHost() {
 private fun CastStage(cast: CastUi, state: DualScreenPlayerState, look: CastLook, pictureSync: Boolean) {
     val tab by CastStageUi.tab.collectAsState()
     val now = rememberNow()
-    val tabs = CastStageUi.Tab.entries.filter { it != CastStageUi.Tab.Episodes || state.episodes.isNotEmpty() }
+    val chatState by ThorChat.state.collectAsState()
+    val tabs = CastStageUi.Tab.entries.filter {
+        (it != CastStageUi.Tab.Episodes || state.episodes.isNotEmpty()) && (it != CastStageUi.Tab.Chat || chatState.inParty)
+    }
     val art = if (look.themed) state.backdropUrl ?: state.stillUrl ?: state.artworkUrl else null
     val bedtimeSettings by CastBedtime.settings.collectAsState()
     val bedtimeLine = remember(state, cast.positionMs / 15_000L, cast.durationMs, now / 30_000L, bedtimeSettings) {
@@ -483,6 +486,7 @@ private fun CastStage(cast: CastUi, state: DualScreenPlayerState, look: CastLook
                     CastStageUi.Tab.XRay -> XRayPage(state, look, pictureSync)
                     CastStageUi.Tab.Episodes -> EpisodesPage(state, look)
                     CastStageUi.Tab.UpNext -> UpNextPage(look)
+                    CastStageUi.Tab.Chat -> ThorChatThread(Modifier.align(Alignment.BottomStart).fillMaxWidth(0.6f), look.text)
                 }
             }
 
@@ -789,7 +793,7 @@ private fun IconButtonSmall(icon: ImageVector, look: CastLook, onClick: () -> Un
 
 // ====================================================================== bottom screen
 
-private enum class PadSheet { None, Subtitles, Audio, Lights, Bedtime, More, StopConfirm }
+private enum class PadSheet { None, Subtitles, Audio, Lights, Bedtime, More, StopConfirm, Chat }
 
 /**
  * The bottom screen while casting: a remote. The main controls never move (find them without
@@ -813,6 +817,7 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
     val currentIndex = episodes.indexOfFirst { it.season == state.seasonNumber && it.episode == state.episodeNumber }
     val previousEpisode = episodes.getOrNull(currentIndex - 1).takeIf { currentIndex > 0 }
     val subtitleOn = cast.activeTrackIds.any { id -> cast.tracks.firstOrNull { it.id == id }?.type == "TEXT" }
+    val inParty = ThorChat.state.collectAsState().value.inParty
 
     Column(
         modifier = Modifier
@@ -901,6 +906,7 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
             PadSheet.Audio -> SheetCard(look, "Audio", onClose = { sheet = PadSheet.None }) { AudioChoices(cast, state, actions, look) }
             PadSheet.Lights -> SheetCard(look, "Lights", onClose = { sheet = PadSheet.None }) { LightChoices(look) }
             PadSheet.Bedtime -> SheetCard(look, "Bedtime", onClose = { sheet = PadSheet.None }) { BedtimeChoices(plan, look) }
+            PadSheet.Chat -> SheetCard(look, "Watch Together chat", onClose = { sheet = PadSheet.None }) { ThorChatControls(look.surface, look.text, look.muted) }
             PadSheet.More -> SheetCard(look, "More", onClose = { sheet = PadSheet.None }) {
                 MoreChoices(cast, look, onStop = { sheet = PadSheet.StopConfirm }, onLights = { sheet = PadSheet.Lights }, onBedtime = { sheet = PadSheet.Bedtime })
             }
@@ -933,7 +939,11 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
                             }
                         }
                     }
-                    ShortcutKey("Browse", Icons.Rounded.Search, look, Modifier.weight(1f), compact = true) { tap { CastStageUi.browse() } }
+                    if (inParty) {
+                        ShortcutKey("Chat", Icons.Rounded.People, look, Modifier.weight(1f), compact = true) { tap { sheet = PadSheet.Chat; CastStageUi.tab.value = CastStageUi.Tab.Chat } }
+                    } else {
+                        ShortcutKey("Browse", Icons.Rounded.Search, look, Modifier.weight(1f), compact = true) { tap { CastStageUi.browse() } }
+                    }
                     ShortcutKey("More", Icons.Rounded.MoreHoriz, look, Modifier.weight(1f), compact = true) { tap { sheet = PadSheet.More } }
                 }
             }

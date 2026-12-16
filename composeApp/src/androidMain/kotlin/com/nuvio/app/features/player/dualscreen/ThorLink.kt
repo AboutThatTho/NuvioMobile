@@ -152,6 +152,8 @@ internal object ThorLink {
                 main.post { listener?.onLinkPlayerClosed() }
             }
             "mini" -> onMini(message)
+            "chat" -> main.post { ThorChat.onChat(message) }
+            "chatState" -> main.post { ThorChat.onState(message) }
             "me" -> main.post { com.nuvio.app.features.player.dualscreen.avatar.ThorAvatar.onMe(message) }
             "unlock" -> main.post { com.nuvio.app.features.player.dualscreen.avatar.ThorAvatar.onUnlock(message) }
             "snapshot" -> {

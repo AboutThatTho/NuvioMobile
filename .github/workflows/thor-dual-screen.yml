@@ -3,9 +3,16 @@ name: Build Thor Dual-Screen APK
 # Builds the dual-screen test version of Nuvio and publishes the APK as a GitHub release,
 # so it can be downloaded straight from a browser on the AYN Thor.
 on:
+  # thor-main is the Thor app's branch (thor-dual-screen was its old name).
   push:
-    branches: [thor-dual-screen]
+    branches: [thor-main]
   workflow_dispatch:
+    inputs:
+      candidate:
+        description: "A branch with an upstream update to try (set by the follow-upstream workflow). Published, and moved onto thor-main, only if it builds."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -22,6 +29,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.candidate || github.ref }}
 
       - name: Set up Java
         uses: actions/setup-java@v5
@@ -124,6 +133,13 @@ jobs:
             done
             exit 1
           fi
+
+      - name: Move thor-main to the update that built
+        if: inputs.candidate != ''
+        run: |
+          git fetch -q --unshallow origin || true
+          git push origin "HEAD:refs/heads/thor-main"
+          git push origin --delete "${{ inputs.candidate }}" || true
 
       - name: Publish release
         env:
