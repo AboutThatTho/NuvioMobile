@@ -2057,14 +2057,17 @@ private fun PlaybackNavHost(
                 // Only these sit on top of the guide and come back to it; anywhere else counts as leaving Live TV.
                 leftLiveTv = {
                     navController.currentDestination?.route !in setOf(
-                        Screen.LiveTvPlayer.route, Screen.LiveTvSettings.route, Screen.Recordings.route,
+                        Screen.LiveTvPlayer.route, Screen.Settings.route, Screen.Recordings.route,
                         Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route
                     )
                 },
                 onOpenFullscreen = {
                     navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
                 },
-                onOpenSettings = { navController.navigate(Screen.LiveTvSettings.route) },
+                // Settings › Live TV, over the guide (Back comes back to it).
+                onOpenSettings = {
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.LIVE_TV)
+                },
                 // Recordings opens from the guide now (Back comes back to the guide).
                 onOpenRecordings = { navController.navigate(Screen.Recordings.route) { launchSingleTop = true } },
                 onOpenMultiview = { navController.navigate(Screen.LiveTvMultiview.route) { launchSingleTop = true } },
@@ -2368,20 +2371,9 @@ private fun PlaybackNavHost(
             }
         }
 
-        composable(Screen.LiveTvSettings.route) {
-            com.nuvio.tv.ui.screens.settings.LiveTvSettingsScreen(
-                onBack = { navController.popBackStack() },
-                onOpenSharing = {
-                    com.nuvio.tv.settings.sharing.SharingLaunch.pending.value = com.nuvio.tv.settings.sharing.SharingLaunch.Mode.SYNC
-                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                }
-            )
-        }
-
         rootComposable(Screen.Settings.route) {
             SettingsScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,
-                onNavigateToLiveTv = { navController.navigate(Screen.LiveTvSettings.route) },
                 onNavigateToSportsTeams = {
                     com.nuvio.tv.livetv.sports.SportsLaunch.openPicker()
                     navController.navigate(Screen.Sports.route) {
