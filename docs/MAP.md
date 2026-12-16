@@ -152,6 +152,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
+- `NavigationSounds.kt`: NavigationSounds
 - `PhonePairingSession.kt`: PhonePairingSession
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `StartupTiming.kt`: StartupTiming

@@ -1737,7 +1737,7 @@ open class MainActivity : ComponentActivity() {
             return true
         }
         if (launcher.onMappedKeyEvent(event)) return true
-        return super.dispatchKeyEvent(event)
+        return super.dispatchKeyEvent(event).also { com.nuvio.tv.core.launcher.NavigationSounds.onKeyDispatched(this, event, it) }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

@@ -401,6 +401,8 @@
 <string name="launcher_settings_keep_override_desc">Turns the override back on if Android switches it off.</string>
 <string name="launcher_settings_smooth_volume">Smooth Volume Buttons</string>
 <string name="launcher_settings_smooth_volume_desc">Holding volume changes it smoothly while the override is on. Leave off with a soundbar or receiver: it changes the box\'s own volume too.</string>
+<string name="launcher_settings_navigation_sounds">Navigation Sounds</string>
+<string name="launcher_settings_navigation_sounds_desc">A soft click each time the highlight moves. Silent while something is playing.</string>
 <string name="launcher_settings_section_now_playing">Now Playing</string>
 <string name="launcher_settings_now_playing_card">Now Playing on Home</string>
 <string name="launcher_settings_sports_scores">Sports Scores on Home</string>
