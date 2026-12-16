@@ -30,6 +30,7 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 - A finished game's Replays & highlights now also offer the full game from your channels' catch-up and your own recording of it; people without Nuvio Live Sports get a button that opens Add-ons
 - Edit League List: press and hold a league to move it up or down, so Sports lists your leagues in your order (the order syncs with your TV)
 - Team names written with dots, like "N.E.C." or "A.C. Milan", now match their usual spelling, so those games find their channels and show up when you search by name
+- Sports rows (My Sports): games already played sit off to the left, and each row opens with the game on now or next in the first spot. Before, a row could open on games that had finished since the row was last loaded.
 
 ## Other
 - Much more of Live TV, Sports, Recordings and their menus now shows in the phone's language instead of English

@@ -397,7 +397,8 @@ private fun MySportsTab(
         items(page.rows, key = { it.key }) { row ->
             Column(verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s10)) {
                 MySportsRowHeader(row, tables, now, actions)
-                val state = rememberLazyListState(initialFirstVisibleItemIndex = row.startIndex.coerceIn(0, (row.events.size - 1).coerceAtLeast(0)))
+                // Opens on the game on now or next (worked out from the games now, not when the row was built): played games are off to the left.
+                val state = rememberLazyListState(initialFirstVisibleItemIndex = row.startAt(now))
                 LazyRow(
                     state = state,
                     contentPadding = PaddingValues(horizontal = NuvioTokens.Space.s16),
