@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
@@ -163,9 +162,9 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                         onClick = { viewModel.launch(app) },
                         onLongClick = { actionsFor = app },
                         moving = move.carrying == app.packageName,
-                        modifier = Modifier.focusRequester(requesterFor(app.packageName))
-                            // Hidden from the Home row: still here so it can be shown again.
-                            .alpha(if (app.hidden) 0.45f else 1f),
+                        modifier = Modifier.focusRequester(requesterFor(app.packageName)),
+                        // Hidden from the Home row: still here so it can be shown again.
+                        dimmed = app.hidden,
                         width = if (pills) pillWidth else tileWidth,
                         menu = true,
                         bannerAspect = tileAspect,
