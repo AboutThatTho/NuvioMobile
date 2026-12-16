@@ -2,16 +2,6 @@ package com.nuvio.tv.livetv.calendar
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -61,8 +51,6 @@ import java.time.temporal.ChronoUnit
 internal data class MenuAction(
     val text: String,
     val hint: String? = null,
-    /** Menus of actions give every row an icon (docs/THEME.md). */
-    val icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     val onClick: () -> Unit
 )
 
@@ -105,25 +93,25 @@ internal fun liveActions(
     // Already aired: nothing about this airing can be recorded or picked any more; only the
     // show-wide things (every new episode, the show's channel) still mean something.
     val over = e.airMs?.let { it + (e.runtimeMin ?: 30) * 60_000L <= now } ?: e.day.isBefore(java.time.LocalDate.now())
-    if (onNow != null) add(MenuAction(t(R.string.iptv_calendar_live_watch_live_on, onNow.channelName), if (channels.size > 1) t(R.string.iptv_calendar_live_or_choose_below) else null, Icons.Default.PlayArrow, h.watch))
-    if (replay != null) add(MenuAction(t(R.string.iptv_calendar_live_watch_from_start), t(R.string.iptv_calendar_live_through_catchup, replay.channelName), Icons.Default.Replay, h.fromStart))
-    if (st.recordedId != null && h.playRecording != null) add(MenuAction(t(R.string.iptv_calendar_live_play_recording), null, Icons.Default.PlayCircle, h.playRecording))
+    if (onNow != null) add(MenuAction(t(R.string.iptv_calendar_live_watch_live_on, onNow.channelName), if (channels.size > 1) t(R.string.iptv_calendar_live_or_choose_below) else null, h.watch))
+    if (replay != null) add(MenuAction(t(R.string.iptv_calendar_live_watch_from_start), t(R.string.iptv_calendar_live_through_catchup, replay.channelName), h.fromStart))
+    if (st.recordedId != null && h.playRecording != null) add(MenuAction(t(R.string.iptv_calendar_live_play_recording), null, h.playRecording))
     if (best != null && best.stopMs > now) {
         add(
-            if (st.recording) MenuAction(t(R.string.iptv_calendar_live_cancel_recording), null, Icons.Default.FiberManualRecord, h.record)
+            if (st.recording) MenuAction(t(R.string.iptv_calendar_live_cancel_recording), null, h.record)
             else MenuAction(t(when (e.kind) { CalendarKind.MOVIE -> R.string.iptv_calendar_live_record_movie; CalendarKind.GAME -> R.string.iptv_calendar_live_record_game; else -> R.string.iptv_calendar_live_record_episode }),
-                t(R.string.iptv_calendar_live_on_channel_at, best.channelName, whenLabel(best.startMs, now, use24h, context)), Icons.Default.FiberManualRecord, h.record)
+                t(R.string.iptv_calendar_live_on_channel_at, best.channelName, whenLabel(best.startMs, now, use24h, context)), h.record)
         )
     }
     if (e.kind == CalendarKind.EPISODE) {
         add(
-            if (st.series) MenuAction(t(R.string.iptv_calendar_live_stop_series), t(R.string.iptv_calendar_live_stop_series_hint), Icons.Default.VideoLibrary, h.series)
+            if (st.series) MenuAction(t(R.string.iptv_calendar_live_stop_series), t(R.string.iptv_calendar_live_stop_series_hint), h.series)
             else MenuAction(t(R.string.iptv_calendar_live_record_series),
-                if (over) t(R.string.iptv_calendar_live_record_series_hint_from_now) else t(R.string.iptv_calendar_live_record_series_hint), Icons.Default.VideoLibrary, h.series)
+                if (over) t(R.string.iptv_calendar_live_record_series_hint_from_now) else t(R.string.iptv_calendar_live_record_series_hint), h.series)
         )
     }
     if (best != null && best.startMs > now) {
-        add(if (st.reminder) MenuAction(t(R.string.iptv_calendar_live_cancel_reminder), null, Icons.Default.Alarm, h.remind) else MenuAction(t(R.string.iptv_calendar_live_remind_me), t(R.string.iptv_calendar_live_remind_me_hint), Icons.Default.Alarm, h.remind))
+        add(if (st.reminder) MenuAction(t(R.string.iptv_calendar_live_cancel_reminder), null, h.remind) else MenuAction(t(R.string.iptv_calendar_live_remind_me), t(R.string.iptv_calendar_live_remind_me_hint), h.remind))
     }
     if (!over && (e.kind != CalendarKind.GAME || channels.size > 1) && (channels.isEmpty() || channels.any { it.stopMs > now })) {
         add(
@@ -134,7 +122,6 @@ internal fun liveActions(
                     1 -> t(R.string.iptv_calendar_live_choose_channel_one)
                     else -> t(R.string.iptv_calendar_live_choose_channel_many, channels.size)
                 },
-                Icons.Default.LiveTv,
                 h.choose
             )
         )
@@ -145,19 +132,18 @@ internal fun liveActions(
                 if (h.myChannel != null) t(R.string.iptv_calendar_live_change_show_channel) else t(R.string.iptv_calendar_live_set_show_channel),
                 if (h.myChannel != null) t(R.string.iptv_calendar_live_show_channel_now, h.myChannel)
                 else t(R.string.iptv_calendar_live_set_show_channel_hint),
-                Icons.Default.LiveTv,
                 h.setChannel
             )
         )
     }
     if (canWait || st.waitRecord || st.waitRemind) {
         add(
-            if (st.waitRecord) MenuAction(t(R.string.iptv_calendar_live_wait_record_off), null, Icons.Default.Schedule, h.waitRecord)
-            else MenuAction(t(R.string.iptv_calendar_live_wait_record), t(R.string.iptv_calendar_live_wait_record_hint), Icons.Default.Schedule, h.waitRecord)
+            if (st.waitRecord) MenuAction(t(R.string.iptv_calendar_live_wait_record_off), null, h.waitRecord)
+            else MenuAction(t(R.string.iptv_calendar_live_wait_record), t(R.string.iptv_calendar_live_wait_record_hint), h.waitRecord)
         )
         add(
-            if (st.waitRemind) MenuAction(t(R.string.iptv_calendar_live_wait_remind_off), null, Icons.Default.NotificationsActive, h.waitRemind)
-            else MenuAction(t(R.string.iptv_calendar_live_wait_remind), null, Icons.Default.NotificationsActive, h.waitRemind)
+            if (st.waitRemind) MenuAction(t(R.string.iptv_calendar_live_wait_remind_off), null, h.waitRemind)
+            else MenuAction(t(R.string.iptv_calendar_live_wait_remind), null, h.waitRemind)
         )
     }
 }
@@ -204,7 +190,7 @@ internal fun CalendarMenu(
 ) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
-    com.nuvio.tv.ui.components.LauncherMenuDialog(
+    com.nuvio.tv.ui.components.NuvioMenuDialog(
         title = title,
         subtitle = kicker,
         onDismiss = onDismiss,
@@ -214,11 +200,10 @@ internal fun CalendarMenu(
         })
     ) {
         actions.forEachIndexed { i, a ->
-            com.nuvio.tv.ui.components.LauncherRow(
+            com.nuvio.tv.ui.components.NuvioMenuRow(
                 a.text,
                 onClick = a.onClick,
                 modifier = if (i == 0) Modifier.focusRequester(first) else Modifier,
-                icon = a.icon,
                 description = a.hint
             )
         }
