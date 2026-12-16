@@ -36,7 +36,7 @@ Today's `com.music.bitchord` is a copy with our edits (for example the Liked Mus
   upstream type is fixed in one place.
 - CI skips the submodule folders (code map, file size, hard-coding checks). The APK size check still applies.
 - Upstream BitChord also has a `tv/` Compose-for-TV module (55 files): a design reference for P2 to P5.
-- OneTube follows the same rule with SmartTube's MediaServiceCore; separate work, not part of this redesign.
+- OneTube follows the same rule with SmartTube's MediaServiceCore, and goes first: Music plays through that engine. See `docs/ONETUBE_ENGINE.md`.
 
 ## Look
 
