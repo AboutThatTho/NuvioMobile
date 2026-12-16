@@ -152,6 +152,7 @@ internal object ThorLink {
                 main.post { listener?.onLinkPlayerClosed() }
             }
             "mini" -> onMini(message)
+            "liveSetupRequest" -> main.post { sendLiveSetup() }
             "chat" -> main.post { ThorChat.onChat(message) }
             "chatState" -> main.post { ThorChat.onState(message) }
             "me" -> main.post { com.nuvio.app.features.player.dualscreen.avatar.ThorAvatar.onMe(message) }
@@ -227,6 +228,30 @@ internal object ThorLink {
     }
 
     fun framesReceived(): Long = miniFramesSeen
+
+    /** Nuvio TV Thor asked for this Thor's Live TV setup: playlists, guides and favourite channels (by name). */
+    private fun sendLiveSetup() {
+        runCatching {
+            val prefs = com.nuvio.app.features.livetv.data.LiveTvPreferences
+            val playlists = JSONArray()
+            prefs.currentPlaylists().filter { it.enabled && it.stalker == null }.forEach { p ->
+                playlists.put(
+                    JSONObject().put("id", "thor-" + p.id).put("name", p.name).put("url", p.url)
+                        .put("server", p.xtreamServer).put("username", p.xtreamUsername).put("password", p.xtreamPassword)
+                        .put("userAgent", p.userAgent.ifBlank { p.fallbackUserAgent }).put("streamFormat", p.streamFormat),
+                )
+            }
+            val epg = JSONArray()
+            prefs.currentEpgSources().filter { it.enabled }.forEach { epg.put(it.url) }
+            val favoriteKeys = prefs.currentUserState().favorites.toSet()
+            val favorites = JSONArray()
+            com.nuvio.app.features.livetv.data.LiveTvRepository.channels.value
+                .filter { c -> c.key in favoriteKeys || favoriteKeys.any { k -> k.startsWith(c.key) } }
+                .map { it.name }.distinct().forEach { favorites.put(it) }
+            send(JSONObject().put("t", "liveSetup").put("playlists", playlists).put("epg", epg).put("favorites", favorites))
+            Log.i(TAG, "Sent the Live TV setup (${playlists.length()} playlists) to the TV")
+        }.onFailure { Log.w(TAG, "Couldn't send the Live TV setup", it) }
+    }
 
     /** A picture of what's on the TV, for recognising faces. */
     fun snapshot(width: Int, callback: (Bitmap?) -> Unit) {
