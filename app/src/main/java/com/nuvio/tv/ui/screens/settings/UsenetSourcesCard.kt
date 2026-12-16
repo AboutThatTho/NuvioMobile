@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -336,23 +338,23 @@ internal fun UsenetSourcesCard(
             val position = if (isProvider) configuration.providers.indexOf(providerItem) else configuration.indexers.indexOf(indexerItem)
             val priorities = if (isProvider) configuration.providers.map { it.priority } else configuration.indexers.map { it.priority }
             val priority = priorities.getOrNull(position)
-            NuvioDialog(title = providerItem?.name ?: indexerItem?.name.orEmpty(), onDismiss = { picker = null }) {
-                SettingsActionRow(title = stringResource(R.string.usenet_source_edit), subtitle = null, onClick = {
+            NuvioMenuDialog(title = providerItem?.name ?: indexerItem?.name.orEmpty(), onDismiss = { picker = null }) {
+                NuvioMenuRow(stringResource(R.string.usenet_source_edit), onClick = {
                     if (isProvider) provider = providerItem else indexer = indexerItem
                     picker = null
                 })
-                SettingsActionRow(title = stringResource(R.string.usenet_priority), subtitle = null,
+                NuvioMenuRow(stringResource(R.string.usenet_priority),
                     value = priority?.let { priorityLabel(it) }, onClick = {
                         picker = if (isProvider) "providerPriority" else "indexerPriority"
                     })
                 if (providerItem != null && tuneProvider != null) {
-                    SettingsActionRow(title = stringResource(R.string.usenet_provider_tune),
-                        subtitle = stringResource(R.string.usenet_provider_tune_description), onClick = {
+                    NuvioMenuRow(stringResource(R.string.usenet_provider_tune),
+                        description = stringResource(R.string.usenet_provider_tune_description), onClick = {
                             tuneProvider(providerItem)
                             picker = null
                         })
                 }
-                SettingsToggleRow(title = stringResource(R.string.usenet_source_enabled), subtitle = null, checked = enabled, onToggle = {
+                NuvioMenuRow(stringResource(R.string.usenet_source_enabled), onClick = {
                     if (isProvider) update(configuration.copy(providers = configuration.providers.map {
                         if (it.id == selectedId) it.copy(enabled = !it.enabled) else it
                     })) else update(configuration.copy(indexers = configuration.indexers.map {
@@ -367,12 +369,12 @@ internal fun UsenetSourcesCard(
                 }
                 // Order only matters within a priority; the list stays sorted by priority.
                 if (priority != null && priorities.getOrNull(position - 1) == priority) {
-                    SettingsActionRow(title = stringResource(R.string.usenet_move_up), subtitle = null, onClick = { move(-1) })
+                    NuvioMenuRow(stringResource(R.string.usenet_move_up), onClick = { move(-1) })
                 }
                 if (priority != null && priorities.getOrNull(position + 1) == priority) {
-                    SettingsActionRow(title = stringResource(R.string.usenet_move_down), subtitle = null, onClick = { move(1) })
+                    NuvioMenuRow(stringResource(R.string.usenet_move_down), onClick = { move(1) })
                 }
-                SettingsActionRow(title = stringResource(R.string.usenet_source_delete), subtitle = null, onClick = {
+                NuvioMenuRow(stringResource(R.string.usenet_source_delete), onClick = {
                     picker = if (isProvider) "deleteProvider" else "deleteIndexer"
                 })
             }
