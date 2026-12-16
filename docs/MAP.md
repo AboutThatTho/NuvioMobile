@@ -905,13 +905,144 @@ shared helpers: `docs/HELPERS.md`.
 
 - `build.gradle.kts`
 
+## mediaservicecore/mediaserviceinterfaces/ours/com/liskovsoft/mediaserviceinterfaces
+
+- `ContentService.java`: ContentService
+- `ServiceManager.java`: ServiceManager
+- `SignInService.java`: SignInService
+
+## mediaservicecore/mediaserviceinterfaces/ours/com/liskovsoft/mediaserviceinterfaces/data
+
+- `MediaItemMetadata.java`: MediaItemMetadata
+
 ## mediaservicecore/sharedutils
 
 - `build.gradle.kts`
 
+## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/helpers
+
+- `FileHelpers.java`: FileHelpers
+
+## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/okhttp
+
+- `DohProviders.kt`: DohProviders
+- `OkHttpManager.java`: OkHttpManager
+
+## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/rx
+
+- `RxHelper.java`: RxHelper
+
 ## mediaservicecore/youtubeapi
 
 - `build.gradle.kts`
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/converters/jsonpath/typeadapter
+
+- `JsonPathSkipTypeAdapter.java`: JsonPathSkipTypeAdapter
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/helpers
+
+- `RetrofitOkHttpHelper.kt`: RetrofitOkHttpHelper
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/locale
+
+- `LocaleManager.java`: LocaleManager
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/nsigsolver/common
+
+- `InfoExtractor.kt`: InfoExtractor
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/potokennp2/generators
+
+- `PoTokenWebView.kt`: PoTokenWebView
+- `PoTokenWebView4.kt`: PoTokenWebView4
+- `TvPoTokenWebView4.kt`: TvPoTokenWebView4
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/potokennp2/misc
+
+- `JavaScriptUtil.kt`: parseChallengeData(), parseDescrambledChallengeData(), parseLooseJSON(), parseIntegrityTokenData(), stringToU8(), u8ToBase64()
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/visitor
+
+- `ClientVisitorService.kt`: ClientVisitorService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/auth/V2
+
+- `AuthService.java`: AuthService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/browse/v2
+
+- `BrowseApiHelper.kt`: BrowseApiHelper
+- `BrowseService2.kt`: BrowseService2
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/comments/gen
+
+- `CommentsResult.kt`: CommentsResult
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/comments/impl
+
+- `CommentGroupImpl.kt`: CommentGroupImpl
+- `CommentItemImpl.kt`: CommentItemImpl
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/helpers
+
+- `AppClient.kt`: AppClient
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/models/gen
+
+- `CommonHelper.kt`: getText(), getAccessibilityLabel(), getOptimalResThumbnailUrl(), getHighResThumbnailUrl(), getUrl(), getBrowseId(), getParams(), getOverlayToggleButton(), getOverlaySubscribeButton(), isSubscribed(), +57
+- `CommonItems.kt`: NavigationEndpointItem, PopupActionItem, OverlayPanelRenderer, BrowseEndpoint, WatchEndpointItem, ChannelsEndpoint, CommentEndpoint, DefaultServiceEndpoint, ToggledServiceEndpoint, ShowEngagementPanelEndpoint, +42
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/models/items
+
+- `ItemWrapper.java`: ItemWrapper
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder
+
+- `YouTubeMPDBuilder.java`: YouTubeMPDBuilder
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/innertube
+
+- `InnertubeService.kt`: InnertubeService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/innertube/initialresponse
+
+- `InitialResponseService.kt`: InitialResponseService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/innertube/utils
+
+- `Constants.kt`: URLS, CLIENTS, CLIENT, CLIENT_NAME_IDS, STREAM_HEADERS, INNERTUBE_HEADERS_BASE, SUPPORTED_CLIENTS
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/gen
+
+- `WatchNextHelper.kt`: isSubscribed(), getChannelId(), getThumbnails(), getParams(), getNotificationPreference(), getSubscriberCount(), getShortSubscriberCount(), getSuggestedSections(), getVideoMetadata(), getNextVideoItem(), +60
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/impl
+
+- `MediaItemMetadataImpl.kt`: MediaItemMetadataImpl
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service
+
+- `YouTubeContentService.java`: YouTubeContentService
+- `YouTubeServiceManager.java`: YouTubeServiceManager
+- `YouTubeSignInService.java`: YouTubeSignInService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service/data
+
+- `YouTubeMediaItem.java`: YouTubeMediaItem
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service/internal
+
+- `YouTubeAccountManager.java`: YouTubeAccountManager
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/videoinfo/V2
+
+- `VideoInfoApiHelper.java`: VideoInfoApiHelper
+- `VideoInfoService.java`: VideoInfoService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/videoinfo/models
+
+- `VideoInfo.java`: VideoInfo
 
 # Part 2: came with NuvioPlusIPTV
 
