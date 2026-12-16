@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
@@ -369,9 +371,9 @@ internal fun GamePage(
     val stripReq = remember { FocusRequester() }
     val top: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 6.dp)) {
-            LiveText("‹  $backLabel", color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.mobileTapBack(onClose))
+            LiveText("‹  $backLabel", color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.mobileTapBack(onClose))
             Spacer(Modifier.width(10.dp))
-            LiveText(listOfNotNull(league?.name, ev.subtitle?.takeIf { sides.size == 2 }).joinToString(" · "), color = SportsLook.Dim, size = 12.sp)
+            LiveText(listOfNotNull(league?.name, ev.subtitle?.takeIf { sides.size == 2 }).joinToString(" · "), color = SportsLook.Dim, size = SportsType.Small)
         }
     }
     val scoreboard: @Composable () -> Unit = {
@@ -407,17 +409,17 @@ internal fun GamePage(
                         onClick = { playAfterChecks { onPlayReplay(m) } })
                 }
             }
-            vodLooked == null || official == null -> LiveText(sportsText(R.string.sportsui_looking_replays), color = SportsLook.Dim, size = 12.sp,
+            vodLooked == null || official == null -> LiveText(sportsText(R.string.sportsui_looking_replays), color = SportsLook.Dim, size = SportsType.Small,
                 modifier = Modifier.padding(start = 6.dp, bottom = 4.dp))
             vodAddons != null && vodAddons.isEmpty() -> LiveText(
                 sportsText(R.string.sportsui_replays_need_addon) + nuvioSportsTip,
-                color = SportsLook.Dim, size = 12.sp, maxLines = 4, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)
+                color = SportsLook.Dim, size = SportsType.Small, maxLines = 4, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)
             )
             else -> LiveText(
                 (vodAddons?.takeIf { it.isNotEmpty() }?.let { sportsText(R.string.sportsui_no_replay_in, it.joinToString(", ")) }
                     ?: sportsText(R.string.sportsui_no_replay_yet)) + " " +
                     sportsText(R.string.sportsui_replays_added_later) + nuvioSportsTip,
-                color = SportsLook.Dim, size = 12.sp, maxLines = 4, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)
+                color = SportsLook.Dim, size = SportsType.Small, maxLines = 4, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)
             )
         }
         Spacer(Modifier.height(6.dp))
@@ -432,7 +434,7 @@ internal fun GamePage(
                 // The heading always shows in full; the buttons take the room that's left (on a
                 // narrow window they slide along as you move through them, instead of squeezing
                 // the heading down to "YOUR CHAN…").
-                LiveText(sportsText(R.string.sportsui_your_channels), color = SportsLook.Soft, size = 11.sp, weight = FontWeight.Black, maxLines = 1)
+                LiveText(sportsText(R.string.sportsui_your_channels), color = SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Black, maxLines = 1)
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     Row(
@@ -482,13 +484,13 @@ internal fun GamePage(
                     Row(Modifier.padding(start = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(6.dp).clip(androidx.compose.foundation.shape.CircleShape).background(color))
                         Spacer(Modifier.width(6.dp))
-                        LiveText(text, color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Bold, maxLines = 1)
+                        LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1)
                     }
                 }
             }
             if (noneInRegion) LiveText(
                 sportsText(R.string.sportsui_none_in_region, ChannelRegions.shortName(regionChoice)),
-                color = SportsLook.Dim, size = 11.sp, maxLines = 2, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)
+                color = SportsLook.Dim, size = SportsType.Small, maxLines = 2, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp)
             )
             when {
                 matches.isNotEmpty() -> LazyColumn(
@@ -537,19 +539,19 @@ internal fun GamePage(
                         )
                     }
                 }
-                matching -> LiveText(sportsText(R.string.sportsui_looking_channels), color = SportsLook.Dim, size = 12.sp)
-                !hasChannels -> LiveText(sportsText(R.string.sportsui_no_playlist_add), color = SportsLook.Dim, size = 12.sp)
+                matching -> LiveText(sportsText(R.string.sportsui_looking_channels), color = SportsLook.Dim, size = SportsType.Small)
+                !hasChannels -> LiveText(sportsText(R.string.sportsui_no_playlist_add), color = SportsLook.Dim, size = SportsType.Small)
                 // Too far off to have been looked for yet: say when it will be.
                 ev.startMs - System.currentTimeMillis() > SportsMatcher.AHEAD_MS -> LiveText(
                     sportsText(R.string.sportsui_checked_from,
                         java.text.SimpleDateFormat(if (use24h) "EEE HH:mm" else "EEE h:mm a", java.util.Locale.getDefault())
                             .format(java.util.Date(ev.startMs - SportsMatcher.AHEAD_MS))),
-                    color = SportsLook.Dim, size = 12.sp, maxLines = 3
+                    color = SportsLook.Dim, size = SportsType.Small, maxLines = 3
                 )
                 else -> LiveText(
                     sportsText(if (ev.state == GameState.LIVE) R.string.sportsui_not_found_live else R.string.sportsui_not_found_guides) + " " +
                         sportsText(R.string.sportsui_know_where),
-                    color = SportsLook.Dim, size = 12.sp, maxLines = 3
+                    color = SportsLook.Dim, size = SportsType.Small, maxLines = 3
                 )
             }
         }
@@ -646,7 +648,7 @@ internal fun GamePage(
         Column(Modifier.fillMaxWidth()) {
             if (sides.size == 2 && showScore && sides.any { it.periods.isNotEmpty() } && (sport != Sport.RUGBY || periodsAddUp(sides))) {
                 Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(horizontal = 12.dp, vertical = 9.dp)) {
-                    LiveText(periodHeading(sport), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
+                    LiveText(periodHeading(sport), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
                     Spacer(Modifier.height(4.dp))
                     PeriodTable(sides)
                 }
@@ -655,7 +657,7 @@ internal fun GamePage(
             Column(Modifier.fillMaxWidth().sportsFrame(detailsFocused, accent = NuvioTheme.colors.Secondary).padding(horizontal = 12.dp, vertical = 9.dp)) {
                 when {
                     settings.hideScores && ev.state != GameState.PRE -> LiveText(
-                        stringResource(R.string.sports_hub_show_scores_hint), color = SportsLook.Dim, size = 12.sp, maxLines = 2
+                        stringResource(R.string.sports_hub_show_scores_hint), color = SportsLook.Dim, size = SportsType.Small, maxLines = 2
                     )
                     ev.standings.isNotEmpty() -> {
                         // A race's finishing order (running order while it's on), a golf leaderboard.
@@ -667,7 +669,7 @@ internal fun GamePage(
                                 ev.state == GameState.LIVE -> sportsText(R.string.sportsui_running_order)
                                 else -> sportsText(R.string.sportsui_results)
                             },
-                            color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black
+                            color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black
                         )
                         Spacer(Modifier.height(2.dp))
                         // All of it (a whole fight card or leaderboard): the box scrolls.
@@ -675,27 +677,27 @@ internal fun GamePage(
                         ev.standings.forEach { st -> StandingRow(st, posWidth) }
                     }
                     plays.isNotEmpty() -> {
-                        LiveText(sportsText(R.string.sportsui_latest_scoring), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
+                        LiveText(sportsText(R.string.sportsui_latest_scoring), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
                         Spacer(Modifier.height(2.dp))
                         plays.takeLast(4).reversed().forEach { p -> PlayRow(p, sport, sides) }
                     }
                     ev.state == GameState.PRE -> {
                         LiveText(
                             SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(ev.startMs)) + " · " + startLabel(ev, use24h),
-                            size = 14.sp, weight = FontWeight.Bold
+                            size = SportsType.Body, weight = FontWeight.Bold
                         )
-                        if (ev.broadcasts.isNotEmpty()) LiveText(sportsText(R.string.sportsui_on_tv, ev.broadcasts.joinToString(", ")), color = SportsLook.Dim, size = 12.sp)
+                        if (ev.broadcasts.isNotEmpty()) LiveText(sportsText(R.string.sportsui_on_tv, ev.broadcasts.joinToString(", ")), color = SportsLook.Dim, size = SportsType.Small)
                     }
                     ev.state == GameState.LIVE && !ev.hasScore -> LiveText(
                         sportsText(R.string.sportsui_no_live_score),
-                        color = SportsLook.Dim, size = 12.sp, maxLines = 2
+                        color = SportsLook.Dim, size = SportsType.Small, maxLines = 2
                     )
-                    else -> LiveText(ev.note ?: ev.subtitle ?: league?.name.orEmpty(), color = SportsLook.Dim, size = 12.sp, maxLines = 3)
+                    else -> LiveText(ev.note ?: ev.subtitle ?: league?.name.orEmpty(), color = SportsLook.Dim, size = SportsType.Small, maxLines = 3)
                 }
                 // What the show or event is (wrestling: from TheSportsDB).
                 ev.about?.let {
                     Spacer(Modifier.height(6.dp))
-                    LiveText(it, color = Color.White.copy(alpha = 0.85f), size = 12.sp, maxLines = 5)
+                    LiveText(it, color = NuvioColors.TextPrimary.copy(alpha = 0.85f), size = SportsType.Small, maxLines = 5)
                 }
             }
         }
