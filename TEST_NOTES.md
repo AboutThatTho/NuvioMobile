@@ -37,3 +37,5 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 - Much more of Live TV, Sports, Recordings and their menus now shows in the phone's language instead of English
 - Profiles & Sync › Choices for each setting: groups follow the Settings menu order, settings are listed A–Z under clearer headings, and a new "All settings in this group" row changes a whole group at once
 
+- Updated to Nuvio Mobile 1.1.0-beta.8: animated start-up logo (then the Nuvio + IPTV screen as before), torrent streams can be downloaded, media-server downloads use the original file, library badge on posters, Catalogs and Collections moved to Settings › Content & Discovery (the "Add a row" button for Live TV, Sports and On Demand rows moved there with the catalog list), better right-to-left subtitles, resume without a flash of the first frame, clearer messages when a profile can't be created, setting changes that failed to sync are sent again
+- Profiles & Sync › Choices for each setting has a row for the new "Show library badge" poster setting

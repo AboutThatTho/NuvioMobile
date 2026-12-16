@@ -105,6 +105,7 @@ internal object SharingStrings {
         "native:nuvio_card_depth_style/card_depth_style_payload#episodeCardsEnabled" to Res.string.sharing_f_native_nuvio_card_depth_style_card_depth_style_payload_episodecardsenabled,
         "native:nuvio_poster_card_style/poster_card_style_payload#heightDp" to Res.string.sharing_f_native_nuvio_poster_card_style_poster_card_style_payload_heightdp,
         "native:nuvio_poster_card_style/poster_card_style_payload#hideLabelsEnabled" to Res.string.sharing_f_native_nuvio_poster_card_style_poster_card_style_payload_hidelabelsenabled,
+        "native:nuvio_poster_card_style/poster_card_style_payload#showLibraryBadge" to Res.string.settings_poster_show_library_badge,
         "native:nuvio_card_depth_style/card_depth_style_payload#postersEnabled" to Res.string.sharing_f_native_nuvio_card_depth_style_card_depth_style_payload_postersenabled,
         "native:nuvio_card_depth_style/card_depth_style_payload#sheenStrength" to Res.string.sharing_f_native_nuvio_card_depth_style_card_depth_style_payload_sheenstrength,
         "native:nuvio_card_depth_style/card_depth_style_payload#trailersEnabled" to Res.string.sharing_f_native_nuvio_card_depth_style_card_depth_style_payload_trailersenabled,
