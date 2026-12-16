@@ -941,7 +941,7 @@ internal fun SportsAction(
     )
 }
 
-/** A line in a Sports pop-up: white when highlighted, like the cards. */
+/** A line in a Sports pop-up: a Nuvio menu button. */
 @Composable
 internal fun SportsMenuRow(
     label: String,
@@ -964,27 +964,15 @@ internal fun SportsMenuRow(
     }
 }
 
+/** Nuvio's menu button (docs/THEME.md), the detail at its end. */
 @Composable
 private fun SportsMenuLine(label: String, modifier: Modifier, detail: String?, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier
-            .clip(SportsLook.SmallShape)
-            .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        LiveText(label, color = Color.White, size = 15.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        detail?.let { LiveText(it, color = SportsLook.Dim, size = 12.sp) }
-    }
+    com.nuvio.tv.ui.components.NuvioMenuRow(label, onClick = onClick, modifier = modifier, value = detail)
 }
 
 /**
- * A Sports pop-up: the same dark card and border as the game cards, with an optional band at
- * the top (the game, in its teams' colours). A long press that opened it can't also press the
+ * A Sports pop-up: Nuvio's dialog frame, with an optional band at the top (the game, in its
+ * teams' colours). A long press that opened it can't also press the
  * first item (the rest of that press is swallowed), like Live TV's pop-ups.
  */
 @Composable
@@ -1000,12 +988,13 @@ internal fun SportsDialog(
                 .swallowPressFromBefore()
                 .widthIn(min = 320.dp, max = width)
                 .heightIn(max = 620.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(SportsLook.Card)
-                .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(16.dp))
+                // Nuvio's dialog frame (docs/THEME.md); the game's team colours stay in [header].
+                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
+                .background(NuvioTheme.colors.BackgroundElevated)
+                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(NuvioTheme.radii.xl))
         ) {
             header?.invoke()
-            Column(Modifier.padding(18.dp)) { content() }
+            Column(Modifier.padding(NuvioTheme.spacing.xl)) { content() }
         }
     }
 }
