@@ -939,6 +939,11 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
     - [x] Dec 15: Live TV settings from the guide (menu and gear) opens Settings › Live TV over the guide, as
           OneTube's gear does. The separate Live TV settings page (`LiveTvSettingsScreen`, its route and the "all"
           page) is gone, with the empty `livetv/ui/LiveTvSettingsScreen.kt`.
+  - [x] Dec 15: the pop-up frames on Nuvio's. `LiveDialog` (Live TV) and `SportsDialog` draw `NuvioDialog`'s
+        colour, corners, border and padding; Sports pop-ups keep the game's team-colour band on top, and their rows
+        are Nuvio buttons. The play bar's darkness no longer applies to pop-ups over the video.
+  - [x] Dec 15: the launcher's own panels on stock Nuvio. Change icon and the phone setup are `NuvioDialog`s with
+        Nuvio buttons and theme text; the gear panel is on Nuvio's dialog surface. `LauncherPanel.kt` is gone.
   - [x] Decided Dec 13: after the cleanup, the whole app moves to Nuvio's own theme, layout and colours, and
         every dialog uses upstream's `NuvioDialog`. So no dialog or restyle changes during the cleanup; theme
         work here only names existing values. Survey for that later pass: our screens use three dialog frames. `LiveDialog` (43 uses, Live
