@@ -2,10 +2,8 @@
 
 package com.nuvio.tv.ui.screens.account
 
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Dns
-import com.nuvio.tv.ui.components.LauncherMenuDialog
-import com.nuvio.tv.ui.components.LauncherRow
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -110,11 +108,10 @@ internal fun ServerOptionsMenuHost(
     }
 
     if (expanded) {
-        LauncherMenuDialog(title = stringResource(R.string.server_options_content_description), onDismiss = { expanded = false }) {
+        NuvioMenuDialog(title = stringResource(R.string.server_options_content_description), onDismiss = { expanded = false }) {
             if (uiState.activeServer.isCustom) {
-                LauncherRow(
+                NuvioMenuRow(
                     stringResource(R.string.server_options_use_official),
-                    icon = Icons.Default.Cloud,
                     modifier = Modifier.focusRequester(firstMenuItemFocusRequester),
                     onClick = {
                         expanded = false
@@ -122,13 +119,12 @@ internal fun ServerOptionsMenuHost(
                     }
                 )
             }
-            LauncherRow(
+            NuvioMenuRow(
                 if (uiState.activeServer.isCustom) {
                     stringResource(R.string.server_options_change_custom)
                 } else {
                     stringResource(R.string.server_options_connect_custom)
                 },
-                icon = Icons.Default.Dns,
                 modifier = if (uiState.activeServer.isCustom) {
                     Modifier
                 } else {
