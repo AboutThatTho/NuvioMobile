@@ -58,7 +58,12 @@ idle screens draw no frames (check with `dumpsys gfxinfo`, as for Sports).
 
 ## Navigation
 
-Nuvio's side menu is the only left-hand menu. Revived's sidebar maps to:
+**No left-hand menus in Music** (owner, Dec 16). Nuvio's side menu is the only one. Anything a left column or
+vertical list of actions does becomes horizontal navigation in the page (pill tabs, chips, a button row), as long
+as it doesn't clutter the page. What doesn't fit goes behind a button in a sensible place that opens a
+`NuvioMenuDialog` or a dropdown. Content (a list of songs, settings rows) may still scroll vertically.
+
+Revived's sidebar maps to:
 
 | Revived sidebar | Here |
 |---|---|
@@ -112,8 +117,8 @@ For each: Revived screenshot numbers (owner's set), then the TV version. Check t
   Content preferences, Appearance, Performance, Local Music. Settings search is optional. `MusicSettingsScreen`.
 - **Account & integrations** (#6): YouTube Music accounts, Spotify, scrobbling (Last.fm; ListenBrainz token and a
   custom server are new). Typing goes through the phone link (QR). No Discord (no client on Android TV).
-- **Listen together** (#7): reskin `MusicPartyScreen`; keep the LAN model (D4). Its 360 dp left column holds the
-  QR and status cards, not navigation; it can stay.
+- **Listen together** (#7): reskin `MusicPartyScreen`; keep the LAN model (D4). Its 360 dp left column goes: the
+  QR and status become a header card, the stacked buttons (approval, skip, clear, end) a horizontal button row.
 - **First run** (#20): a `NuvioDialog`: Connect YouTube Music, Connect Spotify (both start the existing QR flows),
   Skip For Now, and a line that both can be done later in Settings.
 
@@ -137,8 +142,9 @@ not part of the redesign.
 
 ## Audit (Dec 16, P0)
 
-- Left-hand panes: only `MusicLibraryRail` is navigation. Settings, Integrations, Downloads, Sources, Navidrome,
-  Emby, WebDAV and Account are a header row over one column. Party's left column is content.
+- Left-hand panes: `MusicLibraryRail` (filters and New Playlist) and `MusicPartyScreen`'s left column (QR, status
+  and a vertical stack of action buttons). Both go. Settings, Integrations, Downloads, Sources, Navidrome, Emby,
+  WebDAV and Account are a header row over one column.
 - Hard-coding baseline: 27 music files, 28 text, 380 sizes, 201 colours. Each rebuilt screen lowers it
   (`check_hardcoded.py --update`); `MusicLook` replaces `MusicPalette`.
 - Files near the cap: `MusicNowPlayingScreen` 1,433, `MusicScreen` 1,229, `MusicPlayer` 1,217,
