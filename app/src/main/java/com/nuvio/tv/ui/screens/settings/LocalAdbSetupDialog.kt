@@ -1,13 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import com.nuvio.tv.ui.components.LauncherPanelHeader
-import com.nuvio.tv.ui.components.LauncherRow
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -89,16 +85,14 @@ internal fun LocalAdbSetupDialog(
         PhonePairingSession.State.Idle -> null
     }
 
+    // Nuvio's dialog (docs/THEME.md).
     NuvioDialog(
         onDismiss = { if (!running) onDismiss() },
-        title = "",
+        title = stringResource(R.string.self_setup_dialog_title),
         width = 560.dp, // A panel over the page, not the whole screen
-        usePlatformDefaultWidth = false, // Or Android caps it narrower and the text wraps
-        contentPadding = 24.dp,
-        contentSpacing = 16.dp
+        usePlatformDefaultWidth = false // Or Android caps it narrower and the text wraps
     ) {
-        LauncherPanelHeader(title = stringResource(R.string.self_setup_dialog_title))
-        Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl), verticalAlignment = Alignment.CenterVertically) {
             session.phoneUrl?.let { url ->
                 val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 360, margin = 1) }.getOrNull() }
                 qr?.let {
@@ -107,21 +101,20 @@ internal fun LocalAdbSetupDialog(
                         contentDescription = stringResource(R.string.self_setup_scan_phone),
                         modifier = Modifier
                             .size(150.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(Color.White)
+                            .clip(RoundedCornerShape(NuvioTheme.radii.md))
+                            .background(Color.White) // A QR code needs its white background to scan
                             .padding(8.dp)
                     )
                 }
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.self_setup_scan_phone), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.self_setup_scan_phone), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
                 // No camera to scan with: the same page opens from any browser on the Wi-Fi.
                 session.phoneUrl?.let { url ->
                     Text(
                         text = stringResource(R.string.self_setup_or_browser, url.removePrefix("http://")),
-                        color = Color.White.copy(alpha = 0.6f),
-                        fontSize = 13.sp,
-                        lineHeight = 17.sp // the theme's line height is set for larger text
+                        style = MaterialTheme.typography.bodySmall,
+                        color = NuvioTheme.colors.TextSecondary
                     )
                 }
                 // What the phone is doing, as one line.
@@ -130,8 +123,8 @@ internal fun LocalAdbSetupDialog(
                     Box(
                         Modifier.size(9.dp).background(
                             when {
-                                failed -> Color(0xFFF44336)
-                                sessionState is PhonePairingSession.State.Done -> Color(0xFF7DDC8F)
+                                failed -> com.nuvio.tv.ui.theme.NuvioColors.Error
+                                sessionState is PhonePairingSession.State.Done -> com.nuvio.tv.ui.theme.NuvioColors.Success
                                 else -> NuvioTheme.colors.FocusRing
                             },
                             RoundedCornerShape(50)
@@ -139,18 +132,16 @@ internal fun LocalAdbSetupDialog(
                     )
                     Text(
                         text = progress ?: stringResource(R.string.self_setup_waiting),
-                        color = if (failed) Color(0xFFFF8A80) else Color.White.copy(alpha = 0.85f),
-                        fontSize = 14.sp,
-                        lineHeight = 18.sp
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (failed) com.nuvio.tv.ui.theme.NuvioColors.Error else NuvioTheme.colors.TextPrimary
                     )
                 }
             }
         }
         // Already paired (or network debugging, allowed before): no phone needed to run it again.
         if (setUpBefore && !running) {
-            LauncherRow(
+            NuvioMenuRow(
                 label = stringResource(R.string.self_setup_run_again),
-                icon = Icons.Default.Refresh,
                 onClick = { session.submit(null) }
             )
         }
