@@ -182,6 +182,10 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackLinkCheck.kt`: PlaybackLinkCheck
 - `StreamThroughputStore.kt`: StreamThroughputStore
 
+## tv/core/player/dvmkv
+
+- `DtsStreamType.java`
+
 ## tv/core/profile
 
 - `ActiveProfile.kt`: ActiveProfile
@@ -577,11 +581,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/player
 
+- `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
+- `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `OneTubeFake403.kt`: OneTubeFake403
 - `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
+- `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
 - `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
@@ -636,6 +643,31 @@ shared helpers: `docs/HELPERS.md`.
 - `EmbeddedSubtitleMatroska.kt`: loadMatroskaCueIndex()
 - `EmbeddedSubtitleMp4.kt`: loadMp4SampleTableIndex(), findMp4Moov(), parseMp4MoovTextTracks(), parseMp4Container(), addMp4Leaf(), isMp4TextTrack(), buildMp4ReferenceTrack(), isSupportedIndexedMp4SubtitleMime(), isEmptyMp4SubtitleSample(), isQuickTimeContainer(), +10
 - `EmbeddedSubtitlePgs.kt`: buildPgsIndexedTimelinePrimitive(), emitPgsRunCues(), pgsDurationPenalty(), buildDefaultIndexedTimelinePrimitive()
+
+## tv/ui/screens/player/iec
+
+- `DirectOpenProbeLock.kt`: DirectOpenProbeLock
+- `DtsHdFrameDurationEstimator.kt`: DtsHdFrameDurationEstimator
+- `DtsSilence.kt`: DtsSilence
+- `Iec61937Packer.kt`: DtsHdPackResult, Iec61937Packer
+- `IecAudioTimestampClock.kt`: IecAudioTimestampSample, IecClockReading, IecAudioTimestampClock
+- `IecAudioTrack.kt`: HbrPayload, iecPathName(), IecAudioTrack, IEC_MAX_OUTPUT_LATENCY_US, iecOutputLatencyUs(), IecAudioTrackFactory, PlatformIecAudioTrackFactory, FULL_SIZE_OPEN_ATTEMPTS, FULL_SIZE_RETRY_MS, openIecTrackStepped(), +7
+- `IecFallbackStartWatch.kt`: IecFallbackStartWatch
+- `IecFlushSettleGate.kt`: IecFlushSettleGate
+- `IecHeadRateCheck.kt`: IecHeadRateCheck
+- `IecKeepAliveLedger.kt`: IecKeepAliveLedger
+- `IecKeepAliveLevels.kt`: IecKeepAliveLevels
+- `IecOutputRoutePolicy.kt`: IecOutputRoutePolicy
+- `IecOutputStallWatch.kt`: IecOutputStallWatch
+- `IecPassthroughAudioSink.kt`: IecPassthroughAudioSink, OffRateStep, offRateNextStep(), iecKeepAliveFor(), IecSteadyPlan, iecSteadyPlan(), iecSteadyGuard(), iecSteadyFromStart(), isAmlogicBox()
+- `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
+- `IecStallMargin.kt`: IecStallMargin
+- `IecSteadyHeadClock.kt`: IecSteadyHeadClock
+- `LiveDirectAudioPlayback.kt`: LiveDirectAudioPlayback
+- `SourceCopyPool.kt`: SourceCopyPool
+- `TrueHdKeepAliveFiller.kt`: TrueHdKeepAliveFiller
+- `TrueHdMatPacker.kt`: TrueHdMatPacker
+- `TrueHdSilence.kt`: TrueHdSilence, TrueHdSilenceFeeder
 
 ## tv/ui/screens/plugin
 
@@ -830,8 +862,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
+- `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
+
+## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
+
+- `Iec61937PackerTest.kt`: Iec61937PackerTest
+- `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
@@ -2054,7 +2092,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ChunkIndexProvider.java`: ChunkIndexProvider
 - `DefaultEbmlReader.java`
 - `DolbyVisionCompatibility.java`
-- `DtsStreamType.java`
 - `DtsUtil.java`
 - `EbmlProcessor.java`: EbmlProcessor
 - `EbmlReader.java`
@@ -3368,7 +3405,6 @@ shared helpers: `docs/HELPERS.md`.
 - `BdavM2tsDataSource.kt`: BdavM2tsDataSource, BdavM2tsDataSourceFactory
 - `BdavPgsReader.kt`: BdavPgsReader
 - `BdavTrueHdReader.kt`: BdavTsPayloadReaderFactory, BdavTrueHdReader
-- `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
 - `BlurayClipInfo.kt`: BlurayClipInfo
 - `BlurayPlaylistResolver.kt`: BlurayPlaylistResolver
 - `BufferedReadDataSource.kt`: BufferedReadDataSource
@@ -3388,7 +3424,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LivePlaybackUiPolicy.kt`: LivePlaybackUiPolicy, LivePlaybackWatchClock
 - `LoadingOverlay.kt`: LoadingOverlay()
 - `LoggingDataSource.kt`: LoggingDataSource, LoggingDataSourceFactory
-- `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `MatroskaChapterLoader.kt`: MatroskaChapterLoader, MatroskaChapterParser
 - `MpvHi10pFallback.kt`: shouldUseMpvHi10pGnextSoftwareFallback(), mpvPlaybackHintsIndicateHi10p()
 - `MpvMediaSessionPlayer.kt`: MpvMediaSessionSnapshot, MpvMediaSessionCommandTarget, MpvMediaSessionPlayer
@@ -3405,7 +3440,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeDataSource.kt`: ParallelRangeDataSource
 - `ParallelRangeRetryAfter.kt`: ParallelRangeRetryAfter
 - `ParentalGuideOverlay.kt`: ParentalGuideOverlay()
-- `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
 - `PauseOverlay.kt`: PauseOverlay(), mergePauseCast()
 - `PeakLimiter.kt`: PeakLimiter
 - `PlaybackConnectionEvents.kt`: PlaybackConnectionEventListener, PlaybackConnectionEvents
@@ -3584,31 +3618,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
-
-## tv/ui/screens/player/iec
-
-- `DirectOpenProbeLock.kt`: DirectOpenProbeLock
-- `DtsHdFrameDurationEstimator.kt`: DtsHdFrameDurationEstimator
-- `DtsSilence.kt`: DtsSilence
-- `Iec61937Packer.kt`: DtsHdPackResult, Iec61937Packer
-- `IecAudioTimestampClock.kt`: IecAudioTimestampSample, IecClockReading, IecAudioTimestampClock
-- `IecAudioTrack.kt`: HbrPayload, iecPathName(), IecAudioTrack, IEC_MAX_OUTPUT_LATENCY_US, iecOutputLatencyUs(), IecAudioTrackFactory, PlatformIecAudioTrackFactory, FULL_SIZE_OPEN_ATTEMPTS, FULL_SIZE_RETRY_MS, openIecTrackStepped(), +7
-- `IecFallbackStartWatch.kt`: IecFallbackStartWatch
-- `IecFlushSettleGate.kt`: IecFlushSettleGate
-- `IecHeadRateCheck.kt`: IecHeadRateCheck
-- `IecKeepAliveLedger.kt`: IecKeepAliveLedger
-- `IecKeepAliveLevels.kt`: IecKeepAliveLevels
-- `IecOutputRoutePolicy.kt`: IecOutputRoutePolicy
-- `IecOutputStallWatch.kt`: IecOutputStallWatch
-- `IecPassthroughAudioSink.kt`: IecPassthroughAudioSink, OffRateStep, offRateNextStep(), iecKeepAliveFor(), IecSteadyPlan, iecSteadyPlan(), iecSteadyGuard(), iecSteadyFromStart(), isAmlogicBox()
-- `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
-- `IecStallMargin.kt`: IecStallMargin
-- `IecSteadyHeadClock.kt`: IecSteadyHeadClock
-- `LiveDirectAudioPlayback.kt`: LiveDirectAudioPlayback
-- `SourceCopyPool.kt`: SourceCopyPool
-- `TrueHdKeepAliveFiller.kt`: TrueHdKeepAliveFiller
-- `TrueHdMatPacker.kt`: TrueHdMatPacker
-- `TrueHdSilence.kt`: TrueHdSilence, TrueHdSilenceFeeder
 
 ## tv/ui/screens/plugin
 
