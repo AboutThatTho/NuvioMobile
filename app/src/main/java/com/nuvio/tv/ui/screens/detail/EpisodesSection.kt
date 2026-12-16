@@ -313,7 +313,7 @@ fun EpisodesRow(
             isPlayEnabled = canPlayEpisode(selectedEpisode),
             extraActions = buildList {
                 if (onDownload != null && selectedEpisode.season != null && selectedEpisode.episode != null) {
-                    add("Download episode" to {
+                    add(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.home_action_download_episode) to {
                         optionsEpisode = null
                         onDownload(selectedEpisode)
                     })
