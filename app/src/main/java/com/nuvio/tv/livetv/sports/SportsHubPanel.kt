@@ -6,6 +6,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -243,7 +246,7 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
             while (cols.size > fewest && cols.fold(0.dp) { a, c -> a + cellWidth(c.key) } > room) cols = cols.drop(1)
             cols
         }
-        Column {
+        Column(Modifier.fillMaxHeight()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, bottom = 2.dp)) {
                 LiveText(
                     if (table.kind == StandingsKind.RACING) sportsText(R.string.sportsui_league_standings, league?.name ?: sportsText(R.string.sportsui_league)) else sportsText(R.string.sportsui_league_table, league?.name ?: sportsText(R.string.sportsui_league)),
@@ -272,14 +275,18 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
                     LiveText("···", color = SportsLook.Faint, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 12.dp))
                 }
                 w.rows.forEach { r ->
-                    StandingsLine(
-                        table = table, columns = columns, row = r,
-                        mine = false, marked = r.id in marked,
-                        showChange = false, showForm = false,
-                        modifier = Modifier.padding(bottom = gap),
-                        onFocus = {}, onClick = {},
-                        selectable = false, height = rowH
-                    )
+                    // The rows share the height left, so the table ends level with the video beside
+                    // it; never more than half again their size (a short table stays compact).
+                    Box(Modifier.weight(1f, fill = false).heightIn(min = rowH + gap, max = rowH * 1.5f + gap)) {
+                        StandingsLine(
+                            table = table, columns = columns, row = r,
+                            mine = false, marked = r.id in marked,
+                            showChange = false, showForm = false,
+                            modifier = Modifier.fillMaxHeight().padding(bottom = gap),
+                            onFocus = {}, onClick = {},
+                            selectable = false, height = androidx.compose.ui.unit.Dp.Unspecified
+                        )
+                    }
                 }
             }
         }
