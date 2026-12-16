@@ -2,11 +2,9 @@
 
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,8 +19,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,7 +26,6 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
@@ -45,6 +40,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  * The panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
  * per option: an icon, a short label and, at the right, its value in small capitals; optionally one short line under
  * the label. Settings → Launcher uses Nuvio's own settings rows instead, to match the other settings pages.
+ * Long-press menus are not panels: they use NuvioMenuDialog (NuvioMenu.kt).
  */
 
 private val RowShape = RoundedCornerShape(14.dp)
@@ -70,47 +66,8 @@ fun LauncherPanelHeader(title: String, overline: String? = null, leading: (@Comp
     }
 }
 
-/** The gear panel's dark glass: near-black grey, slightly see-through. Long-hold menus use it too. */
+/** The gear panel's dark glass: near-black grey, slightly see-through. */
 val LauncherGlass = GlassBase.copy(alpha = 0.90f)
-
-/**
- * A long-hold menu: the item's name, then one [LauncherRow] per action, scrolling (focus carries it) when there are
- * more than fit. Every long-hold menu uses it (apps, posters, Continue Watching, episodes, Live TV), so they all look
- * alike. NuvioDialog underneath ignores the select key still down from the long-press. [onHome]: Home was pressed.
- */
-@Composable
-fun LauncherMenuDialog(
-    title: String,
-    onDismiss: () -> Unit,
-    /** A small line under the name (what Play would do: "Resume S1E3"). */
-    subtitle: String? = null,
-    onHome: (() -> Unit)? = null,
-    /** More under the name, before the rows (a second line, status badges). */
-    details: (@Composable ColumnScope.() -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit
-) {
-    NuvioDialog(
-        onDismiss = onDismiss, title = "", width = Dp.Unspecified, // as wide as its longest row
-        containerBrush = androidx.compose.ui.graphics.SolidColor(LauncherGlass),
-        containerBorderColor = Color.White.copy(alpha = 0.12f)
-    ) {
-        LauncherPanelHeader(title = title, overline = subtitle)
-        details?.invoke(this)
-        Column(
-            modifier = Modifier
-                .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState())
-                .onPreviewKeyEvent { event ->
-                    val native = event.nativeKeyEvent
-                    if (onHome == null || native.keyCode != AndroidKeyEvent.KEYCODE_HOME) return@onPreviewKeyEvent false
-                    if (native.action == AndroidKeyEvent.ACTION_UP) onHome()
-                    true
-                },
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-            content = content
-        )
-    }
-}
 
 /** A small heading over a group of rows. */
 @Composable
@@ -144,7 +101,9 @@ fun LauncherRow(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
-        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
+        // TV surfaces take no touch: a finger on the phone goes through mobileTap.
+        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp)
+            .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
         shape = ClickableSurfaceDefaults.shape(RowShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = RowFill,
