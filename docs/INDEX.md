@@ -16,7 +16,7 @@ Read these before grepping; grep only inside the package they point to.
 | Apps page | `ui/screens/apps/AppsScreen.kt` |
 | Top bar clock, weather, bell, gear panel | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `NotificationsDrawer.kt`; wiring `LauncherHomeOverlays.kt` |
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
-| Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` (+ `LauncherPanel.kt`) |
+| Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` |
 | Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainSidebarLegacy.kt` (`LegacySidebarButton`), `MainSidebarModern.kt`, `MainSidebarParts.kt`, `ModernSidebarBlurPanel.kt` |
 | Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
 | Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt`; Continue Watching and Next Up: `HomeViewModelContinueWatching.kt`, `HomeViewModelCw*.kt` (Pipeline, Enrichment, Meta), `HomeViewModelNextUp*.kt` |
@@ -130,7 +130,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `updater/` + `src/full/.../updater/` | In-app updater; `ui/LauncherUpdateBanner.kt` **(L)** |
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |
 | `ui/theme/` | Tokens, colours, type |
-| `ui/components/` | Shared composables (cards, rows, sidebar); `InstalledApp*`, `AppIconChoiceDialog`, `AppMoveMode`, `LauncherPanel` **(L)** |
+| `ui/components/` | Shared composables (cards, rows, sidebar); `InstalledApp*`, `AppIconChoiceDialog`, `AppMoveMode`, `NuvioMenu` **(L)** |
 | `ui/screens/home/` | Home (Modern/Classic/Grid layouts, `HomeViewModel*`); **(L)**: `ModernAppsRow`, `AppsRowBackdrop`, `HomeTopBar*`, `HomeSettingsDrawer`, `HomeQuickSettings`, `LauncherHomeOverlays`, `NotificationsDrawer`, `LauncherRowStartKeeper` |
 | `ui/screens/player/` | Player UI and runtime (`PlayerScreen`, `PlayerRuntimeController*`); `audiosync/` (speech-based subtitle sync), `autosync/` |
 | `ui/screens/settings/` | All settings pages (`SettingsScreen`, `SettingsCatalog`); **(L)**: `DefaultLauncherSettingsContent`, `ButtonMapper*`, `IconPack*`, `AppTileStyleDialog`, `LocalAdbSetupDialog` |
