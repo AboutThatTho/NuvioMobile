@@ -63,6 +63,8 @@ internal data class CastUi(
     /** Audio and subtitle tracks the TV's player reports (HLS / DASH streams list them). */
     val tracks: List<CastTrack> = emptyList(),
     val activeTrackIds: List<Int> = emptyList(),
+    /** The connection dropped (Thor asleep, Wi-Fi blip): rejoining the TV, which keeps playing. */
+    val reconnecting: Boolean = false,
 )
 
 internal data class CastTrack(val id: Int, val type: String, val name: String, val language: String?)
@@ -231,7 +233,26 @@ internal object ThorCast {
     private var tvPositionWallMs = 0L
     private var tvPlaying = false
 
-    fun casting(): Boolean = mutableUi.value.casting && channel != null
+    fun casting(): Boolean = mutableUi.value.casting && (channel != null || rejoinTv != null)
+
+    // Rejoining after a dropped connection: the TV keeps playing; the Thor reconnects to it.
+    private var rejoinTv: CastTv? = null
+    private var rejoinUntil = 0L
+    private var rejoinUrl: String? = null
+    private var rejoining = false
+    /** Stop was chosen on the Thor: carry on playing on the Thor afterwards, or stay paused. */
+    private var continueOnThorAfterStop = false
+    private var finishedUrl: String? = null
+
+    /** What's on the TV, also after the player on the Thor was closed (to browse while it plays). */
+    @Volatile var snapshot: DualScreenPlayerState? = null
+        private set
+
+    fun remember(state: DualScreenPlayerState) {
+        if (mutableUi.value.casting) snapshot = state
+    }
+
+    fun nowPlaying(): DualScreenPlayerState? = DualScreenBridge.state.value ?: snapshot.takeIf { mutableUi.value.casting }
 
     fun attach(host: AppCompatActivity) {
         appContext = host.applicationContext
@@ -483,6 +504,10 @@ internal object ThorCast {
             if (candidate.optString("appId") == MEDIA_RECEIVER) app = candidate
         }
         if (app == null) {
+            if (rejoining) {
+                endRejoin("The TV's player was closed while the Thor was away")
+                return
+            }
             // Our player closed on the TV (or someone else started casting).
             if (transportId != null) onClosed(null)
             return
@@ -495,6 +520,10 @@ internal object ThorCast {
             send(transport, NS_CONNECTION, connectMessage())
             main.removeCallbacks(connectWatchdog)
             mutableUi.update { it.copy(connecting = false) }
+            if (rejoining) {
+                rejoined()
+                return
+            }
             if (loadAfterConnect) {
                 loadAfterConnect = false
                 loadCurrent()
@@ -512,6 +541,11 @@ internal object ThorCast {
             tvPositionWallMs = SystemClock.elapsedRealtime()
         }
         tvPlaying = state == "PLAYING"
+        if (state == "IDLE" && idleReason == "FINISHED" && loadedUrl != null && finishedUrl != loadedUrl) {
+            finishedUrl = loadedUrl
+            Log.i(TAG, "The TV finished the video")
+            CastMirror.onTvFinished()
+        }
         val duration = status.optJSONObject("media")?.optDouble("duration", 0.0)?.let { (it * 1000).toLong() } ?: 0L
         if (state == "IDLE" && idleReason == "ERROR") {
             Log.w(TAG, "TV stopped with an error: $status")
@@ -561,6 +595,27 @@ internal object ThorCast {
         val ui = mutableUi.value
         val wasCasting = ui.casting
         val lastPosition = currentTvPositionMs()
+        // A dropped connection while casting: the TV is most likely still playing. Rejoin it.
+        val tv = device ?: rejoinTv
+        if (error != null && wasCasting && tv != null) {
+            val closingChannel = channel
+            io.execute { closingChannel?.close() }
+            channel = null
+            transportId = null
+            mediaSessionId = null
+            main.removeCallbacks(heartbeat)
+            if (rejoinTv == null) {
+                rejoinTv = tv
+                rejoinUntil = SystemClock.elapsedRealtime() + 90_000L
+                rejoinUrl = loadedUrl
+                Log.i(TAG, "Rejoining ${tv.name}")
+            }
+            rejoining = false
+            mutableUi.update { it.copy(reconnecting = true, message = "Reconnecting to ${tv.name}…") }
+            main.removeCallbacks(rejoinAttempt)
+            main.postDelayed(rejoinAttempt, 2_000L)
+            return
+        }
         // Closed after anything already queued (like the STOP below) has gone out.
         val closing = channel
         io.execute { closing?.close() }
@@ -574,9 +629,90 @@ internal object ThorCast {
         main.removeCallbacks(ticker)
         mutableUi.value = CastUi(
             devices = ui.devices,
-            message = if (error != null && wasCasting) "Lost the connection to ${ui.deviceName ?: "the TV"}" else null,
+            message = if (error != null && wasCasting) "Lost the connection to ${ui.deviceName ?: "the TV"}. Your place is saved at ${formatPosition(lastPosition)}." else null,
         )
-        if (wasCasting) CastMirror.onCastEnded(lastPosition, tvPlaying)
+        rejoinTv = null
+        // Only carry on on the Thor when that was chosen; otherwise stay paused at the TV's place.
+        if (wasCasting) CastMirror.onCastEnded(lastPosition, continueOnThorAfterStop && tvPlaying)
+        continueOnThorAfterStop = false
+        snapshot = null
+    }
+
+    private fun formatPosition(ms: Long): String {
+        val total = ms / 1000
+        return if (total >= 3600) "%d:%02d:%02d".format(total / 3600, total % 3600 / 60, total % 60) else "%d:%02d".format(total / 60, total % 60)
+    }
+
+    private val rejoinAttempt = Runnable { attemptRejoin() }
+
+    private fun attemptRejoin() {
+        val tv = rejoinTv ?: return
+        if (SystemClock.elapsedRealtime() > rejoinUntil) {
+            endRejoin("Couldn't reach ${tv.name} again")
+            return
+        }
+        io.execute {
+            try {
+                val newChannel = CastChannel(tv.host, tv.port, ::onMessage) { error -> main.post { onClosed(error) } }
+                newChannel.open()
+                main.post {
+                    if (rejoinTv == null) {
+                        io.execute { newChannel.close() }
+                        return@post
+                    }
+                    channel = newChannel
+                    device = tv
+                    rejoining = true
+                    send("receiver-0", NS_CONNECTION, connectMessage())
+                    send("receiver-0", NS_RECEIVER, request("GET_STATUS"))
+                    main.removeCallbacks(heartbeat)
+                    main.postDelayed(heartbeat, 5_000)
+                }
+            } catch (error: Throwable) {
+                Log.i(TAG, "Rejoin attempt failed (${error.javaClass.simpleName})")
+                main.post { main.postDelayed(rejoinAttempt, 3_000L) }
+            }
+        }
+    }
+
+    /** Rejoined: the TV's player is still there, so control picks up where it is. */
+    private fun rejoined() {
+        val tv = rejoinTv ?: return
+        Log.i(TAG, "Rejoined ${tv.name}")
+        rejoining = false
+        rejoinTv = null
+        loadedUrl = rejoinUrl
+        mutableUi.update { it.copy(reconnecting = false, connecting = false, deviceName = tv.name, message = null) }
+        transportId?.let { send(it, NS_MEDIA, request("GET_STATUS")) }
+        main.removeCallbacks(ticker)
+        main.post(ticker)
+    }
+
+    /** Gave up rejoining (or the TV's player was closed meanwhile): end, keeping the place. */
+    private fun endRejoin(reason: String) {
+        val tv = rejoinTv
+        main.removeCallbacks(rejoinAttempt)
+        val position = currentTvPositionMs()
+        val closingChannel = channel
+        io.execute { closingChannel?.close() }
+        channel = null
+        device = null
+        transportId = null
+        sessionId = null
+        mediaSessionId = null
+        loadedUrl = null
+        rejoinTv = null
+        rejoining = false
+        main.removeCallbacks(heartbeat)
+        main.removeCallbacks(ticker)
+        Log.i(TAG, "Rejoin ended: $reason")
+        mutableUi.value = CastUi(
+            devices = mutableUi.value.devices,
+            message = "$reason. Your place is saved at ${formatPosition(position)}." + if (tv != null) "" else "",
+        )
+        CastMirror.onCastEnded(position, continueOnThorAfterStop)
+        continueOnThorAfterStop = false
+        snapshot = null
     }
 
     private fun disconnect(silent: Boolean) {
@@ -592,7 +728,14 @@ internal object ThorCast {
         onClosed(null)
     }
 
-    fun stopCasting() = disconnect(silent = false)
+    fun stopCasting(continueOnThor: Boolean = false) {
+        continueOnThorAfterStop = continueOnThor
+        if (rejoinTv != null && channel == null) {
+            endRejoin("Stopped")
+            return
+        }
+        disconnect(silent = false)
+    }
 
     // ---------------------------------------------------------------- loading
 
@@ -788,6 +931,7 @@ internal object CastMirror {
     fun onCastStarted(state: DualScreenPlayerState) {
         if (!active) speedBefore = state.playbackSpeed
         active = true
+        ThorCast.remember(state)
         appliedSpeed = speedBefore
         lastLocalMs = -1L
         val local = DualScreenBridge.actions ?: return
@@ -807,6 +951,19 @@ internal object CastMirror {
         if (appliedSpeed != speedBefore) local.setLocalSpeed(speedBefore)
         local.setLocalMuted(false)
         local.setLocalPlaying(tvWasPlaying)
+    }
+
+    private var finishingUntil = 0L
+
+    /** The TV reached the end: let the Thor's (paused) player reach its end too, so whatever comes next — next episode, channel or queue — starts and goes to the TV. */
+    fun onTvFinished() {
+        if (!active) return
+        val state = DualScreenBridge.state.value ?: return
+        val local = DualScreenBridge.actions ?: return
+        if (mirrorOn()) return // the Thor's copy ends by itself
+        finishingUntil = SystemClock.elapsedRealtime() + 8_000L
+        if (state.durationMs > 1_000) local.seekLocal(state.durationMs - 400)
+        local.setLocalPlaying(true)
     }
 
     fun onTvSeek(targetMs: Long) {
@@ -850,16 +1007,11 @@ internal object CastMirror {
         val state = DualScreenBridge.state.value
         val local = DualScreenBridge.actions
         if (state == null || local == null) {
-            // The player closed (not just switching episodes): stop the TV too.
-            if (playerGoneSinceMs == 0L) playerGoneSinceMs = SystemClock.elapsedRealtime()
-            if (SystemClock.elapsedRealtime() - playerGoneSinceMs > 4_000) {
-                playerGoneSinceMs = 0L
-                active = false
-                ThorCast.stopCasting()
-            }
+            // The player on the Thor closed (browsing while the TV plays): the TV carries on.
             return
         }
         playerGoneSinceMs = 0L
+        ThorCast.remember(state)
         ThorCast.currentUrlChanged(state.castUrl)
         val now = SystemClock.elapsedRealtime()
         val tvMs = ThorCast.currentTvPositionMs()
@@ -877,7 +1029,7 @@ internal object CastMirror {
         lastLocalMs = localMs
 
         if (!mirrorOn()) {
-            if (state.isPlaying) local.setLocalPlaying(false)
+            if (state.isPlaying && now > finishingUntil) local.setLocalPlaying(false)
             // Keep the Thor's position (and watch progress) near the TV's.
             if (now - lastProgressSyncWallMs > 10_000 && abs(localMs - tvMs) > 5_000) {
                 lastProgressSyncWallMs = now

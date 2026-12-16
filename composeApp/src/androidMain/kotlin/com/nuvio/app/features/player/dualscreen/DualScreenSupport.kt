@@ -26,10 +26,11 @@ internal object DualScreenSettings {
     private const val KEY_DIM_DELAY = "dim_delay_seconds"
     private const val KEY_AUTO_TRAILERS = "auto_trailers"
     private const val KEY_PRESET = "preset"
-    private val dimChoices = listOf(5, 10, 30, 0)
+    // Battery saver: how long without a touch or button before the screens go dark (0 = never).
+    private val dimChoices = listOf(10, 20, 30, 60, 120, 300, 0)
 
     private var prefs: SharedPreferences? = null
-    private val mutableDimDelaySeconds = MutableStateFlow(5)
+    private val mutableDimDelaySeconds = MutableStateFlow(20)
     val dimDelaySeconds: StateFlow<Int> = mutableDimDelaySeconds.asStateFlow()
 
     fun initialize(context: Context) {
@@ -44,7 +45,7 @@ internal object DualScreenSettings {
                 thorPrefs.edit().putString(key, value).apply()
             }
         })
-        mutableDimDelaySeconds.value = loaded.getInt(KEY_DIM_DELAY, 5)
+        mutableDimDelaySeconds.value = loaded.getInt(KEY_DIM_DELAY, 20)
         DualScreenAppBridge.setAutoTrailers(loaded.getBoolean(KEY_AUTO_TRAILERS, true))
         Feature.entries.forEach { feature ->
             featureFlows.getValue(feature).value = loaded.getBoolean(feature.key, feature.default)
@@ -66,7 +67,8 @@ internal object DualScreenSettings {
         GlowEverywhere("glow_everywhere", "Glow everywhere", false),
         RingEffects("ring_effects", "Ring effects", true),
         Thunder("thunder", "4D Rumble", false),
-        CastMirror("cast_mirror", "Ambilight while casting", true),
+        // Picture Sync: while casting, the Thor plays a hidden, muted copy for X-Ray, picture lights and 4D Rumble.
+        CastMirror("cast_mirror_v2", "Picture Sync", false),
         CastStage("cast_stage", "Remote mode while casting", true),
         OnScreenCast("on_screen_cast", "Who's on screen", true),
         AmbientMode("ambient_mode", "Ambient mode", true),
@@ -111,7 +113,13 @@ internal object DualScreenSettings {
         else -> "Medium"
     }
 
-    fun dimLabel(): String = dimDelaySeconds.value.let { if (it == 0) "Off" else "${it}s" }
+    fun dimLabel(): String = dimDelaySeconds.value.let {
+        when {
+            it == 0 -> "Never"
+            it >= 60 -> "${it / 60} min"
+            else -> "$it s"
+        }
+    }
 
     fun setDimDelay(seconds: Int) {
         mutableDimDelaySeconds.value = seconds

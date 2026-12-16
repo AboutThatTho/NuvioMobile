@@ -280,9 +280,18 @@ private class RemotePresentation(
                         DualScreenSearchKeyboard(query = currentQuery)
                     } else if (currentDetail != null && current == null) {
                         DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)
-                    } else if (current != null && castUi.casting && DualScreenSettings.Feature.CastStage in features) {
-                        // Casting: the bottom screen becomes the TV's touchpad remote.
-                        CastRemotePad(state = current)
+                    } else if (castUi.casting && DualScreenSettings.Feature.CastStage in features && (current ?: ThorCast.nowPlaying()) != null) {
+                        // Casting: the bottom screen becomes the TV's touchpad remote (also while
+                        // browsing the app on the top screen; the TV keeps playing).
+                        val shown = current ?: ThorCast.nowPlaying()!!
+                        val dimSeconds by DualScreenSettings.dimDelaySeconds.collectAsStateWithLifecycle()
+                        DimmableScreen(
+                            host = host,
+                            dimAfterMs = if (dimSeconds > 0) dimSeconds * 1_000L else null,
+                            ambient = { CastPadAsleep(shown) },
+                        ) {
+                            CastRemotePad(state = shown)
+                        }
                     } else if (current != null) {
                         DualScreenRemote(
                             state = ThorCast.overlay(current),

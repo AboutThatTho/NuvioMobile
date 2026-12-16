@@ -189,20 +189,87 @@ private fun liveTint(): Color {
  * with what's playing, the TV's own colours glowing behind it, big controls and X-Ray.
  * (A muted copy keeps playing underneath for X-Ray, Ambilight and the room lights.)
  */
+/** The stage can be tucked away (to browse the app while the TV plays) and brought back. */
+internal object CastStageUi {
+    val minimized = MutableStateFlow(false)
+}
+
 @Composable
 internal fun CastStageHost() {
     val cast by ThorCast.ui.collectAsState()
-    val state by DualScreenBridge.state.collectAsState()
+    val playerState by DualScreenBridge.state.collectAsState()
     val features by DualScreenSettings.features.collectAsState()
+    val minimized by CastStageUi.minimized.collectAsState()
+    val pictureSync = DualScreenSettings.Feature.CastMirror in features
+    // What's on the TV: the Thor's player, or what it last showed if the player was closed.
+    val state = playerState ?: ThorCast.nowPlaying()
     val visible = stageVisible(cast.casting, state != null, DualScreenSettings.Feature.CastStage in features)
     var peeking by remember { mutableStateOf(false) }
-    DisposableEffect(visible) {
-        if (visible) OnScreenCast.setWatching(true)
-        onDispose { if (visible) OnScreenCast.setWatching(false) }
+
+    // Leaving the player while casting: the TV carries on and the stage tucks away for browsing.
+    LaunchedEffect(playerState == null, cast.casting) {
+        if (cast.casting) CastStageUi.minimized.value = playerState == null
+    }
+    LaunchedEffect(cast.casting) { if (!cast.casting) CastStageUi.minimized.value = false }
+
+    // Who's on screen needs the picture, which only Picture Sync's hidden copy provides.
+    DisposableEffect(visible && pictureSync && !minimized) {
+        val on = visible && pictureSync && !minimized
+        if (on) OnScreenCast.setWatching(true)
+        onDispose { if (on) OnScreenCast.setWatching(false) }
+    }
+    // Back on the stage: keep the TV playing and go back to browsing the app.
+    androidx.activity.compose.BackHandler(enabled = visible && !minimized) {
+        CastStageUi.minimized.value = true
+        if (playerState != null) DualScreenBridge.actions?.exitPlayer()
+    }
+
+    // Battery saver: after the chosen time without a touch or button, the top screen goes dark.
+    val dimSeconds by DualScreenSettings.dimDelaySeconds.collectAsState()
+    val lastButton by DualScreenGamepad.lastButtonPress.collectAsState()
+    var lastTouch by remember { mutableLongStateOf(SystemClock.uptimeMillis()) }
+    var asleep by remember { mutableStateOf(false) }
+    LaunchedEffect(lastButton) { if (lastButton > 0) { asleep = false; lastTouch = SystemClock.uptimeMillis() } }
+    LaunchedEffect(lastTouch, dimSeconds, visible, minimized, asleep) {
+        if (visible && !minimized && !asleep && dimSeconds > 0) {
+            delay(dimSeconds * 1_000L)
+            asleep = true
+        }
+    }
+    val view = androidx.compose.ui.platform.LocalView.current
+    DisposableEffect(asleep && visible && !minimized) {
+        val dark = asleep && visible && !minimized
+        val window = (view.context as? android.app.Activity)?.window
+        val before = window?.attributes?.screenBrightness ?: -1f
+        if (dark && window != null) {
+            window.attributes = window.attributes.apply { screenBrightness = 0.02f }
+        }
+        onDispose {
+            if (dark && window != null) window.attributes = window.attributes.apply { screenBrightness = before }
+        }
+    }
+
+    if (visible && minimized) {
+        state?.let { MiniStage(cast, it) }
+        return
     }
     AnimatedVisibility(visible = visible && !peeking, enter = fadeIn(tween(400)), exit = fadeOut(tween(250))) {
         val current = state ?: return@AnimatedVisibility
-        CastStage(cast, current, onPeek = { peeking = it })
+        Box(
+            Modifier.fillMaxSize().pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                        lastTouch = SystemClock.uptimeMillis()
+                    }
+                }
+            },
+        ) {
+            CastStage(cast, current, pictureSync, onPeek = { peeking = it })
+            if (asleep) {
+                StageSleep(cast, current, onWake = { asleep = false; lastTouch = SystemClock.uptimeMillis() })
+            }
+        }
     }
     if (visible && peeking) {
         Box(Modifier.fillMaxSize().systemBarsPadding().padding(16.dp), contentAlignment = Alignment.TopCenter) {
@@ -211,8 +278,73 @@ internal fun CastStageHost() {
     }
 }
 
+/** Battery saver on the top screen: black (the OLED uses almost no power), a dim clock and what's on. */
 @Composable
-private fun CastStage(cast: CastUi, state: DualScreenPlayerState, onPeek: (Boolean) -> Unit) {
+private fun StageSleep(cast: CastUi, state: DualScreenPlayerState, onWake: () -> Unit) {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(15_000L) } }
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black)
+            // The first touch only wakes the screen.
+            .pointerInput(Unit) { detectTapGestures(onPress = { onWake() }) }
+            .pointerInput(Unit) { detectDragGestures { change, _ -> change.consume(); onWake() } },
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(wallClock(now), color = Color.White.copy(alpha = 0.32f), fontSize = 64.sp, fontWeight = FontWeight.Light)
+            Text(
+                listOfNotNull(state.title, state.episodeLabel).joinToString(" · ") + if (!cast.playing) " · paused" else "",
+                color = Color.White.copy(alpha = 0.22f),
+                fontSize = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        val fraction = if (cast.durationMs > 0) (cast.positionMs.toFloat() / cast.durationMs).coerceIn(0f, 1f) else 0f
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomStart) {
+            Box(Modifier.fillMaxWidth(fraction).height(2.dp).background(Color.White.copy(alpha = 0.18f)))
+        }
+    }
+}
+
+/** The stage tucked away while browsing: what's on the TV, play / pause, and back to the remote. */
+@Composable
+private fun MiniStage(cast: CastUi, state: DualScreenPlayerState) {
+    Box(Modifier.fillMaxSize().systemBarsPadding().padding(14.dp), contentAlignment = Alignment.BottomEnd) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .background(Color(0xF0101318))
+                .border(1.dp, StageGold.copy(alpha = 0.7f), RoundedCornerShape(50))
+                .clickable { CastStageUi.minimized.value = false }
+                .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+        ) {
+            AsyncImage(
+                model = state.artworkUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(36.dp).clip(CircleShape).background(StageGlass),
+            )
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.width(180.dp)) {
+                Text(if (cast.reconnecting) "Reconnecting…" else "On ${cast.deviceName ?: "TV"}", color = StageGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(state.title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Icon(
+                if (cast.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                contentDescription = "Play or pause",
+                tint = Color.Black,
+                modifier = Modifier.size(36.dp).clip(CircleShape).background(StageGold).clickable { ThorCast.togglePlayback() }.padding(6.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun CastStage(cast: CastUi, state: DualScreenPlayerState, pictureSync: Boolean, onPeek: (Boolean) -> Unit) {
     val actions = ThorCast.actionsFor(DualScreenBridge.actions)
     val tint = liveTint()
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(0.55f, 1f, infiniteRepeatable(tween(1400), RepeatMode.Reverse), label = "pulseValue")
@@ -251,7 +383,8 @@ private fun CastStage(cast: CastUi, state: DualScreenPlayerState, onPeek: (Boole
                     Icon(Icons.Rounded.Cast, contentDescription = null, tint = tint.brighten(), modifier = Modifier.size(18.dp).graphicsLayer { alpha = pulse })
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "Playing on ${cast.deviceName ?: "TV"}" + when {
+                        (if (cast.reconnecting) "Reconnecting to ${cast.deviceName ?: "TV"}… (it keeps playing)" else "Playing on ${cast.deviceName ?: "TV"}") + when {
+                            cast.reconnecting -> ""
                             cast.buffering -> " · buffering"
                             !cast.playing -> " · paused"
                             else -> ""
@@ -273,8 +406,8 @@ private fun CastStage(cast: CastUi, state: DualScreenPlayerState, onPeek: (Boole
                 }
                 Text(wallClock(now), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.width(16.dp))
-                // Hold to see the Thor's copy of the picture.
-                Icon(
+                // Hold to see the Thor's copy of the picture (only with Picture Sync, which plays one).
+                if (pictureSync) Icon(
                     Icons.Rounded.Visibility,
                     contentDescription = "Hold to peek",
                     tint = StageMuted,
@@ -324,7 +457,7 @@ private fun CastStage(cast: CastUi, state: DualScreenPlayerState, onPeek: (Boole
                 }
                 Spacer(Modifier.width(24.dp))
                 // X-Ray.
-                XRayPanel(state, tint, Modifier.weight(0.44f).fillMaxHeight())
+                XRayPanel(state, tint, pictureSync, Modifier.weight(0.44f).fillMaxHeight())
             }
 
             Spacer(Modifier.height(14.dp))
@@ -367,11 +500,15 @@ private fun Color.brighten(): Color {
 }
 
 @Composable
-private fun XRayPanel(state: DualScreenPlayerState, tint: Color, modifier: Modifier) {
-    val people by OnScreenCast.people.collectAsState()
-    val status by OnScreenCast.status.collectAsState()
+private fun XRayPanel(state: DualScreenPlayerState, tint: Color, pictureSync: Boolean, modifier: Modifier) {
+    val livePeople by OnScreenCast.people.collectAsState()
+    val liveStatus by OnScreenCast.status.collectAsState()
     val features by DualScreenSettings.features.collectAsState()
     val on = DualScreenSettings.Feature.OnScreenCast in features
+    // The TV doesn't send its picture back, so live recognition needs Picture Sync's copy. Without
+    // it, never show (stale) matches: just the cast, and say why.
+    val people = if (pictureSync) livePeople else emptyList()
+    val status = if (pictureSync) liveStatus else "Who's on screen needs Picture Sync while casting (the TV doesn't send its picture back). Showing the full cast."
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(22.dp))
@@ -400,7 +537,7 @@ private fun XRayPanel(state: DualScreenPlayerState, tint: Color, modifier: Modif
             if (people.isNotEmpty()) {
                 people.forEach { person -> PersonRow(person.photo, person.name, person.role, big = true, glow = tint.brighten()) }
             } else {
-                if (on && status.isNotBlank()) {
+                if ((on || !pictureSync) && status.isNotBlank()) {
                     Text(status, color = StageMuted, fontSize = 12.sp)
                     Spacer(Modifier.height(8.dp))
                 }
@@ -517,6 +654,9 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
     val cast by ThorCast.ui.collectAsState()
     val sleep by CastSleep.mode.collectAsState()
     val lights by SmartLights.state.collectAsState()
+    val features by DualScreenSettings.features.collectAsState()
+    val pictureSync = DualScreenSettings.Feature.CastMirror in features
+    var confirmStop by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
     val tint = liveTint()
     val actions = ThorCast.actionsFor(DualScreenBridge.actions)
@@ -564,6 +704,16 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
                 "${clock(cast.positionMs)} / ${clock(cast.durationMs)}",
                 color = StageMuted,
                 fontSize = 12.sp,
+            )
+        }
+        if (cast.reconnecting) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "Reconnecting to ${cast.deviceName ?: "the TV"}… It keeps playing; controls come back in a moment.",
+                color = Color.Black,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(StageGold).padding(10.dp),
             )
         }
         Spacer(Modifier.height(10.dp))
@@ -713,9 +863,36 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 if (lights.lights.isEmpty()) SmartLights.openScreen() else SmartLights.setEnabled(!lights.enabled)
             }
-            PadChip("Stop", Icons.Rounded.Stop, false) {
+            PadChip(if (pictureSync) "Picture Sync on" else "Picture Sync", Icons.Rounded.Visibility, pictureSync) {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                DualScreenFeatures.toggle(DualScreenSettings.Feature.CastMirror)
+                NuvioToastController.show(
+                    if (!pictureSync) "Picture Sync on: the Thor plays a hidden copy for Who's on screen, picture lights and 4D Rumble (uses data and battery)"
+                    else "Picture Sync off: nothing plays on the Thor",
+                    3_500L,
+                )
+            }
+            PadChip("Stop", Icons.Rounded.Stop, confirmStop) {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                ThorCast.stopCasting()
+                confirmStop = !confirmStop
+            }
+        }
+        if (confirmStop) {
+            Spacer(Modifier.height(8.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color.White.copy(alpha = 0.07f))
+                    .padding(12.dp),
+            ) {
+                Text("Stop playing on ${cast.deviceName ?: "the TV"}?", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                    PadChip("Continue on Thor", Icons.Rounded.PlayArrow, true) { confirmStop = false; ThorCast.stopCasting(continueOnThor = true) }
+                    PadChip("Just stop", Icons.Rounded.Stop, false) { confirmStop = false; ThorCast.stopCasting(continueOnThor = false) }
+                    PadChip("Cancel", null, false) { confirmStop = false }
+                }
             }
         }
     }
@@ -777,5 +954,16 @@ private fun PadChip(label: String, icon: ImageVector?, on: Boolean, onClick: () 
             Spacer(Modifier.width(6.dp))
         }
         Text(label, color = if (on) Color.Black else Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    }
+}
+
+/** Battery saver on the bottom screen: dark, with a dim reminder of what's on. Touch to wake. */
+@Composable
+internal fun androidx.compose.foundation.layout.BoxScope.CastPadAsleep(state: DualScreenPlayerState) {
+    val cast by ThorCast.ui.collectAsState()
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.align(Alignment.Center)) {
+        Icon(if (cast.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = null, tint = Color.White.copy(alpha = 0.18f), modifier = Modifier.size(56.dp))
+        Text(state.title, color = Color.White.copy(alpha = 0.2f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text("Touch or press a button to wake · A plays / pauses", color = Color.White.copy(alpha = 0.14f), fontSize = 11.sp)
     }
 }

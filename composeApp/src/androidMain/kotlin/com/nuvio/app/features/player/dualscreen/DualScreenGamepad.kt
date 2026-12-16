@@ -217,7 +217,7 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
             com.nuvio.app.features.thor.DubPreference.mode.value.label,
         ) { com.nuvio.app.features.thor.DubPreference.cycle() },
     )
-    add(MoreEntry("Auto-dim", Icons.Rounded.Brightness6, DualScreenSettings.dimLabel()) { DualScreenSettings.cycleDimDelay() })
+    add(MoreEntry("Battery saver", Icons.Rounded.Brightness6, DualScreenSettings.dimLabel()) { DualScreenSettings.cycleDimDelay() })
     if (state.hasEpisodes) add(MoreEntry("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { it.openEpisodes() })
     if (state.hasSources) add(MoreEntry("Sources", Icons.Default.Layers) { it.openSources() })
     if (state.hasChapters) add(MoreEntry("Chapters", Icons.AutoMirrored.Rounded.Toc) { it.openChapters() })
