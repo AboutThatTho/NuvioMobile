@@ -2,7 +2,7 @@
 
 > **This fork (Nuvio TV Launcher):** before changing code, read `CLAUDE.md` (the working rules, for people and
 > AI tools alike), `docs/INDEX.md` (where things are) and, for any UI change, `docs/THEME.md` (Nuvio's theme,
-> and the launcher menu style for every menu). The rest of this file is NuvioTV's contribution guide.
+> and its menus for every menu of actions). The rest of this file is NuvioTV's contribution guide.
 
 Thanks for helping improve NuvioTV.
 
