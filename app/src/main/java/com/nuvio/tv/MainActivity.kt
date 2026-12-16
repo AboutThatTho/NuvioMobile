@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.core.launcher.LauncherRailProfileAvatar // Launcher
 import com.nuvio.tv.ui.util.isRtlLayout
 import android.content.Context
 import android.content.Intent
@@ -1758,12 +1759,10 @@ private fun LegacySidebarScaffold(
                             }
                         }
                     } else if (showProfileSelector && activeProfileName.isNotEmpty()) {
-                        androidx.compose.foundation.layout.Box { // Nuvio TV Thor: the rail is no longer a Box after Nuvio TV 1.2.0-beta.6
-                            com.nuvio.tv.core.launcher.LauncherRailProfileAvatar(
-                                activeProfileName, activeProfileColorHex, activeProfileAvatarImageUrl,
-                                itemWidth, sidebarTokens.itemHeight, NuvioTheme.sizes.sidebar.leadingVisual
-                            )
-                        }
+                        LauncherRailProfileAvatar(
+                            activeProfileName, activeProfileColorHex, activeProfileAvatarImageUrl,
+                            itemWidth, sidebarTokens.itemHeight, NuvioTheme.sizes.sidebar.leadingVisual
+                        )
                     }
 
                     Column(

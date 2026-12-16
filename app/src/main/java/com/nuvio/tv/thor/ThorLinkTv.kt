@@ -503,6 +503,12 @@ object ThorLinkTv {
     /** The avatar and progress, for the Thor (shown on its screens). */
     private fun me(): JSONObject = com.nuvio.tv.thor.avatar.AvatarStore.publicJson().put("t", "me")
 
+    fun onUnlock(title: String, subtitle: String, cred: Int, level: Int?) {
+        if (clients.isEmpty()) return
+        val message = JSONObject().put("t", "unlock").put("title", title).put("subtitle", subtitle).put("cred", cred).put("level", level ?: -1)
+        main.post { broadcast(message) }
+    }
+
     fun onAvatarChanged() {
         if (clients.isEmpty()) return
         main.post { broadcast(me()) }

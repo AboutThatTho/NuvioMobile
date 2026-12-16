@@ -166,6 +166,7 @@ object AvatarStore {
 
     private fun push(unlock: Unlock) {
         unlocks.value = unlocks.value + unlock
+        com.nuvio.tv.thor.ThorLinkTv.onUnlock(unlock.title, unlock.subtitle, unlock.cred, unlock.level)
     }
 
     fun popUnlock() {
