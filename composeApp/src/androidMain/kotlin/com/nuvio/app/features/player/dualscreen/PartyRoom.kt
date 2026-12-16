@@ -250,7 +250,7 @@ private fun NuvitarLineup(party: ActiveParty, accent: Color) {
                     withBodies.forEach { (m, _) ->
                         Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
                             val bubble = bubbles[m.id]?.takeIf { tick - it.second < BUBBLE_MS }
-                            AnimatedVisibility(bubble != null, enter = scaleIn(tween(180)) + fadeIn(tween(180)), exit = fadeOut(tween(300))) {
+                            androidx.compose.animation.AnimatedVisibility(visible = bubble != null, enter = scaleIn(tween(180)) + fadeIn(tween(180)), exit = fadeOut(tween(300))) {
                                 Text(
                                     bubble?.first.orEmpty(),
                                     color = Color.Black,
