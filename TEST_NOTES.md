@@ -39,3 +39,10 @@ headings as changes land on dev. Typing in the box uses the box instead and leav
 
 - Updated to Nuvio Mobile 1.1.0-beta.8: animated start-up logo (then the Nuvio + IPTV screen as before), torrent streams can be downloaded, media-server downloads use the original file, library badge on posters, Catalogs and Collections moved to Settings › Content & Discovery (the "Add a row" button for Live TV, Sports and On Demand rows moved there with the catalog list), better right-to-left subtitles, resume without a flash of the first frame, clearer messages when a profile can't be created, setting changes that failed to sync are sent again
 - Profiles & Sync › Choices for each setting has a row for the new "Show library badge" poster setting
+- Catch-up: watching a show that's still on from its start no longer stops at the point you started it; it carries on with the rest, then switches to live once it catches up
+- Live TV guides: a guide download that gets cut off partway no longer replaces fuller listings that were already saved
+- Seek previews: black preview pictures on movies and episodes are tried again on a nearby frame (old black ones are made again)
+- On Demand Tidy View: Directors show how many of their films you have, initials when there's no photo, and the best-known directors come first
+- Sports: a game plays on the channel that worked for it last time (per profile, last 64 games), from a game card, Watch, or the player
+- Sports: no scoring alert for a game you just started watching, even if it was already on its way
+- Live TV pause buffer: channels whose links don't end in ".m3u8" (for example ".../hls/..." or "output_format=hls") are now recognised as HLS
