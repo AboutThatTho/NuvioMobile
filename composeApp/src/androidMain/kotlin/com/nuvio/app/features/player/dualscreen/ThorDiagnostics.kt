@@ -159,6 +159,16 @@ internal object ThorDiagnostics {
         })
         val cast = ThorCast.ui.value
         appendLine("Cast: TVs=${cast.devices.joinToString { "${it.name}(${it.model ?: "?"})" }.ifBlank { "none found" }} · connecting=${cast.connecting} · casting=${cast.casting} · tv=${cast.deviceName ?: "-"} · ${cast.message ?: ""}")
+        run {
+            // Thor Link 2.0: with the movie on the TV, the Thor's player should be closed (0 players here).
+            val handoff = ThorHandoff.state.value
+            val players = if (DualScreenBridge.state.value != null) 1 else 0
+            appendLine(
+                "Thor Link: protocol ${if (ThorLink.isOpen()) ThorLink.tvProtocol else 0} · caps=${ThorLink.tvCaps.joinToString(",").ifBlank { "-" }} · " +
+                    "movie=${handoff::class.simpleName} · players on this Thor=$players" +
+                    if (handoff is com.nuvio.thorlink.HandoffState.OnTv && players > 0) " (should be 0)" else "",
+            )
+        }
         val server = runCatching { com.nuvio.app.core.network.ServerConfigurationRepository.active.value }.getOrNull()
         appendLine(
             "Account: server=${hostOf(server?.backendUrl)} custom=${server?.isCustom} key=${if (com.nuvio.app.core.network.SupabaseConfig.ANON_KEY.isBlank()) "missing" else "present"} · " +

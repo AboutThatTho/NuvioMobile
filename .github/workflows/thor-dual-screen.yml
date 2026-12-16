@@ -126,14 +126,20 @@ jobs:
           sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6144M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m/; s/^kotlin\.daemon\.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx5120M/' gradle.properties
           echo 'org.gradle.workers.max=3' >> gradle.properties
           set -o pipefail
-          # Thor Link's shared rules (one player, sessions, tickets, pairing) are tested before the APK is built.
-          if ! ./gradlew :composeApp:testAndroidHostTest --tests 'com.nuvio.thorlink.*' :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace 2>&1 | tee build.log; then
+          if ! ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace 2>&1 | tee build.log; then
             # Surface the first errors as annotations, which can be read without signing in.
             grep -E "^e: |What went wrong|error:|Execution failed|FAILED|AssertionError" -A3 build.log | head -60 | while IFS= read -r line; do
               echo "::error::${line//%/%25}"
             done
             exit 1
           fi
+
+      - name: Test Thor Link (one player, sessions, tickets, pairing)
+        # The shared rules run on a plain JVM with Gradle's own Kotlin compiler; a failure stops the release.
+        run: |
+          chmod +x .github/thor-link-test/run.sh
+          .github/thor-link-test/run.sh composeApp/src/commonMain/kotlin/com/nuvio/thorlink/ThorLinkCore.kt \
+            composeApp/src/commonTest/kotlin/com/nuvio/thorlink/ThorLinkCoreTest.kt
 
       - name: Move thor-main to the update that built
         if: inputs.candidate != ''
