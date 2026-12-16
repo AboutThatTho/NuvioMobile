@@ -176,6 +176,10 @@ internal fun PlayerRuntimeController.initializePlayer(
     }
     mpvMediaLoadPrepared = false
     styledSubtitles.clear()
+    if (losslessAudioDefaultStreamUrl != url) {
+        losslessAudioDefaultStreamUrl = url
+        losslessAudioDefaultAppliedForStream = false
+    }
     val afrPreflightToken = afrPreflightGate.token()
     val requestedUrl = url
     val requestedHeaders = headers
