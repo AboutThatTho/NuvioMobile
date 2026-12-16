@@ -40,16 +40,17 @@ import kotlinx.serialization.json.jsonObject
  * ("thor_avatar"), which other Nuvio apps ignore; people without it are shown with their profile picture.
  */
 object PartyAvatars {
-    data class Seen(val look: AvatarLook?, val level: Int?)
+    data class Seen(val look: AvatarLook?, val level: Int?, val body: Avatar3DLook? = null)
 
     val members = MutableStateFlow<Map<String, Seen>>(emptyMap())
 
     /** Adds our avatar to the presence we send. */
     fun withOwnAvatar(presence: JsonObject): JsonObject {
         val profile = AvatarStore.profile.value
-        val look = profile.look ?: return presence
+        if (profile.look == null && profile.body == null) return presence
         val extra = kotlinx.serialization.json.buildJsonObject {
-            put("look", kotlinx.serialization.json.Json.parseToJsonElement(look.toJson().toString()))
+            profile.look?.let { put("look", kotlinx.serialization.json.Json.parseToJsonElement(it.toJson().toString())) }
+            profile.body?.let { put("body", kotlinx.serialization.json.Json.parseToJsonElement(it.toJson().toString())) }
             put("level", JsonPrimitive(profile.level))
         }
         return JsonObject(presence + ("thor_avatar" to extra))
@@ -62,7 +63,8 @@ object PartyAvatars {
         val extra = runCatching { obj["thor_avatar"]?.jsonObject }.getOrNull() ?: return
         val look = AvatarLook.fromJsonString(extra["look"]?.toString())
         val level = (extra["level"] as? JsonPrimitive)?.intOrNull
-        members.value = members.value + (id to Seen(look, level))
+        val body = Avatar3DLook.fromJsonString(extra["body"]?.toString())
+        members.value = members.value + (id to Seen(look, level, body))
     }
 }
 
@@ -74,30 +76,34 @@ fun PartyLounge(party: ActiveParty) {
     LaunchedEffect(party.id, party.members.size) {
         AvatarStore.onParty(party.id, party.members.map { it.id }.filter { it != party.memberId })
     }
+    @Composable
+    fun Card(index: Int) {
+        val member = party.members[index]
+        val me = member.id == party.memberId
+        val theirs = if (me) mine.look else seen[member.id]?.look
+        val level = if (me) mine.level else seen[member.id]?.level
+        val status = party.presence[member.id]?.status
+        val mood = when (status) {
+            PartyMemberStatus.Ready -> AvatarMood.Happy
+            null -> AvatarMood.Idle
+            else -> if (status.name.contains("Wait", true) || status.name.contains("Buffer", true)) AvatarMood.Sleepy else AvatarMood.Idle
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(84.dp)) {
+            AvatarOrPhoto(theirs, member.avatarUrl, member.avatarColor, member.displayName, Modifier.size(width = 84.dp, height = 100.dp), mood = mood)
+            Spacer(Modifier.height(4.dp))
+            Text(if (me) "You" else member.displayName, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (level != null) {
+                Box(Modifier.clip(RoundedCornerShape(50)).background(Color(0x33F5C451)).padding(horizontal = 6.dp, vertical = 1.dp)) {
+                    Text("Lv $level", color = Color(0xFFF5C451), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+    if (PartyLineup3D(party, seen, mine) { Card(it) }) return
     Row(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
     ) {
-        party.members.take(6).forEach { member ->
-            val me = member.id == party.memberId
-            val theirs = if (me) mine.look else seen[member.id]?.look
-            val level = if (me) mine.level else seen[member.id]?.level
-            val status = party.presence[member.id]?.status
-            val mood = when (status) {
-                PartyMemberStatus.Ready -> AvatarMood.Happy
-                null -> AvatarMood.Idle
-                else -> if (status.name.contains("Wait", true) || status.name.contains("Buffer", true)) AvatarMood.Sleepy else AvatarMood.Idle
-            }
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(84.dp)) {
-                AvatarOrPhoto(theirs, member.avatarUrl, member.avatarColor, member.displayName, Modifier.size(width = 84.dp, height = 100.dp), mood = mood)
-                Spacer(Modifier.height(4.dp))
-                Text(if (me) "You" else member.displayName, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (level != null) {
-                    Box(Modifier.clip(RoundedCornerShape(50)).background(Color(0x33F5C451)).padding(horizontal = 6.dp, vertical = 1.dp)) {
-                        Text("Lv $level", color = Color(0xFFF5C451), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        }
+        party.members.take(6).indices.forEach { Card(it) }
     }
 }

@@ -53,11 +53,5 @@ object ThorRoutes {
     }
 
     @Composable
-    private fun AvatarHome() {
-        Column(Modifier.fillMaxSize().background(Color(0xFF0E1014)).padding(start = 32.dp, end = 32.dp, top = 24.dp)) {
-            Text("Avatar", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(16.dp))
-            com.nuvio.tv.thor.avatar.AvatarProfileContent(null)
-        }
-    }
+    private fun AvatarHome() = com.nuvio.tv.thor.avatar.AvatarHome()
 }

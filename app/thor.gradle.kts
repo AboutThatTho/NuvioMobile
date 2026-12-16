@@ -50,7 +50,7 @@ thorBuildTypes.configureEach {
         "buildConfigField"("String", "SUPABASE_URL", thorQuote(thorSupabaseUrl))
         "buildConfigField"("String", "SUPABASE_ANON_KEY", thorQuote(thorSupabaseKey))
         // Keeps the BouncyCastle providers the launcher's ADB setup uses.
-        "proguardFiles"("proguard-launcher-rules.pro")
+        "proguardFiles"("proguard-launcher-rules.pro", "proguard-thor-rules.pro")
     }
 }
 
@@ -59,6 +59,9 @@ dependencies {
     add("implementation", project(":launcher-manifest"))
     add("fullImplementation", "com.github.MuntashirAkon:libadb-android:3.0.0")
     add("fullImplementation", "org.bouncycastle:bcprov-jdk15to18:1.78")
+    // 3D avatars.
+    add("implementation", "com.google.android.filament:filament-android:1.81.2")
+    add("implementation", "com.google.android.filament:gltfio-android:1.81.2")
     add("testImplementation", "org.robolectric:robolectric:4.17")
     add("testImplementation", "net.sf.kxml:kxml2:2.3.0")
 }

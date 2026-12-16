@@ -71,7 +71,12 @@ private val Muted = Color(0xFFB4BAC4)
 fun AvatarOverlays() {
     val open by AvatarStore.studioOpen.collectAsState()
     com.nuvio.tv.thor.chat.PartyChatOverlay()
-    if (open) AvatarStudio(onClose = { AvatarStore.studioOpen.value = false })
+    if (open) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val has3d = remember { AvatarEngine.ensure(context) }
+        if (has3d) AvatarStudio3D(onClose = { AvatarStore.studioOpen.value = false })
+        else AvatarStudio(onClose = { AvatarStore.studioOpen.value = false })
+    }
     UnlockToast()
 }
 
@@ -107,7 +112,10 @@ private fun UnlockToast() {
             ) {
                 Box(Modifier.size(56.dp).clip(CircleShape).background(Gold), contentAlignment = Alignment.Center) {
                     val look = profile.look
-                    if (look != null && unlock.level != null) {
+                    val body = profile.body
+                    if (body != null) {
+                        AvatarPicture(body, Modifier.size(56.dp).clip(CircleShape))
+                    } else if (look != null && unlock.level != null) {
                         Avatar(look, Modifier.size(56.dp).clip(CircleShape), mood = AvatarMood.Happy)
                     } else {
                         Text(if (unlock.level != null) "${unlock.level}" else "★", color = Ink, fontSize = 24.sp, fontWeight = FontWeight.Black)
@@ -325,7 +333,7 @@ private fun OptionTile(feature: AvatarFeature, index: Int, name: String, look: A
 
 /** Settings → Avatar & Screen Cred: your avatar, level, Screen Cred and badges. */
 @Composable
-fun AvatarProfileContent(initialFocusRequester: FocusRequester? = null) {
+fun AvatarProfileContent(initialFocusRequester: FocusRequester? = null, showAvatar: Boolean = true) {
     val profile by AvatarStore.profile.collectAsState()
     LaunchedEffect(Unit) { AvatarStore.ensureProfile() }
     val level = profile.level
@@ -338,14 +346,18 @@ fun AvatarProfileContent(initialFocusRequester: FocusRequester? = null) {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Card).padding(20.dp),
             ) {
-                Box(Modifier.size(width = 150.dp, height = 180.dp).clip(RoundedCornerShape(18.dp))) {
+                if (showAvatar) Box(Modifier.size(width = 150.dp, height = 180.dp).clip(RoundedCornerShape(18.dp))) {
                     val look = profile.look
-                    if (look != null) Avatar(look, Modifier.fillMaxSize(), mood = AvatarMood.Happy)
+                    val body = profile.body
+                    if (body != null) {
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF2C3550), Color(0xFF181B26)))))
+                        AvatarPicture(body, Modifier.fillMaxSize(), framing = Framing.Full, size = 260)
+                    } else if (look != null) Avatar(look, Modifier.fillMaxSize(), mood = AvatarMood.Happy)
                     else Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
                         Text("No avatar yet", color = Muted, fontSize = 13.sp)
                     }
                 }
-                Spacer(Modifier.width(24.dp))
+                if (showAvatar) Spacer(Modifier.width(24.dp))
                 Column(Modifier.weight(1f)) {
                     Text("Level $level", color = Gold, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     Text(AvatarStore.titleFor(level), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
@@ -373,8 +385,8 @@ fun AvatarProfileContent(initialFocusRequester: FocusRequester? = null) {
                 onClick = { AvatarStore.studioOpen.value = true },
             ) { _ ->
                 Column {
-                    Text(if (profile.look == null) "Create your avatar" else "Edit your avatar", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Face, hair, clothes and more. Your avatar joins you in Watch Together and on your AYN Thor.", color = Muted, fontSize = 13.sp)
+                    Text(if (profile.look == null && profile.body == null) "Create your avatar" else "Edit your avatar", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Full body: face, hair, clothes, colours and moves. Your avatar joins you in Watch Together and on your AYN Thor.", color = Muted, fontSize = 13.sp)
                 }
             }
         }
@@ -429,8 +441,13 @@ private fun tierColor(tier: Int): Color = when (tier) {
 
 /** Their avatar if they made one in Nuvio TV Thor; otherwise their profile picture, set into an avatar frame. */
 @Composable
-fun AvatarOrPhoto(look: AvatarLook?, photoUrl: String?, color: String?, name: String, modifier: Modifier = Modifier, mood: AvatarMood = AvatarMood.Idle) {
+fun AvatarOrPhoto(look: AvatarLook?, photoUrl: String?, color: String?, name: String, modifier: Modifier = Modifier, mood: AvatarMood = AvatarMood.Idle, body: Avatar3DLook? = null) {
     Box(modifier.clip(RoundedCornerShape(16.dp))) {
+        if (body != null && AvatarCatalog.outfits.isNotEmpty()) {
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF2C3550), Color(0xFF151824)))))
+            AvatarPicture(body, Modifier.fillMaxSize(), framing = Framing.Bust)
+            return@Box
+        }
         if (look != null) {
             Avatar(look, Modifier.fillMaxSize(), mood = mood)
             return@Box

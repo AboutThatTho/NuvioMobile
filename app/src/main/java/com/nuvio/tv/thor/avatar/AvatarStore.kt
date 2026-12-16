@@ -16,6 +16,10 @@ data class Badge(val id: String, val title: String, val description: String, val
 /** Everything progress-related for one Nuvio profile. */
 data class AvatarProfile(
     val look: AvatarLook? = null,
+    /** The full-body 3D avatar (replaces the 2D [look] where 3D is available). */
+    val body: Avatar3DLook? = null,
+    /** A small head shot of [body] (JPEG, base64), for the Thor and for chat. */
+    val face: String? = null,
     val xp: Long = 0L,
     val badges: Map<String, Long> = emptyMap(),
     val minutes: Long = 0L,
@@ -102,6 +106,7 @@ object AvatarStore {
 
     fun init(app: Context) {
         context = app.applicationContext
+        AvatarCatalog.load(app)
         ensureProfile()
     }
 
@@ -122,6 +127,8 @@ object AvatarStore {
         val badges = json.optJSONObject("badges")?.let { b -> b.keys().asSequence().associateWith { b.optLong(it) } }.orEmpty()
         return AvatarProfile(
             look = AvatarLook.fromJson(json.optJSONObject("look")),
+            body = Avatar3DLook.fromJson(json.optJSONObject("body")),
+            face = json.optString("face").takeIf { it.isNotBlank() },
             xp = json.optLong("xp"),
             badges = badges,
             minutes = json.optLong("minutes"),
@@ -148,6 +155,8 @@ object AvatarStore {
             .put("streakDays", profile.streakDays)
             .put("bestStreak", profile.bestStreak)
         profile.look?.let { json.put("look", it.toJson()) }
+        profile.body?.let { json.put("body", it.toJson()) }
+        profile.face?.let { json.put("face", it) }
         prefs?.edit()?.putString("data", json.toString())?.apply()
     }
 
@@ -179,6 +188,14 @@ object AvatarStore {
         val first = p.look == null
         p.copy(look = look).let { if (first) grant(it, "avatar") else it }
     }
+
+    /** Saves the 3D avatar; [face] is its head shot, once drawn. */
+    fun saveBody(body: Avatar3DLook, face: String?) = update { p ->
+        val first = p.look == null && p.body == null
+        p.copy(body = body, face = face ?: p.face.takeIf { p.body == body }).let { if (first) grant(it, "avatar") else it }
+    }
+
+    val hasAvatar: Boolean get() = profile.value.let { it.body != null || it.look != null }
 
     fun grantBadge(id: String) = update { grant(it, id) }
 
@@ -321,5 +338,7 @@ object AvatarStore {
             .put("cred", p.screenCred)
             .put("badges", p.badges.size)
             .apply { p.look?.let { put("look", it.toJson()) } }
+            .apply { p.body?.let { put("body", it.toJson()) } }
+            .apply { p.face?.let { put("face", it) } }
     }
 }

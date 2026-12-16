@@ -111,6 +111,7 @@ private fun AvatarRow(party: ActiveParty, talkingId: String?, scale: Float) {
             val talking = member.id == talkingId
             val grow by animateFloatAsState(if (talking) 1.18f else 1f, tween(250), label = "talk")
             val look = if (member.id == party.memberId) mine.look else seen[member.id]?.look
+            val body = if (member.id == party.memberId) mine.body else seen[member.id]?.body
             val color = Color(PartyChat.colorFor(member.id, party))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box {
@@ -119,6 +120,7 @@ private fun AvatarRow(party: ActiveParty, talkingId: String?, scale: Float) {
                         Modifier.size((52 * scale).dp, (62 * scale).dp).scale(grow)
                             .border(if (talking) 3.dp else 0.dp, if (talking) color else Color.Transparent, RoundedCornerShape(16.dp)),
                         mood = if (talking) AvatarMood.Happy else AvatarMood.Idle,
+                        body = body,
                     )
                     if (talking) {
                         Box(Modifier.align(Alignment.TopEnd).size(18.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
@@ -151,11 +153,13 @@ private fun MessageBubble(message: PartyChat.Message, party: ActiveParty, settin
             if (settings.avatars == PartyChat.AvatarMode.Beside) {
                 val member = party.members.firstOrNull { it.id == message.memberId }
                 val look = if (message.memberId == party.memberId) mine.look else seen[message.memberId]?.look
+                val body = if (message.memberId == party.memberId) mine.body else seen[message.memberId]?.body
                 val grow by animateFloatAsState(if (talking) 1.12f else 1f, tween(250), label = "talkBeside")
                 AvatarOrPhoto(
                     look, member?.avatarUrl, member?.avatarColor, message.name,
                     Modifier.size((34 * scale).dp, (40 * scale).dp).scale(grow),
                     mood = if (talking) AvatarMood.Happy else AvatarMood.Idle,
+                    body = body,
                 )
                 Spacer(Modifier.width((8 * scale).dp))
             }
