@@ -47,6 +47,9 @@ import com.nuvio.app.features.usenet.isLabelBadge
 
 internal val LocalStreamHighlight = staticCompositionLocalOf<(StreamItem) -> String?> { { null } }
 
+/** Thor: the source you usually pick for this show, if any (see ShowSources). */
+internal val LocalUsualPick = staticCompositionLocalOf<com.nuvio.app.features.thor.ShowSources.Pick?> { null }
+
 internal data class SharedStream(
     val label: String,
     val stream: StreamItem,

@@ -785,6 +785,16 @@ internal fun StreamList(
     val checkingMoreAddonsText = stringResource(Res.string.streams_checking_more_addons)
     val formatStreamSize = rememberStreamSizeLabelFormat()
     val sharedStream = LocalSharedStream.current.takeUnless { downloadMode }
+    val usualPick = LocalUsualPick.current.takeUnless { downloadMode }
+    val usualStream = remember(filteredGroups, usualPick, debridEnabled) {
+        usualPick?.let { pick ->
+            filteredGroups.asSequence().flatMap { it.streams.asSequence() }
+                .filter { it.isSelectableForPlayback(debridEnabled) }
+                .map { it to com.nuvio.app.features.thor.ShowSources.score(pick, it) }
+                .filter { it.second >= 2 }
+                .maxByOrNull { it.second }?.first
+        }
+    }
     val streamBadgeSettings by remember {
         StreamBadgeSettingsRepository.ensureLoaded()
         StreamBadgeSettingsRepository.uiState
@@ -810,6 +820,27 @@ internal fun StreamList(
         ),
         verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
+        if (sharedStream == null && usualStream != null) {
+            item(key = "usual_stream") {
+                Column {
+                    StreamSectionHeader(
+                        addonName = "Your usual for this show",
+                        isLoading = false,
+                        fetchingText = fetchingText,
+                    )
+                    StreamCard(
+                        stream = usualStream,
+                        enabled = true,
+                        appendInstantServiceToDefaultName = appendInstantServiceToDefaultName,
+                        showFileSizeBadges = streamBadgeSettings.showFileSizeBadges,
+                        showAddonLogo = streamBadgeSettings.showAddonLogo,
+                        badgePlacement = streamBadgeSettings.badgePlacement,
+                        onClick = { onStreamSelected(usualStream, resumePositionMs, resumeProgressFraction) },
+                        outlined = true,
+                    )
+                }
+            }
+        }
         sharedStream?.let { shared ->
             item(key = "shared_stream") {
                 Column {

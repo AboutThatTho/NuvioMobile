@@ -1101,6 +1101,9 @@ internal fun StreamDestination(
             }
         }
     }
+    // Thor: the source you usually pick for this show (episodes only).
+    val usualShowId = launch.parentMetaId?.takeIf { launch.seasonNumber != null }
+    val usualPick = remember(usualShowId) { com.nuvio.app.features.thor.ShowSources.pick(usualShowId) }
     val backToShow = openShow?.takeIf { launch.seasonNumber != null && !openedFromShowPage }
     PlatformBackHandler(enabled = backToShow != null) { backToShow?.invoke() }
 
@@ -1108,6 +1111,7 @@ internal fun StreamDestination(
         CompositionLocalProvider(
             LocalStreamHighlight provides streamHighlight,
             LocalSharedStream provides sharedStream,
+            com.nuvio.app.features.streams.LocalUsualPick provides usualPick,
         ) {
             StreamsScreen(
                 showLoadingScreen = showLoadingScreen,
@@ -1128,6 +1132,7 @@ internal fun StreamDestination(
                 manualSelection = launch.manualSelection,
                 startFromBeginning = launch.startFromBeginning,
                 onStreamSelected = { stream, resolvedResumePositionMs, resolvedResumeProgressFraction ->
+                    if (usualShowId != null && stream != sharedStream?.stream) com.nuvio.app.features.thor.ShowSources.remember(usualShowId, stream)
                     openSelectedStream(
                         stream = stream,
                         resolvedResumePositionMs = resolvedResumePositionMs,
