@@ -56,7 +56,16 @@ internal data class CastUi(
     val playing: Boolean = false,
     val buffering: Boolean = false,
     val message: String? = null,
+    /** The TV's own volume (0–1) and mute, from its receiver. */
+    val volume: Float = -1f,
+    val muted: Boolean = false,
+    val rate: Float = 1f,
+    /** Audio and subtitle tracks the TV's player reports (HLS / DASH streams list them). */
+    val tracks: List<CastTrack> = emptyList(),
+    val activeTrackIds: List<Int> = emptyList(),
 )
+
+internal data class CastTrack(val id: Int, val type: String, val name: String, val language: String?)
 
 /**
  * The Cast protocol (CASTV2), spoken directly: a TLS connection to the TV on port 8009 carrying
@@ -459,6 +468,14 @@ internal object ThorCast {
     }
 
     private fun onReceiverStatus(payload: JSONObject) {
+        payload.optJSONObject("status")?.optJSONObject("volume")?.let { volume ->
+            mutableUi.update {
+                it.copy(
+                    volume = volume.optDouble("level", it.volume.toDouble()).toFloat(),
+                    muted = volume.optBoolean("muted", it.muted),
+                )
+            }
+        }
         val apps = payload.optJSONObject("status")?.optJSONArray("applications") ?: JSONArray()
         var app: JSONObject? = null
         for (i in 0 until apps.length()) {
@@ -505,12 +522,34 @@ internal object ThorCast {
             CastMirror.onCastEnded(tvPositionMs, false)
             return
         }
+        val trackList = status.optJSONObject("media")?.optJSONArray("tracks")?.let { array ->
+            (0 until array.length()).mapNotNull { i ->
+                val track = array.optJSONObject(i) ?: return@mapNotNull null
+                val type = track.optString("type")
+                if (type != "AUDIO" && type != "TEXT") return@mapNotNull null
+                val language = track.optString("language").takeIf { it.isNotBlank() }
+                CastTrack(
+                    id = track.optInt("trackId"),
+                    type = type,
+                    name = track.optString("name").ifBlank { language?.uppercase() ?: "Track ${track.optInt("trackId")}" },
+                    language = language,
+                )
+            }
+        }
+        val active = status.optJSONArray("activeTrackIds")?.let { array -> (0 until array.length()).map { array.optInt(it) } }
+        val rate = status.optDouble("playbackRate", Double.NaN).takeIf { !it.isNaN() }?.toFloat()
+        status.optJSONObject("volume")?.let { volume ->
+            mutableUi.update { it.copy(volume = volume.optDouble("level", it.volume.toDouble()).toFloat(), muted = volume.optBoolean("muted", it.muted)) }
+        }
         mutableUi.update {
             it.copy(
                 positionMs = currentTvPositionMs(),
                 durationMs = duration.takeIf { d -> d > 0 } ?: it.durationMs,
                 playing = tvPlaying,
                 buffering = state == "BUFFERING" || state == "LOADING",
+                tracks = trackList ?: it.tracks,
+                activeTrackIds = active ?: it.activeTrackIds,
+                rate = rate ?: it.rate,
             )
         }
     }
@@ -661,6 +700,39 @@ internal object ThorCast {
     }
 
     fun seekBy(offsetMs: Long) = seekTo(currentTvPositionMs() + offsetMs)
+
+    /** The TV's own volume, 0–1. */
+    fun setVolume(level: Float) {
+        val target = level.coerceIn(0f, 1f)
+        mutableUi.update { it.copy(volume = target, muted = false) }
+        send("receiver-0", NS_RECEIVER, request("SET_VOLUME").put("volume", JSONObject().put("level", target.toDouble())))
+    }
+
+    fun nudgeVolume(delta: Float) {
+        val current = mutableUi.value.volume.takeIf { it >= 0f } ?: 0.5f
+        setVolume(current + delta)
+    }
+
+    fun toggleMute() {
+        val muted = !mutableUi.value.muted
+        mutableUi.update { it.copy(muted = muted) }
+        send("receiver-0", NS_RECEIVER, request("SET_VOLUME").put("volume", JSONObject().put("muted", muted)))
+    }
+
+    /** Playback speed on the TV (the Thor's muted copy follows by itself). */
+    fun setRate(rate: Float) {
+        mutableUi.update { it.copy(rate = rate) }
+        mediaCommand("SET_PLAYBACK_RATE") { put("playbackRate", rate.toDouble()) }
+    }
+
+    /** Turns on one audio or subtitle track the TV reported (null subtitle = subtitles off). */
+    fun selectTrack(type: String, id: Int?) {
+        val ui = mutableUi.value
+        val keep = ui.activeTrackIds.filter { active -> ui.tracks.firstOrNull { it.id == active }?.type != type }
+        val ids = if (id == null) keep else keep + id
+        mutableUi.update { it.copy(activeTrackIds = ids) }
+        mediaCommand("EDIT_TRACKS_INFO") { put("activeTrackIds", JSONArray(ids)) }
+    }
 
     fun currentTvPositionMs(): Long =
         if (tvPlaying) tvPositionMs + (SystemClock.elapsedRealtime() - tvPositionWallMs) else tvPositionMs

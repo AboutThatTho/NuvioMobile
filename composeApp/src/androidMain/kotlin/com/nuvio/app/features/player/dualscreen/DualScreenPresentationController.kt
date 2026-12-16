@@ -280,6 +280,9 @@ private class RemotePresentation(
                         DualScreenSearchKeyboard(query = currentQuery)
                     } else if (currentDetail != null && current == null) {
                         DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)
+                    } else if (current != null && castUi.casting && DualScreenSettings.Feature.CastStage in features) {
+                        // Casting: the bottom screen becomes the TV's touchpad remote.
+                        CastRemotePad(state = current)
                     } else if (current != null) {
                         DualScreenRemote(
                             state = ThorCast.overlay(current),

@@ -178,6 +178,7 @@ open class MainActivity : AppCompatActivity() {
             App()
             com.nuvio.app.core.vpn.PiaVpnHost()
             com.nuvio.app.features.player.dualscreen.ThorDiagnosticsOverlay(top = true)
+            com.nuvio.app.features.player.dualscreen.CastStageHost()
             com.nuvio.app.core.lights.SmartLightsHost()
         }
     }

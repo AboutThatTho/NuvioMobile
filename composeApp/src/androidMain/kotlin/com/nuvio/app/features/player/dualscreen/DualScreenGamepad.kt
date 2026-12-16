@@ -299,6 +299,16 @@ internal object DualScreenGamepad {
             consumedDownKeys += code
             return true
         }
+        // Casting: the Thor's volume keys set the TV's volume.
+        if (ThorCast.casting() && (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN)) {
+            if (event.action == KeyEvent.ACTION_DOWN) ThorCast.nudgeVolume(if (code == KeyEvent.KEYCODE_VOLUME_UP) 0.05f else -0.05f)
+            return true
+        }
+        if (ThorCast.casting() && code == KeyEvent.KEYCODE_VOLUME_MUTE) {
+            if (event.action == KeyEvent.ACTION_DOWN) ThorCast.toggleMute()
+            return true
+        }
+
         if (code !in HANDLED_KEYS) return false
         if (event.action == KeyEvent.ACTION_UP) return consumedDownKeys.remove(code)
         if (event.action != KeyEvent.ACTION_DOWN) return false
