@@ -646,26 +646,25 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
             val isFavorite = channel.key in viewModel.userState.value.favorites
             // The Calendar's bell for the show in this result (follow the show / put the movie on the Calendar).
             val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(program, channel)
-            LiveDialog(onDismiss = onDismiss, width = 440.dp) {
-                LiveText("${channel.number}  ${channel.name}", size = 20.sp, weight = FontWeight.Bold)
-                LiveText(channel.group, color = NuvioTheme.colors.TextSecondary, size = 13.sp)
-                Spacer(Modifier.height(14.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite), Modifier.focusRequester(first)) {
-                        viewModel.toggleFavorite(channel)
-                        onDismiss()
-                    }
-                    if (bell != null) MenuItem(bell.label) {
-                        bell.toggle()
-                        onDismiss()
-                    }
-                    MenuItem(stringResource(R.string.iptv_menu_copy_to_group)) { step = "group" }
-                    MenuItem(stringResource(R.string.iptv_menu_rename_channel)) { step = "rename" }
-                    MenuItem(stringResource(R.string.iptv_menu_change_channel_number)) { step = "number" }
-                    MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
-                        viewModel.hideChannel(channel)
-                        onDismiss()
-                    }
+            com.nuvio.tv.ui.components.NuvioMenuDialog(
+                title = "${channel.number}  ${channel.name}",
+                subtitle = channel.group.takeIf { it.isNotBlank() },
+                onDismiss = onDismiss
+            ) {
+                MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite), Modifier.focusRequester(first)) {
+                    viewModel.toggleFavorite(channel)
+                    onDismiss()
+                }
+                if (bell != null) MenuItem(bell.label) {
+                    bell.toggle()
+                    onDismiss()
+                }
+                MenuItem(stringResource(R.string.iptv_menu_copy_to_group)) { step = "group" }
+                MenuItem(stringResource(R.string.iptv_menu_rename_channel)) { step = "rename" }
+                MenuItem(stringResource(R.string.iptv_menu_change_channel_number)) { step = "number" }
+                MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
+                    viewModel.hideChannel(channel)
+                    onDismiss()
                 }
             }
             LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() } }
