@@ -16,18 +16,19 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.longOrNull
+import io.github.jan.supabase.postgrest.rpc
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.SecureRandom
 
 /**
- * Watch Together chat. Messages travel on the party's own channel as a "thor_chat" event (other Nuvio apps ignore
- * it). You can type on the TV's party panel, on your AYN Thor, or on your phone after scanning the QR code
+ * Watch Together chat, the same chat Nuvio's phone app uses: messages are sent with watch_party_send_message and
+ * arrive as the party channel's "chat" event, so people on phones, tablets, the Thor and TVs all see each other. You can type on the TV's party panel, on your AYN Thor, or on your phone after scanning the QR code
  * ([PhoneChatServer]). How the chat sits over the video (where, with avatars or coloured names, how long it stays)
  * is set on the TV, the Thor or the phone, any time.
  */
 object PartyChat {
-    const val EVENT = "thor_chat"
+    const val EVENT = "chat"
     private const val TAG = "PartyChat"
 
     enum class Position(val label: String) {
@@ -37,8 +38,8 @@ object PartyChat {
     }
 
     enum class AvatarMode(val label: String) {
-        Beside("Avatars beside messages"),
-        Row("Avatars above the chat"),
+        Beside("Nuvitars beside messages"),
+        Row("Nuvitars above the chat"),
         Off("Names only"),
     }
 
@@ -90,9 +91,28 @@ object PartyChat {
     private var sender: (suspend (String, JsonObject) -> Unit)? = null
     private var follow: Job? = null
     private val random = SecureRandom()
+    private var appContext: Context? = null
+
+    @dagger.hilt.EntryPoint
+    @dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
+    interface Deps {
+        fun postgrest(): io.github.jan.supabase.postgrest.Postgrest
+        fun syncClientIdentity(): com.nuvio.tv.core.sync.SyncClientIdentity
+    }
+
+    private fun deps(): Deps? = appContext?.let { runCatching { dagger.hilt.android.EntryPointAccessors.fromApplication(it, Deps::class.java) }.getOrNull() }
+
+    private suspend fun rpc(function: String, params: JsonObject): JsonObject? {
+        val d = deps() ?: return null
+        val body = d.postgrest().rpc(function, params).data
+        return runCatching { kotlinx.serialization.json.Json.parseToJsonElement(body) as? JsonObject }.getOrNull()
+    }
+
+    private fun deviceId(): String? = runCatching { deps()?.syncClientIdentity()?.currentClientId() }.getOrNull()
 
     fun init(context: Context) {
         if (prefs != null) return
+        appContext = context.applicationContext
         val p = context.getSharedPreferences("thor_party_chat", Context.MODE_PRIVATE)
         prefs = p
         mutableSettings.value = runCatching { Settings.fromJson(JSONObject(p.getString("settings", "{}") ?: "{}")) }.getOrDefault(Settings())
@@ -108,7 +128,10 @@ object PartyChat {
             state.collect { ui ->
                 val before = mutableParty.value?.id
                 mutableParty.value = ui.party
-                if (ui.party?.id != before) mutableMessages.value = emptyList()
+                if (ui.party?.id != before) {
+                    mutableMessages.value = emptyList()
+                    ui.party?.let { p -> session.launch { loadHistory(p) } }
+                }
                 com.nuvio.tv.thor.ThorLinkTv.onChatChanged()
             }
         }
@@ -143,36 +166,65 @@ object PartyChat {
             via = via,
         )
         add(message)
-        val payload = buildJsonObject {
-            put("id", JsonPrimitive(message.id))
-            put("member_id", JsonPrimitive(message.memberId))
-            put("name", JsonPrimitive(message.name))
-            put("text", JsonPrimitive(message.text))
-            put("at", JsonPrimitive(message.at))
-            put("via", JsonPrimitive(via))
+        val device = deviceId()
+        scope?.launch {
+            runCatching {
+                if (device == null) error("no device id")
+                val result = rpc("watch_party_send_message", buildJsonObject {
+                    put("p_party_id", JsonPrimitive(party.id))
+                    put("p_device_id", JsonPrimitive(device))
+                    put("p_body", JsonPrimitive(clean))
+                    put("p_client_id", JsonPrimitive(message.id))
+                })
+                if (result?.get("message") == null) error((result?.get("error") as? JsonPrimitive)?.contentOrNull ?: "not sent")
+            }.onFailure {
+                Log.w(TAG, "Chat send failed", it)
+                // Older Nuvio TV Thor builds still listen for this.
+                runCatching { send("thor_chat", buildJsonObject {
+                    put("id", JsonPrimitive(message.id)); put("member_id", JsonPrimitive(message.memberId))
+                    put("name", JsonPrimitive(message.name)); put("text", JsonPrimitive(message.text)); put("at", JsonPrimitive(message.at))
+                }) }
+            }
         }
-        scope?.launch { runCatching { send(EVENT, payload) }.onFailure { Log.w(TAG, "Chat send failed", it) } }
         return true
     }
 
-    /** A message from someone else in the party (hook in PartyRepository). */
+    /** A chat message (hook in PartyRepository), in Nuvio's format: id, member_id, name, body, client_id, sent_at. */
     fun received(payload: JsonObject) {
         val party = mutableParty.value ?: return
         fun s(key: String) = (payload[key] as? JsonPrimitive)?.contentOrNull
         val memberId = s("member_id") ?: return
-        if (memberId == party.memberId) return
-        val text = s("text")?.trim()?.take(280)?.takeIf { it.isNotEmpty() } ?: return
+        val text = (s("body") ?: s("text"))?.trim()?.take(280)?.takeIf { it.isNotEmpty() } ?: return
+        val clientId = s("client_id")
+        val id = clientId ?: s("id")?.let { "srv-$it" } ?: newId()
+        // Our own message coming back from the server: already shown.
+        if (memberId == party.memberId && mutableMessages.value.any { it.id == id }) return
+        val at = (payload["sent_at"] as? JsonPrimitive)?.longOrNull ?: (payload["at"] as? JsonPrimitive)?.longOrNull ?: System.currentTimeMillis()
         add(
             Message(
-                id = s("id") ?: newId(),
+                id = id,
                 memberId = memberId,
-                name = party.members.firstOrNull { it.id == memberId }?.displayName ?: s("name") ?: "Guest",
+                name = party.members.firstOrNull { it.id == memberId }?.displayName ?: s("name")?.takeIf { it.isNotBlank() } ?: "Guest",
                 text = text,
-                at = (payload["at"] as? JsonPrimitive)?.longOrNull ?: System.currentTimeMillis(),
-                mine = false,
-                via = s("via") ?: "tv",
+                at = if (at < 10_000_000_000L) at * 1000 else at,
+                mine = memberId == party.memberId,
+                via = "nuvio",
             ),
         )
+    }
+
+    /** Messages sent before we joined (or while the TV was away). */
+    private suspend fun loadHistory(party: ActiveParty) {
+        val device = deviceId() ?: return
+        val result = runCatching {
+            rpc("watch_party_list_messages", buildJsonObject {
+                put("p_party_id", JsonPrimitive(party.id))
+                put("p_device_id", JsonPrimitive(device))
+            })
+        }.onFailure { Log.w(TAG, "Chat history failed", it) }.getOrNull() ?: return
+        val list = result["messages"] as? kotlinx.serialization.json.JsonArray ?: return
+        if (mutableParty.value?.id != party.id) return
+        list.forEach { (it as? JsonObject)?.let(::received) }
     }
 
     private fun add(message: Message) {

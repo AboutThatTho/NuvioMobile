@@ -191,8 +191,8 @@ fun AvatarStudio(onClose: () -> Unit) {
         Column(Modifier.fillMaxSize()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Avatar studio", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                    Text("Move onto an option to try it on. Your avatar shows up in Watch Together and on your Thor.", color = Muted, fontSize = 14.sp)
+                    Text("Nuvitar studio", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                    Text("Move onto an option to try it on. Your Nuvitar shows up in Watch Together and on your Thor.", color = Muted, fontSize = 14.sp)
                 }
                 StudioButton("Random") { look = AvatarLook.random(); changes++ }
                 Spacer(Modifier.width(12.dp))
@@ -355,7 +355,7 @@ fun AvatarProfileContent(initialFocusRequester: FocusRequester? = null, showAvat
                         AvatarPicture(body, Modifier.fillMaxSize(), framing = Framing.Full, size = 260)
                     } else if (look != null) Avatar(look, Modifier.fillMaxSize(), mood = AvatarMood.Happy)
                     else Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
-                        Text("No avatar yet", color = Muted, fontSize = 13.sp)
+                        Text("No Nuvitar yet", color = Muted, fontSize = 13.sp)
                     }
                 }
                 if (showAvatar) Spacer(Modifier.width(24.dp))
@@ -386,8 +386,8 @@ fun AvatarProfileContent(initialFocusRequester: FocusRequester? = null, showAvat
                 onClick = { AvatarStore.studioOpen.value = true },
             ) { _ ->
                 Column {
-                    Text(if (profile.look == null && profile.body == null) "Create your avatar" else "Edit your avatar", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Full body: face, hair, clothes, colours and moves. Your avatar joins you in Watch Together and on your AYN Thor.", color = Muted, fontSize = 13.sp)
+                    Text(if (profile.look == null && profile.body == null) "Create your Nuvitar" else "Edit your Nuvitar", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Full body: face, hair, clothes, colours and moves. Your Nuvitar joins you in Watch Together and on your AYN Thor.", color = Muted, fontSize = 13.sp)
                 }
             }
         }

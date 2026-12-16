@@ -44,7 +44,7 @@ object AvatarStore {
     const val SCORE_NAME = "Screen Cred"
 
     val BADGES = listOf(
-        Badge("avatar", "New Look", "Make your avatar", 5, 0),
+        Badge("avatar", "New Look", "Make your Nuvitar", 5, 0),
         Badge("first", "Lights, Camera…", "Finish your first episode or movie", 10, 0),
         Badge("movie1", "Feature Presentation", "Finish a movie", 10, 0),
         Badge("ep10", "Hooked", "Finish 10 episodes", 15, 1),

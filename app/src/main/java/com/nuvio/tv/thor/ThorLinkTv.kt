@@ -306,6 +306,14 @@ object ThorLinkTv {
                 toast("Live TV setup copied from your Thor. Loading channels…")
             }
             "chatSettings" -> message.optJSONObject("settings")?.let { com.nuvio.tv.thor.chat.PartyChat.applyJson(it) }
+            "nuvitarSave" -> com.nuvio.tv.thor.avatar.Avatar3DLook.fromJson(message.optJSONObject("body"))?.let { look ->
+                val context = app ?: return@let
+                scope.launch {
+                    val face = runCatching { com.nuvio.tv.thor.avatar.AvatarPortraits.get(context, look, com.nuvio.tv.thor.avatar.Framing.Head, 192) }.getOrNull()
+                    com.nuvio.tv.thor.avatar.AvatarStore.saveBody(look, face?.let { com.nuvio.tv.thor.avatar.faceOf(it) })
+                    toast("Nuvitar updated from your Thor")
+                }
+            }
         }
     }
 

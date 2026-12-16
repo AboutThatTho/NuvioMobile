@@ -39,7 +39,7 @@ object ThorRoutes {
     )
 
     /** Just before Settings. */
-    fun bottomItems(): List<DrawerItem> = listOf(DrawerItem(route = AVATAR, label = "Avatar", icon = Icons.Default.Face))
+    fun bottomItems(): List<DrawerItem> = listOf(DrawerItem(route = AVATAR, label = "Nuvitar", icon = Icons.Default.Face))
 
     fun NavGraphBuilder.thorDestinations(nav: NavHostController) {
         composable(LIVE) { Root { com.nuvio.tv.thor.live.LiveTvScreen(nav) } }

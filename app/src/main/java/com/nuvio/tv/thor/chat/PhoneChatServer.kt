@@ -232,7 +232,7 @@ h3{margin:6px 0 0;font-size:14px;color:var(--muted);font-weight:600}
 <div id="bar"><input id="text" placeholder="Say something…" maxlength="280" autocomplete="off"><button class="primary" id="send">Send</button></div>
 <div id="sheet"><div class="panel">
 <h3>Where the chat sits on the TV</h3><div class="grid" id="pos"></div>
-<h3>Avatars</h3><div class="row" id="av"></div>
+<h3>Nuvitars</h3><div class="row" id="av"></div>
 <h3>Size</h3><div class="row" id="size"></div>
 <h3>Messages stay</h3><div class="row" id="fade"></div>
 <h3>Chat on the TV</h3><div class="row" id="en"></div>

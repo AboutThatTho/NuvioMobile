@@ -167,7 +167,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.INTEGRATION -> SettingsSectionSpec(category, stringResource(R.string.settings_integration), Icons.Default.Link, destination = SettingsSectionDestination.Inline)
     SettingsCategory.TRACKING -> SettingsSectionSpec(category, stringResource(R.string.settings_tracking_title), Icons.Default.Sync, destination = SettingsSectionDestination.Inline)
     SettingsCategory.DEFAULT_LAUNCHER, SettingsCategory.REMOTE_BUTTONS -> launcherSectionSpec(category) // Launcher
-    SettingsCategory.THOR_AVATAR -> SettingsSectionSpec(category, "Avatar & Screen Cred", com.nuvio.tv.thor.avatar.avatarSettingsIcon(), destination = SettingsSectionDestination.Inline) // Nuvio TV Thor
+    SettingsCategory.THOR_AVATAR -> SettingsSectionSpec(category, "Nuvitar & Screen Cred", com.nuvio.tv.thor.avatar.avatarSettingsIcon(), destination = SettingsSectionDestination.Inline) // Nuvio TV Thor
     SettingsCategory.ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced), Icons.Default.Build, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ABOUT -> SettingsSectionSpec(category, stringResource(R.string.about_title), Icons.Default.Info, destination = SettingsSectionDestination.Inline)
     SettingsCategory.DEBUG -> SettingsSectionSpec(category, stringResource(R.string.settings_debug), Icons.Default.BugReport, destination = SettingsSectionDestination.Inline)

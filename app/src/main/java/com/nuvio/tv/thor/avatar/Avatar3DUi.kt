@@ -86,6 +86,8 @@ private val MOVES = listOf(
 private fun packName(pack: String) = if (pack == "Female") "Style B" else "Style A"
 
 /** Head shot as a small JPEG, base64, for the Thor and for presence. */
+internal fun faceOf(bitmap: Bitmap): String = bitmap.toFace()
+
 private fun Bitmap.toFace(): String {
     val out = ByteArrayOutputStream()
     Bitmap.createScaledBitmap(this, 96, 96, true).compress(Bitmap.CompressFormat.JPEG, 82, out)
@@ -130,8 +132,8 @@ fun AvatarStudio3D(onClose: () -> Unit) {
         Column(Modifier.fillMaxSize()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Avatar studio", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                    Text("Move onto an option to try it on. Your avatar joins you in Watch Together and on your Thor.", color = Muted, fontSize = 14.sp)
+                    Text("Nuvitar studio", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                    Text("Move onto an option to try it on. Your Nuvitar joins you in Watch Together and on your Thor.", color = Muted, fontSize = 14.sp)
                 }
                 Pill("◀ Turn") { yaw -= 0.6f }
                 Spacer(Modifier.width(8.dp))
@@ -374,11 +376,11 @@ fun AvatarHome() {
                 when {
                     has3d && body != null -> Avatar3DView(listOf(body), Modifier.fillMaxSize(), yaw = 0.2f, onStage = { stage = it })
                     profile.look != null -> Avatar(profile.look!!, Modifier.fillMaxWidth(0.8f).aspectRatio(200f / 240f), mood = AvatarMood.Happy)
-                    else -> Text("Make your avatar: it joins you in Watch Together and on your Thor.", color = Muted, fontSize = 15.sp, textAlign = TextAlign.Center)
+                    else -> Text("Make your Nuvitar: it joins you in Watch Together and on your Thor.", color = Muted, fontSize = 15.sp, textAlign = TextAlign.Center)
                 }
             }
             Row(Modifier.padding(vertical = 16.dp)) {
-                Pill(if (body == null && profile.look == null) "Create avatar" else "Edit avatar", primary = true, modifier = Modifier.focusRequester(editFocus)) {
+                Pill(if (body == null && profile.look == null) "Create Nuvitar" else "Edit Nuvitar", primary = true, modifier = Modifier.focusRequester(editFocus)) {
                     AvatarStore.studioOpen.value = true
                 }
                 if (has3d && body != null) {
