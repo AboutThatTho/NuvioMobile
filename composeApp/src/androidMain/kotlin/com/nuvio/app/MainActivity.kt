@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.SystemBarStyle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.nuvio.app.core.auth.AuthStorage
 import com.nuvio.app.core.network.ServerConfigurationStorage
@@ -54,6 +55,7 @@ import com.nuvio.app.features.details.SeasonViewModeStorage
 import com.nuvio.app.features.search.DiscoverSelectionStorage
 import com.nuvio.app.features.search.SearchHistoryStorage
 import com.nuvio.app.features.settings.SentrySettingsStorage
+import com.nuvio.app.features.settings.AppIconOption
 import com.nuvio.app.features.settings.AppIconPlatform
 import com.nuvio.app.features.settings.ThemeSettingsStorage
 import com.nuvio.app.features.trakt.TraktAuthStorage
@@ -85,8 +87,9 @@ open class MainActivity : AppCompatActivity() {
     private val dualScreenController by lazy { DualScreenPresentationController(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splashScreen = installSplashScreen()
         enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(scrim = android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(
                 scrim = 0xFF020404.toInt(),
             ),
@@ -175,9 +178,18 @@ open class MainActivity : AppCompatActivity() {
         EpisodeReleaseNotificationPlatform.bindActivity(this)
         handleIncomingAppIntent(intent)
 
+        var loadingAnimation = false
+        val launchIcon = AppIconOption.fromPlatformName(intent?.component?.className?.substringAfterLast('.'))
+        splashScreen.setKeepOnScreenCondition { loadingAnimation }
+        splashScreen.setOnExitAnimationListener { it.remove() }
         setContent {
             com.nuvio.app.features.livetv.record.RecordingOptimizationAwake()
-            App()
+            CompositionLocalProvider(
+                LocalLaunchAnimationLoading provides { loadingAnimation = it },
+                LocalLaunchIcon provides launchIcon,
+            ) {
+                App()
+            }
             com.nuvio.app.core.vpn.PiaVpnHost()
             com.nuvio.app.features.player.dualscreen.ThorDiagnosticsOverlay(top = true)
             com.nuvio.app.features.player.dualscreen.CastStageHost()

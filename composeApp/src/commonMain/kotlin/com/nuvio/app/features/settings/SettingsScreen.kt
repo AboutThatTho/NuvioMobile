@@ -149,6 +149,7 @@ fun SettingsScreen(
     showInternalHeader: Boolean = true,
     onSwitchProfile: (() -> Unit)? = null,
     onHomescreenClick: () -> Unit = {},
+    onCatalogsClick: () -> Unit = {},
     onMetaScreenClick: () -> Unit = {},
     onContinueWatchingClick: () -> Unit = {},
     onAddonsClick: () -> Unit = {},
@@ -326,6 +327,11 @@ fun SettingsScreen(
         } else {
             onHomescreenClick
         }
+        val openCatalogs = if (onNavigatePage != null) {
+            { openPage(SettingsPage.Catalogs) }
+        } else {
+            onCatalogsClick
+        }
         val openMetaScreen = if (onNavigatePage != null) {
             { openPage(SettingsPage.MetaScreen) }
         } else {
@@ -489,6 +495,7 @@ fun SettingsScreen(
                         posterCardStyleUiState = posterCardStyleUiState,
                         onSwitchProfile = onSwitchProfile,
                         onHomescreenClick = openHomescreen,
+                        onCatalogsClick = openCatalogs,
                         onMetaScreenClick = openMetaScreen,
                         onContinueWatchingClick = openContinueWatching,
                         onAddonsClick = openAddons,
@@ -549,6 +556,7 @@ private fun MobileSettingsScreen(
     posterCardStyleUiState: PosterCardStyleUiState,
     onSwitchProfile: (() -> Unit)? = null,
     onHomescreenClick: () -> Unit = {},
+    onCatalogsClick: () -> Unit = {},
     onMetaScreenClick: () -> Unit = {},
     onContinueWatchingClick: () -> Unit = {},
     onAddonsClick: () -> Unit = {},
@@ -606,6 +614,7 @@ private fun MobileSettingsScreen(
                         }
                     }
                     SettingsPage.Homescreen -> onHomescreenClick()
+                    SettingsPage.Catalogs -> onCatalogsClick()
                     SettingsPage.MetaScreen -> onMetaScreenClick()
                     else -> onPageChange(target.page)
                 }
@@ -726,7 +735,6 @@ private fun MobileSettingsScreen(
                     onHomescreenClick = onHomescreenClick,
                     onMetaScreenClick = onMetaScreenClick,
                     onStreamsClick = { onPageChange(SettingsPage.Streams) },
-                    onCollectionsClick = onCollectionsClick,
                     onContinueWatchingClick = onContinueWatchingClick,
                     onPosterCustomizationClick = { onPageChange(SettingsPage.PosterCustomization) },
                 )
@@ -769,6 +777,8 @@ private fun MobileSettingsScreen(
                     onAddonsClick = onAddonsClick,
                     onPluginsClick = onPluginsClick,
                     onMediaServersClick = { onPageChange(SettingsPage.MediaServers) },
+                    onCatalogsClick = onCatalogsClick,
+                    onCollectionsClick = onCollectionsClick,
                 )
                 SettingsPage.Usenet -> usenetSettingsContent(
                     isTablet = false,
@@ -794,6 +804,10 @@ private fun MobileSettingsScreen(
                     heroEnabled = homescreenHeroEnabled,
                     showCatalogType = homescreenShowCatalogType,
                     hideUnreleasedContent = homescreenHideUnreleasedContent,
+                    items = homescreenItems,
+                )
+                SettingsPage.Catalogs -> catalogsSettingsContent(
+                    isTablet = false,
                     followAddonsOrder = homescreenFollowAddonsOrder,
                     items = homescreenItems,
                     isCatalogLoading = homescreenCatalogLoading,
@@ -1160,7 +1174,6 @@ private fun TabletSettingsScreen(
                         onHomescreenClick = { openInlinePage(SettingsPage.Homescreen) },
                         onMetaScreenClick = { openInlinePage(SettingsPage.MetaScreen) },
                         onStreamsClick = { openInlinePage(SettingsPage.Streams) },
-                        onCollectionsClick = onCollectionsClick,
                         onContinueWatchingClick = { openInlinePage(SettingsPage.ContinueWatching) },
                         onPosterCustomizationClick = { openInlinePage(SettingsPage.PosterCustomization) },
                     )
@@ -1203,6 +1216,8 @@ private fun TabletSettingsScreen(
                         onAddonsClick = { openInlinePage(SettingsPage.Addons) },
                         onPluginsClick = { openInlinePage(SettingsPage.Plugins) },
                         onMediaServersClick = { openInlinePage(SettingsPage.MediaServers) },
+                        onCatalogsClick = { openInlinePage(SettingsPage.Catalogs) },
+                        onCollectionsClick = onCollectionsClick,
                     )
                     SettingsPage.Usenet -> usenetSettingsContent(
                         isTablet = true,
@@ -1228,6 +1243,10 @@ private fun TabletSettingsScreen(
                         heroEnabled = homescreenHeroEnabled,
                         showCatalogType = homescreenShowCatalogType,
                         hideUnreleasedContent = homescreenHideUnreleasedContent,
+                        items = homescreenItems,
+                    )
+                    SettingsPage.Catalogs -> catalogsSettingsContent(
+                        isTablet = true,
                         followAddonsOrder = homescreenFollowAddonsOrder,
                         items = homescreenItems,
                         isCatalogLoading = homescreenCatalogLoading,

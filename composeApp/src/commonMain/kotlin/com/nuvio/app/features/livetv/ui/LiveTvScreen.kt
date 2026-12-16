@@ -146,6 +146,7 @@ import nuvio.composeapp.generated.resources.livetv_title
 import nuvio.composeapp.generated.resources.livetv_update_now
 import org.jetbrains.compose.resources.stringResource
 import nuvio.composeapp.generated.resources.livetv_ui_groups
+import nuvio.composeapp.generated.resources.livetv_ui_multiview
 import nuvio.composeapp.generated.resources.livetv_ui_pick_favorites
 import org.jetbrains.compose.resources.pluralStringResource
 
@@ -300,7 +301,7 @@ fun LiveTvScreen(
                     val headerActions = buildList {
                         add(HeaderAction(Icons.Filled.Search, stringResource(Res.string.livetv_search_hint), tokens.colors.textPrimary, short = stringResource(Res.string.livetv_header_search), showClose = searching) { searching = !searching; if (!searching) query = "" })
                         add(HeaderAction(Icons.Filled.CalendarViewDay, stringResource(Res.string.livetv_guide), tokens.colors.textPrimary, short = stringResource(Res.string.livetv_header_guide)) { onOpenGuide() })
-                        if (isMultiviewSupported) add(HeaderAction(Icons.Filled.GridView, "Multiview", tokens.colors.textPrimary, short = "Multiview") { onOpenMultiview() })
+                        if (isMultiviewSupported) add(HeaderAction(Icons.Filled.GridView, stringResource(Res.string.livetv_ui_multiview), tokens.colors.textPrimary, short = stringResource(Res.string.livetv_ui_multiview)) { onOpenMultiview() })
                         add(HeaderAction(Icons.Filled.CalendarMonth, stringResource(Res.string.livetv_calendar), tokens.colors.textPrimary, short = stringResource(Res.string.livetv_calendar)) { onOpenCalendar() })
                         if (showOnDemand) add(HeaderAction(Icons.Filled.Movie, stringResource(Res.string.livetv_on_demand), tokens.colors.textPrimary, short = stringResource(Res.string.livetv_on_demand)) { onOpenOnDemand() })
                         if (sportsOn) add(HeaderAction(Icons.Filled.SportsSoccer, stringResource(Res.string.livetv_sports), tokens.colors.textPrimary, short = stringResource(Res.string.livetv_sports)) { onOpenSports() })
@@ -772,7 +773,7 @@ internal fun ChannelRow(
             }
             if (current != null) {
                 Text(
-                    text = com.nuvio.app.features.livetv.record.RecordingRules.shownTitle(current.title) + (current.episode?.let { "  ·  $it" } ?: ""),
+                    text = localizedGuideTitle(current.title) + (current.episode?.let { "  ·  $it" } ?: ""),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (showName) tokens.colors.textSecondary else tokens.colors.textPrimary,
                     fontWeight = if (showName) FontWeight.Normal else FontWeight.Medium,
@@ -782,7 +783,7 @@ internal fun ChannelRow(
                 NuvioProgressBar(progress = current.progress(nowMs), height = NuvioTokens.Space.s3, fillColor = tokens.colors.accent)
                 nowNext.next?.let { next ->
                     Text(
-                        text = formatClock(next.startMs) + "  " + com.nuvio.app.features.livetv.record.RecordingRules.shownTitle(next.title),
+                        text = formatClock(next.startMs) + "  " + localizedGuideTitle(next.title),
                         style = MaterialTheme.typography.bodySmall,
                         color = tokens.colors.textMuted,
                         maxLines = 1,

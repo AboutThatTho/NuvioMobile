@@ -53,6 +53,9 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlin.random.Random
+import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.livetv_guide_my_group
+import org.jetbrains.compose.resources.getString
 
 /**
  * One stored preference value. The same five kinds the TV app's DataStore holds, so a setup
@@ -436,6 +439,7 @@ internal object LiveTvCodec {
                     xtreamServer = o.optString("xtreamServer"),
                     xtreamUsername = o.optString("xtreamUsername"),
                     xtreamPassword = o.optString("xtreamPassword"),
+                    xtreamBackupHosts = o.optJSONArray("xtreamBackupHosts")?.strings().orEmpty(),
                     lastUpdatedMs = o.optLong("lastUpdatedMs"),
                     lastError = o.optString("lastError").ifBlank { null },
                     channelCount = o.optInt("channelCount"),
@@ -460,6 +464,7 @@ internal object LiveTvCodec {
                     linkPassword = o.optString("linkPassword"),
                     vodInPlaylist = o.optBoolean("vodInPlaylist", false),
                     vodSwitchSet = o.optBoolean("vodSwitchSet", false),
+                    lineupM3uUrl = if ("lineupM3uUrl" in o) o.optString("lineupM3uUrl") else null,
                     addonType = o.optString("addonType"),
                     addonCatalog = o.optString("addonCatalog"),
                     guideNameMatch = o.optBoolean("guideNameMatch", true)
@@ -476,6 +481,7 @@ internal object LiveTvCodec {
                 put("fallbackUserAgent", s.fallbackUserAgent)
                 put("useEmbeddedEpg", s.useEmbeddedEpg)
                 put("xtreamServer", s.xtreamServer); put("xtreamUsername", s.xtreamUsername)
+                if (s.xtreamBackupHosts.isNotEmpty()) put("xtreamBackupHosts", JsonArray(s.xtreamBackupHosts.map(::JsonPrimitive)))
                 put("xtreamPassword", s.xtreamPassword)
                 if (s.guidesOff.isNotEmpty()) put("guidesOff", buildJsonArray { s.guidesOff.sorted().forEach { add(it) } })
                 put("linkServer", s.linkServer); put("linkUsername", s.linkUsername)
@@ -497,6 +503,7 @@ internal object LiveTvCodec {
                 s.stalker?.let { put("stalkerConfig", it.toJson()) }
                 if (s.addonCatalog.isNotBlank()) { put("addonType", s.addonType); put("addonCatalog", s.addonCatalog) }
                 if (!s.guideNameMatch) put("guideNameMatch", false)
+                if (s.isXtream) s.lineupM3uUrl?.let { put("lineupM3uUrl", it) }
             })
         }
     }.toString()
@@ -1904,7 +1911,11 @@ internal open class LiveTvPreferencesStore {
 
     fun createCustomGroup(name: String): String {
         val id = ChannelGroup.CUSTOM_PREFIX + randomId(8)
-        updateCustomGroups { it + CustomGroup(id, name.trim().ifBlank { "My group" }) }
+        // A blank name gets "My group" in the current language; like every stored group name,
+        // it keeps the language it was created under.
+        updateCustomGroups { it + CustomGroup(id, name.trim().ifBlank {
+            com.nuvio.app.features.livetv.record.LiveTvRecorder.text("My group") { getString(Res.string.livetv_guide_my_group) }
+        }) }
         return id
     }
 
