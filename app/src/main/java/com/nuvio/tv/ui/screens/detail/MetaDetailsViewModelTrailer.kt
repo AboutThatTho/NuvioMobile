@@ -130,6 +130,10 @@ internal fun MetaDetailsViewModel.startIdleTimer() {
     val state = _uiState.value
     if (state.trailerUrl == null || state.isTrailerPlaying || state.isBackgroundTrailerPlaying) return
     if (!trailerAutoplayEnabled) return
+    if (trailerPlayerPool.watchedItemId == itemId) {
+        trailerPlayerPool.watchedItemId = null
+        trailerHasPlayed = true
+    }
     if (trailerHasPlayed) return
     if (!isPlayButtonFocused) return
 
