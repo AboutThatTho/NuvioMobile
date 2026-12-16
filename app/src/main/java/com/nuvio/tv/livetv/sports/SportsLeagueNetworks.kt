@@ -1,10 +1,5 @@
 package com.nuvio.tv.livetv.sports
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Restore
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -443,19 +438,19 @@ private fun NetworkMenu(
             onDismiss = { mode = "menu" }
         )
         else -> {
-            com.nuvio.tv.ui.components.LauncherMenuDialog(
+            com.nuvio.tv.ui.components.NuvioMenuDialog(
                 title = net.name,
                 subtitle = listOf(lead.name, lead.group).filter { it.isNotBlank() }.joinToString(" · ").ifBlank { null },
                 onDismiss = onDismiss
             ) {
-                SportsMenuRow(sportsText(R.string.sportsui_watch_full_screen), Modifier.focusRequester(first), icon = Icons.Default.PlayArrow) { onDismiss(); onWatchFull(lead) }
-                if (tile.others.isNotEmpty()) SportsMenuRow(sportsText(R.string.sportsui_other_copies), detail = "${tile.others.size}", icon = Icons.Default.Layers) { mode = "copies" }
-                SportsMenuRow(sportsText(R.string.sportsui_pick_different_channel), icon = Icons.Default.LiveTv) { mode = "pick" }
-                if (tile.picked) SportsMenuRow(sportsText(R.string.sportsui_reset_automatic), icon = Icons.Default.Restore) {
+                com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_watch_full_screen), modifier = Modifier.focusRequester(first), onClick = { onDismiss(); onWatchFull(lead) })
+                if (tile.others.isNotEmpty()) com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_other_copies), value = "${tile.others.size}", onClick = { mode = "copies" })
+                com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_pick_different_channel), onClick = { mode = "pick" })
+                if (tile.picked) com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_reset_automatic), onClick = {
                     viewModel.repo.resetLeagueNetwork(net.id)
                     LiveTvNotice.show(sportsText(R.string.sportsui_is_automatic, net.name))
                     onDismiss()
-                }
+                })
             }
             LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
         }
