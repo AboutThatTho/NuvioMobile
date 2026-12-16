@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CheckCircleOutline
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay
@@ -330,6 +331,8 @@ internal fun MainAppContent(
         val liquidGlassNativeTabBarSupported = remember { isLiquidGlassNativeTabBarSupported() }
         var showExitConfirmation by rememberSaveable { mutableStateOf(false) }
         var selectedPosterActionTarget by remember { mutableStateOf<PosterActionTarget?>(null) }
+        // Thor: "Add to channel" from holding a poster.
+        var channelPickerPreview by remember { mutableStateOf<MetaPreview?>(null) }
         var selectedPosterAnchor by remember { mutableStateOf<PosterZoomAnchor?>(null) }
         val posterOverlayHazeState = rememberHazeState()
         var selectedContinueWatchingForActions by remember { mutableStateOf<ContinueWatchingItem?>(null) }
@@ -1869,9 +1872,11 @@ internal fun MainAppContent(
                                     )
                                 },
                                 onLibraryPosterClick = { item ->
-                                    navController.navigate(
-                                        DetailRoute(type = item.type, id = item.id, title = item.name),
-                                    )
+                                    if (!com.nuvio.app.features.thor.ChannelPicking.handleTap(item.type, item.id, item.name, item.poster)) {
+                                        navController.navigate(
+                                            DetailRoute(type = item.type, id = item.id, title = item.name),
+                                        )
+                                    }
                                 },
                                 onLibraryPosterLongClick = { item, section ->
                                     openPosterActions(
@@ -2308,6 +2313,21 @@ internal fun MainAppContent(
             }
             }
 
+            channelPickerPreview?.let { preview ->
+                com.nuvio.app.features.thor.AddToChannelDialog(
+                    type = preview.type,
+                    id = preview.id,
+                    name = preview.name,
+                    poster = preview.poster,
+                    onDismiss = { channelPickerPreview = null },
+                    onFillChannel = { channelId ->
+                        channelPickerPreview = null
+                        com.nuvio.app.features.thor.ChannelPicking.start(channelId)
+                    },
+                )
+            }
+            com.nuvio.app.features.thor.ChannelPickingBanner()
+
             selectedPosterActionTarget?.let { posterActionTarget ->
                 key(posterActionTarget) {
                     val preview = posterActionTarget.preview
@@ -2343,6 +2363,13 @@ internal fun MainAppContent(
                                         else Res.string.home_download_movie,
                                     ),
                                     onSelected = { openPosterDownload(preview) },
+                                )
+                            } else null,
+                            if (com.nuvio.app.features.thor.ChannelPicking.fits(preview.type) && preview.id.isNotBlank()) {
+                                PosterZoomOverlayAction(
+                                    icon = Icons.Default.LiveTv,
+                                    label = "Add to channel",
+                                    onSelected = { channelPickerPreview = preview },
                                 )
                             } else null,
                             PosterZoomOverlayAction(

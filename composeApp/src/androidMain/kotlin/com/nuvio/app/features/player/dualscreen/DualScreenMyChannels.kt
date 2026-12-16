@@ -222,7 +222,7 @@ internal fun MyChannelsRow(
                     .size(width = 150.dp, height = 92.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .border(1.dp, accent.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
-                    .clickable { tap { newChannelWithName(onOpenChannel) } },
+                    .clickable { tap { newChannelWithName { id -> onOpenChannel(id); startAddingShows(id) } } },
             ) {
                 Icon(Icons.Rounded.Add, contentDescription = null, tint = accent)
                 Text(if (data.channels.isEmpty()) "Create your first channel" else "New channel", color = accent, fontSize = 12.sp)
@@ -284,12 +284,17 @@ private fun ChannelCard(channel: MyChannel, accent: Color, live: Boolean, onPlay
             Text(channel.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text("${channel.entries.size} titles · ${channel.order.label}", color = DualMuted, fontSize = 11.sp, maxLines = 1)
             Spacer(Modifier.weight(1f))
+            val empty = channel.entries.isEmpty()
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(accent).clickable(onClick = onPlay).padding(horizontal = 10.dp, vertical = 4.dp),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(accent)
+                    .clickable { if (empty) startAddingShows(channel.id) else onPlay() }
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color.Black, modifier = Modifier.size(14.dp))
-                Text(if (live) "On air" else "Watch", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Icon(if (empty) Icons.Rounded.Add else Icons.Rounded.PlayArrow, contentDescription = null, tint = Color.Black, modifier = Modifier.size(14.dp))
+                Text(if (empty) "Add shows" else if (live) "On air" else "Watch", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -388,7 +393,7 @@ private fun ChannelsList(
         }
     }
     Spacer(Modifier.height(6.dp))
-    SmallAction("New channel", Icons.Rounded.Add, accent) { tap { newChannelWithName { onOpenChannel(it) } } }
+    SmallAction("New channel", Icons.Rounded.Add, accent) { tap { newChannelWithName { onOpenChannel(it); startAddingShows(it) } } }
 
     Spacer(Modifier.height(18.dp))
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -489,8 +494,16 @@ private fun ChannelEditor(channel: MyChannel, accent: Color, tap: (() -> Unit) -
     }
 
     Spacer(Modifier.height(16.dp))
-    Text("Lineup (${channel.entries.size})", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-    Text("Open a show or movie on the top screen, then tap Add to channel on the dashboard.", color = DualMuted, fontSize = 12.sp)
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Text("Lineup (${channel.entries.size})", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        SmallAction("Add shows", Icons.Rounded.Add, accent, filled = channel.entries.isEmpty()) { tap { startAddingShows(channel.id) } }
+    }
+    Text(
+        "Add shows opens Search on the top screen: tap any show or movie (in Search, Home or Library) to add it, then Done. " +
+            "Or hold a poster anywhere and pick Add to channel.",
+        color = DualMuted,
+        fontSize = 12.sp,
+    )
     Spacer(Modifier.height(6.dp))
     channel.entries.forEach { entry ->
         Row(
@@ -563,4 +576,10 @@ private fun IconTap(icon: ImageVector, description: String, onClick: () -> Unit)
         tint = DualMuted,
         modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(6.dp).size(20.dp),
     )
+}
+
+/** Starts filling [channelId]: the top screen goes to Search, and tapping posters adds them. */
+internal fun startAddingShows(channelId: String) {
+    com.nuvio.app.features.thor.ChannelPicking.start(channelId)
+    DualScreenAppBridge.navigator?.openSection(DualScreenSection.Search)
 }

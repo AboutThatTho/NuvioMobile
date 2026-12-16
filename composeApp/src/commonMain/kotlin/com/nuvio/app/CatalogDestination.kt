@@ -38,6 +38,8 @@ internal object CatalogLaunchStore {
 }
 
 internal fun NuvioNavigator.openPreview(meta: MetaPreview) {
+    // Filling a channel: the tap adds the title to it instead of opening it.
+    if (com.nuvio.app.features.thor.ChannelPicking.handleTap(meta.type, meta.id, meta.name, meta.poster)) return
     val collection = ServerCatalog.collectionTarget(meta)
     if (collection == null) {
         navigate(DetailRoute(type = meta.type, id = meta.id, title = meta.name))
