@@ -113,6 +113,7 @@ object ThorLinkTv {
             }
         })
         io.execute { runServer() }
+        com.nuvio.tv.thor.avatar.AvatarStore.init(application)
     }
 
     private fun runServer() {
@@ -266,6 +267,8 @@ object ThorLinkTv {
                 client.name = message.optString("name", "Thor")
                 Log.i(TAG, "${client.name} connected (protocol ${message.optInt("v")})")
                 toast("${client.name} connected")
+                com.nuvio.tv.thor.avatar.AvatarStore.grantBadge("thor")
+                client.send(me())
                 player?.controller?.uiState?.value?.let { sendStatus(it, force = true) } ?: client.send(JSONObject().put("t", "closed"))
                 sendVolume()
             }
@@ -473,6 +476,19 @@ object ThorLinkTv {
         override fun run() {
             val state = player?.controller?.uiState?.value
             val time = timeline()
+            if (state != null && time != null) {
+                runCatching {
+                    com.nuvio.tv.thor.avatar.AvatarStore.onPlayback(
+                        playing = state.isPlaying && !state.isBuffering,
+                        key = state.currentVideoId ?: state.title.takeIf { it.isNotBlank() },
+                        positionMs = time.currentPosition,
+                        durationMs = time.duration,
+                        ended = state.playbackEnded,
+                        isEpisode = state.currentSeason != null && state.currentEpisode != null,
+                        showKey = if (state.currentSeason != null) (state.contentName ?: state.title) else null,
+                    )
+                }
+            }
             if (state != null && time != null && clients.isNotEmpty()) {
                 broadcast(JSONObject().put("t", "pos").put("pos", time.currentPosition).put("dur", time.duration).put("playing", state.isPlaying))
             }
@@ -482,6 +498,14 @@ object ThorLinkTv {
 
     init {
         main.postDelayed(positionTick, 1_000L)
+    }
+
+    /** The avatar and progress, for the Thor (shown on its screens). */
+    private fun me(): JSONObject = com.nuvio.tv.thor.avatar.AvatarStore.publicJson().put("t", "me")
+
+    fun onAvatarChanged() {
+        if (clients.isEmpty()) return
+        main.post { broadcast(me()) }
     }
 
     private fun skipLabel(type: String): String = when (type.lowercase()) {

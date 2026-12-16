@@ -102,6 +102,7 @@ fun PartyPanel(
                 )
             }
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+            state.party?.let { com.nuvio.tv.thor.avatar.PartyLounge(it) } // Nuvio TV Thor
             AnimatedContent(
                 targetState = state.party,
                 contentKey = { it != null },

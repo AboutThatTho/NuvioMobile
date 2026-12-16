@@ -357,7 +357,7 @@ class PartyRepository @Inject constructor(
                 val current = _playback.value ?: return
                 runCatching { channel?.send("state", encodePlayback(current)) }
             }
-            "status" -> decode(payload, PartyPresence.serializer())?.let(::applyStatus)
+            "status" -> { com.nuvio.tv.thor.avatar.PartyAvatars.seen(null, payload); decode(payload, PartyPresence.serializer())?.let(::applyStatus) } // Nuvio TV Thor
             "control" -> {
                 val hostOnly = (payload["host_only"] as? JsonPrimitive)?.booleanOrNull ?: return
                 if (party.hostOnly == hostOnly) return
@@ -395,6 +395,7 @@ class PartyRepository @Inject constructor(
         val left = leaves.keys.filter { it != party.memberId && it !in joins }
         presence -= left.toSet()
         joins.forEach { (key, value) ->
+            com.nuvio.tv.thor.avatar.PartyAvatars.seen(key, value.state) // Nuvio TV Thor
             if (key == party.memberId || key in presence) return@forEach
             val decoded = decode(value.state, PartyPresence.serializer()) ?: PartyPresence(memberId = key)
             presence[key] = decoded.copy(memberId = key)
@@ -676,7 +677,7 @@ class PartyRepository @Inject constructor(
         PartyApi.json.encodeToJsonElement(PartyPlayback.serializer(), playback).jsonObject
 
     private fun encodePresence(presence: PartyPresence): JsonObject =
-        PartyApi.json.encodeToJsonElement(PartyPresence.serializer(), presence).jsonObject
+        com.nuvio.tv.thor.avatar.PartyAvatars.withOwnAvatar(PartyApi.json.encodeToJsonElement(PartyPresence.serializer(), presence).jsonObject) // Nuvio TV Thor
 
     private fun <T> decode(element: JsonElement, serializer: KSerializer<T>): T? =
         runCatching { PartyApi.json.decodeFromJsonElement(serializer, element) }.getOrNull()

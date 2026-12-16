@@ -93,6 +93,7 @@ fun NuvioNavHost(
                 }
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
                 com.nuvio.tv.thor.ThorLinkTv.NavHook(navController) // Nuvio TV Thor
+                com.nuvio.tv.thor.avatar.AvatarOverlays() // Nuvio TV Thor
             }
         }
     }

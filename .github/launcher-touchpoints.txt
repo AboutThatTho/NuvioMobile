@@ -48,3 +48,6 @@ app/src/main/res/drawable-nodpi/*
 
 # Nuvio TV Thor (the AYN Thor link): one-line hooks into com.nuvio.tv.thor.*
 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerViewModel.kt
+app/src/main/java/com/nuvio/tv/core/party/PartyRepository.kt
+app/src/main/java/com/nuvio/tv/ui/screens/party/PartyPanel.kt
+launcher-manifest/build.gradle.kts
