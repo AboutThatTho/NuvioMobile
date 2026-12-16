@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -36,7 +38,7 @@ internal fun DrawScope.drawTeamWash(a: Color, b: Color, topLeft: Offset, size: S
     )
     drawRect(
         Brush.verticalGradient(
-            0f to Color.Black, 0.45f to Color.Black.copy(alpha = 0.7f), 1f to Color.Transparent,
+            0f to NuvioPrimitives.black, 0.45f to NuvioPrimitives.black.copy(alpha = 0.7f), 1f to Color.Transparent,
             startY = area.top, endY = area.bottom
         ),
         topLeft, size, blendMode = BlendMode.DstIn
