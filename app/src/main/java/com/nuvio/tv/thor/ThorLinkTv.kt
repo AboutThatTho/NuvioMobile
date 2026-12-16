@@ -308,6 +308,7 @@ object ThorLinkTv {
                     }.filter { it.first.isNotBlank() }
                 }.orEmpty()
                 com.nuvio.tv.thor.avatar.AvatarStore.creditRemote(message.optInt("minutes"), finished)
+                message.optJSONObject("body")?.let { handle(client, JSONObject().put("t", "nuvitarSave").put("body", it)) }
                 client.send(JSONObject().put("t", "nuvitarSyncAck").put("batch", message.optString("batch")))
                 client.send(me())
             }
@@ -321,7 +322,9 @@ object ThorLinkTv {
                 toast("Live TV setup copied from your Thor. Loading channels…")
             }
             "chatSettings" -> message.optJSONObject("settings")?.let { com.nuvio.tv.thor.chat.PartyChat.applyJson(it) }
-            "nuvitarSave" -> com.nuvio.tv.thor.avatar.Avatar3DLook.fromJson(message.optJSONObject("body"))?.let { look ->
+            "nuvitarSave" -> com.nuvio.tv.thor.avatar.Avatar3DLook.fromJson(message.optJSONObject("body"))
+                ?.takeIf { com.nuvio.tv.thor.avatar.NuvitarRewards.lookAllowed(it, com.nuvio.tv.thor.avatar.AvatarStore.profile.value) }
+                ?.let { look ->
                 val context = app ?: return@let
                 scope.launch {
                     val face = runCatching { com.nuvio.tv.thor.avatar.AvatarPortraits.get(context, look, com.nuvio.tv.thor.avatar.Framing.Head, 192) }.getOrNull()
