@@ -161,6 +161,8 @@ class PlayerViewModel @Inject constructor(
         scope = viewModelScope
     )
 
+    init { com.nuvio.tv.thor.ThorLinkTv.attachPlayer(this) } // Nuvio TV Thor
+
     init {
         controller.bindParty()
     }
@@ -317,6 +319,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        com.nuvio.tv.thor.ThorLinkTv.detachPlayer(this) // Nuvio TV Thor
         postPlayRecommendationController.stop()
         controller.onCleared()
         // Allow the trailer player to be re-created when returning to home screen.

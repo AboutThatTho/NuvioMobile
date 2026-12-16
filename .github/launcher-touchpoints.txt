@@ -45,3 +45,6 @@ assets/brand/*
 app/src/main/res/mipmap-*/*
 app/src/main/res/drawable/*
 app/src/main/res/drawable-nodpi/*
+
+# Nuvio TV Thor (the AYN Thor link): one-line hooks into com.nuvio.tv.thor.*
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerViewModel.kt

@@ -92,6 +92,7 @@ fun NuvioNavHost(
                     BackgroundTrailerLayer(controller = controller)
                 }
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+                com.nuvio.tv.thor.ThorLinkTv.NavHook(navController) // Nuvio TV Thor
             }
         }
     }

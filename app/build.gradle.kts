@@ -654,3 +654,4 @@ apply(from = rootProject.file("native/usenet/android.gradle.kts"))
 
 // Nuvio TV Launcher: our app id, version, update repository and libraries (see LAUNCHER_TOUCHPOINTS.md).
 apply(from = "launcher.gradle.kts")
+apply(from = "thor.gradle.kts") // Nuvio TV Thor: app id, version, update repository

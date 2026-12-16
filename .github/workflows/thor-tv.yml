@@ -1,0 +1,119 @@
+name: Build Nuvio TV Thor
+
+# Builds Nuvio TV Thor (Nuvio TV Launcher + the AYN Thor link) for the Shield and other Android TVs.
+# Every build is published twice:
+#   - as a versioned release (1.2.0-beta.6.thor.N) that the app's own updater offers, and
+#   - as the fixed "tv-latest" release, whose NuvioTVThor.apk link never changes (for the Downloader code).
+on:
+  push:
+    branches: [tv-thor]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thor-tv
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        run: |
+          base=$(tr -d '[:space:]' < .github/thor-tv/base-version)
+          if [[ "$base" == *-* ]]; then version="$base.thor.$GITHUB_RUN_NUMBER"; else version="$base-thor.$GITHUB_RUN_NUMBER"; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "THOR_TV_VERSION=$version" >> "$GITHUB_ENV"
+          echo "THOR_TV_BUILD=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          echo "Building Nuvio TV Thor $version" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android NDK
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;29.0.14206865"
+
+      - name: Fetch the Usenet native sidecars
+        run: |
+          python3 native/usenet/scripts/fetch_prebuilts.py
+          python3 native/usenet/scripts/check_prebuilts.py
+
+      - name: App keys and name
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          : > local.properties
+          if [ -n "$TMDB_API_KEY" ]; then printf 'TMDB_API_KEY=%s\n' "$TMDB_API_KEY" >> local.properties; fi
+          cp local.properties local.dev.properties
+          # Its own name on the TV, so it's easy to tell apart from the launcher it's built on.
+          sed -i 's#<string name="app_name">Nuvio TV Launcher</string>#<string name="app_name">Nuvio TV Thor</string>#' app/src/main/res/values/strings.xml
+          grep -n '"app_name"' app/src/main/res/values/strings.xml
+
+      - name: Signing (the same key every build, so updates install over each other)
+        run: |
+          {
+            echo "NUVIO_RELEASE_STORE_FILE=$GITHUB_WORKSPACE/.github/thor-tv/thor.keystore"
+            echo "NUVIO_RELEASE_KEY_ALIAS=androiddebugkey"
+            echo "NUVIO_RELEASE_KEY_PASSWORD=android"
+            echo "NUVIO_RELEASE_STORE_PASSWORD=android"
+          } >> "$GITHUB_ENV"
+
+      - name: Give the build headroom
+        run: |
+          sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          free -h
+
+      - name: Build the APKs
+        timeout-minutes: 70
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+            -Pkotlin.daemon.jvmargs="-Xmx6144m" 2>&1 | tee build.log
+
+      - name: Show compile errors
+        if: failure()
+        run: grep -E "^e: |error:|What went wrong" -A3 build.log | head -80 || true
+
+      - name: Collect the APKs
+        run: |
+          mkdir -p out
+          for f in $(find app/build/outputs/apk/full/release -name "*.apk"); do cp "$f" "out/$(basename "$f")"; done
+          cp out/app-full-universal-release.apk out/NuvioTVThor.apk
+          ls -la out
+
+      - name: Publish this version (for the in-app updater)
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          printf 'Nuvio TV Thor %s: Nuvio TV Launcher with the AYN Thor link.\n\nBuilt from %s.\n' "$v" "$GITHUB_SHA" > notes.md
+          gh release create "$v" out/app-full-*.apk --target "$GITHUB_SHA" --title "Nuvio TV Thor $v" --notes-file notes.md --prerelease --latest=false
+          # Keep the last five versions.
+          gh release list --limit 100 --json tagName,createdAt -q 'sort_by(.createdAt) | reverse | .[].tagName' | grep -E '[.-]thor\.[0-9]+$' | tail -n +6 | while read -r old; do
+            gh release delete "$old" --yes --cleanup-tag || true
+          done
+
+      - name: Publish the fixed download link
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          printf 'Nuvio TV Thor %s, for the Shield and other Android TVs.\n\nAlways the newest build: https://github.com/%s/releases/download/tv-latest/NuvioTVThor.apk\n' "$v" "$GITHUB_REPOSITORY" > latest.md
+          if gh release view tv-latest >/dev/null 2>&1; then
+            gh release upload tv-latest out/NuvioTVThor.apk --clobber
+            gh release edit tv-latest --title "Nuvio TV Thor (latest: $v)" --notes-file latest.md --latest=false
+          else
+            gh release create tv-latest out/NuvioTVThor.apk --title "Nuvio TV Thor (latest: $v)" --notes-file latest.md --latest=false
+          fi
