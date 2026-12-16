@@ -344,7 +344,8 @@ internal fun CastStageHost() {
     val playerState by DualScreenBridge.state.collectAsState()
     val features by DualScreenSettings.features.collectAsState()
     val minimized by CastStageUi.minimized.collectAsState()
-    val pictureSync = DualScreenSettings.Feature.CastMirror in features
+    // Nuvio TV Thor sends its picture back, so faces and lights work without Picture Sync.
+    val pictureSync = DualScreenSettings.Feature.CastMirror in features || (cast.casting && ThorCast.isLink())
     val state = playerState ?: ThorCast.nowPlaying()
     val visible = cast.casting && state != null && DualScreenSettings.Feature.CastStage in features
 
@@ -667,7 +668,7 @@ private fun EpisodesPage(state: DualScreenPlayerState, look: CastLook) {
                 Text("S${ep.season} E${ep.episode} · ${ep.title}", color = look.text, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 360.dp))
                 Pill("Play on TV now", Icons.Rounded.PlayArrow, look, filled = true) {
                     confirm = null
-                    DualScreenBridge.actions?.playEpisode(ep.videoId)
+                    ThorCast.actionsFor(DualScreenBridge.actions)?.playEpisode(ep.videoId)
                     NuvioToastController.show("Finding a source for S${ep.season} E${ep.episode}…", 2_500L)
                 }
                 Pill("Cancel", null, look) { confirm = null }
@@ -871,7 +872,7 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
                     tap {
                         when {
                             state.liveChannelKey != null -> LastChannel.previous?.let { actions?.switchLiveChannel(it) }
-                            previousEpisode != null -> DualScreenBridge.actions?.playEpisode(previousEpisode.videoId)
+                            previousEpisode != null -> actions?.playEpisode(previousEpisode.videoId)
                         }
                     }
                 }
@@ -1277,12 +1278,14 @@ private fun SubtitleChoices(cast: CastUi, state: DualScreenPlayerState, look: Ca
     val delay by CastSubtitles.delayMs.collectAsState()
     val text = cast.tracks.filter { it.type == "TEXT" }
     val active = cast.activeTrackIds.toSet()
-    val sendable = state.subtitleTracks.count { it.url != null }
+    val link = ThorCast.isLink()
+    val sendable = if (link) 0 else state.subtitleTracks.count { it.url != null }
     val onTv = ThorCast.castSubtitleKeys.size
 
     if (text.isEmpty()) {
         Text(
             when {
+                link -> "No subtitles on the TV for this yet. Nuvio TV Thor lists the video's own subtitles and your subtitle add-ons as soon as it finds them."
                 sendable > 0 -> "$sendable subtitle${if (sendable == 1) "" else "s"} from your add-ons can go to the TV."
                 state.subtitleTracks.isNotEmpty() -> "This source only has subtitles built into the file, which the TV's player can't show. Subtitles from add-ons (like OpenSubtitles) can be sent instead: install one, or pick another source."
                 else -> "No subtitles found for this yet. Subtitle add-ons (like OpenSubtitles) give the TV something to show."
@@ -1318,12 +1321,18 @@ private fun SubtitleChoices(cast: CastUi, state: DualScreenPlayerState, look: Ca
     ToggleRow("On when muted", "Muting the TV turns subtitles on, unmuting turns them off", style.autoOnMute, look) {
         CastSubtitles.setStyle(style.copy(autoOnMute = !style.autoOnMute))
     }
-    SectionLabel("Sync" + if (delay != 0) "  ·  ${if (delay > 0) "+" else ""}${"%.1f".format(delay / 1000f)} s" else "", look)
+    SectionLabel("Sync" + if (!link && delay != 0) "  ·  ${if (delay > 0) "+" else ""}${"%.1f".format(delay / 1000f)} s" else "", look)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
-        Pill("Earlier", null, look) { CastSubtitles.setDelay(delay - 500) }
-        Pill("Later", null, look) { CastSubtitles.setDelay(delay + 500) }
-        if (delay != 0) Pill("Reset", null, look) { CastSubtitles.setDelay(0) }
-        if (onTv > 0) Pill("Apply", null, look, filled = true) { ThorCast.reloadOnTv() }
+        if (link) {
+            // Nuvio TV Thor moves its subtitles live.
+            Pill("Earlier", null, look) { ThorCast.actionsFor(DualScreenBridge.actions)?.nudgeSubtitleDelay(-250) }
+            Pill("Later", null, look) { ThorCast.actionsFor(DualScreenBridge.actions)?.nudgeSubtitleDelay(250) }
+        } else {
+            Pill("Earlier", null, look) { CastSubtitles.setDelay(delay - 500) }
+            Pill("Later", null, look) { CastSubtitles.setDelay(delay + 500) }
+            if (delay != 0) Pill("Reset", null, look) { CastSubtitles.setDelay(0) }
+            if (onTv > 0) Pill("Apply", null, look, filled = true) { ThorCast.reloadOnTv() }
+        }
     }
 }
 
@@ -1332,7 +1341,7 @@ private fun AudioChoices(cast: CastUi, state: DualScreenPlayerState, actions: Du
     val audio = cast.tracks.filter { it.type == "AUDIO" }
     if (audio.isEmpty()) {
         Text(
-            "The TV's player only lists audio tracks for HLS / DASH streams. For another language (an English dub, say), pick another source.",
+            if (ThorCast.isLink()) "This source has one audio track. For another language (an English dub, say), pick another source." else "The TV's player only lists audio tracks for HLS / DASH streams. For another language (an English dub, say), pick another source.",
             color = look.muted,
             fontSize = 13.sp,
         )
@@ -1429,6 +1438,7 @@ private fun LightChoices(look: CastLook) {
         "Room lights",
         when {
             lights.lights.isEmpty() -> "Set up WiZ and Smart Life lights"
+            ThorCast.isLink() -> "Nuvio TV Thor sends its picture: lights around the TV follow it; room lights dim while playing, come up on pause"
             pictureSync -> "Lights around the TV follow the picture; room lights dim while playing, come up on pause"
             else -> "Lights take the colours of what's on (turn on Picture Sync to follow the picture); room lights dim while playing"
         },

@@ -157,6 +157,25 @@ internal object Ambilight {
 
     private val sampleRunnable = Runnable { sample() }
 
+    /** A picture from elsewhere (the TV, over the Thor Link): treated like the Thor's own video. */
+    fun feedExternal(frame: Bitmap) {
+        val ambientMode = DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode)
+        if (!(enabled.value || externalDemand || ambientMode || glowEverywhere)) return
+        if (running) return // the Thor's own player is being read (Picture Sync)
+        externalUntil = android.os.SystemClock.elapsedRealtime() + 1_500L
+        process(frame, "the TV (Thor Link)", 1)
+    }
+
+    private var externalUntil = 0L
+
+    /** The TV stopped sending pictures: let the lights go back to normal. */
+    fun clearExternal() {
+        if (running) return
+        mutableColors.value = null
+        mutableAmbientStrip.value = null
+        if (!RingEffects.running && !RadioRings.running) JoystickLights.restore()
+    }
+
     private fun scheduleNext() {
         // Menus change slowly; videos get the full rate.
         // A video: about 25 times a second, so the lights keep up with the picture. Menus: slower.

@@ -82,6 +82,12 @@ data class DualScreenPlayerState(
     val episodes: List<DualScreenEpisode> = emptyList(),
     /** Intro / recap / credits parts, for the remote's timeline. */
     val markers: List<DualScreenMarker> = emptyList(),
+    /** What this is, for handing it to another Nuvio (the TV app): the title's id and type, this episode's id. */
+    val metaId: String? = null,
+    val metaType: String? = null,
+    val videoId: String? = null,
+    val posterUrl: String? = null,
+    val sourceName: String? = null,
 )
 
 data class DualScreenEpisode(

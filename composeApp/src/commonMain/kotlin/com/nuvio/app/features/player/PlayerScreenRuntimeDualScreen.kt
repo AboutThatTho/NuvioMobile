@@ -263,6 +263,11 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         },
         seasonNumber = season,
         episodeNumber = episode,
+        metaId = args.parentMetaId.takeIf { it.isNotBlank() },
+        metaType = args.parentMetaType.takeIf { it.isNotBlank() },
+        videoId = activeVideoId,
+        posterUrl = args.poster,
+        sourceName = args.providerName.takeIf { it.isNotBlank() },
         markers = skipIntervals.map { interval ->
             DualScreenMarker(
                 startMs = (interval.startTime * 1000).toLong(),

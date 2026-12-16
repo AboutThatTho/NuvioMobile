@@ -85,7 +85,7 @@ internal object OnScreenCast {
         override fun run() {
             if (!watching || !DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) return
             main.postDelayed(this, INTERVAL_MS)
-            val state = DualScreenBridge.state.value ?: return
+            val state = DualScreenBridge.state.value ?: ThorCast.nowPlaying()?.takeIf { ThorCast.isLink() } ?: return
             if (busy || state.liveChannelKey != null) return
             val cast = state.cast.filter { !it.photoUrl.isNullOrBlank() }.take(16)
             if (cast.isEmpty()) {
@@ -104,16 +104,18 @@ internal object OnScreenCast {
                 }
                 return
             }
-            if (!state.isPlaying && mutablePeople.value.isNotEmpty()) {
+            val playing = if (ThorCast.isLink()) ThorCast.tvPlaying() else state.isPlaying
+            if (!playing && mutablePeople.value.isNotEmpty()) {
                 busy = false
                 return
             }
-            Ambilight.captureVideo(640) { frame ->
+            val capture: (Int, (android.graphics.Bitmap?) -> Unit) -> Unit = if (ThorCast.isLink()) ThorLink::snapshot else Ambilight::captureVideo
+            capture(640) { frame ->
                 if (frame == null) {
                     busy = false
                     Log.w(TAG, "No video frame (protected video, or no picture yet)")
                     mutableStatus.value = "Can't read the picture"
-                    return@captureVideo
+                    return@capture
                 }
                 worker.post {
                     try {
