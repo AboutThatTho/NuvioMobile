@@ -59,9 +59,9 @@ dependencies {
     add("implementation", project(":launcher-manifest"))
     add("fullImplementation", "com.github.MuntashirAkon:libadb-android:3.0.0")
     add("fullImplementation", "org.bouncycastle:bcprov-jdk15to18:1.78")
-    // 3D avatars.
-    add("implementation", "com.google.android.filament:filament-android:1.81.2")
-    add("implementation", "com.google.android.filament:gltfio-android:1.81.2")
+    // 3D avatars. (1.76+ needs compileSdk 37.)
+    add("implementation", "com.google.android.filament:filament-android:1.75.1")
+    add("implementation", "com.google.android.filament:gltfio-android:1.75.1")
     add("testImplementation", "org.robolectric:robolectric:4.17")
     add("testImplementation", "net.sf.kxml:kxml2:2.3.0")
 }

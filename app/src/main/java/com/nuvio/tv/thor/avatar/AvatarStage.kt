@@ -27,8 +27,7 @@ import com.google.android.filament.Engine
 import com.google.android.filament.EntityManager
 import com.google.android.filament.IndirectLight
 import com.google.android.filament.LightManager
-import com.google.android.filament.PBRNeutralToneMapper
-import com.google.android.filament.PixelBufferDescriptor
+import com.google.android.filament.ToneMapper
 import com.google.android.filament.Renderer
 import com.google.android.filament.Scene
 import com.google.android.filament.SwapChain
@@ -276,9 +275,9 @@ class AvatarStage private constructor(
         view.scene = scene
         view.camera = camera
         view.blendMode = View.BlendMode.TRANSLUCENT
-        grading = ColorGrading.Builder().toneMapper(PBRNeutralToneMapper()).build(engine)
+        grading = ColorGrading.Builder().toneMapper(ToneMapper.PBRNeutralToneMapper()).build(engine)
         view.colorGrading = grading
-        renderer.clearOptions = Renderer.ClearOptions(0.0, 0.0, 0.0, 0.0, 0, true, true)
+        renderer.clearOptions = Renderer.ClearOptions().apply { clearColor = doubleArrayOf(0.0, 0.0, 0.0, 0.0); clear = true }
         ibl = IndirectLight.Builder().irradiance(1, floatArrayOf(0.9f, 0.9f, 0.95f)).intensity(30_000f).build(engine)
         scene.indirectLight = ibl
         LightManager.Builder(LightManager.Type.DIRECTIONAL)
@@ -403,7 +402,7 @@ class AvatarStage private constructor(
                         renderer.render(view)
                         renderer.readPixels(
                             0, 0, width, height,
-                            PixelBufferDescriptor(buffer, Texture.Format.RGBA, Texture.Type.UBYTE, 1, 0, 0, width, Handler(Looper.getMainLooper()), done),
+                            Texture.PixelBufferDescriptor(buffer, Texture.Format.RGBA, Texture.Type.UBYTE, 1, 0, 0, width, Handler(Looper.getMainLooper()), done),
                         )
                         renderer.endFrame()
                         engine.flush()
