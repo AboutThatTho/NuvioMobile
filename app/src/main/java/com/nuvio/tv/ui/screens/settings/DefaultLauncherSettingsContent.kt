@@ -95,6 +95,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val menuShape = rememberAppTileShape(menu = true)
     val nameMode = rememberAppNameMode()
     val rowSize = rememberAppsRowSize()
+    remember(context) { com.nuvio.tv.core.apps.AppsRowOrientation.ensureLoaded(context) }
+    val rowOrientation by com.nuvio.tv.core.apps.AppsRowOrientation.value.collectAsState()
     // Which tile style is being picked: false the Home row, true the Apps page and panel; null none.
     var pickingStyleFor by remember { mutableStateOf<Boolean?>(null) }
     AppsRowBackdropStore.ensureLoaded(context)
@@ -205,6 +207,20 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             selected = rowSize,
             optionLabel = { it.label() },
             onSelect = { AppsRowSize.set(context, it) }
+        )
+        // Landscape or portrait tiles, apart from the posters' landscape mode.
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_row_orientation),
+            icon = Icons.Default.ViewModule,
+            description = stringResource(R.string.launcher_settings_row_orientation_desc),
+            options = com.nuvio.tv.core.apps.AppsRowOrientation.values().toList(),
+            selected = rowOrientation,
+            optionLabel = {
+                stringResource(
+                    if (it.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
+                )
+            },
+            onSelect = { com.nuvio.tv.core.apps.AppsRowOrientation.set(context, it) }
         )
         PageChoice(
             label = stringResource(R.string.launcher_settings_app_background),
