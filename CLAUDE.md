@@ -12,7 +12,7 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 
 ## Reuse before writing
 - Before writing a helper or component, grep `docs/HELPERS.md` (every shared helper, one line each). Use what's there; extend it with a parameter rather than copying it.
-- UI follows `docs/THEME.md`: Nuvio's theme for everything, the launcher menu style (`LauncherMenuDialog` + `LauncherRow`) for every menu of actions, `NuvioDialog` for other dialogs. No colour, size or font literals in screens.
+- UI follows `docs/THEME.md`: Nuvio's stock theme for everything, no exceptions, Nuvio's menus (`NuvioMenuDialog` + `NuvioMenuRow`) for every menu of actions, `NuvioDialog` for other dialogs. No colour, size or font literals in screens.
 - A new shared helper gets a one-line KDoc (that's what HELPERS.md shows).
 - Delete code your change made unused. Don't leave old and new side by side.
 
