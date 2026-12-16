@@ -416,6 +416,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicAccountRepository.kt`: MusicAccountPlaylist, MusicAccountArtist, MusicAccountRepository
 - `MusicAccountScreen.kt`: MusicAccountScreen()
 - `MusicAddons.kt`: MusicAddonConfig, MusicAddonOption, MusicAddonSetting, MusicAddonManifest, MusicAddonTrack, MusicAddonStream, MusicAddonSearchHit, resolvedMimeType(), MusicAddonClient, MusicAddonRegistry, +1
+- `MusicArtColors.kt`: MusicArtColors
 - `MusicComponents.kt`: musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, MusicArtwork(), MusicCard(), MusicShelfRow(), +12
 - `MusicCurator.kt`: MusicCuratedMix, MusicCuratedFeed, MusicRelease, MusicRelatedArtist, MusicCuration, MusicCurator
 - `MusicDetailScreen.kt`: MusicDetailScreen()
@@ -449,6 +450,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
 - `MusicListeningStore.kt`: MusicTrackListen, MusicArtistListen, MusicListeningStore
 - `MusicLocalScreen.kt`: MusicLocalScreen()
+- `MusicLook.kt`: MusicLook
 - `MusicLosslessOutput.kt`: MusicLosslessOutput
 - `MusicLyricsRepository.kt`: MusicLyricsRepository
 - `MusicLyricsViewModel.kt`: MusicLyricsViewModel
