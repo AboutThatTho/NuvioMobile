@@ -2,18 +2,6 @@ package com.nuvio.tv.livetv.ui
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.Pin
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.VisibilityOff
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
@@ -118,8 +106,7 @@ internal fun BackupChannelMenu(
             val canRestart = viewModel.canWatchFromStart(channel)
             val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(program, channel)
             val from = playlistNames[channel.sourceId] ?: channel.sourceName
-            val I = androidx.compose.material.icons.Icons.Default
-            com.nuvio.tv.ui.components.LauncherMenuDialog(
+            com.nuvio.tv.ui.components.NuvioMenuDialog(
                 title = "${channel.number}  ${channel.name}",
                 onDismiss = onDismiss,
                 details = {
@@ -132,18 +119,18 @@ internal fun BackupChannelMenu(
                 }
             ) {
                 if (!playing || canRestart) MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true)
-                if (!playing) MenuItem(stringResource(R.string.iptv_menu_switch_to_this_copy), I.SwapHoriz, Modifier.focusRequester(first), onClick = onSwitch)
+                if (!playing) MenuItem(stringResource(R.string.iptv_menu_switch_to_this_copy), Modifier.focusRequester(first), onClick = onSwitch)
                 if (canRestart) {
-                    MenuItem(viewModel.restartLabel(channel), I.Replay, if (playing) Modifier.focusRequester(first) else Modifier) {
+                    MenuItem(viewModel.restartLabel(channel), if (playing) Modifier.focusRequester(first) else Modifier) {
                         if (viewModel.watchFromStart(channel)) onRestarted() else onDismiss()
                     }
                 }
                 if (bell != null) {
                     MenuHeader(stringResource(R.string.iptv_gx_h_this_show))
-                    MenuItem(bell.label, I.NotificationsActive, onClick = { bell.toggle(); onDismiss() })
+                    MenuItem(bell.label, onClick = { bell.toggle(); onDismiss() })
                 }
                 MenuHeader(stringResource(R.string.iptv_gx_h_record), first = playing && !canRestart)
-                MenuItem(recordLabel, I.FiberManualRecord, if (playing && !canRestart) Modifier.focusRequester(first) else Modifier) {
+                MenuItem(recordLabel, if (playing && !canRestart) Modifier.focusRequester(first) else Modifier) {
                     when {
                         recordingNow -> viewModel.toggleRecording(channel)
                         program != null -> viewModel.toggleScheduled(channel, program)
@@ -153,29 +140,29 @@ internal fun BackupChannelMenu(
                     onDismiss()
                 }
                 if (program != null && seriesLabel != null) {
-                    MenuItem(seriesLabel, I.VideoLibrary) {
+                    MenuItem(seriesLabel) {
                         LiveTvNotice.show(viewModel.toggleSeries(channel, program))
                         onDismiss()
                     }
                 }
                 if (program != null && seriesLabel == recordSeriesText) {
-                    MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only), I.NewReleases) {
+                    MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
                         LiveTvNotice.show(viewModel.toggleSeries(channel, program, newOnly = true))
                         onDismiss()
                     }
                 }
-                MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), I.Schedule, onClick = { step = "manual" })
+                MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), onClick = { step = "manual" })
                 MenuHeader(stringResource(R.string.iptv_gx_h_favorites_groups))
-                MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite), I.Star) {
+                MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite)) {
                     viewModel.toggleFavorite(channel)
                     onDismiss()
                 }
-                MenuItem(stringResource(R.string.iptv_menu_copy_to_group), I.ContentCopy, onClick = { step = "copy" })
+                MenuItem(stringResource(R.string.iptv_menu_copy_to_group), onClick = { step = "copy" })
                 MenuHeader(stringResource(R.string.iptv_gx_h_edit_channel))
-                MenuItem(stringResource(R.string.iptv_menu_rename_channel), I.Edit, onClick = { step = "rename" })
-                MenuItem(stringResource(R.string.iptv_menu_change_channel_number), I.Pin, onClick = { step = "number" })
+                MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = { step = "rename" })
+                MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = { step = "number" })
                 val hiddenNotice = stringResource(R.string.iptv_backup_menu_hidden, channel.name)
-                MenuItem(stringResource(R.string.iptv_menu_hide_channel), I.VisibilityOff) {
+                MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
                     viewModel.hideChannel(channel)
                     LiveTvNotice.show(hiddenNotice)
                     onDismiss()
