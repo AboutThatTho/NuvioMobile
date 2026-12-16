@@ -131,6 +131,7 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
             label = track.label.ifBlank { track.language ?: "Track ${track.index + 1}" },
             detail = track.language?.takeIf { it.isNotBlank() && !track.label.contains(it, ignoreCase = true) },
             selected = track.index == selectedAudio,
+            language = track.language?.takeIf { it.isNotBlank() },
         )
     }
 
@@ -151,6 +152,7 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
                 "Forced".takeIf { track.isForced },
             ).joinToString(" · "),
             selected = addonSelectedId == null && track.index == selectedBuiltIn,
+            language = track.language?.takeIf { it.isNotBlank() },
         )
     }
     val addon = visibleAddonSubtitles.map { sub ->
@@ -363,6 +365,11 @@ private fun PlayerScreenRuntime.dualScreenActions(): DualScreenPlayerActions {
         override fun nudgeSubtitleDelay(deltaMs: Int) {
             val next = (runtime.subtitleDelayMs + deltaMs).coerceIn(SUBTITLE_DELAY_MIN_MS, SUBTITLE_DELAY_MAX_MS)
             runtime.setSubtitleDelay(next)
+        }
+
+        override fun handoffLaunch(): PlayerLaunch? {
+            val stored = runtime.args.launchId?.let { PlayerLaunchStore.get(it) } ?: return null
+            return runtime.currentLaunch(stored)
         }
 
         override fun setLocalMuted(muted: Boolean) {

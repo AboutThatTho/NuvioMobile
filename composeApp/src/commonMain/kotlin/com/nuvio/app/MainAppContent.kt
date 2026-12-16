@@ -1717,6 +1717,14 @@ internal fun MainAppContent(
                         }
                     }
 
+                    override fun openPlayer(launch: PlayerLaunch) {
+                        val id = PlayerLaunchStore.put(launch)
+                        navController.navigate(PlayerRoute(launchId = id, title = launch.title)) {
+                            if (navController.currentRoute is PlayerRoute) popUpTo<PlayerRoute> { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+
                     override fun playLiveChannel(key: String) {
                         val channel = com.nuvio.app.features.livetv.ui.LiveTvViewState.list.value.visible.firstOrNull { it.key == key }
                             ?: return

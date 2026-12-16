@@ -1064,10 +1064,13 @@ private fun CastStrip(accent: Color, tap: (() -> Unit) -> Unit) {
     val device = cast.deviceName
     val message = cast.message
     if (device == null && message == null && !cast.connecting) return
+    // Linked to Nuvio TV Thor and playing here: swipe up on this strip to send it to the TV.
+    val canThrow = device != null && !cast.casting && !cast.connecting && ThorCast.isLink()
     Spacer(Modifier.height(8.dp))
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
+            .handoffSwipe(up = true, enabled = canThrow) { ThorCast.loadCurrent() }
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(if (cast.casting) accent.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.06f))
@@ -1080,6 +1083,7 @@ private fun CastStrip(accent: Color, tap: (() -> Unit) -> Unit) {
                 text = when {
                     cast.connecting -> "Connecting to TV…"
                     cast.casting -> "Playing on $device"
+                    canThrow -> "Swipe up to watch on $device"
                     device != null -> "Connected to $device"
                     else -> "Casting"
                 },

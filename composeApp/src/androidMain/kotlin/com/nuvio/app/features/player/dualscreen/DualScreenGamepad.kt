@@ -152,6 +152,13 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
         )
         add(
             MoreEntry(
+                "One player while on the TV",
+                Icons.Rounded.Cast,
+                if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnePlayer)) "On" else "Off",
+            ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.OnePlayer) },
+        )
+        add(
+            MoreEntry(
                 "Ambilight while casting",
                 Icons.Rounded.LightMode,
                 if (DualScreenSettings.isOn(DualScreenSettings.Feature.CastMirror)) "On" else "Off",

@@ -124,6 +124,12 @@ interface DualScreenPlayerActions {
     /** Changes to another Live TV channel in place, keeping the player open. */
     fun switchLiveChannel(key: String)
 
+    /**
+     * What's playing, as a launch that can reopen it here later (the Thor Link take-back): the same
+     * source, episode and settings, with the current position.
+     */
+    fun handoffLaunch(): com.nuvio.app.features.player.PlayerLaunch? = null
+
     /** Local playback controls used while the picture is cast to a TV. */
     fun setLocalMuted(muted: Boolean) {}
     fun setLocalPlaying(playing: Boolean) {}
@@ -182,6 +188,9 @@ interface DualScreenAppNavigator {
 
     /** Starts a title's source search (My Channels and Up Next), in place of the player if one is open. */
     fun openStreams(launch: com.nuvio.app.features.streams.StreamLaunch)
+
+    /** Opens the player straight on a source (taking a movie back from the TV). */
+    fun openPlayer(launch: com.nuvio.app.features.player.PlayerLaunch) {}
 }
 
 /** A title whose page is open on the main screen. */

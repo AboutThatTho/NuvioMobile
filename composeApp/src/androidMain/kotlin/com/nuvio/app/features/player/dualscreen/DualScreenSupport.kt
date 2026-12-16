@@ -76,6 +76,8 @@ internal object DualScreenSettings {
         VividColors("vivid_colors", "Vivid colours", true),
         FourDLighting("fourd_lighting", "4D lighting", true),
         AdaptiveRings("adaptive_rings", "Room-aware rings", true),
+        // Thor Link 2.0: while Nuvio TV Thor plays, the Thor closes its own player (one player at a time).
+        OnePlayer("one_player", "One player while on the TV", true),
     }
 
     private val featureFlows = Feature.entries.associateWith { MutableStateFlow(it.default) }

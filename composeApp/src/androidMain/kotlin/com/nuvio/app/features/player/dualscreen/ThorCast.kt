@@ -265,6 +265,45 @@ internal object ThorCast {
 
     fun attach(host: AppCompatActivity) {
         appContext = host.applicationContext
+        main.removeCallbacks(autoJoin)
+        main.postDelayed(autoJoin, 2_500L)
+    }
+
+    /**
+     * Thor Link 2.0: when the app opens, quietly link to the TV used last. If it's playing, the Thor
+     * follows it (remote and stage) without starting anything here; if it's idle, it's one tap to send.
+     */
+    private var autoJoinTv: CastTv? = null
+    private val autoJoin = Runnable {
+        if (!DualScreenSettings.isOn(Feature.OnePlayer) || linkTv != null || channel != null) return@Runnable
+        val tv = ThorLinkIdentity.lastTv() ?: return@Runnable
+        autoJoinTv = tv
+        connectLink(tv, quiet = true)
+    }
+
+    /** The TV the link is connected to (protocol 2 needs to know which one has the movie). */
+    fun linkedTv(): CastTv? = linkTv
+
+    /** A one-line note on the remote and stage. */
+    fun note(text: String) = mutableUi.update { it.copy(message = text) }
+
+    private var afterLinkOpen: (() -> Unit)? = null
+
+    /** Moves the link to another Nuvio TV Thor and runs [then] once it's open (moving a movie between TVs). */
+    fun switchLinkTo(tv: CastTv, then: () -> Unit) {
+        main.removeCallbacks(linkRejoinAttempt)
+        main.removeCallbacks(linkRejoinAttemptAgain)
+        ThorLink.close(silent = true)
+        linkTv = tv
+        device = tv
+        loadAfterConnect = false
+        afterLinkOpen = then
+        mutableUi.update { it.copy(deviceName = tv.name, message = "Moving to ${tv.name}…") }
+        ThorLink.connect(tv.host, tv.port, linkListener) { error ->
+            if (linkTv?.id != tv.id) return@connect
+            afterLinkOpen = null
+            ThorHandoff.onPlayFailed(tv, null, "couldn't reach it (${error.javaClass.simpleName})")
+        }
     }
 
     fun detach(host: AppCompatActivity) = Unit
@@ -361,6 +400,10 @@ internal object ThorCast {
                             )
                         }
                         Log.i(TAG, "Found ${tv.name} (${tv.model}) at ${tv.host}:${tv.port}")
+                        if (autoJoinTv?.id == tv.id && linkTv == null && channel == null) {
+                            autoJoinTv = null
+                            connectLink(tv, quiet = true)
+                        }
                         mutableUi.update { ui ->
                             // Nuvio TV Thor first: it can do everything Chromecast can't.
                             ui.copy(devices = (ui.devices.filterNot { it.id == tv.id } + tv).sortedWith(compareBy({ it.kind != "nuvio" }, { it.name.lowercase() })))
@@ -425,6 +468,11 @@ internal object ThorCast {
 
     fun connect(tv: CastTv) {
         if (tv.kind == "nuvio") {
+            if (ThorHandoff.machine.state is com.nuvio.thorlink.HandoffState.OnTv && linkTv != null && linkTv?.id != tv.id) {
+                closePicker()
+                ThorHandoff.moveTo(tv)
+                return
+            }
             connectLink(tv)
             return
         }
@@ -783,6 +831,13 @@ internal object ThorCast {
     }
 
     fun stopCasting(continueOnThor: Boolean = false) {
+        if (linkTv != null && ThorHandoff.machine.state !is com.nuvio.thorlink.HandoffState.Local) {
+            val detached = ThorHandoff.machine.state is com.nuvio.thorlink.HandoffState.Detached
+            if (continueOnThor) ThorHandoff.takeBack(currentTvPositionMs(), tvPlaying) else ThorHandoff.stop()
+            // Out of touch with the TV: nothing will come back from it, so tidy up now.
+            if (detached) endLink(null, quiet = true)
+            return
+        }
         if (linkTv != null) {
             // The TV closes its player; the link stays up so the next cast is instant.
             val position = currentTvPositionMs()
@@ -1122,41 +1177,106 @@ internal object ThorCast {
         return state.videoId == null || state.videoId == tvVideo
     }
 
-    private fun connectLink(tv: CastTv) {
-        closePicker()
+    private fun connectLink(tv: CastTv, quiet: Boolean = false) {
+        if (!quiet) closePicker()
         if (channel != null) disconnect(silent = true)
         if (linkTv != null && linkTv?.id != tv.id) endLink(null, quiet = true)
         linkTv = tv
         device = tv
-        loadAfterConnect = nowPlaying() != null
-        mutableUi.update { it.copy(connecting = true, deviceName = tv.name, message = null) }
+        ThorHandoff.know(tv)
+        loadAfterConnect = !quiet && nowPlaying() != null
+        if (!quiet) mutableUi.update { it.copy(connecting = true, deviceName = tv.name, message = null) }
         ThorLink.connect(tv.host, tv.port, linkListener) { error ->
             if (linkTv?.id != tv.id) return@connect
             if (mutableUi.value.reconnecting) return@connect // keep trying (rejoin)
             linkTv = null
             device = null
+            if (quiet) {
+                // The TV may have a new address: look for it on the Wi-Fi for a little while.
+                if (autoJoinTv?.id == tv.id) {
+                    startDiscovery()
+                    main.postDelayed({ if (autoJoinTv?.id == tv.id) { autoJoinTv = null; if (!mutableUi.value.picking) stopDiscovery() } }, 15_000L)
+                }
+                return@connect
+            }
             mutableUi.update {
                 it.copy(connecting = false, deviceName = null, message = "Couldn't reach ${tv.name} (${error.javaClass.simpleName}). Open Nuvio TV Thor on it once and check it's on the same Wi-Fi.")
             }
         }
         main.removeCallbacks(connectWatchdog)
-        main.postDelayed(connectWatchdog, 15_000)
+        if (!quiet) main.postDelayed(connectWatchdog, 15_000)
     }
 
     private val linkListener = object : ThorLink.Listener {
         override fun onLinkOpen(device: String, protocol: Int) {
             main.removeCallbacks(connectWatchdog)
             main.removeCallbacks(linkRejoinAttempt)
+            main.removeCallbacks(pairTimeout)
+            linkTv?.let { ThorLinkIdentity.rememberTv(it) }
+            autoJoinTv = null
             val wasRejoining = mutableUi.value.reconnecting
             mutableUi.update { it.copy(connecting = false, reconnecting = false, deviceName = linkTv?.name ?: device, message = null) }
+            afterLinkOpen?.let { then ->
+                afterLinkOpen = null
+                then()
+                return
+            }
             if (!wasRejoining && loadAfterConnect) {
                 loadAfterConnect = false
                 loadCurrent()
             }
         }
 
+        override fun onPairWait(code: String) {
+            main.removeCallbacks(connectWatchdog)
+            main.removeCallbacks(pairTimeout)
+            main.postDelayed(pairTimeout, 95_000L)
+            val name = linkTv?.name ?: "the TV"
+            mutableUi.update { it.copy(connecting = true, deviceName = linkTv?.name, message = "Press Allow on $name. It shows the code $code.") }
+        }
+
+        override fun onPaired() {
+            main.removeCallbacks(pairTimeout)
+            note("${linkTv?.name ?: "The TV"} will let this Thor in from now on")
+        }
+
+        override fun onPairDenied() {
+            main.removeCallbacks(pairTimeout)
+            val name = linkTv?.name ?: "The TV"
+            endLink(null, quiet = true)
+            mutableUi.update { it.copy(connecting = false, deviceName = null, message = "$name said no. You can allow this Thor under Thor Link on the TV.") }
+        }
+
+        override fun onPlaying(requestId: String?, session: String?, ticket: com.nuvio.thorlink.ResumeTicket?) {
+            val tv = linkTv ?: return
+            ThorHandoff.onPlaying(tv, requestId, session, ticket)
+        }
+
+        override fun onPlayFailed(requestId: String?, reason: String?) {
+            val tv = linkTv ?: return
+            ThorHandoff.onPlayFailed(tv, requestId, reason)
+            if (ThorHandoff.machine.state == com.nuvio.thorlink.HandoffState.Local && mutableUi.value.casting) {
+                linkSessionEnded(currentTvPositionMs(), false)
+            }
+        }
+
+        override fun onPlayerClosed(session: String?) {
+            linkTv?.let { ThorHandoff.onTvClosed(it) }
+            onLinkPlayerClosed()
+        }
+
+        override fun onCommandLate(name: String) {
+            if (name == "play" || name == "pause" || name == "stop") note("${linkTv?.name ?: "The TV"} didn't confirm that. Check it's on.")
+        }
+
         override fun onLinkStatus(status: ThorLink.Status) {
             if (status.title.isBlank() && status.durationMs <= 0) return
+            linkTv?.let { ThorHandoff.onStatus(it, status) }
+            // A TV followed after the Thor reopened, or one still playing a send we gave up on (now stopped).
+            if (ThorHandoff.machine.state == com.nuvio.thorlink.HandoffState.Local && status.session != null &&
+                ThorLink.supports(com.nuvio.thorlink.LinkProtocol.CAP_HANDOFF) && DualScreenBridge.state.value != null &&
+                DualScreenSettings.isOn(Feature.OnePlayer)
+            ) return
             linkVideoId = status.videoId.ifBlank { null }
             tvPositionMs = status.positionMs
             tvPositionWallMs = SystemClock.elapsedRealtime()
@@ -1210,8 +1330,18 @@ internal object ThorCast {
 
         override fun onLinkClosed(error: Throwable?) {
             val tv = linkTv ?: return
+            main.removeCallbacks(pairTimeout)
+            ThorHandoff.onLinkLost(tv)
+            if (ThorHandoff.machine.state == com.nuvio.thorlink.HandoffState.Local && mutableUi.value.casting && DualScreenBridge.state.value != null) {
+                // A send that lost the link midway: the Thor carries on, and keeps trying to reach the TV in case it started.
+                linkSessionEnded(currentTvPositionMs(), false)
+                mutableUi.update { it.copy(reconnecting = true) }
+                linkRejoinUntil = SystemClock.elapsedRealtime() + 60_000L
+                main.postDelayed(linkRejoinAttempt, 2_000L)
+                return
+            }
             val wasCasting = mutableUi.value.casting
-            if (error != null && wasCasting) {
+            if ((error != null || ThorHandoff.heldByTv()) && wasCasting) {
                 // Wi-Fi blip or the Thor slept: the TV keeps playing. Rejoin it for a minute.
                 linkRejoinUntil = SystemClock.elapsedRealtime() + 60_000L
                 mutableUi.update { it.copy(reconnecting = true) }
@@ -1223,9 +1353,27 @@ internal object ThorCast {
         }
     }
 
+    private val pairTimeout = Runnable {
+        val name = linkTv?.name ?: "The TV"
+        endLink(null, quiet = true)
+        mutableUi.update { it.copy(connecting = false, deviceName = null, message = "No one pressed Allow on $name. Try again when you're near it.") }
+    }
+
     private val linkRejoinAttempt: Runnable = Runnable {
         val tv = linkTv ?: return@Runnable
         if (SystemClock.elapsedRealtime() > linkRejoinUntil) {
+            val state = ThorHandoff.machine.state
+            if (state is com.nuvio.thorlink.HandoffState.OnTv || state is com.nuvio.thorlink.HandoffState.Detached) {
+                // Thor Link 2.0: the TV is probably still playing. Don't claim the movie; keep looking for the TV.
+                if (state is com.nuvio.thorlink.HandoffState.OnTv) ThorHandoff.onRejoinExpired(tv)
+                if (!ThorLink.isOpen()) ThorLink.connect(tv.host, tv.port, linkListener) { main.postDelayed(linkRejoinAttemptAgain, 10_000L) }
+                return@Runnable
+            }
+            if (state == com.nuvio.thorlink.HandoffState.Local && DualScreenBridge.state.value != null && !mutableUi.value.casting) {
+                // Gave up on a TV that never confirmed: the Thor is playing, nothing to say.
+                endLink(null, quiet = true)
+                return@Runnable
+            }
             endLink(null, quiet = false, reason = "Couldn't reach ${tv.name} again")
             return@Runnable
         }
@@ -1278,6 +1426,20 @@ internal object ThorCast {
         val live = state.liveChannelKey != null
         val startAt = if (live) 0L else (startOverrideMs ?: state.positionMs).coerceAtLeast(0L)
         Log.i(TAG, "Thor Link: play at ${startAt}ms on ${linkTv?.name}: ${url.take(80)}")
+        val tv = linkTv
+        if (tv != null && ThorHandoff.send(tv, state, url, startAt)) {
+            // Thor Link 2.0: the Thor pauses now and lets go of its player once the TV confirms.
+            loadedUrl = url
+            linkVideoId = state.videoId
+            tvPositionMs = startAt
+            tvPositionWallMs = SystemClock.elapsedRealtime()
+            tvPlaying = false
+            snapshot = state
+            mutableUi.update { it.copy(casting = true, positionMs = startAt, durationMs = state.durationMs, buffering = true, playing = false, message = null) }
+            main.removeCallbacks(ticker)
+            main.post(ticker)
+            return
+        }
         ThorLink.play(state, url, startAt)
         loadedUrl = url
         linkVideoId = state.videoId

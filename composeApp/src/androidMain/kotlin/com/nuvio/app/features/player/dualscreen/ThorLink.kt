@@ -25,7 +25,7 @@ import java.util.concurrent.Executors
  * protocol version and ignore what they don't understand, so one app updating first doesn't break the other.
  */
 internal object ThorLink {
-    const val PROTOCOL = 1
+    const val PROTOCOL = com.nuvio.thorlink.LinkProtocol.VERSION
     const val SERVICE_TYPE = "_nuviothor._tcp"
     private const val TAG = "NuvioThorLink"
 
@@ -50,6 +50,11 @@ internal object ThorLink {
         val addonSubs: List<AddonSub> = emptyList(),
         val skipLabel: String? = null,
         val next: String? = null,
+        /** Protocol 2: the TV's session for this video, and everything needed to carry on elsewhere. */
+        val session: String? = null,
+        val ticket: com.nuvio.thorlink.ResumeTicket? = null,
+        /** The play request that started this session, if a Thor sent it. */
+        val requestId: String? = null,
     )
 
     interface Listener {
@@ -59,6 +64,17 @@ internal object ThorLink {
         fun onLinkVolume(level: Float, muted: Boolean, fixed: Boolean)
         fun onLinkPlayerClosed()
         fun onLinkClosed(error: Throwable?)
+
+        // Protocol 2.
+        /** The TV wants someone to press Allow; it shows [code], and so should the Thor. */
+        fun onPairWait(code: String) {}
+        fun onPaired() {}
+        fun onPairDenied() {}
+        fun onPlaying(requestId: String?, session: String?, ticket: com.nuvio.thorlink.ResumeTicket?) {}
+        fun onPlayFailed(requestId: String?, reason: String?) {}
+        fun onPlayerClosed(session: String?) { onLinkPlayerClosed() }
+        /** A command the TV didn't confirm in time (it may not have happened). */
+        fun onCommandLate(name: String) {}
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -77,6 +93,20 @@ internal object ThorLink {
 
     fun isOpen(): Boolean = open && socket != null
 
+    /** The TV on the other end: its id (for its pairing token) and what it can do. */
+    @Volatile var tvId: String? = null
+        private set
+    @Volatile var tvCaps: Set<String> = emptySet()
+        private set
+    @Volatile private var helloSent = false
+    /** The TV let us in (protocol 2 TVs may first ask someone to press Allow). */
+    @Volatile private var admitted = false
+    @Volatile private var helloDevice = "TV"
+    /** Numbers commands for the TV's session (protocol 2) and matches its confirmations. */
+    private val tracker = com.nuvio.thorlink.CommandTracker()
+
+    fun supports(cap: String): Boolean = isOpen() && cap in tvCaps
+
     fun connect(host: String, port: Int, callbacks: Listener, onFailed: (Throwable) -> Unit) {
         close(silent = true)
         listener = callbacks
@@ -88,8 +118,14 @@ internal object ThorLink {
                 s.keepAlive = true
                 socket = s
                 open = true
-                send(JSONObject().put("t", "hello").put("v", PROTOCOL).put("name", "AYN Thor (" + (Build.MODEL ?: "Thor") + ")"))
-                send(JSONObject().put("t", "frames").put("on", true))
+                tvId = null
+                tvCaps = emptySet()
+                helloSent = false
+                admitted = false
+                tracker.startSession(null)
+                // The TV says hello first (with its id, so we can hand back its token); answer then.
+                // An older TV that stays quiet still gets our hello after a moment.
+                main.postDelayed({ if (socket === s && !helloSent) sendHello() }, 2_500L)
                 read(s)
             } catch (error: Throwable) {
                 Log.w(TAG, "Couldn't connect to $host:$port", error)
@@ -123,17 +159,27 @@ internal object ThorLink {
 
     /** Called on the reading thread. */
     private fun handle(message: JSONObject) {
-        when (message.optString("t")) {
+        val type = message.optString("t")
+        if (!admitted && (type == "me" || type == "status" || type == "closed" || type == "paired" || type == "chatState")) admit()
+        when (type) {
             "hello" -> {
                 tvProtocol = message.optInt("v", 1)
+                tvId = message.optString("id").ifBlank { null }
+                tvCaps = message.optJSONArray("caps")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }.orEmpty()
+                if (!helloSent) sendHello()
                 val device = message.optString("device").ifBlank { "TV" }
+                helloDevice = device
                 Log.i(TAG, "Linked to $device (${message.optString("app")} ${message.optString("version")}, protocol $tvProtocol)")
-                main.post { listener?.onLinkOpen(device, tvProtocol) }
+                // A TV that may ask for approval lets us in with its first news (or `paired`); others at once.
+                if (com.nuvio.thorlink.LinkProtocol.CAP_PAIR !in tvCaps) admit()
             }
             "status" -> {
                 val status = parseStatus(message)
                 lastStatus = status
-                main.post { listener?.onLinkStatus(status) }
+                main.post {
+                    status.session?.let { tracker.startSession(it, System.currentTimeMillis()) }
+                    listener?.onLinkStatus(status)
+                }
             }
             "pos" -> {
                 val pos = message.optLong("pos")
@@ -149,7 +195,38 @@ internal object ThorLink {
             }
             "closed" -> {
                 lastStatus = null
-                main.post { listener?.onLinkPlayerClosed() }
+                val session = message.optString("s").ifBlank { null }
+                main.post { listener?.onPlayerClosed(session) }
+            }
+            "pairWait" -> {
+                val code = message.optString("code")
+                main.post { listener?.onPairWait(code) }
+            }
+            "paired" -> {
+                val token = message.optString("token")
+                tvId?.let { id -> if (token.isNotBlank()) ThorLinkIdentity.saveToken(id, token) }
+                main.post { listener?.onPaired() }
+            }
+            "pairDenied" -> main.post { listener?.onPairDenied() }
+            "ack" -> {
+                val session = message.optString("s").ifBlank { null }
+                val seq = message.optLong("q")
+                val ok = message.optBoolean("ok", true)
+                main.post { tracker.onAck(session, seq, ok) }
+            }
+            "playing" -> {
+                val req = message.optString("req").ifBlank { null }
+                val session = message.optString("s").ifBlank { null }
+                val ticket = message.optJSONObject("ticket")?.let { ticketOf(it) }
+                main.post {
+                    session?.let { tracker.startSession(it, System.currentTimeMillis()) }
+                    listener?.onPlaying(req, session, ticket)
+                }
+            }
+            "playFailed" -> {
+                val req = message.optString("req").ifBlank { null }
+                val why = message.optString("why").ifBlank { null }
+                main.post { listener?.onPlayFailed(req, why) }
             }
             "mini" -> onMini(message)
             "liveSetupRequest" -> main.post { sendLiveSetup() }
@@ -207,7 +284,35 @@ internal object ThorLink {
             addonSubs = addon,
             skipLabel = m.optString("skip").ifBlank { null },
             next = m.optString("next").ifBlank { null },
+            session = m.optString("s").ifBlank { null },
+            ticket = m.optJSONObject("ticket")?.let { ticketOf(it) },
+            requestId = m.optString("req").ifBlank { null },
         )
+    }
+
+    /** Called on the reading thread: the TV accepted us, so the session can start. */
+    private fun admit() {
+        if (admitted) return
+        admitted = true
+        val device = helloDevice
+        main.post { listener?.onLinkOpen(device, tvProtocol) }
+    }
+
+    private fun ticketOf(json: JSONObject): com.nuvio.thorlink.ResumeTicket? = runCatching {
+        com.nuvio.thorlink.ResumeTicket.fromJson(kotlinx.serialization.json.Json.parseToJsonElement(json.toString()) as? kotlinx.serialization.json.JsonObject)
+    }.getOrNull()
+
+    private fun sendHello() {
+        helloSent = true
+        val hello = JSONObject()
+            .put("t", "hello")
+            .put("v", PROTOCOL)
+            .put("name", "AYN Thor (" + (Build.MODEL ?: "Thor") + ")")
+            .put("id", ThorLinkIdentity.deviceId())
+            .put("caps", JSONArray(com.nuvio.thorlink.LinkProtocol.ALL_CAPS))
+        tvId?.let { id -> ThorLinkIdentity.token(id)?.let { hello.put("token", it) } }
+        send(hello)
+        send(JSONObject().put("t", "frames").put("on", true))
     }
 
     /** The tiny picture: straight into Ambilight, as if the Thor were playing it. */
@@ -281,7 +386,58 @@ internal object ThorLink {
         }
     }
 
-    fun command(name: String, extra: JSONObject.() -> Unit = {}) = send(JSONObject().put("t", "cmd").put("c", name).apply(extra))
+    fun command(name: String, extra: JSONObject.() -> Unit = {}) {
+        val message = JSONObject().put("t", "cmd").put("c", name).apply(extra)
+        // Protocol 2: number it for the TV's session, so it's applied once and confirmed.
+        if (name != "volume" && com.nuvio.thorlink.LinkProtocol.CAP_ACK in tvCaps) {
+            val now = android.os.SystemClock.elapsedRealtime()
+            tracker.stamp(name, now)?.let { seq -> message.put("s", tracker.session).put("q", seq) }
+            main.removeCallbacks(lateCheck)
+            main.postDelayed(lateCheck, 4_500L)
+        }
+        send(message)
+    }
+
+    /** Sends a command for an exact [session] (stopping a TV the Thor gave up on, or moving between TVs). */
+    fun commandFor(session: String?, name: String) {
+        if (session == null || com.nuvio.thorlink.LinkProtocol.CAP_ACK !in tvCaps) { command(name); return }
+        send(JSONObject().put("t", "cmd").put("c", name).put("s", session).put("q", System.currentTimeMillis()))
+    }
+
+    private val lateCheck = Runnable {
+        tracker.overdue(android.os.SystemClock.elapsedRealtime()).lastOrNull()?.let { late -> listener?.onCommandLate(late.name) }
+    }
+
+    /** Protocol 2: plays [ticket] on the TV; it answers `playing` or `playFailed` with [requestId]. */
+    fun playTicket(ticket: com.nuvio.thorlink.ResumeTicket, requestId: String) {
+        send(JSONObject().put("t", "play").put("req", requestId).put("ticket", JSONObject(ticket.toJson().toString())))
+    }
+
+    /**
+     * A short second connection to another TV running Nuvio TV Thor: says hello with its token, sends
+     * [messages], and closes. Used to pause or stop the TV a movie is leaving while the main link
+     * talks to the one it's going to.
+     */
+    fun oneShot(host: String, port: Int, messages: List<JSONObject>) {
+        io.execute {
+            runCatching {
+                Socket().use { s ->
+                    s.connect(InetSocketAddress(host, port), 4_000)
+                    s.soTimeout = 4_000
+                    val reader = BufferedReader(InputStreamReader(s.getInputStream(), Charsets.UTF_8))
+                    val first = runCatching { JSONObject(reader.readLine() ?: "{}") }.getOrDefault(JSONObject())
+                    val id = first.optString("id").ifBlank { null }
+                    val hello = JSONObject().put("t", "hello").put("v", PROTOCOL).put("name", "AYN Thor (" + (Build.MODEL ?: "Thor") + ")")
+                        .put("id", ThorLinkIdentity.deviceId()).put("caps", JSONArray(com.nuvio.thorlink.LinkProtocol.ALL_CAPS))
+                    id?.let { ThorLinkIdentity.token(it)?.let { t -> hello.put("token", t) } }
+                    val out = s.getOutputStream()
+                    (listOf(hello) + messages).forEach { out.write((it.toString() + "\n").toByteArray(Charsets.UTF_8)) }
+                    out.flush()
+                    Thread.sleep(600)
+                }
+            }.onFailure { Log.w(TAG, "Couldn't reach $host for a quick message", it) }
+        }
+    }
 
     /** Plays [state] on the TV from [startMs], with the exact source the Thor picked. */
     fun play(state: DualScreenPlayerState, url: String, startMs: Long) {

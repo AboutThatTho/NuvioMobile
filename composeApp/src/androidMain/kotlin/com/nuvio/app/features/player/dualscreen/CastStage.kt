@@ -350,7 +350,8 @@ internal fun CastStageHost() {
     val visible = cast.casting && state != null && DualScreenSettings.Feature.CastStage in features
 
     LaunchedEffect(playerState == null, cast.casting) {
-        if (cast.casting) CastStageUi.minimized.value = playerState == null
+        // The Thor closed its player because the TV has the movie (Thor Link 2.0): keep the stage full size.
+        if (cast.casting) CastStageUi.minimized.value = playerState == null && !ThorHandoff.heldByTv()
     }
     LaunchedEffect(cast.casting) { if (!cast.casting) CastStageUi.minimized.value = false }
     LaunchedEffect(state?.liveChannelKey) { LastChannel.saw(state?.liveChannelKey) }
@@ -404,6 +405,7 @@ internal fun CastStageHost() {
             },
         ) {
             CastStage(cast, state, look, pictureSync)
+            HandoffOverlay(state, look)
             com.nuvio.app.features.player.dualscreen.avatar.ThorUnlockToast()
             com.nuvio.app.features.player.dualscreen.avatar.ThorAvatarSpotlight()
             com.nuvio.app.features.player.dualscreen.avatar.NuvitarStudioHost()
@@ -836,8 +838,11 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
             }
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        // Status.
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // Status. Swipe down here (or tap Watch here) to bring the movie back to the Thor.
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.handoffSwipe(up = false, enabled = ThorHandoff.heldByTv()) { ThorCast.stopCasting(continueOnThor = true) },
+        ) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(if (cast.reconnecting) Color(0xFFFFB547) else if (cast.playing) Color(0xFF5AD27C) else look.muted))
             Spacer(Modifier.width(8.dp))
             Text(
@@ -852,6 +857,8 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
             )
+            WatchHereChip(look)
+            Spacer(Modifier.width(8.dp))
             Text(wallClock(now), color = look.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         }
         Text(
@@ -1486,6 +1493,10 @@ private fun MoreChoices(cast: CastUi, look: CastLook, onStop: () -> Unit, onLigh
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
         Pill("Lights", Icons.Rounded.Lightbulb, look, onClick = onLights)
         Pill("Bedtime", Icons.Rounded.Bedtime, look, onClick = onBedtime)
+        if (ThorHandoff.machine.state is com.nuvio.thorlink.HandoffState.OnTv) {
+            // Pick another Nuvio TV Thor: the movie moves there, and this TV stops once it plays.
+            Pill("Move to another TV", Icons.Rounded.Cast, look) { ThorCast.showPicker() }
+        }
         Pill("Speed ${if (cast.rate % 1f == 0f) cast.rate.toInt().toString() else cast.rate.toString()}×", Icons.Rounded.Speed, look) {
             val rates = listOf(0.75f, 1f, 1.25f, 1.5f)
             ThorCast.setRate(rates[(rates.indexOf(cast.rate).coerceAtLeast(0) + 1) % rates.size])

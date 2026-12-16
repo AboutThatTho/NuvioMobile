@@ -126,9 +126,10 @@ jobs:
           sed -i -E 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6144M -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1024m/; s/^kotlin\.daemon\.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx5120M/' gradle.properties
           echo 'org.gradle.workers.max=3' >> gradle.properties
           set -o pipefail
-          if ! ./gradlew :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace 2>&1 | tee build.log; then
+          # Thor Link's shared rules (one player, sessions, tickets, pairing) are tested before the APK is built.
+          if ! ./gradlew :composeApp:testAndroidHostTest --tests 'com.nuvio.thorlink.*' :androidApp:assembleFullDebug -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore --stacktrace 2>&1 | tee build.log; then
             # Surface the first errors as annotations, which can be read without signing in.
-            grep -E "^e: |What went wrong|error:|Execution failed" -A3 build.log | head -60 | while IFS= read -r line; do
+            grep -E "^e: |What went wrong|error:|Execution failed|FAILED|AssertionError" -A3 build.log | head -60 | while IFS= read -r line; do
               echo "::error::${line//%/%25}"
             done
             exit 1
@@ -153,3 +154,9 @@ jobs:
             --title "Nuvio Thor build ${GITHUB_RUN_NUMBER}" \
             --notes-file release-notes.md \
             --target "${GITHUB_SHA}"
+          # Each build is also kept as its own prerelease, so you can step back one version.
+          gh release create "thor-build-${GITHUB_RUN_NUMBER}" Nuvio-Thor-DualScreen.apk \
+            --title "Nuvio Thor build ${GITHUB_RUN_NUMBER}" \
+            --notes-file release-notes.md \
+            --prerelease --latest=false \
+            --target "${GITHUB_SHA}" || echo "::warning::Couldn't keep build ${GITHUB_RUN_NUMBER} as its own release"

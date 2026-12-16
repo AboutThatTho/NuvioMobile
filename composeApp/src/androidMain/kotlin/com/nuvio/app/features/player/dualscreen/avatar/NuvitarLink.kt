@@ -131,8 +131,19 @@ object NuvitarLink {
             Socket().use { socket ->
                 socket.connect(InetSocketAddress(host, port), 3_000)
                 socket.soTimeout = 5_000
-                socket.getOutputStream().apply { write((message.toString() + "\n").toByteArray()); flush() }
                 val reader = BufferedReader(InputStreamReader(socket.getInputStream(), Charsets.UTF_8))
+                // Thor Link 2.0: a TV that knows this Thor lets it in quietly with its token (needed for a saved look).
+                val tvHello = runCatching { JSONObject(reader.readLine() ?: "{}") }.getOrDefault(JSONObject())
+                val token = tvHello.optString("id").ifBlank { null }?.let { com.nuvio.app.features.player.dualscreen.ThorLinkIdentity.token(it) }
+                socket.getOutputStream().apply {
+                    if (token != null) {
+                        val hello = JSONObject().put("t", "hello").put("v", 2).put("quiet", true).put("name", "AYN Thor")
+                            .put("id", com.nuvio.app.features.player.dualscreen.ThorLinkIdentity.deviceId()).put("token", token)
+                        write((hello.toString() + "\n").toByteArray())
+                    }
+                    write((message.toString() + "\n").toByteArray())
+                    flush()
+                }
                 var acked = false
                 val deadline = System.currentTimeMillis() + 6_000
                 while (System.currentTimeMillis() < deadline) {
@@ -141,6 +152,8 @@ object NuvitarLink {
                     when (m.optString("t")) {
                         "nuvitarSyncAck" -> if (m.optString("batch") == batch) {
                             acked = true
+                            // An older TV always takes the look; a newer one says if it did (it needs to know this Thor).
+                            val bodyTaken = m.optBoolean("bodyTaken", true)
                             main.post {
                                 // Only what was sent comes off (more may have been watched meanwhile).
                                 val now = ThorStore.get(KEY_MINUTES)?.toIntOrNull() ?: 0
@@ -149,7 +162,7 @@ object NuvitarLink {
                                 val rest = JSONArray()
                                 for (i in finished.length() until left.length()) rest.put(left.get(i))
                                 ThorStore.put(KEY_FINISHED, rest.toString())
-                                if (body != null && ThorStore.get(KEY_BODY) == body.toString()) ThorStore.put(KEY_BODY, "")
+                                if (bodyTaken && body != null && ThorStore.get(KEY_BODY) == body.toString()) ThorStore.put(KEY_BODY, "")
                             }
                         }
                         "me" -> {
