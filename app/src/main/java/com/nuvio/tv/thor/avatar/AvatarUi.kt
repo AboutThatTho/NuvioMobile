@@ -70,6 +70,7 @@ private val Muted = Color(0xFFB4BAC4)
 @Composable
 fun AvatarOverlays() {
     val open by AvatarStore.studioOpen.collectAsState()
+    com.nuvio.tv.thor.chat.PartyChatOverlay()
     if (open) AvatarStudio(onClose = { AvatarStore.studioOpen.value = false })
     UnlockToast()
 }

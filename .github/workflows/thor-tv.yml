@@ -8,6 +8,12 @@ on:
   push:
     branches: [tv-thor]
   workflow_dispatch:
+    inputs:
+      candidate:
+        description: "A branch with an upstream update to try (set by the follow-upstream workflow). Published, and moved onto tv-thor, only if it builds."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -24,6 +30,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate || github.ref }}
 
       - name: Version
         id: version
@@ -97,6 +105,13 @@ jobs:
           for f in $(find app/build/outputs/apk/full/release -name "*.apk"); do cp "$f" "out/$(basename "$f")"; done
           cp out/app-full-universal-release.apk out/NuvioTVThor.apk
           ls -la out
+
+      - name: Move tv-thor to the update that built
+        if: inputs.candidate != ''
+        run: |
+          git fetch -q --unshallow origin || true
+          git push origin "HEAD:refs/heads/tv-thor"
+          git push origin --delete "${{ inputs.candidate }}" || true
 
       - name: Publish this version (for the in-app updater)
         run: |

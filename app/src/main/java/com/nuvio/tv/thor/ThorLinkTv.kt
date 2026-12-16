@@ -114,6 +114,7 @@ object ThorLinkTv {
         })
         io.execute { runServer() }
         com.nuvio.tv.thor.avatar.AvatarStore.init(application)
+        com.nuvio.tv.thor.chat.PartyChat.init(application)
     }
 
     private fun runServer() {
@@ -269,6 +270,7 @@ object ThorLinkTv {
                 toast("${client.name} connected")
                 com.nuvio.tv.thor.avatar.AvatarStore.grantBadge("thor")
                 client.send(me())
+                client.send(com.nuvio.tv.thor.chat.PartyChat.stateJson(0L).put("t", "chatState"))
                 player?.controller?.uiState?.value?.let { sendStatus(it, force = true) } ?: client.send(JSONObject().put("t", "closed"))
                 sendVolume()
             }
@@ -277,6 +279,8 @@ object ThorLinkTv {
             "play" -> play(message)
             "cmd" -> command(message)
             "ping" -> client.send(JSONObject().put("t", "pong"))
+            "chatSend" -> com.nuvio.tv.thor.chat.PartyChat.post(message.optString("text"), via = "thor")
+            "chatSettings" -> message.optJSONObject("settings")?.let { com.nuvio.tv.thor.chat.PartyChat.applyJson(it) }
         }
     }
 
@@ -502,6 +506,19 @@ object ThorLinkTv {
 
     /** The avatar and progress, for the Thor (shown on its screens). */
     private fun me(): JSONObject = com.nuvio.tv.thor.avatar.AvatarStore.publicJson().put("t", "me")
+
+    /** The party chat, for the Thor: every message, and the party and settings when they change. */
+    fun onChatMessage(message: com.nuvio.tv.thor.chat.PartyChat.Message) {
+        if (clients.isEmpty()) return
+        val json = com.nuvio.tv.thor.chat.PartyChat.messageJson(message).put("t", "chat")
+        main.post { broadcast(json) }
+    }
+
+    fun onChatChanged() {
+        if (clients.isEmpty()) return
+        val json = com.nuvio.tv.thor.chat.PartyChat.stateJson(Long.MAX_VALUE).put("t", "chatState")
+        main.post { broadcast(json) }
+    }
 
     fun onUnlock(title: String, subtitle: String, cred: Int, level: Int?) {
         if (clients.isEmpty()) return

@@ -51,3 +51,4 @@ app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerViewModel.kt
 app/src/main/java/com/nuvio/tv/core/party/PartyRepository.kt
 app/src/main/java/com/nuvio/tv/ui/screens/party/PartyPanel.kt
 launcher-manifest/build.gradle.kts
+app/src/main/java/com/nuvio/tv/core/party/PartyChannel.kt

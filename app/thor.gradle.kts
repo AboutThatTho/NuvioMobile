@@ -36,6 +36,11 @@ thorAndroid.withGroovyBuilder {
         "buildConfigField"("String", "GITHUB_OWNER", thorQuote(thorUpdateOwner))
         "buildConfigField"("String", "GITHUB_REPO", thorQuote(thorUpdateRepo))
     }
+    // The release lint check crashes on Kotlin script plugins (a lint bug), so release builds skip it.
+    "lint" {
+        "setCheckReleaseBuilds"(false)
+        "setAbortOnError"(false)
+    }
 }
 
 @Suppress("UNCHECKED_CAST")

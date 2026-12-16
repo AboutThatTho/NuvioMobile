@@ -284,6 +284,7 @@ class PartyRepository @Inject constructor(
         sessionJob = job
         sessionScope = session
         channel = partyChannel
+        com.nuvio.tv.thor.chat.PartyChat.attach(session, _state) { event, payload -> partyChannel.send(event, payload) } // Nuvio TV Thor
         localPresence = null
         ignoredWaiting.clear()
         waitStartedAt = null
@@ -309,6 +310,7 @@ class PartyRepository @Inject constructor(
         sessionJob?.cancel()
         sessionJob = null
         sessionScope = null
+        com.nuvio.tv.thor.chat.PartyChat.detach() // Nuvio TV Thor
         persistJob?.cancel()
         persistJob = null
         presenceJob = null
@@ -358,6 +360,7 @@ class PartyRepository @Inject constructor(
                 runCatching { channel?.send("state", encodePlayback(current)) }
             }
             "status" -> { com.nuvio.tv.thor.avatar.PartyAvatars.seen(null, payload); decode(payload, PartyPresence.serializer())?.let(::applyStatus) } // Nuvio TV Thor
+            com.nuvio.tv.thor.chat.PartyChat.EVENT -> com.nuvio.tv.thor.chat.PartyChat.received(payload) // Nuvio TV Thor
             "control" -> {
                 val hostOnly = (payload["host_only"] as? JsonPrimitive)?.booleanOrNull ?: return
                 if (party.hostOnly == hostOnly) return
