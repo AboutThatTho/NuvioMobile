@@ -70,10 +70,6 @@ import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.LivePlayerSurface
 import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.guideBackdrop
-import com.nuvio.tv.livetv.ui.drawGuideBackdrop
-import com.nuvio.tv.livetv.ui.ThemeGlow
-import com.nuvio.tv.livetv.ui.drawThemeGlow
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
@@ -215,7 +211,8 @@ fun SportsScreen(
         else null
     val hasChannels by viewModel.hasChannels.collectAsStateWithLifecycle()
     val playingKey by viewModel.playingKey.collectAsStateWithLifecycle()
-    val backdrop by viewModel.backdrop.collectAsStateWithLifecycle()
+    // The background: the highlighted game's team colours, else the theme's (SportsBackdrop).
+    val backdropPainter = remember { SportsBackdropPainter() }
 
     var day by rememberSaveable { mutableIntStateOf(0) }
     var chip by rememberSaveable { mutableStateOf<String?>(null) }
@@ -524,7 +521,6 @@ fun SportsScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .guideBackdrop(backdrop)
             .onGloballyPositioned { root = it.boundsInRoot() }
             .onPreviewKeyEvent { e ->
                 if (e.key != Key.Back) return@onPreviewKeyEvent false
@@ -551,9 +547,13 @@ fun SportsScreen(
                 }
             }
     ) {
-        // The same soft glow in the theme colour as the top of the guide.
-        ThemeGlow(backdrop, Modifier.fillMaxWidth().height(SPORTS_GLOW_HEIGHT))
         val opened = openId?.let { id -> known.firstOrNull { it.id == id } ?: viewModel.eventById(id) }
+        // The highlighted game; else the game page that's open; else the team highlighted on Tables.
+        val glowGame = focusedGameId?.let { id -> known.firstOrNull { it.id == id } } ?: opened?.takeIf { !picker }
+        val themeGlow = NuvioTheme.colors.Secondary to NuvioTheme.colors.SecondaryVariant
+        val glow = glowGame?.let { gameGlowColors(it, themeGlow) }
+            ?: SportsTableGlow.color?.takeIf { !picker }?.let { it to it }
+        SportsBackdrop(backdropPainter, glow, themeGlow)
         if (openId != null && opened == null && known.isNotEmpty()) { openId = null; fromRoute = null; fromLabel = null }
         when {
             picker -> SportsPicker(viewModel = viewModel, onClose = { picker = false; returnTo = null; rowsReturning = false; viewModel.repo.markSetUp() })
@@ -695,7 +695,7 @@ fun SportsScreen(
                 viewModel.liveSettings.map { it.subtitleAppearance }.distinctUntilChanged()
             }.collectAsStateWithLifecycle(initialValue = LiveSubtitleAppearance())
             VideoLayer(
-                slot, root, playerRef, subtitleAppearance, playing = playingKey != null, backdrop = backdrop,
+                slot, root, playerRef, subtitleAppearance, playing = playingKey != null, backdrop = backdropPainter,
                 onAttached = { viewModel.onSurfaceAttached() },
                 onHidden = { viewModel.setPictureHidden(it) }
             )
@@ -729,7 +729,6 @@ fun SportsScreen(
 private const val HIDE_PICTURE_AFTER_MS = 600L
 
 /** How far down the theme glow reaches (as in the guide). */
-private val SPORTS_GLOW_HEIGHT = 220.dp
 
 /** Where the video goes on a page: reports its place on screen, and clears it when it leaves. */
 @Composable
@@ -746,7 +745,7 @@ private fun VideoSlot(modifier: Modifier, onBounds: (Rect?) -> Unit) {
 @Composable
 private fun VideoLayer(
     slot: Rect?, root: Rect?, player: androidx.media3.common.Player?, subtitleAppearance: LiveSubtitleAppearance,
-    playing: Boolean, backdrop: String,
+    playing: Boolean, backdrop: SportsBackdropPainter,
     onAttached: () -> Unit, onHidden: (Boolean) -> Unit
 ) {
     val density = LocalDensity.current
@@ -779,20 +778,16 @@ private fun VideoLayer(
         )
     }
     if (!placed) return
-    val backdropResolved = com.nuvio.tv.livetv.ui.resolveBackdrop(backdrop)
-    val accent = NuvioTheme.colors.Secondary
-    val glowTop = NuvioTheme.colors.BackgroundElevated
     Box(
         place
             .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
             .drawBehind {
-                // Rounded corners: exactly what's behind them (the page colour and the glow) over
-                // the picture's square corners, then the rounded window cut back out.
+                // Rounded corners: exactly what's behind them (the page's background) over the
+                // picture's square corners, then the rounded window cut back out.
                 val dx = slot!!.left - root!!.left
                 val dy = slot.top - root.top
                 translate(-dx, -dy) {
-                    drawGuideBackdrop(backdropResolved, root.width, root.height)
-                    drawThemeGlow(accent, glowTop, root.width, SPORTS_GLOW_HEIGHT.toPx(), backdropResolved)
+                    with(backdrop) { drawAt(root.width, root.height) }
                     // A game page's team colours (they'd be missing from the top corners).
                     val wash = SportsPageWash.colors
                     val washAt = SportsPageWash.bounds
