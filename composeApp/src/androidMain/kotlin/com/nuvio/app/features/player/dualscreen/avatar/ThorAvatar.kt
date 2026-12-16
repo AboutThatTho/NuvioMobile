@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.compose.ui.graphics.asImageBitmap
 import org.json.JSONObject
 
 /**
@@ -49,6 +50,8 @@ import org.json.JSONObject
 internal object ThorAvatar {
     data class Me(
         val look: AvatarLook?,
+        /** The TV's head shot of your 3D avatar. */
+        val face: androidx.compose.ui.graphics.ImageBitmap? = null,
         val level: Int,
         val title: String,
         val xp: Long,
@@ -68,6 +71,12 @@ internal object ThorAvatar {
     fun onMe(m: JSONObject) {
         me.value = Me(
             look = AvatarLook.fromJson(m.optJSONObject("look")),
+            face = m.optString("face").takeIf { it.isNotBlank() }?.let { b64 ->
+                runCatching {
+                    val bytes = android.util.Base64.decode(b64, android.util.Base64.DEFAULT)
+                    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+                }.getOrNull()
+            } ?: me.value?.face.takeIf { m.optString("face").isBlank() && m.has("body") },
             level = m.optInt("level", 1),
             title = m.optString("title"),
             xp = m.optLong("xp"),
@@ -100,7 +109,9 @@ internal fun ThorAvatarChip(accent: Color) {
         modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.35f)).padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
     ) {
         Box(Modifier.size(30.dp).clip(CircleShape).background(accent.copy(alpha = 0.3f))) {
-            m.look?.let { Avatar(it, Modifier.fillMaxSize()) }
+            val face = m.face
+            if (face != null) androidx.compose.foundation.Image(face, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+            else m.look?.let { Avatar(it, Modifier.fillMaxSize()) }
         }
         Spacer(Modifier.width(8.dp))
         Column {
@@ -144,7 +155,9 @@ internal fun ThorUnlockToast() {
             ) {
                 Box(Modifier.size(52.dp).clip(CircleShape).background(Gold), contentAlignment = Alignment.Center) {
                     val look = me?.look
-                    if (look != null) Avatar(look, Modifier.fillMaxSize(), mood = AvatarMood.Happy)
+                    val face = me?.face
+                    if (face != null) androidx.compose.foundation.Image(face, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                    else if (look != null) Avatar(look, Modifier.fillMaxSize(), mood = AvatarMood.Happy)
                     else Text(unlock.level?.toString() ?: "★", color = Color(0xFF0E1014), fontSize = 22.sp, fontWeight = FontWeight.Black)
                 }
                 Spacer(Modifier.width(14.dp))
