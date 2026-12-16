@@ -18,7 +18,25 @@ them when a screen's design needs them.
 | D4 | No relay server or hosted service. The listening party stays on the LAN. |
 | D5 | Revived's source add-ons (JioSaavn, add-on lossless, Dolby Atmos source choice) are out of scope. |
 | D6 | **Performance comes first.** Every effect has a cheap version and a lighter one for low-memory TVs (`MemoryBudget.isLowRamTier`). See "Effects". |
+| D8 | **Engine code is pinned, unchanged** (Brock's plan, Dec 16). YouTube Music data comes from BitChord's `shared` module as a pinned git submodule; we never edit it. Our screens and the glue are the only code of ours. See "Music source". |
 | D7 | **The mini player is Nuvio's Now Playing card** (`HomeNowPlayingCard`), top right, as on Home (owner, Dec 16). See "Mini player". |
+
+## Music source (D8)
+
+Rule: never edit upstream code. It comes in unchanged, pinned to an upstream commit; a sync is moving the pin.
+Today's `com.music.bitchord` is a copy with our edits (for example the Liked Music title).
+
+- Checked Dec 16: upstream BitChord has `shared/` as its own Kotlin Multiplatform library (InnerTube client,
+  models, lyrics; 163 files), apart from its `app`, `tv`, `sharedUi` and `wearos` modules. So it can be a submodule.
+- Not checked: that our Gradle can build `shared/` from our own small build file (it uses the Android library and
+  multiplatform plugins); what its API returns for Radio mixes, stats and subscriptions (P3, P6).
+- Our edits move out, in this order: a workaround in our code; else a pull request to BitChord; last resort a small
+  patch the build applies.
+- Screens talk to the pinned client only through our own thin layer (`MusicViewModel` and below), so a renamed
+  upstream type is fixed in one place.
+- CI skips the submodule folders (code map, file size, hard-coding checks). The APK size check still applies.
+- Upstream BitChord also has a `tv/` Compose-for-TV module (55 files): a design reference for P2 to P5.
+- OneTube follows the same rule with SmartTube's MediaServiceCore; separate work, not part of this redesign.
 
 ## Look
 
@@ -162,6 +180,8 @@ Each phase is small commits that build and pass `gen_map.py --check` and `check_
       mood tile, stat card, pill tabs) come with the phase that first uses them, not ahead of it.
 - [ ] P2: shell: pill tabs (add New and Radio), Library chips, side-menu handoff on Left, `HomeNowPlayingCard` in
       the top right with the slide between Home and Music; `NowPlayingChip` deleted.
+- [ ] P2.5: pin BitChord's `shared` as a submodule, move our edits out, switch `com.music.bitchord` imports.
+      Before P3, so the new screens are written against code that stays.
 - [ ] P3: Home (tall art-tinted card), New, Search and moods (mood tile), Radio. Home's hero still uses
       `musicAuroraColors`: give it the cover's colour.
 - [ ] P4: playlist / album, artist.

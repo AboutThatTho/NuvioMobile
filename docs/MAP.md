@@ -669,6 +669,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
 - `IecStallMargin.kt`: IecStallMargin
 - `IecSteadyHeadClock.kt`: IecSteadyHeadClock
+- `IecTrackRelease.kt`: IecTrackRelease
 - `LiveDirectAudioPlayback.kt`: LiveDirectAudioPlayback
 - `SourceCopyPool.kt`: SourceCopyPool
 - `TrueHdKeepAliveFiller.kt`: TrueHdKeepAliveFiller
@@ -876,6 +877,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
 
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
+- `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
 
 ## app/src/test/java/com/nuvio/tv/youtube
