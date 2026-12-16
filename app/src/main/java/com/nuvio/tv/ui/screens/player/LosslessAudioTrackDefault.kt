@@ -27,10 +27,11 @@ internal object LosslessAudioTrackDefault {
         val saysMasterAudio = "dts-hd ma" in n || "dts hd ma" in n ||
             "dtshd ma" in n || "master audio" in n ||
             Regex("\\bma\\b").containsMatchIn(n)
-        if (c == "dts-hd" || c == "dtshd" || "dts-hd" in n || "dts hd" in n) {
+        // Do not treat generic DTS-HD as Master Audio: DTS-HD HRA is not lossless.
+        // Prefer it only when the track label explicitly identifies MA.
+        if (saysMasterAudio || c == "dts-hd-ma" || c == "dtshd-ma") {
             return TIER_DTS_HD_MA
         }
-        if (c == "dts" && saysMasterAudio) return TIER_DTS_HD_MA
 
         if (c == "flac" || c == "alac" || "flac" in n || "alac" in n) {
             return TIER_FLAC
