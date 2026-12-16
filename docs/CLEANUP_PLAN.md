@@ -105,6 +105,42 @@ what's left to do on the new base.
 Written for the next collaborator, person or AI. Read this section first; it says where the work stopped and how
 to continue without the history of the conversation that got it here.
 
+### Where we left off (Dec 15, latest)
+
+Read this first; the rest of the Handoff below is from Dec 9 and is kept as history (its branch, `1.3.0-npi`, is
+no longer the work branch).
+
+- **Branch:** `1.2.6`, pushed. Commit and push there only. `1.2.6-splits` is retired (same code); leave it on
+  GitHub unless the owner asks to delete it.
+- **What we're doing:** Step 6, moving the whole app to Nuvio's stock theme (`docs/THEME.md`, owner's decision,
+  no exceptions). Done: every long-press menu (`NuvioMenuDialog`), the pop-up frames (`LiveDialog`, `SportsDialog`),
+  the launcher's own panels, and the theme-token pass on **Sports** (no written-out text sizes or colours left).
+  Team colours stay the teams' own; the wrestling shows' brand colours are kept (`theme-check: ok`).
+- **The theme check:** `python scripts/check_hardcoded.py` counts written-out text, `.sp` sizes and `Color(...)`
+  per file against `scripts/hardcoded_baseline.txt`; CI runs it after the code map. A file may only go down. After
+  cleaning a screen run `--update` and commit the lower baseline. `theme-check: ok` on a line (or `theme-check: off`
+  in a file's first 40 lines, as `TeamColors.kt`) marks a deliberate exception, with the reason.
+- **Sports type and colours:** sizes are `SportsType` (Nuvio's scale: Tiny 10 … Display 36, `SportsType.kt`);
+  colours are `SportsLook`, now built on `NuvioColors`/`NuvioPrimitives`. Copy this pattern for the next screen.
+- **Sports background:** `SportsBackdrop.kt`: a two-colour glow in the highlighted game's team colours (the open
+  game page's, the Tables page's highlighted team's, else the theme's). Painted once off the main thread into a
+  quarter-size picture and cross-faded; idle Sports draws no frames (measured with `dumpsys gfxinfo`). Sports no
+  longer uses the Live TV guide's backdrop setting. Worth a scroll check on the Onn.
+- **Launcher app tiles, fixed Dec 15 (owner's bug reports):** the carried or highlighted tile is drawn over its
+  neighbours (its ring went under the next tile); a hidden app on the Apps page fades only its picture and name
+  (`dimmed`; fading the whole tile cut its ring off); after hiding an app from the Home Apps row the highlight goes
+  to the app that takes its place (Modern row and the Classic/Grid row); the hidden badges sit inside a pill after
+  the name, and in a circle's square corner outside the circle (they were cut off or hidden).
+- **Next, in order:** the theme-token pass on the other screens (the Live TV guide has the most left, then Music,
+  Calendar, Recordings, OneTube; see the baseline file for counts), then the D-pad pass, loading / empty / error
+  states and accessibility (Step 6 items below).
+- **Known flaky tests:** `LiveTvMenuProfilePreferencesTest` (a Windows file lock) and
+  `LocalhostZeroCopyDataSourceTest.testHttpError404` sometimes fail in a full run and pass alone. To fix.
+- **Checking a change:** compile `./gradlew :app:compileFullDebugKotlin -PdevAbi=arm64-v8a`; unit tests
+  `:app:testFullDebugUnitTest` (5,789, all pass); `python scripts/gen_map.py` then `--check`;
+  `python scripts/check_hardcoded.py`. Test on the TV emulator with the test app (`com.nuvio.tv.launcher.test`,
+  `adb install -r` only, never clear its data); put back any setting changed to test.
+
 ### Prompt to start a new session
 
 Paste this as the first message of a new AI coding session on this repo:
@@ -921,6 +957,21 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         booking cards and injury badge (`SportsLook`, `a2eb03ae3`), Calendar's no-team colour (`b81794dc3`), OneTube's
         red and card colours shared by its screen and player panel (`OneTubeColors`, `aa642d035`). The colours left
         inline are used once each; spacing, corners and type go with the Nuvio theme pass.
+  - [x] Dec 15: Sports on Nuvio's tokens. Text sizes are `SportsType` (Nuvio's type scale by name), colours are
+        `SportsLook` built on `NuvioColors` and `NuvioPrimitives`; cards in Nuvio's card colour. Sports went from
+        430 written-out sizes and 276 colours to none. Small league marks show the sport's symbol (letters didn't fit).
+  - [x] Dec 15: a check stops new hard-coding: `scripts/check_hardcoded.py` with `scripts/hardcoded_baseline.txt`,
+        its own tests, and a CI step after the code map (`docs/THEME.md` section 7).
+  - [x] Dec 15: Sports background: the highlighted game's team colours as a two-colour glow, the theme's colours
+        with no game (`SportsBackdrop.kt`); replaces the guide's backdrop on Sports. No frames drawn while idle.
+  - [ ] The other screens, one at a time: the Live TV guide first (most left), then Music, Calendar, Recordings,
+        OneTube. Lower the baseline after each.
+- [x] Launcher app tiles (Dec 15, owner's reports): the carried tile's ring went under the next tile (drawn on top
+      now, `zIndex`); a hidden app's ring on the Apps page was cut off (only its picture and name fade, `dimmed`);
+      hiding an app from the Home Apps row put the highlight two apps along (now the app that takes its place, Modern
+      and Classic/Grid rows); the gear panel's hidden badges sat on a pill's focus ring and were cut off or hidden on a
+      circle (inside the pill after the name; in the circle's square corner, above the card). Checked on all five
+      tile shapes, highlighted and not.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
   - [ ] Decided Dec 15, final (owner): Nuvio's stock theme for everything, no exceptions. Our screens, panels
         (`LauncherPanel.kt`: Change icon, the phone setup), Live TV, Sports, Calendar, Music and the rest are
@@ -1506,6 +1557,11 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-15 | 6 | Launcher app tiles: ring over neighbours, hidden app's ring whole, focus after hiding an app, hidden badges in pills and circles | this push |
+| 2026-12-15 | 6 | Sports background: team-colour glow, painted off the main thread | `7203db2ea` to `f6270a63e` |
+| 2026-12-15 | 6 | Sports on Nuvio's type scale and colours (`SportsType`, `SportsLook`); baseline lowered | `3df4b4abc` to `efb5815bd` |
+| 2026-12-15 | 6 | Theme check (`scripts/check_hardcoded.py`) and its CI step | `53c53b61c` |
+| 2026-12-15 | 6 | Handoff: "Where we left off (Dec 15)" written for the next person or AI | this push |
 | 2026-12-15 | 6 | Every long-press menu in Nuvio's theme (`NuvioMenuDialog`); guide opens Settings › Live TV; standalone Live TV settings page removed | this commit |
 | 2026-12-15 | 6 | Menus of actions in the launcher menu style, with icons (replaced the same day by Nuvio's menus) | this commit |
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
