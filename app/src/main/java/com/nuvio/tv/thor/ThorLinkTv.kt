@@ -347,9 +347,11 @@ object ThorLinkTv {
         if (id != null) client.deviceId = id
         val token = message.optString("token").takeIf { it.isNotBlank() }
         if (com.nuvio.tv.thor.link.LinkPairing.isTrusted(client.deviceId, token, client.legacy)) {
-            welcome(client)
+            welcome(client, quiet = message.optBoolean("quiet"))
             return
         }
+        // A background check-in from a Thor this TV doesn't know yet: never pop up the Allow prompt for it.
+        if (message.optBoolean("quiet")) return
         val code = com.nuvio.thorlink.PairingBook.matchCode(client.deviceId, com.nuvio.tv.thor.link.LinkPairing.newNonce())
         Log.i(TAG, "${client.name} is asking to connect")
         client.send(JSONObject().put("t", "pairWait").put("code", code))
@@ -384,10 +386,15 @@ object ThorLinkTv {
         main.post { clients.filter { it.deviceId == deviceId }.forEach { it.close() } }
     }
 
-    private fun welcome(client: Client) {
+    private fun welcome(client: Client, quiet: Boolean = false) {
         client.trusted = true
+        Log.i(TAG, "${client.name} connected (protocol ${if (client.v2) 2 else 1}${if (quiet) ", quietly" else ""})")
+        if (quiet) {
+            // A Thor checking in from the background: let it in without a toast or a place in the list.
+            client.send(me())
+            return
+        }
         refreshConnected()
-        Log.i(TAG, "${client.name} connected (protocol ${if (client.v2) 2 else 1})")
         toast("${client.name} connected")
         com.nuvio.tv.thor.avatar.AvatarStore.grantBadge("thor")
         client.send(me())
@@ -416,7 +423,7 @@ object ThorLinkTv {
                 }.orEmpty()
                 com.nuvio.tv.thor.avatar.AvatarStore.creditRemote(message.optInt("minutes"), finished)
                 message.optJSONObject("body")?.let { handle(client, JSONObject().put("t", "nuvitarSave").put("body", it)) }
-                client.send(JSONObject().put("t", "nuvitarSyncAck").put("batch", message.optString("batch")))
+                client.send(JSONObject().put("t", "nuvitarSyncAck").put("batch", message.optString("batch")).put("bodyTaken", message.has("body")))
                 client.send(me())
             }
             "snapshot" -> snapshot(client, message.optInt("w", 640))
