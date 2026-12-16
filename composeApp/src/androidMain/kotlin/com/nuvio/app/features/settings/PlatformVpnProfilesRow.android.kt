@@ -3,6 +3,7 @@ package com.nuvio.app.features.settings
 import androidx.compose.runtime.Composable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.runtime.collectAsState
@@ -52,6 +53,14 @@ internal actual fun PlatformVpnProfilesRow(isTablet: Boolean) {
         icon = Icons.Default.Shield,
         isTablet = isTablet,
         onClick = { com.nuvio.app.core.vpn.PiaVpn.openScreen() },
+    )
+    // Nuvio Thor: lights around the TV that follow the picture (WiZ, Smart Life).
+    SettingsNavigationRow(
+        title = "Room lights",
+        description = "WiZ and Smart Life lights around the TV follow the picture, also while casting",
+        icon = Icons.Default.Lightbulb,
+        isTablet = isTablet,
+        onClick = { com.nuvio.app.core.lights.SmartLights.openScreen() },
     )
     // Nuvio Thor: what the Thor features and your account sync are doing, to share when something breaks.
     SettingsNavigationRow(

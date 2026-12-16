@@ -137,6 +137,7 @@ open class MainActivity : AppCompatActivity() {
         com.nuvio.app.features.player.AiUpscale.attachActivity(this)
         com.nuvio.app.features.radio.AndroidRadio.initialize(applicationContext)
         com.nuvio.app.core.vpn.PiaVpn.initialize(applicationContext)
+        com.nuvio.app.core.lights.SmartLights.initialize(applicationContext)
         com.nuvio.app.features.dub.DubEngine.initialize(applicationContext)
         com.nuvio.app.features.player.dualscreen.RadioRings.start()
         TmdbSettingsStorage.initialize(applicationContext)
@@ -177,6 +178,7 @@ open class MainActivity : AppCompatActivity() {
             App()
             com.nuvio.app.core.vpn.PiaVpnHost()
             com.nuvio.app.features.player.dualscreen.ThorDiagnosticsOverlay(top = true)
+            com.nuvio.app.core.lights.SmartLightsHost()
         }
     }
 

@@ -124,6 +124,13 @@ internal object Ambilight {
     }
 
     /** Sampling runs only while a video plays and Ambilight is on. */
+    /** Room lights want the picture's colours even with Ambilight itself switched off. */
+    private var externalDemand = false
+    fun setExternalDemand(on: Boolean) {
+        externalDemand = on
+        refresh()
+    }
+
     fun setVideoActive(playing: Boolean) {
         active = playing
         refresh()
@@ -131,7 +138,7 @@ internal object Ambilight {
 
     private fun refresh() {
         val ambientMode = DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode)
-        val shouldRun = activity != null && ((enabled.value && active) || glowEverywhere || (ambientMode && active))
+        val shouldRun = activity != null && (((enabled.value || externalDemand) && active) || glowEverywhere || (ambientMode && active))
         if (shouldRun && !running) {
             running = true
             surfaceChoice = 0

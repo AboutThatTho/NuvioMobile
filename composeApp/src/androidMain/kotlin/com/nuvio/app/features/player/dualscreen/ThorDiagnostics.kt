@@ -79,7 +79,7 @@ internal object ThorDiagnostics {
 
     private val tags = listOf(
         "AuthRepository", "DeviceLink", "Supabase", "Auth", "NuvioDub", "NuvioThorCast", "NuvioOnScreen", "NuvioAiUpscale", "NuvioRadio", "NuvioPia",
-        "AddonRepository", "SyncManager", "ProfileRepository", "StreamsRepository", "StreamsRepo", "StreamSearch", "PluginRepository", "NuvioPia", "NuvioPiaAuto",
+        "AddonRepository", "SyncManager", "ProfileRepository", "StreamsRepository", "StreamsRepo", "StreamSearch", "PluginRepository", "NuvioPia", "NuvioPiaAuto", "NuvioLights", "NuvioTuyaRead",
         "sherpa", "AndroidRuntime", "ExoPlayerImpl", "MediaCodecAudioRenderer", "DefaultAudioSink", "mpv", "tflite", "Nsd",
     )
 
@@ -172,6 +172,7 @@ internal object ThorDiagnostics {
             tmdbBuilt -> "built in"
             else -> "MISSING: Discover collections and cast photos can't load. Add yours in Settings > TMDB."
         })
+        appendLine(runCatching { com.nuvio.app.core.lights.SmartLights.describe() }.getOrDefault("Room lights: ?"))
         appendAddons()
         appendLine("Who's on screen: ${if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) "on" else "off"} · ${OnScreenCast.status.value.ifBlank { "-" }} · cast photos ${player?.cast?.count { !it.photoUrl.isNullOrBlank() } ?: 0} · matched ${OnScreenCast.people.value.joinToString { it.name }.ifBlank { "nobody" }}")
         appendLine()

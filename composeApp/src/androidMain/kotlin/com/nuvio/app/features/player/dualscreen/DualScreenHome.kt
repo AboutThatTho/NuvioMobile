@@ -493,6 +493,14 @@ private fun HomePage(
         }
         Spacer(Modifier.height(8.dp))
         TogglePill(
+            label = "Room lights",
+            on = com.nuvio.app.core.lights.SmartLights.state.collectAsState().value.live,
+            accent = accent,
+            modifier = Modifier.fillMaxWidth(),
+            showState = false,
+        ) { tap { com.nuvio.app.core.lights.SmartLights.openScreen() } }
+        Spacer(Modifier.height(8.dp))
+        TogglePill(
             label = "Diagnostics & account sync",
             on = false,
             accent = accent,
