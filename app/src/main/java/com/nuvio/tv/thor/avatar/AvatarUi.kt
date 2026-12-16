@@ -71,6 +71,7 @@ private val Muted = Color(0xFFB4BAC4)
 fun AvatarOverlays() {
     val open by AvatarStore.studioOpen.collectAsState()
     com.nuvio.tv.thor.live.LiveZapOverlay()
+    NuvitarFaceRefresh()
     com.nuvio.tv.thor.chat.PartyChatOverlay()
     if (open) {
         val context = androidx.compose.ui.platform.LocalContext.current

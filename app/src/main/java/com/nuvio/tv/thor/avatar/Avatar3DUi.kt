@@ -497,3 +497,19 @@ fun StagePicker(current: String, onPick: (String) -> Unit) {
         }
     }
 }
+
+
+/** Head shots drawn before the Option D look are drawn again once, so chat, toasts and the Thor match. */
+@Composable
+fun NuvitarFaceRefresh() {
+    val context = LocalContext.current
+    val body = AvatarStore.profile.collectAsState().value.body ?: return
+    LaunchedEffect(body) {
+        val prefs = context.getSharedPreferences("thor_nuvitar", android.content.Context.MODE_PRIVATE)
+        if (prefs.getString("faceStyle", null) == "d") return@LaunchedEffect
+        delay(4_000)
+        val face = AvatarPortraits.get(context, body, Framing.Head, 192)?.toFace() ?: return@LaunchedEffect
+        AvatarStore.saveBody(body, face)
+        prefs.edit().putString("faceStyle", "d").apply()
+    }
+}
