@@ -115,9 +115,10 @@ fun HomeSettingsDrawer(
                     .width(440.dp)
                     .padding(24.dp)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
-                shape = RoundedCornerShape(24.dp),
-                colors = SurfaceDefaults.colors(containerColor = com.nuvio.tv.ui.components.LauncherGlass),
-                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)))
+                // Nuvio's dialog surface (docs/THEME.md).
+                shape = RoundedCornerShape(NuvioTheme.radii.xl),
+                colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundElevated),
+                border = Border(BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border))
             ) {
                 when (mode) {
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).
