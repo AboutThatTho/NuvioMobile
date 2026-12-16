@@ -6,6 +6,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import com.nuvio.app.features.player.dualscreen.DualScreenBridge
 import com.nuvio.app.features.player.dualscreen.DualScreenEpisode
+import com.nuvio.app.features.player.dualscreen.DualScreenMarker
 import com.nuvio.app.features.player.dualscreen.DualScreenPlayerActions
 import com.nuvio.app.features.player.dualscreen.DualScreenPerson
 import com.nuvio.app.features.player.dualscreen.DualScreenPlayerState
@@ -160,6 +161,8 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
                 .joinToString(" · ")
                 .ifBlank { null },
             selected = sub.matchesSelection(addonSelectedId),
+            url = sub.url.takeIf { it.startsWith("http") },
+            language = sub.language.takeIf { it.isNotBlank() },
         )
     }
     val subtitles = builtIn + addon
@@ -260,6 +263,13 @@ private fun PlayerScreenRuntime.buildDualScreenState(): DualScreenPlayerState {
         },
         seasonNumber = season,
         episodeNumber = episode,
+        markers = skipIntervals.map { interval ->
+            DualScreenMarker(
+                startMs = (interval.startTime * 1000).toLong(),
+                endMs = (interval.endTime * 1000).toLong(),
+                kind = segmentCategory(interval.type) ?: "other",
+            )
+        },
         episodes = if (isSeries) {
             (playerMetaVideos.ifEmpty { meta?.videos.orEmpty() }).mapNotNull { video ->
                 val s = video.season ?: return@mapNotNull null

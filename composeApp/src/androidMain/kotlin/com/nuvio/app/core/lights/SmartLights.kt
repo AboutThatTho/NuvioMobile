@@ -290,6 +290,7 @@ internal object SmartLights {
     private val sent = HashMap<String, FloatArray>()
     private var lastCinema: Boolean? = null
     private var mirrorWasOff = false
+    private var lastAmbiColors: Any? = null
 
     private val tick = object : Runnable {
         override fun run() {
@@ -305,9 +306,10 @@ internal object SmartLights {
     private fun wanted(): Boolean {
         val state = mutableState.value
         if (!state.enabled || state.lights.none { it.role != Role.Off && it.reachable }) return false
+        if (ThorCast.casting()) return true
         val player = DualScreenBridge.state.value ?: return false
         if (player.durationMs <= 0 && player.positionMs <= 0 && !player.isPlaying) return false
-        return state.mode == Mode.Always || ThorCast.casting()
+        return state.mode == Mode.Always
     }
 
     private fun step() {
@@ -325,10 +327,13 @@ internal object SmartLights {
         }
 
         val state = mutableState.value
-        Ambilight.colors.value?.let { history.addLast(now to it) }
+        Ambilight.colors.value?.let { current ->
+            if (current !== lastAmbiColors) { lastAmbiColors = current; history.addLast(now to current) }
+        }
         while (history.size > 60) history.removeFirst()
         val target = now - state.delayMs
         val colors = history.lastOrNull { it.first <= target }?.second ?: history.firstOrNull()?.second
+        val fresh = history.lastOrNull()?.let { now - it.first < 20_000L } == true
 
         val playing = (if (ThorCast.casting()) ThorCast.tvPlaying() else DualScreenBridge.state.value?.isPlaying) == true
         for (light in state.lights) {
@@ -338,7 +343,13 @@ internal object SmartLights {
                     Role.Room -> if (state.cinema && lastCinema != playing) {
                         if (playing) warm(light, 0.1f) else warm(light, 0.4f)
                     }
-                    else -> if (colors != null) follow(light, colorFor(light.role, colors), state.brightness, now)
+                    else -> when {
+                        colors != null && fresh -> follow(light, colorFor(light.role, colors), state.brightness, now)
+                        // Casting with no picture on the Thor: take the colour of what's on.
+                        ThorCast.casting() -> com.nuvio.app.features.player.dualscreen.CastArtwork.accent.value?.let {
+                            follow(light, it, state.brightness * 0.7f, now)
+                        }
+                    }
                 }
             } catch (error: Throwable) {
                 Log.d(TAG, "${light.name}: ${error.javaClass.simpleName}")

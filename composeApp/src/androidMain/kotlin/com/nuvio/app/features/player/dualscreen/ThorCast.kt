@@ -739,13 +739,17 @@ internal object ThorCast {
 
     // ---------------------------------------------------------------- loading
 
-    fun loadCurrent() {
+    /** Subtitle tracks handed to the TV with the video: the TV's track id → the subtitle's key on the Thor. */
+    @Volatile var castSubtitleKeys: Map<Int, String> = emptyMap()
+        private set
+
+    fun loadCurrent(stateOverride: DualScreenPlayerState? = null, startOverrideMs: Long? = null) {
         val transport = transportId
         if (channel == null || transport == null) {
             showPicker()
             return
         }
-        val state = DualScreenBridge.state.value ?: return
+        val state = stateOverride ?: DualScreenBridge.state.value ?: return
         val url = state.castUrl
         if (url.isNullOrBlank()) {
             mutableUi.update { it.copy(message = "This video can't be cast") }
@@ -771,12 +775,38 @@ internal object ThorCast {
             .put("contentType", contentTypeFor(url))
             .put("metadata", metadata)
         if (!live && state.durationMs > 0) media.put("duration", state.durationMs / 1000.0)
-        val startAt = if (live) 0L else state.positionMs.coerceAtLeast(0L)
+        val startAt = if (live) 0L else (startOverrideMs ?: state.positionMs).coerceAtLeast(0L)
+        // Add-on subtitles go along as WebVTT the Thor serves on the Wi-Fi, so the TV can show them.
+        val subtitleTracks = JSONArray()
+        val keys = LinkedHashMap<Int, String>()
+        var active: Int? = null
+        state.subtitleTracks.filter { it.url != null }.take(20).forEachIndexed { index, track ->
+            val link = CastSubtitles.publish(track.url!!) ?: return@forEachIndexed
+            val id = 100 + index
+            keys[id] = track.key
+            if (track.selected) active = id
+            subtitleTracks.put(
+                JSONObject()
+                    .put("trackId", id)
+                    .put("type", "TEXT")
+                    .put("subtype", "SUBTITLES")
+                    .put("trackContentId", link)
+                    .put("trackContentType", "text/vtt")
+                    .put("name", listOfNotNull(track.label, track.detail?.substringBefore(" · ")?.takeIf { it != track.label }).joinToString(" · "))
+                    .apply { track.language?.let { put("language", it) } },
+            )
+        }
+        castSubtitleKeys = keys
+        if (subtitleTracks.length() > 0) {
+            media.put("tracks", subtitleTracks)
+            media.put("textTrackStyle", CastSubtitles.textTrackStyle())
+        }
         val load = request("LOAD")
             .put("sessionId", sessionId)
             .put("media", media)
             .put("autoplay", true)
             .put("currentTime", startAt / 1000.0)
+        active?.let { load.put("activeTrackIds", JSONArray().put(it)) }
         val warning = when {
             state.castSeparateAudio -> "This source has separate audio, so the TV may play it silent."
             state.castNeedsHeaders -> "This source needs extra sign-in details the TV can't send; if it doesn't start, try another source."
@@ -860,6 +890,59 @@ internal object ThorCast {
         val muted = !mutableUi.value.muted
         mutableUi.update { it.copy(muted = muted) }
         send("receiver-0", NS_RECEIVER, request("SET_VOLUME").put("volume", JSONObject().put("muted", muted)))
+        // Muted: show subtitles so nothing is missed (and take them away again on unmute).
+        if (CastSubtitles.style.value.autoOnMute) {
+            if (muted && activeSubtitleId() == null) {
+                preferredSubtitleId()?.let { selectTrack("TEXT", it); subtitlesForMute = true }
+            } else if (!muted && subtitlesForMute) {
+                selectTrack("TEXT", null)
+                subtitlesForMute = false
+            }
+        }
+    }
+
+    private var subtitlesForMute = false
+    private var replayToken = 0
+
+    fun activeSubtitleId(): Int? {
+        val ui = mutableUi.value
+        return ui.activeTrackIds.firstOrNull { id -> ui.tracks.firstOrNull { it.id == id }?.type == "TEXT" }
+    }
+
+    /** The subtitle to turn on by itself: the one picked on the Thor, else English, else the first. */
+    fun preferredSubtitleId(): Int? {
+        val text = mutableUi.value.tracks.filter { it.type == "TEXT" }
+        if (text.isEmpty()) return null
+        val picked = nowPlaying()?.subtitleTracks?.firstOrNull { it.selected }?.key
+        castSubtitleKeys.entries.firstOrNull { it.value == picked }?.key?.let { id -> if (text.any { it.id == id }) return id }
+        return (text.firstOrNull { it.language?.startsWith("en", true) == true || it.name.contains("English", true) } ?: text.first()).id
+    }
+
+    /** "What did they say?": back 10 seconds with subtitles on, then off again if they were off. */
+    fun replayWithSubtitles() {
+        seekBy(-10_000L)
+        if (activeSubtitleId() != null) return
+        val id = preferredSubtitleId() ?: run {
+            mutableUi.update { it.copy(message = "Went back 10 s. No subtitles on the TV for this source yet: open Subtitles to add them.") }
+            return
+        }
+        selectTrack("TEXT", id)
+        val token = ++replayToken
+        main.postDelayed({ if (token == replayToken && activeSubtitleId() == id) selectTrack("TEXT", null) }, 16_000L)
+    }
+
+    /** New subtitle look on the TV. */
+    fun applySubtitleStyle() {
+        mediaCommand("EDIT_TRACKS_INFO") {
+            put("activeTrackIds", JSONArray(mutableUi.value.activeTrackIds))
+            put("textTrackStyle", CastSubtitles.textTrackStyle())
+        }
+    }
+
+    /** Loads the video again where the TV is, so new subtitles or a new subtitle sync reach it. */
+    fun reloadOnTv() {
+        val state = nowPlaying() ?: return
+        loadCurrent(state, currentTvPositionMs())
     }
 
     /** Playback speed on the TV (the Thor's muted copy follows by itself). */

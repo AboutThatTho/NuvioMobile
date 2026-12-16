@@ -14,7 +14,13 @@ data class DualScreenTrack(
     val label: String,
     val detail: String? = null,
     val selected: Boolean = false,
+    /** For subtitles from add-ons: where the file is, so a TV can be given it too. */
+    val url: String? = null,
+    val language: String? = null,
 )
+
+/** A part of the video to mark on a timeline (intro, recap, credits), in milliseconds. */
+data class DualScreenMarker(val startMs: Long, val endMs: Long, val kind: String)
 
 data class DualScreenPerson(
     val name: String,
@@ -74,6 +80,8 @@ data class DualScreenPlayerState(
     val episodeNumber: Int? = null,
     /** The show's episodes, for picking one from the remote. */
     val episodes: List<DualScreenEpisode> = emptyList(),
+    /** Intro / recap / credits parts, for the remote's timeline. */
+    val markers: List<DualScreenMarker> = emptyList(),
 )
 
 data class DualScreenEpisode(

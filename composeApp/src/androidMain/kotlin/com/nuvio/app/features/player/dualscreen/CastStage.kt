@@ -43,6 +43,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.ClosedCaption
@@ -56,6 +57,7 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SkipNext
@@ -128,14 +130,15 @@ internal object CastSleep {
     private var titleAtStart: String? = null
     private val main = Handler(Looper.getMainLooper())
 
-    fun cycle() {
-        val next = Mode.entries[(mutableMode.value.ordinal + 1) % Mode.entries.size]
+    fun cycle() = set(Mode.entries[(mutableMode.value.ordinal + 1) % Mode.entries.size])
+
+    fun set(next: Mode, quiet: Boolean = false) {
         mutableMode.value = next
         endsAt = if (next.minutes > 0) SystemClock.elapsedRealtime() + next.minutes * 60_000L else 0L
         titleAtStart = DualScreenBridge.state.value?.let { it.title + "|" + it.episodeLabel }
         main.removeCallbacks(tick)
         if (next != Mode.Off) main.post(tick)
-        NuvioToastController.show(if (next == Mode.Off) "Sleep timer off" else "Sleep timer: ${next.label}", 1_800L)
+        if (!quiet) NuvioToastController.show(if (next == Mode.Off) "Sleep timer off" else "Sleep timer: ${next.label}", 1_800L)
     }
 
     fun remaining(): String? {
@@ -193,6 +196,11 @@ private val UniversalLook = CastLook(
     surface = Color(0xFF1A1D24),
     themed = false,
 )
+
+/** The colour picked from what's casting, for lights when there's no picture to follow. */
+internal object CastArtwork {
+    val accent = MutableStateFlow<Int?>(null)
+}
 
 private object ArtworkColors {
     private val cache = HashMap<String, Color?>()
@@ -266,6 +274,7 @@ private fun rememberCastLook(state: DualScreenPlayerState?): CastLook {
             themed = true,
         )
     } ?: UniversalLook
+    LaunchedEffect(accent) { CastArtwork.accent.value = accent?.let { android.graphics.Color.rgb((it.red * 255).toInt(), (it.green * 255).toInt(), (it.blue * 255).toInt()) } }
     val animatedAccent by animateColorAsState(target.accent, tween(700), label = "castAccent")
     return target.copy(accent = animatedAccent)
 }
@@ -405,6 +414,10 @@ private fun CastStage(cast: CastUi, state: DualScreenPlayerState, look: CastLook
     val now = rememberNow()
     val tabs = CastStageUi.Tab.entries.filter { it != CastStageUi.Tab.Episodes || state.episodes.isNotEmpty() }
     val art = if (look.themed) state.backdropUrl ?: state.stillUrl ?: state.artworkUrl else null
+    val bedtimeSettings by CastBedtime.settings.collectAsState()
+    val bedtimeLine = remember(state, cast.positionMs / 15_000L, cast.durationMs, now / 30_000L, bedtimeSettings) {
+        CastBedtime.summary(CastBedtime.plan(state, cast, now))
+    }
 
     Box(
         modifier = Modifier
@@ -462,7 +475,7 @@ private fun CastStage(cast: CastUi, state: DualScreenPlayerState, look: CastLook
 
             Box(Modifier.weight(1f).fillMaxWidth().padding(vertical = 14.dp)) {
                 when (tab) {
-                    CastStageUi.Tab.NowPlaying -> NowPlayingPage(state, look, Modifier.align(Alignment.BottomStart))
+                    CastStageUi.Tab.NowPlaying -> NowPlayingPage(state, look, Modifier.align(Alignment.BottomStart), bedtimeLine)
                     CastStageUi.Tab.XRay -> XRayPage(state, look, pictureSync)
                     CastStageUi.Tab.Episodes -> EpisodesPage(state, look)
                     CastStageUi.Tab.UpNext -> UpNextPage(look)
@@ -511,7 +524,7 @@ private fun StatusChip(cast: CastUi, look: CastLook) {
 }
 
 @Composable
-private fun NowPlayingPage(state: DualScreenPlayerState, look: CastLook, modifier: Modifier) {
+private fun NowPlayingPage(state: DualScreenPlayerState, look: CastLook, modifier: Modifier, bedtimeLine: String?) {
     Column(modifier.fillMaxWidth(0.52f)) {
         val logo = state.logoUrl.takeIf { look.themed }
         if (logo != null) {
@@ -536,6 +549,14 @@ private fun NowPlayingPage(state: DualScreenPlayerState, look: CastLook, modifie
         state.overview?.takeIf { it.isNotBlank() }?.let {
             Spacer(Modifier.height(10.dp))
             Text(it, color = look.text.copy(alpha = 0.78f), fontSize = 14.sp, lineHeight = 20.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        }
+        bedtimeLine?.let { line ->
+            Spacer(Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Bedtime, contentDescription = null, tint = look.accent, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(line, color = look.text.copy(alpha = 0.85f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         }
         val upNext = state.nextEpisodeLabel
         if (state.skipLabel != null || upNext != null) {
@@ -764,12 +785,13 @@ private fun IconButtonSmall(icon: ImageVector, look: CastLook, onClick: () -> Un
 
 // ====================================================================== bottom screen
 
-private enum class PadSheet { None, Tracks, Lights, More, StopConfirm }
+private enum class PadSheet { None, Subtitles, Audio, Lights, Bedtime, More, StopConfirm }
 
 /**
- * The bottom screen while casting: a remote. The main controls are always in the same place
- * (find them without looking): previous, −10 s, play / pause, +30 s, next, and the TV's volume
- * on the right edge. Under them a scrub strip, four shortcuts that suit what's on, and More.
+ * The bottom screen while casting: a remote. The main controls never move (find them without
+ * looking): previous, −10 s, play / pause, +30 s, next, and the TV's volume on the right edge.
+ * Under them a real timeline, then Subtitles / Audio / "What did they say?" always in reach, and
+ * a row that suits what's on.
  */
 @Composable
 internal fun CastRemotePad(state: DualScreenPlayerState) {
@@ -779,17 +801,28 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
     val actions = ThorCast.actionsFor(DualScreenBridge.actions)
     var sheet by remember { mutableStateOf(PadSheet.None) }
     val now = rememberNow()
+    val bedtimeSettings by CastBedtime.settings.collectAsState()
+    val plan = remember(state, cast.positionMs / 15_000L, cast.durationMs, cast.rate, now / 30_000L, bedtimeSettings) { CastBedtime.plan(state, cast, now) }
     val tap: (() -> Unit) -> Unit = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); it() }
 
     val episodes = state.episodes.sortedWith(compareBy({ it.season }, { it.episode }))
     val currentIndex = episodes.indexOfFirst { it.season == state.seasonNumber && it.episode == state.episodeNumber }
     val previousEpisode = episodes.getOrNull(currentIndex - 1).takeIf { currentIndex > 0 }
+    val subtitleOn = cast.activeTrackIds.any { id -> cast.tracks.firstOrNull { it.id == id }?.type == "TEXT" }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(look.background)
             .background(Brush.verticalGradient(listOf(look.accent.copy(alpha = 0.10f), Color.Transparent)))
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        awaitPointerEvent(PointerEventPass.Initial)
+                        CastBedtime.touched()
+                    }
+                }
+            }
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         // Status.
@@ -819,11 +852,22 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 2.dp),
         )
+        // Bedtime: when you'd be done. Tap for more.
+        CastBedtime.summary(plan)?.let { line ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(top = 4.dp).clip(RoundedCornerShape(50)).clickable { sheet = PadSheet.Bedtime }.padding(vertical = 2.dp, horizontal = 2.dp),
+            ) {
+                Icon(Icons.Rounded.Bedtime, contentDescription = null, tint = if (plan.pastBedtimeMs > 60_000L) Color(0xFFFFB547) else look.accent, modifier = Modifier.size(15.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(line, color = look.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
 
         // Transport, with the volume strip on the right edge.
         Row(Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                RoundKey(Icons.Rounded.SkipPrevious, 44.dp, look, enabled = previousEpisode != null || state.liveChannelKey != null) {
+                RoundKey(Icons.Rounded.SkipPrevious, 44.dp, look, enabled = previousEpisode != null || (state.liveChannelKey != null && LastChannel.previous != null)) {
                     tap {
                         when {
                             state.liveChannelKey != null -> LastChannel.previous?.let { actions?.switchLiveChannel(it) }
@@ -831,61 +875,62 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
                         }
                     }
                 }
-                RoundKey(Icons.Rounded.Replay10, 56.dp, look) { tap { ThorCast.seekBy(-10_000L) } }
+                RoundKey(Icons.Rounded.Replay10, 54.dp, look) { tap { ThorCast.seekBy(-10_000L) } }
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(92.dp).clip(CircleShape).background(look.accent).clickable { tap { ThorCast.togglePlayback() } },
+                    modifier = Modifier.size(88.dp).clip(CircleShape).background(look.accent).clickable { tap { ThorCast.togglePlayback() } },
                 ) {
-                    Icon(if (cast.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = "Play or pause", tint = look.onAccent, modifier = Modifier.size(48.dp))
+                    Icon(if (cast.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = "Play or pause", tint = look.onAccent, modifier = Modifier.size(46.dp))
                 }
-                RoundKey(Icons.Rounded.Forward30, 56.dp, look) { tap { ThorCast.seekBy(30_000L) } }
+                RoundKey(Icons.Rounded.Forward30, 54.dp, look) { tap { ThorCast.seekBy(30_000L) } }
                 RoundKey(Icons.Rounded.SkipNext, 44.dp, look, enabled = state.nextEpisodeLabel != null) { tap { actions?.playNextEpisode() } }
             }
             Spacer(Modifier.width(10.dp))
             VolumeStrip(cast, look)
         }
 
-        ScrubStrip(cast, look)
-        Spacer(Modifier.height(10.dp))
+        Timeline(cast, state, look, bedtimeAt = plan.bedtimeAt)
+        Spacer(Modifier.height(8.dp))
 
         when (sheet) {
-            PadSheet.Tracks -> SheetCard(look, "Audio and subtitles", onClose = { sheet = PadSheet.None }) { TrackChoices(cast, state, actions, look) }
+            PadSheet.Subtitles -> SheetCard(look, "Subtitles on the TV", onClose = { sheet = PadSheet.None }) { SubtitleChoices(cast, state, look) }
+            PadSheet.Audio -> SheetCard(look, "Audio", onClose = { sheet = PadSheet.None }) { AudioChoices(cast, state, actions, look) }
             PadSheet.Lights -> SheetCard(look, "Lights", onClose = { sheet = PadSheet.None }) { LightChoices(look) }
-            PadSheet.More -> SheetCard(look, "More", onClose = { sheet = PadSheet.None }) { MoreChoices(cast, look, onStop = { sheet = PadSheet.StopConfirm }) }
+            PadSheet.Bedtime -> SheetCard(look, "Bedtime", onClose = { sheet = PadSheet.None }) { BedtimeChoices(plan, look) }
+            PadSheet.More -> SheetCard(look, "More", onClose = { sheet = PadSheet.None }) {
+                MoreChoices(cast, look, onStop = { sheet = PadSheet.StopConfirm }, onLights = { sheet = PadSheet.Lights }, onBedtime = { sheet = PadSheet.Bedtime })
+            }
             PadSheet.StopConfirm -> SheetCard(look, "Stop playing on ${cast.deviceName ?: "the TV"}?", onClose = { sheet = PadSheet.None }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Pill("Continue on Thor", Icons.Rounded.PlayArrow, look, filled = true) { sheet = PadSheet.None; ThorCast.stopCasting(continueOnThor = true) }
                     Pill("Just stop", Icons.Rounded.Stop, look) { sheet = PadSheet.None; ThorCast.stopCasting(continueOnThor = false) }
                 }
             }
-            PadSheet.None -> {
-                // Shortcuts that suit what's on.
-                val shortcuts = shortcutsFor(state)
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    shortcuts.chunked(2).forEach { row ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            row.forEach { shortcut ->
-                                ShortcutKey(shortcut.label(state), shortcut.icon, look, Modifier.weight(1f)) {
-                                    tap {
-                                        when (shortcut) {
-                                            Shortcut.Episodes -> CastStageUi.tab.value = CastStageUi.Tab.Episodes
-                                            Shortcut.Tracks -> sheet = PadSheet.Tracks
-                                            Shortcut.Skip -> actions?.skip()
-                                            Shortcut.Lights -> sheet = PadSheet.Lights
-                                            Shortcut.XRay -> CastStageUi.tab.value = CastStageUi.Tab.XRay
-                                            Shortcut.LastChannel -> LastChannel.previous?.let { actions?.switchLiveChannel(it) }
-                                            Shortcut.Guide -> { CastStageUi.minimized.value = true; DualScreenAppBridge.navigator?.openSection(DualScreenSection.LiveTv) }
-                                            Shortcut.Speed -> ThorCast.setRate(listOf(0.75f, 1f, 1.25f, 1.5f).let { r -> r[(r.indexOf(cast.rate).coerceAtLeast(0) + 1) % r.size] })
-                                        }
-                                    }
+            PadSheet.None -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Always here: subtitles, audio, and a quick "what did they say?".
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ShortcutKey(if (subtitleOn) "Subtitles on" else "Subtitles", Icons.Rounded.ClosedCaption, look, Modifier.weight(1f), highlighted = subtitleOn) { tap { sheet = PadSheet.Subtitles } }
+                    ShortcutKey("Audio", Icons.Rounded.Audiotrack, look, Modifier.weight(1f)) { tap { sheet = PadSheet.Audio } }
+                    ShortcutKey("Say again", Icons.Rounded.Replay, look, Modifier.weight(1f)) { tap { ThorCast.replayWithSubtitles() } }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    shortcutsFor(state).forEach { shortcut ->
+                        ShortcutKey(shortcut.label(state), shortcut.icon, look, Modifier.weight(1f), compact = true) {
+                            tap {
+                                when (shortcut) {
+                                    Shortcut.Episodes -> CastStageUi.tab.value = CastStageUi.Tab.Episodes
+                                    Shortcut.Skip -> actions?.skip()
+                                    Shortcut.Lights -> sheet = PadSheet.Lights
+                                    Shortcut.XRay -> CastStageUi.tab.value = CastStageUi.Tab.XRay
+                                    Shortcut.LastChannel -> LastChannel.previous?.let { actions?.switchLiveChannel(it) }
+                                    Shortcut.Guide -> { CastStageUi.minimized.value = true; DualScreenAppBridge.navigator?.openSection(DualScreenSection.LiveTv) }
+                                    Shortcut.Bedtime -> sheet = PadSheet.Bedtime
                                 }
                             }
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ShortcutKey("Browse", Icons.Rounded.Search, look, Modifier.weight(1f)) { tap { CastStageUi.browse() } }
-                        ShortcutKey("More", Icons.Rounded.MoreHoriz, look, Modifier.weight(1f)) { tap { sheet = PadSheet.More } }
-                    }
+                    ShortcutKey("Browse", Icons.Rounded.Search, look, Modifier.weight(1f), compact = true) { tap { CastStageUi.browse() } }
+                    ShortcutKey("More", Icons.Rounded.MoreHoriz, look, Modifier.weight(1f), compact = true) { tap { sheet = PadSheet.More } }
                 }
             }
         }
@@ -894,33 +939,31 @@ internal fun CastRemotePad(state: DualScreenPlayerState) {
 
 private enum class Shortcut(val icon: ImageVector) {
     Episodes(Icons.Rounded.VideoLibrary),
-    Tracks(Icons.Rounded.ClosedCaption),
     Skip(Icons.Rounded.FastForward),
     Lights(Icons.Rounded.Lightbulb),
     XRay(Icons.Rounded.People),
     LastChannel(Icons.Rounded.SkipPrevious),
     Guide(Icons.Rounded.LiveTv),
-    Speed(Icons.Rounded.Speed),
+    Bedtime(Icons.Rounded.Bedtime),
     ;
 
     fun label(state: DualScreenPlayerState): String = when (this) {
         Episodes -> "Episodes"
-        Tracks -> "Audio and subtitles"
         Skip -> state.skipLabel ?: "Skip intro"
         Lights -> "Lights"
         XRay -> "X-Ray"
-        LastChannel -> "Last channel"
+        LastChannel -> "Last ch."
         Guide -> "Guide"
-        Speed -> "Speed"
+        Bedtime -> "Bedtime"
     }
 }
 
-/** Anime: episodes, subtitles, skip intro. Live TV: guide and last channel. Movies: audio, X-Ray, lights. */
+/** Two that suit what's on. Anime: episodes and skip intro. Live TV: guide and last channel. */
 private fun shortcutsFor(state: DualScreenPlayerState): List<Shortcut> = when (state.kind) {
-    "anime" -> listOf(Shortcut.Episodes, Shortcut.Tracks, Shortcut.Skip, Shortcut.Lights)
-    "series" -> listOf(Shortcut.Episodes, Shortcut.Tracks, Shortcut.Skip, Shortcut.XRay)
-    "live" -> listOf(Shortcut.Guide, Shortcut.LastChannel, Shortcut.Tracks, Shortcut.Lights)
-    else -> listOf(Shortcut.Tracks, Shortcut.XRay, Shortcut.Lights, Shortcut.Speed)
+    "anime" -> listOf(Shortcut.Episodes, Shortcut.Skip)
+    "series" -> listOf(Shortcut.Episodes, Shortcut.XRay)
+    "live" -> listOf(Shortcut.Guide, Shortcut.LastChannel)
+    else -> listOf(Shortcut.XRay, Shortcut.Lights)
 }
 
 @Composable
@@ -938,19 +981,40 @@ private fun RoundKey(icon: ImageVector, size: Dp, look: CastLook, enabled: Boole
 }
 
 @Composable
-private fun ShortcutKey(label: String, icon: ImageVector, look: CastLook, modifier: Modifier, onClick: () -> Unit) {
+private fun ShortcutKey(
+    label: String,
+    icon: ImageVector,
+    look: CastLook,
+    modifier: Modifier,
+    highlighted: Boolean = false,
+    compact: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val background = if (highlighted) look.accent.copy(alpha = 0.22f) else look.surface
+    if (compact) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = modifier.height(54.dp).clip(RoundedCornerShape(14.dp)).background(background).clickable(onClick = onClick).padding(vertical = 6.dp),
+        ) {
+            Icon(icon, contentDescription = null, tint = look.accent, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.height(3.dp))
+            Text(label, color = look.text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        return
+    }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .height(48.dp)
+            .height(46.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(look.surface)
+            .background(background)
+            .then(if (highlighted) Modifier.border(1.dp, look.accent, RoundedCornerShape(14.dp)) else Modifier)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = 10.dp),
     ) {
-        Icon(icon, contentDescription = null, tint = look.accent, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(10.dp))
-        Text(label, color = look.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Icon(icon, contentDescription = null, tint = look.accent, modifier = Modifier.size(19.dp))
+        Spacer(Modifier.width(7.dp))
+        Text(label, color = look.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -1000,52 +1064,165 @@ private fun VolumeStrip(cast: CastUi, look: CastLook) {
     }
 }
 
-/** Slide along to scrub; the time shows while dragging, with a tick every 10 seconds. */
+/**
+ * A real timeline: the whole video, a handle where the TV is, intro / credits marked, and your
+ * bedtime if it falls in this one. Grab the handle (or touch anywhere on the bar) and slide;
+ * the time you'd land on shows above your finger and the TV goes there when you let go. Slide
+ * your finger up off the bar for fine scrubbing.
+ */
 @Composable
-private fun ScrubStrip(cast: CastUi, look: CastLook) {
+private fun Timeline(cast: CastUi, state: DualScreenPlayerState, look: CastLook, bedtimeAt: Long?) {
     val haptic = LocalHapticFeedback.current
-    var target by remember { mutableStateOf<Long?>(null) }
-    val duration = cast.durationMs.coerceAtLeast(1L)
-    val shown = target ?: cast.positionMs
-    val fraction = (shown.toFloat() / duration).coerceIn(0f, 1f)
-    Box(
-        contentAlignment = Alignment.CenterStart,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(44.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(look.surface)
-            .pointerInput(duration) {
-                var start = 0L
-                var acc = 0L
-                var lastTick = 0L
-                detectHorizontalDragGestures(
-                    onDragStart = { start = ThorCast.currentTvPositionMs(); acc = start; lastTick = acc / 10_000L; target = acc },
-                    onHorizontalDrag = { change, amount ->
-                        change.consume()
-                        // The strip's width is 4 minutes; a quick flick goes further.
-                        val speed = (abs(amount) / 10f).coerceIn(1f, 6f)
-                        acc = (acc + (amount * 240_000f / size.width * speed).toLong()).coerceIn(0L, duration)
-                        target = acc
-                        val tick = acc / 10_000L
-                        if (tick != lastTick) { lastTick = tick; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
-                    },
-                    onDragEnd = { target?.let { ThorCast.seekTo(it) }; target = null; haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
-                    onDragCancel = { target = null },
-                )
-            },
-    ) {
-        Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(look.accent.copy(alpha = if (target != null) 0.45f else 0.25f)))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(clock(shown), color = look.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    val duration = cast.durationMs
+    if (state.kind == "live" || duration <= 0) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth().height(40.dp).clip(RoundedCornerShape(12.dp)).background(look.surface).padding(horizontal = 14.dp),
+        ) {
+            Box(Modifier.size(8.dp).clip(CircleShape).background(Color(0xFFE5484D)))
+            Spacer(Modifier.width(8.dp))
+            Text(if (state.kind == "live") "LIVE" else "Waiting for the TV…", color = look.text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.weight(1f))
+            Text(clock(cast.positionMs), color = look.muted, fontSize = 13.sp)
+        }
+        return
+    }
+    var dragFraction by remember { mutableStateOf<Float?>(null) }
+    var fine by remember { mutableStateOf(false) }
+    val positionFraction = (cast.positionMs.toFloat() / duration).coerceIn(0f, 1f)
+    val shownFraction = dragFraction ?: positionFraction
+    val shownMs = (shownFraction * duration).toLong()
+    val now = System.currentTimeMillis()
+    val bedtimeFraction = bedtimeAt?.let { at ->
+        val msIntoVideo = cast.positionMs + (at - now) * cast.rate.coerceAtLeast(0.25f)
+        (msIntoVideo.toFloat() / duration).takeIf { it in 0.02f..0.995f && at > now }
+    }
+
+    Column(Modifier.fillMaxWidth()) {
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(58.dp)
+                .pointerInput(duration) {
+                    detectTapGestures { offset ->
+                        val f = (offset.x / size.width).coerceIn(0f, 1f)
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        ThorCast.seekTo((f * duration).toLong())
+                    }
+                }
+                .pointerInput(duration) {
+                    var anchorX = 0f
+                    var anchorFraction = 0f
+                    var lastMinute = -1L
+                    detectDragGestures(
+                        onDragStart = { offset ->
+                            val handleX = positionFraction * size.width
+                            // Grabbing near the handle keeps your place; elsewhere it jumps there.
+                            anchorFraction = if (abs(offset.x - handleX) < 48.dp.toPx()) positionFraction else (offset.x / size.width).coerceIn(0f, 1f)
+                            anchorX = offset.x
+                            dragFraction = anchorFraction
+                            fine = false
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        },
+                        onDrag = { change, _ ->
+                            change.consume()
+                            val above = -change.position.y
+                            val nowFine = above > 70.dp.toPx()
+                            if (nowFine != fine) {
+                                fine = nowFine
+                                anchorFraction = dragFraction ?: anchorFraction
+                                anchorX = change.position.x
+                            }
+                            val speed = if (fine) 0.15f else 1f
+                            val f = (anchorFraction + (change.position.x - anchorX) / size.width * speed).coerceIn(0f, 1f)
+                            dragFraction = f
+                            val minute = (f * duration).toLong() / 60_000L
+                            if (minute != lastMinute) { lastMinute = minute; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
+                        },
+                        onDragEnd = {
+                            dragFraction?.let { ThorCast.seekTo((it * duration).toLong()) }
+                            dragFraction = null
+                            fine = false
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        },
+                        onDragCancel = { dragFraction = null; fine = false },
+                    )
+                },
+        ) {
+            val width = maxWidth
+            val dragging = dragFraction != null
+            val barHeight = if (dragging) 12.dp else 8.dp
+            // The time you'd land on, over your finger.
+            if (dragging) {
+                val delta = shownMs - cast.positionMs
+                Text(
+                    clock(shownMs) + "  (" + (if (delta >= 0) "+" else "−") + clock(abs(delta)) + ")" + if (fine) "  · fine" else "",
+                    color = look.onAccent,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(start = ((width - 150.dp) * shownFraction).coerceAtLeast(0.dp))
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(look.accent)
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+            }
+            Box(Modifier.align(Alignment.BottomStart).padding(bottom = 10.dp).fillMaxWidth().height(28.dp), contentAlignment = Alignment.CenterStart) {
+                // Track, intro / credits parts, played part.
+                Box(Modifier.fillMaxWidth().height(barHeight).clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.14f))) {
+                    state.markers.forEach { marker ->
+                        val start = (marker.startMs.toFloat() / duration).coerceIn(0f, 1f)
+                        val end = (marker.endMs.toFloat() / duration).coerceIn(0f, 1f)
+                        if (end > start) {
+                            Box(
+                                Modifier
+                                    .padding(start = width * start)
+                                    .width(width * (end - start))
+                                    .fillMaxHeight()
+                                    .background(Color.White.copy(alpha = 0.28f)),
+                            )
+                        }
+                    }
+                    Box(Modifier.fillMaxWidth(shownFraction).fillMaxHeight().background(look.accent))
+                }
+                bedtimeFraction?.let { f ->
+                    Icon(
+                        Icons.Rounded.Bedtime,
+                        contentDescription = "Bedtime",
+                        tint = Color(0xFFFFB547),
+                        modifier = Modifier.padding(start = (width * f - 8.dp).coerceAtLeast(0.dp)).size(16.dp).align(Alignment.TopStart).padding(bottom = 0.dp),
+                    )
+                }
+                // The handle.
+                val handle = if (dragging) 28.dp else 22.dp
+                Box(
+                    Modifier
+                        .padding(start = ((width - handle) * shownFraction).coerceAtLeast(0.dp))
+                        .size(handle)
+                        .clip(CircleShape)
+                        .background(Color.White)
+                        .border(3.dp, look.accent, CircleShape),
+                )
+            }
+        }
+        Row(Modifier.fillMaxWidth()) {
+            Text(clock(shownMs), color = look.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.weight(1f))
+            val marker = state.markers.firstOrNull { cast.positionMs in it.startMs..it.endMs }
             Text(
-                target?.let { t -> val d = t - cast.positionMs; (if (d >= 0) "+" else "−") + clock(abs(d)) } ?: "Slide to scrub",
+                when (marker?.kind) {
+                    "opening" -> "Intro"
+                    "ending" -> "Credits"
+                    "recap" -> "Recap"
+                    else -> endsAt(cast, System.currentTimeMillis())?.let { "Ends $it" } ?: ""
+                },
                 color = look.muted,
-                fontSize = 13.sp,
+                fontSize = 12.sp,
             )
             Spacer(Modifier.weight(1f))
-            Text(if (cast.durationMs > 0) clock(cast.durationMs) else "", color = look.muted, fontSize = 13.sp)
+            Text("−" + clock((duration - shownMs).coerceAtLeast(0L)), color = look.muted, fontSize = 12.sp)
         }
     }
 }
@@ -1055,7 +1232,7 @@ private fun SheetCard(look: CastLook, title: String, onClose: () -> Unit, conten
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(max = 300.dp)
+            .heightIn(max = 320.dp)
             .clip(RoundedCornerShape(18.dp))
             .background(look.surface)
             .verticalScroll(rememberScrollState())
@@ -1090,34 +1267,148 @@ private fun ToggleRow(label: String, detail: String?, on: Boolean, look: CastLoo
 }
 
 @Composable
-private fun TrackChoices(cast: CastUi, state: DualScreenPlayerState, actions: DualScreenPlayerActions?, look: CastLook) {
-    val audio = cast.tracks.filter { it.type == "AUDIO" }
+private fun SectionLabel(text: String, look: CastLook) {
+    Text(text, color = look.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+}
+
+@Composable
+private fun SubtitleChoices(cast: CastUi, state: DualScreenPlayerState, look: CastLook) {
+    val style by CastSubtitles.style.collectAsState()
+    val delay by CastSubtitles.delayMs.collectAsState()
     val text = cast.tracks.filter { it.type == "TEXT" }
-    if (audio.isEmpty() && text.isEmpty()) {
+    val active = cast.activeTrackIds.toSet()
+    val sendable = state.subtitleTracks.count { it.url != null }
+    val onTv = ThorCast.castSubtitleKeys.size
+
+    if (text.isEmpty()) {
         Text(
-            "The TV's player doesn't offer switchable tracks for this stream (only HLS / DASH streams list them). To change language, pick another source.",
+            when {
+                sendable > 0 -> "$sendable subtitle${if (sendable == 1) "" else "s"} from your add-ons can go to the TV."
+                state.subtitleTracks.isNotEmpty() -> "This source only has subtitles built into the file, which the TV's player can't show. Subtitles from add-ons (like OpenSubtitles) can be sent instead: install one, or pick another source."
+                else -> "No subtitles found for this yet. Subtitle add-ons (like OpenSubtitles) give the TV something to show."
+            },
             color = look.muted,
             fontSize = 13.sp,
         )
-        if (state.hasSources) {
-            Spacer(Modifier.height(8.dp))
-            Pill("Other sources", Icons.Rounded.Cast, look) { actions?.openSources(); CastStageUi.minimized.value = true }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 6.dp)) {
+            Pill("Off", null, look, filled = text.none { it.id in active }) { ThorCast.selectTrack("TEXT", null) }
+            text.forEach { track -> Pill(track.name, null, look, filled = track.id in active) { ThorCast.selectTrack("TEXT", track.id) } }
         }
-        return
     }
-    if (audio.isNotEmpty()) {
-        Text("Audio", color = look.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    if (sendable > onTv) {
+        Spacer(Modifier.height(4.dp))
+        Pill(if (onTv == 0) "Send subtitles to the TV" else "Send ${sendable - onTv} more to the TV", Icons.Rounded.ClosedCaption, look, filled = true) { ThorCast.reloadOnTv() }
+        Text("The TV reloads the video where it is (a couple of seconds).", color = look.muted, fontSize = 11.sp)
+    }
+
+    SectionLabel("Size", look)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+        listOf(0.9f to "Small", 1.15f to "Medium", 1.4f to "Large", 1.7f to "Huge").forEach { (scale, label) ->
+            Pill(label, null, look, filled = abs(style.scale - scale) < 0.01f) {
+                CastSubtitles.setStyle(style.copy(scale = scale))
+                ThorCast.applySubtitleStyle()
+            }
+        }
+    }
+    ToggleRow("Dark box behind text", "Easier to read on bright scenes", style.background, look) {
+        CastSubtitles.setStyle(style.copy(background = !style.background))
+        ThorCast.applySubtitleStyle()
+    }
+    ToggleRow("On when muted", "Muting the TV turns subtitles on, unmuting turns them off", style.autoOnMute, look) {
+        CastSubtitles.setStyle(style.copy(autoOnMute = !style.autoOnMute))
+    }
+    SectionLabel("Sync" + if (delay != 0) "  ·  ${if (delay > 0) "+" else ""}${"%.1f".format(delay / 1000f)} s" else "", look)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
+        Pill("Earlier", null, look) { CastSubtitles.setDelay(delay - 500) }
+        Pill("Later", null, look) { CastSubtitles.setDelay(delay + 500) }
+        if (delay != 0) Pill("Reset", null, look) { CastSubtitles.setDelay(0) }
+        if (onTv > 0) Pill("Apply", null, look, filled = true) { ThorCast.reloadOnTv() }
+    }
+}
+
+@Composable
+private fun AudioChoices(cast: CastUi, state: DualScreenPlayerState, actions: DualScreenPlayerActions?, look: CastLook) {
+    val audio = cast.tracks.filter { it.type == "AUDIO" }
+    if (audio.isEmpty()) {
+        Text(
+            "The TV's player only lists audio tracks for HLS / DASH streams. For another language (an English dub, say), pick another source.",
+            color = look.muted,
+            fontSize = 13.sp,
+        )
+    } else {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 6.dp)) {
             audio.forEach { track -> Pill(track.name, null, look, filled = track.id in cast.activeTrackIds) { ThorCast.selectTrack("AUDIO", track.id) } }
         }
     }
-    if (text.isNotEmpty()) {
-        Text("Subtitles", color = look.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 6.dp)) {
-            Pill("Off", null, look, filled = text.none { it.id in cast.activeTrackIds }) { ThorCast.selectTrack("TEXT", null) }
-            text.forEach { track -> Pill(track.name, null, look, filled = track.id in cast.activeTrackIds) { ThorCast.selectTrack("TEXT", track.id) } }
+    if (state.hasSources) {
+        Spacer(Modifier.height(8.dp))
+        Pill("Other sources", Icons.Rounded.Cast, look) { actions?.openSources(); CastStageUi.minimized.value = true }
+    }
+}
+
+@Composable
+private fun BedtimeChoices(plan: CastBedtime.Plan, look: CastLook) {
+    val settings by CastBedtime.settings.collectAsState()
+    val bedtime = plan.bedtimeAt
+    // When you'd be done.
+    if (plan.stops.isEmpty()) {
+        Text("Live TV has no end. Use the sleep timer in More, or set a bedtime below and the TV pauses then.", color = look.muted, fontSize = 13.sp)
+    } else {
+        SectionLabel("If you keep watching", look)
+        plan.stops.take(4).forEach { stop ->
+            val late = bedtime != null && stop.endsAt > bedtime
+            Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (stop.current) "This one" else stop.label, color = look.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(84.dp))
+                Text(stop.title.orEmpty(), color = look.muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text("done " + CastBedtime.time(stop.endsAt), color = if (late) Color(0xFFFFB547) else look.text, fontSize = 14.sp)
+            }
+        }
+        if (plan.stops.size > 4) {
+            val last = plan.stops.last()
+            Text("Rest of the season (${plan.stops.size - 1} more): done ${CastBedtime.time(last.endsAt)}", color = look.muted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
         }
     }
+    SectionLabel("Bedtime", look)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+        Pill("−15", null, look) { CastBedtime.nudge(-15) }
+        Text(
+            if (settings.enabled) CastBedtime.label() else "Off",
+            color = look.text,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.widthIn(min = 96.dp),
+            textAlign = TextAlign.Center,
+        )
+        Pill("+15", null, look) { CastBedtime.nudge(15) }
+        Pill(if (settings.enabled) "Turn off" else "Turn on", null, look, filled = !settings.enabled) { CastBedtime.update { it.copy(enabled = !it.enabled) } }
+    }
+    if (settings.enabled) {
+        if (bedtime != null && plan.stops.isNotEmpty()) {
+            Text(
+                when {
+                    plan.pastBedtimeMs > 60_000L -> "This one ends ${plan.pastBedtimeMs / 60_000L} min after bedtime."
+                    plan.moreThatFit == 0 -> "This is the last one that ends before bedtime."
+                    else -> "${plan.moreThatFit} more episode${if (plan.moreThatFit == 1) "" else "s"} fit before bedtime."
+                },
+                color = look.text,
+                fontSize = 13.sp,
+            )
+        }
+        SectionLabel("At bedtime", look)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
+            CastBedtime.Action.entries.forEach { action ->
+                Pill(action.label, null, look, filled = settings.action == action) { CastBedtime.update { it.copy(action = action) } }
+            }
+        }
+    }
+    SectionLabel("Still watching?", look)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
+        listOf(0 to "Off", 2 to "After 2", 3 to "After 3", 5 to "After 5").forEach { (count, label) ->
+            Pill(label, null, look, filled = settings.stillWatching == count) { CastBedtime.update { it.copy(stillWatching = count) } }
+        }
+    }
+    Text("Pauses the TV after that many episodes in a row with no touch on the Thor.", color = look.muted, fontSize = 11.sp)
 }
 
 @Composable
@@ -1136,7 +1427,11 @@ private fun LightChoices(look: CastLook) {
     }
     ToggleRow(
         "Room lights",
-        if (lights.lights.isEmpty()) "Set up WiZ and Smart Life lights" else if (lights.live) "Following the picture now" else "Lights around the TV follow the picture",
+        when {
+            lights.lights.isEmpty() -> "Set up WiZ and Smart Life lights"
+            pictureSync -> "Lights around the TV follow the picture; room lights dim while playing, come up on pause"
+            else -> "Lights take the colours of what's on (turn on Picture Sync to follow the picture); room lights dim while playing"
+        },
         lights.enabled,
         look,
     ) {
@@ -1146,27 +1441,35 @@ private fun LightChoices(look: CastLook) {
         DualScreenFeatures.toggle(DualScreenSettings.Feature.CastMirror)
     }
     Spacer(Modifier.height(4.dp))
-    Pill("All lights off", Icons.Rounded.Lightbulb, look) {
-        if (ambilight) Ambilight.setEnabled(false)
-        if (rings) DualScreenFeatures.toggle(DualScreenSettings.Feature.RingEffects)
-        if (lights.enabled) SmartLights.setEnabled(false)
-        JoystickLights.restore()
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Pill("All lights off", Icons.Rounded.Lightbulb, look) {
+            if (ambilight) Ambilight.setEnabled(false)
+            if (rings) DualScreenFeatures.toggle(DualScreenSettings.Feature.RingEffects)
+            if (lights.enabled) SmartLights.setEnabled(false)
+            JoystickLights.restore()
+        }
+        if (lights.lights.isNotEmpty()) Pill("Light settings", null, look) { SmartLights.openScreen() }
     }
 }
 
 @Composable
-private fun MoreChoices(cast: CastUi, look: CastLook, onStop: () -> Unit) {
+private fun MoreChoices(cast: CastUi, look: CastLook, onStop: () -> Unit, onLights: () -> Unit, onBedtime: () -> Unit) {
     val sleep by CastSleep.mode.collectAsState()
     val features by DualScreenSettings.features.collectAsState()
     val dim by DualScreenSettings.dimDelaySeconds.collectAsState()
     val themed = DualScreenSettings.Feature.ThemeToContent in features
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+        Pill("Lights", Icons.Rounded.Lightbulb, look, onClick = onLights)
+        Pill("Bedtime", Icons.Rounded.Bedtime, look, onClick = onBedtime)
         Pill("Speed ${if (cast.rate % 1f == 0f) cast.rate.toInt().toString() else cast.rate.toString()}×", Icons.Rounded.Speed, look) {
             val rates = listOf(0.75f, 1f, 1.25f, 1.5f)
             ThorCast.setRate(rates[(rates.indexOf(cast.rate).coerceAtLeast(0) + 1) % rates.size])
         }
+    }
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
         Pill("Sleep: ${sleep.label}", Icons.Rounded.Bedtime, look, filled = sleep != CastSleep.Mode.Off) { CastSleep.cycle() }
-        Pill("Battery saver: ${DualScreenSettings.dimLabel()}", null, look) { DualScreenSettings.cycleDimDelay() }
+        Pill("Battery saver: ${if (dim <= 0) "off" else DualScreenSettings.dimLabel()}", null, look) { DualScreenSettings.cycleDimDelay() }
     }
     Spacer(Modifier.height(6.dp))
     ToggleRow("Theme to what's playing", "Colours and artwork from the title; off uses the universal design", themed, look) {
@@ -1174,10 +1477,9 @@ private fun MoreChoices(cast: CastUi, look: CastLook, onStop: () -> Unit) {
     }
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Pill("Show remote on top screen", Icons.Rounded.Visibility, look) { CastStageUi.minimized.value = false; CastStageUi.tab.value = CastStageUi.Tab.NowPlaying }
+        Pill("Show stage on top screen", Icons.Rounded.Visibility, look) { CastStageUi.minimized.value = false; CastStageUi.tab.value = CastStageUi.Tab.NowPlaying }
         Pill("Stop casting", Icons.Rounded.Stop, look, onClick = onStop)
     }
-    @Suppress("UNUSED_VARIABLE") val unused = dim
 }
 
 /** Battery saver on the bottom screen: dark, with a dim reminder of what's on. Touch to wake. */

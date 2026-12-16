@@ -173,6 +173,7 @@ internal object ThorDiagnostics {
             else -> "MISSING: Discover collections and cast photos can't load. Add yours in Settings > TMDB."
         })
         appendLine(runCatching { com.nuvio.app.core.lights.SmartLights.describe() }.getOrDefault("Room lights: ?"))
+        appendLine(runCatching { CastSubtitles.describe() }.getOrDefault("Cast subtitles: ?"))
         appendAddons()
         appendLine("Who's on screen: ${if (DualScreenSettings.isOn(DualScreenSettings.Feature.OnScreenCast)) "on" else "off"} · ${OnScreenCast.status.value.ifBlank { "-" }} · cast photos ${player?.cast?.count { !it.photoUrl.isNullOrBlank() } ?: 0} · matched ${OnScreenCast.people.value.joinToString { it.name }.ifBlank { "nobody" }}")
         appendLine()
