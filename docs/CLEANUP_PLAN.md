@@ -922,15 +922,23 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         red and card colours shared by its screen and player panel (`OneTubeColors`, `aa642d035`). The colours left
         inline are used once each; spacing, corners and type go with the Nuvio theme pass.
 - [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
-  - [ ] Decided Dec 15: Nuvio's theme everywhere, except that every menu of actions (long-press, options, context
-        menus) uses the launcher menu style, `LauncherMenuDialog` + `LauncherRow`, as the app tile's menu does.
-        Written up in `docs/THEME.md`, with the seven menus still drawn their own way (its section 6).
-    - [x] Dec 15, batch 1: every menu of actions moved but one. The guide's channel menu, action menus and group
-          picker, the backup channel menu, the Calendar's menu, the Live TV overlay's record and future-show
-          menus, the Sports network menu and pop-up rows, server options. Each action has an icon.
-          `LauncherMenuDialog` gained `details` (a line or badges under the name). Home row options is a settings
-          sheet, so it stays a `NuvioDialog`. Left: episode options, which has its own style setting; removing
-          that setting is the owner's call.
+  - [ ] Decided Dec 15, final (owner): Nuvio's stock theme for everything, no exceptions. Our screens, panels
+        (`LauncherPanel.kt`: Change icon, the phone setup), Live TV, Sports, Calendar, Music and the rest are
+        restyled to match upstream's own screens; upstream's screens stay as they are. `docs/THEME.md` section 1.
+  - [x] Decided Dec 15: every long-press menu is in Nuvio's theme. `NuvioMenuDialog` + `NuvioMenuRow`
+        (`ui/components/NuvioMenu.kt`): a `NuvioDialog` with one Nuvio button per action, text only, as upstream's
+        Profile Options. Rules in `docs/THEME.md` section 2. Earlier the same day the menus were moved to the app
+        tile's launcher style (glass panel, icon rows); the owner tried it and chose Nuvio's look instead.
+    - [x] Dec 15: all menus of actions on it. Apps, posters, Home posters, Continue Watching, seasons, Play
+          manual override, profile options, the guide's channel menu, action menus and group picker, Live TV
+          search's channel menu, the backup channel menu, Recordings' menus, the Calendar's menu, the Live TV
+          overlay's record and future-show menus, On Demand's download menu, the Sports network menu, server
+          options (was a dropdown), a network recording place, Usenet source options. Episode options stays
+          upstream's own overlay, with its style setting. Home row options is a settings sheet, so it stays a
+          `NuvioDialog` with settings rows. Menu rows take phone taps (`mobileTap`): TV buttons ignore touch.
+    - [x] Dec 15: Live TV settings from the guide (menu and gear) opens Settings › Live TV over the guide, as
+          OneTube's gear does. The separate Live TV settings page (`LiveTvSettingsScreen`, its route and the "all"
+          page) is gone, with the empty `livetv/ui/LiveTvSettingsScreen.kt`.
   - [x] Decided Dec 13: after the cleanup, the whole app moves to Nuvio's own theme, layout and colours, and
         every dialog uses upstream's `NuvioDialog`. So no dialog or restyle changes during the cleanup; theme
         work here only names existing values. Survey for that later pass: our screens use three dialog frames. `LiveDialog` (43 uses, Live
@@ -1493,7 +1501,8 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
-| 2026-12-15 | 6 | Menus of actions in the launcher menu style, with icons (all but episode options) | this commit |
+| 2026-12-15 | 6 | Every long-press menu in Nuvio's theme (`NuvioMenuDialog`); guide opens Settings › Live TV; standalone Live TV settings page removed | this commit |
+| 2026-12-15 | 6 | Menus of actions in the launcher menu style, with icons (replaced the same day by Nuvio's menus) | this commit |
 | 2026-12-15 | 5 | Settings screen: detail pane and Integrations section into two files (1,527 to 1,036 lines) | this commit |
 | 2026-12-15 | 5 | Modern home content: hero section and helpers into one file (1,502 to 1,453 lines) | this commit |
 | 2026-12-15 | 5 | Found along the way: logs, main-thread reads, device tests compile; StrictMode and cold start measured | `aa8463eda` to `d2c3e64ae` |
