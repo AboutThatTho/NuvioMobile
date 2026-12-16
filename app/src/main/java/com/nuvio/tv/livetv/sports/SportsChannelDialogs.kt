@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import com.nuvio.tv.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,11 +74,11 @@ internal fun FixChannelDialog(ev: SportsEvent, matches: List<ChannelMatch>, hide
         }
         val first = remember { FocusRequester() }
         SportsDialog(onDismiss = onDismiss, width = 520.dp, header = { GameHeaderBands(ev, hideScores) }) {
-            LiveText(sportsText(R.string.sportsui_use_for_more, pick.name), size = 18.sp, weight = FontWeight.Bold, maxLines = 2)
+            LiveText(sportsText(R.string.sportsui_use_for_more, pick.name), size = SportsType.Large, weight = FontWeight.Bold, maxLines = 2)
             LiveText(
                 (if (networks.isNotEmpty()) sportsText(R.string.sportsui_is_on, ev.title, networks.joinToString(", ")) + " " else "") +
                     sportsText(R.string.sportsui_pick_network_team, pick.name),
-                color = SportsLook.Dim, size = 12.sp, maxLines = 3
+                color = SportsLook.Dim, size = SportsType.Small, maxLines = 3
             )
             Spacer(Modifier.height(10.dp))
             var firstUsed = false
@@ -144,8 +146,8 @@ internal fun FixChannelDialog(ev: SportsEvent, matches: List<ChannelMatch>, hide
         }
     }
     SportsDialog(onDismiss = onDismiss, width = 560.dp, header = { GameHeaderBands(ev, hideScores) }) {
-        LiveText(sportsText(R.string.sportsui_fix_the_channel), size = 18.sp, weight = FontWeight.Bold)
-        LiveText(searchMessage ?: sportsText(R.string.sportsui_fix_help), color = SportsLook.Dim, size = 12.sp, maxLines = 2)
+        LiveText(sportsText(R.string.sportsui_fix_the_channel), size = SportsType.Large, weight = FontWeight.Bold)
+        LiveText(searchMessage ?: sportsText(R.string.sportsui_fix_help), color = SportsLook.Dim, size = SportsType.Small, maxLines = 2)
         Spacer(Modifier.height(8.dp))
         SportsMenuRow(if (searching) sportsText(R.string.sportsui_finding_channels) else sportsText(R.string.sportsui_find_channels), Modifier.focusRequester(first)) {
             searchMessage = null
@@ -205,9 +207,9 @@ internal fun ChannelLine(
             Spacer(Modifier.width(10.dp))
         }
         // Long names scroll on the highlighted line so the whole thing can be read.
-        LiveText(channel.name, color = Color.White, size = 14.sp, weight = FontWeight.SemiBold, marquee = focused, modifier = Modifier.weight(1f))
+        LiveText(channel.name, color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.SemiBold, marquee = focused, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(10.dp))
-        LiveText(detail, color = SportsLook.Dim, size = 11.sp)
+        LiveText(detail, color = SportsLook.Dim, size = SportsType.Small)
     }
 }
 
@@ -282,8 +284,8 @@ internal fun ChannelPickerDialog(
     val firstResult = remember { FocusRequester() }
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     SportsDialog(onDismiss = onDismiss, width = 640.dp) {
-        LiveText(title, size = 18.sp, weight = FontWeight.Bold, maxLines = 2)
-        if (hint != null) LiveText(hint, color = SportsLook.Dim, size = 12.sp, maxLines = 3)
+        LiveText(title, size = SportsType.Large, weight = FontWeight.Bold, maxLines = 2)
+        if (hint != null) LiveText(hint, color = SportsLook.Dim, size = SportsType.Small, maxLines = 3)
         Spacer(Modifier.height(10.dp))
         // ✓ on the keyboard: down to the channels found (no need to press Back first).
         LiveTextField(
@@ -296,7 +298,7 @@ internal fun ChannelPickerDialog(
         )
         Spacer(Modifier.height(8.dp))
         if (q.trim().length >= 2 && list.isEmpty() && !searching) {
-            LiveText(sportsText(R.string.sportsui_no_channel_names), color = SportsLook.Dim, size = 12.sp)
+            LiveText(sportsText(R.string.sportsui_no_channel_names), color = SportsLook.Dim, size = SportsType.Small)
         }
         LazyColumn(Modifier.heightIn(max = 330.dp).keepFocusWhileHeld(horizontal = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             itemsIndexed(list, key = { _, ch -> ch.key }) { i, ch ->
