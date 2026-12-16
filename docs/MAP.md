@@ -17,6 +17,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## full/tv/core/launcher
 
+- `AdbTunnelConsentActivity.kt`: AdbTunnelConsentActivity
+- `AdbTunnelVpnService.kt`: AdbTunnelVpnService
 - `LocalAdbSetupFactory.kt`: LocalAdbSetupFactory
 - `LoopbackAdbSetup.kt`: LoopbackAdbSetup
 
@@ -721,6 +723,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
 - `PhoneSignInWaiting.kt`: PhoneSignInWaiting()
+- `PreflightChecklist.kt`: PreflightChecklist()
 
 ## tv/ui/screens/stream
 
@@ -1853,11 +1856,6 @@ shared helpers: `docs/HELPERS.md`.
 ## full/tv/core/build
 
 - `AppFeaturePolicy.kt`: AppFeaturePolicy
-
-## full/tv/core/launcher
-
-- `AdbTunnelConsentActivity.kt`: AdbTunnelConsentActivity
-- `AdbTunnelVpnService.kt`: AdbTunnelVpnService
 
 ## full/tv/core/plugin
 
@@ -3757,10 +3755,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UsenetStatsCard.kt`: usenetStatsCardItems(), SearchYield, searchYield(), averageResponseMs(), completion(), averageFirstByteMs(), StatsBarSource, StatsBar, statsBars()
 - `VpnOpenedFile.kt`: VpnOpenedFile
 - `VpnSettingsContent.kt`: VpnSettingsContent()
-
-## tv/ui/screens/setup
-
-- `PreflightChecklist.kt`: PreflightChecklist()
 
 ## tv/ui/screens/stream
 
