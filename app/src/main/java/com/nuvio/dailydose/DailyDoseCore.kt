@@ -632,3 +632,58 @@ data class DayPlan(val dateIso: String, val reroll: Int, val rows: List<RowRecip
         }
     }
 }
+
+// ================================================================================================ the day's three picks
+
+/** One of the day's three picks: the title, the row it came from, its place on the page and the reason it's here. */
+data class DosePick(val found: Found, val recipe: RowRecipe, val slot: Slot, val reason: String) {
+    enum class Slot { Tonight, ChangeOfPace, FromTheVault }
+    val key: String get() = found.type + ":" + found.tmdbId
+}
+
+/**
+ * Chooses the three picks at the top of Daily Dose from the day's filled rows: a familiar match (from "Because you
+ * watched" or "Picked for you"), a change of pace (a row outside your usual genres), and one from the vault (an
+ * older title). Each comes from a different row and no title repeats. The rows are already fixed for the day (and
+ * per Shuffle), so the picks are too.
+ */
+object DailyPicks {
+    fun choose(rows: List<Pair<RowRecipe, List<Found>>>, taste: Taste, year: Int): List<DosePick> {
+        val usedTitles = HashSet<String>()
+        val usedRows = HashSet<String>()
+        fun key(f: Found) = f.type + ":" + f.tmdbId
+
+        fun firstFrom(candidates: List<Pair<RowRecipe, List<Found>>>, ok: (Found) -> Boolean = { true }): Pair<RowRecipe, Found>? {
+            for ((r, list) in candidates) {
+                if (r.id in usedRows) continue
+                val usable = list.filter { key(it) !in usedTitles && ok(it) }
+                // Prefer titles with a wide picture, for the page.
+                val f = usable.firstOrNull { it.backdrop != null } ?: usable.firstOrNull() ?: continue
+                return r to f
+            }
+            return null
+        }
+
+        fun take(p: Pair<RowRecipe, Found>?, slot: DosePick.Slot): DosePick? {
+            p ?: return null
+            usedTitles += key(p.second)
+            usedRows += p.first.id
+            return DosePick(p.second, p.first, slot, reasonFor(p.first))
+        }
+
+        val familiar = rows.sortedBy { (r, _) -> if (r.similarTo != null) 0 else if (r.id == "picked-for-you") 1 else 2 }
+        val lead = take(firstFrom(familiar), DosePick.Slot.Tonight)
+        val top = taste.topGenres(2).toSet()
+        val outside = rows.filter { (r, _) -> r.similarTo == null && r.id != "picked-for-you" && r.tags.isNotEmpty() && r.tags.none { it in top } }
+        val pace = take(firstFrom(outside) ?: firstFrom(rows), DosePick.Slot.ChangeOfPace)
+        val vault = take(firstFrom(rows) { (it.year ?: Int.MAX_VALUE) <= year - 25 } ?: firstFrom(rows), DosePick.Slot.FromTheVault)
+        return listOfNotNull(lead, pace, vault)
+    }
+
+    /** One clear reason, from the row's own recipe. */
+    fun reasonFor(r: RowRecipe): String = when {
+        r.similarTo != null && r.title.startsWith("Because You Watched ") -> "Because you watched " + r.title.removePrefix("Because You Watched ")
+        r.id == "picked-for-you" -> r.why
+        else -> r.why.ifBlank { r.title }
+    }
+}

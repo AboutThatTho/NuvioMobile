@@ -54,24 +54,46 @@ object DoseData {
     @dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
     interface Deps {
         fun watchProgress(): com.nuvio.tv.domain.repository.WatchProgressRepository
+        fun library(): com.nuvio.tv.domain.repository.LibraryRepository
     }
 
     fun init(context: Context) { app = context.applicationContext }
 
-    private fun prefs() = app?.getSharedPreferences("thor_dose", Context.MODE_PRIVATE)
+    /** Your own plan, feedback and history: one file per profile, so profiles never see each other's day. */
+    private fun prefs() = app?.getSharedPreferences("thor_dose_p${com.nuvio.tv.core.profile.ActiveProfile.id}", Context.MODE_PRIVATE)
+
+    /** Shared by every profile: the Gemini key and TMDB lookups that aren't personal. */
+    private fun shared() = app?.getSharedPreferences("thor_dose", Context.MODE_PRIVATE)
     private fun tmdbKey(): String? = com.nuvio.tv.BuildConfig.TMDB_API_KEY.takeIf { it.isNotBlank() }
+
+    /** What kind of trouble today's rows had, kept apart so the screen can say the right thing. */
+    enum class Trouble { None, NoKey, Offline, NoHistory }
+
+    @Volatile var trouble: Trouble = Trouble.None
+        private set
 
     /** Why there are no rows, when there's a reason worth showing. */
     @Volatile var problem: String? = null
         private set
 
+    /** True when the rows on screen are the last good ones, kept because TMDB can't be reached. */
+    @Volatile var stale: Boolean = false
+        private set
+
+    /** TMDB answered, but refused this build's key (wrong or revoked). */
+    @Volatile var keyRefused: Boolean = false
+        private set
+    private val refused = java.util.concurrent.atomic.AtomicInteger()
+    private val calls = java.util.concurrent.atomic.AtomicInteger()
+    private val failures = java.util.concurrent.atomic.AtomicInteger()
+
     // ------------------------------------------------------------------------------------ the Gemini key
 
     /** Your Gemini key, pasted from your phone. Never sent anywhere but Google. */
     var aiKey: String?
-        get() = prefs()?.getString("gemini_key", null)?.takeIf { it.isNotBlank() }
+        get() = shared()?.getString("gemini_key", null)?.takeIf { it.isNotBlank() }
         set(value) {
-            prefs()?.edit()?.putString("gemini_key", value?.trim().orEmpty())?.apply()
+            shared()?.edit()?.putString("gemini_key", value?.trim().orEmpty())?.apply()
             forgetToday() // so AI rows join today's
         }
 
@@ -151,17 +173,25 @@ object DoseData {
 
     /** Today's rows, filled. The plan is made once a day (or per shuffle); filling uses TMDB each time. */
     suspend fun today(): List<DoseRow> = withContext(Dispatchers.IO) {
+        stale = false
         if (tmdbKey() == null) {
+            trouble = Trouble.NoKey
             problem = "This build of the app has no TMDB key, so there's nothing to fill the rows with. Add TMDB_API_KEY to the GitHub repository's Actions secrets, then update the app."
-            return@withContext emptyList()
+            return@withContext lastGood().also { stale = it.isNotEmpty() }
         }
         problem = null
-        lock.withLock {
+        trouble = Trouble.None
+        calls.set(0)
+        failures.set(0)
+        refused.set(0)
+        keyRefused = false
+        val rows = lock.withLock {
             val today = LocalDate.now()
             val iso = today.toString()
             val reroll = rerollToday()
             val saved = runCatching { DayPlan.fromJson(Json.parseToJsonElement(prefs()?.getString("plan", "") ?: "") as? JsonObject) }.getOrNull()
             val taste = taste()
+            if (taste.favourites.isEmpty() && taste.genres.isEmpty()) trouble = Trouble.NoHistory
             val plan = if (saved != null && saved.dateIso == iso && saved.reroll == reroll) saved else {
                 val aiRows = aiRows(taste, iso, today.year, recentTitles())
                 val rows = DailyPlanner.plan(iso, today.year, taste, recentlyShown(today), feedback(), extra = aiRows, reroll = reroll)
@@ -172,8 +202,77 @@ object DoseData {
             }
             coroutineScope {
                 plan.rows.map { r -> async { runCatching { fill(r, taste, iso) }.getOrNull() } }.awaitAll().filterNotNull()
-            }
+            } to taste
         }
+        lastTaste = rows.second
+        if (rows.first.isEmpty() && refused.get() > 0) {
+            trouble = Trouble.NoKey
+            keyRefused = true
+            problem = "TMDB refused this build's key. Check the TMDB_API_KEY secret on GitHub (the short API key, not the read access token), then update the app."
+            return@withContext lastGood().also { stale = it.isNotEmpty() }
+        }
+        if (rows.first.isEmpty() && calls.get() > 0 && failures.get() * 2 >= calls.get()) {
+            // TMDB couldn't be reached: show the last good day rather than nothing.
+            trouble = Trouble.Offline
+            problem = "Can't reach TMDB right now."
+            return@withContext lastGood().also { stale = it.isNotEmpty() }
+        }
+        if (rows.first.isNotEmpty()) keepGood(rows.first)
+        rows.first
+    }
+
+    /** The taste the rows were made from (for choosing the day's three picks). */
+    @Volatile var lastTaste: Taste = Taste()
+        private set
+
+    private fun keepGood(rows: List<DoseRow>) {
+        val a = JSONArray()
+        rows.forEach { r ->
+            a.put(JSONObject().put("recipe", r.recipe.toJson().toString()).put("items", JSONArray(r.items.map { f ->
+                JSONObject().put("id", f.tmdbId).put("type", f.type).put("title", f.title).put("poster", f.poster ?: "").put("backdrop", f.backdrop ?: "")
+                    .put("overview", f.overview).put("rating", f.rating).put("year", f.year ?: 0).put("genres", JSONArray(f.genres))
+            })))
+        }
+        prefs()?.edit()?.putString("lastGood", a.toString())?.apply()
+    }
+
+    private fun lastGood(): List<DoseRow> = runCatching {
+        val a = JSONArray(prefs()?.getString("lastGood", "[]") ?: "[]")
+        (0 until a.length()).mapNotNull { i ->
+            val o = a.getJSONObject(i)
+            val recipe = RowRecipe.fromJson(Json.parseToJsonElement(o.getString("recipe")) as JsonObject) ?: return@mapNotNull null
+            val items = o.getJSONArray("items").let { it2 ->
+                (0 until it2.length()).map { k ->
+                    val f = it2.getJSONObject(k)
+                    Found(
+                        f.optInt("id"), f.optString("type"), f.optString("title"), f.optString("poster").ifBlank { null }, f.optString("backdrop").ifBlank { null },
+                        f.optString("overview"), f.optDouble("rating", 0.0), f.optInt("year").takeIf { y -> y > 0 },
+                        f.optJSONArray("genres")?.let { g -> (0 until g.length()).map { g.optInt(it) } }.orEmpty(),
+                    )
+                }
+            }
+            DoseRow(recipe, items)
+        }
+    }.getOrDefault(emptyList())
+
+    // ------------------------------------------------------------------------------------ saving to your Library
+
+    private fun library() = app?.let { runCatching { dagger.hilt.android.EntryPointAccessors.fromApplication(it, Deps::class.java).library() }.getOrNull() }
+
+    /** Whether a title is in your Nuvio Library. */
+    fun savedFlow(imdb: String, type: String): kotlinx.coroutines.flow.Flow<Boolean> =
+        library()?.isInLibrary(imdb, type) ?: kotlinx.coroutines.flow.flowOf(false)
+
+    /** Adds the title to your Nuvio Library, or takes it out. */
+    suspend fun toggleSave(f: Found, imdb: String, type: String) {
+        val lib = library() ?: return
+        lib.toggleDefault(
+            com.nuvio.tv.domain.model.LibraryEntryInput(
+                itemId = imdb, itemType = type, title = f.title, year = f.year, imdbId = imdb, tmdbId = f.tmdbId,
+                poster = f.poster, background = f.backdrop, description = f.overview.ifBlank { null },
+                releaseInfo = f.year?.toString(), genres = f.genres.mapNotNull { Genres.movieNames[it] },
+            ),
+        )
     }
 
     private fun recentTitles(): List<String> {
@@ -230,20 +329,26 @@ object DoseData {
 
     private fun keywordId(name: String): Int? {
         keywordCache[name]?.let { return it }
-        val saved = prefs()?.getInt("kw:$name", 0) ?: 0
+        val saved = shared()?.getInt("kw:$name", 0) ?: 0
         if (saved > 0) return saved.also { keywordCache[name] = it }
         val key = tmdbKey() ?: return null
         val a = get("https://api.themoviedb.org/3/search/keyword?api_key=$key&query=" + URLEncoder.encode(name, "UTF-8"))?.optJSONArray("results")
         val list = a?.let { (0 until it.length()).mapNotNull { i -> it.optJSONObject(i) } }.orEmpty()
         val id = (list.firstOrNull { it.optString("name").equals(name, true) } ?: list.firstOrNull())?.optInt("id")?.takeIf { it > 0 }
         keywordCache[name] = id
-        id?.let { prefs()?.edit()?.putInt("kw:$name", it)?.apply() }
+        id?.let { shared()?.edit()?.putInt("kw:$name", it)?.apply() }
         return id
     }
 
-    private fun get(url: String): JSONObject? = runCatching {
-        http.newCall(Request.Builder().url(url).build()).execute().use { r -> if (r.isSuccessful) JSONObject(r.body?.string().orEmpty()) else null }
-    }.getOrNull()
+    private fun get(url: String): JSONObject? {
+        calls.incrementAndGet()
+        return runCatching {
+            http.newCall(Request.Builder().url(url).build()).execute().use { r ->
+                if (r.code == 401) refused.incrementAndGet()
+                if (r.isSuccessful) JSONObject(r.body?.string().orEmpty()) else null
+            }
+        }.onFailure { failures.incrementAndGet() }.getOrNull()
+    }
 
     // ------------------------------------------------------------------------------------ your taste
 
@@ -274,7 +379,7 @@ object DoseData {
 
     /** TMDB's description of an IMDb title (cached for good). */
     private fun describe(imdb: String): Described? {
-        val p = prefs() ?: return null
+        val p = shared() ?: return null
         p.getString("tm:$imdb", null)?.let { s -> return runCatching { parseDescribed(JSONObject(s)) }.getOrNull() }
         val key = tmdbKey() ?: return null
         val j = get("https://api.themoviedb.org/3/find/$imdb?api_key=$key&external_source=imdb_id") ?: return null

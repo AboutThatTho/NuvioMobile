@@ -36,12 +36,16 @@ data class Station(
     val countryCode: String,
     val bitrate: Int,
     val codec: String,
+    /** The state or region, when the directory has it ("New York"). */
+    val region: String = "",
 ) {
+    /** Where the station is, for the "ON AIR · NEW YORK" line: region, else country. */
+    val place: String get() = region.ifBlank { country }
     val title: String get() = name.trim().ifBlank { "Radio station" }
     val subtitle: String get() = listOfNotNull(tags.take(2).joinToString(" · ") { it.replaceFirstChar(Char::uppercase) }.ifBlank { null }, country.ifBlank { null }).joinToString(" · ")
 
     fun toJson(): JSONObject = JSONObject().put("stationuuid", id).put("name", name).put("url_resolved", url).put("favicon", favicon)
-        .put("tags", tags.joinToString(",")).put("country", country).put("countrycode", countryCode).put("bitrate", bitrate).put("codec", codec)
+        .put("tags", tags.joinToString(",")).put("country", country).put("countrycode", countryCode).put("bitrate", bitrate).put("codec", codec).put("state", region)
 
     companion object {
         fun from(j: JSONObject): Station? {
@@ -52,6 +56,7 @@ data class Station(
                 tags = j.optString("tags").split(',').map { it.trim() }.filter { it.isNotBlank() },
                 country = j.optString("country"), countryCode = j.optString("countrycode"),
                 bitrate = j.optInt("bitrate"), codec = j.optString("codec"),
+                region = j.optString("state").trim(),
             )
         }
     }
@@ -141,6 +146,20 @@ object RadioTv {
         countClick(s)
     }
 
+    /** Pause, only if it's actually playing (a stale or repeated press does nothing). */
+    fun pause() {
+        val p = player ?: return
+        if (p.isPlaying || p.playWhenReady) p.pause()
+    }
+
+    /** Resume the station that was paused; after an error, tune it again. */
+    fun resume() {
+        val n = now.value ?: return
+        val p = player
+        if (p == null || n.error != null || p.playbackState == Player.STATE_IDLE) { play(n.station); return }
+        if (!p.isPlaying) p.play()
+    }
+
     fun toggle() {
         val p = player ?: return
         if (p.isPlaying) p.pause() else { if (p.playbackState == Player.STATE_IDLE) p.prepare(); p.play() }
@@ -185,7 +204,23 @@ object RadioTv {
         return list
     }
 
-    suspend fun find(name: String): List<Station> = stations(RadioShelf.Search, query = name)
+    /** Search by name: the stations found, or a failure (so "no matches" and "the directory didn't answer" differ). */
+    suspend fun find(name: String): Result<List<Station>> = try {
+        Result.success(stations(RadioShelf.Search, query = name))
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        Result.failure(e)
+    }
+
+    /** A row for the Radio screen, or a failure with its own Retry. */
+    suspend fun rowResult(id: String): Result<List<Station>> = try {
+        Result.success(row(id))
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        Result.failure(e)
+    }
 
     private suspend fun search(name: String? = null, tag: String? = null, country: String? = null): List<Station> =
         fetch("/json/stations/search", buildMap {

@@ -337,3 +337,7 @@ fun Rule(modifier: Modifier = Modifier) = Box(modifier.fillMaxWidth().height(1.d
 /** Space of [size] in a row or column. */
 @Composable
 fun Gap(size: Dp) = Spacer(Modifier.size(size))
+
+/** Up to two initials from a name ("Hot 97" → "H9"), for covers with no art. */
+fun initialsOf(name: String): String =
+    name.split(' ', '-', '_', '.').filter { it.firstOrNull()?.isLetterOrDigit() == true }.take(2).joinToString("") { it.take(1) }.uppercase().ifBlank { "♪" }
