@@ -51,7 +51,7 @@ import org.json.JSONObject
 object LiveReminders {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var prefs: SharedPreferences? = null
-    val book = MutableStateFlow(ReminderBook())
+    internal val book = MutableStateFlow(ReminderBook())
     /** The note on screen, if any: a reminder that's starting, or one the guide no longer lists. */
     val note = MutableStateFlow<Note?>(null)
 
