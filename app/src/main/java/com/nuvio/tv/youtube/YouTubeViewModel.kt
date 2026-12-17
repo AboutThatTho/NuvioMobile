@@ -232,13 +232,13 @@ class YouTubeViewModel @Inject constructor(
         // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
         override fun forget(videoId: String) {
             resolved.remove(videoId)
-            runCatching { service.invalidatePlaybackCache() }
+            runCatching { service.invalidateFormatCache() }
         }
 
         override suspend fun refresh(videoId: String): YtPlayable? {
             val old = resolved.remove(videoId)
             inflight.remove(videoId)?.cancel()
-            runCatching { service.invalidatePlaybackCache() }
+            runCatching { service.invalidateFormatCache() }
             return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
                     .onFailure { android.util.Log.w(TAG, "refresh $videoId failed", it) }

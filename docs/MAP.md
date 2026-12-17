@@ -1065,10 +1065,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DohProviders.kt`: DohProviders
 - `OkHttpManager.java`: OkHttpManager
 
-## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/rx
-
-- `RxHelper.java`: RxHelper
-
 ## mediaservicecore/youtubeapi
 
 - `build.gradle.kts`
@@ -1149,10 +1145,6 @@ shared helpers: `docs/HELPERS.md`.
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/innertube/utils
 
 - `Constants.kt`: URLS, CLIENTS, CLIENT, CLIENT_NAME_IDS, STREAM_HEADERS, INNERTUBE_HEADERS_BASE, SUPPORTED_CLIENTS
-
-## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/gen
-
-- `WatchNextHelper.kt`: isSubscribed(), getChannelId(), getThumbnails(), getParams(), getNotificationPreference(), getSubscriberCount(), getShortSubscriberCount(), getSuggestedSections(), getVideoMetadata(), getNextVideoItem(), +60
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/impl
 
