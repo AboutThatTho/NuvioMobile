@@ -46,13 +46,21 @@ object SavedHomeIds {
     private const val RECORDING_SHOW = "nuviorecshow:"
     private const val NUTUBE_VIDEO = "nuviont:"
     private const val MUSIC_PLAYLIST = "nuviomusicpl:"
+    private const val MUSIC_QUEUE = "nuviomusic:"
+    private const val MUSIC_GROUP = "nuviomusicgrp:"
 
     fun isSaved(id: String): Boolean =
         id.startsWith(DOWNLOAD) || id.startsWith(DOWNLOAD_SHOW) || id.startsWith(RECORDING) || id.startsWith(RECORDING_SHOW) ||
-            id.startsWith(NUTUBE_VIDEO) || id.startsWith(MUSIC_PLAYLIST)
+            id.startsWith(NUTUBE_VIDEO) || isMusic(id)
 
     fun nuTubeVideo(videoId: String) = NUTUBE_VIDEO + videoId
     fun musicPlaylist(playlistId: String) = MUSIC_PLAYLIST + playlistId
+    fun musicQueue(key: String) = MUSIC_QUEUE + key
+    fun musicGroup(key: String) = MUSIC_GROUP + key
+    /** Any Music card: a playlist, a song or mix queue, or a YouTube Music mix. */
+    fun isMusic(id: String) = id.startsWith(MUSIC_PLAYLIST) || id.startsWith(MUSIC_QUEUE) || id.startsWith(MUSIC_GROUP)
+    internal fun musicQueueOf(id: String) = id.takeIf { it.startsWith(MUSIC_QUEUE) }?.removePrefix(MUSIC_QUEUE)
+    internal fun musicGroupOf(id: String) = id.takeIf { it.startsWith(MUSIC_GROUP) }?.removePrefix(MUSIC_GROUP)
     internal fun nuTubeVideoOf(id: String) = id.takeIf { it.startsWith(NUTUBE_VIDEO) }?.removePrefix(NUTUBE_VIDEO)
     internal fun musicPlaylistOf(id: String) = id.takeIf { it.startsWith(MUSIC_PLAYLIST) }?.removePrefix(MUSIC_PLAYLIST)
 
@@ -132,13 +140,13 @@ internal class SavedHomeRows {
     internal var openRecordings: () -> Unit = {}
     internal var playNuTube: (String) -> Unit = {}
     internal var openNuTube: () -> Unit = {}
-    internal var playMusicPlaylist: (String) -> Unit = {}
+    internal var playMusic: (String) -> Unit = {}
     internal var openMusic: () -> Unit = {}
 
     /** OK on a card; false for any other card. */
     fun open(id: String): Boolean {
         SavedHomeIds.nuTubeVideoOf(id)?.let { playNuTube(it); return true }
-        SavedHomeIds.musicPlaylistOf(id)?.let { playMusicPlaylist(it); return true }
+        if (SavedHomeIds.isMusic(id)) { playMusic(id); return true }
         SavedHomeIds.downloadOf(id)?.let { openDownload(it); return true }
         SavedHomeIds.downloadShowOf(id)?.let { openDownloadShow(it); return true }
         SavedHomeIds.recordingOf(id)?.let { playRecording(it); return true }
@@ -149,7 +157,7 @@ internal class SavedHomeRows {
     /** Hold OK: the download's options, the show's folder, Recordings, nuTube or Music. */
     fun longPress(id: String): Boolean {
         if (SavedHomeIds.nuTubeVideoOf(id) != null) { openNuTube(); return true }
-        if (SavedHomeIds.musicPlaylistOf(id) != null) { openMusic(); return true }
+        if (SavedHomeIds.isMusic(id)) { openMusic(); return true }
         SavedHomeIds.downloadOf(id)?.let { downloadOptions(it); return true }
         SavedHomeIds.downloadShowOf(id)?.let { openDownloadShow(it); return true }
         if (SavedHomeIds.recordingOf(id) != null) { openRecordings(); return true }
@@ -195,7 +203,7 @@ internal fun rememberSavedHomeRows(
     val nuTubeRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_NUTUBE } }
     val musicRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_MUSIC } }
     val nuTubeCards = nuTubeRows.map { it.source }.distinct().associateWith { nuTubeHomeCards(it) }
-    val musicCards = if (musicRows.isNotEmpty()) musicPlaylistCards() else emptyList()
+    val musicCards = musicRows.map { it.source }.distinct().associateWith { musicRowCards(it) }
 
     val built = remember(downloadRows, recordingRows, nuTubeRows, musicRows, names, dlCards, recCards, nuTubeCards, musicCards) {
         fun row(r: HomeLiveRow, addon: String, cards: List<SavedCard>): Pair<String, CatalogRow>? {
@@ -216,7 +224,7 @@ internal fun rememberSavedHomeRows(
         (downloadRows.mapNotNull { row(it, SavedHomeIds.DOWNLOADS_ADDON, dlCards) } +
             recordingRows.mapNotNull { row(it, SavedHomeIds.RECORDINGS_ADDON, recCards) } +
             nuTubeRows.mapNotNull { row(it, SavedHomeIds.NUTUBE_ADDON, nuTubeCards[it.source].orEmpty()) } +
-            musicRows.mapNotNull { row(it, SavedHomeIds.MUSIC_ADDON, musicCards) }).toMap()
+            musicRows.mapNotNull { row(it, SavedHomeIds.MUSIC_ADDON, musicCards[it.source].orEmpty()) }).toMap()
     }
     saved.rows = built
 
@@ -241,7 +249,7 @@ internal fun rememberSavedHomeRows(
             apps.playNuTube(id, video?.name.orEmpty(), video?.poster)
         }
         saved.openNuTube = apps.openNuTube
-        saved.playMusicPlaylist = { id -> playMusicPlaylist(context, scope, id) }
+        saved.playMusic = { id -> playMusicCard(context, scope, id) }
         saved.openMusic = apps.openMusic
         saved.playRecording = { id ->
             val rec = latestRecordings?.byId?.get(id)

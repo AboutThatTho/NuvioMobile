@@ -99,7 +99,7 @@ data class HomeLiveRow(
         const val KIND_RECORDINGS = "recordings"
         /** Videos from nuTube: [source] is NuTubeHomeFeed's RECOMMENDED or SUBSCRIPTIONS. */
         const val KIND_NUTUBE = "nutube"
-        /** Your YouTube Music playlists (OK plays one). */
+        /** A Music row: [source] is one of [MusicHomeFeed]'s (OK plays from that card). */
         const val KIND_MUSIC = "music"
         const val VOD_RECENT_MOVIES = "recent:movie"
         const val VOD_RECENT_SERIES = "recent:series"
@@ -124,7 +124,7 @@ data class HomeLiveRow(
         fun downloads() = HomeLiveRow(newId(), KIND_DOWNLOADS, "")
         fun recordings() = HomeLiveRow(newId(), KIND_RECORDINGS, "")
         fun nuTube(source: String) = HomeLiveRow(newId(), KIND_NUTUBE, source, shape = SHAPE_LANDSCAPE)
-        fun music() = HomeLiveRow(newId(), KIND_MUSIC, "playlists")
+        fun music(source: String = MusicHomeFeed.PLAYLISTS) = HomeLiveRow(newId(), KIND_MUSIC, source)
 
         private fun newId(): String =
             java.lang.Long.toString(System.currentTimeMillis(), 36) +
@@ -256,7 +256,7 @@ class HomeLiveRows @Inject constructor(
                         if (row.source == com.nuvio.tv.youtube.NuTubeHomeFeed.SUBSCRIPTIONS) R.string.home_rows_nutube_subs_title
                         else R.string.home_rows_nutube_home_title
                     )
-                    HomeLiveRow.KIND_MUSIC -> ctx.getString(R.string.home_rows_music_playlists_title)
+                    HomeLiveRow.KIND_MUSIC -> ctx.getString(MusicHomeFeed.titleRes(row.source))
                     HomeLiveRow.KIND_VOD -> when (row.source) {
                         HomeLiveRow.VOD_RECENT_MOVIES -> ctx.getString(R.string.home_rows_vod_recent_movies_title)
                         HomeLiveRow.VOD_RECENT_SERIES -> ctx.getString(R.string.home_rows_vod_recent_series_title)

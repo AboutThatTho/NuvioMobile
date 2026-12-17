@@ -135,4 +135,22 @@
     <string name="home_rows_pick_nutube_home_hint">Videos YouTube recommends for you. OK plays one</string>
     <string name="home_rows_pick_nutube_subs_hint">The newest videos from channels you follow. OK plays one</string>
     <string name="home_rows_pick_music_hint">Your YouTube Music playlists. OK starts one playing</string>
+    <string name="home_rows_music_recent_title">Music: Recently Played</string>
+    <string name="home_rows_pick_music_recent_hint">Songs you played lately. OK plays from that song</string>
+    <string name="home_rows_music_liked_title">Music: Liked Songs</string>
+    <string name="home_rows_pick_music_liked_hint">Songs you have liked. OK plays from that song</string>
+    <string name="home_rows_music_quick_title">Music: Quick Picks</string>
+    <string name="home_rows_pick_music_quick_hint">Songs picked from what you play. Fills in once Music has learned your taste</string>
+    <string name="home_rows_music_mixes_title">Music: Daily Mixes</string>
+    <string name="home_rows_pick_music_mixes_hint">Mixes built around the artists you play most. OK plays one</string>
+    <string name="home_rows_music_repeat_title">Music: On Repeat</string>
+    <string name="home_rows_pick_music_repeat_hint">The songs you keep coming back to</string>
+    <string name="home_rows_music_forgotten_title">Music: Forgotten Favorites</string>
+    <string name="home_rows_pick_music_forgotten_hint">Songs you loved but have not played in a while</string>
+    <string name="home_rows_music_discover_title">Music: Discover Weekly</string>
+    <string name="home_rows_pick_music_discover_hint">New songs picked for you</string>
+    <string name="home_rows_music_downloaded_title">Music: Downloaded Songs</string>
+    <string name="home_rows_pick_music_downloaded_hint">Songs saved for offline. OK plays from that song</string>
+    <string name="home_rows_music_ytmixes_title">Music: YouTube Mixes</string>
+    <string name="home_rows_pick_music_ytmixes_hint">Mixes and playlists YouTube Music made for you. Needs Music signed in</string>
 </resources>

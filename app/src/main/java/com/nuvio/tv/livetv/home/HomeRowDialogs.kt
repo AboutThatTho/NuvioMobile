@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.QueueMusic
 import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.outlined.Home
@@ -292,8 +291,8 @@ private val MAIN_INDEX = mapOf(
     "sports_all" to 6, "sports_one" to 7,
     "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
     "downloads" to 13, "recordings" to 14,
-    "nutube_home" to 16, "nutube_subs" to 17, "music" to 18
-)
+    "nutube_home" to 16, "nutube_subs" to 17
+) + MusicHomeFeed.ALL.mapIndexed { i, f -> "music_${f.source}" to 18 + i }
 
 private fun LazyListScope.mainChoices(
     favorites: Int,
@@ -302,7 +301,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 14
+    val count = 13 + MusicHomeFeed.ALL.size
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -444,15 +443,17 @@ private fun LazyListScope.mainChoices(
             onClick = { onAdd(HomeLiveRow.nuTube(com.nuvio.tv.youtube.NuTubeHomeFeed.SUBSCRIPTIONS)) }
         )
     }
-    item(key = "music") {
-        Choice(
-            icon = Icons.Default.QueueMusic,
-            title = stringResource(R.string.home_rows_music_playlists_title),
-            subtitle = stringResource(R.string.home_rows_pick_music_hint),
-            modifier = Modifier.focusRequester(requester("music")),
-            onFocused = { onFocused(14, count) },
-            onClick = { onAdd(HomeLiveRow.music()) }
-        )
+    MusicHomeFeed.ALL.forEachIndexed { i, feed ->
+        item(key = "music_${feed.source}") {
+            Choice(
+                icon = feed.icon,
+                title = stringResource(feed.title),
+                subtitle = stringResource(feed.hint),
+                modifier = Modifier.focusRequester(requester("music_${feed.source}")),
+                onFocused = { onFocused(14 + i, count) },
+                onClick = { onAdd(HomeLiveRow.music(feed.source)) }
+            )
+        }
     }
 }
 
