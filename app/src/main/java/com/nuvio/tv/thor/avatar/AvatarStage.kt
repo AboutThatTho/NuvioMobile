@@ -376,7 +376,7 @@ class AvatarStage private constructor(
             view.antiAliasing = View.AntiAliasing.NONE
             view.multiSampleAntiAliasingOptions = View.MultiSampleAntiAliasingOptions().apply { enabled = false }
             view.dynamicResolutionOptions = View.DynamicResolutionOptions().apply { enabled = false }
-            view.isShadowingEnabled = false
+            view.setShadowingEnabled(false)
         }
         view.scene = scene
         view.camera = camera
