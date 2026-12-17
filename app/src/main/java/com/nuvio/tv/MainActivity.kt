@@ -401,28 +401,8 @@ open class MainActivity : ComponentActivity() {
         // first look-ups wait for it, so they don't land while Home is still loading.
         runCatching { fullyDrawnReporter.addOnReportDrawnListener { com.nuvio.tv.livetv.startup.AppSettled.markDrawn() } }
         // "Open the App On" kept where the first screen can read it instantly.
-        lifecycleScope.launch {
-            runCatching {
-                // Kept per profile: refreshed whenever the setting or the profile in use changes,
-                // so the app always opens on that profile's own page.
-                // Fork: read fresh for each profile as it becomes active. Combining the profile in with the
-                // settings could pair the old profile's settings with the new one for a moment, and save
-                // the old page as the new profile's.
-                @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-                profileManager.activeProfileId.flatMapLatest { pid ->
-                    kotlinx.coroutines.flow.combine(liveTvPreferences.settings, sportsRepository.settings) { st, sp ->
-                        Triple(st, sp.showInSidebar, pid)
-                    }
-                }
-                    .collect { (st, sportsOn, pid) ->
-                        com.nuvio.tv.livetv.startup.StartPage.save(
-                            this@MainActivity,
-                            com.nuvio.tv.livetv.startup.StartPage.routeFor(st, sportsOn),
-                            pid
-                        )
-                    }
-            }
-        }
+        // Fork: kept per profile, read fresh for each profile as it becomes active (StartPageReturn).
+        com.nuvio.tv.core.launcher.StartPageReturn.keepSaved(this, lifecycleScope, profileManager.activeProfileId, liveTvPreferences.settings, sportsRepository.settings)
         // Scheduled recordings (sets their alarms; series look for new airings).
         runCatching { liveTvRecordingScheduler.start() }
         // The Calendar (your shows' new episodes, for Home and the Calendar page).
@@ -997,9 +977,7 @@ open class MainActivity : ComponentActivity() {
                         ambientIdleController.onInteraction()
                     }
 
-                    LauncherNavigationEffects(launcher, navController, layoutChosen, actualRoute) { // Fork: start page on wake
-                        com.nuvio.tv.core.launcher.StartPageReturn.route(this@MainActivity, profileManager.activeProfileId.value)
-                    }
+                    LauncherNavigationEffects(launcher, navController, layoutChosen, actualRoute) { com.nuvio.tv.core.launcher.StartPageReturn.route(this@MainActivity, profileManager.activeProfileId.value) }
                     com.nuvio.tv.launcher.LauncherSidebarAppMenu() // Hold OK on a side-menu app for its menu
 
                     // The player and home are routes inside this activity, so leaving the

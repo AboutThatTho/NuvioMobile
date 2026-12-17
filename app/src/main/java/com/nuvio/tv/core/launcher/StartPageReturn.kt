@@ -5,8 +5,16 @@ import android.os.SystemClock
 import androidx.navigation.NavHostController
 import com.nuvio.tv.livetv.startup.StartPage
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.livetv.sports.SportsSettings
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.launch
 
 /**
  * Fork: "Open the App On" for a launcher that is never closed. Its page used to be used only when the
@@ -55,6 +63,29 @@ internal object StartPageReturn {
 
     /** A Home request that is really part of the wake-up just handled (the TV sends Home as it wakes). */
     fun partOfWake(): Boolean = SystemClock.elapsedRealtime() - landedAtMs < WAKE_HOME_GRACE_MS
+
+    /**
+     * Keeps each profile's "Open the App On" page saved where the first screen can read it instantly.
+     * Read fresh for each profile as it becomes active: combining the profile in with the settings
+     * could pair the old profile's settings with the new one for a moment, and save the old page as
+     * the new profile's.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun keepSaved(
+        context: Context,
+        scope: CoroutineScope,
+        profileId: StateFlow<Int>,
+        liveTv: Flow<LiveTvSettings>,
+        sports: Flow<SportsSettings>,
+    ) {
+        scope.launch {
+            runCatching {
+                profileId.flatMapLatest { pid ->
+                    combine(liveTv, sports) { st, sp -> StartPage.routeFor(st, sp.showInSidebar) to pid }
+                }.collect { (route, pid) -> StartPage.save(context, route, pid) }
+            }
+        }
+    }
 
     /** The page the profile in use opens on: its "Open the App On" choice, or Home. */
     fun route(context: Context, profileId: Int): String =
