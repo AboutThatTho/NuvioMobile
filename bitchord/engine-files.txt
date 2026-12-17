@@ -5,19 +5,23 @@
 #   changed <module> <path> <sha1>: our version in bitchord/<module>/ours/<path> is used instead. The sha1 is
 #     BitChord's version that ours was made from (line endings and trailing blanks ignored); the build stops if
 #     BitChord's file no longer matches it, so a pin bump never silently drops our change or theirs.
-changed shared com/music/bitchord/data/YtMusicRepository.kt 90e7877325e3e51d18e7fe9c9e2b3e1dc431f72c
-changed shared com/music/bitchord/data/innertube/Innertube.kt a0e51b64eacf02727b77e0a14a10a19c71d005d4
-changed shared com/music/bitchord/data/lyrics/LyricsHttp.kt 77fae649681a9b3a430e63034abf6440d25125c2
-changed shared com/music/bitchord/data/model/ArtistCredits.kt 93d0e5ec5d490d23f9ccfae4bae69ca852df6646
-changed shared com/music/bitchord/data/model/Models.kt fe5393a1193b351eb9796ef5950168b423438abc
+changed shared com/music/bitchord/data/YtMusicRepository.kt 00c46d564b5f679caa9d5db4bec96a687c97bed7
+changed shared com/music/bitchord/data/YouTubeAddressFamily.kt 301576464053716b43d33ec1b624204e23dee1e6
+changed shared com/music/bitchord/data/innertube/Innertube.kt a0609890726b9f4abb7ecf65fce1bbde43c18a8c
+changed shared com/music/bitchord/data/model/ArtistCredits.kt 096419848098f6d412fbdeac29f0748aa1db2c85
+changed shared com/music/bitchord/data/model/Models.kt 6a7f0e85b7f72597e3d41b87d5f4169e99736db1
 changed shared com/music/bitchord/data/model/TopPicks.kt 470a690b77f2e1560796260c07fa55382b24037a
 use shared com/music/bitchord/auth/DataSyncId.kt
 use shared com/music/bitchord/data/DebugLog.kt
 use shared com/music/bitchord/data/Http.kt
 use shared com/music/bitchord/data/LikeState.kt
 use shared com/music/bitchord/data/LocaleTags.kt
+use shared com/music/bitchord/data/MonotonicClock.kt
+use shared com/music/bitchord/data/NerdStats.kt
+use shared com/music/bitchord/data/TrackLog.kt
 use shared com/music/bitchord/data/innertube/InnertubeParser.kt
 use shared com/music/bitchord/data/innertube/UploadedTracks.kt
+use shared com/music/bitchord/data/lyrics/BackgroundVocals.kt
 use shared com/music/bitchord/data/lyrics/BetterLyrics.kt
 use shared com/music/bitchord/data/lyrics/BiniLyrics.kt
 use shared com/music/bitchord/data/lyrics/EnhancedLrc.kt
@@ -25,6 +29,7 @@ use shared com/music/bitchord/data/lyrics/LrcLib.kt
 use shared com/music/bitchord/data/lyrics/LyricAlignments.kt
 use shared com/music/bitchord/data/lyrics/LyricGaps.kt
 use shared com/music/bitchord/data/lyrics/LyricLine.kt
+use shared com/music/bitchord/data/lyrics/LyricsHttp.kt
 use shared com/music/bitchord/data/lyrics/LyricsQuery.kt
 use shared com/music/bitchord/data/lyrics/ProviderLyrics.kt
 use shared com/music/bitchord/data/lyrics/SyllableRuns.kt
@@ -32,5 +37,9 @@ use shared com/music/bitchord/data/lyrics/TtmlLyrics.kt
 use shared com/music/bitchord/data/lyrics/YouTubeLyrics.kt
 use shared com/music/bitchord/data/model/PlaylistOrder.kt
 use shared com/music/bitchord/data/model/VersionTimeMap.kt
+use shared com/music/bitchord/data/proxy/ProxyConfig.kt
+use shared com/music/bitchord/data/proxy/ProxyRouter.kt
+use shared com/music/bitchord/data/sources/SourceTrackKeys.kt
+use shared com/music/bitchord/data/sources/StreamFormat.kt
 use shared com/music/bitchord/data/sources/TrackMatcher.kt
 use shared com/music/bitchord/data/webdav/WebDavAuth.kt

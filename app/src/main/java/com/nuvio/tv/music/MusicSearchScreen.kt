@@ -177,7 +177,8 @@ internal fun MusicSearchScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SearchFilter.entries.forEachIndexed { index, filter ->
+            // Library search (BitChord 1.11) needs a signed-in session: left out until Search is rebuilt (P3).
+            SearchFilter.entries.filterNot { it.requiresAuth }.forEachIndexed { index, filter ->
                 MusicPill(
                     label = filter.label,
                     selected = state.filter == filter,

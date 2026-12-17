@@ -25,19 +25,21 @@ them when a screen's design needs them.
 
 Rule: never edit upstream code. It comes in unchanged, pinned to an upstream commit; a sync is moving the pin.
 
-Done (P2.5, Dec 17): BitChord is the submodule `third_party/BitChord`, pinned at `dee7f040` (v1.8.2, Oct 30; GPL-3.0).
-Our copy was a patchwork of BitChord files from Oct 10 to Nov 28, so the pin is the commit most of it matched
-(23 of 29 files identical). `bitchord/engine-files.txt` lists the 29 files we compile (only those: the rest of
-`shared` needs InnerTubeX and NewPipe, and Music plays through SmartTube's engine). The 23 identical come from the pin.
-Our 6 differing files are in `bitchord/shared/ours/`, each with a fingerprint of BitChord's version, and the build
-stops with the file's name if BitChord's version moves (same mechanism as the engine, `prepareBitchordSources` in the
-root `build.gradle.kts`). Packages are unchanged (`com.music.bitchord`), so no import changed. Same sources as before,
-checked file by file. Moving the pin to BitChord's latest is the next step: `YtMusicRepository` there now pulls in its
-own stream resolver, and our additions (below) have to be re-applied to it.
+Done (P2.5, Dec 17): BitChord is the submodule `third_party/BitChord`, pinned at `7fea3d11` (v1.11.1, Dec 17; GPL-3.0).
+`bitchord/engine-files.txt` lists the 38 files we compile (only those: the rest of `shared` needs InnerTubeX and
+NewPipe, and Music plays through SmartTube's engine). Since 1.11, `Http` also brings in BitChord's proxy routing
+(`proxy/`, off unless configured, which we never do) and its YouTube IPv4 guard (`YouTubeAddressFamily`), with their
+helpers. Our versions of 6 files are in `bitchord/shared/ours/`, each with a fingerprint of BitChord's version, and the
+build stops with the file's name if BitChord's version moves (same mechanism as the engine, `prepareBitchordSources`
+in the root `build.gradle.kts`). Packages are unchanged (`com.music.bitchord`). A pin bump: move the submodule, rebuild
+each `ours` file from BitChord's new version plus our edits, update the fingerprints, and add any file the list now
+needs.
 
-Our real edits in those 6 files, small: `newReleases()` and `charts()` in `YtMusicRepository`, `@Serializable` on five
-models (`Models.kt`), Android-safe `Base64` (API 24) in `Innertube`, and the `\p{Mn}` regex in `ArtistCredits`.
-The rest of the 6 are older or newer BitChord versions, taken as they were. BitChord's latest has none of our four.
+Our edits, small: `newReleases()` and `charts()` in `YtMusicRepository`, `@Serializable` on five models (`Models.kt`),
+Android-safe `Base64` (API 24) in `Innertube`, the `\p{Mn}` regex in `ArtistCredits`, and an object instead of a
+`Dns` lambda in `YouTubeAddressFamily` (OkHttp 4: BitChord uses 5). `TopPicks.kt` is BitChord's minus the `TopPick`
+card class (it needs code we don't compile). Library search (`SearchFilter.LIBRARY`, new in 1.11) is hidden from
+the search chips until Search is rebuilt.
 
 - Checked Dec 16: upstream BitChord has `shared/` as its own Kotlin Multiplatform library (InnerTube client,
   models, lyrics; 163 files), apart from its `app`, `tv`, `sharedUi` and `wearos` modules. So it can be a submodule.
@@ -198,8 +200,8 @@ Each phase is small commits that build and pass `gen_map.py --check` and `check_
 - [x] P2 (Dec 16): the card in the top right (`MusicNowPlayingCard` on the shared `NowPlayingCardHost`), tabs scroll
       and make room for it. The side-menu handoff on Left (first tab) was already there. Moved to later phases: the
       New and Radio tabs (P3, with their screens: a tab with no screen is a dead end) and Library chips (P6).
-- [x] P2.5 (Dec 17): BitChord's `shared` pinned as a submodule at `dee7f040`, our 6 files beside it. Next: move the
-      pin to BitChord's latest and re-apply our four edits, before P3.
+- [x] P2.5 (Dec 17): BitChord's `shared` pinned as a submodule, our files beside it; moved to BitChord's latest
+      (v1.11.1, `7fea3d11`) with our edits re-applied.
 - [ ] P3: Home (tall art-tinted card), New, Search and moods (mood tile), Radio. Home's hero still uses
       `musicAuroraColors`: give it the cover's colour.
 - [ ] P4: playlist / album, artist.
