@@ -9,6 +9,8 @@ enum class AppScreenTab {
     LiveTv,
     Sports,
     Radio,
+    Dose,
+    Anime,
     Settings,
     ;
 
@@ -26,6 +28,7 @@ internal fun AppScreenTab.toNativeNavigationTab(): NativeNavigationTab = when (t
     AppScreenTab.Sports -> NativeNavigationTab.Sports
     // Radio isn't offered with the native (iOS) tab bar.
     AppScreenTab.Radio -> NativeNavigationTab.Home
+    AppScreenTab.Dose, AppScreenTab.Anime -> NativeNavigationTab.Home
     AppScreenTab.Settings -> NativeNavigationTab.Settings
 }
 

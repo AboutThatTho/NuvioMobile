@@ -211,6 +211,14 @@ internal fun AppTabHost(
                 com.nuvio.app.features.radio.RadioScreen(modifier = Modifier.fillMaxSize())
             }
 
+            AppScreenTab.Dose -> {
+                com.nuvio.app.features.thor.ThorSections.dose?.invoke(Modifier.fillMaxSize())
+            }
+
+            AppScreenTab.Anime -> {
+                com.nuvio.app.features.thor.ThorSections.anime?.invoke(Modifier.fillMaxSize())
+            }
+
             AppScreenTab.Settings -> {
                 SettingsScreen(
                     modifier = Modifier.fillMaxSize(),

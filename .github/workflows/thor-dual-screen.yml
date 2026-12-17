@@ -5,7 +5,7 @@ name: Build Thor Dual-Screen APK
 on:
   # thor-main is the Thor app's branch (thor-dual-screen was its old name).
   push:
-    branches: [thor-main]
+    branches: [thor-main, thor-redesign]
   workflow_dispatch:
     inputs:
       candidate:
@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: thor-dual-screen
+  group: thor-dual-screen-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -150,7 +150,23 @@ jobs:
           git push origin "HEAD:refs/heads/thor-main"
           git push origin --delete "${{ inputs.candidate }}" || true
 
+      - name: Publish the redesign preview (never the update the Thor installs)
+        if: github.ref == 'refs/heads/thor-redesign'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp androidApp/build/outputs/apk/full/debug/androidApp-full-debug.apk Nuvio-Thor-Redesign.apk
+          git log -1 --pretty=%B > release-notes.md
+          printf '\nPreview build %s from %s. Not offered by the in-app updater.\n' "${GITHUB_RUN_NUMBER}" "${GITHUB_SHA::7}" >> release-notes.md
+          gh release delete thor-redesign-preview --yes --cleanup-tag || true
+          gh release create thor-redesign-preview Nuvio-Thor-Redesign.apk \
+            --title "Nuvio Thor redesign preview" \
+            --notes-file release-notes.md \
+            --prerelease --latest=false \
+            --target "${GITHUB_SHA}"
+
       - name: Publish release
+        if: github.ref != 'refs/heads/thor-redesign'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

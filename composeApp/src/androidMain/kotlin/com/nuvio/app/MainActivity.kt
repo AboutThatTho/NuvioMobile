@@ -136,6 +136,7 @@ open class MainActivity : AppCompatActivity() {
         com.nuvio.app.features.player.AiUpscale.initialize(applicationContext)
         com.nuvio.app.features.player.AiUpscale.attachActivity(this)
         com.nuvio.app.features.radio.AndroidRadio.initialize(applicationContext)
+        com.nuvio.app.features.thor.redesign.ThorRedesign.install(applicationContext) // Daily Dose and Anime, as on Nuvio TV Thor
         com.nuvio.app.core.vpn.PiaVpn.initialize(applicationContext)
         com.nuvio.app.core.lights.SmartLights.initialize(applicationContext)
         com.nuvio.app.features.player.dualscreen.CastSubtitles.initialize(applicationContext)

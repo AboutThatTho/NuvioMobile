@@ -54,6 +54,8 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LiveTv
+import androidx.compose.material.icons.rounded.Animation
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Radio
@@ -339,14 +341,24 @@ private fun HomePage(
             SectionButton("Library", Icons.Rounded.GridView, Modifier.weight(1f)) {
                 tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Library) }
             }
+            SectionButton("Settings", Icons.Rounded.Settings, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Settings) }
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        // The sections shared with Nuvio TV Thor.
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
             SectionButton("Live TV", Icons.Rounded.LiveTv, Modifier.weight(1f)) {
                 tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.LiveTv) }
             }
             SectionButton("Radio", Icons.Rounded.Radio, Modifier.weight(1f)) {
                 tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Radio) }
             }
-            SectionButton("Settings", Icons.Rounded.Settings, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Settings) }
+            SectionButton("Daily Dose", Icons.Rounded.AutoAwesome, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Dose) }
+            }
+            SectionButton("Anime", Icons.Rounded.Animation, Modifier.weight(1f)) {
+                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Anime) }
             }
         }
 

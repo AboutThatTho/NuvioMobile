@@ -13,6 +13,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Animation
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -94,8 +96,12 @@ internal fun MainTabsDestination(
         val showSportsTab = sportsSettings.showInSidebar && !useNativeNavigation
         val sportsLabel = stringResource(Res.string.livetv_sports)
         val showRadioTab = com.nuvio.app.features.radio.Radio.engine != null && !useNativeNavigation
+        val showDoseTab = com.nuvio.app.features.thor.ThorSections.dose != null && !useNativeNavigation
+        val showAnimeTab = com.nuvio.app.features.thor.ThorSections.anime != null && !useNativeNavigation
         LaunchedEffect(rootRouteActive, selectedTab, showSportsTab, showLiveTvTab, showRadioTab) {
             val availableTab = if (selectedTab == AppScreenTab.Radio && !showRadioTab) AppScreenTab.Home
+                else if (selectedTab == AppScreenTab.Dose && !showDoseTab) AppScreenTab.Home
+                else if (selectedTab == AppScreenTab.Anime && !showAnimeTab) AppScreenTab.Home
                 else sportsNavigationFallback(selectedTab, showSportsTab, showLiveTvTab)
             if (rootRouteActive && availableTab != selectedTab) onTabSelected(availableTab)
         }
@@ -135,6 +141,18 @@ internal fun MainTabsDestination(
                 onClick = { onTabSelected(AppScreenTab.Radio) },
                 icon = Icons.Filled.Radio,
                 label = "Radio",
+            ) else null,
+            if (showDoseTab) FloatingNavigationItem(
+                selected = selectedTab == AppScreenTab.Dose,
+                onClick = { onTabSelected(AppScreenTab.Dose) },
+                icon = Icons.Filled.AutoAwesome,
+                label = "Daily Dose",
+            ) else null,
+            if (showAnimeTab) FloatingNavigationItem(
+                selected = selectedTab == AppScreenTab.Anime,
+                onClick = { onTabSelected(AppScreenTab.Anime) },
+                icon = Icons.Filled.Animation,
+                label = "Anime",
             ) else null,
             FloatingNavigationItem(
                 selected = selectedTab == AppScreenTab.Settings,
@@ -202,6 +220,22 @@ internal fun MainTabsDestination(
                                 onClick = { onTabSelected(AppScreenTab.Radio) },
                                 icon = Icons.Filled.Radio,
                                 contentDescription = "Radio",
+                            )
+                        }
+                        if (showDoseTab) {
+                            NavItem(
+                                selected = selectedTab == AppScreenTab.Dose,
+                                onClick = { onTabSelected(AppScreenTab.Dose) },
+                                icon = Icons.Filled.AutoAwesome,
+                                contentDescription = "Daily Dose",
+                            )
+                        }
+                        if (showAnimeTab) {
+                            NavItem(
+                                selected = selectedTab == AppScreenTab.Anime,
+                                onClick = { onTabSelected(AppScreenTab.Anime) },
+                                icon = Icons.Filled.Animation,
+                                contentDescription = "Anime",
                             )
                         }
                         NavItem(

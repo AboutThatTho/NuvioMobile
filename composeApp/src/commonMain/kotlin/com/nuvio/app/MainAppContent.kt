@@ -493,6 +493,7 @@ internal fun MainAppContent(
             AppScreenTab.LiveTv -> liveTvScrollToTopRequests.tryEmit(Unit)
             AppScreenTab.Sports -> Unit // Keep the chosen Sports filter and position on reselect.
             AppScreenTab.Radio -> Unit
+            AppScreenTab.Dose, AppScreenTab.Anime -> Unit
             AppScreenTab.Settings -> settingsRootActionRequests.tryEmit(Unit)
         }
     }
@@ -1682,6 +1683,8 @@ internal fun MainAppContent(
                                 com.nuvio.app.features.player.dualscreen.DualScreenSection.Library -> AppScreenTab.Library
                                 com.nuvio.app.features.player.dualscreen.DualScreenSection.LiveTv -> AppScreenTab.LiveTv
                                 com.nuvio.app.features.player.dualscreen.DualScreenSection.Radio -> AppScreenTab.Radio
+                                com.nuvio.app.features.player.dualscreen.DualScreenSection.Dose -> AppScreenTab.Dose
+                                com.nuvio.app.features.player.dualscreen.DualScreenSection.Anime -> AppScreenTab.Anime
                                 com.nuvio.app.features.player.dualscreen.DualScreenSection.Settings -> AppScreenTab.Settings
                             },
                         )

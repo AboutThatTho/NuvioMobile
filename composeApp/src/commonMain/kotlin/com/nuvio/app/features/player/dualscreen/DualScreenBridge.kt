@@ -171,6 +171,8 @@ enum class DualScreenSection {
     Library,
     LiveTv,
     Radio,
+    Dose,
+    Anime,
     Settings,
 }
 
