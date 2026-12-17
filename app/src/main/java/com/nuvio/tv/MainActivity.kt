@@ -73,7 +73,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.res.use
-import androidx.core.splashscreen.R as SplashR
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.lifecycleScope
@@ -394,11 +393,7 @@ open class MainActivity : ComponentActivity() {
 
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
-        val (animationRes, iconRes) = theme.obtainStyledAttributes(
-            intArrayOf(R.attr.launchAnimation, SplashR.attr.windowSplashScreenAnimatedIcon)
-        ).use {
-            it.getResourceId(0, 0) to it.getResourceId(1, R.drawable.ic_splash_logo)
-        }
+        val animationRes = theme.obtainStyledAttributes(intArrayOf(R.attr.launchAnimation)).use { it.getResourceId(0, 0) }
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         if (com.nuvio.tv.core.launcher.LauncherSafeMode.redirect(this)) return // A start-up crash loop: safe mode instead
@@ -458,7 +453,7 @@ open class MainActivity : ComponentActivity() {
         if (isFreshLaunch && launchContentId == null && animationRes != 0 &&
             intent?.action != Intent.ACTION_VIEW && intent?.data == null
         ) {
-            launchAnimation = LaunchAnimationState(animationRes, iconRes)
+            launchAnimation = com.nuvio.tv.launcher.AppIconSplash.launchAnimation(this) // The chosen icon colour's.
             splashScreen.setOnExitAnimationListener { it.remove() }
         }
         val launchContentType = intent?.getStringExtra("contentType")

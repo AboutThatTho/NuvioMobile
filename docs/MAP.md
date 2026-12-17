@@ -2065,7 +2065,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/branding
 
 - `IptvIconActivities.kt`: IptvIconDefault, IptvIconArcticBlue, IptvIconEmerald, IptvIconRoseGold, IptvIconCopper, IptvIconGraphite
-- `IptvIconResources.kt`: IptvIconResources, IptvIconToggle()
 - `LiveTvBranding.kt`: LiveTvBranding
 
 ## tv/livetv/calendar

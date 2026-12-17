@@ -56,7 +56,12 @@ private const val OPENING_HOLD_MS = 350L
 // word LAUNCHER drops out from under NUVIO in the extra second.
 private const val WORDMARK_REVEAL = 0.42f * 72f / 132f
 
-internal class LaunchAnimationState(@param:RawRes val resource: Int, @param:DrawableRes val icon: Int) {
+internal class LaunchAnimationState(
+    @param:RawRes val resource: Int,
+    @param:DrawableRes val icon: Int,
+    /** The word LAUNCHER in the icon colours instead of white. */
+    val colouredLauncher: Boolean = false
+) {
     val windowEntered = CompletableDeferred<Unit>()
     var playing by mutableStateOf(true)
 }
@@ -80,6 +85,7 @@ internal fun LaunchAnimation(state: LaunchAnimationState, fadingOut: Boolean, mo
         LaunchAnimationPlayer(
             context = context,
             resource = state.resource,
+            colouredLauncher = state.colouredLauncher,
             background = background.toArgb(),
             sizePx = with(density) { WordmarkSize.roundToPx() },
             openingScale = OpeningSize / WordmarkSize,

@@ -400,6 +400,9 @@
     <string name="appearance_app_icon_and_banner">App Icon &amp; Banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Change app icon and banner</string>
     <string name="appearance_app_icon_picker_title">Choose App Icon &amp; Banner</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" Follows Icon Color"</string>
+    <string name="appearance_app_icon_launcher_colour_on">On: the word LAUNCHER in the start-up animation takes the icon\'s colors</string>
+    <string name="appearance_app_icon_launcher_colour_off">Off: the word LAUNCHER in the start-up animation is white</string>
     <string name="appearance_app_icon_picker_subtitle">Each style includes a matching square icon and TV banner</string>
     <string name="appearance_app_icon_confirmation_title">Change App Icon?</string>
     <string name="appearance_app_icon_confirmation_message">Changing to %1$s will close Nuvio. The TV banner may require a device restart before it updates. Select OK to continue.</string>
