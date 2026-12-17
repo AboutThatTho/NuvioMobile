@@ -105,6 +105,8 @@ object AvatarStore {
 
     /** The studio is open (shown over everything by the nav host's hook). */
     val studioOpen = MutableStateFlow(false)
+    /** Which Studio category to open on ("Store" from Nuvitar Home's Cred Store), or null for the usual. */
+    val studioStart = MutableStateFlow<String?>(null)
 
     /** Badge and level-up pop-ups waiting to be shown. */
     data class Unlock(val title: String, val subtitle: String, val cred: Int, val level: Int? = null)

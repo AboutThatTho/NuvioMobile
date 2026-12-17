@@ -123,7 +123,12 @@ fun NuvitarStudio(onClose: () -> Unit, stage: StudioStage = LiveStage) {
     val starts = remember { Avatar3DLook.startingPoints() }
     val profileId = com.nuvio.tv.core.profile.ActiveProfile.id
     var draft by remember(profileId) { mutableStateOf(StudioDraft(profile.body ?: starts.first())) }
-    var category by remember { mutableStateOf(if (profile.body == null) StudioCategory.Build else StudioCategory.Wardrobe) }
+    var category by remember {
+        mutableStateOf(
+            AvatarStore.studioStart.value?.let { start -> StudioCategory.entries.firstOrNull { it.name == start } }
+                ?: if (profile.body == null) StudioCategory.Build else StudioCategory.Wardrobe,
+        )
+    }
     var sub by remember { mutableIntStateOf(0) }
     var yaw by remember { mutableFloatStateOf(0.25f) }
     var zoom by remember { mutableIntStateOf(0) } // 0 the category's framing, then closer
@@ -292,7 +297,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.Picker(
 
     when (category) {
         StudioCategory.Build -> when (sub) {
-            0 -> OptionGrid(starts.mapIndexed { i, s -> Option("start$i", s, Framing.Full, "", null) }, draft, columns, onTry, onEquip, onHint)
+            0 -> OptionGrid(starts.mapIndexed { i, s -> Option("start$i", s, Framing.Full, "Look ${i + 1}", null) }, draft, columns, onTry, onEquip, onHint)
             1 -> OptionGrid(
                 listOf("Male", "Female").map { p ->
                     val sample = if (p == pack) look else Avatar3DLook.random(seed = p.hashCode().toLong(), pack = p).copy(skin = look.skin, hair = look.hair, eyes = look.eyes, brows = look.brows)
@@ -348,16 +353,20 @@ private fun OptionGrid(
         ThorText(stringResource(R.string.thor_studio_nothing), 15.sp, Thor.Muted, lines = 2)
         return
     }
-    LazyVerticalGrid(GridCells.Fixed(columns), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(4.dp)) {
-        items(options, key = { it.key }) { o ->
-            OptionTile(o, equipped = o.look == draft.equipped, onFocus = { onHint(o.lock); onTry(o.look) }) { onEquip(o.look, o.lock) }
+    // Two rows fit on the first screen whatever the TV's size; more scroll in.
+    BoxWithConstraints {
+        val tile = ((maxHeight - 10.dp - 8.dp - 2 * 22.dp) / 2).coerceIn(84.dp, 240.dp)
+        LazyVerticalGrid(GridCells.Fixed(columns), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(4.dp)) {
+            items(options, key = { it.key }) { o ->
+                OptionTile(o, equipped = o.look == draft.equipped, tileHeight = tile, onFocus = { onHint(o.lock); onTry(o.look) }) { onEquip(o.look, o.lock) }
+            }
         }
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun OptionTile(o: Option, equipped: Boolean, onFocus: () -> Unit, onClick: () -> Unit) {
+private fun OptionTile(o: Option, equipped: Boolean, tileHeight: androidx.compose.ui.unit.Dp, onFocus: () -> Unit, onClick: () -> Unit) {
     val context = LocalContext.current
     var focused by remember { mutableStateOf(false) }
     val image by produceState<android.graphics.Bitmap?>(null, o.look, o.framing) {
@@ -367,7 +376,7 @@ private fun OptionTile(o: Option, equipped: Boolean, onFocus: () -> Unit, onClic
         Box(
             Modifier
                 .fillMaxWidth()
-                .aspectRatio(1f)
+                .height(tileHeight)
                 .clip(Thor.Cut)
                 .background(Brush.verticalGradient(listOf(Color(0xFF242B3A), Color(0xFF151A24))))
                 .border(if (focused) 3.dp else 0.dp, if (focused) Thor.Paper else Color.Transparent, Thor.Cut)
@@ -386,7 +395,7 @@ private fun OptionTile(o: Option, equipped: Boolean, onFocus: () -> Unit, onClic
         ) {
             val bmp = image
             if (bmp != null) Image(bmp.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(6.dp))
-            else ThorText(o.label.ifBlank { "·" }, 13.sp, Thor.Dim, FontWeight.Bold, lines = 2, modifier = Modifier.padding(8.dp))
+            else ThorText(o.label.ifBlank { stringResource(R.string.thor_studio_look) }, 16.sp, Thor.Dim, FontWeight.Bold, lines = 2, modifier = Modifier.padding(8.dp))
             if (equipped) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp).clip(CircleShape).background(Thor.MusicAccent), contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.Check, contentDescription = null, tint = Thor.Ink, modifier = Modifier.size(15.dp))
             }

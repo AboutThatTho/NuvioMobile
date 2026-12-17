@@ -379,7 +379,7 @@ private fun EpisodeCard(e: AiringEpisode, now: Long, showDay: Boolean, width: an
         Box(
             modifier
                 .fillMaxWidth()
-                .aspectRatio(16f / 8.5f)
+                .aspectRatio(16f / 6.8f)
                 .clip(Thor.Cut)
                 .background(Brush.linearGradient(listOf(Thor.colorFor(e.anime.title).copy(alpha = 0.6f), Thor.Card)))
                 .border(if (focused) 3.dp else 0.dp, if (focused) Thor.Paper else Color.Transparent, Thor.Cut)
@@ -395,7 +395,7 @@ private fun EpisodeCard(e: AiringEpisode, now: Long, showDay: Boolean, width: an
         }
         Spacer(Modifier.height(6.dp))
         // Two lines, so long titles keep the words that tell them apart.
-        ThorText(e.anime.title, 16.sp, if (focused) Thor.Paper else Color.White, FontWeight.Bold, lines = 2)
+        ThorText(e.anime.title, 15.sp, if (focused) Thor.Paper else Color.White, FontWeight.Bold, lines = 2)
         ThorText(stringResource(R.string.thor_anime_ep_time, e.episode, if (out && !showDay) stringResource(R.string.thor_anime_out_now) else time), 15.sp, Thor.AnimeAccent, FontWeight.Bold, tabular = true)
     }
 }

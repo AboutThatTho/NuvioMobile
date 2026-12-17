@@ -222,4 +222,18 @@
     <string name="thor_music_explore_hint">Save the ones you love and they become your presets.</string>
     <string name="thor_music_add_preset">Add a preset</string>
     <string name="thor_music_add_preset_hint">Search stations</string>
+
+    <string name="thor_home_title">Nuvitar Home</string>
+    <string name="thor_home_cinema_of">%1$s’s Cinema</string>
+    <string name="thor_home_cinema">Your Cinema</string>
+    <string name="thor_home_level_title">Level %1$d  ·  %2$s</string>
+    <string name="thor_home_start_party">Start a party</string>
+    <string name="thor_home_return_party">Return to party</string>
+    <string name="thor_home_make">Make your Nuvitar</string>
+    <string name="thor_home_studio">Studio</string>
+    <string name="thor_home_collection">Collection</string>
+    <string name="thor_home_store">Cred Store</string>
+    <string name="thor_home_pet_on">Jax</string>
+    <string name="thor_home_pet_off">Jax is out</string>
+    <string name="thor_studio_look">Look</string>
 </resources>

@@ -262,4 +262,21 @@ class ThorScreenshots {
         AnimeData.preview = AnimeData.Preview(eps, eps, AnimeData.Shelf.entries.associateWith { s -> (1..8).map { show("${s.name} $it", it) } }, AnimeData.Resume(progress, 0.52f, 12 * 60_000L), null)
         shoot("anime-long-titles") { AnimeScreen(rememberNavController()) }
     }
+
+    @Test
+    fun nuvitarHome() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        com.nuvio.tv.thor.avatar.AvatarStore.init(context)
+        com.nuvio.tv.thor.avatar.AvatarStore.saveBody(com.nuvio.tv.thor.avatar.Avatar3DLook(), null)
+        val portrait: @androidx.compose.runtime.Composable androidx.compose.foundation.layout.BoxScope.(com.nuvio.tv.thor.avatar.Avatar3DLook) -> Unit = {
+            Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                androidx.tv.material3.Text(
+                    "Nuvitar portrait\n(drawn by Filament on the TV)",
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f),
+                    fontSize = androidx.compose.ui.unit.TextUnit(14f, androidx.compose.ui.unit.TextUnitType.Sp),
+                )
+            }
+        }
+        shoot("nuvitar-home") { com.nuvio.tv.thor.avatar.NuvitarHome(null, portrait = portrait, nameOverride = "Ron") }
+    }
 }

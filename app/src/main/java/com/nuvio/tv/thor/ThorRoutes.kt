@@ -58,7 +58,7 @@ object ThorRoutes {
     fun NavGraphBuilder.thorDestinations(nav: NavHostController) {
         composable(LIVE) { Root { com.nuvio.tv.thor.live.LiveTvScreen(nav) } }
         composable(SPORTS) { Root { com.nuvio.tv.thor.live.SportsScreen(nav) } }
-        composable(AVATAR) { Root { AvatarHome() } }
+        composable(AVATAR) { Root { com.nuvio.tv.thor.avatar.NuvitarHome(nav) } }
         composable(ANIME) { Root { com.nuvio.tv.thor.media.AnimeScreen(nav) } }
         composable(RADIO) { Root { com.nuvio.tv.thor.media.RadioScreen() } }
         composable(DOSE) { Root { com.nuvio.tv.thor.dose.DoseScreen(nav) } }
