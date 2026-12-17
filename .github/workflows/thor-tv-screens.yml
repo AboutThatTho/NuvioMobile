@@ -61,10 +61,16 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew --console=plain :app:testFullDebugUnitTest --tests 'com.nuvio.tv.thor.ThorScreenshots' --no-daemon --max-workers=2 \
-            -Droborazzi.test.record=true \
-            -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
-            -Pkotlin.daemon.jvmargs="-Xmx6144m" 2>&1 | tee screens.log
+          # Maven Central sometimes answers 429 (too many requests) for test-only downloads: try again.
+          for attempt in 1 2 3; do
+            if ./gradlew --console=plain :app:testFullDebugUnitTest --tests 'com.nuvio.tv.thor.ThorScreenshots' --no-daemon --max-workers=2 \
+              -Droborazzi.test.record=true \
+              -Dorg.gradle.jvmargs="-Xmx5120m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+              -Pkotlin.daemon.jvmargs="-Xmx6144m" 2>&1 | tee screens.log; then break; fi
+            grep -q "429" screens.log || exit 1
+            [ "$attempt" = 3 ] && exit 1
+            sleep 60
+          done
 
       - name: Show what failed
         if: failure()
