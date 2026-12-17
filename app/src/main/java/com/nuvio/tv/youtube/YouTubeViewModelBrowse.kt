@@ -92,12 +92,11 @@ fun YouTubeViewModel.refreshIfStale(maxAgeMs: Long = FEED_MAX_AGE_MS) {
  * this app's copy of the tab and the engine's cached responses first, so new subscription uploads
  * show without restarting the app. Channel, playlist and search pages are left alone.
  */
-/** The nuTube page is showing: load the remembered tab the first time, and the channel pictures once a day. */
+/** The nuTube page is showing: load the remembered tab the first time. */
 fun YouTubeViewModel.ensureLoaded() {
     if (feedRequested) return
     feedRequested = true
     selectTab(_state.value.tab)
-    warmChannelAvatars()
 }
 fun YouTubeViewModel.refreshNow() {
     val current = _state.value

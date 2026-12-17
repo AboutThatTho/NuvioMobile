@@ -92,7 +92,7 @@ internal val YtRed = OneTubeColors.Red
 /** Nuvio's card colour, for nuTube's chips, rows and search box. */
 internal val CardBg: Color @androidx.compose.runtime.Composable get() = com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundCard
 /** Small edge margin for the page. The side menu's own room comes from LocalForkPageInset. */
-private val YouTubeEdgeInset = 28.dp
+private val YouTubeEdgeInset = 12.dp
 
 /**
  * The YouTube page: its own section in the side menu, laid out like the YouTube app: feeds along
@@ -175,7 +175,7 @@ fun YouTubeScreen(
     val tabDensity = contentDensity
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val tabBringIntoViewSpec = remember(tabDensity, defaultBringIntoViewSpec) {
-        val margin = with(tabDensity) { 8.dp.toPx() }
+        val margin = with(tabDensity) { TAB_FADE_WIDTH.toPx() }
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
         object : BringIntoViewSpec {
             override val scrollAnimationSpec = defaultBringIntoViewSpec.scrollAnimationSpec
@@ -303,37 +303,53 @@ fun YouTubeScreen(
             enter = expandVertically(tween(220)) + fadeIn(tween(160)),
             exit = shrinkVertically(tween(200)) + fadeOut(tween(120))
         ) {
-            Column {
-                Box(Modifier.fillMaxWidth().height(64.dp)) {
-                    // The nuTube logo (or a channel's or playlist's name) on the left; search and settings on the right.
-                    Row(
-                        Modifier
-                            .align(Alignment.CenterStart)
-                            .widthIn(max = 560.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        val subTitle = state.subTitle
-                        if (subTitle == null) {
-                            Image(
-                                painterResource(R.drawable.nutube_wordmark),
-                                contentDescription = stringResource(R.string.onetube_settings_onetube),
-                                modifier = Modifier.height(36.dp)
-                            )
-                        } else {
-                            Text(
-                                subTitle,
-                                color = Color.White,
-                                fontSize = 26.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+            // One line: the tabs (or a channel's or playlist's name) on the left, search and settings at the end.
+            Row(
+                Modifier.fillMaxWidth().height(64.dp).padding(start = CARD_EDGE - CHIP_FOCUS_GAP),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                val subTitle = state.subTitle
+                if (subTitle != null) {
+                    Text(
+                        subTitle,
+                        color = Color.White,
+                        fontSize = 26.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f).padding(start = CHIP_FOCUS_GAP)
+                    )
+                } else {
+                    // With every tab switched on the strip can be wider than the TV: its edges fade where
+                    // there are more tabs that way. The strip keeps its place when the header comes back.
+                    CompositionLocalProvider(LocalBringIntoViewSpec provides tabBringIntoViewSpec) {
+                        Row(
+                            Modifier
+                                .weight(1f)
+                                .tabStripEdgeFade(tabScrollState)
+                                .horizontalScroll(tabScrollState),
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            tabs.forEach { tab ->
+                                TabChip(
+                                    stringResource(tab.titleRes),
+                                    selected = state.tab == tab,
+                                    focusRequester = if (state.tab == tab) selectedTabFocus else null,
+                                    downFocusRequester = tabsDownFocus,
+                                    onDownKey = focusFeedFromTabs
+                                ) {
+                                    query = ""
+                                    collapseSearch()
+                                    viewModel.selectTab(tab)
+                                }
+                            }
                         }
                     }
+                }
                     // Search and settings, round, at the end.
                     Row(
-                        Modifier.align(Alignment.CenterEnd),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
@@ -517,54 +533,12 @@ fun YouTubeScreen(
                         }
                     }
                 }
-
-                // The tabs stay centred under the header. If the enabled tabs are wider than the
-                // screen the row still scrolls normally instead of clipping the first tab.
-                BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val tabsMaxWidth = maxWidth
-                    CompositionLocalProvider(LocalBringIntoViewSpec provides tabBringIntoViewSpec) {
-                    Box(Modifier.fillMaxWidth()) {
-                        Row(
-                            Modifier
-                                .horizontalScroll(tabScrollState)
-                                .widthIn(min = tabsMaxWidth)
-                                .wrapContentWidth(Alignment.CenterHorizontally)
-                                .padding(top = 8.dp, bottom = 10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            tabs.forEach { tab ->
-                                TabChip(
-                                    stringResource(tab.titleRes),
-                                    selected = state.tab == tab && state.subTitle == null,
-                                    focusRequester = if (state.tab == tab) selectedTabFocus else null,
-                                    downFocusRequester = tabsDownFocus,
-                                    onDownKey = focusFeedFromTabs
-                                ) {
-                                    query = ""
-                                    collapseSearch()
-                                    viewModel.selectTab(tab)
-                                }
-                            }
-                        }
-                        // With every tab switched on the strip can be wider than the TV; the
-                        // chevrons say there are more tabs that way instead of leaving them hidden.
-                        if (tabScrollState.value > 0 && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No arrows on a phone
-                            RowScrollCue(Alignment.CenterStart, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
-                        }
-                        if (tabScrollState.value < tabScrollState.maxValue && !com.nuvio.tv.mobile.rememberIsMobileView()) {
-                            RowScrollCue(Alignment.CenterEnd, Icons.AutoMirrored.Filled.KeyboardArrowRight)
-                        }
-                    }
-                }
             }
-        }
-        }
 
         // Playlists pinned from their card menu, so they're one press away from the top of the page.
         if (pinnedPlaylists.isNotEmpty() && state.subTitle == null) {
             LazyRow(
-                Modifier.padding(bottom = 10.dp),
+                Modifier.padding(start = CARD_EDGE - CHIP_FOCUS_GAP, bottom = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

@@ -34,7 +34,6 @@ object YouTubeSettings {
     private const val KEY_VIDEO_PREVIEWS = "video_previews"
     private const val KEY_PREVIEW_SOUND = "video_preview_sound"
     private const val KEY_CONTENT_REGION = "content_region"
-    private const val KEY_POSTER_COLUMNS = "poster_columns"
     private const val KEY_CHAT_POSITION = "chat_position"
     private const val KEY_CHAT_SIZE = "chat_size"
     private const val KEY_CHAT_TEXT_COLOR = "chat_text_color"
@@ -74,14 +73,6 @@ object YouTubeSettings {
     fun contentRegion(context: Context): String = prefs(context).getString(KEY_CONTENT_REGION, "") ?: ""
     fun setContentRegion(context: Context, region: String) =
         prefs(context).edit().putString(KEY_CONTENT_REGION, normalizeYouTubeContentRegion(region)).apply()
-
-    /** How many posters fit across a row in the YouTube grids (3 to 5). */
-    fun posterColumns(context: Context): Int =
-        if (context.resources.configuration.screenWidthDp < 600) 2 // A phone's width fits two posters
-        else prefs(context).getInt(KEY_POSTER_COLUMNS, 5).coerceIn(3, 5)
-    fun setPosterColumns(context: Context, columns: Int) =
-        prefs(context).edit().putInt(KEY_POSTER_COLUMNS, columns.coerceIn(3, 5)).apply()
-
 
     /** Where the live chat sits: top/center/bottom combined with start/center/end. */
     fun chatPosition(context: Context): String =

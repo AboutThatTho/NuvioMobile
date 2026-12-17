@@ -35,6 +35,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import kotlinx.coroutines.launch
 import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.MaterialTheme
@@ -81,11 +83,13 @@ internal fun YouTubeSettingsContent(
     var compatibility by remember { mutableStateOf(YouTubeSettings.compatibilityMode(context)) }
     var contentRegion by remember { mutableStateOf(YouTubeSettings.contentRegion(context)) }
     var showContentRegion by remember { mutableStateOf(false) }
-    var posterColumns by remember { mutableStateOf(YouTubeSettings.posterColumns(context)) }
     var continueWatchingHome by remember { mutableStateOf(YouTubeSettings.continueWatchingOnHome(context)) }
 
+    val scrollState = rememberScrollState()
+    val scrollScope = androidx.compose.runtime.rememberCoroutineScope()
+    var accountHadFocus by remember { mutableStateOf(false) }
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
@@ -93,7 +97,14 @@ internal fun YouTubeSettingsContent(
             subtitle = stringResource(R.string.onetube_settings_sign_in_to_see_your_subscriptions_and_watch)
         )
 
-        SettingsGroupCard(title = stringResource(R.string.onetube_settings_account)) {
+        // The header has nothing to focus, so arriving in the first card scrolls back up to show it whole.
+        SettingsGroupCard(
+            title = stringResource(R.string.onetube_settings_account),
+            modifier = Modifier.onFocusChanged {
+                if (it.hasFocus && !accountHadFocus) scrollScope.launch { scrollState.animateScrollTo(0) }
+                accountHadFocus = it.hasFocus
+            }
+        ) {
             val first = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
             when {
                 state.code != null -> {
@@ -192,15 +203,6 @@ internal fun YouTubeSettingsContent(
                 subtitle = stringResource(R.string.onetube_settings_the_country_whose_videos_show_in_news_and),
                 value = contentRegionLabel(contentRegion),
                 onClick = { showContentRegion = true }
-            )
-            SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_posters_per_row),
-                subtitle = stringResource(R.string.onetube_settings_how_many_videos_fit_across_onetube_rows_and),
-                value = "$posterColumns",
-                onClick = {
-                    posterColumns = if (posterColumns >= 5) 3 else posterColumns + 1
-                    YouTubeSettings.setPosterColumns(context, posterColumns)
-                }
             )
             SettingsToggleRow(
                 title = stringResource(R.string.onetube_settings_autoplay_next_video),

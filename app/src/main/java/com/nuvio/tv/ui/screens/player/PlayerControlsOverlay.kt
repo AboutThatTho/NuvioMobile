@@ -362,25 +362,22 @@ internal fun PlayerControlsOverlay(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (YouTubePageScrollUi.ENABLED) {
-                            ControlButton(
-                                Icons.Default.Explore, contentDescription = "Chapters and recommendations",
-                                onClick = onShowYouTubeRecommendations,
-                                downFocusRequester = youtubeDown,
-                                onFocused = onResetHideTimer
-                            )
-                        }
+                        // Order (owner, Dec 17): playlist previous/next, channel, like, dislike, comments, find similar, then the rest.
                         onYouTubePrevious?.let { previous ->
                             ControlButton(Icons.Default.SkipPrevious, contentDescription = "Previous video", onClick = previous, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
                         }
                         onYouTubeNext?.let { next ->
                             ControlButton(Icons.Default.SkipNext, contentDescription = "Next video", onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
                         }
-                        onYouTubeSubscribe?.let { subscribe ->
+                        onYouTubeChannel?.let { channel ->
                             ControlButton(
-                                icon = if (youtubeSubscribed) Icons.Default.NotificationsActive else Icons.Default.PersonAdd,
-                                contentDescription = if (youtubeSubscribed) "Subscribed" else "Subscribe",
-                                onClick = subscribe, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
+                                icon = Icons.Default.AccountCircle,
+                                avatarUrl = youtubeChannelImage,
+                                contentDescription = "Open channel",
+                                onClick = channel,
+                                // Hold OK hides the channel from the OneTube page (it moved here from the side menu).
+                                onLongClick = onYouTubeHideChannel,
+                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
                         onYouTubeLike?.let { like ->
@@ -411,6 +408,21 @@ internal fun PlayerControlsOverlay(
                                 onClick = comments,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer
+                            )
+                        }
+                        if (YouTubePageScrollUi.ENABLED) {
+                            ControlButton(
+                                Icons.Default.Explore, contentDescription = "Chapters and recommendations",
+                                onClick = onShowYouTubeRecommendations,
+                                downFocusRequester = youtubeDown,
+                                onFocused = onResetHideTimer
+                            )
+                        }
+                        onYouTubeSubscribe?.let { subscribe ->
+                            ControlButton(
+                                icon = if (youtubeSubscribed) Icons.Default.NotificationsActive else Icons.Default.PersonAdd,
+                                contentDescription = if (youtubeSubscribed) "Subscribed" else "Subscribe",
+                                onClick = subscribe, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
                         // Quality and speed sit with the YouTube actions, as SmartTube shows them.
@@ -453,17 +465,6 @@ internal fun PlayerControlsOverlay(
                                 contentDescription = if (youtubeChatOn) "Hide live chat" else "Show live chat",
                                 onClick = chat, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
                                 contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White
-                            )
-                        }
-                        onYouTubeChannel?.let { channel ->
-                            ControlButton(
-                                icon = Icons.Default.AccountCircle,
-                                avatarUrl = youtubeChannelImage,
-                                contentDescription = "Open channel",
-                                onClick = channel,
-                                // Hold OK hides the channel from the OneTube page (it moved here from the side menu).
-                                onLongClick = onYouTubeHideChannel,
-                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
                         // Hide this channel was hold-OK only; now a visible control too.

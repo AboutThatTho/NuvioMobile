@@ -101,9 +101,6 @@ internal fun isBlockedContentKey(key: Key): Boolean {
         key == Key.Enter
 }
 
-/** True for a side menu icon that keeps its own colours instead of taking the menu's tint. */
-internal fun isFullColorSidebarIcon(iconRes: Int?): Boolean = iconRes == R.raw.sidebar_nutube
-
 @Composable
 internal fun DrawerItemIcon(
     iconRes: Int?,
@@ -112,8 +109,7 @@ internal fun DrawerItemIcon(
     tint: Color = androidx.tv.material3.LocalContentColor.current,
     brush: Brush? = null
 ) {
-    val fullColor = isFullColorSidebarIcon(iconRes)
-    val iconModifier = if (brush == null || fullColor) {
+    val iconModifier = if (brush == null) {
         modifier
     } else {
         modifier
@@ -125,11 +121,7 @@ internal fun DrawerItemIcon(
                 }
             }
     }
-    val iconTint = when {
-        fullColor -> Color.Unspecified
-        brush == null -> tint
-        else -> Color.White
-    }
+    val iconTint = if (brush == null) tint else Color.White
     when {
         icon != null -> Icon(
             imageVector = icon,

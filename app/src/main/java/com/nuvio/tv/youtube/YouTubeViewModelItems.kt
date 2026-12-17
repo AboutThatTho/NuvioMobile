@@ -10,7 +10,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
-import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.LOOKUP_BUDGET_MS
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.LOOKUP_TIMEOUT_MS
@@ -53,8 +52,6 @@ internal fun YouTubeViewModel.toItem(i: MediaItem): YtItem? {
     if (kind == YtKind.VIDEO && i.videoId == null) return null
     // Auto-generated mixes ("RD…" ids) can't be loaded by the engine, so they aren't shown at all.
     if (kind == YtKind.PLAYLIST && i.playlistId?.startsWith("RD") == true) return null
-    // A channel card's picture is the channel's own: video cards from that channel show it too.
-    if (kind == YtKind.CHANNEL) YouTubeChannelAvatars.record(context, i.channelId, i.title, i.cardImageUrl)
     val base = YtItem(
         kind = kind,
         videoId = i.videoId,
@@ -181,19 +178,6 @@ internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: S
                 }
                 inflight.remove(id)
             }
-        }
-    }
-}
-
-/** Reads your subscribed channels once a day, in the background, so video cards can show their channel pictures. */
-internal fun YouTubeViewModel.warmChannelAvatars() {
-    YouTubeChannelAvatars.load(context)
-    if (!YouTubeChannelAvatars.shouldWarm(context)) return
-    viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-        runCatching {
-            if (!service.signInService.isSigned) return@runCatching
-            content.subscribedChannelsObserve.blockingFirst()?.let { toItems(it) }
-            YouTubeChannelAvatars.markWarmed(context)
         }
     }
 }

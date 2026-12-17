@@ -186,7 +186,6 @@ class YouTubePlayerViewModel @Inject constructor(
     }
 
     private fun toInfo(id: String, m: MediaItemMetadata): YtVideoInfo {
-        YouTubeChannelAvatars.record(context, m.channelId, m.author, m.authorImageUrl)
         return YtVideoInfo(
             videoId = id,
             title = m.title.orEmpty(),

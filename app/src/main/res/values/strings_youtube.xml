@@ -188,8 +188,6 @@
     <string name="onetube_settings_start_onetube_videos_with_your_preferred_subtitles_when">Turns on your subtitle language whenever a video has it</string>
     <string name="onetube_settings_content_region">Country for Videos</string>
     <string name="onetube_settings_the_country_whose_videos_show_in_news_and">Sets the country behind the News and Live tabs. Automatic uses this TV\'s region.</string>
-    <string name="onetube_settings_posters_per_row">Cards Across</string>
-    <string name="onetube_settings_how_many_videos_fit_across_onetube_rows_and">Number of video cards in each row and grid</string>
     <string name="onetube_settings_autoplay_next_video">Keep Playing</string>
     <string name="onetube_settings_when_a_video_ends_play_a_related_video">At the end of a video, go on to the next one (or a suggested one)</string>
     <string name="onetube_settings_device_compatibility">Playback Compatibility</string>
