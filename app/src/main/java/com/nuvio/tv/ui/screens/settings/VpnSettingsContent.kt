@@ -157,9 +157,11 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
             title = stringResource(VpnR.string.vpn_profiles_title),
             subtitle = if (busy) "Saving…" else stringResource(VpnR.string.vpn_profiles_description)
         )
+        val listState = rememberSettingsSearchListState()
         LazyColumn(
-            state = rememberSettingsSearchListState(),
-            modifier = Modifier.fillMaxWidth().weight(1f),
+            state = listState,
+            // Fork: the notes under the last row can be scrolled into view.
+            modifier = Modifier.fillMaxWidth().weight(1f).scrollPastLastFocus(listState),
             contentPadding = PaddingValues(bottom = 56.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
