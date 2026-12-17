@@ -189,7 +189,7 @@ private fun MoodList(
             item(key = "explore-extras-loading") {
                 Text(
                     text = stringResource(R.string.music_explore_loading),
-                    color = MusicPalette.textSecondary,
+                    color = MusicLook.textSecondary,
                     fontSize = 10.5.sp,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
@@ -203,8 +203,7 @@ private fun ExploreHeader() {
     Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
         Text(
             text = stringResource(R.string.music_tab_explore),
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
+            color = MusicLook.text,
             fontSize = 40.sp,
             lineHeight = 43.sp,
             fontWeight = FontWeight.Bold
@@ -212,7 +211,7 @@ private fun ExploreHeader() {
         Spacer(Modifier.height(5.dp))
         Text(
             text = stringResource(R.string.music_p2_moods_moments_and_genres_for),
-            color = MusicPalette.textSecondary,
+            color = MusicLook.textSecondary,
             fontSize = 14.sp
         )
     }
@@ -250,11 +249,11 @@ private fun MoodTile(
         animationSpec = tween(140),
         label = "moodTileScale"
     )
-    val base = mood.stripeColor?.let { Color(it) } ?: MusicPalette.accentPurple
+    val base = mood.stripeColor?.let { Color(it) } ?: MusicLook.accent
     // YouTube's stripe colours range from near-black to pale yellow. Keep every tile
     // recognisably its own hue, but pull the whole set toward ink so the title can stay white.
-    val light = lerp(base, MusicPalette.background, 0.46f)
-    val dark = lerp(base, MusicPalette.background, 0.64f)
+    val light = lerp(base, MusicLook.background, 0.46f)
+    val dark = lerp(base, MusicLook.background, 0.64f)
     val shape = RoundedCornerShape(15.dp)
     val background = Brush.linearGradient(listOf(light, dark))
     Box(
@@ -308,7 +307,6 @@ private fun MoodTile(
         Text(
             text = mood.title,
             color = Color.White,
-            fontFamily = MusicDisplay,
             fontSize = 22.sp,
             lineHeight = 24.sp,
             fontWeight = FontWeight.Bold,
@@ -357,10 +355,10 @@ private fun MoodDetail(
                     Modifier
                         .size(38.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+                        .background(if (focused) Color.White else MusicLook.surfaceRaised)
                         .border(
                             2.dp,
-                            if (focused) Color.White else MusicPalette.border,
+                            if (focused) Color.White else MusicLook.border,
                             RoundedCornerShape(50)
                         )
                         .focusRequester(backFocus)
@@ -371,14 +369,13 @@ private fun MoodDetail(
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = stringResource(R.string.music_p2_back),
-                        tint = if (focused) MusicPalette.background else MusicPalette.text,
+                        tint = if (focused) MusicLook.background else MusicLook.text,
                         modifier = Modifier.size(18.dp)
                     )
                 }
                 Text(
                     text = mood.title,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
+                    color = MusicLook.text,
                     fontSize = 30.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,

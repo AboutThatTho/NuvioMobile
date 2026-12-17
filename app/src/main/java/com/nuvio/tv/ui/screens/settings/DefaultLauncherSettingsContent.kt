@@ -21,11 +21,11 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.SwitchAccount
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.ViewModule
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -111,6 +111,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         iconPackState.installedIconPacks.firstOrNull { it.packageName == selected }?.name ?: selected
     }
 
+    val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
     val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
@@ -159,6 +160,13 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
         ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
+        PageToggle(
+            label = stringResource(R.string.launcher_settings_navigation_sounds),
+            icon = Icons.Default.VolumeUp,
+            description = stringResource(R.string.launcher_settings_navigation_sounds_desc),
+            checked = navigationSounds,
+            onToggle = { com.nuvio.tv.core.launcher.NavigationSounds.setEnabled(context, !navigationSounds) }
+        )
 
         SettingsSectionLabel(stringResource(R.string.launcher_settings_section_apps))
         // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).

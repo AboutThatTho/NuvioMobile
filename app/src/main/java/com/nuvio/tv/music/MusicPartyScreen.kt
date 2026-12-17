@@ -99,7 +99,7 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
         }
     }
 
-    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
+    Box(Modifier.fillMaxSize().background(MusicLook.background)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
@@ -113,8 +113,7 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_sidebar_party),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
+                        color = MusicLook.text,
                         fontSize = 34.sp,
                         lineHeight = 37.sp,
                         fontWeight = FontWeight.Bold
@@ -122,7 +121,7 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_party_everyone),
-                        color = MusicPalette.textMuted,
+                        color = MusicLook.textMuted,
                         fontSize = 13.sp
                     )
                 }
@@ -177,21 +176,20 @@ private fun PartyStartContent(
                 Modifier
                     .size(84.dp)
                     .clip(RoundedCornerShape(26.dp))
-                    .background(MusicPalette.accentSoft),
+                    .background(MusicLook.accentSoft),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     Icons.Default.Groups,
                     contentDescription = null,
-                    tint = MusicPalette.accent,
+                    tint = MusicLook.accent,
                     modifier = Modifier.size(42.dp)
                 )
             }
             Spacer(Modifier.height(20.dp))
             Text(
                 text = stringResource(R.string.music_party_start_title),
-                color = MusicPalette.text,
-                fontFamily = MusicDisplay,
+                color = MusicLook.text,
                 fontSize = 36.sp,
                 lineHeight = 39.sp,
                 fontWeight = FontWeight.Bold
@@ -199,7 +197,7 @@ private fun PartyStartContent(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.music_party_start_help),
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -308,22 +306,21 @@ private fun PartyActiveContent(
                 ) {
                     Text(
                         text = stringResource(R.string.music_party_requests),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
+                        color = MusicLook.text,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = party.pending.size.toString(),
-                        color = MusicPalette.accentTeal,
+                        color = MusicLook.accent,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.weight(1f))
                     Text(
                         text = stringResource(R.string.music_party_approve_decline),
-                        color = MusicPalette.textMuted,
+                        color = MusicLook.textMuted,
                         fontSize = 10.sp
                     )
                 }
@@ -339,7 +336,7 @@ private fun PartyActiveContent(
                 if (party.pending.size > 3) {
                     Text(
                         text = stringResource(R.string.music_party_more_waiting, party.pending.size - 3),
-                        color = MusicPalette.textMuted,
+                        color = MusicLook.textMuted,
                         fontSize = 10.sp,
                         modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
                     )
@@ -356,22 +353,21 @@ private fun PartyActiveContent(
             ) {
                 Text(
                     text = stringResource(R.string.music_p2_up_next),
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
+                    color = MusicLook.text,
                     fontSize = 21.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = upNext.size.toString(),
-                    color = MusicPalette.textMuted,
+                    color = MusicLook.textMuted,
                     fontSize = 12.sp
                 )
                 Spacer(Modifier.weight(1f))
                 if (upNext.isNotEmpty()) {
                     Text(
                         text = stringResource(R.string.music_party_select_trash),
-                        color = MusicPalette.textMuted,
+                        color = MusicLook.textMuted,
                         fontSize = 10.sp
                     )
                 }
@@ -383,7 +379,7 @@ private fun PartyActiveContent(
                         Icon(
                             Icons.Default.MusicNote,
                             contentDescription = null,
-                            tint = MusicPalette.textMuted,
+                            tint = MusicLook.textMuted,
                             modifier = Modifier.size(34.dp)
                         )
                         Spacer(Modifier.height(8.dp))
@@ -393,7 +389,7 @@ private fun PartyActiveContent(
                             } else {
                                 stringResource(R.string.music_party_nothing_queued)
                             },
-                            color = MusicPalette.textSecondary,
+                            color = MusicLook.textSecondary,
                             fontSize = 13.sp
                         )
                     }
@@ -433,8 +429,8 @@ private fun PartyQrCard(url: String?) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(MusicPalette.surface)
-            .border(1.dp, MusicPalette.border, RoundedCornerShape(18.dp))
+            .background(MusicLook.surface)
+            .border(1.dp, MusicLook.border, RoundedCornerShape(18.dp))
             .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -457,7 +453,7 @@ private fun PartyQrCard(url: String?) {
                 Icon(
                     Icons.Default.QrCode2,
                     contentDescription = null,
-                    tint = MusicPalette.background,
+                    tint = MusicLook.background,
                     modifier = Modifier.size(92.dp)
                 )
             }
@@ -465,14 +461,14 @@ private fun PartyQrCard(url: String?) {
         Spacer(Modifier.height(10.dp))
         Text(
             text = stringResource(R.string.music_party_scan_join),
-            color = MusicPalette.text,
+            color = MusicLook.text,
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(4.dp))
         Text(
             text = url ?: stringResource(R.string.music_party_connect_wifi),
-            color = if (url == null) MusicPalette.error else MusicPalette.textMuted,
+            color = if (url == null) MusicLook.error else MusicLook.textMuted,
             fontSize = 10.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -487,7 +483,7 @@ private fun PartyStatusCard(locked: Boolean, additions: Int, urlMissing: Boolean
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (locked) Color(0x22FB7185) else MusicPalette.accentSoft)
+            .background(if (locked) MusicLook.error.copy(alpha = 0.13f) else MusicLook.accentSoft)
             .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -498,9 +494,9 @@ private fun PartyStatusCard(locked: Boolean, additions: Int, urlMissing: Boolean
                 .clip(CircleShape)
                 .background(
                     when {
-                        urlMissing -> MusicPalette.error
-                        locked -> MusicPalette.accentCoral
-                        else -> MusicPalette.accentTeal
+                        urlMissing -> MusicLook.error
+                        locked -> MusicLook.error
+                        else -> MusicLook.accent
                     }
                 )
         )
@@ -510,14 +506,14 @@ private fun PartyStatusCard(locked: Boolean, additions: Int, urlMissing: Boolean
                 locked -> stringResource(R.string.music_party_locked_status)
                 else -> stringResource(R.string.music_party_open_guests)
             },
-            color = if (locked) MusicPalette.accentCoral else MusicPalette.text,
+            color = if (locked) MusicLook.error else MusicLook.text,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold
         )
         Spacer(Modifier.weight(1f))
         Text(
             text = stringResource(R.string.music_party_added_count, additions),
-            color = MusicPalette.textMuted,
+            color = MusicLook.textMuted,
             fontSize = 10.sp
         )
     }
@@ -535,8 +531,8 @@ private fun PartyNowPlaying(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MusicPalette.surface)
-            .border(1.dp, MusicPalette.border, RoundedCornerShape(16.dp))
+            .background(MusicLook.surface)
+            .border(1.dp, MusicLook.border, RoundedCornerShape(16.dp))
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -555,7 +551,7 @@ private fun PartyNowPlaying(
                     isPlaying -> stringResource(R.string.music_p2_now_playing)
                     else -> stringResource(R.string.music_party_paused_upper)
                 },
-                color = if (song == null) MusicPalette.textMuted else MusicPalette.accentTeal,
+                color = if (song == null) MusicLook.textMuted else MusicLook.accent,
                 fontSize = 9.sp,
                 letterSpacing = 1.6.sp,
                 fontWeight = FontWeight.Bold
@@ -563,7 +559,7 @@ private fun PartyNowPlaying(
             Spacer(Modifier.height(4.dp))
             Text(
                 text = song?.title ?: stringResource(R.string.music_party_waiting_first),
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 19.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -571,7 +567,7 @@ private fun PartyNowPlaying(
             )
             Text(
                 text = song?.artist ?: stringResource(R.string.music_party_queue_starts),
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -580,7 +576,7 @@ private fun PartyNowPlaying(
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = stringResource(R.string.music_party_added_by, addedBy),
-                    color = MusicPalette.textMuted,
+                    color = MusicLook.textMuted,
                     fontSize = 10.sp
                 )
             }
@@ -605,13 +601,13 @@ private fun PartyProgress(progress: Float) {
             .fillMaxWidth()
             .height(4.dp)
             .clip(RoundedCornerShape(50))
-            .background(MusicPalette.surfaceRaised)
+            .background(MusicLook.surfaceRaised)
     ) {
         Box(
             Modifier
                 .fillMaxWidth(progress)
                 .height(4.dp)
-                .background(MusicPalette.accent)
+                .background(MusicLook.accent)
         )
     }
 }
@@ -627,8 +623,8 @@ private fun PartyPendingRow(
             .fillMaxWidth()
             .height(58.dp)
             .clip(RoundedCornerShape(11.dp))
-            .background(MusicPalette.surface)
-            .border(1.dp, MusicPalette.accent.copy(alpha = 0.28f), RoundedCornerShape(11.dp))
+            .background(MusicLook.surface)
+            .border(1.dp, MusicLook.accent.copy(alpha = 0.28f), RoundedCornerShape(11.dp))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -643,7 +639,7 @@ private fun PartyPendingRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = request.song.title,
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -654,7 +650,7 @@ private fun PartyPendingRow(
                     append(request.song.artist)
                     if (request.guestName.isNotBlank()) append(" · ${request.guestName}")
                 },
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 10.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -663,13 +659,13 @@ private fun PartyPendingRow(
         PartyMiniAction(
             icon = Icons.Default.Check,
             label = stringResource(R.string.music_party_approve, request.song.title),
-            tint = MusicPalette.accentTeal,
+            tint = MusicLook.accent,
             onClick = onApprove
         )
         PartyMiniAction(
             icon = Icons.Default.Close,
             label = stringResource(R.string.music_party_decline, request.song.title),
-            tint = MusicPalette.accentCoral,
+            tint = MusicLook.error,
             onClick = onReject
         )
     }
@@ -687,10 +683,10 @@ private fun PartyMiniAction(
         Modifier
             .size(32.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) Color.White else MusicLook.surfaceRaised)
             .border(
                 1.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) Color.White else MusicLook.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -700,7 +696,7 @@ private fun PartyMiniAction(
         Icon(
             icon,
             contentDescription = label,
-            tint = if (focused) MusicPalette.background else tint,
+            tint = if (focused) MusicLook.background else tint,
             modifier = Modifier.size(16.dp)
         )
     }
@@ -720,7 +716,7 @@ private fun PartyQueueRow(
             .height(64.dp)
             .clip(RoundedCornerShape(11.dp))
             .background(
-                if (focused) MusicPalette.surfaceFocused else MusicPalette.surface
+                if (focused) MusicLook.surfaceFocused else MusicLook.surface
             )
             .border(
                 2.dp,
@@ -743,7 +739,7 @@ private fun PartyQueueRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = song.title,
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -754,14 +750,14 @@ private fun PartyQueueRow(
                     append(song.artist)
                     if (!addedBy.isNullOrBlank()) append(" · added by $addedBy")
                 },
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 10.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
         song.durationText?.takeIf { it.isNotBlank() }?.let {
-            Text(text = it, color = MusicPalette.textMuted, fontSize = 10.sp)
+            Text(text = it, color = MusicLook.textMuted, fontSize = 10.sp)
         }
         PartyTrashButton(onClick = onRemove)
     }
@@ -774,10 +770,10 @@ private fun PartyTrashButton(onClick: () -> Unit) {
         Modifier
             .size(34.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) Color.White else MusicLook.surfaceRaised)
             .border(
                 1.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) Color.White else MusicLook.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -787,7 +783,7 @@ private fun PartyTrashButton(onClick: () -> Unit) {
         Icon(
             Icons.Default.Delete,
             contentDescription = stringResource(R.string.music_party_remove_queue),
-            tint = if (focused) MusicPalette.background else MusicPalette.textMuted,
+            tint = if (focused) MusicLook.background else MusicLook.textMuted,
             modifier = Modifier.size(16.dp)
         )
     }
@@ -799,20 +795,20 @@ private fun PartyStep(number: String, title: String, detail: String) {
         Modifier
             .width(186.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(MusicPalette.surface)
-            .border(1.dp, MusicPalette.border, RoundedCornerShape(14.dp))
+            .background(MusicLook.surface)
+            .border(1.dp, MusicLook.border, RoundedCornerShape(14.dp))
             .padding(14.dp)
     ) {
         Box(
             Modifier
                 .size(24.dp)
                 .clip(CircleShape)
-                .background(MusicPalette.accentSoft),
+                .background(MusicLook.accentSoft),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = number,
-                color = MusicPalette.accent,
+                color = MusicLook.accent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -820,14 +816,14 @@ private fun PartyStep(number: String, title: String, detail: String) {
         Spacer(Modifier.height(9.dp))
         Text(
             text = title,
-            color = MusicPalette.text,
+            color = MusicLook.text,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(3.dp))
         Text(
             text = detail,
-            color = MusicPalette.textSecondary,
+            color = MusicLook.textSecondary,
             fontSize = 11.sp,
             lineHeight = 15.sp
         )
@@ -839,11 +835,11 @@ private fun PartyLivePill(locked: Boolean) {
     Row(
         Modifier
             .clip(RoundedCornerShape(50))
-            .background(if (locked) Color(0x22FB7185) else MusicPalette.accentSoft)
+            .background(if (locked) MusicLook.error.copy(alpha = 0.13f) else MusicLook.accentSoft)
             .border(
                 1.dp,
-                if (locked) MusicPalette.accentCoral.copy(alpha = 0.4f)
-                else MusicPalette.accentTeal.copy(alpha = 0.3f),
+                if (locked) MusicLook.error.copy(alpha = 0.4f)
+                else MusicLook.accent.copy(alpha = 0.3f),
                 RoundedCornerShape(50)
             )
             .padding(horizontal = 12.dp, vertical = 7.dp),
@@ -854,11 +850,11 @@ private fun PartyLivePill(locked: Boolean) {
             Modifier
                 .size(7.dp)
                 .clip(CircleShape)
-                .background(if (locked) MusicPalette.accentCoral else MusicPalette.accentTeal)
+                .background(if (locked) MusicLook.error else MusicLook.accent)
         )
         Text(
             text = if (locked) stringResource(R.string.music_party_locked_upper) else stringResource(R.string.music_party_live_upper),
-            color = if (locked) MusicPalette.accentCoral else MusicPalette.accentTeal,
+            color = if (locked) MusicLook.error else MusicLook.accent,
             fontSize = 9.sp,
             letterSpacing = 1.2.sp,
             fontWeight = FontWeight.Bold
@@ -881,18 +877,18 @@ private fun PartyPillButton(
             .clip(RoundedCornerShape(50))
             .background(
                 when {
-                    focused && !destructive -> MusicPalette.text
-                    focused -> MusicPalette.accentCoral
-                    primary -> MusicPalette.accent
-                    else -> MusicPalette.surfaceRaised
+                    focused && !destructive -> MusicLook.text
+                    focused -> MusicLook.error
+                    primary -> MusicLook.accent
+                    else -> MusicLook.surfaceRaised
                 }
             )
             .border(
                 2.dp,
                 when {
                     focused -> Color.White
-                    destructive -> MusicPalette.accentCoral.copy(alpha = 0.5f)
-                    else -> MusicPalette.border
+                    destructive -> MusicLook.error.copy(alpha = 0.5f)
+                    else -> MusicLook.border
                 },
                 RoundedCornerShape(50)
             )
@@ -906,11 +902,11 @@ private fun PartyPillButton(
             icon,
             contentDescription = null,
             tint = when {
-                focused && destructive -> MusicPalette.background
-                focused -> MusicPalette.background
-                primary -> MusicPalette.background
-                destructive -> MusicPalette.accentCoral
-                else -> MusicPalette.text
+                focused && destructive -> MusicLook.background
+                focused -> MusicLook.background
+                primary -> MusicLook.background
+                destructive -> MusicLook.error
+                else -> MusicLook.text
             },
             modifier = Modifier.size(17.dp)
         )
@@ -918,11 +914,11 @@ private fun PartyPillButton(
         Text(
             text = label,
             color = when {
-                focused && destructive -> MusicPalette.background
-                focused -> MusicPalette.background
-                primary -> MusicPalette.background
-                destructive -> MusicPalette.accentCoral
-                else -> MusicPalette.text
+                focused && destructive -> MusicLook.background
+                focused -> MusicLook.background
+                primary -> MusicLook.background
+                destructive -> MusicLook.error
+                else -> MusicLook.text
             },
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold
@@ -937,10 +933,10 @@ private fun PartyCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit)
         modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) Color.White else MusicLook.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) Color.White else MusicLook.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -950,7 +946,7 @@ private fun PartyCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit)
         Icon(
             Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) MusicPalette.background else MusicPalette.text,
+            tint = if (focused) MusicLook.background else MusicLook.text,
             modifier = Modifier.size(20.dp)
         )
     }
@@ -965,7 +961,7 @@ private fun PartyNotice(
     Row(
         Modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(if (error) Color(0x33FF6B6B) else MusicPalette.accentSoft)
+            .background(if (error) MusicLook.error.copy(alpha = 0.2f) else MusicLook.accentSoft)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -973,12 +969,12 @@ private fun PartyNotice(
         Icon(
             icon,
             contentDescription = null,
-            tint = if (error) MusicPalette.error else MusicPalette.accent,
+            tint = if (error) MusicLook.error else MusicLook.accent,
             modifier = Modifier.size(16.dp)
         )
         Text(
             text = text,
-            color = if (error) MusicPalette.error else MusicPalette.textSecondary,
+            color = if (error) MusicLook.error else MusicLook.textSecondary,
             fontSize = 11.sp
         )
     }

@@ -8,10 +8,10 @@ Read these before grepping; grep only inside the package they point to.
 
 | Task | Start in |
 |---|---|
-| Home key, Apps key, key handling | `core/launcher/LauncherHost.kt` (all `MainActivity` hooks), `LauncherAccessibilityService.kt`, `HomeKeyGesture.kt` |
+| Home key, Apps key, key handling | `core/launcher/LauncherHost.kt` (all `MainActivity` hooks), `LauncherAccessibilityService.kt` (Fire TV: `FireTvHomeCover.kt`), `HomeKeyGesture.kt` |
 | Button Mapper | `core/launcher/ButtonMapping*.kt`, `ButtonActionExecutor.kt`; UI `ui/screens/settings/ButtonMapper*` |
-| Phone / ADB setup, grants, compile | `core/launcher/LauncherSetupPage.kt` (phone page), `PhonePairingSession.kt`, `LocalAdbSetup.kt`; `src/full/.../LoopbackAdbSetup.kt`; TV popup `ui/screens/settings/LocalAdbSetupDialog.kt` |
-| Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` |
+| Phone / ADB setup, grants, compile | `core/launcher/LauncherSetupPage.kt` (phone page), `PhonePairingSession.kt`, `LocalAdbSetup.kt`; `src/full/.../LoopbackAdbSetup.kt` (Fire TV: `AdbTunnelVpnService`, since Fire OS refuses the TV's own connection); TV popup `ui/screens/settings/LocalAdbSetupDialog.kt` |
+| Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt`; QR first screen `PhoneSetupWelcome.kt`, its `PreflightChecklist.kt` |
 | Apps row, tiles, icon packs, backdrop | `ui/screens/home/ModernAppsRow.kt`, `AppsRowBackdrop.kt`; `core/apps/*`; `ui/components/InstalledAppCard*` |
 | Apps page | `ui/screens/apps/AppsScreen.kt` |
 | Top bar clock, weather, bell, gear panel | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `NotificationsDrawer.kt`; wiring `LauncherHomeOverlays.kt` |
@@ -30,7 +30,7 @@ Read these before grepping; grep only inside the package they point to.
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |
 | Phone layout (portrait phone only; the TV never sees it) | `mobile/` (`MobileMode.scaffoldShown`, its `README.md` lists the hooks); touch-worded hints `mobile/MobileTouchHints.kt`; phone guide `livetv/ui/LiveTvGuidePhone.kt` |
 | UI rules: theme, menus, dialogs, focus | `docs/THEME.md`; menus `ui/components/NuvioMenu.kt` (`NuvioMenuDialog`, `NuvioMenuRow`), dialogs `ui/components/NuvioDialog.kt` |
-| Music redesign (BitChord look): plan, decisions, effects | `docs/MUSIC_REDESIGN.md` |
+| Music redesign (BitChord look): plan, decisions, effects; BitChord client pinned in `third_party/BitChord`, our files in `bitchord/` | `docs/MUSIC_REDESIGN.md` |
 | Colours of our screens | `ui/theme` (Nuvio's); named sets `livetv/sports/SportsDesign.kt` (`SportsLook`), `GuideColors` and backdrops in `livetv/ui/LiveTvComponents.kt`, `youtube/OneTubeColors.kt` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
 | Ship to Brock (Brock's newest version branch + his dev + your work branch, Claude only on conflict/failure, quick check, PR) | `.github/workflows/launcher-ship.yml`; `scripts/launcher_send_pr.sh`; quick check `scripts/launcher_quick_check.sh`, `launcher-quick-check.yml` |
@@ -97,7 +97,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | Module | What |
 |---|---|
 | `app` | The app. Flavors: `src/full` (sideload: updater, plugins, self-ADB), `src/playstore` (stubs). `src/launcher/AndroidManifest.xml` **(L)** merged into every variant; `app/launcher.gradle` **(L)** Gradle overrides |
-| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils) |
+| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils): SmartTube's, pinned in `third_party/MediaServiceCore`, our changes in `*/ours/`; see `docs/ONETUBE_ENGINE.md` |
 | `vpn-core`, `vpn-android` | Playback VPN (OpenVPN native) |
 | `ffmpeg-decoder-downmix` | FFmpeg audio decoder with downmix |
 | `baselineprofile` | Baseline profile generator |

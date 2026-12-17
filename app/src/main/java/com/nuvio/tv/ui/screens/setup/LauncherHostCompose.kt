@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.setup
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -64,6 +65,7 @@ fun LauncherNavigationEffects(
     /** Fork: the profile in use's "Open the App On" page (or Home), for a wake-up (StartPageReturn). */
     startRoute: () -> String = { Screen.Home.route },
 ) {
+    SideEffect { com.nuvio.tv.core.launcher.NavigationSounds.route = actualRoute }
     val homeRequestNonce by host.pendingHomeRequestNonce.collectAsStateWithLifecycle()
     var pendingHomeScrollReset by remember { mutableStateOf(false) }
     LaunchedEffect(homeRequestNonce, layoutChosen) {

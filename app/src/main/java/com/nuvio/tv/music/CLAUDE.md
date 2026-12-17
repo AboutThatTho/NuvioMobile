@@ -1,7 +1,8 @@
 # music/ (the Music section)
 
 From Nuvio One (hard fork: ours now). Files and declarations: `docs/MAP.md`. `com.music.bitchord` (next to `com.nuvio`)
-is the YouTube Music client it uses (`data/innertube`, `auth`).
+is the YouTube Music client it uses (`data/innertube`, `auth`). It is BitChord's, pinned unchanged in
+`third_party/BitChord`; our changes are in `bitchord/shared/ours/`. See `docs/MUSIC_REDESIGN.md` ("Music source").
 
 - Playback: `MusicPlayer`, `MusicPlaybackService` (media session, background), `MusicQueueStore`, `MusicStreamResolver`,
   `MusicEqualizer*`, `MusicLosslessOutput`.

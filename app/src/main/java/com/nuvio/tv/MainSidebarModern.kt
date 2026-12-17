@@ -134,7 +134,7 @@ internal fun ModernSidebarScaffold(
     var sidebarHasFocus by remember { mutableStateOf(false) }
     var focusedDrawerIndex by remember { mutableStateOf(-1) }
     var isFloatingPillIconOnly by remember { mutableStateOf(false) }
-    var pillExpandRequestCount by remember { mutableIntStateOf(0) }
+    val pillExpandRequestCountState = remember { mutableIntStateOf(0) }
     val keepFloatingPillExpanded = false
     val keepSidebarFocusDuringCollapse =
         isSidebarExpanded || sidebarCollapsePending || pendingContentFocusTransfer
@@ -168,7 +168,7 @@ internal fun ModernSidebarScaffold(
     LaunchedEffect(selectedDrawerRoute) {
         if (showSidebar && !isSidebarExpanded) {
             isFloatingPillIconOnly = false
-            pillExpandRequestCount++
+            pillExpandRequestCountState.intValue += 1
         }
     }
 
@@ -204,20 +204,14 @@ internal fun ModernSidebarScaffold(
         sidebarCollapsePending = false
     }
 
-    // Auto-collapse the expanded sidebar after a short period of inactivity.
-    // The timer resets every time focus moves between drawer items, so the
-
-    // Auto-collapse the floating pill back to icon-only when the user reveals
-    // its label (DPAD UP from content) and then leaves it idle. The DPAD DOWN
-    // path already collapses it instantly, this just covers the case where the
-    // user releases UP and walks away.
-    LaunchedEffect(isFloatingPillIconOnly, keepFloatingPillExpanded, showSidebar, isSidebarExpanded, pillExpandRequestCount) {
-        if (!showSidebar || isFloatingPillIconOnly || keepFloatingPillExpanded || isSidebarExpanded) {
-            return@LaunchedEffect
-        }
-        delay(SIDEBAR_AUTO_COLLAPSE_DELAY_MS)
-        isFloatingPillIconOnly = true
-    }
+    FloatingPillAutoCollapseEffect(
+        showSidebar = showSidebar,
+        isFloatingPillIconOnly = isFloatingPillIconOnly,
+        keepFloatingPillExpanded = keepFloatingPillExpanded,
+        isSidebarExpanded = isSidebarExpanded,
+        pillExpandRequestCount = pillExpandRequestCountState,
+        onCollapse = { isFloatingPillIconOnly = true }
+    )
 
     val sidebarVisible = showSidebar && (isSidebarExpanded || !sidebarCollapsed)
     val sidebarHazeState = remember { HazeState() }
@@ -228,6 +222,15 @@ internal fun ModernSidebarScaffold(
     val animationDuration = if (sidebarVisible) 400 else 300
     val animationEasing = if (sidebarVisible) FastOutSlowInEasing else FastOutLinearInEasing
 
+    // Slides the sidebar/pill in and out when moving between root and non-root routes.
+    val sidebarPresence by animateFloatAsState(
+        targetValue = if (showSidebar) 1f else 0f,
+        animationSpec = tween(
+            durationMillis = if (showSidebar) NuvioMotion.tokens.durations.medium else 520,
+            easing = FastOutSlowInEasing
+        ),
+        label = "sidebarPresence" // theme-check: ok: animation debug label
+    )
     val sidebarSurfaceAlpha by animateFloatAsState(
         targetValue = if (isSidebarExpanded) 1f else 0f,
         animationSpec = tween(durationMillis = if (isSidebarExpanded) 280 else 200, easing = animationEasing),
@@ -404,7 +407,7 @@ internal fun ModernSidebarScaffold(
                                 Key.DirectionDown -> isFloatingPillIconOnly = true
                                 Key.DirectionUp -> {
                                     isFloatingPillIconOnly = false
-                                    pillExpandRequestCount++
+                                    pillExpandRequestCountState.intValue += 1
                                 }
                                 else -> Unit
                             }
@@ -446,11 +449,11 @@ internal fun ModernSidebarScaffold(
             }
         }
 
-        if (showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) {
+        if ((showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) || sidebarPresence > 0.01f) {
             val panelShape = RoundedCornerShape(sidebarTokens.panelRadius)
             val showExpandedPanel = isSidebarExpanded || sidebarShowExpandedPanel
 
-            Box(
+            if (showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .width(openSidebarWidth)
@@ -613,7 +616,8 @@ internal fun ModernSidebarScaffold(
                         }
                         .graphicsLayer {
                             val progress = sidebarExpandProgress
-                            alpha = 1f - progress
+                            alpha = (1f - progress) * sidebarPresence
+                            translationX = -(1f - sidebarPresence) * 80.dp.toPx()
                             val s = 0.9f + (0.1f * (1f - progress))
                             scaleX = s
                             scaleY = s
@@ -736,5 +740,28 @@ private fun CollapsedSidebarPill(
                 }
             }
         }
+    }
+}
+
+// Auto-collapse the floating pill back to icon-only when the user reveals
+// its label (DPAD UP from content) and then leaves it idle. The DPAD DOWN
+// path already collapses it instantly, this just covers the case where the
+// user releases UP and walks away.
+@Composable
+private fun FloatingPillAutoCollapseEffect(
+    showSidebar: Boolean,
+    isFloatingPillIconOnly: Boolean,
+    keepFloatingPillExpanded: Boolean,
+    isSidebarExpanded: Boolean,
+    pillExpandRequestCount: androidx.compose.runtime.IntState,
+    onCollapse: () -> Unit
+) {
+    val requestCount = pillExpandRequestCount.intValue
+    LaunchedEffect(isFloatingPillIconOnly, keepFloatingPillExpanded, showSidebar, isSidebarExpanded, requestCount) {
+        if (!showSidebar || isFloatingPillIconOnly || keepFloatingPillExpanded || isSidebarExpanded) {
+            return@LaunchedEffect
+        }
+        delay(SIDEBAR_AUTO_COLLAPSE_DELAY_MS)
+        onCollapse()
     }
 }

@@ -61,6 +61,15 @@ internal fun shouldContinueTrailerInBackgroundOnBack(
     playInBackground: Boolean
 ): Boolean = isTrailerPlaying && autoplayEnabled && playInBackground
 
+internal enum class SeasonSelectionMode {
+    FOLLOW_PROGRESS,
+    MANUAL,
+    ENTRY_EPISODE;
+
+    fun afterEpisodeWatchedChange(): SeasonSelectionMode =
+        if (this == ENTRY_EPISODE) FOLLOW_PROGRESS else this
+}
+
 @HiltViewModel
 class MetaDetailsViewModel @Inject constructor(
     @ApplicationContext internal val context: Context,
@@ -140,7 +149,7 @@ class MetaDetailsViewModel @Inject constructor(
     internal var trailerHandoffActive = false
     internal var trailerUrlIsExternal = false
     internal var handoffTrailerYoutubeKey: String? = null
-    internal var suppressSeasonAutoSwitch = false
+    internal var seasonSelectionMode = SeasonSelectionMode.FOLLOW_PROGRESS
 
     internal var isPlayButtonFocused = false
     internal var hideUnreleasedContent = false
@@ -153,6 +162,12 @@ class MetaDetailsViewModel @Inject constructor(
      *  updated to [Meta.id] once meta loads (typically an IMDB ID like "tt0396375").
      *  This ensures progress is read from the same key it was written under. */
     internal val _effectiveContentId = MutableStateFlow(itemId)
+    internal val seriesBadgeSync =
+        SeriesWatchedBadgeSync(viewModelScope, profileManager, watchedSeriesStateHolder, watchProgressRepository)
+    internal val episodeSources = DetailEpisodeSources(profileManager, watchedItemsPreferences, watchProgressRepository)
+    /** The profiles the state's watched episodes and episode progress were read from; null until first read. */
+    internal var watchedEpisodesProfileId: Int? = null
+    internal var episodeProgressProfileId: Int? = null
     internal val _optimisticMarks = mutableSetOf<Pair<Int, Int>>()
     internal val _optimisticUnmarks = mutableSetOf<Pair<Int, Int>>()
 

@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.core.animateDpAsState
@@ -89,6 +92,11 @@ import com.nuvio.tv.ui.components.rememberPlaceholderShimmerOffsetState
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.LaunchedEffect
+import com.nuvio.tv.ui.components.LightweightBoxCard
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -134,51 +142,63 @@ internal fun ModernCarouselCard(
     } else {
         cardWidth
     }
-    var isFocused by remember { mutableStateOf(false) }
-    val animatedCardWidthState = when {
-        !focusedPosterBackdropExpandEnabled -> rememberUpdatedState(cardWidth)
-        !isFocused && !isBackdropExpanded -> rememberUpdatedState(cardWidth)
-        else -> animateDpAsState(
-            targetValue = targetCardWidth,
-            label = "modernCardWidth"
-        )
-    }
-    // Freeze the logo URL for row cards - enrichment updates must not cause flickering.
-    // The first non-blank value wins and is never replaced.
-    // Primary source of truth is the data-layer frozen value (survives navigation);
-    // the remember-state acts as a secondary guard within the same composition.
-    val dataFrozenLogo = item.heroPreview.frozenLogoUrl?.takeIf { !it.isPlaceholder() }
-    val frozenLogoUrl = remember(item.key) { mutableStateOf(dataFrozenLogo ?: item.heroPreview.logo?.takeIf { !it.isPlaceholder() }) }
-    if ((frozenLogoUrl.value.isNullOrBlank() || frozenLogoUrl.value.isPlaceholder()) &&
-        !item.heroPreview.logo.isNullOrBlank() && !item.heroPreview.logo.isPlaceholder()) {
-        frozenLogoUrl.value = item.heroPreview.logo
-    }
-    if (!enrichedLogoUrl.isNullOrBlank() && frozenLogoUrl.value != enrichedLogoUrl) {
-        // Outside landscape we always pick up the enriched URL so manual artwork
-        // updates land instantly. Inside landscape we still adopt the enriched
-        // URL when there was no logo to begin with — otherwise the card would
-        // permanently fall back to the title text whenever the addon manifest
-        // ships items without a logo even
-        // though TMDB has one. Once we have any non-blank value we keep it
-        // frozen to avoid mid-scroll flicker on enrichment refresh.
-        if (!useLandscapeOverlayTreatment || frozenLogoUrl.value.isNullOrBlank()) {
-            frozenLogoUrl.value = enrichedLogoUrl
-        }
-    }
-    val effectiveLogoUrl = frozenLogoUrl.value?.takeIf { !it.isPlaceholder() }
-    // Freeze the backdrop URL for landscape cards - prevents image reload when enrichment updates backdrop.
-    val dataFrozenBackdrop = item.heroPreview.frozenBackdropUrl?.takeIf { !it.isPlaceholder() }
-    val frozenBackdropUrl = remember(item.key) { mutableStateOf(dataFrozenBackdrop ?: item.heroPreview.backdrop?.takeIf { !it.isPlaceholder() }) }
-    if ((frozenBackdropUrl.value.isNullOrBlank() || frozenBackdropUrl.value.isPlaceholder()) &&
-        !item.heroPreview.backdrop.isNullOrBlank() && !item.heroPreview.backdrop.isPlaceholder()) {
-        frozenBackdropUrl.value = item.heroPreview.backdrop
-    }
-    if (!useLandscapeOverlayTreatment && !enrichedBackdropUrl.isNullOrBlank() && frozenBackdropUrl.value != enrichedBackdropUrl) {
-        frozenBackdropUrl.value = enrichedBackdropUrl
-    }
-    val effectiveBackdropUrl = frozenBackdropUrl.value?.takeIf { !it.isPlaceholder() }
     val payload = item.payload as? ModernPayload.CollectionFolder
     val isCollectionFolder = item.payload is ModernPayload.CollectionFolder
+    val collectionFocusedState = if (isCollectionFolder) {
+        remember { mutableStateOf(false) }
+    } else {
+        null
+    }
+    val cardFocusedRef = remember { booleanArrayOf(false) }
+    // Lazily allocate width Animatable starting from cardWidth only once this card actually
+    // expands, matching dev's animateDpAsState (Dp.VisibilityThreshold spring while focused,
+    // snapping back to cardWidth when unfocused and collapsed) with zero non-expanded focus state.
+    val widthAnimatableRef = remember { arrayOfNulls<Animatable<Dp, AnimationVector1D>>(1) }
+    if (!isBackdropExpanded && !cardFocusedRef[0]) {
+        widthAnimatableRef[0] = null
+    }
+    val activeWidthAnim = widthAnimatableRef[0] ?: if (focusedPosterBackdropExpandEnabled && isBackdropExpanded) {
+        Animatable(cardWidth, Dp.VectorConverter, visibilityThreshold = Dp.VisibilityThreshold)
+            .also { widthAnimatableRef[0] = it }
+    } else {
+        null
+    }
+    if (activeWidthAnim != null) {
+        LaunchedEffect(activeWidthAnim, targetCardWidth) {
+            if (activeWidthAnim.targetValue != targetCardWidth) {
+                activeWidthAnim.animateTo(
+                    targetValue = targetCardWidth,
+                    animationSpec = spring(visibilityThreshold = Dp.VisibilityThreshold)
+                )
+            }
+        }
+    }
+    val animatedCardWidthState: State<Dp> = activeWidthAnim?.asState() ?: rememberUpdatedState(cardWidth)
+    // Freeze the logo URL for row cards - enrichment updates must not cause flickering.
+    // Plain non-snapshot ref avoids composition-phase MutableState writes.
+    val dataFrozenLogo = item.heroPreview.frozenLogoUrl?.takeIf { !it.isPlaceholder() }
+    val frozenLogoUrlRef = remember(item.key) { arrayOf(dataFrozenLogo ?: item.heroPreview.logo?.takeIf { !it.isPlaceholder() }) }
+    if ((frozenLogoUrlRef[0].isNullOrBlank() || frozenLogoUrlRef[0].isPlaceholder()) &&
+        !item.heroPreview.logo.isNullOrBlank() && !item.heroPreview.logo.isPlaceholder()) {
+        frozenLogoUrlRef[0] = item.heroPreview.logo
+    }
+    if (!enrichedLogoUrl.isNullOrBlank() && frozenLogoUrlRef[0] != enrichedLogoUrl) {
+        if (!useLandscapeOverlayTreatment || frozenLogoUrlRef[0].isNullOrBlank()) {
+            frozenLogoUrlRef[0] = enrichedLogoUrl
+        }
+    }
+    val effectiveLogoUrl = frozenLogoUrlRef[0]?.takeIf { !it.isPlaceholder() }
+    // Freeze the backdrop URL for landscape cards - prevents image reload when enrichment updates backdrop.
+    val dataFrozenBackdrop = item.heroPreview.frozenBackdropUrl?.takeIf { !it.isPlaceholder() }
+    val frozenBackdropUrlRef = remember(item.key) { arrayOf(dataFrozenBackdrop ?: item.heroPreview.backdrop?.takeIf { !it.isPlaceholder() }) }
+    if ((frozenBackdropUrlRef[0].isNullOrBlank() || frozenBackdropUrlRef[0].isPlaceholder()) &&
+        !item.heroPreview.backdrop.isNullOrBlank() && !item.heroPreview.backdrop.isPlaceholder()) {
+        frozenBackdropUrlRef[0] = item.heroPreview.backdrop
+    }
+    if (!useLandscapeOverlayTreatment && !enrichedBackdropUrl.isNullOrBlank() && frozenBackdropUrlRef[0] != enrichedBackdropUrl) {
+        frozenBackdropUrlRef[0] = enrichedBackdropUrl
+    }
+    val effectiveBackdropUrl = frozenBackdropUrlRef[0]?.takeIf { !it.isPlaceholder() }
     val effectiveIgnoreLandscapePoster = alwaysShowLandscapeClearlogo
     val useLandscapeAsExpanded = focusedPosterBackdropExpandEnabled && isBackdropExpanded &&
         !alwaysShowLandscapeClearlogo &&
@@ -216,7 +236,7 @@ internal fun ModernCarouselCard(
         else -> baseImageUrl
     }
     // GIF overlay: shown on top of the base image only when focused and loaded
-    val gifFocus = rememberSettledFocus(isFocused) // GIF only on the card focus stops on
+    val gifFocus = rememberSettledFocus(collectionFocusedState?.value == true) // GIF only on the card focus stops on
     val focusGifUrl = when {
         payload == null -> null
         !payload.focusGifEnabled -> null
@@ -264,24 +284,6 @@ internal fun ModernCarouselCard(
             builder.build()
         }
     }
-    val logoHeight = cardHeight * 0.34f
-    val logoHeightPx = remember(logoHeight, density) {
-        with(density) { logoHeight.roundToPx() }.coerceAtLeast(1)
-    }
-    val maxLogoWidthPx = remember(maxRequestCardWidth, density) {
-        with(density) { (maxRequestCardWidth * 0.62f).roundToPx() }.coerceAtLeast(1)
-    }
-
-    val logoModel = remember(context, effectiveLogoUrl, maxLogoWidthPx, logoHeightPx) {
-        effectiveLogoUrl?.let {
-            ImageRequest.Builder(context)
-                .data(it)
-                .crossfade(true)
-                .memoryCacheKey("${it}_${maxLogoWidthPx}x${logoHeightPx}")
-                .size(width = maxLogoWidthPx, height = logoHeightPx)
-                .build()
-        }
-    }
     var landscapeLogoLoadFailed by remember(effectiveLogoUrl) { mutableStateOf(false) }
     val shouldPlayTrailerInCard = playTrailerInExpandedCard && !trailerPreviewUrl.isNullOrBlank()
     var trailerFirstFrameRendered by remember(trailerPreviewUrl) { mutableStateOf(false) }
@@ -296,6 +298,25 @@ internal fun ModernCarouselCard(
             !landscapeLogoLoadFailed &&
             !(useLandscapeAsExpanded && !trailerFirstFrameRendered) &&
             (effectiveIgnoreLandscapePoster || isBackdropExpanded || item.metaPreview?.landscapePoster.isNullOrBlank() || customPosterLoadFailed)
+    val logoModel = if (hasLandscapeLogo) {
+        val logoHeight = cardHeight * 0.34f
+        val logoHeightPx = remember(logoHeight, density) {
+            with(density) { logoHeight.roundToPx() }.coerceAtLeast(1)
+        }
+        val maxLogoWidthPx = remember(maxRequestCardWidth, density) {
+            with(density) { (maxRequestCardWidth * 0.62f).roundToPx() }.coerceAtLeast(1)
+        }
+        remember(context, effectiveLogoUrl, maxLogoWidthPx, logoHeightPx) {
+            ImageRequest.Builder(context)
+                .data(effectiveLogoUrl)
+                .crossfade(true)
+                .memoryCacheKey("${effectiveLogoUrl}_${maxLogoWidthPx}x${logoHeightPx}")
+                .size(width = maxLogoWidthPx, height = logoHeightPx)
+                .build()
+        }
+    } else {
+        null
+    }
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
     val backgroundCardColor = NuvioTheme.colors.BackgroundCard
@@ -308,21 +329,15 @@ internal fun ModernCarouselCard(
             shape = cardShape
         )
     }
-    // While the user is dragging the list via held DPAD (see LazyColumn-level fast
-    // scroll takeover in ModernHomeContent), hide focus chrome entirely — the list is
-    // sliding like a touch swipe and showing a border / glow jittering across every
-    // card the drag passes over would break that illusion. The chrome reappears the
-    // moment the user releases the key, when requestFocus lands focus on whichever
-    // card is visible at the leading edge.
     val isFastScrollingState = LocalFastScrollActive.current
-    val isFastScrolling = isFastScrollingState.value
+    // Nothing is highlighted on a phone. Fast scrolling hides the focus chrome in the card itself.
+    val isMobileView = com.nuvio.tv.mobile.rememberIsMobileView()
     val transparentFocusBorder = remember(cardShape) {
         Border(
             border = BorderStroke(NuvioTheme.spacing.none, Color.Transparent),
             shape = cardShape
         )
     }
-    val effectiveFocusedBorder = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) transparentFocusBorder else focusedBorder // Nothing is highlighted on a phone
     val loadedCover = if (isCollectionFolder) {
         remember(imageModel) { mutableStateOf<Image?>(null) }
     } else {
@@ -331,26 +346,74 @@ internal fun ModernCarouselCard(
     val cardFocusGlow = when (payload) {
         is ModernPayload.CollectionFolder -> rememberArtworkBackedFocusGlow(
             cover = loadedCover?.value,
-            isFocused = isFocused,
+            isFocused = collectionFocusedState?.value == true,
             fallbackSeed = "${item.title}:${payload.collectionTitle}",
             enabled = payload.focusGlowEnabled
         )
         else -> Glow.None
     }
-    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // No glow on a phone
     val titleStyle = remember(titleMedium) {
         titleMedium.copy(fontWeight = FontWeight.Medium)
     }
     val titleSmall = MaterialTheme.typography.titleSmall
     val labelTitleStyle = remember(titleSmall) { titleSmall.posterTitleStyle() }
 
-    Column(
-        modifier = modifier
+    val cardBaseModifier = (if (showLabels) {
+        Modifier.fillMaxWidth()
+    } else {
+        modifier
             .animatedWidth(animatedCardWidthState)
-            .recompositionHighlighter(),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-    ) {
-        LightweightCard(
+            .recompositionHighlighter()
+    })
+        .height(cardHeight)
+        .focusRequester(focusRequester)
+        .onFocusChanged {
+            cardFocusedRef[0] = it.isFocused
+            collectionFocusedState?.value = it.isFocused
+            onFocusStateChanged(it.isFocused)
+            if (it.isFocused) {
+                onFocused()
+            }
+        }
+        .onPreviewKeyEvent { event ->
+            val native = event.nativeKeyEvent
+            if (native.action == AndroidKeyEvent.ACTION_DOWN) {
+                if (focusedPosterBackdropExpandEnabled && shouldResetBackdropTimer(event.key)) {
+                    onBackdropInteraction()
+                }
+                if (native.keyCode == AndroidKeyEvent.KEYCODE_MENU) {
+                    longPressTriggered = true
+                    onLongPress()
+                    return@onPreviewKeyEvent true
+                }
+            }
+            if (longPressKeyTracker.handle(native, ::isSelectKey) {
+                    longPressTriggered = true
+                    onLongPress()
+                }
+            ) {
+                if (native.action == AndroidKeyEvent.ACTION_UP) {
+                    longPressTriggered = false
+                }
+                return@onPreviewKeyEvent true
+            }
+            if (native.action == AndroidKeyEvent.ACTION_UP &&
+                longPressTriggered &&
+                (isSelectKey(native.keyCode) || native.keyCode == AndroidKeyEvent.KEYCODE_MENU)
+            ) {
+                longPressTriggered = false
+                return@onPreviewKeyEvent true
+            }
+            false
+        }
+    val cardDepthModifier = Modifier.nuvioCardDepth(
+        shape = cardShape,
+        surface = CardDepthSurface.POSTERS,
+        style = cardDepthStyle
+    )
+
+    val renderCard: @Composable () -> Unit = {
+        LightweightBoxCard(
             onClick = {
                 if (longPressTriggered) {
                     longPressTriggered = false
@@ -358,244 +421,219 @@ internal fun ModernCarouselCard(
                     onClick()
                 }
             },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(cardHeight)
-                .focusRequester(focusRequester)
-                .onFocusChanged {
-                    isFocused = it.isFocused
-                    onFocusStateChanged(it.isFocused)
-                    if (it.isFocused) {
-                        onFocused()
-                    }
-                }
-                .onPreviewKeyEvent { event ->
-                    val native = event.nativeKeyEvent
-                    if (native.action == AndroidKeyEvent.ACTION_DOWN) {
-                        if (focusedPosterBackdropExpandEnabled && shouldResetBackdropTimer(event.key)) {
-                            onBackdropInteraction()
-                        }
-                        if (native.keyCode == AndroidKeyEvent.KEYCODE_MENU) {
-                            longPressTriggered = true
-                            onLongPress()
-                            return@onPreviewKeyEvent true
-                        }
-                    }
-                    if (longPressKeyTracker.handle(native, ::isSelectKey) {
-                            longPressTriggered = true
-                            onLongPress()
-                        }
-                    ) {
-                        if (native.action == AndroidKeyEvent.ACTION_UP) {
-                            longPressTriggered = false
-                        }
-                        return@onPreviewKeyEvent true
-                    }
-                    if (native.action == AndroidKeyEvent.ACTION_UP &&
-                        longPressTriggered &&
-                        (isSelectKey(native.keyCode) || native.keyCode == AndroidKeyEvent.KEYCODE_MENU)
-                    ) {
-                        longPressTriggered = false
-                        return@onPreviewKeyEvent true
-                    }
-                    false
-                },
+            modifier = cardBaseModifier,
             shape = cardShape,
             containerColor = backgroundCardColor,
-            focusedBorder = effectiveFocusedBorder,
-            focusedGlow = effectiveFocusGlow
+            focusedBorder = if (isMobileView) transparentFocusBorder else focusedBorder,
+            focusedGlow = if (isMobileView) Glow.None else cardFocusGlow,
+            suppressFocusChrome = isFastScrollingState,
+            contentModifier = cardDepthModifier
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(cardShape)
-                    .nuvioCardDepth(
-                        shape = cardShape,
-                        surface = CardDepthSurface.POSTERS,
-                        style = cardDepthStyle
-                    )
-            ) {
-                val mediaLayerModifier = remember(hasLandscapeLogo) {
-                    if (hasLandscapeLogo) {
-                        Modifier
-                            .fillMaxSize()
-                            .drawWithCache {
-                                onDrawWithContent {
-                                    drawContent()
-                                    drawRect(brush = MODERN_LANDSCAPE_LOGO_GRADIENT, size = size)
-                                }
+            val isPlaceholderItem = item.imageUrl.isPlaceholder()
+            val hasOverlayMedia = !focusGifUrl.isNullOrBlank() || shouldPlayTrailerInCard
+            val mediaLayerModifier = remember(hasLandscapeLogo, hasOverlayMedia) {
+                if (hasLandscapeLogo && !hasOverlayMedia) {
+                    Modifier
+                        .fillMaxSize()
+                        .drawWithCache {
+                            onDrawWithContent {
+                                drawContent()
+                                drawRect(brush = MODERN_LANDSCAPE_LOGO_GRADIENT, size = size)
                             }
-                    } else {
-                        Modifier.fillMaxSize()
-                    }
+                        }
+                } else {
+                    Modifier.fillMaxSize()
                 }
+            }
 
-                Box(modifier = mediaLayerModifier) {
-                    val isPlaceholderItem = item.imageUrl.isPlaceholder()
-                    if (isPlaceholderItem) {
-                        // Horizontal sweeping shimmer for placeholder cards
-                        val effectivePlaceholderShimmerOffsetState =
-                            placeholderShimmerOffsetState ?: rememberPlaceholderShimmerOffsetState(
-                                label = "placeholderShimmer"
-                            )
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .placeholderCardShimmer(effectivePlaceholderShimmerOffsetState)
-                        )
-                    } else if (hasImage) {
-                        AsyncImage(
-                            model = imageModel,
-                            contentDescription = item.title,
-                            modifier = Modifier.fillMaxSize(),
-                            placeholder = backgroundPainter,
-                            error = backgroundPainter,
-                            fallback = backgroundPainter,
-                            contentScale = imageContentScale,
-                            onSuccess = loadedCover?.let { cover ->
-                                { success: AsyncImagePainter.State.Success -> cover.value = success.result.image }
-                            },
-                            onError = {
-                                if (!item.metaPreview?.landscapePoster.isNullOrBlank() || !item.metaPreview?.rawPosterUrl.isNullOrBlank()) {
-                                    customPosterLoadFailed = true
-                                }
-                            }
-                        )
-                    } else if (payload?.textCardTint != null) {
-                        com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
-                    } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = payload!!.coverEmoji!!,
-                                fontSize = 48.sp
-                            )
-                        }
-                    } else {
-                        MonochromePosterPlaceholder()
-                    }
-
-                    // GIF overlay: renders on top of image or emoji, visible only once loaded
-                    if (!focusGifUrl.isNullOrBlank()) {
-                        val gifModel = remember(context, focusGifUrl, requestWidthPx, requestHeightPx) {
-                            ImageRequest.Builder(context)
-                                .data(focusGifUrl)
-                                .memoryCacheKey("${focusGifUrl}_${requestWidthPx}x${requestHeightPx}")
-                                .size(width = requestWidthPx, height = requestHeightPx)
-                                .build()
-                        }
-                        var gifLoaded by remember(focusGifUrl) { mutableStateOf(false) }
-                        val gifAlpha by animateFloatAsState(
-                            targetValue = if (gifLoaded) 1f else 0f,
-                            animationSpec = tween(durationMillis = 200),
-                            label = "gifFadeIn"
-                        )
-                        AsyncImage(
-                            model = gifModel,
-                            contentDescription = null,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .graphicsLayer { alpha = gifAlpha },
-                            contentScale = imageContentScale,
-                            onSuccess = { gifLoaded = true }
-                        )
-                    }
-
-                    if (shouldPlayTrailerInCard) {
-                        key(trailerPreviewUrl) {
-                            TrailerPlayer(
-                                trailerUrl = trailerPreviewUrl,
-                                trailerAudioUrl = trailerPreviewAudioUrl,
-                                isPlaying = true,
-                                onEnded = onTrailerEnded,
-                                onFirstFrameRendered = { trailerFirstFrameRendered = true },
-                                muted = focusedPosterBackdropTrailerMuted,
-                                cropToFill = true,
-                                overscanZoom = MODERN_TRAILER_OVERSCAN_ZOOM,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        }
-                    }
-                }
-
-                if (hasLandscapeLogo) {
-                    AsyncImage(
-                        model = logoModel,
-                        contentDescription = item.title,
-                        onError = { landscapeLogoLoadFailed = true },
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .fillMaxWidth(0.62f)
-                            .height(cardHeight * 0.34f)
-                            .padding(start = 10.dp, end = 10.dp, bottom = NuvioTheme.spacing.sm),
-                        contentScale = ContentScale.Fit,
-                        alignment = Alignment.CenterStart
+            if (isPlaceholderItem) {
+                val effectivePlaceholderShimmerOffsetState =
+                    placeholderShimmerOffsetState ?: rememberPlaceholderShimmerOffsetState(
+                        label = "placeholderShimmer"
                     )
-                } else if ((useLandscapeOverlayTreatment || isBackdropExpanded) && !isCollectionFolder && !(useLandscapeAsExpanded && !trailerFirstFrameRendered) && (effectiveIgnoreLandscapePoster || item.metaPreview?.landscapePoster.isNullOrBlank() || customPosterLoadFailed)) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .placeholderCardShimmer(effectivePlaceholderShimmerOffsetState)
+                )
+            } else if (hasImage) {
+                AsyncImage(
+                    model = imageModel,
+                    contentDescription = item.title,
+                    modifier = mediaLayerModifier,
+                    placeholder = backgroundPainter,
+                    error = backgroundPainter,
+                    fallback = backgroundPainter,
+                    contentScale = imageContentScale,
+                    onSuccess = loadedCover?.let { cover ->
+                        { success: AsyncImagePainter.State.Success -> cover.value = success.result.image }
+                    },
+                    onError = {
+                        if (!item.metaPreview?.landscapePoster.isNullOrBlank() || !item.metaPreview?.rawPosterUrl.isNullOrBlank()) {
+                            customPosterLoadFailed = true
+                        }
+                    }
+                )
+            } else if (payload?.textCardTint != null) {
+                com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
+            } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
+                Box(
+                    modifier = mediaLayerModifier,
+                    contentAlignment = Alignment.Center
+                ) {
                     Text(
-                        text = item.title,
-                        style = titleStyle.copy(
-                            textDirection = item.title.contentTextDirection()
-                        ),
-                        color = Color.White,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .fillMaxWidth(0.62f)
-                            .padding(start = 10.dp, end = 10.dp, bottom = NuvioTheme.spacing.md)
+                        text = payload!!.coverEmoji!!,
+                        fontSize = 48.sp
                     )
                 }
+            } else {
+                MonochromePosterPlaceholder(modifier = mediaLayerModifier)
+            }
 
-                if (isWatched) {
-                    WatchedMarker(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
-                            .zIndex(2f)
-                    )
-                } else if (isInLibrary) {
-                    LibraryMarker(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
-                            .zIndex(2f)
+            // GIF overlay: renders on top of image or emoji, visible only once loaded
+            if (!focusGifUrl.isNullOrBlank()) {
+                val gifModel = remember(context, focusGifUrl, requestWidthPx, requestHeightPx) {
+                    ImageRequest.Builder(context)
+                        .data(focusGifUrl)
+                        .memoryCacheKey("${focusGifUrl}_${requestWidthPx}x${requestHeightPx}")
+                        .size(width = requestWidthPx, height = requestHeightPx)
+                        .build()
+                }
+                var gifLoaded by remember(focusGifUrl) { mutableStateOf(false) }
+                val gifAlpha by animateFloatAsState(
+                    targetValue = if (gifLoaded) 1f else 0f,
+                    animationSpec = tween(durationMillis = 200),
+                    label = "gifFadeIn"
+                )
+                AsyncImage(
+                    model = gifModel,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer { alpha = gifAlpha },
+                    contentScale = imageContentScale,
+                    onSuccess = { gifLoaded = true }
+                )
+            }
+
+            if (shouldPlayTrailerInCard) {
+                key(trailerPreviewUrl) {
+                    TrailerPlayer(
+                        trailerUrl = trailerPreviewUrl,
+                        trailerAudioUrl = trailerPreviewAudioUrl,
+                        isPlaying = true,
+                        onEnded = onTrailerEnded,
+                        onFirstFrameRendered = { trailerFirstFrameRendered = true },
+                        muted = focusedPosterBackdropTrailerMuted,
+                        cropToFill = true,
+                        overscanZoom = MODERN_TRAILER_OVERSCAN_ZOOM,
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
             }
-        }
 
-        if (showLabels && item.title.isNotBlank()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = NuvioTheme.spacing.xs)
-            ) {
-                Text(
+            if (hasLandscapeLogo && hasOverlayMedia) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .drawBehind { drawRect(brush = MODERN_LANDSCAPE_LOGO_GRADIENT, size = size) }
+                )
+            }
+
+            if (hasLandscapeLogo) {
+                AsyncImage(
+                    model = logoModel,
+                    contentDescription = item.title,
+                    onError = { landscapeLogoLoadFailed = true },
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth(0.62f)
+                        .height(cardHeight * 0.34f)
+                        .padding(start = 10.dp, end = 10.dp, bottom = NuvioTheme.spacing.sm),
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.CenterStart
+                )
+            } else if ((useLandscapeOverlayTreatment || isBackdropExpanded) && !isCollectionFolder && !(useLandscapeAsExpanded && !trailerFirstFrameRendered) && (effectiveIgnoreLandscapePoster || item.metaPreview?.landscapePoster.isNullOrBlank() || customPosterLoadFailed)) {
+                val overlayTitleStyle = remember(item.title, titleStyle) {
+                    titleStyle.copy(textDirection = item.title.contentTextDirection())
+                }
+                NuvioFastText(
                     text = item.title,
-                    style = labelTitleStyle.copy(
-                        textDirection = item.title.contentTextDirection()
-                    ),
+                    style = overlayTitleStyle,
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth(0.62f)
+                        .padding(start = 10.dp, end = 10.dp, bottom = NuvioTheme.spacing.md)
+                )
+            }
+
+            if (isWatched) {
+                WatchedMarker(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                        .zIndex(2f)
+                )
+            } else if (isInLibrary) {
+                LibraryMarker(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                        .zIndex(2f)
+                )
+            }
+        }
+    }
+
+    if (showLabels) {
+        Column(
+            modifier = modifier
+                .animatedWidth(animatedCardWidthState)
+                .recompositionHighlighter()
+        ) {
+            renderCard()
+            if (item.title.isNotBlank()) {
+                val resolvedLabelTitleStyle = remember(item.title, labelTitleStyle) {
+                    labelTitleStyle.copy(textDirection = item.title.contentTextDirection())
+                }
+                val labelSmallStyle = MaterialTheme.typography.labelSmall
+                val labelHorizontalPadding = NuvioTheme.spacing.xs
+                NuvioFastText(
+                    text = item.title,
+                    style = resolvedLabelTitleStyle,
                     color = NuvioTheme.colors.TextPrimary,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(
+                        top = NuvioTheme.spacing.sm,
+                        start = labelHorizontalPadding,
+                        end = labelHorizontalPadding
+                    )
                 )
                 item.subtitle?.takeIf { it.isNotBlank() }?.let { subtitle ->
-                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
-                    Text(
+                    val resolvedSubtitleStyle = remember(subtitle, labelSmallStyle) {
+                        labelSmallStyle.copy(textDirection = subtitle.contentTextDirection())
+                    }
+                    NuvioFastText(
                         text = subtitle,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            textDirection = subtitle.contentTextDirection()
-                        ),
+                        style = resolvedSubtitleStyle,
                         color = NuvioTheme.colors.TextSecondary,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(
+                            top = NuvioTheme.spacing.xxs,
+                            start = labelHorizontalPadding,
+                            end = labelHorizontalPadding
+                        )
                     )
                 }
             }
         }
+    } else {
+        renderCard()
     }
 }
 

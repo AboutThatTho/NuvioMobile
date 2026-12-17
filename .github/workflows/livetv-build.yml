@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive # SmartTube's engine, pinned
 
       # docs/MAP.md must match our files. Only the NuvioPlusIPTV base commit is fetched.
       - name: Code map

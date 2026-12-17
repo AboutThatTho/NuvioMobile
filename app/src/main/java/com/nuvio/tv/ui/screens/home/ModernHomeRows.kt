@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -32,9 +33,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -71,19 +74,18 @@ import com.nuvio.tv.ui.components.continueWatchingImageModel
 import com.nuvio.tv.ui.components.continueWatchingShouldBlur
 import com.nuvio.tv.ui.components.continueWatchingUsesEpisodeThumbnails
 import kotlin.math.abs
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.util.recompositionHighlighter
-import com.nuvio.tv.ui.util.StableMap
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.contentTextDirection
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 internal const val MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS = 140L
 private const val POSTER_PREFETCH_DISTANCE = 1
-/** About a screen of posters across at the default poster size. */
-private const val ROW_FIRST_SCREEN_PREFETCH = 9
 private const val NESTED_PREFETCH_COUNT = 2
 
 internal val LocalVerticalRowsScrolling = compositionLocalOf<State<Boolean>> { mutableStateOf(false) }
@@ -145,7 +147,8 @@ internal fun ModernRowSection(
     onCatalogItemLongPress: (MetaPreview, String) -> Unit,
     onItemFocus: (MetaPreview) -> Unit,
     onPreloadAdjacentItem: (MetaPreview) -> Unit,
-    enrichedPreviews: State<StableMap<String, MetaPreview>> = androidx.compose.runtime.mutableStateOf(StableMap()),
+    enrichedCardArtStore: EnrichedCardArtStore,
+    targetFocusStore: TargetFocusStore,
     onCatalogSelectionFocused: (FocusedCatalogSelection) -> Unit,
     onNavigateToDetail: (String, String, String) -> Unit,
     onNavigateToFolderDetail: (String, String) -> Unit,
@@ -163,12 +166,6 @@ internal fun ModernRowSection(
     @Suppress("NAME_SHADOWING") val loadMoreRequestedTotals = loadMoreRequestedTotals.value
     @Suppress("NAME_SHADOWING") val itemFocusRequesters = itemFocusRequesters.value
     val rowKey = row.key
-
-    // Per-row derived state: only invalidates when THIS row's focused index
-    // changes, not when any other row's index changes in the shared map.
-    val rowFocusedIndex = remember(rowKey) {
-        derivedStateOf { focusedItemByRow[rowKey] ?: 0 }
-    }
 
     // Blocks vertical focus exit during placeholder→data transition.
     val blockingFocusExit = remember { mutableStateOf(false) }
@@ -189,14 +186,28 @@ internal fun ModernRowSection(
     // Lent to the card, not the slot: slot 0 would hand the key to whatever lands there.
     val pinnedItemKey = remember(rowKey) { mutableStateOf<String?>(null) }
     if (firstIsPlaceholder && !pinSpent.value) pinFirstCard.value = true
-    if (pinFirstCard.value && !firstIsPlaceholder && pinnedItemKey.value == null) {
-        pinnedItemKey.value = row.items.list.firstOrNull()?.key
-    }
     // Released once the ring has left the row: swapping the node earlier is visible for nothing.
-    if (pinFirstCard.value && !firstIsPlaceholder && !isActiveRow()) {
+    // Release inactive rows synchronously without subscribing to activeRowKey so card 0 composes
+    // directly under item.key; observe via snapshotFlow only while this row is active.
+    if (pinFirstCard.value && !firstIsPlaceholder && Snapshot.withoutReadObservation { !isActiveRow() }) {
         pinFirstCard.value = false
         pinnedItemKey.value = null
         pinSpent.value = true
+    }
+    if (pinFirstCard.value && !firstIsPlaceholder && pinnedItemKey.value == null) {
+        pinnedItemKey.value = row.items.list.firstOrNull()?.key
+    }
+    if (pinFirstCard.value && !firstIsPlaceholder) {
+        LaunchedEffect(rowKey, isActiveRow) {
+            snapshotFlow { isActiveRow() }
+                .collect { active ->
+                    if (!active) {
+                        pinFirstCard.value = false
+                        pinnedItemKey.value = null
+                        pinSpent.value = true
+                    }
+                }
+        }
     }
     Column(
         modifier = Modifier.then(
@@ -219,9 +230,12 @@ internal fun ModernRowSection(
             Modifier.padding(start = titleStart, bottom = rowTitleBottom)
         }
         Row(modifier = textModifier, verticalAlignment = Alignment.CenterVertically) {
-            Text(
+            val rowTitleStyleWithDir = remember(rowTitle, rowTitleStyle) {
+                rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection())
+            }
+            NuvioFastText(
                 text = rowTitle,
-                style = rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection()),
+                style = rowTitleStyleWithDir,
                 color = textColor
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
@@ -422,6 +436,7 @@ internal fun ModernRowSection(
                         .data(url)
                         .memoryCacheKey(cacheKey)
                         .size(width = widthPx, height = heightPx)
+                        .scale(coil3.size.Scale.FILL)
                         .apply {
                             if (blur) transformations(com.nuvio.tv.ui.util.BlurTransformation())
                             if (payload is ModernPayload.CollectionFolder) collectionCover()
@@ -429,46 +444,14 @@ internal fun ModernRowSection(
                         .build()
                 )
             }
-            // When a row is built (the page list builds the next row just before it scrolls in), fetch its whole first
-            // screen of pictures, not just the first: scrolling down fast reached rows whose other posters only
-            // started loading as they came on screen, and the pictures arriving mid-scroll made it jitter.
-            val items = currentRowState.value.items.list
-            withContext(Dispatchers.IO) {
-                for (i in 0 until minOf(ROW_FIRST_SCREEN_PREFETCH, items.size)) {
-                    val item = items.getOrNull(i) ?: continue
-                    val (wPx, hPx) = when (item.payload) {
-                        is ModernPayload.InstalledApp -> 0 to 0
-                        is ModernPayload.Catalog -> {
-                            val metrics = item.catalogCardMetrics(
-                                useLandscapePosters = useLandscapePosters,
-                                portraitCardWidth = portraitCatalogCardWidth,
-                                portraitCardHeight = portraitCatalogCardHeight,
-                                landscapeCardWidth = landscapeCatalogCardWidth,
-                                landscapeCardHeight = landscapeCatalogCardHeight
-                            )
-                            with(density) { metrics.width.roundToPx() } to with(density) { metrics.height.roundToPx() }
-                        }
-                        is ModernPayload.CollectionFolder -> {
-                            val metrics = item.catalogCardMetrics(
-                                useLandscapePosters = useLandscapePosters,
-                                portraitCardWidth = portraitCatalogCardWidth,
-                                portraitCardHeight = portraitCatalogCardHeight,
-                                landscapeCardWidth = landscapeCatalogCardWidth,
-                                landscapeCardHeight = landscapeCatalogCardHeight
-                            )
-                            with(density) { metrics.width.roundToPx() } to with(density) { metrics.height.roundToPx() }
-                        }
-                        is ModernPayload.ContinueWatching -> cwWidthPx to cwHeightPx
-                    }
-                    enqueueIfNeeded(item, wPx, hPx)
-                }
-            }
-
+            // Prefetch just beyond the currently visible cards (avoids duplicating decodes
+            // for index 0..lastVisible that are already loading on screen).
             snapshotFlow {
-                rowListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+                rowListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
             }
                 .distinctUntilChanged()
                 .collect { lastVisibleIndex ->
+                    if (lastVisibleIndex < 0) return@collect
                     val currentItems = currentRowState.value.items.list
                     withContext(Dispatchers.IO) {
                         for (i in (lastVisibleIndex + 1)..(lastVisibleIndex + POSTER_PREFETCH_DISTANCE)) {
@@ -527,7 +510,8 @@ internal fun ModernRowSection(
                             } else {
                                 initialTarget
                             }
-                        return (offset + size) - targetForTrailingEdge
+                        val distance = (offset + size) - targetForTrailingEdge
+                        return if (abs(distance) < 1f) 0f else distance
                     } else {
                         val childSmallerThanParent = childSize <= containerSize
                         val initialTarget = parentStartOffsetPx.toFloat()
@@ -540,7 +524,8 @@ internal fun ModernRowSection(
                                 initialTarget
                             }
 
-                        return offset - targetForLeadingEdge
+                        val distance = offset - targetForLeadingEdge
+                        return if (abs(distance) < 1f) 0f else distance
                     }
                 }
             }
@@ -606,10 +591,7 @@ internal fun ModernRowSection(
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
                     .focusRestorer {
-                        val savedIdx = rowFocusedIndex.value
-                        itemFocusRequesters[savedIdx]
-                            ?: itemFocusRequesters[0]
-                            ?: FocusRequester.Default
+                        itemFocusRequesters.getOrPut(focusedItemByRow[rowKey] ?: 0) { FocusRequester() }
                     }
                     .focusGroup(),
                 contentPadding = PaddingValues(horizontal = rowStartPadding),
@@ -629,7 +611,7 @@ internal fun ModernRowSection(
                     contentType = { _, item ->
                         when (val payload = item.payload) {
                             is ModernPayload.ContinueWatching -> "modern_cw_card"
-                            is ModernPayload.Catalog -> if (payload.itemId.startsWith("__placeholder_")) "placeholder" else payload.itemType
+                            is ModernPayload.Catalog -> if (payload.itemId.startsWith("__placeholder_")) "placeholder" else "modern_catalog_card"
                             is ModernPayload.CollectionFolder -> "modern_collection_folder_card"
                             is ModernPayload.InstalledApp -> "installed_app"
                         }
@@ -646,18 +628,6 @@ internal fun ModernRowSection(
                         }
                     }
 
-                    // Use derivedStateOf so only the ONE item that becomes/loses
-                    // target status recomposes — not all items in all visible rows.
-                    val isTargetItem by remember(row.key, index) {
-                        derivedStateOf {
-                            val isPending = pendingRowFocusKey.value == row.key &&
-                                (pendingRowFocusIndex.value ?: 0) == index
-                            val isCurrent = isActiveRow() &&
-                                rowFocusedIndex.value == index
-                            isPending || isCurrent
-                        }
-                    }
-
                     when (val payload = item.payload) {
                         is ModernPayload.InstalledApp -> {
                             // Apps row Compact..Large = the poster card Width's Compact..Large: the same scale this layout
@@ -665,14 +635,16 @@ internal fun ModernRowSection(
                             val appsRowWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp
                             val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
                             val tileWidth = appsRowWidth * (if (appsLandscape) 1.24f * 1.34f else 0.84f * 1.08f)
-                            ModernAppsRowTile(appsRow, payload, isTargetItem, requester, onFocused, posterCardCornerRadius, tileWidth,
+                            ModernAppsRowTile(appsRow, payload, rememberIsFocusTarget(targetFocusStore, row.key, index), requester, onFocused, posterCardCornerRadius, tileWidth,
                                 tileAspect = if (appsLandscape) null else portraitCatalogCardWidth / portraitCatalogCardHeight)
                         }
                         is ModernPayload.ContinueWatching -> {
                             ModernContinueWatchingRowItem(
                                 payload = payload,
+                                rowKey = row.key,
+                                itemIndex = index,
                                 requester = requester,
-                                isTargetItem = isTargetItem,
+                                targetFocusStore = targetFocusStore,
                                 cardWidth = continueWatchingCardWidth,
                                 imageHeight = continueWatchingCardHeight,
                                 blurUnwatchedEpisodes = blurUnwatchedEpisodes,
@@ -717,19 +689,18 @@ internal fun ModernRowSection(
                             ) {
                                 {
                                     effectiveExpandEnabled &&
-                                        (!isRowScrollingState.value || isExpansionScrollActive) &&
-                                        expandedCatalogFocusKey.value == expandedFocusKey
+                                        expandedCatalogFocusKey.value == expandedFocusKey &&
+                                        (!isRowScrollingState.value || isExpansionScrollActive)
                                 }
                             }
                             val placeholderFocusBlock = isPlaceholder && index > 0
-                            Box(modifier = if (placeholderFocusBlock) {
-                                Modifier.focusProperties { canFocus = false }
-                            } else Modifier) {
                             ModernCatalogRowItem(
                                 item = item,
                                 payload = payload,
+                                rowKey = row.key,
+                                itemIndex = index,
                                 requester = requester,
-                                isTargetItem = isTargetItem,
+                                targetFocusStore = targetFocusStore,
                                 useLandscapePosters = useLandscapePosters,
                                 alwaysShowLandscapeClearlogo = alwaysShowLandscapeClearlogo,
                                 showLabels = showLabels,
@@ -761,9 +732,13 @@ internal fun ModernRowSection(
                                 onLongPress = onLongPress,
                                 onBackdropInteraction = onBackdropInteraction,
                                 onExpandedCatalogFocusKeyChange = onExpandedCatalogFocusKeyChange,
-                                enrichedPreviews = enrichedPreviews
+                                enrichedCardArtStore = enrichedCardArtStore,
+                                modifier = if (placeholderFocusBlock) {
+                                    Modifier.focusProperties { canFocus = false }
+                                } else {
+                                    Modifier
+                                }
                             )
-                            } // Box
                         }
                     }
                 }

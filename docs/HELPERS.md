@@ -18,6 +18,7 @@ to change a line, change the KDoc.
 - `AutoResizeText.kt`
   - `AutoResizeText()`: Single-line text that shrinks its font size to fit the available width instead of truncating with an ellipsis.
 - `AutoScrollingText.kt`
+  - `FixedMotionDurationScale`
   - `AutoScrollingText()`: Text clamped to [maxLines].
 - `AvatarPickerGrid.kt`
   - `AvatarPickerGrid()`
@@ -37,6 +38,7 @@ to change a line, change the KDoc.
 - `CollectionCardGlow.kt`
   - `rememberArtworkBackedCardGlow()`
   - `rememberArtworkBackedFocusGlow()`: The focused [Glow] of [rememberArtworkBackedCardGlow], for cards that take a plain [Glow].
+  - `artworkColor()`: The main colour of a loaded cover, kept readable on a dark page, or null if it can't be read; call it off the main thread.
 - `CollectionFolderCardMedia.kt`
   - `collectionFolderCardImageUrl()`
   - `rememberCollectionFolderCover()`
@@ -108,6 +110,11 @@ to change a line, change the KDoc.
   - `InstalledAppCard()`: One app: its banner (or icon) with the name under it.
 - `InstalledAppsHomeRow.kt`
   - `InstalledAppsHomeRow()`: The Apps row on Home (Classic and Grid layouts; the Modern layout draws its own tiles): the installed apps, like a TV launcher's app row.
+- `LaunchAnimation.kt`
+  - `LaunchAnimationState`
+  - `LaunchAnimation()`: The launch splash.
+- `LaunchAnimationPlayer.kt`
+  - `LaunchAnimationPlayer`: Draws the whole launch splash (background, Lottie wordmark, loading spinner and fade-out) on its own thread and surface, so it stays smooth while the main th...
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
   - `rememberLauncherSetupState()`: Shared by Apps and Settings so canceled/suppressed role dialogs never become silent dead ends.
@@ -125,7 +132,8 @@ to change a line, change the KDoc.
   - `LocalLibraryMembershipLookup`
   - `LibraryMarker()`
 - `LightweightCard.kt`
-  - `LightweightCard()`: Drop-in replacement for tv-material `Card` as the home rows configure it: one [shape] and [containerColor] for every state, no scale, [focusedBorder] while f...
+  - `LightweightCard()`: Drop-in replacement for tv-material `Card` as the home rows configure it: one [shape] and [containerColor] for every state, [focusedBorder] while focused or...
+  - `LightweightBoxCard()`
 - `LoadingIndicator.kt`
   - `LoadingIndicator()`
 - `MDBListRatingsRow.kt`
@@ -238,11 +246,12 @@ to change a line, change the KDoc.
   - `tvReorderDisabledFocusBorder()`
 - `WatchedMarker.kt`
   - `WatchedMarker()`
+- `PosterListPickerDialog.kt`
+  - `PosterListPickerDialog()`
 - `PosterOptionsController.kt`
   - `PosterOptionsController`: Reusable controller for the long-press / hold-down poster options menu.
 - `PosterOptionsDialog.kt`
   - `PosterOptionsDialog()`
-  - `PosterListPickerDialog()`
   - `PosterOptionsHost()`
   - `TrackingRemovalConfirmationDialog()`
 - `PosterOptionsState.kt`
@@ -273,6 +282,9 @@ to change a line, change the KDoc.
   - `localizedGenreLabel()`
 - `HeroMetadataFormatter.kt`
   - `formatHeroRuntime()`
+- `ImeTeardownKeyBypass.kt`
+  - `ImeTeardownKeyBypass`: Keeps D-pad keys away from a keyboard (IME) that the system is tearing down.
+  - `imeTeardownKeyBypass()`: Applies [bypass] to D-pad keys while focus is anywhere inside this modifier.
 - `LanguageUtils.kt`
   - `localizeEpisodeTitle()`
   - `LANGUAGE_DISPLAY_OVERRIDES`

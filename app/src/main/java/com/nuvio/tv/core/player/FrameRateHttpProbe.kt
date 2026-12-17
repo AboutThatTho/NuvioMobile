@@ -18,6 +18,17 @@ fun FrameRateUtils.detectFrameRateWithOkHttpProbe(
     // memory-backed; use the player's extractor/decoded-format AFR path.
     if (com.nuvio.tv.core.usenet.UsenetSidecar.isSessionUrl(sourceUrl)) return null
     val scheme = parseUriScheme(sourceUrl)
+    if (scheme == "data") {
+        // Addon-embedded inline HLS playlists (data:...;base64,<m3u8>) cannot be fetched
+        // over HTTP; decode the playlist and probe its absolute media segment URLs.
+        return detectFrameRateFromHlsPlaylist(
+            context = context,
+            playlistUrl = sourceUrl,
+            headers = headers,
+            playlistFile = null,
+            isCancelled = isCancelled
+        )
+    }
     if (scheme != "http" && scheme != "https") return null
     if (isLiveStreamUrl(sourceUrl)) return null
 
@@ -48,6 +59,19 @@ fun FrameRateUtils.detectFrameRateWithOkHttpProbe(
         if (isCancelled()) return null
         val isMp4Detected = isMp4Source(targetUrl, mimeType, filename) || hasFtypAtom(tempFile)
         val isMkvDetected = isMkvSource(targetUrl, mimeType, filename) || hasEbmlHeader(tempFile)
+
+        // HLS playlists carry no container metadata the file probes can read; resolve the
+        // playlist to a media segment and measure its timestamps instead. On failure fall
+        // through to the regular file probes in case the mime hint was wrong.
+        if (isHlsSource(targetUrl, mimeType, filename) || fileStartsWithHlsPlaylist(tempFile)) {
+            detectFrameRateFromHlsPlaylist(
+                context = context,
+                playlistUrl = targetUrl,
+                headers = headers,
+                playlistFile = tempFile,
+                isCancelled = isCancelled
+            )?.let { return it }
+        }
 
         if (headResult.success && tempFile.length() > 0) {
             // For MP4/MKV files where moov/header is in the first 4MB, probe immediately.

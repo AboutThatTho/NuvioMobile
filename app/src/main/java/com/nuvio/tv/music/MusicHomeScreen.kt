@@ -262,7 +262,7 @@ private fun MusicHomeFeed(
             item(key = "gemini-building") {
                 Text(
                     text = stringResource(R.string.music_gemini_generating),
-                    color = MusicPalette.textMuted,
+                    color = MusicLook.textMuted,
                     fontSize = 10.5.sp,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
@@ -272,7 +272,7 @@ private fun MusicHomeFeed(
             item(key = "curated-building") {
                 Text(
                     text = stringResource(R.string.music_home_building),
-                    color = MusicPalette.textSecondary,
+                    color = MusicLook.textSecondary,
                     fontSize = 10.5.sp,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
@@ -282,7 +282,7 @@ private fun MusicHomeFeed(
             item(key = "yt-header") {
                 Text(
                     text = stringResource(R.string.music_home_from_youtube),
-                    color = MusicPalette.textMuted,
+                    color = MusicLook.textMuted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.4.sp,
@@ -303,7 +303,7 @@ private fun MusicHomeFeed(
             item(key = "loading-more") {
                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                     androidx.compose.material3.CircularProgressIndicator(
-                        color = MusicPalette.accent,
+                        color = MusicLook.accent,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(26.dp)
                     )
@@ -478,8 +478,8 @@ private fun MusicHero(
                 Brush.linearGradient(
                     listOf(
                         first.copy(alpha = 0.34f),
-                        MusicPalette.surface,
-                        MusicPalette.background
+                        MusicLook.surface,
+                        MusicLook.background
                     )
                 )
             )
@@ -523,7 +523,7 @@ private fun MusicHero(
                 ) {
                     MusicTag(
                         text = if (item.isVideo) stringResource(R.string.music_p2_video) else stringResource(R.string.music_p2_featured),
-                        color = MusicPalette.accentTeal
+                        color = MusicLook.accent
                     )
                     if (shelfSubtitle.isNotBlank()) {
                         MusicTag(shelfSubtitle)
@@ -532,8 +532,7 @@ private fun MusicHero(
                 Spacer(Modifier.height(9.dp))
                 Text(
                     text = item.title,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
+                    color = MusicLook.text,
                     fontSize = com.nuvio.tv.mobile.mobileSp(44.sp, 30.sp),
                     lineHeight = com.nuvio.tv.mobile.mobileSp(42.sp, 30.sp),
                     fontWeight = FontWeight.Bold,
@@ -544,7 +543,7 @@ private fun MusicHero(
                     Spacer(Modifier.height(7.dp))
                     Text(
                         text = heroSubtitle,
-                        color = MusicPalette.textSecondary,
+                        color = MusicLook.textSecondary,
                         fontSize = 14.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -587,14 +586,14 @@ private fun HeroAction(
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(50)
     val background = when {
-        focused -> MusicPalette.accent
-        primary -> MusicPalette.text
+        focused -> MusicLook.accent
+        primary -> MusicLook.text
         else -> Color.Transparent
     }
     val contentColor = when {
-        focused -> MusicPalette.background
-        primary -> MusicPalette.background
-        else -> MusicPalette.text
+        focused -> MusicLook.background
+        primary -> MusicLook.background
+        else -> MusicLook.text
     }
     Row(
         modifier

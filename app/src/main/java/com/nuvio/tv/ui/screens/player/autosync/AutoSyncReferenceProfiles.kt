@@ -9,6 +9,16 @@ import com.nuvio.tv.ui.screens.player.autosync.AutomaticSubtitleSync.ReferenceTi
 import com.nuvio.tv.ui.screens.player.autosync.AutomaticSubtitleSync.ReferenceTimingGroup
 import com.nuvio.tv.ui.screens.player.autosync.AutomaticSubtitleSync.TimelineRetimeMatch
 
+internal fun AutomaticSubtitleSync.distinctReferenceTracks(referenceTracks: List<ReferenceTrack>): List<ReferenceTrack> =
+    groupEquivalentReferenceTimelines(referenceTracks)
+        .mapNotNull { group ->
+            group.members.minWithOrNull(
+                compareBy<ReferenceTrack> { isSdhReferenceTrack(it) }
+                    .thenBy { it.estimatedEndStartsMs.size }
+                    .thenBy { it.key },
+            )
+        }
+
 internal fun AutomaticSubtitleSync.groupEquivalentReferenceTimelines(
     referenceTracks: List<ReferenceTrack>,
 ): List<ReferenceTimingGroup> {
@@ -115,22 +125,6 @@ internal fun AutomaticSubtitleSync.buildReferenceProfile(track: ReferenceTrack):
         rankingScore = rankingScore,
     )
 }
-internal fun AutomaticSubtitleSync.isSparseTarget(
-    target: List<SubtitleSyncCue>,
-    referenceTracks: List<ReferenceTrack>,
-): Boolean {
-    if (target.size < MIN_FULL_DIALOGUE_CUES) return false
-    val spanMs = referenceSpanMs(target)
-    if (spanMs >= 60_000L) {
-        val density = target.size * 60_000.0 / spanMs.toDouble()
-        if (density < MIN_FULL_DIALOGUE_DENSITY_PER_MINUTE) return true
-    }
-    if (referenceTracks.isEmpty()) return false
-    val sizes = IntArray(referenceTracks.size) { referenceTracks[it].cues.size }
-    sizes.sort()
-    val medianRefSize = sizes[sizes.size / 2]
-    return medianRefSize >= target.size * 3
-}
 internal fun AutomaticSubtitleSync.orderReferenceProfiles(profiles: List<ReferenceProfile>): List<ReferenceProfile> =
     profiles.sortedWith(
         compareByDescending<ReferenceProfile> { it.fullDialogue }
@@ -188,26 +182,51 @@ internal fun AutomaticSubtitleSync.deduplicateReferenceCues(cues: List<SubtitleS
 internal fun AutomaticSubtitleSync.normalizedCueText(text: String): String =
     text.replace('\r', ' ')
         .replace('\n', ' ')
-        .replace(cueWhitespaceRegex, " ")
+        .replace(Regex("\\s+"), " ")
         .trim()
         .lowercase()
 internal fun AutomaticSubtitleSync.referenceSpanMs(cues: List<SubtitleSyncCue>): Long =
     if (cues.size < 2) 0L else cues.last().endTimeMs - cues.first().startTimeMs
+
+internal fun AutomaticSubtitleSync.outputMedianGroupResidualMs(
+    reference: List<SubtitleSyncCue>,
+    result: AutoSyncTimelineRetimeResult,
+): Double {
+    if (result.groups.isEmpty() || result.cues.isEmpty()) return result.medianGroupResidualMs
+    val residuals = DoubleArray(result.groups.size) { gi ->
+        val g = result.groups[gi]
+        val refStart = reference[g.referenceStartIndex].startTimeMs.toDouble()
+        val outStart = result.cues[g.targetStartIndex].startTimeMs.toDouble()
+        kotlin.math.abs(refStart - outStart)
+    }
+    residuals.sort()
+    return residuals[residuals.size / 2]
+}
 internal fun AutomaticSubtitleSync.directTimelineQualityScore(match: TimelineRetimeMatch): Double {
     val result = match.timeline
     val costScore = 1.0 / (1.0 + result.averageGroupCost.coerceAtLeast(0.0))
-    val skipPenalty = result.longestTargetSkipRun.coerceAtMost(20) * 0.004
+    val skipPenalty = result.longestTargetSkipRun.coerceAtMost(8) * 0.002
     val sdhPenalty = if (isSdhReferenceTrack(match.track)) 0.010 else 0.0
-    return result.targetCoverage * 0.42 +
-        result.referenceCoverage * 0.15 +
-        costScore * 0.23 +
-        result.simpleGroupRatio * 0.20 -
+    // Smooth residual penalty from 0 ms upward so tighter cue-start fits consistently beat
+    // looser fits, and clean uncut tracks beat edited tracks of otherwise similar quality.
+    val residualPenalty = result.medianGroupResidualMs.coerceIn(0.0, 600.0) / 4_000.0
+    val editPenalty = result.edits.size * 0.020
+    return result.targetCoverage * 0.34 +
+        result.referenceCoverage * 0.20 +
+        costScore * 0.28 +
+        result.simpleGroupRatio * 0.18 -
         skipPenalty -
-        sdhPenalty
+        sdhPenalty -
+        residualPenalty -
+        editPenalty
 }
 internal fun AutomaticSubtitleSync.isExceptionalMatch(match: TimelineRetimeMatch): Boolean {
     val result = match.timeline
     return result.confident &&
+        !match.partial &&
+        !match.track.sampled &&
+        result.edits.isEmpty() &&
+        result.medianGroupResidualMs <= 120.0 &&
         directTimelineQualityScore(match) >= EXCEPTIONAL_MATCH_QUALITY &&
         result.targetCoverage >= EXCEPTIONAL_MATCH_TARGET_COVERAGE &&
         result.referenceCoverage >= EXCEPTIONAL_MATCH_REFERENCE_COVERAGE &&
@@ -215,28 +234,12 @@ internal fun AutomaticSubtitleSync.isExceptionalMatch(match: TimelineRetimeMatch
 }
 internal fun AutomaticSubtitleSync.isStrongCheckpointMatch(
     match: TimelineRetimeMatch,
-    aggressiveMode: Boolean,
 ): Boolean {
     val result = match.timeline
-    val qualityThreshold =
-        if (aggressiveMode) STRONG_CHECKPOINT_QUALITY else PASSIVE_CHECKPOINT_QUALITY
-    val targetCoverageThreshold =
-        if (aggressiveMode) {
-            STRONG_CHECKPOINT_TARGET_COVERAGE
-        } else {
-            PASSIVE_CHECKPOINT_TARGET_COVERAGE
-        }
-    val referenceCoverageThreshold =
-        if (aggressiveMode) {
-            STRONG_CHECKPOINT_REFERENCE_COVERAGE
-        } else {
-            PASSIVE_CHECKPOINT_REFERENCE_COVERAGE
-        }
-
     return result.confident &&
-        directTimelineQualityScore(match) >= qualityThreshold &&
-        result.targetCoverage >= targetCoverageThreshold &&
-        result.referenceCoverage >= referenceCoverageThreshold
+        directTimelineQualityScore(match) >= STRONG_CHECKPOINT_QUALITY &&
+        result.targetCoverage >= STRONG_CHECKPOINT_TARGET_COVERAGE &&
+        result.referenceCoverage >= STRONG_CHECKPOINT_REFERENCE_COVERAGE
 }
 internal fun AutomaticSubtitleSync.isAsymmetricReferenceCheckpointMatch(
     match: TimelineRetimeMatch,
@@ -263,6 +266,7 @@ internal fun AutomaticSubtitleSync.buildTimelineRetimeResult(
     delayOnlyHint: AutoSyncDelayOnlyAlignment? = null,
     delayOnlyEvidence: AutoSyncTimelineRetimer.DelayOnlySearchEvidence? = null,
     allowPrecomputedDelayFastPath: Boolean = true,
+    allowDelayOnly: Boolean = true,
     cancellationCheck: (() -> Unit)? = null,
 ): AutoSyncTimelineRetimeResult? {
     if (track.sampled) {
@@ -295,6 +299,7 @@ internal fun AutomaticSubtitleSync.buildTimelineRetimeResult(
         precomputedDelayOnly = delayOnlyHint,
         precomputedDelayOnlyEvidence = delayOnlyEvidence,
         allowPrecomputedDelayFastPath = allowPrecomputedDelayFastPath,
+        allowDelayOnly = allowDelayOnly,
         cancellationCheck = cancellationCheck,
     )
 }

@@ -132,6 +132,7 @@ internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
         progress = null
     )
     hasRenderedFirstFrame = false
+    heldPercentResumeFrameRelease = null
     tunneledFirstFrameAssumed = false
     endDetectionArmed = false
     mpvEofSeenClear = false

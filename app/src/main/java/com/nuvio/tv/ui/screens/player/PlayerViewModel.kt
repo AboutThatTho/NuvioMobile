@@ -115,6 +115,8 @@ class PlayerViewModel @Inject constructor(
         // Release trailer player codec resources so the full-screen player can
         // claim hardware decoders without contention (prevents black screen).
         trailerPlayerPool.yield()
+        // Its details page shouldn't autoplay the trailer on the way back.
+        trailerPlayerPool.watchedItemId = savedStateHandle.get<String>("contentId")
     }
 
     /** Chapters for the video playing, and repeating it. */

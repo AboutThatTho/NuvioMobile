@@ -147,8 +147,8 @@ android {
             .get()
         minSdk = 24
         targetSdk = 36
-        versionCode = 1085
-        versionName = "1.2.0-beta.6"
+        versionCode = 1086
+        versionName = "1.2.0-beta.7"
         // Faster Rewind Anytime start (picture first, rewind history saved alongside): on in every
         // build; -PfastTsRewind=false turns it off.
         buildConfigField("boolean", "FAST_TS_REWIND",
@@ -369,6 +369,8 @@ android {
             jniLibs.srcDir(layout.buildDirectory.dir("generated/dvr/jniLibs"))
             assets.srcDir(rootProject.file("native/dvr/licenses"))
             assets.srcDir(rootProject.file("native/usenet/licenses"))
+            // BitChord's YouTube Music client, pinned, with ours on top (root build.gradle.kts, prepareBitchordSources).
+            java.srcDir(rootProject.layout.buildDirectory.dir("bitchord/shared"))
         }
     }
 
@@ -595,6 +597,7 @@ dependencies {
     baselineProfile(project(":baselineprofile"))
     implementation(libs.androidx.core.ktx)
     implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("com.airbnb.android:lottie:6.7.1")
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.profileinstaller)
     implementation("androidx.recyclerview:recyclerview:1.4.0")
@@ -689,7 +692,7 @@ dependencies {
         "libs/lib-decoder-mpegh-release.aar"
     ))
     add("fullImplementation", files("libs/lib-decoder-iamf-release.aar"))
-    implementation(files("libs/lib-nuvio-engine-android-0.1.7.aar"))
+    implementation(files("libs/lib-nuvio-engine-android-0.1.9.aar"))
     if (useLocalFfmpegDecoder) {
         implementation(project(":ffmpeg-decoder-downmix"))
     } else {
@@ -782,3 +785,6 @@ extra["dvrMpvVersion"] = dvrMpvVersion
 apply(from = rootProject.file("native/dvr/android.gradle.kts"))
 // Launcher layer: app id, update repo, default account server and extra dependencies (see LAUNCHER_RULES.md).
 apply(from = "launcher.gradle")
+
+// The pinned BitChord sources (see sourceSets above) must be assembled before anything compiles.
+tasks.named("preBuild") { dependsOn(":prepareBitchordSources") }

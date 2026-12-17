@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive # SmartTube's engine, pinned
 
       # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
       - name: Set up the Android build

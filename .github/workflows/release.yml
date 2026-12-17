@@ -37,6 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          submodules: recursive # SmartTube's engine, pinned
           fetch-depth: 0
 
       - name: Check the version and the signing key

@@ -18,7 +18,38 @@ them when a screen's design needs them.
 | D4 | No relay server or hosted service. The listening party stays on the LAN. |
 | D5 | Revived's source add-ons (JioSaavn, add-on lossless, Dolby Atmos source choice) are out of scope. |
 | D6 | **Performance comes first.** Every effect has a cheap version and a lighter one for low-memory TVs (`MemoryBudget.isLowRamTier`). See "Effects". |
+| D8 | **Engine code is pinned, unchanged** (Brock's plan, Dec 16). YouTube Music data comes from BitChord's `shared` module as a pinned git submodule; we never edit it. Our screens and the glue are the only code of ours. See "Music source". |
 | D7 | **The mini player is Nuvio's Now Playing card** (`HomeNowPlayingCard`), top right, as on Home (owner, Dec 16). See "Mini player". |
+
+## Music source (D8)
+
+Rule: never edit upstream code. It comes in unchanged, pinned to an upstream commit; a sync is moving the pin.
+
+Done (P2.5, Dec 17): BitChord is the submodule `third_party/BitChord`, pinned at `dee7f040` (v1.8.2, Oct 30; GPL-3.0).
+Our copy was a patchwork of BitChord files from Oct 10 to Nov 28, so the pin is the commit most of it matched
+(23 of 29 files identical). `bitchord/engine-files.txt` lists the 29 files we compile (only those: the rest of
+`shared` needs InnerTubeX and NewPipe, and Music plays through SmartTube's engine). The 23 identical come from the pin.
+Our 6 differing files are in `bitchord/shared/ours/`, each with a fingerprint of BitChord's version, and the build
+stops with the file's name if BitChord's version moves (same mechanism as the engine, `prepareBitchordSources` in the
+root `build.gradle.kts`). Packages are unchanged (`com.music.bitchord`), so no import changed. Same sources as before,
+checked file by file. Moving the pin to BitChord's latest is the next step: `YtMusicRepository` there now pulls in its
+own stream resolver, and our additions (below) have to be re-applied to it.
+
+Our real edits in those 6 files, small: `newReleases()` and `charts()` in `YtMusicRepository`, `@Serializable` on five
+models (`Models.kt`), Android-safe `Base64` (API 24) in `Innertube`, and the `\p{Mn}` regex in `ArtistCredits`.
+The rest of the 6 are older or newer BitChord versions, taken as they were. BitChord's latest has none of our four.
+
+- Checked Dec 16: upstream BitChord has `shared/` as its own Kotlin Multiplatform library (InnerTube client,
+  models, lyrics; 163 files), apart from its `app`, `tv`, `sharedUi` and `wearos` modules. So it can be a submodule.
+- Not checked: that our Gradle can build `shared/` from our own small build file (it uses the Android library and
+  multiplatform plugins); what its API returns for Radio mixes, stats and subscriptions (P3, P6).
+- Our edits move out, in this order: a workaround in our code; else a pull request to BitChord; last resort a small
+  patch the build applies.
+- Screens talk to the pinned client only through our own thin layer (`MusicViewModel` and below), so a renamed
+  upstream type is fixed in one place.
+- CI skips the submodule folders (code map, file size, hard-coding checks). The APK size check still applies.
+- Upstream BitChord also has a `tv/` Compose-for-TV module (55 files): a design reference for P2 to P5.
+- OneTube follows the same rule with SmartTube's MediaServiceCore, and goes first: Music plays through that engine. See `docs/ONETUBE_ENGINE.md`.
 
 ## Look
 
@@ -78,13 +109,17 @@ D-pad and Back; Back returns focus where it came from.
 
 ## Mini player
 
-Music's mini player is `HomeNowPlayingCard` itself (reused, not copied): the same card, look and behaviour as in
-Home's top bar, in the **top right** of Music's top bar. It replaces `NowPlayingChip` and Revived's floating
-bottom pill.
+Music's mini player is Home's Now Playing card itself (reused, not copied): `NowPlayingCardHost`
+(`HomeNowPlayingCard.kt`), fed by Music's own player (`MusicNowPlayingCard`), so it shows whenever a song is loaded,
+paused or not. Same look and behaviour as in Home's top bar, in the **top right** of Music's top bar. It replaces
+Music's own chip and Revived's floating bottom pill. (`NowPlayingChip` stays for Home's fallback Music pill, shown
+when the Home card is switched off in Settings.)
 
-- Placed as on Home. If nothing else sits to its right in Music's top bar, it moves to the right edge.
-- Going between Home and Music, the card slides smoothly to its new place instead of jumping (offset animation
-  only, no relayout per frame). It never flickers or re-fades when both places show it.
+- Top right corner, the account and settings buttons under it. The tabs scroll and slide left to make room when a
+  song appears; with no song the buttons stay on the right edge.
+- Done: the card slides in from the right edge in Music. Not done: sliding between Home and Music as one element.
+  The two are separate screens, so that needs a shared-element transition in `NuvioNavHost`, which is over the size
+  cap and can't grow; it needs the host split first.
 - What a TV doesn't need is dropped: picture-in-picture, output picker, volume (the TV's own).
 - Lyrics and queue shortcuts: from Now Playing (OK on the card opens it).
 
@@ -155,14 +190,22 @@ not part of the redesign.
 Each phase is small commits that build and pass `gen_map.py --check` and `check_hardcoded.py`.
 
 - [x] P0: decisions and audit (this file).
-- [ ] P1: `MusicLook`, art-colour helper, shared pieces in new files: tall card, square card, mood tile, compact
-      row, pill tabs, section header, stat card, screen scaffold.
-- [ ] P2: shell: pill tabs (add New and Radio), Library chips, side-menu handoff on Left, `HomeNowPlayingCard` in
-      the top right with the slide between Home and Music; `NowPlayingChip` deleted.
-- [ ] P3: Home, New, Search and moods, Radio.
+- [x] P1 (Dec 16): `MusicLook` replaces `MusicPalette` in every Music file (teal → `positive`, coral → `error`);
+      the Music font (Schibsted Grotesk) and its four font files removed, so Music uses the user's app font;
+      Nuvio's focus ring on the shared cards, rows and pills; `artworkColor()` (`ui/components`) and
+      `MusicArtColors`; Now Playing's background and record take the cover's colour. New components (tall card,
+      mood tile, stat card, pill tabs) come with the phase that first uses them, not ahead of it.
+- [x] P2 (Dec 16): the card in the top right (`MusicNowPlayingCard` on the shared `NowPlayingCardHost`), tabs scroll
+      and make room for it. The side-menu handoff on Left (first tab) was already there. Moved to later phases: the
+      New and Radio tabs (P3, with their screens: a tab with no screen is a dead end) and Library chips (P6).
+- [x] P2.5 (Dec 17): BitChord's `shared` pinned as a submodule at `dee7f040`, our 6 files beside it. Next: move the
+      pin to BitChord's latest and re-apply our four edits, before P3.
+- [ ] P3: Home (tall art-tinted card), New, Search and moods (mood tile), Radio. Home's hero still uses
+      `musicAuroraColors`: give it the cover's colour.
 - [ ] P4: playlist / album, artist.
 - [ ] P5: Now Playing and lyrics (split the file first).
-- [ ] P6: Library: rail removed, pill tabs, Albums and Subscriptions, stat cards.
+- [ ] P6: Library: rail removed, pill tabs, Albums and Subscriptions, stat cards. Per-screen white focus borders
+      move to Nuvio's ring as each screen is rebuilt (P3 to P7).
 - [ ] P7: settings and integrations, party reskin, ListenBrainz and custom scrobbling, first run.
 - [ ] P8: replaced screens and `MusicPalette` / `MusicSans` deleted; `docs/MUSIC.md`, `docs/INDEX.md` and
       `music/CLAUDE.md` updated; baseline profile; low-memory pass; manual test list in `docs/MUSIC.md`.

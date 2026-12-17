@@ -18,15 +18,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -56,8 +59,8 @@ internal fun AppIconPickerDialog(
     state: AppIconSettingsState,
     onSelected: (AppIconOption) -> Unit,
     onDismiss: () -> Unit,
-    /** "+ IPTV" on the icon on or off. */
-    onToggleIptv: (Boolean) -> Unit = {}
+    /** The word LAUNCHER in the start-up animation: white (off) or in the icon's colours (on). */
+    onToggleLauncherColour: (Boolean) -> Unit = {}
 ) {
     val selectedFocusRequester = remember { FocusRequester() }
 
@@ -82,11 +85,9 @@ internal fun AppIconPickerDialog(
         contentSpacing = 12.dp
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            // Show "+ IPTV" on the icon, or use Nuvio's original icons.
-            com.nuvio.tv.livetv.branding.IptvIconToggle(
-                enabled = state.iptvBranding,
-                busy = state.pending != null,
-                onToggle = onToggleIptv
+            LauncherColourToggle(
+                enabled = state.launcherFollowsColour,
+                onToggle = onToggleLauncherColour
             )
             AppIconOption.entries.chunked(3).forEach { options ->
                 Row(
@@ -96,7 +97,7 @@ internal fun AppIconPickerDialog(
                     options.forEach { option ->
                         AppIconOptionCard(
                             option = option,
-                            iptv = state.iptvBranding,
+                            colouredLauncher = state.launcherFollowsColour,
                             selected = state.selected == option,
                             enabled = state.pending == null,
                             onClick = { onSelected(option) },
@@ -175,13 +176,15 @@ private fun AppIconOptionCard(
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    iptv: Boolean = false
+    colouredLauncher: Boolean = false
 ) {
     val shape = RoundedCornerShape(12.dp)
+    var focused by remember { mutableStateOf(false) }
     Card(
         onClick = { if (enabled) onClick() },
         modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
             .alpha(if (enabled) 1f else 0.55f)
+            .onFocusChanged { focused = it.isFocused }
             .semantics {
                 role = Role.RadioButton
                 this.selected = selected
@@ -208,15 +211,20 @@ private fun AppIconOptionCard(
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
-            Image(
-                painter = painterResource(com.nuvio.tv.livetv.branding.IptvIconResources.banner(LocalContext.current, option, iptv)),
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 9f)
-                    .clip(RoundedCornerShape(8.dp)),
-                contentScale = ContentScale.Fit
-            )
+            val bannerModifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16f / 9f)
+                .clip(RoundedCornerShape(8.dp))
+            if (focused) {
+                AppIconSplashPreview(option, colouredLauncher, bannerModifier)
+            } else {
+                Image(
+                    painter = painterResource(option.bannerResource),
+                    contentDescription = null,
+                    modifier = bannerModifier,
+                    contentScale = ContentScale.Fit
+                )
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -224,7 +232,7 @@ private fun AppIconOptionCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Image(
-                    painter = painterResource(com.nuvio.tv.livetv.branding.IptvIconResources.icon(LocalContext.current, option, iptv)),
+                    painter = painterResource(option.iconResource),
                     contentDescription = null,
                     modifier = Modifier
                         .size(34.dp)

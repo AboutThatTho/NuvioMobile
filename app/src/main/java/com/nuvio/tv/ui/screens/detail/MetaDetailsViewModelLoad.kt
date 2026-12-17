@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.filterNotNull
 import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
@@ -328,20 +330,25 @@ internal suspend fun MetaDetailsViewModel.applyMetaWithEnrichment(meta: Meta) {
         if (cachedMdbListRatings == null) viewModelScope.launch { loadMDBListRatings(enriched) }
     }
 
-    // Wait for remote progress provider (Simkl/Trakt) to finish initial load.
-    watchProgressRepository.observeRemoteProgressLoaded().first { it }
+        // The resolved profile's episodes: until it is resolved the active profile is the default 1.
+        profileManager.activeProfileReady.first { it }
+        // Wait for that profile's remote progress provider (Simkl/Trakt) to finish its initial load: the one
+        // its own settings resolve to, not a provider still left from the default or previous profile.
+        val episodesProfileId = profileManager.activeProfileId.flatMapLatest { profileId ->
+            watchProgressRepository.observeRemoteProgressLoaded(profileId).map { loaded -> profileId.takeIf { loaded } }
+        }.filterNotNull().first()
 
     // After remote is loaded, getAllEpisodeProgress may start with an onStart{emptyMap()}
     // then emit real data. Take the first non-empty emission, or fallback to empty after timeout.
     val progressDeferred = viewModelScope.async {
-        val flow = watchProgressRepository.getAllEpisodeProgress(contentId)
+        val flow = watchProgressRepository.getAllEpisodeProgress(contentId, episodesProfileId)
         // Try to get a non-empty result within 150ms; fall back to whatever is available.
         withTimeoutOrNull(150L) {
             flow.first { it.isNotEmpty() }
         } ?: flow.first()
     }
     val watchedDeferred = viewModelScope.async {
-        watchedItemsPreferences.getWatchedEpisodesForContent(contentId).first()
+        watchedItemsPreferences.getWatchedEpisodesForContent(contentId, episodesProfileId).first()
     }
     val progressMap = progressDeferred.await()
     val watchedEpisodes = watchedDeferred.await()

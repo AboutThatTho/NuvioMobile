@@ -41,6 +41,7 @@ jobs:
       - name: Check out full history
         uses: actions/checkout@v6
         with:
+          submodules: recursive # SmartTube's engine, pinned
           fetch-depth: 0
 
       - name: Validate release tooling

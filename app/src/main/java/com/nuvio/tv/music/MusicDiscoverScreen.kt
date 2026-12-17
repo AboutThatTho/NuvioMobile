@@ -51,8 +51,7 @@ internal fun MusicDiscoverScreen(
                 Column(Modifier.padding(horizontal = 26.dp)) {
                     Text(
                         text = stringResource(R.string.music_discover_title),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
+                        color = MusicLook.text,
                         fontSize = 30.sp,
                         lineHeight = 33.sp,
                         fontWeight = FontWeight.Bold
@@ -60,7 +59,7 @@ internal fun MusicDiscoverScreen(
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = stringResource(R.string.music_discover_subtitle),
-                        color = MusicPalette.textSecondary,
+                        color = MusicLook.textSecondary,
                         fontSize = 10.5.sp
                     )
                 }

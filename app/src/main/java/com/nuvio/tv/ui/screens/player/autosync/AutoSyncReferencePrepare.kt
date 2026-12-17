@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player.autosync
 
+import com.nuvio.tv.ui.screens.player.autosync.AutomaticSubtitleSync.ResolvedCacheKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -106,20 +107,59 @@ internal suspend fun AutomaticSubtitleSync.filterOutliersAndDeduplicate(
     activityCache: MutableMap<String, AutoSyncTimelineRetimer.PreparedActivity?>,
 ): Pair<List<ReferenceTrack>, List<ReferenceTrack>> {
     var refs = referenceTracks
+    var forced = forcedFallbackTracks
+    if (refs.size > 1 || forced.size > 1) {
+        val unique = withContext(autoSyncDispatcher) {
+            distinctReferenceTracks(refs) to distinctReferenceTracks(forced)
+        }
+        refs = unique.first
+        forced = unique.second
+    }
     if (refs.size >= 3) {
         val consistencyContext = currentCoroutineContext()
-        val checkedTracks = refs.take(AutoSyncReferenceConsistency.MAX_CHECKED_REFERENCES)
         val outliers = withContext(autoSyncDispatcher) {
             AutoSyncReferenceConsistency.findOutliers(
-                references = checkedTracks.mapNotNull { track ->
+                references = refs.mapNotNull { track ->
                     preparedReferenceActivity(track, activityCache)?.let {
-                        AutoSyncReferenceConsistency.Reference(track.key, it, track.cues.size)
+                        AutoSyncReferenceConsistency.Reference(
+                            key = track.key,
+                            activity = it,
+                            cueCount = track.cues.size,
+                        )
                     }
                 },
                 cancellationCheck = { consistencyContext.ensureActive() },
             )
         }
-        if (outliers.isNotEmpty()) refs = refs.filterNot { it.key in outliers }
+        if (outliers.isNotEmpty()) {
+            refs = refs.filterNot { it.key in outliers }
+        }
     }
-    return deduplicateReferenceTracks(refs) to deduplicateReferenceTracks(forcedFallbackTracks)
+    return refs to forced
 }
+
+    /** Records a verified applied timeline in the content-validated reuse cache. */
+    internal fun AutomaticSubtitleSync.recordAppliedTimeline(
+        sourceKey: String,
+        proposal: AutoSyncProgressiveProposal,
+    ) {
+        if (sourceKey.isBlank() || !proposal.isVerifiedFullLength) return
+        val cacheKey = ResolvedCacheKey(
+            sourceKey = sourceKey,
+            subtitleKey = proposal.candidateKey,
+            bodyDigest = proposal.bodyDigest,
+        )
+        val resolved = proposal.toResolvedTimeline().copy(reused = false)
+        synchronized(resolvedCacheLock) {
+            resolvedCache[cacheKey] = resolved
+        }
+    }
+
+    internal fun AutomaticSubtitleSync.clearCachesForTests() {
+        synchronized(resolvedCacheLock) { resolvedCache.clear() }
+        synchronized(parsedSubtitleCacheLock) { parsedSubtitleCache.clear() }
+        synchronized(preparedIndexedRefLock) {
+            preparedIndexedRefCache.clear()
+            preparedIndexedRefInFlight.clear()
+        }
+    }

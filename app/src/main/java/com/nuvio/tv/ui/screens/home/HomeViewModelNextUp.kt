@@ -115,6 +115,7 @@ internal fun choosePreferredNextUpSeed(items: List<WatchProgress>, nextUpFromFur
 }
 
 internal suspend fun HomeViewModel.buildLightweightNextUpItems(
+    pipelineProfileId: Int,
     allProgress: List<WatchProgress>,
     nextUpSeeds: List<WatchProgress>,
     inProgressItems: List<ContinueWatchingItem.InProgress>,
@@ -247,6 +248,7 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
                 val nextUp = buildNextUpItem(
                     progress = remappedProgress,
                     showUnairedNextUp = showUnairedNextUp,
+                    pipelineProfileId = pipelineProfileId,
                     debug = debug
                 ) ?: run {
                     // If meta was not available (network error, addon timeout),
@@ -277,7 +279,8 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
                             clearStaleFullyWatchedForAiredNextUp(
                                 contentId = progress.contentId,
                                 nextSeason = nextUp.info.season,
-                                nextEpisode = nextUp.info.episode
+                                nextEpisode = nextUp.info.episode,
+                                pipelineProfileId = pipelineProfileId
                             )
                             logNextUpDecision(
                                 "keep contentId=${progress.contentId} name=${progress.name} " +
@@ -317,9 +320,15 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
     val persistNowMs = System.currentTimeMillis()
     cwNoNextUpSeeds.entries.removeIf { it.value <= persistNowMs }
     val noNextUpAfter = cwNoNextUpSeeds.toMap()
-    if (noNextUpAfter != noNextUpBefore && cwNoNextUpSeedsProfileId == profileManager.activeProfileId.value) {
+    if (
+        noNextUpAfter != noNextUpBefore &&
+        cwNoNextUpSeedsProfileId == pipelineProfileId &&
+        profileManager.activeProfileId.value == pipelineProfileId
+    ) {
+        // The write outlives cancellation, so it names the profile the seeds were loaded for: a
+        // switch while it waits for the cache must not move them into the new profile's file.
         withContext(NonCancellable) {
-            runCatching { cwEnrichmentCache.saveNoNextUpSeeds(noNextUpAfter) }
+            runCatching { cwEnrichmentCache.saveNoNextUpSeeds(noNextUpAfter, profileId = pipelineProfileId) }
         }
     }
 
@@ -329,6 +338,7 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
 internal suspend fun HomeViewModel.buildNextUpItem(
     progress: WatchProgress,
     showUnairedNextUp: Boolean,
+    pipelineProfileId: Int,
     debug: CwDebugSession? = null
 ): ContinueWatchingItem.NextUp? {
     debug?.recordNextUpAttempt(progress)
@@ -376,7 +386,8 @@ internal suspend fun HomeViewModel.buildNextUpItem(
             fullyWatchedSeriesIds.updateWithValidation(
                 fullyWatchedSeriesIds.fullyWatchedSeriesIds.value,
                 setOf(progress.contentId),
-                mapOf(progress.contentId to deadline)
+                mapOf(progress.contentId to deadline),
+                profileId = pipelineProfileId
             )
         }
         return null

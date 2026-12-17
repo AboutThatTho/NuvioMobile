@@ -103,7 +103,7 @@ internal fun MusicWebDavScreen(
 
     BackHandler(onBack = onClose)
 
-    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
+    Box(Modifier.fillMaxSize().background(MusicLook.background)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
@@ -117,8 +117,7 @@ internal fun MusicWebDavScreen(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_integrations_webdav),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
+                        color = MusicLook.text,
                         fontSize = 34.sp,
                         lineHeight = 37.sp,
                         fontWeight = FontWeight.Bold
@@ -126,7 +125,7 @@ internal fun MusicWebDavScreen(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_webdav_subtitle),
-                        color = MusicPalette.textMuted,
+                        color = MusicLook.textMuted,
                         fontSize = 13.sp
                     )
                 }
@@ -223,21 +222,21 @@ private fun WebDavConnectForm(
             Modifier
                 .width(720.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(MusicPalette.surface)
-                .border(1.dp, MusicPalette.border, RoundedCornerShape(20.dp))
+                .background(MusicLook.surface)
+                .border(1.dp, MusicLook.border, RoundedCornerShape(20.dp))
                 .padding(24.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     Icons.Default.Cloud,
                     contentDescription = null,
-                    tint = MusicPalette.accent,
+                    tint = MusicLook.accent,
                     modifier = Modifier.size(28.dp)
                 )
                 Spacer(Modifier.width(12.dp))
                 Text(
                     text = stringResource(R.string.music_webdav_connect),
-                    color = MusicPalette.text,
+                    color = MusicLook.text,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -245,7 +244,7 @@ private fun WebDavConnectForm(
             Spacer(Modifier.height(6.dp))
             Text(
                 text = stringResource(R.string.music_webdav_help),
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 12.sp,
                 lineHeight = 17.sp
             )
@@ -279,7 +278,7 @@ private fun WebDavConnectForm(
             }
             error?.let {
                 Spacer(Modifier.height(10.dp))
-                Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
+                Text(text = it, color = MusicLook.error, fontSize = 11.sp)
             }
             val urlError = stringResource(R.string.music_webdav_url_error)
             Spacer(Modifier.height(20.dp))
@@ -369,7 +368,7 @@ private fun WebDavBrowser(
         Column(Modifier.weight(1f)) {
             Text(
                 text = folderLabel(browseUrl, rootUrl),
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -377,7 +376,7 @@ private fun WebDavBrowser(
             )
             Text(
                 text = "${entries.count { it.isDirectory }} folders · ${audio.size} tracks",
-                color = MusicPalette.textMuted,
+                color = MusicLook.textMuted,
                 fontSize = 11.sp
             )
         }
@@ -404,7 +403,7 @@ private fun WebDavBrowser(
         ) {
             Text(
                 text = stringResource(R.string.music_webdav_no_files),
-                color = MusicPalette.textSecondary,
+                color = MusicLook.textSecondary,
                 fontSize = 13.sp
             )
         }
@@ -437,7 +436,7 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(58.dp)
             .clip(RoundedCornerShape(11.dp))
-            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
+            .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
             .border(
                 2.dp,
                 if (focused) Color.White else Color.Transparent,
@@ -452,13 +451,13 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
         Icon(
             if (entry.isDirectory) Icons.Default.Folder else Icons.Default.MusicNote,
             contentDescription = null,
-            tint = if (entry.isDirectory) MusicPalette.accent else MusicPalette.accentTeal,
+            tint = if (entry.isDirectory) MusicLook.accent else MusicLook.accent,
             modifier = Modifier.size(20.dp)
         )
         Column(Modifier.weight(1f)) {
             Text(
                 text = if (entry.isDirectory) entry.name else entry.name.substringBeforeLast('.'),
-                color = MusicPalette.text,
+                color = MusicLook.text,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -466,13 +465,13 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
             )
             Text(
                 text = if (entry.isDirectory) "Folder" else formatDownloadBytes(entry.size),
-                color = MusicPalette.textMuted,
+                color = MusicLook.textMuted,
                 fontSize = 10.sp
             )
         }
         Text(
             text = if (entry.isDirectory) "Open" else "Play",
-            color = MusicPalette.textSecondary,
+            color = MusicLook.textSecondary,
             fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold
         )
@@ -493,14 +492,14 @@ private fun WebDavPill(
             .clip(RoundedCornerShape(50))
             .background(
                 when {
-                    focused -> MusicPalette.text
-                    primary -> MusicPalette.accent
-                    else -> MusicPalette.surfaceRaised
+                    focused -> MusicLook.text
+                    primary -> MusicLook.accent
+                    else -> MusicLook.surfaceRaised
                 }
             )
             .border(
                 2.dp,
-                if (focused) MusicPalette.text else MusicPalette.border,
+                if (focused) MusicLook.text else MusicLook.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -513,18 +512,18 @@ private fun WebDavPill(
             icon,
             contentDescription = null,
             tint = when {
-                focused -> MusicPalette.background
-                primary -> MusicPalette.background
-                else -> MusicPalette.text
+                focused -> MusicLook.background
+                primary -> MusicLook.background
+                else -> MusicLook.text
             },
             modifier = Modifier.size(17.dp)
         )
         Text(
             text = label,
             color = when {
-                focused -> MusicPalette.background
-                primary -> MusicPalette.background
-                else -> MusicPalette.text
+                focused -> MusicLook.background
+                primary -> MusicLook.background
+                else -> MusicLook.text
             },
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold
@@ -539,10 +538,10 @@ private fun WebDavCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit
         modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) Color.White else MusicLook.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) Color.White else MusicLook.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -552,7 +551,7 @@ private fun WebDavCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit
         Icon(
             Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) MusicPalette.background else MusicPalette.text,
+            tint = if (focused) MusicLook.background else MusicLook.text,
             modifier = Modifier.size(20.dp)
         )
     }

@@ -435,7 +435,7 @@ internal fun MusicVideoPlayerScreen(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.music_video_label),
-                    color = MusicPalette.accentTeal,
+                    color = MusicLook.accent,
                     fontSize = 10.sp,
                     letterSpacing = 2.sp,
                     fontWeight = FontWeight.Bold
@@ -444,7 +444,6 @@ internal fun MusicVideoPlayerScreen(
                 Text(
                     text = video.title,
                     color = Color.White,
-                    fontFamily = MusicDisplay,
                     fontSize = 28.sp,
                     lineHeight = 31.sp,
                     fontWeight = FontWeight.Bold,
@@ -475,7 +474,7 @@ internal fun MusicVideoPlayerScreen(
 
         if (loading) {
             CircularProgressIndicator(
-                color = MusicPalette.accent,
+                color = MusicLook.accent,
                 strokeWidth = 3.dp,
                 modifier = Modifier.align(Alignment.Center).size(42.dp)
             )
@@ -494,7 +493,6 @@ internal fun MusicVideoPlayerScreen(
                 Text(
                     text = stringResource(R.string.music_video_unavailable),
                     color = Color.White,
-                    fontFamily = MusicDisplay,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -553,7 +551,7 @@ internal fun MusicVideoPlayerScreen(
                     Modifier
                         .fillMaxWidth((positionMs.toFloat() / duration).coerceIn(0f, 1f))
                         .height(3.dp)
-                        .background(MusicPalette.accent)
+                        .background(MusicLook.accent)
                 )
             }
             Spacer(Modifier.height(16.dp))
@@ -667,7 +665,6 @@ internal fun MusicVideoPlayerScreen(
                         Text(
                             text = stringResource(R.string.music_p2_up_next),
                             color = Color.White,
-                            fontFamily = MusicDisplay,
                             fontSize = 26.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -692,7 +689,7 @@ internal fun MusicVideoPlayerScreen(
                                     .fillMaxWidth()
                                     .then(if (index == 0) Modifier.focusRequester(queueFocus) else Modifier)
                                     .background(
-                                        if (index == musicState.index) MusicPalette.accent.copy(alpha = 0.18f)
+                                        if (index == musicState.index) MusicLook.accent.copy(alpha = 0.18f)
                                         else Color.Transparent
                                     )
                                     .clip(RoundedCornerShape(8.dp))
@@ -711,7 +708,7 @@ internal fun MusicVideoPlayerScreen(
                                 )
                                 Text(
                                     text = song.title,
-                                    color = if (index == musicState.index) MusicPalette.accent else Color.White,
+                                    color = if (index == musicState.index) MusicLook.accent else Color.White,
                                     fontSize = 13.sp,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -804,7 +801,7 @@ private fun MiniVideoPlayerSurface(
 
         if (loading) {
             CircularProgressIndicator(
-                color = MusicPalette.accent,
+                color = MusicLook.accent,
                 strokeWidth = 2.dp,
                 modifier = Modifier.align(Alignment.Center).size(22.dp)
             )
@@ -883,7 +880,7 @@ private fun MiniVideoButton(
         Icon(
             icon,
             contentDescription = label,
-            tint = if (focused) MusicPalette.background else Color.White,
+            tint = if (focused) MusicLook.background else Color.White,
             modifier = Modifier.size(17.dp)
         )
     }
@@ -905,7 +902,7 @@ private fun VideoCircleButton(
             .background(
                 when {
                     focused -> Color.White
-                    active -> MusicPalette.accent.copy(alpha = 0.24f)
+                    active -> MusicLook.accent.copy(alpha = 0.24f)
                     else -> Color.White.copy(alpha = 0.14f)
                 }
             )
@@ -913,7 +910,7 @@ private fun VideoCircleButton(
                 2.dp,
                 when {
                     focused -> Color.White
-                    active -> MusicPalette.accent.copy(alpha = 0.75f)
+                    active -> MusicLook.accent.copy(alpha = 0.75f)
                     else -> Color.White.copy(alpha = 0.22f)
                 },
                 CircleShape
@@ -926,8 +923,8 @@ private fun VideoCircleButton(
             icon,
             contentDescription = label,
             tint = when {
-                focused -> MusicPalette.background
-                active -> MusicPalette.accent
+                focused -> MusicLook.background
+                active -> MusicLook.accent
                 else -> Color.White
             },
             modifier = Modifier.size(23.dp)

@@ -70,7 +70,7 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                     } catch (e: Throwable) {
                         lastError = e
                         if (got) break // what's already shown stays
-                        if (attempt == 0) runCatching { service.refreshCacheIfNeeded() }
+                        if (attempt == 0) runCatching { service.warmUpCacheIfNeeded() }
                         if (attempt < 2) Thread.sleep(1500L * (attempt + 1))
                     }
                 }
@@ -105,11 +105,11 @@ internal fun <T> YouTubeViewModel.withRetry(block: () -> T): T {
             return block()
         } catch (e: Throwable) {
             last = e
-            if (attempt == 0) runCatching { service.refreshCacheIfNeeded() }
+            if (attempt == 0) runCatching { service.warmUpCacheIfNeeded() }
             if (attempt < 2) Thread.sleep(1500L * (attempt + 1))
         }
     }
-    throw last ?: IllegalStateException("No answer from OneTube")
+    throw last ?: IllegalStateException("No answer from nuTube")
 }
 internal fun YouTubeViewModel.rows(groups: List<MediaGroup>?): Feed =
     Feed.Rows(groups.orEmpty().map { YtRow(it.title.orEmpty(), toItems(it), it, it.nextPageKey != null) }.filter { it.items.isNotEmpty() })

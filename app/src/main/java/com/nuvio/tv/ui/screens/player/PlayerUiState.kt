@@ -134,6 +134,7 @@ data class PlayerUiState(
     val youTubeScrollFraction: Float = 0f,
     val showSubtitleOverlay: Boolean = false,
     val showSubtitleStylePanel: Boolean = false,
+    val subtitleSyncPanel: SubtitleSyncPanelState? = null,
     val showSubtitleTimingDialog: Boolean = false,
     val showSubtitleDelayOverlay: Boolean = false,
     val subtitleDelayMs: Int = 0,
@@ -393,6 +394,10 @@ sealed class PlayerEvent {
     data class OnSetNightMode(val mode: NightMode) : PlayerEvent()
     data class OnSelectSubtitleTrack(val index: Int) : PlayerEvent()
     data object OnDisableSubtitles : PlayerEvent()
+    data object OnToggleSubtitles : PlayerEvent()
+    data object OnOpenSubtitleSyncPanel : PlayerEvent()
+    data object OnDismissSubtitleSyncPanel : PlayerEvent()
+    data class OnApplySubtitleSyncAction(val action: SubtitleSyncAction) : PlayerEvent()
     data class OnSelectAddonSubtitle(val subtitle: Subtitle) : PlayerEvent()
     data class OnSetPlaybackSpeed(val speed: Float) : PlayerEvent()
     data object OnToggleControls : PlayerEvent()

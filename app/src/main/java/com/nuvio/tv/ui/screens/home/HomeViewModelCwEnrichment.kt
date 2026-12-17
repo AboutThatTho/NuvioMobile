@@ -497,7 +497,8 @@ internal suspend fun HomeViewModel.applyContinueWatchingEnrichmentOverlay(
 internal fun HomeViewModel.clearStaleFullyWatchedForAiredNextUp(
     contentId: String,
     nextSeason: Int?,
-    nextEpisode: Int?
+    nextEpisode: Int?,
+    pipelineProfileId: Int
 ) {
     val toRemove = buildSet {
         add(contentId)
@@ -512,7 +513,8 @@ internal fun HomeViewModel.clearStaleFullyWatchedForAiredNextUp(
         fullyWatchedSeriesIds.updateWithValidation(
             ids = current - toRemove,
             validatedIds = toRemove,
-            revalidateAt = toRemove.associateWith { Long.MAX_VALUE }
+            revalidateAt = toRemove.associateWith { Long.MAX_VALUE },
+            profileId = pipelineProfileId
         )
     }
     synchronized(cwBadgeEpisodeCache) {

@@ -72,6 +72,7 @@ internal fun LocalAdbSetupDialog(
     val progress = when (val s = sessionState) {
         is PhonePairingSession.State.Working -> stringResource(
             when (s.step) {
+                SetupStep.TUNNEL -> R.string.self_setup_step_tunnel
                 SetupStep.ALLOW_ON_TV -> R.string.self_setup_step_allow
                 SetupStep.HOME -> R.string.self_setup_step_home
                 SetupStep.NOTIFICATIONS -> R.string.self_setup_step_notifications

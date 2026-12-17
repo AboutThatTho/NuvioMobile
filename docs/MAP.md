@@ -36,56 +36,6 @@ shared helpers: `docs/HELPERS.md`.
 - `OfflineStream.kt`: OfflineStream
 - `QnnConfig.kt`: QnnConfig
 
-## app/src/main/java/com/music/bitchord/auth
-
-- `DataSyncId.kt`: normalizeDataSyncId()
-
-## app/src/main/java/com/music/bitchord/data
-
-- `DebugLog.kt`: DebugLog
-- `Http.kt`: Http
-- `LikeState.kt`: LikeState
-- `LocaleTags.kt`: LocaleTags
-- `YtMusicRepository.kt`: YtMusicRepository
-
-## app/src/main/java/com/music/bitchord/data/innertube
-
-- `Innertube.kt`: Innertube
-- `InnertubeParser.kt`: InnertubeParser
-- `UploadedTracks.kt`: UploadedTracks
-
-## app/src/main/java/com/music/bitchord/data/lyrics
-
-- `BetterLyrics.kt`: BetterLyrics
-- `BiniLyrics.kt`: BiniLyrics
-- `EnhancedLrc.kt`: EnhancedLrc
-- `LrcLib.kt`: LrcLib
-- `LyricAlignments.kt`: lineAlignments()
-- `LyricGaps.kt`: MIN_GAP_MS, withInstrumentalGaps()
-- `LyricLine.kt`: LyricWord, LyricSyllable, LyricAlignment, LyricLine, GrowingWord, CharGrowth
-- `LyricsHttp.kt`: LYRICS_AGENT, lyricsJson, lyricsGet()
-- `LyricsQuery.kt`: forLyricsSearch(), artistForLyricsSearch()
-- `ProviderLyrics.kt`: ProviderLyrics, KaraokeLrc
-- `SyllableRuns.kt`: TimedRun, wordsFromRuns()
-- `TtmlLyrics.kt`: TtmlLyrics
-- `YouTubeLyrics.kt`: YouTubeMusicLyrics, YouTubeTranscriptLyrics, youtubeStrings()
-
-## app/src/main/java/com/music/bitchord/data/model
-
-- `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner
-- `Models.kt`: QueueTier, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), ROW_ART_PX, CARD_ART_PX, HEADER_ART_PX, +25
-- `PlaylistOrder.kt`: PlaylistMove, playlistMoves()
-- `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood
-- `VersionTimeMap.kt`: VersionTimeMap, VersionPair
-
-## app/src/main/java/com/music/bitchord/data/sources
-
-- `TrackMatcher.kt`: TrackMatcher
-
-## app/src/main/java/com/music/bitchord/data/webdav
-
-- `WebDavAuth.kt`: WebDavAuth
-
 ## tv
 
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold()
@@ -419,7 +369,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicAccountRepository.kt`: MusicAccountPlaylist, MusicAccountArtist, MusicAccountRepository
 - `MusicAccountScreen.kt`: MusicAccountScreen()
 - `MusicAddons.kt`: MusicAddonConfig, MusicAddonOption, MusicAddonSetting, MusicAddonManifest, MusicAddonTrack, MusicAddonStream, MusicAddonSearchHit, resolvedMimeType(), MusicAddonClient, MusicAddonRegistry, +1
-- `MusicComponents.kt`: MusicPalette, MusicSans, MusicDisplay, musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, +15
+- `MusicComponents.kt`: musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, MusicArtwork(), MusicCard(), MusicShelfRow(), +12
 - `MusicCurator.kt`: MusicCuratedMix, MusicCuratedFeed, MusicRelease, MusicRelatedArtist, MusicCuration, MusicCurator
 - `MusicDetailScreen.kt`: MusicDetailScreen()
 - `MusicDiscoverScreen.kt`: MusicDiscoverScreen()
@@ -519,7 +469,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
-- `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), CatalogOrderEntryCard(), CollectionsEntryCard(), RefreshAddonsEntryCard()
+- `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
 
 ## tv/ui/screens/apps
 
@@ -540,11 +490,11 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
 - `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
 - `MetaDetailsContent.kt`: MetaDetailsContent()
-- `MetaDetailsReturnFocus.kt`: DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, resolveImmediateNextEpisodeId(), +2
+- `MetaDetailsReturnFocus.kt`: resolveEpisode(), DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, +3
 - `MetaDetailsViewModelComments.kt`: loadComments(), supportsComments(), loadMoreComments(), openCommentOverlay(), advanceCommentOverlay(), dismissCommentOverlay(), cancelCommentsRequests(), selectCommentsMode(), selectCommentsEpisode(), currentCommentsEpisodeTarget(), +1
 - `MetaDetailsViewModelLibrary.kt`: toggleLibrary(), openListPicker(), togglePickerMembership(), savePickerMembership(), dismissListPicker(), confirmPickerRemoval(), confirmDefaultLibraryRemoval(), cancelPickerRemoval(), completePickerSave()
 - `MetaDetailsViewModelLoad.kt`: loadMeta(), tryApplyTmdbFallbackMeta(), resolveMetaLookupId(), buildMetaLoadErrorMessage(), syncEffectiveContentId(), applyMeta(), applyMetaWithEnrichment(), cachedMdbListRatings(), loadMDBListRatings(), loadEpisodeRatingsAsync(), +3
-- `MetaDetailsViewModelNextToWatch.kt`: selectSeason(), getEpisodesForSeason(), reevaluateSeriesWatchedBadge(), calculateNextToWatch(), latestCompletedCanonicalMark(), computeNextToWatch(), buildNextToWatchFromLatestProgress(), findPreferredDefaultEpisode(), shouldResumeProgress()
+- `MetaDetailsViewModelNextToWatch.kt`: selectEntryEpisodeSeason(), selectSeason(), getEpisodesForSeason(), reevaluateSeriesWatchedBadge(), currentSeriesWatchedBadge(), calculateNextToWatch(), latestCompletedCanonicalMark(), computeNextToWatch(), buildNextToWatchFromLatestProgress(), findPreferredDefaultEpisode(), +1
 - `MetaDetailsViewModelObserve.kt`: observeRewatchRuns(), refreshRewatchEpisodes(), rewatchRunFor(), observeHideUnreleasedContent(), observeMetaViewSettings(), observeTraktCommentsAvailability(), setTrailerPlaybackState(), updateNextToWatch(), observeTrailerAutoplaySettings(), observeLibraryState(), +12
 - `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
 - `MetaDetailsViewModelTrailer.kt`: applyTrailerHandoff(), withHandoffTrailer(), fetchTrailerUrl(), startIdleTimer(), handlePlayButtonFocused(), handleUserInteraction(), handleLifecyclePause(), handleTrailerButtonClick(), handleTrailerEnded(), handleTrailerBackPress(), +5
@@ -557,7 +507,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `HomeMusicPill.kt`: HomeMusicPill()
-- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardButton()
+- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardHost(), NowPlayingCardButton()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
@@ -638,8 +588,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/player/autosync
 
 - `AutoSyncReferencePrepare.kt`: prepareIndexedReferences(), prepareIndexedReferencesOnWorker(), filterOutliersAndDeduplicate()
-- `AutoSyncReferenceProfiles.kt`: groupEquivalentReferenceTimelines(), referenceTimingFingerprint(), sameReferenceTiming(), buildReferenceProfile(), isSparseTarget(), orderReferenceProfiles(), isForcedReferenceTrack(), isCommentaryReferenceTrack(), isDescriptiveReferenceTrack(), isDialogueLikeReferenceCue(), +9
-- `AutoSyncReferenceRanking.kt`: evaluatePair(), constantTimelineShiftMs(), reuseShiftEquivalentMatch(), deduplicateReferenceTracks(), promotePreferredReference(), rankReferenceCandidates(), referenceCueRatio(), referenceSuitabilityScore(), cheapReferenceAffinity(), evenlySampleCueStarts(), +1
+- `AutoSyncReferenceProfiles.kt`: distinctReferenceTracks(), groupEquivalentReferenceTimelines(), referenceTimingFingerprint(), sameReferenceTiming(), buildReferenceProfile(), orderReferenceProfiles(), isForcedReferenceTrack(), isCommentaryReferenceTrack(), isDescriptiveReferenceTrack(), isDialogueLikeReferenceCue(), +10
+- `AutoSyncReferenceRanking.kt`: evaluatePair(), constantTimelineShiftMs(), reuseShiftEquivalentMatch(), rankReferenceCandidates(), referenceCueRatio(), referenceSuitabilityScore(), cheapReferenceAffinity(), evenlySampleCueStarts(), lowerBoundCueStart()
 - `AutoSyncRetimeActivity.kt`: targetActivityCoverageAtOffsetSegment(), scoreActivityOffsetSegment(), scoreOrCoverageActivityOffsetSegment(), discoverActivityAlignment(), fineActivitySearch(), startAgreement(), buildActivityTimeline(), countShiftedActivityIntersection(), packedActivityWindow(), activityRangeMask(), +7
 - `AutoSyncRetimeDelayOnly.kt`: findDelayOnlyAlignment(), prepareDelayOnlySearchEvidence(), scoreCoarseRangeInto(), findCoarseTieRangeMs(), buildDelayOnlySearchSeedFromScores(), findDelayOnlyAlignmentPrepared(), buildUniformDelayCues(), medianOf(), refineValidatedDelayOffset(), estimateRefinedAffineTransform(), +2
 - `AutoSyncRetimeDp.kt`: finalizeDiscoveredResult(), retimeWithSeed(), computeDpCenters(), fillBandedDp(), relaxGroup(), backtrackDpGroups(), buildRetimeResultFromGroups(), computeGroupCost()
@@ -916,936 +866,17 @@ shared helpers: `docs/HELPERS.md`.
 
 - `build.gradle.kts`
 
-## mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8
-
-- `JavaCallback.java`: JavaCallback
-- `JavaVoidCallback.java`: JavaVoidCallback
-- `LibraryLoader.java`: LibraryLoader
-- `NodeJS.java`: NodeJS
-- `Platform.java`: Platform
-- `PlatformDetector.java`: PlatformDetector
-- `ReferenceHandler.java`: ReferenceHandler
-- `Releasable.java`: Releasable
-- `SignatureProvider.java`: SignatureProvider
-- `V8.java`: V8
-- `V8Array.java`: V8Array
-- `V8ArrayBuffer.java`: V8ArrayBuffer
-- `V8Function.java`: V8Function
-- `V8Locker.java`: V8Locker
-- `V8Object.java`: V8Object
-- `V8ResultUndefined.java`: V8ResultUndefined
-- `V8RuntimeException.java`: V8RuntimeException
-- `V8ScriptCompilationException.java`: V8ScriptCompilationException
-- `V8ScriptException.java`: V8ScriptException
-- `V8ScriptExecutionException.java`: V8ScriptExecutionException
-- `V8TypedArray.java`: V8TypedArray
-- `V8Value.java`: V8Value
-
-## mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/debug
-
-- `BreakEvent.java`: BreakEvent
-- `BreakHandler.java`: BreakHandler
-- `CompileEvent.java`: CompileEvent
-- `DebugHandler.java`: DebugHandler
-- `EventData.java`: EventData
-- `ExceptionEvent.java`: ExceptionEvent
-- `ExecutionState.java`: ExecutionState
-- `ScriptBreakPoint.java`: ScriptBreakPoint
-- `StepAction.java`
-- `V8DebugServer.java`: V8DebugServer
-
-## mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/debug/mirror
-
-- `ArrayMirror.java`: ArrayMirror
-- `BooleanMirror.java`: BooleanMirror
-- `Frame.java`: Frame
-- `FunctionMirror.java`: FunctionMirror
-- `Mirror.java`: Mirror
-- `NullMirror.java`: NullMirror
-- `NumberMirror.java`: NumberMirror
-- `ObjectMirror.java`: ObjectMirror
-- `PropertiesArray.java`: PropertiesArray
-- `PropertyMirror.java`: PropertyMirror
-- `Scope.java`: Scope
-- `SourceLocation.java`: SourceLocation
-- `StringMirror.java`: StringMirror
-- `UndefinedMirror.java`: UndefinedMirror
-- `ValueMirror.java`: ValueMirror
-
-## mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/inspector
-
-- `DebuggerConnectionListener.java`: DebuggerConnectionListener
-- `V8Inspector.java`: V8Inspector
-- `V8InspectorDelegate.java`: V8InspectorDelegate
-
-## mediaservicecore/j2v8/src/main/java/com/eclipsesource/v8/utils
-
-- `ArrayBuffer.java`: ArrayBuffer
-- `ConcurrentV8.java`
-- `MemoryManager.java`: MemoryManager
-- `SingleTypeAdapter.java`: SingleTypeAdapter
-- `TypeAdapter.java`: TypeAdapter
-- `TypedArray.java`: TypedArray
-- `V8Executor.java`: V8Executor
-- `V8Map.java`: V8Map
-- `V8ObjectUtils.java`: V8ObjectUtils
-- `V8PropertyMap.java`: V8PropertyMap
-- `V8Runnable.java`: V8Runnable
-- `V8Thread.java`: V8Thread
-
 ## mediaservicecore/mediaserviceinterfaces
 
 - `build.gradle.kts`
-
-## mediaservicecore/mediaserviceinterfaces/src/main/java/com/liskovsoft/mediaserviceinterfaces
-
-- `ChannelGroupService.java`: ChannelGroupService
-- `CommentsService.java`: CommentsService
-- `ContentService.java`: ContentService
-- `LiveChatService.java`: LiveChatService
-- `MediaItemService.java`: MediaItemService
-- `NotificationsService.java`: NotificationsService
-- `RemoteControlService.java`: RemoteControlService
-- `ServiceManager.java`: ServiceManager
-- `SignInService.java`: SignInService
-
-## mediaservicecore/mediaserviceinterfaces/src/main/java/com/liskovsoft/mediaserviceinterfaces/data
-
-- `ChapterItem.java`: ChapterItem
-- `ChatItem.java`: ChatItem
-- `Command.java`: Command
-- `CommentGroup.java`: CommentGroup
-- `CommentItem.java`: CommentItem
-- `DeArrowData.java`: DeArrowData
-- `DislikeData.java`: DislikeData
-- `FeedbackEndpoint.java`: FeedbackEndpoint
-- `FeedbackReasons.java`: FeedbackReasons
-- `FormatInfoProvision.java`: FormatInfoProvision
-- `ItemGroup.java`: ItemGroup
-- `MediaFormat.java`: MediaFormat
-- `MediaGroup.java`: MediaGroup
-- `MediaItem.java`: MediaItem
-- `MediaItemFormatInfo.java`: MediaItemFormatInfo
-- `MediaItemMetadata.java`: MediaItemMetadata
-- `MediaItemStoryboard.java`: MediaItemStoryboard
-- `MediaSubtitle.java`: MediaSubtitle
-- `NotificationState.java`: NotificationState
-- `PlaylistInfo.java`: PlaylistInfo
-- `SearchOptions.java`: SearchOptions
-- `SponsorSegment.java`: SponsorSegment
-
-## mediaservicecore/mediaserviceinterfaces/src/main/java/com/liskovsoft/mediaserviceinterfaces/oauth
-
-- `Account.java`: Account
-- `SignInCode.java`: SignInCode
-- `SignInService.java`: SignInService
 
 ## mediaservicecore/sharedutils
 
 - `build.gradle.kts`
 
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/cronet
-
-- `CronetManager.kt`: CronetManager
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/helpers
-
-- `AppInfoHelpers.java`: AppInfoHelpers
-- `DateHelper.java`: DateHelper
-- `DeviceHelpers.java`
-- `FileHelpers.java`: FileHelpers
-- `Helpers.java`
-- `KeyHelpers.java`: KeyHelpers
-- `MessageHelpers.java`: MessageHelpers
-- `PermissionHelpers.java`: PermissionHelpers
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/locale
-
-- `LocaleUpdater.java`: LocaleUpdater
-- `LocaleUpdaterHelper.java`: LocaleUpdaterHelper
-- `LocaleUtility.java`: LocaleUtility
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/misc
-
-- `WeakHashSet.java`: WeakHashSet
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/mylogger
-
-- `FileLogger.java`: FileLogger
-- `Log.java`: Log
-- `MyLogger.java`: MyLogger
-- `SystemLogger.java`: SystemLogger
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/okhttp
-
-- `DohProviders.kt`: DohProviders
-- `OkHttpCommons.java`
-- `OkHttpDNSSelector.kt`: OkHttpDNSSelector
-- `OkHttpManager.java`: OkHttpManager
-- `PublicDnsResolver.java`: PublicDnsResolver
-- `Tls12SocketFactory.java`: Tls12SocketFactory
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/okhttp/interceptors
-
-- `RateLimitInterceptor.java`: RateLimitInterceptor
-- `UnzippingInterceptor.java`: UnzippingInterceptor
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/prefs
-
-- `GlobalPreferences.java`
-- `SharedPreferencesBase.java`: SharedPreferencesBase
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/querystringparser
-
-- `CombinedQueryString.java`: CombinedQueryString
-- `NullQueryString.java`: NullQueryString
-- `PathQueryString.java`: PathQueryString
-- `UrlEncodedQueryString.java`: UrlEncodedQueryString
-- `UrlEncodedQueryStringBase.java`: UrlEncodedQueryStringBase
-- `UrlQueryString.java`: UrlQueryString
-- `UrlQueryStringFactory.java`: UrlQueryStringFactory
-
-## mediaservicecore/sharedutils/src/main/java/com/liskovsoft/sharedutils/rx
-
-- `OnError.java`: OnError
-- `OnResult.java`: OnResult
-- `RxHelper.java`: RxHelper
-
 ## mediaservicecore/youtubeapi
 
 - `build.gradle.kts`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googleapi/youtubedata3
-
-- `YouTubeDataApi.kt`: YouTubeDataApi
-- `YouTubeDataServiceInt.kt`: YouTubeDataServiceInt
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googleapi/youtubedata3/data
-
-- `SnippetResponse.kt`: SnippetResponse, SnippetWrapper
-- `SnippetResponseHelper.kt`: getTitle(), getVideoId(), getChannelId(), getPlaylistId(), getChannelTitle(), getPublishedAt(), getDescription(), getChannelUrl(), getCategoryId(), getThumbnailUrl(), +2
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googleapi/youtubedata3/impl
-
-- `ItemMetadata.kt`: ItemMetadata
-- `ItemMetadataImpl.kt`: ItemMetadataImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/api
-
-- `FileApi.kt`: FileApi
-- `FileContent.kt`: FileContent
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/constants
-
-- `ConstantsApi.kt`: ConstantsApi
-- `ConstantsService.kt`: ConstantsService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/constants/data
-
-- `ConstantsResult.kt`: ConstantsResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters
-
-- `FieldNullable.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/gson
-
-- `GsonConverterFactory.java`
-- `GsonRequestBodyConverter.java`
-- `GsonResponseBodyConverter.java`
-- `WithGson.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/jsonpath
-
-- `JsonPath.java`
-- `JsonPathObj.java`: JsonPathObj
-- `WithJsonPath.java`
-- `WithJsonPathSkip.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/jsonpath/converter
-
-- `JsonPathConverterFactory.java`
-- `JsonPathRequestBodyConverter.java`: JsonPathRequestBodyConverter
-- `JsonPathResponseBodyConverter.java`
-- `JsonPathSkipConverterFactory.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/jsonpath/typeadapter
-
-- `JsonPathSkipTypeAdapter.java`: JsonPathSkipTypeAdapter
-- `JsonPathTypeAdapter.java`: JsonPathTypeAdapter
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/querystring
-
-- `WithQueryString.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/querystring/converter
-
-- `QueryStringConverterFactory.java`
-- `QueryStringRequestBodyConverter.java`: QueryStringRequestBodyConverter
-- `QueryStringResponseBodyConverter.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/regexp
-
-- `RegExp.java`
-- `WithRegExp.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/regexp/converter
-
-- `RegExpConverterFactory.java`
-- `RegExpRequestBodyConverter.java`: RegExpRequestBodyConverter
-- `RegExpResponseBodyConverter.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/converters/regexp/typeadapter
-
-- `RegExpTypeAdapter.java`: RegExpTypeAdapter
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/helpers
-
-- `DefaultHeaders.kt`: DefaultHeaders
-- `RandomStringFromAlphabetGenerator.java`
-- `ReflectionHelper.java`: ReflectionHelper
-- `RetrofitHelper.java`: RetrofitHelper
-- `RetrofitOkHttpHelper.kt`: RetrofitOkHttpHelper
-- `ServiceHelper.java`: ServiceHelper
-- `YouTubeHelper.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/js
-
-- `JSInterpret.kt`: JSInterpret
-- `V8Runtime.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/locale
-
-- `LocaleManager.java`: LocaleManager
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/models/V2
-
-- `TextItem.java`: TextItem
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/models/auth
-
-- `AccessToken.java`: AccessToken
-- `ErrorResponse.java`: ErrorResponse
-- `UserCode.java`: UserCode
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/models/auth/info
-
-- `AccountInt.java`: AccountInt
-- `AccountsList.java`: AccountsList
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/models/gen
-
-- `ErrorResponse.kt`: ErrorResponse, AuthErrorResponse
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/models/items
-
-- `Thumbnail.java`: Thumbnail
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/service/oauth
-
-- `YouTubeAccount.java`: YouTubeAccount
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/actions
-
-- `ActionsApi.java`: ActionsApi
-- `ActionsApiHelper.java`: ActionsApiHelper
-- `ActionsService.java`: ActionsService
-- `ActionsServiceWrapper.java`: ActionsServiceWrapper
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/actions/models
-
-- `ActionResult.java`: ActionResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app
-
-- `AppApi.java`: AppApi
-- `AppService.java`: AppService
-- `AppServiceCore.java`: AppServiceCore
-- `AppServiceCoreCached.java`: AppServiceCoreCached
-- `PoTokenGate.kt`: PoTokenGate
-- `ReloadPlaybackGate.kt`: ReloadPlaybackGate
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/models
-
-- `AppInfo.java`: AppInfo
-- `ClientData.java`: ClientData
-- `PlayerData.java`: PlayerData
-- `TvConfig.java`: TvConfig
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/models/cached
-
-- `AppInfoCached.java`: AppInfoCached
-- `ClientDataCached.java`: ClientDataCached
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/nsigsolver/common
-
-- `CacheService.kt`: CacheError, CachedData, CacheService
-- `InfoExtractor.kt`: InfoExtractor
-- `Utils.kt`: ScriptLoaderError, loadScript(), loadFromCache(), persistToCache(), formatError(), withLock()
-- `YouTubeInfoExtractor.kt`: YouTubeInfoExtractor
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/nsigsolver/impl
-
-- `TclChallengeProvider.kt`: TclChallengeProvider
-- `V8ChallengeProvider.kt`: V8ChallengeProvider
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/nsigsolver/provider
-
-- `JsChallengeProvider.kt`: JsChallengeProvider
-- `ProviderData.kt`: JsChallengeType, JsChallengeRequest, ChallengeInput, ChallengeOutput, JsChallengeProviderResponse, JsChallengeResponse
-- `ProviderErrors.kt`: InfoExtractorError, ContentProviderError, JsChallengeProviderRejectedRequest, JsChallengeProviderError
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/nsigsolver/runtime
-
-- `JsRuntimeChalBaseJCP.kt`: JsRuntimeChalBaseJCP
-- `JsonData.kt`: solverOutputType, SolverOutput, ResponseData
-- `RuntimeData.kt`: ScriptType, ScriptVariant, ScriptSource, Script
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/playerdata
-
-- `ClientPlaybackNonceExtractor.kt`: ClientPlaybackNonceExtractor
-- `CommonExtractor.kt`: CommonExtractor
-- `PlayerDataExtractor.kt`: PlayerDataExtractor
-- `PlayerExtractorCache.kt`: PlayerExtractorCache
-- `TclPlayerDataExtractor.kt`: TclPlayerDataExtractor
-- `WebPlayerDataExtractor.kt`: WebPlayerDataExtractor
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potoken
-
-- `BotGuardConfig.kt`: BotGuardConfig
-- `Challenge.kt`: Challenge
-- `Helpers.kt`: BGError, base64ToU8(), u8ToBase64()
-- `PoTokenApi.kt`: PoTokenApi
-- `PoTokenService.kt`: PoTokenService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokencloud
-
-- `PoTokenResponse.kt`: PoTokenResponse, PoTokenPart1Response
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2
-
-- `TvPoTokenProvider.kt`: TvPoTokenProvider
-- `WebPoTokenProvider.kt`: WebPoTokenProvider
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/core
-
-- `PoTokenException.kt`: PoTokenException, BadWebViewException, V8WrapperException, buildExceptionForJsError()
-- `PoTokenGenerator.kt`: PoTokenGenerator
-- `PoTokenResult.java`
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators
-
-- `PoTokenWebView.kt`: PoTokenWebView
-- `PoTokenWebView4.kt`: PoTokenWebView4
-- `TvPoTokenWebView4.kt`: TvPoTokenWebView4
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/misc
-
-- `JavaScriptUtil.kt`: parseChallengeData(), parseDescrambledChallengeData(), parseLooseJSON(), parseIntegrityTokenData(), stringToU8(), u8ToBase64()
-- `PoTokenSelector.kt`: selectFactory()
-- `WebViewUtil.kt`: potLibPrefix, hasThermalServiceBug(), hasUsbServiceBug(), evaluateJavascriptLegacy(), runOnMainThread(), runOnMainThreadSync()
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/visitor
-
-- `VisitorApi.kt`: VisitorApi
-- `VisitorApiHelper.kt`: VisitorApiHelper
-- `VisitorService.kt`: VisitorService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/visitor/data
-
-- `ResultHelpers.kt`: getVisitorData()
-- `VisitorResult.kt`: VisitorResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/visitor
-
-- `ClientVisitorService.kt`: ClientVisitorService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/auth/V1
-
-- `AuthApi.java`: AuthApi
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/auth/V2
-
-- `AuthApi.java`: AuthApi
-- `AuthApiHelper.java`: AuthApiHelper
-- `AuthService.java`: AuthService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/block
-
-- `SponsorBlockApi.java`: SponsorBlockApi
-- `SponsorBlockApiHelper.java`: SponsorBlockApiHelper
-- `SponsorBlockService.java`: SponsorBlockService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/block/data
-
-- `Segment.java`: Segment
-- `SegmentList.java`: SegmentList
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/browse/v1
-
-- `BrowseApi.java`: BrowseApi
-- `BrowseApiHelper.java`: BrowseApiHelper
-- `BrowseService.java`: BrowseService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/browse/v1/models/grid
-
-- `ChannelButton.java`: ChannelButton
-- `GridTab.java`: GridTab
-- `GridTabContinuation.java`: GridTabContinuation
-- `GridTabList.java`: GridTabList
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/browse/v1/models/guide
-
-- `Guide.java`: Guide
-- `GuideItem.java`: GuideItem
-- `TrackingParam.java`: TrackingParam
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/browse/v1/models/sections
-
-- `Chip.java`: Chip
-- `Section.java`: Section
-- `SectionContinuation.java`: SectionContinuation
-- `SectionList.java`: SectionList
-- `SectionTab.java`: SectionTab
-- `SectionTabContinuation.java`: SectionTabContinuation
-- `SectionTabList.java`: SectionTabList
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/browse/v1/models/sections/v2
-
-- `TwoColumnSection.java`: TwoColumnSection
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/browse/v2
-
-- `BrowseApi.kt`: BrowseApi
-- `BrowseApiHelper.kt`: BrowseApiHelper
-- `BrowseService2.kt`: BrowseService2
-- `BrowseService2Wrapper.kt`: BrowseService2Wrapper
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/browse/v2/gen
-
-- `BrowseHelper.kt`: getItems(), getLiveItems(), getPastLiveItems(), getShortItems(), getNestedShelves(), getContinuationToken(), getTabs(), getSections(), getChips(), getTitle(), +23
-- `BrowseItems.kt`: SectionWrapper, TabRenderer, SectionListRenderer, RichGridRenderer, FeedFilterChipBarRenderer, ChipBarViewModel, ChipItemWrapper, RichSectionRenderer, TvSurfaceContentRenderer, TwoColumnRenderer, +18
-- `BrowseResult.kt`: BrowseResult, Tab, ContinuationResult, OnResponseReceivedAction, GuideResult, BrowseResultKids, ReelResult, ReelContinuationResult, BrowseResultTV
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups
-
-- `ChannelGroupServiceImpl.kt`: ChannelGroupServiceImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups/importing
-
-- `GroupImportService.kt`: GroupImportService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups/importing/grayjay
-
-- `GrayJayService.kt`: GrayJayService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups/importing/grayjay/gen
-
-- `Items.kt`: GrayJayGroup
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups/importing/newpipe
-
-- `NewPipeService.kt`: NewPipeService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups/importing/newpipe/gen
-
-- `Items.kt`: NewPipeSubscriptionsGroup
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups/importing/pockettube
-
-- `PocketTubeService.kt`: PocketTubeService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/channelgroups/models
-
-- `ItemGroupImpl.kt`: ItemGroupImpl
-- `ItemImpl.kt`: ItemImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/chat
-
-- `LiveChatApi.kt`: LiveChatApi
-- `LiveChatApiParams.kt`: LiveChatApiParams
-- `LiveChatServiceInt.kt`: LiveChatServiceInt
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/chat/gen
-
-- `LiveChatHelper.kt`: getActions(), getContinuation()
-- `LiveChatItems.kt`: LiveChatAction, AddBannerToLiveChatCommand, AddChatItemAction, LiveChatTextMessageRendererItem, LiveChatTextMessageRenderer, LiveChatBannerHeaderRendererItem, LiveChatBannerHeaderRenderer, BannerRenderer, LiveChatBannerRenderer
-- `LiveChatResult.kt`: LiveChatResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/chat/impl
-
-- `ChatItemImpl.kt`: ChatItemImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/comments
-
-- `CommentsApi.kt`: CommentsApi
-- `CommentsApiParams.kt`: CommentsApiParams
-- `CommentsServiceInt.kt`: CommentsServiceInt
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/comments/gen
-
-- `CommentsHelper.kt`: getComments(), getContinuationKey(), getActiveCommentItem(), getCommentItem(), getContinuationLabel(), getLikeParams(), getUnLikeParams(), getDislikeParams(), getUnDislikeParams()
-- `CommentsItems.kt`: CommentItemWrapper, CommentRenderer
-- `CommentsResult.kt`: CommentsResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/comments/impl
-
-- `CommentGroupImpl.kt`: CommentGroupImpl
-- `CommentItemImpl.kt`: CommentItemImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/helpers
-
-- `AppClient.kt`: AppClient
-- `AppConstants.kt`: AppConstants
-- `PostDataHelper.java`: PostDataHelper
-- `QueryBuilder.kt`: PostDataType, QueryBuilder
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/models/V2
-
-- `Header.java`: Header
-- `Metadata.java`: Metadata
-- `TileItem.java`: TileItem
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/models/gen
-
-- `CommonHelper.kt`: getText(), getAccessibilityLabel(), getOptimalResThumbnailUrl(), getHighResThumbnailUrl(), getUrl(), getBrowseId(), getParams(), getOverlayToggleButton(), getOverlaySubscribeButton(), isSubscribed(), +57
-- `CommonItems.kt`: NavigationEndpointItem, PopupActionItem, OverlayPanelRenderer, BrowseEndpoint, WatchEndpointItem, ChannelsEndpoint, CommentEndpoint, DefaultServiceEndpoint, ToggledServiceEndpoint, ShowEngagementPanelEndpoint, +42
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/models/impl
-
-- `NotificationStateImpl.kt`: NotificationStateImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/models/impl/mediagroup
-
-- `BaseMediaGroup.kt`: BaseMediaGroup
-- `MediaGroupImpl.kt`: BrowseMediaGroup, BrowseMediaGroupTV, LiveMediaGroup, ContinuationMediaGroup, WatchNexContinuationMediaGroup, RichSectionMediaGroup, ShelfSectionMediaGroup, ItemSectionMediaGroup, TabMediaGroup, KidsSectionMediaGroup, +14
-- `MediaGroupOptions.kt`: MediaGroupOptions
-- `SuggestionsGroup.kt`: SuggestionsGroup
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/models/impl/mediaitem
-
-- `BaseMediaItem.kt`: BaseMediaItem
-- `MediaItemImpl.kt`: WrapperMediaItem, NextMediaItem, ShuffleMediaItem, GuideMediaItem, TabMediaItem, ShortsMediaItem, NotificationMediaItem
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/common/models/items
-
-- `ChannelItem.java`: ChannelItem
-- `ItemWrapper.java`: ItemWrapper
-- `MusicItem.java`: MusicItem
-- `PlaylistItem.java`: PlaylistItem
-- `RadioItem.java`: RadioItem
-- `VideoItem.java`: VideoItem
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/dearrow
-
-- `DeArrowApi.kt`: DeArrowApi
-- `DeArrowApiHelper.kt`: DeArrowApiHelper
-- `DeArrowService.kt`: DeArrowService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/dearrow/data
-
-- `BrandingList.kt`: BrandingList
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/feedback
-
-- `FeedbackApi.java`: FeedbackApi
-- `FeedbackApiHelper.java`: FeedbackApiHelper
-- `FeedbackService.java`: FeedbackService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/feedback/models
-
-- `FeedbackReason.java`: FeedbackReason
-- `FeedbackResponse.java`: FeedbackResponse
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/formatbuilders/hlsbuilder
-
-- `UrlListBuilder.java`: UrlListBuilder
-- `YouTubeUrlListBuilder.java`: YouTubeUrlListBuilder
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder
-
-- `MPDBuilder.java`: MPDBuilder
-- `MediaFormatComparator.java`: MediaFormatComparator
-- `YouTubeMPDBuilder.java`: YouTubeMPDBuilder
-- `YouTubeOtfSegmentParser.java`: YouTubeOtfSegmentParser
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/formatbuilders/storyboard
-
-- `YouTubeStoryParser.java`: YouTubeStoryParser
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/formatbuilders/utils
-
-- `ITagUtils.java`
-- `MediaFormatUtils.java`: MediaFormatUtils
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube
-
-- `InnertubeService.kt`: InnertubeService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/core
-
-- `HTTPClient.kt`: HTTPClient, RequestInit, RequestInitBody, JsonPayloadProcessed
-- `Player.kt`: Player
-- `Session.kt`: Session, SessionOptions
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/impl
-
-- `MediaFormatImpl.kt`: MediaFormatImpl
-- `MediaItemFormatInfoImpl.kt`: MediaItemFormatInfoImpl
-- `MediaSubtitleImpl.kt`: MediaSubtitleImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/initialresponse
-
-- `InitialResponseService.kt`: InitialResponseService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/models
-
-- `InnertubeConfigResult.kt`: InnertubeConfigResult
-- `InnertubeContext.kt`: InnertubeContext, SessionArgs
-- `PlayerResult.kt`: PlayerResult, StreamingData, StreamingFormat, AudioTrack, CaptionTrack, TranslationLanguage, VideoDetails
-- `SessionData.kt`: SessionData
-- `SessionDataResult.kt`: SessionDataResult, YtCfg, DeviceInfo
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/utils
-
-- `ApiHelpers.kt`: ApiHelpers
-- `Constants.kt`: URLS, CLIENTS, CLIENT, CLIENT_NAME_IDS, STREAM_HEADERS, INNERTUBE_HEADERS_BASE, SUPPORTED_CLIENTS
-- `PlayerResultExtensions.kt`: getVideoPlaybackUstreamerConfig(), getServerAbrStreamingUrl(), getAdaptiveFormats(), getLegacyFormats(), getLoudnessDb(), getStoryboardSpec(), getTrailerVideoId(), getPlayabilityStatus(), getPlayabilityReason(), getPlayabilityDescription(), +19
-- `UserAgents.kt`: UserAgents
-- `Utils.kt`: getStringBetweenStrings(), escapeStringRegexp(), DeviceCategory, byCategory(), getRandomUserAgent(), toJsonString(), generateRandomString(), traverseObj()
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/ytcfg
-
-- `YtCfgApi.kt`: YtCfgApi
-- `YtCfgResult.kt`: YtCfgResult
-- `YtCfgService.kt`: YtCfgService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/lounge
-
-- `BindManager.java`: BindManager
-- `BindParams.java`: BindParams
-- `CommandManager.java`: CommandManager
-- `CommandParams.java`: CommandParams
-- `InfoManager.java`: InfoManager
-- `LoungeService.java`: LoungeService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/lounge/models/bind
-
-- `PairingCode.java`: PairingCode
-- `ScreenId.java`: ScreenId
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/lounge/models/commands
-
-- `CommandItem.java`: CommandItem
-- `CommandList.java`: CommandList
-- `PlaylistParams.java`: PlaylistParams
-- `RemoteParams.java`: RemoteParams
-- `SeekToParams.java`: SeekToParams
-- `VoiceParams.java`: VoiceParams
-- `VolumeParams.java`: VolumeParams
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/lounge/models/info
-
-- `PairingCodeV2.java`: PairingCodeV2
-- `PlaylistInfo.java`: PlaylistInfo
-- `PlaylistItem.java`: PlaylistItem
-- `TokenInfo.java`: TokenInfo
-- `TokenInfoList.java`: TokenInfoList
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/next/v1/models
-
-- `ButtonStates.java`: ButtonStates
-- `NextVideo.java`: NextVideo
-- `Playlist.java`: Playlist
-- `SuggestedSection.java`: SuggestedSection
-- `VideoMetadata.java`: VideoMetadata
-- `VideoOwner.java`: VideoOwner
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/next/v1/result
-
-- `WatchNextResult.java`: WatchNextResult
-- `WatchNextResultContinuation.java`: WatchNextResultContinuation
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/next/v2
-
-- `WatchNextApi.kt`: WatchNextApi
-- `WatchNextApiHelper.kt`: WatchNextApiHelper
-- `WatchNextService.kt`: WatchNextService
-- `WatchNextServiceWrapper.kt`: WatchNextServiceWrapper
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/next/v2/gen
-
-- `DislikesHelper.kt`: getDislikeCount(), getLikeCount()
-- `DislikesResult.kt`: DislikesResult
-- `UnlocalizedTitleResult.kt`: UnlocalizedTitleResult
-- `WatchNextHelper.kt`: isSubscribed(), getChannelId(), getThumbnails(), getParams(), getNotificationPreference(), getSubscriberCount(), getShortSubscriberCount(), getSuggestedSections(), getVideoMetadata(), getNextVideoItem(), +60
-- `WatchNextItems.kt`: NextVideoItem, ShelfRenderer, GridContinuationWrapper, TvSurfaceContentContinuation, SectionListContinuation, ContinuationItem, VideoOwnerItem, VideoMetadataRenderer, LikeButtonRenderer, ButtonStateItem, +14
-- `WatchNextResult.kt`: WatchNextResult
-- `WatchNextResultContinuation.kt`: WatchNextResultContinuation
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/next/v2/impl
-
-- `MediaItemMetadataImpl.kt`: MediaItemMetadataImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/notifications
-
-- `NotificationStorage.kt`: NotificationStorage
-- `NotificationsApi.kt`: NotificationsApi
-- `NotificationsApiHelper.kt`: NotificationsApiHelper
-- `NotificationsServiceInt.kt`: NotificationsServiceInt
-- `NotificationsServiceIntWrapper.kt`: NotificationsServiceIntWrapper, NotificationStateImplWrapper
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/notifications/gen
-
-- `NotificationsHelper.kt`: getItems(), getVideoId(), getThumbnails(), getMessage(), getPublishedTime(), getNotificationToken(), getTitle(), getUserName()
-- `NotificationsItems.kt`: NotificationAction, NotificationItem
-- `NotificationsResult.kt`: NotificationsResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/panel
-
-- `PanelApi.kt`: PanelApi
-- `PanelApiHelper.kt`: PanelApiHelper
-- `PanelService.kt`: PanelService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/panel/gen
-
-- `PanelResult.kt`: PanelResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/playlist
-
-- `PlaylistApi.java`: PlaylistApi
-- `PlaylistApiHelper.java`: PlaylistApiHelper
-- `PlaylistService.java`: PlaylistService
-- `PlaylistServiceWrapper.java`: PlaylistServiceWrapper
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/playlist/impl
-
-- `YouTubePlaylistInfo.java`: YouTubePlaylistInfo
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/playlist/models
-
-- `PlaylistInfoItem.java`: PlaylistInfoItem
-- `PlaylistsResult.java`: PlaylistsResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/playlistgroups
-
-- `PlaylistGroupServiceImpl.kt`: PlaylistGroupServiceImpl
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/rss
-
-- `RssService.kt`: RssService
-- `YouTubeRssParser.java`: YouTubeRssParser
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/search
-
-- `SearchApiHelper.java`: SearchApiHelper
-- `SearchFilterHelper.java`
-- `SearchTagStorage.kt`: SearchTagStorage
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/search/v1
-
-- `SearchApi.java`: SearchApi
-- `SearchService.java`: SearchService
-- `SearchServiceWrapper.java`: SearchServiceWrapper
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/search/v1/models
-
-- `SearchResult.java`: SearchResult
-- `SearchResultContinuation.java`: SearchResultContinuation
-- `SearchSection.java`: SearchSection
-- `SearchTags.java`: SearchTags
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/search/v2
-
-- `SearchApi.java`: SearchApi
-- `SearchApi2.java`: SearchApi2
-- `SearchService2.kt`: SearchService2
-- `SearchService2Wrapper.kt`: SearchService2Wrapper
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/search/v2/gen
-
-- `SearchResult.kt`: SearchResult
-- `SearchResultHelper.kt`: getNextPageKey(), getItemWrappers(), getSections()
-- `SearchSection.kt`: SearchSection
-- `SearchTags.java`: SearchTags
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/service
-
-- `YouTubeCommentsService.kt`: YouTubeCommentsService
-- `YouTubeContentService.java`: YouTubeContentService
-- `YouTubeLiveChatService.java`: YouTubeLiveChatService
-- `YouTubeMediaItemService.java`: YouTubeMediaItemService
-- `YouTubeNotificationsService.kt`: YouTubeNotificationsService
-- `YouTubeRemoteControlService.java`: YouTubeRemoteControlService
-- `YouTubeServiceManager.java`: YouTubeServiceManager
-- `YouTubeSignInService.java`: YouTubeSignInService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/service/data
-
-- `YouTubeCommand.java`: YouTubeCommand
-- `YouTubeMediaFormat.java`: YouTubeMediaFormat
-- `YouTubeMediaGroup.java`: YouTubeMediaGroup
-- `YouTubeMediaItem.java`: YouTubeMediaItem
-- `YouTubeMediaItemFormatInfo.java`: YouTubeMediaItemFormatInfo
-- `YouTubeMediaItemMetadata.java`: YouTubeMediaItemMetadata
-- `YouTubeMediaItemStoryboard.java`: YouTubeMediaItemStoryboard
-- `YouTubeMediaSubtitle.java`: YouTubeMediaSubtitle
-- `YouTubeSponsorSegment.java`: YouTubeSponsorSegment
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/service/internal
-
-- `FormatInfoWrapper.kt`: FormatInfoWrapper
-- `MediaServiceData.java`: MediaServiceData
-- `MediaServicePrefs.kt`: MediaServicePrefs
-- `YouTubeAccountManager.java`: YouTubeAccountManager
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/track
-
-- `TrackingApi.java`: TrackingApi
-- `TrackingService.java`: TrackingService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/track/models
-
-- `WatchTimeEmptyResult.java`: WatchTimeEmptyResult
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/utils
-
-- `ChannelId.kt`: ChannelId
-- `UtilsApi.kt`: UtilsApi
-- `UtilsService.kt`: UtilsService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/videoinfo/V2
-
-- `DashInfoApi.java`: DashInfoApi
-- `VideoInfoApi.java`: VideoInfoApi
-- `VideoInfoApiHelper.java`: VideoInfoApiHelper
-- `VideoInfoService.java`: VideoInfoService
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/videoinfo
-
-- `VideoInfoServiceBase.java`: VideoInfoServiceBase
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/videoinfo/models
-
-- `CaptionTrack.java`: CaptionTrack
-- `DashInfo.java`: DashInfo
-- `DashInfoBase.java`: DashInfoBase
-- `DashInfoContent.java`: DashInfoContent
-- `DashInfoHeaders.java`: DashInfoHeaders
-- `DashInfoUrl.java`: DashInfoUrl
-- `TranslatedCaptionTrack.java`: TranslatedCaptionTrack
-- `TranslationLanguage.java`: TranslationLanguage
-- `VideoDetails.java`: VideoDetails
-- `VideoInfo.java`: VideoInfo
-- `VideoInfoHls.java`: VideoInfoHls
-- `VideoInfoReel.java`: VideoInfoReel
-- `VideoUrlHolder.kt`: VideoUrlHolder
-
-## mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/videoinfo/models/formats
-
-- `AdaptiveVideoFormat.java`: AdaptiveVideoFormat
-- `RegularVideoFormat.java`: RegularVideoFormat
-- `VideoFormat.java`: VideoFormat
 
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 
@@ -1885,6 +916,11 @@ shared helpers: `docs/HELPERS.md`.
 ## full/tv/core/build
 
 - `AppFeaturePolicy.kt`: AppFeaturePolicy
+
+## full/tv/core/launcher
+
+- `AdbTunnelConsentActivity.kt`: AdbTunnelConsentActivity
+- `AdbTunnelVpnService.kt`: AdbTunnelVpnService
 
 ## full/tv/core/plugin
 
@@ -1951,6 +987,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
+- `StartupSplashOverlay.kt`: StartupSplashOverlay()
 
 ## tv/core/auth
 
@@ -2041,6 +1078,11 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
 
+## tv/core/launcher
+
+- `FireTvHomeCover.kt`: FireTvHomeCover
+- `NavigationSounds.kt`: NavigationSounds
+
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
@@ -2090,6 +1132,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ExternalPlayerLauncher.kt`: ExternalPlayerLauncher
 - `ExternalPlayerResultContract.kt`: SubtitleInput, ExternalPlayerInput, ExternalPlayerResult, ExternalPlayerResultContract
 - `FilenameEpisodeMatcher.kt`: FilenameEpisodeMatcher
+- `FrameRateHls.kt`: HlsMediaSegment, HlsMediaPlaylist, isHlsSource(), withFallbackVideoSize(), decodeInlineHlsPlaylist(), percentDecodeDataUriPayload(), looksLikeHlsPlaylistText(), fileStartsWithHlsPlaylist(), readPlaylistTextIfPlaylist(), fetchHttpRangeBytes(), +27
 - `FrameRateUtils.kt`: FrameRateUtils
 - `HevcDvRpuStripper.kt`: ExposedByteArrayOutputStream, HevcDvRpuStripper
 - `HevcHdr10PlusStripper.kt`: HevcHdr10PlusStripper
@@ -2101,6 +1144,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MovieStartupTrace.kt`: MovieSourceFailure, MovieStartupStep, MovieStartupTrace
 - `MovieStartupWorkers.kt`: MovieStartupWorkers
 - `OpenSubtitlesHasher.kt`: OpenSubtitlesHasher
+- `PgsPassthroughSubtitleParserFactory.kt`: PgsPassthroughSubtitleParserFactory, isPgs(), decodeRawPgs()
 - `PlaybackDeviceSupport.kt`: PlaybackDeviceSupport
 - `PlayerSessionTracker.kt`: PlayerSessionTracker
 - `QualityRules.kt`: LowQualityGroups, QualityRules, QualityRulesJson
@@ -2225,7 +1269,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileSyncService.kt`: ProfilePullFreshness, SetProfilePinResult, ProfileSyncService
 - `ProviderCredentialModels.kt`: ProviderCredentialIds, ProviderCredentialValue, ProviderCredentialSnapshot, shouldSeedProviderCredentials()
 - `ProviderCredentialSyncService.kt`: ProviderCredentialSyncService
-- `StartupSyncService.kt`: SurfacePullFreshness, StartupSyncService
+- `StartupSyncService.kt`: SurfacePullFreshness, evictDeletedContinueWatchingSnapshots(), StartupSyncService
 - `SyncClientIdentity.kt`: SyncClientIdentity, putSyncOriginClientId()
 - `WatchProgressSyncService.kt`: WatchProgressRemoteSyncResult, WatchProgressSyncService
 - `WatchStateMutationStore.kt`: WatchStateMutationStore
@@ -2267,7 +1311,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RewatchRunPosition.kt`: RewatchRunPosition
 - `TrackingDiagnosticIdentity.kt`: TrackingDiagnosticIdentity
-- `TrackingLibraryMembership.kt`: LOCAL_LIBRARY_LIST_KEY, TrackingMembershipRemovalImpact, TrackingMembershipRemovalConfirmation, TrackingMembershipApplyResult, TrackingMembershipMutationFailure, TrackingMembershipMutationException, dispatchTrackingMembershipChanges(), supportsMembershipFor(), toggleTrackingMembershipSelection(), mergeTrackingMembershipWithTabs()
+- `TrackingLibraryMembership.kt`: LOCAL_LIBRARY_ALL_KEY, LOCAL_LIBRARY_STATUS_GROUP, localLibraryStatusKey(), localLibraryStatusTabs, localLibraryListTabs, localLibraryMembership(), selectedLocalLibraryStatus(), TrackingMembershipRemovalImpact, TrackingMembershipRemovalConfirmation, TrackingMembershipApplyResult, +6
 - `TrackingLibraryProvider.kt`: LibraryMembershipLookup, libraryMembershipLookupOf(), TrackingLibraryProvider, TrackingLibraryProviderRegistry
 - `TrackingLibrarySorter.kt`: TrackingLibrarySorter
 - `TrackingListManager.kt`: TrackingListManagementCapabilities, TrackingListManager
@@ -2440,7 +1484,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/mediaserver
 
-- `ServerCatalog.kt`: ServerLibraryRef, catalogPreview(), ServerCatalog
+- `ServerCatalog.kt`: ServerDetailsLoadedEvent, ServerLibraryRef, catalogPreview(), ServerCatalog
 - `ServerMatcher.kt`: MatchRequest, LibraryIndex, verifiedTitleMatches(), ServerMatcher, datesCompatible(), catalogIds()
 - `ServerMessages.kt`: messageRes(), serverPlaybackMessageRes(), labelRes(), readableTranscodeReason()
 - `ServerModels.kt`: ServerMediaKind, domainType(), ServerLibrary, ServerConnection, ServerSession, ServerSignIn, ServerItemRef, ServerPlaybackTarget, ServerPage, ServerTitle, +14
@@ -2558,6 +1602,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GitHubContributorsRepository.kt`: GitHubContributor, GitHubContributorsRepository
 - `ImdbEpisodeRatingsRepository.kt`: ImdbEpisodeRatingsRepository
 - `LibraryRepositoryImpl.kt`: LibraryRepositoryImpl
+- `LibraryStatusAutomation.kt`: LibraryStatusAutomation
 - `MDBListRepository.kt`: MDBListRepository
 - `MemberAccessRepository.kt`: MemberAccessStaleAfterMs, MemberAccessRepository, shouldRefreshMemberAccess(), memberAccessRetryDelayMs(), resolveMemberAccess()
 - `MembershipOverviewRepository.kt`: MembershipOverviewRepository
@@ -2577,7 +1622,8 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktAuthService.kt`: TraktTokenPollResult, TraktAuthService
 - `TraktCommentsService.kt`: TraktCommentsType, ResolvedCommentsTarget, TraktCommentsPage, TraktCommentsService, filterDisplayableComments(), containsInlineSpoilers(), stripInlineSpoilerMarkup(), toTraktPathId(), toBestCommentsPathId()
 - `TraktEpisodeMapping.kt`: EpisodeMappingEntry, parseEpisodeAiredAtMs(), remapEpisodeByTitleOrIndex(), reverseRemapEpisodeByTitleOrIndex(), hasSameSeasonStructure(), hasSameSeasonNumbers()
-- `TraktEpisodeMappingService.kt`: AddonEpisodeResolution, TraktEpisodeMappingService
+- `TraktEpisodeMappingService.kt`: TraktEpisodeResolution, AddonEpisodeResolution, TraktEpisodeMappingService
+- `TraktEpisodeMappingStorage.kt`: TraktEpisodeMappingStorage, AndroidTraktEpisodeMappingStorage
 - `TraktIdUtils.kt`: ParsedContentIds, parseContentIds(), normalizeContentId(), toTraktPathId(), extractYear(), parseIsoToMillis(), toTraktIds(), hasAnyId(), isTraktCompatibleId(), resolveEffectiveContentId()
 - `TraktLibraryService.kt`: TraktLibraryService
 - `TraktRelatedService.kt`: TraktRelatedType, ResolvedRelatedTarget, TraktRelatedService, toTraktPathId(), toBestRelatedPathId()
@@ -2693,9 +1739,10 @@ shared helpers: `docs/HELPERS.md`.
 - `FolderViewMode.kt`: FolderViewMode
 - `HomeLayout.kt`: HomeLayout
 - `ImdbRatingVisibility.kt`: HomeImdbRatingsVisibility, DetailImdbRatingsVisibility
-- `LibraryListTabLocalization.kt`: localizedMembershipTitle(), localizedTitle()
+- `LibraryListTabLocalization.kt`: trackingSourceTitle(), localizedTitle(), titleRes, libraryToggleMessage()
 - `LibraryModels.kt`: LibraryEntry, LibrarySourceMode, LibraryListPrivacy, LibraryListTab, ListMembershipSnapshot, ListMembershipChanges, LibraryEntryInput
-- `LibrarySyncModels.kt`: LibrarySyncKey, LibraryDeltaEvent, LibrarySyncState, LibrarySnapshotApplyResult, LibraryDeltaApplyResult, toLibrarySyncKey(), librarySyncIdentity()
+- `LibraryStatusRules.kt`: LibraryStatusChange, LibraryStatusRules
+- `LibrarySyncModels.kt`: LIBRARY_SNAPSHOT_VERSION, LibrarySyncKey, LibraryDeltaEvent, LibrarySyncState, LibrarySnapshotApplyResult, LibraryDeltaApplyResult, toLibrarySyncKey(), librarySyncIdentity()
 - `LibrarySyncReducer.kt`: LibrarySyncReducer
 - `MDBListRatings.kt`: MDBListRatings, RottenTomatoesStatus, MDBListRatingsResult
 - `MDBListSettings.kt`: MDBListSettings
@@ -2737,11 +1784,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
+- `AppIconSplash.kt`: AppIconSplash
 
 ## tv/livetv/branding
 
 - `IptvIconActivities.kt`: IptvIconDefault, IptvIconArcticBlue, IptvIconEmerald, IptvIconRoseGold, IptvIconCopper, IptvIconGraphite
-- `IptvIconResources.kt`: IptvIconResources, IptvIconToggle()
 - `LiveTvBranding.kt`: LiveTvBranding
 
 ## tv/livetv/calendar
@@ -3165,6 +2212,12 @@ shared helpers: `docs/HELPERS.md`.
 - `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
 
+## tv/music
+
+- `MusicArtColors.kt`: MusicArtColors
+- `MusicLook.kt`: MusicLook
+- `MusicNowPlayingCard.kt`: MusicNowPlayingCard(), MusicTopBarReserveWithCard, MusicTopBarReserve
+
 ## tv/settings/sharing
 
 - `SettingsSharing.kt`: SharingCategory, SharingField, SharingScope, SharingRules, SharingJson, SharingProfile, SharingCopyPreview, SharingValues, SharingCopy
@@ -3187,13 +2240,13 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/components
 
 - `AutoResizeText.kt`: AutoResizeText()
-- `AutoScrollingText.kt`: AutoScrollingText()
+- `AutoScrollingText.kt`: FixedMotionDurationScale, AutoScrollingText()
 - `AvatarPickerGrid.kt`: AvatarPickerGrid()
 - `BackgroundTrailerLayer.kt`: BackgroundTrailerLayer(), BackgroundTrailerRequestEffect()
 - `BrandWordmark.kt`: BrandWordmark()
 - `CardDepthEffect.kt`: LocalCardDepthStyle, nuvioCardDepth(), cardDepthVisual()
 - `CatalogRowSection.kt`: CatalogRowSection()
-- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow()
+- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow(), artworkColor()
 - `CollectionFolderCardMedia.kt`: collectionFolderCardImageUrl(), rememberCollectionFolderCover(), TextFolderCardFace()
 - `CollectionRowSection.kt`: CollectionRowSection()
 - `ContentCard.kt`: ContentCard()
@@ -3209,9 +2262,11 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroCarousel.kt`: resolveHeroActiveIndex(), resolveHeroNextIndex(), HeroCarousel(), HeroCarouselBackdrop()
 - `HeroMetaBadges.kt`: heroAgeRatingBadgeText(), rememberHeroStatusBadgeText(), HeroAgeRatingStatusBadges(), HeroCombinedMetaBadge(), HeroMetaBadge()
 - `ImdbRatingSourceLabel.kt`: ImdbRatingSourceLabel()
+- `LaunchAnimation.kt`: LaunchAnimationState, LaunchAnimation()
+- `LaunchAnimationPlayer.kt`: LaunchAnimationPlayer
 - `LayoutPreviewAnimation.kt`: ClassicLayoutPreview(), GridLayoutPreview(), ModernLayoutPreview(), CardCwStylePreview(), WideCwStylePreview(), PosterCwStylePreview()
 - `LibraryMarker.kt`: LocalLibraryMembershipLookup, LibraryMarker()
-- `LightweightCard.kt`: LightweightCard()
+- `LightweightCard.kt`: LightweightCard(), LightweightBoxCard()
 - `LoadingIndicator.kt`: LoadingIndicator()
 - `MDBListRatingsRow.kt`: MDBListRatingsRow()
 - `MemberBrandWordmark.kt`: MemberBadgeGradientAngleDegrees, MemberBadgeGradientWidthMultiplier, MemberBadgeSweepHalfDurationMs, MemberBadgeStyle, badgeStyle(), MemberBrandWordmark(), rememberMemberBadgeGradientBrush()
@@ -3245,8 +2300,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/components/posteroptions
 
+- `PosterListPickerDialog.kt`: PosterListPickerDialog()
 - `PosterOptionsController.kt`: PosterOptionsController
-- `PosterOptionsDialog.kt`: PosterOptionsDialog(), PosterListPickerDialog(), PosterOptionsHost(), TrackingRemovalConfirmationDialog()
+- `PosterOptionsDialog.kt`: PosterOptionsDialog(), PosterOptionsHost(), TrackingRemovalConfirmationDialog()
 - `PosterOptionsState.kt`: PosterOptionsState
 - `PosterOptionsViewModel.kt`: PosterOptionsViewModel
 
@@ -3258,9 +2314,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuvioNavHost.kt`: NuvioNavHost(), playDownload()
+- `NuvioNavDetailRoute.kt`: detailDestination()
+- `NuvioNavHost.kt`: youtubePlayerRoute(), NuvioNavHost(), playDownload()
+- `NuvioNavPlayerRoute.kt`: playerDestination()
+- `NuvioNavStreamRoute.kt`: streamDestination()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
-- `Screen.kt`: Screen, catalogDownloadRoute()
+- `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()
 - `SourceSelectionRestorePolicy.kt`: SOURCE_SELECTION_RESTORE_STATE_KEY, shouldArmSourceSelectionRestore(), sourceSelectionRestoreTarget()
 
@@ -3291,7 +2350,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/addon
 
 - `AddonManagementAccess.kt`: AddonManagementAccess
-- `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), addonManagerFocusRestorer(), AddonManagerScreen()
+- `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), AddonManagerScreen()
 - `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
 - `CatalogOrderScreen.kt`: CatalogOrderScreen()
@@ -3349,6 +2408,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CompanyLogosSection.kt`: CompanyLogosSection()
 - `DateFormat.kt`: formatReleaseDate()
 - `DetailEpisodeShuffle.kt`: applyDetailShuffle(), resolveHeroPlaybackVideo()
+- `DetailEpisodeSources.kt`: ProfileScoped, DetailEpisodeSources
 - `DetailRowWindowAnchor.kt`: previewRowLazyKey(), keepDetailRowWindow()
 - `EpisodeDownloadChooser.kt`: EpisodeDownloadChooser()
 - `EpisodeOptionsOverlay.kt`: EpisodeOptionsOverlay(), episodeStepForKey(), adjacentEpisode(), shouldShowEpisodeOverlayBackdrop(), shouldBlurEpisodeOverlayBackdrop(), episodeOverlayBackdropUrl(), episodeOverlayBackdropDecodeSize(), episodeOverlayBackdropMemoryCacheKey(), episodeOverlayBackdropRequest(), upgradeTmdbImageUrl()
@@ -3362,7 +2422,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MetaDetailsScreen.kt`: RestoreTarget, DetailTapScroll, RAPID_DOWN_TAP_MS, LEFT_GRADIENT_FADE_FRACTION, MetaDetailsScreen()
 - `MetaDetailsSessionState.kt`: MetaDetailsSessionState
 - `MetaDetailsUiState.kt`: MoreLikeThisSource, CommentsMode, MetaDetailsUiState, MetaDetailsEvent
-- `MetaDetailsViewModel.kt`: TAG, shouldContinueTrailerInBackgroundOnBack(), MetaDetailsViewModel
+- `MetaDetailsViewModel.kt`: TAG, shouldContinueTrailerInBackgroundOnBack(), SeasonSelectionMode, MetaDetailsViewModel
 - `MoreLikeThisSection.kt`: MoreLikeThisSection()
 - `NextToWatchProgress.kt`: resolveNextToWatchLatestProgress()
 - `RatingActionButton.kt`: RatingActionButton()
@@ -3370,6 +2430,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RatingStars.kt`: RatingStars()
 - `RatingViewModel.kt`: RatingResult, RatingViewModel, rememberRatingState(), ratingReference()
 - `RewatchRunEpisodeSelection.kt`: RewatchPlayAction, playActionFor(), nextEpisodeAfterRun()
+- `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
 
@@ -3385,27 +2446,30 @@ shared helpers: `docs/HELPERS.md`.
 - `ContinueWatchingRewatchClosePolicy.kt`: shouldHoldContinueWatchingDuringRewatchClose()
 - `GridHomeContent.kt`: GridHomeContent()
 - `HeroBackdropState.kt`: HeroBackdropState
+- `HomeCatalogPrefetcher.kt`: HOME_EAGER_CATALOG_COUNT, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
 - `HomeEpisodeShuffle.kt`: HomeShuffleRefresh, createShuffleHomeState(), applyHomeShuffle()
 - `HomeLibraryPremieres.kt`: libraryPremiereCards(), withPremiereEnrichment(), LibraryPremiereOverlay, nextLibraryPremiereChangeMs(), applyLibraryPremieres(), normalizePremiereName(), libraryPremiereCardsFlow(), observeLibraryPremiereRefresh(), refreshLibraryPremieresIfStale()
 - `HomeScreen.kt`: LocalHomeContinueWatchingDownload, HomeScreen()
 - `HomeScreenFocusState.kt`: HomeScreenFocusState
 - `HomeUiState.kt`: HomeUiState, ContinueWatchingItem, shuffleFocusKey, opensDetails(), NextUpInfo, HomeRow, GridItem, HomeEvent, canMarkWatched(), toCompletedProgress(), +1
 - `HomeViewModel.kt`: HomeViewModel
-- `HomeViewModelCatalogPipeline.kt`: observeCollectionsPipeline(), observeLiveRowsPipeline(), loadHomeCatalogOrderPreferencePipeline(), loadFollowAddonsOrderPipeline(), loadDisabledHomeCatalogPreferencePipeline(), loadCustomCatalogTitlesPipeline(), observeTmdbSettingsPipeline(), observeInstalledAddonsPipeline(), loadAllCatalogsPipeline(), loadHeroCatalogsPipeline(), +7
-- `HomeViewModelCatalogUtils.kt`: catalogKey(), buildHomeCatalogLoadSignature(), registerCatalogLoadJob(), cancelInFlightCatalogLoads(), hasAnyCatalogRows(), isCatalogOrderEmpty(), hasCatalogOrderEntries(), readCatalogRow(), replaceCatalogRow(), updateCatalogRow(), +14
+- `HomeViewModelCatalogPipeline.kt`: observeCollectionsPipeline(), observeLiveRowsPipeline(), loadHomeCatalogOrderPreferencePipeline(), loadFollowAddonsOrderPipeline(), loadDisabledHomeCatalogPreferencePipeline(), loadCustomCatalogTitlesPipeline(), observeTmdbSettingsPipeline(), observeInstalledAddonsPipeline(), loadAllCatalogsPipeline(), releaseStartupFlushHoldAndFlush(), +8
+- `HomeViewModelCatalogUtils.kt`: catalogKey(), buildHomeCatalogLoadSignature(), registerCatalogLoadJob(), cancelInFlightCatalogLoads(), hasAnyCatalogRows(), hasRenderableCatalogRows(), isCatalogOrderEmpty(), hasCatalogOrderEntries(), readCatalogRow(), replaceCatalogRow(), +19
 - `HomeViewModelContinueWatching.kt`: CW_MAX_RECENT_PROGRESS_ITEMS, CW_MAX_NEXT_UP_LOOKUPS, CW_MAX_NEXT_UP_CONCURRENCY, CW_MAX_ENRICHMENT_CONCURRENCY, CW_PROGRESS_DEBOUNCE_MS, ProgressSnapshot, ContinueWatchingSettingsSnapshot, CwDebugSession, deduplicateInProgress(), shouldTreatAsInProgressForContinueWatching(), +5
 - `HomeViewModelLibraryActions.kt`: observeLibraryState(), refreshPosterLibraryStatus(), togglePosterLibrary(), openPosterListPicker(), togglePosterListPickerMembership(), savePosterListPickerMembership(), confirmPosterListPickerRemoval(), cancelPosterListPickerRemoval(), dismissPosterListPicker(), togglePosterMovieWatched(), +1
 - `HomeViewModelLiveTv.kt`
-- `HomeViewModelMdbListBatchPrefetch.kt`: onFocusedRowChangedForMdbBatch(), onCatalogRowItemsChanged()
-- `HomeViewModelPresentationPipeline.kt`: observeLayoutPreferencesPipeline(), observeModernHomePresentationPipeline(), observeExternalMetaPrefetchPreferencePipeline(), requestTrailerPreviewPipeline(), findVodCard(), onItemFocusPipeline(), preloadAdjacentItemPipeline(), updateCatalogItemMdbListRatings(), updateCatalogItemImdbRating(), enrichHeroItemsPipeline(), +2
+- `HomeViewModelMdbListBatchPrefetch.kt`: onFocusedRowChangedForMdbBatch(), onCatalogRowItemsChanged(), batchFetchRatingsForRowAndNext(), batchFetchRatingsForItems()
+- `HomeViewModelPresentationPipeline.kt`: observeLayoutPreferencesPipeline(), observeModernHomePresentationPipeline(), observeExternalMetaPrefetchPreferencePipeline(), requestTrailerPreviewPipeline(), findVodCard(), onItemFocusPipeline(), preloadAdjacentItemPipeline(), updateCatalogItemsMdbListRatingsBatch(), updateCatalogItemImdbRating(), enrichHeroItemsPipeline(), +2
 - `ModernHomeContent.kt`: ModernHomeContent()
-- `ModernHomeHero.kt`: ModernHeroScene(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), HeroTitleBlock(), HOME_HERO_TRAILER_OWNER
-- `ModernHomeModels.kt`: YEAR_REGEX, MODERN_HERO_TEXT_WIDTH_FRACTION, MODERN_HERO_MEDIA_WIDTH_FRACTION, MODERN_TRAILER_OVERSCAN_ZOOM, MODERN_HERO_FOCUS_DEBOUNCE_MS, MODERN_ROW_HEADER_FOCUS_INSET, MODERN_CONTINUE_WATCHING_ROW_KEY, MODERN_YOUTUBE_ROW_KEY, MODERN_UPCOMING_ROW_KEY, MODERN_LANDSCAPE_LOGO_GRADIENT, +33
+- `ModernHomeHero.kt`: HeroBackdropSlotPlan, planHeroBackdropSlotTransition(), HeroBackdropSlotLoadState, isHeroBackdropReadyForTrailerRelease(), HeroBackdropSlotController, ModernHeroScene(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), HeroTitleBlock(), HOME_HERO_TRAILER_OWNER
+- `ModernHomeModels.kt`: YEAR_REGEX, MODERN_HERO_TEXT_WIDTH_FRACTION, MODERN_HERO_MEDIA_WIDTH_FRACTION, MODERN_TRAILER_OVERSCAN_ZOOM, MODERN_HERO_FOCUS_DEBOUNCE_MS, MODERN_ROW_HEADER_FOCUS_INSET, MODERN_CONTINUE_WATCHING_ROW_KEY, MODERN_YOUTUBE_ROW_KEY, MODERN_UPCOMING_ROW_KEY, MODERN_LANDSCAPE_LOGO_GRADIENT, +34
 - `ModernHomePlaceholderShimmer.kt`: showsPlaceholderShimmer()
 - `ModernHomePresentation.kt`: ModernHomePresentationInput, buildModernHomePresentation(), buildCarouselRowLookups()
 - `ModernHomeRows.kt`: MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS, LocalVerticalRowsScrolling, LocalFastScrollActive, ModernRowSection()
 - `ModernHomeRowsList.kt`: ModernHomeRowsList()
+- `ModernHomeStores.kt`: CardEnrichedArt, EnrichedCardArtStore, TargetFocusStore, FocusTargetClaimEffect(), rememberIsFocusTarget(), PLACEHOLDER_SHIMMER_DURATION_NANOS, PLACEHOLDER_SHIMMER_PARKED_OFFSET, computePlaceholderShimmerOffset(), PlaceholderShimmerClock, SharedPlaceholderShimmerDriver(), +1
 - `RewatchRunNextUpSeeds.kt`: SERIES_CONTENT_TYPE, applyRewatchRunPositions(), mergeOptimisticRewatchRuns(), changedRewatchRunKeys(), accountCaughtUpWithOptimisticRun(), isAtOrPast(), withoutLiveRewatchDismissals(), runsLeadingTheirSeries(), isRewatchRunCard()
+- `SetupCompileCover.kt`: SetupCompileCover()
 - `SimklContinueWatchingDiagnostics.kt`: SimklCwDiagnosticOrigin, SimklCwDiagnosticFinding, SimklCwDiagnosticItemKind, SimklCwDiagnosticEpisode, SimklCwDisplayDiagnosticRecord, SimklCwDisplayDiagnosticReport, buildSimklCwDisplayDiagnosticReport(), SimklContinueWatchingDisplayLogger, logSimklAsyncNextUpResolution()
 
 ## tv/ui/screens/library
@@ -3511,7 +2575,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeController.kt`: PlayerRuntimeController, beginSwitchTraceSession(), logSwitchTrace()
 - `PlayerRuntimeControllerAfrPreflight.kt`: AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS, AFR_PREFLIGHT_NEXTLIB_TIMEOUT_MS, AFR_PREFLIGHT_FALLBACK_TIMEOUT_MS, AFR_PREFLIGHT_TOTAL_TIMEOUT_MS, AFR_PREFLIGHT_MIN_STAGE_MS, cancelAfrPreflight(), runAfrPreflightIfEnabled()
 - `PlayerRuntimeControllerAudioDelayRoutes.kt`: BluetoothRoutePlaybackAction, decideBluetoothRoutePlaybackAction(), MpvBluetoothAudioPolicy, audioDelayMsToSeconds(), applyStoredAudioDelayForCurrentRouteIfEnabled(), persistAudioDelayForCurrentRoute(), registerAudioDelayRouteCallback(), unregisterAudioDelayRouteCallback(), applyBluetoothAudioRouteInPlace(), applyMpvBluetoothAudioRouteInPlace()
-- `PlayerRuntimeControllerAutomaticSubtitleSync.kt`: autoSyncExtractorsFactory(), prefetchAutoSyncIndex(), runSelectedAutomaticSubtitleSync(), cancelAutomaticSubtitleSync(), maybeRunAutomaticSubtitleSync()
+- `PlayerRuntimeControllerAutomaticSubtitleSync.kt`: autoSyncExtractorsFactory(), prefetchAutoSyncIndex(), runSelectedAutomaticSubtitleSync(), cancelAutomaticSubtitleSync(), invalidateAutomaticSubtitleSyncUserIntent(), invalidateAutomaticSubtitleSyncPlayback(), maybeRunAutomaticSubtitleSync(), isLibassAddonSubtitle()
 - `PlayerRuntimeControllerBdavAutoSync.kt`: configureBdavAutoSync(), BdavAutoSyncSources
 - `PlayerRuntimeControllerChapters.kt`: shouldReadMpvChapters(), refreshMpvChapters(), seekToChapter(), showChaptersPanel(), dismissChaptersPanel(), loadExoChapters(), recomputeChapterSkipIntervalsIfNeeded(), clearChapterSkipState(), setExternalChapters()
 - `PlayerRuntimeControllerDiscTitles.kt`: showDiscTitles(), resetDiscTitles(), isPlayingDiscExtra(), isPlayingDiscExtra, loadDiscTitleLanguages(), returnToDiscFeature(), returnToFeatureAfterExtraFailure(), returnToFeatureAfterExtraEnded(), selectDiscTitle()
@@ -3535,6 +2599,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()
 - `PlayerRuntimeControllerStreams.kt`: isReadyForDebridPreparation(), streamFilenameFromUrl(), recordDistinctPluginPlay(), handleStreamRedirect(), switchToSourceStream(), switchToEpisodeStream(), resolveYouTubeStream(), resolveDirectDebridStreamIfNeeded()
 - `PlayerRuntimeControllerStyledSubtitles.kt`: presentExoCues(), refreshStyledSubtitles(), syncMpvStyledSubtitles()
+- `PlayerRuntimeControllerSubtitleSyncPanel.kt`: AutoSyncOverride, SubtitleSyncAction, SubtitleSyncPanelState, SubtitleBeforeToggleOff, subtitleSyncActions(), usesLibassAutoSync(), openSubtitleSyncPanel(), applySubtitleSyncAction(), selectInternalSubtitleByUser(), disableSubtitlesByUser(), +2
 - `PlayerRuntimeControllerSubtitleTiming.kt`: subtitleHttpClient, subtitleUnvalidatedTlsHttpClient, showSubtitleTimingDialog(), dismissSubtitleTimingDialog(), captureSubtitleAutoSyncTime(), applySubtitleAutoSyncCue(), reloadSubtitleAutoSyncCues(), resetSubtitleAutoSyncState(), downloadSubtitleBody(), playingSubtitleEpisode(), +10
 - `PlayerRuntimeControllerTorrent.kt`: startTorrentStream(), stopTorrentStream(), observeTorrentState(), launchTorrentSourceStream()
 - `PlayerRuntimeControllerTrackSelection.kt`: filterEpisodeStreamsByAddon(), showControlsTemporarily(), showSeekOverlayTemporarily(), selectAudioTrack(), rememberAudioSelection(), applyAddonSubtitleOverride(), applyAddonSubtitleOverrideByLanguage(), selectSubtitleTrack(), rememberInternalSubtitleSelection(), disableSubtitles(), +12
@@ -3544,7 +2609,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerScrobblePolicy.kt`: trackingActionForNonPlayingState(), shouldSendPauseScrobble(), shouldSendStopScrobble(), isSessionlessStop(), shouldSendStartAboveCompletionBar()
 - `PlayerScrubRates.kt`: PlayerScrubRates
 - `PlayerSeekThumbs.kt`: PlayerSeekThumbsHook(), isHls(), isSegmented()
-- `PlayerSidecarSubtitles.kt`: canAttachAddonSubtitleViaSidecar(), isSidecarAddonSubtitleActive(), bindExoSubtitleView(), stopSidecarAddonSubtitle(), startSidecarAddonSubtitle(), currentSidecarGenerationFor(), commitPreparedSidecarSubtitle(), renderSidecarCuesAtCurrentPosition(), SidecarParseResult, parseSidecarTimedCuesRobust(), +3
+- `PlayerSidecarSubtitles.kt`: canAttachAddonSubtitleViaSidecar(), canAttachAddonSubtitleViaLibass(), startLibassAddonSubtitle(), stopLibassAddonSubtitle(), isSidecarAddonSubtitleActive(), bindExoSubtitleView(), stopSidecarAddonSubtitle(), startSidecarAddonSubtitle(), currentSidecarGenerationFor(), commitPreparedSidecarSubtitle(), +7
 - `PlayerStallWatchdogPolicy.kt`: PlayerStallWatchdogPolicy
 - `PlayerStartupLoadingPolicy.kt`: PlayerStartupLoadingPolicy
 - `PlayerStartupPlaybackPolicy.kt`: PlayerStartupPlaybackPolicy
@@ -3553,6 +2618,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSubtitleCueParser.kt`: PlayerSubtitleCueParser
 - `PlayerSubtitleDataSource.kt`: SubtitleRoute, SubtitleRequestTarget, subtitleRequestTarget(), subtitleRouteRequest(), SubtitleRoutingDataSourceFactory
 - `PlayerSubtitleRtlFix.kt`: PlayerSubtitleRtlFix
+- `PlayerSubtitleRtlStats.kt`: PlayerSubtitleRtlStats
 - `PlayerSubtitleUtils.kt`: PlayerSubtitleUtils
 - `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, TrackRole, +9
 - `PlayerViewModel.kt`: PlayerViewModel
@@ -3564,6 +2630,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PostPlayRecommendationPlayerWindow.kt`: PostPlayRecommendationPlayerWindow()
 - `PostPlayRecommendationState.kt`: PostPlayRecommendation, PostPlayRecommendationUiState, returnToPlayer(), blocksPostPlayRecommendation(), POST_PLAY_RECOMMENDATION_PREFETCH_PROGRESS, POST_PLAY_RECOMMENDATION_PREFETCH_REMAINING_MS, POST_PLAY_RECOMMENDATION_TRAILER_COUNTDOWN_SECONDS, POST_PLAY_RECOMMENDATION_TRANSITION_MS, shouldPrefetchPostPlayRecommendation(), postPlayRecommendationCountdownSeconds(), +4
 - `PostPlayRecommendationTiming.kt`: postPlayRecommendationPrefetchProgress(), shouldShowPostPlayRecommendation()
+- `RedirectPinningDataSource.kt`: RedirectPinningDataSource
 - `RewrappableExtractor.kt`: RewrappableExtractor, replaceInnermostExtractor()
 - `SafeMediaSessionPlayer.kt`: SafeMediaSessionPlayer
 - `SkipIntroButton.kt`: SkipIntroButton()
@@ -3587,6 +2654,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSelectionOverlay.kt`: SubtitleOffLanguageKey, SubtitleUnknownLanguageKey, SubtitleFocusTag, RailFadeDurationMs, SubtitleSelectionOverlay(), scrollItemIntoView()
 - `SubtitleStyleRailCards.kt`: SubtitleFontStyleCard(), SubtitleBackgroundStyleCard(), SubtitleShadowStyleCard()
 - `SubtitleStyleSidePanel.kt`: SubtitleStyleSidePanel()
+- `SubtitleSyncSidePanel.kt`: SubtitleSyncSidePanel()
 - `SubtitleTimingDialog.kt`: SubtitleTimingDialog(), subtitleCueListItemKey(), selectAutoSyncVisibleCues()
 - `TorrentOverlay.kt`: TorrentOverlay()
 - `Vc1VideoFormatHeuristics.kt`: Vc1VideoFormatHeuristics
@@ -3635,21 +2703,25 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncDelayPreflight.kt`: AutoSyncDelayPreflight
 - `AutoSyncExtractorsFactory.kt`: AutoSyncExtractorsFactory
 - `AutoSyncLibassSubtitles.kt`: AutoSyncLibassSubtitles, RetimedAssSubtitleParser
+- `AutoSyncLocalAlignment.kt`: AutoSyncLocalAlignment
+- `AutoSyncModels.kt`: AutoSyncSearchDiagnostics, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
 - `AutoSyncNoFitTracker.kt`: AutoSyncNoFitTracker
 - `AutoSyncPlayerContracts.kt`: AutoSyncSubtitleCandidate, AutoSyncPlayerController
 - `AutoSyncPreferences.kt`: AutoSyncPreferences
+- `AutoSyncProgressivePolicy.kt`: AutoSyncSubtitleKey, AutoSyncContentDigest, AutoSyncProgressiveProposal, AutoSyncProposalSignature, AutoSyncUpgradeDecision, AutoSyncFinalStatus, AutoSyncProgressivePolicy
+- `AutoSyncProgressiveSession.kt`: AutoSyncProgressiveMetrics, AutoSyncSessionSummary, AutoSyncProgressiveSession
 - `AutoSyncReferenceConsistency.kt`: AutoSyncReferenceConsistency
 - `AutoSyncRunPolicy.kt`: AutoSyncCandidateScope, searchAfterSelectedFailed(), decideAutoSyncStart(), AutoSyncStartAction, alternativeCandidates(), usesAlternativeProvider, shouldRestoreOriginalSubtitle()
 - `AutoSyncSampledReferenceAligner.kt`: AutoSyncSampledReferenceAligner
 - `AutoSyncSdhCueFilter.kt`: AutoSyncSdhCueFilter
-- `AutoSyncSidecarBridge.kt`: applyAutoSyncSidecarTimeline(), replaceAutoSyncSidecarSubtitle()
+- `AutoSyncSidecarBridge.kt`: PreparedAutoSyncSidecar, prepareAutoSyncSidecar(), commitAutoSyncSidecar()
 - `AutoSyncSubtitleCueParser.kt`: AutoSyncSubtitleCueParser
 - `AutoSyncSubtitleHttp.kt`: AutoSyncSubtitleHttp, AutoSyncRawHttpResponse
 - `AutoSyncSubtitleTextRetimer.kt`: AutoSyncSubtitleTextRetimer
-- `AutoSyncSyncedLabel.kt`: AutoSyncState, AutoSyncSyncedSubtitle, AutoSyncedChip(), AutoSyncStatusIndicator()
-- `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
+- `AutoSyncSyncedLabel.kt`: AutoSyncState, AutoSyncVia, AutoSyncSegment, AutoSyncDetails, toAutoSyncDetails(), AutoSyncSyncedSubtitle, AutoSyncedChip(), AutoSyncStatusIndicator()
+- `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimingEdit, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
 - `AutoSyncTimelineTimeMapper.kt`: AutoSyncTimelineTimeMapper
-- `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
+- `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
 
@@ -3683,6 +2755,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsContent()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
 - `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, bannerResource, localizedName()
+- `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AudioSyncSettingsItems.kt`: audioSyncSettingsItems()
 - `AutoSyncSettingsItems.kt`: autoSyncSettingsItems()
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
@@ -3777,13 +2850,17 @@ shared helpers: `docs/HELPERS.md`.
 - `UsenetDiagnosticsCard.kt`: usenetDiagnosticsCardItems(), UsenetDiagnosticsCard()
 - `UsenetFilterDialogs.kt`: UsenetFiltersDialog(), UsenetSortPriorityDialog()
 - `UsenetProviderTuneDialog.kt`: ProviderTuneDialog()
-- `UsenetSettingsCard.kt`: UsenetSettingsCard()
+- `UsenetSettingsCard.kt`: UsenetSettingsCard(), UserAgentEditor()
 - `UsenetSettingsScreen.kt`: UsenetSettingsSection, UsenetSettingsContent(), UsenetSettingsSection()
 - `UsenetSourcesCard.kt`: UsenetSourcesCard(), SourceField()
 - `UsenetSourcesViewModel.kt`: UsenetSourcesUiState, UsenetPhoneSetupUiState, ProviderTuneUi, IndexerStatsUi, ProviderStatsUi, UsenetStatsUi, UsenetSourcesViewModel
 - `UsenetStatsCard.kt`: usenetStatsCardItems(), SearchYield, searchYield(), averageResponseMs(), completion(), averageFirstByteMs(), StatsBarSource, StatsBar, statsBars()
 - `VpnOpenedFile.kt`: VpnOpenedFile
 - `VpnSettingsContent.kt`: VpnSettingsContent()
+
+## tv/ui/screens/setup
+
+- `PreflightChecklist.kt`: PreflightChecklist()
 
 ## tv/ui/screens/stream
 
@@ -3828,6 +2905,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DrawerFocusRequesters.kt`: syncRouteMap(), rememberDrawerItemFocusRequesters()
 - `GenreLabelFormatter.kt`: localizedGenreLabel()
 - `HeroMetadataFormatter.kt`: formatHeroRuntime()
+- `ImeTeardownKeyBypass.kt`: ImeTeardownKeyBypass, imeTeardownKeyBypass()
 - `LanguageUtils.kt`: localizeEpisodeTitle(), LANGUAGE_DISPLAY_OVERRIDES, LANGUAGE_OVERRIDES, LANGUAGE_NAME_ALIASES, resolveLanguageNameAlias(), languageCodeToName()
 - `LayoutDirectionUtils.kt`: isRtlLayout(), towardEnd()
 - `LongPressKeyTracker.kt`: rememberLongPressKeyTracker(), LongPressKeyTracker

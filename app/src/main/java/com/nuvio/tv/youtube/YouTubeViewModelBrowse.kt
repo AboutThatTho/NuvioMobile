@@ -99,7 +99,7 @@ fun YouTubeViewModel.refreshNow() {
     lastFeedLoadedAt = 0L
     viewModelScope.launch {
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { service.refreshCacheIfNeeded() }
+            runCatching { service.warmUpCacheIfNeeded() }
         }
         selectTab(current.tab)
     }

@@ -8,7 +8,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -72,7 +71,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -307,21 +305,16 @@ fun YouTubeScreen(
                     if (YouTubeSettings.showClock(appContext) && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No clock on a phone
                         HeaderClock(Modifier.align(Alignment.CenterStart))
                     }
-                    // The OneTube tile and page name sit dead centre, whatever is either side.
+                    // The page name sits dead centre, whatever is either side.
                     Row(
                         Modifier
-                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // The mark at the start on a phone
+                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // At the start on a phone
                             .widthIn(max = if (searchExpanded) 220.dp else 320.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Image(
-                            painter = painterResource(R.drawable.onetube_mark_red),
-                            contentDescription = null,
-                            modifier = Modifier.size(36.dp)
-                        )
-                        if (!com.nuvio.tv.mobile.rememberIsMobileView() || state.subTitle != null) Text( // Just the mark on a phone
-                            state.subTitle ?: "OneTube",
+                        Text(
+                            state.subTitle ?: "nuTube",
                             color = Color.White,
                             fontSize = 26.sp,
                             fontWeight = FontWeight.ExtraBold,
