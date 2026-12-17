@@ -13,6 +13,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +49,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.thor.ThorLinkTv
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 /**
  * Channel surfing inside the player, like a cable box: up/down (or CH+/CH-) changes channel when the player's
@@ -60,6 +63,20 @@ object LiveZap {
     val preview = MutableStateFlow<LiveChannel?>(null)
     val bannerVisible = MutableStateFlow(false)
     val listOpen = MutableStateFlow(false)
+
+    /** The Quick Switch strip: favourites and recent channels to flick through without tuning. */
+    val stripOpen = MutableStateFlow(false)
+    val stripItems = MutableStateFlow<List<LiveChannel>>(emptyList())
+    val stripIndex = MutableStateFlow(0)
+    /** A switch that failed: the channel that wouldn't play, and the one to go back to. */
+    val failed = MutableStateFlow<Pair<LiveChannel, LiveChannel>?>(null)
+    private val quick = QuickSwitch()
+    /** Tunes asked for, for the tests' "no tune while browsing" check. */
+    @Volatile var tunes = 0; private set
+    private var lastGood: LiveChannel? = null
+    private var swallowUp: Int? = null
+    private var watchJob: kotlinx.coroutines.Job? = null
+    private val hideStrip = Runnable { closeStrip() }
 
     private var list: List<LiveChannel> = emptyList()
     private var previous: LiveChannel? = null
@@ -87,6 +104,21 @@ object LiveZap {
             current.value = null
             listOpen.value = false
             bannerVisible.value = false
+            closeStrip()
+            return
+        }
+        // Follow the player: remember the last channel that played, and offer it back if a switch fails.
+        watchJob?.cancel()
+        val vm = ThorLinkTv.openPlayer ?: return
+        watchJob = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main.immediate).launch {
+            vm.controller.uiState.collect { ui ->
+                val c = current.value ?: return@collect
+                if (ui.isPlaying && !ui.isBuffering) { lastGood = c; if (failed.value?.first == c) failed.value = null }
+                else if (ui.error != null) {
+                    val back = lastGood
+                    if (back != null && back.key != c.key && failed.value?.first != c) { failed.value = c to back; closeStrip() }
+                }
+            }
         }
     }
 
@@ -96,6 +128,65 @@ object LiveZap {
         current.value = null
         listOpen.value = false
         bannerVisible.value = false
+        closeStrip()
+        failed.value = null
+        watchJob?.cancel()
+    }
+
+    // ---------------------------------------------------------------- Quick Switch
+
+    /** Opens the strip over the playing channel. Nothing tunes until OK. */
+    fun openStrip(): Boolean {
+        val channels = channelList()
+        val byKey = channels.associateBy { it.key }
+        val favs = channels.filter { LiveRepository.isFavorite(it) }.map { it.key }
+        val playing = current.value?.key
+        val i = channels.indexOfFirst { it.key == playing }
+        val around = if (i >= 0) (1..6).flatMap { listOf(channels[(i + it) % channels.size].key) } else channels.take(6).map { it.key }
+        if (!quick.show(favs, LiveRepository.recent.value, playing, allowed = { it in byKey }, fallback = around)) return false
+        stripItems.value = quick.items.mapNotNull { byKey[it] }
+        stripIndex.value = quick.index
+        stripOpen.value = true
+        bannerVisible.value = false
+        idle()
+        return true
+    }
+
+    fun closeStrip() {
+        quick.close()
+        stripOpen.value = false
+        main.removeCallbacks(hideStrip)
+    }
+
+    private fun idle() {
+        main.removeCallbacks(hideStrip)
+        main.postDelayed(hideStrip, 8_000)
+    }
+
+    private fun stripKey(event: KeyEvent): Boolean {
+        val code = event.keyCode
+        val key = when (code) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> QuickSwitch.Key.LEFT
+            KeyEvent.KEYCODE_DPAD_RIGHT -> QuickSwitch.Key.RIGHT
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> QuickSwitch.Key.OK
+            KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> QuickSwitch.Key.BACK
+            KeyEvent.KEYCODE_DPAD_UP -> QuickSwitch.Key.UP
+            KeyEvent.KEYCODE_DPAD_DOWN -> QuickSwitch.Key.DOWN
+            else -> return false // volume, CH+/-, Last and the rest keep working as before
+        }
+        if (event.action != KeyEvent.ACTION_DOWN) return true
+        idle()
+        when (val r = quick.key(key, repeat = event.repeatCount > 0)) {
+            QuickSwitch.Result.Moved -> stripIndex.value = quick.index
+            QuickSwitch.Result.Closed -> { swallowUp = code; closeStrip() }
+            is QuickSwitch.Result.Switch -> {
+                swallowUp = code
+                closeStrip()
+                stripItems.value.firstOrNull { it.key == r.key }?.let { switchTo(it) }
+            }
+            QuickSwitch.Result.Ignored -> {}
+        }
+        return true
     }
 
     private fun showBanner() {
@@ -120,7 +211,9 @@ object LiveZap {
     fun switchTo(c: LiveChannel) {
         main.removeCallbacks(tune)
         listOpen.value = false
+        failed.value = null
         if (c == current.value) return
+        tunes++
         started(c, list)
         ThorLinkTv.replacePlayer(channelRoute(c))
     }
@@ -130,6 +223,20 @@ object LiveZap {
     /** From MainActivity: true when the key was ours. */
     fun onKey(event: KeyEvent): Boolean {
         if (!active || current.value == null) return false
+        // The key-up after OK or Back closed the strip belongs to the strip, not the player.
+        if (event.action == KeyEvent.ACTION_UP && swallowUp == event.keyCode) { swallowUp = null; return true }
+        if (stripOpen.value) return stripKey(event)
+        failed.value?.let { (_, back) ->
+            val code = event.keyCode
+            if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
+                if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) { swallowUp = code; switchTo(back) }
+                return true
+            }
+            if (code == KeyEvent.KEYCODE_BACK) {
+                if (event.action == KeyEvent.ACTION_DOWN) { swallowUp = code; failed.value = null }
+                return true
+            }
+        }
         if (listOpen.value) return false // the list has focus and handles its own keys
         val vm = ThorLinkTv.openPlayer ?: return false
         val ui = vm.controller.uiState.value
@@ -148,6 +255,8 @@ object LiveZap {
                 listOpen.value = true
             }
             KeyEvent.KEYCODE_LAST_CHANNEL -> if (down && event.repeatCount == 0) previous?.let { switchTo(it) }
+            // Right on a live channel (controls hidden) opens Quick Switch; there's nothing ahead of live to seek to.
+            KeyEvent.KEYCODE_DPAD_RIGHT -> if (down && event.repeatCount == 0) openStrip()
             KeyEvent.KEYCODE_INFO -> if (down) showBanner()
             else -> return false
         }
@@ -164,6 +273,8 @@ fun LiveZapOverlay() {
     if (current == null) return
     Banner()
     ChannelList()
+    QuickSwitchStrip()
+    SwitchFailed()
 }
 
 @Composable
@@ -280,6 +391,123 @@ private fun ChannelList() {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Quick Switch, over the playing channel: what's playing stays on its own line while you flick through cards. */
+@Composable
+private fun QuickSwitchStrip() {
+    val open by LiveZap.stripOpen.collectAsState()
+    val items by LiveZap.stripItems.collectAsState()
+    val index by LiveZap.stripIndex.collectAsState()
+    val playing by LiveZap.current.collectAsState()
+    val now = rememberNow(15_000L)
+    AnimatedVisibility(
+        visible = open && playing != null,
+        enter = slideInVertically(tween(200)) { it / 3 } + fadeIn(tween(200)),
+        exit = slideOutVertically(tween(180)) { it / 3 } + fadeOut(tween(180)),
+    ) {
+        QuickSwitchContent(playing ?: return@AnimatedVisibility, items, index, now)
+    }
+}
+
+@Composable
+internal fun QuickSwitchContent(playing: LiveChannel, items: List<LiveChannel>, index: Int, now: Long) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        Column(
+            Modifier.fillMaxWidth()
+                .background(Brush.verticalGradient(0f to Color.Transparent, 0.22f to LiveLook.Bg.copy(alpha = 0.82f), 1f to LiveLook.Bg.copy(alpha = 0.97f)))
+                .padding(start = 28.dp, end = 28.dp, top = 36.dp, bottom = 16.dp),
+        ) {
+            val (on, _) = LiveRepository.nowNext(playing, now)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(12.dp).clip(androidx.compose.foundation.shape.CircleShape).background(LiveLook.Coral))
+                Spacer(Modifier.width(10.dp))
+                Text("PLAYING", color = LiveLook.Coral, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.width(18.dp))
+                Text("${playing.number}", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.width(14.dp))
+                Text(playing.name + (on?.let { "   /   ${it.title}" } ?: ""), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(clockText(now), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(Modifier.height(12.dp))
+            // Three cards with the focused one in the middle where there's room.
+            val start = (index - 1).coerceIn(0, (items.size - 3).coerceAtLeast(0))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                for (i in start until minOf(items.size, start + 3)) {
+                    QuickCard(items[i], i == index, now, Modifier.weight(1f))
+                }
+                repeat(3 - (minOf(items.size, start + 3) - start)) { Spacer(Modifier.weight(1f)) }
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                Hint("OK", "Switch channel")
+                Spacer(Modifier.width(36.dp))
+                Hint("Back", "Keep watching")
+                Spacer(Modifier.width(36.dp))
+                Hint("◀ ▶", "Browse")
+            }
+        }
+    }
+}
+
+@Composable
+private fun Hint(key: String, label: String) {
+    Text(key, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 4.dp))
+    Spacer(Modifier.width(10.dp))
+    Text(label, color = Color.White, fontSize = 16.sp)
+}
+
+@Composable
+private fun QuickCard(c: LiveChannel, focused: Boolean, now: Long, modifier: Modifier) {
+    val (on, _) = LiveRepository.nowNext(c, now)
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier.height(96.dp).clip(shape).background(Color(0xE6141C2A))
+            .border(if (focused) 3.dp else 1.dp, if (focused) LiveLook.Ivory else Color.White.copy(alpha = 0.08f), shape)
+            .padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.fillMaxHeight().width(112.dp).clip(RoundedCornerShape(9.dp))
+                .background(Brush.radialGradient(listOf(com.nuvio.tv.thor.ui.redesign.Thor.colorFor(c.name), Color(0xFF151A29)))),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (c.logo != null) coil3.compose.AsyncImage(c.logo, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(10.dp))
+            else Text(com.nuvio.tv.thor.ui.redesign.initialsOf(c.name), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("${c.number}", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.width(10.dp))
+                Text(c.name, color = Color.White.copy(alpha = 0.9f), fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(on?.title ?: c.name, color = if (focused) LiveLook.Ivory else Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** A switch that didn't play: say so, and offer the channel that did. */
+@Composable
+private fun SwitchFailed() {
+    val f by LiveZap.failed.collectAsState()
+    Box(Modifier.fillMaxSize().padding(bottom = 48.dp), contentAlignment = Alignment.BottomCenter) {
+        AnimatedVisibility(f != null, enter = fadeIn(), exit = fadeOut()) {
+            val (bad, back) = f ?: return@AnimatedVisibility
+            Row(
+                Modifier.clip(RoundedCornerShape(16.dp)).background(Color(0xF2101826)).padding(horizontal = 22.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("${bad.name} isn't playing.", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.width(18.dp))
+                Hint("OK", "Back to ${back.name}")
+                Spacer(Modifier.width(24.dp))
+                Hint("Back", "Stay here")
             }
         }
     }

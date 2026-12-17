@@ -71,6 +71,12 @@ data class LiveChannel(
 
 data class LiveProgram(val startMs: Long, val endMs: Long, val title: String, val subtitle: String?, val description: String?, val category: String?)
 
+/** The clock Live TV reads: the real one, or a fixed instant for screenshots and tests. */
+object LiveClock {
+    @Volatile var fixed: Long? = null
+    fun now(): Long = fixed ?: System.currentTimeMillis()
+}
+
 /** Live TV: your playlists and guides, their channels, and what's on. Kept here and refreshed in the background. */
 object LiveRepository {
     private const val TAG = "ThorLive"
@@ -92,6 +98,11 @@ object LiveRepository {
     val programs: StateFlow<Map<String, List<LiveProgram>>> = mutablePrograms.asStateFlow()
     val status = MutableStateFlow("")
     val loading = MutableStateFlow(false)
+    /** When the listings shown were loaded (0 = never); [guideFailed] when the last refresh couldn't replace them. */
+    val guideUpdatedAt = MutableStateFlow(0L)
+    val guideFailed = MutableStateFlow(false)
+    /** The last playlist refresh failed for every playlist (the channels shown, if any, are the saved ones). */
+    val channelsFailed = MutableStateFlow(false)
     private val mutableRecent = MutableStateFlow<List<String>>(emptyList())
     val recent: StateFlow<List<String>> = mutableRecent.asStateFlow()
     private var refreshJob: Job? = null
@@ -103,6 +114,8 @@ object LiveRepository {
         dir = File(context.filesDir, "thor_live").apply { mkdirs() }
         mutableSetup.value = readSetup(p)
         mutableRecent.value = p.getString("recent", null)?.split('\n')?.filter { it.isNotBlank() }.orEmpty()
+        guideUpdatedAt.value = p.getLong("guideAt", 0L)
+        LiveReminders.init(context)
         scope.launch {
             loadCache()
             val age = System.currentTimeMillis() - p.getLong("refreshed", 0L)
@@ -182,9 +195,35 @@ object LiveRepository {
         prefs?.edit()?.putString("recent", list.joinToString("\n"))?.putString("last", c.key)?.apply()
     }
 
-    fun lastChannelKey(): String? = prefs?.getString("last", null)
+    fun lastChannelKey(): String? = prefs?.getString("last", null) ?: previewLast
 
-    fun nowNext(c: LiveChannel, now: Long = System.currentTimeMillis()): Pair<LiveProgram?, LiveProgram?> {
+    /** The end of the last listing loaded: the guide's real horizon. */
+    fun guideHorizon(): Long? = mutablePrograms.value.values.maxOfOrNull { list -> list.maxOfOrNull { it.endMs } ?: 0L }?.takeIf { it > 0L }
+
+    /** The next showing of the same programme (same title, and episode when known) after [after], on any channel. */
+    fun nextAiring(title: String, subtitle: String?, after: Long): Pair<LiveChannel, LiveProgram>? {
+        val byKey = mutableChannels.value.associateBy { it.key }
+        return mutablePrograms.value.asSequence()
+            .flatMap { (k, list) -> list.asSequence().map { k to it } }
+            .filter { (_, p) -> p.startMs > after && p.title.equals(title, ignoreCase = true) && (subtitle.isNullOrBlank() || p.subtitle.equals(subtitle, ignoreCase = true)) }
+            .mapNotNull { (k, p) -> byKey[k]?.let { it to p } }
+            .minByOrNull { it.second.startMs }
+    }
+
+    private var previewLast: String? = null
+
+    /** For screenshots: these channels and listings, no network, nothing saved. */
+    fun previewWith(channels: List<LiveChannel>, programs: Map<String, List<LiveProgram>>, favorites: Set<String> = emptySet(), recent: List<String> = emptyList(), last: String? = null, playlists: Int = 1) {
+        mutableChannels.value = channels
+        mutablePrograms.value = programs
+        mutableSetup.value = Setup(playlists = List(playlists) { LivePlaylist("preview$it", "Preview") }, favorites = favorites)
+        mutableRecent.value = recent
+        previewLast = last
+        guideUpdatedAt.value = LiveClock.now() - 600_000L
+        status.value = "${channels.size} channels"
+    }
+
+    fun nowNext(c: LiveChannel, now: Long = LiveClock.now()): Pair<LiveProgram?, LiveProgram?> {
         val list = mutablePrograms.value[c.key] ?: return null to null
         val i = list.indexOfFirst { now in it.startMs until it.endMs }
         return if (i >= 0) list[i] to list.getOrNull(i + 1) else null to list.firstOrNull { it.startMs > now }
@@ -198,12 +237,14 @@ object LiveRepository {
             loading.value = true
             try {
                 val all = ArrayList<LiveChannel>()
+                var failures = 0
                 for (p in mutableSetup.value.playlists.filter { it.enabled }) {
                     status.value = "Loading ${p.name}…"
                     runCatching { if (p.isXtream) loadXtream(p) else loadM3u(p) }
                         .onSuccess { all += it }
-                        .onFailure { status.value = "${p.name}: ${it.message ?: it.javaClass.simpleName}"; Log.w(TAG, "Playlist failed", it) }
+                        .onFailure { failures++; status.value = "${p.name}: couldn't load (${it.javaClass.simpleName})"; Log.w(TAG, "Playlist ${p.name} failed: ${it.javaClass.simpleName}") }
                 }
+                channelsFailed.value = all.isEmpty() && failures > 0
                 if (all.isNotEmpty() || mutableSetup.value.playlists.isEmpty()) {
                     mutableChannels.value = all
                     saveChannels(all)
@@ -329,6 +370,7 @@ object LiveRepository {
         val from = now - 2 * 3_600_000L
         val to = now + 24 * 3_600_000L
         val result = HashMap<String, MutableList<LiveProgram>>()
+        var guideErrors = 0
         for (url in urls) {
             status.value = "Loading the guide…"
             runCatching {
@@ -371,12 +413,18 @@ object LiveRepository {
                         event = parser.next()
                     }
                 }
-            }.onFailure { Log.w(TAG, "Guide failed: ${url.substringBefore('?')}", it) }
+            }.onFailure { guideErrors++; Log.w(TAG, "A guide failed to load: ${it.javaClass.simpleName}") }
         }
         val sorted = result.mapValues { (_, list) -> list.sortedBy { it.startMs }.distinctBy { it.startMs } }
         if (sorted.isNotEmpty()) {
             mutablePrograms.value = sorted
             saveGuide(sorted)
+            guideUpdatedAt.value = System.currentTimeMillis()
+            prefs?.edit()?.putLong("guideAt", guideUpdatedAt.value)?.apply()
+            guideFailed.value = false
+            LiveReminders.reconcile()
+        } else if (guideErrors > 0) {
+            guideFailed.value = true // keep the listings we had, and say how old they are
         }
         status.value = "${channels.size} channels · guide for ${sorted.size}"
     }

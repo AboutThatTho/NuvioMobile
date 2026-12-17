@@ -129,6 +129,7 @@ fun NuvitarStudio(onClose: () -> Unit, stage: StudioStage = LiveStage) {
                 ?: if (profile.body == null) StudioCategory.Build else StudioCategory.Wardrobe,
         )
     }
+    LaunchedEffect(Unit) { AvatarStore.studioStart.value = null } // a one-off: the next opening starts as usual
     var sub by remember { mutableIntStateOf(0) }
     var yaw by remember { mutableFloatStateOf(0.25f) }
     var zoom by remember { mutableIntStateOf(0) } // 0 the category's framing, then closer
@@ -355,7 +356,7 @@ private fun OptionGrid(
     }
     // Two rows fit on the first screen whatever the TV's size; more scroll in.
     BoxWithConstraints {
-        val tile = ((maxHeight - 10.dp - 8.dp - 2 * 22.dp) / 2).coerceIn(84.dp, 240.dp)
+        val tile = ((maxHeight - 10.dp - 8.dp - 22.dp * 2) / 2).coerceIn(84.dp, 240.dp)
         LazyVerticalGrid(GridCells.Fixed(columns), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(4.dp)) {
             items(options, key = { it.key }) { o ->
                 OptionTile(o, equipped = o.look == draft.equipped, tileHeight = tile, onFocus = { onHint(o.lock); onTry(o.look) }) { onEquip(o.look, o.lock) }

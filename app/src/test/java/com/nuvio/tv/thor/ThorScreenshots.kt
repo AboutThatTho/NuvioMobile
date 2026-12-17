@@ -84,6 +84,20 @@ class ThorScreenshots {
         return BitmapDrawable(ApplicationProvider.getApplicationContext<Application>().resources, bmp)
     }
 
+    /** A stand-in channel logo: its initials in white on transparent. */
+    private fun logoArt(text: String): BitmapDrawable {
+        val bmp = Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = 0xFFFFFFFF.toInt(); textSize = 120f; typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD_ITALIC); textAlign = Paint.Align.CENTER
+        }
+        c.drawText(text, 160f, 132f, paint)
+        return BitmapDrawable(ApplicationProvider.getApplicationContext<Application>().resources, bmp)
+    }
+
+    @org.junit.After
+    fun resetClock() { com.nuvio.tv.thor.live.LiveClock.fixed = null }
+
     @OptIn(ExperimentalCoilApi::class, DelicateCoilApi::class)
     @Before
     fun images() {
@@ -93,6 +107,7 @@ class ThorScreenshots {
             .intercept({ it is String && it.contains("backdrop-") }, art(1280, 720, 0xFF3A0B05.toInt(), 0xFFE0521C.toInt()).asImage())
             .intercept({ it is String && it.contains("banner-") }, art(1280, 720, 0xFF1D2B53.toInt(), 0xFF7E57C2.toInt()).asImage())
             .intercept({ it is String && it.contains("poster-") }, art(400, 600, 0xFF13203A.toInt(), 0xFF2E86DE.toInt()).asImage())
+            .let { b -> listOf(18 to "KF", 24 to "TN", 42 to "NY", 51 to "CTV", 63 to "Z").fold(b) { acc, (n, t) -> acc.intercept({ it is String && it.endsWith("chlogo-$n.png") }, logoArt(t).asImage()) } }
             .intercept({ it is String && it.contains("station-") }, art(300, 300, 0xFFB71C1C.toInt(), 0xFFFFB05E.toInt()).asImage())
             .default(art(400, 400, 0xFF20242C.toInt(), 0xFF3A404C.toInt()).asImage())
             .build()
@@ -267,7 +282,7 @@ class ThorScreenshots {
     fun nuvitarHome() {
         val context = ApplicationProvider.getApplicationContext<Application>()
         com.nuvio.tv.thor.avatar.AvatarStore.init(context)
-        com.nuvio.tv.thor.avatar.AvatarStore.saveBody(com.nuvio.tv.thor.avatar.Avatar3DLook(), null)
+        runCatching { com.nuvio.tv.thor.avatar.AvatarStore.saveBody(com.nuvio.tv.thor.avatar.Avatar3DLook(), null) }
         val portrait: @androidx.compose.runtime.Composable androidx.compose.foundation.layout.BoxScope.(com.nuvio.tv.thor.avatar.Avatar3DLook) -> Unit = {
             Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
                 androidx.tv.material3.Text(
@@ -279,4 +294,76 @@ class ThorScreenshots {
         }
         shoot("nuvitar-home") { com.nuvio.tv.thor.avatar.NuvitarHome(null, portrait = portrait, nameOverride = "Ron") }
     }
+
+    // ------------------------------------------------------------ Live TV (sample listings, frozen at 9:12 PM)
+
+    private fun liveSample(guide: Boolean = true) {
+        val zone = java.time.ZoneId.systemDefault()
+        val day = java.time.LocalDate.of(2026, 12, 17)
+        fun at(h: Int, m: Int) = java.time.ZonedDateTime.of(day, java.time.LocalTime.of(h % 24, m), zone).plusDays((h / 24).toLong()).toInstant().toEpochMilli()
+        com.nuvio.tv.thor.live.LiveClock.fixed = at(21, 12)
+        fun ch(n: Int, name: String, logo: Boolean = true, key: String = name) =
+            com.nuvio.tv.thor.live.LiveChannel("p:$key", name, if (logo) "https://x/chlogo-$n.png" else null, "Entertainment", n, "https://x/stream", null, emptyMap(), "Preview")
+        val kung = ch(18, "Kung Fu Cinema"); val toon = ch(24, "Toonami Nights"); val ny = ch(42, "NY Sports")
+        val classic = ch(51, "Classic TV"); val dbz = ch(63, "DBZ 24/7"); val news = ch(71, "Riverdale Local News", logo = false)
+        // Two channels sharing a display number: told apart by their keys, never by "24".
+        val west = ch(24, "Toonami West", logo = false, key = "toonami-west")
+        fun p(a: Pair<Int, Int>, b: Pair<Int, Int>, t: String, sub: String? = null, cat: String? = null) =
+            com.nuvio.tv.thor.live.LiveProgram(at(a.first, a.second), at(b.first, b.second), t, sub, null, cat)
+        val programs = if (!guide) emptyMap() else mapOf(
+            kung.key to listOf(p(20 to 30, 22 to 0, "The 36th Chamber", null, "Martial arts"), p(22 to 0, 23 to 45, "Five Deadly Venoms", null, "Martial arts")),
+            toon.key to listOf(p(20 to 30, 21 to 0, "Outlaw Star", "S1 E3"), p(21 to 0, 21 to 30, "Cowboy Bebop", "S1 E5 · Ballad of Fallen Angels", "Animation"), p(21 to 30, 22 to 0, "Samurai Champloo", "S1 E1 · Tempestuous Temperaments"), p(22 to 0, 22 to 30, "Trigun", "S1 E2")),
+            ny.key to listOf(p(20 to 30, 21 to 0, "Courtside", "Pregame"), p(21 to 0, 23 to 0, "Knicks vs. Heat", null, "NBA basketball")),
+            classic.key to listOf(p(20 to 30, 21 to 0, "The Munsters", null, "Comedy"), p(21 to 0, 21 to 30, "The Addams Family", null, "Comedy"), p(21 to 30, 22 to 0, "I Love Lucy", null, "Comedy"), p(22 to 30, 23 to 0, "Bewitched", null, "Comedy")),
+            dbz.key to listOf(p(20 to 30, 21 to 0, "Dragon Ball Z", "Episode 12"), p(21 to 0, 21 to 30, "Dragon Ball Z", "Episode 13"), p(21 to 30, 22 to 0, "Dragon Ball Z", "Episode 14"), p(23 to 30, 24 to 30, "Dragon Ball Z", "Episode 15")),
+            west.key to listOf(p(21 to 0, 21 to 30, "Cowboy Bebop", "S1 E4")),
+        )
+        com.nuvio.tv.thor.live.LiveRepository.previewWith(
+            listOf(kung, toon, ny, classic, dbz, west, news), programs,
+            favorites = setOf(toon.key, kung.key), recent = listOf(toon.key, ny.key), last = toon.key,
+        )
+    }
+
+    private fun live(name: String, tab: Int, guide: Boolean = true) {
+        liveSample(guide)
+        shoot(name) { com.nuvio.tv.thor.live.LiveTvScreen(rememberNavController(), startTab = tab) }
+    }
+
+    @Test fun liveOnNow() = live("live-on-now", 0)
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun liveOnNow720() = live("live-on-now-720p", 0)
+    @Config(qualifiers = "w960dp-h540dp-land-xxxhdpi")
+    @Test fun liveOnNow4k() = live("live-on-now-4k", 0)
+    @Test fun liveGuide() = live("live-guide", 1)
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun liveGuide720() = live("live-guide-720p", 1)
+    @Test fun liveGuideEmpty() = live("live-guide-empty", 1, guide = false)
+    @Test fun liveOnNowNoGuide() = live("live-on-now-no-guide", 0, guide = false)
+    @Test fun liveMyChannels() = live("live-my-channels", 2)
+
+    @Test
+    fun liveNoLineup() {
+        com.nuvio.tv.thor.live.LiveRepository.previewWith(emptyList(), emptyMap(), playlists = 0)
+        shoot("live-no-lineup") { com.nuvio.tv.thor.live.LiveTvScreen(rememberNavController(), startTab = 0) }
+    }
+
+    @Test
+    fun liveQuickSwitch() {
+        liveSample()
+        val all = com.nuvio.tv.thor.live.LiveRepository.channels.value
+        shoot("live-quick-switch") {
+            Box(Modifier.fillMaxSize()) {
+                coil3.compose.AsyncImage("https://x/backdrop-movie.png", null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                com.nuvio.tv.thor.live.QuickSwitchContent(all[0], listOf(all[2], all[1], all[3], all[4]), 1, com.nuvio.tv.thor.live.LiveClock.now())
+            }
+        }
+    }
+
+    // The screen as it was, for side-by-side comparison.
+    @Test fun liveBeforeChannels() { liveSample(); shoot("live-before-channels") { com.nuvio.tv.thor.live.before.LiveTvScreenBefore(rememberNavController(), 0) } }
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun liveBeforeChannels720() { liveSample(); shoot("live-before-channels-720p") { com.nuvio.tv.thor.live.before.LiveTvScreenBefore(rememberNavController(), 0) } }
+    @Test fun liveBeforeGuide() { liveSample(); shoot("live-before-guide") { com.nuvio.tv.thor.live.before.LiveTvScreenBefore(rememberNavController(), 1) } }
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun liveBeforeGuide720() { liveSample(); shoot("live-before-guide-720p") { com.nuvio.tv.thor.live.before.LiveTvScreenBefore(rememberNavController(), 1) } }
 }
