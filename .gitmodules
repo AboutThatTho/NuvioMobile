@@ -1,3 +1,6 @@
 [submodule "third_party/MediaServiceCore"]
 	path = third_party/MediaServiceCore
 	url = https://github.com/yuliskov/MediaServiceCore.git
+[submodule "third_party/BitChord"]
+	path = third_party/BitChord
+	url = https://github.com/kushagrasinghx/BitChord.git

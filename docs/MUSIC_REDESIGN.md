@@ -24,7 +24,20 @@ them when a screen's design needs them.
 ## Music source (D8)
 
 Rule: never edit upstream code. It comes in unchanged, pinned to an upstream commit; a sync is moving the pin.
-Today's `com.music.bitchord` is a copy with our edits (for example the Liked Music title).
+
+Done (P2.5, Dec 17): BitChord is the submodule `third_party/BitChord`, pinned at `dee7f040` (v1.8.2, Oct 30; GPL-3.0).
+Our copy was a patchwork of BitChord files from Oct 10 to Nov 28, so the pin is the commit most of it matched
+(23 of 29 files identical). `bitchord/engine-files.txt` lists the 29 files we compile (only those: the rest of
+`shared` needs InnerTubeX and NewPipe, and Music plays through SmartTube's engine). The 23 identical come from the pin.
+Our 6 differing files are in `bitchord/shared/ours/`, each with a fingerprint of BitChord's version, and the build
+stops with the file's name if BitChord's version moves (same mechanism as the engine, `prepareBitchordSources` in the
+root `build.gradle.kts`). Packages are unchanged (`com.music.bitchord`), so no import changed. Same sources as before,
+checked file by file. Moving the pin to BitChord's latest is the next step: `YtMusicRepository` there now pulls in its
+own stream resolver, and our additions (below) have to be re-applied to it.
+
+Our real edits in those 6 files, small: `newReleases()` and `charts()` in `YtMusicRepository`, `@Serializable` on five
+models (`Models.kt`), Android-safe `Base64` (API 24) in `Innertube`, and the `\p{Mn}` regex in `ArtistCredits`.
+The rest of the 6 are older or newer BitChord versions, taken as they were. BitChord's latest has none of our four.
 
 - Checked Dec 16: upstream BitChord has `shared/` as its own Kotlin Multiplatform library (InnerTube client,
   models, lyrics; 163 files), apart from its `app`, `tv`, `sharedUi` and `wearos` modules. So it can be a submodule.
@@ -185,8 +198,8 @@ Each phase is small commits that build and pass `gen_map.py --check` and `check_
 - [x] P2 (Dec 16): the card in the top right (`MusicNowPlayingCard` on the shared `NowPlayingCardHost`), tabs scroll
       and make room for it. The side-menu handoff on Left (first tab) was already there. Moved to later phases: the
       New and Radio tabs (P3, with their screens: a tab with no screen is a dead end) and Library chips (P6).
-- [ ] P2.5: pin BitChord's `shared` as a submodule, move our edits out, switch `com.music.bitchord` imports.
-      Before P3, so the new screens are written against code that stays.
+- [x] P2.5 (Dec 17): BitChord's `shared` pinned as a submodule at `dee7f040`, our 6 files beside it. Next: move the
+      pin to BitChord's latest and re-apply our four edits, before P3.
 - [ ] P3: Home (tall art-tinted card), New, Search and moods (mood tile), Radio. Home's hero still uses
       `musicAuroraColors`: give it the cover's colour.
 - [ ] P4: playlist / album, artist.
