@@ -82,7 +82,7 @@
     <string name="thor_anime_top">Top rated</string>
     <string name="thor_anime_movies">Anime movies</string>
     <string name="thor_anime_dub_help_title">The English dub schedule didn\'t load</string>
-    <string name="thor_anime_dub_help">It comes from AnimeSchedule.net. If they\'re asking for a key: make a free account there, open Settings → API, create an app, and paste its token on your phone (scan the code). The Japanese schedule works without it.</string>
+    <string name="thor_anime_dub_help">It comes from AnimeSchedule.net. If they\'re asking for a key: make a free account there, open Settings → API, create an app, and paste its token on your phone (scan the code). The Japanese schedule works without it. If the code opens a blank page, your phone can\'t reach the TV (often a VPN): paste the token below instead.</string>
 
     <string name="thor_music_title">Music</string>
     <string name="thor_music_live_radio">Live radio</string>
@@ -169,4 +169,7 @@
     <string name="thor_dose_ai_on_title">AI rows are on</string>
     <string name="thor_dose_ai_add_title">Add AI rows (optional)</string>
     <string name="thor_dose_ai_explain">Your Daily Dose works without it. With a free Gemini key, a few rows each day are invented by AI from a short summary of your taste (never your full history). Get a key at aistudio.google.com/app/apikey, then scan this code with your phone and paste it there. You can remove it the same way.</string>
+    <string name="thor_save_key">Save</string>
+    <string name="thor_anime_token_hint">Or paste the app token here</string>
+    <string name="thor_dose_key_hint">Or paste the Gemini key here</string>
 </resources>

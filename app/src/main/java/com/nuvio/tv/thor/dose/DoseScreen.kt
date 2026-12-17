@@ -438,8 +438,14 @@ private fun KeyPanel(onClose: () -> Unit) {
                 ThorText(stringResource(if (DoseData.aiKey != null) R.string.thor_dose_ai_on_title else R.string.thor_dose_ai_add_title), 24.sp, Color.White, FontWeight.Black)
                 Spacer(Modifier.height(8.dp))
                 ThorText(stringResource(R.string.thor_dose_ai_explain), 15.sp, Thor.Muted, lines = 7)
-                Spacer(Modifier.height(18.dp))
-                ThorButton(stringResource(R.string.thor_done), primary = true, onClick = onClose)
+                Spacer(Modifier.height(14.dp))
+                com.nuvio.tv.thor.ui.redesign.KeyField(
+                    hint = stringResource(R.string.thor_dose_key_hint),
+                    valid = { Regex("^[A-Za-z0-9._-]{20,200}$").matches(it) },
+                    onSave = { DoseData.aiKey = it; onClose() },
+                )
+                Spacer(Modifier.height(12.dp))
+                ThorButton(stringResource(R.string.thor_close), quiet = true, onClick = onClose)
             }
             Spacer(Modifier.width(24.dp))
             qr?.let { Image(it, null, Modifier.size(170.dp).clip(Thor.Cut).background(Color.White).padding(6.dp)) }

@@ -465,23 +465,35 @@ private fun inText(at: Long, now: Long): String {
     return if (hours >= 24) "${hours / 24}d" else "${hours}h"
 }
 
-/** The dub schedule needs AnimeSchedule.net; if it refuses, a free token (pasted from a phone) fixes it. */
+/**
+ * The dub schedule needs AnimeSchedule.net; if it refuses, a free token fixes it. Paste it on your phone (scan the
+ * code), or type or paste it right here (the Google TV app's keyboard can paste from a phone).
+ */
 @Composable
 private fun DubHelp(onClose: () -> Unit) {
     val url = remember { com.nuvio.tv.thor.chat.PhoneChatServer.url()?.replace("/?k=", "/anime?k=") }
     val qr = remember(url) { url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 300, 1).asImageBitmap() }.getOrNull() } }
     androidx.activity.compose.BackHandler(onBack = onClose)
-    Box(Modifier.fillMaxSize().background(Thor.Ink.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(Thor.Ink.copy(alpha = 0.9f)), contentAlignment = Alignment.Center) {
         Row(Modifier.clip(Thor.Soft).background(Thor.Card).padding(28.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.width(520.dp)) {
+            Column(Modifier.width(540.dp)) {
                 ThorText(stringResource(R.string.thor_anime_dub_help_title), 22.sp, Color.White, FontWeight.Black, lines = 2)
                 Spacer(Modifier.height(8.dp))
                 ThorText(stringResource(R.string.thor_anime_dub_help), 15.sp, Thor.Muted, lines = 6)
-                Spacer(Modifier.height(18.dp))
-                ThorButton(stringResource(R.string.thor_done), primary = true, onClick = onClose)
+                Spacer(Modifier.height(14.dp))
+                com.nuvio.tv.thor.ui.redesign.KeyField(
+                    hint = stringResource(R.string.thor_anime_token_hint),
+                    valid = { it.length >= 16 },
+                    onSave = { AnimeData.token = it; onClose() },
+                )
+                Spacer(Modifier.height(12.dp))
+                ThorButton(stringResource(R.string.thor_close), quiet = true, onClick = onClose)
             }
             Spacer(Modifier.width(24.dp))
-            qr?.let { Image(it, null, Modifier.size(170.dp).clip(Thor.Cut).background(Color.White).padding(6.dp)) }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                qr?.let { Image(it, null, Modifier.size(170.dp).clip(Thor.Cut).background(Color.White).padding(6.dp)) }
+                url?.let { ThorText(it.substringBefore("?k=").removePrefix("http://"), 12.sp, Thor.Dim, modifier = Modifier.padding(top = 6.dp)) }
+            }
         }
     }
 }

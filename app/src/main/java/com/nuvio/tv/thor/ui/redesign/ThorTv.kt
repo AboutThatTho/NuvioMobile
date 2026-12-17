@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -341,3 +342,40 @@ fun Gap(size: Dp) = Spacer(Modifier.size(size))
 /** Up to two initials from a name ("Hot 97" → "H9"), for covers with no art. */
 fun initialsOf(name: String): String =
     name.split(' ', '-', '_', '.').filter { it.firstOrNull()?.isLetterOrDigit() == true }.take(2).joinToString("") { it.take(1) }.uppercase().ifBlank { "♪" }
+
+
+/**
+ * A key or token typed (or pasted, from the Google TV app's keyboard) right on the TV, for when the phone page
+ * can't reach the TV. What's typed is never shown in full.
+ */
+@Composable
+fun KeyField(hint: String, valid: (String) -> Boolean, onSave: (String) -> Unit) {
+    var text by remember { mutableStateOf("") }
+    var focused by remember { mutableStateOf(false) }
+    val ok = valid(text.trim())
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier
+                .weight(1f)
+                .clip(Thor.Cut)
+                .background(Color.White.copy(alpha = if (focused) 0.14f else 0.07f))
+                .border(2.dp, if (focused) Thor.Paper else Color.Transparent, Thor.Cut)
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+        ) {
+            if (text.isEmpty()) ThorText(hint, 15.sp, Thor.Dim)
+            androidx.compose.foundation.text.BasicTextField(
+                value = text,
+                onValueChange = { text = it.filterNot { c -> c.isWhitespace() } },
+                singleLine = true,
+                visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                textStyle = TextStyle(color = Color.White, fontSize = 15.sp),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(Thor.Paper),
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (ok) onSave(text.trim()) }),
+                modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused },
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        ThorButton(stringResource(com.nuvio.tv.R.string.thor_save_key), primary = true, enabled = ok) { onSave(text.trim()) }
+    }
+}
