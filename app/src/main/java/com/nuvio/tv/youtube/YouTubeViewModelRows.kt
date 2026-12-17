@@ -109,7 +109,7 @@ internal fun <T> YouTubeViewModel.withRetry(block: () -> T): T {
             if (attempt < 2) Thread.sleep(1500L * (attempt + 1))
         }
     }
-    throw last ?: IllegalStateException("No answer from OneTube")
+    throw last ?: IllegalStateException("No answer from NuTube")
 }
 internal fun YouTubeViewModel.rows(groups: List<MediaGroup>?): Feed =
     Feed.Rows(groups.orEmpty().map { YtRow(it.title.orEmpty(), toItems(it), it, it.nextPageKey != null) }.filter { it.items.isNotEmpty() })

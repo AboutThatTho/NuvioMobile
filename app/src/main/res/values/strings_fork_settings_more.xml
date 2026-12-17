@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Music settings and Emby sign-in; also OneTube background play, the YouTube tab order hint and the side menu name dialog. -->
+    <!-- Music settings and Emby sign-in; also NuTube background play, the YouTube tab order hint and the side menu name dialog. -->
     <string name="music_mx_emby_couldnt_connect">Couldn\'t connect.</string>
     <string name="music_mx_emby_title">Emby / Jellyfin music</string>
     <string name="music_mx_emby_intro">Signs in to your server and lists its music albums in the Library. Your password is used once and is not saved; only the access token is kept.</string>
@@ -34,7 +34,7 @@
     <string name="music_mx_folder_stop_detail">Downloads stay in the app. Files already copied are kept.</string>
     <string name="music_mx_timer_minutes">%1$dm</string>
     <string name="launcher_mx_onetube_bg_title">Keep playing in the background</string>
-    <string name="launcher_mx_onetube_bg_sub">OneTube audio continues in the background while you navigate Nuvio.</string>
+    <string name="launcher_mx_onetube_bg_sub">NuTube audio continues in the background while you navigate Nuvio.</string>
     <string name="launcher_mx_tab_order_hint">Up and Down choose a tab. Press OK to pick it up, move it, then OK to put it down. Back when you\'re done.</string>
     <string name="launcher_mx_menu_rename_a11y">Rename in the side menu</string>
     <string name="launcher_mx_menu_name_title">Name in the Side Menu</string>
