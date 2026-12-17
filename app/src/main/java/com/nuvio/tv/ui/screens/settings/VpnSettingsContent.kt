@@ -236,6 +236,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         onToggle = { if (!busy) controller.setAllowLan(current?.allowLan != true) },
                         enabled = current?.loaded == true
                     )
+                    VpnIptvOutsideRow(enabled = current?.loaded == true) // Fork: Live TV outside the VPN
                 }
             }
             item(key = "profiles") {

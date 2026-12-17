@@ -63,7 +63,7 @@ object OnDemandPlay {
         val repo = onDemandRepository(context)
         val item = repo.itemByUid(uid) ?: return null
         val name = OnDemandDatabase.displayTitle(item.name)
-        return if (item.kind == VodKind.MOVIE) {
+        val resolved = if (item.kind == VodKind.MOVIE) {
             repo.movieUrl(item)?.let { Resolved(it, name, item.icon) }
         } else {
             val info = repo.info(item) ?: return null
@@ -71,6 +71,9 @@ object OnDemandPlay {
                 ?: if (season == null && episode == null) info.episodes.firstOrNull() else null
             ep?.let { Resolved(it.url, "$name · S${it.season}E${it.episode}", ep.image ?: item.icon) }
         }
+        // Fork: the player can't tell this is the provider's; with "Live TV outside the VPN" on it plays direct.
+        resolved?.let { com.nuvio.vpn.android.VpnIptvBypass.register(it.url) }
+        return resolved
     }
 }
 
