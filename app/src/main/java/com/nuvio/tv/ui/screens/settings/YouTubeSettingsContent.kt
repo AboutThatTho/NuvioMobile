@@ -224,6 +224,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
+            com.nuvio.tv.youtube.NuTubeMiniWindowSettingRow()
             SettingsActionRow(
                 title = stringResource(R.string.onetube_settings_device_compatibility),
                 subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),

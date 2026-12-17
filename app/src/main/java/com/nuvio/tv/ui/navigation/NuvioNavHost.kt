@@ -143,6 +143,7 @@ fun NuvioNavHost(
                     BackgroundTrailerLayer(controller = controller)
                 }
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+                com.nuvio.tv.youtube.NuTubeMiniWindowHost() // nuTube's small window over every page
             }
         }
     }
