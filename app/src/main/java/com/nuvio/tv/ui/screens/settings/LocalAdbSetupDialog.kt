@@ -61,7 +61,7 @@ internal fun LocalAdbSetupDialog(
     // When the setup has finished, show it for a moment, then close and let the checklist refresh.
     LaunchedEffect(sessionState) {
         val done = sessionState as? PhonePairingSession.State.Done
-        if (done != null && !done.tool) {
+        if (done != null) {
             kotlinx.coroutines.delay(2_500)
             onFinished()
         }
@@ -81,7 +81,7 @@ internal fun LocalAdbSetupDialog(
             }
         )
         PhonePairingSession.State.NeedsCode -> stringResource(R.string.self_setup_needs_code)
-        is PhonePairingSession.State.Done -> if (s.tool) null else stringResource(R.string.self_setup_done)
+        is PhonePairingSession.State.Done -> stringResource(R.string.self_setup_done)
         is PhonePairingSession.State.Failed -> stringResource(R.string.self_setup_failed, s.message)
         PhonePairingSession.State.Idle -> null
     }

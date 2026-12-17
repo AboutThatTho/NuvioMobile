@@ -22,14 +22,15 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
  */
 
 /**
- * The first-run setup (Home app, Home button, notifications) comes before sign-in. An update can quietly
+ * The first-run setup (Home app, Home button, notifications), with Nuvio sign-in at its start when [needsSignIn]
+ * ([onSignInFinished]: the caller's sign-in follow-up, which starts the account sync). An update can quietly
  * switch the Home button override off: if it was on and is off now, the setup reopens at the checklist with
  * a notice instead of leaving Home on the stock launcher.
  *
  * Draws the wizard while it is needed and returns true; the caller shows nothing else then.
  */
 @Composable
-fun LauncherSetupGate(activity: ComponentActivity): Boolean {
+fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignInFinished: () -> Unit): Boolean {
     if (com.nuvio.tv.mobile.rememberIsMobileView()) {
         // The mobile view has no launcher setup (no Home button to take over). Mark it done, so turning
         // the phone sideways later does not bring the wizard up either.
@@ -42,6 +43,8 @@ fun LauncherSetupGate(activity: ComponentActivity): Boolean {
     }
     if (showLauncherSetup) {
         LauncherSetupWizard(
+            needsSignIn = needsSignIn,
+            onSignInFinished = onSignInFinished,
             onFinished = {
                 LauncherSetupWizardPrefs.markDone(activity)
                 showLauncherSetup = false

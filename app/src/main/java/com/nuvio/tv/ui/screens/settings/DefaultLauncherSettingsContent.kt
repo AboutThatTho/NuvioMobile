@@ -74,7 +74,7 @@ import kotlinx.coroutines.launch
  * Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
  * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it),
  * the app tiles' look, Now Playing, and, folded away,
- * the Home-button troubleshooting tools. Settings → Appearance and Menu & Features no longer carry launcher cards.
+ * the Home-button troubleshooting tools (with the launcher tools from the phone page, LauncherDeviceTools). Settings → Appearance and Menu & Features no longer carry launcher cards.
  */
 @Composable
 internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequester? = null) {
@@ -363,6 +363,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                     }
                 )
             }
+            // The launcher tools that were on the phone page's More options.
+            if (selfSetup != null) LauncherDeviceTools(selfSetup)
             if (selfSetup == null) {
                 Text(
                     stringResource(R.string.self_setup_unavailable_build),

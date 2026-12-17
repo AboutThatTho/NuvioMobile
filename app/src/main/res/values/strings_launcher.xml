@@ -141,6 +141,7 @@
 <string name="self_setup_step_home">Taking over the Home button…</string>
 <string name="self_setup_step_notifications">Allowing notifications…</string>
 <string name="self_setup_step_checks">Checking what this TV can play and your internet speed…</string>
+<string name="self_setup_step_signin">Sign in to Nuvio on your phone, or skip it there.</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
 <string name="self_setup_run_again">Run Setup Again</string>
@@ -183,13 +184,9 @@
     
     
     
-<string name="setup_done_body">Press Home any time to open Nuvio.</string>
-    
-<string name="setup_done_title">You\'re all set</string>
-    
 <string name="setup_flow_step_of">Step %1$d of %2$d</string>
     
-<string name="setup_flow_title">Make Nuvio your Home screen</string>
+<string name="setup_flow_title">Make Nuvio Your Home Screen</string>
     
 <string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
 <string name="setup_compile_title">Getting things set up for you…</string>
@@ -216,22 +213,14 @@
 <string name="preflight_open_developer">Open Developer Options</string>
 <string name="preflight_already_on">It\'s Already On</string>
 <string name="preflight_auto_hint">This page moves on by itself once the switch is on.</string>
-<string name="preflight_ready_title">Ready for Take-Off</string>
+<string name="preflight_ready_title">Ready for Launch</string>
 <string name="preflight_not_ready_title">Almost There</string>
 <string name="preflight_ready_body">Scan the code with your phone and it does the rest.</string>
 <string name="preflight_ready_body_fire">Scan the code with your phone. When the TV shows a connection request and then Allow debugging, press Down, then OK on each.</string>
 <string name="preflight_back_to_code">Back to the Code</string>
-<string name="setup_phone_first_heading">Set up with your phone</string>
-<string name="setup_phone_first_body">Scan the code. Your phone walks you through it, the TV does the rest, and you can sign in to Nuvio right there too.</string>
-<string name="setup_phone_first_tv_instead">Set up on this TV instead</string>
-<string name="setup_phone_signin_heading">Finish on your phone</string>
-<string name="setup_phone_signin_body">Your phone has the sign-in open. This TV goes to Home by itself when you\'re done there.</string>
-<string name="setup_phone_signin_title">Almost done</string>
-<string name="setup_phone_signin_points">Sign in to Nuvio to bring your add-ons, library and watch progress with you.\n\nIt\'s optional: skip it now and sign in any time later from Settings.</string>
-<string name="setup_phone_signin_waiting">Waiting for your phone…</string>
-<string name="setup_phone_signin_skip">Skip sign-in</string>
-<string name="setup_phone_signin_tv_instead">Sign in on this TV instead</string>
-    
+<string name="setup_phone_first_heading">Set Up with Your Phone</string>
+<string name="setup_phone_first_body">Scan the code. Your phone signs you in to Nuvio first, then walks you through the rest while the TV does the work.</string>
+<string name="setup_phone_first_tv_instead">Set Up on This TV Instead</string>
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
 <string name="setup_home_body">Android will ask you to choose a Home app. Pick Nuvio TV Launcher, then Set as default.</string>
@@ -242,45 +231,58 @@
     
 <string name="setup_notifications_hint">In the list that opens, switch on Nuvio TV Launcher, then press Back.</string>
     
-<string name="setup_notifications_phone_hint">Some TVs do not let the remote use the Android notification page. Setting up from your phone works on every TV.</string>
-    
 <string name="setup_notifications_title">Show your TV\'s notifications</string>
     
-<string name="setup_open_notifications">Open notification settings</string>
+<string name="setup_open_notifications">Open Notification Settings</string>
     
-<string name="setup_override_blocked">Android blocks this switch for apps that were not installed from the Play Store, and Android TV has no menu to allow it. Setting up from your phone allows it for you.</string>
+<string name="setup_override_blocked">Android blocks this switch for apps that weren\'t installed from the Play Store, and this TV has no menu to allow it.</string>
     
 <string name="setup_override_body">Google TV opens its own home screen first. The Home button override lets Nuvio take over from it.</string>
     
 <string name="setup_override_note">Android will warn that Nuvio can see what you type. Nuvio only uses this to open itself when you press Home.</string>
     
-<string name="setup_override_phone_hint">Works even if Android blocks the switch on this TV.</string>
-    
 <string name="setup_override_title">Make the Home button open Nuvio</string>
     
-<string name="setup_partial_body">You can finish the skipped steps later in Settings → Launcher. Home may still open the TV\'s own launcher until then.</string>
+<string name="setup_skip">Skip This Step</string>
     
-<string name="setup_partial_title">Almost there</string>
-    
-<string name="setup_skip">Skip this step</string>
-    
-<string name="setup_try_on_tv">Try on this TV anyway</string>
-    
+<string name="setup_notifications_unavailable">This TV doesn\'t let apps open its notification access page.</string>
+<string name="setup_home_unavailable">This TV didn\'t open a Home app chooser.</string>
+<string name="setup_step_failed_hint">You can do this from a computer with ADB instead, or carry on without it.</string>
+<string name="setup_show_computer_steps">Show Computer Steps</string>
+<string name="setup_continue">Continue</string>
+<string name="setup_computer_title">Set Up from a Computer</string>
+<string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
+<string name="setup_suggest_title">Suggested Settings for This TV</string>
+<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother. You can undo them any time in Settings → Playback → Set up for this TV.</string>
+<string name="setup_suggest_apply">Apply Suggestions</string>
+<string name="setup_suggest_keep">Keep My Settings</string>
+<string name="launcher_tool_check_home">Check the Home Button</string>
+<string name="launcher_tool_check_home_desc">Shows which launcher opens when you press Home.</string>
+<string name="launcher_tool_restore">Go Back to the TV\'s Own Launcher</string>
+<string name="launcher_tool_restore_desc">Home opens the launcher your TV came with again. Do this before uninstalling Nuvio.</string>
+<string name="launcher_tool_disable_stock">Turn Off the TV\'s Own Launcher</string>
+<string name="launcher_tool_disable_stock_desc">Home then has only Nuvio to open. If Home ever shows a black screen, turn it back on here.</string>
+<string name="launcher_tool_disable_stock_confirm">Turn off the TV\'s own launcher? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_uninstall_stock">Remove the TV\'s Own Launcher</string>
+<string name="launcher_tool_uninstall_stock_desc">Like turning it off, but it stays off after a restart (a Chromecast turns it back on). Riskier for the same reason.</string>
+<string name="launcher_tool_uninstall_stock_confirm">Remove the TV\'s own launcher for this user? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_enable_stock">Turn the TV\'s Own Launcher Back On</string>
+<string name="launcher_tool_enable_stock_desc">Undoes both of the above. Use this if Home shows a black screen.</string>
+<string name="launcher_tool_working">Working…</string>
+<string name="launcher_tool_needs_pairing">These tools need the phone setup to have run once on this TV. Select Home Button above to run it, then try again.</string>
+<string name="launcher_tool_confirm">Yes, Do It</string>
+<string name="launcher_tool_cancel">Cancel</string>
 <string name="top_bar_notifications">Notifications</string>
     
 <string name="top_bar_settings">Settings</string>
     
-<string name="wizard_continue">Continue to sign in</string>
-    
 <string name="wizard_later">You can do any of this later in Settings → Launcher.</string>
     
-<string name="wizard_make_home">Make this the Home app</string>
+<string name="wizard_make_home">Make This the Home App</string>
     
 <string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again. Turn it back on below.</string>
     
-<string name="wizard_phone_setup">Set up from your phone</string>
-    
-<string name="wizard_skip">Skip for now</string>
+<string name="wizard_skip">Not Now, Just Use the App</string>
     
 <string name="wizard_start">Start</string>
     
@@ -290,7 +292,7 @@
     
 <string name="wizard_status_override">Home button override</string>
     
-<string name="wizard_turn_on_override">Turn on Home button override</string>
+<string name="wizard_turn_on_override">Turn On Home Button Override</string>
     
 <string name="wizard_welcome_points">• Home opens the launcher\'s home page\n• Double-tap Home to switch profile\n• Back never drops you out of the launcher</string>
     
