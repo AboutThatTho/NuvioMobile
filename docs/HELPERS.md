@@ -115,6 +115,9 @@ to change a line, change the KDoc.
   - `LaunchAnimation()`: The launch splash.
 - `LaunchAnimationPlayer.kt`
   - `LaunchAnimationPlayer`: Draws the whole launch splash (background, Lottie wordmark, loading spinner and fade-out) on its own thread and surface, so it stays smooth while the main th...
+- `LauncherLogo.kt`
+  - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
+  - `LauncherLogo()`: The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
   - `rememberLauncherSetupState()`: Shared by Apps and Settings so canceled/suppressed role dialogs never become silent dead ends.
@@ -224,13 +227,16 @@ to change a line, change the KDoc.
   - `LocalStartupLoadingState`
   - `LocalStartupSplashEnabled`
 - `StartupSplashScreen.kt`
-  - `StartupSplashScreen()`
+  - `StartupSplashScreen()`: The loading screen between the profile picker and Home: the picker's own background and logo, in the same places, so picking a profile reads as the profiles...
 - `StreamBadgeChips.kt`
   - `StreamBadgeChips()`
   - `StreamImportedBadgeChip()`
 - `Synopsis.kt`
   - `SynopsisDescription()`
   - `SynopsisOverlay()`
+- `ThemeGlow.kt`
+  - `dimGlow()`: Home's Apps-row glow: a dim version of the Live TV guide's glow in colours [a] and [b].
+  - `ProfileGlowBackground()`: The profile picker's background: the Apps-row glow in [color] (a profile's colour), fading between colours.
 - `TrackingAddonConsentDialog.kt`
   - `TrackingAddonConsentDialog()`
 - `TrailerPlayer.kt`

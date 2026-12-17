@@ -50,6 +50,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
 - `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), isFullColorSidebarIcon(), DrawerItemIcon()
+- `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
 
 ## tv/core/apps
@@ -481,11 +482,13 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
 - `LaunchAnimation.kt`: LaunchAnimationState, LaunchAnimation()
 - `LaunchAnimationPlayer.kt`: LaunchAnimationPlayer
+- `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LauncherSidebarProfile.kt`: LauncherRailProfileAvatar(), LauncherPillProfileAvatar()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
+- `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
 
 ## tv/ui/components/posteroptions
 
@@ -3000,7 +3003,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AmbientModeSettingsViewModel.kt`: AmbientModeSettingsUiState, AmbientModeSettingsViewModel
 - `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsContent()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
-- `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, bannerResource, localizedName()
+- `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, localizedName()
 - `AudioSyncSettingsItems.kt`: audioSyncSettingsItems()
 - `AutoSyncSettingsItems.kt`: autoSyncSettingsItems()
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
