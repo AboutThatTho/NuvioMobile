@@ -83,7 +83,7 @@ class StartupSplashOverlayInstrumentedTest {
         compose.waitForIdle()
         compose.onNodeWithContentDescription(logo).assertDoesNotExist()
         compose.runOnIdle { loading = true }
-        compose.onNodeWithContentDescription(logo).assertHeightIsEqualTo(48.dp)
+        compose.onNodeWithContentDescription(logo).assertHeightIsEqualTo(com.nuvio.tv.ui.screens.profile.ProfileSelectionSpacing.LogoHeight)
     }
 
     @Test
@@ -106,8 +106,7 @@ class StartupSplashOverlayInstrumentedTest {
                             profileColorHex = "#3B82F6",
                             backgroundUrl = null,
                             backgroundCacheKey = null,
-                            skipGradient = false,
-                            brandWordmarkRes = null
+                            skipGradient = false
                         ),
                         onSplashHidden = { hiddenCalled = true }
                     )

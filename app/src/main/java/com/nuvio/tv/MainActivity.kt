@@ -142,7 +142,6 @@ import com.nuvio.tv.ui.screens.setup.LauncherProfileSwitchEffect
 import com.nuvio.tv.ui.screens.setup.LauncherSetupGate
 import com.nuvio.tv.ui.screens.setup.LauncherSetupWizardPrefs
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.brandWordmarkResource
 import com.nuvio.tv.ui.util.LocalFastHorizontalNavigationEnabled
 import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
 import com.nuvio.tv.updater.UpdateViewModel
@@ -177,8 +176,7 @@ data class SplashBackground(
     val profileColorHex: String? = null,
     val backgroundUrl: String? = null,
     val backgroundCacheKey: String? = null,
-    val skipGradient: Boolean = false,
-    val brandWordmarkRes: Int? = null
+    val skipGradient: Boolean = false
 )
 val LocalSplashBackground = compositionLocalOf { SplashBackground() }
 
@@ -464,7 +462,6 @@ open class MainActivity : ComponentActivity() {
             var focusedSplashColor by remember { mutableStateOf<String?>(null) }
             var focusedSplashBgUrl by remember { mutableStateOf<String?>(null) }
             var focusedSplashCacheKey by remember { mutableStateOf<String?>(null) }
-            var focusedSplashTheme by remember { mutableStateOf<AppTheme?>(null) }
             var onboardingCompletedThisSession by remember { mutableStateOf(false) }
             var onboardingProfileSyncInProgress by remember { mutableStateOf(false) }
             val hasSeenAuthQrFlow = remember(appOnboardingDataStore) {
@@ -730,7 +727,7 @@ open class MainActivity : ComponentActivity() {
                 val splashBackground = remember(
                     profileBgSelection, profileBgCatalog, activeProfile, activeProfileId,
                     focusedSplashColor, focusedSplashBgUrl, focusedSplashCacheKey,
-                    focusedSplashTheme, splashPreferencesReady, mainUiPrefs.theme
+                    splashPreferencesReady
                 ) {
                     val bgUrl = when (profileBgSelection) {
                         is ProfileBackgroundSelection.Custom -> profileBgSelection.url
@@ -755,12 +752,6 @@ open class MainActivity : ComponentActivity() {
                             .remove("bg_url_$activeProfileId")
                             .apply()
                     }
-                    val activeTheme = mainUiPrefs.theme
-                    if (splashPreferencesReady && activeTheme != AppTheme.WHITE) {
-                        splashPrefs.edit().putString("theme_$activeProfileId", activeTheme.name).apply()
-                    } else if (splashPreferencesReady) {
-                        splashPrefs.edit().remove("theme_$activeProfileId").apply()
-                    }
                     // Fall back to cached values only on cold start (no focused override)
                     val hasFocusedOverride = focusedSplashColor != null
                     val fallbackColor = if (colorHex == null && !hasFocusedOverride) splashPrefs.getString("color_$activeProfileId", null) else null
@@ -770,12 +761,6 @@ open class MainActivity : ComponentActivity() {
                     val resolvedBgUrl = if (hasFocusedOverride) focusedSplashBgUrl else (bgUrl ?: fallbackBg)
                     val skipGradient = !hasFocusedOverride && resolvedBgUrl == null &&
                         profileBgSelection is ProfileBackgroundSelection.Catalog
-                    // Resolve branded logo: focused theme (profile screen) > active theme > cached theme > default
-                    val resolvedTheme = focusedSplashTheme
-                        ?: activeTheme.takeIf { splashPreferencesReady }
-                        ?: splashPrefs.getString("theme_$activeProfileId", null)
-                            ?.let { name -> AppTheme.entries.firstOrNull { it.name == name } }
-                        ?: AppTheme.WHITE
                     SplashBackground(
                         profileColorHex = if (hasFocusedOverride) focusedSplashColor else (colorHex ?: fallbackColor),
                         backgroundUrl = resolvedBgUrl,
@@ -786,8 +771,7 @@ open class MainActivity : ComponentActivity() {
                             is ProfileBackgroundSelection.Custom -> "custom-profile-background-${profileBgSelection.url}"
                             null -> null
                         },
-                        skipGradient = skipGradient,
-                        brandWordmarkRes = resolvedTheme.brandWordmarkResource
+                        skipGradient = skipGradient
                     )
                 }
                 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -907,11 +891,6 @@ open class MainActivity : ComponentActivity() {
                                     focusedSplashColor = colorHex
                                     focusedSplashBgUrl = bgUrl
                                     focusedSplashCacheKey = cacheKey
-                                }
-                            },
-                            onProfileThemeFocused = { theme ->
-                                if (!splashTriggered) {
-                                    focusedSplashTheme = theme
                                 }
                             },
                             onProfileSelected = {
@@ -1455,7 +1434,6 @@ open class MainActivity : ComponentActivity() {
                             focusedSplashColor = null
                             focusedSplashBgUrl = null
                             focusedSplashCacheKey = null
-                            focusedSplashTheme = null
                             hasSelectedProfileThisSession = false
                         }
 
@@ -1617,7 +1595,6 @@ open class MainActivity : ComponentActivity() {
                             focusedSplashColor = null
                             focusedSplashBgUrl = null
                             focusedSplashCacheKey = null
-                            focusedSplashTheme = null
                         }
                     )
                     }

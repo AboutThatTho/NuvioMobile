@@ -15,7 +15,8 @@ import com.nuvio.tv.ui.components.StartupDestination
 
 /**
  * The start-up splash over the app: the launch animation on a cold start, otherwise the profile's
- * splash screen. Fades out once [showSplash] turns false (NuvioTV 1.2.0-beta.7).
+ * splash screen, which fades in over the profile picker once a profile is picked. Fades out once
+ * [showSplash] turns false (NuvioTV 1.2.0-beta.7).
  */
 @Composable
 internal fun StartupSplashOverlay(
@@ -27,7 +28,8 @@ internal fun StartupSplashOverlay(
 ) {
     val animatedSplashAlpha = animateFloatAsState(
         targetValue = if (showSplash) 1f else 0f,
-        animationSpec = tween(if (showSplash) 0 else 400),
+        // In over the profile picker (which looks the same under its profiles), out over Home.
+        animationSpec = tween(if (showSplash) 200 else 400),
         label = "startupSplashAlpha" // theme-check: ok: animation debug label
     )
     val splashVisible by remember(showSplash) {
@@ -40,7 +42,7 @@ internal fun StartupSplashOverlay(
     }
     if (splashVisible) {
         val modifier = Modifier.graphicsLayer {
-            alpha = if (showSplash) 1f else animatedSplashAlpha.value
+            alpha = animatedSplashAlpha.value
         }
         val initialLaunch = remember { intro?.playing == true }
         if (initialLaunch && intro != null) {
@@ -52,7 +54,6 @@ internal fun StartupSplashOverlay(
             profileBackgroundUrl = splashBackground.backgroundUrl,
             backgroundCacheKey = splashBackground.backgroundCacheKey,
             skipGradient = splashBackground.skipGradient,
-            brandWordmarkRes = splashBackground.brandWordmarkRes,
             modifier = modifier
         )
     }
