@@ -124,6 +124,7 @@ fun HomeScreen(
         hasModernPresentationRows ||
             (uiState.heroSectionEnabled && hasHeroContent && !hasCatalogContent && !hasCollectionContent)
     }
+    val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
     var hasShownInitialHomeContent by rememberSaveable { mutableStateOf(false) }
     // Once we've shown stable home content, never go back to loading gate.
     var homeStableGateReleased by rememberSaveable { mutableStateOf(false) }

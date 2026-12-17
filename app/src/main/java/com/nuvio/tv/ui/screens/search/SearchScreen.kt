@@ -493,14 +493,6 @@ fun SearchScreen(
             submitCurrentQuery(trimmedNextQuery)
         }
     }
-    val handleQueryCleared: () -> Unit = {
-        backToFieldLatched = false
-        focusResults = false
-        pendingFocusMoveToResultsQuery = null
-        pendingFocusMoveSawSearching = false
-        pendingFocusMoveHadExistingSearchRows = false
-        viewModel.onEvent(SearchEvent.ClearQuery)
-    }
     val submitRecentSearch: (String) -> Unit = { recentQuery ->
         val trimmedRecentQuery = recentQuery.trim()
         if (trimmedRecentQuery.isNotEmpty()) {
@@ -712,7 +704,6 @@ fun SearchScreen(
                     },
                     onVoiceFocusChanged = { focused -> if (focused) lastInputWasVoice = true },
                     onQueryChanged = handleQueryChanged,
-                    onQueryCleared = handleQueryCleared,
                     onSubmit = {
                         submitCurrentQuery(uiState.query.trim())
                     },

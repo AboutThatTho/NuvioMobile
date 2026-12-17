@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.filterNotNull
 import android.util.Log
 import androidx.lifecycle.viewModelScope

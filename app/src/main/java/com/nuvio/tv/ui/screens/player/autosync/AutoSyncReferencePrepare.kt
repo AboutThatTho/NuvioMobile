@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player.autosync
 
+import com.nuvio.tv.ui.screens.player.autosync.AutomaticSubtitleSync.ResolvedCacheKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -138,7 +139,7 @@ internal suspend fun AutomaticSubtitleSync.filterOutliersAndDeduplicate(
 }
 
     /** Records a verified applied timeline in the content-validated reuse cache. */
-    internal fun recordAppliedTimeline(
+    internal fun AutomaticSubtitleSync.recordAppliedTimeline(
         sourceKey: String,
         proposal: AutoSyncProgressiveProposal,
     ) {
@@ -154,7 +155,7 @@ internal suspend fun AutomaticSubtitleSync.filterOutliersAndDeduplicate(
         }
     }
 
-    internal fun clearCachesForTests() {
+    internal fun AutomaticSubtitleSync.clearCachesForTests() {
         synchronized(resolvedCacheLock) { resolvedCache.clear() }
         synchronized(parsedSubtitleCacheLock) { parsedSubtitleCache.clear() }
         synchronized(preparedIndexedRefLock) {

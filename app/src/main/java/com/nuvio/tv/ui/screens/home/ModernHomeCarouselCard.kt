@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.core.animateDpAsState

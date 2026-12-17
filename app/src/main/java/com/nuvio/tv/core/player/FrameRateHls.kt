@@ -1210,7 +1210,7 @@ internal class HlsTsPesSampler {
         if (ptsList.size < FrameRateUtils.HLS_MIN_PES_SAMPLES) return null
         val ptsTimestampsUs = ptsList.map { it * 1_000_000L / 90_000L }
         val averageFrameDurationUs =
-            averageSampleDurationUs(ptsTimestampsUs, skipFirst = 2, skipLast = 4) ?: return null
+            FrameRateUtils.averageSampleDurationUs(ptsTimestampsUs, skipFirst = 2, skipLast = 4) ?: return null
         val measured = 1_000_000f / averageFrameDurationUs
         if (!FrameRateUtils.isValidVideoFrameRate(measured)) return null
         return FrameRateDetection(
