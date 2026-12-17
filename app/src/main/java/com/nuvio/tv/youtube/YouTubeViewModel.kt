@@ -211,6 +211,8 @@ class YouTubeViewModel @Inject constructor(
     internal var loadJob: Job? = null
     /** When the feed last finished loading, used to refresh after the app has been away. */
     internal var lastFeedLoadedAt = 0L
+    /** The nuTube page has asked for its feed (see ensureLoaded). */
+    internal var feedRequested = false
 
     /**
      * Caption languages kept in YouTube's generated manifest. YouTube offers a translation for
@@ -259,8 +261,10 @@ class YouTubeViewModel @Inject constructor(
             service
             MediaServiceData.instance().setFormatEnabled(MediaServiceData.FORMATS_EXTENDED_HLS, false)
         }
-        selectTab(YouTubeSettings.lastTab(context))
-        warmChannelAvatars()
+        // No feed yet: Home and the player make this view model too (Continue Watching, Up Next) and must not pay
+        // for a feed nobody sees. The nuTube page loads it (ensureLoaded).
+        YouTubeContentRegion.apply(context)
+        _state.value = YtUiState(tab = YouTubeSettings.lastTab(context))
         YouTubeMpdServer.attach(context.cacheDir)
         OneTubeStreamRefresh.register(streamRefreshSource)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole

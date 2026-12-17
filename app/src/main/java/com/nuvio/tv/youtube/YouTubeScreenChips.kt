@@ -46,13 +46,13 @@ internal fun TabChip(
     var focused by remember { mutableStateOf(false) }
     Text(
         label,
-        color = Color.White,
+        color = if (selected) com.nuvio.tv.ui.theme.NuvioTheme.colors.OnSecondary else com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
         fontSize = 16.sp,
         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(if (selected) YtRed else CardBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(20.dp))
+            .background(if (selected) com.nuvio.tv.ui.theme.NuvioTheme.colors.Secondary else CardBg)
+            .border(if (focused) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(20.dp))
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
@@ -87,13 +87,13 @@ internal fun IconChip(
             .size(46.dp)
             .clip(CircleShape)
             .background(CardBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, CircleShape)
+            .border(if (focused) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), CircleShape)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = label, tint = Color.White, modifier = Modifier.size(22.dp))
+        Icon(icon, contentDescription = label, tint = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, modifier = Modifier.size(22.dp))
     }
 }

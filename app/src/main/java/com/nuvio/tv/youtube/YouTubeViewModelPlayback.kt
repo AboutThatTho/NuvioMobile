@@ -40,8 +40,9 @@ fun YouTubeViewModel.prefetchFirstFeedVideo() {
     lookupById(id, first.title, first.thumbnail)
 }
 /**
- * Plays a video from its id alone, for Continue Watching on Home. Uses the same lookup as the OneTube
- * page, and saves the watch position the way the page does, so the player resumes where it was left.
+ * Plays a video from its id alone, for Continue Watching on Home. Uses the same lookup as the nuTube page and opens
+ * the player at once while it runs ([NuTubeStart]); saves the watch position the way the page does, so the player
+ * resumes where it was left. A video that can't play shows its reason in the player.
  */
 fun YouTubeViewModel.playById(
     videoId: String,
@@ -50,8 +51,7 @@ fun YouTubeViewModel.playById(
     positionMs: Long,
     durationMs: Long,
     startFromBeginning: Boolean,
-    onReady: (YtPlayable) -> Unit,
-    onFailure: (String) -> Unit
+    onOpen: () -> Unit
 ) {
     val contentId = YouTubeProgress.ID_PREFIX + videoId
     // A video is already loading: this click is the same request, so ignore it.
@@ -61,15 +61,13 @@ fun YouTubeViewModel.playById(
     } else if (startFromBeginning && durationMs > 0) {
         com.nuvio.tv.livetv.record.RecordingResume.save(context, contentId, 0L, durationMs)
     }
-    viewModelScope.launch {
-        try {
-            lookupById(videoId, title, thumbnail).await().fold(
-                onSuccess = { lastPlayedVideoId = videoId; onReady(it) },
-                onFailure = { onFailure(it.message ?: text(R.string.onetube_play_failed)) }
-            )
-        } finally {
-            YouTubePlayGate.end()
-        }
+    val lookup = lookupById(videoId, title, thumbnail)
+    NuTubeStart.hand(videoId, lookup)
+    viewModelScope.launch { if (lookup.await().isSuccess) lastPlayedVideoId = videoId }
+    try {
+        onOpen()
+    } finally {
+        YouTubePlayGate.end()
     }
 }
 /**

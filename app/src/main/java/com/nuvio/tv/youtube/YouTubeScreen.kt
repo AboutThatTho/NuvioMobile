@@ -89,7 +89,8 @@ import kotlin.math.abs
 import kotlinx.coroutines.delay
 
 internal val YtRed = OneTubeColors.Red
-internal val CardBg = OneTubeColors.Card
+/** Nuvio's card colour, for nuTube's chips, rows and search box. */
+internal val CardBg: Color @androidx.compose.runtime.Composable get() = com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundCard
 /** Small edge margin for the page. The side menu's own room comes from LocalForkPageInset. */
 private val YouTubeEdgeInset = 28.dp
 
@@ -124,7 +125,10 @@ fun YouTubeScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     // Coming back to OneTube from another tab should refresh it too, if it has gone stale.
-    LaunchedEffect(Unit) { viewModel.refreshIfStale() }
+    LaunchedEffect(Unit) {
+        viewModel.ensureLoaded()
+        viewModel.refreshIfStale()
+    }
     // Once a feed has loaded, warm its first video so the first click doesn't wait for a cold start.
     LaunchedEffect(state.tab, state.loading) {
         if (!state.loading) viewModel.prefetchFirstFeedVideo()
@@ -387,7 +391,7 @@ fun YouTubeScreen(
                                     .focusRequester(searchIconFocus)
                                     .clip(RoundedCornerShape(24.dp))
                                     .background(CardBg)
-                                    .border(2.dp, if (boxFocused || searchEditing) Color.White else Color.Transparent, RoundedCornerShape(24.dp))
+                                    .border(if (boxFocused || searchEditing) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(24.dp))
                                     // Down from the box goes into the suggestions when they're showing.
                                     .focusProperties {
                                         if (query.isNotEmpty()) right = clearFocus

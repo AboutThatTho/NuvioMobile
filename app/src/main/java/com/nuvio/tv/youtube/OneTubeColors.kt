@@ -2,9 +2,7 @@ package com.nuvio.tv.youtube
 
 import androidx.compose.ui.graphics.Color
 
-/** Colours the OneTube screen and its player panel share. */
+/** nuTube's one colour of its own: YouTube's red, for the live badge and the watched bar. Everything else is Nuvio's theme. */
 internal object OneTubeColors {
     val Red = Color(0xFFFF0033)
-    val Card = Color(0xFF1C1C1E)
-    val CardSelected = Color(0xFF2A2A2E)
 }

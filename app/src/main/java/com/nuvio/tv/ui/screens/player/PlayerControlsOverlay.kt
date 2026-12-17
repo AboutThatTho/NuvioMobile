@@ -391,7 +391,7 @@ internal fun PlayerControlsOverlay(
                                 focusRequester = youtubeActionsFocusRequester,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer,
-                                contentColor = if (youtubeLiked) Color(0xFFFF4D6A) else Color.White
+                                contentColor = if (youtubeLiked) NuvioTheme.colors.Secondary else Color.White
                             )
                         }
                         onYouTubeDislike?.let { dislike ->
@@ -401,7 +401,7 @@ internal fun PlayerControlsOverlay(
                                 onClick = dislike,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer,
-                                contentColor = if (youtubeDisliked) Color(0xFFFF4D6A) else Color.White
+                                contentColor = if (youtubeDisliked) NuvioTheme.colors.Secondary else Color.White
                             )
                         }
                         onYouTubeComments?.let { comments ->
@@ -452,7 +452,7 @@ internal fun PlayerControlsOverlay(
                                 icon = Icons.Default.Forum,
                                 contentDescription = if (youtubeChatOn) "Hide live chat" else "Show live chat",
                                 onClick = chat, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
-                                contentColor = if (youtubeChatOn) Color(0xFFFF4D6A) else Color.White
+                                contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White
                             )
                         }
                         onYouTubeChannel?.let { channel ->

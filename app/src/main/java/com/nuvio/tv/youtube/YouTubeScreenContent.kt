@@ -143,10 +143,10 @@ internal fun Content(
         account.code != null -> SignInPanel(account, onCancelSignIn)
 
         state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Spinner until the sign-in card
-            Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }
+            Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
 
         !account.checked && !state.signedIn && state.subTitle == null && (state.tab.needsSignIn || state.tab == YtTab.HOME) ->
-            Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }
+            Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
 
         state.tab.needsSignIn && !state.signedIn && state.subTitle == null -> Message(
             stringResource(R.string.onetube_sign_in_to_see, stringResource(state.tab.titleRes)),
@@ -372,7 +372,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                         .fillMaxWidth()
                         .then(if (i == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                         .clip(RoundedCornerShape(10.dp))
-                        .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+                        .border(if (focused) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(10.dp))
                         .onFocusChanged {
                             focused = it.isFocused
                             if (!it.isFocused) {
@@ -409,7 +409,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                             showChannelList = false
                             viewModel.previewChannel(channel)
                         }
-                        .background(if (selectedChannel == channel.title) OneTubeColors.CardSelected else CardBg)
+                        .background(if (selectedChannel == channel.title) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -421,7 +421,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                     )
                     Text(
                         channel.title,
-                        color = Color.White,
+                        color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                         fontSize = 15.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -442,7 +442,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                         .padding(horizontal = 14.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(stringResource(R.string.onetube_channels_back), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.onetube_channels_back), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -472,7 +472,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                 }
             }
             if (preview.loading && preview.items.isEmpty()) {
-                CircularProgressIndicator(color = YtRed, modifier = Modifier.align(Alignment.Center))
+                com.nuvio.tv.ui.components.LoadingIndicator(modifier = Modifier.align(Alignment.Center))
             }
             if (!preview.loading && preview.items.isEmpty()) {
                 Text(

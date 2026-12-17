@@ -114,15 +114,18 @@ internal fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
 
 /** Opens the player for a nuTube video whose stream is still being looked up ([com.nuvio.tv.youtube.NuTubeStart]). */
 internal fun youtubeStartRoute(item: com.nuvio.tv.youtube.YtItem): String =
+    youtubeStartRoute(item.videoId.orEmpty(), item.title, item.thumbnail, item.isLive)
+
+internal fun youtubeStartRoute(videoId: String, title: String, poster: String?, live: Boolean = false): String =
     Screen.Player.createRoute(
-        streamUrl = com.nuvio.tv.youtube.NuTubeStart.address(item.videoId.orEmpty()),
-        title = item.title,
-        contentId = com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX + item.videoId,
+        streamUrl = com.nuvio.tv.youtube.NuTubeStart.address(videoId),
+        title = title,
+        contentId = com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX + videoId,
         contentType = "youtube",
-        contentName = item.title,
-        poster = item.thumbnail,
+        contentName = title,
+        poster = poster,
         addonName = "nuTube",
-        youtubeLive = item.isLive
+        youtubeLive = live
     )
 
 @Composable
@@ -452,10 +455,7 @@ private fun PlaybackNavHost(
                     positionMs = progress.position,
                     durationMs = progress.duration,
                     startFromBeginning = startFromBeginning,
-                    onReady = { v -> navController.navigate(youtubePlayerRoute(v)) },
-                    onFailure = { message ->
-                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                    }
+                    onOpen = { navController.navigate(youtubeStartRoute(videoId, progress.name, progress.poster)) }
                 )
                 return true
             }
