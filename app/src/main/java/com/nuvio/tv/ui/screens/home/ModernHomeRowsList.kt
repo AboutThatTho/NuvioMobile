@@ -183,18 +183,13 @@ internal fun ModernHomeRowsList(
         landscapeCatalogCardWidth,
         landscapeCatalogCardHeight
     ) {
-        // The next two rows' on-screen cards, so moving down quickly (the first time especially) finds their
-        // pictures ready instead of loading them as each row arrives. Short pause, so it keeps up while moving.
-        val prefetchAheadRows = 2
-        val cardWidth = if (useLandscapePosters) landscapeCatalogCardWidth else portraitCatalogCardWidth
-        val prefetchItemsPerRow = with(density) {
-            (context.resources.displayMetrics.widthPixels / cardWidth.toPx().coerceAtLeast(1f)).toInt() + 1
-        }.coerceIn(1, 10)
+        val prefetchAheadRows = 1
+        val prefetchItemsPerRow = 1
         snapshotFlow {
             verticalRowListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
         }
             .distinctUntilChanged()
-            .debounce(80L)
+            .debounce(240L) // VERTICAL_PREFETCH_DEBOUNCE_MS
             .collect { lastVisibleRowIndex ->
                 withContext(Dispatchers.IO) {
                     for (rowOffset in 1..prefetchAheadRows) {
