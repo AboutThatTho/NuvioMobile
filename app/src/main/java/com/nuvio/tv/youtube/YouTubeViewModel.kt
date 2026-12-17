@@ -260,6 +260,7 @@ class YouTubeViewModel @Inject constructor(
             MediaServiceData.instance().setFormatEnabled(MediaServiceData.FORMATS_EXTENDED_HLS, false)
         }
         selectTab(YouTubeSettings.lastTab(context))
+        warmChannelAvatars()
         YouTubeMpdServer.attach(context.cacheDir)
         OneTubeStreamRefresh.register(streamRefreshSource)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole

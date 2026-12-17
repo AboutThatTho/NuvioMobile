@@ -52,7 +52,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import coil3.compose.AsyncImage
 
@@ -148,12 +153,24 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
     val watched = remember(item.videoId) {
         maxOf(item.percentWatched, YouTubeProgress.localPercent(context, item.videoId))
     }
+    // Card style C (owner, Dec 17): YouTube's look at rest (thumbnail, channel picture, text on the page); the
+    // highlighted card lifts onto a Nuvio card with the focus ring. Always padded, so nothing moves on focus.
+    val cardShape = RoundedCornerShape(NuvioTheme.radii.xl)
     Column(
         modifier
             .focusRequester(focusRequester)
             .focusProperties { if (upFocusRequester != null) up = upFocusRequester }
-            .clip(RoundedCornerShape(14.dp))
-            .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(14.dp))
+            .graphicsLayer {
+                val scale = if (focused) 1.04f else 1f
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(cardShape)
+            .border(
+                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
+                else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
+                cardShape
+            )
             .onFocusChanged {
                 focused = it.isFocused
                 if (!it.isFocused) {
@@ -195,11 +212,12 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
                 true
             }
             .clickable { opened = true; onClick() }
-            .background(if (focused) Color(0xFF2E2E34) else CardBg)
+            .background(if (focused) NuvioTheme.colors.BackgroundCard else Color.Transparent)
+            .padding(8.dp)
     ) {
         // Shorts keep the regular 16:9 card shape: the vertical thumbnail is letterboxed
         // instead of making the whole row taller.
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(Color.Black)) {
             AsyncImage(
                 model = item.thumbnail,
                 contentDescription = null,
@@ -272,16 +290,18 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
                 )
             }
         }
-        Column(Modifier.padding(horizontal = 11.dp, vertical = 10.dp)) {
+        Row(Modifier.padding(start = 2.dp, end = 2.dp, top = 12.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (item.kind == YtKind.VIDEO) YouTubeChannelPicture(item)
+        Column(Modifier.weight(1f)) {
             // Keep the two-line title area reserved, but scroll a long title on one line while
             // the card has focus, like the TV YouTube app.
             Box(Modifier.height(40.dp)) {
                 Text(
                     item.title,
-                    color = Color.White,
-                    fontSize = 14.5.sp,
-                    lineHeight = 19.sp,
-                    fontWeight = FontWeight.Medium,
+                    color = NuvioTheme.colors.TextPrimary,
+                    fontSize = 15.sp,
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
                     minLines = if (focused) 1 else 2,
                     maxLines = if (focused) 1 else 2,
                     softWrap = !focused,
@@ -314,16 +334,39 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
                 .distinctBy { youtubeInfoKey(it) }
                 .joinToString("  ·  ")
             if (!channelText.isNullOrBlank()) {
-                Text(channelText, color = Color(0xFF9A9AA5), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(channelText, color = NuvioTheme.colors.TextSecondary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             } else {
                 // Keep the two-line info block even when the feed has no channel line.
                 Spacer(Modifier.height(16.dp))
             }
             if (detailText.isNotBlank()) {
-                Text(detailText, color = Color(0xFF7E7E8A), fontSize = 11.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(detailText, color = NuvioTheme.colors.TextSecondary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             } else {
                 Spacer(Modifier.height(16.dp))
             }
+        }
+        }
+    }
+}
+
+/** The channel's round picture beside a video card's title, or its first letter while the picture isn't known. */
+@Composable
+private fun YouTubeChannelPicture(item: YtItem) {
+    val all by YouTubeChannelAvatars.all.collectAsState()
+    val name = item.author?.let(::youtubeInfoSegments)?.firstOrNull { !it.startsWith("@") && !looksLikeYouTubeCount(it) }
+    val url = YouTubeChannelAvatars.find(all, item.channelId, name)
+    Box(
+        Modifier.size(36.dp).clip(CircleShape).background(NuvioTheme.colors.SurfaceVariant),
+        contentAlignment = Alignment.Center
+    ) {
+        if (url != null) {
+            AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else {
+            Text(
+                name?.trim()?.firstOrNull()?.uppercaseChar()?.toString().orEmpty(),
+                style = androidx.tv.material3.MaterialTheme.typography.labelLarge,
+                color = NuvioTheme.colors.TextPrimary
+            )
         }
     }
 }
