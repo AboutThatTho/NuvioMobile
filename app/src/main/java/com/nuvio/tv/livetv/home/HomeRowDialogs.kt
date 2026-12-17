@@ -25,6 +25,8 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.NewReleases
 import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.QueueMusic
+import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.runtime.Composable
@@ -289,7 +291,8 @@ private val MAIN_INDEX = mapOf(
     "fav" to 1, "recent" to 2, "group" to 3, "mine" to 4,
     "sports_all" to 6, "sports_one" to 7,
     "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
-    "downloads" to 13, "recordings" to 14
+    "downloads" to 13, "recordings" to 14,
+    "nutube_home" to 16, "nutube_subs" to 17, "music" to 18
 )
 
 private fun LazyListScope.mainChoices(
@@ -299,7 +302,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 11
+    val count = 14
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -418,6 +421,37 @@ private fun LazyListScope.mainChoices(
             modifier = Modifier.focusRequester(requester("recordings")),
             onFocused = { onFocused(11, count) },
             onClick = { onAdd(HomeLiveRow.recordings()) }
+        )
+    }
+    item(key = "h_apps") { Heading(stringResource(R.string.home_rows_section_nutube_music)) }
+    item(key = "nutube_home") {
+        Choice(
+            icon = Icons.Default.PlayCircleOutline,
+            title = stringResource(R.string.home_rows_nutube_home_title),
+            subtitle = stringResource(R.string.home_rows_pick_nutube_home_hint),
+            modifier = Modifier.focusRequester(requester("nutube_home")),
+            onFocused = { onFocused(12, count) },
+            onClick = { onAdd(HomeLiveRow.nuTube(com.nuvio.tv.youtube.NuTubeHomeFeed.RECOMMENDED)) }
+        )
+    }
+    item(key = "nutube_subs") {
+        Choice(
+            icon = Icons.Default.Subscriptions,
+            title = stringResource(R.string.home_rows_nutube_subs_title),
+            subtitle = stringResource(R.string.home_rows_pick_nutube_subs_hint),
+            modifier = Modifier.focusRequester(requester("nutube_subs")),
+            onFocused = { onFocused(13, count) },
+            onClick = { onAdd(HomeLiveRow.nuTube(com.nuvio.tv.youtube.NuTubeHomeFeed.SUBSCRIPTIONS)) }
+        )
+    }
+    item(key = "music") {
+        Choice(
+            icon = Icons.Default.QueueMusic,
+            title = stringResource(R.string.home_rows_music_playlists_title),
+            subtitle = stringResource(R.string.home_rows_pick_music_hint),
+            modifier = Modifier.focusRequester(requester("music")),
+            onFocused = { onFocused(14, count) },
+            onClick = { onAdd(HomeLiveRow.music()) }
         )
     }
 }

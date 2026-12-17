@@ -125,7 +125,8 @@ fun HomeLiveRowSection(
     when (row.kind) {
         HomeLiveRow.KIND_SPORTS -> SportsRow(row, title, style, landscape, width, height, modifier, viewModel)
         // On Demand, Downloaded and Recordings rows are drawn by Home itself, as poster rows.
-        HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS -> Unit
+        HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS,
+        HomeLiveRow.KIND_NUTUBE, HomeLiveRow.KIND_MUSIC -> Unit
         else -> ChannelsRow(row, title, style, landscape, width, height, modifier, viewModel)
     }
 }

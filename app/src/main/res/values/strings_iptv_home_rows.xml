@@ -128,4 +128,11 @@
     <string name="home_rows_options_saved_subtitle">Saved row</string>
     <string name="iptv_home_row_live_tv">"Live TV"</string>
     <string name="iptv_home_row_next">"Next: %1$s %2$s"</string>
+    <string name="home_rows_section_nutube_music">nuTube and Music</string>
+    <string name="home_rows_nutube_home_title">nuTube: Recommended</string>
+    <string name="home_rows_nutube_subs_title">nuTube: Subscriptions</string>
+    <string name="home_rows_music_playlists_title">Music: Your Playlists</string>
+    <string name="home_rows_pick_nutube_home_hint">Videos YouTube recommends for you. OK plays one</string>
+    <string name="home_rows_pick_nutube_subs_hint">The newest videos from channels you follow. OK plays one</string>
+    <string name="home_rows_pick_music_hint">Your YouTube Music playlists. OK starts one playing</string>
 </resources>

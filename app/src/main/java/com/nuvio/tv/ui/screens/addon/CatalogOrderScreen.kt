@@ -402,6 +402,8 @@ private fun CatalogOrderCard(
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_VOD -> stringResource(R.string.home_rows_type_vod)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS,
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_section_saved)
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_NUTUBE,
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_MUSIC -> stringResource(R.string.home_rows_section_nutube_music)
                         else -> item.typeLabel.toDisplayTypeLabel()
                     }
                     Text(
@@ -426,6 +428,11 @@ private fun CatalogOrderCard(
                         )
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS -> stringResource(R.string.home_rows_pick_downloads_hint)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_pick_recordings_hint)
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_NUTUBE -> stringResource(
+                            if (live?.source == com.nuvio.tv.youtube.NuTubeHomeFeed.SUBSCRIPTIONS) R.string.home_rows_pick_nutube_subs_hint
+                            else R.string.home_rows_pick_nutube_home_hint
+                        )
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_MUSIC -> stringResource(R.string.home_rows_pick_music_hint)
                         else -> item.addonName
                     }
                     Row(

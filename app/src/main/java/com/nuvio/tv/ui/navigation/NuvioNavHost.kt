@@ -439,7 +439,11 @@ private fun PlaybackNavHost(
             // the same player route, so the controls match and the saved position is used.
             val youtubePlayVm: com.nuvio.tv.youtube.YouTubeViewModel = androidx.hilt.navigation.compose.hiltViewModel()
             // Warm the first Continue Watching video now, so the first click doesn't wait for a cold start.
-            androidx.compose.runtime.LaunchedEffect(Unit) { youtubePlayVm.prefetchFirstContinueWatching() }
+            // A few seconds in, so it doesn't compete with Home's own loading.
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                kotlinx.coroutines.delay(5_000L)
+                youtubePlayVm.prefetchFirstContinueWatching()
+            }
             fun playYouTubeContinueWatching(
                 item: ContinueWatchingItem,
                 startFromBeginning: Boolean
@@ -544,7 +548,19 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
                 },
                 // Not as a menu page: Back comes straight back to Home.
-                onOpenRecordings = { navController.navigate(Screen.RecordingsOpened.route) { launchSingleTop = true } }
+                onOpenRecordings = { navController.navigate(Screen.RecordingsOpened.route) { launchSingleTop = true } },
+                // nuTube and Music rows: a video opens at once; a playlist plays in the background; See all opens the page.
+                appRows = com.nuvio.tv.livetv.home.HomeAppRowActions(
+                    playNuTube = { videoId, title, thumbnail ->
+                        youtubePlayVm.playById(
+                            videoId = videoId, title = title, thumbnail = thumbnail,
+                            positionMs = 0L, durationMs = 0L, startFromBeginning = false,
+                            onOpen = { navController.navigate(youtubeStartRoute(videoId, title, thumbnail)) }
+                        )
+                    },
+                    openNuTube = { navController.navigate(Screen.YouTube.route) { launchSingleTop = true } },
+                    openMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } }
+                )
             ) {
             HomeScreen(
                 onOpenMusic = {

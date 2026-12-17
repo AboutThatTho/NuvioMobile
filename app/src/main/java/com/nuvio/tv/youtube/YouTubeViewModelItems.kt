@@ -76,9 +76,10 @@ internal fun YouTubeViewModel.toItem(i: MediaItem): YtItem? {
 // ---- playback ----
 /** Looks up the stream details for [video]; slow (several requests), so call off the main thread. */
 internal fun YouTubeViewModel.resolveBlocking(videoId: String, title: String, thumbnail: String?): YtPlayable {
-    // Start from the default client every time. The TV client can spend 20+ seconds on its
-    // SABR/PO-token path before we switch; VISIONOS returns plain DASH quickly.
-    runCatching { service.resetPlaybackClient() }
+    // Start from the client that worked last time. After a failure, back to the default: the TV client can spend
+    // 20+ seconds on its SABR/PO-token path before we switch; VISIONOS returns plain DASH quickly.
+    if (!YouTubeViewModel.clientWorks) runCatching { service.resetPlaybackClient() }
+    YouTubeViewModel.clientWorks = false
     val startedAt = android.os.SystemClock.elapsedRealtime()
     val deadline = startedAt + LOOKUP_BUDGET_MS
     fun since() = android.os.SystemClock.elapsedRealtime() - startedAt
@@ -149,6 +150,7 @@ internal fun YouTubeViewModel.resolveBlocking(videoId: String, title: String, th
             ?: info.urlFormats?.firstOrNull()?.url
     } ?: error(text(R.string.onetube_no_stream))
     Log.i(TAG, "ready $videoId after ${since()}ms")
+    YouTubeViewModel.clientWorks = true
     OneTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
     // Stream URLs are tied to the client that asked for them, so the player has to present
     // the same user-agent.

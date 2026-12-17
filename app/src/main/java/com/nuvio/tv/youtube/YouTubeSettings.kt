@@ -63,7 +63,8 @@ object YouTubeSettings {
     fun videoPreviews(context: Context) =
         prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier)
     fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
-    fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, true)
+    /** Off by default: a highlighted card's preview plays muted until sound is turned on. */
+    fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, false)
     fun setPreviewSound(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_PREVIEW_SOUND, on).apply()
 
     fun autoSubtitles(context: Context) = prefs(context).getBoolean(KEY_AUTO_SUBTITLES, true)

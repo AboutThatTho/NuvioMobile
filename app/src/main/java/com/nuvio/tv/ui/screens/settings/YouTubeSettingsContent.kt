@@ -157,18 +157,6 @@ internal fun YouTubeSettingsContent(
             }
         }
 
-        SettingsGroupCard(title = stringResource(R.string.onetube_settings_header)) {
-            SettingsToggleRow(
-                title = stringResource(R.string.youtube_settings_continue_watching_on_home),
-                subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
-                checked = continueWatchingHome,
-                onToggle = {
-                    continueWatchingHome = !continueWatchingHome
-                    YouTubeSettings.setContinueWatchingOnHome(context, continueWatchingHome)
-                }
-            )
-        }
-
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_playback)) {
             SettingsToggleRow(
                 title = stringResource(R.string.onetube_settings_thumbnail_previews),
@@ -303,27 +291,97 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_dearrow),
-            subtitle = stringResource(R.string.onetube_settings_community_written_titles_and_thumbnails_in_place_of)
+            title = stringResource(R.string.onetube_settings_sponsorblock),
+            subtitle = stringResource(R.string.onetube_settings_skips_parts_of_videos_that_viewers_have_marked)
         ) {
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_better_titles),
-                subtitle = stringResource(R.string.onetube_settings_plain_titles_where_the_community_has_written_one),
-                checked = deTitles,
+                title = stringResource(R.string.onetube_settings_skip_marked_segments),
+                subtitle = stringResource(R.string.onetube_settings_jumps_past_them_and_shows_what_was_skipped),
+                checked = sponsorOn,
                 onToggle = {
-                    deTitles = !deTitles
-                    YouTubeSettings.setDeArrowTitles(context, deTitles)
+                    sponsorOn = !sponsorOn
+                    YouTubeSettings.setSponsorBlockEnabled(context, sponsorOn)
                 }
             )
+            if (sponsorOn) {
+                SettingsToggleRow(
+                    title = stringResource(R.string.onetube_settings_ask_before_skipping),
+                    subtitle = stringResource(R.string.onetube_settings_shows_a_card_when_a_marked_part_starts),
+                    checked = sponsorAsk,
+                    onToggle = {
+                        sponsorAsk = !sponsorAsk
+                        YouTubeSettings.setSponsorAsk(context, sponsorAsk)
+                    }
+                )
+                SettingsToggleRow(
+                    title = stringResource(R.string.onetube_settings_show_a_notice_when_skipping),
+                    subtitle = "A short message such as \"Skipped: Sponsor\"",
+                    checked = sponsorNotice,
+                    onToggle = {
+                        sponsorNotice = !sponsorNotice
+                        YouTubeSettings.setSponsorNotice(context, sponsorNotice)
+                    }
+                )
+            }
+            if (sponsorOn) {
+                SettingsActionRow(
+                    title = stringResource(R.string.onetube_settings_what_to_skip),
+                    subtitle = stringResource(R.string.onetube_settings_pick_which_kinds_of_marked_segments_are_skipped),
+                    value = "${YouTubeSettings.sponsorCategories.count { it.first in categories }} of ${YouTubeSettings.sponsorCategories.size}",
+                    onClick = { pickingSkips = true }
+                )
+            }
+        }
+
+        SettingsGroupCard(title = stringResource(R.string.onetube_settings_header)) {
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_better_thumbnails),
-                subtitle = stringResource(R.string.onetube_settings_thumbnails_picked_from_the_video_itself),
-                checked = deThumbs,
+                title = stringResource(R.string.youtube_settings_continue_watching_on_home),
+                subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
+                checked = continueWatchingHome,
                 onToggle = {
-                    deThumbs = !deThumbs
-                    YouTubeSettings.setDeArrowThumbnails(context, deThumbs)
+                    continueWatchingHome = !continueWatchingHome
+                    YouTubeSettings.setContinueWatchingOnHome(context, continueWatchingHome)
                 }
             )
+        }
+
+        SettingsGroupCard(
+            title = stringResource(R.string.onetube_settings_tabs),
+            subtitle = stringResource(R.string.onetube_settings_choose_which_tabs_show_along_the_top_of)
+        ) {
+            SettingsToggleRow(
+                title = stringResource(R.string.onetube_settings_open_on_the_last_tab_used),
+                subtitle = stringResource(R.string.onetube_settings_off_the_page_always_opens_on_the_first),
+                checked = rememberTab,
+                onToggle = {
+                    rememberTab = !rememberTab
+                    YouTubeSettings.setRememberLastTab(context, rememberTab)
+                }
+            )
+            SettingsActionRow(
+                title = stringResource(R.string.onetube_settings_change_the_order),
+                subtitle = stringResource(R.string.onetube_settings_pick_a_tab_then_move_it_up_or),
+                onClick = { reordering = true }
+            )
+            if (reordering) {
+                TabOrderEditor(
+                    order = tabOrder,
+                    hidden = hiddenTabs,
+                    onChange = {
+                        tabOrder = it
+                        YouTubeSettings.setTabOrder(context, it)
+                    },
+                    onDone = { reordering = false }
+                )
+            }
+            if (!reordering) {
+                SettingsActionRow(
+                    title = stringResource(R.string.onetube_settings_shown_tabs),
+                    subtitle = stringResource(R.string.onetube_settings_pick_which_tabs_show_along_the_top),
+                    value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
+                    onClick = { pickingTabs = true }
+                )
+            }
         }
 
         SettingsGroupCard(
@@ -438,85 +496,27 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_tabs),
-            subtitle = stringResource(R.string.onetube_settings_choose_which_tabs_show_along_the_top_of)
+            title = stringResource(R.string.onetube_settings_dearrow),
+            subtitle = stringResource(R.string.onetube_settings_community_written_titles_and_thumbnails_in_place_of)
         ) {
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_open_on_the_last_tab_used),
-                subtitle = stringResource(R.string.onetube_settings_off_the_page_always_opens_on_the_first),
-                checked = rememberTab,
+                title = stringResource(R.string.onetube_settings_better_titles),
+                subtitle = stringResource(R.string.onetube_settings_plain_titles_where_the_community_has_written_one),
+                checked = deTitles,
                 onToggle = {
-                    rememberTab = !rememberTab
-                    YouTubeSettings.setRememberLastTab(context, rememberTab)
+                    deTitles = !deTitles
+                    YouTubeSettings.setDeArrowTitles(context, deTitles)
                 }
             )
-            SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_change_the_order),
-                subtitle = stringResource(R.string.onetube_settings_pick_a_tab_then_move_it_up_or),
-                onClick = { reordering = true }
-            )
-            if (reordering) {
-                TabOrderEditor(
-                    order = tabOrder,
-                    hidden = hiddenTabs,
-                    onChange = {
-                        tabOrder = it
-                        YouTubeSettings.setTabOrder(context, it)
-                    },
-                    onDone = { reordering = false }
-                )
-            }
-            if (!reordering) {
-                SettingsActionRow(
-                    title = stringResource(R.string.onetube_settings_shown_tabs),
-                    subtitle = stringResource(R.string.onetube_settings_pick_which_tabs_show_along_the_top),
-                    value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
-                    onClick = { pickingTabs = true }
-                )
-            }
-        }
-
-        SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_sponsorblock),
-            subtitle = stringResource(R.string.onetube_settings_skips_parts_of_videos_that_viewers_have_marked)
-        ) {
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_skip_marked_segments),
-                subtitle = stringResource(R.string.onetube_settings_jumps_past_them_and_shows_what_was_skipped),
-                checked = sponsorOn,
+                title = stringResource(R.string.onetube_settings_better_thumbnails),
+                subtitle = stringResource(R.string.onetube_settings_thumbnails_picked_from_the_video_itself),
+                checked = deThumbs,
                 onToggle = {
-                    sponsorOn = !sponsorOn
-                    YouTubeSettings.setSponsorBlockEnabled(context, sponsorOn)
+                    deThumbs = !deThumbs
+                    YouTubeSettings.setDeArrowThumbnails(context, deThumbs)
                 }
             )
-            if (sponsorOn) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.onetube_settings_ask_before_skipping),
-                    subtitle = stringResource(R.string.onetube_settings_shows_a_card_when_a_marked_part_starts),
-                    checked = sponsorAsk,
-                    onToggle = {
-                        sponsorAsk = !sponsorAsk
-                        YouTubeSettings.setSponsorAsk(context, sponsorAsk)
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.onetube_settings_show_a_notice_when_skipping),
-                    subtitle = "A short message such as \"Skipped: Sponsor\"",
-                    checked = sponsorNotice,
-                    onToggle = {
-                        sponsorNotice = !sponsorNotice
-                        YouTubeSettings.setSponsorNotice(context, sponsorNotice)
-                    }
-                )
-            }
-            if (sponsorOn) {
-                SettingsActionRow(
-                    title = stringResource(R.string.onetube_settings_what_to_skip),
-                    subtitle = stringResource(R.string.onetube_settings_pick_which_kinds_of_marked_segments_are_skipped),
-                    value = "${YouTubeSettings.sponsorCategories.count { it.first in categories }} of ${YouTubeSettings.sponsorCategories.size}",
-                    onClick = { pickingSkips = true }
-                )
-            }
         }
     }
 
