@@ -320,7 +320,7 @@ private fun TextTile(label: String, selected: Boolean, sub: String? = null, dim:
 
 /** The Cred Store: every reward, what it takes, and a button to buy it with Screen Cred. */
 @Composable
-private fun CredStore(profile: AvatarProfile) {
+internal fun CredStore(profile: AvatarProfile) {
     val context = LocalContext.current
     val balance = NuvitarRewards.balance(profile)
     var message by remember { mutableStateOf<String?>(null) }

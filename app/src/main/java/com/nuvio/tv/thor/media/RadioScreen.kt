@@ -201,7 +201,7 @@ fun RadioScreen() {
                 )
             }
             item(key = "presets") {
-                Presets(favourites.take(6), now, memory, onFocus = { focusedStation = it }, onTap = ::tap)
+                Presets(favourites.take(6), now, memory, onFocus = { focusedStation = it }, onTap = ::tap, onAdd = { searching = true })
             }
             searchFor?.let { q ->
                 item(key = "results") {
@@ -265,16 +265,16 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
     val station = now?.station ?: preview
     val playing = phase == RadioPhase.Playing
     Box(Modifier.fillMaxWidth().height(322.dp)) {
-        // Warm room light, the turntable on the right, and the fade into ink on the left.
+        // Warm room light, then the fades, then the turntable whole on the right (nothing is drawn across it), then
+        // a fade on the left only, for the text.
         Box(Modifier.matchParentSize().background(Brush.linearGradient(listOf(Thor.Ink, Walnut, Color(0xFF4A2410)))))
         Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(Amber.copy(alpha = 0.32f), Color.Transparent), center = Offset(1400f, 120f), radius = 900f)))
-        Turntable(
-            station = station,
-            spinning = playing && motion,
-            modifier = Modifier.align(Alignment.CenterEnd).offset(x = 60.dp, y = 40.dp).size(450.dp),
-        )
-        Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to Thor.Ink, 0.38f to Thor.Ink.copy(alpha = 0.82f), 0.62f to Color.Transparent)))
-        Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Thor.Ink)))
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to Thor.Ink)))
+        BoxWithConstraints(Modifier.align(Alignment.CenterEnd).fillMaxWidth(0.46f).fillMaxHeight().padding(top = 8.dp, bottom = 8.dp, end = 12.dp), contentAlignment = Alignment.Center) {
+            val diameter = minOf(maxWidth, maxHeight)
+            Turntable(station = station, spinning = playing && motion, modifier = Modifier.size(diameter))
+        }
+        Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to Thor.Ink, 0.34f to Thor.Ink.copy(alpha = 0.85f), 0.52f to Color.Transparent)))
 
         Column(Modifier.fillMaxSize()) {
             // Music | Live radio   Search stations ............ 8:14 PM
@@ -313,7 +313,7 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
                 val detail = when {
                     now != null && now.error != null && station?.id == now.station.id -> now.error
                     station != null -> listOfNotNull(
-                        station.tags.firstOrNull()?.replaceFirstChar(Char::uppercase),
+                        station.genre,
                         station.bitrate.takeIf { it > 0 }?.let { "$it kbps" },
                     ).joinToString("  •  ")
                     else -> stringResource(R.string.thor_music_pick_hint)
@@ -322,9 +322,12 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
                 // The song, only when the station sends it.
                 val song = if (now != null && now.station.id == station?.id && phase != RadioPhase.Failed) now.song else null
                 song?.let { ThorText("♪  $it", 16.sp, Thor.Paper, FontWeight.SemiBold, lines = 1, modifier = Modifier.padding(top = 4.dp)) }
-                Spacer(Modifier.height(6.dp))
-                Meter(active = playing && motion, modifier = Modifier.width(440.dp).height(34.dp))
-                Spacer(Modifier.height(10.dp))
+                // The meter only while sound plays; otherwise it folds away.
+                if (playing && motion) {
+                    Spacer(Modifier.height(6.dp))
+                    Meter(active = true, modifier = Modifier.width(440.dp).height(34.dp))
+                }
+                Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (now != null) {
                         when (phase) {
@@ -342,6 +345,12 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
                         ) { RadioTv.toggleFavourite(now.station) }
                     } else if (preview != null) {
                         ThorButton(stringResource(R.string.thor_music_listen), icon = Icons.Default.PlayArrow, primary = true, modifier = memory.track("hero:transport")) { RadioTv.play(preview) }
+                        val previewSaved = RadioTv.isFavourite(preview)
+                        ThorButton(
+                            stringResource(if (previewSaved) R.string.thor_music_saved else R.string.thor_music_save_station),
+                            icon = if (previewSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                            modifier = memory.track("hero:save"),
+                        ) { RadioTv.toggleFavourite(preview) }
                     }
                 }
             }
@@ -388,8 +397,9 @@ private fun Turntable(station: Station?, spinning: Boolean, modifier: Modifier) 
     val labelColor = Color(0xFFE8702A)
     Box(modifier) {
         Canvas(Modifier.matchParentSize()) {
-            val c = Offset(size.width / 2, size.height / 2)
-            val r = size.minDimension / 2
+            val c = Offset(size.width / 2 - size.minDimension * 0.04f, size.height / 2 + size.minDimension * 0.03f)
+            // The record and its arm both fit inside the square (the pivot sits in the top-right corner).
+            val r = size.minDimension / 2 * 0.8f
             // Plinth shadow and platter rim, lit from the top right.
             drawCircle(Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent), center = c + Offset(10f, 24f), radius = r * 1.08f), radius = r * 1.08f, center = c + Offset(10f, 24f))
             drawCircle(Brush.linearGradient(listOf(Color(0xFF8C6A3E), Color(0xFF2B2118), Color(0xFFB08850)), start = Offset(c.x + r, c.y - r), end = Offset(c.x - r, c.y + r)), radius = r, center = c)
@@ -413,16 +423,22 @@ private fun Turntable(station: Station?, spinning: Boolean, modifier: Modifier) 
             )
             drawCircle(Color(0xFFD9D9D9), radius = r * 0.03f, center = c)
             // Tonearm: pivot at the top right, resting on the outer groove.
-            val pivot = c + Offset(r * 0.98f, -r * 0.92f)
+            val pivot = c + Offset(r * 1.08f, -r * 1.02f)
             drawCircle(Brush.radialGradient(listOf(Color(0xFFE0E0E0), Color(0xFF6E6E6E)), center = pivot, radius = r * 0.12f), radius = r * 0.12f, center = pivot)
             val a = Math.toRadians(118.0)
-            val tip = pivot + Offset((cos(a) * r * 1.15).toFloat(), (sin(a) * r * 1.15).toFloat())
+            val tip = pivot + Offset((cos(a) * r * 1.22).toFloat(), (sin(a) * r * 1.22).toFloat())
             drawLine(Brush.linearGradient(listOf(Color(0xFFF2F2F2), Color(0xFF8A8A8A))), pivot, tip, strokeWidth = r * 0.03f, cap = StrokeCap.Round)
             drawRoundRect(Color(0xFFB9B9B9), topLeft = tip - Offset(r * 0.05f, r * 0.03f), size = Size(r * 0.12f, r * 0.09f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f))
         }
         // The station's logo on the label (turning with it would smear on a TV; it stays upright).
         station?.favicon?.takeIf { it.isNotBlank() }?.let { logo ->
-            Box(Modifier.align(Alignment.Center).size(80.dp).clip(CircleShape)) { ThorArt(logo, Modifier.matchParentSize(), fit = true) }
+            BoxWithConstraints(Modifier.matchParentSize()) {
+                // On the label, which sits a little left of and below the middle.
+                val label = minOf(maxWidth, maxHeight) * 0.26f
+                Box(Modifier.align(Alignment.Center).offset(x = -minOf(maxWidth, maxHeight) * 0.04f, y = minOf(maxWidth, maxHeight) * 0.03f).size(label).clip(CircleShape)) {
+                    ThorArt(logo, Modifier.matchParentSize(), fit = true)
+                }
+            }
         }
     }
 }
@@ -450,27 +466,58 @@ private fun Meter(active: Boolean, modifier: Modifier) {
 
 // ------------------------------------------------------------------------------------------------ presets and rows
 
+/**
+ * Your presets (up to six) with one Add tile at most; with none saved yet, real stations to explore instead of empty
+ * slots, so the first visit has something to play and save.
+ */
 @Composable
-private fun Presets(presets: List<Station>, now: RadioNow?, memory: FocusMemory, onFocus: (Station) -> Unit, onTap: (Station) -> Unit) {
+private fun Presets(presets: List<Station>, now: RadioNow?, memory: FocusMemory, onFocus: (Station) -> Unit, onTap: (Station) -> Unit, onAdd: () -> Unit) {
+    val explore by produceState<List<Station>?>(null, presets.isEmpty()) {
+        value = if (presets.isNotEmpty()) emptyList() else RadioTv.rowResult("local").getOrNull()?.takeIf { it.isNotEmpty() } ?: RadioTv.rowResult("top").getOrNull().orEmpty()
+    }
+    val shown = if (presets.isNotEmpty()) presets else explore.orEmpty().take(6)
     Column(Modifier.padding(top = 4.dp)) {
-        ThorText(stringResource(R.string.thor_music_presets), 24.sp, Color.White, FontWeight.Black, modifier = Modifier.padding(start = Thor.PageX, bottom = 10.dp))
+        Row(Modifier.padding(start = Thor.PageX, bottom = 10.dp), verticalAlignment = Alignment.Bottom) {
+            ThorText(stringResource(if (presets.isEmpty()) R.string.thor_music_explore else R.string.thor_music_presets), 24.sp, Color.White, FontWeight.Black)
+            if (presets.isEmpty()) ThorText("   " + stringResource(R.string.thor_music_explore_hint), 14.sp, Thor.Muted)
+        }
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = Thor.PageX)) {
             val size = (maxWidth - 14.dp * 5) / 6
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                presets.forEach { s ->
-                    Cover(s, size, onAir = now != null && now.station.id == s.id && now.phase() == RadioPhase.Playing, saved = true, modifier = memory.track("preset:${s.id}"), onFocus = { onFocus(s) }) { onTap(s) }
+                shown.forEach { s ->
+                    Cover(
+                        s, size, onAir = now != null && now.station.id == s.id && now.phase() == RadioPhase.Playing, saved = RadioTv.isFavourite(s),
+                        modifier = memory.track("preset:${s.id}"), onFocus = { onFocus(s) },
+                    ) { onTap(s) }
                 }
-                repeat(6 - presets.size) { EmptyPreset(size) }
+                if (presets.isNotEmpty() && presets.size < 6) AddPreset(size, memory, onAdd)
+                if (presets.isEmpty() && explore == null) repeat(6) { Box(Modifier.size(size).clip(Thor.Cut).background(Thor.Card)) }
             }
         }
-        if (presets.size < 6) ThorText(stringResource(R.string.thor_music_presets_hint), 14.sp, Thor.Muted, modifier = Modifier.padding(start = Thor.PageX, top = 8.dp))
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun EmptyPreset(size: Dp) {
-    Box(Modifier.size(size).clip(Thor.Cut).border(1.dp, Color.White.copy(alpha = 0.16f), Thor.Cut), contentAlignment = Alignment.Center) {
-        Icon(Icons.Default.FavoriteBorder, contentDescription = null, tint = Color.White.copy(alpha = 0.25f), modifier = Modifier.size(26.dp))
+private fun AddPreset(size: Dp, memory: FocusMemory, onAdd: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Column(Modifier.width(size)) {
+        Box(
+            memory.track("preset:add")
+                .size(size)
+                .clip(Thor.Cut)
+                .background(if (focused) Thor.CardHi else Color.Transparent)
+                .border(if (focused) 3.dp else 1.dp, if (focused) Thor.Paper else Color.White.copy(alpha = 0.22f), Thor.Cut)
+                .onFocusChanged { focused = it.isFocused }
+                .semantics { contentDescription = "Add a preset" }
+                .combinedClickable(onClick = onAdd),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Default.Search, contentDescription = null, tint = if (focused) Thor.Paper else Color.White.copy(alpha = 0.6f), modifier = Modifier.size(30.dp))
+        }
+        Spacer(Modifier.height(6.dp))
+        ThorText(stringResource(R.string.thor_music_add_preset), 15.sp, if (focused) Thor.Paper else Color.White, FontWeight.Bold)
+        ThorText(stringResource(R.string.thor_music_add_preset_hint), 12.sp, Thor.Dim)
     }
 }
 
@@ -540,7 +587,7 @@ private fun Cover(s: Station, size: Dp, onAir: Boolean, saved: Boolean, modifier
         }
         Spacer(Modifier.height(6.dp))
         ThorText(s.title, 15.sp, if (focused) Thor.Paper else Color.White, FontWeight.Bold)
-        ThorText(if (onAir) stringResource(R.string.thor_music_on_air_caption) else s.subtitle, 12.sp, if (onAir) Amber else Thor.Dim)
+        ThorText(if (onAir) stringResource(R.string.thor_music_on_air_caption) else listOfNotNull(s.genre, s.place.ifBlank { null }).joinToString(" · "), 12.sp, if (onAir) Amber else Thor.Dim)
     }
 }
 

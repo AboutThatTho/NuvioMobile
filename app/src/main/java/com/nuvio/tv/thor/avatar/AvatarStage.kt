@@ -174,7 +174,7 @@ internal object AvatarEngine {
     }
 }
 
-enum class Framing { Full, Head, Bust }
+enum class Framing { Full, Head, Bust, Feet }
 
 /**
  * A 3D stage with one or more avatars side by side (a party line-up), in soft studio light, each playing an
@@ -450,6 +450,8 @@ class AvatarStage private constructor(
         when (framing) {
             Framing.Head -> camera.lookAt(0.0, 1.8, 0.95 / t / 2 + 0.3, 0.0, 1.78, 0.0, 0.0, 1.0, 0.0)
             Framing.Bust -> camera.lookAt(0.0, 1.6, 1.45 / t / 2 + 0.3, 0.0, 1.58, 0.0, 0.0, 1.0, 0.0)
+            // Shoes: the lower legs and feet, from a little above.
+            Framing.Feet -> camera.lookAt(0.0, 0.62, 1.25 / t / 2 + 0.3, 0.0, 0.32, 0.0, 0.0, 1.0, 0.0)
             Framing.Full -> {
                 // Nuvitars are about 2.05 tall with the big head, feet at 0.
                 val h = 2.3

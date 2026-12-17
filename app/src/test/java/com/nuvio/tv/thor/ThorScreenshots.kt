@@ -183,4 +183,83 @@ class ThorScreenshots {
         )
         shoot("daily-dose") { DoseScreen(rememberNavController()) }
     }
+
+    // ------------------------------------------------------------------------------------ stage 1 cases
+
+    /** Where the live Filament model goes on the TV (Filament has no JVM build, so the picture marks the spot). */
+    private val stagePlaceholder: com.nuvio.tv.thor.avatar.StudioStage = { _, framing, _, _ ->
+        Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            androidx.tv.material3.Text(
+                "Live 3D Nuvitar\n(" + framing.name.lowercase() + " view, drawn by Filament on the TV)",
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.55f),
+                fontSize = androidx.compose.ui.unit.TextUnit(14f, androidx.compose.ui.unit.TextUnitType.Sp),
+            )
+        }
+    }
+
+    private fun studio(name: String) {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        com.nuvio.tv.thor.avatar.AvatarStore.init(context)
+        shoot(name) { com.nuvio.tv.thor.avatar.NuvitarStudio(onClose = {}, stage = stagePlaceholder) }
+    }
+
+    @Test fun studio() = studio("studio")
+
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun studio720() = studio("studio-720p")
+
+    @Config(qualifiers = "w960dp-h540dp-land-xxxhdpi")
+    @Test fun studio4k() = studio("studio-4k")
+
+    @Test
+    fun musicNoPresets() {
+        fun st(name: String, i: Int, tags: List<String>, region: String = "") =
+            Station("id$i", name, "https://x/stream$i", if (i % 2 == 0) "https://x/station-$i.png" else "", tags, "USA", "US", 320, "MP3", region)
+        val explore = listOf(st("Classic Vinyl HD", 1, listOf("1930", "jazz", "swing"), "New York"), st("WBLS", 2, listOf("r&b")), st("Hot 97", 3, listOf("hip-hop")), st("WNYC", 4, listOf("news")), st("Jazz FM", 5, listOf("jazz")), st("KEXP", 6, listOf("indie")))
+        RadioTv.previewWith(null, emptyList(), emptyList(), mapOf("local" to explore, "top" to explore))
+        shoot("music-no-presets") { RadioScreen() }
+    }
+
+    @Test
+    fun musicOnePreset() {
+        fun st(name: String, i: Int, tags: List<String>) = Station("id$i", name, "https://x/stream$i", "https://x/station-$i.png", tags, "USA", "US", 128, "MP3", "New York")
+        val a = st("Hot 97", 1, listOf("hip-hop"))
+        RadioTv.previewWith(RadioNow(a, playing = false, buffering = false), listOf(a), listOf(a), mapOf("local" to listOf(a)))
+        shoot("music-one-preset-paused") { RadioScreen() }
+    }
+
+    @Test
+    fun sportsCollegeNoFavourites() {
+        val cfb = League("cfb", "College Football", "football", "football/college-football")
+        val cbb = League("cbb", "College Basketball", "basketball", "basketball/mens-college-basketball")
+        val nhl = League("nhl", "NHL", "hockey", "hockey/nhl")
+        val nba = League("nba", "NBA", "basketball", "basketball/nba")
+        val now = System.currentTimeMillis()
+        fun g(id: String, l: League, a: Team, h: Team, state: String, detail: String) = Game(id, l, "x", now, state, detail, h, a, listOf("ESPN+", "MSGSN"), "UBS Arena")
+        SportsRepository.previewWith(
+            listOf(
+                g("1", nhl, team("Colorado Avalanche", "Avalanche", "COL", "4", "6F263D"), team("New York Islanders", "Islanders", "NYI", "3", "00539B"), "in", "1:33 - 3rd"),
+                g("2", nba, team("Minnesota Timberwolves", "Timberwolves", "MIN", "99", "0C2340"), team("Los Angeles Lakers", "Lakers", "LAL", "103", "552583", true), "post", "Final/OT"),
+                g("3", cfb, team("Alabama Crimson Tide", "Crimson Tide", "ALA", null, "9E1B32"), team("Georgia Bulldogs", "Bulldogs", "UGA", null, "BA0C2F"), "pre", ""),
+                g("4", cbb, team("Duke Blue Devils", "Blue Devils", "DUKE", null, "003087"), team("North Carolina Tar Heels", "Tar Heels", "UNC", null, "7BAFD4"), "pre", ""),
+            ),
+            photos = mapOf("nhl:1" to "https://x/arena-ubs.jpg"),
+        )
+        shoot("sports-college-no-favourites") { SportsScreen(rememberNavController()) }
+    }
+
+    @Test
+    fun animeLongTitlesLoadedLogo() {
+        val now = System.currentTimeMillis()
+        fun show(t: String, i: Int) = Anime(t, t, "https://x/poster-$i.jpg", banner = "https://x/banner-$i.jpg", score = 80, genres = listOf("Action"), year = 2025)
+        val titles = listOf("The Detective Is Already Dead Season 2", "The World's Strongest Rearguard: Labyrinth Country's Novice Seeker", "Sasaki and Peeps Season 2", "GelPiyo 2", "A Returner's Magic Should Be Special")
+        val eps = titles.mapIndexed { i, t -> AiringEpisode(show(t, i), 11, now - 3_600_000L, "sub") }
+        val progress = WatchProgress(
+            contentId = "tt0000001", contentType = "series", name = "Dragon Ball Super: The Tournament of Power Saga", poster = null,
+            backdrop = "https://x/backdrop-db.jpg", logo = "https://x/logo-db.png", videoId = "tt0000001:1:6", season = 1, episode = 6,
+            episodeTitle = "Battle of Gods", position = 13 * 60_000L, duration = 25 * 60_000L, lastWatched = now,
+        )
+        AnimeData.preview = AnimeData.Preview(eps, eps, AnimeData.Shelf.entries.associateWith { s -> (1..8).map { show("${s.name} $it", it) } }, AnimeData.Resume(progress, 0.52f, 12 * 60_000L), null)
+        shoot("anime-long-titles") { AnimeScreen(rememberNavController()) }
+    }
 }

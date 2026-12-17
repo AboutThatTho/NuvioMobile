@@ -150,6 +150,7 @@ fun ThorArt(
     modifier: Modifier,
     fit: Boolean = false,
     bias: Float = 0.55f,
+    fitAlign: Alignment = Alignment.Center,
     onState: (Boolean) -> Unit = {},
 ) {
     if (url.isNullOrBlank()) return
@@ -159,7 +160,7 @@ fun ThorArt(
         model = request,
         contentDescription = null, // decorative: the title is always spoken next to it
         contentScale = if (fit) ContentScale.Fit else ContentScale.Crop,
-        alignment = if (fit) Alignment.Center else BiasAlignment(bias, -0.25f),
+        alignment = if (fit) fitAlign else BiasAlignment(bias, -0.25f),
         onSuccess = { onState(true) },
         onError = { onState(false) },
         modifier = modifier,

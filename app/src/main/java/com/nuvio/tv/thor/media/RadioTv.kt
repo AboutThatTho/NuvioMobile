@@ -39,6 +39,14 @@ data class Station(
     /** The state or region, when the directory has it ("New York"). */
     val region: String = "",
 ) {
+    /**
+     * The station's style, from the directory's free-text tags: the first that reads like a genre (letters, a
+     * sensible length), skipping years and decades ("1930") and long sentences. Null when none does.
+     */
+    val genre: String? get() = tags.firstOrNull { t ->
+        t.any(Char::isLetter) && t.length in 3..22 && !Regex("^\\d{2,4}s?$").matches(t)
+    }?.replaceFirstChar(Char::uppercase)
+
     /** Where the station is, for the "ON AIR · NEW YORK" line: region, else country. */
     val place: String get() = region.ifBlank { country }
     val title: String get() = name.trim().ifBlank { "Radio station" }

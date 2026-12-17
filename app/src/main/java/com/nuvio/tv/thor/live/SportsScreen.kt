@@ -117,6 +117,7 @@ fun SportsScreen(nav: NavHostController) {
     var selectedKey by rememberSaveable { mutableStateOf<String?>(null) }
     var sheetKey by rememberSaveable { mutableStateOf<String?>(null) }
     var picker by rememberSaveable { mutableStateOf(false) }
+    var leagueSheet by rememberSaveable { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
     val memory = rememberFocusMemory("sports")
     val watchFocus = remember { FocusRequester() }
@@ -148,30 +149,15 @@ fun SportsScreen(nav: NavHostController) {
 
     Box(Modifier.fillMaxSize().background(Thor.Ink)) {
         Column(Modifier.fillMaxSize()) {
-            ThorHeader(stringResource(R.string.thor_sports_title))
-            // Leagues on the left; the day and Hide scores on the right.
-            Row(Modifier.fillMaxWidth().padding(start = Thor.PageX - 12.dp, end = Thor.PageX, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                LazyRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    item(key = "all") {
-                        ThorTab(stringResource(R.string.thor_sports_all), league == "all", Thor.SportsAccent, modifier = memory.track("tab:all"), onFocus = { league = "all" }) { league = "all" }
-                    }
-                    items(leagues, key = { it.id }) { l ->
-                        ThorTab(l.label, league == l.id, Thor.SportsAccent, modifier = memory.track("tab:${l.id}"), onFocus = { league = l.id }) { league = l.id }
-                    }
-                }
-                listOf(R.string.thor_sports_yesterday, R.string.thor_sports_today, R.string.thor_sports_tomorrow).forEachIndexed { i, res ->
-                    ThorTab(stringResource(res), day == i - 1, Thor.Paper, modifier = memory.track("day:$i")) { SportsRepository.setDay(i - 1) }
-                }
-                Spacer(Modifier.width(10.dp))
-                ThorButton(
-                    stringResource(if (hideScores) R.string.thor_sports_show_scores else R.string.thor_sports_hide_scores),
-                    icon = if (hideScores) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                    quiet = true,
-                    state = stringResource(if (hideScores) R.string.thor_sports_scores_hidden else R.string.thor_sports_scores_shown),
-                    modifier = memory.track("hide"),
-                ) { SportsRepository.setHideScores(!hideScores) }
-            }
-
+            // Title line: Sports, the day, Hide scores and the clock. The leagues get the next line to themselves.
+            SportsTitleLine(day, hideScores, memory)
+            LeagueTabs(
+                leagues = leagues,
+                selected = league,
+                memory = memory,
+                onSelect = { league = it },
+                onMore = { leagueSheet = true },
+            )
             Box(Modifier.fillMaxWidth().padding(horizontal = Thor.PageX).padding(top = 12.dp).height(318.dp)) {
                 when {
                     feature != null -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -191,7 +177,7 @@ fun SportsScreen(nav: NavHostController) {
                             games = board,
                             selectedKey = feature.key,
                             hideScores = hideScores,
-                            title = stringResource(if (singleSport) R.string.thor_sports_around_league else R.string.thor_sports_other_games),
+                            title = stringResource(R.string.thor_sports_game_board),
                             memory = memory,
                             left = watchFocus,
                             modifier = Modifier.weight(0.38f).fillMaxHeight(),
@@ -220,6 +206,7 @@ fun SportsScreen(nav: NavHostController) {
             }
             Rule(Modifier.padding(horizontal = Thor.PageX))
             MyTeams(
+                suggestions = feature?.let { f -> listOf(f.home, f.away).map { FavTeam.of(f, it) } }.orEmpty(),
                 favourites = favourites,
                 firstFocus = teamsFocus,
                 memory = memory,
@@ -252,8 +239,11 @@ fun SportsScreen(nav: NavHostController) {
         AnimatedVisibility(picker, enter = fadeIn(tween(160)), exit = fadeOut(tween(120))) {
             TeamPicker(games = board.ifEmpty { games }, favourites = favourites) { picker = false }
         }
+        AnimatedVisibility(leagueSheet, enter = fadeIn(tween(160)), exit = fadeOut(tween(120))) {
+            LeagueSheet(leagues, league, onPick = { league = it; leagueSheet = false }) { leagueSheet = false }
+        }
     }
-    RestoreFocus(memory, fallback = "watch", ready = sheetKey == null && !picker && feature != null)
+    RestoreFocus(memory, fallback = "watch", ready = sheetKey == null && !picker && !leagueSheet && feature != null)
 }
 
 // ------------------------------------------------------------------------------------------------ the feature
@@ -270,7 +260,9 @@ private fun Feature(game: Game, hideScores: Boolean, modifier: Modifier, watchMo
                 Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(away.copy(alpha = 0.9f), Color(0xFF0E1118), home.copy(alpha = 0.95f)))))
                 game.home.logo?.let { ThorArt(it, Modifier.align(Alignment.CenterEnd).offset(x = 40.dp).size(300.dp).alpha(0.55f), fit = true) }
                 ThorArt(photo, Modifier.matchParentSize(), bias = 0.6f)
-                HeroScrim(left = 0.96f, mid = 0.7f, bottom = 0.75f)
+                // Dark behind the team names and numbers; the right of the photo stays clear.
+                Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to Thor.Ink.copy(alpha = 0.96f), 0.5f to Thor.Ink.copy(alpha = 0.88f), 0.72f to Thor.Ink.copy(alpha = 0.25f), 0.9f to Color.Transparent)))
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Thor.Ink.copy(alpha = 0.7f))))
             }
         }
         Column(Modifier.fillMaxHeight().fillMaxWidth(0.66f).padding(horizontal = 22.dp, vertical = 18.dp), verticalArrangement = Arrangement.Center) {
@@ -311,7 +303,9 @@ private fun TeamLine(t: Team, showScore: Boolean, size: Int, crest: Dp) {
         Crest(t, crest)
         Spacer(Modifier.width(12.dp))
         ThorText(t.label(), size.sp, Color.White, FontWeight.Black, modifier = Modifier.weight(1f))
-        if (showScore) ThorText(t.score ?: "0", (size * 1.35f).sp, if (t.winner) Thor.Paper else Color.White, FontWeight.Black, tabular = true)
+        if (showScore) Box(Modifier.width((size * 2.6f).dp), contentAlignment = Alignment.CenterEnd) {
+            ThorText(t.score ?: "0", (size * 1.35f).sp, if (t.winner) Thor.Paper else Color.White, FontWeight.Black, tabular = true)
+        }
     }
 }
 
@@ -388,7 +382,7 @@ private fun BoardRow(g: Game, selected: Boolean, hideScores: Boolean, modifier: 
             .fillMaxWidth()
             .height(68.dp)
             .clip(Thor.Cut)
-            .background(when { focused -> Thor.CardHi; selected -> Thor.Card; else -> Color.Transparent })
+            .background(if (focused) Thor.CardHi else Color.Transparent)
             .border(2.dp, if (focused) Thor.Paper else Color.Transparent, Thor.Cut)
             .onFocusChanged {
                 if (focused != it.isFocused) {
@@ -401,7 +395,7 @@ private fun BoardRow(g: Game, selected: Boolean, hideScores: Boolean, modifier: 
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.width(3.dp).height(40.dp).background(if (selected) Thor.SportsAccent else Color.Transparent))
+        Box(Modifier.width(3.dp).height(44.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(2.dp)).background(if (selected) (teamColor(g.home) ?: Thor.SportsAccent) else Color.Transparent))
         Spacer(Modifier.width(8.dp))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Crest(g.away, 26.dp)
@@ -412,7 +406,7 @@ private fun BoardRow(g: Game, selected: Boolean, hideScores: Boolean, modifier: 
             ThorText(g.away.label(), 17.sp, Color.White, if (g.away.winner && showScore) FontWeight.Black else FontWeight.SemiBold)
             ThorText(g.home.label(), 17.sp, Color.White, if (g.home.winner && showScore) FontWeight.Black else FontWeight.SemiBold)
         }
-        if (showScore) Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (showScore) Column(Modifier.width(40.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             ThorText(g.away.score ?: "", 17.sp, Color.White, FontWeight.Black, tabular = true)
             ThorText(g.home.score ?: "", 17.sp, Color.White, FontWeight.Black, tabular = true)
         }
@@ -435,6 +429,7 @@ private fun BoardRow(g: Game, selected: Boolean, hideScores: Boolean, modifier: 
 
 @Composable
 private fun MyTeams(
+    suggestions: List<FavTeam>,
     favourites: List<FavTeam>,
     firstFocus: FocusRequester,
     memory: FocusMemory,
@@ -474,8 +469,14 @@ private fun MyTeams(
             Icon(Icons.Default.Add, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
         }
         if (favourites.isEmpty()) {
+            // Nothing followed yet: offer the teams in the featured game.
             Spacer(Modifier.width(14.dp))
-            ThorText(stringResource(R.string.thor_sports_my_teams_hint), 14.sp, Thor.Muted, lines = 2)
+            if (suggestions.isEmpty()) ThorText(stringResource(R.string.thor_sports_my_teams_hint), 14.sp, Thor.Muted, lines = 2)
+            suggestions.forEach { t ->
+                ThorButton(stringResource(R.string.thor_sports_follow_team, t.nick), quiet = true, modifier = Modifier.padding(end = 8.dp).focusProperties { this.up = up }) {
+                    SportsRepository.toggleFavourite(t)
+                }
+            }
         }
     }
 }
@@ -657,6 +658,89 @@ private fun ChannelRow(o: WatchOption, now: Long, modifier: Modifier, onClick: (
                 },
                 FontWeight.Bold,
             )
+        }
+    }
+}
+
+
+// ------------------------------------------------------------------------------------------------ header
+
+@Composable
+private fun SportsTitleLine(day: Int, hideScores: Boolean, memory: FocusMemory) {
+    val now = rememberNow(15_000L)
+    Row(Modifier.fillMaxWidth().padding(start = Thor.PageX, end = Thor.PageX, top = Thor.PageTop), verticalAlignment = Alignment.CenterVertically) {
+        ThorText(stringResource(R.string.thor_sports_title), 34.sp, Color.White, FontWeight.Black)
+        Spacer(Modifier.width(22.dp))
+        listOf(R.string.thor_sports_yesterday, R.string.thor_sports_today, R.string.thor_sports_tomorrow).forEachIndexed { i, res ->
+            ThorTab(stringResource(res), day == i - 1, Thor.Paper, modifier = memory.track("day:$i")) { SportsRepository.setDay(i - 1) }
+        }
+        Spacer(Modifier.weight(1f))
+        ThorButton(
+            stringResource(if (hideScores) R.string.thor_sports_show_scores else R.string.thor_sports_hide_scores),
+            icon = if (hideScores) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+            quiet = true,
+            state = stringResource(if (hideScores) R.string.thor_sports_scores_hidden else R.string.thor_sports_scores_shown),
+            modifier = memory.track("hide"),
+        ) { SportsRepository.setHideScores(!hideScores) }
+        Spacer(Modifier.width(14.dp))
+        ThorText(clockText(now), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
+    }
+}
+
+/**
+ * The leagues on their own line, whole: labels are measured, as many as fit are shown, the selected one always among
+ * them, and More opens the rest.
+ */
+@Composable
+private fun LeagueTabs(leagues: List<League>, selected: String, memory: FocusMemory, onSelect: (String) -> Unit, onMore: () -> Unit) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val all = listOf("all" to stringResource(R.string.thor_sports_all)) + leagues.map { it.id to it.label }
+    val moreLabel = stringResource(R.string.thor_sports_more)
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(start = Thor.PageX - 12.dp, end = Thor.PageX, top = 4.dp)) {
+        val style = androidx.compose.ui.text.TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        fun widthOf(label: String): Float = with(density) { measurer.measure(label, style).size.width.toDp().value } + 24f + 4f
+        val available = maxWidth.value
+        val moreWidth = widthOf(moreLabel)
+        var used = 0f
+        val shown = ArrayList<Pair<String, String>>()
+        for ((i, item) in all.withIndex()) {
+            val w = widthOf(item.second)
+            val needMore = i < all.lastIndex
+            if (used + w + (if (needMore) moreWidth else 0f) > available && shown.isNotEmpty()) break
+            shown += item
+            used += w
+        }
+        // Keep the selected league in view: it takes the last place if it didn't fit.
+        if (shown.none { it.first == selected }) all.firstOrNull { it.first == selected }?.let { sel -> if (shown.size > 1) shown[shown.lastIndex] = sel }
+        val hidden = shown.size < all.size
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            shown.forEach { (id, label) ->
+                ThorTab(label, selected == id, Thor.SportsAccent, modifier = memory.track("tab:$id"), onFocus = { onSelect(id) }) { onSelect(id) }
+            }
+            if (hidden) ThorTab(moreLabel, false, Thor.SportsAccent, modifier = memory.track("tab:more"), onClick = onMore)
+        }
+    }
+}
+
+@Composable
+private fun LeagueSheet(leagues: List<League>, selected: String, onPick: (String) -> Unit, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
+    Box(Modifier.fillMaxSize().background(Thor.Ink.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
+        Column(Modifier.width(460.dp).clip(Thor.Soft).background(Thor.Card).padding(24.dp)) {
+            ThorText(stringResource(R.string.thor_sports_all_leagues), 24.sp, Color.White, FontWeight.Black)
+            Spacer(Modifier.height(12.dp))
+            val all = listOf("all" to stringResource(R.string.thor_sports_all)) + leagues.map { it.id to it.label }
+            LazyColumn(Modifier.height(320.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(all, key = { it.first }) { (id, label) ->
+                    ThorButton(
+                        label, icon = if (id == selected) Icons.Default.Check else null, quiet = id != selected,
+                        modifier = (if (id == all.first().first) Modifier.focusRequester(first) else Modifier).fillMaxWidth(),
+                    ) { onPick(id) }
+                }
+            }
         }
     }
 }

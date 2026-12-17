@@ -116,7 +116,9 @@ jobs:
           .github/thor-link-test/run.sh app/src/main/java/com/nuvio/thorlink/ThorLinkCore.kt \
             app/src/test/java/com/nuvio/thorlink/ThorLinkCoreTest.kt \
             app/src/main/java/com/nuvio/dailydose/DailyDoseCore.kt \
-            app/src/test/java/com/nuvio/dailydose/DailyDoseCoreTest.kt
+            app/src/test/java/com/nuvio/dailydose/DailyDoseCoreTest.kt \
+            app/src/main/java/com/nuvio/tv/thor/avatar/StudioDraft.kt \
+            app/src/test/java/com/nuvio/tv/thor/avatar/StudioDraftTest.kt
 
       - name: Collect the APKs
         run: |

@@ -45,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -240,13 +241,16 @@ private fun Hero(
         null -> null
     }
     val glow = (lead?.anime?.color?.let { Thor.parse(it) }) ?: Thor.AnimeAccent
-    Box(Modifier.fillMaxWidth().height(304.dp)) {
+    // At least 304 dp, and taller when the title, episode, progress and buttons need it: the buttons are never covered.
+    Box(Modifier.fillMaxWidth().heightIn(min = 304.dp)) {
         Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(glow.copy(alpha = 0.35f), Color.Transparent), radius = 1300f)))
-        Crossfade(art?.backdrop ?: fallbackArt, animationSpec = tween(400), label = "animeArt", modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(0.8f).fillMaxHeight()) { url ->
-            Box(Modifier.fillMaxSize()) { ThorArt(url, Modifier.matchParentSize(), bias = 0.7f) }
+        Box(Modifier.matchParentSize()) {
+            Crossfade(art?.backdrop ?: fallbackArt, animationSpec = tween(400), label = "animeArt", modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(0.8f).fillMaxHeight()) { url ->
+                Box(Modifier.fillMaxSize()) { ThorArt(url, Modifier.matchParentSize(), bias = 0.7f) }
+            }
         }
         HeroScrim(left = 1f, mid = 0.7f, bottom = 1f)
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
             ThorHeader(stringResource(R.string.thor_anime_title))
             Column(Modifier.padding(start = Thor.PageX, top = 14.dp).widthIn(max = 470.dp)) {
                 when (lead) {
@@ -317,13 +321,19 @@ private fun Hero(
     }
 }
 
-/** The show's own title logo when there is one, else its name in big type. */
+/**
+ * The show's own title logo when there is one, else its name in big type. The logo is requested once at its final
+ * size (360 × 96 dp, fitted) and stays invisible until it has loaded, so a half-decoded or failed logo never shows;
+ * success is remembered per URL.
+ */
 @Composable
 private fun TitleArt(logo: String?, title: String) {
     var ok by remember(logo) { mutableStateOf(false) }
-    Box(Modifier.heightIn(min = 40.dp).semantics { contentDescription = title }) {
-        if (!ok) ThorText(title, 46.sp, Color.White, FontWeight.Black, lines = 2)
-        if (logo != null) ThorArt(logo, Modifier.width(360.dp).height(if (ok) 104.dp else 1.dp), fit = true, onState = { ok = it })
+    Box(Modifier.fillMaxWidth().heightIn(min = 52.dp).semantics { contentDescription = title }, contentAlignment = Alignment.CenterStart) {
+        if (!ok) ThorText(title, 44.sp, Color.White, FontWeight.Black, lines = 2)
+        if (logo != null) Box(Modifier.width(360.dp).height(96.dp).alpha(if (ok) 1f else 0f)) {
+            ThorArt(logo, Modifier.matchParentSize(), fit = true, fitAlign = Alignment.CenterStart, onState = { ok = it })
+        }
     }
 }
 
@@ -348,7 +358,8 @@ private fun ScheduleHeader(dub: Boolean, day: Int, memory: FocusMemory, onDub: (
 private fun EpisodeCards(list: List<AiringEpisode>, now: Long, showDay: Boolean, memory: FocusMemory, onOpen: (AiringEpisode) -> Unit) {
     // Four cards across, as wide as the page allows.
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val width = (maxWidth - Thor.PageX * 2 - 14.dp * 3) / 4
+        // Four whole cards and a deliberate peek at the fifth (not a sliver): width measured after the rail and insets.
+        val width = (maxWidth - Thor.PageX - 14.dp * 4) / 4.3f
         LazyRow(contentPadding = PaddingValues(horizontal = Thor.PageX), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             // Keyed by show, episode, language and time: the calendar keeps every airing.
             items(list, key = { it.anime.romaji + "|" + it.episode + "|" + it.kind + "|" + it.atMs }) { e ->
@@ -383,7 +394,8 @@ private fun EpisodeCard(e: AiringEpisode, now: Long, showDay: Boolean, width: an
             }
         }
         Spacer(Modifier.height(6.dp))
-        ThorText(e.anime.title, 18.sp, if (focused) Thor.Paper else Color.White, FontWeight.Bold)
+        // Two lines, so long titles keep the words that tell them apart.
+        ThorText(e.anime.title, 16.sp, if (focused) Thor.Paper else Color.White, FontWeight.Bold, lines = 2)
         ThorText(stringResource(R.string.thor_anime_ep_time, e.episode, if (out && !showDay) stringResource(R.string.thor_anime_out_now) else time), 15.sp, Thor.AnimeAccent, FontWeight.Bold, tabular = true)
     }
 }
