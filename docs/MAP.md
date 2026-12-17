@@ -534,6 +534,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PosterListPickerDialog.kt`: PosterListPickerDialog()
 
+## tv/ui/navigation
+
+- `NuvioNavDetailRoute.kt`: detailDestination()
+- `NuvioNavPlayerRoute.kt`: playerDestination()
+- `NuvioNavStreamRoute.kt`: streamDestination()
+
 ## tv/ui/screens/addon
 
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
@@ -647,6 +653,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
 - `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
+- `PlayerSubtitleRtlStats.kt`: PlayerSubtitleRtlStats
 - `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
 - `PlayerVideoZoom.kt`: VideoZoom, VideoZoomAxis, SurfaceZoomTransform, VideoZoomPolicy
 - `PrefetchWindowStore.kt`: PrefetchWindowStore
