@@ -207,12 +207,13 @@ fun NuvitarStudio(onClose: () -> Unit, stage: StudioStage = LiveStage) {
             }
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                 val compact = maxWidth < 800.dp || maxHeight < 355.dp
+                val stageH = maxHeight
                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     // The character: half the screen.
                     Box(Modifier.weight(if (compact) 0.44f else 0.51f).fillMaxHeight().clipToBounds()) {
                         // Floor contact: a soft shadow where the feet meet the studio floor (full view only).
                         if (framing == Framing.Full) Box(
-                            Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.1f).fillMaxWidth(0.42f).height(26.dp)
+                            Modifier.align(Alignment.BottomCenter).padding(bottom = stageH * 0.1f).fillMaxWidth(0.42f).height(26.dp)
                                 .background(Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.5f), Color.Transparent))),
                         )
                         stage(draft.shown, framing, yaw) { liveStage = it }
