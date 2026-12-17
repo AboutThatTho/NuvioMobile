@@ -41,56 +41,6 @@ shared helpers: `docs/HELPERS.md`.
 - `OfflineStream.kt`: OfflineStream
 - `QnnConfig.kt`: QnnConfig
 
-## app/src/main/java/com/music/bitchord/auth
-
-- `DataSyncId.kt`: normalizeDataSyncId()
-
-## app/src/main/java/com/music/bitchord/data
-
-- `DebugLog.kt`: DebugLog
-- `Http.kt`: Http
-- `LikeState.kt`: LikeState
-- `LocaleTags.kt`: LocaleTags
-- `YtMusicRepository.kt`: YtMusicRepository
-
-## app/src/main/java/com/music/bitchord/data/innertube
-
-- `Innertube.kt`: Innertube
-- `InnertubeParser.kt`: InnertubeParser
-- `UploadedTracks.kt`: UploadedTracks
-
-## app/src/main/java/com/music/bitchord/data/lyrics
-
-- `BetterLyrics.kt`: BetterLyrics
-- `BiniLyrics.kt`: BiniLyrics
-- `EnhancedLrc.kt`: EnhancedLrc
-- `LrcLib.kt`: LrcLib
-- `LyricAlignments.kt`: lineAlignments()
-- `LyricGaps.kt`: MIN_GAP_MS, withInstrumentalGaps()
-- `LyricLine.kt`: LyricWord, LyricSyllable, LyricAlignment, LyricLine, GrowingWord, CharGrowth
-- `LyricsHttp.kt`: LYRICS_AGENT, lyricsJson, lyricsGet()
-- `LyricsQuery.kt`: forLyricsSearch(), artistForLyricsSearch()
-- `ProviderLyrics.kt`: ProviderLyrics, KaraokeLrc
-- `SyllableRuns.kt`: TimedRun, wordsFromRuns()
-- `TtmlLyrics.kt`: TtmlLyrics
-- `YouTubeLyrics.kt`: YouTubeMusicLyrics, YouTubeTranscriptLyrics, youtubeStrings()
-
-## app/src/main/java/com/music/bitchord/data/model
-
-- `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner
-- `Models.kt`: QueueTier, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), ROW_ART_PX, CARD_ART_PX, HEADER_ART_PX, +25
-- `PlaylistOrder.kt`: PlaylistMove, playlistMoves()
-- `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood
-- `VersionTimeMap.kt`: VersionTimeMap, VersionPair
-
-## app/src/main/java/com/music/bitchord/data/sources
-
-- `TrackMatcher.kt`: TrackMatcher
-
-## app/src/main/java/com/music/bitchord/data/webdav
-
-- `WebDavAuth.kt`: WebDavAuth
-
 ## tv
 
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold()
@@ -1033,6 +983,24 @@ shared helpers: `docs/HELPERS.md`.
 ## baselineprofile/src/main/java/com/nuvio/tv/baselineprofile
 
 - `NuvioVariants.kt`: SettingsLabels, Variant, runVariant()
+
+## bitchord/shared/ours/com/music/bitchord/data
+
+- `YtMusicRepository.kt`: YtMusicRepository
+
+## bitchord/shared/ours/com/music/bitchord/data/innertube
+
+- `Innertube.kt`: Innertube
+
+## bitchord/shared/ours/com/music/bitchord/data/lyrics
+
+- `LyricsHttp.kt`: LYRICS_AGENT, lyricsJson, lyricsGet()
+
+## bitchord/shared/ours/com/music/bitchord/data/model
+
+- `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner
+- `Models.kt`: QueueTier, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), ROW_ART_PX, CARD_ART_PX, HEADER_ART_PX, +25
+- `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood
 
 ## mediaservicecore/j2v8
 
