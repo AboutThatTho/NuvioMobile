@@ -111,7 +111,7 @@ fun DoseScreen(nav: NavHostController) {
             hero = {
                 if (hero == null) {
                     HeroTitle("Your Daily Dose")
-                    Blurb(if (rows == null) "Picking today's rows…" else "Couldn't load today's rows. Check the connection and try Shuffle today.")
+                    Blurb(if (rows == null) "Picking today's rows…" else DoseData.problem ?: "Couldn't load today's rows. Check the connection and try Shuffle today.", lines = 5)
                 } else {
                     focused?.second?.let { r -> Text(r.recipe.title.uppercase(), color = DoseTeal, fontSize = 12.sp, fontWeight = FontWeight.Black, modifier = Modifier.padding(bottom = 8.dp)) }
                     val logo = detail?.logo

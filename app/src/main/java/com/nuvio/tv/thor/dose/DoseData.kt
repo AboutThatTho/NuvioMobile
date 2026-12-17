@@ -61,6 +61,10 @@ object DoseData {
     private fun prefs() = app?.getSharedPreferences("thor_dose", Context.MODE_PRIVATE)
     private fun tmdbKey(): String? = com.nuvio.tv.BuildConfig.TMDB_API_KEY.takeIf { it.isNotBlank() }
 
+    /** Why there are no rows, when there's a reason worth showing. */
+    @Volatile var problem: String? = null
+        private set
+
     // ------------------------------------------------------------------------------------ the Gemini key
 
     /** Your Gemini key, pasted from your phone. Never sent anywhere but Google. */
@@ -147,6 +151,11 @@ object DoseData {
 
     /** Today's rows, filled. The plan is made once a day (or per shuffle); filling uses TMDB each time. */
     suspend fun today(): List<DoseRow> = withContext(Dispatchers.IO) {
+        if (tmdbKey() == null) {
+            problem = "This build of the app has no TMDB key, so there's nothing to fill the rows with. Add TMDB_API_KEY to the GitHub repository's Actions secrets, then update the app."
+            return@withContext emptyList()
+        }
+        problem = null
         lock.withLock {
             val today = LocalDate.now()
             val iso = today.toString()
