@@ -62,6 +62,7 @@ import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Whether the first-run launcher setup has been finished or skipped. Kept simple on purpose. */
 object LauncherSetupWizardPrefs {
@@ -95,6 +96,22 @@ object LauncherSetupWizardPrefs {
         runCatching { context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_SUGGESTIONS, true).apply() }
     }
 
+    /** Bumped by [openFromStart]: LauncherSetupGate shows the setup again. */
+    val openRequests = MutableStateFlow(0)
+    @Volatile private var startAtWelcome = false
+
+    /** Settings → Launcher → Home Button: the whole setup again, from its first screen. */
+    fun openFromStart(context: Context) {
+        runCatching {
+            context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_DONE, false).apply()
+        }
+        startAtWelcome = true
+        openRequests.value++
+    }
+
+    /** True once after [openFromStart]: the setup opens at its first screen even when it is under way. */
+    fun takeStartAtWelcome(): Boolean = startAtWelcome.also { startAtWelcome = false }
+
     /** Shows the setup again at the checklist (not the welcome screen), e.g. after an update turned the override off. */
     fun reopen(context: Context) {
         runCatching {
@@ -124,20 +141,31 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
     val context = LocalContext.current
     // After a restart (or coming back from Settings) skip the first screen when setup is already under way:
     // either it was started before, or some of the system state is already in place.
+    // Opened from Settings → Launcher → Home Button: from the first screen, and Back there closes it.
+    val fromSettings = remember { LauncherSetupWizardPrefs.takeStartAtWelcome() }
     var stage by remember {
-        val underWay = LauncherSetupWizardPrefs.isStarted(context) || LauncherSetup.homeAppSet(context) ||
-            LauncherAccessibilityService.isServiceEnabled(context) ||
-            LauncherNotificationListenerService.isAccessGranted(context)
+        val underWay = !fromSettings && (
+            LauncherSetupWizardPrefs.isStarted(context) || LauncherSetup.homeAppSet(context) ||
+                LauncherAccessibilityService.isServiceEnabled(context) ||
+                LauncherNotificationListenerService.isAccessGranted(context)
+            )
         mutableStateOf(if (underWay) Stage.STEPS else Stage.WELCOME)
     }
+    // Back from the suggestions goes to the screen before them (the phone's QR code, or the TV's steps).
+    var beforeSuggestions by remember { mutableStateOf(Stage.STEPS) }
     fun begin() {
         LauncherSetupWizardPrefs.markStarted(context)
         stage = if (needsSignIn) Stage.SIGN_IN else Stage.STEPS
     }
     fun finishSteps() {
-        if (LauncherSetupWizardPrefs.suggestionsOffered(context)) onFinished() else stage = Stage.SUGGESTIONS
+        if (LauncherSetupWizardPrefs.suggestionsOffered(context)) {
+            onFinished()
+        } else {
+            beforeSuggestions = stage
+            stage = Stage.SUGGESTIONS
+        }
     }
-    BackHandler(enabled = stage == Stage.STEPS) { stage = Stage.WELCOME }
+    BackHandler(enabled = fromSettings && stage == Stage.WELCOME) { onFinished() }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -166,11 +194,14 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
                 onBackPress = { stage = Stage.WELCOME },
                 onContinue = { onSignInFinished(); stage = Stage.STEPS }
             )
-            Stage.STEPS -> SetupFlowScreen(onDone = { finishSteps() })
-            Stage.SUGGESTIONS -> SetupSuggestions(onDone = {
-                LauncherSetupWizardPrefs.markSuggestionsOffered(context)
-                onFinished()
-            })
+            Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { finishSteps() })
+            Stage.SUGGESTIONS -> SetupSuggestions(
+                onBack = { stage = beforeSuggestions },
+                onDone = {
+                    LauncherSetupWizardPrefs.markSuggestionsOffered(context)
+                    onFinished()
+                }
+            )
         }
     }
 }
@@ -260,10 +291,11 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
 /**
  * The TV route: one button per step, done with the remote. When a step's button can't work on this TV (Android blocks
  * the override switch, or there's no notification-access page), the step says why and offers the computer command
- * ([SetupComputerStepsDialog]) or Continue. Ends ([onDone]) once every step is done or skipped.
+ * ([SetupComputerStepsDialog]) or Continue. Back (on screen or the remote) goes to the step before, and from the first
+ * step to the first screen ([onBack]); a step that's already done says so, with Next. Ends ([onDone]) after the last.
  */
 @Composable
-private fun SetupFlowScreen(onDone: () -> Unit) {
+private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
     val context = LocalContext.current
     val setup = rememberLauncherSetupState()
     var revision by remember { mutableIntStateOf(0) }
@@ -313,8 +345,22 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
         SetupStepId.OVERRIDE to overrideOn,
         SetupStepId.NOTIFICATIONS to notificationsOn
     )
-    val current = SetupStepId.entries.firstOrNull { isDone[it] != true && it !in skipped }
-    LaunchedEffect(current) { if (current == null) onDone() }
+    val steps = SetupStepId.entries
+    // Opens at the first step still to do, or the first step when all are done, so they can be gone over again.
+    var position by remember { mutableIntStateOf(steps.indexOfFirst { isDone[it] != true }.coerceAtLeast(0)) }
+    val current = steps[position]
+    val currentDone = isDone[current] == true
+    fun next() {
+        val later = (position + 1..steps.lastIndex).firstOrNull { isDone[steps[it]] != true }
+        if (later == null) onDone() else position = later
+    }
+    fun back() {
+        if (position > 0) position-- else onBack()
+    }
+    BackHandler { back() }
+    // Done while it's on screen (not a step gone back to): move on by itself.
+    val doneOnArrival = remember(position) { currentDone }
+    LaunchedEffect(position, currentDone) { if (currentDone && !doneOnArrival) next() }
     // The computer command (pm grant) lets the app switch its own override on: do it as soon as it's granted.
     LaunchedEffect(current, revision) {
         if (current == SetupStepId.OVERRIDE && AccessibilityWatchdog.canWriteSecureSettings(context)) LauncherSelfSetup.finish(context)
@@ -323,12 +369,11 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
         SetupStepId.HOME -> setup.settingsUnavailable || setup.showFallback
         SetupStepId.OVERRIDE -> overrideBlocked
         SetupStepId.NOTIFICATIONS -> notificationsFailed
-        null -> false
     }
 
-    val primaryFocus = remember(current, failed) { FocusRequester() }
+    val primaryFocus = remember(current, failed, currentDone) { FocusRequester() }
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
-    LaunchedEffect(current, failed) {
+    LaunchedEffect(current, failed, currentDone) {
         delay(150)
         // When the page's focused button goes away, Compose can hand focus to the new button in the same frame it
         // appears, before the button follows its own focus: it then has focus but draws unfocused (seen on the
@@ -344,16 +389,14 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
         SetupStepId.NOTIFICATIONS -> DeviceCommands.allowNotificationListener(
             ComponentName(context, LauncherNotificationListenerService::class.java).flattenToString()
         )
-        null -> null
-    }?.let { LauncherSetupCommands.adb(ip, it) }
+    }.let { LauncherSetupCommands.adb(ip, it) }
     var showCommand by remember { mutableStateOf(false) }
-    val skip: () -> Unit = { current?.let { skipped = skipped + it } }
+    val skip: () -> Unit = { skipped = skipped + current; next() }
     fun openNotifications() {
         if (LauncherNotificationListenerService.openAccessSettings(context)) notificationsOpenedAt = System.currentTimeMillis()
         else notificationsFailed = true
     }
 
-    if (current == null) return
     TwoPaneLayout(
         left = {
             Text(
@@ -378,7 +421,13 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
                 SetupStepId.OVERRIDE -> StepHeader(2, stringResource(R.string.setup_override_title), stringResource(R.string.setup_override_body))
                 SetupStepId.NOTIFICATIONS -> StepHeader(3, stringResource(R.string.setup_notifications_title), stringResource(R.string.setup_notifications_body))
             }
-            if (failed) {
+            if (currentDone) {
+                Text(stringResource(R.string.setup_step_done), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary)
+                Spacer(Modifier.height(20.dp))
+                Button(onClick = { next() }, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
+                    Text(stringResource(R.string.setup_next))
+                }
+            } else if (failed) {
                 Text(
                     stringResource(
                         when (current) {
@@ -434,12 +483,16 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
                 }
                 SkipButton(skip)
             }
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(onClick = { back() }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.setup_back))
+            }
             Spacer(Modifier.height(20.dp))
             Text(stringResource(R.string.wizard_later), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
         }
     )
 
-    if (showCommand && command != null) SetupComputerStepsDialog(command = command, onDismiss = { showCommand = false })
+    if (showCommand) SetupComputerStepsDialog(command = command, onDismiss = { showCommand = false })
 }
 
 /** How soon after opening a Settings page a return with nothing changed counts as "the page didn't open". */

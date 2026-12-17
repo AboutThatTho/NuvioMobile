@@ -71,11 +71,14 @@ internal fun PreflightChecklist(onClose: () -> Unit) {
     }
     // 0: Developer options, 1: debugging, 2: ready. Never goes back by itself, so a slow reading can't bounce the page.
     var page by remember { mutableIntStateOf(0) }
+    // Moves on by itself only when a switch turns on while its page is open, so Back to a done page stays there.
+    val onArrival = remember(page) { switches }
     LaunchedEffect(switches) {
-        if (page == 0 && switches.devOptions) page = 1
-        if (page == 1 && switches.debugging) page = 2
+        if (page == 0 && switches.devOptions && !onArrival.devOptions) page = 1
+        if (page == 1 && switches.debugging && !onArrival.debugging) page = 2
     }
-    BackHandler { if (page > 0) page-- else onClose() }
+    val back: () -> Unit = { if (page > 0) page-- else onClose() }
+    BackHandler { back() }
 
     val primary = remember(page) { FocusRequester() }
     LaunchedEffect(page) { delay(150); repeat(8) { if (primary.tryRequestFocus()) return@LaunchedEffect; delay(150) } }
@@ -120,7 +123,8 @@ internal fun PreflightChecklist(onClose: () -> Unit) {
                     button = stringResource(R.string.preflight_open_about),
                     focus = primary,
                     onOpen = { openAbout(context, family) },
-                    onNext = { page = 1 }
+                    onNext = { page = 1 },
+                    onBack = back
                 )
                 1 -> PreflightPage(
                     step = 2,
@@ -130,7 +134,8 @@ internal fun PreflightChecklist(onClose: () -> Unit) {
                     button = stringResource(R.string.preflight_open_developer),
                     focus = primary,
                     onOpen = { openDeveloperOptions(context, family) },
-                    onNext = { page = 2 }
+                    onNext = { page = 2 },
+                    onBack = back
                 )
                 else -> {
                     val ready = switches.devOptions && switches.debugging
@@ -149,6 +154,14 @@ internal fun PreflightChecklist(onClose: () -> Unit) {
                     Button(onClick = onClose, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
                         Text(stringResource(R.string.preflight_back_to_code))
                     }
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedButton(onClick = { page = 0 }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.preflight_start_over))
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedButton(onClick = back, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.setup_back))
+                    }
                 }
             }
         }
@@ -163,7 +176,8 @@ private fun PreflightPage(
     button: String,
     focus: FocusRequester,
     onOpen: () -> Unit,
-    onNext: () -> Unit
+    onNext: () -> Unit,
+    onBack: () -> Unit
 ) {
     Text(stringResource(R.string.setup_flow_step_of, step, 2), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
     Spacer(Modifier.height(8.dp))
@@ -174,6 +188,8 @@ private fun PreflightPage(
     Button(onClick = onOpen, modifier = Modifier.fillMaxWidth().focusRequester(focus)) { Text(button) }
     Spacer(Modifier.height(10.dp))
     OutlinedButton(onClick = onNext, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.preflight_already_on)) }
+    Spacer(Modifier.height(10.dp))
+    OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_back)) }
     Spacer(Modifier.height(16.dp))
     Text(stringResource(R.string.preflight_auto_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
 }

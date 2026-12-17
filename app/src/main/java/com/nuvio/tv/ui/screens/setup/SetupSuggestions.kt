@@ -32,13 +32,13 @@ import kotlinx.coroutines.delay
 
 /**
  * End of the first-run setup: the TV check from Settings → Playback → Set up for this TV, with its suggested changes
- * to accept or leave. Moves straight on ([onDone]) when nothing needs changing.
+ * to accept or leave, or Back ([onBack]) to the screen before. Moves straight on ([onDone]) when nothing needs changing.
  */
 @Composable
-internal fun SetupSuggestions(onDone: () -> Unit, viewModel: TvSetupViewModel = hiltViewModel()) {
+internal fun SetupSuggestions(onBack: () -> Unit, onDone: () -> Unit, viewModel: TvSetupViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.check() }
-    BackHandler { onDone() }
+    BackHandler { onBack() }
     val facts = state.facts
     val changes = state.items.filter { it.needsChange }
     LaunchedEffect(facts, changes.isEmpty()) { if (facts != null && changes.isEmpty()) onDone() }
@@ -73,6 +73,10 @@ internal fun SetupSuggestions(onDone: () -> Unit, viewModel: TvSetupViewModel = 
             Spacer(Modifier.height(10.dp))
             OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.setup_suggest_keep))
+            }
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.setup_back))
             }
         }
     )

@@ -27,9 +27,7 @@ import kotlinx.coroutines.launch
  */
 internal class PhonePairingSession(
     context: Context,
-    private val setup: LocalAdbSetup,
-    /** First run (PhoneSetupHost): the phone offers Nuvio sign-in before the debugging steps. */
-    private val firstRun: Boolean = false
+    private val setup: LocalAdbSetup
 ) {
     sealed interface State {
         data object Idle : State
@@ -187,7 +185,7 @@ internal class PhonePairingSession(
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),
             "debugName" to DebuggingStatus.debuggingName(appContext),
             "debugPath" to DebuggingStatus.debuggingPath(appContext),
-            "signInPending" to (firstRun && PhoneSignInBridge.pending.value),
+            "signInPending" to PhoneSignInBridge.pending.value,
             "signInUrl" to PhoneSignInBridge.url.value
         )
         val state = when (val s = mutableState.value) {

@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -51,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.screens.setup.LauncherSetupWizardPrefs
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppNameMode
 import com.nuvio.tv.core.apps.AppNameModeStore
@@ -83,10 +83,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val scope = rememberCoroutineScope()
     // Null on flavors without the on-device setup.
     val selfSetup = remember { LocalAdbSetupFactory.create(context) }
-    var showSelfSetup by remember { mutableStateOf(false) }
-    var setupRevision by remember { mutableIntStateOf(0) }
-    val secureGranted = remember(setupRevision) { AccessibilityWatchdog.canWriteSecureSettings(context) }
-    var keepOverride by remember(setupRevision) { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
+    val secureGranted = remember { AccessibilityWatchdog.canWriteSecureSettings(context) }
+    var keepOverride by remember { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
     var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
     var troubleshooting by remember { mutableStateOf(false) }
 
@@ -144,19 +142,13 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
             description = stringResource(
                 when {
-                    selfSetup == null -> R.string.launcher_settings_home_desc_plain
                     homeWorks -> R.string.launcher_settings_home_desc_works
                     else -> R.string.launcher_settings_home_desc_setup
                 }
             ),
             chevron = true,
-            onClick = {
-                when {
-                    selfSetup != null -> showSelfSetup = true
-                    roleIgnored -> setup.openAccessibilitySettings()
-                    else -> setup.requestDefaultHome()
-                }
-            },
+            // The whole first-run setup again, from its first screen.
+            onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
         ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
@@ -378,13 +370,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         }
     }
 
-    if (showSelfSetup && selfSetup != null) {
-        LocalAdbSetupDialog(
-            setup = selfSetup,
-            onDismiss = { showSelfSetup = false; setupRevision++ },
-            onFinished = { showSelfSetup = false; setupRevision++ }
-        )
-    }
     if (showWallpaperPicker) {
         PictureBrowserDialog(
             title = stringResource(R.string.apps_row_wallpaper_title),

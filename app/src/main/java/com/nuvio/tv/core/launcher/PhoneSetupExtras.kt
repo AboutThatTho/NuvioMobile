@@ -26,7 +26,7 @@ internal object PhoneSetupHost {
     fun start(context: Context): PhonePairingSession? = synchronized(this) {
         session?.let { return it }
         val setup = LocalAdbSetupFactory.create(context) ?: return null
-        val s = PhonePairingSession(context, setup, firstRun = true).also { it.startPhoneServer() }
+        val s = PhonePairingSession(context, setup).also { it.startPhoneServer() }
         session = s
         // The page can run tools on this TV, so it doesn't stay open on the network for good: it closes once nobody
         // has used it for a while after the TV's part is done.

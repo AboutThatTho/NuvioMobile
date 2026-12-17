@@ -133,7 +133,6 @@
     
     
 <string name="self_setup_no_camera">Can\'t scan? Type this into a browser on any phone or computer on the same Wi-Fi:</string>
-<string name="self_setup_or_browser">No camera? Open %1$s in a browser on the same Wi-Fi.</string>
 <string name="self_setup_waiting">Waiting for your phone</string>
 <string name="self_setup_step_connect">Connecting to the TV…</string>
 <string name="self_setup_step_tunnel">On the TV, press Down, then OK to allow the connection request.</string>
@@ -144,9 +143,7 @@
 <string name="self_setup_step_signin">Sign in to Nuvio on your phone, or skip it there.</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
-<string name="self_setup_run_again">Run Setup Again</string>
     
-<string name="self_setup_dialog_title">Set Up with Your Phone</string>
     
 <string name="self_setup_failed">Setup failed: %1$s</string>
     
@@ -250,6 +247,10 @@
 <string name="setup_step_failed_hint">You can do this from a computer with ADB instead, or carry on without it.</string>
 <string name="setup_show_computer_steps">Show Computer Steps</string>
 <string name="setup_continue">Continue</string>
+<string name="setup_next">Next</string>
+<string name="setup_back">Back</string>
+<string name="setup_step_done">This step is already done.</string>
+<string name="preflight_start_over">Start Over</string>
 <string name="setup_computer_title">Set Up from a Computer</string>
 <string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
 <string name="setup_suggest_title">Suggested Settings for This TV</string>
@@ -269,7 +270,7 @@
 <string name="launcher_tool_enable_stock">Turn the TV\'s Own Launcher Back On</string>
 <string name="launcher_tool_enable_stock_desc">Undoes both of the above. Use this if Home shows a black screen.</string>
 <string name="launcher_tool_working">Working…</string>
-<string name="launcher_tool_needs_pairing">These tools need the phone setup to have run once on this TV. Select Home Button above to run it, then try again.</string>
+<string name="launcher_tool_needs_pairing">These tools need the phone setup to have run once on this TV. Select Home Button above, set up with your phone, then try again.</string>
 <string name="launcher_tool_confirm">Yes, Do It</string>
 <string name="launcher_tool_cancel">Cancel</string>
 <string name="top_bar_notifications">Notifications</string>
@@ -372,9 +373,8 @@
 <string name="launcher_settings_wallpaper">Custom Picture</string>
 <string name="launcher_settings_change">Change</string>
 <string name="launcher_settings_none">None</string>
-<string name="launcher_settings_home_desc_works">Home on your remote opens Nuvio. Select to run the phone setup again.</string>
-<string name="launcher_settings_home_desc_setup">Makes Home on your remote open Nuvio. Select to set it up with your phone, about two minutes.</string>
-<string name="launcher_settings_home_desc_plain">Makes Home on your remote open Nuvio.</string>
+<string name="launcher_settings_home_desc_works">Home on your remote opens Nuvio. Select to run the setup again.</string>
+<string name="launcher_settings_home_desc_setup">Makes Home on your remote open Nuvio. Select to run the setup, about two minutes.</string>
 <string name="launcher_settings_apps_row_shown_desc">The row of your apps on Home, for this profile.</string>
 <string name="launcher_settings_tile_style_desc">How apps look on Home\'s Apps row.</string>
 <string name="launcher_settings_menu_tile_style">Apps Menu Style</string>

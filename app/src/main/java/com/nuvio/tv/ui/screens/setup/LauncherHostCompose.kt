@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.setup
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +42,11 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
         LauncherSetup.checkOverrideLost(activity)
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
     }
+    // Settings → Launcher → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
+    // Only requests made after this point: an activity restart must not replay an old one.
+    val handledRequests = remember { LauncherSetupWizardPrefs.openRequests.value }
+    val openRequest by LauncherSetupWizardPrefs.openRequests.collectAsState()
+    LaunchedEffect(openRequest) { if (openRequest > handledRequests) showLauncherSetup = true }
     if (showLauncherSetup) {
         LauncherSetupWizard(
             needsSignIn = needsSignIn,
