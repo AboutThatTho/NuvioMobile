@@ -172,7 +172,7 @@ fun SportsScreen(nav: NavHostController) {
                 ) { SportsRepository.setHideScores(!hideScores) }
             }
 
-            Box(Modifier.fillMaxWidth().padding(horizontal = Thor.PageX).padding(top = 12.dp).height(300.dp)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = Thor.PageX).padding(top = 12.dp).height(318.dp)) {
                 when {
                     feature != null -> Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                         Feature(
@@ -215,7 +215,7 @@ fun SportsScreen(nav: NavHostController) {
             }
             // Out-of-date scores (the last good ones stay on screen), or a note from My teams.
             val status = if (failure != null && games.isNotEmpty()) stringResource(R.string.thor_sports_stale) else note
-            Box(Modifier.fillMaxWidth().height(24.dp).padding(horizontal = Thor.PageX)) {
+            Box(Modifier.fillMaxWidth().height(18.dp).padding(horizontal = Thor.PageX)) {
                 status?.let { ThorText(it, 13.sp, Thor.Muted, modifier = Modifier.align(Alignment.CenterStart)) }
             }
             Rule(Modifier.padding(horizontal = Thor.PageX))

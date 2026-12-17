@@ -264,14 +264,14 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
     val phase = now?.phase()
     val station = now?.station ?: preview
     val playing = phase == RadioPhase.Playing
-    Box(Modifier.fillMaxWidth().height(340.dp)) {
+    Box(Modifier.fillMaxWidth().height(322.dp)) {
         // Warm room light, the turntable on the right, and the fade into ink on the left.
         Box(Modifier.matchParentSize().background(Brush.linearGradient(listOf(Thor.Ink, Walnut, Color(0xFF4A2410)))))
         Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(Amber.copy(alpha = 0.32f), Color.Transparent), center = Offset(1400f, 120f), radius = 900f)))
         Turntable(
             station = station,
             spinning = playing && motion,
-            modifier = Modifier.align(Alignment.CenterEnd).offset(x = 70.dp, y = 30.dp).size(430.dp),
+            modifier = Modifier.align(Alignment.CenterEnd).offset(x = 60.dp, y = 40.dp).size(450.dp),
         )
         Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to Thor.Ink, 0.38f to Thor.Ink.copy(alpha = 0.82f), 0.62f to Color.Transparent)))
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Thor.Ink)))
@@ -289,7 +289,7 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
                 Spacer(Modifier.weight(1f))
                 ThorText(com.nuvio.tv.thor.live.clockText(com.nuvio.tv.thor.live.rememberNow(15_000L)), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
             }
-            Column(Modifier.padding(start = Thor.PageX, top = 18.dp).widthIn(max = 480.dp)) {
+            Column(Modifier.padding(start = Thor.PageX, top = 12.dp).widthIn(max = 480.dp)) {
                 // ((•)) ON AIR · NEW YORK
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (phase == RadioPhase.Playing) Broadcast(motion)
@@ -308,7 +308,7 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
                 Spacer(Modifier.height(6.dp))
                 Text(
                     station?.title ?: stringResource(R.string.thor_music_pick),
-                    color = Color.White, fontSize = 54.sp, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 56.sp,
+                    color = Color.White, fontSize = 60.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis, lineHeight = 62.sp,
                 )
                 val detail = when {
                     now != null && now.error != null && station?.id == now.station.id -> now.error
@@ -322,9 +322,9 @@ private fun MusicHero(now: RadioNow?, preview: Station?, saved: Boolean, motion:
                 // The song, only when the station sends it.
                 val song = if (now != null && now.station.id == station?.id && phase != RadioPhase.Failed) now.song else null
                 song?.let { ThorText("♪  $it", 16.sp, Thor.Paper, FontWeight.SemiBold, lines = 1, modifier = Modifier.padding(top = 4.dp)) }
+                Spacer(Modifier.height(6.dp))
+                Meter(active = playing && motion, modifier = Modifier.width(440.dp).height(34.dp))
                 Spacer(Modifier.height(10.dp))
-                Meter(active = playing && motion, modifier = Modifier.width(440.dp).height(36.dp))
-                Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (now != null) {
                         when (phase) {
@@ -384,7 +384,8 @@ private fun Turntable(station: Station?, spinning: Boolean, modifier: Modifier) 
             angle.snapTo(angle.value % 360f)
         }
     }
-    val labelColor = station?.let { Thor.colorFor(it.title) } ?: Color(0xFFE8702A)
+    // An amber label, as on the turntable in the room light.
+    val labelColor = Color(0xFFE8702A)
     Box(modifier) {
         Canvas(Modifier.matchParentSize()) {
             val c = Offset(size.width / 2, size.height / 2)

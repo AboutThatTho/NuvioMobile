@@ -242,7 +242,7 @@ private fun Spread(
     onSaved: (Boolean, String) -> Unit,
     onError: (String) -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth().height(318.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(Modifier.fillMaxWidth().height(346.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         val lead = picks?.firstOrNull()
         Box(Modifier.weight(0.62f).fillMaxHeight().clip(Thor.Soft).background(Thor.Card)) {
             if (lead == null) {
@@ -285,7 +285,7 @@ private fun LeadPick(p: DosePick, memory: FocusMemory, onTarget: (DosePick) -> U
         Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 24.dp, vertical = 20.dp).widthIn(max = 470.dp)) {
             ThorText("01   /   " + stringResource(slotLabel(p.slot)).uppercase(), 13.sp, Gold, FontWeight.Bold, tracking = 2.2.sp)
             Spacer(Modifier.height(6.dp))
-            Text(p.found.title, color = Color.White, fontSize = 44.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium, lineHeight = 46.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(p.found.title, color = Color.White, fontSize = 54.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium, lineHeight = 56.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(6.dp))
             ThorText(
                 listOfNotNull(
@@ -359,7 +359,7 @@ private fun AlternatePick(p: DosePick, number: Int, memory: FocusMemory, modifie
         Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 18.dp, vertical = 14.dp)) {
             ThorText("0$number   /   " + stringResource(slotLabel(p.slot)).uppercase(), 12.sp, Gold, FontWeight.Bold, tracking = 2.sp)
             Spacer(Modifier.height(4.dp))
-            Text(p.found.title, color = Color.White, fontSize = 26.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(p.found.title, color = Color.White, fontSize = 30.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (focused) Reason(p.reason, 14)
         }
     }
@@ -371,9 +371,13 @@ private fun FeedbackButton(label: String, target: String?, icon: androidx.compos
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         ThorButton(label, icon = icon, quiet = true, enabled = enabled, modifier = modifier, state = target, onClick = onClick)
         // The target is explicit: which row "More like this" and "Not for me" will change.
-        ThorText(target?.let { "“$it”" } ?: " ", 12.sp, Thor.Dim, modifier = Modifier.widthIn(max = 240.dp))
+        ThorText(target?.let { "“${shortTarget(it)}”" } ?: " ", 12.sp, Thor.Dim, modifier = Modifier.widthIn(max = 300.dp))
     }
 }
+
+/** A row's name, short enough to sit under a button ("Because You Watched X" → "Films like X"). */
+private fun shortTarget(title: String): String =
+    if (title.startsWith("Because You Watched ")) "Films like " + title.removePrefix("Because You Watched ") else title
 
 @Composable
 private fun Divider() = Box(Modifier.width(1.dp).height(34.dp).background(Thor.Line))

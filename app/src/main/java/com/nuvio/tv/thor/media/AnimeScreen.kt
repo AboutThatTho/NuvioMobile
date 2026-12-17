@@ -240,7 +240,7 @@ private fun Hero(
         null -> null
     }
     val glow = (lead?.anime?.color?.let { Thor.parse(it) }) ?: Thor.AnimeAccent
-    Box(Modifier.fillMaxWidth().height(332.dp)) {
+    Box(Modifier.fillMaxWidth().height(304.dp)) {
         Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(glow.copy(alpha = 0.35f), Color.Transparent), radius = 1300f)))
         Crossfade(art?.backdrop ?: fallbackArt, animationSpec = tween(400), label = "animeArt", modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(0.8f).fillMaxHeight()) { url ->
             Box(Modifier.fillMaxSize()) { ThorArt(url, Modifier.matchParentSize(), bias = 0.7f) }
@@ -322,7 +322,7 @@ private fun Hero(
 private fun TitleArt(logo: String?, title: String) {
     var ok by remember(logo) { mutableStateOf(false) }
     Box(Modifier.heightIn(min = 40.dp).semantics { contentDescription = title }) {
-        if (!ok) ThorText(title, 40.sp, Color.White, FontWeight.Black, lines = 2)
+        if (!ok) ThorText(title, 46.sp, Color.White, FontWeight.Black, lines = 2)
         if (logo != null) ThorArt(logo, Modifier.width(360.dp).height(if (ok) 104.dp else 1.dp), fit = true, onState = { ok = it })
     }
 }
@@ -331,7 +331,7 @@ private fun TitleArt(logo: String?, title: String) {
 
 @Composable
 private fun ScheduleHeader(dub: Boolean, day: Int, memory: FocusMemory, onDub: (Boolean) -> Unit, onDay: (Int) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(start = Thor.PageX, end = Thor.PageX - 12.dp, top = 4.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = Thor.PageX, end = Thor.PageX - 12.dp, top = 0.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         ThorText(stringResource(if (dub) R.string.thor_anime_dub_schedule else R.string.thor_anime_jp_schedule), 26.sp, Color.White, FontWeight.Black, modifier = Modifier.weight(1f))
         ThorTab(stringResource(R.string.thor_anime_dub), dub, Thor.AnimeAccent, modifier = memory.track("lang:dub")) { onDub(true) }
         ThorTab(stringResource(R.string.thor_anime_japanese), !dub, Thor.AnimeAccent, modifier = memory.track("lang:jp")) { onDub(false) }
@@ -346,25 +346,29 @@ private fun ScheduleHeader(dub: Boolean, day: Int, memory: FocusMemory, onDub: (
 
 @Composable
 private fun EpisodeCards(list: List<AiringEpisode>, now: Long, showDay: Boolean, memory: FocusMemory, onOpen: (AiringEpisode) -> Unit) {
-    LazyRow(contentPadding = PaddingValues(horizontal = Thor.PageX), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Keyed by show, episode, language and time: the calendar keeps every airing.
-        items(list, key = { it.anime.romaji + "|" + it.episode + "|" + it.kind + "|" + it.atMs }) { e ->
-            EpisodeCard(e, now, showDay, memory.track("ep:${e.anime.romaji}|${e.episode}|${e.kind}|${e.atMs}")) { onOpen(e) }
+    // Four cards across, as wide as the page allows.
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val width = (maxWidth - Thor.PageX * 2 - 14.dp * 3) / 4
+        LazyRow(contentPadding = PaddingValues(horizontal = Thor.PageX), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            // Keyed by show, episode, language and time: the calendar keeps every airing.
+            items(list, key = { it.anime.romaji + "|" + it.episode + "|" + it.kind + "|" + it.atMs }) { e ->
+                EpisodeCard(e, now, showDay, width, memory.track("ep:${e.anime.romaji}|${e.episode}|${e.kind}|${e.atMs}")) { onOpen(e) }
+            }
         }
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun EpisodeCard(e: AiringEpisode, now: Long, showDay: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun EpisodeCard(e: AiringEpisode, now: Long, showDay: Boolean, width: androidx.compose.ui.unit.Dp, modifier: Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val out = e.atMs <= now
     val time = (if (showDay) dayText(e.atMs) + " " else "") + clockText(e.atMs)
-    Column(Modifier.width(214.dp)) {
+    Column(Modifier.width(width)) {
         Box(
             modifier
                 .fillMaxWidth()
-                .aspectRatio(16f / 9f)
+                .aspectRatio(16f / 8.5f)
                 .clip(Thor.Cut)
                 .background(Brush.linearGradient(listOf(Thor.colorFor(e.anime.title).copy(alpha = 0.6f), Thor.Card)))
                 .border(if (focused) 3.dp else 0.dp, if (focused) Thor.Paper else Color.Transparent, Thor.Cut)
@@ -378,7 +382,7 @@ private fun EpisodeCard(e: AiringEpisode, now: Long, showDay: Boolean, modifier:
                 ThorText(stringResource(R.string.thor_anime_new), 11.sp, Thor.Ink, FontWeight.Black)
             }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         ThorText(e.anime.title, 18.sp, if (focused) Thor.Paper else Color.White, FontWeight.Bold)
         ThorText(stringResource(R.string.thor_anime_ep_time, e.episode, if (out && !showDay) stringResource(R.string.thor_anime_out_now) else time), 15.sp, Thor.AnimeAccent, FontWeight.Bold, tabular = true)
     }
