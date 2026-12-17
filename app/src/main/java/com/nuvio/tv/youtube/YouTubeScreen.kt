@@ -314,7 +314,7 @@ fun YouTubeScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Text(
-                            state.subTitle ?: "NuTube",
+                            state.subTitle ?: "nuTube",
                             color = Color.White,
                             fontSize = 26.sp,
                             fontWeight = FontWeight.ExtraBold,

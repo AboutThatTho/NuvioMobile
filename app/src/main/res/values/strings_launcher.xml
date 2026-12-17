@@ -330,7 +330,7 @@
     <string name="update_notes_dismiss">Dismiss</string>
     <string name="update_banner_updated_to">Updated to %1$s</string>
     <string name="update_banner_see_notes">Open Release notes to see what\'s new.</string>
-    <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): NuTube (its OneTube), Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
+    <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): the YouTube section, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
     <string name="apps_row_wallpaper_title">Apps Row Background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
     <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
@@ -392,7 +392,7 @@
 <string name="launcher_settings_choose">Choose</string>
 <string name="launcher_settings_icon_pack_desc">Icons from an icon pack app, for every app. Hold OK on an app to change just its icon.</string>
 <string name="launcher_settings_now_playing_card_desc">What\'s playing, with play/pause and next, in Home\'s top bar beside Notifications.</string>
-<string name="launcher_settings_playing_dots_desc">A small dot in the side menu on whatever is playing: an app, Music or NuTube.</string>
+<string name="launcher_settings_playing_dots_desc">A small dot in the side menu on whatever is playing: an app, Music or nuTube.</string>
 <string name="launcher_settings_playing_in_menu_desc">If an app is playing audio in the background, it appears in the side menu and disappears when it isn\'t active.</string>
 <string name="launcher_settings_troubleshooting_desc">For when Home stops opening Nuvio.</string>
 <string name="launcher_settings_home_choice_desc">The app Android calls when Home is pressed.</string>
@@ -430,8 +430,8 @@
 <string name="launcher_settings_on">On</string>
 <string name="launcher_settings_off">Off</string>
 <string name="launcher_settings_starting">Starting</string>
-    <string name="launcher_settings_sync_part">Launcher, NuTube and Music</string>
-    <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and NuTube\'s and Music\'s settings. Sign-ins stay on each TV.</string>
+    <string name="launcher_settings_sync_part">Launcher, nuTube and Music</string>
+    <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube\'s and Music\'s settings. Sign-ins stay on each TV.</string>
     <string name="button_mapper_configured_remote_buttons">"Configured Remote Buttons"</string>
     <string name="button_mapper_home_default_active">"Home (Default Active)"</string>
     <string name="button_mapper_maintenance">"Maintenance"</string>

@@ -161,8 +161,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.YOUTUBE -> PageRow(
-            "NuTube",
-            "The NuTube YouTube section: Home, subscriptions, search, playlists and playback",
+            "nuTube",
+            "The nuTube YouTube section: Home, subscriptions, search, playlists and playback",
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.MUSIC -> PageRow(
@@ -175,7 +175,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
 
     val startChoices = buildList {
         add("HOME" to "Home")
-        if (SideMenuPages.YOUTUBE !in hidden) add("YOUTUBE" to "NuTube")
+        if (SideMenuPages.YOUTUBE !in hidden) add("YOUTUBE" to "nuTube")
         if (SideMenuPages.MUSIC !in hidden) add("MUSIC" to musicLabel)
         if (s.showInSidebar) add("LIVE_TV" to "Live TV")
         if (sportsSettings.showInSidebar) add("SPORTS" to "Sports")

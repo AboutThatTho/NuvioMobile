@@ -68,7 +68,7 @@ Point your phone at the code on your TV. Nuvio becomes your Home button, notific
 
 ### Everything at a glance, right up top
 
-Music, apps and NuTube keep playing in the background and show up top with Now Playing. Your teams' live scores, goal alerts and quick access to your teams' games always a glance away.
+Music, apps and nuTube keep playing in the background and show up top with Now Playing. Your teams' live scores, goal alerts and quick access to your teams' games always a glance away.
 
 <div align="center"><img src="assets/readme/4-top-bar.gif" alt="The top bar: Now Playing, live scores, goal alerts, clock and weather" width="880" /></div>
 
@@ -86,7 +86,7 @@ Music, apps and NuTube keep playing in the background and show up top with Now P
 | **[Live TV](guide/live-tv.md)** | The TV guide, overlay mode, recordings, On Demand, channel management |
 | **[Sports](guide/sports.md)** | Your teams, tables, 200+ leagues, game panels, reminders |
 | **[Calendar](guide/calendar.md)** | Episodes, games and recordings in one place |
-| **[NuTube and Music](guide/onetube-music.md)** | YouTube and music, built in |
+| **[nuTube and Music](guide/onetube-music.md)** | YouTube and music, built in |
 | **[Sync and profiles](guide/sync-profiles.md)** | What follows you from TV to TV, and what each profile keeps |
 | **[Remote controls](CONTROLS.md)** | Every button for the guide, full screen, Sports, Calendar and more |
 | **[FAQ](guide/faq.md)** | Common questions |
@@ -113,7 +113,7 @@ Nuvio TV Launcher: [Ko-fi](https://ko-fi.com/nuviotvlauncher). The app it is bui
 
 ## Credits
 
-Built on **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is built on **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team. NuTube (its OneTube) and Music come from **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, the launcher's base until 1.2.5. Smart source picking (Play best, finding the best source as you open a title) and the compatibility check were developed with inspiration from **[Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork)** by ysosrs123. Everyone else who made this possible is in **[Credits](guide/credits.md)**.
+Built on **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is built on **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team. the YouTube section and Music come from **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, the launcher's base until 1.2.5. Smart source picking (Play best, finding the best source as you open a title) and the compatibility check were developed with inspiration from **[Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork)** by ysosrs123. Everyone else who made this possible is in **[Credits](guide/credits.md)**.
 
 Nuvio TV Launcher is an unofficial fork and is not affiliated with or endorsed by Nuvio + IPTV (homelessbrian), Nuvio One, Nuvio Arc, NuvioMedia, SmartTube, SponsorBlock, DeArrow, TiviMate, Google or YouTube.
 

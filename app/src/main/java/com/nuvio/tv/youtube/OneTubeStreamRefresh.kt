@@ -89,7 +89,7 @@ object OneTubeStreamRefresh {
     }
 
     /** The line added under a OneTube playback error, naming the client, so a screenshot says which one failed. */
-    fun errorDetail(videoId: String): String? = clientFor(videoId)?.let { "NuTube client: $it" }
+    fun errorDetail(videoId: String): String? = clientFor(videoId)?.let { "nuTube client: $it" }
 
     internal fun resetForTest() {
         sources.clear()

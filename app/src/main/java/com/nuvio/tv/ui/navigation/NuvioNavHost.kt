@@ -109,7 +109,7 @@ internal fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
         contentType = "youtube",
         contentName = v.title,
         poster = v.poster,
-        addonName = "NuTube",
+        addonName = "nuTube",
         youtubeLive = v.isLive
     )
 

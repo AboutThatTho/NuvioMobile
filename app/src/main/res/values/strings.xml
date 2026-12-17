@@ -3479,7 +3479,7 @@
     <string name="youtube_settings_continue_watching_on_home_desc">Show videos you started on the YouTube page in their own row on Nuvio\'s Home screen.</string>
     <string name="ambient_mode_music_subtitle">Let the screensaver start while music plays in the background</string>
     <string name="ambient_mode_music_title">Screensaver During Music</string>
-    <string name="youtube_continue_watching">Continue Watching - NuTube</string>
+    <string name="youtube_continue_watching">Continue Watching - nuTube</string>
     <string name="youtube_continue_watching_video">YouTube video</string>
     <!-- Used by settings_sharing.xml (NuvioPlusIPTV 1.2.0-beta.5.1's per-setting sharing names) -->
     <string name="sub_libass_mode">Libass Render Mode</string>
