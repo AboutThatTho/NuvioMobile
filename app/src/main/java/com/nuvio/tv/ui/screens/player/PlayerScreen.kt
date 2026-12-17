@@ -177,7 +177,6 @@ fun PlayerScreen(
     onOpenPartyMedia: (PartyMedia) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    var showNuTubeQuality by remember { mutableStateOf(false) } // nuTube's quality menu (NuTubeQualityHost)
     // Seek thumbnails (off unless turned on in Settings > Playback).
     PlayerSeekThumbsHook(viewModel)
     // OneTube: the whole player (video and controls) scrolls up when the YouTube page opens.
@@ -397,7 +396,6 @@ fun PlayerScreen(
             exitPlayer()
         }
     }
-
 
     BackHandler {
         handleBackPress()
@@ -1385,7 +1383,7 @@ fun PlayerScreen(
                     .zIndex(1f)
             )
         }
-
+        var showNuTubeQuality by remember { mutableStateOf(false) } // nuTube's quality menu
         if (showYouTubeButton) NuTubeQualityHost(viewModel.exoPlayer, showNuTubeQuality) { showNuTubeQuality = false }
         LoadingOverlay(
             visible = (uiState.showLoadingOverlay || uiState.showEpisodeAutoPlayLoadingOverlay) &&
@@ -1403,7 +1401,6 @@ fun PlayerScreen(
                 .fillMaxSize()
                 .zIndex(2f)
         )
-
         if (uiState.playbackIssueReportsEnabled &&
             uiState.showLoadingOverlay &&
             uiState.error == null &&

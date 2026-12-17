@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
 import androidx.media3.exoplayer.DefaultLoadControl
-import androidx.media3.exoplayer.LoadControl
 import com.nuvio.tv.R
 import com.nuvio.tv.youtube.NuTubeStart
 import kotlinx.coroutines.flow.update
@@ -42,7 +41,7 @@ internal fun PlayerRuntimeController.startNuTubePlayback(videoId: String) {
  * nuTube's buffer: YouTube's adaptive streams start after a short buffer, as YouTube's own apps do, rather than the
  * general player's larger one meant for big single-file streams.
  */
-internal fun PlayerRuntimeController.nuTubeLoadControl(): LoadControl {
+internal fun PlayerRuntimeController.nuTubeLoadControl(): DefaultLoadControl {
     effectiveBackBufferDurationMs = 1_500
     currentBitrateAwareLoadControl = null
     return DefaultLoadControl.Builder()
