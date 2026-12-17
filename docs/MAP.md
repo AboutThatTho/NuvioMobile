@@ -249,6 +249,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/launcher
 
+- `AppIconSplash.kt`: AppIconSplash
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
 - `LauncherNavEffects.kt`: LauncherNavEffects()
@@ -738,6 +739,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/settings
 
+- `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()

@@ -31,6 +31,7 @@ import kotlin.math.roundToInt
 internal class LaunchAnimationPlayer(
     context: Context,
     @param:RawRes private val resource: Int,
+    private val option: com.nuvio.tv.domain.model.AppIconOption,
     private val colouredLauncher: Boolean,
     @param:ColorInt private val background: Int,
     private val sizePx: Int,
@@ -95,7 +96,7 @@ internal class LaunchAnimationPlayer(
                 setComposition(composition)
                 setBounds(0, 0, sizePx, sizePx)
             }
-            com.nuvio.tv.launcher.AppIconSplash.applyLauncherColour(lottie, colouredLauncher)
+            com.nuvio.tv.launcher.AppIconSplash.apply(appContext, lottie, option, colouredLauncher)
             drawable = lottie
             // One off-screen draw warms the path and gradient caches before the first real frame.
             Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888).also {

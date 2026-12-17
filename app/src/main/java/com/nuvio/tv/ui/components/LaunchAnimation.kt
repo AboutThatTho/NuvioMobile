@@ -59,6 +59,8 @@ private const val WORDMARK_REVEAL = 0.42f * 72f / 132f
 internal class LaunchAnimationState(
     @param:RawRes val resource: Int,
     @param:DrawableRes val icon: Int,
+    /** The app icon colour the animation is drawn in. */
+    val option: com.nuvio.tv.domain.model.AppIconOption = com.nuvio.tv.domain.model.AppIconOption.ORIGINAL,
     /** The word LAUNCHER in the icon colours instead of white. */
     val colouredLauncher: Boolean = false
 ) {
@@ -85,6 +87,7 @@ internal fun LaunchAnimation(state: LaunchAnimationState, fadingOut: Boolean, mo
         LaunchAnimationPlayer(
             context = context,
             resource = state.resource,
+            option = state.option,
             colouredLauncher = state.colouredLauncher,
             background = background.toArgb(),
             sizePx = with(density) { WordmarkSize.roundToPx() },

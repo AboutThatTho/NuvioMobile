@@ -45,8 +45,8 @@ internal fun AppIconSplashPreview(option: AppIconOption, colouredLauncher: Boole
             if (view.tag != key) {
                 view.tag = key
                 view.cancelAnimation()
-                view.setAnimation(AppIconSplash.animation(option))
-                AppIconSplash.applyLauncherColour(view, colouredLauncher)
+                view.setAnimation(R.raw.splash)
+                AppIconSplash.apply(view.context, view, option, colouredLauncher)
                 view.progress = 0f
                 view.playAnimation()
             }
