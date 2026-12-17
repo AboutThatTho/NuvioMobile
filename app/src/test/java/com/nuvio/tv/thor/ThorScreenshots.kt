@@ -107,7 +107,7 @@ class ThorScreenshots {
             .intercept({ it is String && it.contains("backdrop-") }, art(1280, 720, 0xFF3A0B05.toInt(), 0xFFE0521C.toInt()).asImage())
             .intercept({ it is String && it.contains("banner-") }, art(1280, 720, 0xFF1D2B53.toInt(), 0xFF7E57C2.toInt()).asImage())
             .intercept({ it is String && it.contains("poster-") }, art(400, 600, 0xFF13203A.toInt(), 0xFF2E86DE.toInt()).asImage())
-            .let { b -> listOf(18 to "KF", 24 to "TN", 42 to "NY", 51 to "CTV", 63 to "Z").fold(b) { acc, (n, t) -> acc.intercept({ it is String && it.endsWith("chlogo-$n.png") }, logoArt(t).asImage()) } }
+            .let { b -> listOf(18 to "KF", 24 to "TN", 42 to "NY", 51 to "CTV", 63 to "Z").fold(b) { acc, (n, t) -> acc.intercept({ it is String && it.endsWith("chmark-$n.png") }, logoArt(t).asImage()) } }
             .intercept({ it is String && it.contains("station-") }, art(300, 300, 0xFFB71C1C.toInt(), 0xFFFFB05E.toInt()).asImage())
             .default(art(400, 400, 0xFF20242C.toInt(), 0xFF3A404C.toInt()).asImage())
             .build()
@@ -303,7 +303,7 @@ class ThorScreenshots {
         fun at(h: Int, m: Int) = java.time.ZonedDateTime.of(day, java.time.LocalTime.of(h % 24, m), zone).plusDays((h / 24).toLong()).toInstant().toEpochMilli()
         com.nuvio.tv.thor.live.LiveClock.fixed = at(21, 12)
         fun ch(n: Int, name: String, logo: Boolean = true, key: String = name) =
-            com.nuvio.tv.thor.live.LiveChannel("p:$key", name, if (logo) "https://x/chlogo-$n.png" else null, "Entertainment", n, "https://x/stream", null, emptyMap(), "Preview")
+            com.nuvio.tv.thor.live.LiveChannel("p:$key", name, if (logo) "https://x/chmark-$n.png" else null, "Entertainment", n, "https://x/stream", null, emptyMap(), "Preview")
         val kung = ch(18, "Kung Fu Cinema"); val toon = ch(24, "Toonami Nights"); val ny = ch(42, "NY Sports")
         val classic = ch(51, "Classic TV"); val dbz = ch(63, "DBZ 24/7"); val news = ch(71, "Riverdale Local News", logo = false)
         // Two channels sharing a display number: told apart by their keys, never by "24".

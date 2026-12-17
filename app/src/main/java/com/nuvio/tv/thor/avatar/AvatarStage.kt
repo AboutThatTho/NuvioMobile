@@ -387,13 +387,16 @@ class AvatarStage private constructor(
         ibl = IndirectLight.Builder().irradiance(1, floatArrayOf(0.9f, 0.9f, 0.95f)).intensity(30_000f).build(engine)
         scene.indirectLight = ibl
         LightManager.Builder(LightManager.Type.DIRECTIONAL)
-            .color(1f, 0.96f, 0.9f).intensity(85_000f).direction(-0.35f, -0.9f, -0.75f).castShadows(false)
+            // Warm key from above left, like the studio's spotlight.
+            .color(1f, 0.89f, 0.74f).intensity(90_000f).direction(-0.35f, -0.9f, -0.75f).castShadows(false)
             .build(engine, sun)
         LightManager.Builder(LightManager.Type.DIRECTIONAL)
-            .color(0.78f, 0.85f, 1f).intensity(28_000f).direction(0.7f, -0.25f, -0.6f).castShadows(false)
+            // A soft, neutral fill so the shadow side keeps its detail.
+            .color(0.86f, 0.88f, 0.95f).intensity(20_000f).direction(0.7f, -0.25f, -0.6f).castShadows(false)
             .build(engine, fill)
         LightManager.Builder(LightManager.Type.DIRECTIONAL)
-            .color(1f, 0.92f, 0.8f).intensity(40_000f).direction(0.2f, -0.3f, 1f).castShadows(false)
+            // Cool rim from behind, picking the silhouette out of the dark backdrop.
+            .color(0.62f, 0.78f, 1f).intensity(60_000f).direction(0.25f, -0.25f, 1f).castShadows(false)
             .build(engine, rim)
         scene.addEntity(sun)
         scene.addEntity(fill)

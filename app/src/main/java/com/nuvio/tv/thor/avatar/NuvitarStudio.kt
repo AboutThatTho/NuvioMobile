@@ -36,6 +36,7 @@ import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.runtime.Composable
@@ -209,6 +210,11 @@ fun NuvitarStudio(onClose: () -> Unit, stage: StudioStage = LiveStage) {
                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     // The character: half the screen.
                     Box(Modifier.weight(if (compact) 0.44f else 0.51f).fillMaxHeight().clipToBounds()) {
+                        // Floor contact: a soft shadow where the feet meet the studio floor (full view only).
+                        if (framing == Framing.Full) Box(
+                            Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.1f).fillMaxWidth(0.42f).height(26.dp)
+                                .background(Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.5f), Color.Transparent))),
+                        )
                         stage(draft.shown, framing, yaw) { liveStage = it }
                         Row(Modifier.align(Alignment.BottomStart).padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             ThorButton(stringResource(R.string.thor_studio_rotate), icon = Icons.Default.ScreenRotation, quiet = true) { yaw += 0.8f }
@@ -396,7 +402,7 @@ private fun OptionTile(o: Option, equipped: Boolean, tileHeight: androidx.compos
         ) {
             val bmp = image
             if (bmp != null) Image(bmp.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(6.dp))
-            else ThorText(o.label.ifBlank { stringResource(R.string.thor_studio_look) }, 16.sp, Thor.Dim, FontWeight.Bold, lines = 2, modifier = Modifier.padding(8.dp))
+            else Icon(Icons.Default.Person, contentDescription = null, tint = Thor.Dim.copy(alpha = 0.6f), modifier = Modifier.fillMaxSize(0.42f)) // until the render arrives
             if (equipped) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp).clip(CircleShape).background(Thor.MusicAccent), contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.Check, contentDescription = null, tint = Thor.Ink, modifier = Modifier.size(15.dp))
             }

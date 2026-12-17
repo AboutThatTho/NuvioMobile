@@ -473,7 +473,7 @@ private fun QuickCard(c: LiveChannel, focused: Boolean, now: Long, modifier: Mod
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.fillMaxHeight().width(112.dp).clip(RoundedCornerShape(9.dp))
+            Modifier.fillMaxHeight().width(92.dp).clip(RoundedCornerShape(9.dp))
                 .background(Brush.radialGradient(listOf(com.nuvio.tv.thor.ui.redesign.Thor.colorFor(c.name), Color(0xFF151A29)))),
             contentAlignment = Alignment.Center,
         ) {
@@ -488,7 +488,7 @@ private fun QuickCard(c: LiveChannel, focused: Boolean, now: Long, modifier: Mod
                 Text(c.name, color = Color.White.copy(alpha = 0.9f), fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Spacer(Modifier.height(4.dp))
-            Text(on?.title ?: c.name, color = if (focused) LiveLook.Ivory else Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(on?.title ?: c.name, color = if (focused) LiveLook.Ivory else Color.White, fontSize = 19.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
         }
     }
 }

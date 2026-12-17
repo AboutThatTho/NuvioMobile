@@ -550,10 +550,14 @@ private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().padding(horizontal = Thor.PageX)) {
-            GuideInfo(focusedChannel, focusedProgram, focusedCell, playing?.key, now)
+            // Before anything has focus: what's on the channel playing (or last watched).
+            val infoChannel = focusedChannel ?: channels.firstOrNull { it.key == (playing?.key ?: LiveRepository.lastChannelKey()) } ?: channels.firstOrNull()
+            val infoCell = focusedCell ?: infoChannel?.let { c -> cellsFor(c).firstOrNull { it.contains(now) } }
+            val infoProgram = focusedProgram ?: if (infoChannel != null && infoCell != null) programs[infoChannel.key]?.getOrNull(infoCell.index) else null
+            GuideInfo(infoChannel, infoProgram, infoCell, playing?.key, now)
             // The time scale: fixed while rows scroll vertically, moved with them sideways.
-            Row(Modifier.height(32.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.width(CHANNEL_W)) { ThorButton("Jump to now", quiet = true) { jumpToNow() } }
+            Row(Modifier.height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.width(CHANNEL_W)) { NowChip { jumpToNow() } }
                 Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll, enabled = false)) {
                     Box(Modifier.width(totalWidth).fillMaxHeight()) {
                         var t = from
@@ -674,6 +678,8 @@ private fun GuideRow(
     val profile = ActiveProfile.id.toString()
     Box(Modifier.fillMaxHeight().horizontalScroll(scroll)) {
         Box(Modifier.width(totalWidth).fillMaxHeight()) {
+            // The now line runs under the listings, showing between the rows.
+            Box(Modifier.offset(x = ((now - from) / 60_000f * DP_PER_MIN).dp).width(2.dp).fillMaxHeight().background(LiveLook.Amber.copy(alpha = 0.9f)))
             cells.forEach { cell -> androidx.compose.runtime.key(cell.startMs) {
                 val p = list.getOrNull(cell.index)
                 val x = ((cell.startMs - from) / 60_000f * DP_PER_MIN).dp
@@ -715,8 +721,6 @@ private fun GuideRow(
                     }
                 }
             } }
-            // The now line, through every row.
-            Box(Modifier.offset(x = ((now - from) / 60_000f * DP_PER_MIN).dp).width(2.dp).fillMaxHeight().background(LiveLook.Amber.copy(alpha = 0.85f)))
         }
     }
 }
@@ -741,6 +745,21 @@ private fun GuideFooter(c: LiveChannel?, p: LiveProgram?, cell: GuideCell?, play
         Spacer(Modifier.weight(1f))
         KeyCap("Back"); ThorText("Jump to now", 14.sp, LiveLook.Soft)
     }
+}
+
+/** A small "Jump to now" control that fits the time scale. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun NowChip(onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    ThorText(
+        "Jump to now", 14.sp, if (focused) Color(0xFF111820) else LiveLook.Amber, FontWeight.Bold,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(if (focused) LiveLook.Ivory else Color.White.copy(alpha = 0.06f))
+            .onFocusChanged { focused = it.isFocused }
+            .semantics { role = Role.Button }
+            .combinedClickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+    )
 }
 
 @Composable
@@ -860,7 +879,7 @@ private fun ChannelsPane(nav: NavHostController, channels: List<LiveChannel>) {
                 )
             }
             items(list, key = { it.key }) { c ->
-                val (current, next) = LiveRepository.nowNext(c, now)
+                val current = LiveRepository.nowNext(c, now).first
                 FocusBox(
                     Modifier.fillMaxWidth(),
                     onFocus = { focused = c },
@@ -881,20 +900,13 @@ private fun ChannelsPane(nav: NavHostController, channels: List<LiveChannel>) {
                                 Progress(current, now)
                             }
                         }
-                        if (next != null) {
-                            Spacer(Modifier.width(12.dp))
-                            Column(Modifier.width(200.dp)) {
-                                Text("Next · ${clockText(next.startMs)}", color = Muted, fontSize = 12.sp)
-                                Text(next.title, color = Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                        }
                     }
                 }
             }
         }
         Spacer(Modifier.width(16.dp))
         // What's on the focused channel.
-        Column(Modifier.width(300.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp)).background(Card).padding(18.dp)) {
+        Column(Modifier.width(270.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp)).background(Card).padding(18.dp)) {
             val c = focused
             if (c == null) {
                 Text("Pick a channel", color = Muted, fontSize = 15.sp)
