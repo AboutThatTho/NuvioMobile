@@ -261,6 +261,21 @@ class LauncherHost(
                 com.nuvio.tv.livetv.calendar.CalendarNav.openLiveTv()
                 true
             }
+            is ButtonAction.OpenPage -> {
+                // OneTube playing on as audio opens on that video again, as from the side menu.
+                val reopened = action.page == MappablePage.ONETUBE &&
+                    com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()
+                if (!reopened) openMappedRoute(action.page.route)
+                true
+            }
+            ButtonAction.OpenQuickSettings -> {
+                pendingQuickSettingsNonce.value += 1
+                true
+            }
+            ButtonAction.OpenNowPlaying -> {
+                ButtonMapperExtraActions.openInAppNowPlaying()
+                true
+            }
             else -> false
         }
     }

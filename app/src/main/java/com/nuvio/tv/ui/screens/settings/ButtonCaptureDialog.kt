@@ -636,6 +636,8 @@ internal fun ButtonActionPickerDialog(
                 )
             }
 
+            pageActionOptions(currentAction, onSelectAction)
+
             // Profiles
             item(key = "cat_profiles") {
                 CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_profiles))
@@ -669,6 +671,7 @@ internal fun ButtonActionPickerDialog(
                     onClick = { onSelectAction(ButtonAction.OpenAppDrawer) }
                 )
             }
+            gearMenuActionOptions(currentAction, onSelectAction)
 
             // Live TV
             item(key = "cat_live_tv") {
@@ -765,6 +768,7 @@ internal fun ButtonActionPickerDialog(
                     onClick = { onSelectAction(ButtonAction.MediaStop) }
                 )
             }
+            nowPlayingActionOptions(currentAction, onSelectAction)
 
             // Android
             item(key = "cat_android") {
@@ -1103,7 +1107,7 @@ internal fun ConfirmButtonMapperActionDialog(
 }
 
 @Composable
-private fun CategorySectionLabel(title: String) {
+internal fun CategorySectionLabel(title: String) {
     Text(
         text = title,
         style = MaterialTheme.typography.labelMedium,

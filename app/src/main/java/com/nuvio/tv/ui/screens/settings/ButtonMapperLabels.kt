@@ -45,6 +45,11 @@ internal fun formatButtonActionLabel(
     }
     ButtonAction.OpenAndroidSettings -> stringResource(R.string.button_mapper_open_android_settings)
     ButtonAction.OpenDisplaySettings -> stringResource(R.string.button_mapper_open_display_settings)
+    is ButtonAction.OpenPage,
+    ButtonAction.OpenQuickSettings,
+    ButtonAction.OpenGoogleHome,
+    ButtonAction.OpenNowPlaying,
+    ButtonAction.BackgroundAudioPlayPause -> extraButtonActionLabel(action).orEmpty()
 }
 
 @Composable
