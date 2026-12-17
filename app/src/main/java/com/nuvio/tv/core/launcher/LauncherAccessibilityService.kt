@@ -278,6 +278,7 @@ class LauncherAccessibilityService : AccessibilityService() {
                 val intent = Intent(this, MainActivity::class.java).apply {
                     putExtra(LauncherHomeRequest.EXTRA_GO_HOME, true)
                     putExtra(LauncherHomeRequest.EXTRA_HOME_PRESS_UPTIME_MS, pressedAtMs)
+                    if (!fromKeyPress) putExtra(StartPageReturn.EXTRA_START_PAGE, true) // Fork: not a Home press
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 }
                 startActivity(intent)

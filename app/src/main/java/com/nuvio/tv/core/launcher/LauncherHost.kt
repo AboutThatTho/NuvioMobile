@@ -55,6 +55,9 @@ class LauncherHost(
      */
     internal val pendingHomeRequestNonce = MutableStateFlow(0)
 
+    /** Fork: the Home request last acted on, so rebuilding the screens (a profile switch) doesn't repeat it. */
+    internal var handledHomeRequestNonce = 0
+
     /** Set when Home is double-tapped; consumed once the profile switcher is shown. */
     internal val pendingProfileSwitchRequest = MutableStateFlow(false)
 
@@ -315,6 +318,10 @@ class LauncherHost(
                 buttonMapperProvider.get().onActivityIntent(intent, SystemClock.uptimeMillis(), fromNewIntent)
             }.getOrDefault(false)
             if (handled) return
+        }
+        if (intent?.getBooleanExtra(StartPageReturn.EXTRA_START_PAGE, false) == true) {
+            intent.removeExtra(StartPageReturn.EXTRA_START_PAGE)
+            StartPageReturn.startedByLauncher() // Fork: the launcher brought itself up
         }
         val press = LauncherHomeRequest.onIntent(
             intent = intent,

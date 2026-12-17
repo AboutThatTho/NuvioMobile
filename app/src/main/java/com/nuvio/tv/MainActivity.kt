@@ -405,9 +405,15 @@ open class MainActivity : ComponentActivity() {
             runCatching {
                 // Kept per profile: refreshed whenever the setting or the profile in use changes,
                 // so the app always opens on that profile's own page.
-                kotlinx.coroutines.flow.combine(
-                    liveTvPreferences.settings, sportsRepository.settings, profileManager.activeProfileId
-                ) { st, sp, pid -> Triple(st, sp.showInSidebar, pid) }
+                // Fork: read fresh for each profile as it becomes active. Combining the profile in with the
+                // settings could pair the old profile's settings with the new one for a moment, and save
+                // the old page as the new profile's.
+                @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+                profileManager.activeProfileId.flatMapLatest { pid ->
+                    kotlinx.coroutines.flow.combine(liveTvPreferences.settings, sportsRepository.settings) { st, sp ->
+                        Triple(st, sp.showInSidebar, pid)
+                    }
+                }
                     .collect { (st, sportsOn, pid) ->
                         com.nuvio.tv.livetv.startup.StartPage.save(
                             this@MainActivity,
@@ -991,7 +997,9 @@ open class MainActivity : ComponentActivity() {
                         ambientIdleController.onInteraction()
                     }
 
-                    LauncherNavigationEffects(launcher, navController, layoutChosen, actualRoute)
+                    LauncherNavigationEffects(launcher, navController, layoutChosen, actualRoute) { // Fork: start page on wake
+                        com.nuvio.tv.core.launcher.StartPageReturn.route(this@MainActivity, profileManager.activeProfileId.value)
+                    }
                     com.nuvio.tv.launcher.LauncherSidebarAppMenu() // Hold OK on a side-menu app for its menu
 
                     // The player and home are routes inside this activity, so leaving the

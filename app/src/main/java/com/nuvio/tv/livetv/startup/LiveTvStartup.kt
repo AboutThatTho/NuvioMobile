@@ -132,8 +132,11 @@ object StartPage {
         runCatching {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val key = keyFor(profileId)
-            if (prefs.getString(key, null) == route) return
-            prefs.edit().apply { if (route == null) remove(key) else putString(key, route) }.apply()
+            // Fork: Home is kept as "" rather than taken out, so a profile on Home isn't read as having no
+            // copy yet (which fell back to the first profile's page).
+            val value = route ?: ""
+            if (prefs.getString(key, null) == value) return
+            prefs.edit().putString(key, value).apply()
         }
     }
 
