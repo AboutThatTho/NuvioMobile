@@ -136,7 +136,7 @@ private const val SETTINGS_RAIL_FOCUS_RETRY_WINDOW_MS = 200L
  * first time the rail takes focus the mark reads as set and the restoration is skipped.
  */
 private const val NO_RAIL_FALLBACK = -1L
-private const val SETTINGS_TAB_FOCUS_SELECT_DELAY_MS = 140L
+private const val SETTINGS_RAIL_SELECT_SETTLE_MS = 250L // Fork: see the rail's select effect
 private const val SETTINGS_DETAIL_ANIM_IN_DURATION_MS = 200
 private const val SETTINGS_DETAIL_ANIM_OUT_DURATION_MS = 180
 
@@ -145,7 +145,10 @@ private const val SETTINGS_DETAIL_ANIM_OUT_DURATION_MS = 180
 // directional move. At least the enter animation, and long enough for a page's first opening
 // (OneTube, Launcher), which can take longer than that to lay out: the fallback move then landed
 // on the rail's next section. Timed rather than counted in frames since that assumes a refresh rate.
-private const val SETTINGS_DETAIL_FOCUS_RETRY_WINDOW_MS = 1000 // well past SETTINGS_DETAIL_ANIM_IN_DURATION_MS
+// Fork: a slow TV box can take several seconds to lay out a page on its first opening (issue: Launcher
+// Settings landing on Remote & Buttons), so wait longer, stop as soon as the user presses a key, and never
+// fall back to a guessed direction for a page that has its own focus target.
+private const val SETTINGS_DETAIL_FOCUS_RETRY_WINDOW_MS = 4000 // well past SETTINGS_DETAIL_ANIM_IN_DURATION_MS
 private const val SETTINGS_SEARCH_JUMP_TIMEOUT_MS = 2500L
 
 private sealed interface ExperienceModeLoadState {
@@ -330,6 +333,7 @@ fun SettingsScreen(
     // A section asked for by another page is held, by name, until the user presses a key: until then focus landing on
     // another rail item (however it gets there) can't open that item, and is sent back to the asked-for one.
     var launchHold by remember { mutableStateOf(launchCategory) }
+    val keyPresses = remember { longArrayOf(0L) } // Fork: counts the user's key presses; a focus wait stops on one
     val railFocusCategory = railFocusCategoryName
         ?.let { name -> SettingsCategory.entries.firstOrNull { it.name == name } }
         // The name surviving is not enough. Which categories the rail shows depends on the profile
@@ -533,13 +537,14 @@ fun SettingsScreen(
         // and the fallback below moves by direction, which lands wherever is nearest the rail
         // row the user came from, usually the middle of the options.
         var requested = false
+        val target = contentFocusRequesters[category]
+        val pressesAtStart = keyPresses[0]
         val deadline = System.nanoTime() + SETTINGS_DETAIL_FOCUS_RETRY_WINDOW_MS * 1_000_000L
-        while (!requested && System.nanoTime() < deadline) {
-            requested = contentFocusRequesters[category]
-                ?.let { runCatching { it.requestFocus() }.getOrDefault(false) } ?: false
+        while (target != null && !requested && keyPresses[0] == pressesAtStart && System.nanoTime() < deadline) {
+            requested = runCatching { target.requestFocus() }.getOrDefault(false)
             if (!requested) withFrameNanos { }
         }
-        if (!requested) {
+        if (!requested && keyPresses[0] == pressesAtStart) {
             // The detail pane sits at the END of the rail: to its right in LTR, to its left in RTL.
             focusManager.moveFocus(
                 when {
@@ -548,14 +553,19 @@ fun SettingsScreen(
                     else -> FocusDirection.Right
                 }
             )
+            // Fork: a move made before the page is laid out can land on the rail's next section instead
+            // (Launcher Settings opening on Remote & Buttons). Then keep the user on the section they asked for.
+            withFrameNanos { }
+            if (!detailHasFocus && keyPresses[0] == pressesAtStart) focusRailCategory(category)
         }
+        // A key press while the page was loading means the user moved on: focus stays where they put it.
         pendingContentFocusCategory = null
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) launchHold = null; false }
+            .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) { launchHold = null; keyPresses[0]++ }; false }
             .background(NuvioTheme.colors.Background)
             .padding(
                 start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
@@ -595,7 +605,6 @@ fun SettingsScreen(
             }
 
             var focusedTabCategory by remember { mutableStateOf<SettingsCategory?>(null) }
-            var lastRailFocusChangeMs by remember { mutableLongStateOf(0L) }
             val selectFocusedTab: (SettingsCategory) -> Unit = { category ->
                 val held = launchHold
                 if (held != null && category != held) {
@@ -614,15 +623,10 @@ fun SettingsScreen(
 
             LaunchedEffect(focusedTabCategory) {
                 val category = focusedTabCategory ?: return@LaunchedEffect
-                val now = android.os.SystemClock.uptimeMillis()
-                val msSinceLast = now - lastRailFocusChangeMs
-                lastRailFocusChangeMs = now
-                if (msSinceLast > SETTINGS_TAB_FOCUS_SELECT_DELAY_MS) {
-                    selectFocusedTab(category)
-                } else {
-                    delay(SETTINGS_TAB_FOCUS_SELECT_DELAY_MS)
-                    selectFocusedTab(category)
-                }
+                // Fork: always wait for focus to rest. Opening a page straight away after a slow step (every step on
+                // a low-powered box) built each page passed through and held up the next key presses.
+                delay(SETTINGS_RAIL_SELECT_SETTLE_MS)
+                selectFocusedTab(category)
             }
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // The phone's Settings list (mobile/MobileSettingsList.kt)
@@ -693,7 +697,10 @@ fun SettingsScreen(
                                         if (railFallbackAttempt == railFocusAttempt) {
                                             railFallbackAttempt = NO_RAIL_FALLBACK
                                         } else {
-                                            focusRailCategory(railFocusCategory)
+                                            // Fork: posted, not called inside this focus callback. A request made while Android is still
+                                            // handing focus in made it count that hand-in as failed and search on to the next row (Launcher
+                                            // Settings landing on Remote & Buttons). It still runs before the next frame.
+                                            railScope.launch { focusRailCategory(railFocusCategory) }
                                         }
                                     }
                                 }
@@ -876,7 +883,10 @@ fun SettingsScreen(
                                     if (railFallbackAttempt == railFocusAttempt) {
                                         railFallbackAttempt = NO_RAIL_FALLBACK
                                     } else {
-                                        focusRailCategory(railFocusCategory)
+                                        // Fork: posted, not called inside this focus callback. A request made while Android is still
+                                        // handing focus in made it count that hand-in as failed and search on to the next row (Launcher
+                                        // Settings landing on Remote & Buttons). It still runs before the next frame.
+                                        railScope.launch { focusRailCategory(railFocusCategory) }
                                     }
                                 }
                             }
