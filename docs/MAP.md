@@ -156,6 +156,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
 - `PhonePairingSession.kt`: PhonePairingSession
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
+- `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
 
 ## tv/core/media
@@ -721,6 +722,8 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
+- `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
+- `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
 - `YouTubeTabOrderEditor.kt`: TabOrderEditor()
 
@@ -1843,6 +1846,14 @@ shared helpers: `docs/HELPERS.md`.
 - `AdaptiveVideoFormat.java`: AdaptiveVideoFormat
 - `RegularVideoFormat.java`: RegularVideoFormat
 - `VideoFormat.java`: VideoFormat
+
+## vpn-android/src/main/java/com/nuvio/vpn/android
+
+- `VpnIptvBypass.java`
+
+## vpn-android/src/test/java/com/nuvio/vpn/android
+
+- `VpnIptvBypassTest.java`
 
 # Part 2: came with NuvioPlusIPTV
 
