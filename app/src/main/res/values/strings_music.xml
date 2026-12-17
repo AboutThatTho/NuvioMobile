@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="music_tab_home">Home</string>
-    <string name="music_tab_explore">Explore</string>
     <string name="music_tab_library">Library</string>
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Search</string>
+    <string name="music_tab_new">New</string>
+    <string name="music_tab_radio">Radio</string>
+    <string name="music_new_subtitle">New albums, singles and what\'s climbing the charts</string>
+    <string name="music_radio_subtitle">Mixes and new finds, made from what you play</string>
+    <string name="music_radio_your_mixes">Your Mixes</string>
 
     <string name="music_sidebar_party">Party</string>
     <string name="music_sidebar_integrations">Integrations</string>
@@ -70,7 +74,6 @@
     <string name="music_p2_allow_storage_access_above_to">Allow storage access above to share local music.</string>
     <string name="music_p2_artist">Artist</string>
     <string name="music_p2_back">Back</string>
-    <string name="music_p2_browse">BROWSE</string>
     <string name="music_p2_cancel">Cancel</string>
     <string name="music_p2_cancel_download">Cancel download</string>
     <string name="music_p2_canvas_lyrics">Canvas lyrics</string>
@@ -108,7 +111,6 @@
     <string name="music_p2_lyrics">Lyrics</string>
     <string name="music_p2_lyrics_aren_t_time_synced">Lyrics aren\'t time-synced for this track.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">Manage downloads, retry failures and free space in the Downloads screen.</string>
-    <string name="music_p2_moods_moments_and_genres_for">Moods, moments and genres for every listening room.</string>
     <string name="music_p2_music_on_this_tv_usb">Music on this TV, USB drives and your network share.</string>
     <string name="music_p2_music_playlist">Music playlist</string>
     <string name="music_p2_music_video">Music video</string>
@@ -121,7 +123,6 @@
     <string name="music_p2_not_liked">Not liked</string>
     <string name="music_p2_nothing_downloaded_yet">Nothing downloaded yet</string>
     <string name="music_p2_nothing_playing">Nothing playing</string>
-    <string name="music_p2_nothing_to_explore">Nothing to explore</string>
     <string name="music_p2_nothing_to_play">Nothing to play</string>
     <string name="music_p2_now_playing">NOW PLAYING</string>
     <string name="music_stop_and_clear">Hold to stop playback and clear the queue</string>
@@ -201,9 +202,7 @@
     <string name="music_p2_download_failed_retry">Download failed · choose to retry</string>
     <string name="music_p2_songs_you_like_heart">Songs you like will appear here. Use the heart on Now Playing.</string>
     <string name="music_p2_sign_in_to_see_liked">Sign in to YouTube Music to see your liked songs and playlists.</string>
-    <string name="music_p2_service_no_moods">The music service didn\'t send any moods or genres.</string>
     <string name="music_p2_connected_as">Connected as %1$s</string>
-    <string name="music_tab_discover">Discover</string>
     <string name="music_integrations_spotify_account">your Spotify account</string>
     <string name="music_integrations_spotify_subtitle">Sign in on this TV, or import a public playlist.</string>
     <string name="music_p2_playing_from_source">PLAYING FROM %1$s</string>
@@ -422,14 +421,10 @@
     <string name="music_settings_reset_rows">"Reset Home Rows"</string>
     <string name="music_settings_reset_rows_detail">"Put every row back in its usual place"</string>
     <string name="music_discover_learning">"Discover is still learning"</string>
-    <string name="music_discover_weekly">"Discover Weekly"</string>
-    <string name="music_discover_weekly_sub">"Your weekly mixtape of fresh music — new every week"</string>
     <string name="music_discover_radar">"Release Radar"</string>
     <string name="music_discover_radar_sub">"The latest albums and singles from artists you play"</string>
     <string name="music_discover_fans">"Fans also like"</string>
     <string name="music_discover_fans_sub">"Artists close to the ones you play, that you haven't played yet"</string>
-    <string name="music_explore_new_releases">"New releases"</string>
-    <string name="music_explore_charts">"Charts"</string>
     <string name="music_screen_playlist">"Playlist"</string>
     <string name="music_screen_youtube_account">"YouTube Music account"</string>
     <string name="music_navidrome_albums">"Albums"</string>
@@ -482,9 +477,6 @@
     <string name="music_share_volume">"Volume"</string>
     <string name="music_account_current">"Current"</string>
     <string name="music_discover_empty">"Play and like a few songs, then come back for a weekly mix, new releases and related artists."</string>
-    <string name="music_discover_title">"Discover"</string>
-    <string name="music_discover_subtitle">"Music that's new to you, picked from what you love"</string>
-    <string name="music_explore_loading">"Loading new releases and charts…"</string>
     <string name="music_home_building">"Building your picks from what you play and like…"</string>
     <string name="music_home_from_youtube">"FROM YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify connected."</string>

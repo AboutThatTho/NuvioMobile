@@ -6,7 +6,8 @@ is the YouTube Music client it uses (`data/innertube`, `auth`). It is BitChord's
 
 - Playback: `MusicPlayer`, `MusicPlaybackService` (media session, background), `MusicQueueStore`, `MusicStreamResolver`,
   `MusicEqualizer*`, `MusicLosslessOutput`.
-- Screens: `Music*Screen.kt` (Home, Library, Now Playing, Search, Explore, Discover, Settings, ...), state in `MusicViewModel`;
+- Screens: `Music*Screen.kt` (Home, New, Search, Radio, Library, Now Playing, Settings, ...); tiles from the redesign
+  in `MusicTiles.kt`, moods in `MusicMoods.kt`, state in `MusicViewModel`;
   shared pieces in `MusicComponents.kt`, Home rows in `MusicHomeRows.kt`.
 - Sources: YouTube Music (`YtMusicRepository` in bitchord), local files (`LocalMusicRepository`), Emby, Navidrome,
   WebDAV, Spotify playlist import (`MusicSpotify*`, `spotifyweb/`), add-ons (`MusicAddons`).

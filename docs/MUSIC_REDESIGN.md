@@ -100,7 +100,7 @@ Revived's sidebar maps to:
 
 | Revived sidebar | Here |
 |---|---|
-| Home, New, Search, Radio, Library | The top pill tabs (`MusicNavigationPill`). Today's `MusicTab`: Home, Discover, Explore, Library, Local, Search. New and Radio are added; Discover, Explore and Local are folded in where their content fits (decide per screen). |
+| Home, New, Search, Radio, Library | The top pill tabs (`MusicNavigationPill`). `MusicTab`: Home, New, Search, Radio, Library, Local (Dec 17). Explore became New (releases, charts) and Search's moods; Discover became Radio. Local goes into Library's chips (P6). |
 | History, Downloads, Local Music | Chips inside Library (History is today's Recents) |
 | Playlists, Spotify playlists | Library → Playlists, grouped by source (YouTube Music, Spotify, local) |
 | Sign in / account, Settings | The top bar's account and gear buttons; the QR sign-in is unchanged (`YouTubeAccountViewModel`, `AccountScope.MUSIC`) |
@@ -202,8 +202,14 @@ Each phase is small commits that build and pass `gen_map.py --check` and `check_
       New and Radio tabs (P3, with their screens: a tab with no screen is a dead end) and Library chips (P6).
 - [x] P2.5 (Dec 17): BitChord's `shared` pinned as a submodule, our files beside it; moved to BitChord's latest
       (v1.11.1, `7fea3d11`) with our edits re-applied.
-- [ ] P3: Home (tall art-tinted card), New, Search and moods (mood tile), Radio. Home's hero still uses
-      `musicAuroraColors`: give it the cover's colour.
+- [ ] P3 (Dec 17, mostly done, not yet compiled): tabs Home, New, Search, Radio, Library, Local. `MusicTiles.kt`:
+      tall art-tinted card, two-column compact list, mix tile, page header; `MusicMoods.kt`: mood tile, mood
+      browser, mood page. Home: Quick Picks as tall cards, Jump Back In as the compact list, YouTube's song
+      shelves as the compact list, hero in the cover's colour. New: releases and charts (songs compact, videos
+      wide). Search: centred pill, moods and genres before anything is typed. Radio: Discover Weekly and Daily
+      Mixes as six mix tiles, then Release Radar and Fans Also Like. Left: Home's Find Your Mood tiles with Show
+      All; hold OK (or Menu) on a compact row for a `NuvioMenuDialog`; Radio's YouTube Music mixes from the
+      account home (check what it returns first).
 - [ ] P4: playlist / album, artist.
 - [ ] P5: Now Playing and lyrics (split the file first).
 - [ ] P6: Library: rail removed, pill tabs, Albums and Subscriptions, stat cards. Per-screen white focus borders

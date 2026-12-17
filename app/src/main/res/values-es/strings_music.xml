@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="music_tab_home">Inicio</string>
-    <string name="music_tab_explore">Explorar</string>
     <string name="music_tab_library">Biblioteca</string>
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Buscar</string>
@@ -63,7 +62,6 @@
     <string name="music_p2_allow_storage_access_above_to">Permita el acceso al almacenamiento anterior para compartir música local.</string>
     <string name="music_p2_artist">Artista</string>
     <string name="music_p2_back">Atrás</string>
-    <string name="music_p2_browse">NAVEGAR</string>
     <string name="music_p2_cancel">Cancelar</string>
     <string name="music_p2_cancel_download">Cancelar descarga</string>
     <string name="music_p2_canvas_lyrics">Letras de lienzo</string>
@@ -101,7 +99,6 @@
     <string name="music_p2_lyrics">Letras</string>
     <string name="music_p2_lyrics_aren_t_time_synced">Las letras no están sincronizadas en el tiempo para esta pista.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">Administre descargas, reintente fallas y libere espacio en la pantalla Descargas.</string>
-    <string name="music_p2_moods_moments_and_genres_for">Estados de ánimo, momentos y géneros para cada sala de escucha.</string>
     <string name="music_p2_music_on_this_tv_usb">Música en estas unidades TV, USB y en su red compartida.</string>
     <string name="music_p2_music_playlist">Lista de reproducción de música</string>
     <string name="music_p2_music_video">vídeo musical</string>
@@ -114,7 +111,6 @@
     <string name="music_p2_not_liked">No me gusta</string>
     <string name="music_p2_nothing_downloaded_yet">Aún no se ha descargado nada</string>
     <string name="music_p2_nothing_playing">Nada jugando</string>
-    <string name="music_p2_nothing_to_explore">Nada que explorar</string>
     <string name="music_p2_nothing_to_play">Nada que reproducir</string>
     <string name="music_p2_now_playing">REPRODUCIENDO</string>
     <string name="music_p2_nuvio_needs_permission_to_read">Nuvio necesita permiso para leer archivos de música en este dispositivo y en las unidades USB.</string>
@@ -193,9 +189,7 @@
     <string name="music_p2_download_failed_retry">Descarga fallida · elegir reintentar</string>
     <string name="music_p2_songs_you_like_heart">Las canciones que te gustan aparecerán aquí. Usa el corazón en Now Playing.</string>
     <string name="music_p2_sign_in_to_see_liked">Inicie sesión en YouTube Music para ver las canciones y listas de reproducción que le gustan.</string>
-    <string name="music_p2_service_no_moods">El servicio de música no envió ningún estado de ánimo ni género.</string>
     <string name="music_p2_connected_as">Conectado como %1$s</string>
-    <string name="music_tab_discover">Descubrir</string>
     <string name="music_integrations_spotify_account">tu cuenta de Spotify</string>
     <string name="music_integrations_spotify_subtitle">Inicia sesión en este televisor o importa una lista de reproducción pública.</string>
     <string name="music_p2_playing_from_source">REPRODUCIENDO DESDE %1$s</string>
@@ -384,14 +378,10 @@
     <string name="music_home_your_playlists">"Tus listas de reproducción"</string>
     <string name="music_home_from_account">"Desde tu cuenta"</string>
     <string name="music_discover_learning">"Discover todavía está aprendiendo"</string>
-    <string name="music_discover_weekly">"Descubrir semanalmente"</string>
-    <string name="music_discover_weekly_sub">"Tu mixtape semanal de música nueva, nueva cada semana"</string>
     <string name="music_discover_radar">"Lanzamiento de radar"</string>
     <string name="music_discover_radar_sub">"Los últimos álbumes y sencillos de los artistas que tocas."</string>
     <string name="music_discover_fans">"A los fans también les gusta"</string>
     <string name="music_discover_fans_sub">"Artistas cercanos a los que tocas, que aún no has tocado"</string>
-    <string name="music_explore_new_releases">"Nuevos lanzamientos"</string>
-    <string name="music_explore_charts">"Gráficos"</string>
     <string name="music_screen_playlist">"Lista de reproducción"</string>
     <string name="music_screen_youtube_account">"Cuenta de música de YouTube"</string>
     <string name="music_navidrome_albums">"Álbumes"</string>
@@ -430,9 +420,6 @@
     <string name="music_share_volume">"Volumen"</string>
     <string name="music_account_current">"Actual"</string>
     <string name="music_discover_empty">"Reproduzca y dele me gusta a algunas canciones, luego regrese para escuchar una mezcla semanal, nuevos lanzamientos y artistas relacionados."</string>
-    <string name="music_discover_title">"Descubrir"</string>
-    <string name="music_discover_subtitle">"Música nueva para ti, seleccionada de lo que amas"</string>
-    <string name="music_explore_loading">"Cargando nuevos lanzamientos y gráficos..."</string>
     <string name="music_home_building">"Construyendo tus selecciones a partir de lo que juegas y te gusta..."</string>
     <string name="music_home_from_youtube">"DE LA MÚSICA DE YOUTUBE"</string>
     <string name="music_integrations_spotify_connected">"Spotify conectado."</string>

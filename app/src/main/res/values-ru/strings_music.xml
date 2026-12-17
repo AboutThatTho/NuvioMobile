@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="music_tab_home">Главная</string>
-    <string name="music_tab_explore">Обзор</string>
     <string name="music_tab_library">Библиотека</string>
     <string name="music_tab_local">Локальные</string>
     <string name="music_tab_search">Поиск</string>
@@ -63,7 +62,6 @@
     <string name="music_p2_allow_storage_access_above_to">Разрешите доступ к хранилищу выше, чтобы делиться локальной музыкой.</string>
     <string name="music_p2_artist">Исполнитель</string>
     <string name="music_p2_back">Назад</string>
-    <string name="music_p2_browse">ПРОСМАТРИВАТЬ</string>
     <string name="music_p2_cancel">Отмена</string>
     <string name="music_p2_cancel_download">Отменить загрузку</string>
     <string name="music_p2_canvas_lyrics">Тексты песен на холсте</string>
@@ -101,7 +99,6 @@
     <string name="music_p2_lyrics">Текст песни</string>
     <string name="music_p2_lyrics_aren_t_time_synced">Тексты для этого трека не синхронизированы по времени.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">Управляйте загрузками, ошибками повторных попыток и свободным местом на экране «Загрузки».</string>
-    <string name="music_p2_moods_moments_and_genres_for">Настроения, моменты и жанры для каждой комнаты прослушивания.</string>
     <string name="music_p2_music_on_this_tv_usb">Музыка на дисках TV, USB и в вашей сетевой папке.</string>
     <string name="music_p2_music_playlist">Музыкальный плейлист</string>
     <string name="music_p2_music_video">Музыкальное видео</string>
@@ -114,7 +111,6 @@
     <string name="music_p2_not_liked">Не нравится</string>
     <string name="music_p2_nothing_downloaded_yet">Еще ничего не скачано</string>
     <string name="music_p2_nothing_playing">Ничего не играет</string>
-    <string name="music_p2_nothing_to_explore">Нечего изучать</string>
     <string name="music_p2_nothing_to_play">Нечего воспроизводить</string>
     <string name="music_p2_now_playing">СЕЙЧАС ВОСПРОИЗВОДИТСЯ</string>
     <string name="music_p2_nuvio_needs_permission_to_read">Nuvio требуется разрешение на чтение музыкальных файлов на этом устройстве и на дисках USB.</string>
@@ -193,9 +189,7 @@
     <string name="music_p2_download_failed_retry">Загрузка не удалась · выберите повтор</string>
     <string name="music_p2_songs_you_like_heart">Здесь появятся песни, которые вам нравятся. Используйте сердце на «Сейчас исполняется».</string>
     <string name="music_p2_sign_in_to_see_liked">Войдите в YouTube Music, чтобы просмотреть понравившиеся песни и плейлисты.</string>
-    <string name="music_p2_service_no_moods">Музыкальный сервис не передал ни настроений, ни жанров.</string>
     <string name="music_p2_connected_as">Подключено как %1$s</string>
-    <string name="music_tab_discover">Навигатор</string>
     <string name="music_integrations_spotify_account">ваш аккаунт Spotify</string>
     <string name="music_integrations_spotify_subtitle">Войдите на этом телевизоре или импортируйте общедоступный плейлист.</string>
     <string name="music_p2_playing_from_source">ВОСПРОИЗВЕДЕНИЕ ИЗ %1$s</string>
@@ -386,14 +380,10 @@
     <string name="music_home_your_playlists">"Ваши плейлисты"</string>
     <string name="music_home_from_account">"Из вашего аккаунта"</string>
     <string name="music_discover_learning">"Discover все еще учится"</string>
-    <string name="music_discover_weekly">"Откройте для себя еженедельно"</string>
-    <string name="music_discover_weekly_sub">"Ваш еженедельный микстейп свежей музыки — новый каждую неделю"</string>
     <string name="music_discover_radar">"Релиз радара"</string>
     <string name="music_discover_radar_sub">"Последние альбомы и синглы исполнителей, с которыми вы играете."</string>
     <string name="music_discover_fans">"Поклонникам также нравится"</string>
     <string name="music_discover_fans_sub">"Артисты, близкие к тем, с которыми ты играешь, но с которыми ты еще не играл"</string>
-    <string name="music_explore_new_releases">"Новые релизы"</string>
-    <string name="music_explore_charts">"Графики"</string>
     <string name="music_screen_playlist">"Плейлист"</string>
     <string name="music_screen_youtube_account">"Аккаунт YouTube Музыка"</string>
     <string name="music_navidrome_albums">"Альбомы"</string>
@@ -432,9 +422,6 @@
     <string name="music_share_volume">"Громкость"</string>
     <string name="music_account_current">"Текущий"</string>
     <string name="music_discover_empty">"Поиграйте и полюбите несколько песен, а затем возвращайтесь, чтобы увидеть еженедельный микс, новые релизы и похожих исполнителей."</string>
-    <string name="music_discover_title">"Обнаружить"</string>
-    <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>
-    <string name="music_explore_loading">"Загрузка новых релизов и чартов…"</string>
     <string name="music_home_building">"Делайте выбор на основе того, во что вы играете и что вам нравится…"</string>
     <string name="music_home_from_youtube">"ИЗ ЮТУБ МУЗЫКА"</string>
     <string name="music_integrations_spotify_connected">"Spotify подключен."</string>

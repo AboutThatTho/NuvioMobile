@@ -36,11 +36,11 @@ import javax.inject.Inject
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
 enum class MusicTab(val title: String, @StringRes val titleRes: Int) {
     HOME("Home", R.string.music_tab_home),
-    DISCOVER("Discover", R.string.music_tab_discover),
-    EXPLORE("Explore", R.string.music_tab_explore),
+    NEW("New", R.string.music_tab_new),
+    SEARCH("Search", R.string.music_tab_search),
+    RADIO("Radio", R.string.music_tab_radio),
     LIBRARY("Library", R.string.music_tab_library),
-    LOCAL("Local", R.string.music_tab_local),
-    SEARCH("Search", R.string.music_tab_search)
+    LOCAL("Local", R.string.music_tab_local)
 }
 
 data class MusicHomeState(
@@ -145,7 +145,7 @@ data class MusicExploreState(
     val selectedLoading: Boolean = false,
     val selectedShelves: List<HomeShelf> = emptyList(),
     val selectedError: String? = null,
-    /** Non-personal new-release and chart shelves shown below the moods. */
+    /** Non-personal new-release and chart shelves: the New tab. The moods above are on Search. */
     val releases: List<HomeShelf> = emptyList(),
     val charts: List<HomeShelf> = emptyList(),
     val extrasLoading: Boolean = false
@@ -234,7 +234,7 @@ class MusicViewModel @Inject constructor(
                 liked.size to playlists.size
             }.distinctUntilChanged().collectLatest {
                 delay(2_000L)
-                if (_state.value.tab == MusicTab.HOME || _state.value.tab == MusicTab.DISCOVER) {
+                if (_state.value.tab == MusicTab.HOME || _state.value.tab == MusicTab.RADIO) {
                     loadCuration()
                 }
             }
@@ -265,19 +265,16 @@ class MusicViewModel @Inject constructor(
                 // Cache/fingerprint check: rebuild only when likes, playlists or seeds changed.
                 loadCuration()
             }
-            MusicTab.DISCOVER -> if (_state.value.home.curation.isEmpty &&
+            MusicTab.RADIO -> if (_state.value.home.curation.isEmpty &&
                 !_state.value.home.curationLoading
             ) {
                 loadHome()
             } else {
                 loadCuration()
             }
-            MusicTab.EXPLORE -> if (_state.value.explore.sections.isEmpty() &&
-                _state.value.explore.error == null
-            ) {
-                loadExplore()
-            }
-            MusicTab.SEARCH -> Unit
+            // New shows the releases and charts, Search the moods and genres: one load fills both.
+            // The cached copy shows at once; fetch once per visit so new releases and charts don't go stale.
+            MusicTab.NEW, MusicTab.SEARCH -> if (exploreJob == null) loadExplore()
             MusicTab.LIBRARY -> loadAccountLibrary()
             MusicTab.LOCAL -> Unit
         }

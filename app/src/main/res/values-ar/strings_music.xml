@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="music_tab_home">الرئيسية</string>
-    <string name="music_tab_explore">استكشاف</string>
     <string name="music_tab_library">المكتبة</string>
     <string name="music_tab_local">المحلية</string>
     <string name="music_tab_search">بحث</string>
@@ -63,7 +62,6 @@
     <string name="music_p2_allow_storage_access_above_to">السماح بالوصول إلى مساحة التخزين أعلاه لمشاركة الموسيقى المحلية.</string>
     <string name="music_p2_artist">الفنان</string>
     <string name="music_p2_back">رجوع</string>
-    <string name="music_p2_browse">تصفح</string>
     <string name="music_p2_cancel">إلغاء</string>
     <string name="music_p2_cancel_download">إلغاء التنزيل</string>
     <string name="music_p2_canvas_lyrics">كلمات قماش</string>
@@ -101,7 +99,6 @@
     <string name="music_p2_lyrics">كلمات الأغنية</string>
     <string name="music_p2_lyrics_aren_t_time_synced">لا تتم مزامنة كلمات الأغاني مع الوقت لهذا المسار.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">إدارة التنزيلات وإعادة المحاولة الفاشلة وتوفير مساحة خالية في شاشة التنزيلات.</string>
-    <string name="music_p2_moods_moments_and_genres_for">الحالة المزاجية واللحظات والأنواع لكل غرفة استماع.</string>
     <string name="music_p2_music_on_this_tv_usb">الموسيقى الموجودة على محركات الأقراص TV وUSB ومشاركتها على الشبكة.</string>
     <string name="music_p2_music_playlist">قائمة تشغيل الموسيقى</string>
     <string name="music_p2_music_video">فيديو موسيقي</string>
@@ -114,7 +111,6 @@
     <string name="music_p2_not_liked">لم يعجبني</string>
     <string name="music_p2_nothing_downloaded_yet">لم يتم تنزيل أي شيء حتى الآن</string>
     <string name="music_p2_nothing_playing">لا شيء يلعب</string>
-    <string name="music_p2_nothing_to_explore">لا شيء لاستكشافه</string>
     <string name="music_p2_nothing_to_play">لا يوجد شيء للتشغيل</string>
     <string name="music_p2_now_playing">قيد التشغيل الآن</string>
     <string name="music_p2_nuvio_needs_permission_to_read">يحتاج Nuvio إلى إذن لقراءة ملفات الموسيقى الموجودة على هذا الجهاز وعلى محركات الأقراص USB.</string>
@@ -193,9 +189,7 @@
     <string name="music_p2_download_failed_retry">فشل التنزيل · اختر إعادة المحاولة</string>
     <string name="music_p2_songs_you_like_heart">ستظهر هنا الأغاني التي تعجبك. استخدم القلب في "التشغيل الآن".</string>
     <string name="music_p2_sign_in_to_see_liked">قم بتسجيل الدخول إلى YouTube Music لرؤية الأغاني وقوائم التشغيل التي أعجبتك.</string>
-    <string name="music_p2_service_no_moods">لم ترسل خدمة الموسيقى أي حالات مزاجية أو أنواع.</string>
     <string name="music_p2_connected_as">متصل باسم %1$s</string>
-    <string name="music_tab_discover">استكشاف</string>
     <string name="music_integrations_spotify_account">حساب Spotify الخاص بك</string>
     <string name="music_integrations_spotify_subtitle">سجّل الدخول على هذا التلفاز أو استورد قائمة تشغيل عامة.</string>
     <string name="music_p2_playing_from_source">قيد التشغيل من %1$s</string>
@@ -380,14 +374,10 @@
     <string name="music_home_your_playlists">"قوائم التشغيل الخاصة بك"</string>
     <string name="music_home_from_account">"من حسابك"</string>
     <string name="music_discover_learning">"اكتشف لا يزال يتعلم"</string>
-    <string name="music_discover_weekly">"اكتشف أسبوعيا"</string>
-    <string name="music_discover_weekly_sub">"شريط الأغاني الأسبوعي الخاص بك من الموسيقى الجديدة - جديد كل أسبوع"</string>
     <string name="music_discover_radar">"الافراج عن الرادار"</string>
     <string name="music_discover_radar_sub">"أحدث الألبومات والأغاني للفنانين الذين تعزفهم"</string>
     <string name="music_discover_fans">"المشجعين يحبون أيضا"</string>
     <string name="music_discover_fans_sub">"الفنانون القريبون من الأشخاص الذين تلعبهم والذين لم تلعبهم بعد"</string>
-    <string name="music_explore_new_releases">"الإصدارات الجديدة"</string>
-    <string name="music_explore_charts">"الرسوم البيانية"</string>
     <string name="music_screen_playlist">"قائمة التشغيل"</string>
     <string name="music_screen_youtube_account">"حساب يوتيوب ميوزك"</string>
     <string name="music_navidrome_albums">"الألبومات"</string>
@@ -430,9 +420,6 @@
     <string name="music_share_volume">"مستوى الصوت"</string>
     <string name="music_account_current">"حاضِر"</string>
     <string name="music_discover_empty">"قم بتشغيل بعض الأغاني والإعجاب بها، ثم عد للحصول على مزيج أسبوعي وإصدارات جديدة وفنانين ذوي صلة."</string>
-    <string name="music_discover_title">"يكتشف"</string>
-    <string name="music_discover_subtitle">"موسيقى جديدة بالنسبة لك، منتقاة مما تحب"</string>
-    <string name="music_explore_loading">"جارٍ تحميل الإصدارات والرسوم البيانية الجديدة..."</string>
     <string name="music_home_building">"اختر ما يناسبك مما تلعبه وما يعجبك..."</string>
     <string name="music_home_from_youtube">"من موسيقى يوتيوب"</string>
     <string name="music_integrations_spotify_connected">"سبوتيفي متصل."</string>

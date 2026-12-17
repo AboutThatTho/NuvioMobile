@@ -525,7 +525,7 @@ fun MusicScreen(
                         )
                     }
                 )
-                state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
+                state.tab == MusicTab.RADIO -> MusicRadioScreen(
                     curation = state.home.curation,
                     loading = state.home.curationLoading,
                     onPlaySongs = { songs, index -> play(songs, index) },
@@ -548,16 +548,16 @@ fun MusicScreen(
                         )
                     }
                 )
-                state.tab == MusicTab.EXPLORE -> MusicExploreScreen(
+                state.tab == MusicTab.NEW -> MusicNewScreen(
                     state = state.explore,
-                    onMoodClick = viewModel::openMood,
-                    onMoodBack = viewModel::closeMood,
                     onShelfItemClick = ::openShelfItem,
-                    onPlayShelfItem = { shelf, index ->
-                        viewModel.playShelfItem(shelf, index)
-                        showNowPlaying = true
-                    },
                     onRetry = viewModel::loadExplore
+                )
+                state.tab == MusicTab.SEARCH && state.explore.selected != null -> MusicMoodScreen(
+                    state = state.explore,
+                    onBack = viewModel::closeMood,
+                    onRetry = { state.explore.selected?.let(viewModel::openMood) },
+                    onShelfItemClick = ::openShelfItem
                 )
                 state.tab == MusicTab.LIBRARY && openPlaylist != null ->
                     MusicLocalPlaylistScreen(
@@ -646,7 +646,9 @@ fun MusicScreen(
                             type = item.type
                         )
                     },
-                    onLoadMore = viewModel::loadMoreSearch
+                    onLoadMore = viewModel::loadMoreSearch,
+                    moods = state.explore.sections,
+                    onMoodClick = viewModel::openMood
                 )
             }
             if (spotifySync.busy) {
@@ -904,67 +906,16 @@ private fun MusicNavigationPill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        MusicTopNavItem(
-            label = stringResource(R.string.music_tab_home),
-            selected = selectedTab == MusicTab.HOME,
-            modifier = if (selectedTab == MusicTab.HOME) {
-                Modifier.focusRequester(initialFocus)
-            } else {
-                Modifier
-            },
-            onLeftEdge = onOpenNuvioMenu,
-            onClick = { onTabSelected(MusicTab.HOME) }
-        )
-        MusicTopNavItem(
-            label = stringResource(R.string.music_tab_discover),
-            selected = selectedTab == MusicTab.DISCOVER,
-            modifier = if (selectedTab == MusicTab.DISCOVER) {
-                Modifier.focusRequester(initialFocus)
-            } else {
-                Modifier
-            },
-            onClick = { onTabSelected(MusicTab.DISCOVER) }
-        )
-        MusicTopNavItem(
-            label = stringResource(R.string.music_tab_explore),
-            selected = selectedTab == MusicTab.EXPLORE,
-            modifier = if (selectedTab == MusicTab.EXPLORE) {
-                Modifier.focusRequester(initialFocus)
-            } else {
-                Modifier
-            },
-            onClick = { onTabSelected(MusicTab.EXPLORE) }
-        )
-        MusicTopNavItem(
-            label = stringResource(R.string.music_tab_library),
-            selected = selectedTab == MusicTab.LIBRARY,
-            modifier = if (selectedTab == MusicTab.LIBRARY) {
-                Modifier.focusRequester(initialFocus)
-            } else {
-                Modifier
-            },
-            onClick = { onTabSelected(MusicTab.LIBRARY) }
-        )
-        MusicTopNavItem(
-            label = stringResource(R.string.music_tab_local),
-            selected = selectedTab == MusicTab.LOCAL,
-            modifier = if (selectedTab == MusicTab.LOCAL) {
-                Modifier.focusRequester(initialFocus)
-            } else {
-                Modifier
-            },
-            onClick = { onTabSelected(MusicTab.LOCAL) }
-        )
-        MusicTopNavItem(
-            label = stringResource(R.string.music_tab_search),
-            selected = selectedTab == MusicTab.SEARCH,
-            modifier = if (selectedTab == MusicTab.SEARCH) {
-                Modifier.focusRequester(initialFocus)
-            } else {
-                Modifier
-            },
-            onClick = { onTabSelected(MusicTab.SEARCH) }
-        )
+        MusicTab.entries.forEach { tab ->
+            MusicTopNavItem(
+                label = stringResource(tab.titleRes),
+                selected = selectedTab == tab,
+                modifier = if (selectedTab == tab) Modifier.focusRequester(initialFocus) else Modifier,
+                // Left from the first tab opens Nuvio's side menu.
+                onLeftEdge = if (tab == MusicTab.entries.first()) onOpenNuvioMenu else null,
+                onClick = { onTabSelected(tab) }
+            )
+        }
         MusicTopNavItem(
             label = stringResource(R.string.music_sidebar_party),
             selected = false,

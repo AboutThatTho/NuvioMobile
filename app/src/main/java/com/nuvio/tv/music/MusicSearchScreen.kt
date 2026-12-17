@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -52,6 +53,8 @@ import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseItem
+import com.music.bitchord.data.model.MoodGenre
+import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.ShelfItem
@@ -68,7 +71,9 @@ internal fun MusicSearchScreen(
     onTrackClick: (Song) -> Unit,
     onBrowseClick: (BrowseItem) -> Unit,
     onLoadMore: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    moods: List<MoodGenreSection> = emptyList(),
+    onMoodClick: (MoodGenre) -> Unit = {}
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val boxFocus = remember { FocusRequester() }
@@ -102,8 +107,10 @@ internal fun MusicSearchScreen(
         // ---- search box + filters ----
         Box(
             Modifier
-                .fillMaxWidth()
+                .align(Alignment.CenterHorizontally) // A centred pill, as in Revived
                 .padding(start = 26.dp, end = 26.dp, top = 22.dp)
+                .widthIn(max = 760.dp)
+                .fillMaxWidth()
                 .height(52.dp)
                 .clip(RoundedCornerShape(26.dp))
                 .background(MusicLook.surface)
@@ -173,7 +180,7 @@ internal fun MusicSearchScreen(
         }
 
         Row(
-            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp),
+            Modifier.align(Alignment.CenterHorizontally).padding(start = 26.dp, end = 26.dp, top = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -246,6 +253,12 @@ internal fun MusicSearchScreen(
         when {
             // Addon answers can arrive before YouTube's; show them instead of hiding the list.
             state.loading && state.rows.isEmpty() -> MusicLoading(Modifier.weight(1f).fillMaxWidth())
+            // Nothing typed yet: moods and genres to browse instead of an empty page.
+            !state.submitted && state.query.isBlank() && moods.isNotEmpty() -> MusicMoodBrowser(
+                sections = moods,
+                onMoodClick = onMoodClick,
+                modifier = Modifier.weight(1f)
+            )
             !state.submitted -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_search_music),
                 message = stringResource(R.string.music_p2_find_a_song_an_album),

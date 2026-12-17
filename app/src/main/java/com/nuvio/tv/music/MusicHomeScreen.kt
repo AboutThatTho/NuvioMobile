@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -164,11 +165,11 @@ private fun MusicHomeFeed(
             when (row) {
                 MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
                     item(key = "curated-quick") {
-                        MusicCuratedSongsRow(
+                        MusicTallCardRow(
                             title = stringResource(R.string.music_home_quick_picks),
                             subtitle = stringResource(R.string.music_home_quick_picks_sub),
-                            songs = curation.quickPicks,
-                            onPlay = onPlayCurated
+                            items = curation.quickPicks.map { it.toCuratedShelfItem() },
+                            onClick = { index -> onPlayCurated(curation.quickPicks, index) }
                         )
                     }
                 }
@@ -184,10 +185,11 @@ private fun MusicHomeFeed(
                 }
                 MusicHomeRow.JUMP_BACK -> if (jumpBackSongs.isNotEmpty()) {
                     item(key = "curated-recents") {
-                        MusicCuratedSongsRow(
+                        MusicCompactGrid(
                             title = stringResource(R.string.music_home_jump_back),
-                            songs = jumpBackSongs,
-                            onPlay = onPlayCurated
+                            subtitle = null,
+                            items = jumpBackSongs.map { it.toCuratedShelfItem() },
+                            onClick = { index -> onPlayCurated(jumpBackSongs, index) }
                         )
                     }
                 }
@@ -294,10 +296,7 @@ private fun MusicHomeFeed(
             items = state.shelves,
             key = { index, shelf -> "${shelf.title}#$index" }
         ) { _, shelf ->
-            MusicShelfRow(
-                shelf = shelf,
-                onItemClick = { _, index -> onShelfItemClick(shelf, index) }
-            )
+            MusicLayoutShelf(shelf = shelf, onItemClick = { index -> onShelfItemClick(shelf, index) })
         }
         if (state.loadingMore) {
             item(key = "loading-more") {
@@ -464,8 +463,10 @@ private fun MusicHero(
     onClick: () -> Unit,
     onPlay: () -> Unit
 ) {
-    val colors = musicAuroraColors(item.thumbnailUrl ?: item.title)
-    val (first, second) = colors
+    // The cover's own colour (docs/MUSIC_REDESIGN.md, "Look"), the user's accent until it has loaded.
+    val (art, onArt) = rememberArtTint(item.thumbnailUrl)
+    val first = art ?: MusicLook.accent
+    val colors = first to lerp(first, MusicLook.background, 0.5f)
     val shelfSubtitle = shelf.subtitle.withoutMusicServiceBrand()
     val heroSubtitle = item.subtitle.withoutMusicServiceBrand()
 
@@ -512,7 +513,8 @@ private fun MusicHero(
                         modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)),
                         cornerRadius = 14.dp,
                         iconSize = 52.dp,
-                        artworkPx = 1080
+                        artworkPx = 1080,
+                        onArtColor = onArt
                     )
                 }
             }
