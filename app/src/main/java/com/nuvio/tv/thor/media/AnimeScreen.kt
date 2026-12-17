@@ -1,26 +1,26 @@
 package com.nuvio.tv.thor.media
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -28,178 +28,259 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.Text
-import coil3.compose.AsyncImage
-import com.nuvio.tv.thor.live.Card
-import com.nuvio.tv.thor.live.FocusBox
-import com.nuvio.tv.thor.live.Gold
-import com.nuvio.tv.thor.live.Ink
-import com.nuvio.tv.thor.live.Muted
-import com.nuvio.tv.thor.live.Tabs
 import com.nuvio.tv.thor.live.clockText
 import com.nuvio.tv.thor.live.rememberNow
+import com.nuvio.tv.thor.ui.Badge
+import com.nuvio.tv.thor.ui.Blurb
+import com.nuvio.tv.thor.ui.HeroTitle
+import com.nuvio.tv.thor.ui.Look
+import com.nuvio.tv.thor.ui.MetaLine
+import com.nuvio.tv.thor.ui.Pill
+import com.nuvio.tv.thor.ui.PosterTile
+import com.nuvio.tv.thor.ui.Showcase
+import com.nuvio.tv.thor.ui.shelf
 import com.nuvio.tv.ui.navigation.Screen
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.TextStyle
 import java.util.Locale
 
 private val DubBlue = Color(0xFF4DA3FF)
 private val SubPink = Color(0xFFFF6FAE)
+private val AnimeViolet = Color(0xFF8B5CF6)
 
-/** Anime: what's out today (English dub or Japanese/sub), plus trending, this season, popular, top and movies. */
+/** What the hero is showing: a show, and the episode if it came from the schedule. */
+private data class Focus(val anime: Anime, val episode: AiringEpisode? = null)
+
+/**
+ * Anime: rows of shows you can open and watch: new episodes today in English dub and in Japanese, what's coming
+ * this week, trending, this season, top rated and movies. The focused show fills the top with its banner and story.
+ */
 @Composable
 fun AnimeScreen(nav: NavHostController) {
     val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(Unit) { AnimeData.init(context) }
-    val tabs = listOf("Airing") + AnimeData.Shelf.entries.map { it.label }
-    var tab by remember { mutableStateOf(0) }
-    var dub by remember { mutableStateOf(true) }
-    val days = remember { (0 until 7).map { LocalDate.now().plusDays(it.toLong()) } }
-    var day by remember { mutableStateOf(days.first()) }
-    var airing by remember { mutableStateOf<List<AiringEpisode>?>(null) }
-    var shelf by remember { mutableStateOf<List<Anime>?>(null) }
-    var opening by remember { mutableStateOf<String?>(null) }
-    val scope = rememberCoroutineScope()
     val now = rememberNow(60_000L)
+    val scope = rememberCoroutineScope()
+    var dubToday by remember { mutableStateOf<List<AiringEpisode>?>(null) }
+    var subToday by remember { mutableStateOf<List<AiringEpisode>?>(null) }
+    var coming by remember { mutableStateOf<List<AiringEpisode>>(emptyList()) }
+    val shelves = remember { mutableStateMapOf<AnimeData.Shelf, List<Anime>>() }
+    var focus by remember { mutableStateOf<Focus?>(null) }
+    var shown by remember { mutableStateOf<Anime?>(null) }
+    var note by remember { mutableStateOf<String?>(null) }
+    var help by remember { mutableStateOf(false) }
 
-    LaunchedEffect(tab, dub, day) {
-        if (tab == 0) {
-            airing = null
-            airing = AnimeData.airing(day, dub)
-        } else {
-            shelf = null
-            shelf = runCatching { AnimeData.shelf(AnimeData.Shelf.entries[tab - 1]) }.getOrDefault(emptyList())
+    LaunchedEffect(Unit) {
+        coroutineScope {
+            launch { dubToday = runCatching { AnimeData.airing(LocalDate.now(), dub = true) }.getOrDefault(emptyList()) }
+            launch { subToday = runCatching { AnimeData.airing(LocalDate.now(), dub = false) }.getOrDefault(emptyList()) }
+            launch { coming = runCatching { AnimeData.comingUp() }.getOrDefault(emptyList()) }
+            AnimeData.Shelf.entries.map { s -> async { s to runCatching { AnimeData.shelf(s) }.getOrDefault(emptyList()) } }
+                .awaitAll().forEach { (s, list) -> shelves[s] = list }
         }
+    }
+    // Something in the hero from the start: the first new dub, else the top trending show.
+    LaunchedEffect(dubToday, shelves[AnimeData.Shelf.Trending]) {
+        if (focus == null) {
+            val first = dubToday?.firstOrNull()
+            focus = if (first != null) Focus(first.anime, first) else shelves[AnimeData.Shelf.Trending]?.firstOrNull()?.let { Focus(it) }
+        }
+    }
+    // The schedule only knows a title and poster: fetch the banner and story for the focused show.
+    LaunchedEffect(focus) {
+        val f = focus ?: return@LaunchedEffect
+        shown = f.anime
+        delay(250)
+        shown = runCatching { AnimeData.enrich(f.anime) }.getOrDefault(f.anime)
     }
 
     fun open(a: Anime) {
-        opening = "Finding ${a.title}…"
+        note = "Opening ${a.title}…"
         scope.launch {
             val found = AnimeData.imdbIdFor(a)
             if (found != null) {
-                opening = null
+                note = null
                 nav.navigate(Screen.Detail.createRoute(found.first, found.second))
             } else {
-                opening = "Couldn't find \"${a.title}\" in Nuvio's catalog. Try Search."
+                note = "Couldn't find \"${a.title}\" in Nuvio's catalog. Try Search."
             }
         }
     }
 
-    Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF231530), Ink))).padding(start = 32.dp, top = 24.dp, end = 32.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Anime", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                Text(opening ?: "What's out today in English dub or Japanese, and what everyone's watching.", color = if (opening != null) Gold else Muted, fontSize = 14.sp)
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        Tabs(tabs, tab) { tab = it }
-        Spacer(Modifier.height(12.dp))
-        if (tab == 0) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Tabs(listOf("English dub", "Japanese / sub"), if (dub) 0 else 1) { dub = it == 0 }
-                Spacer(Modifier.width(24.dp))
-                Tabs(days.mapIndexed { i, d -> if (i == 0) "Today" else if (i == 1) "Tomorrow" else d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()) }, days.indexOf(day)) { day = days[it] }
-            }
-            Spacer(Modifier.height(12.dp))
-            val list = airing
-            when {
-                list == null -> Text("Loading the schedule…", color = Muted, fontSize = 15.sp)
-                list.isEmpty() && dub && AnimeData.dubProblem != null -> DubHelp()
-                list.isEmpty() -> Text(if (dub) "No English dub episodes on this day." else "No episodes on this day.", color = Muted, fontSize = 15.sp)
-                else -> LazyVerticalGrid(GridCells.Fixed(3), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    items(list, key = { it.anime.title + it.episode + it.atMs }) { e -> AiringCard(e, now) { open(e.anime) } }
+    val hero = shown
+    val heroEpisode = focus?.episode
+    Box(Modifier.fillMaxSize()) {
+        Showcase(
+            backdrop = hero?.banner ?: hero?.poster,
+            tint = Look.parse(hero?.color) ?: AnimeViolet,
+            header = {
+                Text("Anime", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Black)
+                Spacer(Modifier.width(14.dp))
+                Text(note ?: "New episodes in English dub and Japanese, every day", color = if (note != null) Look.Gold else Look.Muted, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                if (AnimeData.dubProblem != null) Pill("Fix the dub schedule") { help = true }
+            },
+            hero = {
+                if (hero == null) {
+                    HeroTitle("Anime")
+                    Blurb("Loading today's episodes…")
+                } else {
+                    AnimeHero(hero, heroEpisode, now)
                 }
-            }
-        } else {
-            val list = shelf
-            when {
-                list == null -> Text("Loading…", color = Muted, fontSize = 15.sp)
-                list.isEmpty() -> Text("Couldn't load this list right now.", color = Muted, fontSize = 15.sp)
-                else -> LazyVerticalGrid(GridCells.Fixed(6), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    items(list, key = { it.romaji + it.year }) { a -> PosterCard(a, now) { open(a) } }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun AiringCard(e: AiringEpisode, now: Long, onClick: () -> Unit) {
-    val out = e.atMs <= now
-    FocusBox(onClick = onClick) { f ->
-        Row(Modifier.background(if (f) Color.Transparent else Card).padding(10.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.width(78.dp).aspectRatio(0.7f).clip(RoundedCornerShape(8.dp)).background(Color(0xFF2A2236))) {
-                e.anime.poster?.let { AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    val (label, color) = when (e.kind) { "dub" -> "DUB" to DubBlue; "sub" -> "SUB" to SubPink; else -> "JPN" to Gold }
-                    Text(label, color = Ink, fontSize = 10.sp, fontWeight = FontWeight.Black, modifier = Modifier.clip(RoundedCornerShape(50)).background(color).padding(horizontal = 6.dp, vertical = 1.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(clockText(e.atMs), color = if (out) Muted else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    if (out) Text("  · Out now", color = Gold, fontSize = 12.sp)
-                }
-                Text(e.anime.title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(
-                    listOfNotNull("Episode ${e.episode}" + (e.anime.episodes?.let { " of $it" } ?: ""), e.streams.take(2).joinToString(", ").ifBlank { null }).joinToString(" · "),
-                    color = Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
-                e.delayed?.let { Text(it, color = Color(0xFFFF8A80), fontSize = 11.sp, maxLines = 1) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PosterCard(a: Anime, now: Long, onClick: () -> Unit) {
-    FocusBox(onClick = onClick) { f ->
-        Column(Modifier.padding(6.dp)) {
-            Box(Modifier.fillMaxWidth().aspectRatio(0.7f).clip(RoundedCornerShape(10.dp)).background(Color(0xFF2A2236))) {
-                a.poster?.let { AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
-                a.score?.let { Text("★ ${it / 10.0}", color = Ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(50)).background(Gold).padding(horizontal = 6.dp, vertical = 2.dp)) }
-            }
-            Spacer(Modifier.height(6.dp))
-            Text(a.title, color = if (f) Color.White else Color.White.copy(alpha = 0.9f), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            val next = a.nextAt?.let { at ->
-                val hours = ((at - now) / 3_600_000L).coerceAtLeast(0)
-                "Ep ${a.nextEpisode} in " + if (hours >= 24) "${hours / 24}d" else "${hours}h"
-            }
-            Text(
-                next ?: listOfNotNull(a.format?.replace('_', ' ')?.lowercase()?.replaceFirstChar(Char::uppercase), a.episodes?.let { "$it eps" }, a.year?.toString()).joinToString(" · "),
-                color = Muted, fontSize = 11.sp, maxLines = 1,
+            },
+        ) {
+            episodeShelf(
+                "dub", "New today · English dub", dubToday, now,
+                empty = if (AnimeData.dubProblem != null) "The dub schedule didn't load. Use \"Fix the dub schedule\" above." else "No new dub episodes today.",
+                onFocus = { focus = it }, onOpen = ::open,
             )
+            episodeShelf("sub", "New today · Japanese with subtitles", subToday, now, empty = "No new episodes today.", onFocus = { focus = it }, onOpen = ::open)
+            if (coming.isNotEmpty()) episodeShelf("coming", "Coming this week · English dub", coming, now, empty = "", onFocus = { focus = it }, onOpen = ::open, showDay = true)
+            for (s in AnimeData.Shelf.entries) {
+                val list = shelves[s] ?: continue
+                if (list.isEmpty()) continue
+                shelf("shelf-${s.name}", shelfTitle(s)) {
+                    items(list, key = { it.romaji + it.year }) { a ->
+                        PosterTile(
+                            image = a.poster, title = a.title,
+                            caption = a.nextAt?.let { at -> "Ep ${a.nextEpisode} " + inText(at, now) }
+                                ?: listOfNotNull(a.year?.toString(), a.genres.firstOrNull()).joinToString(" · "),
+                            glow = Look.parse(a.color) ?: AnimeViolet,
+                            badge = { a.score?.let { Badge("$it%", Look.Gold, Modifier.align(Alignment.TopEnd).padding(6.dp)) } },
+                            onFocus = { focus = Focus(a) },
+                            onClick = { open(a) },
+                        )
+                    }
+                }
+            }
+        }
+        AnimatedVisibility(visible = help, enter = fadeIn(), exit = fadeOut()) { DubHelp { help = false } }
+    }
+}
+
+@Composable
+private fun AnimeHero(hero: Anime, focusEpisode: AiringEpisode?, now: Long) {
+    val ep = focusEpisode?.takeIf { it.anime.title == hero.title || it.anime.romaji == hero.romaji }
+    if (ep != null) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
+            val (label, color) = kindBadge(ep.kind)
+            Badge(label, color)
+            Spacer(Modifier.width(10.dp))
+            Text(whenText(ep, now), color = if (ep.atMs <= now) Look.Gold else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         }
     }
+    HeroTitle(hero.title)
+    MetaLine(
+        parts = listOfNotNull(
+            if (ep != null) "Episode ${ep.episode}" + (hero.episodes?.let { n -> " of $n" } ?: "")
+            else hero.episodes?.takeIf { !hero.isMovie }?.let { "$it episodes" },
+            hero.year?.toString(),
+            hero.genres.take(2).joinToString(", ").ifBlank { null },
+            hero.studio,
+            ep?.streams?.take(2)?.joinToString(", ")?.ifBlank { null },
+        ),
+        lead = hero.score?.let { "$it% liked" },
+        leadColor = if ((hero.score ?: 0) >= 75) Color(0xFF3DDC84) else Look.Gold,
+    )
+    Blurb(hero.description)
+    ep?.delayed?.let { Text(it, color = Color(0xFFFF8A80), fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp)) }
+    Text("Press OK to open and watch", color = Look.Muted, fontSize = 12.sp, modifier = Modifier.padding(top = 12.dp))
+}
+
+private fun LazyListScope.episodeShelf(
+    key: String, title: String, list: List<AiringEpisode>?, now: Long, empty: String,
+    onFocus: (Focus) -> Unit, onOpen: (Anime) -> Unit, showDay: Boolean = false,
+) {
+    when {
+        list == null -> shelf(key, title, "Loading…") {}
+        list.isEmpty() -> if (empty.isNotBlank()) shelf(key, title, empty) {}
+        else -> shelf(key, title, "${list.size} episodes") {
+            items(list, key = { it.anime.title + it.episode + it.atMs }) { e ->
+                val (label, color) = kindBadge(e.kind)
+                val out = e.atMs <= now
+                PosterTile(
+                    image = e.anime.poster, title = e.anime.title,
+                    caption = "Ep ${e.episode} · " + when {
+                        showDay -> dayText(e.atMs) + " " + clockText(e.atMs)
+                        out -> "Out now"
+                        else -> clockText(e.atMs)
+                    },
+                    glow = color,
+                    badge = {
+                        Badge(label, color, Modifier.align(Alignment.TopStart).padding(6.dp))
+                        if (!showDay && out) Badge("NEW", Color.White, Modifier.align(Alignment.BottomStart).padding(6.dp))
+                    },
+                    onFocus = { onFocus(Focus(e.anime, e)) },
+                    onClick = { onOpen(e.anime) },
+                )
+            }
+        }
+    }
+}
+
+private fun kindBadge(kind: String): Pair<String, Color> = when (kind) {
+    "dub" -> "DUB" to DubBlue
+    "sub" -> "SUB" to SubPink
+    else -> "JPN" to Look.Gold
+}
+
+private fun shelfTitle(s: AnimeData.Shelf) = when (s) {
+    AnimeData.Shelf.Trending -> "Trending now"
+    AnimeData.Shelf.Season -> "Popular this season"
+    AnimeData.Shelf.Popular -> "Most popular of all time"
+    AnimeData.Shelf.Top -> "Top rated"
+    AnimeData.Shelf.Movies -> "Anime movies"
+}
+
+private fun dayText(ms: Long): String {
+    val d = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate()
+    return if (d == LocalDate.now().plusDays(1)) "Tomorrow" else d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())
+}
+
+private fun whenText(e: AiringEpisode, now: Long): String = when {
+    e.atMs <= now -> "Out now"
+    Instant.ofEpochMilli(e.atMs).atZone(ZoneId.systemDefault()).toLocalDate() == LocalDate.now() -> "Today at ${clockText(e.atMs)}"
+    else -> dayText(e.atMs) + " at " + clockText(e.atMs)
+}
+
+private fun inText(at: Long, now: Long): String {
+    val hours = ((at - now) / 3_600_000L).coerceAtLeast(0)
+    return "in " + if (hours >= 24) "${hours / 24}d" else "${hours}h"
 }
 
 /** The dub schedule needs AnimeSchedule.net; if it refuses, a free token (pasted from a phone) fixes it. */
 @Composable
-private fun DubHelp() {
+private fun DubHelp(onClose: () -> Unit) {
     val url = remember { com.nuvio.tv.thor.chat.PhoneChatServer.url()?.replace("/?k=", "/anime?k=") }
     val qr = remember(url) { url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 300, 1).asImageBitmap() }.getOrNull() } }
-    Row(Modifier.clip(RoundedCornerShape(18.dp)).background(Card).padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.width(520.dp)) {
-            Text("The English dub schedule didn't load", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                "It comes from AnimeSchedule.net. If they're asking for a key: make a free account there, open Settings → API, " +
-                    "create an app, and paste its token on your phone (scan the code). The Japanese / sub schedule works without it.",
-                color = Muted, fontSize = 14.sp,
-            )
+    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.75f)), contentAlignment = Alignment.Center) {
+        Row(Modifier.clip(RoundedCornerShape(22.dp)).background(Look.Card).padding(28.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.width(520.dp)) {
+                Text("The English dub schedule didn't load", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "It comes from AnimeSchedule.net. If they're asking for a key: make a free account there, open Settings → API, " +
+                        "create an app, and paste its token on your phone (scan the code). The Japanese rows work without it.",
+                    color = Look.Muted, fontSize = 15.sp,
+                )
+                Spacer(Modifier.height(18.dp))
+                Pill("Done", onClick = onClose)
+            }
+            Spacer(Modifier.width(24.dp))
+            qr?.let { Image(it, null, Modifier.size(170.dp).clip(RoundedCornerShape(12.dp)).background(Color.White).padding(6.dp)) }
         }
-        Spacer(Modifier.width(20.dp))
-        qr?.let { Image(it, null, Modifier.size(150.dp).clip(RoundedCornerShape(10.dp)).background(Color.White).padding(6.dp)) }
     }
 }

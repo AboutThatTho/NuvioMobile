@@ -170,6 +170,23 @@ object RadioTv {
         RadioShelf.Search -> if (query.isNullOrBlank()) emptyList() else search(name = query)
     }.distinctBy { it.name.lowercase().trim() to it.url }
 
+    private val rowCache = HashMap<String, Pair<Long, List<Station>>>()
+
+    /** A row for the Radio screen ("top", "trending", "local" or a genre tag), kept for 30 minutes. */
+    suspend fun row(id: String): List<Station> {
+        rowCache[id]?.let { (at, list) -> if (System.currentTimeMillis() - at < 30 * 60_000L && list.isNotEmpty()) return list }
+        val list = when (id) {
+            "top" -> stations(RadioShelf.Top)
+            "trending" -> stations(RadioShelf.Trending)
+            "local" -> stations(RadioShelf.Local)
+            else -> search(tag = id).distinctBy { it.name.lowercase().trim() }
+        }.take(40)
+        rowCache[id] = System.currentTimeMillis() to list
+        return list
+    }
+
+    suspend fun find(name: String): List<Station> = stations(RadioShelf.Search, query = name)
+
     private suspend fun search(name: String? = null, tag: String? = null, country: String? = null): List<Station> =
         fetch("/json/stations/search", buildMap {
             name?.takeIf { it.isNotBlank() }?.let { put("name", it) }

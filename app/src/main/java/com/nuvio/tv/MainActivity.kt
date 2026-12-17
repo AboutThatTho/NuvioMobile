@@ -45,6 +45,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
@@ -1769,12 +1771,20 @@ private fun LegacySidebarScaffold(
                         )
                     }
 
+                    // Nuvio TV Thor: below the profile, and scrolling when there are more items
+                    // than fit, instead of spilling over the profile and off the bottom.
+                    androidx.compose.foundation.layout.BoxWithConstraints(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(top = 30.dp + sidebarTokens.itemHeight + 14.dp)
+                    ) {
                     Column(
                         modifier = Modifier
-                            .align(Alignment.CenterStart)
-                            .offset(y = 28.dp)
-                            .fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                            .fillMaxWidth()
+                            .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                            .heightIn(min = maxHeight)
+                            .padding(vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
                         horizontalAlignment = Alignment.Start
                     ) {
                         drawerItems.forEach { item ->
@@ -1803,6 +1813,7 @@ private fun LegacySidebarScaffold(
                                         .offset(x = NuvioTheme.spacing.md)
                                 )
                         }
+                    }
                     }
                 }
             }

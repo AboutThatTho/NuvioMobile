@@ -30,6 +30,9 @@ data class Anime(
     val nextEpisode: Int? = null,
     val nextAt: Long? = null,
     val color: String? = null,
+    val banner: String? = null,
+    val description: String? = null,
+    val studio: String? = null,
 )
 
 /** An episode airing (or streaming) at a time: Japanese broadcast, or the English dub. */
@@ -162,8 +165,8 @@ object AnimeData {
         }
         val query = """
             { Page(perPage:40){ media(type:ANIME, isAdult:false, sort:[$sort]$extra){
-              title{romaji english} coverImage{large color} format episodes averageScore genres seasonYear
-              nextAiringEpisode{episode airingAt} } } }
+              title{romaji english} coverImage{large color} bannerImage description(asHtml:false) format episodes averageScore genres seasonYear
+              studios(isMain:true){nodes{name}} nextAiringEpisode{episode airingAt} } } }
         """.trimIndent()
         val list = aniList(query, JSONObject()).optJSONObject("Page")?.optJSONArray("media") ?: JSONArray()
         (0 until list.length()).mapNotNull { list.optJSONObject(it) }.map { anime(it) }
@@ -186,7 +189,46 @@ object AnimeData {
             isMovie = m.optString("format") == "MOVIE",
             nextEpisode = next?.optInt("episode"),
             nextAt = next?.optLong("airingAt")?.takeIf { it > 0 }?.times(1000),
+            banner = m.optString("bannerImage").takeIf { it.startsWith("http") },
+            description = cleanText(m.optString("description")),
+            studio = m.optJSONObject("studios")?.optJSONArray("nodes")?.optJSONObject(0)?.optString("name")?.takeIf { it.isNotBlank() },
         )
+    }
+
+    private fun cleanText(raw: String?): String? = raw?.takeIf { it.isNotBlank() && it != "null" }
+        ?.replace(Regex("<br\\s*/?>"), " ")?.replace(Regex("<[^>]+>"), "")
+        ?.replace(Regex("\\(Source:[^)]*\\)"), "")?.replace(Regex("\\s+"), " ")?.trim()
+
+    private val extras = HashMap<String, Anime?>()
+
+    /**
+     * Fills in the banner, story, score and genres for one from the airing schedule (which only has a title and
+     * a poster), from AniList. Cached; the original comes back if nothing's found.
+     */
+    suspend fun enrich(a: Anime): Anime {
+        if (a.banner != null && a.description != null) return a
+        val key = a.romaji.ifBlank { a.title }
+        val found = if (extras.containsKey(key)) extras[key] else runCatching {
+            val query = """
+                query(${'$'}s:String){ Media(search:${'$'}s, type:ANIME, isAdult:false){
+                  title{romaji english} coverImage{large color} bannerImage description(asHtml:false) format episodes averageScore genres seasonYear
+                  studios(isMain:true){nodes{name}} nextAiringEpisode{episode airingAt} } }
+            """.trimIndent()
+            aniList(query, JSONObject().put("s", key)).optJSONObject("Media")?.let { anime(it) }
+        }.getOrNull().also { extras[key] = it }
+        found ?: return a
+        return a.copy(
+            poster = a.poster ?: found.poster, banner = found.banner, description = found.description, score = a.score ?: found.score,
+            genres = a.genres.ifEmpty { found.genres }, format = a.format ?: found.format, episodes = a.episodes ?: found.episodes,
+            year = a.year ?: found.year, color = a.color ?: found.color, studio = found.studio, isMovie = a.isMovie || found.isMovie,
+        )
+    }
+
+    /** English dub episodes over the next [days] days after today, soonest first. */
+    suspend fun comingUp(days: Int = 6): List<AiringEpisode> {
+        val today = LocalDate.now()
+        return (1..days).flatMap { airing(today.plusDays(it.toLong()), dub = true) }
+            .distinctBy { it.anime.romaji.ifBlank { it.anime.title } }
     }
 
     private suspend fun aniList(query: String, variables: JSONObject): JSONObject = withContext(Dispatchers.IO) {
