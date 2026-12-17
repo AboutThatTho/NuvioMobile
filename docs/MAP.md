@@ -49,7 +49,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
-- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
+- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), isFullColorSidebarIcon(), DrawerItemIcon()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
 
 ## tv/core/apps
