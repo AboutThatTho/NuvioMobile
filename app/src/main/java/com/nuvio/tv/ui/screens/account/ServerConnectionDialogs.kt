@@ -61,7 +61,8 @@ import kotlinx.coroutines.delay
 @Composable
 internal fun ServerOptionsMenuHost(
     viewModel: ServerConnectionViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    trigger: (@Composable (open: () -> Unit) -> Unit)? = null // Fork: lets Settings > Account open this menu from a row
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var expanded by remember { mutableStateOf(false) }
@@ -85,7 +86,7 @@ internal fun ServerOptionsMenuHost(
         }
     }
 
-    Box(modifier = modifier) {
+    if (trigger != null) trigger { expanded = true } else Box(modifier = modifier) {
         IconButton(
             onClick = { expanded = true },
             modifier = Modifier.mobileTap(onClick = { expanded = true }).size(48.dp),

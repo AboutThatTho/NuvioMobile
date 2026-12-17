@@ -134,6 +134,7 @@ fun AccountSettingsContent(
                     )
                 }
                 item(key = "account_watch_stats") { WatchStatsEntry(statsFocus) { showWatchStats = true } }
+                item(key = "account_server") { AccountServerEntry() }
             }
 
             is AuthState.FullAccount -> Unit
@@ -172,6 +173,7 @@ private fun SignedInAccountSettingsContent(
                 AccountInlineNote(text = stringResource(R.string.account_sync_restart_note))
             }
             item(key = "account_watch_stats") { watchStatsEntry() }
+            item(key = "account_server") { AccountServerEntry() }
 
             val overview = uiState.syncOverview
             if (overview != null) {
@@ -382,7 +384,7 @@ private fun SyncOverviewLoadingCard() {
 }
 
 @Composable
-private fun SettingsActionButton(
+internal fun SettingsActionButton(
     icon: ImageVector,
     title: String,
     subtitle: String,
