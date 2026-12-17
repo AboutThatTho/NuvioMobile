@@ -260,7 +260,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/home
 
-- `HomeAppRows.kt`: HomeAppRowActions, nuTubeHomeCards(), musicPlaylistCards(), playMusicPlaylist()
+- `HomeAppRows.kt`: HomeAppRowActions, nuTubeHomeCards()
+- `HomeMusicRows.kt`: MusicHomeFeed, musicRowCards(), playMusicCard()
 
 ## tv/livetv/lists
 
