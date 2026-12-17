@@ -153,4 +153,16 @@
     <string name="home_rows_pick_music_downloaded_hint">Songs saved for offline. OK plays from that song</string>
     <string name="home_rows_music_ytmixes_title">Music: YouTube Mixes</string>
     <string name="home_rows_pick_music_ytmixes_hint">Mixes and playlists YouTube Music made for you. Needs Music signed in</string>
+    <string name="home_rows_nutube_history_title">nuTube: Watch Again</string>
+    <string name="home_rows_pick_nutube_history_hint">Videos you watched lately. OK plays one</string>
+    <string name="home_rows_nutube_live_title">nuTube: Live Now</string>
+    <string name="home_rows_pick_nutube_live_hint">Streams that are on right now. OK plays one</string>
+    <string name="home_rows_nutube_music_title">nuTube: Music Videos</string>
+    <string name="home_rows_pick_nutube_music_hint">Music videos and songs from YouTube. OK plays one</string>
+    <string name="home_rows_nutube_gaming_title">nuTube: Gaming</string>
+    <string name="home_rows_pick_nutube_gaming_hint">Popular gaming videos and streams. OK plays one</string>
+    <string name="home_rows_nutube_news_title">nuTube: News</string>
+    <string name="home_rows_pick_nutube_news_hint">The latest news videos and live coverage. OK plays one</string>
+    <string name="home_rows_nutube_sports_title">nuTube: Sports</string>
+    <string name="home_rows_pick_nutube_sports_hint">Sports highlights and live games. OK plays one</string>
 </resources>

@@ -16,13 +16,19 @@ data class NuTubeHomeVideo(
 )
 
 /**
- * What nuTube rows on Nuvio's Home screen show (added from Reorder Home Catalogs): your recommendations or the
- * newest from your subscriptions, read straight from the YouTube engine. Kept for a while, so Home coming back
+ * What nuTube rows on Nuvio's Home screen show (added from Reorder Home Catalogs): your recommendations, the
+ * newest from your subscriptions, your history or one of YouTube's topic feeds (Live, Music, Gaming, News, Sports), read straight from the YouTube engine. Kept for a while, so Home coming back
  * doesn't ask YouTube again. Shorts, hidden channels and hidden words are left out, as on the nuTube page.
  */
 object NuTubeHomeFeed {
     const val RECOMMENDED = "home"
     const val SUBSCRIPTIONS = "subscriptions"
+    const val HISTORY = "history"
+    const val LIVE = "live"
+    const val MUSIC = "music"
+    const val GAMING = "gaming"
+    const val NEWS = "news"
+    const val SPORTS = "sports"
     private const val FRESH_MS = 30 * 60 * 1000L
     private const val MAX_VIDEOS = 30
 
@@ -36,10 +42,17 @@ object NuTubeHomeFeed {
         cache[source]?.takeIf { System.currentTimeMillis() - it.first < FRESH_MS }?.let { return it.second }
         val videos = runCatching {
             val engine = YouTubeAccountScopes.engine(context, AccountScope.ONETUBE)
-            if (source == SUBSCRIPTIONS && !engine.signInService.isSigned) return@runCatching emptyList()
+            if ((source == SUBSCRIPTIONS || source == HISTORY) && !engine.signInService.isSigned) return@runCatching emptyList()
+            val content = engine.contentService
             val items = when (source) {
-                SUBSCRIPTIONS -> engine.contentService.subscriptionsObserve.blockingFirst()?.mediaItems.orEmpty()
-                else -> engine.contentService.homeObserve.blockingFirst().orEmpty().flatMap { it.mediaItems.orEmpty() }
+                SUBSCRIPTIONS -> content.subscriptionsObserve.blockingFirst()?.mediaItems.orEmpty()
+                HISTORY -> content.historyObserve.blockingFirst()?.mediaItems.orEmpty()
+                LIVE -> content.liveObserve.blockingFirst().orEmpty().flatMap { it.mediaItems.orEmpty() }
+                MUSIC -> content.musicObserve.blockingFirst().orEmpty().flatMap { it.mediaItems.orEmpty() }
+                GAMING -> content.gamingObserve.blockingFirst().orEmpty().flatMap { it.mediaItems.orEmpty() }
+                NEWS -> content.newsObserve.blockingFirst().orEmpty().flatMap { it.mediaItems.orEmpty() }
+                SPORTS -> content.sportsObserve.blockingFirst().orEmpty().flatMap { it.mediaItems.orEmpty() }
+                else -> content.homeObserve.blockingFirst().orEmpty().flatMap { it.mediaItems.orEmpty() }
             }
             val hiddenChannels = YouTubeSettings.hiddenChannels(context).mapTo(HashSet()) { it.first }
             val words = YouTubeSettings.hiddenKeywords(context).map { it.lowercase() }

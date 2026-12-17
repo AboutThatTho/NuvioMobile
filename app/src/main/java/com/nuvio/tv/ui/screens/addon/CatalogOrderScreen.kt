@@ -429,8 +429,7 @@ private fun CatalogOrderCard(
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS -> stringResource(R.string.home_rows_pick_downloads_hint)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_pick_recordings_hint)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_NUTUBE -> stringResource(
-                            if (live?.source == com.nuvio.tv.youtube.NuTubeHomeFeed.SUBSCRIPTIONS) R.string.home_rows_pick_nutube_subs_hint
-                            else R.string.home_rows_pick_nutube_home_hint
+                            com.nuvio.tv.livetv.home.NuTubeHomeRows.hintRes(live?.source.orEmpty())
                         )
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_MUSIC -> stringResource(
                             com.nuvio.tv.livetv.home.MusicHomeFeed.hintRes(live?.source.orEmpty())

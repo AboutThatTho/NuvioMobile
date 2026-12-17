@@ -252,10 +252,7 @@ class HomeLiveRows @Inject constructor(
                     HomeLiveRow.KIND_SPORTS -> sportsTitle(ctx, row.source)
                     HomeLiveRow.KIND_DOWNLOADS -> ctx.getString(R.string.home_rows_downloads_title)
                     HomeLiveRow.KIND_RECORDINGS -> ctx.getString(R.string.home_rows_recordings_title)
-                    HomeLiveRow.KIND_NUTUBE -> ctx.getString(
-                        if (row.source == com.nuvio.tv.youtube.NuTubeHomeFeed.SUBSCRIPTIONS) R.string.home_rows_nutube_subs_title
-                        else R.string.home_rows_nutube_home_title
-                    )
+                    HomeLiveRow.KIND_NUTUBE -> ctx.getString(NuTubeHomeRows.titleRes(row.source))
                     HomeLiveRow.KIND_MUSIC -> ctx.getString(MusicHomeFeed.titleRes(row.source))
                     HomeLiveRow.KIND_VOD -> when (row.source) {
                         HomeLiveRow.VOD_RECENT_MOVIES -> ctx.getString(R.string.home_rows_vod_recent_movies_title)
