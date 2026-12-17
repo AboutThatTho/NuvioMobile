@@ -1,5 +1,7 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -313,14 +315,23 @@ fun YouTubeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(
-                            state.subTitle ?: "nuTube",
-                            color = Color.White,
-                            fontSize = 26.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        val subTitle = state.subTitle
+                        if (subTitle == null) {
+                            Image(
+                                painterResource(R.drawable.nutube_wordmark),
+                                contentDescription = stringResource(R.string.onetube_settings_onetube),
+                                modifier = Modifier.height(36.dp)
+                            )
+                        } else {
+                            Text(
+                                subTitle,
+                                color = Color.White,
+                                fontSize = 26.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                     // Search, settings and the account, together at the end.
                     Row(

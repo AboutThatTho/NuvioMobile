@@ -424,7 +424,7 @@ private fun SidebarNavigationItem(
                 iconRes != null -> Icon(
                     painter = rememberRawSvgPainter(iconRes),
                     contentDescription = null,
-                    tint = iconTint,
+                    tint = if (isFullColorSidebarIcon(iconRes)) Color.Unspecified else iconTint,
                     modifier = iconModifier
                 )
             }
