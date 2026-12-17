@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.nuvio.app.features.player.dualscreen.DualScreenAppBridge
 import com.nuvio.app.features.thor.ThorSections
+import com.nuvio.app.features.watchprogress.toContinueWatchingItem
 
 /**
  * The sections built for Nuvio TV Thor, on the Thor's main screen with the same look: Your Daily Dose and Anime.

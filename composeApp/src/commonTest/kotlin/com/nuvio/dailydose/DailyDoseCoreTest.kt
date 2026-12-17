@@ -212,4 +212,66 @@ class DailyDoseCoreTest {
         val back = DayPlan.fromJson(Json.parseToJsonElement(plan.toJson().toString()) as JsonObject)
         assertEquals(plan, back)
     }
+
+    // ------------------------------------------------------------------------------------ the day's three picks
+
+    private fun film(id: Int, year: Int, backdrop: String? = "/b$id.jpg", genres: List<Int> = listOf(Genres.CRIME)) =
+        Found(id, "movie", "Film $id", "/p$id.jpg", backdrop, "", 7.5, year, genres)
+
+    private val because = RowRecipe("because-movie-769", "Because You Watched Goodfellas", "More in the same spirit", similarTo = 769)
+    private val picked = RowRecipe("picked-for-you", "Picked for You Today", "Because you watch a lot of Crime and Drama", anyGenres = listOf(Genres.CRIME))
+    private val westerns = RowRecipe("westerns", "Westerns Worth the Ride", "Dust, grit and a long way from town", genres = listOf(Genres.WESTERN))
+    private val mafia = RowRecipe("mafia", "Made Men", "The mob, from the inside", genres = listOf(Genres.CRIME))
+
+    @Test
+    fun threePicksFromThreeRowsWithReasons() {
+        val rows = listOf(
+            picked to listOf(film(1, 2015), film(2, 2019)),
+            mafia to listOf(film(3, 1972), film(4, 1990)),
+            because to listOf(film(5, 1995), film(6, 1983)),
+            westerns to listOf(film(7, 1968, genres = listOf(Genres.WESTERN)), film(8, 2007, genres = listOf(Genres.WESTERN))),
+        )
+        val picks = DailyPicks.choose(rows, crimeFan, 2026)
+        assertEquals(3, picks.size)
+        assertEquals(listOf(DosePick.Slot.Tonight, DosePick.Slot.ChangeOfPace, DosePick.Slot.FromTheVault), picks.map { it.slot })
+        // The familiar match comes from "Because you watched", and says so.
+        assertEquals("because-movie-769", picks[0].recipe.id)
+        assertEquals("Because you watched Goodfellas", picks[0].reason)
+        // The change of pace is outside the usual genres.
+        assertEquals("westerns", picks[1].recipe.id)
+        // The vault pick is an older title, from a row not used yet.
+        assertTrue((picks[2].found.year ?: 9999) <= 2001)
+        assertEquals(3, picks.map { it.recipe.id }.toSet().size)
+        assertEquals(3, picks.map { it.key }.toSet().size)
+    }
+
+    @Test
+    fun picksNeverRepeatATitleAcrossRows() {
+        val same = film(42, 1980)
+        val rows = listOf(because to listOf(same), mafia to listOf(same, film(43, 1999)), picked to listOf(same, film(44, 2020)))
+        val picks = DailyPicks.choose(rows, crimeFan, 2026)
+        assertEquals(picks.map { it.key }.distinct(), picks.map { it.key })
+        assertEquals(3, picks.size)
+    }
+
+    @Test
+    fun fewRowsGiveFewerPicksNotDuplicates() {
+        assertTrue(DailyPicks.choose(emptyList(), crimeFan, 2026).isEmpty())
+        val one = DailyPicks.choose(listOf(mafia to listOf(film(1, 1990), film(2, 1991))), crimeFan, 2026)
+        assertEquals(1, one.size) // one row: one pick, never the same row twice
+    }
+
+    @Test
+    fun picksPreferTitlesWithAWidePicture() {
+        val rows = listOf(because to listOf(film(1, 2000, backdrop = null), film(2, 2001)))
+        assertEquals(2, DailyPicks.choose(rows, crimeFan, 2026).first().found.tmdbId)
+    }
+
+    @Test
+    fun aNewViewerStillGetsPicks() {
+        val rows = listOf(picked to listOf(film(1, 2020)), westerns to listOf(film(2, 1960, genres = listOf(Genres.WESTERN))), mafia to listOf(film(3, 1975)))
+        val picks = DailyPicks.choose(rows, Taste.from(emptyList()), 2026)
+        assertEquals(3, picks.size)
+        assertEquals("picked-for-you", picks.first().recipe.id)
+    }
 }

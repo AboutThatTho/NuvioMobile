@@ -268,6 +268,7 @@ object DoseData {
                     id = imdb, type = type, name = f.title, poster = f.poster, banner = f.backdrop,
                     description = f.overview.ifBlank { null }, releaseInfo = f.year?.toString(),
                     genres = f.genres.mapNotNull { Genres.movieNames[it] }, imdbId = imdb, tmdbId = f.tmdbId,
+                    savedAtEpochMs = System.currentTimeMillis(),
                 ),
             )
         }.onFailure { Log.w(TAG, "Couldn't change the Library: ${it.javaClass.simpleName}") }
