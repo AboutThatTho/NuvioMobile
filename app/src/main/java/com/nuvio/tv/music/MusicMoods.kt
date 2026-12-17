@@ -24,6 +24,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,25 +39,16 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
-import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.MoodGenreSection
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.withContext
-
-/** Mood tiles fetch their cover two at a time; the repository caches the shelves. */
-private val moodCoverGate = Semaphore(2)
 
 private const val MOOD_COLUMNS = 4
 
@@ -97,22 +90,11 @@ internal fun MusicMoodBrowser(
 @Composable
 internal fun MusicMoodTile(mood: MoodGenre, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val context = LocalContext.current
-    var coverUrl by remember(mood.browseId, mood.params) {
-        mutableStateOf(mood.thumbnailUrl ?: MusicMoodCovers.get(context, mood.browseId, mood.params))
-    }
-    LaunchedEffect(mood.browseId, mood.params) {
-        if (coverUrl != null) return@LaunchedEffect
-        val url = withContext(Dispatchers.IO) {
-            moodCoverGate.withPermit {
-                runCatching { YtMusicRepository.moodGenreArtwork(mood.browseId, mood.params).getOrNull() }.getOrNull()
-            }
-        }
-        if (url != null) {
-            coverUrl = url
-            MusicMoodCovers.put(context, mood.browseId, mood.params, url)
-        }
-    }
+    // Covers are fetched ahead ([MusicMoodCovers.prefetch]); the tile only reads what is there.
+    val covers = MusicMoodCovers.covers.collectAsState()
+    val coverKey = MusicMoodCovers.key(mood)
+    val coverUrl by remember(coverKey) { derivedStateOf { mood.thumbnailUrl ?: covers.value[coverKey] } }
+    val coverAlpha by animateFloatAsState(if (coverUrl != null) 0.55f else 0f, tween(300))
     val scale by animateFloatAsState(if (focused) 1.04f else 1f, tween(140))
     val base = mood.stripeColor?.let { androidx.compose.ui.graphics.Color(it) } ?: MusicLook.accent
     val shape = RoundedCornerShape(15.dp)
@@ -129,15 +111,16 @@ internal fun MusicMoodTile(mood: MoodGenre, modifier: Modifier = Modifier, onCli
             .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(2.dp), shape) else Modifier)
             .clickable(onClick = onClick)
     ) {
-        coverUrl?.let { url ->
-            // Bottom right, faint: the colour carries the tile, the cover only hints at it.
+        val url = coverUrl
+        if (url != null) {
+            // Right side, faint: the colour carries the tile, the cover only hints at it. It fades in if late.
             MusicArtwork(
                 url = url,
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .padding(end = 10.dp)
                     .size(64.dp)
-                    .graphicsLayer { alpha = 0.55f },
+                    .graphicsLayer { alpha = coverAlpha },
                 cornerRadius = 10.dp,
                 artworkPx = 160
             )

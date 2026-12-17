@@ -194,6 +194,7 @@ class MusicViewModel @Inject constructor(
     private var detailJob: Job? = null
     private var detailMoreJob: Job? = null
     private var exploreJob: Job? = null
+    private var moodCoverJob: Job? = null
     private var moodJob: Job? = null
     private var accountJob: Job? = null
 
@@ -206,7 +207,10 @@ class MusicViewModel @Inject constructor(
         }
         viewModelScope.launch {
             // Show the last feed at once; the network refresh replaces it when it arrives.
-            val cached = withContext(Dispatchers.IO) { MusicFeedCache.load(context) }
+            val cached = withContext(Dispatchers.IO) {
+                MusicMoodCovers.load(context) // the saved mood covers, so tiles are filled on their first frame
+                MusicFeedCache.load(context)
+            }
             if (cached != null) {
                 _state.update {
                     it.copy(
@@ -224,6 +228,7 @@ class MusicViewModel @Inject constructor(
                     )
                 }
             }
+            prefetchMoodCovers(_state.value.explore.sections)
             loadHome()
         }
         // Likes and playlist edits change the taste fingerprint. Rebuild quietly while
@@ -912,6 +917,15 @@ class MusicViewModel @Inject constructor(
 
     // ---- explore ----
 
+    /** Fetch the mood and genre tile covers in the background, so the tiles are already filled when Search opens. */
+    private fun prefetchMoodCovers(sections: List<MoodGenreSection>) {
+        if (sections.isEmpty()) return
+        moodCoverJob?.cancel()
+        moodCoverJob = viewModelScope.launch(Dispatchers.IO) {
+            MusicMoodCovers.prefetch(context, sections.flatMap { it.items })
+        }
+    }
+
     fun loadExplore() {
         exploreJob?.cancel()
         exploreJob = viewModelScope.launch {
@@ -947,6 +961,7 @@ class MusicViewModel @Inject constructor(
                         )
                     }
                     persistFeedCache()
+                    prefetchMoodCovers(sections)
                 },
                 onFailure = { error ->
                     _state.update {

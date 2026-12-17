@@ -86,6 +86,10 @@ No palette library (APK size, `scripts/check-apk-size.sh`).
 | Frosted mini player | Nuvio's Now Playing card (solid) | Same |
 | Art-tinted tall cards | Image plus one gradient drawn over it | Same |
 
+Mood and genre tile covers (each is a request for the mood's page): fetched ahead in the background when Music opens
+(`MusicMoodCovers.prefetch`, 3 at a time, 2 on a low-memory TV, first tiles first), kept a week, the image warmed into
+the disk cache; tiles never fetch, they read the store and fade the cover in.
+
 Also: focus scale only through `graphicsLayer`; `LazyRow` / grids with keys; images requested at their drawn size;
 idle screens draw no frames (check with `dumpsys gfxinfo`, as for Sports).
 
