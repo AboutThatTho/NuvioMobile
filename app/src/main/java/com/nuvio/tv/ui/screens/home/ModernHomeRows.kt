@@ -287,6 +287,12 @@ internal fun ModernRowSection(
             if (!rowListState.isScrollInProgress) {
                 runCatching { rowListState.scrollToItem(targetIndex) }
             }
+            // The card only grabs focus when it *becomes* the target. When it already was (Home pressed with the
+            // gear or bell focused after moving up from this card), nothing changed, so focus is moved here.
+            delay(32)
+            if (pendingRowFocusKey.value == row.key) {
+                runCatching { itemFocusRequesters[targetIndex]?.requestFocus() }
+            }
         }
 
         if (canObserveLoadMore) {

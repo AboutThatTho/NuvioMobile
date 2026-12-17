@@ -156,8 +156,7 @@ internal fun LegacySidebarScaffold(
     BackHandler(enabled = currentRoute in rootRoutes && drawerState.currentValue == DrawerValue.Open) {
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
-            // As the Home app, Back must never leave: other pages go Home, and the sidebar closes.
-            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route)
+            // As the Home app, Back must never leave: the sidebar closes back onto the page it opened from.
             pendingContentFocusTransfer = true
             drawerState.setValue(DrawerValue.Closed)
         } else {
@@ -171,6 +170,18 @@ internal fun LegacySidebarScaffold(
         if (drawerState.currentValue == DrawerValue.Open) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuOpened()
         else if (currentRoute == Screen.Home.route) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuClosed()
         onSidebarExpandedChange(drawerState.currentValue == DrawerValue.Open)
+    }
+
+    // Back with the menu open closes it onto the page underneath. Composed only while it is open, so its
+    // callback is the newest and runs before the pages' own and the back stack's, which went Home.
+    if (launcherMode() && drawerState.currentValue == DrawerValue.Open && currentRoute in rootRoutes) {
+        BackHandler {
+            if (longPressBackHeld.value) return@BackHandler
+            // In the Live TV list, Back returns to the main menu first.
+            if (drawerItems.any { it.isGroup && it.groupOpen }) { onToggleLiveTvGroup(); return@BackHandler }
+            pendingContentFocusTransfer = true
+            drawerState.setValue(DrawerValue.Closed)
+        }
     }
 
     // Back in the Live TV list returns to the main menu.

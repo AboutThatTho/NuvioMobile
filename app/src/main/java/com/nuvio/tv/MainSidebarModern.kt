@@ -184,8 +184,7 @@ internal fun ModernSidebarScaffold(
     BackHandler(enabled = currentRoute in rootRoutes && isSidebarExpanded && !sidebarCollapsePending) {
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
-            // As the Home app, Back must never leave: other pages go Home, and the sidebar collapses.
-            if (currentRoute != Screen.Home.route) navigateToDrawerRoute(navController, currentRoute, Screen.Home.route)
+            // As the Home app, Back must never leave: the sidebar collapses back onto the page it opened from.
             sidebarCollapsePending = true
         } else {
             onExitApp()
@@ -269,6 +268,19 @@ internal fun ModernSidebarScaffold(
         if (isSidebarExpanded) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuOpened()
         else if (currentRoute == Screen.Home.route) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuClosed()
         onSidebarExpandedChange(isSidebarExpanded)
+    }
+
+    // Back with the sidebar open closes it onto the page underneath. Composed only while it is open, so its
+    // callback is the newest and runs before the pages' own (Library, Search, Calendar, the guide, OneTube...
+    // open the sidebar with a handler of their own and turn it off while it is open) and the back stack's,
+    // which went Home.
+    if (launcherMode() && isSidebarExpanded && !sidebarCollapsePending && currentRoute in rootRoutes) {
+        BackHandler {
+            if (longPressBackHeld.value) return@BackHandler
+            // In the Live TV list, Back returns to the main menu first.
+            if (drawerItems.any { it.isGroup && it.groupOpen }) { onToggleLiveTvGroup(); return@BackHandler }
+            sidebarCollapsePending = true
+        }
     }
 
     // Back in the Live TV list returns to the main menu.
