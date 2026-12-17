@@ -247,7 +247,7 @@ private fun Spread(
     }
 }
 
-private fun slotLabel(slot: DosePick.Slot): Int = when (slot) {
+private fun slotLabel(slot: DosePick.Slot): String = when (slot) {
     DosePick.Slot.Tonight -> "Tonight's pick"
     DosePick.Slot.ChangeOfPace -> "A change of pace"
     DosePick.Slot.FromTheVault -> "From the vault"
