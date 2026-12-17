@@ -1027,20 +1027,17 @@ shared helpers: `docs/HELPERS.md`.
 
 ## bitchord/shared/ours/com/music/bitchord/data
 
+- `YouTubeAddressFamily.kt`: YouTubeAddressFamily
 - `YtMusicRepository.kt`: YtMusicRepository
 
 ## bitchord/shared/ours/com/music/bitchord/data/innertube
 
 - `Innertube.kt`: Innertube
 
-## bitchord/shared/ours/com/music/bitchord/data/lyrics
-
-- `LyricsHttp.kt`: LYRICS_AGENT, lyricsJson, lyricsGet()
-
 ## bitchord/shared/ours/com/music/bitchord/data/model
 
-- `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner
-- `Models.kt`: QueueTier, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), ROW_ART_PX, CARD_ART_PX, HEADER_ART_PX, +25
+- `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner, openableArtists()
+- `Models.kt`: QueueTier, QueueEntryIdentity, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), isYouTubeThumbnailHost(), upgradeYouTubeThumbnail(), +35
 - `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood
 
 ## mediaservicecore/j2v8
