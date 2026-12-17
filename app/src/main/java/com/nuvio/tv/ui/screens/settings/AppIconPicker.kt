@@ -4,6 +4,8 @@ package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +32,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -50,6 +53,8 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.launcher.AppIconSettingsState
+import com.nuvio.tv.ui.components.LAUNCHER_LOGO_WIDTH_FRACTION
+import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -218,12 +223,14 @@ private fun AppIconOptionCard(
             if (focused) {
                 AppIconSplashPreview(option, colouredLauncher, bannerModifier)
             } else {
-                Image(
-                    painter = painterResource(option.bannerResource),
-                    contentDescription = null,
-                    modifier = bannerModifier,
-                    contentScale = ContentScale.Fit
-                )
+                // The animation's last frame, placed as the preview crops it.
+                Box(bannerModifier.background(colorResource(R.color.splash_background)), contentAlignment = Alignment.Center) {
+                    LauncherLogo(
+                        modifier = Modifier.fillMaxWidth(LAUNCHER_LOGO_WIDTH_FRACTION),
+                        option = option,
+                        colouredLauncher = colouredLauncher
+                    )
+                }
             }
             Row(
                 modifier = Modifier
@@ -270,16 +277,6 @@ internal val AppIconOption.iconResource: Int
         AppIconOption.ROSE_GOLD -> R.mipmap.ic_launcher_rose_gold
         AppIconOption.COPPER -> R.mipmap.ic_launcher_copper
         AppIconOption.GRAPHITE -> R.mipmap.ic_launcher_graphite
-    }
-
-internal val AppIconOption.bannerResource: Int
-    get() = when (this) {
-        AppIconOption.ORIGINAL -> R.mipmap.banner
-        AppIconOption.ARCTIC_BLUE -> R.mipmap.banner_arctic_blue
-        AppIconOption.EMERALD -> R.mipmap.banner_emerald
-        AppIconOption.ROSE_GOLD -> R.mipmap.banner_rose_gold
-        AppIconOption.COPPER -> R.mipmap.banner_copper
-        AppIconOption.GRAPHITE -> R.mipmap.banner_graphite
     }
 
 @Composable

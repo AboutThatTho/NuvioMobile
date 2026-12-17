@@ -17,7 +17,7 @@ data class AppIconSettingsState(
     val pending: AppIconOption? = null,
     val changeFailed: Boolean = false,
     /** The word LAUNCHER in the start-up animation takes the icon's colours (off, the default: white). */
-    val launcherFollowsColour: Boolean = false
+    val launcherFollowsColour: Boolean = true
 )
 
 @Singleton
@@ -56,7 +56,7 @@ class AppIconManager @Inject constructor(
         brandingPrefs.edit().putString("color", option.name).apply() // The splash reads it at start-up.
         _state.value = AppIconSettingsState(
             selected = option,
-            launcherFollowsColour = brandingPrefs.getBoolean(AppIconSplash.KEY_LAUNCHER_FOLLOWS_COLOUR, false)
+            launcherFollowsColour = brandingPrefs.getBoolean(AppIconSplash.KEY_LAUNCHER_FOLLOWS_COLOUR, true)
         )
     }
 

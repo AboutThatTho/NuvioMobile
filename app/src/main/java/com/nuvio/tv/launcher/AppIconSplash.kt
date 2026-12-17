@@ -17,14 +17,14 @@ import org.json.JSONObject
  * The start-up animation in each app icon colour. There is one animation (raw/splash), drawn in the
  * Original colours; the other icon colours only change its logo gradients, listed in
  * raw/splash_palettes.json and swapped in while it plays. The word LAUNCHER is in it twice: white
- * (layer "LAUNCHER", shown by default) and in the icon's colours (layer "LAUNCHER_COLOR", hidden).
+ * (layer "LAUNCHER") and in the icon's colours (layer "LAUNCHER_COLOR", the default).
  */
 object AppIconSplash {
     const val PREFS = "livetv_app_icon"
     const val KEY_LAUNCHER_FOLLOWS_COLOUR = "launcher_follows_icon_color"
 
     fun launcherFollowsColour(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_LAUNCHER_FOLLOWS_COLOUR, false)
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_LAUNCHER_FOLLOWS_COLOUR, true)
 
     /** The colour picked in Appearance > App icon (saved when it is picked). */
     fun selectedOption(context: Context): AppIconOption =
