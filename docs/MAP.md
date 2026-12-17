@@ -20,6 +20,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LocalAdbSetupFactory.kt`: LocalAdbSetupFactory
 - `LoopbackAdbSetup.kt`: LoopbackAdbSetup
 
+## full/tv/updater
+
+- `UpdateInstallRoute.kt`: UpdateInstallRoute, updateInstallRoute()
+
 ## full/tv/updater/ui
 
 - `LauncherUpdateBanner.kt`: LauncherUpdateBanner(), LauncherUpdateBannerHost(), readableNotes()
@@ -884,6 +888,10 @@ shared helpers: `docs/HELPERS.md`.
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
+
+## app/src/test/java/com/nuvio/tv/updater
+
+- `UpdateInstallRouteTest.kt`: UpdateInstallRouteTest
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
