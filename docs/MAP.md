@@ -761,6 +761,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
+- `NuTubeMiniWindow.kt`: NuTubeMiniWindow, NuTubeMiniWindowHost(), NuTubeMiniWindowSettingRow()
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeStart.kt`: NuTubeStart
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
