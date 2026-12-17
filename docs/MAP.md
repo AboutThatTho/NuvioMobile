@@ -596,6 +596,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
+- `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHook(), NuTubeQualityDialog()
 - `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), ControlButton(), SeekOverlayHost()
 - `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
@@ -603,6 +604,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
 - `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
+- `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerOneTubeRefresh.kt`: oneTubeVideoId(), tryOneTubeStreamRefresh(), oneTubeErrorMessage()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
@@ -759,6 +761,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
+- `NuTubeStart.kt`: NuTubeStart
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
 - `OneTubeColors.kt`: OneTubeColors
 - `OneTubeStartupBufferPolicy.kt`: OneTubeStartupBufferPolicy
@@ -775,7 +778,6 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
 - `YouTubeContentRegion.kt`: YouTubeContentRegion
 - `YouTubeLiveBadge.kt`: YouTubeLiveBadge()
-- `YouTubeLoadingGlow.kt`: YouTubeLoadingGlow()
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
@@ -797,7 +799,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), refreshNow(), search(), open(), openChannel(), openPlaylistById(), pushPage(), back(), +4
 - `YouTubeViewModelItems.kt`: toItems(), allowed(), toItem(), resolveBlocking(), lookup(), lookupById()
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
-- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
+- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +12
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
 
 ## playstore/tv/core/launcher
@@ -993,7 +995,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
-- `OneTubeStartupBufferPolicyTest.kt`: OneTubeStartupBufferPolicyTest
 - `OneTubeStreamRefreshTest.kt`: OneTubeStreamRefreshTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
 - `YouTubeAutoCaptionsTest.kt`: YouTubeAutoCaptionsTest
@@ -2579,7 +2580,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuvioNavHost.kt`: youtubePlayerRoute(), NuvioNavHost(), playDownload()
+- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), NuvioNavHost(), playDownload()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()

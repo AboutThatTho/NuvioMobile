@@ -620,22 +620,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             } else {
                 null
             }
-            val loadControl = if (youtubeVod) {
-                // nuTube: YouTube's adaptive streams start on a short buffer, as YouTube's own apps do, rather than
-                // the general player's larger one meant for big single-file streams.
-                effectiveBackBufferDurationMs = 1_500
-                currentBitrateAwareLoadControl = null
-                val startMs = com.nuvio.tv.youtube.OneTubeStartupBufferPolicy.MAX_INITIAL_BUFFER_MS
-                DefaultLoadControl.Builder()
-                    .setBufferDurationsMs(
-                        DefaultLoadControl.DEFAULT_MIN_BUFFER_MS,
-                        DefaultLoadControl.DEFAULT_MAX_BUFFER_MS,
-                        startMs,
-                        DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS
-                    )
-                    .setBackBuffer(effectiveBackBufferDurationMs, /* retainBackBufferFromKeyframe = */ true)
-                    .build()
-            } else if (playerSettings.nuvioPerformanceModeEnabled) {
+            val loadControl = if (youtubeVod) nuTubeLoadControl() else if (playerSettings.nuvioPerformanceModeEnabled) {
                 effectiveBackBufferDurationMs = NuvioExoPlayerPerformanceHelper.backBufferMs
                 currentBitrateAwareLoadControl = null
                 Log.i(

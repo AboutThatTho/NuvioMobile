@@ -76,7 +76,7 @@ internal object NuTubeQualityChoice {
 
 /** Applies the stored quality to each nuTube video once its tracks are known. */
 @Composable
-internal fun NuTubeQualityHook(player: ExoPlayer?) {
+private fun NuTubeQualityHook(player: ExoPlayer?) {
     val context = LocalContext.current
     DisposableEffect(player) {
         if (player == null) return@DisposableEffect onDispose { }
@@ -95,9 +95,18 @@ internal fun NuTubeQualityHook(player: ExoPlayer?) {
     }
 }
 
+/** nuTube's quality in the player: applies the stored choice to each video, and shows the menu while [show]. */
+@Composable
+internal fun NuTubeQualityHost(player: ExoPlayer?, show: Boolean, onDismiss: () -> Unit) {
+    NuTubeQualityHook(player)
+    if (show) {
+        if (player != null) NuTubeQualityDialog(player, onDismiss) else onDismiss()
+    }
+}
+
 /** nuTube's quality menu: Auto, then each quality the video offers. */
 @Composable
-internal fun NuTubeQualityDialog(player: ExoPlayer, onDismiss: () -> Unit) {
+private fun NuTubeQualityDialog(player: ExoPlayer, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val chosen = NuTubeQualityChoice.height(context)
     val playing = NuTubeQualityChoice.current(player)
