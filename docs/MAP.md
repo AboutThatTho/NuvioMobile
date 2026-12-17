@@ -400,7 +400,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicComponents.kt`: musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, MusicArtwork(), MusicCard(), MusicShelfRow(), +12
 - `MusicCurator.kt`: MusicCuratedMix, MusicCuratedFeed, MusicRelease, MusicRelatedArtist, MusicCuration, MusicCurator
 - `MusicDetailScreen.kt`: MusicDetailScreen()
-- `MusicDiscoverScreen.kt`: MusicDiscoverScreen()
 - `MusicDownloadService.kt`: MusicDownloadService
 - `MusicDownloads.kt`: MusicDownloadStatus, MusicDownloadItem, MusicDownloadsState, MusicDownloads
 - `MusicDownloadsScreen.kt`: MusicDownloadsScreen(), formatDownloadBytes()
@@ -410,7 +409,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicEmbySetupDialog.kt`: EmbyMusicSetupDialog()
 - `MusicEqualizer.kt`: MusicEqualizer
 - `MusicEqualizerRenderersFactory.kt`: MusicEqualizerRenderersFactory
-- `MusicExploreScreen.kt`: MusicExploreScreen()
 - `MusicFeedCache.kt`: CachedMusicFeed, MusicFeedCache
 - `MusicFilters.kt`: MusicFilters
 - `MusicGeminiCache.kt`: MusicGeminiCache
@@ -436,9 +434,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLyricsViewModel.kt`: MusicLyricsViewModel
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoodCovers.kt`: MusicMoodCovers
+- `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNavidrome.kt`: NavidromeConfig, NavidromeAlbum, NavidromePlaylist, NavidromeAlbumDetail, NavidromePlaylistDetail, MusicNavidrome, MusicNavidromeSync
 - `MusicNavidromeScreen.kt`: MusicNavidromeScreen()
 - `MusicNavidromeSetup.kt`: NavidromeSetupState, MusicNavidromeSetup
+- `MusicNewScreen.kt`: MusicNewScreen(), MusicLayoutShelf(), MusicLoadingLine()
 - `MusicNowPlayingCard.kt`: MusicNowPlayingCard(), MusicTopBarReserveWithCard, MusicTopBarReserve
 - `MusicNowPlayingScreen.kt`: MusicNowPlayingScreen()
 - `MusicPartyScreen.kt`: MusicPartyScreen()
@@ -449,6 +449,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPlaybackService.kt`: MusicPlaybackService
 - `MusicPlayer.kt`: RepeatMode, QueueAddResult, MusicPlayer
 - `MusicQueueStore.kt`: RestoredMusicQueue, MusicQueueStore
+- `MusicRadioScreen.kt`: MusicRadioScreen()
 - `MusicScreen.kt`: MusicScreen(), NowPlayingChip()
 - `MusicScrobbler.kt`: LastFmConfig, MusicScrobbler
 - `MusicSearchScreen.kt`: MusicSearchScreen()
@@ -463,6 +464,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyWebSync.kt`: SpotifyWebSyncState, MusicSpotifyWebSync
 - `MusicStreamRecovery.kt`: MusicStreamRecovery
 - `MusicStreamResolver.kt`: ResolvedMusicStream, MusicStreamResolver
+- `MusicTiles.kt`: MusicPageHeader(), rememberArtTint(), MusicTallCard(), MusicTallCardRow(), MusicCompactRow(), MusicCompactGrid(), MusicMixTile()
 - `MusicVideoPlayerScreen.kt`: MusicVideoPlayerScreen()
 - `MusicViewModel.kt`: MusicTab, MusicHomeState, MusicSearchState, MusicDetailState, MusicExploreState, MusicAccountLibraryState, MusicUiState, MusicViewModel
 - `MusicWebDav.kt`: WebDavEntry, WebDavConfig, MusicWebDav
