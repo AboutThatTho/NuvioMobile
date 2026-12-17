@@ -119,6 +119,13 @@ object PhoneChatServer {
                     com.nuvio.tv.thor.media.AnimeData.token = token.ifBlank { null }
                     respond(200, "application/json", JSONObject().put("ok", true).toString())
                 }
+                path == "/dose" && method == "GET" -> respond(200, "text/html; charset=utf-8", DOSE_PAGE)
+                path == "/api/dose/key" && method == "POST" -> {
+                    val k = runCatching { JSONObject(body).optString("key") }.getOrDefault("").trim()
+                    val ok = k.isEmpty() || Regex("^[A-Za-z0-9._-]{20,200}$").matches(k)
+                    if (ok) com.nuvio.tv.thor.dose.DoseData.aiKey = k.ifBlank { null }
+                    respond(200, "application/json", JSONObject().put("ok", ok).toString())
+                }
                 path.startsWith("/nuvitar/") && method == "GET" -> {
                     // The Nuvitar models (and their catalog), straight from the app's assets.
                     val file = path.removePrefix("/nuvitar/")
@@ -195,6 +202,26 @@ const k=new URLSearchParams(location.search).get('k');
 document.getElementById('s').onclick=async()=>{const t=document.getElementById('t').value.trim();
 const r=await fetch('/api/anime/token?k='+k,{method:'POST',body:JSON.stringify({token:t})}).then(r=>r.json()).catch(()=>({ok:false}));
 document.getElementById('msg').textContent=r.ok?(t?'Saved. Open Anime on the TV again.':'Removed.'):'Couldn\'t reach the TV.'};
+</script></body></html>"""
+
+    private val DOSE_PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Daily Dose: AI rows</title>
+<style>body{margin:0;background:#0e1014;color:#fff;font:16px/1.45 -apple-system,system-ui,sans-serif;padding:22px}
+h1{font-size:21px;margin:0 0 8px}p{color:#b4bac4}ol{color:#b4bac4;padding-left:20px}a{color:#f5c451}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid #333;background:#1a1d24;color:#fff;margin:10px 0}
+button{font:inherit;border:0;border-radius:999px;padding:12px 18px;background:#f5c451;color:#1a1300;font-weight:700;width:100%;margin-top:6px}
+button.quiet{background:#1a1d24;color:#fff}#msg{margin-top:12px;color:#f5c451}</style></head><body>
+<h1>AI rows for Your Daily Dose</h1>
+<p>Optional. With a free Gemini key, a few of each day's rows are invented by AI from a short summary of your taste. Your key stays on your TV.</p>
+<ol><li>Open <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a> and create a key</li><li>Paste it here</li></ol>
+<input id="t" placeholder="Gemini API key" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="s">Save to my TV</button><button id="r" class="quiet">Remove the key</button><div id="msg"></div>
+<script>
+const k=new URLSearchParams(location.search).get('k');
+async function send(key){const r=await fetch('/api/dose/key?k='+k,{method:'POST',body:JSON.stringify({key})}).then(r=>r.json()).catch(()=>({ok:false}));
+document.getElementById('msg').textContent=r.ok?(key?'Saved. Press Done on the TV; today\'s rows will include AI picks.':'Removed. Daily Dose carries on without AI.'):(key?'That doesn\'t look like a key. Copy it again from AI Studio.':'Couldn\'t reach the TV.')}
+document.getElementById('s').onclick=()=>send(document.getElementById('t').value.trim());
+document.getElementById('r').onclick=()=>send('');
 </script></body></html>"""
 
     private val LIVE_PAGE = """<!DOCTYPE html>

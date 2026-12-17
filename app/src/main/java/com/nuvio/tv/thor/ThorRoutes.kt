@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.SportsFootball
+import androidx.compose.material.icons.filled.Today
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,7 +28,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.LocalRootContentInset
 
-/** Nuvio TV Thor's own sections in the sidebar: Live TV, Sports, Anime, Radio and your Nuvitar. */
+/** Nuvio TV Thor's own sections in the sidebar: Daily Dose, Live TV, Sports, Anime, Radio, your Nuvitar and Thor Link. */
 object ThorRoutes {
     const val LIVE = "thor_live"
     const val SPORTS = "thor_sports"
@@ -35,11 +36,13 @@ object ThorRoutes {
     const val ANIME = "thor_anime"
     const val RADIO = "thor_radio"
     const val LINK = "thor_link"
+    const val DOSE = "thor_dose"
 
-    val roots = listOf(LIVE, SPORTS, ANIME, RADIO, AVATAR, LINK)
+    val roots = listOf(DOSE, LIVE, SPORTS, ANIME, RADIO, AVATAR, LINK)
 
     /** Right after Home. */
     fun topItems(): List<DrawerItem> = listOf(
+        DrawerItem(route = DOSE, label = "Daily Dose", icon = Icons.Default.Today),
         DrawerItem(route = LIVE, label = "Live TV", icon = Icons.Default.LiveTv),
         DrawerItem(route = SPORTS, label = "Sports", icon = Icons.Default.SportsFootball),
         DrawerItem(route = ANIME, label = "Anime", icon = Icons.Default.AutoAwesome),
@@ -58,6 +61,7 @@ object ThorRoutes {
         composable(AVATAR) { Root { AvatarHome() } }
         composable(ANIME) { Root { com.nuvio.tv.thor.media.AnimeScreen(nav) } }
         composable(RADIO) { Root { com.nuvio.tv.thor.media.RadioScreen() } }
+        composable(DOSE) { Root { com.nuvio.tv.thor.dose.DoseScreen(nav) } }
         composable(LINK) { Root { com.nuvio.tv.thor.link.ThorLinkScreen() } }
     }
 

@@ -120,6 +120,7 @@ object ThorLinkTv {
         com.nuvio.tv.thor.avatar.NuvitarSync.start(application)
         com.nuvio.tv.thor.media.RadioTv.init(application)
         com.nuvio.tv.thor.media.AnimeData.init(application)
+        com.nuvio.tv.thor.dose.DoseData.init(application)
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) { anyActivity = WeakReference(activity) }
             override fun onActivityStarted(activity: Activity) = Unit

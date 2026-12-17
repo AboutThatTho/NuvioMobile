@@ -109,12 +109,14 @@ jobs:
         run: |
           grep -E "^e: |error:|What went wrong|FAILED|AssertionError" -A3 build.log | head -100 || true
 
-      - name: Test Thor Link (one player, sessions, tickets, pairing)
+      - name: Test Thor Link and Your Daily Dose
         # The shared rules run on a plain JVM with Gradle's own Kotlin compiler; a failure stops the release.
         run: |
           chmod +x .github/thor-link-test/run.sh
           .github/thor-link-test/run.sh app/src/main/java/com/nuvio/thorlink/ThorLinkCore.kt \
-            app/src/test/java/com/nuvio/thorlink/ThorLinkCoreTest.kt
+            app/src/test/java/com/nuvio/thorlink/ThorLinkCoreTest.kt \
+            app/src/main/java/com/nuvio/dailydose/DailyDoseCore.kt \
+            app/src/test/java/com/nuvio/dailydose/DailyDoseCoreTest.kt
 
       - name: Collect the APKs
         run: |
