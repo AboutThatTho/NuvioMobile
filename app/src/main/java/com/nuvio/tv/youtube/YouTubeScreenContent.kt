@@ -95,10 +95,6 @@ internal fun Content(
     onPlay: (YtItem) -> Unit,
     onSignIn: () -> Unit,
     onCancelSignIn: () -> Unit,
-    showAccounts: Boolean,
-    onSelectAccount: (Int) -> Unit,
-    onAddAccount: () -> Unit,
-    onSignOut: () -> Unit,
     pageStartInset: androidx.compose.ui.unit.Dp,
     pageEndInset: androidx.compose.ui.unit.Dp,
     tabsFocus: FocusRequester? = null,
@@ -145,8 +141,6 @@ internal fun Content(
         ?: if (state.grid.isNotEmpty()) 0 else -1
     when {
         account.code != null -> SignInPanel(account, onCancelSignIn)
-
-        showAccounts -> AccountsPanel(account, onSelectAccount, onAddAccount, onSignOut)
 
         state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }

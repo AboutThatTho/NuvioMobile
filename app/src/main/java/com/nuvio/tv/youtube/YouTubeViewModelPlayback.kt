@@ -207,47 +207,6 @@ internal fun YouTubeViewModel.seedResume(item: YtItem) {
     if (com.nuvio.tv.livetv.record.RecordingResume.load(context, contentId) != null) return
     com.nuvio.tv.livetv.record.RecordingResume.save(context, contentId, durationMs * item.percentWatched / 100, durationMs)
 }
-fun YouTubeViewModel.activate(item: YtItem, from: List<YtItem>, onReady: (YtPlayable) -> Unit) {
-    if (item.kind != YtKind.VIDEO) {
-        open(item)
-        return
-    }
-    val id = item.videoId ?: return
-    val pressedAt = android.os.SystemClock.elapsedRealtime()
-    Log.i(TAG, "activate video=$id title=${item.title}")
-    // A second press while this video is already being looked up is the same request, not a new one.
-    // Checking the marker rather than the cache also covers the gap before the lookup is launched.
-    if (_resolving.value == id) return
-    // Drop a lookahead started for another card so this video isn't stuck behind it.
-    if (prefetchLookupId != id) cancelPrefetchLookup()
-    seedResume(item)
-    // What was on screen with it becomes the list that plays on from here.
-    queue = from.filter { it.kind == YtKind.VIDEO }
-    played.clear()
-    prefetchJob?.cancel()
-    _resolving.value = id
-    viewModelScope.launch {
-        try {
-            val cachedBefore = resolved[id]?.isFresh == true
-            val result = lookup(item).await()
-            Log.i(TAG, "timing lookup video=$id ms=${android.os.SystemClock.elapsedRealtime() - pressedAt} " +
-                "cached=$cachedBefore ok=${result.isSuccess}")
-            // Another card was picked while this one was still looking up, so this one is stale.
-            if (_resolving.value != id) return@launch
-            result.fold(
-                onSuccess = {
-                    lastPlayedVideoId = item.videoId
-                    rememberPlayed(item)
-                    Log.i(TAG, "timing ready video=$id totalMs=${android.os.SystemClock.elapsedRealtime() - pressedAt}")
-                    onReady(it)
-                },
-                onFailure = { _error.value = it.message ?: text(R.string.onetube_play_failed) }
-            )
-        } finally {
-            if (_resolving.value == id) _resolving.value = null
-        }
-    }
-}
 /**
  * Opens [item] in the player at once, as SmartTube does, while its stream is looked up ([NuTubeStart]). Channels and
  * playlists open as pages. [onOpen] opens the player for the video.

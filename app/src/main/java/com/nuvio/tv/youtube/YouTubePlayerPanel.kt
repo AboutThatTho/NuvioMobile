@@ -1,8 +1,10 @@
 package com.nuvio.tv.youtube
 
 import androidx.activity.compose.BackHandler
-import com.nuvio.tv.ui.components.GlassBackdropLayer
-import com.nuvio.tv.ui.components.rememberGlassBackdrop
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -29,7 +31,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,7 +48,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -66,15 +66,14 @@ import com.nuvio.tv.R
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
-/** The sheet's corners. */
-private val SheetShape = RoundedCornerShape(28.dp)
-
-/** Liquid glass: a see-through dark fill, a little lighter toward the top, with a bright rim. */
-private val GlassFill = Brush.verticalGradient(listOf(Color(0xD92A2A33), Color(0xE6101014)))
-private val GlassRim = Brush.verticalGradient(listOf(Color(0x99FFFFFF), Color(0x1AFFFFFF)))
-
-private val RowBg = OneTubeColors.Card
-private val Accent = OneTubeColors.Red
+// Drawn as Nuvio draws its player side panels (ChaptersSidePanel): an elevated panel, Nuvio cards, the focus ring.
+private val RowBg: Color @Composable get() = NuvioTheme.colors.BackgroundCard
+private val RowFocusedBg: Color @Composable get() = NuvioTheme.colors.FocusBackground
+private val TextMain: Color @Composable get() = NuvioTheme.colors.TextPrimary
+private val TextMuted: Color @Composable get() = NuvioTheme.colors.TextSecondary
+private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(NuvioTheme.radii.xl)
+@Composable private fun focusBorder(focused: Boolean): BorderStroke =
+    if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
 
 /** One row in the panel's lists. */
 private class PanelEntry(
@@ -114,7 +113,6 @@ fun BoxScope.YouTubePlayerPanel(
 ) {
     val state by viewModel.state.collectAsState()
     // Frosted copy of the video behind the panel, taken once when it opens.
-    val backdrop = rememberGlassBackdrop()
     var mode by remember(videoId, startWithRecommendations, startInComments, startInPlaylists) {
         mutableStateOf(
             when {
@@ -150,21 +148,20 @@ fun BoxScope.YouTubePlayerPanel(
     BackHandler { goBack() }
 
     val panelLayout = if (mode == PanelMode.HOME) {
-        // Sized to its content at the bottom, so the video stays visible above it with no empty glass below the cards.
-        Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 32.dp, end = 32.dp, bottom = 24.dp)
+        // Sized to its content at the bottom, so the video stays visible above it.
+        Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, topEnd = NuvioTheme.spacing.lg))
     } else {
-        // A glass panel on the right, so the video stays visible on the left.
+        // Nuvio's side panel on the right, so the video stays visible on the left.
         Modifier
             .align(Alignment.CenterEnd)
-            .fillMaxHeight(0.86f)
-            .width(460.dp)
-            .padding(end = 32.dp, top = 24.dp, bottom = 24.dp)
+            .fillMaxHeight()
+            .width(520.dp)
+            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
     }
     Box(
         panelLayout
-            .clip(SheetShape)
-            .background(GlassFill)
-            .border(1.dp, GlassRim, SheetShape)
+            .background(NuvioTheme.colors.BackgroundElevated)
             // Taking Back on the panel itself, before the activity's back dispatcher, is what makes
             // one press move one level while the panel has the remote.
             .onPreviewKeyEvent { e ->
@@ -175,7 +172,6 @@ fun BoxScope.YouTubePlayerPanel(
                 true
             }
     ) {
-        GlassBackdropLayer(backdrop)
         if (mode == PanelMode.HOME) {
             val info = state.info
             // One fluid move: the page rises from below while the video and its controls scroll up.
@@ -206,14 +202,7 @@ fun BoxScope.YouTubePlayerPanel(
                     Modifier
                         .fillMaxWidth()
                         // Fades in from the video above, so the list reads as a continuation of the page.
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color(0x00111114), Color(0xEB111114), Color(0xFF111114)),
-                                startY = 0f,
-                                endY = 260f
-                            )
-                        )
-                        .padding(horizontal = 24.dp, vertical = 20.dp)
+                        .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.lg)
                 ) {
                     // A hairline above the list: Up from its top row lands here, which returns to the video.
                     Box(
@@ -244,29 +233,20 @@ fun BoxScope.YouTubePlayerPanel(
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.fillMaxSize().padding(NuvioTheme.spacing.xl), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                 val info = state.info
-                // The sheet's grab handle.
-                Box(
-                    Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .width(44.dp)
-                        .height(5.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(Color.White.copy(alpha = 0.35f))
-                )
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
             when (mode) {
-                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain)
                 PanelMode.REPLIES -> {
-                    Text(stringResource(R.string.onetube_replies), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
                     replyingTo?.let {
                         Text(
                             "${it.author}: ${it.text}",
-                            color = Color.Gray, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis
+                            style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 2, overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -279,7 +259,7 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.REPLIES -> state.repliesLoading && state.replies.isEmpty()
             }
             if (busy) {
-                Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { CircularProgressIndicator(color = Accent) }
+                Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { LoadingIndicator() }
             }
 
             val entries: List<PanelEntry> = when (mode) {
@@ -350,7 +330,7 @@ fun BoxScope.YouTubePlayerPanel(
                         PanelMode.COMMENTS -> stringResource(R.string.onetube_no_comments)
                         PanelMode.REPLIES -> stringResource(R.string.onetube_no_replies)
                     },
-                    color = Color.Gray, fontSize = 14.sp
+                    style = MaterialTheme.typography.bodyMedium, color = TextMuted
                 )
             }
 
@@ -382,12 +362,12 @@ fun BoxScope.YouTubePlayerPanel(
             }
 
             state.message?.let {
-                Text(it, color = Color(0xFFFFC107), fontSize = 13.sp)
+                Text(it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.Warning)
             }
             if (mode == PanelMode.COMMENTS && entries.isNotEmpty()) {
                 Text(
                     if (state.signedIn) stringResource(com.nuvio.tv.mobile.touchHint(R.string.onetube_hold_ok_like, R.string.onetube_hold_like_touch)) else stringResource(R.string.onetube_sign_in_like_comments),
-                    color = Color.Gray, fontSize = 12.sp
+                    style = MaterialTheme.typography.bodySmall, color = TextMuted
                 )
             }
             }
@@ -412,14 +392,13 @@ private fun RecommendationsContent(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 text = title.ifBlank { stringResource(R.string.onetube_up_next) },
-                color = Color.White,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineSmall,
+                color = TextMain,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            Text(stringResource(R.string.onetube_back_return), color = Color.Gray, fontSize = 12.sp)
+            Text(stringResource(R.string.onetube_back_return), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
 
         LazyColumn(
@@ -428,7 +407,7 @@ private fun RecommendationsContent(
         ) {
             if (chapters.isNotEmpty()) {
                 item {
-                    Text(stringResource(R.string.onetube_chapters), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.onetube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
                 }
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -449,12 +428,12 @@ private fun RecommendationsContent(
             }
 
             item {
-                Text(stringResource(R.string.onetube_related_suggestions), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.onetube_related_suggestions), style = MaterialTheme.typography.titleSmall, color = TextMain)
             }
             if (related.isEmpty() && loading) {
-                item { Text(stringResource(R.string.onetube_loading_recommendations), color = Color.Gray, fontSize = 13.sp) }
+                item { Text(stringResource(R.string.onetube_loading_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else if (related.isEmpty()) {
-                item { Text(stringResource(R.string.onetube_no_recommendations), color = Color.Gray, fontSize = 13.sp) }
+                item { Text(stringResource(R.string.onetube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else {
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -517,9 +496,9 @@ private fun RecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(RowBg)
-            .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .clip(RowShape)
+            .background(if (focused) RowFocusedBg else RowBg)
+            .border(focusBorder(focused), RowShape)
             // The focused card grows a little, so it's clear where the remote is.
             .graphicsLayer {
                 val scale = if (focused) 1.06f else 1f
@@ -534,7 +513,7 @@ private fun RecommendationCard(
             Modifier
                 .fillMaxWidth()
                 .height(92.dp)
-                .background(Color(0xFF303034))
+                .background(NuvioTheme.colors.SurfaceVariant)
         ) {
             if (!thumbnail.isNullOrBlank()) {
                 AsyncImage(
@@ -554,9 +533,9 @@ private fun RecommendationCard(
             }
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp)) {
-            Text(title, color = Color.White, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (detail.isNotBlank() && !detail.matches(Regex("\\d+:\\d{2}(:\\d{2})?"))) {
-                Text(detail, color = Color.Gray, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -588,9 +567,9 @@ private fun ChannelRecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(RowBg)
-            .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .clip(RowShape)
+            .background(if (focused) RowFocusedBg else RowBg)
+            .border(focusBorder(focused), RowShape)
             // The focused card grows a little, so it's clear where the remote is.
             .graphicsLayer {
                 val scale = if (focused) 1.06f else 1f
@@ -605,7 +584,7 @@ private fun ChannelRecommendationCard(
             Modifier
                 .fillMaxWidth()
                 .height(92.dp)
-                .background(Color(0xFF303034))
+                .background(NuvioTheme.colors.SurfaceVariant)
         ) {
             if (!channel.thumbnail.isNullOrBlank()) {
                 AsyncImage(
@@ -629,10 +608,10 @@ private fun ChannelRecommendationCard(
             )
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp)) {
-            Text(channel.title, color = Color.White, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(channel.title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val detail = channel.author ?: channel.meta
             if (!detail.isNullOrBlank()) {
-                Text(detail, color = Color.Gray, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -653,26 +632,25 @@ private fun SortBar(sort: Int, focused: Boolean) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .clip(RowShape)
+            .border(focusBorder(focused), RowShape)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(stringResource(R.string.onetube_sort_by), color = Color.Gray, fontSize = 13.sp)
+        Text(stringResource(R.string.onetube_sort_by), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         listOf(stringResource(R.string.onetube_top), stringResource(R.string.onetube_newest)).forEachIndexed { index, label ->
             Text(
                 label,
-                color = Color.White,
-                fontSize = 14.sp,
-                fontWeight = if (index == sort) FontWeight.Bold else FontWeight.Normal,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (index == sort) NuvioTheme.colors.OnSecondary else TextMain,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(if (index == sort) Accent else RowBg)
+                    .clip(RoundedCornerShape(NuvioTheme.radii.xl))
+                    .background(if (index == sort) NuvioTheme.colors.Secondary else RowBg)
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
-        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), color = Color.Gray, fontSize = 11.sp)
+        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), style = MaterialTheme.typography.bodySmall, color = TextMuted)
     }
 }
 
@@ -783,10 +761,10 @@ private fun NavigableList(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (isSelected) OneTubeColors.CardSelected else RowBg)
-                        .border(2.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
-                        .padding(8.dp),
+                        .clip(RowShape)
+                        .background(if (isSelected) RowFocusedBg else RowBg)
+                        .border(focusBorder(isSelected), RowShape)
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -798,8 +776,8 @@ private fun NavigableList(
                             modifier = Modifier
                                 .width(124.dp)
                                 .height(70.dp)
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFF303034))
+                                .clip(RoundedCornerShape(NuvioTheme.radii.md))
+                                .background(NuvioTheme.colors.SurfaceVariant)
                         )
                     }
                     Column(
@@ -807,12 +785,12 @@ private fun NavigableList(
                             .weight(1f)
                             .padding(horizontal = if (entry.thumbnail.isNullOrBlank()) 6.dp else 0.dp, vertical = 3.dp)
                     ) {
-                        Text(entry.title, color = Color.White, fontSize = 15.sp, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
+                        Text(entry.title, style = MaterialTheme.typography.bodyLarge, color = TextMain, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
                         if (!entry.detail.isNullOrBlank()) {
-                            Text(entry.detail, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(entry.detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         if (!entry.extraDetail.isNullOrBlank()) {
-                            Text(entry.extraDetail, color = Color.Gray, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(entry.extraDetail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

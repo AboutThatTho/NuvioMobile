@@ -180,8 +180,6 @@
     <string name="onetube_settings_sign_out">"Sign Out"</string>
     <string name="onetube_settings_removes_the_account_from_this_device">"Removes the account from this device"</string>
     <string name="onetube_settings_sign_in">"Sign In"</string>
-    <string name="onetube_settings_clock">"Clock"</string>
-    <string name="onetube_settings_show_the_time_in_the_onetube_header">"Show the time in the nuTube header"</string>
     <string name="onetube_settings_thumbnail_previews">"Thumbnail Previews"</string>
     <string name="onetube_settings_play_a_preview_when_you_pause_on_a">"Play a preview when you pause on a nuTube video"</string>
     <string name="onetube_settings_thumbnail_previews_play_with_sound">"Thumbnail Previews Play with Sound"</string>
@@ -240,4 +238,8 @@
     <string name="onetube_quality">Video Quality</string>
     <string name="onetube_quality_subtitle">Kept for every video until you change it</string>
     <string name="onetube_quality_auto">Auto</string>
+    <string name="onetube_settings_in_use">In use</string>
+    <string name="onetube_repeat_next">Play the Next Video</string>
+    <string name="onetube_repeat_one">Repeat This Video</string>
+    <string name="onetube_repeat_stop">Stop After This Video</string>
 </resources>

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material.icons.filled.Close
@@ -148,7 +149,7 @@ internal fun PlayerControlsOverlay(
     onYouTubeChat: (() -> Unit)?,
     youtubeChatOn: Boolean,
     onYouTubeLoop: (() -> Unit)?,
-    youtubeLoopOn: Boolean,
+    youtubeRepeat: com.nuvio.tv.youtube.NuTubeRepeat,
     /** nuTube's quality menu (null while a live stream is on). */
     onYouTubeQuality: (() -> Unit)? = null,
     onYouTubePrevious: (() -> Unit)?,
@@ -428,11 +429,22 @@ internal fun PlayerControlsOverlay(
                             )
                         }
                         onYouTubeLoop?.let { loop ->
+                            // Steps through Play Next, Repeat This Video and Stop After This Video, as SmartTube's does.
                             ControlButton(
-                                icon = if (youtubeLoopOn) Icons.Default.RepeatOne else Icons.Default.Repeat,
-                                contentDescription = if (youtubeLoopOn) "Stop looping" else "Loop this video",
+                                icon = when (youtubeRepeat) {
+                                    com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> Icons.Default.Repeat
+                                    com.nuvio.tv.youtube.NuTubeRepeat.ONE -> Icons.Default.RepeatOne
+                                    com.nuvio.tv.youtube.NuTubeRepeat.STOP -> Icons.Default.StopCircle
+                                },
+                                contentDescription = stringResource(
+                                    when (youtubeRepeat) {
+                                        com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> R.string.onetube_repeat_next
+                                        com.nuvio.tv.youtube.NuTubeRepeat.ONE -> R.string.onetube_repeat_one
+                                        com.nuvio.tv.youtube.NuTubeRepeat.STOP -> R.string.onetube_repeat_stop
+                                    }
+                                ),
                                 onClick = loop, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
-                                contentColor = if (youtubeLoopOn) Color(0xFFFF4D6A) else Color.White
+                                contentColor = if (youtubeRepeat == com.nuvio.tv.youtube.NuTubeRepeat.NEXT) Color.White else NuvioTheme.colors.Secondary
                             )
                         }
                         onYouTubeChat?.let { chat ->
@@ -648,7 +660,7 @@ internal fun PlayerControlsOverlay(
                             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            ControlButton(
+                            if (!showYouTubeButton) ControlButton( // nuTube shows Speed with its own buttons
                                 icon = Icons.Default.Speed,
                                 contentDescription = stringResource(R.string.cd_playback_speed),
                                 onClick = {
@@ -688,7 +700,7 @@ internal fun PlayerControlsOverlay(
                                 onDownKey = onHideControls,
                                 onFocused = onResetHideTimer
                             )
-                            ControlButton(
+                            if (!showYouTubeButton) ControlButton( // nuTube plays on one engine: nothing to switch
                                 icon = Icons.Default.SwapHoriz,
                                 contentDescription = stringResource(R.string.cd_switch_player_engine),
                                 onClick = { showEngineSwitchConfirm = true },

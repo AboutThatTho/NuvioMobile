@@ -82,7 +82,6 @@ internal fun YouTubeSettingsContent(
     var contentRegion by remember { mutableStateOf(YouTubeSettings.contentRegion(context)) }
     var showContentRegion by remember { mutableStateOf(false) }
     var posterColumns by remember { mutableStateOf(YouTubeSettings.posterColumns(context)) }
-    var clockOn by remember { mutableStateOf(YouTubeSettings.showClock(context)) }
     var continueWatchingHome by remember { mutableStateOf(YouTubeSettings.continueWatchingOnHome(context)) }
 
     Column(
@@ -124,6 +123,20 @@ internal fun YouTubeSettingsContent(
                         onClick = {},
                         enabled = false
                     )
+                    // The account's profiles (and other signed-in accounts): pick the one nuTube and Music use.
+                    if (state.accounts.size > 1) state.accounts.forEach { a ->
+                        SettingsActionRow(
+                            title = a.name,
+                            subtitle = a.detail,
+                            value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
+                            onClick = { viewModel.selectAccount(a.id) }
+                        )
+                    }
+                    SettingsActionRow(
+                        title = stringResource(R.string.onetube_add_account),
+                        subtitle = null,
+                        onClick = viewModel::startSignIn
+                    )
                     SettingsActionRow(
                         title = stringResource(R.string.onetube_settings_sign_out),
                         subtitle = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
@@ -145,15 +158,6 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_header)) {
-            SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_clock),
-                subtitle = stringResource(R.string.onetube_settings_show_the_time_in_the_onetube_header),
-                checked = clockOn,
-                onToggle = {
-                    clockOn = !clockOn
-                    YouTubeSettings.setShowClock(context, clockOn)
-                }
-            )
             SettingsToggleRow(
                 title = stringResource(R.string.youtube_settings_continue_watching_on_home),
                 subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),

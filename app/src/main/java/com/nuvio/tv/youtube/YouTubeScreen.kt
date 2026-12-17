@@ -138,7 +138,6 @@ fun YouTubeScreen(
     // Signing in happens on this page: the code shows here and the tab reloads when it's approved.
     val account by accountViewModel.state.collectAsState()
     var signInStarted by remember { mutableStateOf(false) }
-    var showAccounts by remember { mutableStateOf(false) }
     var suggestionsOpen by remember { mutableStateOf(false) }
     val suggestions by viewModel.suggestions.collectAsState()
     val firstSuggestion = remember { FocusRequester() }
@@ -258,7 +257,7 @@ fun YouTubeScreen(
     }
 
     // Back goes up from a channel, playlist or search before it leaves the page.
-    BackHandler(enabled = state.subTitle == null && !showAccounts && !suggestionsOpen && !sidebarExpanded) { openNuvioSidebar() }
+    BackHandler(enabled = state.subTitle == null && !suggestionsOpen && !sidebarExpanded) { openNuvioSidebar() }
     BackHandler(enabled = state.subTitle != null) {
         viewModel.back()
         // Put focus back on the tab strip so Down can enter the restored feed. Without this,
@@ -266,10 +265,9 @@ fun YouTubeScreen(
         headerHidden = false
         focusHeaderAfterBack = true
     }
-    BackHandler(enabled = showAccounts) { showAccounts = false }
     BackHandler(enabled = suggestionsOpen) { suggestionsOpen = false }
     BackHandler(
-        enabled = headerHidden && state.subTitle == null && !showAccounts &&
+        enabled = headerHidden && state.subTitle == null &&
             !suggestionsOpen && !sidebarExpanded
     ) {
         headerHidden = false
@@ -303,15 +301,11 @@ fun YouTubeScreen(
         ) {
             Column {
                 Box(Modifier.fillMaxWidth().height(64.dp)) {
-                    // Clock on the far left, when it's on in Settings.
-                    if (YouTubeSettings.showClock(appContext) && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No clock on a phone
-                        HeaderClock(Modifier.align(Alignment.CenterStart))
-                    }
-                    // The page name sits dead centre, whatever is either side.
+                    // The nuTube logo (or a channel's or playlist's name) on the left; search and settings on the right.
                     Row(
                         Modifier
-                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // At the start on a phone
-                            .widthIn(max = if (searchExpanded) 220.dp else 320.dp),
+                            .align(Alignment.CenterStart)
+                            .widthIn(max = 560.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -333,18 +327,13 @@ fun YouTubeScreen(
                             )
                         }
                     }
-                    // Search, settings and the account, together at the end.
+                    // Search and settings, round, at the end.
                     Row(
                         Modifier.align(Alignment.CenterEnd),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         if (!searchExpanded) {
-                            // Reloads this page now, with the newest uploads from the subscriptions.
-                            // Down goes to the tab you're on, like the other header buttons (it fell to the nearest tab, News).
-                            IconChip(Icons.Default.Refresh, stringResource(R.string.onetube_refresh), downFocusRequester = headerDownFocus) {
-                                viewModel.refreshNow()
-                            }
                             IconChip(
                                 Icons.Default.Search,
                                 stringResource(R.string.onetube_search),
@@ -522,25 +511,6 @@ fun YouTubeScreen(
                             collapseSearch()
                             onOpenSettings()
                         }
-                        // While the search box is open it takes the room the account chip would
-                        // use, so the centred title never collides with the controls.
-                        if (!searchExpanded) {
-                            AccountChip(
-                                label = when {
-                                    account.signedIn -> account.accountName ?: stringResource(R.string.onetube_account)
-                                    !account.checked -> stringResource(R.string.onetube_account)
-                                    else -> stringResource(R.string.onetube_sign_in)
-                                },
-                                signedIn = account.signedIn,
-                                downFocusRequester = headerDownFocus
-                            ) {
-                                if (account.signedIn) showAccounts = !showAccounts
-                                else {
-                                    signInStarted = true
-                                    accountViewModel.startSignIn()
-                                }
-                            }
-                        }
                     }
                 }
 
@@ -614,12 +584,12 @@ fun YouTubeScreen(
         }
 
         error?.let {
-            Text(it, color = YtRed, modifier = Modifier.padding(bottom = 8.dp).clickable { viewModel.clearError() })
+            Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(bottom = 8.dp).clickable { viewModel.clearError() })
         }
 
         // A failed sign-in used to be silent: the code screen closed and nothing said why.
         account.error?.let {
-            Text(it, color = YtRed, modifier = Modifier.padding(bottom = 8.dp))
+            Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(bottom = 8.dp))
         }
 
         if (suggestionsOpen && suggestions.isNotEmpty()) {
@@ -656,20 +626,6 @@ fun YouTubeScreen(
             onCancelSignIn = {
                 signInStarted = false
                 accountViewModel.cancelSignIn()
-            },
-            showAccounts = showAccounts,
-            onSelectAccount = { id ->
-                showAccounts = false
-                accountViewModel.selectAccount(id) { viewModel.selectTab(state.tab) }
-            },
-            onAddAccount = {
-                showAccounts = false
-                signInStarted = true
-                accountViewModel.startSignIn()
-            },
-            onSignOut = {
-                showAccounts = false
-                accountViewModel.signOut { viewModel.selectTab(state.tab) }
             },
             // Up from the first row should land on the tab that's actually selected, not
             // whichever tab happens to sit under the card by geometry. A channel or playlist

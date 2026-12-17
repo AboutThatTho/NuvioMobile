@@ -91,7 +91,7 @@ import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import com.nuvio.tv.youtube.activate
+import com.nuvio.tv.youtube.start
 import com.nuvio.tv.youtube.openChannel
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.playNext
@@ -356,7 +356,9 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
 
         // Live chat on or off, and the OK press that has just answered the "skip?" card.
         val chatOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-        val loopOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val repeat = androidx.compose.runtime.remember {
+            androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.NuTubeRepeat.initial(playerContext))
+        }
         // The chat's look, and the settings panel that changes it while the chat is on screen.
         val chatAppearance = androidx.compose.runtime.remember {
             androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.loadChatAppearance(playerContext))
@@ -392,10 +394,14 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                 }
             },
             youtubeChatOn = chatOn.value,
-            youtubeLoopOn = loopOn.value,
+            youtubeRepeat = repeat.value,
             onYouTubeLoop = if (upNextVideoId != null) ({
-                loopOn.value = !loopOn.value
-                upNextPlayerVm.setRepeatOne(loopOn.value)
+                repeat.value = repeat.value.next()
+                upNextPlayerVm.setRepeatOne(repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE)
+                // Play Next and Stop After are the Autoplay setting, kept for the next video as SmartTube keeps it.
+                if (repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.ONE) {
+                    com.nuvio.tv.youtube.YouTubeSettings.setAutoplayNext(playerContext, repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.NEXT)
+                }
             }) else null,
             onYouTubePrevious = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
                 youtubeVm.playPrevious(
@@ -489,7 +495,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                         youtubeVm,
                         timeline,
                         isLiveStream = ytState.info?.isLive == true,
-                        looping = loopOn.value
+                        looping = repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE
                     )
                     if (ytState.info?.isLive == true && (playerUi.showControls || !playerUi.isPlaying)) {
                         com.nuvio.tv.youtube.YouTubeLiveBadge(
@@ -527,15 +533,12 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                                 navController.popBackStack()
                             },
                             onPlayVideo = { item ->
-                                youtubeVm.activate(
-                                    item = item,
-                                    from = ytPlayerVm.state.value.related,
-                                    onReady = { v ->
-                                        navController.navigate(youtubePlayerRoute(v)) {
-                                            popUpTo(backStackEntry.destination.id) { inclusive = true }
-                                        }
+                                // Opens at once and loads under the spinner, as from the browse page.
+                                youtubeVm.start(item, ytPlayerVm.state.value.related) { picked ->
+                                    navController.navigate(youtubeStartRoute(picked)) {
+                                        popUpTo(backStackEntry.destination.id) { inclusive = true }
                                     }
-                                )
+                                }
                             },
                             onSeekTo = { positionMs ->
                                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(positionMs))

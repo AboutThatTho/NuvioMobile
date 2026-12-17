@@ -164,9 +164,9 @@ fun PlayerScreen(
     /** The live chat button (null when the stream has no chat), and whether chat is showing. */
     onYouTubeChat: (() -> Unit)? = null,
     youtubeChatOn: Boolean = false,
-    /** The loop button, and whether the video is repeating. */
+    /** nuTube's repeat button, and what happens when the video ends. */
     onYouTubeLoop: (() -> Unit)? = null,
-    youtubeLoopOn: Boolean = false,
+    youtubeRepeat: com.nuvio.tv.youtube.NuTubeRepeat = com.nuvio.tv.youtube.NuTubeRepeat.NEXT,
     /** Previous and next videos of this session (null while a live stream is on). */
     onYouTubePrevious: (() -> Unit)? = null,
     onYouTubeNext: (() -> Unit)? = null,
@@ -1763,7 +1763,7 @@ fun PlayerScreen(
                 onYouTubeChat = onYouTubeChat,
                 youtubeChatOn = youtubeChatOn,
                 onYouTubeLoop = onYouTubeLoop,
-                youtubeLoopOn = youtubeLoopOn,
+                youtubeRepeat = youtubeRepeat,
                 onYouTubeQuality = if (showYouTubeButton && !youtubeLive) ({ showNuTubeQuality = true }) else null,
                 onYouTubePrevious = onYouTubePrevious,
                 onYouTubeNext = onYouTubeNext,

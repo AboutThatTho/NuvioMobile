@@ -35,7 +35,6 @@ object YouTubeSettings {
     private const val KEY_PREVIEW_SOUND = "video_preview_sound"
     private const val KEY_CONTENT_REGION = "content_region"
     private const val KEY_POSTER_COLUMNS = "poster_columns"
-    private const val KEY_SHOW_CLOCK = "show_clock"
     private const val KEY_CHAT_POSITION = "chat_position"
     private const val KEY_CHAT_SIZE = "chat_size"
     private const val KEY_CHAT_TEXT_COLOR = "chat_text_color"
@@ -82,10 +81,6 @@ object YouTubeSettings {
     fun setPosterColumns(context: Context, columns: Int) =
         prefs(context).edit().putInt(KEY_POSTER_COLUMNS, columns.coerceIn(3, 5)).apply()
 
-    /** The time in the middle of the YouTube header. */
-    fun showClock(context: Context) = prefs(context).getBoolean(KEY_SHOW_CLOCK, true)
-    fun setShowClock(context: Context, on: Boolean) =
-        prefs(context).edit().putBoolean(KEY_SHOW_CLOCK, on).apply()
 
     /** Where the live chat sits: top/center/bottom combined with start/center/end. */
     fun chatPosition(context: Context): String =
