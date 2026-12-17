@@ -117,7 +117,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
 - `NavigationSounds.kt`: NavigationSounds
-- `PhonePairingSession.kt`: PhonePairingSession
+- `PhonePairingSession.kt`: PhonePairingSession, friendlyError()
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
@@ -724,6 +724,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
 - `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
+- `LauncherDeviceTools.kt`: LauncherDeviceTools()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
@@ -743,8 +744,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
-- `PhoneSignInWaiting.kt`: PhoneSignInWaiting()
 - `PreflightChecklist.kt`: PreflightChecklist()
+- `SetupComputerSteps.kt`: SetupComputerStepsDialog()
+- `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
+- `SetupSuggestions.kt`: SetupSuggestions()
 
 ## tv/ui/screens/stream
 
