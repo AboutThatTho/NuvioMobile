@@ -1,9 +1,7 @@
 #!/bin/bash
 # Runs the Thor Link core tests on a plain JVM, with the Kotlin compiler that ships inside Gradle
-# (no downloads, and none of the app's other tests). Usage: run.sh <ThorLinkCore.kt> <ThorLinkCoreTest.kt>
+# (no downloads, and none of the app's other tests). Usage: run.sh <source and test .kt files...>
 set -euo pipefail
-CORE=$1
-TEST=$2
 HERE=$(cd "$(dirname "$0")" && pwd)
 LIB=${GRADLE_LIB:-$(find "$HOME/.gradle/wrapper/dists" -type d -path '*/gradle-*/lib' -prune 2>/dev/null | head -1)}
 if [ -z "$LIB" ]; then echo "::error::No Gradle distribution found to compile the Thor Link tests"; exit 1; fi
@@ -17,5 +15,5 @@ done
 RT="$STDLIB:$SER_CORE:$SER_JSON"
 OUT=$(mktemp -d)
 java -cp "$LIB/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -nowarn -Xallow-kotlin-package \
-  -cp "$RT" -d "$OUT" "$CORE" "$TEST" "$HERE/KotlinTest.kt" "$HERE/Runner.kt"
-java -cp "$OUT:$RT" RunnerKt com.nuvio.thorlink.ThorLinkCoreTest
+  -cp "$RT" -d "$OUT" "$@" "$HERE/KotlinTest.kt" "$HERE/Runner.kt"
+java -cp "$OUT:$RT" RunnerKt --dir "$OUT"
