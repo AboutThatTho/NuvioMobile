@@ -120,6 +120,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ButtonActionExecutor.kt`: ActionExecutionResult, ForegroundButtonActionHandler, ButtonActionPlatformBridge, AndroidButtonActionPlatformBridge, ButtonActionExecutor
 - `ButtonCaptureController.kt`: CapturedButtonInfo, ButtonCaptureState, ButtonCaptureController
 - `ButtonKeyEventHandler.kt`: ButtonMapperEntryPoint, ButtonKeyEventHandler
+- `ButtonMapperExtraActions.kt`: MappablePage, ButtonMapperExtraActions
 - `ButtonMapping.kt`: ButtonPressType, ButtonMappingScope, ButtonCapabilityStatus, RemoteButtonCategory, ButtonActionCategory, ButtonMapperTimingConfig, ButtonAction, ButtonMapping, RemoteButtonDescriptor, RemoteButtonCatalog
 - `ButtonMappingDataStore.kt`: ButtonMapperPersistedState, ButtonMappingDataStore
 - `ButtonMappingEngine.kt`: ButtonEventSource, ResolvedButtonGesture, ButtonGestureScheduler, CoroutineButtonGestureScheduler, ButtonMappingEngine
@@ -691,8 +692,9 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/settings
 
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
-- `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), DialogOptionCard()
+- `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
+- `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), nowPlayingActionOptions()
 - `ButtonMapperScreen.kt`: ButtonMapperSettingsContent()
 - `ButtonMapperViewModel.kt`: ButtonMapperViewModel
 - `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
@@ -763,6 +765,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
 - `YouTubePlayerPanel.kt`: YouTubePlayerPanel()
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
+- `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, YouTubeScreen()
 - `YouTubeScreenCards.kt`: RowScrollCues(), RowScrollCue(), ItemCard()
@@ -805,6 +808,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AccessibilityWatchdogBackoffTest.kt`: AccessibilityWatchdogBackoffTest
 - `ButtonActionExecutorTest.kt`: ButtonActionExecutorTest
+- `ButtonMapperExtraActionsTest.kt`: ButtonMapperExtraActionsTest
 - `ButtonMappingEngineTest.kt`: FakeButtonGestureScheduler, ButtonMappingEngineTest
 - `ButtonMappingRepositoryTest.kt`: ButtonMappingRepositoryTest
 - `HomeButtonRegressionTest.kt`: HomeButtonRegressionTest
@@ -887,6 +891,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeDeviceProfileTest.kt`: YouTubeDeviceProfileTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
+- `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
 
 ## mediaservicecore/j2v8
 
