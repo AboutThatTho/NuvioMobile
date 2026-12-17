@@ -144,6 +144,16 @@ object SportsRepository {
     val dayOffset = MutableStateFlow(0)
     private var started = false
 
+    /** Screenshot tests: fixed games and arena photos, and no network. */
+    @Volatile internal var previewPhotos: Map<String, String>? = null
+    internal fun previewWith(games: List<Game>, photos: Map<String, String> = emptyMap()) {
+        started = true
+        previewPhotos = photos
+        mutableGames.value = games
+        loading.value = false
+        error.value = null
+    }
+
     fun start() {
         if (started) return
         started = true
@@ -194,7 +204,7 @@ object SportsRepository {
     private val venueArt = HashMap<String, Pair<Long, String?>>()
 
     /** A photo of the arena from ESPN's game summary, when it has one (misses are retried after ten minutes). */
-    suspend fun arenaPhoto(game: Game): String? = kotlinx.coroutines.withContext(Dispatchers.IO) {
+    suspend fun arenaPhoto(game: Game): String? = previewPhotos?.let { it[game.key] } ?: kotlinx.coroutines.withContext(Dispatchers.IO) {
         val cacheKey = game.venueId ?: game.key
         venueArt[cacheKey]?.let { (at, url) -> if (url != null || System.currentTimeMillis() - at < 10 * 60_000L) return@withContext url }
         val url = runCatching {

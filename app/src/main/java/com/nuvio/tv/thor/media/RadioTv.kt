@@ -89,8 +89,17 @@ object RadioTv {
     private val mutableRecent = MutableStateFlow<List<Station>>(emptyList())
     val recent: StateFlow<List<Station>> = mutableRecent.asStateFlow()
 
+    /** Screenshot tests: a fixed station on air, presets and rows, and no network or player. */
+    @Volatile internal var previewRows: Map<String, List<Station>>? = null
+    internal fun previewWith(now: RadioNow?, favourites: List<Station>, recent: List<Station>, rows: Map<String, List<Station>>) {
+        previewRows = rows
+        mutableNow.value = now
+        mutableFavourites.value = favourites
+        mutableRecent.value = recent
+    }
+
     fun init(context: Context) {
-        if (app != null) return
+        if (app != null || previewRows != null) return
         app = context.applicationContext
         mutableFavourites.value = load("favourites")
         mutableRecent.value = load("recent")
@@ -193,6 +202,7 @@ object RadioTv {
 
     /** A row for the Radio screen ("top", "trending", "local" or a genre tag), kept for 30 minutes. */
     suspend fun row(id: String): List<Station> {
+        previewRows?.let { return it[id].orEmpty() }
         rowCache[id]?.let { (at, list) -> if (System.currentTimeMillis() - at < 30 * 60_000L && list.isNotEmpty()) return list }
         val list = when (id) {
             "top" -> stations(RadioShelf.Top)

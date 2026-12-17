@@ -60,6 +60,16 @@ object AnimeData {
 
     fun init(context: Context) { app = context.applicationContext }
 
+    /** Screenshot tests: fixed lists and art, and no network. */
+    internal data class Preview(
+        val dub: List<AiringEpisode>,
+        val sub: List<AiringEpisode>,
+        val shelves: Map<Shelf, List<Anime>>,
+        val resume: Resume?,
+        val art: Art?,
+    )
+    @Volatile internal var preview: Preview? = null
+
     private fun prefs() = app?.getSharedPreferences("thor_anime", Context.MODE_PRIVATE)
 
     /** An AnimeSchedule.net app token, if you added one (only needed if their public timetable is refused). */
@@ -84,6 +94,7 @@ object AnimeData {
      * rather than "nothing today"). The Japanese list falls back to AniList if AnimeSchedule.net refuses.
      */
     suspend fun airingResult(day: LocalDate, dub: Boolean): Result<List<AiringEpisode>> {
+        preview?.let { return Result.success(if (dub) it.dub else it.sub) }
         val zone = ZoneId.systemDefault()
         val week = day.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)
         val year = day.get(IsoFields.WEEK_BASED_YEAR)
@@ -187,7 +198,7 @@ object AnimeData {
 
     enum class Shelf(val label: String) { Trending("Trending"), Season("This season"), Popular("All-time popular"), Top("Top rated"), Movies("Movies") }
 
-    suspend fun shelfResult(shelf: Shelf): Result<List<Anime>> = attempt { shelf(shelf) }
+    suspend fun shelfResult(shelf: Shelf): Result<List<Anime>> = preview?.let { Result.success(it.shelves[shelf].orEmpty()) } ?: attempt { shelf(shelf) }
 
     suspend fun shelf(shelf: Shelf): List<Anime> = cached("shelf:$shelf", 30 * 60_000L) {
         val today = LocalDate.now()
@@ -256,6 +267,7 @@ object AnimeData {
 
     /** The same for many at once: AniList answers up to ten titles per request. */
     suspend fun enrichAll(list: List<Anime>): List<Anime> {
+        if (preview != null) return list
         val wanted = extrasLock.withLock {
             list.filter { it.banner == null || it.description == null }.map { lookupKey(it) }.distinct()
                 .filter { k -> extras[k]?.let { (at, f) -> f != null || System.currentTimeMillis() - at < 10 * 60_000L } != true }
@@ -317,7 +329,7 @@ object AnimeData {
      * The IMDb id and Nuvio type for a show, so Nuvio can open its page: TMDB when this build has a key, otherwise
      * Cinemeta's public catalog (the one Nuvio itself uses). Remembered once found.
      */
-    suspend fun imdbIdFor(a: Anime): Pair<String, String>? = withContext(Dispatchers.IO) {
+    suspend fun imdbIdFor(a: Anime): Pair<String, String>? = if (preview != null) "tt0000000" to "series" else withContext(Dispatchers.IO) {
         ids().optJSONObject(lookupKey(a))?.let { j -> j.optString("id").takeIf { it.startsWith("tt") }?.let { return@withContext it to j.optString("type", "series") } }
         val found = tmdbImdb(a) ?: cinemetaImdb(a)
         found?.also { remember(a, it.first, it.second) }
@@ -374,7 +386,7 @@ object AnimeData {
 
     private val art = HashMap<String, Art>()
 
-    suspend fun artFor(imdb: String, type: String): Art = withContext(Dispatchers.IO) {
+    suspend fun artFor(imdb: String, type: String): Art = preview?.art ?: withContext(Dispatchers.IO) {
         art[imdb]?.let { return@withContext it }
         val meta = attempt {
             http.newCall(Request.Builder().url("$CINEMETA/meta/$type/$imdb.json").build()).execute().use { r ->
@@ -405,6 +417,7 @@ object AnimeData {
      * or whose name matches one of [titles] (the shows on this screen). Never guesses from anything else.
      */
     suspend fun resume(titles: Collection<String>): Resume? {
+        preview?.let { return it.resume }
         val context = app ?: return null
         val repo = runCatching { dagger.hilt.android.EntryPointAccessors.fromApplication(context, Deps::class.java).watchProgress() }.getOrNull() ?: return null
         val all = kotlinx.coroutines.withTimeoutOrNull(5_000) { repo.allProgress.first() }.orEmpty()

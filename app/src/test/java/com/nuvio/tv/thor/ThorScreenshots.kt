@@ -1,0 +1,183 @@
+package com.nuvio.tv.thor
+
+import android.app.Application
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RadialGradient
+import android.graphics.Shader
+import android.graphics.drawable.BitmapDrawable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import androidx.navigation.compose.rememberNavController
+import androidx.test.core.app.ApplicationProvider
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.annotation.DelicateCoilApi
+import coil3.annotation.ExperimentalCoilApi
+import coil3.asImage
+import coil3.test.FakeImageLoaderEngine
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.nuvio.dailydose.Found
+import com.nuvio.dailydose.Genres
+import com.nuvio.dailydose.RowRecipe
+import com.nuvio.dailydose.Seen
+import com.nuvio.dailydose.Taste
+import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.thor.dose.DoseData
+import com.nuvio.tv.thor.dose.DoseRow
+import com.nuvio.tv.thor.dose.DoseScreen
+import com.nuvio.tv.thor.live.Game
+import com.nuvio.tv.thor.live.League
+import com.nuvio.tv.thor.live.SportsRepository
+import com.nuvio.tv.thor.live.SportsScreen
+import com.nuvio.tv.thor.live.Team
+import com.nuvio.tv.thor.media.AiringEpisode
+import com.nuvio.tv.thor.media.Anime
+import com.nuvio.tv.thor.media.AnimeData
+import com.nuvio.tv.thor.media.AnimeScreen
+import com.nuvio.tv.thor.media.RadioNow
+import com.nuvio.tv.thor.media.RadioScreen
+import com.nuvio.tv.thor.media.RadioTv
+import com.nuvio.tv.thor.media.Station
+import com.nuvio.tv.thor.ui.redesign.Thor
+import kotlinx.coroutines.Dispatchers
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Pictures of Nuvio TV Thor's four redesigned screens at 1920 × 1080 (960 × 540 dp), with sample data and
+ * generated placeholder artwork (no network), so the layout, type and focus can be checked against the design.
+ * Written to app/build/thor-screens/ when run with -Droborazzi.test.record=true.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = Application::class)
+class ThorScreenshots {
+    @get:Rule val compose = createComposeRule()
+
+    private val out = "build/thor-screens"
+
+    /** A picture standing in for real artwork: two colours, a soft light and a shape, so crops and scrims show. */
+    private fun art(w: Int, h: Int, a: Int, b: Int, light: Int = 0x66FFFFFF): BitmapDrawable {
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        c.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), a, b, Shader.TileMode.CLAMP) })
+        c.drawCircle(w * 0.7f, h * 0.4f, h * 0.45f, Paint().apply { shader = RadialGradient(w * 0.7f, h * 0.4f, h * 0.45f, light, 0x00FFFFFF, Shader.TileMode.CLAMP) })
+        c.drawRect(w * 0.55f, h * 0.55f, w * 0.85f, h.toFloat(), Paint().apply { color = 0x33000000 })
+        return BitmapDrawable(ApplicationProvider.getApplicationContext<Application>().resources, bmp)
+    }
+
+    @OptIn(ExperimentalCoilApi::class, DelicateCoilApi::class)
+    @Before
+    fun images() {
+        val engine = FakeImageLoaderEngine.Builder()
+            .intercept({ it is String && it.contains("arena") }, art(1280, 720, 0xFF0B2A5B.toInt(), 0xFFF58426.toInt()).asImage())
+            .intercept({ it is String && it.contains("logo-") }, art(200, 200, 0xFFFFFFFF.toInt(), 0xFF999999.toInt(), 0x22000000).asImage())
+            .intercept({ it is String && it.contains("backdrop-") }, art(1280, 720, 0xFF3A0B05.toInt(), 0xFFE0521C.toInt()).asImage())
+            .intercept({ it is String && it.contains("banner-") }, art(1280, 720, 0xFF1D2B53.toInt(), 0xFF7E57C2.toInt()).asImage())
+            .intercept({ it is String && it.contains("poster-") }, art(400, 600, 0xFF13203A.toInt(), 0xFF2E86DE.toInt()).asImage())
+            .intercept({ it is String && it.contains("station-") }, art(300, 300, 0xFFB71C1C.toInt(), 0xFFFFB05E.toInt()).asImage())
+            .default(art(400, 400, 0xFF20242C.toInt(), 0xFF3A404C.toInt()).asImage())
+            .build()
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        SingletonImageLoader.setUnsafe(ImageLoader.Builder(context).components { add(engine) }.coroutineContext(Dispatchers.Unconfined).build())
+    }
+
+    /** The screen as it sits in the app: right of the sidebar's collapsed rail. */
+    private fun shoot(name: String, content: @androidx.compose.runtime.Composable () -> Unit) {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            Row(Modifier.fillMaxSize().background(Thor.Ink)) {
+                Box(Modifier.width(54.dp).fillMaxSize().background(androidx.compose.ui.graphics.Color.Black))
+                Box(Modifier.fillMaxSize()) { content() }
+            }
+        }
+        compose.mainClock.advanceTimeBy(1_200)
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onRoot().captureRoboImage("$out/$name.png")
+    }
+
+    private fun team(name: String, nick: String, short: String, score: String?, color: String, winner: Boolean = false) =
+        Team(name, short, "https://x/logo-$short.png", score, color, "30-12", winner, id = short, nick = nick)
+
+    @Test
+    fun sports() {
+        val nba = League("nba", "NBA", "basketball", "basketball/nba")
+        val nhl = League("nhl", "NHL", "hockey", "hockey/nhl")
+        val now = System.currentTimeMillis()
+        fun game(id: String, league: League, away: Team, home: Team, state: String, detail: String, start: Long = now) =
+            Game(id, league, "${away.short} @ ${home.short}", start, state, detail, home, away, listOf("MSG", "ESPN"), "Madison Square Garden")
+        SportsRepository.previewWith(
+            listOf(
+                game("1", nba, team("Boston Celtics", "Celtics", "BOS", "101", "007A33"), team("New York Knicks", "Knicks", "NY", "104", "1D428A", true), "in", "Q4 02:18"),
+                game("2", nba, team("Miami Heat", "Heat", "MIA", "68", "98002E"), team("Brooklyn Nets", "Nets", "BKN", "76", "000000", true), "in", "Q3 04:27"),
+                game("3", nba, team("Indiana Pacers", "Pacers", "IND", "49", "002D62"), team("Chicago Bulls", "Bulls", "CHI", "52", "CE1141", true), "in", "Q2 01:36"),
+                game("4", nba, team("Phoenix Suns", "Suns", "PHX", null, "1D1160"), team("Los Angeles Lakers", "Lakers", "LAL", null, "552583"), "pre", "", now + 3 * 3_600_000L),
+                game("5", nhl, team("Boston Bruins", "Bruins", "BOS", null, "FFB81C"), team("New York Rangers", "Rangers", "NYR", null, "0038A8"), "pre", "", now + 2 * 3_600_000L),
+            ),
+            photos = mapOf("nba:1" to "https://x/arena-msg.jpg"),
+        )
+        shoot("sports") { SportsScreen(rememberNavController()) }
+    }
+
+    @Test
+    fun anime() {
+        val now = System.currentTimeMillis()
+        fun show(t: String, i: Int) = Anime(t, t, "https://x/poster-$i.jpg", banner = "https://x/banner-$i.jpg", score = 80 + i, genres = listOf("Action", "Drama"), year = 2024)
+        val dub = listOf("One Piece" to 1120, "Solo Leveling" to 18, "Dandadan" to 9, "Kaiju No. 8" to 6, "Frieren" to 21)
+            .mapIndexed { i, (t, ep) -> AiringEpisode(show(t, i), ep, now + (i - 1) * 3_600_000L, "dub", listOf("Crunchyroll")) }
+        val progress = WatchProgress(
+            contentId = "tt0213338", contentType = "series", name = "Cowboy Bebop", poster = "https://x/poster-9.jpg",
+            backdrop = "https://x/backdrop-bebop.jpg", logo = null, videoId = "tt0213338:1:5", season = 1, episode = 5,
+            episodeTitle = "Ballad of Fallen Angels", position = 13 * 60_000L, duration = 25 * 60_000L, lastWatched = now,
+        )
+        AnimeData.preview = AnimeData.Preview(
+            dub = dub,
+            sub = dub.map { it.copy(kind = "sub") },
+            shelves = AnimeData.Shelf.entries.associateWith { s -> (1..8).map { show("${s.name} show $it", it) } },
+            resume = AnimeData.Resume(progress, 0.52f, 12 * 60_000L),
+            art = AnimeData.Art("https://x/backdrop-bebop.jpg", null),
+        )
+        shoot("anime") { AnimeScreen(rememberNavController()) }
+    }
+
+    @Test
+    fun music() {
+        fun st(name: String, i: Int, tag: String, region: String = "") =
+            Station("id$i", name, "https://x/stream$i", "https://x/station-$i.png", listOf(tag), "USA", "US", 128, "MP3", region)
+        val presets = listOf(st("Hot 97", 1, "hip-hop", "New York"), st("WBLS", 2, "r&b"), st("La Mega 97.9", 3, "latin"), st("Jazz FM", 4, "jazz"), st("KEXP", 5, "indie"), st("NTS", 6, "eclectic"))
+        val rows = mapOf("local" to presets.reversed(), "top" to presets, "hip hop" to presets.take(3))
+        RadioTv.previewWith(RadioNow(presets[0], playing = true, buffering = false, song = "Nas – N.Y. State of Mind"), presets, presets.take(4), rows)
+        shoot("music") { RadioScreen() }
+    }
+
+    @Test
+    fun dailyDose() {
+        fun f(id: Int, title: String, year: Int, genres: List<Int>) = Found(id, "movie", title, "https://x/poster-$id.jpg", "https://x/backdrop-$id.jpg", "A night that goes wrong in every way.", 7.6, year, genres)
+        val because = RowRecipe("because-movie-1", "Because You Watched The King of Comedy", "More in the same spirit", similarTo = 1)
+        val westerns = RowRecipe("hk-nights", "Hong Kong Nights", "Neon, rain and missed connections", genres = listOf(Genres.ROMANCE))
+        val vault = RowRecipe("bw-mysteries", "Black-and-White Mysteries", "Classic suspense before color", genres = listOf(Genres.MYSTERY))
+        DoseData.previewTaste = Taste.from(listOf(Seen("movie", 1, "The King of Comedy", listOf(Genres.COMEDY, Genres.CRIME), 1982, listOf("US"), "en", ageDays = 2.0)))
+        DoseData.preview = listOf(
+            DoseRow(because, listOf(f(11, "After Hours", 1985, listOf(Genres.COMEDY)), f(12, "Into the Night", 1985, listOf(Genres.COMEDY)))),
+            DoseRow(westerns, listOf(f(21, "Chungking Express", 1994, listOf(Genres.ROMANCE)), f(22, "Fallen Angels", 1995, listOf(Genres.ROMANCE)))),
+            DoseRow(vault, listOf(f(31, "Rear Window", 1954, listOf(Genres.MYSTERY)), f(32, "Laura", 1944, listOf(Genres.MYSTERY)))),
+        )
+        shoot("daily-dose") { DoseScreen(rememberNavController()) }
+    }
+}

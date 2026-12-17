@@ -59,6 +59,10 @@ object DoseData {
 
     fun init(context: Context) { app = context.applicationContext }
 
+    /** Screenshot tests: fixed rows and details, and no network. */
+    @Volatile internal var preview: List<DoseRow>? = null
+    @Volatile internal var previewTaste: Taste = Taste()
+
     /** Your own plan, feedback and history: one file per profile, so profiles never see each other's day. */
     private fun prefs() = app?.getSharedPreferences("thor_dose_p${com.nuvio.tv.core.profile.ActiveProfile.id}", Context.MODE_PRIVATE)
 
@@ -172,7 +176,7 @@ object DoseData {
     }
 
     /** Today's rows, filled. The plan is made once a day (or per shuffle); filling uses TMDB each time. */
-    suspend fun today(): List<DoseRow> = withContext(Dispatchers.IO) {
+    suspend fun today(): List<DoseRow> = preview?.also { lastTaste = previewTaste } ?: withContext(Dispatchers.IO) {
         stale = false
         if (tmdbKey() == null) {
             trouble = Trouble.NoKey
@@ -261,7 +265,7 @@ object DoseData {
 
     /** Whether a title is in your Nuvio Library. */
     fun savedFlow(imdb: String, type: String): kotlinx.coroutines.flow.Flow<Boolean> =
-        library()?.isInLibrary(imdb, type) ?: kotlinx.coroutines.flow.flowOf(false)
+        (if (preview != null) null else library()?.isInLibrary(imdb, type)) ?: kotlinx.coroutines.flow.flowOf(false)
 
     /** Adds the title to your Nuvio Library, or takes it out. */
     suspend fun toggleSave(f: Found, imdb: String, type: String) {
@@ -450,7 +454,7 @@ object DoseData {
     private val details = HashMap<String, DoseDetail>()
 
     /** Running time, title logo and genre names for the big card. */
-    suspend fun detail(f: Found): DoseDetail = withContext(Dispatchers.IO) {
+    suspend fun detail(f: Found): DoseDetail = if (preview != null) DoseDetail(97, null, f.genres.mapNotNull { Genres.movieNames[it] }) else withContext(Dispatchers.IO) {
         val id = "${f.type}:${f.tmdbId}"
         details[id]?.let { return@withContext it }
         val key = tmdbKey()
@@ -465,7 +469,7 @@ object DoseData {
     }
 
     /** The IMDb id and Nuvio type for a title, so Nuvio can open its page. */
-    suspend fun imdbFor(f: Found): Pair<String, String>? = withContext(Dispatchers.IO) {
+    suspend fun imdbFor(f: Found): Pair<String, String>? = if (preview != null) "tt0000000" to (if (f.type == "tv") "series" else "movie") else withContext(Dispatchers.IO) {
         val key = tmdbKey() ?: return@withContext null
         val t = if (f.type == "tv") "tv" else "movie"
         val imdb = get("https://api.themoviedb.org/3/$t/${f.tmdbId}/external_ids?api_key=$key")?.optString("imdb_id")?.takeIf { it.startsWith("tt") }

@@ -64,6 +64,27 @@ dependencies {
     add("implementation", "com.google.android.filament:gltfio-android:1.75.1")
     add("testImplementation", "org.robolectric:robolectric:4.17")
     add("testImplementation", "net.sf.kxml:kxml2:2.3.0")
+    // Screenshots of Nuvio TV Thor's own screens, rendered on the JVM (ThorScreenshots, run by thor-tv-screens.yml).
+    add("testImplementation", platform("androidx.compose:compose-bom:2026.05.01"))
+    add("testImplementation", "androidx.compose.ui:ui-test-junit4")
+    add("debugImplementation", "androidx.compose.ui:ui-test-manifest")
+    add("testImplementation", "io.github.takahirom.roborazzi:roborazzi:1.43.0")
+    add("testImplementation", "io.github.takahirom.roborazzi:roborazzi-compose:1.43.0")
+    add("testImplementation", "io.coil-kt.coil3:coil-test:3.3.0")
+}
+
+// Screenshot tests need the app's resources (strings, fonts) and write their pictures when asked to.
+thorAndroid.withGroovyBuilder {
+    "testOptions" {
+        "unitTests" {
+            "setIncludeAndroidResources"(true)
+        }
+    }
+}
+tasks.withType<Test>().configureEach {
+    systemProperty("roborazzi.test.record", System.getProperty("roborazzi.test.record") ?: "false")
+    systemProperty("robolectric.graphicsMode", "NATIVE")
+    maxHeapSize = "3g"
 }
 configurations.matching { it.name.startsWith("full") }.configureEach {
     exclude(group = "org.bouncycastle", module = "bcprov-jdk18on")
