@@ -761,6 +761,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
+- `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeStart.kt`: NuTubeStart
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
 - `OneTubeColors.kt`: OneTubeColors
@@ -781,16 +782,16 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
-- `YouTubePlayerPanel.kt`: YouTubePlayerPanel()
+- `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel()
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, YouTubeScreen()
 - `YouTubeScreenCards.kt`: RowScrollCues(), RowScrollCue(), ItemCard()
-- `YouTubeScreenChips.kt`: TabChip(), IconChip(), HeaderClock(), AccountChip()
+- `YouTubeScreenChips.kt`: TabChip(), IconChip()
 - `YouTubeScreenContent.kt`: Content()
 - `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionList(), AccountsPanel(), Message()
+- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionList(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
@@ -799,7 +800,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), refreshNow(), search(), open(), openChannel(), openPlaylistById(), pushPage(), back(), +4
 - `YouTubeViewModelItems.kt`: toItems(), allowed(), toItem(), resolveBlocking(), lookup(), lookupById()
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
-- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +12
+- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
 
 ## playstore/tv/core/launcher
