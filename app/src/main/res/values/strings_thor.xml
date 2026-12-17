@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nuvio TV Thor's own sections (Sports, Anime, Music, Daily Dose). Kept apart from Nuvio's strings. -->
+<resources>
+    <string name="thor_retry">Retry</string>
+    <string name="thor_close">Close</string>
+    <string name="thor_done">Done</string>
+
+    <string name="thor_sports_title">Sports</string>
+    <string name="thor_sports_all">All</string>
+    <string name="thor_sports_yesterday">Yesterday</string>
+    <string name="thor_sports_today">Today</string>
+    <string name="thor_sports_tomorrow">Tomorrow</string>
+    <string name="thor_sports_hide_scores">Hide scores</string>
+    <string name="thor_sports_show_scores">Show scores</string>
+    <string name="thor_sports_scores_hidden">Scores hidden</string>
+    <string name="thor_sports_scores_shown">Scores shown</string>
+    <string name="thor_sports_where_to_watch">Where to watch</string>
+    <string name="thor_sports_around_league">Around the league</string>
+    <string name="thor_sports_other_games">Other games</string>
+    <string name="thor_sports_failed">Couldn\'t reach the scoreboards. Check the TV\'s connection.</string>
+    <string name="thor_sports_no_games">No games on this day.</string>
+    <string name="thor_sports_stale">Scores may be out of date: the last update didn\'t come through.</string>
+    <string name="thor_sports_no_team_game">No %1$s game on this day.</string>
+    <string name="thor_sports_live">LIVE</string>
+    <string name="thor_sports_final">Final</string>
+    <string name="thor_sports_postponed">Postponed</string>
+    <string name="thor_sports_loading">Getting the games…</string>
+    <string name="thor_sports_my_teams">My teams</string>
+    <string name="thor_sports_add_team">Follow a team</string>
+    <string name="thor_sports_my_teams_hint">Follow your teams to find their games first. Hold OK on a team to unfollow.</string>
+    <string name="thor_sports_follow_title">Follow teams</string>
+    <string name="thor_sports_follow_hint">Teams playing on this day. Your teams are kept for this profile.</string>
+    <string name="thor_sports_follow_none">There are no games on this day to pick teams from. Try another day.</string>
+    <string name="thor_sports_following">Following</string>
+    <string name="thor_sports_game_gone">This game isn\'t on the schedule any more.</string>
+    <string name="thor_sports_on_networks">On %1$s</string>
+    <string name="thor_sports_no_playlist">Add your Live TV playlist to watch games here.</string>
+    <string name="thor_sports_setup_live">Set up Live TV</string>
+    <string name="thor_sports_matching">Checking your channels and the guide…</string>
+    <string name="thor_sports_no_match">None of your channels show %1$s. It may be on a streaming service, or your playlist names the channel differently.</string>
+    <string name="thor_sports_its_broadcast">this game\'s broadcast</string>
+    <string name="thor_sports_browse_channels">Browse your channels</string>
+    <string name="thor_sports_in_guide">In your TV guide</string>
+    <string name="thor_sports_name_match">Matched by network name: check it\'s the game</string>
+</resources>

@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
@@ -23,7 +24,19 @@ import java.util.concurrent.TimeUnit
 
 data class League(val id: String, val label: String, val sport: String, val path: String)
 
-data class Team(val name: String, val short: String, val logo: String?, val score: String?, val color: String?, val record: String?, val winner: Boolean)
+data class Team(
+    val name: String,
+    val short: String,
+    val logo: String?,
+    val score: String?,
+    val color: String?,
+    val record: String?,
+    val winner: Boolean,
+    val id: String = "",
+    /** The name fans use ("Knicks"); falls back to the full name. */
+    val nick: String = name,
+    val altColor: String? = null,
+)
 
 data class Game(
     val id: String,
@@ -37,9 +50,29 @@ data class Game(
     val away: Team,
     val networks: List<String>,
     val venue: String?,
+    /** ESPN's status name, e.g. STATUS_POSTPONED. */
+    val statusName: String = "",
+    val venueId: String? = null,
 ) {
     val live: Boolean get() = state == "in"
+    /** League plus game: unique across the whole list. */
+    val key: String get() = league.id + ":" + id
+    val called: Boolean get() = statusName.contains("POSTPONED") || statusName.contains("CANCELED") || statusName.contains("SUSPENDED") || statusName.contains("DELAYED")
+    /** Scores mean something (in progress or final, and not postponed). */
+    val hasScore: Boolean get() = state != "pre" && !called
 }
+
+/** A team you follow, kept per profile. */
+data class FavTeam(val key: String, val league: String, val name: String, val nick: String, val logo: String?, val color: String?) {
+    fun toJson(): JSONObject = JSONObject().put("key", key).put("league", league).put("name", name).put("nick", nick).put("logo", logo ?: "").put("color", color ?: "")
+    companion object {
+        fun from(j: JSONObject) = FavTeam(j.optString("key"), j.optString("league"), j.optString("name"), j.optString("nick"), j.optString("logo").ifBlank { null }, j.optString("color").ifBlank { null })
+        fun of(game: Game, t: Team) = FavTeam(game.league.id + ":" + t.id.ifBlank { t.short }, game.league.id, t.name, t.nick, t.logo, t.color)
+    }
+}
+
+/** A channel that may show a game: confirmed by the TV guide, or only matched by the network's name. */
+data class WatchOption(val channel: LiveChannel, val confirmed: Boolean, val program: LiveProgram?)
 
 /**
  * Sports: today's games across the big leagues (scores from ESPN's public scoreboards), and which of your Live TV
@@ -63,6 +96,47 @@ object SportsRepository {
     )
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var prefs: android.content.SharedPreferences? = null
+
+    /** Why the last refresh failed (every league), while the last good games stay on screen. */
+    val error = MutableStateFlow<String?>(null)
+    private val mutableFavourites = MutableStateFlow<List<FavTeam>>(emptyList())
+    val favourites: StateFlow<List<FavTeam>> = mutableFavourites.asStateFlow()
+    val hideScores = MutableStateFlow(false)
+    private var profileLoaded = -1
+
+    fun init(context: android.content.Context) {
+        if (prefs == null) prefs = context.applicationContext.getSharedPreferences("thor_sports", android.content.Context.MODE_PRIVATE)
+        loadProfile()
+    }
+
+    /** Favourites and Hide scores belong to the profile in use. */
+    fun loadProfile() {
+        val p = prefs ?: return
+        val pid = com.nuvio.tv.core.profile.ActiveProfile.id
+        if (pid == profileLoaded) return
+        profileLoaded = pid
+        mutableFavourites.value = runCatching {
+            val a = org.json.JSONArray(p.getString("fav:$pid", "[]"))
+            (0 until a.length()).map { FavTeam.from(a.getJSONObject(it)) }
+        }.getOrDefault(emptyList())
+        hideScores.value = p.getBoolean("hide:$pid", false)
+    }
+
+    fun isFavourite(key: String) = favourites.value.any { it.key == key }
+
+    fun toggleFavourite(team: FavTeam) {
+        val list = favourites.value
+        mutableFavourites.value = if (list.any { it.key == team.key }) list.filterNot { it.key == team.key } else list + team
+        prefs?.edit()?.putString("fav:${com.nuvio.tv.core.profile.ActiveProfile.id}", org.json.JSONArray(mutableFavourites.value.map { it.toJson() }).toString())?.apply()
+    }
+
+    fun setHideScores(on: Boolean) {
+        hideScores.value = on
+        prefs?.edit()?.putBoolean("hide:${com.nuvio.tv.core.profile.ActiveProfile.id}", on)?.apply()
+    }
+
+    fun favKey(game: Game, t: Team) = game.league.id + ":" + t.id.ifBlank { t.short }
     private val http by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build() }
     private val mutableGames = MutableStateFlow<List<Game>>(emptyList())
     val games: StateFlow<List<Game>> = mutableGames.asStateFlow()
@@ -83,16 +157,55 @@ object SportsRepository {
     }
 
     fun setDay(offset: Int) {
-        dayOffset.value = offset.coerceIn(-1, 6)
+        val next = offset.coerceIn(-1, 6)
+        if (next != dayOffset.value) {
+            dayOffset.value = next
+            // Never show one day's games under another day's tab.
+            mutableGames.value = emptyList()
+        }
         scope.launch { load() }
     }
 
-    private suspend fun load() {
+    /** Try again now (after a failed refresh). */
+    fun refresh() { scope.launch { load() } }
+
+    private val loadLock = kotlinx.coroutines.sync.Mutex()
+
+    private suspend fun load(): Unit = loadLock.withLock {
         loading.value = true
-        val date = SimpleDateFormat("yyyyMMdd", Locale.US).format(Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, dayOffset.value) }.time)
-        val all = LEAGUES.map { league -> scope.async { runCatching { fetch(league, date) }.onFailure { Log.w(TAG, "${league.label} failed", it) }.getOrDefault(emptyList()) } }.awaitAll().flatten()
-        mutableGames.value = all.sortedWith(compareBy<Game>({ if (it.live) 0 else if (it.state == "pre") 1 else 2 }, { it.startMs }))
+        val day = dayOffset.value
+        val date = SimpleDateFormat("yyyyMMdd", Locale.US).format(Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, day) }.time)
+        val results = LEAGUES.map { league -> scope.async { runCatching { fetch(league, date) }.onFailure { Log.w(TAG, "${league.label} failed", it) } } }.awaitAll()
+        // A day change while this was loading: its answer is stale.
+        if (day != dayOffset.value) { loading.value = false; return@withLock }
+        val ok = results.filter { it.isSuccess }
+        if (ok.isEmpty()) {
+            error.value = "Couldn't reach the scoreboards."
+        } else {
+            error.value = null
+            mutableGames.value = ok.flatMap { it.getOrDefault(emptyList()) }
+                .sortedWith(compareBy<Game>({ if (it.live) 0 else if (it.state == "pre") 1 else 2 }, { it.startMs }))
+        }
         loading.value = false
+    }
+
+    // ---------------------------------------------------------------- arena photos
+
+    private val venueArt = HashMap<String, Pair<Long, String?>>()
+
+    /** A photo of the arena from ESPN's game summary, when it has one (misses are retried after ten minutes). */
+    suspend fun arenaPhoto(game: Game): String? = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val cacheKey = game.venueId ?: game.key
+        venueArt[cacheKey]?.let { (at, url) -> if (url != null || System.currentTimeMillis() - at < 10 * 60_000L) return@withContext url }
+        val url = runCatching {
+            val text = http.newCall(Request.Builder().url("https://site.api.espn.com/apis/site/v2/sports/${game.league.path}/summary?event=${game.id}").build()).execute()
+                .use { if (it.isSuccessful) it.body!!.string() else error("HTTP ${it.code}") }
+            val images = JSONObject(text).optJSONObject("gameInfo")?.optJSONObject("venue")?.optJSONArray("images")
+            val list = (0 until (images?.length() ?: 0)).mapNotNull { images?.optJSONObject(it) }
+            (list.firstOrNull { it.optJSONArray("rel")?.toString()?.contains("full") == true } ?: list.firstOrNull())?.optString("href")?.takeIf { it.startsWith("http") }
+        }.getOrNull()
+        venueArt[cacheKey] = System.currentTimeMillis() to url
+        url
     }
 
     private val iso = object : ThreadLocal<SimpleDateFormat>() {
@@ -119,6 +232,9 @@ object SportsRepository {
                     color = t.optString("color").takeIf { it.length == 6 },
                     record = c.optJSONArray("records")?.optJSONObject(0)?.optString("summary"),
                     winner = c.optBoolean("winner"),
+                    id = t.optString("id").ifBlank { c.optString("id") },
+                    nick = t.optString("name").takeIf { it.isNotBlank() && it.length > 2 } ?: t.optString("shortDisplayName").ifBlank { t.optString("displayName") },
+                    altColor = t.optString("alternateColor").takeIf { it.length == 6 },
                 )
             }
             val home = team("home") ?: return@mapNotNull null
@@ -137,7 +253,9 @@ object SportsRepository {
                 home = home,
                 away = away,
                 networks = networks.toList(),
-                venue = comp.optJSONObject("venue")?.optString("fullName"),
+                venue = comp.optJSONObject("venue")?.optString("fullName")?.takeIf { it.isNotBlank() },
+                statusName = status?.optString("name").orEmpty(),
+                venueId = comp.optJSONObject("venue")?.optString("id")?.takeIf { it.isNotBlank() },
             )
         }
     }
@@ -158,6 +276,33 @@ object SportsRepository {
         "tsn" to listOf("tsn"), "sportsnet" to listOf("sportsnet"), "sky sports" to listOf("sky sports"), "tnt sports" to listOf("tnt sports"),
         "bein sports" to listOf("bein"), "univision" to listOf("univision"), "telemundo" to listOf("telemundo"), "unimas" to listOf("unimas"),
     )
+
+    /**
+     * Where to watch [game]: channels whose TV guide lists the game first (confirmed), then channels that only
+     * match a network the game is on (uncertain). [programs] is the Live TV guide.
+     */
+    fun watchOptions(game: Game, channels: List<LiveChannel>, programs: Map<String, List<LiveProgram>>): List<WatchOption> {
+        if (channels.isEmpty()) return emptyList()
+        val names = listOf(game.home, game.away).flatMap { listOf(it.nick, it.name) }.map { it.lowercase().trim() }.filter { it.length >= 4 }.distinct()
+        val from = game.startMs - 30 * 60_000L
+        val to = game.startMs + 4 * 3_600_000L
+        val byKey = channels.associateBy { it.key }
+        val confirmed = if (names.isEmpty() || game.startMs <= 0) emptyList() else programs.entries.mapNotNull { (key, list) ->
+            val c = byKey[key] ?: return@mapNotNull null
+            val hit = list.firstOrNull { p ->
+                p.endMs > from && p.startMs < to && run {
+                    val text = (p.title + " " + (p.subtitle ?: "") + " " + (p.description ?: "")).lowercase()
+                    // Both teams named, or one team and the guide calls it live sport.
+                    val count = listOf(game.home, game.away).count { t -> listOf(t.nick, t.name).any { n -> n.length >= 4 && text.contains(n.lowercase()) } }
+                    count >= 2 || (count == 1 && (p.category?.lowercase()?.contains("sport") == true || text.contains(" vs") || text.contains(" at ")))
+                }
+            } ?: return@mapNotNull null
+            WatchOption(c, true, hit)
+        }.sortedBy { if (it.program!!.startMs <= game.startMs + 15 * 60_000L) 0 else 1 }.take(6)
+        val seen = confirmed.map { it.channel.url }.toSet()
+        val byName = channelsFor(game, channels).filter { it.url !in seen }.map { WatchOption(it, false, null) }
+        return confirmed + byName
+    }
 
     /** Your channels that carry [game], best first. */
     fun channelsFor(game: Game, channels: List<LiveChannel>): List<LiveChannel> {

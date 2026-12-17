@@ -6,7 +6,7 @@ name: Build Nuvio TV Thor
 #   - as the fixed "tv-latest" release, whose NuvioTVThor.apk link never changes (for the Downloader code).
 on:
   push:
-    branches: [tv-thor]
+    branches: [tv-thor, tv-redesign]
   workflow_dispatch:
     inputs:
       candidate:
@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: thor-tv
+  group: thor-tv-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -132,7 +132,29 @@ jobs:
           git push origin "HEAD:refs/heads/tv-thor"
           git push origin --delete "${{ inputs.candidate }}" || true
 
+      - name: Keep the redesign build (not published to the updater)
+        if: github.ref == 'refs/heads/tv-redesign' && inputs.candidate == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: NuvioTVThor-redesign
+          path: out/NuvioTVThor.apk
+          retention-days: 14
+
+      - name: Publish the redesign preview link (never offered by the in-app updater)
+        if: github.ref == 'refs/heads/tv-redesign' && inputs.candidate == ''
+        run: |
+          v="${{ steps.version.outputs.version }}-redesign"
+          printf 'Nuvio TV Thor redesign preview (%s). Not offered by the in-app updater.\n\nBuilt from %s.\n' "$v" "$GITHUB_SHA" > preview.md
+          cp out/NuvioTVThor.apk out/NuvioTVThor-redesign.apk
+          if gh release view tv-redesign-preview >/dev/null 2>&1; then
+            gh release upload tv-redesign-preview out/NuvioTVThor-redesign.apk --clobber
+            gh release edit tv-redesign-preview --title "Nuvio TV Thor redesign preview" --notes-file preview.md --prerelease --latest=false
+          else
+            gh release create tv-redesign-preview out/NuvioTVThor-redesign.apk --target "$GITHUB_SHA" --title "Nuvio TV Thor redesign preview" --notes-file preview.md --prerelease --latest=false
+          fi
+
       - name: Publish this version (for the in-app updater)
+        if: github.ref != 'refs/heads/tv-redesign' || inputs.candidate != ''
         run: |
           v="${{ steps.version.outputs.version }}"
           printf 'Nuvio TV Thor %s: Nuvio TV Launcher with the AYN Thor link.\n\nBuilt from %s.\n' "$v" "$GITHUB_SHA" > notes.md
@@ -143,6 +165,7 @@ jobs:
           done
 
       - name: Publish the fixed download link
+        if: github.ref != 'refs/heads/tv-redesign' || inputs.candidate != ''
         run: |
           v="${{ steps.version.outputs.version }}"
           printf 'Nuvio TV Thor %s, for the Shield and other Android TVs.\n\nAlways the newest build: https://github.com/%s/releases/download/tv-latest/NuvioTVThor.apk\n' "$v" "$GITHUB_REPOSITORY" > latest.md
