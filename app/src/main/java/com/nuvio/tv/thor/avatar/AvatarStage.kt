@@ -11,6 +11,7 @@ import android.view.Choreographer
 import android.view.TextureView
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -70,7 +71,80 @@ internal object AvatarEngine {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ByteBuffer>?) = size > 10
     }
 
-    val available: Boolean get() = state == 1
+    val available: Boolean get() = state == 1 && draws.value != false
+
+    /** Whether 3D actually draws on this device: null until checked, then the answer (kept per app build). */
+    val draws = kotlinx.coroutines.flow.MutableStateFlow<Boolean?>(null)
+
+    /** Simpler drawing (no post-processing, anti-aliasing or dynamic resolution), for GPUs that draw nothing otherwise. */
+    @Volatile var safeMode = false
+        private set
+
+    /** What happened while starting 3D, shown on the Nuvitar page so a problem can be reported from a photo. */
+    val notes = java.util.Collections.synchronizedList(ArrayList<String>())
+    fun note(text: String) { if (notes.size < 12) notes += text; Log.i("ThorAvatar3D", text) }
+
+    private fun prefs() = appContext?.getSharedPreferences("thor_avatar3d", Context.MODE_PRIVATE)
+    private val buildTag: String get() = com.nuvio.tv.BuildConfig.VERSION_NAME
+
+    private val checking = Mutex()
+
+    /**
+     * Draws one Nuvitar off screen and checks that something came out. If nothing does, tries again in safe mode;
+     * if that fails too, 3D is turned off here and the 2D Nuvitar is used instead. Remembered for this app build.
+     */
+    suspend fun check(context: Context): Boolean = withContext(Dispatchers.Main) {
+        checking.withLock {
+            draws.value?.let { return@withLock it }
+            if (!ensure(context)) { draws.value = false; return@withLock false }
+            val saved = prefs()?.getString("verdict", null)?.split('|')
+            if (saved != null && saved.size == 3 && saved[0] == buildTag) {
+                safeMode = saved[1] == "safe"
+                note("3D: ${saved[2]} (checked before)")
+                draws.value = saved[2] == "draws"
+                return@withLock draws.value == true
+            }
+            note("3D: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} · ${android.os.Build.SUPPORTED_ABIS.firstOrNull()} · ${runCatching { engine.backend.name }.getOrDefault("?")} · level ${runCatching { engine.activeFeatureLevel.name }.getOrDefault("?")}")
+            var ok = false
+            for (safe in listOf(false, true)) {
+                safeMode = safe
+                val px = runCatching { testDraw() }.onFailure { note("3D test failed: ${it.javaClass.simpleName} ${it.message.orEmpty()}") }.getOrDefault(-1)
+                note("3D ${if (safe) "safe mode" else "normal"}: " + when { px < 0 -> "no picture came back"; px == 0 -> "drew nothing"; else -> "drew $px pixels" })
+                if (px > 40) { ok = true; break }
+            }
+            if (!ok) safeMode = false
+            prefs()?.edit()?.putString("verdict", "$buildTag|${if (safeMode) "safe" else "normal"}|${if (ok) "draws" else "blank"}")?.apply()
+            draws.value = ok
+            ok
+        }
+    }
+
+    /** Forget the answer and test again (from the Nuvitar page). */
+    fun recheck() {
+        prefs()?.edit()?.remove("verdict")?.apply()
+        notes.clear()
+        draws.value = null
+        AvatarPortraits.reset()
+    }
+
+    /** Pixels with some colour in one off-screen picture of a starting-point Nuvitar, or -1 if none came back. */
+    private suspend fun testDraw(): Int {
+        val stage = AvatarStage.offscreen(96, 160)
+        try {
+            stage.framing = Framing.Full
+            stage.show(listOf(Avatar3DLook.startingPoints().first()))
+            delay(1)
+            val bmp = stage.capture() ?: return -1
+            var count = 0
+            val pixels = IntArray(bmp.width * bmp.height)
+            bmp.getPixels(pixels, 0, bmp.width, 0, 0, bmp.width, bmp.height)
+            for (p in pixels) if ((p ushr 24) > 16) count++
+            bmp.recycle()
+            return count
+        } finally {
+            stage.destroy()
+        }
+    }
 
     fun ensure(context: Context): Boolean {
         if (state != 0) return state == 1
@@ -161,8 +235,8 @@ class AvatarStage private constructor(
                 val part = outfit.parts[slot] ?: return@forEach
                 val keep = part.node
                 val extra = setOfNotNull(part.face.takeIf { slot == "head" }, part.shadow.takeIf { slot == "body" })
-                val buffer = AvatarEngine.file(outfitId) ?: return@forEach
-                val asset = AvatarEngine.loader.createAsset(buffer) ?: return@forEach
+                val buffer = AvatarEngine.file(outfitId) ?: return@forEach AvatarEngine.note("3D: couldn't read $outfitId")
+                val asset = AvatarEngine.loader.createAsset(buffer) ?: return@forEach AvatarEngine.note("3D: couldn't load $outfitId")
                 AvatarEngine.resources.loadResources(asset)
                 asset.releaseSourceData()
                 asset.entities.forEach { e ->
@@ -297,6 +371,13 @@ class AvatarStage private constructor(
     }
 
     init {
+        if (AvatarEngine.safeMode) {
+            view.isPostProcessingEnabled = false
+            view.antiAliasing = View.AntiAliasing.NONE
+            view.multiSampleAntiAliasingOptions = View.MultiSampleAntiAliasingOptions().apply { enabled = false }
+            view.dynamicResolutionOptions = View.DynamicResolutionOptions().apply { enabled = false }
+            view.isShadowingEnabled = false
+        }
         view.scene = scene
         view.camera = camera
         view.blendMode = View.BlendMode.TRANSLUCENT
@@ -485,6 +566,14 @@ object AvatarPortraits {
     private var stage: AvatarStage? = null
     private var stageSize = 0 to 0
 
+    /** Drop the pictures and the drawing stage (after a 3D re-test changes how pictures are drawn). */
+    fun reset() {
+        cache.evictAll()
+        stage?.destroy()
+        stage = null
+        stageSize = 0 to 0
+    }
+
     suspend fun get(context: Context, look: Avatar3DLook, framing: Framing = Framing.Head, size: Int = 192): Bitmap? {
         val w = if (framing == Framing.Full) size * 3 / 5 else size
         val h = size
@@ -493,7 +582,7 @@ object AvatarPortraits {
         return withContext(Dispatchers.Main) {
             lock.withLock {
                 cache.get(key)?.let { return@withLock it }
-                if (!AvatarEngine.ensure(context)) return@withLock null
+                if (!AvatarEngine.ensure(context) || AvatarEngine.draws.value == false) return@withLock null
                 if (stage == null || stageSize != (w to h)) {
                     stage?.destroy()
                     stage = AvatarStage.offscreen(w, h)
@@ -508,6 +597,14 @@ object AvatarPortraits {
             }
         }
     }
+}
+
+/** Whether 3D Nuvitars draw here: null while that's being checked (once per app build), then the answer. */
+@Composable
+fun rememberNuvitar3D(): Boolean? {
+    val context = LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { AvatarEngine.check(context) }
+    return AvatarEngine.draws.collectAsState().value
 }
 
 /** A still picture of an avatar. */
@@ -536,7 +633,7 @@ fun Avatar3DView(
         factory = { context ->
             TextureView(context).also { tv ->
                 tv.isOpaque = false
-                if (AvatarEngine.ensure(context)) {
+                if (AvatarEngine.ensure(context) && AvatarEngine.draws.value != false) {
                     val stage = AvatarStage(tv)
                     holder[0] = stage
                     stage.framing = framing

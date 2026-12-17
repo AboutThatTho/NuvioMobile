@@ -76,10 +76,16 @@ fun AvatarOverlays() {
     com.nuvio.tv.thor.chat.PartyChatOverlay()
     com.nuvio.tv.thor.link.PairingPrompt()
     if (open) {
-        val context = androidx.compose.ui.platform.LocalContext.current
-        val has3d = remember { AvatarEngine.ensure(context) }
-        if (has3d) AvatarStudio3D(onClose = { AvatarStore.studioOpen.value = false })
-        else AvatarStudio(onClose = { AvatarStore.studioOpen.value = false })
+        // Clear of the sidebar's icon rail, like the sections themselves.
+        Box(Modifier.fillMaxSize().padding(start = com.nuvio.tv.LocalRootContentInset.current)) {
+            when (rememberNuvitar3D()) {
+                true -> AvatarStudio3D(onClose = { AvatarStore.studioOpen.value = false })
+                false -> AvatarStudio(onClose = { AvatarStore.studioOpen.value = false })
+                null -> Box(Modifier.fillMaxSize().background(Color(0xFF151824)), contentAlignment = Alignment.Center) {
+                    Text("Getting the Nuvitar studio ready…", color = Color.White, fontSize = 18.sp)
+                }
+            }
+        }
     }
     UnlockToast()
 }

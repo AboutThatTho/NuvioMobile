@@ -455,7 +455,8 @@ private fun Pill(label: String, primary: Boolean = false, modifier: Modifier = M
 fun AvatarHome() {
     val context = LocalContext.current
     val profile by AvatarStore.profile.collectAsState()
-    val has3d = remember { AvatarEngine.ensure(context) }
+    val drawsIn3d = rememberNuvitar3D()
+    val has3d = drawsIn3d == true
     var stage by remember { mutableStateOf<AvatarStage?>(null) }
     val editFocus = remember { FocusRequester() }
     LaunchedEffect(stage) {
@@ -486,7 +487,10 @@ fun AvatarHome() {
             }
         }
         Spacer(Modifier.width(24.dp))
-        Box(Modifier.weight(1f)) { AvatarProfileContent(null, showAvatar = false) }
+        Column(Modifier.weight(1f)) {
+            if (drawsIn3d == false) No3DNote()
+            Box(Modifier.weight(1f)) { AvatarProfileContent(null, showAvatar = false) }
+        }
     }
 }
 
@@ -495,8 +499,7 @@ fun AvatarHome() {
 /** The party, standing together in 3D like an Xbox 360 party. People without an avatar show their picture. */
 @Composable
 fun PartyLineup3D(party: ActiveParty, seen: Map<String, PartyAvatars.Seen>, mine: AvatarProfile, fallback: @Composable (Int) -> Unit): Boolean {
-    val context = LocalContext.current
-    if (!remember { AvatarEngine.ensure(context) }) return false
+    if (rememberNuvitar3D() != true) return false
     val members = party.members.take(6)
     val withBodies = members.mapNotNull { m -> (if (m.id == party.memberId) mine.body else seen[m.id]?.body)?.let { m to it } }
     if (withBodies.isEmpty()) return false
@@ -615,5 +618,17 @@ fun NuvitarFaceRefresh() {
         val face = AvatarPortraits.get(context, body, Framing.Head, 192)?.toFace() ?: return@LaunchedEffect
         AvatarStore.saveBody(body, face)
         prefs.edit().putString("faceStyle", "d").apply()
+    }
+}
+
+
+/** 3D didn't draw on this TV: say so, what the test saw (so it can be sent in a photo), and offer to test again. */
+@Composable
+private fun No3DNote() {
+    Column(Modifier.fillMaxWidth().padding(bottom = 14.dp).clip(RoundedCornerShape(16.dp)).background(Card).padding(16.dp)) {
+        Text("3D Nuvitars don't draw on this TV yet, so you get the 2D Nuvitar here.", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        Text(AvatarEngine.notes.joinToString("\n"), color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+        Spacer(Modifier.height(8.dp))
+        Pill("Test 3D again") { AvatarEngine.recheck() }
     }
 }
