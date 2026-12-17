@@ -48,6 +48,7 @@ internal object NuTubeQualityChoice {
             .toList()
 
     /** The quality playing now, or null before the first video track is chosen. */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     fun current(player: ExoPlayer): NuTubeQuality? =
         player.videoFormat?.takeIf { it.height > 0 }
             ?.let { NuTubeQuality(it.height, if (it.frameRate > 0f) it.frameRate.roundToInt() else 30) }
