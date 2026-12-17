@@ -727,7 +727,8 @@ private fun CollapsedSidebarPill(
                         )
                 ) {
                     Text(
-                        text = label,
+                        text = sidebarLabelText(label),
+                        inlineContent = sidebarLabelInline(NuvioTheme.colors.text.onOverlay),
                         color = NuvioTheme.colors.text.onOverlay,
                         style = androidx.tv.material3.MaterialTheme.typography.titleLarge.copy(
                             lineHeight = 30.sp
