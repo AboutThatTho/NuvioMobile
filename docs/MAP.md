@@ -2575,7 +2575,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuvioNavHost.kt`: NuvioNavHost(), playDownload()
+- `NuvioNavHost.kt`: youtubePlayerRoute(), NuvioNavHost(), playDownload()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()
