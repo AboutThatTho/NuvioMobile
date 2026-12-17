@@ -46,6 +46,7 @@ class ProfileManager @Inject constructor(
             ActiveProfile.id = it
             VpnPlaybackProtection.setActiveUserProfile(it)
             YouTubeAccountScopes.setProfile(it)
+            com.nuvio.tv.youtube.YouTubeProgress.profileChanged()
         }
         .stateIn(scope, SharingStarted.Eagerly, 1)
 
