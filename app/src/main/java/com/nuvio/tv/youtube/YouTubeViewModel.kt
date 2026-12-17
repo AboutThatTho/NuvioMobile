@@ -195,7 +195,6 @@ class YouTubeViewModel @Inject constructor(
 
     /** The video whose stream is being looked up right now, so the card can show a spinner. */
     internal val _resolving = MutableStateFlow<String?>(null)
-    val resolving: StateFlow<String?> = _resolving.asStateFlow()
 
     /** The card whose long-press menu is open. */
     internal val _menu = MutableStateFlow<YtItemMenu?>(null)
@@ -245,6 +244,8 @@ class YouTubeViewModel @Inject constructor(
                     .getOrNull()
             }?.also { resolved[videoId] = it }
         }
+
+        override suspend fun lookup(videoId: String): Result<YtPlayable> = lookupById(videoId, "", null).await()
     }
 
     override fun onCleared() {

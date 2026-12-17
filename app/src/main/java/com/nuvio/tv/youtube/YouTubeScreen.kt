@@ -101,7 +101,7 @@ private val YouTubeEdgeInset = 28.dp
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun YouTubeScreen(
-    onPlay: (YtPlayable) -> Unit,
+    onPlay: (YtItem) -> Unit,
     onOpenSettings: () -> Unit,
     viewModel: YouTubeViewModel = hiltViewModel()
 ) {
@@ -645,9 +645,9 @@ fun YouTubeScreen(
             viewModel = viewModel,
             pageStartInset = pageStartInset,
             pageEndInset = pageEndInset,
-            onPlay = { playable ->
+            onPlay = { item ->
                 collapseSearch()
-                onPlay(playable)
+                onPlay(item)
             },
             onSignIn = {
                 signInStarted = true

@@ -26,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -149,9 +148,6 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
     val watched = remember(item.videoId) {
         maxOf(item.percentWatched, YouTubeProgress.localPercent(context, item.videoId))
     }
-    // A video that is being looked up shows a spinner, so a slow start is visible and repeated presses
-    // are not needed.
-    val resolving by viewModel.resolving.collectAsState()
     Column(
         modifier
             .focusRequester(focusRequester)
@@ -210,11 +206,13 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
                 contentScale = if (item.isShorts) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
-            if (focused && !opened && !sidebarExpanded && item.kind == YtKind.VIDEO && YouTubeSettings.videoPreviews(context)) {
+            // Read once per focus, not on every recomposition of the highlighted card.
+            val previews = remember(focused) { focused && YouTubeSettings.videoPreviews(context) }
+            if (focused && !opened && !sidebarExpanded && item.kind == YtKind.VIDEO && previews) {
                 YouTubeThumbnailPreview(item, viewModel)
             }
             // With previews off, the focused card still needs a clear "press OK to play" cue.
-            if (focused && !opened && item.kind == YtKind.VIDEO && !YouTubeSettings.videoPreviews(context)) {
+            if (focused && !opened && item.kind == YtKind.VIDEO && !previews) {
                 Box(
                     Modifier
                         .align(Alignment.Center)
@@ -272,9 +270,6 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
                         .background(if (item.isLive) YtRed else Color(0xCC000000), RoundedCornerShape(4.dp))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
-            }
-            if (item.videoId != null && resolving == item.videoId) {
-                YouTubeLoadingGlow(Modifier.fillMaxSize())
             }
         }
         Column(Modifier.padding(horizontal = 11.dp, vertical = 10.dp)) {

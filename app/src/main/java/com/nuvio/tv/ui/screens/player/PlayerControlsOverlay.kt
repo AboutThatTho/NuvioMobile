@@ -32,6 +32,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material.icons.filled.Close
@@ -148,6 +149,8 @@ internal fun PlayerControlsOverlay(
     youtubeChatOn: Boolean,
     onYouTubeLoop: (() -> Unit)?,
     youtubeLoopOn: Boolean,
+    /** nuTube's quality menu (null while a live stream is on). */
+    onYouTubeQuality: (() -> Unit)? = null,
     onYouTubePrevious: (() -> Unit)?,
     onYouTubeNext: (() -> Unit)?,
     onSwitchPlayerEngine: () -> Unit,
@@ -407,6 +410,21 @@ internal fun PlayerControlsOverlay(
                                 onClick = comments,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer
+                            )
+                        }
+                        // Quality and speed sit with the YouTube actions, as SmartTube shows them.
+                        onYouTubeQuality?.let { quality ->
+                            ControlButton(
+                                icon = Icons.Default.HighQuality,
+                                contentDescription = stringResource(R.string.onetube_quality),
+                                onClick = quality, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
+                            )
+                        }
+                        if (!isLivePlayback) {
+                            ControlButton(
+                                icon = Icons.Default.Speed,
+                                contentDescription = stringResource(R.string.cd_playback_speed),
+                                onClick = onShowSpeedDialog, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
                         onYouTubeLoop?.let { loop ->

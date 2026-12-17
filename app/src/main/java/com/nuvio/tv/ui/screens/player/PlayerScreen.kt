@@ -177,6 +177,9 @@ fun PlayerScreen(
     onOpenPartyMedia: (PartyMedia) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    // nuTube: the remembered video quality, and its menu.
+    var showNuTubeQuality by remember { mutableStateOf(false) }
+    if (showYouTubeButton) NuTubeQualityHook(viewModel.exoPlayer)
     // Seek thumbnails (off unless turned on in Settings > Playback).
     PlayerSeekThumbsHook(viewModel)
     // OneTube: the whole player (video and controls) scrolls up when the YouTube page opens.
@@ -1385,12 +1388,19 @@ fun PlayerScreen(
             )
         }
 
+        if (showNuTubeQuality) {
+            viewModel.exoPlayer?.let { player -> NuTubeQualityDialog(player) { showNuTubeQuality = false } }
+                ?: run { showNuTubeQuality = false }
+        }
+
+        // nuTube shows only the spinner while a video loads, as YouTube does: no thumbnail or title.
+        val nuTubeLoading = viewModel.isYouTubePlayback()
         LoadingOverlay(
             visible = (uiState.showLoadingOverlay || uiState.showEpisodeAutoPlayLoadingOverlay) &&
                 uiState.error == null && !postPlayRecommendationState.isVisible,
-            backdropUrl = uiState.backdrop,
-            logoUrl = uiState.logo,
-            title = uiState.title,
+            backdropUrl = uiState.backdrop.takeUnless { nuTubeLoading },
+            logoUrl = uiState.logo.takeUnless { nuTubeLoading },
+            title = uiState.title.takeUnless { nuTubeLoading },
             message = if (uiState.isEpisodeAutoPlaySearching) {
                 stringResource(R.string.stream_finding_source).takeIf { uiState.showPlayerLoadingStatus }
             } else {
@@ -1765,6 +1775,7 @@ fun PlayerScreen(
                 youtubeChatOn = youtubeChatOn,
                 onYouTubeLoop = onYouTubeLoop,
                 youtubeLoopOn = youtubeLoopOn,
+                onYouTubeQuality = if (showYouTubeButton && !youtubeLive) ({ showNuTubeQuality = true }) else null,
                 onYouTubePrevious = onYouTubePrevious,
                 onYouTubeNext = onYouTubeNext,
                 onSwitchPlayerEngine = { viewModel.onEvent(PlayerEvent.OnSwitchInternalPlayerEngine) },

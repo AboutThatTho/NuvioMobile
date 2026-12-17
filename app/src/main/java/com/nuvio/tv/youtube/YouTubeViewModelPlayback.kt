@@ -248,6 +248,38 @@ fun YouTubeViewModel.activate(item: YtItem, from: List<YtItem>, onReady: (YtPlay
         }
     }
 }
+/**
+ * Opens [item] in the player at once, as SmartTube does, while its stream is looked up ([NuTubeStart]). Channels and
+ * playlists open as pages. [onOpen] opens the player for the video.
+ */
+fun YouTubeViewModel.start(item: YtItem, from: List<YtItem>, onOpen: (YtItem) -> Unit) {
+    if (item.kind != YtKind.VIDEO) {
+        open(item)
+        return
+    }
+    val id = item.videoId ?: return
+    Log.i(TAG, "start video=$id title=${item.title}")
+    if (prefetchLookupId != id) cancelPrefetchLookup()
+    seedResume(item)
+    queue = from.filter { it.kind == YtKind.VIDEO }
+    played.clear()
+    prefetchJob?.cancel()
+    // Marked as being opened, so moving focus or a new card's lookahead doesn't cancel it.
+    _resolving.value = id
+    val lookup = lookup(item)
+    NuTubeStart.hand(id, lookup)
+    viewModelScope.launch {
+        try {
+            if (lookup.await().isSuccess) {
+                lastPlayedVideoId = id
+                rememberPlayed(item)
+            }
+        } finally {
+            if (_resolving.value == id) _resolving.value = null
+        }
+    }
+    onOpen(item)
+}
 /** Turns YouTube's reason for refusing a video into something that says what to do. */
 internal fun YouTubeViewModel.friendlyReason(reason: String?): String {
     val r = reason.orEmpty().lowercase()

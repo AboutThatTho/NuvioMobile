@@ -237,4 +237,7 @@
     <string name="onetube_settings_pick_which_kinds_of_marked_segments_are_skipped">"Pick which kinds of marked segments are skipped"</string>
     <string name="onetube_settings_at_least_one_tab_has_to_stay_on">"At least one tab has to stay on"</string>
     <string name="onetube_settings_which_country_s_videos_appear_in_news_and">"Which country's videos appear in News and Live"</string>
+    <string name="onetube_quality">Video Quality</string>
+    <string name="onetube_quality_subtitle">Kept for every video until you change it</string>
+    <string name="onetube_quality_auto">Auto</string>
 </resources>

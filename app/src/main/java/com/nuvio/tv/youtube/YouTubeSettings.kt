@@ -60,7 +60,9 @@ object YouTubeSettings {
         _homeRowChanges.value = _homeRowChanges.value + 1
     }
 
-    fun videoPreviews(context: Context) = prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, true)
+    /** Off by default on low-memory TVs: a preview player per highlighted card slows browsing there. */
+    fun videoPreviews(context: Context) =
+        prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier)
     fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
     fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, true)
     fun setPreviewSound(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_PREVIEW_SOUND, on).apply()
