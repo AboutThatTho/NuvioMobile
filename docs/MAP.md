@@ -506,6 +506,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 
+## tv/ui/screens/account
+
+- `AccountServerEntry.kt`: AccountServerEntry(), serverDisplayHost()
+
 ## tv/ui/screens/addon
 
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
@@ -864,6 +868,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicStreamRecoveryTest.kt`: MusicStreamRecoveryTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/account
+
+- `AccountServerEntryTest.kt`: AccountServerEntryTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
@@ -3247,7 +3255,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/account
 
 - `AccountScreen.kt`: AccountScreen()
-- `AccountSettingsContent.kt`: AccountSettingsContent()
+- `AccountSettingsContent.kt`: AccountSettingsContent(), SettingsActionButton()
 - `AccountSignOutConfirmationDialog.kt`: AccountSignOutConfirmationDialog()
 - `AccountUiState.kt`: AccountConnectedStats, ProfileSyncStats, SyncOverview, AccountUiState
 - `AccountViewModel.kt`: AccountViewModel
