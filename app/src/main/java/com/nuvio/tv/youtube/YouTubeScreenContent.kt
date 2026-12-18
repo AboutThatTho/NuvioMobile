@@ -441,16 +441,6 @@ private fun ChannelsSplit(
             }
         }
         Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { videosHaveFocus = it.hasFocus }) {
-            currentChannel?.let { channel ->
-                Text(
-                    channel.title,
-                    style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-                    color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(start = FOCUS_ROOM, bottom = 6.dp)
-                )
-            }
             Box(Modifier.weight(1f).fillMaxWidth()) {
             val gridState = rememberLazyGridState()
             // Back from a video lands on it again; otherwise the remote stays on the channel list.
@@ -471,7 +461,11 @@ private fun ChannelsSplit(
                 state = gridState,
                 columns = nuTubeGridCells(previewColumns, previewCardWidth),
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(FOCUS_ROOM),
+                // The cards sit centred between the channel list and the right edge.
+                contentPadding = PaddingValues(
+                    horizontal = FOCUS_ROOM + ((maxWidth - FOCUS_ROOM * 2 - previewCardWidth * previewColumns - CARD_GAP * (previewColumns - 1)) / 2).coerceAtLeast(0.dp),
+                    vertical = FOCUS_ROOM
+                ),
                 horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {

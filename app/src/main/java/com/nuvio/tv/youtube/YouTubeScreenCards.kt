@@ -142,7 +142,7 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
             .clip(cardShape)
             .background(if (focused) NuvioTheme.colors.BackgroundCard else Color.Transparent)
             .border(
-                androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, if (focused) NuvioTheme.colors.TextPrimary else Color.Transparent),
+                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
                 cardShape
             )
             .onFocusChanged {

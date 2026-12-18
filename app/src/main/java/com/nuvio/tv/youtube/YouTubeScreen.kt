@@ -103,11 +103,8 @@ private val YouTubeEdgeInset = 12.dp
 /** One header line: search and settings, then the tabs. */
 private val HEADER_LINE = 52.dp
 
-/**
- * Space above the header, so its first line is level with the profile picture at the top of the side menu
- * (the picture's centre is 68 dp down: the menu's 12 dp padding, 30 dp, then half of its 52 dp item).
- */
-private val HEADER_TOP = 68.dp - HEADER_LINE / 2
+/** Space above the header. Kept small now that Search and the profile sit on the far right. */
+private val HEADER_TOP = 20.dp
 
 /**
  * The YouTube page: its own section in the side menu, laid out like the YouTube app: feeds along
