@@ -45,6 +45,56 @@ shared helpers: `docs/HELPERS.md`.
 - `OfflineStream.kt`: OfflineStream
 - `QnnConfig.kt`: QnnConfig
 
+## app/src/main/java/com/music/bitchord/auth
+
+- `DataSyncId.kt`: normalizeDataSyncId()
+
+## app/src/main/java/com/music/bitchord/data
+
+- `DebugLog.kt`: DebugLog
+- `Http.kt`: Http
+- `LikeState.kt`: LikeState
+- `LocaleTags.kt`: LocaleTags
+- `YtMusicRepository.kt`: YtMusicRepository
+
+## app/src/main/java/com/music/bitchord/data/innertube
+
+- `Innertube.kt`: Innertube
+- `InnertubeParser.kt`: InnertubeParser
+- `UploadedTracks.kt`: UploadedTracks
+
+## app/src/main/java/com/music/bitchord/data/lyrics
+
+- `BetterLyrics.kt`: BetterLyrics
+- `BiniLyrics.kt`: BiniLyrics
+- `EnhancedLrc.kt`: EnhancedLrc
+- `LrcLib.kt`: LrcLib
+- `LyricAlignments.kt`: lineAlignments()
+- `LyricGaps.kt`: MIN_GAP_MS, withInstrumentalGaps()
+- `LyricLine.kt`: LyricWord, LyricSyllable, LyricAlignment, LyricLine, GrowingWord, CharGrowth
+- `LyricsHttp.kt`: LYRICS_AGENT, lyricsJson, lyricsGet()
+- `LyricsQuery.kt`: forLyricsSearch(), artistForLyricsSearch()
+- `ProviderLyrics.kt`: ProviderLyrics, KaraokeLrc
+- `SyllableRuns.kt`: TimedRun, wordsFromRuns()
+- `TtmlLyrics.kt`: TtmlLyrics
+- `YouTubeLyrics.kt`: YouTubeMusicLyrics, YouTubeTranscriptLyrics, youtubeStrings()
+
+## app/src/main/java/com/music/bitchord/data/model
+
+- `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner
+- `Models.kt`: QueueTier, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), ROW_ART_PX, CARD_ART_PX, HEADER_ART_PX, +25
+- `PlaylistOrder.kt`: PlaylistMove, playlistMoves()
+- `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood
+- `VersionTimeMap.kt`: VersionTimeMap, VersionPair
+
+## app/src/main/java/com/music/bitchord/data/sources
+
+- `TrackMatcher.kt`: TrackMatcher
+
+## app/src/main/java/com/music/bitchord/data/webdav
+
+- `WebDavAuth.kt`: WebDavAuth
+
 ## tv
 
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold()
@@ -396,10 +446,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicAccountRepository.kt`: MusicAccountPlaylist, MusicAccountArtist, MusicAccountRepository
 - `MusicAccountScreen.kt`: MusicAccountScreen()
 - `MusicAddons.kt`: MusicAddonConfig, MusicAddonOption, MusicAddonSetting, MusicAddonManifest, MusicAddonTrack, MusicAddonStream, MusicAddonSearchHit, resolvedMimeType(), MusicAddonClient, MusicAddonRegistry, +1
-- `MusicArtColors.kt`: MusicArtColors
-- `MusicComponents.kt`: musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, MusicArtwork(), MusicCard(), MusicShelfRow(), +12
+- `MusicComponents.kt`: MusicPalette, MusicSans, MusicDisplay, musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, +15
 - `MusicCurator.kt`: MusicCuratedMix, MusicCuratedFeed, MusicRelease, MusicRelatedArtist, MusicCuration, MusicCurator
 - `MusicDetailScreen.kt`: MusicDetailScreen()
+- `MusicDiscoverScreen.kt`: MusicDiscoverScreen()
 - `MusicDownloadService.kt`: MusicDownloadService
 - `MusicDownloads.kt`: MusicDownloadStatus, MusicDownloadItem, MusicDownloadsState, MusicDownloads
 - `MusicDownloadsScreen.kt`: MusicDownloadsScreen(), formatDownloadBytes()
@@ -409,6 +459,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicEmbySetupDialog.kt`: EmbyMusicSetupDialog()
 - `MusicEqualizer.kt`: MusicEqualizer
 - `MusicEqualizerRenderersFactory.kt`: MusicEqualizerRenderersFactory
+- `MusicExploreScreen.kt`: MusicExploreScreen()
 - `MusicFeedCache.kt`: CachedMusicFeed, MusicFeedCache
 - `MusicFilters.kt`: MusicFilters
 - `MusicGeminiCache.kt`: MusicGeminiCache
@@ -428,18 +479,14 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
 - `MusicListeningStore.kt`: MusicTrackListen, MusicArtistListen, MusicListeningStore
 - `MusicLocalScreen.kt`: MusicLocalScreen()
-- `MusicLook.kt`: MusicLook
 - `MusicLosslessOutput.kt`: MusicLosslessOutput
 - `MusicLyricsRepository.kt`: MusicLyricsRepository
 - `MusicLyricsViewModel.kt`: MusicLyricsViewModel
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoodCovers.kt`: MusicMoodCovers
-- `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNavidrome.kt`: NavidromeConfig, NavidromeAlbum, NavidromePlaylist, NavidromeAlbumDetail, NavidromePlaylistDetail, MusicNavidrome, MusicNavidromeSync
 - `MusicNavidromeScreen.kt`: MusicNavidromeScreen()
 - `MusicNavidromeSetup.kt`: NavidromeSetupState, MusicNavidromeSetup
-- `MusicNewScreen.kt`: MusicNewScreen(), MusicLayoutShelf(), MusicLoadingLine()
-- `MusicNowPlayingCard.kt`: MusicNowPlayingCard(), MusicTopBarReserveWithCard, MusicTopBarReserve
 - `MusicNowPlayingScreen.kt`: MusicNowPlayingScreen()
 - `MusicPartyScreen.kt`: MusicPartyScreen()
 - `MusicPartyServer.kt`: PartyPendingRequest, MusicPartyState, MusicPartyManager
@@ -449,7 +496,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPlaybackService.kt`: MusicPlaybackService
 - `MusicPlayer.kt`: RepeatMode, QueueAddResult, MusicPlayer
 - `MusicQueueStore.kt`: RestoredMusicQueue, MusicQueueStore
-- `MusicRadioScreen.kt`: MusicRadioScreen()
 - `MusicScreen.kt`: MusicScreen(), NowPlayingChip()
 - `MusicScrobbler.kt`: LastFmConfig, MusicScrobbler
 - `MusicSearchScreen.kt`: MusicSearchScreen()
@@ -464,7 +510,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyWebSync.kt`: SpotifyWebSyncState, MusicSpotifyWebSync
 - `MusicStreamRecovery.kt`: MusicStreamRecovery
 - `MusicStreamResolver.kt`: ResolvedMusicStream, MusicStreamResolver
-- `MusicTiles.kt`: MusicPageHeader(), rememberArtTint(), MusicTallCard(), MusicTallCardRow(), MusicCompactRow(), MusicCompactGrid(), MusicMixTile()
 - `MusicVideoPlayerScreen.kt`: MusicVideoPlayerScreen()
 - `MusicViewModel.kt`: MusicTab, MusicHomeState, MusicSearchState, MusicDetailState, MusicExploreState, MusicAccountLibraryState, MusicUiState, MusicViewModel
 - `MusicWebDav.kt`: WebDavEntry, WebDavConfig, MusicWebDav
@@ -612,7 +657,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
 - `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
-- `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback(), nuTubeLoadControl()
 - `PlayerRuntimeControllerOneTubeRefresh.kt`: oneTubeVideoId(), tryOneTubeStreamRefresh(), oneTubeErrorMessage()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
@@ -776,7 +820,6 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubeMiniWindow.kt`: NuTubeMiniWindow, NuTubeMiniWindowHost(), NuTubeMiniWindowSettingRow()
 - `NuTubeRepeat.kt`: NuTubeRepeat
-- `NuTubeStart.kt`: NuTubeStart
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
 - `OneTubeColors.kt`: OneTubeColors
 - `OneTubeStartupBufferPolicy.kt`: OneTubeStartupBufferPolicy
@@ -1010,6 +1053,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
+- `OneTubeStartupBufferPolicyTest.kt`: OneTubeStartupBufferPolicyTest
 - `OneTubeStreamRefreshTest.kt`: OneTubeStreamRefreshTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
 - `YouTubeAutoCaptionsTest.kt`: YouTubeAutoCaptionsTest
@@ -1026,21 +1070,6 @@ shared helpers: `docs/HELPERS.md`.
 ## baselineprofile/src/main/java/com/nuvio/tv/baselineprofile
 
 - `NuvioVariants.kt`: SettingsLabels, Variant, runVariant()
-
-## bitchord/shared/ours/com/music/bitchord/data
-
-- `YouTubeAddressFamily.kt`: YouTubeAddressFamily
-- `YtMusicRepository.kt`: YtMusicRepository
-
-## bitchord/shared/ours/com/music/bitchord/data/innertube
-
-- `Innertube.kt`: Innertube
-
-## bitchord/shared/ours/com/music/bitchord/data/model
-
-- `ArtistCredits.kt`: normalizedArtistName(), isExactArtistMatch(), ArtistCredit, CreditSegment, creditSegments(), ArtistNameIndex, completeArtistCredits(), CreditJoiner, openableArtists()
-- `Models.kt`: QueueTier, QueueEntryIdentity, ArtistRef, Song, artworkAt(), isSameTrackAs(), playingRowMatcher(), durationMillis(), isYouTubeThumbnailHost(), upgradeYouTubeThumbnail(), +35
-- `TopPicks.kt`: WatchTarget, TopPickKind, TopPickMood
 
 ## mediaservicecore/j2v8
 
@@ -1178,7 +1207,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service/internal
 
-- `FormatInfoWrapper.kt`: FormatInfoWrapper
 - `YouTubeAccountManager.java`: YouTubeAccountManager
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/videoinfo/V2
@@ -2535,7 +2563,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BrandWordmark.kt`: BrandWordmark()
 - `CardDepthEffect.kt`: LocalCardDepthStyle, nuvioCardDepth(), cardDepthVisual()
 - `CatalogRowSection.kt`: CatalogRowSection()
-- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow(), artworkColor()
+- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow()
 - `CollectionFolderCardMedia.kt`: collectionFolderCardImageUrl(), rememberCollectionFolderCover(), TextFolderCardFace()
 - `CollectionRowSection.kt`: CollectionRowSection()
 - `ContentCard.kt`: ContentCard()
@@ -2600,7 +2628,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), NuvioNavHost(), playDownload()
+- `NuvioNavHost.kt`: youtubePlayerRoute(), NuvioNavHost(), playDownload()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()
