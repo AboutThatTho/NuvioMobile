@@ -66,6 +66,7 @@ import com.nuvio.tv.core.cloud.cloudLibraryDisplayArtworkUrl
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
+private const val NuvioPlusIptvRepositoryUrl = "https://github.com/homelessbrian/NuvioPlusIPTV"
 private const val NuvioOneRepositoryUrl = "https://github.com/zoga2o3-ops/Nuvio-One"
 private const val TmdbUrl = "https://www.themoviedb.org"
 private const val TraktUrl = "https://trakt.tv"
@@ -180,6 +181,7 @@ private fun LicensesAttributionsDetailsPanel(
                         item = appLicenseItem(),
                         modifier = Modifier.focusRequester(firstFocusRequester)
                     )
+                    AttributionDetailRow(item = nuvioPlusIptvLicenseItem())
                     AttributionDetailRow(item = nuvioLicenseItem())
                 }
 
@@ -356,6 +358,13 @@ private fun appLicenseItem() = LicenseAttributionItem(
     title = stringResource(R.string.licenses_attributions_nuvio_one_title),
     body = stringResource(R.string.licenses_attributions_nuvio_one_body),
     url = NuvioOneRepositoryUrl
+)
+
+@Composable
+private fun nuvioPlusIptvLicenseItem() = LicenseAttributionItem(
+    title = stringResource(R.string.licenses_attributions_nuvio_plus_iptv_title),
+    body = stringResource(R.string.licenses_attributions_nuvio_plus_iptv_body),
+    url = NuvioPlusIptvRepositoryUrl
 )
 
 @Composable

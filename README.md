@@ -113,7 +113,7 @@ Nuvio TV Launcher: [Ko-fi](https://ko-fi.com/nuviotvlauncher). The app it is bui
 
 ## Credits
 
-Built on **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is built on **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team. Music comes from **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, the launcher's base until 1.2.5. Smart source picking (Play best, finding the best source as you open a title) and the compatibility check were developed with inspiration from **[Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork)** by ysosrs123. Everyone else who made this possible is in **[Credits](guide/credits.md)**.
+Built on **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is built on **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team. Music comes from **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, the launcher's base until 1.2.5. Live TV, Sports and sync come from Nuvio + IPTV. Smart source picking (Play best, finding the best source as you open a title) and the compatibility check were developed with inspiration from **[Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork)** by ysosrs123. Everyone else who made this possible is in **[Credits](guide/credits.md)**.
 
 Nuvio TV Launcher is an unofficial fork and is not affiliated with or endorsed by Nuvio + IPTV (homelessbrian), Nuvio One, Nuvio Arc, NuvioMedia, SmartTube, SponsorBlock, DeArrow, TiviMate, Google or YouTube.
 
