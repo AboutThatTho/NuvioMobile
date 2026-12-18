@@ -91,7 +91,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
         messageIsError = error
     }
 
-    Box(Modifier.fillMaxSize().background(MusicLook.background)) {
+    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 8.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
@@ -105,7 +105,8 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_integrations_sources),
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
+                        fontFamily = MusicDisplay,
                         fontSize = 34.sp,
                         lineHeight = 37.sp,
                         fontWeight = FontWeight.Bold
@@ -113,14 +114,14 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_sources_subtitle),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 13.sp
                     )
                 }
                 Text(
                     text = if (addons.isEmpty()) stringResource(R.string.music_sources_none_added)
                     else stringResource(R.string.music_sources_added_count, addons.size),
-                    color = MusicLook.textMuted,
+                    color = MusicPalette.textMuted,
                     fontSize = 12.sp
                 )
             }
@@ -128,7 +129,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
             Spacer(Modifier.height(6.dp))
             Text(
                 text = lossless.label,
-                color = if (lossless.capable) MusicLook.positive else MusicLook.textMuted,
+                color = if (lossless.capable) MusicPalette.accentTeal else MusicPalette.textMuted,
                 fontSize = 10.sp,
                 modifier = Modifier.padding(start = 4.dp)
             )
@@ -145,7 +146,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
             ) {
                 SourceCard(
                     icon = Icons.Default.Add,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accent,
                     title = stringResource(R.string.music_sources_add_title),
                     subtitle = stringResource(R.string.music_sources_add_subtitle)
                 ) {
@@ -199,7 +200,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(R.string.music_sources_protocol_help),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 10.sp,
                         lineHeight = 14.sp
                     )
@@ -207,7 +208,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
 
                 SourceCard(
                     icon = Icons.Default.PlayArrow,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accentTeal,
                     title = stringResource(R.string.music_sources_prefer_title),
                     subtitle = if (preferAddons) {
                         stringResource(R.string.music_sources_prefer_on_subtitle)
@@ -233,7 +234,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(R.string.music_sources_prefer_help),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 10.sp,
                         lineHeight = 14.sp
                     )
@@ -242,13 +243,13 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                 if (addons.isEmpty()) {
                     SourceCard(
                         icon = Icons.Default.Cloud,
-                        tint = MusicLook.accent,
+                        tint = MusicPalette.accentTeal,
                         title = stringResource(R.string.music_sources_none_title),
                         subtitle = stringResource(R.string.music_sources_none_subtitle)
                     ) {
                         Text(
                             text = stringResource(R.string.music_sources_none_help),
-                            color = MusicLook.textSecondary,
+                            color = MusicPalette.textSecondary,
                             fontSize = 12.sp,
                             lineHeight = 17.sp
                         )
@@ -257,7 +258,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                     addons.forEach { addon ->
                         SourceCard(
                             icon = Icons.Default.MusicNote,
-                            tint = if (addon.enabled) MusicLook.accent else MusicLook.textMuted,
+                            tint = if (addon.enabled) MusicPalette.accentTeal else MusicPalette.textMuted,
                             title = addon.name,
                             subtitle = addon.baseUrl
                         ) {
@@ -354,7 +355,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                                 Spacer(Modifier.height(8.dp))
                                 Text(
                                     text = stringResource(R.string.music_sources_skipped),
-                                    color = MusicLook.textMuted,
+                                    color = MusicPalette.textMuted,
                                     fontSize = 10.sp
                                 )
                             }
@@ -366,8 +367,8 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                                     } else {
                                         stringResource(R.string.music_sources_lossless_needed)
                                     },
-                                    color = if (lossless.capable) MusicLook.textMuted
-                                    else MusicLook.error,
+                                    color = if (lossless.capable) MusicPalette.textMuted
+                                    else MusicPalette.error,
                                     fontSize = 10.sp
                                 )
                             }
@@ -378,7 +379,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                 message?.takeIf { it.isNotBlank() }?.let { text ->
                     Text(
                         text = text,
-                        color = if (messageIsError) MusicLook.error else MusicLook.positive,
+                        color = if (messageIsError) MusicPalette.error else MusicPalette.accentTeal,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
@@ -400,8 +401,8 @@ internal fun SourceCard(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(MusicLook.surface)
-            .border(1.dp, MusicLook.border, RoundedCornerShape(18.dp))
+            .background(MusicPalette.surface)
+            .border(1.dp, MusicPalette.border, RoundedCornerShape(18.dp))
             .padding(18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -418,13 +419,13 @@ internal fun SourceCard(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    color = MusicLook.text,
+                    color = MusicPalette.text,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = subtitle,
-                    color = MusicLook.textSecondary,
+                    color = MusicPalette.textSecondary,
                     fontSize = 11.sp,
                     maxLines = 2
                 )
@@ -450,14 +451,14 @@ internal fun SourcePill(
             .clip(RoundedCornerShape(50))
             .background(
                 when {
-                    focused && enabled -> MusicLook.text
-                    primary -> MusicLook.accent
-                    else -> MusicLook.surfaceRaised
+                    focused && enabled -> MusicPalette.text
+                    primary -> MusicPalette.accent
+                    else -> MusicPalette.surfaceRaised
                 }
             )
             .border(
                 2.dp,
-                if (focused && enabled) MusicLook.text else MusicLook.border,
+                if (focused && enabled) MusicPalette.text else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -470,20 +471,20 @@ internal fun SourcePill(
             icon,
             contentDescription = null,
             tint = when {
-                !enabled -> MusicLook.textMuted
-                focused -> MusicLook.background
-                primary -> MusicLook.background
-                else -> MusicLook.text
+                !enabled -> MusicPalette.textMuted
+                focused -> MusicPalette.background
+                primary -> MusicPalette.background
+                else -> MusicPalette.text
             },
             modifier = Modifier.size(16.dp)
         )
         Text(
             text = label,
             color = when {
-                !enabled -> MusicLook.textMuted
-                focused -> MusicLook.background
-                primary -> MusicLook.background
-                else -> MusicLook.text
+                !enabled -> MusicPalette.textMuted
+                focused -> MusicPalette.background
+                primary -> MusicPalette.background
+                else -> MusicPalette.text
             },
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold
@@ -498,10 +499,10 @@ private fun SourceCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit
         modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicLook.surfaceRaised)
+            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicLook.border,
+                if (focused) Color.White else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -511,7 +512,7 @@ private fun SourceCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit
         Icon(
             Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) MusicLook.background else MusicLook.text,
+            tint = if (focused) MusicPalette.background else MusicPalette.text,
             modifier = Modifier.size(20.dp)
         )
     }

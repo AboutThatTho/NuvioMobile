@@ -13,62 +13,57 @@ plugins {
     alias(libs.plugins.sentry.android.gradle) apply false
 }
 
-// Two pinned upstream libraries are built from third_party, unchanged, with our own changes kept beside them:
-// SmartTube's YouTube engine (docs/ONETUBE_ENGINE.md) and BitChord's YouTube Music client (docs/MUSIC_REDESIGN.md).
-// A prepare task gathers each module's sources into build/<name>/<module>: the pinned files, minus (or only, see
-// `onlyListed`) the ones in the list file, plus our versions from <ourRoot>/<module>/ours. It first checks that every
-// file we changed is still the upstream version ours was made from, so a pin bump can't silently lose either change.
+// SmartTube's YouTube engine is pinned unchanged in third_party/MediaServiceCore (docs/ONETUBE_ENGINE.md). This task
+// gathers each engine module's sources into build/engine/<module>: the pinned ones, minus the files listed in
+// mediaservicecore/engine-files.txt, plus our versions from mediaservicecore/<module>/ours. It first checks that every
+// file we changed is still the SmartTube version ours was made from, so a pin bump can't silently lose either change.
 abstract class PrepareEngineSources : DefaultTask() {
     @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val upstream: DirectoryProperty
     @get:InputFile @get:PathSensitive(PathSensitivity.RELATIVE) abstract val fileList: RegularFileProperty
     @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val ourFiles: ConfigurableFileCollection
     @get:Internal abstract val ourRoot: DirectoryProperty
-    /** Module name to its source folders inside the pin. */
-    @get:Input abstract val modules: MapProperty<String, List<String>>
-    /** false: compile every pinned file except those listed `removed`. true: compile only those listed `use`. */
-    @get:Input abstract val onlyListed: Property<Boolean>
     @get:OutputDirectory abstract val output: DirectoryProperty
     @get:Inject abstract val fs: FileSystemOperations
+
+    private val modules = mapOf(
+        "youtubeapi" to "youtubeapi",
+        "mediaserviceinterfaces" to "mediaserviceinterfaces",
+        "sharedutils" to "SharedModules/sharedutils",
+        "j2v8" to "SharedModules/j2v8",
+    )
 
     @TaskAction
     fun run() {
         val up = upstream.get().asFile
         val ours = ourRoot.get().asFile
-        val roots = modules.get()
-        if (roots.values.flatten().any { !File(up, it).isDirectory }) {
-            throw GradleException("The pinned upstream code is missing. Run: git submodule update --init --recursive")
+        if (modules.values.any { !File(up, "$it/src/main/java").isDirectory }) {
+            throw GradleException("SmartTube's engine is missing. Run: git submodule update --init --recursive")
         }
-        val listed = roots.keys.associateWith { mutableListOf<String>() }
+        val skip = modules.keys.associateWith { mutableListOf<String>() }
         val stale = mutableListOf<String>()
         fileList.get().asFile.readLines().filter { it.isNotBlank() && !it.startsWith("#") }.forEach { line ->
             val parts = line.trim().split(" ")
             val module = parts[1]
             val path = parts[2]
-            if (parts[0] != "changed") {
-                if ((parts[0] == "use") == onlyListed.get()) listed.getValue(module) += path
-                return@forEach
+            skip.getValue(module) += path
+            if (parts[0] == "changed") {
+                val theirs = File(up, "${modules.getValue(module)}/src/main/java/$path")
+                val now = if (theirs.isFile) sha1(theirs) else "missing"
+                if (now != parts[3]) stale += "  $module/$path (SmartTube's is now $now)"
             }
-            if (!onlyListed.get()) listed.getValue(module) += path
-            val theirs = roots.getValue(module).map { File(up, "$it/$path") }.firstOrNull { it.isFile }
-            val now = if (theirs != null) sha1(theirs) else "missing"
-            if (now != parts[3]) stale += "  $module/$path (upstream's is now $now)"
         }
         if (stale.isNotEmpty()) {
             throw GradleException(
-                "Upstream changed files we keep our own version of:\n${stale.joinToString("\n")}\n" +
-                    "Merge each change into <folder>/<module>/ours/<path>, then put the new sha1 on its line " +
-                    "in <folder>/engine-files.txt (\"missing\": upstream removed or moved it)."
+                "SmartTube changed files we keep our own version of:\n${stale.joinToString("\n")}\n" +
+                    "Merge each change into mediaservicecore/<module>/ours/<path>, then put the new sha1 on its line " +
+                    "in mediaservicecore/engine-files.txt (\"missing\": SmartTube removed or moved it)."
             )
         }
         fs.sync {
             into(output)
-            roots.forEach { (module, dirs) ->
+            modules.forEach { (module, path) ->
                 into(module) {
-                    dirs.forEach { dir ->
-                        from(File(up, dir)) {
-                            if (onlyListed.get()) include(listed.getValue(module)) else exclude(listed.getValue(module))
-                        }
-                    }
+                    from(File(up, "$path/src/main/java")) { exclude(skip.getValue(module)) }
                     from(File(ours, "$module/ours"))
                 }
             }
@@ -89,22 +84,5 @@ tasks.register<PrepareEngineSources>("prepareEngineSources") {
     fileList.set(layout.projectDirectory.file("mediaservicecore/engine-files.txt"))
     ourFiles.from(fileTree("mediaservicecore") { include("*/ours/**") })
     ourRoot.set(layout.projectDirectory.dir("mediaservicecore"))
-    modules.set(mapOf(
-        "youtubeapi" to listOf("youtubeapi/src/main/java"),
-        "mediaserviceinterfaces" to listOf("mediaserviceinterfaces/src/main/java"),
-        "sharedutils" to listOf("SharedModules/sharedutils/src/main/java"),
-        "j2v8" to listOf("SharedModules/j2v8/src/main/java"),
-    ))
-    onlyListed.set(false)
     output.set(layout.buildDirectory.dir("engine"))
-}
-
-tasks.register<PrepareEngineSources>("prepareBitchordSources") {
-    upstream.set(layout.projectDirectory.dir("third_party/BitChord"))
-    fileList.set(layout.projectDirectory.file("bitchord/engine-files.txt"))
-    ourFiles.from(fileTree("bitchord") { include("*/ours/**") })
-    ourRoot.set(layout.projectDirectory.dir("bitchord"))
-    modules.set(mapOf("shared" to listOf("shared/src/commonMain/kotlin", "shared/src/jvmSharedMain/kotlin")))
-    onlyListed.set(true)
-    output.set(layout.buildDirectory.dir("bitchord"))
 }

@@ -36,7 +36,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,7 +45,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
@@ -67,9 +65,6 @@ internal fun MusicHomeScreen(
     onPlayMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit = {},
-    moods: List<MoodGenre> = emptyList(),
-    onMoodClick: (MoodGenre) -> Unit = {},
-    onShowAllMoods: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val hasPersonal = !state.curation.isEmpty || recentSongs.isNotEmpty() ||
@@ -98,9 +93,6 @@ internal fun MusicHomeScreen(
             onPlayMix = onPlayMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
             onOpenAccountPlaylist = onOpenAccountPlaylist,
-            moods = moods,
-            onMoodClick = onMoodClick,
-            onShowAllMoods = onShowAllMoods,
             modifier = modifier
         )
     }
@@ -121,9 +113,6 @@ private fun MusicHomeFeed(
     onPlayMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
-    moods: List<MoodGenre>,
-    onMoodClick: (MoodGenre) -> Unit,
-    onShowAllMoods: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val listState = rememberLazyListState()
@@ -175,11 +164,11 @@ private fun MusicHomeFeed(
             when (row) {
                 MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
                     item(key = "curated-quick") {
-                        MusicTallCardRow(
+                        MusicCuratedSongsRow(
                             title = stringResource(R.string.music_home_quick_picks),
                             subtitle = stringResource(R.string.music_home_quick_picks_sub),
-                            items = curation.quickPicks.map { it.toCuratedShelfItem() },
-                            onClick = { index -> onPlayCurated(curation.quickPicks, index) }
+                            songs = curation.quickPicks,
+                            onPlay = onPlayCurated
                         )
                     }
                 }
@@ -195,11 +184,10 @@ private fun MusicHomeFeed(
                 }
                 MusicHomeRow.JUMP_BACK -> if (jumpBackSongs.isNotEmpty()) {
                     item(key = "curated-recents") {
-                        MusicCompactGrid(
+                        MusicCuratedSongsRow(
                             title = stringResource(R.string.music_home_jump_back),
-                            subtitle = null,
-                            items = jumpBackSongs.map { it.toCuratedShelfItem() },
-                            onClick = { index -> onPlayCurated(jumpBackSongs, index) }
+                            songs = jumpBackSongs,
+                            onPlay = onPlayCurated
                         )
                     }
                 }
@@ -274,7 +262,7 @@ private fun MusicHomeFeed(
             item(key = "gemini-building") {
                 Text(
                     text = stringResource(R.string.music_gemini_generating),
-                    color = MusicLook.textMuted,
+                    color = MusicPalette.textMuted,
                     fontSize = 10.5.sp,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
@@ -284,22 +272,17 @@ private fun MusicHomeFeed(
             item(key = "curated-building") {
                 Text(
                     text = stringResource(R.string.music_home_building),
-                    color = MusicLook.textSecondary,
+                    color = MusicPalette.textSecondary,
                     fontSize = 10.5.sp,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
-            }
-        }
-        if (moods.isNotEmpty()) {
-            item(key = "home-moods") {
-                MusicMoodRow(moods = moods, onMoodClick = onMoodClick, onShowAll = onShowAllMoods)
             }
         }
         if (state.shelves.isNotEmpty()) {
             item(key = "yt-header") {
                 Text(
                     text = stringResource(R.string.music_home_from_youtube),
-                    color = MusicLook.textMuted,
+                    color = MusicPalette.textMuted,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.4.sp,
@@ -311,13 +294,16 @@ private fun MusicHomeFeed(
             items = state.shelves,
             key = { index, shelf -> "${shelf.title}#$index" }
         ) { _, shelf ->
-            MusicLayoutShelf(shelf = shelf, onItemClick = { index -> onShelfItemClick(shelf, index) })
+            MusicShelfRow(
+                shelf = shelf,
+                onItemClick = { _, index -> onShelfItemClick(shelf, index) }
+            )
         }
         if (state.loadingMore) {
             item(key = "loading-more") {
                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                     androidx.compose.material3.CircularProgressIndicator(
-                        color = MusicLook.accent,
+                        color = MusicPalette.accent,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(26.dp)
                     )
@@ -478,10 +464,8 @@ private fun MusicHero(
     onClick: () -> Unit,
     onPlay: () -> Unit
 ) {
-    // The cover's own colour (docs/MUSIC_REDESIGN.md, "Look"), the user's accent until it has loaded.
-    val (art, onArt) = rememberArtTint(item.thumbnailUrl)
-    val first = art ?: MusicLook.accent
-    val colors = first to lerp(first, MusicLook.background, 0.5f)
+    val colors = musicAuroraColors(item.thumbnailUrl ?: item.title)
+    val (first, second) = colors
     val shelfSubtitle = shelf.subtitle.withoutMusicServiceBrand()
     val heroSubtitle = item.subtitle.withoutMusicServiceBrand()
 
@@ -494,8 +478,8 @@ private fun MusicHero(
                 Brush.linearGradient(
                     listOf(
                         first.copy(alpha = 0.34f),
-                        MusicLook.surface,
-                        MusicLook.background
+                        MusicPalette.surface,
+                        MusicPalette.background
                     )
                 )
             )
@@ -528,8 +512,7 @@ private fun MusicHero(
                         modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)),
                         cornerRadius = 14.dp,
                         iconSize = 52.dp,
-                        artworkPx = 1080,
-                        onArtColor = onArt
+                        artworkPx = 1080
                     )
                 }
             }
@@ -540,7 +523,7 @@ private fun MusicHero(
                 ) {
                     MusicTag(
                         text = if (item.isVideo) stringResource(R.string.music_p2_video) else stringResource(R.string.music_p2_featured),
-                        color = MusicLook.accent
+                        color = MusicPalette.accentTeal
                     )
                     if (shelfSubtitle.isNotBlank()) {
                         MusicTag(shelfSubtitle)
@@ -549,7 +532,8 @@ private fun MusicHero(
                 Spacer(Modifier.height(9.dp))
                 Text(
                     text = item.title,
-                    color = MusicLook.text,
+                    color = MusicPalette.text,
+                    fontFamily = MusicDisplay,
                     fontSize = com.nuvio.tv.mobile.mobileSp(44.sp, 30.sp),
                     lineHeight = com.nuvio.tv.mobile.mobileSp(42.sp, 30.sp),
                     fontWeight = FontWeight.Bold,
@@ -560,7 +544,7 @@ private fun MusicHero(
                     Spacer(Modifier.height(7.dp))
                     Text(
                         text = heroSubtitle,
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 14.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -603,14 +587,14 @@ private fun HeroAction(
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(50)
     val background = when {
-        focused -> MusicLook.accent
-        primary -> MusicLook.text
+        focused -> MusicPalette.accent
+        primary -> MusicPalette.text
         else -> Color.Transparent
     }
     val contentColor = when {
-        focused -> MusicLook.background
-        primary -> MusicLook.background
-        else -> MusicLook.text
+        focused -> MusicPalette.background
+        primary -> MusicPalette.background
+        else -> MusicPalette.text
     }
     Row(
         modifier

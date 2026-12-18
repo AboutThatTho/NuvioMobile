@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -49,12 +48,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseItem
-import com.music.bitchord.data.model.MoodGenre
-import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.ShelfItem
@@ -71,9 +67,7 @@ internal fun MusicSearchScreen(
     onTrackClick: (Song) -> Unit,
     onBrowseClick: (BrowseItem) -> Unit,
     onLoadMore: () -> Unit,
-    modifier: Modifier = Modifier,
-    moods: List<MoodGenreSection> = emptyList(),
-    onMoodClick: (MoodGenre) -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val boxFocus = remember { FocusRequester() }
@@ -107,16 +101,14 @@ internal fun MusicSearchScreen(
         // ---- search box + filters ----
         Box(
             Modifier
-                .align(Alignment.CenterHorizontally) // A centred pill, as in Revived
-                .padding(start = 26.dp, end = 26.dp, top = 22.dp)
-                .widthIn(max = 760.dp)
                 .fillMaxWidth()
+                .padding(start = 26.dp, end = 26.dp, top = 22.dp)
                 .height(52.dp)
                 .clip(RoundedCornerShape(26.dp))
-                .background(MusicLook.surface)
+                .background(MusicPalette.surface)
                 .border(
                     2.dp,
-                    if (boxFocused || editing) MusicLook.accent else MusicLook.border,
+                    if (boxFocused || editing) MusicPalette.accent else MusicPalette.border,
                     RoundedCornerShape(26.dp)
                 )
                 .focusProperties { down = firstFilterFocus }
@@ -138,7 +130,7 @@ internal fun MusicSearchScreen(
                 Icon(
                     Icons.Default.Search,
                     contentDescription = null,
-                    tint = MusicLook.textSecondary,
+                    tint = MusicPalette.textSecondary,
                     modifier = Modifier.size(20.dp)
                 )
                 BasicTextField(
@@ -146,11 +138,11 @@ internal fun MusicSearchScreen(
                     onValueChange = onQueryChange,
                     singleLine = true,
                     textStyle = TextStyle(
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
                         fontSize = 16.sp,
-                        fontFamily = LocalTextStyle.current.fontFamily
+                        fontFamily = MusicSans
                     ),
-                    cursorBrush = SolidColor(MusicLook.accent),
+                    cursorBrush = SolidColor(MusicPalette.accent),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = {
                         keyboard?.hide()
@@ -169,7 +161,7 @@ internal fun MusicSearchScreen(
                         if (state.query.isEmpty()) {
                             Text(
                                 text = stringResource(R.string.music_p2_search_songs_albums_artists_and),
-                                color = MusicLook.textMuted,
+                                color = MusicPalette.textMuted,
                                 fontSize = 16.sp
                             )
                         }
@@ -180,12 +172,11 @@ internal fun MusicSearchScreen(
         }
 
         Row(
-            Modifier.align(Alignment.CenterHorizontally).padding(start = 26.dp, end = 26.dp, top = 12.dp),
+            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Library search (BitChord 1.11) needs a signed-in session: left out until Search is rebuilt (P3).
-            SearchFilter.entries.filterNot { it.requiresAuth }.forEachIndexed { index, filter ->
+            SearchFilter.entries.forEachIndexed { index, filter ->
                 MusicPill(
                     label = filter.label,
                     selected = state.filter == filter,
@@ -253,12 +244,6 @@ internal fun MusicSearchScreen(
         when {
             // Addon answers can arrive before YouTube's; show them instead of hiding the list.
             state.loading && state.rows.isEmpty() -> MusicLoading(Modifier.weight(1f).fillMaxWidth())
-            // Nothing typed yet: moods and genres to browse instead of an empty page.
-            !state.submitted && state.query.isBlank() && moods.isNotEmpty() -> MusicMoodBrowser(
-                sections = moods,
-                onMoodClick = onMoodClick,
-                modifier = Modifier.weight(1f)
-            )
             !state.submitted -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_search_music),
                 message = stringResource(R.string.music_p2_find_a_song_an_album),
@@ -284,14 +269,15 @@ internal fun MusicSearchScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.music_p2_results),
-                            color = MusicLook.text,
+                            color = MusicPalette.text,
+                            fontFamily = MusicDisplay,
                             fontSize = 21.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
                             text = state.rows.size.toString(),
-                            color = MusicLook.textMuted,
+                            color = MusicPalette.textMuted,
                             fontSize = 11.5.sp
                         )
                     }
@@ -443,7 +429,7 @@ internal fun MusicSearchScreen(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     androidx.compose.material3.CircularProgressIndicator(
-                                        color = MusicLook.accent,
+                                        color = MusicPalette.accent,
                                         strokeWidth = 2.dp,
                                         modifier = Modifier.size(24.dp)
                                     )
@@ -499,7 +485,7 @@ private fun SearchTopResult(
             .fillMaxWidth()
             .padding(horizontal = 26.dp, vertical = 6.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(MusicLook.surface)
+            .background(MusicPalette.surface)
             .clickable(onClick = action)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -515,7 +501,7 @@ private fun SearchTopResult(
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.music_search_top_result),
-                color = MusicLook.accent,
+                color = MusicPalette.accentTeal,
                 fontSize = 10.sp,
                 letterSpacing = 1.8.sp,
                 fontWeight = FontWeight.Bold
@@ -523,7 +509,8 @@ private fun SearchTopResult(
             Spacer(Modifier.height(6.dp))
             Text(
                 text = title,
-                color = MusicLook.text,
+                color = MusicPalette.text,
+                fontFamily = MusicDisplay,
                 fontSize = 30.sp,
                 lineHeight = 32.sp,
                 fontWeight = FontWeight.Bold,
@@ -534,7 +521,7 @@ private fun SearchTopResult(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = subtitle,
-                    color = MusicLook.textSecondary,
+                    color = MusicPalette.textSecondary,
                     fontSize = 13.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -563,7 +550,8 @@ private fun SearchGroupHeader(
     ) {
         Text(
             text = title,
-            color = MusicLook.text,
+            color = MusicPalette.text,
+            fontFamily = MusicDisplay,
             fontSize = 19.sp,
             fontWeight = FontWeight.Bold
         )
@@ -604,10 +592,10 @@ private fun SuggestionPill(
     Box(
         Modifier
             .clip(RoundedCornerShape(50))
-            .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
+            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
             .border(
                 2.dp,
-                if (focused) MusicLook.text else MusicLook.border,
+                if (focused) MusicPalette.text else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -617,7 +605,7 @@ private fun SuggestionPill(
     ) {
         Text(
             text = text,
-            color = MusicLook.text,
+            color = MusicPalette.text,
             fontSize = 13.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis

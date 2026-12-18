@@ -75,10 +75,10 @@ internal fun EmbyMusicSetupDialog(
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(stringResource(R.string.music_mx_emby_title), color = MusicLook.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.music_mx_emby_title), color = MusicPalette.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Text(
                 stringResource(R.string.music_mx_emby_intro),
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 12.sp
             )
 
@@ -117,7 +117,7 @@ internal fun EmbyMusicSetupDialog(
             )
 
             error?.let {
-                Text(it, color = MusicLook.error, fontSize = 12.sp)
+                Text(it, color = MusicPalette.accentCoral, fontSize = 12.sp)
             }
 
             Spacer(Modifier.height(4.dp))
@@ -150,7 +150,7 @@ private fun MusicDialogSurface(onDismiss: () -> Unit, content: @Composable () ->
         Column(
             Modifier
                 .clip(RoundedCornerShape(18.dp))
-                .background(MusicLook.surfaceRaised)
+                .background(MusicPalette.surfaceRaised)
                 .padding(2.dp)
         ) { content() }
     }
@@ -161,8 +161,8 @@ private fun MusicChoicePill(label: String, selected: Boolean, onClick: () -> Uni
     androidx.tv.material3.Button(
         onClick = onClick,
         colors = androidx.tv.material3.ButtonDefaults.colors(
-            containerColor = if (selected) MusicLook.accent else MusicLook.surfaceRaised,
-            contentColor = if (selected) MusicLook.background else MusicLook.text,
+            containerColor = if (selected) MusicPalette.accentTeal else MusicPalette.surfaceRaised,
+            contentColor = if (selected) MusicPalette.background else MusicPalette.text,
         ),
     ) {
         Text(label, fontSize = 13.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)

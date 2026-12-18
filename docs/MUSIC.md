@@ -167,9 +167,8 @@ GPL-3.0, as is Nuvio; the credit is in the README.
 
 - **Home** — YouTube Music's signed-out home shelves, with the first shelf promoted to a
   large hero card. Pulls the next page as you reach the end.
-- **New** — new albums and singles and the charts. **Search** shows moods and genres from
-  `FEmusic_moods_and_genres` before anything is typed; each category opens its own shelves.
-  **Radio** — the listener's mixes and new finds, built from local history (`MusicCurator`).
+- **Explore** — moods and genres from `FEmusic_moods_and_genres`; each category opens its
+  own shelves.
 - **Search** — YouTube Music's mixed search plus the Songs / Videos / Albums / Artists /
   Playlists filters, typeahead suggestions, and continuation pages.
 - **Detail pages** — albums, playlists and artists, with a Play action and the full track
@@ -184,8 +183,8 @@ GPL-3.0, as is Nuvio; the credit is in the README.
 
 | Piece | Where | Notes |
 |---|---|---|
-| Catalogue client | `third_party/BitChord` (pinned, unchanged) and `bitchord/shared/ours/` | BitChord's `shared` module: the WEB_REMIX InnerTube client, its parser and `YtMusicRepository`. Only 38 of its files are compiled (`bitchord/engine-files.txt`); six of those are our versions. Package names are unchanged (`com.music.bitchord`). A sync is moving the pin: see `docs/MUSIC_REDESIGN.md`. |
-| Music UI | `app/src/main/java/com/nuvio/tv/music/` | Home, New, Search, Radio, Library, Detail, Now Playing, components. |
+| Catalogue client | `app/src/main/java/com/music/bitchord/` | Copied from BitChord's `shared` module: the WEB_REMIX InnerTube client, its parser and `YtMusicRepository`. Package names are unchanged so future BitChord syncs are easier. |
+| Music UI | `app/src/main/java/com/nuvio/tv/music/` | Home, Explore, Search, Detail, Now Playing, components. |
 | Stream lookup | `MusicStreamResolver.kt` | Uses the same MediaServiceCore engine as the YouTube tab, so there is one sign-in and one set of client fallbacks. |
 | Playback | `MusicPlayer.kt`, `MusicPlaybackService.kt` | One audio-only ExoPlayer; video tracks are disabled in the track selector. The queue lives here, because stream URLs are resolved per track. |
 | Lyrics | `MusicLyricsRepository.kt`, `MusicLyricsViewModel.kt`, `com/music/bitchord/data/lyrics/` | BitChord's TTML/LRC parsers and providers, raced with per-provider deadlines. |

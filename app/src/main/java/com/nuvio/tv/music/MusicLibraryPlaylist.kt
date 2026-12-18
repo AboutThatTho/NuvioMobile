@@ -75,10 +75,10 @@ internal fun MusicLocalPlaylistScreen(
                         Modifier
                             .size(36.dp)
                             .clip(RoundedCornerShape(50))
-                            .background(if (backFocused) Color.White else MusicLook.surfaceRaised)
+                            .background(if (backFocused) Color.White else MusicPalette.surfaceRaised)
                             .border(
                                 2.dp,
-                                if (backFocused) Color.White else MusicLook.border,
+                                if (backFocused) Color.White else MusicPalette.border,
                                 RoundedCornerShape(50)
                             )
                             .onFocusChanged { backFocused = it.isFocused }
@@ -88,14 +88,14 @@ internal fun MusicLocalPlaylistScreen(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.music_p2_back),
-                            tint = if (backFocused) MusicLook.background else MusicLook.text,
+                            tint = if (backFocused) MusicPalette.background else MusicPalette.text,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                     Spacer(Modifier.size(14.dp))
                     Text(
                         text = stringResource(R.string.music_library_playlist_label),
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -103,7 +103,8 @@ internal fun MusicLocalPlaylistScreen(
                 Spacer(Modifier.height(16.dp))
                 Text(
                     text = playlist.name,
-                    color = MusicLook.text,
+                    color = MusicPalette.text,
+                    fontFamily = MusicDisplay,
                     fontSize = 40.sp,
                     lineHeight = 45.sp,
                     fontWeight = FontWeight.Bold,
@@ -113,7 +114,7 @@ internal fun MusicLocalPlaylistScreen(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = "${songs.size} track" + if (songs.size == 1) "" else "s",
-                    color = MusicLook.textMuted,
+                    color = MusicPalette.textMuted,
                     fontSize = 13.sp
                 )
                 Spacer(Modifier.height(18.dp))

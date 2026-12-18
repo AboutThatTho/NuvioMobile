@@ -1,11 +1,10 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -16,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -62,6 +63,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.BrowseType
@@ -345,387 +347,381 @@ fun MusicScreen(
         openNuvioSidebar()
     }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .onPreviewKeyEvent { event ->
-                // Menu (or Info) jumps to the corner video; Back from there returns to
-                // browsing. This makes the mini player reachable without hunting through
-                // the whole Home feed.
-                if (
-                    musicVideoMinimized &&
-                    event.type == KeyEventType.KeyDown &&
-                    (event.key == Key.Menu || event.key == Key.Info)
+    MusicTextTheme {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .onPreviewKeyEvent { event ->
+                    // Menu (or Info) jumps to the corner video; Back from there returns to
+                    // browsing. This makes the mini player reachable without hunting through
+                    // the whole Home feed.
+                    if (
+                        musicVideoMinimized &&
+                        event.type == KeyEventType.KeyDown &&
+                        (event.key == Key.Menu || event.key == Key.Info)
+                    ) {
+                        runCatching { miniPlayerFocus.requestFocus() }
+                        true
+                    } else {
+                        false
+                    }
+                }
+        ) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .background(MusicPalette.background)
+        ) {
+            MusicTopNavigation(
+                selectedTab = state.tab,
+                onTabSelected = ::selectTab,
+                playback = playback,
+                accountName = account.accountName,
+                accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar,
+                partyRunning = party.running,
+                onOpenNowPlaying = { showNowPlaying = true },
+                onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
+                onOpenAccount = { showAccount = true },
+                onOpenSettings = { showSettings = true },
+                onOpenParty = { showParty = true },
+                onOpenIntegrations = {
+                    showIntegrations = true
+                    showWebDav = false
+                    showNavidrome = false
+                },
+                onOpenNuvioMenu = { openNuvioSidebar() },
+                initialFocus = topNavFocus
+            )
+            if (playback.error != null && playback.song == null) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 26.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color(0x33FF6B6B))
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
                 ) {
-                    runCatching { miniPlayerFocus.requestFocus() }
-                    true
-                } else {
-                    false
+                    Text(
+                        text = playback.error.orEmpty(),
+                        color = MusicPalette.error,
+                        fontSize = 13.sp
+                    )
                 }
             }
-    ) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(MusicLook.background)
-    ) {
-        MusicTopNavigation(
-            selectedTab = state.tab,
-            onTabSelected = ::selectTab,
-            playback = playback,
-            accountName = account.accountName,
-            accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar,
-            partyRunning = party.running,
-            onOpenNowPlaying = { showNowPlaying = true },
-            onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
-            onOpenAccount = { showAccount = true },
-            onOpenSettings = { showSettings = true },
-            onOpenParty = { showParty = true },
-            onOpenIntegrations = {
-                showIntegrations = true
-                showWebDav = false
-                showNavidrome = false
-            },
-            onOpenNuvioMenu = { openNuvioSidebar() },
-            initialFocus = topNavFocus
-        )
-        if (playback.error != null && playback.song == null) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 26.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(MusicLook.error.copy(alpha = 0.2f))
-                    .padding(horizontal = 16.dp, vertical = 10.dp)
-            ) {
-                Text(
-                    text = playback.error.orEmpty(),
-                    color = MusicLook.error,
-                    fontSize = 13.sp
-                )
-            }
-        }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            when {
-                showWebDav -> MusicWebDavScreen(
-                    onClose = {
-                        showWebDav = false
-                        showIntegrations = true
-                    },
-                    onPlay = { songs, index ->
-                        showWebDav = false
-                        showIntegrations = false
-                        MusicPlayer.playQueue(songs, index)
-                        showNowPlaying = true
-                    }
-                )
-                showNavidrome -> MusicNavidromeScreen(
-                    onClose = {
-                        showNavidrome = false
-                        showIntegrations = true
-                    },
-                    onPlay = { songs, index ->
-                        showNavidrome = false
-                        showIntegrations = false
-                        MusicPlayer.playQueue(songs, index)
-                        showNowPlaying = true
-                    }
-                )
-                showEmby -> MusicEmbyScreen(
-                    onClose = {
-                        showEmby = false
-                        showIntegrations = true
-                    },
-                    onPlay = { songs, index ->
-                        showEmby = false
-                        showIntegrations = false
-                        MusicPlayer.playQueue(songs, index)
-                        showNowPlaying = true
-                    }
-                )
-                showSources -> MusicSourcesScreen(
-                    onClose = {
-                        showSources = false
-                        showIntegrations = true
-                    }
-                )
-                showIntegrations -> MusicIntegrationsScreen(
-                    onClose = { showIntegrations = false },
-                    onOpenWebDav = {
-                        showIntegrations = false
-                        showWebDav = true
-                    },
-                    onOpenNavidrome = {
-                        showIntegrations = false
-                        showNavidrome = true
-                    },
-                    onOpenEmby = {
-                        showIntegrations = false
-                        showEmby = true
-                    },
-                    onOpenSources = {
-                        showIntegrations = false
-                        showSources = true
-                    }
-                )
-                state.detail.open -> MusicDetailScreen(
-                    state = state.detail,
-                    onBack = viewModel::closeDetail,
-                    onPlay = { index ->
-                        viewModel.playDetail(index)
-                        showNowPlaying = true
-                    },
-                    onRetry = {
-                        val detail = state.detail
-                        viewModel.openDetail(
-                            browseId = detail.browseId,
-                            title = detail.title,
-                            subtitle = detail.subtitle,
-                            thumbnailUrl = detail.thumbnailUrl,
-                            type = detail.type
-                        )
-                    },
-                    onShelfItemClick = ::openShelfItem,
-                    onLoadMore = viewModel::loadMoreDetail
-                )
-                state.tab == MusicTab.HOME -> MusicHomeScreen(
-                    state = state.home,
-                    onShelfItemClick = ::openShelfItem,
-                    onHeroDetails = { item ->
-                        item.browseId?.let { id ->
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when {
+                    showWebDav -> MusicWebDavScreen(
+                        onClose = {
+                            showWebDav = false
+                            showIntegrations = true
+                        },
+                        onPlay = { songs, index ->
+                            showWebDav = false
+                            showIntegrations = false
+                            MusicPlayer.playQueue(songs, index)
+                            showNowPlaying = true
+                        }
+                    )
+                    showNavidrome -> MusicNavidromeScreen(
+                        onClose = {
+                            showNavidrome = false
+                            showIntegrations = true
+                        },
+                        onPlay = { songs, index ->
+                            showNavidrome = false
+                            showIntegrations = false
+                            MusicPlayer.playQueue(songs, index)
+                            showNowPlaying = true
+                        }
+                    )
+                    showEmby -> MusicEmbyScreen(
+                        onClose = {
+                            showEmby = false
+                            showIntegrations = true
+                        },
+                        onPlay = { songs, index ->
+                            showEmby = false
+                            showIntegrations = false
+                            MusicPlayer.playQueue(songs, index)
+                            showNowPlaying = true
+                        }
+                    )
+                    showSources -> MusicSourcesScreen(
+                        onClose = {
+                            showSources = false
+                            showIntegrations = true
+                        }
+                    )
+                    showIntegrations -> MusicIntegrationsScreen(
+                        onClose = { showIntegrations = false },
+                        onOpenWebDav = {
+                            showIntegrations = false
+                            showWebDav = true
+                        },
+                        onOpenNavidrome = {
+                            showIntegrations = false
+                            showNavidrome = true
+                        },
+                        onOpenEmby = {
+                            showIntegrations = false
+                            showEmby = true
+                        },
+                        onOpenSources = {
+                            showIntegrations = false
+                            showSources = true
+                        }
+                    )
+                    state.detail.open -> MusicDetailScreen(
+                        state = state.detail,
+                        onBack = viewModel::closeDetail,
+                        onPlay = { index ->
+                            viewModel.playDetail(index)
+                            showNowPlaying = true
+                        },
+                        onRetry = {
+                            val detail = state.detail
                             viewModel.openDetail(
-                                browseId = id,
+                                browseId = detail.browseId,
+                                title = detail.title,
+                                subtitle = detail.subtitle,
+                                thumbnailUrl = detail.thumbnailUrl,
+                                type = detail.type
+                            )
+                        },
+                        onShelfItemClick = ::openShelfItem,
+                        onLoadMore = viewModel::loadMoreDetail
+                    )
+                    state.tab == MusicTab.HOME -> MusicHomeScreen(
+                        state = state.home,
+                        onShelfItemClick = ::openShelfItem,
+                        onHeroDetails = { item ->
+                            item.browseId?.let { id ->
+                                viewModel.openDetail(
+                                    browseId = id,
+                                    title = item.title,
+                                    subtitle = item.subtitle,
+                                    thumbnailUrl = item.thumbnailUrl,
+                                    type = browseTypeOf(id)
+                                )
+                            }
+                        },
+                        onLoadMore = viewModel::loadMoreHome,
+                        onRetry = viewModel::loadHome,
+                        recentSongs = recents.map { it.toSong() },
+                        localPlaylists = playlists,
+                        accountPlaylists = state.accountLibrary.playlists,
+                        homeRows = homeRows,
+                        gemini = gemini,
+                        onPlayCurated = { songs, index -> play(songs, index) },
+                        onPlayMix = { mix -> play(mix.tracks, 0) },
+                        onOpenLocalPlaylist = { playlist ->
+                            openPlaylistId = playlist.id
+                            viewModel.selectTab(MusicTab.LIBRARY)
+                        },
+                        onOpenAccountPlaylist = { playlist ->
+                            viewModel.openDetail(
+                                browseId = "account:playlist:${playlist.id}",
+                                title = playlist.title,
+                                subtitle = context.getString(R.string.music_screen_playlist),
+                                thumbnailUrl = playlist.thumbnailUrl,
+                                type = BrowseType.PLAYLIST
+                            )
+                        }
+                    )
+                    state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
+                        curation = state.home.curation,
+                        loading = state.home.curationLoading,
+                        onPlaySongs = { songs, index -> play(songs, index) },
+                        onOpenRelease = { release ->
+                            viewModel.openDetail(
+                                browseId = release.browseId,
+                                title = release.title,
+                                subtitle = release.artist,
+                                thumbnailUrl = release.thumbnailUrl,
+                                type = BrowseType.ALBUM
+                            )
+                        },
+                        onOpenArtist = { artist ->
+                            viewModel.openDetail(
+                                browseId = artist.browseId,
+                                title = artist.name,
+                                subtitle = context.getString(R.string.music_p2_artist),
+                                thumbnailUrl = artist.thumbnailUrl,
+                                type = BrowseType.ARTIST
+                            )
+                        }
+                    )
+                    state.tab == MusicTab.EXPLORE -> MusicExploreScreen(
+                        state = state.explore,
+                        onMoodClick = viewModel::openMood,
+                        onMoodBack = viewModel::closeMood,
+                        onShelfItemClick = ::openShelfItem,
+                        onPlayShelfItem = { shelf, index ->
+                            viewModel.playShelfItem(shelf, index)
+                            showNowPlaying = true
+                        },
+                        onRetry = viewModel::loadExplore
+                    )
+                    state.tab == MusicTab.LIBRARY && openPlaylist != null ->
+                        MusicLocalPlaylistScreen(
+                            playlist = openPlaylist,
+                            onBack = { openPlaylistId = null },
+                            onPlay = { index ->
+                                play(openPlaylist.songs.map { it.toSong() }, index)
+                            },
+                            onDelete = {
+                                MusicLibrary.deletePlaylist(openPlaylist.id)
+                                openPlaylistId = null
+                            }
+                        )
+                    state.tab == MusicTab.LIBRARY -> MusicLibraryScreen(
+                        liked = liked.map { it.toSong() },
+                        recents = recents.map { it.toSong() },
+                        playlists = playlists,
+                        accountName = account.accountName,
+                        accountLiked = state.accountLibrary.liked,
+                        accountPlaylists = state.accountLibrary.playlists,
+                        accountArtists = state.accountLibrary.artists,
+                        accountLoading = state.accountLibrary.loading,
+                        onRefreshAccount = viewModel::refreshAccountLibrary,
+                        onSignIn = {
+                            showAccount = true
+                            accountViewModel.startSignIn()
+                        },
+                        onManageAccount = { showAccount = true },
+                        onPlayAccountLiked = { index ->
+                            play(state.accountLibrary.liked, index)
+                        },
+                        onOpenAccountPlaylist = { playlist ->
+                            viewModel.openDetail(
+                                browseId = "account:playlist:${playlist.id}",
+                                title = playlist.title,
+                                subtitle = context.getString(R.string.music_screen_youtube_account),
+                                thumbnailUrl = playlist.thumbnailUrl,
+                                type = BrowseType.PLAYLIST
+                            )
+                        },
+                        onOpenAccountArtist = { artist ->
+                            viewModel.openDetail(
+                                browseId = artist.browseId,
+                                title = artist.name,
+                                subtitle = context.getString(R.string.music_p2_artist),
+                                thumbnailUrl = artist.thumbnailUrl,
+                                type = BrowseType.ARTIST
+                            )
+                        },
+                        onCreatePlaylist = {
+                            val created = MusicLibrary.createPlaylist()
+                            openPlaylistId = created.id
+                        },
+                        onPlayLiked = { index ->
+                            play(liked.map { it.toSong() }, index)
+                        },
+                        onPlayRecents = { index ->
+                            play(recents.map { it.toSong() }, index)
+                        },
+                        onOpenPlaylist = { playlist -> openPlaylistId = playlist.id },
+                        onOpenDownloads = { showDownloads = true },
+                        onPlayDownloaded = { songs, index -> play(songs, index) }
+                    )
+                    state.tab == MusicTab.LOCAL -> MusicLocalScreen(
+                        onPlay = { songs, index -> play(songs, index) }
+                    )
+                    else -> MusicSearchScreen(
+                        state = state.search,
+                        onQueryChange = viewModel::onSearchQueryChanged,
+                        onSubmit = { query ->
+                            viewModel.submitSearch(query)
+                        },
+                        onFilterChange = viewModel::setSearchFilter,
+                        onTrackClick = { song ->
+                            val songs = state.search.songs
+                            val index = songs.indexOfFirst { it.videoId == song.videoId }
+                                .coerceAtLeast(0)
+                            play(songs, index)
+                        },
+                        onBrowseClick = { item ->
+                            viewModel.openDetail(
+                                browseId = item.browseId,
                                 title = item.title,
                                 subtitle = item.subtitle,
                                 thumbnailUrl = item.thumbnailUrl,
-                                type = browseTypeOf(id)
+                                type = item.type
                             )
-                        }
-                    },
-                    onLoadMore = viewModel::loadMoreHome,
-                    onRetry = viewModel::loadHome,
-                    recentSongs = recents.map { it.toSong() },
-                    localPlaylists = playlists,
-                    accountPlaylists = state.accountLibrary.playlists,
-                    homeRows = homeRows,
-                    gemini = gemini,
-                    onPlayCurated = { songs, index -> play(songs, index) },
-                    onPlayMix = { mix -> play(mix.tracks, 0) },
-                    onOpenLocalPlaylist = { playlist ->
-                        openPlaylistId = playlist.id
-                        viewModel.selectTab(MusicTab.LIBRARY)
-                    },
-                    onOpenAccountPlaylist = { playlist ->
-                        viewModel.openDetail(
-                            browseId = "account:playlist:${playlist.id}",
-                            title = playlist.title,
-                            subtitle = context.getString(R.string.music_screen_playlist),
-                            thumbnailUrl = playlist.thumbnailUrl,
-                            type = BrowseType.PLAYLIST
+                        },
+                        onLoadMore = viewModel::loadMoreSearch
+                    )
+                }
+                if (spotifySync.busy) {
+                    Row(
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(24.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(MusicPalette.surfaceRaised)
+                            .border(1.dp, MusicPalette.accent, RoundedCornerShape(50))
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp,
+                            color = MusicPalette.accent
                         )
-                    },
-                    moods = state.explore.sections.firstOrNull()?.items.orEmpty(),
-                    onMoodClick = { mood ->
-                        viewModel.selectTab(MusicTab.SEARCH)
-                        viewModel.openMood(mood)
-                    },
-                    onShowAllMoods = { viewModel.selectTab(MusicTab.SEARCH) }
-                )
-                state.tab == MusicTab.RADIO -> MusicRadioScreen(
-                    curation = state.home.curation,
-                    loading = state.home.curationLoading,
-                    onPlaySongs = { songs, index -> play(songs, index) },
-                    onOpenRelease = { release ->
-                        viewModel.openDetail(
-                            browseId = release.browseId,
-                            title = release.title,
-                            subtitle = release.artist,
-                            thumbnailUrl = release.thumbnailUrl,
-                            type = BrowseType.ALBUM
-                        )
-                    },
-                    onOpenArtist = { artist ->
-                        viewModel.openDetail(
-                            browseId = artist.browseId,
-                            title = artist.name,
-                            subtitle = context.getString(R.string.music_p2_artist),
-                            thumbnailUrl = artist.thumbnailUrl,
-                            type = BrowseType.ARTIST
+                        Text(
+                            text = spotifySync.progress ?: stringResource(R.string.music_spotify_syncing),
+                            color = MusicPalette.text,
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.widthIn(max = 380.dp)
                         )
                     }
-                )
-                state.tab == MusicTab.NEW -> MusicNewScreen(
-                    state = state.explore,
-                    onShelfItemClick = ::openShelfItem,
-                    onRetry = viewModel::loadExplore
-                )
-                state.tab == MusicTab.SEARCH && state.explore.selected != null -> MusicMoodScreen(
-                    state = state.explore,
-                    onBack = viewModel::closeMood,
-                    onRetry = { state.explore.selected?.let(viewModel::openMood) },
-                    onShelfItemClick = ::openShelfItem
-                )
-                state.tab == MusicTab.LIBRARY && openPlaylist != null ->
-                    MusicLocalPlaylistScreen(
-                        playlist = openPlaylist,
-                        onBack = { openPlaylistId = null },
-                        onPlay = { index ->
-                            play(openPlaylist.songs.map { it.toSong() }, index)
-                        },
-                        onDelete = {
-                            MusicLibrary.deletePlaylist(openPlaylist.id)
-                            openPlaylistId = null
-                        }
-                    )
-                state.tab == MusicTab.LIBRARY -> MusicLibraryScreen(
-                    liked = liked.map { it.toSong() },
-                    recents = recents.map { it.toSong() },
-                    playlists = playlists,
-                    accountName = account.accountName,
-                    accountLiked = state.accountLibrary.liked,
-                    accountPlaylists = state.accountLibrary.playlists,
-                    accountArtists = state.accountLibrary.artists,
-                    accountLoading = state.accountLibrary.loading,
-                    onRefreshAccount = viewModel::refreshAccountLibrary,
-                    onSignIn = {
-                        showAccount = true
-                        accountViewModel.startSignIn()
-                    },
-                    onManageAccount = { showAccount = true },
-                    onPlayAccountLiked = { index ->
-                        play(state.accountLibrary.liked, index)
-                    },
-                    onOpenAccountPlaylist = { playlist ->
-                        viewModel.openDetail(
-                            browseId = "account:playlist:${playlist.id}",
-                            title = playlist.title,
-                            subtitle = context.getString(R.string.music_screen_youtube_account),
-                            thumbnailUrl = playlist.thumbnailUrl,
-                            type = BrowseType.PLAYLIST
-                        )
-                    },
-                    onOpenAccountArtist = { artist ->
-                        viewModel.openDetail(
-                            browseId = artist.browseId,
-                            title = artist.name,
-                            subtitle = context.getString(R.string.music_p2_artist),
-                            thumbnailUrl = artist.thumbnailUrl,
-                            type = BrowseType.ARTIST
-                        )
-                    },
-                    onCreatePlaylist = {
-                        val created = MusicLibrary.createPlaylist()
-                        openPlaylistId = created.id
-                    },
-                    onPlayLiked = { index ->
-                        play(liked.map { it.toSong() }, index)
-                    },
-                    onPlayRecents = { index ->
-                        play(recents.map { it.toSong() }, index)
-                    },
-                    onOpenPlaylist = { playlist -> openPlaylistId = playlist.id },
-                    onOpenDownloads = { showDownloads = true },
-                    onPlayDownloaded = { songs, index -> play(songs, index) }
-                )
-                state.tab == MusicTab.LOCAL -> MusicLocalScreen(
-                    onPlay = { songs, index -> play(songs, index) }
-                )
-                else -> MusicSearchScreen(
-                    state = state.search,
-                    onQueryChange = viewModel::onSearchQueryChanged,
-                    onSubmit = { query ->
-                        viewModel.submitSearch(query)
-                    },
-                    onFilterChange = viewModel::setSearchFilter,
-                    onTrackClick = { song ->
-                        val songs = state.search.songs
-                        val index = songs.indexOfFirst { it.videoId == song.videoId }
-                            .coerceAtLeast(0)
-                        play(songs, index)
-                    },
-                    onBrowseClick = { item ->
-                        viewModel.openDetail(
-                            browseId = item.browseId,
-                            title = item.title,
-                            subtitle = item.subtitle,
-                            thumbnailUrl = item.thumbnailUrl,
-                            type = item.type
-                        )
-                    },
-                    onLoadMore = viewModel::loadMoreSearch,
-                    moods = state.explore.sections,
-                    onMoodClick = viewModel::openMood
-                )
-            }
-            if (spotifySync.busy) {
-                Row(
-                    Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(24.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(MusicLook.surfaceRaised)
-                        .border(1.dp, MusicLook.accent, RoundedCornerShape(50))
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp,
-                        color = MusicLook.accent
-                    )
-                    Text(
-                        text = spotifySync.progress ?: stringResource(R.string.music_spotify_syncing),
-                        color = MusicLook.text,
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 380.dp)
-                    )
                 }
             }
         }
-    }
-    musicVideo?.let { request ->
-        Box(
-            Modifier.then(
-                if (musicVideoMinimized) {
-                    Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = 28.dp, bottom = 24.dp)
-                } else {
-                    Modifier.fillMaxSize()
-                }
-            )
-        ) {
-            MusicVideoPlayerScreen(
-                video = request.video,
-                startPositionMs = request.startPositionMs,
-                minimized = musicVideoMinimized,
-                onMinimize = { musicVideoMinimized = true },
-                onExpand = { musicVideoMinimized = false },
-                onMiniFocusExit = { runCatching { topNavFocus.requestFocus() } },
-                miniFocusRequester = miniPlayerFocus,
-                onClose = ::closeVideo,
-                onSkip = { skipVideo(it) },
-                onSelectQueue = ::selectVideoQueue,
-                onEnded = { skipVideo(1, auto = true) },
-                modifier = if (musicVideoMinimized) {
-                    Modifier
-                        .width(360.dp)
-                        .height(203.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .border(
-                            2.dp,
-                            MusicLook.accent.copy(alpha = 0.8f),
-                            RoundedCornerShape(14.dp)
-                        )
-                } else {
-                    Modifier
-                }
-            )
+        musicVideo?.let { request ->
+            Box(
+                Modifier.then(
+                    if (musicVideoMinimized) {
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 28.dp, bottom = 24.dp)
+                    } else {
+                        Modifier.fillMaxSize()
+                    }
+                )
+            ) {
+                MusicVideoPlayerScreen(
+                    video = request.video,
+                    startPositionMs = request.startPositionMs,
+                    minimized = musicVideoMinimized,
+                    onMinimize = { musicVideoMinimized = true },
+                    onExpand = { musicVideoMinimized = false },
+                    onMiniFocusExit = { runCatching { topNavFocus.requestFocus() } },
+                    miniFocusRequester = miniPlayerFocus,
+                    onClose = ::closeVideo,
+                    onSkip = { skipVideo(it) },
+                    onSelectQueue = ::selectVideoQueue,
+                    onEnded = { skipVideo(1, auto = true) },
+                    modifier = if (musicVideoMinimized) {
+                        Modifier
+                            .width(360.dp)
+                            .height(203.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .border(
+                                2.dp,
+                                MusicPalette.accent.copy(alpha = 0.8f),
+                                RoundedCornerShape(14.dp)
+                            )
+                    } else {
+                        Modifier
+                    }
+                )
+            }
         }
-    }
+        }
     }
 
     if (showNowPlaying) {
@@ -793,6 +789,13 @@ fun MusicScreen(
     }
 }
 
+@Composable
+private fun MusicTextTheme(content: @Composable () -> Unit) {
+    val base = LocalTextStyle.current
+    CompositionLocalProvider(LocalTextStyle provides base.copy(fontFamily = MusicSans)) {
+        content()
+    }
+}
 
 @Composable
 private fun MusicOverlayDialog(
@@ -808,8 +811,10 @@ private fun MusicOverlayDialog(
             dismissOnClickOutside = false
         )
     ) {
-        Box(Modifier.fillMaxSize()) {
-            content()
+        MusicTextTheme {
+            Box(Modifier.fillMaxSize()) {
+                content()
+            }
         }
     }
 }
@@ -837,15 +842,13 @@ private fun MusicTopNavigation(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MusicLook.backgroundTop,
-                        MusicLook.backgroundTop.copy(alpha = 0.82f),
-                        MusicLook.background.copy(alpha = 0f)
+                        MusicPalette.backgroundTop,
+                        MusicPalette.backgroundTop.copy(alpha = 0.82f),
+                        MusicPalette.background.copy(alpha = 0f)
                     )
                 )
             )
     ) {
-        // The tabs leave room on the right for the card and the buttons, and slide over when a song appears.
-        val reserve by animateDpAsState(if (playback.song != null) MusicTopBarReserveWithCard else MusicTopBarReserve)
         Box(
             Modifier
                 .fillMaxWidth()
@@ -860,19 +863,14 @@ private fun MusicTopNavigation(
                 onOpenIntegrations = onOpenIntegrations,
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
-                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = reserve) else Modifier.align(Alignment.Center).padding(end = reserve)
+                // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
+                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
             )
             Column(
                 modifier = Modifier.align(Alignment.CenterEnd),
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                // The card sits in the top right corner, as in Home's top bar.
-                MusicNowPlayingCard(
-                    playback = playback,
-                    onOpen = onOpenNowPlaying,
-                    onStop = onStopAndClear
-                )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -883,6 +881,13 @@ private fun MusicTopNavigation(
                         onClick = onOpenAccount
                     )
                     MusicSettingsButton(onClick = onOpenSettings)
+                }
+                if (playback.song != null) {
+                    NowPlayingChip(
+                        playback = playback,
+                        onClick = onOpenNowPlaying,
+                        onLongClick = onStopAndClear
+                    )
                 }
             }
         }
@@ -905,23 +910,74 @@ private fun MusicNavigationPill(
         modifier
             .height(40.dp)
             .clip(shape)
-            .background(MusicLook.surface.copy(alpha = 0.96f))
+            .background(MusicPalette.surface.copy(alpha = 0.96f))
             .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
-            .horizontalScroll(rememberScrollState()) // Scrolls when the tabs don't fit beside the card and buttons
+            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier) // Fork
             .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        MusicTab.entries.forEach { tab ->
-            MusicTopNavItem(
-                label = stringResource(tab.titleRes),
-                selected = selectedTab == tab,
-                modifier = if (selectedTab == tab) Modifier.focusRequester(initialFocus) else Modifier,
-                // Left from the first tab opens Nuvio's side menu.
-                onLeftEdge = if (tab == MusicTab.entries.first()) onOpenNuvioMenu else null,
-                onClick = { onTabSelected(tab) }
-            )
-        }
+        MusicTopNavItem(
+            label = stringResource(R.string.music_tab_home),
+            selected = selectedTab == MusicTab.HOME,
+            modifier = if (selectedTab == MusicTab.HOME) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onLeftEdge = onOpenNuvioMenu,
+            onClick = { onTabSelected(MusicTab.HOME) }
+        )
+        MusicTopNavItem(
+            label = stringResource(R.string.music_tab_discover),
+            selected = selectedTab == MusicTab.DISCOVER,
+            modifier = if (selectedTab == MusicTab.DISCOVER) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onClick = { onTabSelected(MusicTab.DISCOVER) }
+        )
+        MusicTopNavItem(
+            label = stringResource(R.string.music_tab_explore),
+            selected = selectedTab == MusicTab.EXPLORE,
+            modifier = if (selectedTab == MusicTab.EXPLORE) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onClick = { onTabSelected(MusicTab.EXPLORE) }
+        )
+        MusicTopNavItem(
+            label = stringResource(R.string.music_tab_library),
+            selected = selectedTab == MusicTab.LIBRARY,
+            modifier = if (selectedTab == MusicTab.LIBRARY) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onClick = { onTabSelected(MusicTab.LIBRARY) }
+        )
+        MusicTopNavItem(
+            label = stringResource(R.string.music_tab_local),
+            selected = selectedTab == MusicTab.LOCAL,
+            modifier = if (selectedTab == MusicTab.LOCAL) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onClick = { onTabSelected(MusicTab.LOCAL) }
+        )
+        MusicTopNavItem(
+            label = stringResource(R.string.music_tab_search),
+            selected = selectedTab == MusicTab.SEARCH,
+            modifier = if (selectedTab == MusicTab.SEARCH) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onClick = { onTabSelected(MusicTab.SEARCH) }
+        )
         MusicTopNavItem(
             label = stringResource(R.string.music_sidebar_party),
             selected = false,
@@ -967,14 +1023,14 @@ private fun MusicTopNavItem(
             .background(
                 when {
                     selected -> Color.White
-                    focused -> MusicLook.surfaceFocused
+                    focused -> MusicPalette.surfaceFocused
                     else -> Color.Transparent
                 }
             )
             .border(
                 width = 2.dp,
                 color = when {
-                    focused && selected -> MusicLook.accent
+                    focused && selected -> MusicPalette.accent
                     focused -> Color.White
                     else -> Color.Transparent
                 },
@@ -991,15 +1047,15 @@ private fun MusicTopNavItem(
                 Modifier
                     .size(5.dp)
                     .clip(CircleShape)
-                    .background(MusicLook.accent)
+                    .background(MusicPalette.accentTeal)
             )
         }
         Text(
             text = label,
             color = when {
-                selected -> MusicLook.background
-                focused -> MusicLook.text
-                else -> MusicLook.textSecondary
+                selected -> MusicPalette.background
+                focused -> MusicPalette.text
+                else -> MusicPalette.textSecondary
             },
             fontSize = 12.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
@@ -1024,10 +1080,10 @@ internal fun NowPlayingChip(
             .width(185.dp)
             .height(32.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
+            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicLook.border,
+                if (focused) Color.White else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged {
@@ -1081,7 +1137,7 @@ internal fun NowPlayingChip(
         Column(Modifier.weight(1f)) {
             Text(
                 text = playback.song?.title.orEmpty(),
-                color = MusicLook.text,
+                color = MusicPalette.text,
                 fontSize = 9.5.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -1089,7 +1145,7 @@ internal fun NowPlayingChip(
             )
             Text(
                 text = playback.song?.artist.orEmpty(),
-                color = MusicLook.textSecondary,
+                color = MusicPalette.textSecondary,
                 fontSize = 7.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1109,10 +1165,10 @@ private fun MusicSettingsButton(onClick: () -> Unit) {
         Modifier
             .size(30.dp)
             .clip(CircleShape)
-            .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
+            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
             .border(
                 2.dp,
-                if (focused) MusicLook.text else MusicLook.border,
+                if (focused) MusicPalette.text else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -1122,7 +1178,7 @@ private fun MusicSettingsButton(onClick: () -> Unit) {
         Icon(
             Icons.Default.Settings,
             contentDescription = stringResource(R.string.music_settings_content_description),
-            tint = if (focused) MusicLook.text else MusicLook.textSecondary,
+            tint = if (focused) MusicPalette.text else MusicPalette.textSecondary,
             modifier = Modifier.size(17.dp)
         )
     }
@@ -1135,10 +1191,10 @@ private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Un
         Modifier
             .size(30.dp)
             .clip(CircleShape)
-            .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
+            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
             .border(
                 2.dp,
-                if (focused) MusicLook.text else MusicLook.border,
+                if (focused) MusicPalette.text else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -1156,7 +1212,7 @@ private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Un
             Icon(
                 Icons.Default.AccountCircle,
                 contentDescription = if (name == null) stringResource(R.string.music_p2_sign_in_to_youtube_music) else name,
-                tint = if (focused) MusicLook.text else MusicLook.textSecondary,
+                tint = if (focused) MusicPalette.text else MusicPalette.textSecondary,
                 modifier = Modifier.size(20.dp)
             )
         }

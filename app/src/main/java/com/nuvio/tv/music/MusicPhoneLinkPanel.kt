@@ -86,8 +86,8 @@ internal fun MusicPhoneLinkPanel(
             Modifier
                 .width(640.dp)
                 .clip(RoundedCornerShape(22.dp))
-                .background(MusicLook.surface)
-                .border(1.dp, MusicLook.border, RoundedCornerShape(22.dp))
+                .background(MusicPalette.surface)
+                .border(1.dp, MusicPalette.border, RoundedCornerShape(22.dp))
                 .padding(22.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -98,20 +98,20 @@ internal fun MusicPhoneLinkPanel(
                 Icon(
                     Icons.Default.QrCode2,
                     contentDescription = null,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accent,
                     modifier = Modifier.size(26.dp)
                 )
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_phone_link_target, target.label),
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = stringResource(R.string.music_phone_scan_help),
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 11.sp
                     )
                 }
@@ -141,7 +141,7 @@ internal fun MusicPhoneLinkPanel(
                     Icon(
                         Icons.Default.QrCode2,
                         contentDescription = null,
-                        tint = MusicLook.background,
+                        tint = MusicPalette.background,
                         modifier = Modifier.size(84.dp)
                     )
                 }
@@ -149,7 +149,7 @@ internal fun MusicPhoneLinkPanel(
             Spacer(Modifier.height(10.dp))
             Text(
                 text = state.url ?: state.error ?: stringResource(R.string.music_phone_starting),
-                color = if (state.error != null) MusicLook.error else MusicLook.textMuted,
+                color = if (state.error != null) MusicPalette.error else MusicPalette.textMuted,
                 fontSize = 9.sp,
                 maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -157,26 +157,26 @@ internal fun MusicPhoneLinkPanel(
             )
             state.progress?.let {
                 Spacer(Modifier.height(8.dp))
-                Text(text = it, color = MusicLook.positive, fontSize = 11.sp)
+                Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
             }
             state.result?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = it,
-                    color = MusicLook.accent,
+                    color = MusicPalette.accentTeal,
                     fontSize = 11.sp,
                     textAlign = TextAlign.Center
                 )
             }
             state.message?.let {
                 Spacer(Modifier.height(8.dp))
-                Text(text = it, color = MusicLook.positive, fontSize = 11.sp)
+                Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
             }
             state.error?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = it,
-                    color = MusicLook.error,
+                    color = MusicPalette.error,
                     fontSize = 11.sp,
                     textAlign = TextAlign.Center
                 )
@@ -184,7 +184,7 @@ internal fun MusicPhoneLinkPanel(
             Spacer(Modifier.height(14.dp))
             Text(
                 text = stringResource(R.string.music_phone_wifi_help),
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 9.sp,
                 textAlign = TextAlign.Center
             )
@@ -220,14 +220,14 @@ private fun PhoneLinkPill(
             .clip(RoundedCornerShape(50))
             .background(
                 when {
-                    focused -> MusicLook.text
-                    primary -> MusicLook.accent
-                    else -> MusicLook.surfaceRaised
+                    focused -> MusicPalette.text
+                    primary -> MusicPalette.accent
+                    else -> MusicPalette.surfaceRaised
                 }
             )
             .border(
                 2.dp,
-                if (focused) MusicLook.text else MusicLook.border,
+                if (focused) MusicPalette.text else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -240,18 +240,18 @@ private fun PhoneLinkPill(
             icon,
             contentDescription = null,
             tint = when {
-                focused -> MusicLook.background
-                primary -> MusicLook.background
-                else -> MusicLook.text
+                focused -> MusicPalette.background
+                primary -> MusicPalette.background
+                else -> MusicPalette.text
             },
             modifier = Modifier.size(15.dp)
         )
         Text(
             text = label,
             color = when {
-                focused -> MusicLook.background
-                primary -> MusicLook.background
-                else -> MusicLook.text
+                focused -> MusicPalette.background
+                primary -> MusicPalette.background
+                else -> MusicPalette.text
             },
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold
@@ -266,8 +266,8 @@ private fun PhoneLinkCloseButton(modifier: Modifier = Modifier, onClick: () -> U
         modifier
             .size(34.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicLook.surfaceRaised)
-            .border(1.dp, if (focused) Color.White else MusicLook.border, CircleShape)
+            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .border(1.dp, if (focused) Color.White else MusicPalette.border, CircleShape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
@@ -275,7 +275,7 @@ private fun PhoneLinkCloseButton(modifier: Modifier = Modifier, onClick: () -> U
         Icon(
             Icons.Default.Close,
             contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) MusicLook.background else MusicLook.textSecondary,
+            tint = if (focused) MusicPalette.background else MusicPalette.textSecondary,
             modifier = Modifier.size(17.dp)
         )
     }

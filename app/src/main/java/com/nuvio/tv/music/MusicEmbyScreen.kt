@@ -110,7 +110,7 @@ internal fun MusicEmbyScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(MusicLook.background)) {
+    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 10.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
@@ -121,7 +121,7 @@ internal fun MusicEmbyScreen(
                     Modifier
                         .size(38.dp)
                         .clip(CircleShape)
-                        .background(MusicLook.surfaceRaised)
+                        .background(MusicPalette.surfaceRaised)
                         .focusRequester(closeFocus)
                         .clickable { onClose() },
                     contentAlignment = Alignment.Center,
@@ -129,14 +129,14 @@ internal fun MusicEmbyScreen(
                     androidx.compose.material3.Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Close",
-                        tint = MusicLook.text,
+                        tint = MusicPalette.text,
                         modifier = Modifier.size(20.dp),
                     )
                 }
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = openAlbum?.name ?: "Emby music",
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
                         fontSize = 30.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -147,7 +147,7 @@ internal fun MusicEmbyScreen(
                                 "Connected to ${config.server}" + if (config.isJellyfin) " (Jellyfin)" else " (Emby)"
                             else -> "Not connected"
                         },
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 12.sp,
                     )
                 }
@@ -203,7 +203,7 @@ private fun AlbumGrid(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(error, color = MusicLook.error, fontSize = 13.sp)
+            Text(error, color = MusicPalette.error, fontSize = 13.sp)
             Spacer(Modifier.height(10.dp))
             PillButton("Try again", onClick = onRetry)
         }
@@ -227,7 +227,7 @@ private fun AlbumCard(album: EmbyAlbum, onClick: () -> Unit) {
     Column(
         Modifier
             .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
-            .background(if (focused) MusicLook.surfaceRaised else Color.Transparent)
+            .background(if (focused) MusicPalette.surfaceRaised else Color.Transparent)
             .clickable { onClick() }
             .onFocusChanged { focused = it.isFocused }
             .padding(6.dp),
@@ -240,17 +240,17 @@ private fun AlbumCard(album: EmbyAlbum, onClick: () -> Unit) {
                 .fillMaxWidth()
                 .height(150.dp)
                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
-                .background(MusicLook.surfaceRaised),
+                .background(MusicPalette.surfaceRaised),
         )
         Spacer(Modifier.height(6.dp))
         Text(
             album.name,
-            color = MusicLook.text,
+            color = MusicPalette.text,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
         )
-        Text(album.artist, color = MusicLook.textMuted, fontSize = 11.sp, maxLines = 1)
+        Text(album.artist, color = MusicPalette.textMuted, fontSize = 11.sp, maxLines = 1)
     }
 }
 
@@ -276,26 +276,26 @@ private fun AlbumTracks(
                     Modifier
                         .fillMaxWidth()
                         .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
-                        .background(if (playing) MusicLook.surfaceRaised else Color.Transparent)
+                        .background(if (playing) MusicPalette.surfaceRaised else Color.Transparent)
                         .clickable { onPlay(index) }
                         .padding(horizontal = 10.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         "${index + 1}",
-                        color = if (playing) MusicLook.accent else MusicLook.textMuted,
+                        color = if (playing) MusicPalette.accentTeal else MusicPalette.textMuted,
                         fontSize = 12.sp,
                         modifier = Modifier.width(30.dp),
                     )
                     Text(
                         song.title,
-                        color = if (playing) MusicLook.accent else MusicLook.text,
+                        color = if (playing) MusicPalette.accentTeal else MusicPalette.text,
                         fontSize = 13.sp,
                         fontWeight = if (playing) FontWeight.Bold else FontWeight.Normal,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                     )
-                    Text(song.durationText.orEmpty(), color = MusicLook.textMuted, fontSize = 11.sp)
+                    Text(song.durationText.orEmpty(), color = MusicPalette.textMuted, fontSize = 11.sp)
                 }
             }
         }
@@ -307,7 +307,7 @@ private fun CenteredMessage(text: String, isError: Boolean = false) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(
             text,
-            color = if (isError) MusicLook.error else MusicLook.textMuted,
+            color = if (isError) MusicPalette.error else MusicPalette.textMuted,
             fontSize = 13.sp,
         )
     }
@@ -318,8 +318,8 @@ private fun PillButton(label: String, onClick: () -> Unit) {
     androidx.tv.material3.Button(
         onClick = onClick,
         colors = androidx.tv.material3.ButtonDefaults.colors(
-            containerColor = MusicLook.surfaceRaised,
-            contentColor = MusicLook.text,
+            containerColor = MusicPalette.surfaceRaised,
+            contentColor = MusicPalette.text,
         ),
     ) {
         Text(label, fontSize = 12.sp)

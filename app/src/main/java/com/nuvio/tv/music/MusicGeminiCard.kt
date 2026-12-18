@@ -47,14 +47,14 @@ internal fun MusicGeminiCard(
 
     SourceCard(
         icon = Icons.Default.MusicNote,
-        tint = MusicLook.accent,
+        tint = MusicPalette.accentTeal,
         title = stringResource(R.string.music_gemini_title),
         subtitle = stringResource(R.string.music_gemini_subtitle),
     ) {
         if (state.configured && !replacing) {
             Text(
                 text = stringResource(R.string.music_gemini_configured),
-                color = MusicLook.textSecondary,
+                color = MusicPalette.textSecondary,
                 fontSize = 12.sp,
             )
             Spacer(Modifier.height(10.dp))
@@ -124,7 +124,7 @@ internal fun MusicGeminiCard(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.music_gemini_no_key),
-                    color = MusicLook.textMuted,
+                    color = MusicPalette.textMuted,
                     fontSize = 10.sp,
                 )
             }
@@ -142,7 +142,7 @@ internal fun MusicGeminiCard(
         Spacer(Modifier.height(14.dp))
         Text(
             text = stringResource(R.string.music_gemini_share_title),
-            color = MusicLook.textMuted,
+            color = MusicPalette.textMuted,
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp,
@@ -196,16 +196,16 @@ internal fun MusicGeminiCard(
 
         state.error?.let {
             Spacer(Modifier.height(9.dp))
-            Text(it, color = MusicLook.error, fontSize = 11.sp)
+            Text(it, color = MusicPalette.error, fontSize = 11.sp)
         }
         state.notice?.let {
             Spacer(Modifier.height(9.dp))
-            Text(it, color = MusicLook.positive, fontSize = 11.sp)
+            Text(it, color = MusicPalette.accentTeal, fontSize = 11.sp)
         }
         Spacer(Modifier.height(9.dp))
         Text(
             text = stringResource(R.string.music_gemini_note),
-            color = MusicLook.textMuted,
+            color = MusicPalette.textMuted,
             fontSize = 10.sp,
             lineHeight = 14.sp,
         )

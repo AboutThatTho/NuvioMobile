@@ -10,4 +10,5 @@
 2305 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
 2278 app/src/main/java/com/nuvio/tv/ui/screens/player/iec/IecPassthroughAudioSink.kt
 2106 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvPlayerScreen.kt
+1839 app/src/main/java/com/music/bitchord/data/innertube/InnertubeParser.kt
 1834 app/src/main/java/com/nuvio/tv/MainActivity.kt

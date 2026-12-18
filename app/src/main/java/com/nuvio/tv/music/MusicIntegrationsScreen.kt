@@ -117,7 +117,7 @@ internal fun MusicIntegrationsScreen(
 
     BackHandler(onBack = onClose)
 
-    Box(Modifier.fillMaxSize().background(MusicLook.background)) {
+    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 8.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
@@ -131,7 +131,8 @@ internal fun MusicIntegrationsScreen(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_integrations_title),
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
+                        fontFamily = MusicDisplay,
                         fontSize = 34.sp,
                         lineHeight = 37.sp,
                         fontWeight = FontWeight.Bold
@@ -139,7 +140,7 @@ internal fun MusicIntegrationsScreen(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_integrations_subtitle),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 13.sp
                     )
                 }
@@ -157,7 +158,7 @@ internal fun MusicIntegrationsScreen(
             ) {
                 IntegrationCard(
                     icon = Icons.Default.Album,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accentTeal,
                     title = stringResource(R.string.music_integrations_navidrome),
                     subtitle = if (navidrome.configured) {
                         stringResource(R.string.music_integrations_connected_to, navidrome.url)
@@ -178,7 +179,7 @@ internal fun MusicIntegrationsScreen(
                 // adds their music libraries, which were previously ignored entirely.
                 IntegrationCard(
                     icon = Icons.Default.Album,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accentTeal,
                     title = "Emby / Jellyfin",
                     subtitle = if (emby.configured) {
                         stringResource(R.string.music_mx_emby_connected, emby.server, if (emby.isJellyfin) "Jellyfin" else "Emby")
@@ -204,7 +205,7 @@ internal fun MusicIntegrationsScreen(
 
                 IntegrationCard(
                     icon = Icons.Default.Favorite,
-                    tint = MusicLook.error,
+                    tint = MusicPalette.accentCoral,
                     title = stringResource(R.string.music_integrations_lastfm),
                     subtitle = when {
                         lastFm.configured && lastFm.enabled -> context.getString(R.string.music_integrations_scrobbling_as, lastFm.username)
@@ -216,7 +217,7 @@ internal fun MusicIntegrationsScreen(
                     if (lastFm.configured) {
                         Text(
                             text = stringResource(R.string.music_integrations_signed_in_as, lastFm.username),
-                            color = MusicLook.textSecondary,
+                            color = MusicPalette.textSecondary,
                             fontSize = 12.sp
                         )
                         Spacer(Modifier.height(12.dp))
@@ -269,7 +270,7 @@ internal fun MusicIntegrationsScreen(
                         Spacer(Modifier.height(8.dp))
                         Text(
                             text = stringResource(R.string.music_integrations_lastfm_privacy),
-                            color = MusicLook.textMuted,
+                            color = MusicPalette.textMuted,
                             fontSize = 10.sp,
                             lineHeight = 14.sp
                         )
@@ -314,17 +315,17 @@ internal fun MusicIntegrationsScreen(
                     }
                     lastFmMessage?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.positive, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
                     }
                     lastFmError?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.error, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
                     }
                 }
 
                 IntegrationCard(
                     icon = Icons.Default.Cloud,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accent,
                     title = stringResource(R.string.music_integrations_sources),
                     subtitle = when {
                         addons.isEmpty() -> stringResource(R.string.music_integrations_addons_help)
@@ -357,7 +358,7 @@ internal fun MusicIntegrationsScreen(
 
                 IntegrationCard(
                     icon = Icons.Default.MusicNote,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accentTeal,
                     title = stringResource(R.string.music_integrations_spotify),
                     subtitle = when {
                         spotifyWeb.connected ->
@@ -417,31 +418,31 @@ internal fun MusicIntegrationsScreen(
                         Spacer(Modifier.height(8.dp))
                         Text(
                             text = stringResource(R.string.music_integrations_spotify_sign_in_help),
-                            color = MusicLook.textMuted,
+                            color = MusicPalette.textMuted,
                             fontSize = 10.sp,
                             lineHeight = 14.sp
                         )
                     }
                     spotifyWebMessage?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.positive, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
                     }
                     webSync.progress?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.textSecondary, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.textSecondary, fontSize = 11.sp)
                     }
                     webSync.result?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.positive, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
                     }
                     webSync.error?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.error, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
                     }
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(R.string.music_integrations_or_import),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 10.sp
                     )
                     Spacer(Modifier.height(6.dp))
@@ -510,21 +511,21 @@ internal fun MusicIntegrationsScreen(
                     }
                     importProgress?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.textSecondary, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.textSecondary, fontSize = 11.sp)
                     }
                     importResult?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.positive, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
                     }
                     importError?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicLook.error, fontSize = 11.sp)
+                        Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
                     }
                 }
 
                 IntegrationCard(
                     icon = Icons.Default.Cloud,
-                    tint = MusicLook.accent,
+                    tint = MusicPalette.accent,
                     title = stringResource(R.string.music_integrations_webdav),
                     subtitle = if (webDav.configured) {
                         stringResource(R.string.music_integrations_connected_to, webDav.url)
@@ -562,8 +563,8 @@ private fun IntegrationCard(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(MusicLook.surface)
-            .border(1.dp, MusicLook.border, RoundedCornerShape(18.dp))
+            .background(MusicPalette.surface)
+            .border(1.dp, MusicPalette.border, RoundedCornerShape(18.dp))
             .padding(18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -580,11 +581,11 @@ private fun IntegrationCard(
             Column {
                 Text(
                     text = title,
-                    color = MusicLook.text,
+                    color = MusicPalette.text,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
-                Text(text = subtitle, color = MusicLook.textSecondary, fontSize = 11.sp)
+                Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = 11.sp)
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -628,14 +629,14 @@ private fun IntegrationPill(
             .clip(RoundedCornerShape(50))
             .background(
                 when {
-                    focused && enabled -> MusicLook.text
-                    primary -> MusicLook.accent
-                    else -> MusicLook.surfaceRaised
+                    focused && enabled -> MusicPalette.text
+                    primary -> MusicPalette.accent
+                    else -> MusicPalette.surfaceRaised
                 }
             )
             .border(
                 2.dp,
-                if (focused && enabled) MusicLook.text else MusicLook.border,
+                if (focused && enabled) MusicPalette.text else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -648,20 +649,20 @@ private fun IntegrationPill(
             icon,
             contentDescription = null,
             tint = when {
-                !enabled -> MusicLook.textMuted
-                focused -> MusicLook.background
-                primary -> MusicLook.background
-                else -> MusicLook.text
+                !enabled -> MusicPalette.textMuted
+                focused -> MusicPalette.background
+                primary -> MusicPalette.background
+                else -> MusicPalette.text
             },
             modifier = Modifier.size(16.dp)
         )
         Text(
             text = label,
             color = when {
-                !enabled -> MusicLook.textMuted
-                focused -> MusicLook.background
-                primary -> MusicLook.background
-                else -> MusicLook.text
+                !enabled -> MusicPalette.textMuted
+                focused -> MusicPalette.background
+                primary -> MusicPalette.background
+                else -> MusicPalette.text
             },
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold
@@ -676,10 +677,10 @@ private fun IntegrationCloseButton(modifier: Modifier = Modifier, onClick: () ->
         modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicLook.surfaceRaised)
+            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicLook.border,
+                if (focused) Color.White else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -689,7 +690,7 @@ private fun IntegrationCloseButton(modifier: Modifier = Modifier, onClick: () ->
         Icon(
             Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = stringResource(R.string.music_integrations_close),
-            tint = if (focused) MusicLook.background else MusicLook.text,
+            tint = if (focused) MusicPalette.background else MusicPalette.text,
             modifier = Modifier.size(20.dp)
         )
     }

@@ -109,7 +109,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
 
     BackHandler(onBack = onClose)
 
-    Box(Modifier.fillMaxSize().background(MusicLook.background)) {
+    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
@@ -123,7 +123,8 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                 Column {
                     Text(
                         text = stringResource(R.string.music_settings_screen_title),
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
+                        fontFamily = MusicDisplay,
                         fontSize = 34.sp,
                         lineHeight = 37.sp,
                         fontWeight = FontWeight.Bold
@@ -131,14 +132,14 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_settings_subtitle),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 13.sp
                     )
                 }
                 Spacer(Modifier.weight(1f))
                 Text(
                     text = stringResource(R.string.music_settings_hint),
-                    color = MusicLook.textMuted,
+                    color = MusicPalette.textMuted,
                     fontSize = 9.5.sp,
                     letterSpacing = 1.2.sp,
                     fontWeight = FontWeight.Bold
@@ -240,16 +241,16 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         SevenBandEqualizerFaders(
                             gainsDb = equalizerProfile.gainsDb,
                             onBandChange = MusicPlayer::setEqualizerBand,
-                            accent = MusicLook.accent,
-                            text = MusicLook.text,
-                            muted = MusicLook.textMuted,
+                            accent = MusicPalette.accent,
+                            text = MusicPalette.text,
+                            muted = MusicPalette.textMuted,
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp)
                         )
                     }
                     item(key = "music-equalizer-hint") {
                         Text(
                             text = stringResource(R.string.music_mx_eq_hint),
-                            color = MusicLook.textMuted,
+                            color = MusicPalette.textMuted,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
                         )
@@ -362,7 +363,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
 private fun SettingsSection(title: String) {
     Text(
         text = title.uppercase(),
-        color = MusicLook.accent,
+        color = MusicPalette.accent,
         fontSize = 10.sp,
         letterSpacing = 1.8.sp,
         fontWeight = FontWeight.Bold,
@@ -396,11 +397,11 @@ private fun SettingsSelector(
             .height(64.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(
-                if (focused) MusicLook.surfaceFocused else MusicLook.surface.copy(alpha = 0.55f)
+                if (focused) MusicPalette.surfaceFocused else MusicPalette.surface.copy(alpha = 0.55f)
             )
             .border(
                 width = if (focused) 2.dp else 1.dp,
-                color = if (focused) MusicLook.text else MusicLook.border.copy(alpha = 0.55f),
+                color = if (focused) MusicPalette.text else MusicPalette.border.copy(alpha = 0.55f),
                 shape = RoundedCornerShape(12.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -437,7 +438,7 @@ private fun SettingsSelector(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = MusicLook.text,
+                color = MusicPalette.text,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -446,7 +447,7 @@ private fun SettingsSelector(
             Spacer(Modifier.height(2.dp))
             Text(
                 text = detail,
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 11.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -460,23 +461,23 @@ private fun SettingsSelector(
             Icon(
                 Icons.Default.KeyboardArrowLeft,
                 contentDescription = null,
-                tint = if (focused) Color.White else MusicLook.textMuted,
+                tint = if (focused) Color.White else MusicPalette.textMuted,
                 modifier = Modifier.size(15.dp)
             )
             Box(
                 Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(if (focused) Color.White else MusicLook.surfaceRaised)
+                    .background(if (focused) Color.White else MusicPalette.surfaceRaised)
                     .border(
                         1.dp,
-                        if (focused) Color.White else MusicLook.border,
+                        if (focused) Color.White else MusicPalette.border,
                         RoundedCornerShape(50)
                     )
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             ) {
                 Text(
                     text = value,
-                    color = if (focused) MusicLook.background else MusicLook.accent,
+                    color = if (focused) MusicPalette.background else MusicPalette.accent,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -486,7 +487,7 @@ private fun SettingsSelector(
             Icon(
                 Icons.Default.KeyboardArrowRight,
                 contentDescription = null,
-                tint = if (focused) Color.White else MusicLook.textMuted,
+                tint = if (focused) Color.White else MusicPalette.textMuted,
                 modifier = Modifier.size(15.dp)
             )
         }
@@ -508,11 +509,11 @@ private fun SettingsToggle(
             .height(72.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(
-                if (focused) MusicLook.surfaceFocused else MusicLook.surface.copy(alpha = 0.55f)
+                if (focused) MusicPalette.surfaceFocused else MusicPalette.surface.copy(alpha = 0.55f)
             )
             .border(
                 width = if (focused) 2.dp else 1.dp,
-                color = if (focused) MusicLook.text else MusicLook.border.copy(alpha = 0.55f),
+                color = if (focused) MusicPalette.text else MusicPalette.border.copy(alpha = 0.55f),
                 shape = RoundedCornerShape(12.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -541,7 +542,7 @@ private fun SettingsToggle(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = MusicLook.text,
+                color = MusicPalette.text,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -550,7 +551,7 @@ private fun SettingsToggle(
             Spacer(Modifier.height(2.dp))
             Text(
                 text = detail,
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 11.5.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -562,10 +563,10 @@ private fun SettingsToggle(
                 .width(46.dp)
                 .height(26.dp)
                 .clip(RoundedCornerShape(50))
-                .background(if (checked) MusicLook.accent else MusicLook.surfaceRaised)
+                .background(if (checked) MusicPalette.accent else MusicPalette.surfaceRaised)
                 .border(
                     1.dp,
-                    if (checked) MusicLook.accent else MusicLook.border,
+                    if (checked) MusicPalette.accent else MusicPalette.border,
                     RoundedCornerShape(50)
                 )
                 .padding(3.dp),
@@ -575,7 +576,7 @@ private fun SettingsToggle(
                 Modifier
                     .size(20.dp)
                     .clip(CircleShape)
-                    .background(if (checked) MusicLook.background else MusicLook.textMuted)
+                    .background(if (checked) MusicPalette.background else MusicPalette.textMuted)
             )
         }
     }
@@ -604,11 +605,11 @@ private fun SettingsOrderRow(
             .height(64.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(
-                if (focused) MusicLook.surfaceFocused else MusicLook.surface.copy(alpha = 0.55f)
+                if (focused) MusicPalette.surfaceFocused else MusicPalette.surface.copy(alpha = 0.55f)
             )
             .border(
                 width = if (focused) 2.dp else 1.dp,
-                color = if (focused) MusicLook.text else MusicLook.border.copy(alpha = 0.55f),
+                color = if (focused) MusicPalette.text else MusicPalette.border.copy(alpha = 0.55f),
                 shape = RoundedCornerShape(12.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -639,7 +640,7 @@ private fun SettingsOrderRow(
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = if (hidden) MusicLook.textMuted else MusicLook.text,
+                color = if (hidden) MusicPalette.textMuted else MusicPalette.text,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -648,7 +649,7 @@ private fun SettingsOrderRow(
             Spacer(Modifier.height(2.dp))
             Text(
                 text = "$status · $detail",
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 11.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -657,7 +658,7 @@ private fun SettingsOrderRow(
         Spacer(Modifier.width(12.dp))
         Text(
             text = if (hidden) "—" else "≡",
-            color = if (hidden) MusicLook.textMuted else MusicLook.accent,
+            color = if (hidden) MusicPalette.textMuted else MusicPalette.accent,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
         )
@@ -674,11 +675,11 @@ private fun SettingsActionRow(title: String, detail: String, onClick: () -> Unit
             .height(64.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(
-                if (focused) MusicLook.surfaceFocused else MusicLook.surface.copy(alpha = 0.55f)
+                if (focused) MusicPalette.surfaceFocused else MusicPalette.surface.copy(alpha = 0.55f)
             )
             .border(
                 width = if (focused) 2.dp else 1.dp,
-                color = if (focused) MusicLook.text else MusicLook.border.copy(alpha = 0.55f),
+                color = if (focused) MusicPalette.text else MusicPalette.border.copy(alpha = 0.55f),
                 shape = RoundedCornerShape(12.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -707,7 +708,7 @@ private fun SettingsActionRow(title: String, detail: String, onClick: () -> Unit
         Column(Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = MusicLook.text,
+                color = MusicPalette.text,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
@@ -715,13 +716,13 @@ private fun SettingsActionRow(title: String, detail: String, onClick: () -> Unit
             Spacer(Modifier.height(2.dp))
             Text(
                 text = detail,
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 11.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
-        Text("›", color = MusicLook.textMuted, fontSize = 18.sp)
+        Text("›", color = MusicPalette.textMuted, fontSize = 18.sp)
     }
 }
 
@@ -753,7 +754,7 @@ private fun SettingsCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
         Icon(
             Icons.Default.KeyboardArrowDown,
             contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) MusicLook.background else Color.White,
+            tint = if (focused) MusicPalette.background else Color.White,
             modifier = Modifier.size(22.dp)
         )
     }

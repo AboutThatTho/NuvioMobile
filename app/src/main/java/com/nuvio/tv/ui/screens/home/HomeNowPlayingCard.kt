@@ -3,8 +3,6 @@ package com.nuvio.tv.ui.screens.home
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,7 +48,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -80,32 +77,6 @@ fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusReque
     // Can be switched off in Settings → Menu & Features → Now Playing.
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     val info by NowPlaying.card.collectAsStateWithLifecycle()
-    NowPlayingCardHost(
-        info = info.takeIf { cardOn },
-        onStop = { NowPlaying.stopPlaying(context) },
-        modifier = modifier,
-        focusRequester = focusRequester
-    )
-}
-
-/**
- * The Now Playing card for [info] (null: no card): fades in and out, and on a hold of OK ([onStop]) stays until OK
- * is let go. Home feeds it what [NowPlaying.card] follows; Music feeds it its own player, with its own [onOpen],
- * transport, [titleMaxWidth] and [enter]/[exit] (docs/MUSIC_REDESIGN.md, "Mini player").
- */
-@Composable
-internal fun NowPlayingCardHost(
-    info: NowPlayingInfo?,
-    onStop: () -> Unit,
-    modifier: Modifier = Modifier,
-    focusRequester: FocusRequester? = null,
-    onOpen: (() -> Unit)? = null,
-    onPlayPause: () -> Unit = NowPlaying::playPause,
-    onSkipNext: () -> Unit = NowPlaying::skipNext,
-    titleMaxWidth: Dp = 220.dp,
-    enter: EnterTransition = fadeIn(tween(FADE_MS)),
-    exit: ExitTransition = fadeOut(tween(FADE_MS))
-) {
     var releasing by remember { mutableStateOf(false) }
     LaunchedEffect(releasing) {
         if (releasing) {
@@ -113,10 +84,10 @@ internal fun NowPlayingCardHost(
             releasing = false
         }
     }
-    val visible = info != null || releasing
+    val visible = (info != null && cardOn) || releasing
     // The last thing shown stays on the card while it fades out.
     var last by remember { mutableStateOf<NowPlayingInfo?>(null) }
-    if (info != null) last = info
+    if (info != null && cardOn) last = info
     AnimatedVisibility(
         visible = visible,
         modifier = modifier.onPreviewKeyEvent { event ->
@@ -124,22 +95,14 @@ internal fun NowPlayingCardHost(
             if (releasing && ok && event.type == KeyEventType.KeyUp) releasing = false
             false
         },
-        enter = enter,
-        exit = exit
+        enter = fadeIn(tween(FADE_MS)),
+        exit = fadeOut(tween(FADE_MS))
     ) {
         last?.let {
-            NowPlayingCardBody(
-                now = it,
-                focusRequester = focusRequester,
-                onStop = {
-                    releasing = true
-                    onStop()
-                },
-                onOpen = onOpen,
-                onPlayPause = onPlayPause,
-                onSkipNext = onSkipNext,
-                titleMaxWidth = titleMaxWidth
-            )
+            NowPlayingCardBody(it, focusRequester, onStop = {
+                releasing = true
+                NowPlaying.stopPlaying(context)
+            })
         }
     }
 }
@@ -147,15 +110,7 @@ internal fun NowPlayingCardHost(
 private const val FADE_MS = 450
 
 @Composable
-private fun NowPlayingCardBody(
-    now: NowPlayingInfo,
-    focusRequester: FocusRequester?,
-    onStop: () -> Unit,
-    onOpen: (() -> Unit)?,
-    onPlayPause: () -> Unit,
-    onSkipNext: () -> Unit,
-    titleMaxWidth: Dp
-) {
+private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequester?, onStop: () -> Unit) {
     val context = LocalContext.current
     // A glass card holding three buttons: the song (opens the app), play/pause and next. Focus outlines only the
     // button it is on, like the top bar's other buttons, so it is always clear which one OK will press.
@@ -170,7 +125,7 @@ private fun NowPlayingCardBody(
         horizontalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         NowPlayingCardButton(
-            onClick = onOpen ?: { openPlayingApp(context, now) },
+            onClick = { openPlayingApp(context, now) },
             onLongClick = onStop,
             modifier = Modifier.fillMaxHeight().then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
         ) {
@@ -192,7 +147,7 @@ private fun NowPlayingCardBody(
                         Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                     }
                 }
-                Column(modifier = Modifier.widthIn(max = titleMaxWidth)) {
+                Column(modifier = Modifier.widthIn(max = 220.dp)) {
                     Text(
                         text = now.title,
                         color = Color.White,
@@ -213,7 +168,7 @@ private fun NowPlayingCardBody(
                 }
             }
         }
-        NowPlayingCardButton(onClick = onPlayPause, modifier = Modifier.size(30.dp), filled = true) {
+        NowPlayingCardButton(onClick = NowPlaying::playPause, modifier = Modifier.size(30.dp), filled = true) {
             Icon(
                 if (now.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                 contentDescription = stringResource(if (now.isPlaying) R.string.now_playing_pause else R.string.now_playing_play),
@@ -222,7 +177,7 @@ private fun NowPlayingCardBody(
             )
         }
         if (now.canSkipNext) {
-            NowPlayingCardButton(onClick = onSkipNext, modifier = Modifier.size(30.dp), filled = true) {
+            NowPlayingCardButton(onClick = NowPlaying::skipNext, modifier = Modifier.size(30.dp), filled = true) {
                 Icon(Icons.Default.SkipNext, contentDescription = stringResource(R.string.now_playing_next), tint = Color.White, modifier = Modifier.size(18.dp))
             }
         }

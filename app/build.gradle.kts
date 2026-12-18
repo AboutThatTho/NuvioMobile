@@ -369,8 +369,6 @@ android {
             jniLibs.srcDir(layout.buildDirectory.dir("generated/dvr/jniLibs"))
             assets.srcDir(rootProject.file("native/dvr/licenses"))
             assets.srcDir(rootProject.file("native/usenet/licenses"))
-            // BitChord's YouTube Music client, pinned, with ours on top (root build.gradle.kts, prepareBitchordSources).
-            java.srcDir(rootProject.layout.buildDirectory.dir("bitchord/shared"))
         }
     }
 
@@ -785,6 +783,3 @@ extra["dvrMpvVersion"] = dvrMpvVersion
 apply(from = rootProject.file("native/dvr/android.gradle.kts"))
 // Launcher layer: app id, update repo, default account server and extra dependencies (see LAUNCHER_RULES.md).
 apply(from = "launcher.gradle")
-
-// The pinned BitChord sources (see sourceSets above) must be assembled before anything compiles.
-tasks.named("preBuild") { dependsOn(":prepareBitchordSources") }

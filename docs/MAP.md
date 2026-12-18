@@ -434,7 +434,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLyricsViewModel.kt`: MusicLyricsViewModel
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoodCovers.kt`: MusicMoodCovers
-- `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodTile(), MusicMoodScreen(), MusicMoodRow()
+- `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNavidrome.kt`: NavidromeConfig, NavidromeAlbum, NavidromePlaylist, NavidromeAlbumDetail, NavidromePlaylistDetail, MusicNavidrome, MusicNavidromeSync
 - `MusicNavidromeScreen.kt`: MusicNavidromeScreen()
 - `MusicNavidromeSetup.kt`: NavidromeSetupState, MusicNavidromeSetup
@@ -464,7 +464,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyWebSync.kt`: SpotifyWebSyncState, MusicSpotifyWebSync
 - `MusicStreamRecovery.kt`: MusicStreamRecovery
 - `MusicStreamResolver.kt`: ResolvedMusicStream, MusicStreamResolver
-- `MusicTiles.kt`: MusicPageHeader(), rememberArtTint(), MusicTallCard(), MusicTallCardRow(), MusicCompactRow(), MusicCompactGrid(), MusicMixTile(), MusicSongMenu()
+- `MusicTiles.kt`: MusicPageHeader(), rememberArtTint(), MusicTallCard(), MusicTallCardRow(), MusicCompactRow(), MusicCompactGrid(), MusicMixTile()
 - `MusicVideoPlayerScreen.kt`: MusicVideoPlayerScreen()
 - `MusicViewModel.kt`: MusicTab, MusicHomeState, MusicSearchState, MusicDetailState, MusicExploreState, MusicAccountLibraryState, MusicUiState, MusicViewModel
 - `MusicWebDav.kt`: WebDavEntry, WebDavConfig, MusicWebDav
@@ -557,7 +557,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `HomeCatalogPrefetcher.kt`: HOME_EAGER_CATALOG_COUNT, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
 - `HomeMusicPill.kt`: HomeMusicPill()
-- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardHost(), NowPlayingCardButton()
+- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardButton()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()

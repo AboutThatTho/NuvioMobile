@@ -104,7 +104,8 @@ internal fun MusicLocalScreen(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_p2_local_music),
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
+                        fontFamily = MusicDisplay,
                         fontSize = 40.sp,
                         lineHeight = 43.sp,
                         fontWeight = FontWeight.Bold
@@ -112,7 +113,7 @@ internal fun MusicLocalScreen(
                     Spacer(Modifier.height(5.dp))
                     Text(
                         text = stringResource(R.string.music_p2_music_on_this_tv_usb),
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 14.sp
                     )
                 }
@@ -222,13 +223,13 @@ internal fun MusicLocalScreen(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     CircularProgressIndicator(
-                        color = MusicLook.accent,
+                        color = MusicPalette.accent,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(24.dp)
                     )
                     Text(
                         text = stringResource(R.string.music_p2_scanning_the_device_and_connected),
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 14.sp
                     )
                 }
@@ -260,14 +261,15 @@ internal fun MusicLocalScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.music_section_on_this_device),
-                        color = MusicLook.text,
+                        color = MusicPalette.text,
+                        fontFamily = MusicDisplay,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.weight(1f))
                     Text(
                         text = "${tracks.size} track" + if (tracks.size == 1) "" else "s",
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 11.5.sp
                     )
                 }
@@ -304,7 +306,7 @@ private fun LocalSharePanel(
             .fillMaxWidth()
             .padding(horizontal = 26.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(MusicLook.surface)
+            .background(MusicPalette.surface)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -315,13 +317,13 @@ private fun LocalSharePanel(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.music_p2_transfer_to_a_computer),
-                    color = MusicLook.text,
+                    color = MusicPalette.text,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = stringResource(R.string.music_p2_open_the_address_in_a),
-                    color = MusicLook.textSecondary,
+                    color = MusicPalette.textSecondary,
                     fontSize = 13.sp
                 )
             }
@@ -359,18 +361,18 @@ private fun LocalSharePanel(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_p2_on_your_computer_open),
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 13.sp
                     )
                     Text(
                         text = share.url ?: stringResource(R.string.music_p2_finding_the_tv_s_network),
-                        color = MusicLook.accent,
+                        color = MusicPalette.accent,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = stringResource(R.string.music_p2_the_page_lists_every_local),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 12.sp
                     )
                 }
@@ -378,20 +380,20 @@ private fun LocalSharePanel(
             share.error?.let { error ->
                 Text(
                     text = error,
-                    color = MusicLook.error,
+                    color = MusicPalette.error,
                     fontSize = 13.sp
                 )
             }
         } else if (!hasPermission) {
             Text(
                 text = stringResource(R.string.music_p2_allow_storage_access_above_to),
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 12.sp
             )
         } else if (trackCount == 0) {
             Text(
                 text = stringResource(R.string.music_p2_scan_the_device_and_any),
-                color = MusicLook.textMuted,
+                color = MusicPalette.textMuted,
                 fontSize = 12.sp
             )
         }
@@ -413,7 +415,7 @@ private fun LocalDrivePanel(
             .fillMaxWidth()
             .padding(horizontal = 26.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(MusicLook.surface)
+            .background(MusicPalette.surface)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -424,20 +426,20 @@ private fun LocalDrivePanel(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.music_p2_copy_to_google_drive),
-                    color = MusicLook.text,
+                    color = MusicPalette.text,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = stringResource(R.string.music_p2_uploads_local_tracks_to_a),
-                    color = MusicLook.textSecondary,
+                    color = MusicPalette.textSecondary,
                     fontSize = 13.sp
                 )
             }
             when {
                 state.busy -> {
                     CircularProgressIndicator(
-                        color = MusicLook.accent,
+                        color = MusicPalette.accent,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(24.dp)
                     )
@@ -478,18 +480,18 @@ private fun LocalDrivePanel(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.music_local_open_phone, prompt.url),
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 13.sp
                     )
                     Text(
                         text = prompt.userCode,
-                        color = MusicLook.accent,
+                        color = MusicPalette.accent,
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = stringResource(R.string.music_p2_waiting_for_approval),
-                        color = MusicLook.textMuted,
+                        color = MusicPalette.textMuted,
                         fontSize = 12.sp
                     )
                 }
@@ -510,20 +512,20 @@ private fun LocalDrivePanel(
                     Text(
                         text = state.email?.let { stringResource(R.string.music_p2_connected_as, it) }
                             ?: stringResource(R.string.music_p2_google_drive_connected),
-                        color = MusicLook.textSecondary,
+                        color = MusicPalette.textSecondary,
                         fontSize = 13.sp
                     )
                     if (state.busy) {
                         Text(
                             text = stringResource(R.string.music_local_uploading, state.uploaded, state.total),
-                            color = MusicLook.text,
+                            color = MusicPalette.text,
                             fontSize = 13.sp
                         )
                     }
                     state.folderUrl?.let { url ->
                         Text(
                             text = stringResource(R.string.music_local_drive_folder, url),
-                            color = MusicLook.textMuted,
+                            color = MusicPalette.textMuted,
                             fontSize = 11.sp
                         )
                     }
@@ -539,7 +541,7 @@ private fun LocalDrivePanel(
         state.message?.let { message ->
             Text(
                 text = message,
-                color = if (state.connected) MusicLook.textMuted else MusicLook.textSecondary,
+                color = if (state.connected) MusicPalette.textMuted else MusicPalette.textSecondary,
                 fontSize = 12.sp
             )
         }
@@ -580,12 +582,12 @@ private fun LocalActionButton(
             .background(
                 when {
                     focused && enabled -> Color.White
-                    else -> MusicLook.surfaceRaised
+                    else -> MusicPalette.surfaceRaised
                 }
             )
             .border(
                 2.dp,
-                if (focused && enabled) Color.White else MusicLook.border,
+                if (focused && enabled) Color.White else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -597,12 +599,12 @@ private fun LocalActionButton(
         Icon(
             icon,
             contentDescription = null,
-            tint = if (focused && enabled) MusicLook.background else MusicLook.text,
+            tint = if (focused && enabled) MusicPalette.background else MusicPalette.text,
             modifier = Modifier.size(18.dp)
         )
         Text(
             text = label,
-            color = if (focused && enabled) MusicLook.background else MusicLook.text,
+            color = if (focused && enabled) MusicPalette.background else MusicPalette.text,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold
         )
@@ -623,7 +625,7 @@ private fun LocalNotice(
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(MusicLook.surface)
+            .background(MusicPalette.surface)
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -634,25 +636,25 @@ private fun LocalNotice(
             Icon(
                 icon,
                 contentDescription = null,
-                tint = MusicLook.textSecondary,
+                tint = MusicPalette.textSecondary,
                 modifier = Modifier.size(26.dp)
             )
             Text(
                 text = title,
-                color = MusicLook.text,
+                color = MusicPalette.text,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
         }
         Text(
             text = message,
-            color = MusicLook.textSecondary,
+            color = MusicPalette.textSecondary,
             fontSize = 14.sp
         )
         Row(
             Modifier
                 .clip(RoundedCornerShape(50))
-                .background(if (focused) Color.White else MusicLook.accent)
+                .background(if (focused) Color.White else MusicPalette.accent)
                 .border(
                     2.dp,
                     if (focused) Color.White else Color.Transparent,
@@ -664,7 +666,7 @@ private fun LocalNotice(
         ) {
             Text(
                 text = actionLabel,
-                color = if (focused) MusicLook.background else Color.White,
+                color = if (focused) MusicPalette.background else Color.White,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold
             )

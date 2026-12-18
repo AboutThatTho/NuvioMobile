@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="music_tab_home">Start</string>
+    <string name="music_tab_explore">Ontdekken</string>
     <string name="music_tab_library">Bibliotheek</string>
     <string name="music_tab_local">Lokaal</string>
     <string name="music_tab_search">Zoeken</string>
@@ -62,6 +63,7 @@
     <string name="music_p2_allow_storage_access_above_to">Sta opslagtoegang hierboven toe om lokale muziek te delen.</string>
     <string name="music_p2_artist">Artiest</string>
     <string name="music_p2_back">Terug</string>
+    <string name="music_p2_browse">BLADEREN</string>
     <string name="music_p2_cancel">Annuleren</string>
     <string name="music_p2_cancel_download">Download annuleren</string>
     <string name="music_p2_canvas_lyrics">Canvas-teksten</string>
@@ -99,6 +101,7 @@
     <string name="music_p2_lyrics">Songtekst</string>
     <string name="music_p2_lyrics_aren_t_time_synced">De songteksten voor dit nummer zijn niet tijdgesynchroniseerd.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">Beheer downloads, mislukte pogingen en maak ruimte vrij in het scherm Downloads.</string>
+    <string name="music_p2_moods_moments_and_genres_for">Stemmingen, momenten en genres voor elke luisterruimte.</string>
     <string name="music_p2_music_on_this_tv_usb">Muziek op deze TV, USB schijven en uw netwerkshare.</string>
     <string name="music_p2_music_playlist">Muziek-afspeellijst</string>
     <string name="music_p2_music_video">Muziekvideo</string>
@@ -111,6 +114,7 @@
     <string name="music_p2_not_liked">Vind ik niet leuk</string>
     <string name="music_p2_nothing_downloaded_yet">Nog niets gedownload</string>
     <string name="music_p2_nothing_playing">Er speelt niets</string>
+    <string name="music_p2_nothing_to_explore">Niets te ontdekken</string>
     <string name="music_p2_nothing_to_play">Niets om af te spelen</string>
     <string name="music_p2_now_playing">NU AAN HET SPELEN</string>
     <string name="music_p2_nuvio_needs_permission_to_read">Nuvio heeft toestemming nodig om muziekbestanden op dit apparaat en op USB-schijven te lezen.</string>
@@ -189,7 +193,9 @@
     <string name="music_p2_download_failed_retry">Download mislukt · kies om opnieuw te proberen</string>
     <string name="music_p2_songs_you_like_heart">Nummers die je leuk vindt, verschijnen hier. Gebruik het hart op Now Playing.</string>
     <string name="music_p2_sign_in_to_see_liked">Meld u aan bij YouTube Music om uw favoriete nummers en afspeellijsten te bekijken.</string>
+    <string name="music_p2_service_no_moods">De muziekservice heeft geen stemmingen of genres verzonden.</string>
     <string name="music_p2_connected_as">Verbonden als %1$s</string>
+    <string name="music_tab_discover">Ontdekken</string>
     <string name="music_integrations_spotify_account">je Spotify-account</string>
     <string name="music_integrations_spotify_subtitle">Log in op deze tv of importeer een openbare afspeellijst.</string>
     <string name="music_p2_playing_from_source">SPELEN VANAF %1$s</string>
@@ -378,10 +384,14 @@
     <string name="music_home_your_playlists">"Jouw afspeellijsten"</string>
     <string name="music_home_from_account">"Vanaf uw account"</string>
     <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
+    <string name="music_discover_weekly">"Ontdek wekelijks"</string>
+    <string name="music_discover_weekly_sub">"Je wekelijkse mixtape met nieuwe muziek - elke week nieuw"</string>
     <string name="music_discover_radar">"Laat Radar los"</string>
     <string name="music_discover_radar_sub">"De nieuwste albums en singles van artiesten die je speelt"</string>
     <string name="music_discover_fans">"Fans houden ook van"</string>
     <string name="music_discover_fans_sub">"Artiesten die dicht bij de artiesten liggen die je speelt en die je nog niet hebt gespeeld"</string>
+    <string name="music_explore_new_releases">"Nieuwe uitgaven"</string>
+    <string name="music_explore_charts">"Grafieken"</string>
     <string name="music_screen_playlist">"Afspeellijst"</string>
     <string name="music_screen_youtube_account">"YouTube Music-account"</string>
     <string name="music_navidrome_albums">"Albums"</string>
@@ -420,6 +430,9 @@
     <string name="music_share_volume">"Volume"</string>
     <string name="music_account_current">"Huidig"</string>
     <string name="music_discover_empty">"Speel en like een paar nummers, en kom dan terug voor een wekelijkse mix, nieuwe releases en gerelateerde artiesten."</string>
+    <string name="music_discover_title">"Ontdekken"</string>
+    <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>
+    <string name="music_explore_loading">"Nieuwe releases en hitlijsten laden..."</string>
     <string name="music_home_building">"Je keuze maken op basis van wat je speelt en leuk vindt..."</string>
     <string name="music_home_from_youtube">"VAN YOUTUBE-MUZIEK"</string>
     <string name="music_integrations_spotify_connected">"Spotify verbonden."</string>

@@ -20,7 +20,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.annotation.StringRes
-import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import com.nuvio.tv.R
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.util.withAppLocale
@@ -29,7 +28,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,11 +36,11 @@ import javax.inject.Inject
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
 enum class MusicTab(val title: String, @StringRes val titleRes: Int) {
     HOME("Home", R.string.music_tab_home),
-    NEW("New", R.string.music_tab_new),
-    SEARCH("Search", R.string.music_tab_search),
-    RADIO("Radio", R.string.music_tab_radio),
+    DISCOVER("Discover", R.string.music_tab_discover),
+    EXPLORE("Explore", R.string.music_tab_explore),
     LIBRARY("Library", R.string.music_tab_library),
-    LOCAL("Local", R.string.music_tab_local)
+    LOCAL("Local", R.string.music_tab_local),
+    SEARCH("Search", R.string.music_tab_search)
 }
 
 data class MusicHomeState(
@@ -147,7 +145,7 @@ data class MusicExploreState(
     val selectedLoading: Boolean = false,
     val selectedShelves: List<HomeShelf> = emptyList(),
     val selectedError: String? = null,
-    /** Non-personal new-release and chart shelves: the New tab. The moods above are on Search. */
+    /** Non-personal new-release and chart shelves shown below the moods. */
     val releases: List<HomeShelf> = emptyList(),
     val charts: List<HomeShelf> = emptyList(),
     val extrasLoading: Boolean = false
@@ -196,7 +194,6 @@ class MusicViewModel @Inject constructor(
     private var detailJob: Job? = null
     private var detailMoreJob: Job? = null
     private var exploreJob: Job? = null
-    private var moodCoverJob: Job? = null
     private var moodJob: Job? = null
     private var accountJob: Job? = null
 
@@ -209,10 +206,7 @@ class MusicViewModel @Inject constructor(
         }
         viewModelScope.launch {
             // Show the last feed at once; the network refresh replaces it when it arrives.
-            val cached = withContext(Dispatchers.IO) {
-                MusicMoodCovers.load(context) // the saved mood covers, so tiles are filled on their first frame
-                MusicFeedCache.load(context)
-            }
+            val cached = withContext(Dispatchers.IO) { MusicFeedCache.load(context) }
             if (cached != null) {
                 _state.update {
                     it.copy(
@@ -230,9 +224,6 @@ class MusicViewModel @Inject constructor(
                     )
                 }
             }
-            prefetchMoodCovers(_state.value.explore.sections)
-            // Home shows a row of moods: the first time ever, fetch them; after that the saved copy is there.
-            if (_state.value.explore.sections.isEmpty()) loadExplore()
             loadHome()
         }
         // Likes and playlist edits change the taste fingerprint. Rebuild quietly while
@@ -243,7 +234,7 @@ class MusicViewModel @Inject constructor(
                 liked.size to playlists.size
             }.distinctUntilChanged().collectLatest {
                 delay(2_000L)
-                if (_state.value.tab == MusicTab.HOME || _state.value.tab == MusicTab.RADIO) {
+                if (_state.value.tab == MusicTab.HOME || _state.value.tab == MusicTab.DISCOVER) {
                     loadCuration()
                 }
             }
@@ -274,19 +265,19 @@ class MusicViewModel @Inject constructor(
                 // Cache/fingerprint check: rebuild only when likes, playlists or seeds changed.
                 loadCuration()
             }
-            MusicTab.RADIO -> if (_state.value.home.curation.isEmpty &&
+            MusicTab.DISCOVER -> if (_state.value.home.curation.isEmpty &&
                 !_state.value.home.curationLoading
             ) {
                 loadHome()
             } else {
                 loadCuration()
             }
-            // New shows the releases and charts, Search the moods and genres: one load fills both.
-            // The cached copy shows at once; fetch once per visit so new releases and charts don't go stale.
-            MusicTab.NEW, MusicTab.SEARCH -> {
-                if (exploreJob == null) loadExplore()
-                if (tab == MusicTab.SEARCH) prefetchMoodCovers(_state.value.explore.sections)
+            MusicTab.EXPLORE -> if (_state.value.explore.sections.isEmpty() &&
+                _state.value.explore.error == null
+            ) {
+                loadExplore()
             }
+            MusicTab.SEARCH -> Unit
             MusicTab.LIBRARY -> loadAccountLibrary()
             MusicTab.LOCAL -> Unit
         }
@@ -924,21 +915,6 @@ class MusicViewModel @Inject constructor(
 
     // ---- explore ----
 
-    /**
-     * Fetch the mood and genre tile covers in the background, so the tiles are already filled when Search opens. It
-     * waits for Home's own loading to finish first, never runs two at once, and stops when Music is left. On a
-     * low-memory TV it waits until Search is actually opened.
-     */
-    private fun prefetchMoodCovers(sections: List<MoodGenreSection>) {
-        if (sections.isEmpty() || moodCoverJob?.isActive == true) return
-        if (MemoryBudget.isLowRamTier && _state.value.tab != MusicTab.SEARCH) return
-        moodCoverJob = viewModelScope.launch(Dispatchers.IO) {
-            _state.first { !it.home.loading && !it.home.curationLoading }
-            delay(3_000L)
-            MusicMoodCovers.prefetch(context, sections.flatMap { it.items })
-        }
-    }
-
     fun loadExplore() {
         exploreJob?.cancel()
         exploreJob = viewModelScope.launch {
@@ -974,7 +950,6 @@ class MusicViewModel @Inject constructor(
                         )
                     }
                     persistFeedCache()
-                    prefetchMoodCovers(sections)
                 },
                 onFailure = { error ->
                     _state.update {

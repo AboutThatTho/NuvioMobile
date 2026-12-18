@@ -967,8 +967,6 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         with no game (`SportsBackdrop.kt`); replaces the guide's backdrop on Sports. No frames drawn while idle.
   - [ ] The other screens, one at a time: the Live TV guide first (most left), then Music, Calendar, Recordings,
         OneTube. Lower the baseline after each.
-  - [ ] Music: redrawn with its own look on Nuvio's theme (owner, Dec 16), phases P1 to P8 in
-        `docs/MUSIC_REDESIGN.md`. Its theme-token pass happens screen by screen there.
 - [x] Launcher app tiles (Dec 15, owner's reports): the carried tile's ring went under the next tile (drawn on top
       now, `zIndex`); a hidden app's ring on the Apps page was cut off (only its picture and name fade, `dimmed`);
       hiding an app from the Home Apps row put the highlight two apps along (now the app that takes its place, Modern
