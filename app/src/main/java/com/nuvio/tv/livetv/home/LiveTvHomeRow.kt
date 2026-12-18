@@ -333,6 +333,8 @@ private fun LiveTvHomeRowContent(
         val target = lastFocusedKey?.let { cardFocus[it] }
         runCatching { (target ?: firstCard).requestFocus() }.onFailure { runCatching { firstCard.requestFocus() } }
     }
+    val heroScope = androidx.compose.runtime.rememberCoroutineScope()
+    val heroPageList = LocalLiveTvPageListState.current
     val alpha by androidx.compose.animation.core.animateFloatAsState(
         1f, label = "liveRowAlpha"
     )
@@ -344,9 +346,18 @@ private fun LiveTvHomeRowContent(
                 // Notifications and Settings buttons (see the spot above). Same in every layout.
                 .onPreviewKeyEvent {
                     if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
-                        // Hero Landing takes Up from this row (the row tucks itself away: leavingUp stays false).
-                        if (it.key == androidx.compose.ui.input.key.Key.DirectionUp && com.nuvio.tv.ui.screens.home.HeroLanding.focusHero()) {
+                        // Hero Landing takes Up from this row. In order: the row tucks away, the page settles at its
+                        // top, then the highlight goes to the carousel and the page slides down under it. Doing it
+                        // all at once left the page half way between the two.
+                        if (it.key == androidx.compose.ui.input.key.Key.DirectionUp && com.nuvio.tv.ui.screens.home.HeroLanding.attached) {
                             leavingUp = false
+                            heroScope.launch {
+                                LiveTvHomeReveal.open.value = false
+                                androidx.compose.runtime.withFrameNanos { }
+                                androidx.compose.runtime.withFrameNanos { }
+                                runCatching { heroPageList?.scrollToItem(0) }
+                                com.nuvio.tv.ui.screens.home.HeroLanding.focusHero()
+                            }
                             return@onPreviewKeyEvent true
                         }
                         leavingUp = it.key == androidx.compose.ui.input.key.Key.DirectionUp
