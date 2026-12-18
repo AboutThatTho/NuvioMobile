@@ -207,14 +207,14 @@ Each phase is small commits that build and pass `gen_map.py --check` and `check_
       New and Radio tabs (P3, with their screens: a tab with no screen is a dead end) and Library chips (P6).
 - [x] P2.5 (Dec 17): BitChord's `shared` pinned as a submodule, our files beside it; moved to BitChord's latest
       (v1.11.1, `7fea3d11`) with our edits re-applied.
-- [ ] P3 (Dec 17, mostly done, not yet compiled): tabs Home, New, Search, Radio, Library, Local. `MusicTiles.kt`:
-      tall art-tinted card, two-column compact list, mix tile, page header; `MusicMoods.kt`: mood tile, mood
-      browser, mood page. Home: Quick Picks as tall cards, Jump Back In as the compact list, YouTube's song
-      shelves as the compact list, hero in the cover's colour. New: releases and charts (songs compact, videos
-      wide). Search: centred pill, moods and genres before anything is typed. Radio: Discover Weekly and Daily
-      Mixes as six mix tiles, then Release Radar and Fans Also Like. Left: Home's Find Your Mood tiles with Show
-      All; hold OK (or Menu) on a compact row for a `NuvioMenuDialog`; Radio's YouTube Music mixes from the
-      account home (check what it returns first).
+- [x] P3 (Dec 17, not yet compiled): tabs Home, New, Search, Radio, Library, Local. `MusicTiles.kt`: tall art-tinted
+      card, two-column compact list (hold OK on a song: Play / Add to Queue, `MusicSongMenu`), mix tile, page header;
+      `MusicMoods.kt`: mood tile, mood browser, mood page, Home's "Find Your Mood" row with Show All. Home: Quick
+      Picks as tall cards, Jump Back In and YouTube's song shelves as the compact list, hero in the cover's colour.
+      New: releases and charts. Search: centred pill, moods and genres before anything is typed. Radio: Discover
+      Weekly and Daily Mixes as six mix tiles, then Release Radar and Fans Also Like. Not done: Radio rows from the
+      account's own YouTube Music mixes (needs a signed-in account to see what it returns; Home's "From YouTube"
+      shelves already show them).
 - [ ] P4: playlist / album, artist.
 - [ ] P5: Now Playing and lyrics (split the file first).
 - [ ] P6: Library: rail removed, pill tabs, Albums and Subscriptions, stat cards. Per-screen white focus borders

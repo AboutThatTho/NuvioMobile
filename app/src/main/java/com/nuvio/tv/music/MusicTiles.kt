@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,11 +36,18 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
+import android.widget.Toast
 import com.music.bitchord.data.model.ShelfItem
+import com.music.bitchord.data.model.Song
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
@@ -146,9 +154,14 @@ internal fun MusicTallCardRow(title: String, subtitle: String?, items: List<Shel
     }
 }
 
-/** One line of the compact list: small cover, title, subtitle. */
+/** One line of the compact list: small cover, title, subtitle. Hold OK ([onLongClick]) opens the song's menu. */
 @Composable
-internal fun MusicCompactRow(item: ShelfItem, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun MusicCompactRow(
+    item: ShelfItem,
+    modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
+    onClick: () -> Unit
+) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(10.dp)
     Row(
@@ -157,7 +170,7 @@ internal fun MusicCompactRow(item: ShelfItem, modifier: Modifier = Modifier, onC
             .clip(shape)
             .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
             .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(2.dp), shape) else Modifier)
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -202,6 +215,12 @@ internal fun MusicCompactGrid(
     rows: Int = 4
 ) {
     if (items.isEmpty()) return
+    var menuIndex by remember { mutableStateOf<Int?>(null) }
+    menuIndex?.let { index ->
+        items.getOrNull(index)?.let { item ->
+            MusicSongMenu(item = item, onPlay = { onClick(index) }, onDismiss = { menuIndex = null })
+        }
+    }
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
@@ -209,7 +228,13 @@ internal fun MusicCompactGrid(
             items.take(rows * 2).chunked(2).forEachIndexed { rowIndex, pair ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     pair.forEachIndexed { column, item ->
-                        MusicCompactRow(item = item, modifier = Modifier.weight(1f), onClick = { onClick(rowIndex * 2 + column) })
+                        val index = rowIndex * 2 + column
+                        MusicCompactRow(
+                            item = item,
+                            modifier = Modifier.weight(1f),
+                            onLongClick = if (item.videoId != null) ({ menuIndex = index }) else null,
+                            onClick = { onClick(index) }
+                        )
                     }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
@@ -270,5 +295,41 @@ internal fun MusicMixTile(
         Box(Modifier.fillMaxHeight().aspectRatio(1f)) {
             MusicArtwork(url = imageUrl, modifier = Modifier.matchParentSize(), cornerRadius = 12.dp, onArtColor = onArt)
         }
+    }
+}
+
+/** Hold OK on a song in a compact list: Play, or Add to Queue (Nuvio's menu). */
+@Composable
+internal fun MusicSongMenu(item: ShelfItem, onPlay: () -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    NuvioMenuDialog(
+        title = item.title,
+        subtitle = item.subtitle.withoutMusicServiceBrand().takeIf { it.isNotBlank() },
+        onDismiss = onDismiss
+    ) {
+        NuvioMenuRow(label = stringResource(R.string.music_action_play), onClick = {
+            onDismiss()
+            onPlay()
+        })
+        NuvioMenuRow(label = stringResource(R.string.music_menu_add_to_queue), onClick = {
+            val result = item.videoId?.let { id ->
+                MusicPlayer.enqueue(
+                    Song(
+                        videoId = id,
+                        title = item.title,
+                        artist = item.subtitle,
+                        thumbnailUrl = item.thumbnailUrl,
+                        isVideo = item.isVideo
+                    )
+                )
+            }
+            val message = when (result) {
+                QueueAddResult.ADDED, QueueAddResult.STARTED -> R.string.music_menu_queued
+                QueueAddResult.ALREADY_QUEUED -> R.string.music_menu_already_queued
+                QueueAddResult.INVALID, null -> null
+            }
+            if (message != null) Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            onDismiss()
+        })
     }
 }

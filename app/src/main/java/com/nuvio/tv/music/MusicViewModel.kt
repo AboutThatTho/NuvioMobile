@@ -231,6 +231,8 @@ class MusicViewModel @Inject constructor(
                 }
             }
             prefetchMoodCovers(_state.value.explore.sections)
+            // Home shows a row of moods: the first time ever, fetch them; after that the saved copy is there.
+            if (_state.value.explore.sections.isEmpty()) loadExplore()
             loadHome()
         }
         // Likes and playlist edits change the taste fingerprint. Rebuild quietly while

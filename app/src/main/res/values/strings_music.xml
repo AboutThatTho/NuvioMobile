@@ -9,6 +9,11 @@
     <string name="music_new_subtitle">New albums, singles and what\'s climbing the charts</string>
     <string name="music_radio_subtitle">Mixes and new finds, made from what you play</string>
     <string name="music_radio_your_mixes">Your Mixes</string>
+    <string name="music_home_find_mood">Find Your Mood</string>
+    <string name="music_home_show_all">Show All</string>
+    <string name="music_menu_add_to_queue">Add to Queue</string>
+    <string name="music_menu_queued">Added to the queue</string>
+    <string name="music_menu_already_queued">Already in the queue</string>
 
     <string name="music_sidebar_party">Party</string>
     <string name="music_sidebar_integrations">Integrations</string>

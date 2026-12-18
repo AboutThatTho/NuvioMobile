@@ -523,7 +523,13 @@ fun MusicScreen(
                             thumbnailUrl = playlist.thumbnailUrl,
                             type = BrowseType.PLAYLIST
                         )
-                    }
+                    },
+                    moods = state.explore.sections.firstOrNull()?.items.orEmpty(),
+                    onMoodClick = { mood ->
+                        viewModel.selectTab(MusicTab.SEARCH)
+                        viewModel.openMood(mood)
+                    },
+                    onShowAllMoods = { viewModel.selectTab(MusicTab.SEARCH) }
                 )
                 state.tab == MusicTab.RADIO -> MusicRadioScreen(
                     curation = state.home.curation,

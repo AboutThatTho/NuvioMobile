@@ -46,6 +46,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.model.HomeShelf
+import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
@@ -66,6 +67,9 @@ internal fun MusicHomeScreen(
     onPlayMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit = {},
+    moods: List<MoodGenre> = emptyList(),
+    onMoodClick: (MoodGenre) -> Unit = {},
+    onShowAllMoods: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val hasPersonal = !state.curation.isEmpty || recentSongs.isNotEmpty() ||
@@ -278,6 +282,11 @@ private fun MusicHomeFeed(
                     fontSize = 10.5.sp,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
+            }
+        }
+        if (moods.isNotEmpty()) {
+            item(key = "home-moods") {
+                MusicMoodRow(moods = moods, onMoodClick = onMoodClick, onShowAll = onShowAllMoods)
             }
         }
         if (state.shelves.isNotEmpty()) {

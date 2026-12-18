@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -199,6 +201,59 @@ internal fun MusicMoodScreen(
             }
             else -> itemsIndexed(state.selectedShelves, key = { index, shelf -> "${shelf.title}#$index" }) { _, shelf ->
                 MusicShelfRow(shelf = shelf, onItemClick = { _, index -> onShelfItemClick(shelf, index) })
+            }
+        }
+    }
+}
+
+private val HomeMoodTileWidth = 220.dp
+private const val HOME_MOODS = 8
+
+/** Home's "Find Your Mood": the first mood tiles in a row, then Show All, which opens Search's full list. */
+@Composable
+internal fun MusicMoodRow(
+    moods: List<MoodGenre>,
+    onMoodClick: (MoodGenre) -> Unit,
+    onShowAll: () -> Unit
+) {
+    if (moods.isEmpty()) return
+    Column(Modifier.fillMaxWidth()) {
+        MusicSectionHeader(title = stringResource(R.string.music_home_find_mood))
+        Spacer(Modifier.height(10.dp))
+        val first = remember { FocusRequester() }
+        LazyRow(
+            modifier = Modifier.musicRowEntry(first),
+            contentPadding = PaddingValues(horizontal = 27.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            itemsIndexed(moods.take(HOME_MOODS), key = { index, mood -> "${mood.browseId}#$index" }) { index, mood ->
+                MusicMoodTile(
+                    mood = mood,
+                    modifier = Modifier.width(HomeMoodTileWidth).musicFirstTile(first, index),
+                    onClick = { onMoodClick(mood) }
+                )
+            }
+            item(key = "show-all") {
+                var focused by remember { mutableStateOf(false) }
+                val shape = RoundedCornerShape(15.dp)
+                Box(
+                    Modifier
+                        .width(HomeMoodTileWidth / 2)
+                        .height(96.dp)
+                        .onFocusChanged { focused = it.isFocused }
+                        .clip(shape)
+                        .background(if (focused) MusicLook.surfaceFocused else MusicLook.surface)
+                        .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(2.dp), shape) else Modifier)
+                        .clickable(onClick = onShowAll),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.music_home_show_all),
+                        style = NuvioTheme.textStyles.sectionTitle,
+                        color = MusicLook.text,
+                        maxLines = 1
+                    )
+                }
             }
         }
     }
