@@ -253,6 +253,12 @@
 <string name="preflight_start_over">Start Over</string>
 <string name="setup_computer_title">Set Up from a Computer</string>
 <string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
+<string name="setup_finish_title">Getting Everything Ready</string>
+<string name="setup_finish_body">Optimizing the app takes about a minute and makes Nuvio run smoother, with steady playback from the very start. Your sign-in and library finish loading in the meantime.</string>
+<string name="setup_finish_optimize">Optimize Now (About a Minute)</string>
+<string name="setup_finish_skip">Skip, Do It Later</string>
+<string name="setup_finish_skip_hint">That is fine. It happens by itself the first time this TV goes to standby.</string>
+<string name="setup_finish_working">Optimizing… This Takes About a Minute</string>
 <string name="setup_suggest_title">Suggested Settings for This TV</string>
 <string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother. You can undo them any time in Settings → Playback → Set up for this TV.</string>
 <string name="setup_suggest_apply">Apply Suggestions</string>

@@ -12,8 +12,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * The speed-up compile. After the phone setup it runs at once ([runNow]), while the user signs in on the phone, and
- * Home stays covered by "Getting things set up" ([running]) until it ends: run while the launcher was in use, it took
+ * The speed-up compile. The setup's last screen can run it at once ([runNow]) and waits for it; Home is covered by
+ * "Getting things set up" ([running]) if it's still going there: run while the launcher was in use, it took
  * every core for about a minute. After an update it waits until the TV goes to standby. Remembered across restarts
  * ([arm] at app start); retried at the next standby if it fails. A partial wake lock keeps the TV awake meanwhile.
  */
@@ -27,7 +27,7 @@ object LauncherIdleCompile {
     /** The compile is going: Home shows "Getting things set up" over everything. */
     val running: kotlinx.coroutines.flow.StateFlow<Boolean> = runningState
 
-    /** Compiles now instead of at standby (phone setup: the user is busy signing in). */
+    /** Compiles now instead of at standby (the setup's last screen, after [request]). */
     fun runNow(context: Context) {
         val app = context.applicationContext
         if (!app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_PENDING, false)) return
@@ -63,7 +63,7 @@ object LauncherIdleCompile {
     }
 
     private fun run(app: Context) {
-        val setup = runCatching { LocalAdbSetupFactory.create(app) }.getOrNull() ?: return
+        val setup = runCatching { LocalAdbSetupFactory.create(app) }.getOrNull() ?: run { arm(app); return } // retry at standby
         if (!runningState.compareAndSet(false, true)) return
         val power = app.getSystemService(PowerManager::class.java)
         val wake = power?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "nuvio:idle-compile")?.apply { acquire(6 * 60_000L) }

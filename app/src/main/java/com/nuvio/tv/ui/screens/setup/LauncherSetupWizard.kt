@@ -124,7 +124,7 @@ object LauncherSetupWizardPrefs {
 private enum class SetupStepId { HOME, OVERRIDE, NOTIFICATIONS }
 
 /** Where first run is: the first screen, Nuvio sign-in (TV route), the TV's steps, then the playback suggestions. */
-private enum class Stage { WELCOME, SIGN_IN, STEPS, SUGGESTIONS }
+private enum class Stage { WELCOME, SIGN_IN, STEPS, SUGGESTIONS, FINISH }
 
 private val PaneBackground = Color.White.copy(alpha = 0.022f)
 private val PaneBorder = Color.White.copy(alpha = 0.07f)
@@ -151,19 +151,19 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
             )
         mutableStateOf(if (underWay) Stage.STEPS else Stage.WELCOME)
     }
-    // Back from the suggestions goes to the screen before them (the phone's QR code, or the TV's steps).
+    // Back from the suggestions (or the finish screen) goes to the screen before them (the phone's QR code, or the TV's steps).
     var beforeSuggestions by remember { mutableStateOf(Stage.STEPS) }
     fun begin() {
         LauncherSetupWizardPrefs.markStarted(context)
         stage = if (needsSignIn) Stage.SIGN_IN else Stage.STEPS
     }
+    // The last screen offers to optimize the app, where the setup gave the access it needs.
+    fun goToFinish() {
+        if (canOptimizeNow(context)) stage = Stage.FINISH else onFinished()
+    }
     fun finishSteps() {
-        if (LauncherSetupWizardPrefs.suggestionsOffered(context)) {
-            onFinished()
-        } else {
-            beforeSuggestions = stage
-            stage = Stage.SUGGESTIONS
-        }
+        beforeSuggestions = stage
+        if (LauncherSetupWizardPrefs.suggestionsOffered(context)) goToFinish() else stage = Stage.SUGGESTIONS
     }
     BackHandler(enabled = fromSettings && stage == Stage.WELCOME) { onFinished() }
     Box(
@@ -199,9 +199,10 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
                 onBack = { stage = beforeSuggestions },
                 onDone = {
                     LauncherSetupWizardPrefs.markSuggestionsOffered(context)
-                    onFinished()
+                    goToFinish()
                 }
             )
+            Stage.FINISH -> SetupFinish(onBack = { stage = beforeSuggestions }, onDone = onFinished)
         }
     }
 }

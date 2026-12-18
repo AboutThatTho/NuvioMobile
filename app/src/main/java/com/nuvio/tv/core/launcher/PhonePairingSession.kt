@@ -97,8 +97,6 @@ internal class PhonePairingSession(
                 mutableState.value = State.Working(SetupStep.CHECKS)
                 PhoneSetupChecks.afterSetup(appContext)
             } else ""
-            // The speed-up compile overlaps the Nuvio sign-in; Home waits for it behind "Getting things set up".
-            if (result.isSuccess) LauncherIdleCompile.runNow(appContext)
             mutableState.value = result.fold(
                 onSuccess = { State.Done(listOf(completionMessage(), checks).filter { it.isNotEmpty() }.joinToString("\n\n")) },
                 onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(it)) }
