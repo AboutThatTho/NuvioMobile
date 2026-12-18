@@ -10,6 +10,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.nuvio.tv.core.launcher.LauncherHost
@@ -75,6 +78,7 @@ fun LauncherNavigationEffects(
     startRoute: () -> String = { Screen.Home.route },
 ) {
     SideEffect { com.nuvio.tv.core.launcher.NavigationSounds.route = actualRoute }
+    LauncherWakeFocusRescue(navController, layoutChosen)
     val homeRequestNonce by host.pendingHomeRequestNonce.collectAsStateWithLifecycle()
     var pendingHomeScrollReset by remember { mutableStateOf(false) }
     LaunchedEffect(homeRequestNonce, layoutChosen) {
@@ -210,4 +214,28 @@ private fun requestHomeScrollToTop(navController: NavHostController) {
         factory,
         homeEntry.defaultViewModelCreationExtras,
     )[HomeViewModel::class.java].requestScrollToTop()
+}
+
+/**
+ * Puts focus back on Home when the TV has woken (or the window has regained focus) and Home is resumed with nothing
+ * focused, so the remote works without a second Home press. It looks only after a wake, a window regaining focus or
+ * a first remote key, and acts only when Home is showing, the window has focus and nothing at all is focused: a
+ * focused item, a dialog or another page is left alone ([com.nuvio.tv.core.launcher.WakeFocusRescue]).
+ */
+@Composable
+private fun LauncherWakeFocusRescue(navController: NavHostController, layoutChosen: Boolean?) {
+    val context = LocalContext.current
+    LaunchedEffect(layoutChosen) {
+        if (layoutChosen != true) return@LaunchedEffect
+        val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
+            .firstNotNullOfOrNull { it as? ComponentActivity } ?: return@LaunchedEffect
+        com.nuvio.tv.core.launcher.WakeFocusRescue.checks.collectLatest { afterMs ->
+            delay(afterMs)
+            if (com.nuvio.tv.core.launcher.WakeFocusRescue.anyFocused) return@collectLatest
+            if (navController.currentDestination?.route != Screen.Home.route) return@collectLatest
+            if (!activity.hasWindowFocus()) return@collectLatest
+            if (!activity.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@collectLatest
+            requestHomeScrollToTop(navController)
+        }
+    }
 }

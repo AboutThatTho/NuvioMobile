@@ -131,7 +131,7 @@ class LauncherHost(
     }
 
     fun onWindowFocusChanged(hasFocus: Boolean) {
-        if (!hasFocus) builtMapper()?.cancelPendingGestures()
+        if (!hasFocus) builtMapper()?.cancelPendingGestures() else WakeFocusRescue.check(WakeFocusRescue.AFTER_WINDOW_FOCUS_MS)
     }
 
     /** As the launcher, Back never leaves the app and there is no "press back again to exit" prompt. */
@@ -152,6 +152,7 @@ class LauncherHost(
      * the Button Mapper while it is learning a button, the remote's Apps button, or the Home key.
      */
     fun onDispatchKeyEvent(event: KeyEvent): Boolean {
+        WakeFocusRescue.onKey(event)
         // Button Mapper: while the user is teaching it a button (Settings), that press belongs to it.
         val mapper = builtMapper()
         if (mapper != null && mapper.captureController.isListening()) {
