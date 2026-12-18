@@ -17,6 +17,9 @@ internal val FOCUS_ROOM = 8.dp
 /** Space between two cards (their padding adds to it). */
 internal val CARD_GAP = 4.dp
 
+/** nuTube's cards are a little smaller than Home's wide cards, so two rows of videos fit on the page. */
+private const val CARD_SCALE = 0.82f
+
 /** Where a card's thumbnail starts inside its row: row titles and the header line up with it. */
 internal val CARD_EDGE = FOCUS_ROOM + CARD_PADDING
 
@@ -28,7 +31,7 @@ internal val CARD_EDGE = FOCUS_ROOM + CARD_PADDING
 internal fun rememberNuTubeCardWidth(pageInsets: Dp): Dp {
     val screenWidth = LocalConfiguration.current.screenWidthDp
     if (screenWidth < 600) return (screenWidth.dp - pageInsets - FOCUS_ROOM * 2 - CARD_GAP) / 2
-    return rememberHomeWideCardSize().width + CARD_PADDING * 2
+    return rememberHomeWideCardSize().width * CARD_SCALE + CARD_PADDING * 2
 }
 
 /** How many [cardWidth] cards fit across [available]. */

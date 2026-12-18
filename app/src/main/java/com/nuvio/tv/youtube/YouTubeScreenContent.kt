@@ -230,7 +230,7 @@ internal fun Content(
                     if (row.title.isNotBlank()) {
                         Text(
                             row.title,
-                            style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+                            style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
                             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                             modifier = Modifier.padding(start = CARD_EDGE)
                         )
@@ -422,7 +422,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                 ) {
                     Text(
                         channel.title,
-                        style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+                        style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
                         color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

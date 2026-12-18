@@ -27,7 +27,8 @@ import com.nuvio.tv.youtube.YouTubeSettings
 import java.util.Locale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Login
-import androidx.compose.material.icons.filled.Logout
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -135,33 +136,39 @@ internal fun YouTubeSettingsContent(
                     )
                 }
                 state.signedIn -> {
+                    // One row that opens the accounts box, as OneTube's did: switch account, add one, or sign out.
+                    var showAccounts by remember { mutableStateOf(false) }
                     SettingsActionRow(
                         title = stringResource(R.string.onetube_settings_signed_in),
                         subtitle = state.accountName ?: stringResource(R.string.iptv_gp_onetube_connected),
-                        onClick = {},
-                        enabled = false
-                    )
-                    // The account's profiles (and other signed-in accounts): pick the one nuTube and Music use.
-                    if (state.accounts.size > 1) state.accounts.forEach { a ->
-                        SettingsActionRow(
-                            title = a.name,
-                            subtitle = a.detail,
-                            value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
-                            onClick = { viewModel.selectAccount(a.id) }
-                        )
-                    }
-                    SettingsActionRow(
-                        title = stringResource(R.string.onetube_add_account),
-                        subtitle = null,
-                        onClick = viewModel::startSignIn
-                    )
-                    SettingsActionRow(
-                        title = stringResource(R.string.onetube_settings_sign_out),
-                        subtitle = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
-                        onClick = viewModel::signOut,
-                        leadingIcon = Icons.Default.Logout,
+                        onClick = { showAccounts = true },
                         modifier = first
                     )
+                    if (showAccounts) {
+                        NuvioMenuDialog(
+                            title = stringResource(R.string.onetube_settings_account),
+                            onDismiss = { showAccounts = false },
+                            suppressFirstKeyUp = false
+                        ) {
+                            state.accounts.forEach { a ->
+                                NuvioMenuRow(
+                                    label = a.name,
+                                    description = a.detail,
+                                    value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
+                                    onClick = { showAccounts = false; viewModel.selectAccount(a.id) }
+                                )
+                            }
+                            NuvioMenuRow(
+                                label = stringResource(R.string.onetube_add_account),
+                                onClick = { showAccounts = false; viewModel.startSignIn() }
+                            )
+                            NuvioMenuRow(
+                                label = stringResource(R.string.onetube_settings_sign_out),
+                                description = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
+                                onClick = { showAccounts = false; viewModel.signOut() }
+                            )
+                        }
+                    }
                 }
                 else -> {
                     SettingsActionRow(

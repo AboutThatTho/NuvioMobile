@@ -158,6 +158,14 @@ fun YouTubeScreen(
     var searchExpanded by remember { mutableStateOf(false) }
     var searchEditing by remember { mutableStateOf(false) }
     var collapseToSearchIcon by remember { mutableStateOf(false) }
+    // The box pulls out to the right when opened and stays on screen while it shrinks back to the magnifier.
+    var searchBoxShown by remember { mutableStateOf(false) }
+    val searchBoxWidth by androidx.compose.animation.core.animateDpAsState(
+        if (searchExpanded) 420.dp else 44.dp, tween(240), label = "searchWidth"
+    )
+    LaunchedEffect(searchExpanded) {
+        if (searchExpanded) searchBoxShown = true else { delay(240); searchBoxShown = false }
+    }
     // Scrolling down through the cards collapses the header and tab strip so more cards fit.
     var headerHidden by remember { mutableStateOf(false) }
     var focusHeaderAfterBack by remember { mutableStateOf(false) }
@@ -270,15 +278,21 @@ fun YouTubeScreen(
     }
 
     // After the search box closes, the remote's highlight goes back to the magnifier.
-    LaunchedEffect(collapseToSearchIcon) {
-        if (collapseToSearchIcon) {
-            runCatching { searchIconFocus.requestFocus() }
+    LaunchedEffect(collapseToSearchIcon, searchBoxShown) {
+        if (collapseToSearchIcon && !searchBoxShown) {
+            repeat(6) {
+                delay(30)
+                if (searchIconFocus.tryRequestFocus()) {
+                    collapseToSearchIcon = false
+                    return@LaunchedEffect
+                }
+            }
             collapseToSearchIcon = false
         }
     }
 
     // Back goes up from a channel, playlist or search before it leaves the page.
-    BackHandler(enabled = state.subTitle == null && !suggestionsOpen && !sidebarExpanded) { openNuvioSidebar() }
+    BackHandler(enabled = state.subTitle == null && !suggestionsOpen && !searchExpanded && !sidebarExpanded) { openNuvioSidebar() }
     BackHandler(enabled = state.subTitle != null) {
         viewModel.back()
         // Put focus back on the tab strip so Down can enter the restored feed. Without this,
@@ -286,7 +300,11 @@ fun YouTubeScreen(
         headerHidden = false
         focusHeaderAfterBack = true
     }
-    BackHandler(enabled = suggestionsOpen) { suggestionsOpen = false }
+    // Back out of a search closes the suggestions and the box together, and the highlight returns to the magnifier.
+    BackHandler(enabled = suggestionsOpen || searchExpanded) {
+        collapseSearch()
+        collapseToSearchIcon = true
+    }
     BackHandler(
         enabled = headerHidden && state.subTitle == null &&
             !suggestionsOpen && !sidebarExpanded
@@ -326,7 +344,7 @@ fun YouTubeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    if (!searchExpanded) {
+                    if (!searchBoxShown) {
                         IconChip(
                             Icons.Default.Search,
                             stringResource(R.string.onetube_search),
@@ -376,7 +394,7 @@ fun YouTubeScreen(
                         }
                         Box(
                             Modifier
-                                .width(420.dp)
+                                .width(searchBoxWidth)
                                 .focusRequester(searchIconFocus)
                                 .clip(RoundedCornerShape(24.dp))
                                 .background(CardBg)
@@ -406,6 +424,8 @@ fun YouTubeScreen(
                                 .padding(horizontal = 20.dp, vertical = 10.dp)
                         ) {
                             Row(
+                                // Laid out at full size and revealed as the box widens, not squeezed with it.
+                                Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(380.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -505,6 +525,26 @@ fun YouTubeScreen(
                         onOpenSettings()
                     }
                 }
+                // The suggestions sit right under the search box, above the tabs.
+                if (suggestionsOpen && suggestions.isNotEmpty()) {
+                    SuggestionRow(
+                        items = suggestions,
+                        recent = query.isBlank(),
+                        first = firstSuggestion,
+                        upFocusRequester = searchIconFocus,
+                        downFocusRequester = headerDownFocus ?: tabsDownFocus,
+                        onPick = { text ->
+                            query = text
+                            suggestionsOpen = false
+                            keyboard?.hide()
+                            viewModel.search(text)
+                        },
+                        onClearHistory = {
+                            viewModel.clearSearchHistory()
+                            suggestionsOpen = false
+                        }
+                    )
+                }
                 // Then the tabs, or the name of the channel or playlist you're in.
                 Row(
                     Modifier.fillMaxWidth().height(HEADER_LINE).padding(start = CARD_EDGE - CHIP_FOCUS_GAP),
@@ -515,7 +555,7 @@ fun YouTubeScreen(
                         Text(
                             subTitle,
                             color = Color.White,
-                            style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+                            style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f).padding(start = CHIP_FOCUS_GAP)
@@ -537,7 +577,7 @@ fun YouTubeScreen(
                                         stringResource(tab.titleRes),
                                         selected = state.tab == tab,
                                         focusRequester = if (state.tab == tab) selectedTabFocus else null,
-                                        upFocusRequester = searchIconFocus,
+                                        upFocusRequester = if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else searchIconFocus,
                                         downFocusRequester = tabsDownFocus,
                                         onDownKey = focusFeedFromTabs
                                     ) {
@@ -588,25 +628,6 @@ fun YouTubeScreen(
             Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(bottom = 8.dp))
         }
 
-        if (suggestionsOpen && suggestions.isNotEmpty()) {
-            SuggestionRow(
-                items = suggestions,
-                recent = query.isBlank(),
-                first = firstSuggestion,
-                upFocusRequester = searchIconFocus,
-                downFocusRequester = tabsDownFocus,
-                onPick = { text ->
-                    query = text
-                    suggestionsOpen = false
-                    keyboard?.hide()
-                    viewModel.search(text)
-                },
-                onClearHistory = {
-                    viewModel.clearSearchHistory()
-                    suggestionsOpen = false
-                }
-            )
-        }
         Content(
             state = state,
             account = account,
