@@ -171,6 +171,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
+- `WakeFocusRescue.kt`: WakeFocusRescue
 
 ## tv/core/media
 
