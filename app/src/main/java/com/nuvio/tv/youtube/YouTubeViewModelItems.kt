@@ -10,7 +10,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
-import kotlinx.coroutines.isActive
 import java.util.concurrent.TimeUnit
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.LOOKUP_BUDGET_MS
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.LOOKUP_TIMEOUT_MS
@@ -72,31 +71,10 @@ internal fun YouTubeViewModel.toItem(i: MediaItem): YtItem? {
 }
 
 // ---- playback ----
-/** One lookup at a time: they all move the engine's shared "current client", and a pile of them starves scrolling. */
-private val LOOKUP_LOCK = Any()
-
-/**
- * Looks up the stream details for [videoId]; slow (several requests), so call off the main thread. A lookup that is
- * [cancelled] (the card it was warming lost focus) stops after its current request instead of running to the end.
- */
-internal fun YouTubeViewModel.resolveBlocking(
-    videoId: String,
-    title: String,
-    thumbnail: String?,
-    cancelled: () -> Boolean = { false }
-): YtPlayable = synchronized(LOOKUP_LOCK) {
-    if (cancelled()) throw kotlinx.coroutines.CancellationException("lookup for $videoId no longer needed")
-    resolveLocked(videoId, title, thumbnail, cancelled)
-}
-
-private fun YouTubeViewModel.resolveLocked(
-    videoId: String,
-    title: String,
-    thumbnail: String?,
-    cancelled: () -> Boolean
-): YtPlayable {
-    // Start from the default client every time, as OneTube did in 1.2.5. Starting from the last client that worked
-    // let a resumed video land on one whose links YouTube refuses (HTTP 403). VISIONOS returns plain DASH quickly.
+/** Looks up the stream details for [video]; slow (several requests), so call off the main thread. */
+internal fun YouTubeViewModel.resolveBlocking(videoId: String, title: String, thumbnail: String?): YtPlayable {
+    // Start from the default client every time. The TV client can spend 20+ seconds on its
+    // SABR/PO-token path before we switch; VISIONOS returns plain DASH quickly.
     runCatching { service.resetPlaybackClient() }
     val startedAt = android.os.SystemClock.elapsedRealtime()
     val deadline = startedAt + LOOKUP_BUDGET_MS
@@ -105,7 +83,6 @@ private fun YouTubeViewModel.resolveLocked(
     // The engine's blocking call has no timeout of its own. A stuck client used to leave the
     // spinner up for minutes; give each lookup a limit and keep the whole switch loop bounded.
     fun nextInfo(): MediaItemFormatInfo {
-        if (cancelled()) throw kotlinx.coroutines.CancellationException("lookup for $videoId no longer needed")
         val remaining = remainingMs()
         if (remaining <= 0L) error(text(R.string.onetube_lookup_timeout))
         return service.mediaItemService.getFormatInfoObserve(videoId)
@@ -149,11 +126,6 @@ private fun YouTubeViewModel.resolveLocked(
         Log.i(TAG, "lookup with client=${info.clientInfo?.clientName} at ${since()}ms")
     }
     if (info.isUnplayable) error(friendlyReason(info.playabilityReason))
-    // Out of switches on a client whose links YouTube refuses: an error now beats a 403 a minute in.
-    if (!playable(info)) {
-        Log.w(TAG, "no client gave plain streams for $videoId; last was ${info.clientInfo?.clientName}")
-        error(text(R.string.onetube_no_stream))
-    }
     Log.i(TAG, "formats video=$videoId dash=${info.containsDashFormats()} " +
         "sabr=${info.containsSabrFormats()} hls=${info.containsHlsUrl()} " +
         "adaptive=${info.adaptiveFormats?.size} urlFormats=${info.urlFormats?.size ?: 0} " +
@@ -197,7 +169,7 @@ internal fun YouTubeViewModel.lookupById(id: String, title: String, thumbnail: S
     resolved[id]?.takeIf { it.isFresh }?.let { return CompletableDeferred(Result.success(it)) }
     return inflight.getOrPut(id) {
         viewModelScope.async(Dispatchers.IO) {
-            runCatching { resolveBlocking(id, title, thumbnail) { !isActive } }.also { r ->
+            runCatching { resolveBlocking(id, title, thumbnail) }.also { r ->
                 r.getOrNull()?.let {
                     if (resolved.size >= MAX_CACHED) resolved.clear()
                     resolved[id] = it

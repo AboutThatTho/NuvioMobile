@@ -113,22 +113,6 @@ internal fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
         youtubeLive = v.isLive
     )
 
-/** Opens the player for a nuTube video whose stream is still being looked up ([com.nuvio.tv.youtube.NuTubeStart]). */
-internal fun youtubeStartRoute(item: com.nuvio.tv.youtube.YtItem): String =
-    youtubeStartRoute(item.videoId.orEmpty(), item.title, item.thumbnail, item.isLive)
-
-internal fun youtubeStartRoute(videoId: String, title: String, poster: String?, live: Boolean = false): String =
-    Screen.Player.createRoute(
-        streamUrl = com.nuvio.tv.youtube.NuTubeStart.address(videoId),
-        title = title,
-        contentId = com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX + videoId,
-        contentType = "youtube",
-        contentName = title,
-        poster = poster,
-        addonName = "nuTube",
-        youtubeLive = live
-    )
-
 @Composable
 fun NuvioNavHost(
     navController: NavHostController,
@@ -468,7 +452,10 @@ private fun PlaybackNavHost(
                     positionMs = progress.position,
                     durationMs = progress.duration,
                     startFromBeginning = startFromBeginning,
-                    onOpen = { navController.navigate(youtubeStartRoute(videoId, progress.name, progress.poster)) }
+                    onReady = { v -> navController.navigate(youtubePlayerRoute(v)) },
+                    onFailure = { message ->
+                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    }
                 )
                 return true
             }
@@ -563,7 +550,8 @@ private fun PlaybackNavHost(
                         youtubePlayVm.playById(
                             videoId = videoId, title = title, thumbnail = thumbnail,
                             positionMs = 0L, durationMs = 0L, startFromBeginning = false,
-                            onOpen = { navController.navigate(youtubeStartRoute(videoId, title, thumbnail)) }
+                            onReady = { v -> navController.navigate(youtubePlayerRoute(v)) },
+                            onFailure = { message -> Toast.makeText(context, message, Toast.LENGTH_SHORT).show() }
                         )
                     },
                     openNuTube = { navController.navigate(Screen.YouTube.route) { launchSingleTop = true } },
@@ -884,7 +872,7 @@ private fun PlaybackNavHost(
                 onOpenSettings = {
                     com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE)
                 },
-                onPlay = { item -> navController.navigate(youtubeStartRoute(item)) }
+                onPlay = { v -> navController.navigate(youtubePlayerRoute(v)) }
             )
         }
 

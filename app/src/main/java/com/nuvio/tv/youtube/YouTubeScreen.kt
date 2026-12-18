@@ -111,7 +111,7 @@ private val HEADER_TOP = 68.dp - HEADER_LINE / 2
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun YouTubeScreen(
-    onPlay: (YtItem) -> Unit,
+    onPlay: (YtPlayable) -> Unit,
     onOpenSettings: () -> Unit,
     viewModel: YouTubeViewModel = hiltViewModel()
 ) {
@@ -613,9 +613,9 @@ fun YouTubeScreen(
             viewModel = viewModel,
             pageStartInset = pageStartInset,
             pageEndInset = pageEndInset,
-            onPlay = { item ->
+            onPlay = { playable ->
                 collapseSearch()
-                onPlay(item)
+                onPlay(playable)
             },
             onSignIn = {
                 signInStarted = true

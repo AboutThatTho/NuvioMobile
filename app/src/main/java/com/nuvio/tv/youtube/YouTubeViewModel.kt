@@ -165,10 +165,10 @@ class YouTubeViewModel @Inject constructor(
         const val TAG = "YouTubeVM"
         const val MAX_CLIENT_SWITCHES = 5
         /** A single format lookup that takes longer than this is treated as stuck. */
-        const val LOOKUP_TIMEOUT_MS = 20_000L
+        const val LOOKUP_TIMEOUT_MS = 30_000L
         /** Total time a video may spend switching clients before the user gets an error. */
-        const val LOOKUP_BUDGET_MS = 40_000L
-        const val PREFETCH_DELAY_MS = 1_000L
+        const val LOOKUP_BUDGET_MS = 75_000L
+        const val PREFETCH_DELAY_MS = 600L
         const val MAX_CACHED = 24
         const val MAX_HISTORY = 50
         /** How much of a video counts as watched for hiding it. */

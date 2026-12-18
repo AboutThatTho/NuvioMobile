@@ -620,7 +620,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             } else {
                 null
             }
-            val loadControl = if (youtubeVod) nuTubeLoadControl() else if (playerSettings.nuvioPerformanceModeEnabled) {
+            val loadControl = if (playerSettings.nuvioPerformanceModeEnabled) {
                 effectiveBackBufferDurationMs = NuvioExoPlayerPerformanceHelper.backBufferMs
                 currentBitrateAwareLoadControl = null
                 Log.i(
