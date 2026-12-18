@@ -506,6 +506,9 @@ fun YouTubeScreen(
                                         .onFocusChanged {
                                             if (it.isFocused) {
                                                 hadTextFocus = true
+                                                // Each key tapped on the on-screen keyboard can knock focus off the field and
+                                                // back; only a run of failed returns counts as giving up.
+                                                reclaims = 0
                                                 suggestionsOpen = true
                                                 viewModel.suggest(query)
                                             } else if (hadTextFocus && searchEditing) {
