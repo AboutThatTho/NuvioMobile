@@ -135,8 +135,8 @@ internal fun PlayerOverlayScaffold(
                                 drawRect(
                                     brush = Brush.verticalGradient(
                                         0.3f to Color.Transparent,
-                                        0.75f to Color.Black.copy(alpha = bottomBandAlpha * 0.6f),
-                                        1f to Color.Black.copy(alpha = bottomBandAlpha)
+                                        0.75f to Color.Black.copy(alpha = bottomBandAlpha * 0.6f), // theme-check: ok: dark scrim over video, like the gradients above
+                                        1f to Color.Black.copy(alpha = bottomBandAlpha) // theme-check: ok: dark scrim over video, like the gradients above
                                     )
                                 )
                             }
