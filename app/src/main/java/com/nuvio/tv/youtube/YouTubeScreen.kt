@@ -377,7 +377,9 @@ fun YouTubeScreen(
                         LaunchedEffect(collapseCheck) {
                             if (collapseCheck > 0) {
                                 delay(80)
-                                if (!micFocused && !boxFocused) {
+                                // The box itself isn't focused while its text field is, so typing and "something inside
+                                // has focus" count as still being in the search (the mic reports a focus loss as it appears).
+                                if (!micFocused && !boxFocused && !boxHadFocus && !searchEditing) {
                                     searchExpanded = false
                                     suggestionsOpen = false
                                 }
