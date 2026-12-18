@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.home
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -22,6 +23,7 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -38,6 +40,9 @@ private const val PEEK_FRACTION = 0.24f
 
 /** How far (of the screen height) the rows are pushed down while the hero shows; the hero moves the same distance. */
 private const val ROWS_SHIFT_FRACTION = 0.31f
+
+/** The hero's art runs this far (of the screen height) down behind the first row, fading to the background there. */
+private const val HERO_OVERLAP_FRACTION = 0.08f
 private const val SLIDE_MS = 450
 
 /**
@@ -49,6 +54,9 @@ object HeroLanding {
 
     @Volatile
     internal var attached = false
+
+    /** True while the hero is on screen: Modern skips its own background and hero picture so the hero shows behind the rows. */
+    internal var covering by androidx.compose.runtime.mutableStateOf(false)
 
     /** Moves the highlight onto the hero. True when it took it. */
     fun focusHero(): Boolean = attached && requester.tryRequestFocus()
@@ -120,38 +128,30 @@ internal fun HeroLandingHost(
         label = "heroLanding" // theme-check: ok: animation debug label, not shown
     )
 
+    // Read through derivedStateOf so the animation doesn't recompose this every frame.
+    val covering by remember(active) { androidx.compose.runtime.derivedStateOf { active && progress < 1f } }
+    androidx.compose.runtime.SideEffect { HeroLanding.covering = covering }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { HeroLanding.covering = false } }
+
     Box(
         modifier = modifier
             .fillMaxSize()
+            .then(if (active) Modifier.background(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background) else Modifier)
             .onPreviewKeyEvent { event ->
                 // Keys before the hero has loaded are the person using the rows: don't take Home over later.
                 if (event.type == KeyEventType.KeyDown && !active) landing = false
                 false
             }
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    translationY = if (active) (1f - progress) * ROWS_SHIFT_FRACTION * size.height else 0f
-                }
-                .onFocusChanged {
-                    rowsFocused = it.hasFocus
-                    if (it.hasFocus && downIntent) landing = false
-                }
-        ) {
-            content()
-        }
-
         if (active) {
             Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .fillMaxWidth()
-                    .fillMaxHeight(1f - PEEK_FRACTION)
+                    .fillMaxHeight(1f - PEEK_FRACTION + HERO_OVERLAP_FRACTION)
                     .graphicsLayer {
                         // Moves with the rows (one page): the hero's bottom edge stays on the rows' top edge.
-                        translationY = -progress * size.height * (ROWS_SHIFT_FRACTION / (1f - PEEK_FRACTION))
+                        translationY = -progress * size.height * (ROWS_SHIFT_FRACTION / (1f - PEEK_FRACTION + HERO_OVERLAP_FRACTION))
                         alpha = 1f - progress
                     }
                     .focusRequester(HeroLanding.requester)
@@ -195,8 +195,26 @@ internal fun HeroLandingHost(
                 )
             }
         }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    translationY = if (active) (1f - progress) * ROWS_SHIFT_FRACTION * size.height else 0f
+                }
+                .onFocusChanged {
+                    rowsFocused = it.hasFocus
+                    if (it.hasFocus && downIntent) landing = false
+                }
+        ) {
+            content()
+        }
+
     }
 }
 
 private fun Key.isSelectKey(): Boolean =
     this == Key.DirectionCenter || this == Key.Enter || this == Key.NumPadEnter
+
+/** Skips a Modern Home layer while the full hero shows behind the rows (HeroLanding.covering). */
+internal fun Modifier.hiddenUnderHeroLanding(): Modifier = drawWithContent { if (!HeroLanding.covering) drawContent() }

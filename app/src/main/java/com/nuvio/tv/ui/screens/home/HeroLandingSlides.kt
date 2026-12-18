@@ -53,6 +53,9 @@ private const val AUTO_ADVANCE_MS = 9_000L
 private const val FADE_MS = 600
 private val START_PADDING = 52.dp
 
+/** The hero runs under the first row (HeroLanding.kt): text and dots stay clear of that strip. */
+private val OVERLAP_INSET = 44.dp
+
 /**
  * The hero landing's picture and text: the backdrop, the title (logo when there is one), genres and rating, a
  * Play pill and page dots. Deliberately light, like the standby screen: no synopsis. Focus lives on the Box
@@ -124,7 +127,7 @@ internal fun HeroLandingSlides(
         HeroLandingDots(
             count = slides.size,
             selected = index,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = START_PADDING, bottom = NuvioTheme.spacing.lg)
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = START_PADDING, bottom = NuvioTheme.spacing.lg + OVERLAP_INSET)
         )
     }
 }
@@ -139,7 +142,7 @@ private fun HeroLandingText(slide: AmbientSlide, focused: Boolean) {
         Column(
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .padding(start = START_PADDING, top = 150.dp)
+                .padding(start = START_PADDING, top = 150.dp, bottom = OVERLAP_INSET)
                 .widthIn(max = 560.dp)
         ) {
             if (showLogo) {
