@@ -805,7 +805,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip(), tabStripEdgeFade()
 - `YouTubeScreenContent.kt`: Content()
 - `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionList(), Message()
+- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
@@ -1899,7 +1899,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MetaRepositoryImpl.kt`: MetaRepositoryImpl, hasNumberedEpisodes(), withEpisodesFrom()
 - `ParentalGuideRepository.kt`: ParentalGuideResult, ParentalGuideRepository
 - `PlaybackIssuePlaybackAnalyticsInput.kt`: PlaybackIssuePlaybackAnalyticsInput, PlaybackIssuePlaybackFormatInput, PlaybackIssuePlaybackLoadInput, PlaybackIssuePlaybackLoadErrorInput, PlaybackIssuePlaybackEventInput, PlaybackIssuePlaybackHealthSnapshotInput
-- `PlaybackIssueReportRepository.kt`: PlaybackIssueReportInput, PlaybackIssueLoadingInput, PlaybackIssueLoadingEventInput, PlaybackIssueErrorInput, PlaybackIssuePlaybackSettingsInput, PlaybackIssueReportRepository
+- `PlaybackIssueReportRepository.kt`: PlaybackIssueReportInput, PlaybackIssueLoadingInput, PlaybackIssueLoadingEventInput, PlaybackIssueErrorInput, PlaybackIssuePlaybackSettingsInput, playbackReportsAvailable, PlaybackIssueReportRepository
 - `SimklIdResolver.kt`: SimklIdResolver
 - `SkipIntroRepository.kt`: SkipInterval, toSkipIntervals(), SkipIntroRepository, bestAnimeSkipIntervals(), toAnimeSkipIntervals(), segmentCategory()
 - `SponsorsRepository.kt`: DevelopmentSponsor, SponsorsRepository
