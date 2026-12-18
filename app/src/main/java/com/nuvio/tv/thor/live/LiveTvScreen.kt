@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -124,7 +125,7 @@ fun channelRoute(c: LiveChannel): String {
     LiveRepository.played(c)
     return Screen.Player.createRoute(
             streamUrl = c.url,
-            title = c.name,
+            title = c.title,
             streamName = c.playlist,
             headers = c.headers.takeIf { it.isNotEmpty() },
             logo = c.logo,
@@ -205,12 +206,21 @@ fun LiveTvScreen(nav: NavHostController, startTab: Int? = null) {
     }
     val select = { t: Int -> if (t != tab) { tab = t; runCatching { LiveTabPref.set(context, t) } } }
     val header: @Composable () -> Unit = { LiveHeader(tab, select) }
+    // Like a TV: Live TV opens on the channel you last watched, playing, with the guide over it.
+    var autoStarted by rememberSaveable { mutableStateOf(startTab != null) }
+    LaunchedEffect(channels.isNotEmpty()) {
+        if (autoStarted || channels.isEmpty()) return@LaunchedEffect
+        autoStarted = true
+        val last = LiveRepository.lastChannelKey()?.let { k -> channels.firstOrNull { it.key == k } } ?: return@LaunchedEffect
+        LiveZap.guideOnStart = true
+        playChannel(nav, last, channels)
+    }
     Box(Modifier.fillMaxSize().background(LiveLook.Bg)) {
         when {
             tab == LIVE_SETUP -> Column(Modifier.fillMaxSize()) { header(); Box(Modifier.padding(horizontal = Thor.PageX).padding(top = 14.dp)) { LiveSetupPane() } }
             channels.isEmpty() -> Column(Modifier.fillMaxSize()) { header(); NoLineup(setup.playlists.isNotEmpty()) { select(LIVE_SETUP) } }
             tab == LIVE_ON_NOW -> OnNowPane(nav, channels, header) { select(LIVE_GUIDE) }
-            tab == LIVE_GUIDE -> Column(Modifier.fillMaxSize()) { header(); GuidePane(nav, channels) }
+            tab == LIVE_GUIDE -> Column(Modifier.fillMaxSize()) { header(); GuidePane(nav, channels) { select(LIVE_SETUP) } }
             else -> Column(Modifier.fillMaxSize()) { header(); Box(Modifier.padding(horizontal = Thor.PageX).padding(top = 14.dp)) { ChannelsPane(nav, channels) } }
         }
     }
@@ -280,12 +290,14 @@ private fun OnNowPane(nav: NavHostController, channels: List<LiveChannel>, heade
     val start = remember(channels) { startChannel(channels, now) }
     var featuredKey by rememberSaveable { mutableStateOf(start?.key) }
     val featured = channels.firstOrNull { it.key == featuredKey } ?: start ?: return
-    // What's on now across your channels: favourites, then recent, then the rest. Stable while you browse.
+    // What's on now across your channels; with no guide, simply your channels: favourites, recent, then the rest.
     val minute = now / 60_000L
-    val shelf = remember(channels, programs, setup, recent, minute) {
+    val onNow = remember(channels, programs, minute) { channels.filter { LiveRepository.nowNext(it, now).first != null } }
+    val shelf = remember(channels, onNow, setup, recent) {
         val score = { c: LiveChannel -> if (LiveRepository.isFavorite(c)) 0 else if (c.key in recent) 1 else 2 }
-        channels.filter { LiveRepository.nowNext(it, now).first != null }.sortedBy(score).take(30)
+        onNow.ifEmpty { channels }.sortedBy(score).take(40)
     }
+    val shelfTitle = if (onNow.isEmpty()) "Your channels" else "More on now"
     // Metadata follows focus at once; the art waits 200 ms so racing across cards doesn't load every image.
     var artKey by remember { mutableStateOf(featured.key) }
     LaunchedEffect(featured.key) { delay(200); artKey = featured.key }
@@ -296,34 +308,26 @@ private fun OnNowPane(nav: NavHostController, channels: List<LiveChannel>, heade
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val heroH = maxHeight * 0.56f
         Box(Modifier.fillMaxWidth().height(heroH)) {
-            StationArt(artChannel, Modifier.fillMaxSize(), big = true)
-            // Keep the subject right: fade the left into the page, and the bottom into the shelf.
-            Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to LiveLook.Bg, 0.36f to LiveLook.Bg.copy(alpha = 0.92f), 0.6f to LiveLook.Bg.copy(alpha = 0.25f), 0.85f to Color.Transparent)))
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to LiveLook.Bg)))
+            HeroArt(artChannel, Modifier.fillMaxSize())
             Column(Modifier.fillMaxSize()) {
                 header()
-                Hero(nav, featured, shelf, now, watch, onGuide)
+                Hero(nav, featured, shelf, now, watch, onGuide, Modifier.fillMaxWidth(0.56f))
             }
         }
         Column(Modifier.fillMaxSize().padding(top = heroH + 4.dp)) {
-            ThorText("More on now", 24.sp, Color.White, FontWeight.Bold, modifier = Modifier.padding(horizontal = Thor.PageX))
+            ThorText(shelfTitle, 24.sp, Color.White, FontWeight.Bold, modifier = Modifier.padding(horizontal = Thor.PageX))
             Spacer(Modifier.height(10.dp))
             BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
                 val gap = 14.dp
                 val avail = maxWidth - Thor.PageX * 2
                 val captions = 48.dp
                 // Four whole cards; three if four would be too small to read.
-                var columns = 4
-                var w = (avail - gap * (columns - 1)) / columns
-                if (w < 150.dp) { columns = 3; w = (avail - gap * (columns - 1)) / columns }
+                var w = (avail - gap * 3) / 4
+                if (w < 150.dp) w = (avail - gap * 2) / 3
                 val imgH = minOf(w * 0.56f, (maxHeight - captions - 14.dp).coerceAtLeast(56.dp))
-                if (shelf.isEmpty()) {
-                    ThorText("Nothing listed on now. Open My channels to pick one.", 16.sp, LiveLook.Soft, modifier = Modifier.padding(horizontal = Thor.PageX))
-                } else {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(gap), contentPadding = PaddingValues(horizontal = Thor.PageX)) {
-                        items(shelf, key = { it.key }) { c ->
-                            OnNowCard(c, now, w, imgH, onFocus = { featuredKey = c.key }, onLongClick = { LiveRepository.toggleFavorite(c) }) { playChannel(nav, c, shelf) }
-                        }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(gap), contentPadding = PaddingValues(horizontal = Thor.PageX)) {
+                    items(shelf, key = { it.key }) { c ->
+                        OnNowCard(c, now, w, imgH, onFocus = { featuredKey = c.key }, onLongClick = { LiveRepository.toggleFavorite(c) }) { playChannel(nav, c, shelf) }
                     }
                 }
             }
@@ -331,28 +335,59 @@ private fun OnNowPane(nav: NavHostController, channels: List<LiveChannel>, heade
     }
 }
 
+/** The hero's backdrop: the channel's colour washed across the right, its logo set on a plate at a size it stays sharp at. */
 @Composable
-private fun Hero(nav: NavHostController, c: LiveChannel, shelf: List<LiveChannel>, now: Long, watch: FocusRequester, onGuide: () -> Unit) {
+private fun HeroArt(c: LiveChannel, modifier: Modifier) {
+    val tint = Thor.colorFor(c.title)
+    BoxWithConstraints(modifier.background(LiveLook.Bg)) {
+        Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(tint.copy(alpha = 0.42f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f), radius = 1600f)))
+        Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to LiveLook.Bg, 0.45f to LiveLook.Bg.copy(alpha = 0.85f), 1f to Color.Transparent)))
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to LiveLook.Bg)))
+        // The plate: never wider than 34% of the screen, so small logos aren't blown up into a blur.
+        Box(
+            Modifier.align(Alignment.CenterEnd).padding(end = Thor.PageX, top = 40.dp)
+                .width(minOf(maxWidth * 0.34f, 330.dp)).aspectRatio(16f / 9f)
+                .clip(Thor.Soft).background(Color(0xFF0E1522)).border(1.dp, Color.White.copy(alpha = 0.08f), Thor.Soft),
+            contentAlignment = Alignment.Center,
+        ) {
+            ChannelMark(c, Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 30.dp), wordSize = 30.sp)
+        }
+    }
+}
+
+/** A channel's logo, fitted and never stretched, or its name as a wordmark when there's no logo (or it won't load). */
+@Composable
+internal fun ChannelMark(c: LiveChannel, modifier: Modifier, wordSize: TextUnit = 18.sp) {
+    var logoOk by remember(c.logo) { mutableStateOf(c.logo != null) }
+    Box(modifier, contentAlignment = Alignment.Center) {
+        if (c.logo != null && logoOk) ThorArt(c.logo, Modifier.fillMaxSize(), fit = true, onState = { logoOk = it })
+        else Wordmark(c.title, wordSize)
+    }
+}
+
+@Composable
+private fun Hero(nav: NavHostController, c: LiveChannel, shelf: List<LiveChannel>, now: Long, watch: FocusRequester, onGuide: () -> Unit, modifier: Modifier) {
     val (on, next) = LiveRepository.nowNext(c, now)
     val setup by LiveRepository.setup.collectAsState()
+    val hasGuide = LiveRepository.programs.collectAsState().value.isNotEmpty()
     val fav = remember(setup, c.key) { LiveRepository.isFavorite(c) }
-    Column(Modifier.padding(start = Thor.PageX, top = 16.dp).widthIn(max = 560.dp)) {
+    Column(modifier.padding(start = Thor.PageX, top = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (on != null) {
-                Box(Modifier.size(10.dp).clip(CircleShape).background(LiveLook.Coral))
-                Spacer(Modifier.width(8.dp))
-                ThorText("ON NOW", 15.sp, LiveLook.Coral, FontWeight.Bold, tracking = 0.6.sp)
-                ThorText("   /   ", 15.sp, LiveLook.Soft)
-            }
+            Box(Modifier.size(10.dp).clip(CircleShape).background(LiveLook.Coral))
+            Spacer(Modifier.width(8.dp))
+            ThorText(if (on != null) "ON NOW" else "LIVE", 15.sp, LiveLook.Coral, FontWeight.Bold, tracking = 0.6.sp)
+            ThorText("   /   ", 15.sp, LiveLook.Soft)
             ThorText("${c.number}", 15.sp, Color.White, FontWeight.Medium, tabular = true)
             Spacer(Modifier.width(10.dp))
-            ThorText(c.name, 15.sp, Color.White, FontWeight.Medium)
+            ThorText(c.title, 15.sp, Color.White, FontWeight.Medium, modifier = Modifier.weight(1f, fill = false))
+            c.region?.let { Spacer(Modifier.width(10.dp)); RegionTag(it) }
         }
         Spacer(Modifier.height(4.dp))
+        val title = on?.title ?: c.title
         Text(
-            on?.title ?: c.name,
-            color = Color.White, fontSize = 44.sp, fontWeight = FontWeight.Black, fontStyle = FontStyle.Italic, lineHeight = 48.sp,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, letterSpacing = (-0.5).sp,
+            title,
+            color = Color.White, fontSize = if (title.length > 22) 36.sp else 44.sp, fontWeight = FontWeight.Black, lineHeight = if (title.length > 22) 40.sp else 48.sp,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, letterSpacing = (-0.5).sp,
         )
         if (on != null) {
             on.subtitle?.takeIf { it.isNotBlank() }?.let { ThorText(it, 19.sp, Color.White, FontWeight.Bold) }
@@ -362,7 +397,7 @@ private fun Hero(nav: NavHostController, c: LiveChannel, shelf: List<LiveChannel
             val progress = LiveGuidePolicy.progress(LiveGuidePolicy.Listing(on.startMs, on.endMs), now)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (progress != null) {
-                    Box(Modifier.width(240.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.2f))) {
+                    Box(Modifier.width(220.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.2f))) {
                         Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(LiveLook.Amber))
                     }
                     Spacer(Modifier.width(14.dp))
@@ -371,41 +406,31 @@ private fun Hero(nav: NavHostController, c: LiveChannel, shelf: List<LiveChannel
                 if (next != null) ThorText("   ·   Next ${LiveTimes.label(next.startMs, now)}  ${next.title}", 15.sp, LiveLook.Soft, modifier = Modifier.weight(1f, fill = false))
             }
         } else {
-            // No schedule for this channel: say so, and invent no times.
-            ThorText("Guide unavailable for this channel", 16.sp, LiveLook.Soft)
+            // No schedule for this channel: say so plainly, and invent no times.
+            ThorText(listOfNotNull(c.group.takeIf { it.isNotBlank() && it != "Other" }, if (hasGuide) "No guide for this channel" else null).joinToString("   ·   ").ifBlank { "Live channel" }, 16.sp, LiveLook.Soft)
         }
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             ThorButton("Watch live", icon = Icons.Default.PlayArrow, primary = true, modifier = Modifier.focusRequester(watch)) { playChannel(nav, c, shelf) }
-            if (on != null) ThorButton("Guide", onClick = onGuide)
+            ThorButton("Guide", quiet = true, onClick = onGuide)
             ThorButton(
-                "Favourite", icon = if (fav) Icons.Default.Favorite else Icons.Default.FavoriteBorder, quiet = true,
+                if (fav) "Favourite" else "Add to favourites", icon = if (fav) Icons.Default.Favorite else Icons.Default.FavoriteBorder, quiet = true,
                 state = if (fav) "In your favourites" else "Not in your favourites",
             ) { LiveRepository.toggleFavorite(c) }
         }
     }
 }
 
-/** A channel's picture: its logo over a tint of its own colour, or its name set as a station wordmark. */
+/** The small country tag a provider put before the name ("AU"). */
 @Composable
-private fun StationArt(c: LiveChannel, modifier: Modifier, big: Boolean = false) {
-    val tint = Thor.colorFor(c.name)
-    var logoOk by remember(c.logo) { mutableStateOf(c.logo != null) }
-    Box(
-        modifier.background(Brush.radialGradient(listOf(tint.copy(alpha = if (big) 0.55f else 0.75f), Color(0xFF151A29)), radius = if (big) 1400f else 520f)),
-        contentAlignment = if (big) Alignment.CenterEnd else Alignment.Center,
-    ) {
-        Box(
-            if (big) Modifier.fillMaxHeight().fillMaxWidth(0.5f).padding(vertical = 52.dp, horizontal = 60.dp) else Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 18.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (c.logo != null && logoOk) ThorArt(c.logo, Modifier.fillMaxSize(), fit = true, onState = { logoOk = it })
-            else Wordmark(c.name, if (big) 52.sp else 22.sp)
-        }
-    }
+internal fun RegionTag(region: String) {
+    ThorText(
+        region, 11.sp, LiveLook.Soft, FontWeight.Bold, tracking = 0.6.sp,
+        modifier = Modifier.border(1.dp, LiveLook.Soft.copy(alpha = 0.45f), RoundedCornerShape(4.dp)).padding(horizontal = 5.dp, vertical = 1.dp),
+    )
 }
 
-/** The station's name, set big and slanted: what shows when there's no logo. */
+/** The station's name set big and slanted: what shows when there's no logo. */
 @Composable
 private fun Wordmark(name: String, size: TextUnit) {
     val words = name.uppercase().split(' ').filter { it.isNotBlank() }
@@ -414,7 +439,7 @@ private fun Wordmark(name: String, size: TextUnit) {
     val bottom = words.drop(split).joinToString(" ")
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(top, color = Color.White, fontSize = size, fontWeight = FontWeight.Black, fontStyle = FontStyle.Italic, maxLines = 1, overflow = TextOverflow.Ellipsis, lineHeight = size)
-        if (bottom.isNotBlank()) Text(bottom, color = LiveLook.Amber, fontSize = size * 0.34f, fontWeight = FontWeight.Bold, letterSpacing = (size.value * 0.08f).sp, maxLines = 1)
+        if (bottom.isNotBlank()) Text(bottom, color = LiveLook.Amber, fontSize = size * 0.4f, fontWeight = FontWeight.Bold, letterSpacing = (size.value * 0.06f).sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -428,24 +453,26 @@ private fun OnNowCard(c: LiveChannel, now: Long, width: Dp, imgH: Dp, onFocus: (
             Modifier.fillMaxWidth().height(imgH)
                 .scale(if (focused) 1.03f else 1f)
                 .clip(Thor.Cut)
-                .border(if (focused) 3.dp else 0.dp, if (focused) LiveLook.Ivory else Color.Transparent, Thor.Cut)
+                .background(Brush.linearGradient(listOf(Thor.colorFor(c.title).copy(alpha = 0.32f), Color(0xFF0E1522))))
+                .border(if (focused) 3.dp else 1.dp, if (focused) LiveLook.Ivory else Color.White.copy(alpha = 0.07f), Thor.Cut)
                 .onFocusChanged { if (focused != it.isFocused) { focused = it.isFocused; if (it.isFocused) onFocus() } }
-                .semantics { role = Role.Button; contentDescription = "${c.number} ${c.name}, ${on?.title ?: "no guide"}" }
+                .semantics { role = Role.Button; contentDescription = "${c.number} ${c.title}, ${on?.title ?: "live"}" }
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick),
         ) {
-            StationArt(c, Modifier.fillMaxSize())
+            ChannelMark(c, Modifier.fillMaxSize().padding(horizontal = width * 0.18f, vertical = imgH * 0.2f))
             ThorText(
-                "${c.number}", 14.sp, Color.White, FontWeight.Bold, tabular = true,
+                "${c.number}", 13.sp, Color.White, FontWeight.Bold, tabular = true,
                 modifier = Modifier.padding(8.dp).clip(RoundedCornerShape(5.dp)).background(Color.Black.copy(alpha = 0.45f)).padding(horizontal = 6.dp, vertical = 2.dp),
             )
+            if (LiveRepository.isFavorite(c)) ThorText("♥", 14.sp, LiveLook.Coral, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp))
             val f = on?.let { LiveGuidePolicy.progress(LiveGuidePolicy.Listing(it.startMs, it.endMs), now) }
             if (f != null) Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(Color.Black.copy(alpha = 0.4f))) {
                 Box(Modifier.fillMaxHeight().fillMaxWidth(f).background(LiveLook.Amber))
             }
         }
         Spacer(Modifier.height(6.dp))
-        ThorText(on?.title ?: c.name, 17.sp, if (focused) LiveLook.Ivory else Color.White, FontWeight.Bold)
-        ThorText(c.name, 14.sp, LiveLook.Soft)
+        ThorText(on?.title ?: c.title, 17.sp, if (focused) LiveLook.Ivory else Color.White, FontWeight.Bold)
+        ThorText(if (on != null) c.title else listOfNotNull(c.region, c.group.takeIf { it != "Other" }).joinToString(" · ").ifBlank { "Live" }, 14.sp, LiveLook.Soft)
     }
 }
 
@@ -453,18 +480,56 @@ private fun OnNowCard(c: LiveChannel, now: Long, width: Dp, imgH: Dp, onFocus: (
 
 private const val DP_PER_MIN = 6f
 private val ROW_H = 50.dp
-private val CHANNEL_W = 232.dp
 
 /** What OK opened in the guide: a listing's details (later, or over). */
 private data class GuideDetails(val channel: LiveChannel, val program: LiveProgram)
 
+/** What the guide has focus on, for whoever shows the details above it. */
+internal data class GuideFocus(val channel: LiveChannel?, val program: LiveProgram?, val cell: GuideCell?)
+
+/** The guide on its own page: the focused listing's details above the grid. */
 @Composable
-private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
+private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>, onSetup: () -> Unit) {
+    val playing by LiveZap.current.collectAsState()
+    var focus by remember { mutableStateOf(GuideFocus(null, null, null)) }
+    val now = rememberNow(30_000L)
+    Column(Modifier.fillMaxSize().padding(horizontal = Thor.PageX)) {
+        GuideInfo(focus.channel, focus.program, focus.cell, playing?.key, now, Modifier.height(112.dp).padding(top = 6.dp), showArt = true)
+        GuideGrid(
+            channels, playing?.key, Modifier.weight(1f),
+            onWatch = { c -> playChannel(nav, c, channels) },
+            onReturn = { c ->
+                if (nav.previousBackStackEntry?.destination?.route == Screen.Player.route) nav.popBackStack() else playChannel(nav, c, channels)
+            },
+            onFocusChange = { focus = it },
+            onSetup = onSetup,
+        )
+    }
+}
+
+/**
+ * The guide grid, shared by the Guide tab and the guide over the player. Channel column and time scale stay put while
+ * rows scroll; Up/Down keep the same instant; OK decides by [LiveGuidePolicy] at the moment it's pressed.
+ * [onWatch] plays a channel (or switches the playing one), [onReturn] goes back to the channel already playing.
+ */
+@Composable
+internal fun GuideGrid(
+    channels: List<LiveChannel>,
+    playingKey: String?,
+    modifier: Modifier,
+    onWatch: (LiveChannel) -> Unit,
+    onReturn: (LiveChannel) -> Unit,
+    onFocusChange: (GuideFocus) -> Unit,
+    onSetup: (() -> Unit)?,
+    channelWidth: Dp = 232.dp,
+    startFocus: FocusRequester? = null,
+) {
     val programs by LiveRepository.programs.collectAsState()
     val reminders by LiveReminders.book.collectAsState()
-    val playing by LiveZap.current.collectAsState()
+    val guideNote by LiveRepository.guideNote.collectAsState()
     val now = rememberNow(30_000L)
     val scope = rememberCoroutineScope()
+    val density = androidx.compose.ui.platform.LocalDensity.current
     val window = remember(programs, now / 1_800_000L) { LiveGuideLayout.window(now, LiveRepository.guideHorizon()) }
     val from = window.first
     val to = window.second
@@ -506,9 +571,11 @@ private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
         repeat(8) { delay(24); if (runCatching { req(id).requestFocus() }.isSuccess) { pending = null; return@LaunchedEffect } }
         pending = null
     }
-    // First focus: where you were, else the channel playing (or last watched) at now.
-    LaunchedEffect(Unit) {
-        val k = focusKey ?: playing?.key ?: LiveRepository.lastChannelKey()
+    // Start with now a little in from the left, and focus where you were, else the channel playing.
+    val nowOffsetPx = with(density) { (((now - from) / 60_000f * DP_PER_MIN).dp - 60.dp).coerceAtLeast(0.dp).roundToPx() }
+    LaunchedEffect(channels) {
+        hScroll.scrollTo(nowOffsetPx)
+        val k = focusKey ?: playingKey ?: LiveRepository.lastChannelKey()
         val row = channels.indexOfFirst { it.key == k }.coerceAtLeast(0)
         list.scrollToItem((row - 2).coerceAtLeast(0))
         delay(60)
@@ -516,29 +583,36 @@ private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
     }
     val jumpToNow = {
         anchor = LiveClock.now()
-        scope.launch { hScroll.animateScrollTo(0) }
+        scope.launch { hScroll.animateScrollTo(nowOffsetPx) }
         focusAt(channels.indexOfFirst { it.key == focusKey }.coerceAtLeast(0), anchor, true)
     }
     val focusedChannel = channels.firstOrNull { it.key == focusKey }
     val focusedCell = focusedChannel?.let { c -> cellsFor(c).firstOrNull { it.startMs == focusStart } }
     val focusedProgram = if (focusedChannel != null && focusedCell != null) programs[focusedChannel.key]?.getOrNull(focusedCell.index) else null
-    // Back goes to now first, then out of the guide.
-    BackHandler(enabled = details == null && focusedCell != null && !focusedCell.contains(LiveClock.now())) { jumpToNow() }
+    // Before anything has focus: what's on the channel playing (or last watched).
+    LaunchedEffect(focusedChannel, focusedCell, focusedProgram, channels) {
+        val c = focusedChannel ?: channels.firstOrNull { it.key == (playingKey ?: LiveRepository.lastChannelKey()) } ?: channels.firstOrNull()
+        val cell = focusedCell ?: c?.let { ch -> cellsFor(ch).firstOrNull { it.contains(LiveClock.now()) } }
+        val p = focusedProgram ?: if (c != null && cell != null) LiveRepository.programs.value[c.key]?.getOrNull(cell.index) else null
+        onFocusChange(GuideFocus(c, p, cell))
+    }
+    // Back goes to now first, then out.
+    BackHandler(enabled = details == null && focusedCell != null && !focusedCell.contains(LiveClock.now()) && programs.isNotEmpty()) { jumpToNow() }
 
     val activate: (LiveChannel, GuideCell) -> Unit = activate@{ c, cell ->
         val t = LiveClock.now()
-        val alreadyPlaying = LiveZap.current.value?.key == c.key
+        val alreadyPlaying = playingKey == c.key
+        val act = { a: LiveGuidePolicy.Action -> if (a == LiveGuidePolicy.Action.RETURN_TO_PLAYER) onReturn(c) else onWatch(c) }
         if (cell.gap) {
             // Nothing listed: the channel itself when the gap is now; otherwise just say so.
-            if (cell.contains(t)) watchOrReturn(nav, c, channels, LiveGuidePolicy.channel(alreadyPlaying)) else note = "Nothing listed for ${c.name} then."
+            if (cell.contains(t)) act(LiveGuidePolicy.channel(alreadyPlaying)) else note = "Nothing listed for ${c.title} then."
             return@activate
         }
         // Re-read the listing by identity at the moment of OK: the guide may have changed under the focus.
         val shown = programs[c.key]?.getOrNull(cell.index)
         val fresh = shown?.let { s -> LiveRepository.programs.value[c.key]?.firstOrNull { it.startMs == s.startMs && it.title == s.title } }
-        when (LiveGuidePolicy.program(fresh?.let { LiveGuidePolicy.Listing(it.startMs, it.endMs) }, t, alreadyPlaying)) {
-            LiveGuidePolicy.Action.WATCH_LIVE -> watchOrReturn(nav, c, channels, LiveGuidePolicy.Action.WATCH_LIVE)
-            LiveGuidePolicy.Action.RETURN_TO_PLAYER -> watchOrReturn(nav, c, channels, LiveGuidePolicy.Action.RETURN_TO_PLAYER)
+        when (val a = LiveGuidePolicy.program(fresh?.let { LiveGuidePolicy.Listing(it.startMs, it.endMs) }, t, alreadyPlaying)) {
+            LiveGuidePolicy.Action.WATCH_LIVE, LiveGuidePolicy.Action.RETURN_TO_PLAYER -> act(a)
             LiveGuidePolicy.Action.FUTURE_DETAILS, LiveGuidePolicy.Action.PAST_DETAILS -> details = GuideDetails(c, fresh!!)
             LiveGuidePolicy.Action.REFRESH_SELECTION -> {
                 note = "The guide changed: that listing is gone."
@@ -548,16 +622,21 @@ private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
         Unit
     }
 
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().padding(horizontal = Thor.PageX)) {
-            // Before anything has focus: what's on the channel playing (or last watched).
-            val infoChannel = focusedChannel ?: channels.firstOrNull { it.key == (playing?.key ?: LiveRepository.lastChannelKey()) } ?: channels.firstOrNull()
-            val infoCell = focusedCell ?: infoChannel?.let { c -> cellsFor(c).firstOrNull { it.contains(now) } }
-            val infoProgram = focusedProgram ?: if (infoChannel != null && infoCell != null) programs[infoChannel.key]?.getOrNull(infoCell.index) else null
-            GuideInfo(infoChannel, infoProgram, infoCell, playing?.key, now)
+    Box(modifier) {
+        Column(Modifier.fillMaxSize()) {
+            // Why there are no listings, when there are none at all.
+            if (programs.isEmpty()) {
+                Row(
+                    Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.05f)).padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ThorText("No TV guide yet.  " + (guideNote ?: "Listings appear here once your guide loads."), 13.sp, LiveLook.Soft, lines = 2, modifier = Modifier.weight(1f))
+                    if (onSetup != null) { Spacer(Modifier.width(12.dp)); NowChip("Add a guide", onSetup) }
+                }
+            }
             // The time scale: fixed while rows scroll vertically, moved with them sideways.
             Row(Modifier.height(38.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.width(CHANNEL_W)) { NowChip { jumpToNow() } }
+                Box(Modifier.width(channelWidth)) { NowChip("Jump to now") { jumpToNow() } }
                 Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll, enabled = false)) {
                     Box(Modifier.width(totalWidth).fillMaxHeight()) {
                         var t = from
@@ -586,7 +665,7 @@ private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
             ) {
                 itemsIndexed(channels, key = { _, c -> c.key }) { _, c ->
                     Row(Modifier.height(ROW_H), verticalAlignment = Alignment.CenterVertically) {
-                        ChannelCell(c, playing?.key == c.key)
+                        ChannelCell(c, playingKey == c.key, channelWidth)
                         GuideRow(
                             c, programs[c.key].orEmpty(), cellsFor(c), from, totalWidth, hScroll, now, reminders, req,
                             onFocus = { cell ->
@@ -602,10 +681,10 @@ private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
                     }
                 }
             }
-            GuideFooter(focusedChannel, focusedProgram, focusedCell, playing?.key, now, note)
+            GuideFooter(focusedChannel, focusedProgram, focusedCell, playingKey, now, note)
         }
         details?.let { d ->
-            GuideDetailsDialog(nav, d, channels, onClose = {
+            GuideDetailsDialog(d, onWatch = { c -> details = null; onWatch(c) }, onClose = {
                 details = null
                 pending = "${d.channel.key}@$focusStart" // back to the listing you were on
             })
@@ -613,50 +692,52 @@ private fun GuidePane(nav: NavHostController, channels: List<LiveChannel>) {
     }
 }
 
-private fun watchOrReturn(nav: NavHostController, c: LiveChannel, list: List<LiveChannel>, action: LiveGuidePolicy.Action) {
-    if (action == LiveGuidePolicy.Action.RETURN_TO_PLAYER && nav.previousBackStackEntry?.destination?.route == Screen.Player.route) nav.popBackStack()
-    else playChannel(nav, c, list)
-}
-
 @Composable
-private fun GuideInfo(c: LiveChannel?, p: LiveProgram?, cell: GuideCell?, playingKey: String?, now: Long) {
-    Row(Modifier.fillMaxWidth().height(112.dp).padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+internal fun GuideInfo(c: LiveChannel?, p: LiveProgram?, cell: GuideCell?, playingKey: String?, now: Long, modifier: Modifier, showArt: Boolean) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             if (c != null) {
                 val state = when {
-                    p == null -> if (cell?.contains(now) == true) "No listing" else "Nothing listed"
+                    p == null -> if (playingKey == c.key) "Playing" else "Live"
                     p.endMs <= now -> "Ended"
                     p.startMs > now -> "In ${LiveTimes.minutesLeft(p.startMs, now)} min"
                     playingKey == c.key -> "Playing"
                     else -> "On now"
                 }
-                ThorText("${state.uppercase()}   /   ${c.number}   ${c.name}", 13.sp, LiveLook.Amber, FontWeight.Bold, tracking = 0.8.sp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ThorText("${state.uppercase()}   /   ${c.number}   ${c.title.uppercase()}", 13.sp, LiveLook.Amber, FontWeight.Bold, tracking = 0.8.sp, modifier = Modifier.weight(1f, fill = false))
+                    c.region?.let { Spacer(Modifier.width(8.dp)); RegionTag(it) }
+                }
                 Spacer(Modifier.height(4.dp))
-                ThorText(p?.title ?: c.name, 32.sp, Color.White, FontWeight.Black)
+                ThorText(p?.title ?: c.title, 30.sp, Color.White, FontWeight.Black)
                 val meta = if (p != null) listOfNotNull(
                     LiveTimes.range(p.startMs, p.endMs, now),
                     p.subtitle?.takeIf { it.isNotBlank() } ?: p.category?.takeIf { it.isNotBlank() },
                     if (p.startMs <= now && now < p.endMs) "${LiveTimes.minutesLeft(p.endMs, now)} min left" else null,
-                ).joinToString("   ·   ") else "No guide for this time. OK watches the channel when it's now."
+                ).joinToString("   ·   ") else listOfNotNull(c.group.takeIf { it != "Other" }, "No listing for this time").joinToString("   ·   ")
                 ThorText(meta, 15.sp, LiveLook.Soft)
-                p?.description?.takeIf { it.isNotBlank() }?.let { ThorText(it, 13.sp, LiveLook.Dim) }
+                p?.description?.takeIf { it.isNotBlank() }?.let { ThorText(it, 13.sp, LiveLook.Dim, lines = 2) }
             }
         }
-        if (c != null) Box(Modifier.width(210.dp).height(92.dp).clip(Thor.Cut)) { StationArt(c, Modifier.fillMaxSize()) }
+        if (c != null && showArt) {
+            Box(Modifier.width(200.dp).height(92.dp).clip(Thor.Cut).background(Color(0xFF0E1522)).border(1.dp, Color.White.copy(alpha = 0.07f), Thor.Cut)) {
+                ChannelMark(c, Modifier.fillMaxSize().padding(horizontal = 30.dp, vertical = 18.dp))
+            }
+        }
     }
 }
 
 @Composable
-private fun ChannelCell(c: LiveChannel, tuned: Boolean) {
-    Row(Modifier.width(CHANNEL_W).fillMaxHeight().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        ThorText("${c.number}", 14.sp, LiveLook.Dim, tabular = true, modifier = Modifier.width(40.dp))
-        Box(Modifier.size(42.dp, 34.dp).clip(RoundedCornerShape(7.dp)).background(Brush.linearGradient(listOf(Thor.colorFor(c.name), Color(0xFF151A29)))), contentAlignment = Alignment.Center) {
+private fun ChannelCell(c: LiveChannel, tuned: Boolean, width: Dp) {
+    Row(Modifier.width(width).fillMaxHeight().padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        ThorText("${c.number}", 14.sp, if (tuned) LiveLook.Amber else LiveLook.Dim, if (tuned) FontWeight.Bold else FontWeight.Normal, tabular = true, modifier = Modifier.width(36.dp))
+        Box(Modifier.size(50.dp, 34.dp).clip(RoundedCornerShape(7.dp)).background(Color(0xFF0E1522)).border(1.dp, Color.White.copy(alpha = 0.07f), RoundedCornerShape(7.dp)), contentAlignment = Alignment.Center) {
             if (c.logo != null) AsyncImage(c.logo, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(4.dp))
-            else ThorText(com.nuvio.tv.thor.ui.redesign.initialsOf(c.name), 12.sp, Color.White, FontWeight.Black)
+            else ThorText(com.nuvio.tv.thor.ui.redesign.initialsOf(c.title), 12.sp, Color.White, FontWeight.Black)
         }
         Spacer(Modifier.width(10.dp))
-        ThorText(c.name, 15.sp, Color.White, FontWeight.Bold, modifier = Modifier.weight(1f))
-        if (tuned) Box(Modifier.size(width = 12.dp, height = 14.dp).background(Brush.verticalGradient(listOf(LiveLook.Amber, LiveLook.Coral))).semantics { contentDescription = "Playing" })
+        ThorText(c.title, 15.sp, if (tuned) LiveLook.Amber else Color.White, FontWeight.Bold, modifier = Modifier.weight(1f))
+        if (tuned) Box(Modifier.size(width = 10.dp, height = 12.dp).background(Brush.verticalGradient(listOf(LiveLook.Amber, LiveLook.Coral))).semantics { contentDescription = "Playing" })
     }
 }
 
@@ -676,6 +757,7 @@ private fun GuideRow(
     onClick: (GuideCell) -> Unit,
 ) {
     val profile = ActiveProfile.id.toString()
+    val density = androidx.compose.ui.platform.LocalDensity.current
     Box(Modifier.fillMaxHeight().horizontalScroll(scroll)) {
         Box(Modifier.width(totalWidth).fillMaxHeight()) {
             // The now line runs under the listings, showing between the rows.
@@ -688,33 +770,40 @@ private fun GuideRow(
                 val past = cell.endMs <= now
                 val saved = p != null && reminders.has(profile, c.key, p.title, p.startMs)
                 var focused by remember { mutableStateOf(false) }
+                // A listing focuses solid ivory; an empty stretch only gets an outline, so it never floods the row.
                 val bg = when {
-                    focused -> Color(0xFFFFEBC6)
-                    cell.gap -> Color.White.copy(alpha = 0.025f)
+                    focused && !cell.gap -> Color(0xFFFFEBC6)
+                    focused -> Color.White.copy(alpha = 0.12f)
+                    cell.gap -> Color.White.copy(alpha = 0.03f)
                     live -> LiveLook.CellNow
                     past -> LiveLook.CellPast
                     else -> LiveLook.Cell
                 }
+                // Keep the label in view when a long cell starts off-screen to the left.
+                val xPx = with(density) { x.toPx() }
+                val wPx = with(density) { w.toPx() }
+                val inset = with(density) { (scroll.value - xPx).coerceIn(0f, (wPx - 160.dp.toPx()).coerceAtLeast(0f)).toDp() }
                 Box(
                     Modifier.align(Alignment.CenterStart).offset(x = x).width(w.coerceAtLeast(10.dp)).height(ROW_H - 7.dp)
                         .focusRequester(req("${c.key}@${cell.startMs}"))
                         .clip(RoundedCornerShape(7.dp))
                         .background(bg)
+                        .border(if (focused && cell.gap) 2.dp else 0.dp, if (focused && cell.gap) LiveLook.Ivory else Color.Transparent, RoundedCornerShape(7.dp))
                         .onFocusChanged { if (focused != it.isFocused) { focused = it.isFocused; if (it.isFocused) onFocus(cell) } }
                         .semantics {
                             role = Role.Button
-                            contentDescription = "${c.name}, " + (p?.let { LiveTimes.label(it.startMs, now) + " " + it.title } ?: "no listing")
+                            contentDescription = "${c.title}, " + (p?.let { LiveTimes.label(it.startMs, now) + " " + it.title } ?: "no listing")
                             if (saved) stateDescription = "Reminder set"
                         }
                         .combinedClickable(onClick = { onClick(cell) })
-                        .padding(horizontal = 11.dp),
+                        .padding(start = 11.dp + inset, end = 11.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
-                    val text = p?.title ?: if (list.isEmpty()) "No guide  ·  OK to watch" else "No listing"
+                    val text = p?.title ?: if (list.isEmpty()) (if (live) "${c.title}  ·  Live" else "") else "No listing"
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ThorText(
                             text, 15.sp,
-                            when { focused -> Color(0xFF111820); cell.gap || past -> LiveLook.Dim; else -> Color.White },
+                            when { focused && !cell.gap -> Color(0xFF111820); cell.gap && !focused -> LiveLook.Dim; past -> LiveLook.Dim; else -> Color.White },
                             if (focused || live) FontWeight.Bold else FontWeight.Medium, modifier = Modifier.weight(1f, fill = false),
                         )
                         if (saved) ThorText(" ✓", 15.sp, if (focused) Color(0xFF80430F) else LiveLook.Amber, FontWeight.Bold)
@@ -731,29 +820,29 @@ private fun GuideFooter(c: LiveChannel?, p: LiveProgram?, cell: GuideCell?, play
     val reminders by LiveReminders.book.collectAsState()
     val prompt = when {
         c == null || cell == null -> null
-        p == null -> if (cell.contains(now)) "Watch channel" else null
+        p == null -> if (cell.contains(now)) (if (playingKey == c.key) "Keep watching" else "Watch channel") else null
         p.startMs > now -> if (reminders.has(profile, c.key, p.title, p.startMs)) "Details · Cancel reminder" else "Details · Remind me"
         p.endMs <= now -> "Find next airing"
         playingKey == c.key -> "Keep watching"
         else -> "Switch channel"
     }
-    Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         KeyCap("← ↑ ↓ →"); ThorText("Browse", 14.sp, LiveLook.Soft)
         Spacer(Modifier.weight(1f))
         if (note != null) ThorText(note, 14.sp, LiveLook.Ivory, FontWeight.Bold)
         else if (prompt != null) { KeyCap("OK"); ThorText(prompt, 14.sp, Color(0xFFFFDFAA)) }
         Spacer(Modifier.weight(1f))
-        KeyCap("Back"); ThorText("Jump to now", 14.sp, LiveLook.Soft)
+        KeyCap("Back"); ThorText(if (playingKey != null) "Back to the picture" else "Jump to now", 14.sp, LiveLook.Soft)
     }
 }
 
-/** A small "Jump to now" control that fits the time scale. */
+/** A small rounded control that fits the time scale ("Jump to now", "Add a guide"). */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun NowChip(onClick: () -> Unit) {
+internal fun NowChip(label: String, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     ThorText(
-        "Jump to now", 14.sp, if (focused) Color(0xFF111820) else LiveLook.Amber, FontWeight.Bold,
+        label, 14.sp, if (focused) Color(0xFF111820) else LiveLook.Amber, FontWeight.Bold,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(if (focused) LiveLook.Ivory else Color.White.copy(alpha = 0.06f))
             .onFocusChanged { focused = it.isFocused }
             .semantics { role = Role.Button }
@@ -771,7 +860,8 @@ private fun KeyCap(label: String) {
 }
 
 @Composable
-private fun GuideDetailsDialog(nav: NavHostController, d: GuideDetails, channels: List<LiveChannel>, onClose: () -> Unit) {
+private fun GuideDetailsDialog(d: GuideDetails, onWatch: (LiveChannel) -> Unit, onClose: () -> Unit) {
+
     val now = LiveClock.now()
     val c = d.channel
     val p = d.program
@@ -792,7 +882,7 @@ private fun GuideDetailsDialog(nav: NavHostController, d: GuideDetails, channels
             Spacer(Modifier.height(6.dp))
             ThorText(p.title, 30.sp, Color.White, FontWeight.Black, lines = 2)
             p.subtitle?.takeIf { it.isNotBlank() }?.let { ThorText(it, 17.sp, Color.White, FontWeight.Bold) }
-            ThorText("${LiveTimes.range(p.startMs, p.endMs, now)}   ·   ${c.number} ${c.name}", 15.sp, LiveLook.Soft)
+            ThorText("${LiveTimes.range(p.startMs, p.endMs, now)}   ·   ${c.number} ${c.title}", 15.sp, LiveLook.Soft)
             p.description?.takeIf { it.isNotBlank() }?.let { Spacer(Modifier.height(8.dp)); ThorText(it, 14.sp, LiveLook.Dim, lines = 4) }
             Spacer(Modifier.height(18.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -806,7 +896,7 @@ private fun GuideDetailsDialog(nav: NavHostController, d: GuideDetails, channels
                     }
                 }
                 // Watching the channel now is its own, explicit choice: OK on a later listing never tunes early.
-                ThorButton("Watch channel now") { onClose(); playChannel(nav, c, channels) }
+                ThorButton("Watch channel now") { onWatch(c) }
                 ThorButton("Close", quiet = true, onClick = onClose)
             }
             if (future) {
@@ -818,7 +908,7 @@ private fun GuideDetailsDialog(nav: NavHostController, d: GuideDetails, channels
                 val n = next
                 if (n != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        ThorText("Next: ${LiveTimes.label(n.second.startMs, now)} on ${n.first.number} ${n.first.name}", 16.sp, Color.White, FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        ThorText("Next: ${LiveTimes.label(n.second.startMs, now)} on ${n.first.number} ${n.first.title}", 16.sp, Color.White, FontWeight.SemiBold, modifier = Modifier.weight(1f))
                         val set = reminders.has(profile, n.first.key, n.second.title, n.second.startMs)
                         ThorButton(if (set) "Cancel reminder" else "Remind me") { LiveReminders.toggle(n.first, n.second) }
                     }
@@ -892,7 +982,7 @@ private fun ChannelsPane(nav: NavHostController, channels: List<LiveChannel>) {
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(c.name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                                Text(c.title, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                                 if (LiveRepository.isFavorite(c)) Text("  ★", color = Gold, fontSize = 14.sp)
                             }
                             if (current != null) {
@@ -915,7 +1005,7 @@ private fun ChannelsPane(nav: NavHostController, channels: List<LiveChannel>) {
                 val (current, next) = LiveRepository.nowNext(c, now)
                 Logo(c, 120.dp, 68.dp)
                 Spacer(Modifier.height(12.dp))
-                Text(c.name, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+                Text(c.title, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2)
                 Text(c.group + " · " + c.playlist, color = Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(14.dp))
                 if (current != null) {

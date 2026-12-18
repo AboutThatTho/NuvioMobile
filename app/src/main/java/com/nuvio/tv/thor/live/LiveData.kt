@@ -71,6 +71,10 @@ data class LiveChannel(
 
 data class LiveProgram(val startMs: Long, val endMs: Long, val title: String, val subtitle: String?, val description: String?, val category: String?)
 
+/** The channel's name as people read it ("Sky News Australia"), and its country tag if it had one ("AU"). */
+val LiveChannel.title: String get() = LiveNames.split(name).first
+val LiveChannel.region: String? get() = LiveNames.split(name).second
+
 /** The clock Live TV reads: the real one, or a fixed instant for screenshots and tests. */
 object LiveClock {
     @Volatile var fixed: Long? = null
@@ -101,6 +105,8 @@ object LiveRepository {
     /** When the listings shown were loaded (0 = never); [guideFailed] when the last refresh couldn't replace them. */
     val guideUpdatedAt = MutableStateFlow(0L)
     val guideFailed = MutableStateFlow(false)
+    /** Why the guide is empty, in words, or null when it has listings. */
+    val guideNote = MutableStateFlow<String?>(null)
     /** The last playlist refresh failed for every playlist (the channels shown, if any, are the saved ones). */
     val channelsFailed = MutableStateFlow(false)
     private val mutableRecent = MutableStateFlow<List<String>>(emptyList())
@@ -365,7 +371,10 @@ object LiveRepository {
             byName.getOrPut(norm(c.name)) { ArrayList() } += c.key
         }
         val urls = (mutableSetup.value.epgUrls + embeddedEpg.values.flatten()).distinct()
-        if (urls.isEmpty()) return
+        if (urls.isEmpty()) {
+            if (mutablePrograms.value.isEmpty()) guideNote.value = "Your playlist doesn't come with a TV guide. Add a guide (XMLTV) link in Setup and the listings appear here."
+            return
+        }
         val now = System.currentTimeMillis()
         val from = now - 2 * 3_600_000L
         val to = now + 24 * 3_600_000L
@@ -416,6 +425,11 @@ object LiveRepository {
             }.onFailure { guideErrors++; Log.w(TAG, "A guide failed to load: ${it.javaClass.simpleName}") }
         }
         val sorted = result.mapValues { (_, list) -> list.sortedBy { it.startMs }.distinctBy { it.startMs } }
+        guideNote.value = when {
+            sorted.isNotEmpty() -> null
+            guideErrors == urls.size -> "The TV guide couldn't be downloaded. It may be too large or the provider may be down; Nuvio will try again."
+            else -> "The TV guide loaded, but none of its listings match these channels. A guide made for this provider (or these countries) will fill it in."
+        }
         if (sorted.isNotEmpty()) {
             mutablePrograms.value = sorted
             saveGuide(sorted)

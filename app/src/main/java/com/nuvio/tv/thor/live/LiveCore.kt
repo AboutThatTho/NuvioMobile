@@ -206,3 +206,49 @@ internal class QuickSwitch {
         }
     }
 }
+
+/**
+ * Channel names as people want to read them. Providers write "AU | SKY NEWS AUSTRALIA" or "US: ESPN HD"; this shows
+ * "Sky News Australia" with "AU" as a small tag. Only for display: channels are still told apart by their keys.
+ */
+internal object LiveNames {
+    private val prefix = Regex("""^\s*([A-Za-z]{2,3})\s*(?:\||:|-|–|»|/)\s*(.+)$""")
+    private val keepUpper = setOf(
+        "ABC", "BBC", "CBS", "NBC", "CNN", "HBO", "ESPN", "TNT", "TBS", "AMC", "MTV", "VH1", "NFL", "NBA", "MLB", "NHL", "UFC", "WWE",
+        "SBS", "NITV", "TVNZ", "ITV", "RTE", "TV", "TV1", "TV2", "UK", "US", "USA", "AU", "NZ", "CA", "FX", "FXX", "BET", "CNBC",
+        "MSNBC", "HGTV", "TLC", "PBS", "CW", "ION", "QVC", "HSN", "DAZN", "BT", "PPV", "HD", "FHD", "UHD", "4K", "SD", "AXS",
+        "NHK", "RT", "DW", "TV5", "A&E", "E!", "OWN", "TCM", "TMZ", "USA", "WGN", "ID", "CMT", "BYU", "EWTN", "TBN", "NASA",
+    )
+
+    /** The name to show, and the country/region tag if the provider put one in front. */
+    fun split(raw: String): Pair<String, String?> {
+        val m = prefix.matchEntire(raw.trim())
+        val (region, rest) = if (m != null) m.groupValues[1].uppercase() to m.groupValues[2] else null to raw.trim()
+        return tidy(rest) to region
+    }
+
+    /** Title case for names written in capitals, keeping real acronyms ("ABC News", "NITV", "9Life"). */
+    fun tidy(name: String): String {
+        val s = name.replace(Regex("""\s+"""), " ").trim()
+        val letters = s.filter { it.isLetter() }
+        if (letters.isEmpty() || letters.any { it.isLowerCase() }) return s
+        return s.split(' ').joinToString(" ") { w ->
+            val bare = w.trim('(', ')', '[', ']', ',', '.')
+            when {
+                bare.uppercase() in keepUpper -> w
+                bare.length <= 2 && bare.all { it.isLetter() } -> w
+                bare.none { it.isLetter() } -> w
+                bare.any { it.isDigit() } -> w.lowercase().replaceFirstChar { c -> c.uppercase() }.let { fixDigits(it) }
+                bare.count { it.lowercase() in "aeiouy" } == 0 -> w // no vowels: an acronym
+                else -> w.lowercase().replaceFirstChar { it.uppercase() }
+            }
+        }
+    }
+
+    // "9life" -> "9Life", "e4" -> "E4"
+    private fun fixDigits(w: String): String {
+        val sb = StringBuilder(w)
+        for (i in 1 until sb.length) if (sb[i - 1].isDigit() && sb[i].isLetter()) sb.setCharAt(i, sb[i].uppercaseChar())
+        return sb.toString()
+    }
+}

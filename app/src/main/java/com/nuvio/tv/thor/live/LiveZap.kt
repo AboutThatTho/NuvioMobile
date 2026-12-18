@@ -65,6 +65,25 @@ object LiveZap {
     val bannerVisible = MutableStateFlow(false)
     val listOpen = MutableStateFlow(false)
 
+    /**
+     * The guide over the player, TiviMate-style: the playing channel shrinks into the top-right corner (the same
+     * player, never a second one) while you browse. The player reads [guideOpen] to resize its picture.
+     */
+    val guideOpen = MutableStateFlow(false)
+    /** Open the guide as soon as the next channel starts (Live TV opens this way). */
+    @Volatile var guideOnStart = false
+
+    fun openGuide() {
+        bannerVisible.value = false
+        listOpen.value = false
+        closeStrip()
+        // The player's own controls would sit under the guide: put them away.
+        ThorLinkTv.openPlayer?.let { vm -> if (vm.controller.uiState.value.showControls) vm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnToggleControls) }
+        guideOpen.value = true
+    }
+
+    fun closeGuide() { guideOpen.value = false }
+
     /** The Quick Switch strip: favourites and recent channels to flick through without tuning. */
     val stripOpen = MutableStateFlow(false)
     val stripItems = MutableStateFlow<List<LiveChannel>>(emptyList())
@@ -105,9 +124,11 @@ object LiveZap {
             current.value = null
             listOpen.value = false
             bannerVisible.value = false
+            guideOpen.value = false
             closeStrip()
             return
         }
+        if (guideOnStart) { guideOnStart = false; guideOpen.value = true }
         // Follow the player: remember the last channel that played, and offer it back if a switch fails.
         watchJob?.cancel()
         val vm = ThorLinkTv.openPlayer ?: return
@@ -130,6 +151,7 @@ object LiveZap {
         listOpen.value = false
         bannerVisible.value = false
         closeStrip()
+        guideOpen.value = false
         failed.value = null
         watchJob?.cancel()
     }
@@ -238,7 +260,7 @@ object LiveZap {
                 return true
             }
         }
-        if (listOpen.value) return false // the list has focus and handles its own keys
+        if (listOpen.value || guideOpen.value) return false // the list or guide has focus and handles its own keys
         val vm = ThorLinkTv.openPlayer ?: return false
         val ui = vm.controller.uiState.value
         val busy = ui.showControls || ui.showSourcesPanel || ui.showEpisodesPanel || ui.showAudioOverlay || ui.showSubtitleOverlay ||
@@ -251,10 +273,9 @@ object LiveZap {
         when (code) {
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> if (down) step(-1)
             KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> if (down) step(1)
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_GUIDE -> if (down && event.repeatCount == 0) {
-                bannerVisible.value = false
-                listOpen.value = true
-            }
+            // OK, Left or Guide: the guide over the picture.
+            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_GUIDE -> if (down && event.repeatCount == 0) openGuide()
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> if (down && event.repeatCount == 0) { swallowUp = code; openGuide() }
             KeyEvent.KEYCODE_LAST_CHANNEL -> if (down && event.repeatCount == 0) previous?.let { switchTo(it) }
             // Right on a live channel (controls hidden) opens Quick Switch; there's nothing ahead of live to seek to.
             KeyEvent.KEYCODE_DPAD_RIGHT -> if (down && event.repeatCount == 0) openStrip()
@@ -274,6 +295,7 @@ fun LiveZapOverlay() {
     if (current == null) return
     Banner()
     ChannelList()
+    LiveGuideOverlay()
     QuickSwitchStrip()
     SwitchFailed()
 }
@@ -305,7 +327,7 @@ private fun Banner() {
                 Spacer(Modifier.width(18.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(c.name, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(c.title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (c != current) {
                             Spacer(Modifier.width(10.dp))
                             Text("Tuning…", color = Muted, fontSize = 14.sp)
@@ -382,7 +404,7 @@ private fun ChannelList() {
                                 Spacer(Modifier.width(10.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(
-                                        (if (LiveRepository.isFavorite(c)) "★ " else "") + c.name,
+                                        (if (LiveRepository.isFavorite(c)) "★ " else "") + c.title,
                                         color = if (f || c.key == current?.key) Color.White else Color.White.copy(alpha = 0.85f),
                                         fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     )
@@ -430,7 +452,7 @@ internal fun QuickSwitchContent(playing: LiveChannel, items: List<LiveChannel>, 
                 Spacer(Modifier.width(18.dp))
                 Text("${playing.number}", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.width(14.dp))
-                Text(playing.name + (on?.let { "   /   ${it.title}" } ?: ""), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(playing.title + (on?.let { "   /   ${it.title}" } ?: ""), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 Text(clockText(now), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(12.dp))
@@ -474,21 +496,21 @@ private fun QuickCard(c: LiveChannel, focused: Boolean, now: Long, modifier: Mod
     ) {
         Box(
             Modifier.fillMaxHeight().width(92.dp).clip(RoundedCornerShape(9.dp))
-                .background(Brush.radialGradient(listOf(com.nuvio.tv.thor.ui.redesign.Thor.colorFor(c.name), Color(0xFF151A29)))),
+                .background(Brush.radialGradient(listOf(com.nuvio.tv.thor.ui.redesign.Thor.colorFor(c.title), Color(0xFF151A29)))),
             contentAlignment = Alignment.Center,
         ) {
             if (c.logo != null) coil3.compose.AsyncImage(c.logo, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(10.dp))
-            else Text(com.nuvio.tv.thor.ui.redesign.initialsOf(c.name), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
+            else Text(com.nuvio.tv.thor.ui.redesign.initialsOf(c.title), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black)
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${c.number}", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.width(10.dp))
-                Text(c.name, color = Color.White.copy(alpha = 0.9f), fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(c.title, color = Color.White.copy(alpha = 0.9f), fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Spacer(Modifier.height(4.dp))
-            Text(on?.title ?: c.name, color = if (focused) LiveLook.Ivory else Color.White, fontSize = 19.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
+            Text(on?.title ?: c.title, color = if (focused) LiveLook.Ivory else Color.White, fontSize = 19.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 21.sp)
         }
     }
 }
@@ -504,9 +526,9 @@ private fun SwitchFailed() {
                 Modifier.clip(RoundedCornerShape(16.dp)).background(Color(0xF2101826)).padding(horizontal = 22.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("${bad.name} isn't playing.", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text("${bad.title} isn't playing.", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.width(18.dp))
-                Hint("OK", "Back to ${back.name}")
+                Hint("OK", "Back to ${back.title}")
                 Spacer(Modifier.width(24.dp))
                 Hint("Back", "Stay here")
             }

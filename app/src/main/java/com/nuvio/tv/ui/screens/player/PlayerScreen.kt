@@ -1036,18 +1036,24 @@ fun PlayerScreen(
                 } else false
             }
     ) {
+        // Live TV's guide shrinks the picture into the top-right corner while you browse (TiviMate-style).
+        val liveGuideOpen by com.nuvio.tv.thor.live.LiveZap.guideOpen.collectAsState()
+        val livePreview = liveGuideOpen && !postPlayRecommendationState.isVisible
         val postPlayRecommendationPlayerWidth by animateFloatAsState(
-            targetValue = if (postPlayRecommendationState.isVisible) 0.32f else 1f,
+            targetValue = if (postPlayRecommendationState.isVisible) 0.32f
+                else if (livePreview) com.nuvio.tv.thor.live.LivePreview.WIDTH_FRACTION else 1f,
             animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),
             label = "postPlayRecommendationPlayerWidth"
         )
         val postPlayRecommendationPlayerPadding by animateDpAsState(
-            targetValue = if (postPlayRecommendationState.isVisible) NuvioTheme.spacing.xxl else 0.dp,
+            targetValue = if (postPlayRecommendationState.isVisible) NuvioTheme.spacing.xxl
+                else if (livePreview) com.nuvio.tv.thor.live.LivePreview.PAD else 0.dp,
             animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),
             label = "postPlayRecommendationPlayerPadding"
         )
         val postPlayRecommendationPlayerCornerRadius by animateDpAsState(
-            targetValue = if (postPlayRecommendationState.isVisible) 12.dp else 0.dp,
+            targetValue = if (postPlayRecommendationState.isVisible) 12.dp
+                else if (livePreview) com.nuvio.tv.thor.live.LivePreview.CORNER else 0.dp,
             animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),
             label = "postPlayRecommendationPlayerCornerRadius"
         )

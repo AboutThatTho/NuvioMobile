@@ -173,4 +173,18 @@ class LiveCoreTest {
         assertEquals(listOf("y", "z"), q.items)
         assertFalse(QuickSwitch().show(emptyList(), emptyList(), playing = "x"))
     }
+
+    // ------------------------------------------------------------ names
+
+    @Test
+    fun channelNamesReadCleanly() {
+        assertEquals("Sky News Australia" to "AU", LiveNames.split("AU | SKY NEWS AUSTRALIA"))
+        assertEquals("ABC News" to "AU", LiveNames.split("AU| ABC NEWS"))
+        assertEquals("9Life" to "AU", LiveNames.split("AU | 9LIFE"))
+        assertEquals("NITV" to "AU", LiveNames.split("AU | NITV"))
+        assertEquals("Fox Sports 501" to "AU", LiveNames.split("AU | FOX SPORTS 501"))
+        assertEquals("ESPN HD" to "US", LiveNames.split("US: ESPN HD"))
+        assertEquals("Toonami Nights" to null, LiveNames.split("Toonami Nights")) // already fine
+        assertEquals("Channel 9" to "AU", LiveNames.split("AU | CHANNEL 9"))
+    }
 }

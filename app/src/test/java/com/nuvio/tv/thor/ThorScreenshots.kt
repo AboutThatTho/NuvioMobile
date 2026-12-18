@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -305,7 +307,7 @@ class ThorScreenshots {
         fun ch(n: Int, name: String, logo: Boolean = true, key: String = name) =
             com.nuvio.tv.thor.live.LiveChannel("p:$key", name, if (logo) "https://x/chmark-$n.png" else null, "Entertainment", n, "https://x/stream", null, emptyMap(), "Preview")
         val kung = ch(18, "Kung Fu Cinema"); val toon = ch(24, "Toonami Nights"); val ny = ch(42, "NY Sports")
-        val classic = ch(51, "Classic TV"); val dbz = ch(63, "DBZ 24/7"); val news = ch(71, "Riverdale Local News", logo = false)
+        val classic = ch(51, "Classic TV"); val dbz = ch(63, "DBZ 24/7"); val news = ch(71, "AU | SKY NEWS AUSTRALIA", logo = false)
         // Two channels sharing a display number: told apart by their keys, never by "24".
         val west = ch(24, "Toonami West", logo = false, key = "toonami-west")
         fun p(a: Pair<Int, Int>, b: Pair<Int, Int>, t: String, sub: String? = null, cat: String? = null) =
@@ -346,6 +348,34 @@ class ThorScreenshots {
         com.nuvio.tv.thor.live.LiveRepository.previewWith(emptyList(), emptyMap(), playlists = 0)
         shoot("live-no-lineup") { com.nuvio.tv.thor.live.LiveTvScreen(rememberNavController(), startTab = 0) }
     }
+
+    /** The guide over a playing channel: the picture stays in the top-right window while you browse. */
+    private fun liveOverGuide(name: String, guide: Boolean) {
+        liveSample(guide)
+        val all = com.nuvio.tv.thor.live.LiveRepository.channels.value
+        com.nuvio.tv.thor.live.LiveZap.current.value = all[1]
+        com.nuvio.tv.thor.live.LiveZap.guideOpen.value = true
+        shoot(name) {
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black)) {
+                // Stand-in for the player's picture, where the real player puts it.
+                val w = com.nuvio.tv.thor.live.LivePreview.width(maxWidth)
+                coil3.compose.AsyncImage(
+                    "https://x/backdrop-picture.png", null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier.align(androidx.compose.ui.Alignment.TopEnd)
+                        .padding(top = com.nuvio.tv.thor.live.LivePreview.PAD, end = com.nuvio.tv.thor.live.LivePreview.PAD)
+                        .size(w, w * 9f / 16f),
+                )
+                com.nuvio.tv.thor.live.LiveGuideOverlay()
+            }
+        }
+        com.nuvio.tv.thor.live.LiveZap.guideOpen.value = false
+        com.nuvio.tv.thor.live.LiveZap.current.value = null
+    }
+
+    @Test fun liveGuideOverPlayer() = liveOverGuide("live-guide-over-player", guide = true)
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun liveGuideOverPlayer720() = liveOverGuide("live-guide-over-player-720p", guide = true)
+    @Test fun liveGuideOverPlayerNoGuide() = liveOverGuide("live-guide-over-player-no-guide", guide = false)
 
     @Test
     fun liveQuickSwitch() {
