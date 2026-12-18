@@ -339,7 +339,7 @@
     <string name="update_notes_dismiss">Dismiss</string>
     <string name="update_banner_updated_to">Updated to %1$s</string>
     <string name="update_banner_see_notes">Open Release notes to see what\'s new.</string>
-    <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): the YouTube section, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
+    <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
     <string name="apps_row_wallpaper_title">Apps Row Background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
     <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
