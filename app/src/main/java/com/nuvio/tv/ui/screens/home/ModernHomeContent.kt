@@ -1135,13 +1135,13 @@ fun ModernHomeContent(
             }
 
             val phoneNoHero = com.nuvio.tv.mobile.LocalMobileNoHero.current // Fork
-            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }) { // The phone's hero scrolls up and away with the rows
+            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }.hiddenUnderHeroLanding()) { // The phone's hero scrolls up and away with the rows
             ModernHeroSection(
                 heroSceneState = heroSceneStateLambda,
                 isFullScreen = isFullScreenLambda,
                 heroMediaWidthPx = heroMediaWidthPx,
                 heroMediaHeightPx = heroMediaHeightPx,
-                modifier = heroMediaModifier.hiddenUnderAppsRowBackdrop().hiddenUnderHeroLanding(),
+                modifier = heroMediaModifier.hiddenUnderAppsRowBackdrop(),
                 onTrailerEnded = onTrailerEndedLambda,
                 onFirstFrameRendered = onFirstFrameRenderedLambda
             )

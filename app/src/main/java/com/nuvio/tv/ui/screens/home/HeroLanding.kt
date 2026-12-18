@@ -128,9 +128,10 @@ internal fun HeroLandingHost(
         label = "heroLanding" // theme-check: ok: animation debug label, not shown
     )
 
-    // Read through derivedStateOf so the animation doesn't recompose this every frame.
-    val covering by remember(active) { androidx.compose.runtime.derivedStateOf { active && progress < 1f } }
-    androidx.compose.runtime.SideEffect { HeroLanding.covering = covering }
+    // Follows the animation without recomposing this every frame.
+    LaunchedEffect(active) {
+        androidx.compose.runtime.snapshotFlow { active && progress < 1f }.collect { HeroLanding.covering = it }
+    }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { HeroLanding.covering = false } }
 
     Box(
