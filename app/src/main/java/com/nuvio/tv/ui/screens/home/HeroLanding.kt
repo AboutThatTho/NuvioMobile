@@ -62,8 +62,8 @@ object HeroLanding {
  * them back down. Up from the hero reaches the top bar (the gear).
  *
  * The rows are the normal Modern Home, drawn underneath and pushed down while the hero shows, so everything
- * about them (rows, focus, Live TV above Continue Watching) stays as it was. [content] gets true when the
- * setting is on, so Modern can use its full-screen hero backdrop for the picture behind the rows.
+ * about them (rows, focus, Live TV above Continue Watching, the hero with its description, full-screen or to
+ * the side as the person set it) stays as it was. Coming back from a title lands where Home was left.
  */
 @Composable
 internal fun HeroLandingHost(
@@ -71,7 +71,7 @@ internal fun HeroLandingHost(
     scrollToTopTrigger: Int,
     modifier: Modifier = Modifier,
     viewModel: HeroLandingViewModel = hiltViewModel(),
-    content: @Composable (heroLandingEnabled: Boolean) -> Unit
+    content: @Composable () -> Unit
 ) {
     val enabledSetting by viewModel.enabled.collectAsStateWithLifecycle()
     val allSlides by viewModel.slides.collectAsStateWithLifecycle()
@@ -79,12 +79,16 @@ internal fun HeroLandingHost(
     val slides = if (enabled) allSlides else emptyList()
     val active = slides.isNotEmpty()
 
-    var landing by remember { mutableStateOf(true) }
+    var landing by remember { mutableStateOf(viewModel.landing) }
     var rowsFocused by remember { mutableStateOf(false) }
     var heroFocused by remember { mutableStateOf(false) }
     // Down on the hero asked for the rows. Any other way into them while the hero shows is handed back.
     var downIntent by remember { mutableStateOf(false) }
-    var slideIndex by remember { mutableIntStateOf(0) }
+    var slideIndex by remember { mutableIntStateOf(viewModel.slideIndex) }
+    androidx.compose.runtime.SideEffect {
+        viewModel.landing = landing
+        viewModel.slideIndex = slideIndex
+    }
     val focusManager = LocalFocusManager.current
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
@@ -139,7 +143,7 @@ internal fun HeroLandingHost(
                     if (it.hasFocus && downIntent) landing = false
                 }
         ) {
-            content(enabled)
+            content()
         }
 
         if (active) {

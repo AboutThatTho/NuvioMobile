@@ -454,11 +454,10 @@ fun HomeScreen(
                                 HomeLayout.MODERN -> HeroLandingHost(
                                     onOpen = { itemId, apiType -> onNavigateToDetailStable(itemId, apiType, "") },
                                     scrollToTopTrigger = scrollToTopTrigger
-                                ) { heroLanding ->
+                                ) {
                                     ModernHomeRoute(
                                         viewModel = viewModel,
-                                        // The rows' own hero picture fills the screen behind them, as the hero's does.
-                                        uiState = if (heroLanding) uiState.copy(modernHeroFullScreenBackdropEnabled = true) else uiState,
+                                        uiState = uiState,
                                         onNavigateToDetail = onNavigateToDetailStable,
                                         onContinueWatchingClick = onContinueWatchingClickStable,
                                         onContinueWatchingDetails = onContinueWatchingDetailsFromMenu,

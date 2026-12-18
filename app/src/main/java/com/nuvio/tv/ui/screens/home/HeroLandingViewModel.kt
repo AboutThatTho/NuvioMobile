@@ -39,6 +39,10 @@ class HeroLandingViewModel @Inject constructor(
 
     private var loadedAt = 0L
 
+    /** Where Home was left (kept while Home is on the back stack): coming back from a title lands there. */
+    var landing = true
+    var slideIndex = 0
+
     init {
         viewModelScope.launch {
             enabled.filter { it }.collectLatest { load() }
