@@ -93,7 +93,10 @@ class AmbientSlideLoader @Inject constructor(
             title = name,
             backdropUrl = backdrop,
             logoUrl = logo?.takeIf { it.isNotBlank() },
-            genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) }
+            genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) },
+            itemId = id,
+            apiType = apiType,
+            rating = imdbRating?.let { String.format("%.1f", it) }
         )
     }
 }

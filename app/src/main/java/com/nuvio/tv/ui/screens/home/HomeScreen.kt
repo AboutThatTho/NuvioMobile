@@ -450,19 +450,26 @@ fun HomeScreen(
                                     onCatalogItemLongPress = onCatalogItemLongPress
                                 )
 
-                                HomeLayout.MODERN -> ModernHomeRoute(
-                                    viewModel = viewModel,
-                                    uiState = uiState,
-                                    onNavigateToDetail = onNavigateToDetailStable,
-                                    onContinueWatchingClick = onContinueWatchingClickStable,
-                                    onContinueWatchingDetails = onContinueWatchingDetailsFromMenu,
-                                    onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
-                                    onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
-                                    showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
-                                    onNavigateToFolderDetail = onNavigateToFolderDetailStable,
-                                    isCatalogItemWatched = isCatalogItemWatched,
-                                    onCatalogItemLongPress = onCatalogItemLongPress
-                                )
+                                // Hero Landing (HeroLanding.kt): a full-screen hero over the rows, when the setting is on.
+                                HomeLayout.MODERN -> HeroLandingHost(
+                                    onOpen = { itemId, apiType -> onNavigateToDetailStable(itemId, apiType, "") },
+                                    scrollToTopTrigger = scrollToTopTrigger
+                                ) { heroLanding ->
+                                    ModernHomeRoute(
+                                        viewModel = viewModel,
+                                        // The rows' own hero picture fills the screen behind them, as the hero's does.
+                                        uiState = if (heroLanding) uiState.copy(modernHeroFullScreenBackdropEnabled = true) else uiState,
+                                        onNavigateToDetail = onNavigateToDetailStable,
+                                        onContinueWatchingClick = onContinueWatchingClickStable,
+                                        onContinueWatchingDetails = onContinueWatchingDetailsFromMenu,
+                                        onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
+                                        onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
+                                        showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
+                                        onNavigateToFolderDetail = onNavigateToFolderDetailStable,
+                                        isCatalogItemWatched = isCatalogItemWatched,
+                                        onCatalogItemLongPress = onCatalogItemLongPress
+                                    )
+                                }
                             }
                         }
                         }

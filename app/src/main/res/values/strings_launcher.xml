@@ -528,4 +528,7 @@
     <string name="button_mapper_global_status_inactive_hint">"While Accessibility Service is off, button mappings work inside Nuvio. Select to open Android Accessibility Settings for global support."</string>
     <string name="button_mapper_global_status_active_value">"Active"</string>
     <string name="button_mapper_global_status_inactive_value">"Configure"</string>
+    <string name="layout_hero_landing">Hero Landing</string>
+    <string name="layout_hero_landing_sub">Home opens on a full-screen hero carousel with your rows peeking in below. Up from your rows returns to it.</string>
+    <string name="hero_landing_page_indicator">%1$d of %2$d</string>
 </resources>

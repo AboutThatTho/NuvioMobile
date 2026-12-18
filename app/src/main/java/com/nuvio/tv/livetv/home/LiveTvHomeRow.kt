@@ -344,6 +344,11 @@ private fun LiveTvHomeRowContent(
                 // Notifications and Settings buttons (see the spot above). Same in every layout.
                 .onPreviewKeyEvent {
                     if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
+                        // Hero Landing takes Up from this row (the row tucks itself away: leavingUp stays false).
+                        if (it.key == androidx.compose.ui.input.key.Key.DirectionUp && com.nuvio.tv.ui.screens.home.HeroLanding.focusHero()) {
+                            leavingUp = false
+                            return@onPreviewKeyEvent true
+                        }
                         leavingUp = it.key == androidx.compose.ui.input.key.Key.DirectionUp
                     }
                     false

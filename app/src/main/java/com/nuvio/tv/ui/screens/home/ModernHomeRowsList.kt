@@ -313,6 +313,14 @@ internal fun ModernHomeRowsList(
                     val liveTvOnTop = com.nuvio.tv.launcher.liveTvOnTopRow(liveTvRowAbove, carouselRows.list.map { it.key }) // Launcher
                     val liveTvAbove = liveTvOnTop &&
                         com.nuvio.tv.livetv.home.LiveTvHomeReveal.available.value
+                    // Hero Landing: Up from the top row goes back to the full-screen hero (the Live TV row, if there
+                    // is one, has had its turn first: it is above this row and Up from it comes here too).
+                    if (event.type == KeyEventType.KeyDown &&
+                        event.key == Key.DirectionUp &&
+                        activeRowKey.value == firstRowKey &&
+                        !liveTvAbove &&
+                        HeroLanding.focusHero()
+                    ) return@onPreviewKeyEvent true
                     // Not when the Live TV row is waiting above the top row (with no
                     // Continue watching, the top row is a catalog whose card expands, and this
                     // swallowed Up, so the Live TV row could never be opened).
