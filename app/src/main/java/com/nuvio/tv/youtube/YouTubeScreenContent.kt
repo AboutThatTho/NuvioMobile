@@ -93,7 +93,7 @@ internal fun Content(
     state: YtUiState,
     account: YouTubeAccountState,
     viewModel: YouTubeViewModel,
-    onPlay: (YtPlayable) -> Unit,
+    onPlay: (YtItem) -> Unit,
     onSignIn: () -> Unit,
     onCancelSignIn: () -> Unit,
     pageStartInset: androidx.compose.ui.unit.Dp,
@@ -254,7 +254,7 @@ internal fun Content(
                                     }
                                     if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(rowIndex)
                                 }, onLongClick = { viewModel.openMenu(v) }) {
-                                    viewModel.activate(v, row.items, onPlay)
+                                    viewModel.start(v, row.items, onPlay)
                                 }
                             }
                         }
@@ -300,7 +300,7 @@ internal fun Content(
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(state.grid) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && index == targetGridIndex, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = { viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.activate(v, state.grid, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && index == targetGridIndex, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = { viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
                 }
             }
             }
@@ -310,7 +310,7 @@ internal fun Content(
 
 /** Your subscribed channels as a list; the highlighted one's videos show beside it, like SmartTube. */
 @Composable
-private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay: (YtPlayable) -> Unit, needsInitialFocus: Boolean, firstFocus: FocusRequester? = null, scrollToTopTick: Int = 0, onInitialFocus: () -> Unit) {
+private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit, needsInitialFocus: Boolean, firstFocus: FocusRequester? = null, scrollToTopTick: Int = 0, onInitialFocus: () -> Unit) {
     val preview by viewModel.preview.collectAsState()
     // The channel list stays on the left. Only OK loads a channel's videos beside it (moving the focus just highlights
     // the name), and the remote moves over to them; Back goes back to that channel in the list.
@@ -458,7 +458,7 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(preview.items) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == initialIndex, upFocusRequester = if (index < previewColumns && selectedChannel != null) openChannelFocus else null, externalFocusRequester = if (index == initialIndex) firstVideoFocus else null, onInitialFocus = onInitialFocus, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.activate(v, preview.items, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == initialIndex, upFocusRequester = if (index < previewColumns && selectedChannel != null) openChannelFocus else null, externalFocusRequester = if (index == initialIndex) firstVideoFocus else null, onInitialFocus = onInitialFocus, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, preview.items, onPlay) }
                 }
             }
             }

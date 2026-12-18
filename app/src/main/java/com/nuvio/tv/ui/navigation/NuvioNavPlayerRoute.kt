@@ -91,7 +91,7 @@ import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import com.nuvio.tv.youtube.activate
+import com.nuvio.tv.youtube.start
 import com.nuvio.tv.youtube.openChannel
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.playNext
@@ -533,15 +533,12 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                                 navController.popBackStack()
                             },
                             onPlayVideo = { item ->
-                                youtubeVm.activate(
-                                    item = item,
-                                    from = ytPlayerVm.state.value.related,
-                                    onReady = { v ->
-                                        navController.navigate(youtubePlayerRoute(v)) {
-                                            popUpTo(backStackEntry.destination.id) { inclusive = true }
-                                        }
+                                // Opens at once and loads under the spinner, as from the browse page.
+                                youtubeVm.start(item, ytPlayerVm.state.value.related) { picked ->
+                                    navController.navigate(youtubeStartRoute(picked)) {
+                                        popUpTo(backStackEntry.destination.id) { inclusive = true }
                                     }
-                                )
+                                }
                             },
                             onSeekTo = { positionMs ->
                                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(positionMs))

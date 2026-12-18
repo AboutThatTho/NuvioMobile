@@ -40,8 +40,9 @@ fun YouTubeViewModel.prefetchFirstFeedVideo() {
     lookupById(id, first.title, first.thumbnail)
 }
 /**
- * Plays a video from its id alone, for Continue Watching on Home. Uses the same lookup as the nuTube page, and saves
- * the watch position the way the page does, so the player resumes where it was left.
+ * Plays a video from its id alone, for Continue Watching on Home. Uses the same lookup as the nuTube page and opens
+ * the player at once while it runs ([NuTubeStart]); saves the watch position the way the page does, so the player
+ * resumes where it was left. A video that can't play shows its reason in the player.
  */
 fun YouTubeViewModel.playById(
     videoId: String,
@@ -50,8 +51,7 @@ fun YouTubeViewModel.playById(
     positionMs: Long,
     durationMs: Long,
     startFromBeginning: Boolean,
-    onReady: (YtPlayable) -> Unit,
-    onFailure: (String) -> Unit
+    onOpen: () -> Unit
 ) {
     val contentId = YouTubeProgress.ID_PREFIX + videoId
     // A video is already loading: this click is the same request, so ignore it.
@@ -61,15 +61,13 @@ fun YouTubeViewModel.playById(
     } else if (startFromBeginning && durationMs > 0) {
         com.nuvio.tv.livetv.record.RecordingResume.save(context, contentId, 0L, durationMs)
     }
-    viewModelScope.launch {
-        try {
-            lookupById(videoId, title, thumbnail).await().fold(
-                onSuccess = { lastPlayedVideoId = videoId; onReady(it) },
-                onFailure = { onFailure(it.message ?: text(R.string.onetube_play_failed)) }
-            )
-        } finally {
-            YouTubePlayGate.end()
-        }
+    val lookup = lookupById(videoId, title, thumbnail)
+    NuTubeStart.hand(videoId, lookup)
+    viewModelScope.launch { if (lookup.await().isSuccess) lastPlayedVideoId = videoId }
+    try {
+        onOpen()
+    } finally {
+        YouTubePlayGate.end()
     }
 }
 /**
@@ -207,46 +205,37 @@ internal fun YouTubeViewModel.seedResume(item: YtItem) {
     if (com.nuvio.tv.livetv.record.RecordingResume.load(context, contentId) != null) return
     com.nuvio.tv.livetv.record.RecordingResume.save(context, contentId, durationMs * item.percentWatched / 100, durationMs)
 }
-fun YouTubeViewModel.activate(item: YtItem, from: List<YtItem>, onReady: (YtPlayable) -> Unit) {
+/**
+ * Opens [item] in the player at once, as SmartTube does, while its stream is looked up ([NuTubeStart]). Channels and
+ * playlists open as pages. [onOpen] opens the player for the video.
+ */
+fun YouTubeViewModel.start(item: YtItem, from: List<YtItem>, onOpen: (YtItem) -> Unit) {
     if (item.kind != YtKind.VIDEO) {
         open(item)
         return
     }
     val id = item.videoId ?: return
-    val pressedAt = android.os.SystemClock.elapsedRealtime()
-    Log.i(TAG, "activate video=$id title=${item.title}")
-    // A second press while this video is already being looked up is the same request, not a new one.
-    // Checking the marker rather than the cache also covers the gap before the lookup is launched.
-    if (_resolving.value == id) return
-    // Drop a lookahead started for another card so this video isn't stuck behind it.
+    Log.i(TAG, "start video=$id title=${item.title}")
     if (prefetchLookupId != id) cancelPrefetchLookup()
     seedResume(item)
-    // What was on screen with it becomes the list that plays on from here.
     queue = from.filter { it.kind == YtKind.VIDEO }
     played.clear()
     prefetchJob?.cancel()
+    // Marked as being opened, so moving focus or a new card's lookahead doesn't cancel it.
     _resolving.value = id
+    val lookup = lookup(item)
+    NuTubeStart.hand(id, lookup)
     viewModelScope.launch {
         try {
-            val cachedBefore = resolved[id]?.isFresh == true
-            val result = lookup(item).await()
-            Log.i(TAG, "timing lookup video=$id ms=${android.os.SystemClock.elapsedRealtime() - pressedAt} " +
-                "cached=$cachedBefore ok=${result.isSuccess}")
-            // Another card was picked while this one was still looking up, so this one is stale.
-            if (_resolving.value != id) return@launch
-            result.fold(
-                onSuccess = {
-                    lastPlayedVideoId = item.videoId
-                    rememberPlayed(item)
-                    Log.i(TAG, "timing ready video=$id totalMs=${android.os.SystemClock.elapsedRealtime() - pressedAt}")
-                    onReady(it)
-                },
-                onFailure = { _error.value = it.message ?: text(R.string.onetube_play_failed) }
-            )
+            if (lookup.await().isSuccess) {
+                lastPlayedVideoId = id
+                rememberPlayed(item)
+            }
         } finally {
             if (_resolving.value == id) _resolving.value = null
         }
     }
+    onOpen(item)
 }
 /** Turns YouTube's reason for refusing a video into something that says what to do. */
 internal fun YouTubeViewModel.friendlyReason(reason: String?): String {
