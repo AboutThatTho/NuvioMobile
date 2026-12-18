@@ -26,6 +26,7 @@ use shared com/music/bitchord/data/lyrics/BetterLyrics.kt
 use shared com/music/bitchord/data/lyrics/BiniLyrics.kt
 use shared com/music/bitchord/data/lyrics/EnhancedLrc.kt
 use shared com/music/bitchord/data/lyrics/LrcLib.kt
+use shared com/music/bitchord/data/lyrics/LrcRed.kt
 use shared com/music/bitchord/data/lyrics/LyricAlignments.kt
 use shared com/music/bitchord/data/lyrics/LyricGaps.kt
 use shared com/music/bitchord/data/lyrics/LyricLine.kt

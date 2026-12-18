@@ -98,6 +98,9 @@ internal fun MusicHomeScreen(
             onPlayMix = onPlayMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
             onOpenAccountPlaylist = onOpenAccountPlaylist,
+            moods = moods,
+            onMoodClick = onMoodClick,
+            onShowAllMoods = onShowAllMoods,
             modifier = modifier
         )
     }
@@ -118,6 +121,9 @@ private fun MusicHomeFeed(
     onPlayMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
+    moods: List<MoodGenre>,
+    onMoodClick: (MoodGenre) -> Unit,
+    onShowAllMoods: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val listState = rememberLazyListState()

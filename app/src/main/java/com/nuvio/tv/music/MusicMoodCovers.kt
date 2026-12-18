@@ -41,8 +41,9 @@ internal object MusicMoodCovers {
         val saved = HashMap<String, String>()
         runCatching {
             prefs(context).all.forEach { (key, raw) ->
-                val separator = (raw as? String)?.indexOf('|') ?: -1
-                if (separator > 0) saved[key] = raw.substring(separator + 1)
+                val text = raw as? String ?: return@forEach
+                val separator = text.indexOf('|')
+                if (separator > 0) saved[key] = text.substring(separator + 1)
             }
         }
         if (saved.isNotEmpty()) _covers.update { saved + it }
