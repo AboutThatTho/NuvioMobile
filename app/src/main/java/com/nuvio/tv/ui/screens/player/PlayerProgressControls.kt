@@ -213,6 +213,9 @@ internal fun ReportControlButton(
     }
 }
 
+/** True for a row above the seek bar: its buttons name themselves above the icon, not below it. */
+internal val LocalControlLabelAbove = androidx.compose.runtime.compositionLocalOf { false }
+
 @Composable
 internal fun ControlButton(
     icon: ImageVector,
@@ -355,6 +358,8 @@ internal fun ControlButton(
     }
     if (isFocused && contentDescription.isNotBlank()) {
         val labelGap = NuvioTheme.spacing.xs
+        val buttonHeight = NuvioTheme.spacing.xxxl
+        val labelAbove = LocalControlLabelAbove.current
         Text(
             contentDescription,
             style = MaterialTheme.typography.labelSmall,
@@ -363,7 +368,9 @@ internal fun ControlButton(
             modifier = Modifier
                 .layout { measurable, _ ->
                     val label = measurable.measure(androidx.compose.ui.unit.Constraints())
-                    layout(0, 0) { label.place(-label.width / 2, labelGap.roundToPx()) }
+                    // Below the button, or above it for the row that sits above the seek bar.
+                    val y = if (labelAbove) -(buttonHeight.roundToPx() + labelGap.roundToPx() + label.height) else labelGap.roundToPx()
+                    layout(0, 0) { label.place(-label.width / 2, y) }
                 }
                 .clip(CircleShape)
                 .background(NuvioTheme.colors.Background.copy(alpha = 0.7f))

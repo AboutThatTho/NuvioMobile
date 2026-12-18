@@ -356,7 +356,7 @@ internal fun PlayerControlsOverlay(
             val youtubeDown = if (isLivePlayback) playPauseFocusRequester else progressBarFocusRequester
             // YouTube actions, above the seek bar.
             if (showYouTubeButton) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalControlLabelAbove provides true) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),

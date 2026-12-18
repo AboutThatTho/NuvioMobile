@@ -252,7 +252,7 @@ internal fun Content(
                 Column {
                     if (row.title.isNotBlank()) {
                         Text(
-                            row.title,
+                            nuTubeTitleCase(row.title),
                             style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
                             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                             modifier = Modifier.padding(start = CARD_EDGE)
