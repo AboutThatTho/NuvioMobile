@@ -325,6 +325,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.playback_net_custom, R.string.playback_net_custom_sub)
         }
         playback(PlaybackSection.STREAM_SELECTION) {
+            row(R.string.best_match_title, R.string.best_match_sub)
             row(R.string.autoplay_stream_selection)
             row(R.string.autoplay_regex_title)
             row(R.string.autoplay_fallback_next_source)
@@ -342,7 +343,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.autoplay_post_play_recommendations, R.string.autoplay_post_play_recommendations_sub)
         }
         playback(PlaybackSection.TV_SETUP) {
-            row(R.string.best_match_title, R.string.best_match_sub)
             row(R.string.tv_setup_apply_title)
         }
     }

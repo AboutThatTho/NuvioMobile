@@ -87,6 +87,13 @@ internal fun PlaybackStreamSelectionSection(
         settings.streamAutoPlaySource
     }
 
+    SettingsToggleRow(
+        title = stringResource(R.string.best_match_title),
+        subtitle = stringResource(R.string.best_match_sub),
+        checked = settings.bestMatch,
+        onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } }
+    )
+
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),
         subtitle = null,
