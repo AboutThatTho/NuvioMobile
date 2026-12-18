@@ -66,6 +66,8 @@ internal fun TabChip(
     upFocusRequester: FocusRequester? = null,
     downFocusRequester: FocusRequester? = null,
     onDownKey: (() -> Unit)? = null,
+    /** Fill behind an unselected chip; the tab row leaves it clear, a stand-alone button sets one. */
+    restColor: Color = Color.Transparent,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -89,14 +91,14 @@ internal fun TabChip(
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .chipFocusRing(focused, shape)
             .clip(shape)
-            .background(if (selected) NuvioTheme.colors.TextPrimary else Color.Transparent)
+            .background(if (selected) NuvioTheme.colors.TextPrimary else restColor)
             .padding(horizontal = 14.dp, vertical = 7.dp)
     ) {
         Text(
             label,
             color = when {
                 selected -> NuvioTheme.colors.Background
-                focused -> NuvioTheme.colors.TextPrimary
+                focused || restColor != Color.Transparent -> NuvioTheme.colors.TextPrimary
                 else -> NuvioTheme.colors.TextSecondary
             },
             style = androidx.compose.material3.MaterialTheme.typography.titleMedium,

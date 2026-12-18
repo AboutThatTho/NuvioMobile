@@ -862,6 +862,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
+- `YouTubeVoiceSearch.kt`: rememberYouTubeVoiceSearch()
 
 ## playstore/tv/core/launcher
 

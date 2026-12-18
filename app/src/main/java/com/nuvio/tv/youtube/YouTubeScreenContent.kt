@@ -452,8 +452,10 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-                    TabChip(stringResource(R.string.onetube_open_full_channel), selected = false, focusRequester = openChannelFocus) {
-                        viewModel.open(channel)
+                    // A black oval, apart from the tabs' look. It opens the channel's own page, as from search or the player.
+                    TabChip(stringResource(R.string.onetube_open_full_channel), selected = false, focusRequester = openChannelFocus, restColor = Color.Black) {
+                        val id = channel.channelId
+                        if (id != null) viewModel.openChannel(id, channel.title) else viewModel.open(channel)
                     }
                 }
             }
