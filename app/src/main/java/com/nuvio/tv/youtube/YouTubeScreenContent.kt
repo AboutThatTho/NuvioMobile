@@ -92,6 +92,7 @@ private fun rowKeys(rows: List<YtRow>): List<String> {
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun Content(
     state: YtUiState,
