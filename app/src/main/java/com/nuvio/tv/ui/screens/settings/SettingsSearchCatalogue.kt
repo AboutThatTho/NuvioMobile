@@ -330,7 +330,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.autoplay_fallback_next_source)
             row(R.string.autoplay_scope)
             row(R.string.autoplay_preload_next_episode, R.string.autoplay_preload_next_episode_sub)
-            row(R.string.autoplay_search_before_play, R.string.autoplay_search_before_play_sub)
             row(R.string.autoplay_reuse_last_link, R.string.autoplay_reuse_last_link_sub)
         }
         playback(PlaybackSection.UP_NEXT) {
@@ -343,6 +342,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.autoplay_post_play_recommendations, R.string.autoplay_post_play_recommendations_sub)
         }
         playback(PlaybackSection.TV_SETUP) {
+            row(R.string.best_match_title, R.string.best_match_sub)
             row(R.string.tv_setup_apply_title)
         }
     }

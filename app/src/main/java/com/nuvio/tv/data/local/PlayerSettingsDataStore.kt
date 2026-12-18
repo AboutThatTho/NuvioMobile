@@ -133,7 +133,10 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val streamAutoPlayReuseBingeGroupKey = booleanPreferencesKey("stream_auto_play_reuse_binge_group")
     internal val streamAutoPlayTimeoutSecondsKey = intPreferencesKey("stream_auto_play_timeout_seconds")
     internal val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
-    internal val searchSourcesBeforePlayKey = booleanPreferencesKey("search_sources_before_play")
+    // Best Match replaced "Search Sources Before Play"; the old key is read so an earlier "off" carries over.
+    internal val bestMatchKey = booleanPreferencesKey("best_match")
+    private val searchSourcesBeforePlayLegacyKey = booleanPreferencesKey("search_sources_before_play")
+    private val migrationAutoPlayBestQualityDefaultDoneKey = booleanPreferencesKey("migration_auto_play_best_quality_default_done")
     internal val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
     internal val stillWatchingEpisodeThresholdKey = intPreferencesKey("still_watching_episode_threshold")
     internal val nextEpisodeThresholdModeKey = stringPreferencesKey("next_episode_threshold_mode")
@@ -235,8 +238,22 @@ class PlayerSettingsDataStore @Inject constructor(
         }
     }
 
+    /** True until the app is first updated: only a fresh install has these two times equal. */
+    private fun isFreshInstall(): Boolean = runCatching {
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        info.firstInstallTime == info.lastUpdateTime
+    }.getOrDefault(false)
+
     internal suspend fun migrateProfile(profileId: Int) {
         factory.get(profileId, FEATURE).edit { prefs ->
+                // Best quality auto-play is the default on a new install; anyone updating keeps what they have.
+                if (prefs[migrationAutoPlayBestQualityDefaultDoneKey] != true) {
+                    if (prefs[streamAutoPlayModeKey] == null && isFreshInstall()) {
+                        prefs[streamAutoPlayModeKey] = StreamAutoPlayMode.QUALITY_RANK.name
+                    }
+                    prefs[migrationAutoPlayBestQualityDefaultDoneKey] = true
+                }
+
                 val loadControlMigrated = prefs[migrationLoadControlDefaultsAlignedDoneKey] ?: false
                 if (!loadControlMigrated) {
                     val currentMin = prefs[minBufferMsKey]
@@ -585,7 +602,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
                 preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: false,
-                searchSourcesBeforePlay = prefs[searchSourcesBeforePlayKey] ?: true,
+                bestMatch = prefs[bestMatchKey] ?: prefs[searchSourcesBeforePlayLegacyKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]
                     ?.coerceIn(

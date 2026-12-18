@@ -26,11 +26,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import javax.inject.Inject
 import com.nuvio.tv.data.local.setAllowLargeTargetBuffer
+import com.nuvio.tv.data.local.setBestMatch
 import com.nuvio.tv.data.local.setBufferBudgetManaged
 import com.nuvio.tv.data.local.setDv7HandlingMode
 import com.nuvio.tv.data.local.setForceOpticalPassthrough
@@ -44,7 +46,14 @@ internal fun PlaybackTvSetupSection(viewModel: TvSetupViewModel = hiltViewModel(
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.check() }
     var applied by remember { mutableStateOf<Int?>(null) }
+    val bestMatch by viewModel.bestMatch.collectAsStateWithLifecycle(initialValue = true)
 
+    SettingsToggleRow(
+        title = stringResource(R.string.best_match_title),
+        subtitle = stringResource(R.string.best_match_sub),
+        checked = bestMatch,
+        onToggle = { viewModel.setBestMatch(!bestMatch) }
+    )
     SettingsNote(stringResource(R.string.tv_setup_intro))
     val facts = state.facts
     if (facts == null) {
@@ -134,6 +143,13 @@ class TvSetupViewModel @Inject constructor(
         val items: List<TvSetup.Item> = emptyList(),
         val canUndo: Boolean = false
     )
+
+    /** The Best Match switch: the title-page search and Play Best pick. */
+    val bestMatch = playerSettings.playerSettings.map { it.bestMatch }
+
+    fun setBestMatch(enabled: Boolean) {
+        viewModelScope.launch { playerSettings.setBestMatch(enabled) }
+    }
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()

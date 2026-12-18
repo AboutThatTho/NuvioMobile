@@ -216,12 +216,6 @@ internal fun PlaybackStreamSelectionSection(
         checked = settings.preloadNextEpisodeSources,
         onToggle = { onUpdate { setPreloadNextEpisodeSources(!settings.preloadNextEpisodeSources) } }
     )
-    SettingsToggleRow(
-        title = stringResource(R.string.autoplay_search_before_play),
-        subtitle = stringResource(R.string.autoplay_search_before_play_sub),
-        checked = settings.searchSourcesBeforePlay,
-        onToggle = { onUpdate { setSearchSourcesBeforePlay(!settings.searchSourcesBeforePlay) } }
-    )
 
     SettingsToggleRow(
         title = stringResource(R.string.autoplay_reuse_last_link),

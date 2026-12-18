@@ -55,7 +55,7 @@ Smart streaming, Live TV, Sports, YouTube, Music and all your apps in one place.
 
 • Stream auto-selection for **Best Quality**,  with built-in **compatibility checks** picks the right stream for your device and internet connection, so you get the **best link**, in the best quality, at the best speed, every time.
 
-• Stop waiting for streams to start. **Search Sources Before Play** has your best result preloaded and ready by the time you press Play.
+• Stop waiting for streams to start. **Best Match** has your best result preloaded and ready by the time you press Play.
 
 
 <div align="center"><img src="assets/readme/2-streaming.jpg" alt="Streaming: the best source is found before you press Play" width="880" /></div>

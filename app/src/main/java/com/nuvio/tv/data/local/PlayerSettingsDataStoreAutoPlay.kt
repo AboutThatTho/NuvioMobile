@@ -108,8 +108,8 @@ suspend fun PlayerSettingsDataStore.setPreloadNextEpisodeSources(enabled: Boolea
         prefs[preloadNextEpisodeSourcesKey] = enabled
     }
 }
-suspend fun PlayerSettingsDataStore.setSearchSourcesBeforePlay(enabled: Boolean) {
-    store().edit { prefs -> prefs[searchSourcesBeforePlayKey] = enabled }
+suspend fun PlayerSettingsDataStore.setBestMatch(enabled: Boolean) {
+    store().edit { prefs -> prefs[bestMatchKey] = enabled }
 }
 suspend fun PlayerSettingsDataStore.setStillWatchingEnabled(enabled: Boolean) {
     store().edit { prefs ->

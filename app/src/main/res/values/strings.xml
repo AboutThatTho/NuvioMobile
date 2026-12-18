@@ -995,8 +995,6 @@
 
     <string name="autoplay_preload_next_episode">Preload Next Episode Sources</string>
     <string name="autoplay_preload_next_episode_sub">Start searching for sources in the background before the next episode button appears.</string>
-    <string name="autoplay_search_before_play">Search Sources Before Play</string>
-    <string name="autoplay_search_before_play_sub">Start searching for sources when a title\'s page opens, so they are ready when you press Play. Turn this off if an addon adds or grabs content when it is searched.</string>
 
     <string name="autoplay_reuse_last_link">Reuse Last Link</string>
     <string name="autoplay_reuse_last_link_sub">Auto-play your last working stream for this same movie/episode when cache is still valid</string>

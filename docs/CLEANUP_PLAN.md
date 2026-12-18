@@ -56,7 +56,7 @@ what's left to do on the new base.
 - [x] Brought back Dec 10: Nuvio One's Play best scoring, built into Best quality (no switch): the TV's
       decoders, line speed, each source's measured speed and dead links (marked by the player or by hand,
       hidden from the list, with "Play next best"). The phone setup's TV and speed checks (the TV line uses
-      our Set up for this TV check). Nuvio Arc's Search before Play (Search Sources Before Play, on by default).
+      our Set up for this TV check). Nuvio Arc's Search before Play (Search Sources Before Play, on by default; now merged with Play Best into Best Match).
 - [x] Fixes made after `60e168e` re-applied: Back after a held press (`94d3e8a`), polling waits while another
       app is in front (`d49648a`), Home's Sports clock waits (`5a14cbf`), failed collection save shown
       (`8533877`), Sports press guard (`2c79e26`).
