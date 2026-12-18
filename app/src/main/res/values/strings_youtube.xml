@@ -39,7 +39,7 @@
     <string name="onetube_home_picked_sub">YouTube only personalises Home once you\'re signed in. Live, Music and Gaming work without it.</string>
     <string name="onetube_nothing_here">Nothing to show</string>
     <string name="onetube_nothing_here_sub">YouTube sent back an empty page. It usually works on a second try.</string>
-    <string name="onetube_channels_back">←  Channels</string>
+    <string name="onetube_open_full_channel">Open Channel</string>
     <string name="onetube_choose_channel">Pick a channel to see its latest videos</string>
     <string name="onetube_waiting_approval">Waiting for approval…</string>
     <string name="onetube_recent_searches">Your recent searches</string>

@@ -36,7 +36,6 @@
     <string name="onetube_home_picked_sub">nuTube solo lo completa una vez que inicias sesión. Prueba en vivo, música o juegos arriba, o inicia sesión.</string>
     <string name="onetube_nothing_here">Nada aquí todavía</string>
     <string name="onetube_nothing_here_sub">nuTube no envió esta página. Puede estar ocupado por un momento.</string>
-    <string name="onetube_channels_back">← Canales</string>
     <string name="onetube_choose_channel">Elige un canal y pulsa OK para ver sus vídeos.</string>
     <string name="onetube_waiting_approval">Esperando que lo apruebes...</string>
     <string name="onetube_recent_searches">Búsquedas recientes</string>

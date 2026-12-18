@@ -36,7 +36,6 @@
     <string name="onetube_home_picked_sub">nuTube заполняется только после входа в систему. Попробуйте Live, Music или Gaming выше или войдите в систему.</string>
     <string name="onetube_nothing_here">Здесь пока ничего</string>
     <string name="onetube_nothing_here_sub">nuTube не отправил эту страницу. На какое-то время он может быть занят.</string>
-    <string name="onetube_channels_back">← Каналы</string>
     <string name="onetube_choose_channel">Выберите канал и нажмите ОК, чтобы просмотреть его видео.</string>
     <string name="onetube_waiting_approval">Жду вашего одобрения…</string>
     <string name="onetube_recent_searches">Недавние поиски</string>

@@ -311,33 +311,35 @@ internal fun Content(
 @Composable
 private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit, needsInitialFocus: Boolean, firstFocus: FocusRequester? = null, scrollToTopTick: Int = 0, onInitialFocus: () -> Unit) {
     val preview by viewModel.preview.collectAsState()
-    // Only OK loads a channel's videos; moving the focus just highlights the name.
-    var selectedChannel by remember { mutableStateOf<String?>(null) }
-    // Picking a channel gives its videos the full width. Back brings the list back.
-    var showChannelList by remember { mutableStateOf(true) }
+    // The channel list stays on the left. Only OK loads a channel's videos beside it (moving the focus just highlights
+    // the name), and the remote moves over to them; Back goes back to that channel in the list.
+    var selectedChannel by remember { mutableStateOf<YtItem?>(null) }
+    var focusVideosWhenLoaded by remember { mutableStateOf(false) }
+    var videosHaveFocus by remember { mutableStateOf(false) }
     val firstVideoFocus = remember { FocusRequester() }
+    val selectedChannelFocus = remember { FocusRequester() }
+    val openChannelFocus = remember { FocusRequester() }
     val channelListState = rememberLazyListState()
-    BackHandler(enabled = !showChannelList) { showChannelList = true }
+    BackHandler(enabled = videosHaveFocus) { runCatching { selectedChannelFocus.requestFocus() } }
     LaunchedEffect(scrollToTopTick) {
-        if (scrollToTopTick > 0 && showChannelList) {
+        if (scrollToTopTick > 0) {
             channelListState.scrollToItem(0)
             delay(80)
             firstFocus?.let { runCatching { it.requestFocus() } }
         }
     }
-    LaunchedEffect(showChannelList, preview.items) {
-        if (showChannelList) {
-            if (firstFocus != null) {
-                delay(80)
-                runCatching { firstFocus.requestFocus() }
-            }
-        } else if (preview.items.isNotEmpty()) {
+    LaunchedEffect(focusVideosWhenLoaded, preview.items) {
+        if (focusVideosWhenLoaded && preview.items.isNotEmpty()) {
             delay(80)
-            runCatching { firstVideoFocus.requestFocus() }
+            if (firstVideoFocus.tryRequestFocus()) focusVideosWhenLoaded = false
         }
     }
+    val pickChannel = { channel: YtItem ->
+        selectedChannel = channel
+        focusVideosWhenLoaded = true
+        viewModel.previewChannel(channel)
+    }
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        if (showChannelList) {
         LazyColumn(state = channelListState, modifier = Modifier.width(300.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             itemsIndexed(state.grid) { i, channel ->
                 var focused by remember { mutableStateOf(false) }
@@ -352,10 +354,12 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                         }
                     }
                 }
+                val isSelected = selectedChannel?.let { (it.channelId ?: it.title) == (channel.channelId ?: channel.title) } == true
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .then(if (i == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
+                        .then(if (isSelected) Modifier.focusRequester(selectedChannelFocus) else Modifier)
                         .clip(RoundedCornerShape(10.dp))
                         .border(if (focused) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(10.dp))
                         .onFocusChanged {
@@ -378,23 +382,15 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                                     }
                                 }
                                 KeyEventType.KeyUp -> {
-                                    if (held && !longFired) {
-                                        selectedChannel = channel.title
-                                        showChannelList = false
-                                        viewModel.previewChannel(channel)
-                                    }
+                                    if (held && !longFired) pickChannel(channel)
                                     held = false
                                     longFired = false
                                 }
                             }
                             true
                         }
-                        .clickable {
-                            selectedChannel = channel.title
-                            showChannelList = false
-                            viewModel.previewChannel(channel)
-                        }
-                        .background(if (selectedChannel == channel.title) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
+                        .clickable { pickChannel(channel) }
+                        .background(if (isSelected) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -415,19 +411,25 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
                 }
             }
         }
-        }
-        Column(Modifier.weight(1f).fillMaxHeight()) {
-            if (!showChannelList) {
+        Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { videosHaveFocus = it.hasFocus }) {
+            // The picked channel's name, and a button that opens its full page (tabs, playlists, everything).
+            selectedChannel?.let { channel ->
                 Row(
-                    modifier = Modifier
-                        .padding(bottom = 10.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(CardBg)
-                        .clickable { showChannelList = true }
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    Modifier.padding(start = FOCUS_ROOM, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text(stringResource(R.string.onetube_channels_back), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        channel.title,
+                        style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+                        color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    TabChip(stringResource(R.string.onetube_open_full_channel), selected = false, focusRequester = openChannelFocus) {
+                        viewModel.open(channel)
+                    }
                 }
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -445,16 +447,17 @@ private fun ChannelsSplit(state: YtUiState, viewModel: YouTubeViewModel, onPlay:
             }
             val previewCardWidth = rememberNuTubeCardWidth(0.dp)
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+            val previewColumns = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, previewCardWidth)
             LazyVerticalGrid(
                 state = gridState,
-                columns = nuTubeGridCells(nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, previewCardWidth), previewCardWidth),
+                columns = nuTubeGridCells(previewColumns, previewCardWidth),
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(FOCUS_ROOM),
                 horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(preview.items) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == initialIndex, externalFocusRequester = if (index == initialIndex) firstVideoFocus else null, onInitialFocus = onInitialFocus, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, preview.items, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == initialIndex, upFocusRequester = if (index < previewColumns && selectedChannel != null) openChannelFocus else null, externalFocusRequester = if (index == initialIndex) firstVideoFocus else null, onInitialFocus = onInitialFocus, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, preview.items, onPlay) }
                 }
             }
             }

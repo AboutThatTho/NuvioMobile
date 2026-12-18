@@ -373,6 +373,7 @@ internal fun YouTubeSettingsContent(
                 onClick = { reordering = true }
             )
             if (reordering) {
+                // A Nuvio dialog over the page, not rows in the middle of the scrolling settings.
                 TabOrderEditor(
                     order = tabOrder,
                     hidden = hiddenTabs,
@@ -383,14 +384,12 @@ internal fun YouTubeSettingsContent(
                     onDone = { reordering = false }
                 )
             }
-            if (!reordering) {
-                SettingsActionRow(
-                    title = stringResource(R.string.onetube_settings_shown_tabs),
-                    subtitle = stringResource(R.string.onetube_settings_pick_which_tabs_show_along_the_top),
-                    value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
-                    onClick = { pickingTabs = true }
-                )
-            }
+            SettingsActionRow(
+                title = stringResource(R.string.onetube_settings_shown_tabs),
+                subtitle = stringResource(R.string.onetube_settings_pick_which_tabs_show_along_the_top),
+                value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
+                onClick = { pickingTabs = true }
+            )
         }
 
         SettingsGroupCard(

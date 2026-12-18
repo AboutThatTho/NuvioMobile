@@ -36,7 +36,6 @@
     <string name="onetube_home_picked_sub">nuTube يملأه فقط بمجرد تسجيل الدخول. جرب البث المباشر أو الموسيقى أو الألعاب أعلاه، أو قم بتسجيل الدخول.</string>
     <string name="onetube_nothing_here">لا شيء هنا بعد</string>
     <string name="onetube_nothing_here_sub">nuTube لم يرسل هذه الصفحة. يمكن أن يكون مشغولاً للحظة.</string>
-    <string name="onetube_channels_back">← القنوات</string>
     <string name="onetube_choose_channel">اختر قناة واضغط على "موافق" لمشاهدة مقاطع الفيديو الخاصة بها</string>
     <string name="onetube_waiting_approval">في انتظار موافقتك عليه...</string>
     <string name="onetube_recent_searches">عمليات البحث الأخيرة</string>
