@@ -26,20 +26,16 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
@@ -116,7 +112,6 @@ fun Modifier.upToHomeTopBar(): Modifier = focusProperties {
 
 @Composable
 fun HomeTopBarHeader(
-    onNotificationsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
     /** Nuvio One's Downloads button: shown first in the bar when set; [downloadsFocusRequester] is its focus target. */
@@ -269,61 +264,6 @@ fun HomeTopBarHeader(
             }
         }
 
-        // Notifications Button
-        Surface(
-            onClick = onNotificationsClick,
-            modifier = Modifier
-                .height(36.dp)
-                .wrapContentWidth(),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = Color.Black.copy(alpha = 0.35f),
-                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    pressedContainerColor = NuvioTheme.colors.FocusBackground
-            ),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-            border = ClickableSurfaceDefaults.border(
-                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
-            )
-        ) {
-            Row(
-                modifier = Modifier
-                    .wrapContentWidth()
-                    .fillMaxHeight()
-                    .padding(horizontal = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Notifications,
-                    contentDescription = stringResource(R.string.top_bar_notifications),
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp)
-                )
-                if (notificationCount > 0) {
-                    Box(
-                        modifier = Modifier
-                            .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
-                            .clip(CircleShape)
-                            .background(NuvioTheme.colors.Secondary)
-                            .padding(horizontal = 5.dp, vertical = 1.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = if (notificationCount > 99) "99+" else notificationCount.toString(),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp,
-                                lineHeight = 11.sp
-                            ),
-                            color = NuvioTheme.colors.OnSecondary
-                        )
-                    }
-                }
-            }
-        }
-
         // Settings Button
         Surface(
             onClick = onSettingsClick,
@@ -350,6 +290,17 @@ fun HomeTopBarHeader(
                     tint = Color.White,
                     modifier = Modifier.size(18.dp)
                 )
+                // Notifications live in the gear panel now: a dot says some are waiting there.
+                if (notificationCount > 0) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(NuvioTheme.spacing.xs)
+                            .size(NuvioTheme.spacing.sm)
+                            .clip(CircleShape)
+                            .background(NuvioTheme.colors.Secondary)
+                    )
+                }
             }
         }
 
@@ -357,7 +308,12 @@ fun HomeTopBarHeader(
         // (up to WEATHER_OVERHANG), so it doesn't push the row left. Only a reading wider than that moves the row,
         // and only by the extra. Both sit a little tighter to Settings (drawn shifted, so nothing else moves), which
         // also keeps the weather further from the screen's edge.
-        ClockWithWeather(Modifier.offset(x = -CLOCK_PULL))
+        val hidden = rememberHiddenClockSpots()
+        val showClock = LauncherClockVisibility.Spot.HOME_CLOCK !in hidden
+        val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in hidden
+        if (showClock || showWeather) ClockWithWeather(showClock, showWeather, Modifier.offset(x = -CLOCK_PULL))
+        // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
+        if (showWeather || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
     }
 }
 
@@ -367,24 +323,26 @@ private val CLOCK_PULL = 6.dp
 private val WEATHER_OVERHANG = 40.dp
 
 @Composable
-private fun ClockWithWeather(modifier: Modifier = Modifier) {
+private fun ClockWithWeather(showClock: Boolean, showWeather: Boolean, modifier: Modifier = Modifier) {
     androidx.compose.ui.layout.Layout(
         modifier = modifier,
         content = {
-            HomeTopBarClock()
-            HomeTopBarWeather()
+            if (showClock) HomeTopBarClock()
+            if (showWeather) HomeTopBarWeather()
         }
     ) { measurables, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        val clock = measurables[0].measure(loose)
-        val weather = measurables.getOrNull(1)?.measure(loose)
-        val gap = WEATHER_GAP.roundToPx()
+        // The weather draws nothing until it has a reading, so it may be missing from the list.
+        val clock = if (showClock) measurables.getOrNull(0)?.measure(loose) else null
+        val weather = measurables.getOrNull(if (showClock) 1 else 0)?.measure(loose)
+        val gap = if (clock != null) WEATHER_GAP.roundToPx() else 0
         val reach = if (weather == null || weather.width == 0) 0 else gap + weather.width
         val extra = (reach - WEATHER_OVERHANG.roundToPx()).coerceAtLeast(0)
-        val height = maxOf(clock.height, weather?.height ?: 0)
-        layout(clock.width + extra, height) {
-            clock.place(0, (height - clock.height) / 2)
-            weather?.place(clock.width + gap, (height - weather.height) / 2)
+        val clockWidth = clock?.width ?: 0
+        val height = maxOf(clock?.height ?: 0, weather?.height ?: 0)
+        layout(clockWidth + extra, height) {
+            clock?.place(0, (height - clock.height) / 2)
+            weather?.place(clockWidth + gap, (height - weather.height) / 2)
         }
     }
 }
@@ -393,6 +351,10 @@ private fun ClockWithWeather(modifier: Modifier = Modifier) {
 /** The screensaver's clock, top right and kept small (Google TV's style): the time, then the date and weather on one line. */
 @Composable
 internal fun ScreensaverClock(modifier: Modifier = Modifier) {
+    val hidden = rememberHiddenClockSpots()
+    val showClock = LauncherClockVisibility.Spot.AMBIENT_CLOCK !in hidden
+    val showWeather = LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden
+    if (!showClock && !showWeather) return
     val context = LocalContext.current
     val clockMode by LauncherClockFormat.mode.collectAsState()
     val time by produceState(initialValue = formatClock(context), clockMode) {
@@ -414,7 +376,7 @@ internal fun ScreensaverClock(modifier: Modifier = Modifier) {
     val digits = marker?.let { time.replace(it, "").trim() } ?: time
     val markerFirst = marker != null && time.trimStart().startsWith(marker)
     androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (showClock) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val amPm: @Composable () -> Unit = {
                 if (marker != null) Text(marker, color = Color.White, maxLines = 1, style = androidx.compose.ui.text.TextStyle(fontSize = 20.sp, shadow = shadow))
             }
@@ -426,9 +388,9 @@ internal fun ScreensaverClock(modifier: Modifier = Modifier) {
             if (!markerFirst) amPm()
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(date, color = dim, style = line)
-            HomeWeather.now.collectAsState().value?.let { weather ->
-                Box(Modifier.width(1.dp).height(14.dp).background(Color.White.copy(alpha = 0.35f)))
+            if (showClock) Text(date, color = dim, style = line)
+            (if (showWeather) HomeWeather.now.collectAsState().value else null)?.let { weather ->
+                if (showClock) Box(Modifier.width(1.dp).height(14.dp).background(Color.White.copy(alpha = 0.35f)))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(weather.icon, contentDescription = null, tint = dim, modifier = Modifier.size(16.dp))
                     Text("${weather.degrees}°", color = dim, style = line)

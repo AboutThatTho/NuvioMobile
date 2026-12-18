@@ -14,7 +14,7 @@ Read these before grepping; grep only inside the package they point to.
 | Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` (stages; order set in `MainActivity` via `LauncherSetupGate`: sign-in first); QR first screen `PhoneSetupWelcome.kt` (phone signs in first: `SetupPhoneSignIn.kt`), its `PreflightChecklist.kt`; TV-step fallback `SetupComputerSteps.kt`; end `SetupSuggestions.kt`, then `SetupFinish.kt` (optimize now or at standby: `core/launcher/LauncherIdleCompile.kt`); launcher tools in Settings `settings/LauncherDeviceTools.kt` |
 | Apps row, tiles, icon packs, backdrop | `ui/screens/home/ModernAppsRow.kt`, `AppsRowBackdrop.kt`; `core/apps/*`; `ui/components/InstalledAppCard*` |
 | Apps page | `ui/screens/apps/AppsScreen.kt` |
-| Top bar clock, weather, bell, gear panel | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `NotificationsDrawer.kt`; wiring `LauncherHomeOverlays.kt` |
+| Top bar clock, weather, gear panel and its notifications | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `HomeNotifications.kt` (the panel's Notifications section); clock and weather on/off `LauncherClockVisibility.kt`, in Settings `settings/LauncherClockWeatherSettings.kt`; wiring `LauncherHomeOverlays.kt` |
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
 | Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` |
 | Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainSidebarLegacy.kt` (`LegacySidebarButton`), `MainSidebarModern.kt`, `MainSidebarParts.kt`, `ModernSidebarBlurPanel.kt` |
@@ -131,7 +131,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |
 | `ui/theme/` | Tokens, colours, type |
 | `ui/components/` | Shared composables (cards, rows, sidebar); `InstalledApp*`, `AppIconChoiceDialog`, `AppMoveMode`, `NuvioMenu` **(L)** |
-| `ui/screens/home/` | Home (Modern/Classic/Grid layouts, `HomeViewModel*`); **(L)**: `ModernAppsRow`, `AppsRowBackdrop`, `HomeTopBar*`, `HomeSettingsDrawer`, `HomeQuickSettings`, `LauncherHomeOverlays`, `NotificationsDrawer`, `LauncherRowStartKeeper` |
+| `ui/screens/home/` | Home (Modern/Classic/Grid layouts, `HomeViewModel*`); **(L)**: `ModernAppsRow`, `AppsRowBackdrop`, `HomeTopBar*`, `HomeSettingsDrawer`, `HomeQuickSettings`, `HomeNotifications`, `LauncherClockVisibility`, `LauncherHomeOverlays`, `LauncherRowStartKeeper` |
 | `ui/screens/player/` | Player UI and runtime (`PlayerScreen`, `PlayerRuntimeController*`); `audiosync/` (speech-based subtitle sync), `autosync/` |
 | `ui/screens/settings/` | All settings pages (`SettingsScreen`, `SettingsCatalog`); **(L)**: `DefaultLauncherSettingsContent`, `ButtonMapper*`, `IconPack*`, `AppTileStyleDialog`, `LauncherDeviceTools` |
 | `ui/screens/apps/` **(L)**, `ui/screens/setup/` **(L)** | Apps page; setup wizard and `LauncherHostCompose` |

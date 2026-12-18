@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
@@ -158,23 +160,26 @@ internal fun HomeQuickSettingsPanel(
             now = System.currentTimeMillis()
         }
     }
+    // Home's weather switch (Settings → Launcher) covers the weather here too.
+    val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in rememberHiddenClockSpots()
     val timeText = remember(now) { formatQuickSettingsTime(context, now) }
     val dateText = remember(now) { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(now)) }
     val audioOutput = remember(now) { activeAudioOutputName(context) }
     val googleHomePanel = remember { googleHomePanelIntent(context) }
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
-    Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
+    Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the date (the same reading as under Home's clock).
                 // A thin divider and the weather in the clock's white keep it a separate item from the date.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
-                    if (HomeWeather.now.collectAsState().value != null) {
+                    if (showWeather && HomeWeather.now.collectAsState().value != null) {
                         Box(Modifier.width(1.dp).height(16.dp).background(NuvioTheme.colors.TextSecondary.copy(alpha = 0.35f)))
                     }
-                    HomeWeatherInline()
+                    if (showWeather) HomeWeatherInline()
                 }
                 Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
             }
@@ -241,6 +246,7 @@ internal fun HomeQuickSettingsPanel(
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
+        QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
     }
 }
 
