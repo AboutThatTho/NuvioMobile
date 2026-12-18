@@ -572,7 +572,8 @@ internal fun GuideGrid(
         pending = null
     }
     // Start with now a little in from the left, and focus where you were, else the channel playing.
-    val nowOffsetPx = with(density) { (((now - from) / 60_000f * DP_PER_MIN).dp - 60.dp).coerceAtLeast(0.dp).roundToPx() }
+    val noGuide = programs.isEmpty()
+    val nowOffsetPx = with(density) { (((now / 1_800_000L) * 1_800_000L - from) / 60_000f * DP_PER_MIN).dp.coerceAtLeast(0.dp).roundToPx() }
     LaunchedEffect(channels) {
         hScroll.scrollTo(nowOffsetPx)
         val k = focusKey ?: playingKey ?: LiveRepository.lastChannelKey()
@@ -630,12 +631,12 @@ internal fun GuideGrid(
                     Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.05f)).padding(horizontal = 14.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    ThorText("No TV guide yet.  " + (guideNote ?: "Listings appear here once your guide loads."), 13.sp, LiveLook.Soft, lines = 2, modifier = Modifier.weight(1f))
+                    ThorText("No TV guide for these channels.  " + (guideNote ?: "Listings appear here once a guide loads."), 13.sp, LiveLook.Soft, lines = 2, modifier = Modifier.weight(1f))
                     if (onSetup != null) { Spacer(Modifier.width(12.dp)); NowChip("Add a guide", onSetup) }
                 }
             }
-            // The time scale: fixed while rows scroll vertically, moved with them sideways.
-            Row(Modifier.height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The time scale: fixed while rows scroll vertically, moved with them sideways. Without a guide, no timeline.
+            if (!noGuide) Row(Modifier.height(38.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.width(channelWidth)) { NowChip("Jump to now") { jumpToNow() } }
                 Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll, enabled = false)) {
                     Box(Modifier.width(totalWidth).fillMaxHeight()) {
@@ -667,7 +668,7 @@ internal fun GuideGrid(
                     Row(Modifier.height(ROW_H), verticalAlignment = Alignment.CenterVertically) {
                         ChannelCell(c, playingKey == c.key, channelWidth)
                         GuideRow(
-                            c, programs[c.key].orEmpty(), cellsFor(c), from, totalWidth, hScroll, now, reminders, req,
+                            c, programs[c.key].orEmpty(), cellsFor(c), from, totalWidth, hScroll, now, reminders, req, showNow = !noGuide,
                             onFocus = { cell ->
                                 focusKey = c.key
                                 focusStart = cell.startMs
@@ -737,6 +738,7 @@ private fun ChannelCell(c: LiveChannel, tuned: Boolean, width: Dp) {
         }
         Spacer(Modifier.width(10.dp))
         ThorText(c.title, 15.sp, if (tuned) LiveLook.Amber else Color.White, FontWeight.Bold, modifier = Modifier.weight(1f))
+        if (tuned) Spacer(Modifier.width(6.dp))
         if (tuned) Box(Modifier.size(width = 10.dp, height = 12.dp).background(Brush.verticalGradient(listOf(LiveLook.Amber, LiveLook.Coral))).semantics { contentDescription = "Playing" })
     }
 }
@@ -753,6 +755,7 @@ private fun GuideRow(
     now: Long,
     reminders: ReminderBook,
     req: (String) -> FocusRequester,
+    showNow: Boolean,
     onFocus: (GuideCell) -> Unit,
     onClick: (GuideCell) -> Unit,
 ) {
@@ -761,7 +764,7 @@ private fun GuideRow(
     Box(Modifier.fillMaxHeight().horizontalScroll(scroll)) {
         Box(Modifier.width(totalWidth).fillMaxHeight()) {
             // The now line runs under the listings, showing between the rows.
-            Box(Modifier.offset(x = ((now - from) / 60_000f * DP_PER_MIN).dp).width(2.dp).fillMaxHeight().background(LiveLook.Amber.copy(alpha = 0.9f)))
+            if (showNow) Box(Modifier.offset(x = ((now - from) / 60_000f * DP_PER_MIN).dp).width(2.dp).fillMaxHeight().background(LiveLook.Amber.copy(alpha = 0.9f)))
             cells.forEach { cell -> androidx.compose.runtime.key(cell.startMs) {
                 val p = list.getOrNull(cell.index)
                 val x = ((cell.startMs - from) / 60_000f * DP_PER_MIN).dp
@@ -799,7 +802,7 @@ private fun GuideRow(
                         .padding(start = 11.dp + inset, end = 11.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
-                    val text = p?.title ?: if (list.isEmpty()) (if (live) "${c.title}  ·  Live" else "") else "No listing"
+                    val text = p?.title ?: if (list.isEmpty()) (if (live) (if (showNow) "${c.title}  ·  Live" else "Live  ·  OK to watch") else "") else "No listing"
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ThorText(
                             text, 15.sp,
