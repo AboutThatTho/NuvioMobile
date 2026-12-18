@@ -14,6 +14,7 @@
     <string name="onetube_tab_hidden">%1$s (hidden)</string>
 
     <string name="onetube_search">Search</string>
+    <string name="onetube_voice_search">Voice Search</string>
     <string name="onetube_clear_search">Clear search</string>
 
     <string name="onetube_account">Account</string>

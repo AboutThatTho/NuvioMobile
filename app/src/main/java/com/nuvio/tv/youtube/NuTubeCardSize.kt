@@ -14,6 +14,9 @@ internal val CARD_PADDING = 8.dp
 /** Space a row or grid leaves around its cards, so the highlighted one can grow without being clipped. */
 internal val FOCUS_ROOM = 8.dp
 
+/** Where the highlighted card sits from the top of the feed: leaves its row title showing above it. */
+internal val ROW_TOP_INSET = 56.dp
+
 /** Space between two cards (their padding adds to it). */
 internal val CARD_GAP = 4.dp
 

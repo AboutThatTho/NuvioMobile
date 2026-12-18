@@ -16,6 +16,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.lazy.LazyListPrefetchStrategy
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -179,8 +183,25 @@ internal fun Content(
         }
 
         state.rows.isNotEmpty() -> {
-          val rowsState = rememberLazyListState()
-          val rowsScope = rememberCoroutineScope()
+          // As Home does: the next row's first cards are composed ahead, a few frames at a time, so a row arriving
+          // doesn't cost one long frame.
+          val rowsState = rememberLazyListState(prefetchStrategy = remember { LazyListPrefetchStrategy(nestedPrefetchItemCount = 2) })
+          // And as Home does: the focus itself brings the row you move to up under the header in one smooth scroll,
+          // instead of a second scroll animation started on top of it. Rows use the usual spec sideways.
+          val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
+          val rowTopInsetPx = with(LocalDensity.current) { ROW_TOP_INSET.toPx() }
+          val verticalBringIntoViewSpec = remember(defaultBringIntoViewSpec, rowTopInsetPx, rowsState) {
+              @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+              object : BringIntoViewSpec {
+                  override val scrollAnimationSpec = defaultBringIntoViewSpec.scrollAnimationSpec
+                  override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                      val distance = offset - rowTopInsetPx
+                      if (kotlin.math.abs(distance) < 1f) return 0f
+                      if (distance < 0f && !rowsState.canScrollBackward) return 0f
+                      return distance
+                  }
+              }
+          }
           LaunchedEffect(state.subTitle) {
               if (state.subTitle != null && state.rows.isNotEmpty()) rowsState.scrollToItem(0)
           }
@@ -215,6 +236,7 @@ internal fun Content(
                       }
                   }
           }
+          CompositionLocalProvider(LocalBringIntoViewSpec provides verticalBringIntoViewSpec) {
           LazyColumn(
               Modifier.fillMaxSize(),
               state = rowsState,
@@ -236,6 +258,7 @@ internal fun Content(
                         )
                     }
                     Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
+                        CompositionLocalProvider(LocalBringIntoViewSpec provides defaultBringIntoViewSpec) {
                         LazyRow(
                             state = rowState,
                             // Room for the highlighted card to grow without being clipped by the row.
@@ -250,7 +273,6 @@ internal fun Content(
                                     if (lastFocusedRow != rowIndex) {
                                         lastFocusedRow = rowIndex
                                         onFeedRowFocused(rowIndex)
-                                        rowsScope.launch { rowsState.animateScrollToItem(rowIndex) }
                                     }
                                     if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(rowIndex)
                                 }, onLongClick = { viewModel.openMenu(v) }) {
@@ -258,9 +280,11 @@ internal fun Content(
                                 }
                             }
                         }
+                        }
                     }
                 }
             }
+          }
           }
         }
 

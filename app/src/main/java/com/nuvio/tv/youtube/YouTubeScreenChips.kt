@@ -112,6 +112,7 @@ internal fun IconChip(
     label: String,
     focusRequester: FocusRequester? = null,
     downFocusRequester: FocusRequester? = null,
+    onFocusChange: ((Boolean) -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -119,7 +120,7 @@ internal fun IconChip(
         Modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
-            .onFocusChanged { focused = it.isFocused }
+            .onFocusChanged { focused = it.isFocused; onFocusChange?.invoke(it.isFocused) }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .chipFocusRing(focused, CircleShape)
             .size(44.dp)

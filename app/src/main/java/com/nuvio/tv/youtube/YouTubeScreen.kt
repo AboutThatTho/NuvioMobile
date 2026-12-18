@@ -42,6 +42,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -362,6 +363,21 @@ fun YouTubeScreen(
                         var boxFocused by remember { mutableStateOf(false) }
                         var boxHadFocus by remember { mutableStateOf(false) }
                         var textPlaced by remember { mutableStateOf(false) }
+                        // Moving across to the microphone is not leaving the search: the box closes only when focus
+                        // has settled somewhere else.
+                        var micFocused by remember { mutableStateOf(false) }
+                        var collapseCheck by remember { mutableIntStateOf(0) }
+                        LaunchedEffect(collapseCheck) {
+                            if (collapseCheck > 0) {
+                                delay(80)
+                                if (!micFocused && !boxFocused) searchExpanded = false
+                            }
+                        }
+                        val voiceSearch = rememberYouTubeVoiceSearch { spoken ->
+                            collapseSearch()
+                            collapseToSearchIcon = true
+                            viewModel.search(spoken)
+                        }
                         // The field gets a focus-lost callback as it enters composition. Only
                         // leave typing mode after it has actually held focus and then lost it.
                         var hadTextFocus by remember { mutableStateOf(false) }
@@ -413,7 +429,7 @@ fun YouTubeScreen(
                                         !(suggestionsOpen && suggestions.isNotEmpty())
                                     ) {
                                         searchEditing = false
-                                        searchExpanded = false
+                                        collapseCheck++
                                     }
                                     boxHadFocus = focusState.hasFocus
                                 }
@@ -473,7 +489,7 @@ fun YouTubeScreen(
                                                 // With no suggestion list to browse, the arrows have moved on to the
                                                 // page itself, so put the magnifier back instead of leaving the box open.
                                                 if (!(suggestionsOpen && suggestions.isNotEmpty())) {
-                                                    searchExpanded = false
+                                                    collapseCheck++
                                                 }
                                             }
                                         },
@@ -514,6 +530,16 @@ fun YouTubeScreen(
                                     }
                                 }
                             }
+                        }
+                        // The microphone, in its own circle beside the box (SmartTube's search page has the same).
+                        if (voiceSearch != null) {
+                            IconChip(
+                                Icons.Default.Mic,
+                                stringResource(R.string.onetube_voice_search),
+                                downFocusRequester = headerDownFocus,
+                                onFocusChange = { micFocused = it; if (!it) collapseCheck++ },
+                                onClick = voiceSearch
+                            )
                         }
                     }
                     IconChip(
