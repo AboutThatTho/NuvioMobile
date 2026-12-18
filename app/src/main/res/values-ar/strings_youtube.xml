@@ -13,7 +13,6 @@
     <string name="onetube_tab_channels">القنوات</string>
     <string name="onetube_tab_hidden">%1$s (مخفي)</string>
     <string name="onetube_search">بحث</string>
-    <string name="onetube_search_hint">البحث في nuTube</string>
     <string name="onetube_clear_search">مسح البحث</string>
     <string name="onetube_account">الحساب</string>
     <string name="onetube_sign_in">تسجيل الدخول</string>

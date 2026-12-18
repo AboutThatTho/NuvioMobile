@@ -13,7 +13,6 @@
     <string name="onetube_tab_channels">Chaînes</string>
     <string name="onetube_tab_hidden">%1$s (masqué)</string>
     <string name="onetube_search">Rechercher</string>
-    <string name="onetube_search_hint">Rechercher sur nuTube</string>
     <string name="onetube_clear_search">Effacer la recherche</string>
     <string name="onetube_account">Compte</string>
     <string name="onetube_sign_in">Se connecter</string>

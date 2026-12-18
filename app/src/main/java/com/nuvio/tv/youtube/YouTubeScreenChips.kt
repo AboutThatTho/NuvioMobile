@@ -99,7 +99,7 @@ internal fun TabChip(
                 focused -> NuvioTheme.colors.TextPrimary
                 else -> NuvioTheme.colors.TextSecondary
             },
-            fontSize = 16.sp,
+            style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
         )
     }

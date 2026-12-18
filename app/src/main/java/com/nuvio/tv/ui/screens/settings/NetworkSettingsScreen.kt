@@ -558,7 +558,7 @@ fun AdvancedSettingsContent(
                     checked = uiState.sentryEnabled,
                     onToggle = { showSentryDialog = true }
                 )
-                SettingsToggleRow(
+                if (com.nuvio.tv.data.repository.playbackReportsAvailable) SettingsToggleRow(
                     title = stringResource(R.string.advanced_playback_issue_reports),
                     subtitle = stringResource(R.string.advanced_playback_issue_reports_subtitle),
                     checked = uiState.playbackIssueReportsEnabled,

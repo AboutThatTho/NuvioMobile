@@ -18,10 +18,13 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
  */
 internal fun YouTubeViewModel.toRows(groups: List<MediaGroup>?): List<YtRow> =
     groups.orEmpty().map { YtRow(it.title.orEmpty(), toItems(it), it, it.nextPageKey != null) }.filter { it.items.isNotEmpty() }
-/** Home follows SmartTube's useful order; unknown rows keep their place after the known ones. */
+/**
+ * Home follows SmartTube's useful order; unknown rows keep their place after the known ones. YouTube's shelves of shows
+ * ("Recommended shows": every card a series of episodes) are left out (owner, Dec 17).
+ */
 internal fun YouTubeViewModel.orderedHomeRows(rows: List<YtRow>): List<YtRow> {
     val priority = listOf("recommended", "recently uploaded", "continue watching", "trending", "live", "music")
-    return rows.sortedBy { row ->
+    return rows.filterNot { row -> row.items.all { it.kind == YtKind.PLAYLIST } }.sortedBy { row ->
         val title = row.title.lowercase()
         priority.indexOfFirst { title.contains(it) }.let { if (it < 0) priority.size else it }
     }

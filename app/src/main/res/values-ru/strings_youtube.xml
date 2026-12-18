@@ -13,7 +13,6 @@
     <string name="onetube_tab_channels">Каналы</string>
     <string name="onetube_tab_hidden">%1$s (скрыто)</string>
     <string name="onetube_search">Поиск</string>
-    <string name="onetube_search_hint">Поиск в nuTube</string>
     <string name="onetube_clear_search">Очистить поиск</string>
     <string name="onetube_account">Аккаунт</string>
     <string name="onetube_sign_in">Войти</string>

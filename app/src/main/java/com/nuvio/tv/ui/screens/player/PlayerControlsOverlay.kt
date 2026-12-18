@@ -364,16 +364,16 @@ internal fun PlayerControlsOverlay(
                     ) {
                         // Order (owner, Dec 17): playlist previous/next, channel, like, dislike, comments, find similar, then the rest.
                         onYouTubePrevious?.let { previous ->
-                            ControlButton(Icons.Default.SkipPrevious, contentDescription = "Previous video", onClick = previous, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
+                            ControlButton(Icons.Default.SkipPrevious, contentDescription = stringResource(R.string.onetube_label_previous), onClick = previous, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
                         }
                         onYouTubeNext?.let { next ->
-                            ControlButton(Icons.Default.SkipNext, contentDescription = "Next video", onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
+                            ControlButton(Icons.Default.SkipNext, contentDescription = stringResource(R.string.onetube_label_next), onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
                         }
                         onYouTubeChannel?.let { channel ->
                             ControlButton(
                                 icon = Icons.Default.AccountCircle,
                                 avatarUrl = youtubeChannelImage,
-                                contentDescription = "Open channel",
+                                contentDescription = stringResource(R.string.onetube_label_channel),
                                 onClick = channel,
                                 // Hold OK hides the channel from the OneTube page (it moved here from the side menu).
                                 onLongClick = onYouTubeHideChannel,
@@ -383,7 +383,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeLike?.let { like ->
                             ControlButton(
                                 icon = Icons.Default.ThumbUp,
-                                contentDescription = if (youtubeLiked) "Remove like" else "Like",
+                                contentDescription = if (youtubeLiked) stringResource(R.string.onetube_label_unlike) else stringResource(R.string.onetube_label_like),
                                 onClick = like,
                                 focusRequester = youtubeActionsFocusRequester,
                                 downFocusRequester = youtubeDown,
@@ -394,7 +394,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeDislike?.let { dislike ->
                             ControlButton(
                                 icon = Icons.Default.ThumbDown,
-                                contentDescription = if (youtubeDisliked) "Remove dislike" else "Dislike",
+                                contentDescription = if (youtubeDisliked) stringResource(R.string.onetube_label_undislike) else stringResource(R.string.onetube_label_dislike),
                                 onClick = dislike,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer,
@@ -404,7 +404,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeComments?.let { comments ->
                             ControlButton(
                                 icon = Icons.Default.Forum,
-                                contentDescription = "Comments",
+                                contentDescription = stringResource(R.string.onetube_label_comments),
                                 onClick = comments,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer
@@ -412,7 +412,7 @@ internal fun PlayerControlsOverlay(
                         }
                         if (YouTubePageScrollUi.ENABLED) {
                             ControlButton(
-                                Icons.Default.Explore, contentDescription = "Chapters and recommendations",
+                                Icons.Default.Explore, contentDescription = stringResource(R.string.onetube_label_related),
                                 onClick = onShowYouTubeRecommendations,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer
@@ -421,7 +421,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeSubscribe?.let { subscribe ->
                             ControlButton(
                                 icon = if (youtubeSubscribed) Icons.Default.NotificationsActive else Icons.Default.PersonAdd,
-                                contentDescription = if (youtubeSubscribed) "Subscribed" else "Subscribe",
+                                contentDescription = if (youtubeSubscribed) stringResource(R.string.onetube_label_subscribed) else stringResource(R.string.onetube_label_subscribe),
                                 onClick = subscribe, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
@@ -462,7 +462,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeChat?.let { chat ->
                             ControlButton(
                                 icon = Icons.Default.Forum,
-                                contentDescription = if (youtubeChatOn) "Hide live chat" else "Show live chat",
+                                contentDescription = if (youtubeChatOn) stringResource(R.string.onetube_label_chat_hide) else stringResource(R.string.onetube_label_chat_show),
                                 onClick = chat, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
                                 contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White
                             )
@@ -472,7 +472,7 @@ internal fun PlayerControlsOverlay(
                             ControlButton(
                                 // Crossed-out eye while hidden; open eye when shown. Press again to toggle.
                                 icon = if (youtubeChannelHidden) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (youtubeChannelHidden) "Show this channel" else "Hide this channel",
+                                contentDescription = if (youtubeChannelHidden) stringResource(R.string.onetube_label_channel_show) else stringResource(R.string.onetube_label_channel_hide),
                                 onClick = hide,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer

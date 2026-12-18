@@ -35,7 +35,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import kotlinx.coroutines.launch
 import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -87,7 +90,6 @@ internal fun YouTubeSettingsContent(
 
     val scrollState = rememberScrollState()
     val scrollScope = androidx.compose.runtime.rememberCoroutineScope()
-    var accountHadFocus by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -97,13 +99,18 @@ internal fun YouTubeSettingsContent(
             subtitle = stringResource(R.string.onetube_settings_sign_in_to_see_your_subscriptions_and_watch)
         )
 
-        // The header has nothing to focus, so arriving in the first card scrolls back up to show it whole.
+        // The header and the signed-in account row can't take focus, so a move onto any row of the first card scrolls
+        // back to the top to show them (the card fits the screen).
         SettingsGroupCard(
             title = stringResource(R.string.onetube_settings_account),
-            modifier = Modifier.onFocusChanged {
-                if (it.hasFocus && !accountHadFocus) scrollScope.launch { scrollState.animateScrollTo(0) }
-                accountHadFocus = it.hasFocus
-            }
+            modifier = Modifier
+                .onFocusEvent { if (it.hasFocus) scrollScope.launch { scrollState.animateScrollTo(0) } }
+                .onPreviewKeyEvent { event ->
+                    if (event.type == androidx.compose.ui.input.key.KeyEventType.KeyUp &&
+                        event.key == androidx.compose.ui.input.key.Key.DirectionUp
+                    ) scrollScope.launch { scrollState.animateScrollTo(0) }
+                    false
+                }
         ) {
             val first = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
             when {

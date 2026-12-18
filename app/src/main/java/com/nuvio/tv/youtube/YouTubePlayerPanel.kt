@@ -14,6 +14,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -82,6 +83,8 @@ private class PanelEntry(
     val titleLines: Int = 2,
     val thumbnail: String? = null,
     val extraDetail: String? = null,
+    /** A comment's author and time: shown small above [title], in the compact comment style. */
+    val author: String? = null,
     /** Holding OK on the row, when it has something to do for that. */
     val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit = {}
@@ -216,6 +219,7 @@ fun BoxScope.YouTubePlayerPanel(
                     RecommendationsContent(
                         title = info?.title.orEmpty(),
                         chapters = info?.chapters.orEmpty(),
+                        chapterThumbnails = info?.chapterThumbnails.orEmpty(),
                         related = state.related,
                         loading = state.loading || state.relatedLoading,
                         firstItemFocusRequester = firstItemFocus,
@@ -233,7 +237,7 @@ fun BoxScope.YouTubePlayerPanel(
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize().padding(NuvioTheme.spacing.xl), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            Column(Modifier.fillMaxSize().padding(NuvioTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 val info = state.info
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
@@ -257,9 +261,6 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.PLAYLISTS -> state.playlists == null
                 PanelMode.COMMENTS -> state.commentsLoading && state.comments.isEmpty()
                 PanelMode.REPLIES -> state.repliesLoading && state.replies.isEmpty()
-            }
-            if (busy) {
-                Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { LoadingIndicator() }
             }
 
             val entries: List<PanelEntry> = when (mode) {
@@ -294,12 +295,13 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.COMMENTS -> state.comments.map { c ->
                     PanelEntry(
                         title = c.text,
+                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
                         detail = listOfNotNull(
                             "Liked  ✓".takeIf { c.liked },
-                            c.author, c.published, c.likes?.let { "$it likes" },
+                            c.likes?.let { "$it likes" },
                             c.replyCount?.let { if (c.replyKey == null) null else if (it.any { ch -> ch.isLetter() }) it else "$it replies" }
                         ).joinToString("  ·  "),
-                        titleLines = 6,
+                        titleLines = 5,
                         // Hold OK to like a comment (or take the like back), the way SmartTube does.
                         onLongClick = { viewModel.toggleCommentLike(c) },
                         onClick = {
@@ -316,12 +318,16 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.REPLIES -> state.replies.map { c ->
                     PanelEntry(
                         title = c.text,
-                        detail = listOfNotNull(c.author, c.published, c.likes?.let { "$it likes" }).joinToString("  ·  "),
-                        titleLines = 6
+                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
+                        detail = c.likes?.let { "$it likes" },
+                        titleLines = 5
                     )
                 }
             }
 
+            // The list, with its spinner and empty message laid over it: in the column above the list they pushed the
+            // sort bar down each time a page of comments started loading.
+            Box(Modifier.weight(1f).fillMaxWidth()) {
             if (!busy && entries.isEmpty()) {
                 Text(
                     when (mode) {
@@ -338,7 +344,7 @@ fun BoxScope.YouTubePlayerPanel(
             key(mode) {
                 NavigableList(
                     entries = entries,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxSize(),
                     startAt = if (mode == PanelMode.COMMENTS) commentsIndex else 0,
                     onSelectedChange = { if (mode == PanelMode.COMMENTS) commentsIndex = it },
                     header = if (mode == PanelMode.COMMENTS) {
@@ -360,6 +366,8 @@ fun BoxScope.YouTubePlayerPanel(
                     }
                 )
             }
+            if (busy) Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
+            }
 
             state.message?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.Warning)
@@ -379,6 +387,7 @@ fun BoxScope.YouTubePlayerPanel(
 private fun RecommendationsContent(
     title: String,
     chapters: List<Pair<String, Long>>,
+    chapterThumbnails: Map<Long, String>,
     related: List<YtItem>,
     loading: Boolean,
     firstItemFocusRequester: FocusRequester,
@@ -410,13 +419,14 @@ private fun RecommendationsContent(
                     Text(stringResource(R.string.onetube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
                 }
                 item {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(chapters.size) { index ->
                             val (chapterTitle, startMs) = chapters[index]
                             RecommendationCard(
                                 title = chapterTitle,
-                                detail = formatChapterTime(startMs),
-                                thumbnail = null,
+                                detail = "",
+                                badge = formatChapterTime(startMs),
+                                thumbnail = chapterThumbnails[startMs],
                                 focusRequester = if (index == 0) firstItemFocusRequester else null,
                                 upFocusRequester = if (index == 0) firstItemUpFocusRequester else null,
                                 onUpFromTop = onUpFromTop,
@@ -436,7 +446,7 @@ private fun RecommendationsContent(
                 item { Text(stringResource(R.string.onetube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else {
                 item {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(related.size) { index ->
                             val item = related[index]
                             val focusRequester = if (chapters.isEmpty() && index == 0) firstItemFocusRequester else null
@@ -452,7 +462,8 @@ private fun RecommendationsContent(
                             } else {
                                 RecommendationCard(
                                     title = item.title,
-                                    detail = listOfNotNull(item.author, item.badge).joinToString(" · "),
+                                    detail = item.author.orEmpty(),
+                                    badge = item.badge,
                                     thumbnail = item.thumbnail,
                                     focusRequester = focusRequester,
                                     upFocusRequester = upFocusRequester,
@@ -473,6 +484,8 @@ private fun RecommendationCard(
     title: String,
     detail: String,
     thumbnail: String?,
+    /** The duration (or a chapter's start), drawn on the thumbnail. */
+    badge: String? = null,
     focusRequester: FocusRequester?,
     upFocusRequester: FocusRequester? = null,
     onUpFromTop: () -> Unit = {},
@@ -512,7 +525,7 @@ private fun RecommendationCard(
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(92.dp)
+                .aspectRatio(16f / 9f)
                 .background(NuvioTheme.colors.SurfaceVariant)
         ) {
             if (!thumbnail.isNullOrBlank()) {
@@ -523,20 +536,24 @@ private fun RecommendationCard(
                     modifier = Modifier.fillMaxSize()
                 )
             }
-            if (detail.matches(Regex("\\d+:\\d{2}(:\\d{2})?"))) {
+            if (!badge.isNullOrBlank()) {
                 Text(
-                    detail,
-                    color = Color.White,
-                    fontSize = 12.sp,
-                    modifier = Modifier.align(Alignment.BottomEnd).background(Color.Black.copy(alpha = 0.8f)).padding(horizontal = 6.dp, vertical = 2.dp)
+                    badge,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(6.dp)
+                        .clip(RoundedCornerShape(NuvioTheme.radii.sm))
+                        .background(NuvioTheme.colors.Background.copy(alpha = 0.8f))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (detail.isNotBlank() && !detail.matches(Regex("\\d+:\\d{2}(:\\d{2})?"))) {
-                Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+        // Two title lines and a detail line on every card, so a row's cards are all the same height.
+        Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium, color = TextMain, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -616,6 +633,9 @@ private fun ChannelRecommendationCard(
         }
     }
 }
+
+/** Room around a row of cards, so the highlighted one can grow without its edges being cut off by the row. */
+private val CARD_ROW_ROOM = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
 
 private fun formatChapterTime(timeMs: Long): String {
     val totalSeconds = (timeMs / 1000L).coerceAtLeast(0L)
@@ -754,10 +774,14 @@ private fun NavigableList(
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.author != null) 2.dp else 8.dp)
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
+                if (entry.author != null) {
+                    CommentRow(entry, isSelected)
+                    return@itemsIndexed
+                }
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -795,6 +819,26 @@ private fun NavigableList(
                     }
                 }
             }
+        }
+    }
+}
+
+/** A comment as SmartTube lists it: no card, just the author and time, the text, then likes and replies. */
+@Composable
+private fun CommentRow(entry: PanelEntry, selected: Boolean) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RowShape)
+            .background(if (selected) RowFocusedBg else Color.Transparent)
+            .border(focusBorder(selected), RowShape)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Text(entry.author.orEmpty(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(entry.title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
+        if (!entry.detail.isNullOrBlank()) {
+            Text(entry.detail, style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1)
         }
     }
 }

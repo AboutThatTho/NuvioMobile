@@ -65,27 +65,46 @@ internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
     }
 }
 
+/**
+ * Search suggestions (or, before you type, your recent searches) as a row of tags under the search box, as SmartTube
+ * shows them; the page stays visible below. Up goes back to the box, Down to the page.
+ */
 @Composable
-internal fun SuggestionList(
+internal fun SuggestionRow(
     items: List<String>,
     recent: Boolean,
     first: FocusRequester,
+    upFocusRequester: FocusRequester?,
+    downFocusRequester: FocusRequester?,
     onPick: (String) -> Unit,
     onClearHistory: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // A long history (or a long list of suggestions) scrolls instead of running off the bottom of the screen.
-    Column(modifier.width(520.dp).padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(if (recent) stringResource(R.string.onetube_recent_searches) else stringResource(R.string.onetube_suggestions), style = androidx.tv.material3.MaterialTheme.typography.labelMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
-        androidx.compose.foundation.lazy.LazyColumn(
-            Modifier.weight(1f, fill = false),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
+    Column(modifier.padding(start = CARD_EDGE - CHIP_FOCUS_GAP, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            if (recent) stringResource(R.string.onetube_recent_searches) else stringResource(R.string.onetube_suggestions),
+            style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+            color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
+            modifier = Modifier.padding(start = CHIP_FOCUS_GAP)
+        )
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             itemsIndexed(items) { i, text ->
-                com.nuvio.tv.ui.components.NuvioMenuRow(text, onClick = { onPick(text) }, modifier = if (i == 0) Modifier.focusRequester(first) else Modifier)
+                TabChip(
+                    text,
+                    selected = false,
+                    focusRequester = if (i == 0) first else null,
+                    upFocusRequester = upFocusRequester,
+                    downFocusRequester = downFocusRequester
+                ) { onPick(text) }
             }
             if (recent) item {
-                com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(R.string.onetube_clear_search_history), onClick = onClearHistory)
+                TabChip(
+                    stringResource(R.string.onetube_clear_search_history),
+                    selected = false,
+                    upFocusRequester = upFocusRequester,
+                    downFocusRequester = downFocusRequester,
+                    onClick = onClearHistory
+                )
             }
         }
     }

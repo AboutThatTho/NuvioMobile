@@ -13,7 +13,6 @@
     <string name="onetube_tab_channels">Kanallar</string>
     <string name="onetube_tab_hidden">%1$s (gizli)</string>
     <string name="onetube_search">Ara</string>
-    <string name="onetube_search_hint">nuTube\'da ara</string>
     <string name="onetube_clear_search">Aramayı temizle</string>
     <string name="onetube_account">Hesap</string>
     <string name="onetube_sign_in">Oturum aç</string>

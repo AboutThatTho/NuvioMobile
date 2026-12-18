@@ -13,7 +13,6 @@
     <string name="onetube_tab_channels">Kanały</string>
     <string name="onetube_tab_hidden">%1$s (ukryte)</string>
     <string name="onetube_search">Szukaj</string>
-    <string name="onetube_search_hint">Szukaj w nuTube</string>
     <string name="onetube_clear_search">Wyczyść wyszukiwanie</string>
     <string name="onetube_account">Konto</string>
     <string name="onetube_sign_in">Zaloguj się</string>

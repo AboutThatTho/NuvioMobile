@@ -48,6 +48,8 @@ data class YtVideoInfo(
     val liveChatKey: String?,
     /** The video's chapters, as (title, start in ms). */
     val chapters: List<Pair<String, Long>>,
+    /** Each chapter's picture, by its start in ms. */
+    val chapterThumbnails: Map<Long, String> = emptyMap(),
     /** A live broadcast. */
     val isLive: Boolean = false
 )
@@ -204,6 +206,7 @@ class YouTubePlayerViewModel @Inject constructor(
             newestCommentsKey = m.newestCommentsKey,
             liveChatKey = m.liveChatKey?.takeIf { it.isNotBlank() },
             chapters = m.chapters.orEmpty().mapNotNull { c -> c.title?.takeIf { it.isNotBlank() }?.let { it to c.startTimeMs } },
+            chapterThumbnails = m.chapters.orEmpty().mapNotNull { c -> c.cardImageUrl?.takeIf { it.isNotBlank() }?.let { c.startTimeMs to it } }.toMap(),
             isLive = m.isLive
         )
     }

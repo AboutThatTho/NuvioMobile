@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -236,6 +237,8 @@ internal fun ControlButton(
     var longPressJob by remember { mutableStateOf<Job?>(null) }
     var longPressFired by remember { mutableStateOf(false) }
 
+    // The highlighted button says what it does in a small label underneath, which takes no room in the row.
+    Box(contentAlignment = Alignment.BottomCenter) {
     IconButton(
         onClick = onClick,
         enabled = enabled,
@@ -349,6 +352,24 @@ internal fun ControlButton(
                 modifier = Modifier.size(28.dp)
             )
         }
+    }
+    if (isFocused && contentDescription.isNotBlank()) {
+        val labelGap = NuvioTheme.spacing.xs
+        Text(
+            contentDescription,
+            style = MaterialTheme.typography.labelSmall,
+            color = NuvioTheme.colors.TextPrimary,
+            maxLines = 1,
+            modifier = Modifier
+                .layout { measurable, _ ->
+                    val label = measurable.measure(androidx.compose.ui.unit.Constraints())
+                    layout(0, 0) { label.place(-label.width / 2, labelGap.roundToPx()) }
+                }
+                .clip(CircleShape)
+                .background(NuvioTheme.colors.Background.copy(alpha = 0.7f))
+                .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xxs)
+        )
+    }
     }
 }
 

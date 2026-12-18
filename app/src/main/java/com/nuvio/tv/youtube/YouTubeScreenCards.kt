@@ -234,29 +234,20 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp, top = 10.dp, bottom = 2.dp)) {
-            // Two lines kept for the title on every card, so the rows line up.
+            // Home's card text styles. Two lines kept for the title on every card, so the rows line up.
             Text(
                 item.title,
+                style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
                 color = NuvioTheme.colors.TextPrimary,
-                fontSize = 15.sp,
-                lineHeight = 20.sp,
-                fontWeight = FontWeight.SemiBold,
                 minLines = 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             val (channelText, detailText) = remember(item) { cardInfoLines(item) }
-            if (!channelText.isNullOrBlank()) {
-                Text(channelText, color = NuvioTheme.colors.TextSecondary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            } else {
-                // Keep the two-line info block even when the feed has no channel line.
-                Spacer(Modifier.height(16.dp))
-            }
-            if (detailText.isNotBlank()) {
-                Text(detailText, color = NuvioTheme.colors.TextSecondary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            } else {
-                Spacer(Modifier.height(16.dp))
-            }
+            val infoStyle = androidx.compose.material3.MaterialTheme.typography.labelMedium
+            // Both info lines keep their height when the feed leaves one out.
+            Text(channelText.orEmpty(), style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detailText, style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

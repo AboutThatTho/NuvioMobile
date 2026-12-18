@@ -100,7 +100,8 @@ internal fun Content(
     tabsFocus: FocusRequester? = null,
     firstCardFocus: FocusRequester? = null,
     feedScrollToTopTick: Int = 0,
-    onScrollPosition: (Int, Int) -> Unit = { _, _ -> }
+    /** The row of cards the remote just moved to (in a grid, the line), so the header can hide below the first. */
+    onFeedRowFocused: (Int) -> Unit = {}
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     // Cards are the size of Home's wide cards (Settings > Layout poster size), rows and grids alike; a phone fits two.
@@ -192,11 +193,6 @@ internal fun Content(
                   firstCardFocus?.let { runCatching { it.requestFocus() } }
               }
           }
-          LaunchedEffect(rowsState) {
-              snapshotFlow {
-                  rowsState.firstVisibleItemIndex to rowsState.firstVisibleItemScrollOffset
-              }.collect { (index, offset) -> onScrollPosition(index, offset) }
-          }
           val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
           // The next two rows' on-screen thumbnails, so moving down quickly finds them on the TV already.
           val prefetchContext = LocalContext.current
@@ -233,9 +229,8 @@ internal fun Content(
                     if (row.title.isNotBlank()) {
                         Text(
                             row.title,
-                            color = Color.White,
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.Bold,
+                            style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+                            color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                             modifier = Modifier.padding(start = CARD_EDGE)
                         )
                     }
@@ -253,6 +248,7 @@ internal fun Content(
                                     // every horizontal focus change within it.
                                     if (lastFocusedRow != rowIndex) {
                                         lastFocusedRow = rowIndex
+                                        onFeedRowFocused(rowIndex)
                                         rowsScope.launch { rowsState.animateScrollToItem(rowIndex) }
                                     }
                                     if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(rowIndex)
@@ -291,11 +287,6 @@ internal fun Content(
                     (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 8
                 }.collect { nearEnd -> if (nearEnd) viewModel.loadMore() }
             }
-            LaunchedEffect(gridState) {
-                snapshotFlow {
-                    gridState.firstVisibleItemIndex to gridState.firstVisibleItemScrollOffset
-                }.collect { (index, offset) -> onScrollPosition(index, offset) }
-            }
             // Shorts use the same 16:9 card as regular videos. As many cards as fit across; Up from the top line goes to the tabs.
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
             val gridColumnCount = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, cardWidth)
@@ -308,7 +299,7 @@ internal fun Content(
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(state.grid) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && index == targetGridIndex, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && index == targetGridIndex, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = { viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
                 }
             }
             }

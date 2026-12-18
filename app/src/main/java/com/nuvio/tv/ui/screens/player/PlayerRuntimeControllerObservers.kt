@@ -354,9 +354,9 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                     assSubtitleStyle = settings.assSubtitleStyle,
                     loadingOverlayEnabled = settings.loadingOverlayEnabled,
                     showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
-                    playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled,
+                    playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled && com.nuvio.tv.data.repository.playbackReportsAvailable,
                     showLoadingOverlay = shouldShowOverlay,
-                    loadingIssueReportVisible = if (settings.playbackIssueReportsEnabled) {
+                    loadingIssueReportVisible = if (settings.playbackIssueReportsEnabled && com.nuvio.tv.data.repository.playbackReportsAvailable) {
                         state.loadingIssueReportVisible
                     } else {
                         false

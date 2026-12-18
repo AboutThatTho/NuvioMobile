@@ -13,7 +13,6 @@
     <string name="onetube_tab_channels">Kanalen</string>
     <string name="onetube_tab_hidden">%1$s (verborgen)</string>
     <string name="onetube_search">Zoeken</string>
-    <string name="onetube_search_hint">Zoeken in nuTube</string>
     <string name="onetube_clear_search">Zoekopdracht wissen</string>
     <string name="onetube_account">Account</string>
     <string name="onetube_sign_in">Inloggen</string>
