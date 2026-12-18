@@ -1,10 +1,6 @@
 package com.liskovsoft.youtubeapi.app.potokennp2.generators
 
 import android.content.Context
-import android.hardware.display.DisplayManager
-import android.util.DisplayMetrics
-import android.view.Display
-import android.view.View
 import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -13,20 +9,15 @@ import android.webkit.WebView
 import androidx.annotation.MainThread
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
-import com.liskovsoft.googlecommon.common.helpers.ConnectionErrors
-import com.liskovsoft.googlecommon.common.helpers.DefaultHeaders
 import com.liskovsoft.sharedutils.mylogger.Log
 import com.liskovsoft.sharedutils.okhttp.OkHttpManager
 import com.liskovsoft.youtubeapi.app.potokennp2.core.BadWebViewException
 import com.liskovsoft.youtubeapi.app.potokennp2.core.PoTokenException
 import com.liskovsoft.youtubeapi.app.potokennp2.core.PoTokenGenerator
-import com.liskovsoft.youtubeapi.app.potokennp2.core.RendererGoneException
 import com.liskovsoft.youtubeapi.app.potokennp2.core.buildExceptionForJsError
-import com.liskovsoft.youtubeapi.app.potokennp2.misc.destroyBotGuard
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.evaluateJavascriptLegacy
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.hasThermalServiceBug
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.hasUsbServiceBug
-import com.liskovsoft.youtubeapi.app.potokennp2.misc.onRendererGone
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.parseDescrambledChallengeData
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.parseIntegrityTokenData
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.parseLooseJSON
@@ -47,28 +38,16 @@ import java.util.regex.Pattern
  */
 internal class TvPoTokenWebView4 private constructor(
     context: Context,
-    /**
-     * Got when it's needed, by GenerateIT: e.g. fetched meanwhile. Throws when there's none.
-     */
-    private val requestKey: () -> String,
+    private val requestKey: String,
     private val presetChallenge: String?,
     private val attClient: AppClient?,
     private var onInitDone: () -> Unit
 ) : PoTokenGenerator {
     private val webView = WebView(context)
     private val poTokenEmitters = mutableListOf<Pair<String, (String) -> Unit>>()
-    @Volatile
     var initError: Throwable? = null
     override var expirationMs: Long = -1
         private set
-    /**
-     * Its renderer died: the WebView can only be destroyed (see destroyBotGuard). Of the main thread, like close.
-     */
-    private var isRendererGone = false
-    /**
-     * Closed by an error, then by its owner: once
-     */
-    private var isClosed = false
 
     //region Initialization
     init {
@@ -80,8 +59,6 @@ internal class TvPoTokenWebView4 private constructor(
 
         webViewSettings.userAgentString = USER_AGENT
         webViewSettings.blockNetworkLoads = true // the WebView does not need internet access
-        // BotGuard sees a page that has its storage
-        webViewSettings.domStorageEnabled = true
 
         // so that we can run async functions and get back the result
         webView.addJavascriptInterface(this, JS_INTERFACE)
@@ -105,36 +82,6 @@ internal class TvPoTokenWebView4 private constructor(
                 return super.onConsoleMessage(m)
             }
         }
-
-        // Its renderer dying would take the app down with it (see onRendererGone)
-        webView.onRendererGone { didCrash ->
-            isRendererGone = true
-            Log.e(TAG, "The WebView's renderer is gone, crashed: %s", didCrash)
-
-            // What failed before stays the error: the renderer may have died of it
-            if (initError == null) onInitializationErrorCloseAndCancel(RendererGoneException(didCrash)) else close()
-        }
-
-        layOutAtScreenSize(context)
-    }
-
-    /**
-     * BotGuard reads the page's size: a WebView in no window, never laid out, has none (0x0). Laid out at the size of the screen, out of
-     * any window, its page has it and is visible (a phone with Android 13, WebView 158: "867 390 visible").
-     */
-    @MainThread
-    private fun layOutAtScreenSize(context: Context) {
-        val metrics = DisplayMetrics()
-        val display = (context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)?.getDisplay(Display.DEFAULT_DISPLAY)
-
-        // The whole screen, the system bars too: an application context's display metrics don't have them
-        if (display != null) display.getRealMetrics(metrics) else metrics.setTo(context.resources.displayMetrics)
-
-        webView.measure(
-            View.MeasureSpec.makeMeasureSpec(metrics.widthPixels, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(metrics.heightPixels, View.MeasureSpec.EXACTLY)
-        )
-        webView.layout(0, 0, metrics.widthPixels, metrics.heightPixels)
     }
 
     private fun setSafeBrowsingEnabled(settings: WebSettings, enabled: Boolean) {
@@ -178,10 +125,6 @@ internal class TvPoTokenWebView4 private constructor(
      */
     @JavascriptInterface
     fun downloadAndRunBotguard() {
-        keepInitError { downloadAndRunBotguardInt() }
-    }
-
-    private fun downloadAndRunBotguardInt() {
         Log.d(TAG, "downloadAndRunBotguard() called")
 
         // PATCH(unstem 2026-08): always mint from the homepage's
@@ -195,10 +138,6 @@ internal class TvPoTokenWebView4 private constructor(
             ?: getChallengeFromHomepage() ?: getLegacyChallengeData() ?: return
 
         runOnMainThread {
-//            // What BotGuard sees of the page
-//            webView.evaluateJavascriptLegacy("[innerWidth, innerHeight, document.visibilityState].join(' ')") {
-//                Log.d(TAG, "The page: %s", it)
-//            }
             webView.evaluateJavascriptLegacy(
                 """try {
                     if ($ytcfg)
@@ -324,37 +263,19 @@ internal class TvPoTokenWebView4 private constructor(
      */
     @JavascriptInterface
     fun onRunBotguardResult(botguardResponse: String) {
-        keepInitError { onRunBotguardResultInt(botguardResponse) }
-    }
-
-    private fun onRunBotguardResultInt(botguardResponse: String) {
         Log.d(TAG, "botguardResponse: $botguardResponse")
 
         // NOTE: both urls can be used to get botguard response.
         // The first on produces more reliable token (without 403 error) but may hang upon request.
         // "$BASE_URL/\$rpc/google.internal.waa.v1.Waa/GenerateIT"
         // "https://www.youtube.com/api/jnn/v1/GenerateIT"
-        val key = try {
-            requestKey()
-        } catch (e: Exception) {
-            onInitializationErrorCloseAndCancel(e)
-            return
-        }
-
         val responseBody = makeBotguardServiceRequest(
             "https://www.youtube.com/api/jnn/v1/GenerateIT",
-            "[ \"${key}\", \"$botguardResponse\" ]",
+            "[ \"${requestKey}\", \"$botguardResponse\" ]",
         ) ?: return
 
         Log.d(TAG, "GenerateIT response: $responseBody")
-        // Not one of [token, ttl, threshold]: BotGuard made the token wrong. It would be a "broken WebView" (see
-        // keepInitError), and the WebView isn't
-        val (integrityToken, expirationTimeInSeconds) = try {
-            parseIntegrityTokenData(responseBody)
-        } catch (e: PoTokenException) {
-            onInitializationErrorCloseAndCancel(e)
-            return
-        }
+        val (integrityToken, expirationTimeInSeconds) = parseIntegrityTokenData(responseBody)
 
         // MOD: backport Instant.now().plusSeconds
         // leave 10 minutes of margin just to be sure
@@ -388,11 +309,6 @@ internal class TvPoTokenWebView4 private constructor(
     //region Obtaining poTokens
     override fun generatePoToken(identifier: String): String {
         Log.d(TAG, "generatePoToken() called with identifier $identifier")
-
-        // Closed by an error since it was made (e.g. its renderer was killed between two videos): no token would come, its owner
-        // makes another generator
-        initError?.let { throw it }
-
         val latch = CountDownLatch(1)
         lateinit var pot: String
 
@@ -535,35 +451,12 @@ internal class TvPoTokenWebView4 private constructor(
     }
 
     /**
-     * What a method the page's script calls threw is the init error. Thrown back into the WebView, it was only "Error invoking
-     * downloadAndRunBotguard: Java exception was raised during method invocation" (FARAJV5R #60), whatever failed: e.g. a request
-     * that couldn't connect, which OkHttpManager throws with its IOException as the cause. An error told before (e.g. a response
-     * code) is kept: what failed after it followed from it.
-     */
-    private inline fun keepInitError(block: () -> Unit) {
-        try {
-            block()
-        } catch (e: Throwable) {
-            Log.e(TAG, "Initialization failed: $e")
-
-            if (initError == null) {
-                // A request that couldn't connect is the network's, not the WebView's: the variant isn't switched for it, and the
-                // fix of the video knows it. Anything else is told as before, with what failed as its cause.
-                onInitializationErrorCloseAndCancel(if (ConnectionErrors.isConnectionError(e)) e
-                    else BadWebViewException("${e::class.simpleName}: ${e.message}", e))
-            }
-        }
-    }
-
-    /**
      * Handles any error happening during initialization, releasing resources and sending the error
      * to [generatorEmitter].
      */
     private fun onInitializationErrorCloseAndCancel(error: Throwable) {
         initError = error
-        // The tokens being made wake now and throw the error (see generatePoToken), not when their wait runs out: e.g. a renderer
-        // that died while one was made
-        popAllPoTokenEmitters().forEach { (_, emitter) -> emitter("") }
+        popAllPoTokenEmitters()
         runOnMainThread {
             close()
             // throw error
@@ -576,12 +469,16 @@ internal class TvPoTokenWebView4 private constructor(
      */
     @MainThread
     override fun close() {
-        if (isClosed) {
-            return
-        }
+        webView.clearHistory()
+        // clears RAM cache and disk cache (globally for all WebViews)
+        webView.clearCache(true)
 
-        isClosed = true
-        webView.destroyBotGuard(isRendererGone)
+        // ensures that the WebView isn't doing anything when destroying it
+        webView.loadUrl("about:blank")
+
+        webView.onPause()
+        webView.removeAllViews()
+        webView.destroy()
     }
     //endregion
 
@@ -590,26 +487,21 @@ internal class TvPoTokenWebView4 private constructor(
         // Public API key used by BotGuard, which has been got by looking at BotGuard requests
         private const val GOOGLE_API_KEY = "AIzaSyDyT5W0Jh49F30Pqqtyfdf7pDLFKLJoAnw" // NOSONAR
         private const val REQUEST_KEY = "O43z0dpjhgX20SCx4KAo"
-        /**
-         * BotGuard runs as, and its requests send, the TV client's own user agent: the one its player requests and its streams send.
-         * Run as a Mac desktop one (Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36(KHTML, like Gecko)), BotGuard
-         * made a weaker token one time in three (128 characters, not 124), which SABR's server held as pending attestation on some
-         * videos: a minute of media, then none (51AQC7FS, BQ0MY38T). As the TV client, every token was 120 characters and attested
-         * (the emulator, 2026-11-16, 0IJSLGVTLWs: 0 of 18 starts pending, against 6 of 19).
-         */
-        internal val USER_AGENT: String = DefaultHeaders.APP_USER_AGENT
+        private const val USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36(KHTML, like Gecko)"
+        //private const val USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
+        //    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.3"
         private const val JS_INTERFACE = "PoTokenWebView"
         private const val BASE_URL = "https://jnn-pa.googleapis.com"
 
-        override fun newPoTokenGenerator(context: Context): PoTokenGenerator = newPoTokenGenerator(context, { REQUEST_KEY }, null)
+        override fun newPoTokenGenerator(context: Context): PoTokenGenerator = newPoTokenGenerator(context, REQUEST_KEY, null)
 
         /**
-         * @param requestKey BotGuard request key (web and TV clients have different ones), got when GenerateIT needs it
+         * @param requestKey BotGuard request key (web and TV clients have different ones)
          * @param presetChallenge ready to use challenge JSON (with `bgChallenge`). Null - fetch the web one.
          * @param attClient used only when [presetChallenge] is null: fetch the challenge (program) from /att/get for this client
          */
         fun newPoTokenGenerator(
-            context: Context, requestKey: () -> String, presetChallenge: String?, attClient: AppClient? = null
+            context: Context, requestKey: String, presetChallenge: String?, attClient: AppClient? = null
         ): PoTokenGenerator {
             if (hasThermalServiceBug(context)) {
                 throw BadWebViewException("ThermalService isn't available")

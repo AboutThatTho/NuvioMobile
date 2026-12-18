@@ -94,7 +94,7 @@ object MusicStreamResolver {
         val manager = YouTubeAccountScopes.engine(context, AccountScope.MUSIC)
 
         // The engine keeps the last video's links too; after a refusal they must not come back.
-        if (forgotten.remove(videoId)) runCatching { manager.invalidateFormatCache() }
+        if (forgotten.remove(videoId)) runCatching { manager.invalidatePlaybackCache() }
         runCatching { manager.resetPlaybackClient() }
         var info = manager.mediaItemService.getFormatInfoObserve(videoId).blockingFirst()
         var attempts = 0
