@@ -552,23 +552,6 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                             }
                         )
                     }
-                    // A hint that related videos are further down: press Down to bring them up.
-                    if (com.nuvio.tv.ui.screens.player.YouTubePageScrollUi.ENABLED &&
-                        !playerUi.showYouTubePanel && playerUi.showControls
-                    ) {
-                        androidx.compose.foundation.layout.Box(
-                            androidx.compose.ui.Modifier
-                                .align(androidx.compose.ui.Alignment.BottomCenter)
-                                .padding(bottom = 10.dp)
-                        ) {
-                            androidx.compose.material3.Icon(
-                                imageVector = androidx.compose.material.icons.Icons.Default.KeyboardArrowDown,
-                                contentDescription = "Related videos",
-                                tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
-                                modifier = androidx.compose.ui.Modifier.size(34.dp)
-                            )
-                        }
-                    }
                 }
             },
             onBackPress = { currentVideoId, currentSeason, currentEpisode, autoPlayEnabled, playbackCompleted ->
