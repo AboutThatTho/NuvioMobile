@@ -201,6 +201,24 @@ fun YouTubeViewModel.openChannel(channelId: String, name: String) {
     }
     loadRows(name) { content.getChannelObserve(channelId) }
 }
+/**
+ * Opens a subscribed channel's full page (its videos, playlists and so on). The Channels list knows a channel only by
+ * the key to its uploads, so its id comes from the channel itself, else from a video of its that is already on screen,
+ * else from a lookup of that video. Failing all of those, the uploads list opens instead.
+ */
+fun YouTubeViewModel.openSubscribedChannel(channel: YtItem) {
+    channel.channelId?.let { openChannel(it, channel.title); return }
+    val shown = _preview.value.takeIf { it.title == channel.title }?.items.orEmpty()
+    shown.firstNotNullOfOrNull { it.channelId?.takeIf(String::isNotBlank) }?.let { openChannel(it, channel.title); return }
+    val videoId = shown.firstNotNullOfOrNull { it.videoId }
+    if (videoId == null) { open(channel); return }
+    viewModelScope.launch {
+        val id = withContext(Dispatchers.IO) {
+            runCatching { service.mediaItemService.getMetadata(videoId)?.channelId }.getOrNull()
+        }
+        if (id.isNullOrBlank()) open(channel) else openChannel(id, channel.title)
+    }
+}
 /** Opens a pinned playlist straight from its id. */
 fun YouTubeViewModel.openPlaylistById(playlistId: String, title: String) {
     _error.value = null
@@ -259,7 +277,7 @@ fun YouTubeViewModel.previewChannel(channel: YtItem) {
     previews[channel.title]?.let { _preview.value = it; return }
     _preview.value = ChannelPreview(title = channel.title, loading = true)
     previewJob = viewModelScope.launch {
-        delay(350)
+        delay(250)
         val group = withContext(Dispatchers.IO) {
             runCatching { content.getGroupObserve(channel.source).blockingFirst() }.getOrNull()
         }

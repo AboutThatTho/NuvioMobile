@@ -9,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -45,19 +46,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-/** Gap between a header chip and the white ring that shows the remote is on it. */
+/** Gap between a header chip and the ring that shows the remote is on it. */
 internal val CHIP_FOCUS_GAP = 3.dp
 
 /** How wide the tab strip's faded edges are; a focused tab is kept clear of them. */
 internal val TAB_FADE_WIDTH = 48.dp
 
-/** A focused header chip's ring: white, a small gap outside the chip, whatever the accent colour. */
+/** A focused header chip's ring: Nuvio's focus ring, in the appearance colour, a small gap outside the chip. */
 @Composable
 private fun Modifier.chipFocusRing(focused: Boolean, shape: androidx.compose.ui.graphics.Shape): Modifier =
-    border(BorderStroke(NuvioTheme.spacing.xxs, if (focused) NuvioTheme.colors.TextPrimary else Color.Transparent), shape)
-        .padding(CHIP_FOCUS_GAP)
+    border(
+        if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
+        shape
+    ).padding(CHIP_FOCUS_GAP)
 
-/** A header tab. The one you're on is always white (not the accent); the remote's place is the ring around a tab. */
+/**
+ * A header tab. The one you're on is always white (not the accent); the remote's place is the ring around a tab.
+ * With [stopHeldLeft], Left held down stops here (the first tab) instead of carrying on into the side menu; a fresh
+ * press still goes on.
+ */
 @Composable
 internal fun TabChip(
     label: String,
@@ -66,6 +73,7 @@ internal fun TabChip(
     upFocusRequester: FocusRequester? = null,
     downFocusRequester: FocusRequester? = null,
     onDownKey: (() -> Unit)? = null,
+    stopHeldLeft: Boolean = false,
     /** Fill behind an unselected chip; the tab row leaves it clear, a stand-alone button sets one. */
     restColor: Color = Color.Transparent,
     onClick: () -> Unit
@@ -82,6 +90,10 @@ internal fun TabChip(
             .onPreviewKeyEvent { event ->
                 if (onDownKey != null && event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
                     onDownKey()
+                    true
+                } else if (stopHeldLeft && event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft &&
+                    event.nativeKeyEvent.repeatCount > 0
+                ) {
                     true
                 } else {
                     false
@@ -107,7 +119,7 @@ internal fun TabChip(
     }
 }
 
-/** A round, focusable icon button, for the remote's header actions. */
+/** A round, focusable icon button, for the remote's header actions. A [pictureUrl] fills the circle in place of the icon. */
 @Composable
 internal fun IconChip(
     icon: ImageVector,
@@ -115,6 +127,7 @@ internal fun IconChip(
     focusRequester: FocusRequester? = null,
     downFocusRequester: FocusRequester? = null,
     onFocusChange: ((Boolean) -> Unit)? = null,
+    pictureUrl: String? = null,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -130,7 +143,16 @@ internal fun IconChip(
             .background(CardBg),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = label, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(22.dp))
+        if (pictureUrl != null) {
+            coil3.compose.AsyncImage(
+                model = pictureUrl,
+                contentDescription = label,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Icon(icon, contentDescription = label, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(22.dp))
+        }
     }
 }
 

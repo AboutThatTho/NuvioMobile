@@ -32,6 +32,7 @@ object YouTubeSettings {
     private const val KEY_COMPATIBILITY = "compatibility_mode"
     private const val KEY_AUTO_SUBTITLES = "auto_subtitles"
     private const val KEY_VIDEO_PREVIEWS = "video_previews"
+    private const val KEY_CARD_SIZE = "card_size_dp"
     private const val KEY_PREVIEW_SOUND = "video_preview_sound"
     private const val KEY_CONTENT_REGION = "content_region"
     private const val KEY_CHAT_POSITION = "chat_position"
@@ -62,6 +63,10 @@ object YouTubeSettings {
     fun videoPreviews(context: Context) =
         prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier)
     fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
+
+    /** The poster width (dp) nuTube's cards are sized from, or 0 to follow Home's Continue Watching row. */
+    fun cardSizeDp(context: Context): Int = prefs(context).getInt(KEY_CARD_SIZE, 0)
+    fun setCardSizeDp(context: Context, widthDp: Int) = prefs(context).edit().putInt(KEY_CARD_SIZE, widthDp).apply()
     /** Off by default: a highlighted card's preview plays muted until sound is turned on. */
     fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, false)
     fun setPreviewSound(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_PREVIEW_SOUND, on).apply()

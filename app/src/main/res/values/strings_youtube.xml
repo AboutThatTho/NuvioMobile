@@ -28,6 +28,9 @@
 
     <string name="onetube_settings_account">Account</string>
     <string name="onetube_settings_header">Home and Page</string>
+    <string name="nutube_card_size">Card Size</string>
+    <string name="nutube_card_size_desc">How big the video cards are on nuTube pages</string>
+    <string name="nutube_card_size_home">Same as Home</string>
     <string name="onetube_settings_playback">Playback</string>
     <string name="onetube_settings_feeds">What Shows Up</string>
     <string name="onetube_settings_tabs">Page Tabs</string>
@@ -40,7 +43,6 @@
     <string name="onetube_home_picked_sub">YouTube only personalises Home once you\'re signed in. Live, Music and Gaming work without it.</string>
     <string name="onetube_nothing_here">Nothing to show</string>
     <string name="onetube_nothing_here_sub">YouTube sent back an empty page. It usually works on a second try.</string>
-    <string name="onetube_open_full_channel">Open Channel</string>
     <string name="onetube_choose_channel">Pick a channel to see its latest videos</string>
     <string name="onetube_waiting_approval">Waiting for approval…</string>
     <string name="onetube_recent_searches">Your recent searches</string>

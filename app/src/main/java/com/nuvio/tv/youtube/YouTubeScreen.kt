@@ -73,6 +73,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -183,6 +188,8 @@ fun YouTubeScreen(
     // Down from the header should land on the tab you're actually on, not whichever tab
     // happens to sit underneath the search icon.
     val headerDownFocus = if (state.subTitle == null) selectedTabFocus else null
+    // While recent searches or suggestions are showing, Down from the search buttons goes into them first.
+    val searchDownFocus = if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else headerDownFocus
     // Kept outside the collapsing band so the tab strip doesn't jump back to the start when the
     // header is shown again.
     val tabScrollState = rememberScrollState()
@@ -339,18 +346,18 @@ fun YouTubeScreen(
             exit = shrinkVertically(tween(200)) + fadeOut(tween(120))
         ) {
             Column(Modifier.padding(bottom = 14.dp)) {
-                // Search and settings first, level with the profile picture at the top of the side menu.
+                // Search and your YouTube profile on the far right, level with the profile picture at the top of the side menu.
                 Row(
-                    Modifier.height(HEADER_LINE).padding(start = CARD_EDGE - CHIP_FOCUS_GAP),
+                    Modifier.fillMaxWidth().height(HEADER_LINE).padding(end = CARD_EDGE - CHIP_FOCUS_GAP),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
                 ) {
                     if (!searchBoxShown) {
                         IconChip(
                             Icons.Default.Search,
                             stringResource(R.string.onetube_search),
                             searchIconFocus,
-                            downFocusRequester = headerDownFocus
+                            downFocusRequester = searchDownFocus
                         ) {
                             searchExpanded = true
                             // Open straight into typing: the field takes focus and the
@@ -370,9 +377,17 @@ fun YouTubeScreen(
                         LaunchedEffect(collapseCheck) {
                             if (collapseCheck > 0) {
                                 delay(80)
-                                if (!micFocused && !boxFocused) searchExpanded = false
+                                if (!micFocused && !boxFocused) {
+                                    searchExpanded = false
+                                    suggestionsOpen = false
+                                }
                             }
                         }
+                        // The keyboard coming up can knock focus off the field without the remote moving. Only an arrow
+                        // press just before the loss counts as leaving; otherwise the field takes its focus back.
+                        var lastArrowAt by remember { mutableLongStateOf(0L) }
+                        var reclaims by remember { mutableIntStateOf(0) }
+                        var reclaimTick by remember { mutableIntStateOf(0) }
                         val voiceSearch = rememberYouTubeVoiceSearch { spoken ->
                             collapseSearch()
                             collapseToSearchIcon = true
@@ -383,7 +398,14 @@ fun YouTubeScreen(
                         var hadTextFocus by remember { mutableStateOf(false) }
                         val textFocus = remember { FocusRequester() }
                         val clearFocus = remember { FocusRequester() }
+                        LaunchedEffect(reclaimTick) {
+                            if (reclaimTick > 0 && searchEditing) {
+                                delay(40)
+                                if (textFocus.tryRequestFocus()) keyboard?.show()
+                            }
+                        }
                         LaunchedEffect(searchEditing, textPlaced) {
+                            if (searchEditing) reclaims = 0
                             if (searchEditing && textPlaced) {
                                 // Focus restoration after the search icon disappears can land on the
                                 // account chip. Keep asking for the field across a few frames until
@@ -423,12 +445,11 @@ fun YouTubeScreen(
                                 }
                                 .onFocusChanged { focusState ->
                                     boxFocused = focusState.isFocused
-                                    // Moving focus out to the page (not down into a visible
-                                    // suggestion list) means the search is done: collapse it.
-                                    if (boxHadFocus && !focusState.hasFocus &&
+                                    // Moving focus out to the page (not down into a visible suggestion list) means the
+                                    // search is done: collapse it. While typing, the field itself decides (below).
+                                    if (boxHadFocus && !focusState.hasFocus && !searchEditing &&
                                         !(suggestionsOpen && suggestions.isNotEmpty())
                                     ) {
-                                        searchEditing = false
                                         collapseCheck++
                                     }
                                     boxHadFocus = focusState.hasFocus
@@ -468,6 +489,12 @@ fun YouTubeScreen(
                                         .weight(1f)
                                         .onPlaced { textPlaced = true }
                                         .focusRequester(textFocus)
+                                        .onPreviewKeyEvent { e ->
+                                            if (e.type == KeyEventType.KeyDown && (e.key == Key.DirectionDown || e.key == Key.DirectionUp ||
+                                                    e.key == Key.DirectionLeft || e.key == Key.DirectionRight)
+                                            ) lastArrowAt = android.os.SystemClock.uptimeMillis()
+                                            false
+                                        }
                                         // Only while typing: the arrows never land inside the text field by themselves.
                                         .focusProperties {
                                             canFocus = searchEditing
@@ -483,13 +510,20 @@ fun YouTubeScreen(
                                                 suggestionsOpen = true
                                                 viewModel.suggest(query)
                                             } else if (hadTextFocus && searchEditing) {
-                                                // Focus left the box (down into the suggestions, say): done typing.
                                                 hadTextFocus = false
-                                                searchEditing = false
-                                                // With no suggestion list to browse, the arrows have moved on to the
-                                                // page itself, so put the magnifier back instead of leaving the box open.
-                                                if (!(suggestionsOpen && suggestions.isNotEmpty())) {
-                                                    collapseCheck++
+                                                val moved = android.os.SystemClock.uptimeMillis() - lastArrowAt < 600
+                                                if (!moved && reclaims < 3) {
+                                                    // Not the remote: keep typing.
+                                                    reclaims++
+                                                    reclaimTick++
+                                                } else {
+                                                    // Focus left the box (down into the suggestions, say): done typing.
+                                                    searchEditing = false
+                                                    // With no suggestion list to browse, the arrows have moved on to the
+                                                    // page itself, so put the magnifier back instead of leaving the box open.
+                                                    if (!(suggestionsOpen && suggestions.isNotEmpty())) {
+                                                        collapseCheck++
+                                                    }
                                                 }
                                             }
                                         },
@@ -536,16 +570,18 @@ fun YouTubeScreen(
                             IconChip(
                                 Icons.Default.Mic,
                                 stringResource(R.string.onetube_voice_search),
-                                downFocusRequester = headerDownFocus,
+                                downFocusRequester = searchDownFocus,
                                 onFocusChange = { micFocused = it; if (!it) collapseCheck++ },
                                 onClick = voiceSearch
                             )
                         }
                     }
+                    // Your YouTube profile picture shows who is signed in; it opens the settings, as the gear did.
                     IconChip(
                         Icons.Default.Settings,
                         stringResource(R.string.onetube_settings_title),
-                        downFocusRequester = headerDownFocus
+                        downFocusRequester = searchDownFocus,
+                        pictureUrl = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
                     ) {
                         collapseSearch()
                         onOpenSettings()
@@ -605,7 +641,8 @@ fun YouTubeScreen(
                                         focusRequester = if (state.tab == tab) selectedTabFocus else null,
                                         upFocusRequester = if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else searchIconFocus,
                                         downFocusRequester = tabsDownFocus,
-                                        onDownKey = focusFeedFromTabs
+                                        onDownKey = focusFeedFromTabs,
+                                        stopHeldLeft = tab == tabs.first()
                                     ) {
                                         query = ""
                                         collapseSearch()

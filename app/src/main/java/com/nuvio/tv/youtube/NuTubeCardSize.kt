@@ -2,11 +2,17 @@ package com.nuvio.tv.youtube
 
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.nuvio.tv.livetv.ui.rememberHomeWideCardSize
+import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
+import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
+import dagger.hilt.android.EntryPointAccessors
 
 /** The card's room around its thumbnail and text, which the highlight fills. */
 internal val CARD_PADDING = 8.dp
@@ -20,21 +26,34 @@ internal val ROW_TOP_INSET = 56.dp
 /** Space between two cards (their padding adds to it). */
 internal val CARD_GAP = 4.dp
 
-/** nuTube's cards are a little smaller than Home's wide cards, so two rows of videos fit on the page. */
-private const val CARD_SCALE = 0.82f
-
 /** Where a card's thumbnail starts inside its row: row titles and the header line up with it. */
 internal val CARD_EDGE = FOCUS_ROOM + CARD_PADDING
 
 /**
- * A nuTube card's width, padding included: its thumbnail is as wide as Home's wide cards (Settings > Layout poster
- * size). A phone fits two across the page, less [pageInsets].
+ * A nuTube thumbnail's width: the same as the thumbnails in Home's Continue Watching row, which follow the poster
+ * width (Settings > Layout) and the row's card style. nuTube's own Card Size setting replaces the poster width.
  */
 @Composable
+private fun rememberNuTubeThumbWidth(): Dp {
+    val context = LocalContext.current
+    val layout = remember(context) {
+        EntryPointAccessors.fromApplication(context.applicationContext, HomeCardSizeEntryPoint::class.java).layoutPreferences()
+    }
+    val homePoster by layout.posterCardWidthDp.collectAsState(initial = 126)
+    val cwStyle by layout.continueWatchingCardStyle.collectAsState(initial = ContinueWatchingCardStyle.CARD)
+    val chosen = remember(context) { YouTubeSettings.cardSizeDp(context) }
+    val poster = (if (chosen > 0) chosen else homePoster).dp
+    // The factors are Home's (ModernHomeContent): the Wide style is 2.1 posters across, the others 1.24 x 1.34.
+    return if (cwStyle == ContinueWatchingCardStyle.WIDE) poster * 2.1f else poster * 1.24f * 1.34f
+}
+
+/** A nuTube card's width, padding included. A phone fits two across the page, less [pageInsets]. */
+@Composable
 internal fun rememberNuTubeCardWidth(pageInsets: Dp): Dp {
+    val thumb = rememberNuTubeThumbWidth()
     val screenWidth = LocalConfiguration.current.screenWidthDp
     if (screenWidth < 600) return (screenWidth.dp - pageInsets - FOCUS_ROOM * 2 - CARD_GAP) / 2
-    return rememberHomeWideCardSize().width * CARD_SCALE + CARD_PADDING * 2
+    return thumb + CARD_PADDING * 2
 }
 
 /** How many [cardWidth] cards fit across [available]. */
