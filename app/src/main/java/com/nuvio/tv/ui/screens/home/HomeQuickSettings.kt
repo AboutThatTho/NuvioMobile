@@ -246,7 +246,7 @@ internal fun HomeQuickSettingsPanel(
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
-        QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
+        if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
     }
 }
 

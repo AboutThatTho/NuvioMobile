@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Which of the launcher's clocks and weather readings show (Settings → Launcher → Clock & Weather): Home's top bar and
+ * Which of the launcher's clocks, weather readings and the notifications button show (Settings → Launcher → Clock & Weather): Home's top bar and
  * Ambient Mode, each with its own clock and weather switch. Everything shows by default; only what was switched off is
  * stored, in the same file as [LauncherClockFormat] so Settings Sync carries it to the other TVs.
  */
@@ -18,7 +18,10 @@ internal object LauncherClockVisibility {
         HOME_CLOCK("hide_home_clock"),
         HOME_WEATHER("hide_home_weather"),
         AMBIENT_CLOCK("hide_ambient_clock"),
-        AMBIENT_WEATHER("hide_ambient_weather")
+        AMBIENT_WEATHER("hide_ambient_weather"),
+
+        /** The bell button in Home's top bar. Switched off, the notifications show in the gear panel instead. */
+        NOTIFICATIONS_BUTTON("hide_notifications_button")
     }
 
     private const val PREFS = "launcher_clock"

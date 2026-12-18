@@ -26,16 +26,20 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
@@ -112,6 +116,7 @@ fun Modifier.upToHomeTopBar(): Modifier = focusProperties {
 
 @Composable
 fun HomeTopBarHeader(
+    onNotificationsClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
     /** Nuvio One's Downloads button: shown first in the bar when set; [downloadsFocusRequester] is its focus target. */
@@ -264,6 +269,61 @@ fun HomeTopBarHeader(
             }
         }
 
+        // Notifications Button (hidden when the notifications live in the gear panel: Settings > Launcher)
+        if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON !in rememberHiddenClockSpots()) Surface(
+            onClick = onNotificationsClick,
+            modifier = Modifier
+                .height(36.dp)
+                .wrapContentWidth(),
+            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+            colors = ClickableSurfaceDefaults.colors(
+                containerColor = Color.Black.copy(alpha = 0.35f),
+                focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                    pressedContainerColor = NuvioTheme.colors.FocusBackground
+            ),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+            border = ClickableSurfaceDefaults.border(
+                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
+                focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+            )
+        ) {
+            Row(
+                modifier = Modifier
+                    .wrapContentWidth()
+                    .fillMaxHeight()
+                    .padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Notifications,
+                    contentDescription = stringResource(R.string.top_bar_notifications),
+                    tint = Color.White,
+                    modifier = Modifier.size(18.dp)
+                )
+                if (notificationCount > 0) {
+                    Box(
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
+                            .clip(CircleShape)
+                            .background(NuvioTheme.colors.Secondary)
+                            .padding(horizontal = 5.dp, vertical = 1.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = if (notificationCount > 99) "99+" else notificationCount.toString(),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp,
+                                lineHeight = 11.sp
+                            ),
+                            color = NuvioTheme.colors.OnSecondary
+                        )
+                    }
+                }
+            }
+        }
+
         // Settings Button
         Surface(
             onClick = onSettingsClick,
@@ -290,8 +350,8 @@ fun HomeTopBarHeader(
                     tint = Color.White,
                     modifier = Modifier.size(18.dp)
                 )
-                // Notifications live in the gear panel now: a dot says some are waiting there.
-                if (notificationCount > 0) {
+                // With the bell hidden the notifications live in the gear panel: a dot says some are waiting there.
+                if (notificationCount > 0 && LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) {
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopEnd)

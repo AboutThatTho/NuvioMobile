@@ -10,13 +10,11 @@ import com.nuvio.tv.ui.screens.ambient.AmbientSlideLoader
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -26,13 +24,15 @@ private const val STALE_AFTER_MS = 30L * 60_000L
 /** Feeds the Home hero landing (HeroLanding.kt): the setting, and the same titles the standby screen shows. */
 @HiltViewModel
 class HeroLandingViewModel @Inject constructor(
-    layoutPreferenceDataStore: LayoutPreferenceDataStore,
+    @Suppress("UNUSED_PARAMETER") layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val ambientDataStore: AmbientModeDataStore,
     private val loader: AmbientSlideLoader
 ) : ViewModel() {
 
-    val enabled: StateFlow<Boolean> = layoutPreferenceDataStore.modernHeroLandingEnabled
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    // Switched off for the beta: not ready yet. The saved setting is ignored so it can't be on by accident;
+    // to bring the feature back, read layoutPreferenceDataStore.modernHeroLandingEnabled here and restore the
+    // switch in LayoutHomeSettings.kt.
+    val enabled: StateFlow<Boolean> = MutableStateFlow(false).asStateFlow()
 
     private val _slides = MutableStateFlow<List<AmbientSlide>>(emptyList())
     val slides: StateFlow<List<AmbientSlide>> = _slides.asStateFlow()

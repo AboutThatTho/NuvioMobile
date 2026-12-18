@@ -60,6 +60,19 @@ internal fun LauncherClockWeatherSettings() {
             onToggle = { LauncherClockVisibility.setShown(context, spot, spot in hidden) }
         )
     }
+    // Off by default: Notifications keep their own button. On, the button goes and the gear panel lists them.
+    SettingsToggleRow(
+        title = stringResource(R.string.launcher_settings_notifications_in_gear),
+        subtitle = stringResource(R.string.launcher_settings_notifications_in_gear_desc),
+        checked = LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden,
+        onToggle = {
+            LauncherClockVisibility.setShown(
+                context,
+                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON,
+                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden
+            )
+        }
+    )
     PageChoice(
         label = stringResource(R.string.launcher_settings_clock_format),
         icon = Icons.Default.Schedule,
