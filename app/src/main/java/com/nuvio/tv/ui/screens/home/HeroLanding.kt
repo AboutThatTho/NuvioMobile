@@ -29,17 +29,15 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.ui.util.tryRequestFocus
 
 /** How much of the screen's bottom the rows keep while the hero covers the page. */
-private const val PEEK_FRACTION = 0.2f
+private const val PEEK_FRACTION = 0.24f
 
-/** Modern's rows area is 0.49 (landscape cards) or 0.52 of the screen; the rows sit at the top of it. */
-private const val ROWS_AREA_FRACTION = 0.5f
+/** How far (of the screen height) the rows are pushed down while the hero shows; the hero moves the same distance. */
+private const val ROWS_SHIFT_FRACTION = 0.31f
 private const val SLIDE_MS = 450
 
 /**
@@ -90,7 +88,6 @@ internal fun HeroLandingHost(
         viewModel.slideIndex = slideIndex
     }
     val focusManager = LocalFocusManager.current
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     LaunchedEffect(enabled) { if (enabled) viewModel.refreshIfStale() }
 
@@ -136,7 +133,7 @@ internal fun HeroLandingHost(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
-                    translationY = if (active) (1f - progress) * (ROWS_AREA_FRACTION - PEEK_FRACTION) * size.height else 0f
+                    translationY = if (active) (1f - progress) * ROWS_SHIFT_FRACTION * size.height else 0f
                 }
                 .onFocusChanged {
                     rowsFocused = it.hasFocus
@@ -153,7 +150,8 @@ internal fun HeroLandingHost(
                     .fillMaxWidth()
                     .fillMaxHeight(1f - PEEK_FRACTION)
                     .graphicsLayer {
-                        translationY = -progress * size.height
+                        // Moves with the rows (one page): the hero's bottom edge stays on the rows' top edge.
+                        translationY = -progress * size.height * (ROWS_SHIFT_FRACTION / (1f - PEEK_FRACTION))
                         alpha = 1f - progress
                     }
                     .focusRequester(HeroLanding.requester)
@@ -166,16 +164,14 @@ internal fun HeroLandingHost(
                     }
                     .upToHomeTopBar() // Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                     .onPreviewKeyEvent { event ->
-                        val previous = if (isRtl) Key.DirectionRight else Key.DirectionLeft
-                        val next = if (isRtl) Key.DirectionLeft else Key.DirectionRight
                         when {
                             event.type == KeyEventType.KeyUp && event.key.isSelectKey() -> {
                                 slides.getOrNull(slideIndex)?.let { onOpen(it.itemId, it.apiType) }
                                 true
                             }
                             event.type != KeyEventType.KeyDown -> false
-                            event.key == previous && slideIndex > 0 -> { slideIndex -= 1; true }
-                            event.key == next && slideIndex < slides.lastIndex -> { slideIndex += 1; true }
+                            // Right only (wraps); Left is left for the side menu.
+                            event.key == Key.DirectionRight -> { slideIndex = (slideIndex + 1) % slides.size; true }
                             event.key == Key.DirectionDown -> {
                                 downIntent = true
                                 if (!focusManager.moveFocus(FocusDirection.Down)) downIntent = false

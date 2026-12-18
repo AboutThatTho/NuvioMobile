@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -93,6 +94,8 @@ internal fun HeroLandingSlides(
                     model = ImageRequest.Builder(context).data(current.backdropUrl).crossfade(false).build(),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
+                    // Mostly top-aligned, so faces near the top of the art are not cut off.
+                    alignment = BiasAlignment(0f, -0.85f),
                     modifier = Modifier.fillMaxSize()
                 )
                 val background = NuvioTheme.colors.Background
@@ -100,8 +103,9 @@ internal fun HeroLandingSlides(
                 Box(
                     Modifier.fillMaxSize().background(
                         Brush.verticalGradient(
-                            0.45f to Color.Transparent,
-                            0.85f to background.copy(alpha = 0.75f),
+                            0.5f to Color.Transparent,
+                            0.8f to background.copy(alpha = 0.8f),
+                            0.97f to background,
                             1f to background
                         )
                     )
@@ -134,8 +138,8 @@ private fun HeroLandingText(slide: AmbientSlide, focused: Boolean) {
     Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = START_PADDING, bottom = NuvioTheme.spacing.xl)
+                .align(Alignment.CenterStart)
+                .padding(start = START_PADDING, top = 150.dp)
                 .widthIn(max = 560.dp)
         ) {
             if (showLogo) {
@@ -197,19 +201,19 @@ private fun HeroLandingPlayPill(focused: Boolean) {
         modifier = Modifier
             .clip(shape)
             .background(NuvioTheme.colors.TextPrimary)
-            .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(3.dp), shape) else Modifier)
-            .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm),
+            .then(if (focused) Modifier.border(NuvioTheme.focusRing.border(1.5.dp), shape) else Modifier)
+            .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         Image(
             painter = playPainter,
             contentDescription = null,
-            modifier = Modifier.size(NuvioTheme.spacing.xl)
+            modifier = Modifier.size(NuvioTheme.spacing.lg)
         )
         Text(
             text = stringResource(R.string.hero_play),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.labelLarge,
             color = NuvioTheme.colors.Background
         )
     }
@@ -221,13 +225,13 @@ private fun HeroLandingDots(count: Int, selected: Int, modifier: Modifier = Modi
     val description = stringResource(R.string.hero_landing_page_indicator, selected + 1, count)
     Row(
         modifier = modifier.semantics { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs),
         verticalAlignment = Alignment.CenterVertically
     ) {
         repeat(count) { dot ->
             Box(
                 Modifier
-                    .size(8.dp)
+                    .size(4.dp)
                     .clip(CircleShape)
                     .background(if (dot == selected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary)
             )
