@@ -161,7 +161,7 @@ fun YouTubeScreen(
     // The box pulls out to the right when opened and stays on screen while it shrinks back to the magnifier.
     var searchBoxShown by remember { mutableStateOf(false) }
     val searchBoxWidth by androidx.compose.animation.core.animateDpAsState(
-        if (searchExpanded) 420.dp else 44.dp, tween(240), label = "searchWidth"
+        if (searchExpanded) 420.dp else 44.dp, tween(240), label = "searchWidth" // theme-check: ok: animation label, not shown
     )
     LaunchedEffect(searchExpanded) {
         if (searchExpanded) searchBoxShown = true else { delay(240); searchBoxShown = false }
