@@ -363,6 +363,8 @@
     <string name="profile_idle_subtitle">Go back to the profile picker when the remote has not been used for a while. Off while Remember Last Profile is on.</string>
     <string name="profile_idle_dialog_subtitle">Does not apply while video or music is playing</string>
     <string name="profile_idle_never">Off</string>
+    <string name="profile_standby_title">Return to Profile Picker on Standby</string>
+    <string name="profile_standby_subtitle">Show the profile picker when the TV wakes from standby. Off while Remember Last Profile is on.</string>
     <plurals name="profile_idle_minutes">
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>
