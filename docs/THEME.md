@@ -76,6 +76,11 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
   focus the page moves itself (drawn, not focusable) uses `NuvioTabLook`.
 - A scrolling strip keeps `NUVIO_TAB_LIFT_ROOM` in its content padding and is at least the tab's lifted height, so a
   focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`.
+- A second row under a strip of tabs (Calendar's All / Shows / Movies, Sports' days) uses `NuvioSubTab`: the name,
+  an accent line under the selected one, `FocusBackground` and the focus ring when focused.
+- Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
+  on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
+  beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
 - Upstream's own tab strips (Settings top bar, season tabs, profile editor) and Music's (Nuvio One) are theirs:
   leave them as they are.
 

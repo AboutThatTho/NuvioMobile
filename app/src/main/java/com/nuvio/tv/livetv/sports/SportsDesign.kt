@@ -756,10 +756,10 @@ private fun UpcomingTeam(side: Side, followed: Boolean, modifier: Modifier) {
 
 // ------------------------------------------------------------------ the top of the page
 
-/** Yesterday / Today / Tomorrow: Nuvio's tab (ui/components/NuvioTabs.kt), the day on screen selected. */
+/** Yesterday / Today / Tomorrow, under the page's tabs: Nuvio's second-row tab (NuvioSubTab, ui/components/NuvioTabs.kt). */
 @Composable
 internal fun DayTab(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    com.nuvio.tv.ui.components.NuvioTab(text = text, selected = selected, onClick = onClick, modifier = modifier)
+    com.nuvio.tv.ui.components.NuvioSubTab(text = text, selected = selected, onClick = onClick, modifier = modifier)
 }
 
 /**
@@ -788,8 +788,9 @@ internal fun FilterIcon(
         onClick = onClick,
         modifier = modifier
             .onFocusChanged { focused = it.isFocused }
-            .then(if (showLabel) Modifier else Modifier.size(TabRound))
-            .then(if (labelOnFocus) Modifier.animateContentSize() else Modifier),
+            // No animateContentSize here: it clips to the tab, cutting off the focused tab's lift. The name slides
+            // in inside the tab instead (below).
+            .then(if (showLabel) Modifier else Modifier.size(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND)),
         contentPadding = if (showLabel) PaddingValues(horizontal = labelPadding + 4.dp) else PaddingValues(0.dp)
     ) {
         // The tab's own content colour, so the icon and name flip with the TV button when it has the highlight.
@@ -804,9 +805,20 @@ internal fun FilterIcon(
             } else {
                 LiveText(icon, color = tint, size = SportsType.Body, weight = FontWeight.Bold)
             }
-            if (showLabel) {
+            if (withLabel) {
                 Spacer(Modifier.width(6.dp))
                 androidx.tv.material3.Text(label, maxLines = 1)
+            } else if (labelOnFocus) {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = showLabel,
+                    enter = androidx.compose.animation.expandHorizontally() + androidx.compose.animation.fadeIn(),
+                    exit = androidx.compose.animation.shrinkHorizontally() + androidx.compose.animation.fadeOut()
+                ) {
+                    Row {
+                        Spacer(Modifier.width(6.dp))
+                        androidx.tv.material3.Text(label, maxLines = 1)
+                    }
+                }
             }
             if (badge != null && badge > 0) {
                 Spacer(Modifier.width(6.dp))
@@ -821,8 +833,6 @@ internal fun FilterIcon(
     }
 }
 
-/** An icon-only tab: round, the TV button's own height. */
-private val TabRound = 40.dp
 
 /** A section's heading: "● LIVE NOW", "COMING UP", with the count on the right. */
 @Composable

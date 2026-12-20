@@ -48,12 +48,12 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
 /**
- * A filter (All, Shows, Movies…): Nuvio's tab (ui/components/NuvioTabs.kt). [quiet] is kept for the callers that
- * set it; the tab looks the same either way, so every page's filters match.
+ * A filter (All, Shows, Movies…), the row under the tabs: Nuvio's second-row tab (NuvioSubTab in
+ * ui/components/NuvioTabs.kt). [quiet] is kept for the callers that set it; the filters look the same either way.
  */
 @Composable
 internal fun Pill(text: String, selected: Boolean, modifier: Modifier = Modifier, @Suppress("UNUSED_PARAMETER") quiet: Boolean = false, onClick: () -> Unit) {
-    com.nuvio.tv.ui.components.NuvioTab(text = text, selected = selected, onClick = onClick, modifier = modifier)
+    com.nuvio.tv.ui.components.NuvioSubTab(text = text, selected = selected, onClick = onClick, modifier = modifier)
 }
 
 /** A tab (My Calendar, Upcoming, Recently Aired…): Nuvio's tab (ui/components/NuvioTabs.kt). */
@@ -85,8 +85,7 @@ internal fun SwitchPill(text: String, on: Boolean, modifier: Modifier = Modifier
     }
 }
 
-/** List · Week · Month, side by side in one control. */
-@OptIn(ExperimentalFoundationApi::class)
+/** List · Week · Month in one bubble: Nuvio's tabs (ui/components/NuvioTabs.kt) side by side on the card colour. */
 @Composable
 internal fun Segmented(
     options: List<Pair<String, String>>,
@@ -97,28 +96,19 @@ internal fun Segmented(
     onPick: (String) -> Unit
 ) {
     Row(
-        modifier.clip(RoundedCornerShape(50)).background(NuvioTheme.colors.BackgroundElevated).padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
+        // Drawn behind, not clipped: the highlighted tab grows past the bubble.
+        modifier.background(NuvioTheme.colors.BackgroundCard, RoundedCornerShape(50)),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         options.forEach { (id, label) ->
-            var focused by remember { mutableStateOf(false) }
             val on = id == selected
-            val theme = NuvioTheme.colors
-            val colors = liveCellColors(focused, if (on) theme.Secondary else Color.Transparent)
-            Box(
-                (if (on) selectedModifier else Modifier)
-                    .clip(RoundedCornerShape(50))
-                    .background(if (on) theme.Secondary else colors.background)
-                    .border(if (focused) 2.dp else 0.dp, colors.border, RoundedCornerShape(50))
-                    .onFocusChanged { focused = it.isFocused }
-                    .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = { onPick(id) })
-                    .padding(horizontal = 11.dp, vertical = 4.dp)
-            ) {
-                LiveText(
-                    label, size = 12.sp, weight = if (on) FontWeight.Bold else FontWeight.Medium,
-                    color = if (on) theme.OnSecondary else colors.text
-                )
-            }
+            com.nuvio.tv.ui.components.NuvioTab(
+                text = label,
+                selected = on,
+                onClick = { onPick(id) },
+                modifier = if (on) selectedModifier else Modifier,
+                restColor = Color.Transparent
+            )
         }
     }
 }
@@ -129,22 +119,18 @@ internal fun Divider() {
 }
 
 @OptIn(ExperimentalFoundationApi::class)
+/** Refresh: a round Nuvio tab (ui/components/NuvioTabs.kt) with the icon. */
 @Composable
 internal fun IconPill(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = liveCellColors(focused, NuvioTheme.colors.BackgroundElevated)
-    val shape = RoundedCornerShape(50)
-    Box(
-        modifier
-            .size(30.dp)
-            .clip(shape)
-            .background(colors.background)
-            .border(if (focused) 2.dp else 0.dp, colors.border, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
-        contentAlignment = Alignment.Center
+    com.nuvio.tv.ui.components.NuvioTabSurface(
+        selected = false,
+        onClick = onClick,
+        modifier = modifier.size(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
     ) {
-        androidx.tv.material3.Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.iptv_calendar_ui_refresh), tint = colors.text, modifier = Modifier.size(16.dp))
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            androidx.tv.material3.Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.iptv_calendar_ui_refresh), modifier = Modifier.size(18.dp))
+        }
     }
 }
 
