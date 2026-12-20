@@ -16,6 +16,8 @@ internal fun hideTabFromStrip(context: Context, tab: YtTab, showing: List<YtTab>
         return null
     }
     YouTubeSettings.setTabVisible(context, tab, false)
-    Toast.makeText(context, context.getString(R.string.onetube_tab_hidden_toast, context.getString(tab.titleRes)), Toast.LENGTH_LONG).show()
+    // Android's longest toast is about 3.5 s, too short to read the way back: the same one queued twice stays ~7 s.
+    val text = context.getString(R.string.onetube_tab_hidden_toast, context.getString(tab.titleRes))
+    repeat(2) { Toast.makeText(context, text, Toast.LENGTH_LONG).show() }
     return YouTubeSettings.visibleTabs(context)
 }
