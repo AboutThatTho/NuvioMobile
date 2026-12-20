@@ -49,34 +49,17 @@ import com.nuvio.tv.R
  * the picked league has nothing on the day ("Showing the next match day").
  */
 
-/** A league's button on All Events' league row: its mark and name, filled with the theme colour when picked. */
+/** A league's button on All Events' league row: its mark and name. */
 @Composable
 internal fun LeagueChip(league: League?, label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    Row(
-        modifier
-            .height(SportsSpace.Control)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> NuvioTheme.colors.Secondary
-                    focused -> SportsLook.CardRaised
-                    else -> SportsLook.Card
-                }
-            )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(start = if (league != null) 5.dp else 12.dp, end = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (league != null) {
-            LeagueMark(league, 22.dp)
-            Spacer(Modifier.width(7.dp))
-        }
-        LiveText(label, color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
-    }
+    // Nuvio's tab (ui/components/NuvioTabs.kt), with the league's logo before its name.
+    com.nuvio.tv.ui.components.NuvioTab(
+        text = label,
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier,
+        leading = league?.let { { LeagueMark(it, 22.dp) } }
+    )
 }
 
 /** "No Premier League games today · Showing the next match day: Saturday 29 November". */

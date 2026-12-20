@@ -889,33 +889,10 @@ private fun TidySwitch(on: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** Movies, Series or Downloads: Nuvio's tab (ui/components/NuvioTabs.kt). */
 @Composable
 internal fun KindTab(label: String, selected: Boolean, onClick: () -> Unit) {
-    val colors = NuvioTheme.colors
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(24.dp)
-    Box(
-        modifier = Modifier
-            .height(40.dp)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> colors.Secondary
-                    focused -> colors.FocusBackground
-                    else -> Color.Black.copy(alpha = 0.45f)
-                }
-            )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0f else 0.18f)), shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 20.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        LiveText(
-            label, size = 15.sp, weight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            color = if (selected) colors.OnSecondary else colors.TextPrimary
-        )
-    }
+    com.nuvio.tv.ui.components.NuvioTab(text = label, selected = selected, onClick = onClick)
 }
 
 @dagger.hilt.EntryPoint

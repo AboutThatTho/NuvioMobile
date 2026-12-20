@@ -707,31 +707,14 @@ private fun HeroCard(
 /** A league's own button on the top bar: its logo (or short name) and name. */
 @Composable
 internal fun LeagueChip(league: League, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    Row(
-        modifier
-            .height(32.dp)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> NuvioTheme.colors.Secondary
-                    focused -> SportsLook.CardRaised
-                    else -> SportsLook.Card
-                }
-            )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(start = 5.dp, end = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(Modifier.size(22.dp).clip(RoundedCornerShape(11.dp)).background(if (selected) NuvioPrimitives.black.copy(alpha = 0.08f) else NuvioColors.TextPrimary.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
-            LeagueMark(league, 18.dp)
-        }
-        Spacer(Modifier.width(6.dp))
-        LiveText(league.short.takeIf { it.length <= 8 } ?: league.name, color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, maxLines = 1)
-    }
+    // Nuvio's tab (ui/components/NuvioTabs.kt), with the league's logo before its name.
+    com.nuvio.tv.ui.components.NuvioTab(
+        text = league.short.takeIf { it.length <= 8 } ?: league.name,
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier,
+        leading = { LeagueMark(league, 20.dp) }
+    )
 }
 
 /** The thin line between groups of buttons on the top bar. */

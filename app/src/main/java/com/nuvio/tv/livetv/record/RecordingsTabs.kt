@@ -51,59 +51,18 @@ import java.util.Locale
 /** The same title written a little differently ("The Chase", "the chase ") finds the same poster. */
 internal fun posterKey(title: String): String = title.trim().lowercase(Locale.ROOT).replace(Regex("\\s+"), " ")
 
-/** Recorded, Scheduled or Series: the one you're on filled in, the highlight its own ring. Highlighting it opens it. */
+/** Recorded, Scheduled or Series: Nuvio's tab (ui/components/NuvioTabs.kt) with its count. Highlighting it opens it. */
 @Composable
 internal fun RecordingsTab(label: String, count: Int, selected: Boolean, modifier: Modifier, onSelect: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = NuvioTheme.colors
-    val accent = colors.Secondary
-    val shape = RoundedCornerShape(50)
-    Row(
-        modifier = modifier
-            .height(42.dp)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> accent
-                    focused -> colors.FocusBackground
-                    else -> Color.Transparent
-                }
-            )
-            .border(
-                2.dp,
-                when {
-                    focused -> colors.FocusRing
-                    else -> Color.Transparent
-                },
-                shape
-            )
-            .onFocusChanged {
-                focused = it.isFocused
-                if (it.isFocused && !selected) onSelect()
-            }
-            .combinedClickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onSelect
-            )
-            .padding(horizontal = 20.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        LiveText(
-            label,
-            size = 17.sp,
-            weight = FontWeight.SemiBold,
-            color = when {
-                selected -> colors.OnSecondary
-                focused -> colors.TextPrimary
-                else -> colors.TextSecondary
-            }
-        )
-        if (count > 0) {
-            Spacer(Modifier.width(8.dp))
-            LiveText("$count", size = 14.sp, color = if (selected) colors.OnSecondary.copy(alpha = 0.8f) else colors.TextTertiary)
-        }
-    }
+    com.nuvio.tv.ui.components.NuvioTab(
+        text = label,
+        selected = selected,
+        onClick = onSelect,
+        modifier = modifier.onFocusChanged { if (it.isFocused && !selected) onSelect() },
+        trailing = if (count > 0) {
+            { androidx.tv.material3.Text("$count", color = androidx.tv.material3.LocalContentColor.current.copy(alpha = 0.7f)) }
+        } else null
+    )
 }
 
 /**

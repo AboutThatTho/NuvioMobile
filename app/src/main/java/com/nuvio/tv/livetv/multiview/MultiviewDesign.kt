@@ -95,7 +95,7 @@ internal fun Modifier.multiviewBackdrop(backdrop: String): Modifier {
 internal fun Modifier.multiviewPanel(level: String, shape: Shape = MultiviewPanelShape): Modifier =
     glass(glassColor(level), shape)
 
-/** A small button in a Multiview header: Sports' card frame, filled with the theme colour when [selected]. */
+/** A button or tab in a Multiview header: Nuvio's tab (ui/components/NuvioTabs.kt), selected when [selected]. */
 @Composable
 internal fun MultiviewChip(
     text: String,
@@ -104,29 +104,17 @@ internal fun MultiviewChip(
     enabled: Boolean = true,
     icon: ImageVector? = null,
     /** Label (and icon) in the middle: for chips that share a row's width, like tabs. */
-    center: Boolean = false,
+    @Suppress("UNUSED_PARAMETER") center: Boolean = false,
     onClick: () -> Unit,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    // Picked: filled with the theme colour. Only the remote's highlight is an outline.
-    val color = when {
-        selected -> NuvioTheme.colors.OnSecondary
-        enabled -> NuvioTheme.colors.TextPrimary
-        else -> NuvioTheme.colors.TextSecondary
-    }
-    Row(
-        modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp,
-                background = if (selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .semantics { if (!enabled) disabled() }
-            .clickable { if (enabled) onClick() }
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        horizontalArrangement = if (center) Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally) else Arrangement.spacedBy(5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(13.dp))
-        LiveText(text, color = color, size = 12.sp, weight = if (selected) FontWeight.Bold else FontWeight.Medium)
-    }
+    com.nuvio.tv.ui.components.NuvioTab(
+        text = text,
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        leading = icon?.let { { Icon(it, contentDescription = null, modifier = Modifier.size(16.dp)) } }
+    )
 }
 
 /** "On now" for a card or pane: the show and its times, or nothing when the guide has none. */

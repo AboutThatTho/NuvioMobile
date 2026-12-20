@@ -266,19 +266,10 @@ internal fun LiveGamePanel(
     }
 }
 
+/** The panel's tabs are moved by the panel itself, so they're Nuvio's tab drawn only (ui/components/NuvioTabs.kt). */
 @Composable
 private fun PanelTabChip(text: String, selected: Boolean, focused: Boolean) {
-    val shape = RoundedCornerShape(50)
-    LiveText(
-        text,
-        modifier = Modifier
-            .clip(shape)
-            .background(if (selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary,
-        size = SportsType.Small, weight = FontWeight.ExtraBold
-    )
+    com.nuvio.tv.ui.components.NuvioTabLook(text, selected, focused)
 }
 
 /** The two teams, the score and the clock. */

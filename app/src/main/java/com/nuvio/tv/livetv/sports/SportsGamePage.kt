@@ -719,8 +719,8 @@ internal fun GamePage(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             LazyRow(
                 Modifier.weight(1f).keepFocusWhileHeld(vertical = false),
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
-                contentPadding = PaddingValues(horizontal = 6.dp, vertical = SportsSpace.RowPad)
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
+                contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
             ) {
                 item(key = "overview") {
                     GameTabButton(sportsText(R.string.sportsui_overview), tabKey == "overview", onSelect = { tab = "overview" }, onClick = {

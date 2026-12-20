@@ -60,7 +60,7 @@ private fun Modifier.chipFocusRing(focused: Boolean, shape: androidx.compose.ui.
     ).padding(CHIP_FOCUS_GAP)
 
 /**
- * A header tab. The one you're on is always white (not the accent); the remote's place is the ring around a tab.
+ * A header tab, drawn as Nuvio's tab (ui/components/NuvioTabs.kt) with nuTube's focus wiring on top.
  * With [stopHeldLeft], Left held down stops here (the first tab) instead of carrying on into the side menu; a fresh
  * press still goes on.
  */
@@ -73,24 +73,25 @@ internal fun TabChip(
     downFocusRequester: FocusRequester? = null,
     onDownKey: (() -> Unit)? = null,
     stopHeldLeft: Boolean = false,
-    /** Fill behind an unselected chip; the tab row leaves it clear, a stand-alone button sets one. */
-    restColor: Color = Color.Transparent,
     /** Holding OK; a plain press still runs [onClick]. */
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
-    var focused by remember { mutableStateOf(false) }
     // A hold is the OK key's long-press repeat; its release must not also select the tab.
     var held by remember { mutableStateOf(false) }
     var longFired by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    Box(
-        Modifier
+    com.nuvio.tv.ui.components.NuvioTab(
+        text = label,
+        selected = selected,
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = Modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
                 if (downFocusRequester != null) down = downFocusRequester
             }
+            .onFocusChanged { if (!it.isFocused) { held = false; longFired = false } }
             .onPreviewKeyEvent { event ->
                 val isOk = event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter
                 if (onLongClick != null && isOk) {
@@ -113,35 +114,12 @@ internal fun TabChip(
                 if (onDownKey != null && event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
                     onDownKey()
                     true
-                } else if (stopHeldLeft && event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft &&
-                    event.nativeKeyEvent.repeatCount > 0
-                ) {
-                    true
                 } else {
-                    false
+                    stopHeldLeft && event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft &&
+                        event.nativeKeyEvent.repeatCount > 0
                 }
             }
-            .onFocusChanged {
-                focused = it.isFocused
-                if (!it.isFocused) { held = false; longFired = false }
-            }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .chipFocusRing(focused, shape)
-            .clip(shape)
-            .background(if (selected) NuvioTheme.colors.TextPrimary else restColor)
-            .padding(horizontal = 14.dp, vertical = 7.dp)
-    ) {
-        Text(
-            label,
-            color = when {
-                selected -> NuvioTheme.colors.Background
-                focused || restColor != Color.Transparent -> NuvioTheme.colors.TextPrimary
-                else -> NuvioTheme.colors.TextSecondary
-            },
-            style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-        )
-    }
+    )
 }
 
 /** A round, focusable icon button, for the remote's header actions. A [pictureUrl] fills the circle in place of the icon. */

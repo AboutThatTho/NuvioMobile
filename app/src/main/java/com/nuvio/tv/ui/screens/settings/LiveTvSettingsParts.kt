@@ -74,36 +74,26 @@ internal fun LiveTabRow(selected: LiveTvPage, first: FocusRequester?, onSelect: 
         Modifier.fillMaxWidth()
             .horizontalScroll(androidx.compose.foundation.rememberScrollState())
             .onFocusChanged { rowHasFocus = it.hasFocus }
-            .focusGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+            .focusGroup()
+            // Room for a focused tab to lift without being cut off by the scrolling row.
+            .padding(com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM / 2),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         LIVE_TABS.forEach { tab ->
-            var focused by remember { mutableStateOf(false) }
             val on = tab == selected
-            val shape = androidx.compose.foundation.shape.RoundedCornerShape(50)
-            Text(
-                context.getString(tab.tab),
-                color = if (focused) NuvioTheme.colors.OnSecondary else if (on) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-                style = MaterialTheme.typography.labelLarge,
+            // Nuvio's tab (ui/components/NuvioTabs.kt); moving onto one shows it.
+            com.nuvio.tv.ui.components.NuvioTab(
+                text = context.getString(tab.tab),
+                selected = on,
+                onClick = { onSelect(tab) },
                 modifier = Modifier
                     .then(if (on && first != null) Modifier.focusRequester(first) else Modifier)
                     .focusProperties { canFocus = on || rowHasFocus }
-                    .clip(shape)
-                    .background(
-                        when {
-                            focused -> NuvioTheme.colors.Secondary
-                            on -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f)
-                            else -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f)
-                        }
-                    )
-                    .onFocusChanged { focused = it.isFocused; if (it.isFocused) onSelect(tab) }
-                    .clickable { onSelect(tab) }
-                    .padding(horizontal = 18.dp, vertical = 9.dp)
+                    .onFocusChanged { if (it.isFocused) onSelect(tab) }
             )
         }
     }
 }
-
 
 /** On the sub-tabs the sections sit open (there are only a few per tab), not folded. */
 internal val LocalLiveFlat = androidx.compose.runtime.compositionLocalOf { false }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -755,38 +756,15 @@ private fun UpcomingTeam(side: Side, followed: Boolean, modifier: Modifier) {
 
 // ------------------------------------------------------------------ the top of the page
 
-/** Yesterday / Today / Tomorrow: the day on screen filled with the theme colour. */
+/** Yesterday / Today / Tomorrow: Nuvio's tab (ui/components/NuvioTabs.kt), the day on screen selected. */
 @Composable
 internal fun DayTab(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    // The same height as the buttons in the top bar, so the rows line up evenly.
-    Box(
-        modifier
-            .height(SportsSpace.Control)
-            .clip(shape)
-            .background(if (selected) NuvioTheme.colors.Secondary else Color.Transparent)
-            .border(
-                if (focused) NuvioTheme.focusRing.border(1.5.dp)
-                else androidx.compose.foundation.BorderStroke(1.5.dp, Color.Transparent),
-                shape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        LiveText(
-            text,
-            color = if (selected) NuvioTheme.colors.OnSecondary else SportsLook.Dim,
-            size = SportsType.Small, weight = FontWeight.Bold
-        )
-    }
+    com.nuvio.tv.ui.components.NuvioTab(text = text, selected = selected, onClick = onClick, modifier = modifier)
 }
 
 /**
- * A filter at the top of the Sports page. My Teams, Live and All always show their name next
- * to the icon ([withLabel]); a sport is just its symbol. The one switched on is filled with the theme colour.
+ * A filter at the top of the Sports page, drawn as Nuvio's tab (ui/components/NuvioTabs.kt). My Teams, Live and All
+ * always show their name next to the icon ([withLabel]); a sport is just its symbol, in a round tab.
  */
 @Composable
 internal fun FilterIcon(
@@ -803,50 +781,48 @@ internal fun FilterIcon(
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
     // [labelOnFocus]: a round icon button that only spells out its name while it has the highlight.
     val showLabel = withLabel || (labelOnFocus && focused)
-    val tint = iconColor ?: if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextSecondary
-    Row(
-        modifier
-            .height(SportsSpace.Control)
-            .widthIn(min = SportsSpace.Control)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> NuvioTheme.colors.Secondary
-                    focused -> SportsLook.CardRaised
-                    else -> SportsLook.Card
-                }
-            )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
+    com.nuvio.tv.ui.components.NuvioTabSurface(
+        selected = selected,
+        onClick = onClick,
+        modifier = modifier
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .then(if (labelOnFocus) Modifier.animateContentSize() else Modifier)
-            .padding(horizontal = if (showLabel) labelPadding else 0.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+            .then(if (showLabel) Modifier else Modifier.size(TabRound))
+            .then(if (labelOnFocus) Modifier.animateContentSize() else Modifier),
+        contentPadding = if (showLabel) PaddingValues(horizontal = labelPadding + 4.dp) else PaddingValues(0.dp)
     ) {
-        if (vector != null) {
-            Icon(vector, contentDescription = if (showLabel) null else label, tint = tint, modifier = Modifier.size(17.dp))
-        } else {
-            LiveText(icon, color = tint, size = SportsType.Body, weight = FontWeight.Bold)
-        }
-        if (showLabel) {
-            Spacer(Modifier.width(6.dp))
-            LiveText(label, color = if (selected) SportsLook.Ink else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
-        }
-        if (badge != null && badge > 0) {
-            Spacer(Modifier.width(6.dp))
-            Box(
-                Modifier.height(16.dp).widthIn(min = 16.dp).clip(RoundedCornerShape(50)).background(SportsLook.Live).padding(horizontal = 4.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                LiveText(badge.toString(), color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.ExtraBold)
+        // The tab's own content colour, so the icon and name flip with the TV button when it has the highlight.
+        val tint = iconColor ?: androidx.tv.material3.LocalContentColor.current
+        Row(
+            Modifier.then(if (showLabel) Modifier else Modifier.fillMaxSize()),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            if (vector != null) {
+                Icon(vector, contentDescription = if (showLabel) null else label, tint = tint, modifier = Modifier.size(18.dp))
+            } else {
+                LiveText(icon, color = tint, size = SportsType.Body, weight = FontWeight.Bold)
+            }
+            if (showLabel) {
+                Spacer(Modifier.width(6.dp))
+                androidx.tv.material3.Text(label, maxLines = 1)
+            }
+            if (badge != null && badge > 0) {
+                Spacer(Modifier.width(6.dp))
+                Box(
+                    Modifier.height(16.dp).widthIn(min = 16.dp).clip(RoundedCornerShape(50)).background(SportsLook.Live).padding(horizontal = 4.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    LiveText(badge.toString(), color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.ExtraBold)
+                }
             }
         }
     }
 }
+
+/** An icon-only tab: round, the TV button's own height. */
+private val TabRound = 40.dp
 
 /** A section's heading: "● LIVE NOW", "COMING UP", with the count on the right. */
 @Composable

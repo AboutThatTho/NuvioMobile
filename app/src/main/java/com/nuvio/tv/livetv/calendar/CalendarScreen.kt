@@ -388,9 +388,9 @@ fun CalendarScreen(
             }
             // ---------------------------------------------------------------- where you are: tabs, view, refresh
             Row(
-                Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 2.dp), // The phone's tab row scrolls sideways
+                Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md), // The phone's tab row scrolls sideways; the gap leaves a focused tab room to lift
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
             ) {
                 fun tabMod(on: Boolean) = if (on) Modifier.focusRequester(tabFocus) else Modifier
                 if (grid) {
@@ -429,7 +429,7 @@ fun CalendarScreen(
                 Row(
                     Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp), // The phone's filter row scrolls sideways
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
                 ) {
                     // The last button on this row: Right goes across to List / Week / Month (the
                     // buttons above on the right; Refresh on Airing today), never down into the

@@ -67,6 +67,18 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Request focus with `tryRequestFocus()` (`ui/util`), never `runCatching { requestFocus() }.isSuccess`.
 - No dead ends: every screen can be left with the D-pad and Back. Back returns focus to where it came from.
 
+### Tabs
+
+- Every strip of tabs or filter chips uses Nuvio's tab, the look of Library's Saved / Cloud / Servers:
+  `NuvioTab` (`ui/components/NuvioTabs.kt`). Selected: `FocusBackground`; the rest: `BackgroundCard`; text
+  `TextPrimary`; the TV button's own focus (it lifts 10% and turns white). No accent fills, rings or underlines.
+- An icon, logo or count goes in `leading` / `trailing`; an icon-only filter uses `NuvioTabSurface`. A strip whose
+  focus the page moves itself (drawn, not focusable) uses `NuvioTabLook`.
+- A scrolling strip keeps `NUVIO_TAB_LIFT_ROOM` in its content padding and is at least the tab's lifted height, so a
+  focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`.
+- Upstream's own tab strips (Settings top bar, season tabs, profile editor) and Music's (Nuvio One) are theirs:
+  leave them as they are.
+
 ## 5. Text and phones
 
 - All visible text is in string resources (`docs/INDEX.md`, "Strings"). No hard-coded English in Kotlin.

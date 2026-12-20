@@ -47,54 +47,19 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-@OptIn(ExperimentalFoundationApi::class)
+/**
+ * A filter (All, Shows, Movies…): Nuvio's tab (ui/components/NuvioTabs.kt). [quiet] is kept for the callers that
+ * set it; the tab looks the same either way, so every page's filters match.
+ */
 @Composable
-internal fun Pill(text: String, selected: Boolean, modifier: Modifier = Modifier, quiet: Boolean = false, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val theme = NuvioTheme.colors
-    val colors = liveCellColors(focused, if (selected) theme.Secondary else theme.BackgroundElevated)
-    val shape = RoundedCornerShape(50)
-    Box(
-        modifier
-            .clip(shape)
-            .background(if (selected) (if (quiet) theme.Secondary.copy(alpha = 0.26f) else theme.Secondary) else colors.background)
-            .border(if (focused) 2.dp else 0.dp, colors.border, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = if (quiet) 11.dp else 13.dp, vertical = if (quiet) 4.dp else 6.dp)
-    ) {
-        LiveText(
-            text, size = 12.sp, weight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = if (selected && !quiet) theme.OnSecondary else if (selected) theme.TextPrimary else colors.text
-        )
-    }
+internal fun Pill(text: String, selected: Boolean, modifier: Modifier = Modifier, @Suppress("UNUSED_PARAMETER") quiet: Boolean = false, onClick: () -> Unit) {
+    com.nuvio.tv.ui.components.NuvioTab(text = text, selected = selected, onClick = onClick, modifier = modifier)
 }
 
-/** A tab: text with an accent underline when it's the one you're on. */
-@OptIn(ExperimentalFoundationApi::class)
+/** A tab (My Calendar, Upcoming, Recently Aired…): Nuvio's tab (ui/components/NuvioTabs.kt). */
 @Composable
 internal fun TabPill(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val theme = NuvioTheme.colors
-    val shape = RoundedCornerShape(8.dp)
-    Box(
-        modifier
-            .clip(shape)
-            .background(if (focused) theme.FocusBackground else Color.Transparent)
-            .focusRing(focused, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 5.dp)
-    ) {
-        Column(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max), horizontalAlignment = Alignment.CenterHorizontally) {
-            LiveText(
-                text, size = 15.sp, weight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                color = if (selected || focused) theme.TextPrimary else theme.TextSecondary
-            )
-            Spacer(Modifier.height(3.dp))
-            Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(if (selected) theme.Secondary else Color.Transparent))
-        }
-    }
+    com.nuvio.tv.ui.components.NuvioTab(text = text, selected = selected, onClick = onClick, modifier = modifier)
 }
 
 /** An on/off setting in the filter bar: an outline and a switch, so it doesn't read as one more filter. */

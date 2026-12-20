@@ -354,8 +354,8 @@ private fun TableView(
                     .focusRestorer { tabReq(shownName) }
                     .keepFocusWhileHeld(vertical = false),
                 state = tabState,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
+                contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
             ) {
                 items(table.tabs, key = { "g$it" }) { tab ->
                     DayTab(

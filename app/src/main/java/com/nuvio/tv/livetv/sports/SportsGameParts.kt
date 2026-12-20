@@ -216,30 +216,15 @@ private fun teamShort(t: TeamInfo): String = t.abbr.takeIf { it.isNotBlank() && 
 
 // ------------------------------------------------------------------ tabs
 
-/** A tab on the game page: Overview, Stats, Line-ups, Table, Head to Head… */
+/** A tab on the game page (Overview, Stats, Line-ups, Table, Head to Head…): Nuvio's tab, ui/components/NuvioTabs.kt. */
 @Composable
 internal fun GameTabButton(text: String, selected: Boolean, modifier: Modifier = Modifier, onSelect: () -> Unit, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    LiveText(
-        text,
-        modifier = modifier
-            .height(SportsSpace.Control)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> NuvioTheme.colors.Secondary
-                    focused -> SportsLook.CardRaised
-                    else -> SportsLook.Card
-                }
-            )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
-            // Moving onto a tab shows it (no OK needed); OK does the tab's own thing (Table: the whole table).
-            .onFocusChanged { focused = it.isFocused; if (it.isFocused) onSelect() }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary,
-        size = SportsType.Small, weight = FontWeight.ExtraBold
+    com.nuvio.tv.ui.components.NuvioTab(
+        text = text,
+        selected = selected,
+        onClick = onClick,
+        // Moving onto a tab shows it (no OK needed); OK does the tab's own thing (Table: the whole table).
+        modifier = modifier.onFocusChanged { if (it.isFocused) onSelect() }
     )
 }
 
