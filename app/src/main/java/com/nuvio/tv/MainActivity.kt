@@ -1454,7 +1454,8 @@ open class MainActivity : ComponentActivity() {
                                         selectedDrawerItem = selectedDrawerItem,
                                         sidebarCollapsed = sidebarCollapsed,
                                         modernSidebarBlurEnabled = modernSidebarBlurEnabled,
-                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
+                                        // The profile pill floats over Home only, so the other pages show their own title in the space kept for it.
+                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill && !(floatingPillShowsProfile && profiles.size > 1),
                                         activeProfileName = activeProfile?.name ?: "",
                                         activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
                                         activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
