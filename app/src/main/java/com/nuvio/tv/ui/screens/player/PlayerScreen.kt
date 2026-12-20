@@ -873,14 +873,12 @@ fun PlayerScreen(
                         uiState.showChaptersPanel ||
                         uiState.showAudioOverlay || uiState.showSubtitleOverlay || uiState.showYouTubePanel ||
                         uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) || uiState.showZoomDialog ||
-                        uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog ||
-                        uiState.showMoreDialog ||
+                        uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog || uiState.showMoreDialog ||
                         shouldConfirmNextEpisodeOnEnd ||
                         uiState.postPlayMode is PostPlayMode.StillWatching ||
                         postPlayRecommendationState.isVisible ||
                         uiState.error != null
-                // Play/Pause stays with the video in every state, or Android hands it to Music (PlayerMediaKeys.kt).
-                if (viewModel.handleRemoteMediaKey(keyEvent.nativeKeyEvent, uiState.showPauseOverlay)) return@onKeyEvent true
+                if (viewModel.handleRemoteMediaKey(keyEvent.nativeKeyEvent, uiState.showPauseOverlay)) return@onKeyEvent true // Play/Pause stays with the video always, or Android hands it to Music (PlayerMediaKeys.kt).
                 if (panelOrDialogOpen) return@onKeyEvent false
 
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {
