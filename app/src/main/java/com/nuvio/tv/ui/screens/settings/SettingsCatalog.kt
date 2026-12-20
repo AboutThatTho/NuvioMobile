@@ -21,11 +21,12 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     SIDE_MENU(SettingsRailGroup.LOOK), // Live TV fork
     CONTENT_DISCOVERY(SettingsRailGroup.WATCH),
     PLAYBACK(SettingsRailGroup.WATCH),
-    LIVE_TV(SettingsRailGroup.EXTRAS), // Live TV fork
-    ON_DEMAND(SettingsRailGroup.EXTRAS), // Live TV fork
-    SPORTS(SettingsRailGroup.EXTRAS), // Live TV fork
-    YOUTUBE(SettingsRailGroup.EXTRAS), // YouTube fork
+    // The side menu's pages in its default order (SideMenuPages.DEFAULT_ORDER), then the VPN.
     CALENDAR(SettingsRailGroup.EXTRAS), // Live TV fork
+    LIVE_TV(SettingsRailGroup.EXTRAS), // Live TV fork
+    SPORTS(SettingsRailGroup.EXTRAS), // Live TV fork
+    ON_DEMAND(SettingsRailGroup.EXTRAS), // Live TV fork
+    YOUTUBE(SettingsRailGroup.EXTRAS), // YouTube fork
     VPN(SettingsRailGroup.EXTRAS),
     INTEGRATION(SettingsRailGroup.SERVICES),
     TRACKING(SettingsRailGroup.SERVICES),
