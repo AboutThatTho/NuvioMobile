@@ -281,35 +281,34 @@ fun YouTubeViewModel.menuBlockChannel() {
         )
     }
 }
-/** Removes a video card from the feed using YouTube's "Not interested" feedback. */
+/**
+ * "Not interested": the card leaves the page and stays off it on this TV (YouTubeNotInterested.kt). YouTube is told
+ * too when it gave the card a feedback token; it leaves that off some cards, live streams among them.
+ */
 fun YouTubeViewModel.menuNotInterested() {
     val menu = _menu.value ?: return
     val token = menu.item.source.feedbackToken?.takeIf { it.isNotBlank() }
-    if (token == null) {
+    val videoId = menu.item.videoId
+    if (token == null && videoId == null) {
         _menu.update { it?.copy(message = text(R.string.onetube_card_no_remove)) }
         return
     }
-    _menu.update { it?.copy(busy = true) }
-    viewModelScope.launch {
-        val ok = withContext(Dispatchers.IO) {
+    videoId?.let { YouTubeNotInterested.add(context, it) }
+    val key = menu.item.uniqueKey()
+    _menu.value = null
+    _state.update { st ->
+        st.copy(
+            rows = st.rows
+                .map { row -> row.copy(items = row.items.filterNot { it.uniqueKey() == key }) }
+                .filter { it.items.isNotEmpty() },
+            grid = st.grid.filterNot { it.uniqueKey() == key }
+        )
+    }
+    if (token != null) {
+        viewModelScope.launch(Dispatchers.IO) {
             runCatching {
-                service.mediaItemService.markAsNotInterestedObserve(token)
-                    .ignoreElements().blockingAwait()
-            }.isSuccess
-        }
-        if (ok) {
-            val key = menu.item.uniqueKey()
-            _menu.value = null
-            _state.update { st ->
-                st.copy(
-                    rows = st.rows
-                        .map { row -> row.copy(items = row.items.filterNot { it.uniqueKey() == key }) }
-                        .filter { it.items.isNotEmpty() },
-                    grid = st.grid.filterNot { it.uniqueKey() == key }
-                )
-            }
-        } else {
-            _menu.update { it?.copy(busy = false, message = text(R.string.onetube_card_remove_failed)) }
+                service.mediaItemService.markAsNotInterestedObserve(token).ignoreElements().blockingAwait()
+            }.onFailure { android.util.Log.w("YouTubeMenu", "Not interested wasn't sent to YouTube", it) }
         }
     }
 }

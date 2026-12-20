@@ -25,6 +25,8 @@ internal fun YouTubeViewModel.toItems(g: MediaGroup): List<YtItem> = g.mediaItem
     .distinctBy { it.uniqueKey() }
 /** Whether your filters in Settings let [i] through. Channels and playlists always do. */
 internal fun YouTubeViewModel.allowed(i: MediaItem): Boolean {
+    // Marked "Not interested" on this TV (YouTubeNotInterested.kt): off whatever the filters say.
+    i.videoId?.let { if (YouTubeNotInterested.contains(context, it)) return false }
     if (!filtersOn) return true
     if (i.type == MediaItem.TYPE_CHANNEL || i.type == MediaItem.TYPE_PLAYLIST) return true
     if (i.isShorts && YouTubeSettings.hideShorts(context)) return false
