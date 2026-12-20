@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
@@ -290,7 +291,7 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
 
 private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
-/** Google TV's Quick Settings look: rounded frosted tiles that turn white with dark text when focused. */
+/** Google TV's Quick Settings layout, in Nuvio's button colours (NuvioButtonColors): white with dark text when focused. */
 @Composable
 private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(18.dp)
@@ -299,10 +300,10 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
         modifier = modifier,
         shape = CardDefaults.shape(shape),
         colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.10f),
-            contentColor = Color.White,
-            focusedContainerColor = Color.White,
-            focusedContentColor = Color(0xFF0E2433)
+            containerColor = NuvioButtonColors.container,
+            contentColor = NuvioButtonColors.content,
+            focusedContainerColor = NuvioButtonColors.focusedContainer,
+            focusedContentColor = NuvioButtonColors.focusedContent
         ),
         border = CardDefaults.border(focusedBorder = Border.None),
         scale = CardDefaults.scale(focusedScale = 1.03f)
@@ -362,10 +363,10 @@ private fun QuickSettingsAllButton(modifier: Modifier = Modifier, onClick: () ->
         modifier = modifier,
         shape = CardDefaults.shape(CircleShape),
         colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.10f),
-            contentColor = Color.White,
-            focusedContainerColor = Color.White,
-            focusedContentColor = Color(0xFF0E2433)
+            containerColor = NuvioButtonColors.container,
+            contentColor = NuvioButtonColors.content,
+            focusedContainerColor = NuvioButtonColors.focusedContainer,
+            focusedContentColor = NuvioButtonColors.focusedContent
         ),
         border = CardDefaults.border(focusedBorder = Border.None),
         scale = CardDefaults.scale(focusedScale = 1.05f)

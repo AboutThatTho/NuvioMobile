@@ -47,8 +47,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
@@ -117,18 +119,20 @@ internal fun QuickSettingsNotifications(
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.sm)),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
+                        contentColor = NuvioButtonColors.content,
+                        focusedContainerColor = NuvioButtonColors.focusedContainer,
+                        focusedContentColor = NuvioButtonColors.focusedContent
                     ),
                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                     border = ClickableSurfaceDefaults.border(
                         border = Border(BorderStroke(NuvioTheme.strokes.hairline, NuvioTheme.colors.Border)),
-                        focusedBorder = Border(BorderStroke(NuvioTheme.strokes.focus, NuvioTheme.colors.FocusRing))
+                        focusedBorder = Border.None
                     )
                 ) {
                     Text(
                         stringResource(R.string.notifications_clear_all),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = NuvioTheme.colors.TextPrimary,
+                        color = LocalContentColor.current,
                         modifier = Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs)
                     )
                 }
@@ -144,12 +148,14 @@ internal fun QuickSettingsNotifications(
                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.lg)),
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = NuvioTheme.colors.BackgroundCard,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground
+                    contentColor = NuvioButtonColors.content,
+                    focusedContainerColor = NuvioButtonColors.focusedContainer,
+                    focusedContentColor = NuvioButtonColors.focusedContent
                 ),
                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                 border = ClickableSurfaceDefaults.border(
                     border = Border(BorderStroke(NuvioTheme.strokes.hairline, NuvioTheme.colors.Border)),
-                    focusedBorder = Border(BorderStroke(NuvioTheme.strokes.focus, NuvioTheme.colors.FocusRing))
+                    focusedBorder = Border.None
                 )
             ) {
                 Row(
@@ -157,19 +163,19 @@ internal fun QuickSettingsNotifications(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
-                    Icon(Icons.Default.Notifications, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.Notifications, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
                             stringResource(R.string.notification_access_title),
                             style = MaterialTheme.typography.titleSmall,
-                            color = NuvioTheme.colors.TextPrimary,
+                            color = LocalContentColor.current,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             stringResource(R.string.notification_open_settings),
                             style = MaterialTheme.typography.bodySmall,
-                            color = NuvioTheme.colors.TextSecondary,
+                            color = LocalContentColor.current.copy(alpha = 0.7f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -235,12 +241,14 @@ private fun NotificationCard(
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = androidx.compose.ui.graphics.Color.Transparent,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
+                        contentColor = NuvioButtonColors.content,
+                        focusedContainerColor = NuvioButtonColors.focusedContainer,
+                        focusedContentColor = NuvioButtonColors.focusedContent
                     ),
                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                     border = ClickableSurfaceDefaults.border(
                         border = Border.None,
-                        focusedBorder = Border(BorderStroke(NuvioTheme.strokes.focus, NuvioTheme.colors.FocusRing))
+                        focusedBorder = Border.None
                     )
                 ) {
                     Column(
@@ -255,12 +263,12 @@ private fun NotificationCard(
                                     modifier = Modifier.size(18.dp).clip(RoundedCornerShape(NuvioTheme.radii.xxs))
                                 )
                             } else {
-                                Icon(Icons.Default.Android, contentDescription = null, tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Default.Android, contentDescription = null, tint = LocalContentColor.current.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
                             }
                             Text(
                                 item.appName,
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                                color = NuvioTheme.colors.TextSecondary,
+                                color = LocalContentColor.current.copy(alpha = 0.7f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f)
@@ -268,14 +276,14 @@ private fun NotificationCard(
                             Text(
                                 formatPostTime(context, item.postTime),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = NuvioTheme.colors.TextTertiary
+                                color = LocalContentColor.current.copy(alpha = 0.55f)
                             )
                         }
                         if (item.title.isNotBlank()) {
                             Text(
                                 item.title,
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                color = NuvioTheme.colors.TextPrimary,
+                                color = LocalContentColor.current,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -284,7 +292,7 @@ private fun NotificationCard(
                             Text(
                                 item.text,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = NuvioTheme.colors.TextSecondary,
+                                color = LocalContentColor.current.copy(alpha = 0.7f),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -297,19 +305,21 @@ private fun NotificationCard(
                     shape = ClickableSurfaceDefaults.shape(CircleShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = NuvioTheme.colors.SurfaceVariant,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
+                        contentColor = NuvioButtonColors.content,
+                        focusedContainerColor = NuvioButtonColors.focusedContainer,
+                        focusedContentColor = NuvioButtonColors.focusedContent
                     ),
                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                     border = ClickableSurfaceDefaults.border(
                         border = Border.None,
-                        focusedBorder = Border(BorderStroke(NuvioTheme.strokes.focus, NuvioTheme.colors.FocusRing))
+                        focusedBorder = Border.None
                     )
                 ) {
                     Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
                         Icon(
                             Icons.Default.Close,
                             contentDescription = stringResource(R.string.notifications_dismiss),
-                            tint = NuvioTheme.colors.TextPrimary,
+                            tint = LocalContentColor.current,
                             modifier = Modifier.size(16.dp)
                         )
                     }
