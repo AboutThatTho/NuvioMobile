@@ -250,6 +250,7 @@ internal fun ModernSidebarBlurPanel(
                 .weight(1f)
         ) {
             val room = maxHeight - 8.dp
+            ModernSidebarOpenScroll { // Fork: opens at the highlighted page, no glide down to it
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -266,6 +267,7 @@ internal fun ModernSidebarBlurPanel(
                 ) {
                     drawerItems.forEachIndexed { index, item -> if (!item.pinnedBottom) renderItem(index, item) }
                 }
+            }
             }
         }
         Column(
