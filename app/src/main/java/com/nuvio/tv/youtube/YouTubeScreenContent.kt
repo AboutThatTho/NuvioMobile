@@ -82,10 +82,13 @@ import coil3.compose.AsyncImage
 private fun itemKey(item: YtItem): String = item.uniqueKey()
 
 /** The keys for a feed's rows, made unique where two rows share a title. */
-private fun rowKeys(rows: List<YtRow>): List<String> {
+private fun rowKeys(rows: List<YtRow>): List<String> =
+    uniqueKeys(rows.map { row -> row.group?.params?.takeIf { it.isNotBlank() } ?: row.title })
+
+/** [keys] with a repeat made unique by its order ("key#2"), as a lazy list needs. */
+private fun uniqueKeys(keys: List<String>): List<String> {
     val seen = HashMap<String, Int>()
-    return rows.map { row ->
-        val base = row.group?.params?.takeIf { it.isNotBlank() } ?: row.title
+    return keys.map { base ->
         val n = (seen[base] ?: 0) + 1
         seen[base] = n
         if (n == 1) base else "$base#$n"
@@ -137,7 +140,9 @@ internal fun Content(
     val firstGridCardIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 }
         ?: if (state.grid.isNotEmpty()) 0 else -1
     when {
-        account.code != null -> SignInPanel(account, onCancelSignIn)
+        // Fork: only on a page that needs your account. Live, Music, Gaming, News, Sports, Shorts, search and channel
+        // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
+        account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCancelSignIn)
 
         state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
@@ -217,6 +222,10 @@ internal fun Content(
               }
           }
           val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
+          // Fork (YouTubeFeedNavigation): each row keeps its place and the card it was on, as Home's rows do, so
+          // Up and Down go back to that card instead of whichever sits nearest; Back steps out as Home does.
+          val nav = rememberFeedNavigation(state.tab, state.subTitle)
+          FeedRowsBack(nav, state, feedRowKeys, rowsState, firstCardFocus)
           // The next two rows' on-screen thumbnails, so moving down quickly finds them on the TV already.
           val prefetchContext = LocalContext.current
           val prefetchDensity = LocalDensity.current
@@ -239,13 +248,14 @@ internal fun Content(
           }
           CompositionLocalProvider(LocalBringIntoViewSpec provides verticalBringIntoViewSpec) {
           LazyColumn(
-              Modifier.fillMaxSize(),
+              Modifier.fillMaxSize().feedRowsKeys(nav, rowsState, feedRowKeys),
               state = rowsState,
               contentPadding = PaddingValues(bottom = 36.dp),
               verticalArrangement = Arrangement.spacedBy(10.dp)
           ) {
             itemsIndexed(state.rows, key = { i, _ -> feedRowKeys[i] }) { rowIndex, row ->
-                val rowState = rememberLazyListState()
+                val rowKey = feedRowKeys[rowIndex]
+                val rowState = nav.rowState(rowKey)
                 LaunchedEffect(needsInitialFocus, targetRow, targetRowVideo) {
                     if (needsInitialFocus && rowIndex == targetRow && targetRowVideo >= 0) rowState.scrollToItem(targetRowVideo)
                 }
@@ -261,13 +271,15 @@ internal fun Content(
                     Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                         CompositionLocalProvider(LocalBringIntoViewSpec provides defaultBringIntoViewSpec) {
                         LazyRow(
+                            modifier = Modifier.feedRow(nav, rowKey),
                             state = rowState,
                             // Room for the highlighted card to grow without being clipped by the row.
                             contentPadding = PaddingValues(horizontal = FOCUS_ROOM, vertical = FOCUS_ROOM),
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, stopRight = i == row.items.size - 1, onFocused = {
+                                    nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on
                                     // every horizontal focus change within it.
@@ -314,18 +326,22 @@ internal fun Content(
                 }.collect { nearEnd -> if (nearEnd) viewModel.loadMore() }
             }
             // Shorts use the same 16:9 card as regular videos. As many cards as fit across; Up from the top line goes to the tabs.
+            // Fork (YouTubeFeedNavigation): Back goes to the top of the grid before it opens the side menu.
+            val gridNav = rememberFeedNavigation(state.tab, state.subTitle)
+            FeedGridBack(gridNav, state, gridState, firstCardFocus, firstGridCardIndex)
+            val gridKeys = remember(state.grid) { uniqueKeys(state.grid.map(::itemKey)) }
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
             val gridColumnCount = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, cardWidth)
             LazyVerticalGrid(
                 state = gridState,
                 columns = nuTubeGridCells(gridColumnCount, cardWidth),
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().onFocusChanged { gridNav.hasFocus = it.hasFocus },
                 contentPadding = PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = 36.dp),
                 horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
-                gridItemsIndexed(state.grid) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && index == targetGridIndex, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, onFocused = { viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
+                gridItemsIndexed(state.grid, key = { i, _ -> gridKeys[i] }) { index, v ->
+                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && index == targetGridIndex, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
                 }
             }
             }
@@ -470,7 +486,7 @@ private fun ChannelsSplit(
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(preview.items) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == restoredIndex, upFocusRequester = if (index < previewColumns) upFocus else null, onInitialFocus = onInitialFocus, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, preview.items, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == restoredIndex, upFocusRequester = if (index < previewColumns) upFocus else null, onInitialFocus = onInitialFocus, stopRight = index % previewColumns == previewColumns - 1 || index == preview.items.size - 1, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, preview.items, onPlay) }
                 }
             }
             }

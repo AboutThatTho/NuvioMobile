@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -91,7 +92,20 @@ private fun looksLikeYouTubeTime(value: String): Boolean =
         Regex("\\b(19|20)\\d{2}\\b").containsMatchIn(value)
 
 @Composable
-internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modifier, requestInitialFocus: Boolean = false, upFocusRequester: FocusRequester? = null, externalFocusRequester: FocusRequester? = null, onInitialFocus: () -> Unit = {}, onFocused: () -> Unit, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+internal fun ItemCard(
+    item: YtItem,
+    viewModel: YouTubeViewModel,
+    modifier: Modifier,
+    requestInitialFocus: Boolean = false,
+    upFocusRequester: FocusRequester? = null,
+    externalFocusRequester: FocusRequester? = null,
+    onInitialFocus: () -> Unit = {},
+    /** The card at the end of its line: Right goes nowhere instead of up to the header's profile picture. */
+    stopRight: Boolean = false,
+    onFocused: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
+    onClick: () -> Unit
+) {
     var focused by remember(item.videoId) { mutableStateOf(false) }
     var opened by remember(item.videoId) { mutableStateOf(false) }
     // OK is held down on this poster (and whether that already counted as a long press).
@@ -102,7 +116,10 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
     // ourselves instead of waiting for a repeated key event.
     LaunchedEffect(held, longFired) {
         if (held && !longFired && longAction != null) {
-            delay(550)
+            // Held past a quick press: the menu's lookups start now, so it opens with its rows filled in.
+            delay(200)
+            if (held && !longFired) viewModel.warmMenu(item)
+            delay(350)
             if (held && !longFired) {
                 longFired = true
                 longAction?.invoke()
@@ -120,9 +137,11 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
         }
     }
     val context = androidx.compose.ui.platform.LocalContext.current
-    // What this device has played, or what your account says, whichever is further along.
-    val watched = remember(item.videoId) {
-        maxOf(item.percentWatched, YouTubeProgress.localPercent(context, item.videoId))
+    // Where this device last left the video; the account's figure only when this device hasn't played it.
+    // Read again whenever a place is saved, so the bar moves after watching without reloading the page.
+    val progressChanges by YouTubeProgress.changes.collectAsState()
+    val watched = remember(item.videoId, item.percentWatched, progressChanges) {
+        YouTubeProgress.localPercentOrNull(context, item.videoId) ?: item.percentWatched
     }
     // Card style C (owner, Dec 17): YouTube's look at rest (thumbnail, text on the page); the highlighted card grows
     // and lifts onto a Nuvio card with a white ring. Always padded, so nothing inside moves on focus.
@@ -134,7 +153,10 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
         modifier
             .zIndex(if (focused) 1f else 0f)
             .focusRequester(focusRequester)
-            .focusProperties { if (upFocusRequester != null) up = upFocusRequester }
+            .focusProperties {
+                if (upFocusRequester != null) up = upFocusRequester
+                if (stopRight) right = FocusRequester.Cancel
+            }
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale

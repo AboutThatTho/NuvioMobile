@@ -229,6 +229,7 @@ fun YouTubeViewModel.start(item: YtItem, from: List<YtItem>, onOpen: (YtItem) ->
         try {
             if (lookup.await().isSuccess) {
                 lastPlayedVideoId = id
+                noteWatched() // Fork: History and Subscriptions refresh on the way back (YouTubeAfterWatching)
                 rememberPlayed(item)
             }
         } finally {

@@ -35,8 +35,11 @@ fun YouTubeViewModel.openMenu(item: YtItem) {
     // Home and search cards usually carry the author name but not the channel ID. The
     // metadata call fills it in so Open channel / Subscribe / Block can appear.
     if (item.channelId == null) _menu.update { it?.copy(loadingChannel = true) }
+    // Fork: started while OK was held (YouTubeMenuWarmup), so it has often finished already.
+    val warm = takeMenuWarmup(videoId)
+    if (_state.value.signedIn) _menu.update { it?.copy(loadingPlaylists = true) }
     viewModelScope.launch {
-        val meta = withContext(Dispatchers.IO) {
+        val meta = warm?.metadata?.await() ?: withContext(Dispatchers.IO) {
             runCatching { service.mediaItemService.getMetadata(videoId) }.getOrNull()
         }
         Log.i(TAG, "menu video=$videoId channel=${meta?.channelId} subscribed=${meta?.isSubscribed}")
@@ -58,13 +61,16 @@ fun YouTubeViewModel.openMenu(item: YtItem) {
     }
 
     if (!_state.value.signedIn) return
-    loadMenuPlaylists(videoId)
+    loadMenuPlaylists(videoId, warm?.playlists)
 }
-internal fun YouTubeViewModel.loadMenuPlaylists(videoId: String) {
+internal fun YouTubeViewModel.loadMenuPlaylists(
+    videoId: String,
+    warm: kotlinx.coroutines.Deferred<Result<List<com.liskovsoft.mediaserviceinterfaces.data.PlaylistInfo>>>? = null
+) {
     if (!_state.value.signedIn) return
     _menu.update { it?.copy(loadingPlaylists = true) }
     viewModelScope.launch {
-        val result = withContext(Dispatchers.IO) {
+        val result = warm?.await() ?: withContext(Dispatchers.IO) {
             runCatching { service.mediaItemService.getPlaylistsInfoObserve(videoId).blockingFirst() }
         }
         _menu.update { menu ->

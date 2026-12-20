@@ -140,6 +140,7 @@ fun YouTubeScreen(
     LaunchedEffect(Unit) {
         viewModel.ensureLoaded()
         viewModel.refreshIfStale()
+        viewModel.refreshAfterWatching() // Fork: back from the player
     }
     // Once a feed has loaded, warm its first video so the first click doesn't wait for a cold start.
     LaunchedEffect(state.tab, state.loading) {

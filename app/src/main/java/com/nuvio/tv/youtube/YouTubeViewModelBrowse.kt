@@ -33,7 +33,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
     channelBlockOn = true
     YouTubeSettings.setLastTab(context, tab)
     val cached = tabCache[tab]?.takeIf {
-        android.os.SystemClock.elapsedRealtime() - it.second < FEED_MAX_AGE_MS
+        android.os.SystemClock.elapsedRealtime() - it.second < tabCacheMaxAge(tab) // Fork: shorter for Subscriptions, History
     }
     if (cached != null) {
         // Still fresh: show the page as it was, and skip the network.

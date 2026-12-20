@@ -213,6 +213,10 @@ class YouTubeViewModel @Inject constructor(
     internal var lastFeedLoadedAt = 0L
     /** The nuTube page has asked for its feed (see ensureLoaded). */
     internal var feedRequested = false
+    /** A video was played since the page last loaded (YouTubeAfterWatching). */
+    internal var watchedSinceLoad = false
+    /** Long-press menu lookups started while OK is still held, by video id (YouTubeMenuWarmup). */
+    internal val menuWarmups = java.util.concurrent.ConcurrentHashMap<String, MenuWarmup>()
 
     /**
      * Caption languages kept in YouTube's generated manifest. YouTube offers a translation for

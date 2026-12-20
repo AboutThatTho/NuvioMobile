@@ -179,12 +179,18 @@ object YouTubeProgress {
         }.getOrDefault(emptySet())
 
     /** How much of the video you've watched, 0 to 100, from this device. */
-    fun localPercent(context: Context, videoId: String?): Int {
-        if (videoId == null) return 0
+    fun localPercent(context: Context, videoId: String?): Int = localPercentOrNull(context, videoId) ?: 0
+
+    /**
+     * Like [localPercent], or null when this device has no saved place for the video. A finished
+     * video counts as 100, so its bar goes away even when it stopped a few seconds short.
+     */
+    fun localPercentOrNull(context: Context, videoId: String?): Int? {
+        if (videoId == null) return null
         val entry = runCatching {
             parse(videoId, prefs(context).getString(videoId, null))
-        }.getOrNull() ?: return 0
-        return entry.percent
+        }.getOrNull() ?: return null
+        return if (entry.isFinished) 100 else entry.percent
     }
 
     /** Everything with a saved place, newest first. */

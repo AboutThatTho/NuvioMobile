@@ -14,7 +14,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioMenuDialog
-import com.nuvio.tv.ui.components.NuvioMenuHeading
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -96,10 +95,15 @@ internal fun YouTubeItemMenuDialog(
                 NuvioMenuRow(stringResource(R.string.action_cancel), onClick = { confirmingDelete = false })
             }
             else -> {
-                if (isVideo && !hasChannel && menu.loadingChannel) {
-                    NuvioMenuHeading(stringResource(R.string.onetube_looking_up_channel))
-                }
-                if (isVideo && hasChannel) NuvioMenuRow(stringResource(R.string.onetube_open_channel), onClick = onOpenChannel)
+                // Fork: every row a video's menu will have is there from the start, waiting ("…") until its lookup
+                // answers, so rows don't pop in and push the others about.
+                val waiting = "…" // theme-check: ok: a symbol, not text
+                if (isVideo) NuvioMenuRow(
+                    stringResource(R.string.onetube_open_channel),
+                    onClick = onOpenChannel,
+                    enabled = hasChannel,
+                    value = if (!hasChannel && menu.loadingChannel) waiting else null
+                )
                 if (isChannel) NuvioMenuRow(stringResource(R.string.onetube_open_channel), onClick = onOpenItem)
                 if (menu.item.kind == YtKind.PLAYLIST) {
                     NuvioMenuRow(stringResource(R.string.onetube_open_playlist), onClick = onOpenItem)
@@ -110,38 +114,43 @@ internal fun YouTubeItemMenuDialog(
                     )
                     NuvioMenuRow(stringResource(R.string.onetube_delete_playlist), onClick = { confirmingDelete = true }, enabled = !menu.busy)
                 }
-                if ((isVideo || isChannel) && hasChannel && menu.subscribed != null) {
+                // Signed in, Subscribe is always there (waiting for the answer); signed out, only once it's known.
+                if ((isVideo || isChannel) && (menu.signedIn || (hasChannel && menu.subscribed != null))) {
+                    val known = hasChannel && menu.subscribed != null
                     NuvioMenuRow(
                         stringResource(if (menu.subscribed == true) R.string.onetube_unsubscribe else R.string.onetube_subscribe),
                         onClick = onToggleSubscribe,
-                        enabled = !menu.busy
+                        enabled = known && !menu.busy,
+                        value = if (!known && (menu.loadingChannel || hasChannel)) waiting else null
                     )
                 }
-                if (isVideo) {
-                    when {
-                        menu.loadingPlaylists -> NuvioMenuHeading(stringResource(R.string.onetube_loading_playlists))
-                        menu.playlists != null -> {
+                if (isVideo && (menu.signedIn || menu.playlists != null)) {
+                    val playlists = menu.playlists
+                    NuvioMenuRow(
+                        stringResource(if (showPlaylists) R.string.onetube_hide_playlists else R.string.onetube_add_to_playlist),
+                        onClick = { showPlaylists = !showPlaylists },
+                        enabled = playlists != null && !menu.loadingPlaylists && !menu.busy,
+                        value = if (menu.loadingPlaylists || playlists == null) waiting else null
+                    )
+                    if (showPlaylists && playlists != null) {
+                        playlists.forEach { row ->
                             NuvioMenuRow(
-                                stringResource(if (showPlaylists) R.string.onetube_hide_playlists else R.string.onetube_add_to_playlist),
-                                onClick = { showPlaylists = !showPlaylists },
+                                row.title,
+                                onClick = { onTogglePlaylist(row) },
+                                value = if (row.contains) "✓" else null,
                                 enabled = !menu.busy
                             )
-                            if (showPlaylists) {
-                                menu.playlists.forEach { row ->
-                                    NuvioMenuRow(
-                                        row.title,
-                                        onClick = { onTogglePlaylist(row) },
-                                        value = if (row.contains) "✓" else null,
-                                        enabled = !menu.busy
-                                    )
-                                }
-                            }
-                            NuvioMenuRow(stringResource(R.string.onetube_new_playlist), onClick = { creatingPlaylist = true }, enabled = !menu.busy)
                         }
                     }
+                    NuvioMenuRow(stringResource(R.string.onetube_new_playlist), onClick = { creatingPlaylist = true }, enabled = !menu.busy)
                 }
-                if ((isVideo || isChannel) && hasChannel) {
-                    NuvioMenuRow(stringResource(R.string.onetube_block_channel), onClick = onBlockChannel, enabled = !menu.busy)
+                if (isVideo || (isChannel && hasChannel)) {
+                    NuvioMenuRow(
+                        stringResource(R.string.onetube_block_channel),
+                        onClick = onBlockChannel,
+                        enabled = hasChannel && !menu.busy,
+                        value = if (!hasChannel && menu.loadingChannel) waiting else null
+                    )
                 }
                 if (isVideo && menu.playlistId != null && menu.signedIn) {
                     NuvioMenuRow(stringResource(R.string.onetube_remove_from_this_playlist), onClick = onRemoveFromPlaylist, enabled = !menu.busy)
