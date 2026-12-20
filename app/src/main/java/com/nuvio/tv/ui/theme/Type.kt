@@ -3,7 +3,9 @@ package com.nuvio.tv.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -11,25 +13,24 @@ import androidx.tv.material3.Typography
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppFont
 
-val DMSansFamily = FontFamily(
-    Font(R.font.dm_sans_variable, FontWeight.Normal),
-    Font(R.font.dm_sans_variable, FontWeight.Medium),
-    Font(R.font.dm_sans_variable, FontWeight.SemiBold),
-    Font(R.font.dm_sans_variable, FontWeight.Bold)
-)
+val DMSansFamily = variableFontFamily(R.font.dm_sans_variable)
 
-val InterFamily = FontFamily(
-    Font(R.font.inter_variable, FontWeight.Normal),
-    Font(R.font.inter_variable, FontWeight.Medium),
-    Font(R.font.inter_variable, FontWeight.SemiBold),
-    Font(R.font.inter_variable, FontWeight.Bold)
-)
+val InterFamily = variableFontFamily(R.font.inter_variable)
 
-val OpenSansFamily = FontFamily(
-    Font(R.font.opensans_variable, FontWeight.Normal),
-    Font(R.font.opensans_variable, FontWeight.Medium),
-    Font(R.font.opensans_variable, FontWeight.SemiBold),
-    Font(R.font.opensans_variable, FontWeight.Bold)
+val OpenSansFamily = variableFontFamily(R.font.opensans_variable)
+
+/**
+ * Fork: one variable font file at each weight Nuvio uses. Each weight is set on the font's weight axis: declared
+ * by weight alone, every weight drew as the file's default (regular), so no text in the app was ever bold.
+ */
+@OptIn(ExperimentalTextApi::class)
+private fun variableFontFamily(resId: Int): FontFamily = FontFamily(
+    listOf(
+        FontWeight.Light, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold,
+        FontWeight.Bold, FontWeight.ExtraBold, FontWeight.Black
+    ).map { w ->
+        Font(resId, w, variationSettings = FontVariation.Settings(FontVariation.weight(w.weight)))
+    }
 )
 
 fun getFontFamily(appFont: AppFont): FontFamily = when (appFont) {

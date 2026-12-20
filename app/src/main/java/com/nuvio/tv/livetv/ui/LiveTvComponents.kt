@@ -99,7 +99,8 @@ internal fun LiveText(
     lineHeight: TextUnit = TextUnit.Unspecified
 ) {
     Text(
-        style = if (shadow) androidx.compose.material3.LocalTextStyle.current.copy(shadow = TEXT_OVER_PICTURE) else androidx.compose.material3.LocalTextStyle.current,
+        // Nuvio's text style, so Live TV, Sports and the Calendar use the font chosen in Settings (not the system's).
+        style = androidx.tv.material3.MaterialTheme.typography.bodyMedium.copy(lineHeight = TextUnit.Unspecified).let { if (shadow) it.copy(shadow = TEXT_OVER_PICTURE) else it },
         text = text,
         modifier = if (marquee && maxLines == 1) {
             modifier.basicMarquee(
