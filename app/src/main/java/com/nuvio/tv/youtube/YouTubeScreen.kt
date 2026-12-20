@@ -337,7 +337,7 @@ fun YouTubeScreen(
     }
 
     // The highlighted card's colour behind everything (YouTubeFocusBackdrop.kt), as on Home.
-    YouTubeFocusBackdropLayer()
+    YouTubeFocusBackdropLayer(page = state.tab to state.subTitle, headerShown = !headerHidden)
     CompositionLocalProvider(LocalDensity provides contentDensity) {
     Column(Modifier.fillMaxSize().padding(start = pageStartInset, end = pageEndInset, top = HEADER_TOP)) {
         // The header and tab strip share one collapsing band, so the cards get the full screen height while browsing.

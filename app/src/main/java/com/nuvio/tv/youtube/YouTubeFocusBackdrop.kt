@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,28 +32,38 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * (HeroCarouselBackdrop), changing once the highlight rests.
  */
 internal object YouTubeFocusBackdrop {
-    /** The thumbnail of the card the remote is on. */
-    val thumbnail = MutableStateFlow<String?>(null)
+    /** The page on screen (tab, channel or search), set by [YouTubeFocusBackdropLayer]. */
+    @Volatile var page: Any? = null
+    /** The thumbnail of the card the remote is on, and the page it's on: another page's picture isn't shown. */
+    val thumbnail = MutableStateFlow<Pair<Any?, String>?>(null)
 
     fun focused(item: YtItem) {
-        item.thumbnail?.let { thumbnail.value = it }
+        item.thumbnail?.let { thumbnail.value = page to it }
     }
 }
 
 /** Wait this long on a card before its picture comes in, so moving along a row doesn't flash every one. */
 private const val REST_MS = 300L
 private const val FADE_MS = 400
+/** How far down the tab bar's shade reaches: past the bar, fading out. */
+private val HEADER_SHADE = 190.dp
 
 /** Behind the page: the highlighted card's picture. */
 @Composable
-internal fun YouTubeFocusBackdropLayer() {
-    val focused by YouTubeFocusBackdrop.thumbnail.collectAsState()
+internal fun YouTubeFocusBackdropLayer(page: Any?, headerShown: Boolean) {
+    YouTubeFocusBackdrop.page = page
+    val last by YouTubeFocusBackdrop.thumbnail.collectAsState()
+    // Only a card on this page: Channels (whose list isn't cards) starts plain, not on the last tab's picture.
+    val focused = last?.takeIf { it.first == page }?.second
     var shown by remember { mutableStateOf(focused) }
     LaunchedEffect(focused) {
         delay(REST_MS)
         shown = focused
     }
     val bg = NuvioTheme.colors.Background
+    // The tab bar sits on the page colour, the picture starting under it (it fades away with the bar).
+    val topFade by androidx.compose.animation.core.animateFloatAsState(if (headerShown) 1f else 0f, tween(FADE_MS), label = "nuTubeTopFade") // theme-check: ok: animation label, not shown
+    val headerPx = with(androidx.compose.ui.platform.LocalDensity.current) { HEADER_SHADE.toPx() }
     Box(
         Modifier
             .fillMaxSize()
@@ -76,6 +87,10 @@ internal fun YouTubeFocusBackdropLayer() {
                     drawRect(bg.copy(alpha = 0.35f))
                     drawRect(bottom, topLeft = Offset(0f, bottomStartY), size = Size(size.width, size.height - bottomStartY))
                     drawRect(left, size = Size(leftEndX, size.height))
+                    if (topFade > 0f) drawRect(
+                        Brush.verticalGradient(0f to bg, 0.6f to bg.copy(alpha = 0.9f), 1f to Color.Transparent, endY = headerPx),
+                        size = Size(size.width, headerPx), alpha = topFade
+                    )
                 }
             }
     ) {
