@@ -54,7 +54,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             val info = serviceInfo ?: AccessibilityServiceInfo()
             info.eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
             info.feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
-            info.flags = AccessibilityServiceInfo.DEFAULT or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
+            info.flags = LauncherKeyFilter.serviceFlags(this)
             serviceInfo = info
             fireCover = FireTvHomeCover.forThisTv(this)?.also { it.attach() }
             LauncherSetup.observeNativeHome(this, LauncherSetup.isDefaultHome(this))
@@ -325,6 +325,16 @@ class LauncherAccessibilityService : AccessibilityService() {
         fun performGlobalBack(): Boolean = runCatching {
             activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_BACK) == true
         }.getOrDefault(false)
+
+        /** Re-reads "Leave Remote Buttons to the TV" into the running service (LauncherKeyFilter). */
+        fun applyKeyFilter() {
+            val service = activeServiceRef?.get() ?: return
+            runCatching {
+                val info = service.serviceInfo ?: return
+                info.flags = LauncherKeyFilter.serviceFlags(service)
+                service.serviceInfo = info
+            }.onFailure { Log.e(TAG, "Failed to update key filtering", it) }
+        }
 
         internal fun containsEnabledComponent(enabledServices: String?, target: ComponentName): Boolean =
             enabledServices?.split(':')?.any { ComponentName.unflattenFromString(it) == target } == true

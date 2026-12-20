@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.SwitchAccount
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.ViewModule
 import androidx.compose.material.icons.filled.Wallpaper
@@ -86,6 +87,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val secureGranted = remember { AccessibilityWatchdog.canWriteSecureSettings(context) }
     var keepOverride by remember { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
     var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
+    var leaveKeysToTv by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherKeyFilter.leavesKeysToTv(context)) }
     var troubleshooting by remember { mutableStateOf(false) }
 
     var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
@@ -332,6 +334,20 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 onClick = setup.openAccessibilitySettings
             )
             if (setup.isAccessibilityEnabled) {
+                // Some TVs lose held volume while the override sees the keys: let it leave them alone (LauncherKeyFilter.kt).
+                PageToggle(
+                    label = stringResource(R.string.launcher_settings_leave_keys_to_tv),
+                    icon = Icons.Default.SettingsRemote,
+                    description = stringResource(R.string.launcher_settings_leave_keys_to_tv_desc),
+                    checked = leaveKeysToTv,
+                    onToggle = {
+                        leaveKeysToTv = !leaveKeysToTv
+                        com.nuvio.tv.core.launcher.LauncherKeyFilter.setLeavesKeysToTv(context, leaveKeysToTv)
+                    }
+                )
+            }
+            // Smooth volume needs the keys, so it only shows while the override sees them.
+            if (setup.isAccessibilityEnabled && !leaveKeysToTv) {
                 PageToggle(
                     label = stringResource(R.string.launcher_settings_smooth_volume),
                     icon = Icons.Default.VolumeUp,
