@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.livetv.sports.SportsLook
+import com.nuvio.tv.livetv.sports.sportsFrame
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -212,18 +214,26 @@ private fun WideCard(
     val onNow = e.live || (airMs != null && now in airMs until airMs + (e.runtimeMin ?: 30) * 60_000L)
     val game = e.kind == CalendarKind.GAME && e.teams.size == 2
     val height = if (game && gameHeight != null) gameHeight else width / aspect
+    // A game the Sports page has: drawn with My Sports' own card and frame (CalendarSportsLook.kt).
+    val sportsGame = if (game) rememberCalendarSportsGame(e) else null
     Column(Modifier.width(width), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(
             modifier
-                .graphicsLayer { val s = if (focused) FOCUS_SCALE else 1f; scaleX = s; scaleY = s }
-                .size(width, height)
-                .clip(shape)
-                .background(NuvioTheme.colors.BackgroundCard)
-                .focusRing(focused, shape)
+                .then(
+                    if (sportsGame != null) Modifier.size(width, height).sportsFrame(focused, accent = SportsLook.Gold, radius = 12.dp)
+                    else Modifier
+                        .graphicsLayer { val s = if (focused) FOCUS_SCALE else 1f; scaleX = s; scaleY = s }
+                        .size(width, height)
+                        .clip(shape)
+                        .background(NuvioTheme.colors.BackgroundCard)
+                        .focusRing(focused, shape)
+                )
                 .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
                 .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
         ) {
-            if (game) {
+            if (sportsGame != null) {
+                CalendarSportsCard(sportsGame, e.guide?.channelName ?: e.network, now, use24h, focused)
+            } else if (game) {
                 GameHubCard(e, use24h, onNow, st, Modifier.fillMaxSize())
             } else {
                 val art = when {

@@ -354,6 +354,8 @@ fun CalendarScreen(
             CalTab.FOLLOWING -> following.isNotEmpty()
             else -> false
         }
+        // Agenda: the page glows in the highlighted game's team colours, as My Sports does (CalendarSportsLook.kt).
+        if (!grid && (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING)) CalendarGlow(hero)
         if (showHero) HeroBackdrop(hero, use24h)
         Column(Modifier.fillMaxSize()) {
             // ---------------------------------------------------------------- the big picture
