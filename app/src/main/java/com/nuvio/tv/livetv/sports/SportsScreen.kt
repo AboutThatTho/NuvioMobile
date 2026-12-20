@@ -246,6 +246,11 @@ fun SportsScreen(
         } else if (leftForOrigin) {
             // Last time Back went from a game to where it was opened: this visit starts on the hub.
             openId = null; fromRoute = null; fromLabel = null; leftForOrigin = false
+        } else if (fromRoute != null) {
+            // Sports opened again (the side menu) with that game still showing: it's now a Sports page like any
+            // other, so Back goes to the hub instead of to the page the game first came from (Home, say), which
+            // left the rest of Sports out of reach.
+            fromRoute = null; fromLabel = null
         }
         true
     }
