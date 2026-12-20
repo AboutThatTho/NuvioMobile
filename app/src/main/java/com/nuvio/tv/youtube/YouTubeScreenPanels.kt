@@ -13,7 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -27,7 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 
@@ -83,7 +82,7 @@ internal fun SuggestionRow(
     Column(modifier.padding(start = CARD_EDGE - CHIP_FOCUS_GAP, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             if (recent) stringResource(R.string.onetube_recent_searches) else stringResource(R.string.onetube_suggestions),
-            style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+            style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
             modifier = Modifier.padding(start = CHIP_FOCUS_GAP)
         )

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -22,7 +22,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.liskovsoft.mediaserviceinterfaces.data.SponsorSegment
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager
@@ -148,7 +147,7 @@ fun BoxScope.SponsorSkipCard() {
             .background(com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundElevated)
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
-        Text(stringResource(R.string.onetube_skip_prompt, text), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-        Text(stringResource(R.string.onetube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, fontSize = 12.sp)
+        Text(stringResource(R.string.onetube_skip_prompt, text), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, style = androidx.tv.material3.MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.onetube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
     }
 }

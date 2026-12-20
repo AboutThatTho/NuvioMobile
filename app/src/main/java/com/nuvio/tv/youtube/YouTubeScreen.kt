@@ -47,7 +47,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -85,7 +85,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -473,7 +472,7 @@ fun YouTubeScreen(
                                         viewModel.suggest(it)
                                     },
                                     singleLine = true,
-                                    textStyle = TextStyle(color = Color.White, fontSize = 18.sp),
+                                    textStyle = androidx.tv.material3.MaterialTheme.typography.bodyLarge.copy(color = Color.White),
                                     cursorBrush = SolidColor(Color.White),
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                     keyboardActions = KeyboardActions(onSearch = {
@@ -531,7 +530,7 @@ fun YouTubeScreen(
                                             }
                                         },
                                     decorationBox = { inner ->
-                                        if (query.isEmpty()) Text(stringResource(R.string.onetube_search), color = Color.Gray, fontSize = 18.sp)
+                                        if (query.isEmpty()) Text(stringResource(R.string.onetube_search), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
                                         inner()
                                     }
                                 )
@@ -620,7 +619,7 @@ fun YouTubeScreen(
                         Text(
                             subTitle,
                             color = Color.White,
-                            style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
+                            style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f).padding(start = CHIP_FOCUS_GAP)
@@ -667,7 +666,7 @@ fun YouTubeScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 item {
-                    Text(stringResource(R.string.onetube_pinned), color = Color.Gray, fontSize = 14.sp)
+                    Text(stringResource(R.string.onetube_pinned), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.labelLarge)
                 }
                 items(pinnedPlaylists) { (id, title) ->
                     TabChip(

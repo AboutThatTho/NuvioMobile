@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -43,7 +43,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Gap between a header chip and the ring that shows the remote is on it. */
@@ -113,7 +112,7 @@ internal fun TabChip(
                 focused || restColor != Color.Transparent -> NuvioTheme.colors.TextPrimary
                 else -> NuvioTheme.colors.TextSecondary
             },
-            style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
+            style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
         )
     }

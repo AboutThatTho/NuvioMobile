@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,7 +23,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
@@ -79,11 +78,11 @@ fun BoxScope.YouTubeUpNext(
             )
         }
         Column(Modifier.padding(horizontal = 7.dp, vertical = 5.dp)) {
-            Text(stringResource(R.string.onetube_up_next_seconds, seconds), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, fontSize = 9.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.onetube_up_next_seconds, seconds), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
             Text(
                 item.title,
                 color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
-                fontSize = 10.sp,
+                style = androidx.tv.material3.MaterialTheme.typography.labelSmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )

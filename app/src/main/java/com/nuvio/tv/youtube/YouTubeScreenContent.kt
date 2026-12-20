@@ -31,7 +31,7 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -62,7 +62,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
@@ -263,7 +262,7 @@ internal fun Content(
                     if (row.title.isNotBlank()) {
                         Text(
                             nuTubeTitleCase(row.title),
-                            style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
+                            style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
                             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                             modifier = Modifier.padding(start = CARD_EDGE)
                         )
@@ -448,7 +447,7 @@ private fun ChannelsSplit(
                     Text(
                         channel.title,
                         color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
-                        fontSize = 15.sp,
+                        style = androidx.tv.material3.MaterialTheme.typography.bodyLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(start = 12.dp)
@@ -497,7 +496,7 @@ private fun ChannelsSplit(
                 Text(
                     stringResource(R.string.onetube_choose_channel),
                     color = Color.Gray,
-                    fontSize = 16.sp,
+                    style = androidx.tv.material3.MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.align(Alignment.Center)
                 )
             }

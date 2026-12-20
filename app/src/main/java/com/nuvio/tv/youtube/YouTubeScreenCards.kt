@@ -21,7 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -50,7 +50,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
@@ -246,7 +245,7 @@ internal fun ItemCard(
                 Text(
                     badge,
                     color = Color.White,
-                    fontSize = 12.sp,
+                    style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
@@ -259,14 +258,14 @@ internal fun ItemCard(
             // Home's card text styles. Two lines kept for the title on every card, so the rows line up.
             Text(
                 item.title,
-                style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
+                style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
                 color = NuvioTheme.colors.TextPrimary,
                 minLines = 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             val (channelText, detailText) = remember(item) { cardInfoLines(item) }
-            val infoStyle = androidx.compose.material3.MaterialTheme.typography.labelMedium
+            val infoStyle = androidx.tv.material3.MaterialTheme.typography.labelMedium
             // Both info lines keep their height when the feed leaves one out.
             Text(channelText.orEmpty(), style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(detailText, style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
