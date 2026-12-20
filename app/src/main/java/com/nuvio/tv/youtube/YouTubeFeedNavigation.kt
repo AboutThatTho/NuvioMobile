@@ -71,7 +71,7 @@ internal fun pageNeedsSignIn(state: YtUiState): Boolean =
     state.subTitle == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty))
 
 /** Asks for focus over a few frames: the row may only just have been scrolled into place. */
-private suspend fun focusSoon(requester: FocusRequester?, enter: Boolean = false) {
+internal suspend fun focusSoon(requester: FocusRequester?, enter: Boolean = false) {
     requester ?: return
     repeat(6) {
         withFrameNanos { }

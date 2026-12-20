@@ -224,6 +224,8 @@
     <string name="onetube_settings_change_the_order">Reorder Tabs</string>
     <string name="onetube_settings_pick_a_tab_then_move_it_up_or">Select a tab, then move it</string>
     <string name="onetube_settings_shown_tabs">Visible Tabs</string>
+    <string name="onetube_tab_hidden_toast">%1$s is hidden. Turn it back on in Settings › nuTube › Visible Tabs.</string>
+    <string name="onetube_tab_last_one">nuTube needs at least one tab.</string>
     <string name="onetube_settings_pick_which_tabs_show_along_the_top">Turn tabs on or off</string>
     <string name="onetube_settings_skips_parts_of_videos_that_viewers_have_marked">Uses viewer-marked segments, like sponsor reads, to skip ahead</string>
     <string name="onetube_settings_skip_marked_segments">Skip Segments</string>

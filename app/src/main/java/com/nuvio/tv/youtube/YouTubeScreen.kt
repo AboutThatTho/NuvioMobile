@@ -214,7 +214,10 @@ fun YouTubeScreen(
 
     // The tabs you've left on in Settings. Read each time you come to the page.
     val appContext = androidx.compose.ui.platform.LocalContext.current
-    val tabs = remember { YouTubeSettings.visibleTabs(appContext) }
+    var tabs by remember { mutableStateOf(YouTubeSettings.visibleTabs(appContext)) }
+    // Holding a tab hides it (YouTubeTabHide.kt); the highlight then goes to the tab you're on.
+    var tabHidden by remember { mutableIntStateOf(0) }
+    LaunchedEffect(tabHidden) { if (tabHidden > 0) focusSoon(selectedTabFocus) }
     var pinnedPlaylists by remember { mutableStateOf(YouTubeSettings.pinnedPlaylists(appContext)) }
     // Pinning or unpinning happens in the card menu; refresh the row when that closes.
     LaunchedEffect(cardMenu) {
@@ -644,7 +647,10 @@ fun YouTubeScreen(
                                         upFocusRequester = if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else searchIconFocus,
                                         downFocusRequester = tabsDownFocus,
                                         onDownKey = focusFeedFromTabs,
-                                        stopHeldLeft = tab == tabs.first()
+                                        stopHeldLeft = tab == tabs.first(),
+                                        onLongClick = {
+                                            hideTabFromStrip(appContext, tab, tabs)?.let { tabs = it; tabHidden++ }
+                                        }
                                     ) {
                                         query = ""
                                         collapseSearch()

@@ -75,9 +75,14 @@ internal fun TabChip(
     stopHeldLeft: Boolean = false,
     /** Fill behind an unselected chip; the tab row leaves it clear, a stand-alone button sets one. */
     restColor: Color = Color.Transparent,
+    /** Holding OK; a plain press still runs [onClick]. */
+    onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
+    // A hold is the OK key's long-press repeat; its release must not also select the tab.
+    var held by remember { mutableStateOf(false) }
+    var longFired by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(50)
     Box(
         Modifier
@@ -87,6 +92,24 @@ internal fun TabChip(
                 if (downFocusRequester != null) down = downFocusRequester
             }
             .onPreviewKeyEvent { event ->
+                val isOk = event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter
+                if (onLongClick != null && isOk) {
+                    when (event.type) {
+                        KeyEventType.KeyDown -> when {
+                            event.nativeKeyEvent.flags and android.view.KeyEvent.FLAG_LONG_PRESS != 0 -> {
+                                longFired = true
+                                onLongClick()
+                            }
+                            event.nativeKeyEvent.repeatCount == 0 -> { held = true; longFired = false }
+                        }
+                        KeyEventType.KeyUp -> {
+                            if (held && !longFired) onClick()
+                            held = false
+                            longFired = false
+                        }
+                    }
+                    return@onPreviewKeyEvent true
+                }
                 if (onDownKey != null && event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
                     onDownKey()
                     true
@@ -98,7 +121,10 @@ internal fun TabChip(
                     false
                 }
             }
-            .onFocusChanged { focused = it.isFocused }
+            .onFocusChanged {
+                focused = it.isFocused
+                if (!it.isFocused) { held = false; longFired = false }
+            }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .chipFocusRing(focused, shape)
             .clip(shape)
