@@ -354,40 +354,13 @@ fun CalendarScreen(
             CalTab.FOLLOWING -> following.isNotEmpty()
             else -> false
         }
-        // Agenda: the page glows in the highlighted game's team colours, as My Sports does (CalendarSportsLook.kt).
+        // Agenda: a game in the highlight makes the page glow in its team colours, as My Sports does
+        // (CalendarSportsLook.kt). Shows and movies have their picture instead, on the plain background.
         if (!grid && (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING)) CalendarGlow(hero)
         if (showHero) HeroBackdrop(hero, use24h)
         Column(Modifier.fillMaxSize()) {
-            // ---------------------------------------------------------------- the big picture
-            if (showHero) {
-                val st = hero?.let { viewModel.status(it) } ?: CalendarLiveStatus()
-                Hero(
-                    e = hero,
-                    st = st,
-                    now = now,
-                    use24h = use24h,
-                    loading = (state.loading && state.entries.isEmpty()) || (tab == CalTab.AIRING && airing.loading && airing.entries.isEmpty())
-                )
-            } else {
-                Spacer(Modifier.height(24.dp))
-                Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), verticalAlignment = Alignment.CenterVertically) {
-                    LiveText(
-                        when (tab) { CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_following); CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_hidden_shows); else -> stringResource(R.string.iptv_calendar_ui_calendar) },
-                        size = 28.sp, weight = FontWeight.ExtraBold
-                    )
-                    Spacer(Modifier.width(14.dp))
-                    LiveText(
-                        when {
-                            tab == CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_followed_count, following.size, following.count { it.bell })
-                            tab == CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_left_off_your_calendar)
-                            state.loading -> state.progress?.let { (a, b) -> stringResource(R.string.iptv_calendar_ui_looking_up_progress, a, b) } ?: stringResource(R.string.iptv_calendar_ui_looking_up_your_shows)
-                            else -> stringResource(R.string.iptv_calendar_ui_times_in_your_time_zone)
-                        },
-                        size = 13.sp, color = NuvioTheme.colors.TextSecondary
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-            }
+            // The tabs first, at the top as on Sports, nuTube and Library; the big picture under them.
+            Spacer(Modifier.height(24.dp))
             // ---------------------------------------------------------------- where you are: tabs, view, refresh
             Row(
                 Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md), // The phone's tab row scrolls sideways; the gap leaves a focused tab room to lift
@@ -466,6 +439,36 @@ fun CalendarScreen(
                 }
             } else {
                 Spacer(Modifier.height(8.dp))
+            }
+            // ---------------------------------------------------------------- the big picture
+            if (showHero) {
+                val st = hero?.let { viewModel.status(it) } ?: CalendarLiveStatus()
+                Hero(
+                    e = hero,
+                    st = st,
+                    now = now,
+                    use24h = use24h,
+                    loading = (state.loading && state.entries.isEmpty()) || (tab == CalTab.AIRING && airing.loading && airing.entries.isEmpty())
+                )
+            } else {
+                Spacer(Modifier.height(24.dp))
+                Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), verticalAlignment = Alignment.CenterVertically) {
+                    LiveText(
+                        when (tab) { CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_following); CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_hidden_shows); else -> stringResource(R.string.iptv_calendar_ui_calendar) },
+                        size = 28.sp, weight = FontWeight.ExtraBold
+                    )
+                    Spacer(Modifier.width(14.dp))
+                    LiveText(
+                        when {
+                            tab == CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_followed_count, following.size, following.count { it.bell })
+                            tab == CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_left_off_your_calendar)
+                            state.loading -> state.progress?.let { (a, b) -> stringResource(R.string.iptv_calendar_ui_looking_up_progress, a, b) } ?: stringResource(R.string.iptv_calendar_ui_looking_up_your_shows)
+                            else -> stringResource(R.string.iptv_calendar_ui_times_in_your_time_zone)
+                        },
+                        size = 13.sp, color = NuvioTheme.colors.TextSecondary
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
             }
             // ---------------------------------------------------------------- what's on
             Box(

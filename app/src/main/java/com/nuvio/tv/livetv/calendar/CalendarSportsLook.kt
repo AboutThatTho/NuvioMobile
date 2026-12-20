@@ -13,7 +13,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * Agenda's background, as on My Sports (SportsBackdrop): a game in the highlight glows in its two teams' colours,
- * anything else in the theme's; it changes as you move along the cards, once the highlight rests.
+ * nothing for anything else (its own picture shows); it changes as you move along the cards, once the highlight rests.
  */
 @Composable
 internal fun CalendarGlow(e: CalendarEntry?) {
@@ -24,7 +24,14 @@ internal fun CalendarGlow(e: CalendarEntry?) {
         fun side(i: Int, fallback: Color) = g.teams[i].color?.let { Color(it.toInt()).copy(alpha = 1f) } ?: fallback
         side(0, theme.first) to side(1, theme.second)
     }
-    SportsBackdrop(painter, colors, theme)
+    // Only a game glows; anything else leaves the page's own background (a theme glow tinted show pictures blue).
+    androidx.compose.animation.AnimatedVisibility(
+        visible = colors != null,
+        enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(450)),
+        exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(450))
+    ) {
+        SportsBackdrop(painter, colors, theme)
+    }
 }
 
 /** A Calendar game as the Sports page knows it, to draw with My Sports' own card ([CalendarSportsCard]). */

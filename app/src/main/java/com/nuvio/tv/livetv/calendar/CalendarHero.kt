@@ -86,8 +86,9 @@ internal fun HeroBackdrop(e: CalendarEntry?, use24h: Boolean) {
                     )
                 }
         ) {
-            // Games draw nothing here: the page's team-colour glow behind is their picture (CalendarSportsLook.kt).
-            run {
+            if (e != null && e.kind == CalendarKind.GAME && e.teams.size == 2) {
+                GameArt(e, use24h, big = true, modifier = Modifier.fillMaxSize())
+            } else {
                 Crossfade(targetState = art, animationSpec = tween(350), label = "calendarHero") { url ->
                     if (url != null) {
                         coil3.compose.AsyncImage(
