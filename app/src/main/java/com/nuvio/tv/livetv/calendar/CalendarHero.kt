@@ -63,7 +63,7 @@ internal fun HeroBackdrop(e: CalendarEntry?, use24h: Boolean) {
         else -> e.background ?: e.episodeImage ?: e.poster
     }
     val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Full-width, dimmed picture that fades out before the tabs
-    Box(Modifier.fillMaxWidth().height(if (phone) (HERO_H + 20).dp else (HERO_H + 120).dp)) {
+    Box(Modifier.fillMaxWidth().height(if (phone) (HERO_H + 20).dp else (HERO_TV_H + 120).dp)) {
         Box(
             Modifier
                 .align(Alignment.TopEnd)
@@ -116,13 +116,13 @@ internal fun Hero(
     val phText = if (ph) androidx.compose.ui.text.style.TextAlign.Center else null
     val phWide = if (ph) Modifier.fillMaxWidth() else Modifier.width(560.dp)
     Column(
-        Modifier.fillMaxWidth().height(HERO_H.dp).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), top = 26.dp, end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)),
+        Modifier.fillMaxWidth().height(if (com.nuvio.tv.mobile.rememberIsMobileView()) HERO_H.dp else HERO_TV_H.dp).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), top = 26.dp, end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)),
         verticalArrangement = Arrangement.spacedBy(6.dp),
         horizontalAlignment = phCenter
     ) {
         if (e == null) {
-            LiveText(stringResource(R.string.iptv_calendar_calendar), size = 30.sp, weight = FontWeight.ExtraBold)
-            LiveText(if (loading) stringResource(R.string.iptv_calendar_ui_looking_up_your_shows) else stringResource(R.string.iptv_calendar_ui_nothing_to_show_here_yet), size = 15.sp, color = NuvioTheme.colors.TextSecondary)
+            LiveText(stringResource(R.string.iptv_calendar_calendar), size = CalendarType.Big, weight = FontWeight.ExtraBold)
+            LiveText(if (loading) stringResource(R.string.iptv_calendar_ui_looking_up_your_shows) else stringResource(R.string.iptv_calendar_ui_nothing_to_show_here_yet), size = CalendarType.Title, color = NuvioTheme.colors.TextSecondary)
             return@Column
         }
         val today = LocalDate.now()
@@ -138,7 +138,7 @@ internal fun Hero(
             if (e.watched) LiveTag(stringResource(R.string.iptv_calendar_badge_watched), Color.White.copy(alpha = 0.16f), Color.White)
             LiveBadges(st)
         }
-        LiveText(e.title.uppercase(), size = com.nuvio.tv.mobile.mobileSp(28.sp, 24.sp).let { it }, weight = FontWeight.ExtraBold, shadow = true, modifier = phWide, align = phText, maxLines = if (ph) 2 else 1)
+        LiveText(e.title.uppercase(), size = com.nuvio.tv.mobile.mobileSp(CalendarType.Big, CalendarType.Headline).let { it }, weight = FontWeight.ExtraBold, shadow = true, modifier = phWide, align = phText, maxLines = if (ph) 2 else 1)
         val line = if (plain) e.note.orEmpty() else when (e.kind) {
             CalendarKind.GAME -> listOfNotNull(e.league, e.note, e.score).joinToString(" · ")
             CalendarKind.MOVIE -> e.note ?: if (CalendarTag.AT_HOME in e.tags) stringResource(R.string.iptv_calendar_ui_out_to_watch_at_home) else ""
@@ -148,7 +148,7 @@ internal fun Hero(
                 if (e.spoiler) stringResource(R.string.iptv_calendar_title_hidden) else e.episodeTitle
             ).joinToString(" · ")
         }
-        if (line.isNotBlank()) LiveText(line, size = 16.sp, weight = FontWeight.SemiBold, shadow = true, modifier = phWide, align = phText)
+        if (line.isNotBlank()) LiveText(line, size = CalendarType.Title, weight = FontWeight.SemiBold, shadow = true, modifier = phWide, align = phText)
         val whenText = dayWord(e.day, today, androidx.compose.ui.platform.LocalContext.current) + when {
             airMs != null && !e.streaming -> " " + formatClock(airMs, use24h)
             e.streaming && e.kind == CalendarKind.EPISODE -> " · " + stringResource(R.string.iptv_calendar_streaming)
@@ -156,10 +156,10 @@ internal fun Hero(
         }
         if (!plain) LiveText(
             listOfNotNull(whenText, e.guide?.channelName ?: e.network, e.runtimeMin?.let { stringResource(R.string.iptv_calendar_minutes, it) }).joinToString(" · "),
-            size = 13.sp, color = NuvioTheme.colors.TextSecondary, shadow = true, modifier = phWide, align = phText
+            size = CalendarType.Body, color = NuvioTheme.colors.TextSecondary, shadow = true, modifier = phWide, align = phText
         )
         val about = e.description?.takeIf { !e.spoiler && it.isNotBlank() }
-        if (about != null) LiveText(about, size = 13.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 1, modifier = phWide, align = phText)
+        if (about != null) LiveText(about, size = CalendarType.Body, color = NuvioTheme.colors.TextSecondary, maxLines = 1, modifier = phWide, align = phText)
         Spacer(Modifier.weight(1f))
         Spacer(Modifier.height(4.dp))
     }

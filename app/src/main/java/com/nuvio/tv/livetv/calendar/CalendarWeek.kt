@@ -96,12 +96,12 @@ internal fun WeekView(
         Row(verticalAlignment = Alignment.CenterVertically) {
             LiveText(
                 start.format(DateTimeFormatter.ofPattern("MMM d")) + " – " + start.plusDays(6).format(DateTimeFormatter.ofPattern("MMM d")),
-                size = 20.sp, weight = FontWeight.ExtraBold
+                size = CalendarType.Large, weight = FontWeight.ExtraBold
             )
             Spacer(Modifier.width(10.dp))
             LiveText(
                 when (start) { thisWeek -> stringResource(R.string.iptv_calendar_ui_this_week); thisWeek.plusWeeks(1) -> stringResource(R.string.iptv_calendar_ui_next_week); thisWeek.minusWeeks(1) -> stringResource(R.string.iptv_calendar_ui_last_week); else -> "" },
-                size = 13.sp, color = NuvioTheme.colors.TextSecondary
+                size = CalendarType.Body, color = NuvioTheme.colors.TextSecondary
             )
             Spacer(Modifier.weight(1f))
             Pill(stringResource(R.string.iptv_calendar_ui_week_back), false, Modifier.focusRequester(prevWeekFocus)) { start = start.minusWeeks(1) }
@@ -127,17 +127,17 @@ internal fun WeekView(
                 ) {
                     Row(Modifier.padding(horizontal = 6.dp, vertical = 6.dp), verticalAlignment = Alignment.Bottom) {
                         LiveText(
-                            day.format(DateTimeFormatter.ofPattern("EEE")).uppercase(), size = 12.sp, weight = FontWeight.Bold,
+                            day.format(DateTimeFormatter.ofPattern("EEE")).uppercase(), size = CalendarType.Small, weight = FontWeight.Bold,
                             color = if (isToday) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
                         )
                         Spacer(Modifier.width(5.dp))
                         LiveText(
-                            day.dayOfMonth.toString(), size = 16.sp, weight = FontWeight.ExtraBold,
+                            day.dayOfMonth.toString(), size = CalendarType.Title, weight = FontWeight.ExtraBold,
                             color = if (day.isBefore(today)) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.TextPrimary
                         )
                     }
                     if (list.isEmpty()) {
-                        LiveText("—", size = 13.sp, color = NuvioTheme.colors.TextSecondary.copy(alpha = 0.5f), modifier = Modifier.padding(horizontal = 8.dp))
+                        LiveText("—", size = CalendarType.Body, color = NuvioTheme.colors.TextSecondary.copy(alpha = 0.5f), modifier = Modifier.padding(horizontal = 8.dp))
                     } else {
                         LazyColumn(
                             // Down at the bottom of a day stays there (no sliding into the next day).
@@ -177,7 +177,7 @@ private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolea
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         if (e == null) {
-            LiveText(stringResource(R.string.iptv_calendar_highlight_something_to_see_its_details_here), size = 14.sp, color = theme.TextSecondary)
+            LiveText(stringResource(R.string.iptv_calendar_highlight_something_to_see_its_details_here), size = CalendarType.Body, color = theme.TextSecondary)
             return@Row
         }
         val airMs = e.airMs
@@ -192,14 +192,14 @@ private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolea
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                LiveText(e.title, size = 16.sp, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
+                LiveText(e.title, size = CalendarType.Title, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
                 if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
                 else e.tags.firstOrNull()?.let { TagChip(it) }
                 if (st != null && st != CalendarLiveStatus()) LiveBadges(st, compact = true)
             }
             LiveText(
                 listOfNotNull(entryLine(e, use24h, androidx.compose.ui.platform.LocalContext.current), e.runtimeMin?.let { stringResource(R.string.iptv_calendar_minutes, it) }).joinToString(" · "),
-                size = 13.sp, color = theme.TextSecondary
+                size = CalendarType.Body, color = theme.TextSecondary
             )
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -209,9 +209,9 @@ private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolea
                     e.guide != null -> stringResource(R.string.iptv_cx_ok_live)
                     else -> stringResource(R.string.iptv_cx_ok_show)
                 },
-                size = 12.sp, color = theme.TextSecondary
+                size = CalendarType.Small, color = theme.TextSecondary
             )
-            LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_hold_ok_more_options, R.string.iptv_calendar_hold_more_touch)), size = 12.sp, color = theme.TextSecondary)
+            LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_hold_ok_more_options, R.string.iptv_calendar_hold_more_touch)), size = CalendarType.Small, color = theme.TextSecondary)
         }
     }
 }
@@ -260,7 +260,7 @@ private fun MiniCard(
             }
         }
         LiveText(
-            if (game) e.teams.joinToString(" vs ") { it.abbr ?: it.name } else e.title, size = 13.sp, weight = FontWeight.Bold,
+            if (game) e.teams.joinToString(" vs ") { it.abbr ?: it.name } else e.title, size = CalendarType.Body, weight = FontWeight.Bold,
             color = NuvioTheme.colors.TextPrimary, marquee = focused
         )
         LiveText(
@@ -269,7 +269,7 @@ private fun MiniCard(
                 CalendarKind.MOVIE -> e.note ?: stringResource(R.string.iptv_calendar_ui_movie)
                 else -> listOfNotNull(e.episodeCode, e.guide?.channelName ?: e.network).joinToString(" · ")
             },
-            size = 11.sp, color = NuvioTheme.colors.TextSecondary
+            size = CalendarType.Small, color = NuvioTheme.colors.TextSecondary
         )
     }
 }

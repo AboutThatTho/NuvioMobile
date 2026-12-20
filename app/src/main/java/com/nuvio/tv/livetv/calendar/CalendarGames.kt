@@ -106,14 +106,14 @@ internal fun GameArt(e: CalendarEntry, use24h: Boolean, big: Boolean, modifier: 
                 }
                 standalone -> LiveText(
                     e.airMs?.let { formatClock(it, use24h) } ?: "vs",
-                    size = if (big) 34.sp else if (compact) 12.sp else 16.sp, weight = FontWeight.ExtraBold,
+                    size = if (big) CalendarType.Display else if (compact) CalendarType.Small else CalendarType.Title, weight = FontWeight.ExtraBold,
                     color = Color.White, maxLines = 1, shadow = true
                 )
-                else -> LiveText(stringResource(R.string.iptv_calendar_vs), size = if (compact) 11.sp else 14.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f), shadow = true)
+                else -> LiveText(stringResource(R.string.iptv_calendar_vs), size = if (compact) CalendarType.Small else CalendarType.Body, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f), shadow = true)
             }
             when {
                 e.live && standalone -> LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
-                finished && !compact -> LiveText(stringResource(R.string.iptv_calendar_final), size = if (big) 14.sp else 10.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.85f), shadow = true)
+                finished && !compact -> LiveText(stringResource(R.string.iptv_calendar_final), size = if (big) CalendarType.Body else CalendarType.Tiny, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.85f), shadow = true)
                 else -> Unit
             }
         }
@@ -138,17 +138,17 @@ internal fun GameHubCard(e: CalendarEntry, use24h: Boolean, live: Boolean, st: C
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.background(SportsLook.Card)) {
         val bandH = ((maxHeight - 44.dp) / 2).coerceAtLeast(18.dp)
         val logo = (bandH * 0.74f).coerceIn(14.dp, 30.dp)
-        val nameSize = if (bandH >= 30.dp) 13.sp else 11.sp
+        val nameSize = if (bandH >= 30.dp) CalendarType.Body else CalendarType.Small
         Column(Modifier.fillMaxSize()) {
             Row(Modifier.fillMaxWidth().height(22.dp).padding(start = 8.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                LiveText(e.league ?: "", color = Color(0xFFB4B9C6), size = 9.sp, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                LiveText(e.league ?: "", color = Color(0xFFB4B9C6), size = CalendarType.Tiny, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 if (st != CalendarLiveStatus()) { LiveBadges(st, compact = true); Spacer(Modifier.width(4.dp)) }
                 when {
-                    live -> LiveText(stringResource(R.string.iptv_calendar_live), modifier = Modifier.clip(shape).background(SportsLook.Live).padding(horizontal = 5.dp, vertical = 1.dp), color = Color.White, size = 8.sp, weight = FontWeight.Black)
-                    finished -> LiveText(stringResource(R.string.iptv_calendar_final), modifier = Modifier.clip(shape).background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 5.dp, vertical = 1.dp), color = Color.White, size = 8.sp, weight = FontWeight.Black)
+                    live -> LiveText(stringResource(R.string.iptv_calendar_live), modifier = Modifier.clip(shape).background(SportsLook.Live).padding(horizontal = 5.dp, vertical = 1.dp), color = Color.White, size = CalendarType.Tiny, weight = FontWeight.Black)
+                    finished -> LiveText(stringResource(R.string.iptv_calendar_final), modifier = Modifier.clip(shape).background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 5.dp, vertical = 1.dp), color = Color.White, size = CalendarType.Tiny, weight = FontWeight.Black)
                     e.day == LocalDate.now() -> {
                         val ring = NuvioTheme.colors.Secondary
-                        LiveText(stringResource(R.string.iptv_calendar_today), modifier = Modifier.clip(shape).background(ring.copy(alpha = 0.16f)).border(1.dp, ring.copy(alpha = 0.6f), shape).padding(horizontal = 5.dp, vertical = 1.dp), color = Color.White, size = 8.sp, weight = FontWeight.Black)
+                        LiveText(stringResource(R.string.iptv_calendar_today), modifier = Modifier.clip(shape).background(ring.copy(alpha = 0.16f)).border(1.dp, ring.copy(alpha = 0.6f), shape).padding(horizontal = 5.dp, vertical = 1.dp), color = Color.White, size = CalendarType.Tiny, weight = FontWeight.Black)
                     }
                     else -> Unit
                 }
@@ -169,7 +169,7 @@ internal fun GameHubCard(e: CalendarEntry, use24h: Boolean, live: Boolean, st: C
                             com.nuvio.tv.livetv.sports.SportsLogoImage(t.logo, logo, t.name, Modifier.fillMaxSize())
                         } else {
                             Box(Modifier.fillMaxSize().clip(RoundedCornerShape(50)).background(t?.color?.let { Color(it).copy(alpha = 1f) } ?: NoTeamColor), contentAlignment = Alignment.Center) {
-                                LiveText((t?.abbr ?: t?.name?.take(3)?.uppercase()).orEmpty(), size = 8.sp, weight = FontWeight.ExtraBold, color = Color.White)
+                                LiveText((t?.abbr ?: t?.name?.take(3)?.uppercase()).orEmpty(), size = CalendarType.Tiny, weight = FontWeight.ExtraBold, color = Color.White)
                             }
                         }
                     }
@@ -178,15 +178,15 @@ internal fun GameHubCard(e: CalendarEntry, use24h: Boolean, live: Boolean, st: C
                         t?.name ?: t?.abbr ?: "", modifier = Modifier.weight(1f),
                         color = if (dim) Color.White.copy(alpha = 0.75f) else Color.White, size = nameSize, weight = FontWeight.ExtraBold
                     )
-                    if (hasScore) LiveText(t?.score.orEmpty(), color = if (dim) Color.White.copy(alpha = 0.5f) else Color.White, size = if (bandH >= 30.dp) 20.sp else 14.sp, weight = FontWeight.Black)
+                    if (hasScore) LiveText(t?.score.orEmpty(), color = if (dim) Color.White.copy(alpha = 0.5f) else Color.White, size = if (bandH >= 30.dp) CalendarType.Large else CalendarType.Body, weight = FontWeight.Black)
                 }
             }
             Row(Modifier.fillMaxWidth().weight(1f).padding(start = 8.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                LiveText(if (live) stringResource(R.string.iptv_calendar_ui_on_now) else cardTime(e, use24h), color = Color.White, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
+                LiveText(if (live) stringResource(R.string.iptv_calendar_ui_on_now) else cardTime(e, use24h), color = Color.White, size = CalendarType.Tiny, weight = FontWeight.Black, modifier = Modifier.weight(1f))
                 (e.guide?.channelName ?: e.network)?.let {
                     LiveText(
                         it, modifier = Modifier.widthIn(max = 72.dp).clip(shape).background(Color.White.copy(alpha = 0.1f)).padding(horizontal = 5.dp, vertical = 1.dp),
-                        color = Color.White, size = 8.sp, weight = FontWeight.Black
+                        color = Color.White, size = CalendarType.Tiny, weight = FontWeight.Black
                     )
                 }
             }
@@ -212,7 +212,7 @@ private fun TeamMark(t: CalendarTeam?, size: Dp, big: Boolean, compact: Boolean,
                 ) {
                     LiveText(
                         t?.abbr ?: t?.name?.take(3)?.uppercase() ?: "",
-                        size = if (big) 30.sp else if (compact) 9.sp else 13.sp, weight = FontWeight.ExtraBold, color = Color.White
+                        size = if (big) CalendarType.Big else if (compact) CalendarType.Tiny else CalendarType.Body, weight = FontWeight.ExtraBold, color = Color.White
                     )
                 }
             }
@@ -222,7 +222,7 @@ private fun TeamMark(t: CalendarTeam?, size: Dp, big: Boolean, compact: Boolean,
         if (!compact && !big) {
             LiveText(
                 (t?.abbr ?: t?.name) ?: "",
-                size = if (big) 16.sp else 12.sp, weight = FontWeight.Bold, color = theme.TextPrimary, shadow = true
+                size = if (big) CalendarType.Title else CalendarType.Small, weight = FontWeight.Bold, color = theme.TextPrimary, shadow = true
             )
         }
     }

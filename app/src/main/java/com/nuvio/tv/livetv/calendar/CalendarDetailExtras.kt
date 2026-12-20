@@ -213,7 +213,7 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
         } else Spacer(Modifier.width(6.dp))
         androidx.tv.material3.Icon(Icons.Default.DateRange, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(8.dp))
-        androidx.tv.material3.Text(text, color = Color.White, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        androidx.tv.material3.Text(text, color = Color.White, fontSize = CalendarType.Body, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     LiveMenuHost(live, kicker = stringResource(R.string.iptv_calendar_kicker_next_episode))
 }
@@ -284,7 +284,7 @@ private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, 
         Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(Color(0xFFE53935)))
         Spacer(Modifier.width(7.dp))
         androidx.tv.material3.Text(
-            text, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            text, fontSize = CalendarType.Body, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
             color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis
         )
     }

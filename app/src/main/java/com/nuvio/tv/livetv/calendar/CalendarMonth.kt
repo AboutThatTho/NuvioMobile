@@ -138,7 +138,7 @@ internal fun MonthView(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Pill("‹", false) { showMonth(shown.minusMonths(1), null) }
                 LiveText(
-                    shown.format(DateTimeFormatter.ofPattern("MMMM yyyy", locale)), size = 18.sp, weight = FontWeight.SemiBold,
+                    shown.format(DateTimeFormatter.ofPattern("MMMM yyyy", locale)), size = CalendarType.Title, weight = FontWeight.SemiBold,
                     align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.widthIn(min = 180.dp).padding(horizontal = 8.dp)
                 )
                 Pill("›", false) { showMonth(shown.plusMonths(1), null) }
@@ -150,7 +150,7 @@ internal fun MonthView(
                 for (d in 0 until 7) {
                     LiveText(
                         firstDow.plus(d.toLong()).getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
-                        size = 10.sp, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextSecondary,
+                        size = CalendarType.Tiny, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextSecondary,
                         modifier = Modifier.weight(1f).padding(start = 4.dp)
                     )
                 }
@@ -270,11 +270,11 @@ private fun DayCell(
             // The day; today in a filled circle in the theme's accent.
             if (today) {
                 Box(Modifier.size(22.dp).clip(RoundedCornerShape(50)).background(accent), contentAlignment = Alignment.Center) {
-                    LiveText(day.dayOfMonth.toString(), size = 11.sp, weight = FontWeight.Bold, color = theme.Background)
+                    LiveText(day.dayOfMonth.toString(), size = CalendarType.Small, weight = FontWeight.Bold, color = theme.Background)
                 }
             } else {
                 LiveText(
-                    day.dayOfMonth.toString(), size = 12.sp,
+                    day.dayOfMonth.toString(), size = CalendarType.Small,
                     weight = if (entries.isNotEmpty()) FontWeight.Bold else FontWeight.Medium,
                     color = if (entries.isNotEmpty()) theme.TextPrimary else theme.TextSecondary,
                     modifier = Modifier.padding(start = 2.dp)
@@ -318,7 +318,7 @@ private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier
                 }
             }
         }
-        if (more > 0) LiveText("+$more", size = 10.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 3.dp))
+        if (more > 0) LiveText("+$more", size = CalendarType.Tiny, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 3.dp))
     }
 }
 
@@ -356,7 +356,7 @@ private fun DayPanel(
                 true
             }
     ) {
-        LiveText(day.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", locale)), size = 17.sp, weight = FontWeight.SemiBold)
+        LiveText(day.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", locale)), size = CalendarType.Title, weight = FontWeight.SemiBold)
         val count = if (entries.isEmpty()) stringResource(R.string.iptv_calendar_ui_nothing_on_day)
             else androidx.compose.ui.res.pluralStringResource(R.plurals.iptv_calendar_ui_on_your_calendar, entries.size, entries.size)
         LiveText(
@@ -366,12 +366,12 @@ private fun DayPanel(
                 -1L -> stringResource(R.string.iptv_calendar_ui_day_count, stringResource(R.string.iptv_calendar_day_yesterday), count)
                 else -> count
             },
-            size = 12.sp, color = if (day == today) NuvioTheme.focusRing.solidColor else theme.TextSecondary
+            size = CalendarType.Small, color = if (day == today) NuvioTheme.focusRing.solidColor else theme.TextSecondary
         )
         Spacer(Modifier.height(10.dp))
         if (entries.isEmpty()) {
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                LiveText(stringResource(R.string.iptv_calendar_nothing_airing), size = 14.sp, color = theme.TextSecondary)
+                LiveText(stringResource(R.string.iptv_calendar_nothing_airing), size = CalendarType.Body, color = theme.TextSecondary)
                 if (next != null) {
                     Spacer(Modifier.height(14.dp))
                     Pill(stringResource(R.string.calendar_next_airing, next.format(DateTimeFormatter.ofPattern(if (next.year == today.year) "EEE MMM d" else "EEE MMM d yyyy", locale))), false,
@@ -432,7 +432,7 @@ private fun PanelRow(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             LiveText(
                 if (e.kind == CalendarKind.GAME && e.teams.size == 2) e.teams.joinToString(" vs ") { it.name } else e.title,
-                size = 13.sp, weight = FontWeight.SemiBold, marquee = focused
+                size = CalendarType.Body, weight = FontWeight.SemiBold, marquee = focused
             )
             LiveText(
                 when (e.kind) {
@@ -443,7 +443,7 @@ private fun PanelRow(
                         cardTime(e, use24h).takeIf { airMs != null || e.streaming }
                     ).joinToString(" · ")
                 },
-                size = 11.sp, color = theme.TextSecondary, marquee = focused
+                size = CalendarType.Small, color = theme.TextSecondary, marquee = focused
             )
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)

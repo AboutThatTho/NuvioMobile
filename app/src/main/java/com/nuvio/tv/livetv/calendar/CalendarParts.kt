@@ -81,7 +81,7 @@ internal fun SwitchPill(text: String, on: Boolean, modifier: Modifier = Modifier
     ) {
         SwitchMark(on)
         Spacer(Modifier.width(7.dp))
-        LiveText(text, size = 12.sp, weight = FontWeight.Medium, color = colors.text)
+        LiveText(text, size = CalendarType.Small, weight = FontWeight.Medium, color = colors.text)
     }
 }
 
@@ -159,8 +159,8 @@ internal fun EmptyNote(text: String, headline: String? = null, action: String? =
             Modifier.clip(RoundedCornerShape(12.dp)).background(theme.BackgroundElevated).padding(horizontal = 20.dp, vertical = 16.dp).width(620.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            if (headline != null) LiveText(headline, size = 18.sp, weight = FontWeight.SemiBold)
-            LiveText(text, size = 15.sp, color = theme.TextSecondary, maxLines = 4)
+            if (headline != null) LiveText(headline, size = CalendarType.Title, weight = FontWeight.SemiBold)
+            LiveText(text, size = CalendarType.Title, color = theme.TextSecondary, maxLines = 4)
             if (action != null) {
                 Spacer(Modifier.height(6.dp))
                 var focused by remember { mutableStateOf(false) }
@@ -174,7 +174,7 @@ internal fun EmptyNote(text: String, headline: String? = null, action: String? =
                         .onFocusChanged { focused = it.isFocused }
                         .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onAction)
                         .padding(horizontal = 16.dp, vertical = 7.dp)
-                ) { LiveText(action, size = 13.sp, weight = FontWeight.SemiBold, color = theme.OnSecondary) }
+                ) { LiveText(action, size = CalendarType.Body, weight = FontWeight.SemiBold, color = theme.OnSecondary) }
             }
         }
     }

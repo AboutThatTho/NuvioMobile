@@ -70,6 +70,8 @@ private enum class CalKind { ALL, SHOWS, MOVIES, SPORTS, ON_TV }
 /** Holding Up/Down in the List view moves one row this often (ms). */
 internal const val HELD_ROW_MS = 180L
 internal const val HERO_H = 212
+/** The big picture's text block on a TV: as tall as its lines need, so more of the cards under it show. */
+internal const val HERO_TV_H = 170
 
 /** Nuvio's card focus: the theme's focus ring, 2 dp, and a 1.02 scale (same as ContentCard). */
 internal const val FOCUS_SCALE = 1.02f
@@ -455,7 +457,7 @@ fun CalendarScreen(
                 Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), verticalAlignment = Alignment.CenterVertically) {
                     LiveText(
                         when (tab) { CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_following); CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_hidden_shows); else -> stringResource(R.string.iptv_calendar_ui_calendar) },
-                        size = 28.sp, weight = FontWeight.ExtraBold
+                        size = CalendarType.Big, weight = FontWeight.ExtraBold
                     )
                     Spacer(Modifier.width(14.dp))
                     LiveText(
@@ -465,7 +467,7 @@ fun CalendarScreen(
                             state.loading -> state.progress?.let { (a, b) -> stringResource(R.string.iptv_calendar_ui_looking_up_progress, a, b) } ?: stringResource(R.string.iptv_calendar_ui_looking_up_your_shows)
                             else -> stringResource(R.string.iptv_calendar_ui_times_in_your_time_zone)
                         },
-                        size = 13.sp, color = NuvioTheme.colors.TextSecondary
+                        size = CalendarType.Body, color = NuvioTheme.colors.TextSecondary
                     )
                 }
                 Spacer(Modifier.height(12.dp))
@@ -572,8 +574,8 @@ fun CalendarScreen(
                                     modifier = Modifier.fillMaxWidth().then(if (h == list.first()) Modifier.focusRequester(firstItem).homeMark() else Modifier),
                                     onClick = { viewModel.unhide(h); focusAfterRemoving(null) }
                                 ) { focused ->
-                                    LiveText(h.name.ifBlank { h.id }, size = 17.sp, weight = FontWeight.SemiBold, color = focusedTextColor(focused), modifier = Modifier.weight(1f))
-                                    LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_ok_show_it_on_the_calendar_again, R.string.iptv_calendar_show_again_touch)), size = 12.sp, color = focusedTextColor(focused).copy(alpha = 0.7f))
+                                    LiveText(h.name.ifBlank { h.id }, size = CalendarType.Title, weight = FontWeight.SemiBold, color = focusedTextColor(focused), modifier = Modifier.weight(1f))
+                                    LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_ok_show_it_on_the_calendar_again, R.string.iptv_calendar_show_again_touch)), size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
                                 }
                             }
                         }

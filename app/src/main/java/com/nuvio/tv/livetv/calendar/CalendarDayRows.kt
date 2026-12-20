@@ -173,17 +173,17 @@ private fun DateBadge(day: LocalDate, today: LocalDate, modifier: Modifier = Mod
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         LiveText(
             if (isToday) "TODAY" else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
-            size = 11.sp, weight = FontWeight.SemiBold,
+            size = CalendarType.Small, weight = FontWeight.SemiBold,
             color = if (isToday) accent else NuvioTheme.colors.TextSecondary
         )
         LiveText(
-            day.dayOfMonth.toString(), size = 28.sp, weight = FontWeight.Bold,
+            day.dayOfMonth.toString(), size = CalendarType.Big, weight = FontWeight.Bold,
             color = if (isToday) accent else NuvioTheme.colors.TextPrimary
         )
         LiveText(
             day.month.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale) +
                 if (day.year != today.year) " " + day.year else "",
-            size = 11.sp, weight = FontWeight.Medium, color = NuvioTheme.colors.TextSecondary
+            size = CalendarType.Small, weight = FontWeight.Medium, color = NuvioTheme.colors.TextSecondary
         )
     }
 }
@@ -268,7 +268,7 @@ private fun WideCard(
                 Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal = 9.dp, vertical = 7.dp), verticalAlignment = Alignment.Bottom) {
                     LiveText(
                         if (e.kind == CalendarKind.GAME) e.score?.let { "${e.title}  ·  $it" } ?: e.title else e.title.uppercase(),
-                        size = 13.sp, weight = FontWeight.ExtraBold, color = Color.White, shadow = true,
+                        size = CalendarType.Body, weight = FontWeight.ExtraBold, color = Color.White, shadow = true,
                         modifier = Modifier.weight(1f), marquee = focused
                     )
                     (e.guide?.channelName ?: e.network)?.let {
@@ -288,7 +288,7 @@ private fun WideCard(
                 CalendarKind.MOVIE -> e.note ?: stringResource(R.string.iptv_calendar_ui_movie)
                 else -> listOfNotNull(e.episodeCode, seasonDrop(e), if (e.spoiler) null else e.episodeTitle).joinToString(" · ")
             },
-            size = 12.sp, weight = FontWeight.Medium,
+            size = CalendarType.Small, weight = FontWeight.Medium,
             color = if (focused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
             modifier = Modifier.padding(horizontal = 2.dp), marquee = focused
         )

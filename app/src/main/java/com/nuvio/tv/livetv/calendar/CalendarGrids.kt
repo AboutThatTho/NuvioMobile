@@ -82,7 +82,7 @@ private fun PosterCard(
                 .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
         ) {
             if (poster != null) coil3.compose.AsyncImage(model = poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            else LiveText(title, size = 13.sp, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.align(Alignment.Center).padding(8.dp))
+            else LiveText(title, size = CalendarType.Body, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.align(Alignment.Center).padding(8.dp))
             Row(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 corner?.let { LiveTag(it, Color.Black.copy(alpha = 0.78f), Color.White) }
                 Spacer(Modifier.weight(1f))
@@ -95,8 +95,8 @@ private fun PosterCard(
                 tag?.let { TagChip(it) }
             }
         }
-        LiveText(title, size = 12.sp, weight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary, marquee = focused)
-        LiveText(caption, size = 11.sp, color = NuvioTheme.colors.TextSecondary)
+        LiveText(title, size = CalendarType.Small, weight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary, marquee = focused)
+        LiveText(caption, size = CalendarType.Small, color = NuvioTheme.colors.TextSecondary)
     }
 }
 
