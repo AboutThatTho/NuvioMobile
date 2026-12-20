@@ -879,6 +879,8 @@ fun PlayerScreen(
                         uiState.postPlayMode is PostPlayMode.StillWatching ||
                         postPlayRecommendationState.isVisible ||
                         uiState.error != null
+                // Play/Pause stays with the video in every state, or Android hands it to Music (PlayerMediaKeys.kt).
+                if (viewModel.handleRemoteMediaKey(keyEvent.nativeKeyEvent, uiState.showPauseOverlay)) return@onKeyEvent true
                 if (panelOrDialogOpen) return@onKeyEvent false
 
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {
