@@ -100,6 +100,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
 - `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
+- `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
 - `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
 
@@ -158,6 +159,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherIdleCompile.kt`: LauncherIdleCompile
 - `LauncherImageLimits.kt`: LauncherImageLimits
 - `LauncherInFront.kt`: LauncherInFront
+- `LauncherKeyFilter.kt`: LauncherKeyFilter
 - `LauncherSafeMode.kt`: LauncherSafeMode, LauncherSafeModeActivity
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
@@ -282,6 +284,8 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarRepositoryGuide.kt`: matchGuide(), matchGuideNow(), pickKey(), rematch(), rematchNow(), channelLabel(), episodeEntry(), episodeEntryNow(), savedChoice(), savedChannels(), +12
 - `CalendarRepositoryLive.kt`: liveKey(), knownLiveTitle(), liveTitle(), isLiveBellOn(), toggleLiveBell(), showInfo(), movieDates(), publishHome()
 - `CalendarRepositoryRecording.kt`: isRecording(), record(), channelOf(), channelFor(), episodeKey(), channelsOf(), bestHit(), recordingOf(), recordingById(), recordingUrl(), +7
+- `CalendarSportsLook.kt`: CalendarGlow(), CalendarSportsGame, rememberCalendarSportsGame(), CalendarSportsCard()
+- `CalendarType.kt`: CalendarType
 - `CalendarWeek.kt`: WeekView()
 
 ## tv/livetv/data
@@ -539,6 +543,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LauncherSidebarProfile.kt`: LauncherRailProfileAvatar(), LauncherPillProfileAvatar()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
+- `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NuvioTabDefaults
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
@@ -655,6 +660,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
+- `PlayerMediaKeys.kt`: handleRemoteMediaKey()
 - `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
 - `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
 - `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
@@ -767,7 +773,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
-- `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), nowPlayingActionOptions()
+- `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), recentAppsActionOption(), nowPlayingActionOptions()
 - `ButtonMapperScreen.kt`: ButtonMapperSettingsContent()
 - `ButtonMapperViewModel.kt`: ButtonMapperViewModel
 - `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
@@ -816,6 +822,10 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
 - `StreamScreenSourceChips.kt`: shouldAttemptEmbeddedMetaStreamLookup(), updateSourceChipsForFetchStart(), updateSourceChipsForEmbedded(), mergeSourceChipStatuses(), noteOnDemandOnly(), markRemainingSourceChipsAsError(), scheduleErrorChipRemoval(), getEmbeddedStreamsFromMeta(), loadMissingMetaDetailsIfNeeded(), extractRuntimeMinutes()
 
+## tv/ui/theme
+
+- `NuvioButtonColors.kt`: NuvioButtonColors
+
 ## tv/ui/util
 
 - `ImeTeardownKeyBypass.kt`: ImeTeardownKeyBypass, imeTeardownKeyBypass()
@@ -835,17 +845,23 @@ shared helpers: `docs/HELPERS.md`.
 - `OneTubeStreamRefresh.kt`: OneTubeStreamRefresh
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAccountViewModel.kt`: YtAccount, YouTubeAccountState, YouTubeAccountViewModel
+- `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
 - `YouTubeAudioTracks.kt`: YouTubeAudioTracks
 - `YouTubeAutoCaptions.kt`: YouTubeAutoCaptions
 - `YouTubeCaptionSegments.kt`: YouTubeCaptionSegments
 - `YouTubeCaptionTracks.kt`: YouTubeCaptionTracks
 - `YouTubeCaptionTranslation.kt`: YouTubeCaptionTranslation
+- `YouTubeCardRefocus.kt`: refocusAfterRemoving(), refocusDone()
 - `YouTubeChatOverlay.kt`: YouTubeChatOverlay()
 - `YouTubeChatSettings.kt`: ChatAppearance, loadChatAppearance(), saveChatAppearance(), chatPositionLabel(), chatSizeLabel(), chatColorLabel(), YouTubeChatSettingsPanel()
 - `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
 - `YouTubeContentRegion.kt`: YouTubeContentRegion
+- `YouTubeFeedNavigation.kt`: FeedNavigation, rememberFeedNavigation(), pageNeedsSignIn(), focusSoon(), FeedRowsBack(), FeedGridBack(), feedRowsKeys(), feedRow()
+- `YouTubeFocusBackdrop.kt`: YouTubeFocusBackdrop, YouTubeFocusBackdropLayer()
 - `YouTubeLiveBadge.kt`: YouTubeLiveBadge()
+- `YouTubeMenuWarmup.kt`: MenuWarmup, warmMenu(), takeMenuWarmup()
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
+- `YouTubeNotInterested.kt`: YouTubeNotInterested
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
 - `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel()
@@ -860,6 +876,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
+- `YouTubeTabHide.kt`: hideTabFromStrip()
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtUiState, YtItemMenu, YtPlayable, uniqueKey(), cardKey(), YouTubeViewModel
@@ -2137,7 +2154,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarModels.kt`: CalendarFollow, CalendarFollowing, CalendarHidden, CalendarKind, CalendarTag, CalendarGuideHit, CalendarTeam, CalendarPlan, CalendarLiveStatus, CalendarReason, +7
 - `CalendarNav.kt`: CalendarNav
 - `CalendarRepository.kt`: CalendarRepository
-- `CalendarScreen.kt`: NoTeamColor, HELD_ROW_MS, HERO_H, FOCUS_SCALE, focusRing(), homeMark(), cardFocus(), keepFocusIn(), dayKey(), CalendarScreen()
+- `CalendarScreen.kt`: NoTeamColor, HELD_ROW_MS, HERO_H, HERO_TV_H, FOCUS_SCALE, focusRing(), homeMark(), cardFocus(), keepFocusIn(), dayKey(), +1
 - `CalendarSources.kt`: CalendarSources
 - `CalendarViewModel.kt`: CalendarViewModel
 
@@ -2416,7 +2433,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsMatcher.kt`: SportsMatcher, hasAnySportsGuideWord(), teamChannelKey()
 - `SportsMatchingEvents.kt`: SportsMatchingEvents
 - `SportsModels.kt`: Sport, LeagueKind, League, TeamInfo, Side, GameState, Standing, EventSession, EventSource, SportsEvent, +9
-- `SportsMyTeams.kt`: dayWord(), whenLabel(), MyTeamsRows(), RowCard(), LeagueChip(), ChipGap()
+- `SportsMyTeams.kt`: dayWord(), whenLabel(), MyTeamsRows(), RowCard(), RowCardBody(), LeagueChip(), ChipGap()
 - `SportsPageLists.kt`: prepareSportsPages(), sportsPageFor(), SportsPageQuery, DaySections, SportsPageData, SportsPageLists
 - `SportsPickedChannels.kt`: SportsPickedChannels
 - `SportsPicker.kt`: SportsPicker(), ExcludedGuideTitlesDialog(), SportsListingSourceChoices()
