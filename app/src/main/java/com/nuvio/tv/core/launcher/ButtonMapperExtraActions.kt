@@ -42,6 +42,7 @@ internal object ButtonMapperExtraActions {
             ButtonAction.OpenGoogleHome.storageKey -> ButtonAction.OpenGoogleHome
             ButtonAction.OpenNowPlaying.storageKey -> ButtonAction.OpenNowPlaying
             ButtonAction.BackgroundAudioPlayPause.storageKey -> ButtonAction.BackgroundAudioPlayPause
+            ButtonAction.OpenRecentApps.storageKey -> ButtonAction.OpenRecentApps
             else -> null
         }
     }

@@ -32,6 +32,7 @@ internal fun extraButtonActionLabel(action: ButtonAction): String? = when (actio
     ButtonAction.OpenGoogleHome -> stringResource(R.string.button_mapper_open_google_home)
     ButtonAction.OpenNowPlaying -> stringResource(R.string.button_mapper_open_now_playing)
     ButtonAction.BackgroundAudioPlayPause -> stringResource(R.string.button_mapper_background_audio_play_pause)
+    ButtonAction.OpenRecentApps -> stringResource(R.string.button_mapper_open_recent_apps)
     else -> null
 }
 
@@ -76,6 +77,21 @@ internal fun LazyListScope.gearMenuActionOptions(
             subtitle = stringResource(R.string.button_mapper_open_google_home_subtitle),
             selected = currentAction == ButtonAction.OpenGoogleHome,
             onClick = { onSelectAction(ButtonAction.OpenGoogleHome) }
+        )
+    }
+}
+
+/** Android's recent apps screen, for the Android section. */
+internal fun LazyListScope.recentAppsActionOption(
+    currentAction: ButtonAction,
+    onSelectAction: (ButtonAction) -> Unit,
+) {
+    item(key = "act_recent_apps") {
+        DialogOptionCard(
+            title = stringResource(R.string.button_mapper_open_recent_apps),
+            subtitle = stringResource(R.string.button_mapper_open_recent_apps_subtitle),
+            selected = currentAction == ButtonAction.OpenRecentApps,
+            onClick = { onSelectAction(ButtonAction.OpenRecentApps) }
         )
     }
 }

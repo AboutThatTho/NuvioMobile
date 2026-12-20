@@ -49,6 +49,7 @@ interface ButtonActionPlatformBridge {
     fun openGoogleHome(): Boolean = false
     fun openExternalNowPlaying(): Boolean = false
     fun toggleBackgroundAudio(): Boolean = false
+    fun openRecentApps(): Boolean = false
 }
 
 /**
@@ -145,6 +146,7 @@ class AndroidButtonActionPlatformBridge(
     override fun openExternalNowPlaying(): Boolean = ButtonMapperExtraActions.openExternalNowPlaying(context)
 
     override fun toggleBackgroundAudio(): Boolean = ButtonMapperExtraActions.toggleBackgroundAudio()
+    override fun openRecentApps(): Boolean = LauncherAccessibilityService.performGlobalRecents()
 
     override fun startNuvioWithAction(action: ButtonAction): Boolean = runCatching {
         val intent = Intent(context, MainActivity::class.java).apply {
@@ -282,6 +284,14 @@ class ButtonActionExecutor(
                     ActionExecutionResult.ExecutedInForeground(action)
                 } else {
                     ActionExecutionResult.Failed(action, "Nothing is playing in the background")
+                }
+
+            // Through the Home button override; many TVs have no recent apps screen and do nothing.
+            ButtonAction.OpenRecentApps ->
+                if (platformBridge.openRecentApps()) {
+                    ActionExecutionResult.ExecutedViaLauncherIntent(action)
+                } else {
+                    ActionExecutionResult.Failed(action, "This TV has no recent apps screen, or the Home button override is off")
                 }
 
             ButtonAction.MediaPlayPause -> dispatchMedia(action, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)

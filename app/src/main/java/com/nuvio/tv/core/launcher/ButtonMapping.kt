@@ -226,6 +226,11 @@ sealed interface ButtonAction {
         override val category: ButtonActionCategory = ButtonActionCategory.MEDIA
     }
 
+    data object OpenRecentApps : ButtonAction {
+        override val storageKey: String = "OPEN_RECENT_APPS"
+        override val category: ButtonActionCategory = ButtonActionCategory.ANDROID
+    }
+
     companion object {
         private const val LAUNCH_APP_PREFIX = "LAUNCH_APP:"
 

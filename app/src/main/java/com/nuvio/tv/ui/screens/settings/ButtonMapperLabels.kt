@@ -49,7 +49,8 @@ internal fun formatButtonActionLabel(
     ButtonAction.OpenQuickSettings,
     ButtonAction.OpenGoogleHome,
     ButtonAction.OpenNowPlaying,
-    ButtonAction.BackgroundAudioPlayPause -> extraButtonActionLabel(action).orEmpty()
+    ButtonAction.BackgroundAudioPlayPause,
+    ButtonAction.OpenRecentApps -> extraButtonActionLabel(action).orEmpty()
 }
 
 @Composable

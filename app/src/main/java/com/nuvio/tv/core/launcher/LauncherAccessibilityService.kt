@@ -326,6 +326,11 @@ class LauncherAccessibilityService : AccessibilityService() {
             activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_BACK) == true
         }.getOrDefault(false)
 
+        /** Android's recent apps screen (Button Mapper's Recent Apps); false where the TV has none or the override is off. */
+        fun performGlobalRecents(): Boolean = runCatching {
+            activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_RECENTS) == true
+        }.getOrDefault(false)
+
         /** Re-reads "Leave Remote Buttons to the TV" into the running service (LauncherKeyFilter). */
         fun applyKeyFilter() {
             val service = activeServiceRef?.get() ?: return
