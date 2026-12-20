@@ -58,8 +58,9 @@ internal fun entryLine(e: CalendarEntry, use24h: Boolean, c: android.content.Con
 internal fun HeroBackdrop(e: CalendarEntry?, use24h: Boolean) {
     val art = when {
         e == null || e.kind == CalendarKind.GAME -> null
-        e.spoiler -> e.background
-        else -> e.background ?: e.episodeImage
+        // Shows from the TV listings (Airing today) often have no wide picture: their poster stands in.
+        e.spoiler -> e.background ?: e.poster
+        else -> e.background ?: e.episodeImage ?: e.poster
     }
     val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Full-width, dimmed picture that fades out before the tabs
     Box(Modifier.fillMaxWidth().height(if (phone) (HERO_H + 20).dp else (HERO_H + 120).dp)) {
