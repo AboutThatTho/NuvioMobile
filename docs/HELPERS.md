@@ -158,6 +158,15 @@ to change a line, change the KDoc.
   - `NuvioMenuRow()`: One action: a Nuvio button.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
+- `NuvioTabs.kt`
+  - `NuvioTab()`: Nuvio's tab, the look of Library's Saved / Cloud / Servers tabs (LibraryViewModeRow): a TV button, the selected tab in the focus-background colour, the other...
+  - `NuvioTabSurface()`: [NuvioTab] with its inside left to the caller: an icon-only filter, a logo, a count.
+  - `NuvioTabLook()`: A [NuvioTab] that is only drawn, for a strip whose focus is moved by its page (the Sports game panel): the same colours, shape, size and lift as the TV butto...
+  - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
+  - `NUVIO_TAB_ROUND`: An icon-only tab ([NuvioTabSurface] at this size, no padding): round, the TV button's own height.
+  - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's.
+  - `NuvioSubTab()`: A second-row tab, under a strip of [NuvioTab]s (Calendar's All / Shows / Movies…, Sports' days): the name, with an accent line under the one you're on; the r...
+  - `NuvioTabDefaults`
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
 - `PlaceholderShimmer.kt`
@@ -373,6 +382,8 @@ to change a line, change the KDoc.
   - `NuvioFocusTokens`
   - `NuvioMotion`
   - `NuvioFocus`
+- `NuvioButtonColors.kt`
+  - `NuvioButtonColors`: Fork: the colours of a Nuvio button (docs/THEME.md section 2): the card colour at rest, white with dark text when focused.
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
 - `ShapeTokens.kt`
