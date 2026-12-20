@@ -331,6 +331,8 @@
     <string name="launcher_settings_show_home_clock_desc">The time at the top right of Home.</string>
     <string name="launcher_settings_show_home_weather">Show Weather on Home</string>
     <string name="launcher_settings_show_home_weather_desc">The temperature beside the clock on Home, and in the gear panel.</string>
+    <string name="launcher_settings_show_home_vpn_badge">Show VPN Badge on Home</string>
+    <string name="launcher_settings_show_home_vpn_badge_desc">The VPN badge in Home\'s top bar while the VPN is on. The VPN keeps working when it\'s hidden.</string>
     <string name="launcher_settings_show_ambient_clock">Show Clock in Ambient Mode</string>
     <string name="launcher_settings_show_ambient_clock_desc">The time and date at the top right of the screensaver.</string>
     <string name="launcher_settings_show_ambient_weather">Show Weather in Ambient Mode</string>

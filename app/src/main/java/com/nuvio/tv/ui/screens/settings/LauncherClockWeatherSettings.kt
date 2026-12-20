@@ -51,7 +51,8 @@ internal fun LauncherClockWeatherSettings() {
         Triple(LauncherClockVisibility.Spot.HOME_CLOCK, R.string.launcher_settings_show_home_clock, R.string.launcher_settings_show_home_clock_desc),
         Triple(LauncherClockVisibility.Spot.HOME_WEATHER, R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc),
         Triple(LauncherClockVisibility.Spot.AMBIENT_CLOCK, R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc),
-        Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)
+        Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc),
+        Triple(LauncherClockVisibility.Spot.HOME_VPN_BADGE, R.string.launcher_settings_show_home_vpn_badge, R.string.launcher_settings_show_home_vpn_badge_desc)
     ).forEach { (spot, label, description) ->
         SettingsToggleRow(
             title = stringResource(label),

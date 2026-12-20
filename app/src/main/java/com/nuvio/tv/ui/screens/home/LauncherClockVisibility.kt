@@ -21,7 +21,10 @@ internal object LauncherClockVisibility {
         AMBIENT_WEATHER("hide_ambient_weather"),
 
         /** The bell button in Home's top bar. Switched off, the notifications show in the gear panel instead. */
-        NOTIFICATIONS_BUTTON("hide_notifications_button")
+        NOTIFICATIONS_BUTTON("hide_notifications_button"),
+
+        /** The VPN badge in Home's top bar while the VPN is on. */
+        HOME_VPN_BADGE("hide_home_vpn_badge")
     }
 
     private const val PREFS = "launcher_clock"

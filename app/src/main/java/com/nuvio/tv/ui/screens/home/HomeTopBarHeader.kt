@@ -196,7 +196,7 @@ fun HomeTopBarHeader(
     ) {
         // What Spotify (or any other app) is playing, like the stock home's Now playing card.
         HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
-        HomeVpnChip()
+        if (LauncherClockVisibility.Spot.HOME_VPN_BADGE !in rememberHiddenClockSpots()) HomeVpnChip() // Settings › Clock & Weather
         // Downloads Button
         if (onDownloadsClick != null) {
             Surface(
