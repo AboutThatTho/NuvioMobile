@@ -270,6 +270,7 @@ fun YouTubeViewModel.menuBlockChannel() {
     val name = item.author?.takeIf { it.isNotBlank() } ?: item.title
     YouTubeSettings.hideChannel(context, channelId, name)
     refreshHidden()
+    refocusAfterRemoving({ it.channelId == channelId }, item.uniqueKey())
     closeMenu()
     // Take the channel's cards off what's on screen right away.
     _state.update { st ->
@@ -295,6 +296,7 @@ fun YouTubeViewModel.menuNotInterested() {
     }
     videoId?.let { YouTubeNotInterested.add(context, it) }
     val key = menu.item.uniqueKey()
+    refocusAfterRemoving({ it.uniqueKey() == key }, key)
     _menu.value = null
     _state.update { st ->
         st.copy(

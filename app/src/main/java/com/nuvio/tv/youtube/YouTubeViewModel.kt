@@ -322,6 +322,8 @@ class YouTubeViewModel @Inject constructor(
     internal var channelBlockOn = true
     internal var hiddenWords: List<String> = emptyList()
     internal var hiddenChannelIds: Set<String> = emptySet()
+    /** The card to take the highlight once the one it was on is taken off the page (YouTubeCardRefocus.kt). */
+    val refocusKey = MutableStateFlow<String?>(null)
 
     internal val resolved = java.util.concurrent.ConcurrentHashMap<String, YtPlayable>()
     internal var prefetchJob: Job? = null

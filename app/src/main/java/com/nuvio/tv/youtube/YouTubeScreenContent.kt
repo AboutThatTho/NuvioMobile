@@ -119,6 +119,8 @@ internal fun Content(
     // horizontal focus move made the whole feed bounce while browsing a row.
     var lastFocusedRow by remember(state.tab, state.subTitle) { mutableStateOf(-1) }
     val canRequestInitialFocus = needsInitialFocus && !com.nuvio.tv.LocalSidebarExpanded.current
+    // The card that takes the highlight after the one it was on is removed (YouTubeCardRefocus.kt).
+    val refocusKey by viewModel.refocusKey.collectAsState()
     val restoreId = viewModel.lastPlayedVideoId
     val firstRowWithVideo = state.rows.indexOfFirst { row -> row.items.any { it.kind == YtKind.VIDEO } }
     val restoredRow = state.rows.indexOfFirst { row -> row.items.any { it.kind == YtKind.VIDEO && it.videoId == restoreId } }
@@ -277,7 +279,7 @@ internal fun Content(
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on
@@ -340,7 +342,7 @@ internal fun Content(
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(state.grid, key = { i, _ -> gridKeys[i] }) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = canRequestInitialFocus && index == targetGridIndex, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = (canRequestInitialFocus && index == targetGridIndex) || itemKey(v) == refocusKey, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
                 }
             }
             }
