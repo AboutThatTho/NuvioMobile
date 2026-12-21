@@ -89,6 +89,8 @@ class UpdateViewModel @Inject constructor(
                 checkForUpdates(force = false, showNoUpdateFeedback = false)
             }
         }
+        // Fork: again on waking from standby, and an install at standby (UpdateOnWake).
+        viewModelScope.launch { UpdateOnWake.watch(context, updatePreferences, downloadStore) { checkForUpdates(force = false, showNoUpdateFeedback = false) } }
     }
 
     fun checkForUpdates(force: Boolean, showNoUpdateFeedback: Boolean) {

@@ -31,6 +31,7 @@ private const val TAG = "UpdateJobs"
 private const val JOB_ID_CHECK = 10_020
 private const val JOB_ID_INSTALL = 10_021
 private const val JOB_ID_CHECK_NOW = 10_022
+private const val JOB_ID_STANDBY_INSTALL = 10_023 // fork: UpdateOnWake
 private const val CHECK_INTERVAL_MS = 12 * 60 * 60_000L
 private const val EXTRA_MANUAL_CHECK = "manual_check"
 
@@ -69,6 +70,11 @@ class UpdateJobService : JobService() {
                 when (params.jobId) {
                     JOB_ID_CHECK, JOB_ID_CHECK_NOW -> checkAndDownload(entryPoint, playbackPolicy)
                     JOB_ID_INSTALL -> {
+                        playbackPolicy.checkpoint()
+                        installDownloaded(entryPoint, playbackPolicy)
+                    }
+                    // Only while the TV is still off; woken meanwhile, the idle install is still waiting.
+                    JOB_ID_STANDBY_INSTALL -> if (getSystemService(android.os.PowerManager::class.java)?.isInteractive == false) {
                         playbackPolicy.checkpoint()
                         installDownloaded(entryPoint, playbackPolicy)
                     }
@@ -173,6 +179,16 @@ class UpdateJobService : JobService() {
             val job = JobInfo.Builder(JOB_ID_INSTALL, ComponentName(context, UpdateJobService::class.java))
                 .setRequiresDeviceIdle(true)
                 .setPersisted(true)
+                .build()
+            context.jobScheduler().scheduleSafely(job)
+        }
+
+        /** UpdateOnWake: the downloaded update, about a minute into standby. */
+        fun scheduleStandbyInstall(context: Context) {
+            if (!canInstallSilently(context)) return
+            val job = JobInfo.Builder(JOB_ID_STANDBY_INSTALL, ComponentName(context, UpdateJobService::class.java))
+                .setMinimumLatency(60_000L)
+                .setOverrideDeadline(3 * 60_000L)
                 .build()
             context.jobScheduler().scheduleSafely(job)
         }
