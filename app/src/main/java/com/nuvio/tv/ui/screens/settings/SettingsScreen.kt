@@ -179,6 +179,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette, destination = SettingsSectionDestination.Inline)
     SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView, destination = SettingsSectionDestination.Inline)
     SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.SCOUT -> SettingsSectionSpec(category, stringResource(R.string.scout_title), rawIconRes = R.raw.sidebar_scout, destination = SettingsSectionDestination.Inline)
     SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow, destination = SettingsSectionDestination.Inline)
     SettingsCategory.INTEGRATION -> SettingsSectionSpec(category, stringResource(R.string.settings_integration), Icons.Default.Link, destination = SettingsSectionDestination.Inline)
     SettingsCategory.TRACKING -> SettingsSectionSpec(category, stringResource(R.string.settings_tracking_title), Icons.Default.Sync, destination = SettingsSectionDestination.Inline)
@@ -206,6 +207,8 @@ fun SettingsScreen(
     onNavigateToAddons: () -> Unit = {},
     onNavigateToPlugins: () -> Unit = {},
     onNavigateToHomeRows: () -> Unit = {},
+    onNavigateToScoutTaste: () -> Unit = {},
+    onNavigateToScoutRoute: (String) -> Unit = {},
     onNavigateToAuthQrSignIn: () -> Unit = {},
     onNavigateToManageProfiles: () -> Unit = {},
     onNavigateToSupportersContributors: () -> Unit = {},
@@ -278,6 +281,7 @@ fun SettingsScreen(
             SettingsCategory.WATCH_PARTY to FocusRequester(),
             SettingsCategory.LAYOUT to FocusRequester(),
             SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
+            SettingsCategory.SCOUT to FocusRequester(),
             SettingsCategory.INTEGRATION to FocusRequester(),
             SettingsCategory.TRACKING to FocusRequester(),
             SettingsCategory.LIVE_TV to FocusRequester(),
@@ -852,6 +856,8 @@ fun SettingsScreen(
                                 onNavigateToAddons = onNavigateToAddons,
                                 onNavigateToPlugins = onNavigateToPlugins,
                                 onNavigateToHomeRows = onNavigateToHomeRows,
+                                onNavigateToScoutTaste = onNavigateToScoutTaste,
+                                onNavigateToScoutRoute = onNavigateToScoutRoute,
                                 isAddonManagementReadOnly = isAddonManagementReadOnly,
                                 onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                                 onNavigateToSupportersContributors = onNavigateToSupportersContributors,
@@ -1019,6 +1025,8 @@ fun SettingsScreen(
                         onNavigateToAddons = onNavigateToAddons,
                         onNavigateToPlugins = onNavigateToPlugins,
                         onNavigateToHomeRows = onNavigateToHomeRows,
+                        onNavigateToScoutTaste = onNavigateToScoutTaste,
+                        onNavigateToScoutRoute = onNavigateToScoutRoute,
                         isAddonManagementReadOnly = isAddonManagementReadOnly,
                         onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                         onNavigateToSupportersContributors = onNavigateToSupportersContributors,
@@ -1056,6 +1064,8 @@ private fun SettingsDetailPane(
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
     onNavigateToHomeRows: () -> Unit,
+    onNavigateToScoutTaste: () -> Unit,
+    onNavigateToScoutRoute: (String) -> Unit,
     isAddonManagementReadOnly: Boolean,
     onNavigateToAuthQrSignIn: () -> Unit,
     onNavigateToSupportersContributors: () -> Unit,
@@ -1220,6 +1230,11 @@ private fun SettingsDetailPane(
             } else {
                 null
             }
+        )
+        SettingsCategory.SCOUT -> ScoutSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.SCOUT] else null,
+            onOpenTaste = onNavigateToScoutTaste,
+            onOpenRoute = onNavigateToScoutRoute
         )
         SettingsCategory.TRACKING -> TrackingSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {

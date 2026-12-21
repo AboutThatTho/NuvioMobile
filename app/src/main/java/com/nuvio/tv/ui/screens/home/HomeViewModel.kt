@@ -93,6 +93,8 @@ class HomeViewModel @Inject constructor(
     internal val serverCatalog: ServerCatalog,
     // Live TV and Sports rows added to Home.
     internal val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
+    // Scout's rows.
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None,
     internal val calendarRepository: com.nuvio.tv.core.calendar.CalendarRepository,
     internal val installedAppsRepository: com.nuvio.tv.core.apps.InstalledAppsRepository? = null,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
@@ -438,6 +440,7 @@ class HomeViewModel @Inject constructor(
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
             observeInstalledAppsRowPipeline()
+            observeBuiltInRowChangesPipeline()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()

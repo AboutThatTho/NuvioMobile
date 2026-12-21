@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.BookmarkRemove
@@ -74,7 +75,13 @@ fun PosterOptionsDialog(
     onBell: () -> Unit = {},
     /** One more option (On Demand's "Fix Match"), when offered. */
     extraLabel: String? = null,
-    onExtra: () -> Unit = {}
+    onExtra: () -> Unit = {},
+    /** The title for Scout's rating row, the ids it may be rated under, and the item for Add to a Mix. */
+    scoutTitle: com.nuvio.tv.domain.model.ScoutTitle? = null,
+    scoutAddonBaseUrl: String? = null,
+    scoutAliasId: String? = null,
+    mixItem: com.nuvio.tv.domain.model.MetaPreview? = null,
+    onMoreLike: (() -> Unit)? = null
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -106,6 +113,11 @@ fun PosterOptionsDialog(
             enabled = !isWatchedPending,
             onClick = onToggleWatched
         )
+        if (onMoreLike != null) LauncherRow(stringResource(R.string.scout_pick_more_like), icon = Icons.Default.AutoAwesome, onClick = onMoreLike)
+        mixItem?.let { com.nuvio.tv.ui.screens.scout.ScoutAddToMixLine(it, onDone = onDismiss) }
+        scoutTitle?.let {
+            com.nuvio.tv.ui.scout.ScoutPosterRateLine(it, addonBaseUrl = scoutAddonBaseUrl, aliasId = scoutAliasId, onDone = onDismiss)
+        }
     }
 }
 
@@ -215,7 +227,9 @@ fun PosterOptionsHost(
     calendarBell: Boolean = false,
     /** One more option at the end (On Demand's "Fix Match"). */
     extraLabel: String? = null,
-    onExtra: () -> Unit = {}
+    onExtra: () -> Unit = {},
+    /** Scout's "more like this", on its own page. */
+    onMoreLike: ((com.nuvio.tv.domain.model.MetaPreview) -> Unit)? = null
 ) {
     val target = state.target
     if (target != null) {
@@ -260,7 +274,12 @@ fun PosterOptionsHost(
             onExtra = {
                 controller.dismiss()
                 onExtra()
-            }
+            },
+            scoutTitle = com.nuvio.tv.domain.model.ScoutTitle(target.id, target.apiType, target.name, target.poster),
+            scoutAddonBaseUrl = state.addonBaseUrl.takeIf { it.isNotBlank() },
+            scoutAliasId = state.originalItemId,
+            mixItem = target,
+            onMoreLike = onMoreLike?.let { more -> { more(target); controller.dismiss() } }
         )
     }
 

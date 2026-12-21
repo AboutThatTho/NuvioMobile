@@ -142,6 +142,7 @@ fun HomeScreen(
     // Track that catalog loading has started at least once (isLoading went true→false).
     var catalogLoadingStarted by rememberSaveable { mutableStateOf(false) }
     var posterOptionsTarget by remember { mutableStateOf<HomePosterOptionsTarget?>(null) }
+    val onFolderLongPress = homeMixMenu(onOpen = onNavigateToFolderDetail)
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -486,7 +487,8 @@ fun HomeScreen(
                                     showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
                                     onNavigateToFolderDetail = onNavigateToFolderDetailStable,
                                     isCatalogItemWatched = isCatalogItemWatched,
-                                    onCatalogItemLongPress = onCatalogItemLongPress
+                                    onCatalogItemLongPress = onCatalogItemLongPress,
+                                    onFolderLongPress = onFolderLongPress
                                 )
                             }
                         }
@@ -558,6 +560,8 @@ fun HomeScreen(
             showManageLists = uiState.librarySourceMode != LibrarySourceMode.LOCAL,
             isWatched = movieWatchedStatus[statusKey] == true,
             isWatchedPending = statusKey in uiState.movieWatchedPending,
+            scoutItem = item.takeIf { playlist == null },
+            scoutAddonBaseUrl = selectedPoster.addonBaseUrl,
             onDismiss = { posterOptionsTarget = null },
             onDetails = {
                 posterOptionsTarget = null
@@ -745,7 +749,8 @@ private fun ModernHomeRoute(
     showContinueWatchingManualPlayOption: Boolean,
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     isCatalogItemWatched: (MetaPreview) -> Boolean,
-    onCatalogItemLongPress: (MetaPreview, String) -> Unit
+    onCatalogItemLongPress: (MetaPreview, String) -> Unit,
+    onFolderLongPress: (String, String) -> Unit
 ) {
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
@@ -806,6 +811,7 @@ private fun ModernHomeRoute(
         isCatalogItemWatched = isCatalogItemWatched,
         onCatalogItemLongPress = onCatalogItemLongPress,
         onNavigateToFolderDetail = onNavigateToFolderDetail,
+        onFolderLongPress = onFolderLongPress,
         onItemFocus = remember(viewModel) {
             { item -> viewModel.onItemFocus(item) }
         },

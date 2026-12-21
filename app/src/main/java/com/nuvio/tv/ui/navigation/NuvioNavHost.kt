@@ -123,6 +123,7 @@ fun NuvioNavHost(
                     BackgroundTrailerLayer(controller = controller)
                 }
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+                ScoutAskOverlay(navController)
             }
         }
     }
@@ -210,6 +211,8 @@ private fun PlaybackNavHost(
 ) {
     val playbackAvailability = LocalPlaybackAvailability.current
     val context = LocalContext.current
+    val scoutNav: com.nuvio.tv.ui.screens.scout.ScoutNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+    val scoutMixNav: com.nuvio.tv.ui.screens.scout.ScoutMixNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 
     // Music follows the user only when they asked for it, and never plays over a
     // full-screen video. Both checks are cheap and idempotent.
@@ -608,7 +611,7 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.CatalogSeeAll.createRoute(catalogId, addonId, type))
                 },
                 onNavigateToFolderDetail = { collectionId, folderId ->
-                    navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
+                    openHomeFolder(navController, scoutNav, collectionId, folderId)
                 }
             )
             }
@@ -974,6 +977,10 @@ private fun PlaybackNavHost(
                     defaultValue = null
                 },
                 navArgument("downloadMode") {
+                    type = NavType.StringType
+                    defaultValue = "false"
+                },
+                navArgument("pickForMe") {
                     type = NavType.StringType
                     defaultValue = "false"
                 }
@@ -1608,6 +1615,7 @@ private fun PlaybackNavHost(
                         navController.popBackStack()
                         return@PlayerScreen
                     }
+                    if (scoutMixNav.backToMix(navController, args?.getString("contentId"), playbackCompleted)) return@PlayerScreen
                     val initialSeason = args?.getString("season")?.toIntOrNull()
                     val initialEpisode = args?.getString("episode")?.toIntOrNull()
                     val episodeChangedInPlace = (currentSeason != null || currentEpisode != null) &&
@@ -1724,6 +1732,7 @@ private fun PlaybackNavHost(
                 },
                 onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                     val args = backStackEntry.arguments
+                    if (scoutMixNav.endToMix(navController, args?.getString("contentId"), nextVideoId, exitReason)) return@PlayerScreen
                     // A video that ends by itself carries on with the next one, if autoplay is on.
                     val endedYouTubeId = args?.getString("contentId")
                         ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
@@ -1924,11 +1933,15 @@ private fun PlaybackNavHost(
             )
         }
 
+        rootComposable(Screen.Scout.route) { ScoutMenuPage(navController) }
+        scoutPages(navController)
+
         rootComposable(Screen.Search.route) { backStackEntry ->
             val searchViewModel: com.nuvio.tv.ui.screens.search.SearchViewModel =
                 androidx.hilt.navigation.compose.hiltViewModel(backStackEntry)
             SearchScreen(
                 viewModel = searchViewModel,
+                onAskScout = { question -> navController.navigate(Screen.ScoutAskQuestion.createRoute(question)) },
                 // The On Demand row (your provider's own titles).
                 onOpenOnDemand = { itemId, itemType, addonBaseUrl, onDemandUid ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
@@ -2383,6 +2396,8 @@ private fun PlaybackNavHost(
                         launchSingleTop = true
                     }
                 },
+                onNavigateToScoutTaste = { navController.navigate(Screen.ScoutTaste.route) },
+                onNavigateToScoutRoute = { route -> navController.navigate(route) },
                 onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) },
                 onNavigateToPlugins = { navController.navigate(Screen.Plugins.route) },
                 onNavigateToHomeRows = { navController.navigate(Screen.CatalogOrder.route) },

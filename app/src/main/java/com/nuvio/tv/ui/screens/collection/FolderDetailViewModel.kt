@@ -136,7 +136,9 @@ class FolderDetailViewModel @Inject constructor(
     private val traktPublicListSourceResolver: TraktPublicListSourceResolver,
     private val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     private val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
+    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
+    private val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None,
+    private val scoutFolders: com.nuvio.tv.core.scout.ScoutFolderSupport? = null
 ) : ViewModel() {
 
     private val collectionId: String = savedStateHandle["collectionId"] ?: ""
@@ -235,6 +237,19 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
+    /** The Scout tile this page shows, if it is one. */
+    private val scoutSliceId: String? get() = scoutFolders?.sliceId(collectionId, folderId)
+    val scoutSliceSaved: kotlinx.coroutines.flow.Flow<Boolean>?
+        get() = scoutSliceId?.let { id -> scoutFolders?.isSaved(id) }
+
+    fun toggleScoutSlice() {
+        val id = scoutSliceId ?: return
+        viewModelScope.launch { scoutFolders?.toggleSaved(id) }
+    }
+
+    private suspend fun scoutVisible(items: List<MetaPreview>): List<MetaPreview> =
+        if (scoutSliceId != null) scoutFolders?.withoutSeen(items) ?: items else items
+
     private val hasAllTab: Boolean
         get() {
             val state = _uiState.value
@@ -246,6 +261,7 @@ class FolderDetailViewModel @Inject constructor(
         viewModelScope.launch {
             val collections = collectionsDataStore.collections.first()
             val collection = collections.find { it.id == collectionId }
+                ?: builtInCatalogs.collectionForFolders(collectionId)
             val folder = collection?.folders?.find { it.id == folderId }
 
             if (folder == null || folder.sources.isEmpty()) {
@@ -1083,7 +1099,7 @@ class FolderDetailViewModel @Inject constructor(
                             } else {
                                 filteredData
                             }
-                            if (tabIndex < tabs.size) tabs[tabIndex] = tabs[tabIndex].copy(catalogRow = row.copy(items = row.items.withCustomPosterUrls(com.nuvio.tv.core.poster.patternForScreen(posterPattern, com.nuvio.tv.core.poster.CustomPosterScreen.COLLECTIONS, enabledScreens))), isLoading = false)
+                            if (tabIndex < tabs.size) tabs[tabIndex] = tabs[tabIndex].copy(catalogRow = row.copy(items = scoutVisible(row.items).withCustomPosterUrls(com.nuvio.tv.core.poster.patternForScreen(posterPattern, com.nuvio.tv.core.poster.CustomPosterScreen.COLLECTIONS, enabledScreens))), isLoading = false)
                             s.copy(tabs = tabs)
                         }
                         rebuildAllTab()

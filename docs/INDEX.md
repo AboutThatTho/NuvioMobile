@@ -20,6 +20,7 @@ Read these before grepping; grep only inside the package they point to.
 | Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainActivity.kt` (`LegacySidebarButton`), `ModernSidebarBlurPanel.kt` |
 | Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
 | Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt` |
+| Scout (picks, Mixes, Ask) | picks `core/scout/ScoutEngine.kt`, `ScoutPicksLogic.kt`, Home rows `ScoutCatalogProvider.kt` (via `core/catalog/BuiltInCatalogs.kt`); Ask `core/scout/ask/*`; stored choices `data/local/ScoutStore.kt`, `ScoutMixStore.kt`; pages `ui/screens/scout/*`, rating and menu `ui/scout/*`, settings `ui/screens/settings/ScoutSettingsContent.kt`, routes `ui/navigation/ScoutNavGraph.kt` |
 | Live TV on Home | `livetv/home/*` (`LiveTvHomeRow.kt`, `LiveTvHomeReveal`) |
 | Live TV guide / player | `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt`, `livetv/player/*`; playlists/EPG `livetv/data/*` |
 | Movie/series player | `ui/screens/player/PlayerScreen.kt`, `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt`, `ui/screens/settings/Playback*Settings.kt` |
@@ -62,6 +63,7 @@ Read these before grepping; grep only inside the package they point to.
 | `core/server/` | Local web pages for phone config (addons, posters, debrid formatter) |
 | `core/auth/`, `core/profile/` | Supabase account, profiles |
 | `core/di/` | Hilt modules |
+| `core/scout/` **(L)** | Scout from Nuvio Arc: taste, picks, Mixes, `ask/` (AI questions), `sync/` (ratings to and from trackers); `core/ratinglimit/` is its age limit for Family Night |
 | other `core/*` | network, image loading, diagnostics, deeplinks, party (watch together), tmdb, streams badges, VPN |
 | `data/local/` | DataStores (all settings: `PlayerSettingsDataStore`, `LayoutPreferenceDataStore`, `ThemeDataStore`, ...) |
 | `data/repository/`, `data/remote/`, `data/mapper/` | Addon/catalog/meta/stream repositories, APIs, DTO mapping |

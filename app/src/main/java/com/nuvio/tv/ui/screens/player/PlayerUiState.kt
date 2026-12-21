@@ -22,7 +22,8 @@ import com.nuvio.tv.ui.components.SourceChipItem
 import java.util.Locale
 
 enum class PlayerExitReason {
-    StillWatchingPrompt
+    StillWatchingPrompt,
+    ScoutMixNext
 }
 
 enum class PlaybackIssueReportStatus {
@@ -360,7 +361,10 @@ data class NextEpisodeInfo(
     val hasAired: Boolean,
     val available: Boolean? = null,
     val unairedMessage: String?,
-    val isOtherType: Boolean = false
+    val isOtherType: Boolean = false,
+    /** Set when a mix chose this episode, possibly from another show. */
+    val mixName: String? = null,
+    val showName: String? = null
 )
 
 data class SubtitleSyncCue(

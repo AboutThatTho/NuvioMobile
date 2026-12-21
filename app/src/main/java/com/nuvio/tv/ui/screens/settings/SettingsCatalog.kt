@@ -20,6 +20,7 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     LAYOUT(SettingsRailGroup.LOOK),
     SIDE_MENU(SettingsRailGroup.LOOK), // Live TV fork
     CONTENT_DISCOVERY(SettingsRailGroup.WATCH),
+    SCOUT(SettingsRailGroup.WATCH),
     PLAYBACK(SettingsRailGroup.WATCH),
     LIVE_TV(SettingsRailGroup.EXTRAS), // Live TV fork
     ON_DEMAND(SettingsRailGroup.EXTRAS), // Live TV fork
@@ -47,6 +48,7 @@ internal fun visibleSettingsCategories(
         SettingsCategory.ACCOUNT -> isPrimaryProfile
         // Manage Profiles lives on Profiles & Sync now.
         SettingsCategory.PROFILES -> false
+        SettingsCategory.SCOUT -> com.nuvio.tv.domain.model.ScoutFeature.available
         SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false

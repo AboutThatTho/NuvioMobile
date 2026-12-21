@@ -334,6 +334,9 @@ open class MainActivity : ComponentActivity() {
     lateinit var liveTvPreferences: com.nuvio.tv.livetv.data.LiveTvPreferences
 
     @Inject
+    lateinit var scoutStore: com.nuvio.tv.data.local.ScoutStore
+
+    @Inject
     lateinit var onDemandRepository: com.nuvio.tv.livetv.ondemand.OnDemandRepository
 
     @Inject
@@ -1224,6 +1227,10 @@ open class MainActivity : ComponentActivity() {
                                     launchSingleTop = true
                                 }
                             }
+                            AppDeepLink.ScoutAsk -> {
+                                pendingDeepLinkUrl.value = null
+                                navController.navigate(Screen.ScoutAsk.route) { launchSingleTop = true }
+                            }
                             is AppDeepLink.Party -> {
                                 pendingDeepLinkUrl.value = null
                                 navController.navigate(Screen.WatchParty.createRoute(deepLink.code)) {
@@ -1358,6 +1365,7 @@ open class MainActivity : ComponentActivity() {
                             add(Screen.Search.route)
                             add(Screen.Library.route)
                             add(Screen.Apps.route)
+                            add(Screen.Scout.route)
                             add(Screen.Settings.route)
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
                                 add(Screen.Discover.route)
@@ -1376,6 +1384,8 @@ open class MainActivity : ComponentActivity() {
                     val strNavSettings = stringResource(R.string.nav_settings)
                     val strNavDownloads = stringResource(R.string.iptv_od_downloads)
                     val strNavApps = stringResource(R.string.apps_title)
+                    val strNavScout = stringResource(R.string.scout_title)
+                    val scoutInSidebar = com.nuvio.tv.ui.scout.rememberScoutInMenu(scoutStore)
                     // Home first and Settings at the bottom; the pages between in the
                     // order set in Settings → Menu & Features, with a thin line above Live TV's own pages.
                     val drawerItems = remember(
@@ -1388,6 +1398,8 @@ open class MainActivity : ComponentActivity() {
                         strNavSettings,
                         strNavDownloads,
                         strNavApps,
+                        strNavScout,
+                        scoutInSidebar,
                         discoverLocation,
                         liveTvInSidebar,
                         onDemandInSidebar,
@@ -1412,6 +1424,7 @@ open class MainActivity : ComponentActivity() {
                             pages.SEARCH -> if (id !in hiddenPages) DrawerItem(route = Screen.Search.route, label = strNavSearch, iconRes = R.raw.sidebar_search) else null
                             pages.LIBRARY -> if (id !in hiddenPages) DrawerItem(route = Screen.Library.route, label = strNavLibrary, iconRes = R.raw.sidebar_library) else null
                             pages.APPS -> if (id !in hiddenPages) DrawerItem(route = Screen.Apps.route, label = strNavApps, icon = Icons.Default.Apps) else null
+                            pages.SCOUT -> if (scoutInSidebar) DrawerItem(route = Screen.Scout.route, label = strNavScout, iconRes = R.raw.sidebar_scout) else null
                             pages.CALENDAR -> if (calendarInSidebar && id !in hiddenPages) DrawerItem(route = Screen.Calendar.route, label = strNavCalendar, icon = Icons.Default.CalendarMonth) else null
                             // Live TV's dot: something is recording (Recordings opens from the guide).
                             pages.LIVE_TV -> if (liveTvInSidebar) DrawerItem(route = Screen.LiveTv.route, label = "Live TV", icon = Icons.Default.LiveTv, badge = recordingNow && !recordingsInSidebar) else null
@@ -3219,6 +3232,12 @@ private fun DrawerItemIcon(
 object LocaleCache {
     const val UNSET = "__UNSET__"
 
-    @Volatile
-    var localeTag: String = UNSET
+    private val tag = kotlinx.coroutines.flow.MutableStateFlow(UNSET)
+    val tags: kotlinx.coroutines.flow.StateFlow<String> = tag
+
+    var localeTag: String
+        get() = tag.value
+        set(value) {
+            tag.value = value
+        }
 }

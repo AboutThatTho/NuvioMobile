@@ -131,6 +131,8 @@ fun StreamScreen(
     onAutoPlayResolved: (StreamPlaybackInfo) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val mixHasNoSources by viewModel.mixHasNoSources.collectAsStateWithLifecycle()
+    LaunchedEffect(mixHasNoSources) { if (mixHasNoSources) onBackPress() }
     val downloadMode = viewModel.downloadMode
     val downloadAction = if (downloadMode) rememberCatalogDownloadAction() else null
     val onDemandDownloadAction = if (downloadMode) rememberPlaylistDownloadAction("stream-list") else null

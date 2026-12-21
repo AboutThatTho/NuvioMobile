@@ -41,7 +41,8 @@ class CatalogOrderViewModel @Inject constructor(
     private val homeCatalogSettingsSyncService: HomeCatalogSettingsSyncService,
     private val serverCatalog: ServerCatalog,
     // Live TV and Sports rows sit in this list too.
-    private val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows
+    private val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
+    private val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CatalogOrderUiState())
@@ -364,10 +365,11 @@ class CatalogOrderViewModel @Inject constructor(
                 combine(
                     addonRepository.getInstalledAddons(),
                     serverCatalog.addons,
-                ) { installed, servers ->
-                    installed.enabledAddons() + servers
+                    builtInCatalogs.addons,
+                ) { installed, servers, builtIn ->
+                    installed.enabledAddons() + servers + builtIn
                 },
-                collectionsDataStore.collections,
+                combine(collectionsDataStore.collections, builtInCatalogs.collections) { saved, builtIn -> saved + builtIn },
                 layoutPreferenceDataStore.homeCatalogOrderKeys,
                 layoutPreferenceDataStore.disabledHomeCatalogKeys,
                 layoutPreferenceDataStore.customCatalogTitles,
@@ -379,7 +381,8 @@ class CatalogOrderViewModel @Inject constructor(
                 @Suppress("UNCHECKED_CAST")
                 val collections = values[1] as List<Collection>
                 @Suppress("UNCHECKED_CAST")
-                val savedOrderKeys = values[2] as List<String>
+                val diskOrderKeys = values[2] as List<String>
+                val savedOrderKeys = builtInCatalogs.withDefaultFirst(diskOrderKeys)
                 @Suppress("UNCHECKED_CAST")
                 val disabledKeys = (values[3] as List<String>).toSet()
                 @Suppress("UNCHECKED_CAST")
@@ -399,7 +402,7 @@ class CatalogOrderViewModel @Inject constructor(
                     liveRows = live.first,
                     liveNames = live.second
                 )
-                Triple(items, followAddons, savedOrderKeys)
+                Triple(items, followAddons, diskOrderKeys)
             }.collectLatest { (orderedItems, followAddons, diskOrderKeys) ->
                 var pendingKeys = pendingSavedOrderKeys
                 if (pendingKeys != null && diskOrderKeys != pendingKeys &&

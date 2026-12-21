@@ -122,6 +122,8 @@ class PlayerViewModel @Inject constructor(
             if (enabled) androidx.media3.common.Player.REPEAT_MODE_ONE else androidx.media3.common.Player.REPEAT_MODE_OFF
     }
 
+    val scoutContentId: String? get() = controller.contentId
+
     internal val controller = PlayerRuntimeController(
         context = context,
         watchProgressRepository = watchProgressRepository,

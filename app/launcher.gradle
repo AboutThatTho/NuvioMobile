@@ -14,6 +14,8 @@ def launcherOwner = slash >= 0 ? launcherUpdateRepo.substring(0, slash) : ""
 def launcherRepoName = slash >= 0 ? launcherUpdateRepo.substring(slash + 1) : ""
 android.defaultConfig.buildConfigField("String", "GITHUB_OWNER", "\"${launcherOwner}\"".toString())
 android.defaultConfig.buildConfigField("String", "GITHUB_REPO", "\"${launcherRepoName}\"".toString())
+// Scout, taken from Nuvio Arc; false leaves it out of the menu, Home and Settings.
+android.defaultConfig.buildConfigField("boolean", "SCOUT_ENABLED", "true")
 
 // App ids. These run after build.gradle.kts's own onVariants callbacks, so the last set() wins.
 androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->

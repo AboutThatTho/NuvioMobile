@@ -1216,7 +1216,9 @@ private fun ModernCarouselCard(
     } else {
         item.imageUrl ?: item.heroPreview.poster ?: item.heroPreview.backdrop
     }
+    val mixRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val imageUrl = when {
+        payload?.scoutMix != null -> (if (mixRtl) payload.scoutMix.deckMirrored else payload.scoutMix.deck) ?: baseImageUrl
         payload == null -> baseImageUrl
         !payload.focusGifEnabled -> baseImageUrl
         else -> baseImageUrl
@@ -1526,6 +1528,8 @@ private fun ModernCarouselCard(
                     }
                 }
 
+                payload?.scoutMix?.let { mix -> ScoutMixCardWords(name = item.title, shows = mix.shows, rtl = mixRtl) }
+
                 if (hasLandscapeLogo) {
                     AsyncImage(
                         model = logoModel,
@@ -1573,7 +1577,7 @@ private fun ModernCarouselCard(
             }
         }
 
-        if (showLabels && item.title.isNotBlank()) {
+        if (showLabels && item.title.isNotBlank() && payload?.scoutMix == null) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()

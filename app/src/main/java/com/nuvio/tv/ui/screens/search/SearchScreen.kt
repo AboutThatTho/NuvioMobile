@@ -118,6 +118,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.scout.ask.AskAccessViewModel
+import com.nuvio.tv.ui.screens.scout.ask.AskSearchLine
+import com.nuvio.tv.ui.screens.scout.ask.askLineSentence
+import com.nuvio.tv.ui.screens.scout.ask.askLineWanted
 
 /** Skeleton rows shown while a search is pending, matching the two mobile renders. */
 private const val SEARCH_SKELETON_ROW_COUNT = 2
@@ -140,10 +144,15 @@ fun SearchScreen(
     onNavigateToSeeAll: (catalogId: String, addonId: String, type: String) -> Unit = { _, _, _ -> },
     onOpenDiscover: () -> Unit = {},
     onOpenLiveTv: () -> Unit = {},
+    onAskScout: (String) -> Unit = {},
+    askAccess: AskAccessViewModel = hiltViewModel(),
     // Your provider's On Demand titles (the On Demand row).
     onOpenOnDemand: (itemId: String, itemType: String, addonBaseUrl: String?, onDemandUid: String) -> Unit = { _, _, _, _ -> },
     onPlayOnDemand: (url: String, title: String, type: String, poster: String?, contentId: String, contentName: String, season: Int?, episode: Int?, episodeName: String?) -> Unit = { _, _, _, _, _, _, _, _, _ -> }
 ) {
+    val askHasKey by askAccess.hasKey.collectAsState()
+    var askLineFocusCount by remember { mutableStateOf(0) }
+    val askLineFocus = remember { FocusRequester() }
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
@@ -188,7 +197,10 @@ fun SearchScreen(
             viewModel.onEvent(SearchEvent.QueryChanged(recognized))
             viewModel.onEvent(SearchEvent.SubmitSearch)
             focusResults = false
-            pendingFocusMoveToResultsQuery = recognized
+            // A spoken sentence goes to Ask Scout's line rather than the results.
+            val toAskLine = askHasKey && askLineSentence(recognized)
+            if (toAskLine) askLineFocusCount++
+            pendingFocusMoveToResultsQuery = recognized.takeUnless { toAskLine }
             pendingFocusMoveSawSearching = false
             pendingFocusMoveHadExistingSearchRows =
                 uiState.submittedQuery.trim().length >= MIN_SEARCH_QUERY_LENGTH &&
@@ -489,6 +501,17 @@ fun SearchScreen(
                 uiState.catalogRows.any { it.items.isNotEmpty() }
         }
     }
+    val showAskLine = askHasKey && !isDiscoverMode && askLineWanted(
+        query = trimmedQuery,
+        noResults = trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
+            !uiState.isSearching &&
+            !hasPendingUnsubmittedQuery &&
+            !hasLiveTvResults && !hasOnDemandResults &&
+            uiState.catalogRows.none { it.items.isNotEmpty() }
+    )
+    LaunchedEffect(askLineFocusCount, showAskLine) {
+        if (askLineFocusCount > 0 && showAskLine) runCatching { askLineFocus.requestFocus() }
+    }
     val submitCurrentQuery: (String) -> Unit = { submittedQuery ->
         viewModel.onEvent(SearchEvent.SubmitSearch)
         // Submitting moves focus into the results without a key event on an on-screen keyboard.
@@ -775,6 +798,16 @@ fun SearchScreen(
                     clearHistoryFocusRequester = if (showRecentSearches) recentClearHistoryFocusRequester else null,
                     isScreenActive = isScreenActive
                 )
+            }
+
+            if (showAskLine) {
+                item(key = "ask_scout") {
+                    AskSearchLine(
+                        query = trimmedQuery,
+                        onClick = { onAskScout(trimmedQuery) },
+                        modifier = Modifier.focusRequester(askLineFocus)
+                    )
+                }
             }
 
             if (isDiscoverMode) {
