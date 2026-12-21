@@ -46,7 +46,6 @@ internal fun LauncherClockWeatherSettings() {
     var notFound by remember { mutableStateOf(false) }
 
     val hidden = rememberHiddenClockSpots()
-    SettingsSectionLabel(stringResource(R.string.launcher_settings_section_clock_weather))
     listOf(
         Triple(LauncherClockVisibility.Spot.HOME_CLOCK, R.string.launcher_settings_show_home_clock, R.string.launcher_settings_show_home_clock_desc),
         Triple(LauncherClockVisibility.Spot.HOME_WEATHER, R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc),

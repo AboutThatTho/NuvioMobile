@@ -550,4 +550,11 @@
     <string name="hero_landing_page_indicator">%1$d of %2$d</string>
     <string name="launcher_settings_notifications_in_gear">Notifications in Gear Panel</string>
     <string name="launcher_settings_notifications_in_gear_desc">Hides the Notifications button on Home and lists your notifications in the gear panel instead.</string>
+    <string name="launcher_settings_section_home_sounds">Home Button &amp; Sounds</string>
+    <string name="launcher_settings_section_home_sounds_desc">What Home on the remote opens, and the click as the highlight moves.</string>
+    <string name="launcher_settings_section_profiles">Profiles</string>
+    <string name="launcher_settings_section_profiles_desc">When Nuvio goes back to the profile picker.</string>
+    <string name="launcher_settings_section_apps_desc">The apps row on Home and the Apps page: tile style, size, background and icon pack.</string>
+    <string name="launcher_settings_section_clock_weather_desc">The clock, weather and badges at the top of Home and in Ambient Mode.</string>
+    <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>
 </resources>

@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.SwitchAccount
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Title
@@ -88,7 +89,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     var keepOverride by remember { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
     var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
     var leaveKeysToTv by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherKeyFilter.leavesKeysToTv(context)) }
-    var troubleshooting by remember { mutableStateOf(false) }
+    // Folding sections, as in Layout: all closed when the page opens. A list so it survives a dialog or rotation.
+    var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
 
     var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
     val tileShape = rememberAppTileShape()
@@ -133,10 +135,22 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
+        @Composable
+        fun Section(key: String, title: Int, description: Int, icon: ImageVector, first: Boolean = false, content: @Composable () -> Unit) {
+            val expanded = key in openSections
+            SettingsCollapsibleSection(
+                title = stringResource(title),
+                description = stringResource(description),
+                icon = icon,
+                expanded = expanded,
+                onToggle = { openSections = if (expanded) openSections - key else openSections + key },
+                focusRequester = if (first) initialFocusRequester else null
+            ) { content() }
+        }
 
-        SettingsSectionLabel(stringResource(R.string.launcher_settings_section_home))
+        Section("home", R.string.launcher_settings_section_home_sounds, R.string.launcher_settings_section_home_sounds_desc, Icons.Default.Home, first = true) {
         // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
         PageRow(
             label = stringResource(R.string.launcher_settings_home_button),
@@ -150,10 +164,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             ),
             chevron = true,
             // The whole first-run setup again, from its first screen.
-            onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
-            modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+            onClick = { LauncherSetupWizardPrefs.openFromStart(context) }
         )
-        ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
         PageToggle(
             label = stringResource(R.string.launcher_settings_navigation_sounds),
             icon = Icons.Default.VolumeUp,
@@ -161,8 +173,13 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             checked = navigationSounds,
             onToggle = { com.nuvio.tv.core.launcher.NavigationSounds.setEnabled(context, !navigationSounds) }
         )
+        }
 
-        SettingsSectionLabel(stringResource(R.string.launcher_settings_section_apps))
+        Section("profiles", R.string.launcher_settings_section_profiles, R.string.launcher_settings_section_profiles_desc, Icons.Default.SwitchAccount) {
+            ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
+        }
+
+        Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
         // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).
         PageToggle(
             label = stringResource(R.string.launcher_settings_apps_row_shown),
@@ -262,9 +279,13 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             }
         )
 
-        LauncherClockWeatherSettings()
+        }
 
-        SettingsSectionLabel(stringResource(R.string.launcher_settings_section_now_playing))
+        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Schedule) {
+            LauncherClockWeatherSettings()
+        }
+
+        Section("playing", R.string.launcher_settings_section_now_playing, R.string.launcher_settings_section_now_playing_desc, Icons.Default.MusicNote) {
         PageToggle(
             label = stringResource(R.string.launcher_settings_now_playing_card),
             icon = Icons.Default.MusicNote,
@@ -293,16 +314,9 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             checked = playingInMenu,
             onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !playingInMenu) }
         )
+        }
 
-        SettingsSectionLabel(stringResource(R.string.launcher_settings_section_troubleshooting))
-        PageRow(
-            label = stringResource(R.string.launcher_settings_troubleshooting),
-            icon = Icons.Default.Build,
-            description = stringResource(R.string.launcher_settings_troubleshooting_desc),
-            value = stringResource(if (troubleshooting) R.string.launcher_settings_hide else R.string.launcher_settings_show),
-            onClick = { troubleshooting = !troubleshooting }
-        )
-        if (troubleshooting) {
+        Section("troubleshooting", R.string.launcher_settings_troubleshooting, R.string.launcher_settings_troubleshooting_desc, Icons.Default.Build) {
             if (!roleIgnored) PageRow(
                 label = stringResource(R.string.launcher_settings_home_choice),
                 icon = Icons.Default.Home,
