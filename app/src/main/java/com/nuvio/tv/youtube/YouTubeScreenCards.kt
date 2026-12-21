@@ -142,9 +142,9 @@ internal fun ItemCard(
     val watched = remember(item.videoId, item.percentWatched, progressChanges) {
         YouTubeProgress.localPercentOrNull(context, item.videoId) ?: item.percentWatched
     }
-    // Card style C (owner, Dec 17): YouTube's look at rest (thumbnail, text on the page); the highlighted card grows
-    // and lifts onto a Nuvio card with a white ring. Always padded, so nothing inside moves on focus.
-    val cardShape = RoundedCornerShape(NuvioTheme.radii.xl)
+    // YouTube's look (owner, Dec 20): only the thumbnail is highlighted, with Nuvio's ring and a lift as on Home's
+    // cards; the title and info stay on the page under it. Always padded, so nothing moves on focus.
+    val thumbShape = RoundedCornerShape(NuvioTheme.radii.lg)
     val scale by androidx.compose.animation.core.animateFloatAsState(
         if (focused) FOCUSED_CARD_SCALE else 1f, androidx.compose.animation.core.tween(150), label = "cardScale" // theme-check: ok (animation label, not shown)
     )
@@ -156,16 +156,6 @@ internal fun ItemCard(
                 if (upFocusRequester != null) up = upFocusRequester
                 if (stopRight) right = FocusRequester.Cancel
             }
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
-            .clip(cardShape)
-            .background(if (focused) NuvioTheme.colors.BackgroundCard else Color.Transparent)
-            .border(
-                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
-                cardShape
-            )
             .onFocusChanged {
                 focused = it.isFocused
                 if (!it.isFocused) {
@@ -211,7 +201,12 @@ internal fun ItemCard(
     ) {
         // Shorts keep the regular 16:9 card shape: the vertical thumbnail is letterboxed
         // instead of making the whole row taller.
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(Color.Black)) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+                .graphicsLayer { scaleX = scale; scaleY = scale }
+                .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), thumbShape)
+                .clip(thumbShape).background(Color.Black)
+        ) {
             AsyncImage(
                 model = item.thumbnail,
                 contentDescription = null,
@@ -258,7 +253,8 @@ internal fun ItemCard(
             // Home's card text styles. Two lines kept for the title on every card, so the rows line up.
             Text(
                 item.title,
-                style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
+                // A step under Home's 16: Nuvio's font is wider than the system one nuTube used before.
+                style = androidx.tv.material3.MaterialTheme.typography.titleSmall,
                 color = NuvioTheme.colors.TextPrimary,
                 minLines = 2,
                 maxLines = 2,
