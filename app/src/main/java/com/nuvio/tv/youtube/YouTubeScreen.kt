@@ -217,6 +217,18 @@ fun YouTubeScreen(
     var tabs by remember { mutableStateOf(YouTubeSettings.visibleTabs(appContext)) }
     // Holding a tab hides it (YouTubeTabHide.kt); the highlight then goes to the tab you're on.
     var tabHidden by remember { mutableIntStateOf(0) }
+    // Hold OK on a tab: its menu (Move, Hide), and the tab being moved (YouTubeTabMenu.kt).
+    var tabMenu by remember { mutableStateOf<YtTab?>(null) }
+    val tabMove = com.nuvio.tv.ui.components.rememberAppMoveState()
+    tabMenu?.let { menuTab ->
+        YouTubeTabMenu(
+            tab = menuTab,
+            showing = tabs,
+            move = tabMove,
+            onHidden = { tabs = it; tabHidden++ },
+            onDismiss = { tabMenu = null }
+        )
+    }
     LaunchedEffect(tabHidden) { if (tabHidden > 0) focusSoon(selectedTabFocus) }
     var pinnedPlaylists by remember { mutableStateOf(YouTubeSettings.pinnedPlaylists(appContext)) }
     // Pinning or unpinning happens in the card menu; refresh the row when that closes.
@@ -387,7 +399,8 @@ fun YouTubeScreen(
                                     horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    tabs.forEach { tab ->
+                                    // Keyed, so a tab being moved keeps the focus as it changes places.
+                                    tabs.forEach { tab -> androidx.compose.runtime.key(tab) {
                                         TabChip(
                                             stringResource(tab.titleRes),
                                             selected = state.tab == tab,
@@ -396,15 +409,14 @@ fun YouTubeScreen(
                                             downFocusRequester = tabsDownFocus,
                                             onDownKey = focusFeedFromTabs,
                                             stopHeldLeft = tab == tabs.first(),
-                                            onLongClick = {
-                                                hideTabFromStrip(appContext, tab, tabs)?.let { tabs = it; tabHidden++ }
-                                            }
+                                            onLongClick = { tabMenu = tab },
+                                            modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
                                         ) {
                                             query = ""
                                             collapseSearch()
                                             viewModel.selectTab(tab)
                                         }
-                                    }
+                                    } }
                                 }
                             }
                         }

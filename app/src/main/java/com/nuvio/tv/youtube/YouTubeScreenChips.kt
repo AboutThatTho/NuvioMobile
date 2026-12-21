@@ -75,6 +75,8 @@ internal fun TabChip(
     stopHeldLeft: Boolean = false,
     /** Holding OK; a plain press still runs [onClick]. */
     onLongClick: (() -> Unit)? = null,
+    /** Goes first, so a tab being moved (YouTubeTabMenu.kt) gets the keys before the hold-to-open handling. */
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     // A hold is the OK key's long-press repeat; its release must not also select the tab.
@@ -85,7 +87,7 @@ internal fun TabChip(
         selected = selected,
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier
+        modifier = modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
