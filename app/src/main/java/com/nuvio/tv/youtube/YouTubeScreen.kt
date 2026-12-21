@@ -14,6 +14,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.horizontalScroll
@@ -32,8 +33,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -100,11 +99,14 @@ internal val CardBg: Color @androidx.compose.runtime.Composable get() = com.nuvi
 /** Small edge margin for the page. The side menu's own room comes from LocalForkPageInset. */
 private val YouTubeEdgeInset = 12.dp
 
-/** One header line: search and settings, then the tabs. */
-private val HEADER_LINE = 52.dp
+/** One header line: Search, the tabs, then the profile. */
+internal val HEADER_LINE = 52.dp
 
-/** Space above the header. Kept small now that Search and the profile sit on the far right. */
-private val HEADER_TOP = 20.dp
+/** Space above the header. */
+internal val HEADER_TOP = 20.dp
+
+/** Space between the header and the cards. */
+internal val HEADER_GAP = 14.dp
 
 /**
  * The YouTube page: its own section in the side menu, laid out like the YouTube app: feeds along
@@ -183,8 +185,9 @@ fun YouTubeScreen(
         if (state.rows.isNotEmpty() || state.grid.isNotEmpty()) feedScrollToTopTick++
     }
     val tabsDownFocus = if (state.rows.isNotEmpty() || state.grid.isNotEmpty()) firstCardFocus else null
-    // Down from Search and the profile goes to the cards: the tabs are on the same line now, not under them.
-    val headerDownFocus = tabsDownFocus
+    val channelHeaderFocus = remember { FocusRequester() } // the channel header's first button
+    // Down from Search and the profile goes to a channel's buttons, else to the cards (the tabs are on the same line).
+    val headerDownFocus = if (state.channel != null) channelHeaderFocus else tabsDownFocus
     // While recent searches or suggestions are showing, Down from the search buttons goes into them first.
     val searchDownFocus = if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else headerDownFocus
     // Kept outside the collapsing band so the tab strip doesn't jump back to the start when the
@@ -231,7 +234,6 @@ fun YouTubeScreen(
     }
     LaunchedEffect(tabHidden) { if (tabHidden > 0) focusSoon(selectedTabFocus) }
     var pinnedPlaylists by remember { mutableStateOf(YouTubeSettings.pinnedPlaylists(appContext)) }
-    val channelHeaderFocus = remember { androidx.compose.ui.focus.FocusRequester() } // the channel header's first button
     // Fork: channels pinned from their page's header share the line (NuTubePins.kt); hold OK on one to unpin it.
     val pinnedChannels = remember(NuTubePinnedChannels.changes) { NuTubePinnedChannels.all(appContext) }
     var unpinChannel by remember { mutableStateOf<NuTubePinnedChannels.Pin?>(null) }
@@ -375,79 +377,21 @@ fun YouTubeScreen(
             enter = expandVertically(tween(220)) + fadeIn(tween(160)),
             exit = shrinkVertically(tween(200)) + fadeOut(tween(120))
         ) {
-            Column(Modifier.padding(bottom = 14.dp)) {
-                // One line: the tabs, then Search and your YouTube profile on the far right, level with the profile
-                // picture at the top of the side menu.
+            if (state.channel != null) NuTubeChannelStill(state, pageStartInset + pageEndInset) // behind the header
+            Column(Modifier.padding(bottom = HEADER_GAP)) {
+                // One line: Search, the tabs (only they scroll), then your YouTube profile on the far right.
                 Row(
-                    Modifier.fillMaxWidth().height(HEADER_LINE).padding(end = CARD_EDGE - CHIP_FOCUS_GAP),
+                    Modifier.fillMaxWidth().height(HEADER_LINE).padding(horizontal = CARD_EDGE - CHIP_FOCUS_GAP),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
                 ) {
-                    // First the tabs, or the name of the channel or playlist you're in; they scroll under Search and
-                    // your profile, which stay at the end of the line. Up from a tab, or Right past the last, reaches them.
-                    Row(
-                        // The strip's own lift room sits outside the card edge, so the first tab still lines up with the cards.
-                        Modifier.weight(1f).fillMaxHeight().padding(start = CARD_EDGE - com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        val subTitle = state.subTitle
-                        if (subTitle != null && state.channel != null) {
-                            // A channel's name is in its header, under this line.
-                            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-                        } else if (subTitle != null) {
-                            Text(
-                                subTitle,
-                                color = Color.White,
-                                style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f).padding(start = CHIP_FOCUS_GAP)
-                            )
-                        } else {
-                            // With every tab switched on the strip can be wider than the TV: its edges fade where
-                            // there are more tabs that way. The strip keeps its place when the header comes back.
-                            CompositionLocalProvider(LocalBringIntoViewSpec provides tabBringIntoViewSpec) {
-                                Row(
-                                    Modifier
-                                        .weight(1f)
-                                        // The whole line's height: the fade draws on its own layer, which cuts off a focused tab's lift.
-                                        .fillMaxHeight()
-                                        .tabStripEdgeFade(tabScrollState)
-                                        .horizontalScroll(tabScrollState)
-                                        // Room for a focused tab to lift without its sides being cut off.
-                                        .padding(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM),
-                                    // Nuvio's tab spacing (ui/components/NuvioTabs.kt), as on Library.
-                                    horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    // Keyed, so a tab being moved keeps the focus as it changes places.
-                                    tabs.forEach { tab -> androidx.compose.runtime.key(tab) {
-                                        TabChip(
-                                            stringResource(tab.titleRes),
-                                            selected = state.tab == tab,
-                                            focusRequester = if (state.tab == tab) selectedTabFocus else null,
-                                            upFocusRequester = searchIconFocus,
-                                            downFocusRequester = tabsDownFocus,
-                                            onDownKey = if (pinnedShown) ({ runCatching { pinnedFocus.requestFocus() }; Unit }) else focusFeedFromTabs,
-                                            stopHeldLeft = tab == tabs.first(),
-                                            onLongClick = { tabMenu = tab },
-                                            modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
-                                        ) {
-                                            query = ""
-                                            collapseSearch()
-                                            viewModel.selectTab(tab)
-                                        }
-                                    } }
-                                }
-                            }
-                        }
-                    }
                     if (!searchBoxShown) {
                         IconChip(
                             Icons.Default.Search,
                             stringResource(R.string.onetube_search),
                             searchIconFocus,
-                            downFocusRequester = searchDownFocus
+                            downFocusRequester = searchDownFocus,
+                            stopHeldLeft = true
                         ) {
                             searchExpanded = true
                             // Open straight into typing: the field takes focus and the
@@ -671,6 +615,61 @@ fun YouTubeScreen(
                             )
                         }
                     }
+                    // The tabs, or the name of the channel or playlist you're in.
+                    Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
+                        val subTitle = state.subTitle
+                        if (subTitle != null && state.channel != null) {
+                            // A channel's name is in its header, under this line.
+                            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                        } else if (subTitle != null) {
+                            Text(
+                                subTitle,
+                                color = Color.White,
+                                style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f).padding(start = CHIP_FOCUS_GAP)
+                            )
+                        } else {
+                            // With every tab switched on the strip can be wider than the TV: its edges fade where
+                            // there are more tabs that way. The strip keeps its place when the header comes back.
+                            CompositionLocalProvider(LocalBringIntoViewSpec provides tabBringIntoViewSpec) {
+                                Row(
+                                    Modifier
+                                        .weight(1f)
+                                        // The whole line's height: the fade draws on its own layer, which cuts off a focused tab's lift.
+                                        .fillMaxHeight()
+                                        .tabStripEdgeFade(tabScrollState)
+                                        .horizontalScroll(tabScrollState)
+                                        // Left and Right go through the tabs, also those scrolled out of sight, before leaving the strip.
+                                        .focusGroup()
+                                        // Room for a focused tab to lift without its sides being cut off.
+                                        .padding(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM),
+                                    // Nuvio's tab spacing (ui/components/NuvioTabs.kt), as on Library.
+                                    horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    // Keyed, so a tab being moved keeps the focus as it changes places.
+                                    tabs.forEach { tab -> androidx.compose.runtime.key(tab) {
+                                        TabChip(
+                                            stringResource(tab.titleRes),
+                                            selected = state.tab == tab,
+                                            focusRequester = if (state.tab == tab) selectedTabFocus else null,
+                                            upFocusRequester = searchIconFocus,
+                                            downFocusRequester = tabsDownFocus,
+                                            onDownKey = if (pinnedShown) ({ runCatching { pinnedFocus.requestFocus() }; Unit }) else focusFeedFromTabs,
+                                            onLongClick = { tabMenu = tab },
+                                            modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
+                                        ) {
+                                            query = ""
+                                            collapseSearch()
+                                            viewModel.selectTab(tab)
+                                        }
+                                    } }
+                                }
+                            }
+                        }
+                    }
                     // Your YouTube profile picture shows who is signed in; it opens the settings, as the gear did.
                     IconChip(
                         Icons.Default.Settings,
@@ -704,51 +703,24 @@ fun YouTubeScreen(
                 }
                 // Fork: a channel's page has its header under the top line (NuTubeChannelPage.kt).
                 state.channel?.let { channel ->
-                    NuTubeChannelHeader(channel, state, viewModel, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) }
+                    NuTubeChannelHeader(channel, state, viewModel, pageStartInset + pageEndInset, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) }
                 }
             }
         }
 
-        // Playlists pinned from their card menu, so they're one press away from the top of the page.
+        // Channels and playlists you've pinned, one press away from the top of the page.
         if (pinnedShown) {
-            LazyRow(
-                Modifier.padding(start = CARD_EDGE - CHIP_FOCUS_GAP, bottom = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                item {
-                    Text(stringResource(R.string.onetube_pinned), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.labelLarge)
-                }
-                items(pinnedChannels, key = { "c:" + it.id }) { pin ->
-                    TabChip(
-                        pin.name,
-                        selected = false,
-                        focusRequester = if (pin == pinnedChannels.first()) pinnedFocus else null,
-                        upFocusRequester = if (!headerHidden) selectedTabFocus else null,
-                        downFocusRequester = tabsDownFocus,
-                        onDownKey = focusFeedFromTabs,
-                        onLongClick = { unpinChannel = pin }
-                    ) {
-                        query = ""
-                        collapseSearch()
-                        viewModel.openChannel(pin.id, pin.name)
-                    }
-                }
-                items(pinnedPlaylists) { (id, title) ->
-                    TabChip(
-                        title,
-                        selected = false,
-                        focusRequester = if (pinnedChannels.isEmpty() && id == pinnedPlaylists.first().first) pinnedFocus else null,
-                        upFocusRequester = if (!headerHidden) selectedTabFocus else null,
-                        downFocusRequester = tabsDownFocus,
-                        onDownKey = focusFeedFromTabs
-                    ) {
-                        query = ""
-                        collapseSearch()
-                        viewModel.openPlaylistById(id, title)
-                    }
-                }
-            }
+            NuTubePinnedLine(
+                channels = pinnedChannels,
+                playlists = pinnedPlaylists,
+                firstFocus = pinnedFocus,
+                upFocus = if (!headerHidden) selectedTabFocus else null,
+                downFocus = tabsDownFocus,
+                onDown = focusFeedFromTabs,
+                onUnpinChannel = { unpinChannel = it },
+                onOpenChannel = { collapseSearch(); viewModel.openChannel(it.id, it.name) },
+                onOpenPlaylist = { id, title -> collapseSearch(); viewModel.openPlaylistById(id, title) }
+            )
         }
 
         error?.let {

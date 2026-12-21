@@ -131,13 +131,8 @@ internal fun Content(
     } ?: -1
     val restoredGridIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO && it.videoId == restoreId }
     val targetGridIndex = if (restoredGridIndex >= 0) restoredGridIndex else state.grid.indexOfFirst { it.kind == YtKind.VIDEO }
-    // Down from the tabs always goes to the first row on the page, even when that row is not
-    // made of videos (Gaming's "Top live games", for example). Use its first video if it has
-    // one, otherwise its first card.
+    // Down from the tabs always goes to the first card of the first row on the page, whatever it is.
     val firstRowIndex = state.rows.indexOfFirst { it.items.isNotEmpty() }.takeIf { it >= 0 } ?: 0
-    val firstRowCardIndex = state.rows.getOrNull(firstRowIndex)?.items?.let { items ->
-        items.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 } ?: 0
-    } ?: -1
     val firstGridCardIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 }
         ?: if (state.grid.isNotEmpty()) 0 else -1
     when {
@@ -209,6 +204,10 @@ internal fun Content(
                   }
               }
           }
+          val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
+          // Fork (YouTubeFeedNavigation): Up and Down land on a row's first card; Back steps out as Home does.
+          val nav = rememberFeedNavigation(state.tab, state.subTitle)
+          val feedScope = rememberCoroutineScope()
           LaunchedEffect(state.subTitle) {
               if (state.subTitle != null && state.rows.isNotEmpty()) rowsState.scrollToItem(0)
           }
@@ -218,14 +217,11 @@ internal fun Content(
           LaunchedEffect(feedScrollToTopTick) {
               if (feedScrollToTopTick > 0) {
                   rowsState.scrollToItem(0)
+                  feedRowKeys.getOrNull(firstRowIndex)?.let { nav.rowState(it).scrollToItem(0) }
                   delay(80)
                   firstCardFocus?.let { runCatching { it.requestFocus() } }
               }
           }
-          val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
-          // Fork (YouTubeFeedNavigation): each row keeps its place and the card it was on, as Home's rows do, so
-          // Up and Down go back to that card instead of whichever sits nearest; Back steps out as Home does.
-          val nav = rememberFeedNavigation(state.tab, state.subTitle)
           FeedRowsBack(nav, state, feedRowKeys, rowsState, firstCardFocus)
           // Fork: back from a channel or playlist, its card's row and place come into view so the card can take focus.
           LaunchedEffect(refocusKey, state.rows) {
@@ -280,14 +276,14 @@ internal fun Content(
                     Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                         CompositionLocalProvider(LocalBringIntoViewSpec provides rememberNuTubeRowScroll(defaultBringIntoViewSpec, rowState, FOCUS_ROOM)) { // Home's: the card stays at the row's start
                         LazyRow(
-                            modifier = Modifier.feedRow(nav, rowKey),
+                            modifier = Modifier.nuTubeRowEndFade(rowState).feedRow(nav, rowKey, feedScope),
                             state = rowState,
                             // Room for the highlighted card to grow without being clipped by the row.
                             contentPadding = PaddingValues(horizontal = FOCUS_ROOM, vertical = FOCUS_ROOM),
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on

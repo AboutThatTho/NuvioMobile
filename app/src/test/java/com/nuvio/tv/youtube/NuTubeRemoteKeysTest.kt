@@ -1,0 +1,220 @@
+package com.nuvio.tv.youtube
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.test.core.app.ApplicationProvider
+import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
+import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
+import com.nuvio.tv.ui.theme.NuvioTheme
+import dagger.hilt.android.EntryPointAccessors
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.mockkStatic
+import io.mockk.unmockkAll
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** nuTube's page driven by the remote's keys: the top line, rows of cards, and a channel's page. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE) // real text heights: whether a row fits on the page depends on them
+class NuTubeRemoteKeysTest {
+    @get:Rule val compose = createComposeRule()
+
+    private lateinit var viewModel: YouTubeViewModel
+    private val cardStyle = MutableStateFlow(ContinueWatchingCardStyle.CARD)
+    private val posterWidth = MutableStateFlow(126)
+
+    @Before
+    fun setUp() {
+        mockkObject(YouTubeAccountScopes)
+        every { YouTubeAccountScopes.engine(any(), any()) } returns mockk(relaxed = true)
+        val layout = mockk<LayoutPreferenceDataStore>(relaxed = true) {
+            every { posterCardWidthDp } returns posterWidth
+            every { continueWatchingCardStyle } returns cardStyle
+        }
+        val entryPoint = mockk<HomeCardSizeEntryPoint> { every { layoutPreferences() } returns layout }
+        mockkStatic(EntryPointAccessors::class)
+        every { EntryPointAccessors.fromApplication(any(), HomeCardSizeEntryPoint::class.java) } returns entryPoint
+        viewModel = YouTubeViewModel(ApplicationProvider.getApplicationContext(), mockk(relaxed = true)).apply {
+            feedRequested = true
+            lastFeedLoadedAt = android.os.SystemClock.elapsedRealtime().coerceAtLeast(1)
+        }
+    }
+
+    @After
+    fun tearDown() = unmockkAll()
+
+    /** Tests start in touch mode, where cards can't take the highlight. */
+    private val remote = object : InputModeManager {
+        override val inputMode = InputMode.Keyboard
+        override fun requestInputMode(inputMode: InputMode) = true
+    }
+
+    private fun row(name: String, cards: Int = 8) = YtRow(name, List(cards) { i ->
+        YtItem(
+            kind = YtKind.VIDEO, videoId = "$name$i", title = "$name $i", author = "Author", meta = "1K views", thumbnail = null,
+            badge = null, isLive = false, channelId = "me", percentWatched = 0, source = mockk<MediaItem>(relaxed = true)
+        )
+    })
+
+    private fun show(state: YtUiState) {
+        viewModel._state.value = state.copy(loading = false, signedIn = true)
+        val account = mockk<YouTubeAccountViewModel>(relaxed = true)
+        every { account.state } returns MutableStateFlow(YouTubeAccountState(signedIn = true, checked = true, accountName = "Me"))
+        val store = ViewModelStore()
+        ViewModelStore::class.java.getMethod("put", String::class.java, ViewModel::class.java)
+            .invoke(store, "androidx.lifecycle.ViewModelProvider.DefaultKey:" + YouTubeAccountViewModel::class.java.name, account)
+        val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme {
+                CompositionLocalProvider(LocalViewModelStoreOwner provides owner, LocalInputModeManager provides remote) {
+                    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                        YouTubeScreen(onPlay = {}, onOpenSettings = {}, viewModel = viewModel)
+                    }
+                }
+            }
+        }
+        settle(1500)
+    }
+
+    private fun settle(ms: Long = 700) {
+        repeat((ms / 50).toInt()) { compose.waitForIdle(); compose.mainClock.advanceTimeBy(50) }
+        compose.waitForIdle()
+    }
+
+    private fun press(key: Key, times: Int = 1, settleMs: Long = 700) = repeat(times) {
+        compose.onRoot().performKeyInput { pressKey(key) }
+        settle(settleMs)
+    }
+
+    /** The highlighted thing's name: a card's or tab's first text, or an icon's label. */
+    private fun focused(): String {
+        val config = compose.onNode(isFocused()).fetchSemanticsNode().config
+        return config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
+            ?: config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull().orEmpty()
+    }
+
+    private fun focusedBounds(): Rect = compose.onNode(isFocused()).fetchSemanticsNode().boundsInRoot
+    private fun screen(): Rect = compose.onRoot().fetchSemanticsNode().boundsInRoot
+
+    @Test
+    fun `up and down always land on a row's first card`() {
+        show(YtUiState(rows = listOf(row("A"), row("B"), row("C"), row("D"))))
+        assertEquals("A 0", focused())
+        press(Key.DirectionRight, times = 3)
+        assertEquals("A 3", focused())
+        press(Key.DirectionDown)
+        assertEquals("B 0", focused())
+        press(Key.DirectionRight, times = 4)
+        assertEquals("B 4", focused())
+        press(Key.DirectionUp) // back into a row left part-way along
+        assertEquals("A 0", focused())
+        press(Key.DirectionDown)
+        assertEquals("B 0", focused())
+    }
+
+    @Test
+    fun `fast presses land on first cards too`() {
+        show(YtUiState(rows = List(8) { row("R$it") }))
+        press(Key.DirectionRight, times = 2)
+        press(Key.DirectionDown, times = 4, settleMs = 50)
+        settle()
+        assertEquals("R4 0", focused())
+        press(Key.DirectionUp, times = 2, settleMs = 50)
+        settle()
+        assertEquals("R2 0", focused())
+    }
+
+    @Test
+    fun `search comes first, then the tabs, then the profile`() {
+        show(YtUiState(rows = listOf(row("A"))))
+        press(Key.DirectionUp)
+        val search = compose.onNode(hasContentDescription("Search")).fetchSemanticsNode().boundsInRoot
+        val profile = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
+            .fetchSemanticsNodes().maxBy { it.boundsInRoot.left }.boundsInRoot
+        assertEquals("Home", focused())
+        assertTrue(search.right <= focusedBounds().left)
+        press(Key.DirectionLeft)
+        assertEquals("Search", focused())
+        press(Key.DirectionRight)
+        assertEquals("Home", focused())
+        val names = mutableListOf<String>()
+        repeat(YtTab.entries.size) {
+            press(Key.DirectionRight)
+            names += focused()
+        }
+        assertEquals("every tab, then the profile: $names", profile, focusedBounds())
+        assertEquals(YtTab.entries.size, names.distinct().size)
+        // And back, through the tabs that had scrolled out of sight.
+        press(Key.DirectionLeft, times = YtTab.entries.size + 1)
+        assertEquals("Search", focused())
+    }
+
+    private fun showChannel() {
+        val channel = NuTubeChannel("me", "ZFG", subscribers = "171K", subscribed = true)
+        show(YtUiState(rows = listOf(row("Live Now", 1), row("Videos")), subTitle = "ZFG", channel = channel))
+    }
+
+    @Test
+    fun `a channel's first row fits on the page under the header`() {
+        showChannel()
+        assertEquals("Live Now 0", focused())
+        assertTrue("${focusedBounds()} in ${screen()}", focusedBounds().bottom <= screen().bottom - 16)
+        press(Key.DirectionUp)
+        assertEquals("Play newest", focused())
+        press(Key.DirectionUp)
+        assertEquals("Search", focused())
+        press(Key.DirectionDown)
+        assertEquals("Play newest", focused())
+        press(Key.DirectionDown)
+        assertEquals("Live Now 0", focused())
+    }
+
+    @Test
+    fun `it fits with Home's wide cards as well`() {
+        cardStyle.value = ContinueWatchingCardStyle.WIDE
+        showChannel()
+        assertEquals("Live Now 0", focused())
+        assertTrue("${focusedBounds()} in ${screen()}", focusedBounds().bottom <= screen().bottom - 16)
+        press(Key.DirectionUp)
+        assertEquals("Play newest", focused())
+        assertTrue(focusedBounds().height >= 36)
+    }
+}
