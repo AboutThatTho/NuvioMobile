@@ -46,7 +46,6 @@ object ProfileIdle {
 object ProfileIdleStore {
     private const val PREFS = "launcher_profile_idle"
     private const val KEY = "minutes"
-    private const val KEY_STANDBY = "on_standby"
     const val DEFAULT_MINUTES = 15
     val OPTIONS_MINUTES = listOf(0, 5, 10, 15, 30, 60, 120) // Off first
 
@@ -60,45 +59,12 @@ object ProfileIdleStore {
         return _minutes.value
     }
 
-    private val _standby = kotlinx.coroutines.flow.MutableStateFlow(false)
-    private var standbyLoaded = false
-
-    /** Whether the TV going to standby sends the app back to the profile picker (off unless the user turns it on). */
-    val standby: kotlinx.coroutines.flow.StateFlow<Boolean> = _standby
-
-    fun standbyEnabled(context: Context): Boolean {
-        if (!standbyLoaded) {
-            _standby.value = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_STANDBY, false)
-            standbyLoaded = true
-        }
-        return _standby.value
-    }
-
-    fun setStandby(context: Context, on: Boolean) {
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_STANDBY, on).apply()
-        _standby.value = on
-        standbyLoaded = true
-    }
-
     /** Settings Sync wrote this from another TV: read it again. */
-    fun reload(context: Context) {
-        _minutes.value = -1; get(context)
-        standbyLoaded = false; standbyEnabled(context)
-    }
+    fun reload(context: Context) { _minutes.value = -1; get(context) }
 
     fun set(context: Context, minutes: Int) {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, minutes).apply()
         _minutes.value = minutes
-    }
-}
-
-/** The TV going to standby (screen off), for the "Return to Profile Picker on Standby" setting. */
-object ProfileStandby {
-    internal val screenOff = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-
-    /** From the launcher's screen receiver: asks for the picker if the setting is on. */
-    fun onScreenOff(context: Context) {
-        if (ProfileIdleStore.standbyEnabled(context)) screenOff.tryEmit(Unit)
     }
 }
 
@@ -118,13 +84,6 @@ fun ProfileIdleReturn(enabled: Boolean, screensaverShowing: Boolean = false, onI
     if (!enabled || rememberLastProfile) return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val onIdleNow by rememberUpdatedState(onIdle)
-    // Standby: the TV turned off, so the picker is waiting when it wakes (never with Remember Last Profile on: returned above).
-    LaunchedEffect(Unit) {
-        ProfileStandby.screenOff.collect {
-            ProfileIdle.touch()
-            onIdleNow()
-        }
-    }
     // The screensaver isn't interrupted by the picker: time up while it shows means the picker comes when it's woken.
     val saverShowing by rememberUpdatedState(screensaverShowing)
     var dueAfterSaver by remember { mutableStateOf(false) }

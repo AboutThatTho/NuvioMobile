@@ -110,8 +110,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     }
 
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
-    remember { com.nuvio.tv.ui.screens.profile.ProfileIdleStore.standbyEnabled(context) }
-    val returnOnStandby by com.nuvio.tv.ui.screens.profile.ProfileIdleStore.standby.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
     val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
@@ -154,13 +152,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
         ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
-        PageToggle(
-            label = stringResource(R.string.profile_standby_title),
-            icon = Icons.Default.SwitchAccount,
-            description = stringResource(R.string.profile_standby_subtitle),
-            checked = returnOnStandby,
-            onToggle = { com.nuvio.tv.ui.screens.profile.ProfileIdleStore.setStandby(context, !returnOnStandby) }
-        )
         PageToggle(
             label = stringResource(R.string.launcher_settings_navigation_sounds),
             icon = Icons.Default.VolumeUp,

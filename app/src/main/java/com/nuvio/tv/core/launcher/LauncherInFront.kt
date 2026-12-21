@@ -41,7 +41,6 @@ object LauncherInFront {
             override fun onReceive(context: Context, intent: Intent) {
                 screenOn.value = intent.action != Intent.ACTION_SCREEN_OFF
                 StartPageReturn.screenChanged(screenOn.value) // Fork: the start page after the TV wakes
-                if (!screenOn.value) com.nuvio.tv.ui.screens.profile.ProfileStandby.onScreenOff(context) // Fork: picker on standby, if set
                 if (screenOn.value) WakeFocusRescue.check(WakeFocusRescue.AFTER_SCREEN_ON_MS)
             }
         }
