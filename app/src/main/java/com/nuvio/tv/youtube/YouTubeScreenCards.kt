@@ -174,7 +174,7 @@ internal fun ItemCard(
                     longFired = false
                 }
                 if (it.isFocused && requestInitialFocus) onInitialFocus()
-                if (it.isFocused) { YouTubeFocusBackdrop.focused(item); onFocused() }
+                if (it.isFocused) onFocused()
             }
             // Holding OK opens the poster's options menu; a plain press still plays it.
             .onPreviewKeyEvent { e ->
