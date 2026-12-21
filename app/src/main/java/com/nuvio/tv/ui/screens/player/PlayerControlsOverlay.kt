@@ -269,7 +269,7 @@ internal fun PlayerControlsOverlay(
                     val overlayShadow = Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f)
                     youtubeChannelName?.takeIf { it.isNotBlank() }?.let { channelName ->
                         Text(
-                            text = youtubeSubscribers?.takeIf { it.isNotBlank() }?.let { "$channelName · $it subscribers" } ?: channelName,
+                            text = youtubeSubscribers?.let { com.nuvio.tv.youtube.subscriberCountOnly(it) }?.let { androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_channel_subscribers, channelName, it) } ?: channelName,
                             style = MaterialTheme.typography.titleSmall.copy(shadow = overlayShadow),
                             color = Color.White,
                             fontWeight = FontWeight.SemiBold,

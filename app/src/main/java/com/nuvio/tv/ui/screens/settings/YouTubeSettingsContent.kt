@@ -67,7 +67,6 @@ internal fun YouTubeSettingsContent(
     var autoSubtitles by remember { mutableStateOf(YouTubeSettings.autoSubtitles(context)) }
     var videoPreviews by remember { mutableStateOf(YouTubeSettings.videoPreviews(context)) }
     var previewSound by remember { mutableStateOf(YouTubeSettings.previewSound(context)) }
-    var sponsorAsk by remember { mutableStateOf(YouTubeSettings.sponsorAsk(context)) }
     var sponsorNotice by remember { mutableStateOf(YouTubeSettings.sponsorNotice(context)) }
     var deTitles by remember { mutableStateOf(YouTubeSettings.deArrowTitles(context)) }
     var tabOrder by remember { mutableStateOf(YouTubeSettings.tabOrder(context)) }
@@ -229,6 +228,7 @@ internal fun YouTubeSettingsContent(
                     YouTubeSettings.setAutoplayNext(context, autoplay)
                 }
             )
+            com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
             com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
             com.nuvio.tv.youtube.NuTubeMiniWindowSettingRow()
             SettingsActionRow(
@@ -322,15 +322,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             if (sponsorOn) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.onetube_settings_ask_before_skipping),
-                    subtitle = stringResource(R.string.onetube_settings_shows_a_card_when_a_marked_part_starts),
-                    checked = sponsorAsk,
-                    onToggle = {
-                        sponsorAsk = !sponsorAsk
-                        YouTubeSettings.setSponsorAsk(context, sponsorAsk)
-                    }
-                )
+                com.nuvio.tv.youtube.NuTubeSponsorChoiceRows() // Per kind: ask or skip; and the Highlight
                 SettingsToggleRow(
                     title = stringResource(R.string.onetube_settings_show_a_notice_when_skipping),
                     subtitle = "A short message such as \"Skipped: Sponsor\"",
@@ -411,6 +403,7 @@ internal fun YouTubeSettingsContent(
             title = stringResource(R.string.onetube_settings_feeds),
             subtitle = stringResource(R.string.onetube_settings_leave_things_out_of_the_onetube_page_history)
         ) {
+            com.nuvio.tv.youtube.NuTubeHiddenRowsSettingRow() // Home rows hidden from a card's menu
             SettingsToggleRow(
                 title = stringResource(R.string.onetube_settings_hide_shorts),
                 subtitle = stringResource(R.string.onetube_settings_short_vertical_videos),

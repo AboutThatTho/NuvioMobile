@@ -364,6 +364,8 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
             androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.loadChatAppearance(playerContext))
         }
         val chatSettingsOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        // nuTube's "Are you still watching?": what OK on it does (plays the next video), while it's up.
+        val stillWatching = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<(() -> Unit)?>(null) }
         val consumeConfirmUp = androidx.compose.runtime.remember { booleanArrayOf(false) }
         androidx.compose.runtime.DisposableEffect(upNextVideoId) {
             onDispose {
@@ -503,6 +505,12 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                         )
                     }
                     SponsorSkipCard()
+                    stillWatching.value?.let { playNext ->
+                        com.nuvio.tv.youtube.NuTubeStillWatchingDialog(
+                            onKeepWatching = { stillWatching.value = null; playNext() },
+                            onStop = { stillWatching.value = null; navController.popBackStack() }
+                        )
+                    }
                     if (chatOn.value) YouTubeChatOverlay(ytPlayerVm, chatAppearance.value)
                     if (chatSettingsOn.value) {
                         com.nuvio.tv.youtube.YouTubeChatSettingsPanel(
@@ -688,19 +696,24 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                         "YouTubeAutoplay",
                         "ended video=$endedYouTubeId, moving to next"
                     )
-                    youtubeVm.playNext(
-                        currentVideoId = endedYouTubeId,
-                        onReady = { v ->
-                            android.util.Log.i(
-                                "YouTubeAutoplay",
-                                "next ready video=${v.videoId} title=${v.title}"
-                            )
-                            navController.navigate(youtubePlayerRoute(v)) {
-                                popUpTo(backStackEntry.destination.id) { inclusive = true }
-                            }
-                        },
-                        onNone = { navController.popBackStack() }
-                    )
+                    val playNext = {
+                        youtubeVm.playNext(
+                            currentVideoId = endedYouTubeId,
+                            onReady = { v ->
+                                android.util.Log.i(
+                                    "YouTubeAutoplay",
+                                    "next ready video=${v.videoId} title=${v.title}"
+                                )
+                                navController.navigate(youtubePlayerRoute(v)) {
+                                    popUpTo(backStackEntry.destination.id) { inclusive = true }
+                                }
+                            },
+                            onNone = { navController.popBackStack() }
+                        )
+                    }
+                    // Nobody has touched the remote for a long while: ask before carrying on.
+                    if (com.nuvio.tv.youtube.NuTubeStillWatching.shouldAsk(playerContext)) stillWatching.value = playNext
+                    else playNext()
                     return@PlayerScreen
                 }
                 // A recording that finishes goes back to Recordings.
