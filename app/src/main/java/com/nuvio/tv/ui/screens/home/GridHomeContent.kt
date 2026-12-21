@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.livetv.home.upOpensLiveTvRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -357,13 +358,15 @@ fun GridHomeContent(
     // Focus on the first item of the grid, scrolled to the top.
     val focusTopOfGrid: suspend () -> Unit = {
         gridState.scrollToItem(0, 0)
+        // Fork: the first tile, not the hero (it shows no highlight, so Home seemed to land nowhere); the page is
+        // still at its top, so the hero shows above. The hero only when there's no tile.
         val requester = when {
-            hasHero -> heroFocusRequester
             hasContinueWatching -> {
                 cwListState.scrollToItem(0, 0)
                 cwRowFocusRequester
             }
             hasStandaloneFocusableGridItem -> firstGridItemFocusRequester
+            hasHero -> heroFocusRequester
             else -> null
         }
         if (requester != null) {
@@ -665,6 +668,8 @@ fun GridHomeContent(
             columns = GridCells.Adaptive(minSize = gridColumnMinSize),
             modifier = Modifier
                 .fillMaxSize()
+                // Fork: the Live TV row closing: the page glides up into its space (as Modern).
+                .graphicsLayer { translationY = com.nuvio.tv.livetv.home.LiveTvRowSlide.offset() }
                 .onFocusChanged {
                     contentHasFocus.value = it.hasFocus
                 }
@@ -749,7 +754,7 @@ fun GridHomeContent(
                                 },
                                 fullWidth = gridWidth,
                                 modifier = Modifier.fillMaxWidth()
-                                    .upToHomeTopBar() // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
+                                    .upToHomeTopBar().downFromHomeTopBar() // Fork: Up and Down reaches the launcher's top bar (HomeTopBarHeader.kt)
                             )
                         }
                         else -> { /* pre-section should only contain Hero */ }
@@ -760,18 +765,23 @@ fun GridHomeContent(
             // Emit Continue Watching as a dedicated item
             // The Live TV row, above Continue watching (when set so).
             if (liveTvRowAbove == true) item(key = "live_tv_home_above", span = { GridItemSpan(maxLineSpan) }, contentType = "live_tv_home") {
-                com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
+                // Fork: closes as in Modern, the page gliding up (LocalLiveTvRowGlides, LiveTvHomeRow.kt).
+                androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvRowGlides provides true) {
+                    com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
+                }
             }
+            // Fork: Up on the row right under the tucked-away Live TV row opens it (upOpensLiveTvRow, LiveTvHomeRow.kt).
+            val cwUnderLiveTv = liveTvRowAbove == true && continueWatchingItems.isNotEmpty() && !cwPlaced
             if (continueWatchingItems.isNotEmpty() && !cwPlaced) {
                 item(key = "continue_watching", span = { GridItemSpan(maxLineSpan) }, contentType = "continue_watching") {
-                    cwSection()
+                    androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(cwUnderLiveTv)) { cwSection() }
                 }
             }
 
             // Videos started on the YouTube page, in their own row.
             if (showYouTubeCw && !youTubePlaced) {
                 item(key = "youtube_continue_watching", span = { GridItemSpan(maxLineSpan) }, contentType = "youtube_continue_watching") {
-                    youTubeSection()
+                    androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(liveTvRowAbove == true && !cwUnderLiveTv)) { youTubeSection() }
                 }
             }
 
@@ -842,7 +852,7 @@ fun GridHomeContent(
                                 },
                                 fullWidth = gridWidth,
                                 modifier = Modifier.fillMaxWidth()
-                                    .upToHomeTopBar() // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
+                                    .upToHomeTopBar().downFromHomeTopBar() // Fork: Up and Down reaches the launcher's top bar (HomeTopBarHeader.kt)
                             )
                         }
 

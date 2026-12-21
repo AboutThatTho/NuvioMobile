@@ -137,6 +137,18 @@ object LiveTvHomeReveal {
     val updateBannerShown = kotlinx.coroutines.flow.MutableStateFlow(false)
 }
 
+/**
+ * Classic and Grid: on the row right under the tucked-away Live TV row, Up opens it and moves onto it, as Modern does
+ * (ModernHomeRowsList). Without it Up looked for the row's one-pixel reveal spot, and with a hero carousel above the
+ * hero won: Up skipped the Live TV row.
+ */
+fun androidx.compose.ui.Modifier.upOpensLiveTvRow(enabled: Boolean): androidx.compose.ui.Modifier =
+    if (!enabled) this else onPreviewKeyEvent {
+        it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown &&
+            it.key == androidx.compose.ui.input.key.Key.DirectionUp &&
+            LiveTvHomeReveal.revealFromBelow()
+    }
+
 /** Marks the top row's title: the "Live TV ▲" hint goes right after it. */
 val LocalLiveTvHintHere = androidx.compose.runtime.staticCompositionLocalOf { false }
 
@@ -338,7 +350,7 @@ private fun LiveTvHomeRowContent(
     val alpha by androidx.compose.animation.core.animateFloatAsState(
         1f, label = "liveRowAlpha"
     )
-    LiveTvRowVisibility(open = open, pageList = LocalLiveTvPageListState.current) {
+    LiveTvRowVisibility(open = open, glide = LocalLiveTvPageListState.current != null || LocalLiveTvRowGlides.current) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -554,6 +566,13 @@ private fun HomeCard(
 val LocalLiveTvPageListState = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.foundation.lazy.LazyListState?> { null }
 
 /**
+ * Classic and Grid: the row closes as in Modern (built while tucked away, the page gliding up into its space), for
+ * layouts whose page list is drawn with [LiveTvRowSlide.offset]. The plain fade kept the row's height until it had
+ * faded, then dropped it: the rows below jumped up, the bounce going Down to Continue Watching.
+ */
+val LocalLiveTvRowGlides = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/**
  * Modern Home, the row above Continue Watching closing: the page's own layout lets the row's space go at once, so the
  * highlight's scroll is worked out on the final layout, and the page's rows are drawn [offset] lower, easing to 0, so
  * they glide up into the space. Shrinking the row a little each frame instead fought that scroll: a hard close, then
@@ -575,10 +594,10 @@ internal object LiveTvRowSlide {
 @Composable
 private fun LiveTvRowVisibility(
     open: Boolean,
-    pageList: androidx.compose.foundation.lazy.LazyListState?,
+    glide: Boolean,
     content: @Composable () -> Unit
 ) {
-    if (pageList == null) {
+    if (!glide) {
         androidx.compose.animation.AnimatedVisibility(
             visible = open,
             enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(OPEN_MS)),

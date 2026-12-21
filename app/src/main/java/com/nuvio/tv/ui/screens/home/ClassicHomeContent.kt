@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.livetv.home.upOpensLiveTvRow
+import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -299,6 +301,11 @@ fun ClassicHomeContent(
     val cwPlaced = MODERN_CONTINUE_WATCHING_ROW_KEY in placedKeys
     val youTubePlaced = MODERN_YOUTUBE_ROW_KEY in placedKeys
     val upcomingPlaced = MODERN_UPCOMING_ROW_KEY in placedKeys
+    // Fork: the item right under the tucked-away Live TV row; Up there opens it (upOpensLiveTvRow, LiveTvHomeRow.kt).
+    val cwUnderLiveTv = liveTvRowAbove == true && showCw && !cwPlaced
+    val youTubeUnderLiveTv = liveTvRowAbove == true && !cwUnderLiveTv && showYouTubeCw && !youTubePlaced
+    val upcomingUnderLiveTv = liveTvRowAbove == true && !cwUnderLiveTv && !youTubeUnderLiveTv && showUpcoming && !upcomingPlaced
+    val firstRowUnderLiveTv = liveTvRowAbove == true && !cwUnderLiveTv && !youTubeUnderLiveTv && !upcomingUnderLiveTv
     val visibleHomeRows = remember(uiState.homeRows, uiState.catalogRows, showCw, showYouTubeCw, showUpcoming) {
         if (uiState.homeRows.isNotEmpty()) {
             // A placed row stays only where it has something to show.
@@ -392,8 +399,9 @@ fun ClassicHomeContent(
     val focusTopOfHome: suspend () -> Unit = {
         columnListState.scrollToItem(0, 0)
         val firstKey = visibleRowKeys.firstOrNull()
+        // Fork: the first tile, not the hero (it shows no highlight, so Home seemed to land nowhere); the page is
+        // still scrolled to the top, so the hero shows above.
         val requester = when {
-            heroVisible -> heroFocusRequester
             showCw && !cwPlaced -> { // Continue Watching at the top (not placed further down)
                 cwListState.scrollToItem(0, 0)
                 cwRowFocusRequester
@@ -778,6 +786,8 @@ fun ClassicHomeContent(
         state = columnListState,
         modifier = Modifier
             .fillMaxSize()
+            // Fork: the Live TV row above Continue Watching closing: the page glides up into its space (as Modern).
+            .graphicsLayer { translationY = com.nuvio.tv.livetv.home.LiveTvRowSlide.offset() }
             .onFocusChanged { contentHasFocus.value = it.hasFocus }
             .focusRequester(contentFocusRequester)
             .focusRestorer()
@@ -857,7 +867,7 @@ fun ClassicHomeContent(
                         if (idx >= 0) savedHeroIndex.intValue = idx
                     },
                     showBackdrop = false,
-                    modifier = Modifier.upToHomeTopBar(), // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
+                    modifier = Modifier.upToHomeTopBar().downFromHomeTopBar(), // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                     onItemFocus = handleHeroFocus,
                     initialActiveIndex = savedHeroIndex.intValue,
                     onItemClick = { item ->
@@ -873,19 +883,29 @@ fun ClassicHomeContent(
 
         // The Live TV row, above Continue watching (when set so).
         if (liveTvRowAbove == true) item(key = "live_tv_home_above", contentType = "live_tv_home") {
-            com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
+            // Fork: the page's list, as Modern gives it: the row stays built while tucked away, and closing it glides
+            // the page up into its space instead of the rows jumping (the bounce going Down to Continue Watching).
+            androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvRowGlides provides true) {
+                com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
+            }
         }
-        if (showCw && !cwPlaced) item(key = "continue_watching", contentType = "continue_watching") { cwSection() }
+        if (showCw && !cwPlaced) item(key = "continue_watching", contentType = "continue_watching") {
+            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(cwUnderLiveTv)) { cwSection() }
+        }
 
         // Videos started on the YouTube page, in their own row.
         if (showYouTubeCw && !youTubePlaced) {
-            item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") { youTubeSection() }
+            item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
+                androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(youTubeUnderLiveTv)) { youTubeSection() }
+            }
         }
         // The Live TV row, below Continue watching (the default).
         if (liveTvRowAbove == false) item(key = "live_tv_home_below", contentType = "live_tv_home") {
             com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
         }
-        if (showUpcoming && !upcomingPlaced) item(key = "upcoming_section", contentType = "upcoming_section") { upcomingSection() }
+        if (showUpcoming && !upcomingPlaced) item(key = "upcoming_section", contentType = "upcoming_section") {
+            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(upcomingUnderLiveTv)) { upcomingSection() }
+        }
 
         itemsIndexed(
             items = visibleHomeRows,
@@ -912,7 +932,7 @@ fun ClassicHomeContent(
                     is HomeRow.Placed -> "placed_row"
                 }
             }
-        ) { index, homeRow ->
+        ) { index, homeRow -> androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(firstRowUnderLiveTv && index == 0)) {
             when (homeRow) {
                 is HomeRow.Catalog -> {
                     val catalogRow = homeRow.row
@@ -1085,7 +1105,7 @@ fun ClassicHomeContent(
                     )
                 }
             }
-        }
+        } } // Box (upOpensLiveTvRow)
     }
     }
     } // CompositionLocalProvider

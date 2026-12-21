@@ -22,6 +22,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.composed
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.window.Dialog
@@ -92,6 +98,8 @@ private fun launchPassthroughInput(context: Context, inputId: String): Boolean =
 object HomeTopBarFocus {
     internal val requester = FocusRequester()
     internal var attached by mutableStateOf(false)
+    /** Where Down from the bar goes when the layout's hero sits under it (set by [downFromHomeTopBar]). */
+    internal var below by mutableStateOf<FocusRequester?>(null)
 }
 
 /**
@@ -107,6 +115,19 @@ object HomeTopBarScroll {
 fun ReportHomeContentScrolled(scrolled: Boolean) {
     androidx.compose.runtime.SideEffect { HomeTopBarScroll.contentScrolled = scrolled }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { HomeTopBarScroll.contentScrolled = false } }
+}
+
+/**
+ * For a hero that the bar is drawn over (Classic, Grid): Down from the bar goes to it. Without this Down did nothing
+ * there, because the hero starts above the bar's bottom edge, so it isn't "below" the bar (Dec 21 report).
+ */
+fun Modifier.downFromHomeTopBar(): Modifier = composed {
+    val target = remember { FocusRequester() }
+    androidx.compose.runtime.DisposableEffect(target) {
+        HomeTopBarFocus.below = target
+        onDispose { if (HomeTopBarFocus.below === target) HomeTopBarFocus.below = null }
+    }
+    focusRequester(target)
 }
 
 /** For the hero: Up goes into the top bar while it is on screen (none in the mobile view). */
@@ -190,6 +211,12 @@ fun HomeTopBarHeader(
             .graphicsLayer { alpha = barAlpha }
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
+            .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)
+                val below = HomeTopBarFocus.below
+                if (below != null && event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
+                    runCatching { below.requestFocus() }.isSuccess
+                } else false
+            }
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
