@@ -218,16 +218,22 @@ internal fun ItemCard(
             if (focused && !opened && !sidebarExpanded && item.kind == YtKind.VIDEO && previews) {
                 YouTubeThumbnailPreview(item, viewModel)
             }
-            // Started and not finished: the bar along the bottom of the thumbnail shows how far you got.
+            // Started and not finished: how far you got, the same bar as Home's Continue Watching tiles (theme
+            // colour, 3 dp, rounded, inset from the edges) instead of YouTube's red strip on the bottom edge.
             if (watched in 1..94 && item.kind == YtKind.VIDEO && !item.isLive) {
                 Box(
                     Modifier
                         .align(Alignment.BottomStart)
+                        .padding(horizontal = 10.dp, vertical = NuvioTheme.spacing.xs)
                         .fillMaxWidth()
-                        .height(4.dp)
-                        .background(Color(0x99000000))
+                        .clip(RoundedCornerShape(1.5.dp))
+                        .height(3.dp)
+                        .background(Color.Black.copy(alpha = 0.3f))
                 ) {
-                    Box(Modifier.fillMaxWidth(watched / 100f).height(4.dp).background(YtRed))
+                    Box(
+                        Modifier.fillMaxWidth(watched / 100f).clip(RoundedCornerShape(1.5.dp)).height(3.dp)
+                            .background(NuvioTheme.colors.Secondary)
+                    )
                 }
             }
             val badge = when {
