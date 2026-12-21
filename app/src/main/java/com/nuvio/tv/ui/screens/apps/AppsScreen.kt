@@ -110,11 +110,6 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             .fillMaxSize()
             .padding(top = 28.dp, start = 48.dp, end = 48.dp)
     ) {
-        Text(
-            text = stringResource(R.string.apps_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = NuvioTheme.colors.TextPrimary
-        )
         if (hiddenCount > 0) {
             Text(
                 text = androidx.compose.ui.res.pluralStringResource(R.plurals.apps_hidden_note, hiddenCount, hiddenCount),
