@@ -820,12 +820,12 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                                             val nextContentMs = cwBadgeNextSeasonMs[seed.contentId]
                                             val deadline = nextContentMs
                                                 ?: (System.currentTimeMillis() + 7L * 24 * 60 * 60 * 1000)
-                                            fullyWatchedSeriesIds.updateWithValidation(
-                                                fullyWatchedSeriesIds.fullyWatchedSeriesIds.value,
-                                                setOf(seed.contentId),
-                                                mapOf(seed.contentId to deadline),
-                                                profileId = pipelineProfileId
-                                            )
+                                            fullyWatchedSeriesIds.updateIdsWithValidation(
+                                                validatedIds = setOf(seed.contentId),
+                                                profileId = pipelineProfileId,
+                                                revalidateAt = mapOf(seed.contentId to deadline),
+                                                forceValidation = true
+                                            ) { ids -> ids }
                                         }
                                     }
                                     kotlinx.coroutines.yield()

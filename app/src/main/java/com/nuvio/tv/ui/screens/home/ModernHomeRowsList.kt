@@ -39,6 +39,10 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -302,7 +306,11 @@ internal fun ModernHomeRowsList(
                 // The Live TV row above Continue Watching closing: the rows glide up into its space.
                 .graphicsLayer { translationY = com.nuvio.tv.livetv.home.LiveTvRowSlide.offset() }
                 .focusRequester(contentFocusRequester)
-                .focusRestorer { focusRestorerRequester() }
+                .focusProperties {
+                    onEnter = {
+                        focusRestorerRequester().takeIf { it != FocusRequester.Default }?.requestFocus()
+                    }
+                }
                 .onPreviewKeyEvent { event ->
                     // The Live TV row has the highlight: its own keys (Up leaves it for the top bar and keeps it open).
                     // Handling Up here as well moved the highlight without the row knowing, so it closed.

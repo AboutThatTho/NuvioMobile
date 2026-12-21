@@ -134,7 +134,7 @@ class MetaDetailsViewModel @Inject constructor(
     internal var moreLikeThisJob: Job? = null
     internal var collectionJob: Job? = null
 
-    val lastFocusedEpisodeIdBySeason = androidx.compose.runtime.mutableStateMapOf<Int, String>()
+    val lastFocusedEpisodeIdBySeason = mutableMapOf<Int, String>()
     internal var episodeRatingsJob: Job? = null
     internal var nextToWatchJob: Job? = null
     internal var commentsJob: Job? = null

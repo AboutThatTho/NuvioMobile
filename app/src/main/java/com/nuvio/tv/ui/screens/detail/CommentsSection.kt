@@ -88,6 +88,7 @@ import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -153,7 +154,7 @@ fun CommentsSection(
         lazyKeyAt = { index -> comments.getOrNull(index)?.id },
         resetKey = "${windowResetKey.orEmpty()}:$commentsScrollResetKey"
     )
-    val visibleFirstCommentId = anchoredCommentId?.toLongOrNull()
+    val visibleFirstCommentId = anchoredCommentId()?.toLongOrNull()
         ?: comments.getOrNull(max(listState.firstVisibleItemIndex, 0))?.id
     val hasFocusableCommentContent = isLoading || !error.isNullOrBlank() || comments.isNotEmpty()
     val commentsFocusTargetId = if (!hasFocusableCommentContent) {
@@ -955,7 +956,7 @@ private fun CommentOverlayContent(
                     ?.takeIf { it.isNotBlank() }
                     ?.let { username ->
                         Text(
-                            text = "@$username",
+                            text = "@$username".keepLtr(),
                             style = MaterialTheme.typography.bodyLarge,
                             color = Color.White.copy(alpha = 0.62f)
                         )

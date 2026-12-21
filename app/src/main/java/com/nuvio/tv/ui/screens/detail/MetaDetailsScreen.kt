@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.animation.core.Animatable
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.core.tracking.providerId
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
@@ -96,6 +98,7 @@ internal class DetailTapScroll {
 }
 
 internal const val RAPID_DOWN_TAP_MS = 280L
+private const val LOADING_SKELETON_DELAY_MS = 300L
 internal const val LEFT_GRADIENT_FADE_FRACTION = 0.78f
 
 private const val USER_INTERACTION_DISPATCH_DEBOUNCE_MS = 120L
@@ -406,10 +409,19 @@ fun MetaDetailsScreen(
                         }
                     )
                 }
+                var showLoadingSkeleton by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    delay(LOADING_SKELETON_DELAY_MS)
+                    showLoadingSkeleton = true
+                }
                 val loadingTrailerRendering = loadingTrailerUrl != null &&
                     rootBackgroundTrailerController?.isRendering(loadingTrailerUrl) == true
                 val loadingBackdropAlpha by animateFloatAsState(
-                    targetValue = if (loadingTrailerRendering) 0f else 1f,
+                    targetValue = when {
+                        loadingTrailerRendering -> 0f
+                        entryEpisodeFocus != null || returnFocusEpisode != null -> 0.15f
+                        else -> 1f
+                    },
                     animationSpec = tween(durationMillis = 800),
                     label = "loadingBackdropFade"
                 )
@@ -450,10 +462,21 @@ fun MetaDetailsScreen(
                                 .background(NuvioTheme.colors.Background)
                         )
                     }
-                    if (!(uiState.isTrailerPlaying && loadingTrailerRendering)) {
-                        MetaDetailsSkeleton(
-                            backdropAware = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
-                        )
+                    if (showLoadingSkeleton && !(uiState.isTrailerPlaying && loadingTrailerRendering)) {
+                        val skeletonAlpha = remember { Animatable(0f) }
+                        LaunchedEffect(Unit) {
+                            skeletonAlpha.animateTo(1f, tween(durationMillis = NuvioMotion.tokens.durations.overlay))
+                        }
+                        Box(
+                            modifier = Modifier.graphicsLayer {
+                                alpha = skeletonAlpha.value
+                                compositingStrategy = CompositingStrategy.ModulateAlpha
+                            }
+                        ) {
+                            MetaDetailsSkeleton(
+                                backdropAware = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
+                            )
+                        }
                     }
                 }
             }

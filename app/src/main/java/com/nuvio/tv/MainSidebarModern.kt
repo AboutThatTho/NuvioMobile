@@ -132,7 +132,7 @@ internal fun ModernSidebarScaffold(
     var pendingContentFocusTransfer by remember { mutableStateOf(false) }
     var pendingSidebarFocusRequest by remember { mutableStateOf(false) }
     var sidebarHasFocus by remember { mutableStateOf(false) }
-    var focusedDrawerIndex by remember { mutableStateOf(-1) }
+    val focusedDrawerIndexState = remember { mutableIntStateOf(-1) }
     var isFloatingPillIconOnly by remember { mutableStateOf(false) }
     val pillExpandRequestCountState = remember { mutableIntStateOf(0) }
     val keepFloatingPillExpanded = false
@@ -223,7 +223,7 @@ internal fun ModernSidebarScaffold(
     val animationEasing = if (sidebarVisible) FastOutSlowInEasing else FastOutLinearInEasing
 
     // Slides the sidebar/pill in and out when moving between root and non-root routes.
-    val sidebarPresence by animateFloatAsState(
+    val sidebarPresenceState = animateFloatAsState(
         targetValue = if (showSidebar) 1f else 0f,
         animationSpec = tween(
             durationMillis = if (showSidebar) NuvioMotion.tokens.durations.medium else 520,
@@ -231,7 +231,8 @@ internal fun ModernSidebarScaffold(
         ),
         label = "sidebarPresence" // theme-check: ok: animation debug label
     )
-    val sidebarSurfaceAlpha by animateFloatAsState(
+    val sidebarHasPresence by remember { derivedStateOf { sidebarPresenceState.value > 0.01f } }
+    val sidebarSurfaceAlphaState = animateFloatAsState(
         targetValue = if (isSidebarExpanded) 1f else 0f,
         animationSpec = tween(durationMillis = if (isSidebarExpanded) 280 else 200, easing = animationEasing),
         label = "sidebarSurfaceAlpha"
@@ -244,7 +245,7 @@ internal fun ModernSidebarScaffold(
     // Labels and icons are always at full size — the panel is rendered
     // complete and the open/close animation is purely graphicsLayer.
     val sidebarLabelAlpha = 1f
-    val sidebarExpandProgress by sidebarTransition.animateFloat(
+    val sidebarExpandProgressState = sidebarTransition.animateFloat(
         transitionSpec = {
             if (targetState) {
                 tween(durationMillis = NuvioMotion.tokens.durations.sidebarPanelIn, easing = FastOutSlowInEasing)
@@ -258,9 +259,9 @@ internal fun ModernSidebarScaffold(
     }
 
     // derivedStateOf prevents per-frame recomposition — only triggers when the boolean crosses the threshold
-    val sidebarBlocksContentKeys by remember { derivedStateOf { sidebarExpandProgress > 0.2f } }
-    val sidebarShowExpandedPanel by remember { derivedStateOf { sidebarExpandProgress > 0.01f } }
-    val sidebarShowCollapsedPill by remember { derivedStateOf { sidebarExpandProgress < 0.98f } }
+    val sidebarBlocksContentKeys by remember { derivedStateOf { sidebarExpandProgressState.value > 0.2f } }
+    val sidebarShowExpandedPanel by remember { derivedStateOf { sidebarExpandProgressState.value > 0.01f } }
+    val sidebarShowCollapsedPill by remember { derivedStateOf { sidebarExpandProgressState.value < 0.98f } }
 
     val sidebarIconScale = 1f
     val sidebarDeflateOffsetY = NuvioTheme.spacing.none
@@ -449,8 +450,10 @@ internal fun ModernSidebarScaffold(
             }
         }
 
-        if ((showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) || sidebarPresence > 0.01f) {
-            val panelShape = RoundedCornerShape(sidebarTokens.panelRadius)
+        if ((showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) || sidebarHasPresence) {
+            val panelShape = remember(sidebarTokens.panelRadius) {
+                RoundedCornerShape(sidebarTokens.panelRadius)
+            }
             val showExpandedPanel = isSidebarExpanded || sidebarShowExpandedPanel
 
             if (showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) Box(
@@ -459,8 +462,8 @@ internal fun ModernSidebarScaffold(
                     .width(openSidebarWidth)
                     .padding(start = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.md, end = NuvioTheme.spacing.sm)
                     .graphicsLayer {
-                        val progress = sidebarExpandProgress
-                        alpha = sidebarSurfaceAlpha
+                        val progress = sidebarExpandProgressState.value
+                        alpha = sidebarSurfaceAlphaState.value
                         val s = 0.92f + 0.08f * progress
                         scaleX = s
                         scaleY = s
@@ -472,6 +475,7 @@ internal fun ModernSidebarScaffold(
                         if (!isSidebarExpanded || keyEvent.type != KeyEventType.KeyDown) {
                             return@onPreviewKeyEvent false
                         }
+                        val focusedDrawerIndex = focusedDrawerIndexState.intValue
                         when (keyEvent.key) {
                             Key.DirectionUp -> {
                                 if (focusedDrawerIndex == sidebarTopBoundaryIndex) {
@@ -544,12 +548,12 @@ internal fun ModernSidebarScaffold(
                         keepSidebarFocusDuringCollapse = keepSidebarFocusDuringCollapse,
                         sidebarLabelAlpha = sidebarLabelAlpha,
                         sidebarIconScale = sidebarIconScale,
-                        sidebarExpandProgress = sidebarExpandProgress,
+                        sidebarExpandProgressState = sidebarExpandProgressState,
                         blurEnabled = modernSidebarBlurEnabled,
                         sidebarHazeState = sidebarHazeState,
                         panelShape = panelShape,
                         drawerItemFocusRequesters = drawerItemFocusRequesters,
-                        onDrawerItemFocused = { focusedDrawerIndex = it },
+                        onDrawerItemFocused = { focusedDrawerIndexState.intValue = it },
                         onDrawerItemClick = click@{ targetRoute ->
                             // An app shortcut opens the app; the menu closes behind it.
                             drawerItems.firstOrNull { it.route == targetRoute }?.appPackage?.let {
@@ -615,9 +619,10 @@ internal fun ModernSidebarScaffold(
                             )
                         }
                         .graphicsLayer {
-                            val progress = sidebarExpandProgress
-                            alpha = (1f - progress) * sidebarPresence
-                            translationX = -(1f - sidebarPresence) * 80.dp.toPx()
+                            val progress = sidebarExpandProgressState.value
+                            val presence = sidebarPresenceState.value
+                            alpha = (1f - progress) * presence
+                            translationX = -(1f - presence) * 80.dp.toPx()
                             val s = 0.9f + (0.1f * (1f - progress))
                             scaleX = s
                             scaleY = s

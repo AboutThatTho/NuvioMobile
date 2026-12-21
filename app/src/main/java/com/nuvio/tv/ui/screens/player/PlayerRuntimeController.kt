@@ -247,6 +247,7 @@ class PlayerRuntimeController(
     internal var currentVideoWidth: Int? = null
     internal var currentVideoHeight: Int? = null
     internal var currentVideoBitrate: Int? = null
+    @Volatile
     internal var currentStreamUrl: String
     internal var reportedServerUrl: String? = null
     internal var serverAudioChosenByUser = false
@@ -459,6 +460,7 @@ class PlayerRuntimeController(
         _playbackTimeline.value = PlaybackTimelineState()
     }
 
+    @Volatile
     internal var _exoPlayer: ExoPlayer? = null
     val exoPlayer: ExoPlayer?
         get() = _exoPlayer
@@ -488,7 +490,9 @@ class PlayerRuntimeController(
     internal var subtitleAutoSyncLoadJob: Job? = null
     internal var automaticSubtitleSyncJob: Job? = null // AutoSync hook
     internal var autoSyncRunIdCounter: Long = 0L // AutoSync hook
+    @Volatile
     internal var autoSyncPlaybackGeneration: Long = 0L // AutoSync hook
+    @Volatile
     internal var autoSyncUserIntentGeneration: Long = 0L // AutoSync hook
     internal var activeMpvAutoSyncTrackId: Int? = null // AutoSync hook
     internal var activeLibassAutoSyncTrackId: String? = null // AutoSync hook
@@ -496,9 +500,14 @@ class PlayerRuntimeController(
     internal var mpvAddonSubtitleSelectionJob: Job? = null // AutoSync hook
     /** ExoPlayer sidecar path: external addon cues without setMediaSource (preserves buffer). */
     internal var sidecarSubtitleJob: Job? = null
+    @Volatile
     internal var libassAddonSubtitleJob: Job? = null
+    /** ExoPlayer libass external-track path: active add-on ASS/SSA URL loaded via AssHandler.setExternalTrack. */
+    @Volatile
+    internal var activeLibassExternalSubtitleKey: String? = null
     internal var sidecarGenerationCounter: Long = 0L // AutoSync hook
     internal var activeSidecarGeneration: Long = 0L // AutoSync hook
+    @Volatile
     internal var activeSidecarSubtitleKey: String? = null
     /** Original un-retimed cues for the active sidecar URL so repeated upgrades never double-retime. */
     internal var sidecarOriginalTimedCues: List<androidx.media3.extractor.text.CuesWithTiming> = emptyList() // AutoSync hook
@@ -657,6 +666,7 @@ class PlayerRuntimeController(
     internal var startupEngineFailoverTriggered: Boolean = false
     internal var runtimeInternalPlayerEngineOverride: InternalPlayerEngine? = null
     internal var resolvedAutoPlayerEngine: InternalPlayerEngine? = null
+    @Volatile
     internal var currentInternalPlayerEngine: InternalPlayerEngine = InternalPlayerEngine.EXOPLAYER
     internal var streamAutoPlayModeSetting: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL
     internal var streamAutoPlayFallbackActive: Boolean = false

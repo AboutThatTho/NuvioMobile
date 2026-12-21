@@ -48,6 +48,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.layout
@@ -590,8 +591,10 @@ internal fun ModernRowSection(
                     .recompositionHighlighter()
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
-                    .focusRestorer {
-                        itemFocusRequesters.getOrPut(focusedItemByRow[rowKey] ?: 0) { FocusRequester() }
+                    .focusProperties {
+                        onEnter = {
+                            itemFocusRequesters[focusedItemByRow[rowKey] ?: 0]?.requestFocus()
+                        }
                     }
                     .focusGroup(),
                 contentPadding = PaddingValues(horizontal = rowStartPadding),

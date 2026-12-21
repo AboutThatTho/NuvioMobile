@@ -125,6 +125,7 @@ internal fun ExoPlayerSurface(
     tunneledSurfaceFill: Boolean,
     useLibass: Boolean,
     libassRenderMode: LibassRenderMode,
+    libassOverlayHidden: Boolean,
     letterboxMaskEnabled: Boolean,
     subtitleStyle: SubtitleStyleSettings,
     assSubtitleStyle: SubtitleStyleSettings,
@@ -163,7 +164,7 @@ internal fun ExoPlayerSurface(
         update = {
             it.syncLibassOverlay(
                 player = player,
-                enabled = useLibass,
+                enabled = useLibass && !libassOverlayHidden,
                 renderMode = libassRenderMode
             )
             it.syncLetterboxMask(
@@ -287,10 +288,10 @@ internal fun ExoPlayerSurface(
         )
     }
 
-    LaunchedEffect(playerView, player, useLibass, libassRenderMode) {
+    LaunchedEffect(playerView, player, useLibass, libassRenderMode, libassOverlayHidden) {
         playerView.syncLibassOverlay(
             player = player,
-            enabled = useLibass,
+            enabled = useLibass && !libassOverlayHidden,
             renderMode = libassRenderMode
         )
     }
@@ -434,7 +435,8 @@ internal fun Modifier.reportSubtitleClearance(gapPx: Float, onClearance: (Float)
 private fun PlayerView.isAssOrSsaSubtitleSelected(): Boolean =
     PlayerSubtitleUtils.isAssOrSsaSelected(
         tracks = player?.currentTracks,
-        sidecarKey = subtitleView?.getTag(R.id.player_view_sidecar_generation_tag) as? String
+        sidecarKey = subtitleView?.getTag(R.id.player_view_sidecar_generation_tag) as? String,
+        hasExternalLibassTrack = (player as? ExoPlayer)?.getAssHandlerCompat()?.hasExternalTrack() == true
     )
 
 private fun PlayerView.applySubtitleStyleIfNeeded(

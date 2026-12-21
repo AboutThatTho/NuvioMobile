@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.stream
 
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -266,14 +268,14 @@ internal fun StreamsList(
     }
 
     // Load more streams when scrolling near the bottom of the current page.
-    val lastVisibleIndex = remember(streamListState) {
-        androidx.compose.runtime.derivedStateOf {
+    val currentOnExpandStreams by rememberUpdatedState(onExpandStreams)
+    LaunchedEffect(streamListState, streams.size) {
+        snapshotFlow {
             streamListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
-        }
-    }
-    LaunchedEffect(lastVisibleIndex.value, streams.size) {
-        if (lastVisibleIndex.value >= streams.size - 20) {
-            onExpandStreams()
+        }.collect { lastVisibleIndex ->
+            if (lastVisibleIndex >= streams.size - 20) {
+                currentOnExpandStreams()
+            }
         }
     }
 

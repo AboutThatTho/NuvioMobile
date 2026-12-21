@@ -49,7 +49,7 @@ fun MobileDiscoverInline(
         watchedSeriesIds = watchedSeriesIds,
         focusResults = false,
         firstItemFocusRequester = remember { FocusRequester() },
-        focusedItemIndex = 0,
+        focusedItemIndexProvider = { 0 },
         shouldRestoreFocusedItem = false,
         onRestoreFocusedItemHandled = {},
         onNavigateToDetail = onNavigateToDetail,

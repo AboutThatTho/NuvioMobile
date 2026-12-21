@@ -52,6 +52,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
@@ -243,6 +244,7 @@ private fun AddonCardContent(
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
             Text(
                 text = addon.description ?: "",
+                modifier = Modifier.align((addon.description ?: "").contentTextDirection().toAbsoluteAlignment()),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     textDirection = (addon.description ?: "").contentTextDirection()
                 ),
