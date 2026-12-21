@@ -1092,6 +1092,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingTest.kt`: HeroLandingTest
 - `HomeCatalogVisibilityTest.kt`: HomeCatalogVisibilityTest
 - `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest

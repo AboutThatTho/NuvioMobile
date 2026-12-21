@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
+import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.tryRequestFocus
 
@@ -102,7 +103,8 @@ internal fun HeroLandingHost(
     val rowsRequester = LocalContentFocusRequester.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val nextKey = if (rtl) Key.DirectionLeft else Key.DirectionRight
-    val previousKey = if (rtl) Key.DirectionRight else Key.DirectionLeft
+    val menuKey = if (rtl) Key.DirectionRight else Key.DirectionLeft
+    val openSideMenu = LocalOpenSidebar.current
 
     LaunchedEffect(enabled) { if (enabled) viewModel.refreshIfStale() }
 
@@ -178,9 +180,10 @@ internal fun HeroLandingHost(
                                 true
                             }
                             event.type != KeyEventType.KeyDown -> false
-                            // Like a row of cards: on (and round again), back, and from the first out to the side menu.
+                            // One way only: on, and round again. The other way opens the side menu from every title, asked for
+                            // outright: a focus search could land on a card of a row scrolled sideways underneath.
                             event.key == nextKey -> { slideIndex = (slideIndex + 1) % slides.size; pagedByHand = true; true }
-                            event.key == previousKey && slideIndex > 0 -> { slideIndex--; pagedByHand = true; true }
+                            event.key == menuKey -> { openSideMenu(); true }
                             event.key == Key.DirectionDown -> {
                                 downIntent = true
                                 if (!rowsRequester.tryRequestFocus() && !focusManager.moveFocus(FocusDirection.Down)) downIntent = false
