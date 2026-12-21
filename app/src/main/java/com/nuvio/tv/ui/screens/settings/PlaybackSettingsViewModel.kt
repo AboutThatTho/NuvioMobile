@@ -139,6 +139,8 @@ import com.nuvio.tv.data.local.setSubtitleOutlineColor
 import com.nuvio.tv.data.local.setSubtitleOutlineEnabled
 import com.nuvio.tv.data.local.setSubtitleOutlineWidth
 import com.nuvio.tv.data.local.setSubtitleSecondaryLanguage
+import com.nuvio.tv.data.local.setSecondSubtitleAutoLanguage
+import com.nuvio.tv.data.local.updateSecondSubtitleStyle
 import com.nuvio.tv.data.local.setSubtitleShadowEnabled
 import com.nuvio.tv.data.local.setSubtitleShadowOpacity
 import com.nuvio.tv.data.local.setSubtitleShadowSize
@@ -409,6 +411,11 @@ class PlaybackSettingsViewModel @Inject constructor(
     suspend fun setSubtitleSecondaryLanguage(language: String?) {
         playerSettingsDataStore.setSubtitleSecondaryLanguage(language)
     }
+
+    // Dual subtitles: Settings -> Subtitles -> Second Subtitle (SecondSubtitleSettingsItems.kt).
+    suspend fun updateSecondSubtitleStyle(change: (com.nuvio.tv.data.local.SecondSubtitleStyle) -> com.nuvio.tv.data.local.SecondSubtitleStyle) =
+        playerSettingsDataStore.updateSecondSubtitleStyle(change)
+    suspend fun setSecondSubtitleAutoLanguage(language: String?) = playerSettingsDataStore.setSecondSubtitleAutoLanguage(language)
 
     suspend fun setUseForcedSubtitles(enabled: Boolean) {
         playerSettingsDataStore.setUseForcedSubtitles(enabled)

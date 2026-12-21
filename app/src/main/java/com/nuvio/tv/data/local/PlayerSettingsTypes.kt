@@ -307,6 +307,8 @@ data class PlayerSettings(
     val subtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(),
     /** Dual subtitles: the second line's own look (follows the main style where left null). */
     val secondSubtitleStyle: SecondSubtitleStyle = SecondSubtitleStyle(),
+    /** Dual subtitles: turn the second line on in this language when a video has it (ours). */
+    val secondSubtitleAutoLanguage: String? = null,
     val assSubtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(size = SubtitleStyleSettings.ASS_SIZE_DEFAULT),
     val bufferSettings: BufferSettings = BufferSettings(),
     // Audio settings

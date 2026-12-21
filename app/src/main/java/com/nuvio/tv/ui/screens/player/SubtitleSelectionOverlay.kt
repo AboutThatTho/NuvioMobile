@@ -66,7 +66,12 @@ internal fun SubtitleSelectionOverlay(
     onOpenSyncPanel: () -> Unit = {},
     onEvent: (PlayerEvent) -> Unit,
     onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Dual subtitles (SubtitleSlots.kt): the Subtitle 1 / Subtitle 2 tabs, and Subtitle 2's own Style column.
+    header: (@Composable () -> Unit)? = null,
+    styleRail: (@Composable (listState: LazyListState, onMoveLeft: () -> Unit, requesters: Map<String, androidx.compose.ui.focus.FocusRequester>, onFocused: (String) -> Unit) -> Unit)? = null,
+    defaultStyleKey: String = StyleFocusKey.DelaySet,
+    showAutoSync: Boolean = true
 ) {
     val autoSyncEnabled by AutoSyncPreferences.enabled.collectAsState()
     val noneLabel = stringResource(R.string.subtitle_none)
@@ -230,7 +235,7 @@ internal fun SubtitleSelectionOverlay(
             ?: subtitleOptions.firstOrNull()?.id
     }
     val styleTargetKey = remember(lastStyleFocusKey) {
-        lastStyleFocusKey ?: StyleFocusKey.DelaySet
+        lastStyleFocusKey ?: defaultStyleKey
     }
     val isAssTrackActive = remember(
         useLibass,
@@ -297,7 +302,7 @@ internal fun SubtitleSelectionOverlay(
     }
 
     fun requestStyleFocus(targetKey: String?, reason: String) {
-        val requestedKey = targetKey ?: StyleFocusKey.DelaySet
+        val requestedKey = targetKey ?: defaultStyleKey
         val resolvedKey = when {
             requestedKey == StyleFocusKey.CustomizeAss && !supportsAssStyleCustomization -> {
                 StyleFocusKey.FontSizeDecrease
@@ -310,7 +315,7 @@ internal fun SubtitleSelectionOverlay(
             }
             requestedKey.isHdrBrightnessFocusKey() && !isEditingHdrStyle -> StyleFocusKey.OpacityDecrease
             else -> requestedKey
-        }.takeIf { key -> styleRequesters.containsKey(key) } ?: StyleFocusKey.DelaySet
+        }.takeIf { key -> styleRequesters.containsKey(key) } ?: defaultStyleKey
         if (
             pendingStyleFocusKey == resolvedKey &&
             activeRail == OverlayFocusRail.STYLE &&
@@ -447,6 +452,7 @@ internal fun SubtitleSelectionOverlay(
                 color = Color.White,
                 modifier = Modifier.padding(bottom = NuvioTheme.spacing.md)
             )
+            header?.invoke()
 
             Row(modifier = Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(14.dp)) { // Scrolls sideways in the mobile view
                 SubtitleLanguageRail(
@@ -556,21 +562,22 @@ internal fun SubtitleSelectionOverlay(
                     )
                 }
 
+                val onStyleFocused: (String) -> Unit = {
+                    activeRail = OverlayFocusRail.STYLE
+                    activeStyleFocusKey = it
+                    pendingStyleFocusKey = null
+                    lastStyleFocusKey = it
+                    persistedStyleFocusKey = it
+                }
                 RailFadeIn(visible = styleRailVisible) {
-                    SubtitleStyleRail(
+                    if (styleRail != null) styleRail(styleListState, ::moveFocusBackToOptionRail, styleRequesters, onStyleFocused) else SubtitleStyleRail(
                         subtitleStyle = subtitleStyle,
                         isEditingHdrStyle = isEditingHdrStyle,
                         subtitleDelayMs = subtitleDelayMs,
                         listState = styleListState,
                         onMoveLeft = ::moveFocusBackToOptionRail,
                         focusRequesters = styleRequesters,
-                        onStyleFocused = {
-                            activeRail = OverlayFocusRail.STYLE
-                            activeStyleFocusKey = it
-                            pendingStyleFocusKey = null
-                            lastStyleFocusKey = it
-                            persistedStyleFocusKey = it
-                        },
+                        onStyleFocused = onStyleFocused,
                         onEvent = onEvent,
                         isStyleDisabledByLibass = isStyleDisabledByLibass,
                         supportsAssStyleCustomization = supportsAssStyleCustomization
@@ -579,7 +586,7 @@ internal fun SubtitleSelectionOverlay(
             }
         }
 
-        AutoSyncStatusIndicator(
+        if (showAutoSync) AutoSyncStatusIndicator(
             subtitleUrl = selectedAddonSubtitle?.url,
             modifier = Modifier
                 .align(Alignment.BottomStart)

@@ -165,7 +165,6 @@ data class PlayerUiState(
     /** Dual subtitles: the second track shown above (or at the top), null when off. */
     val secondAddonSubtitle: Subtitle? = null,
     val secondSubtitleStyle: com.nuvio.tv.data.local.SecondSubtitleStyle = com.nuvio.tv.data.local.SecondSubtitleStyle(),
-    val showSecondSubtitlePanel: Boolean = false,
     val addonSubtitlesError: String? = null,
     val installedSubtitleAddonOrder: List<String> = emptyList(),
     // Episodes/streams side panel (for series)

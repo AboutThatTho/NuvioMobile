@@ -358,9 +358,6 @@ sealed class SecondSubtitleEvent : PlayerEvent() {
     /** Pick (or clear, with null) the second track. */
     data class Select(val subtitle: Subtitle?) : SecondSubtitleEvent()
     data class SetStyle(val change: (SecondSubtitleStyle) -> SecondSubtitleStyle) : SecondSubtitleEvent()
-    /** The More menu's Second Subtitle panel (SecondSubtitlePanel.kt). */
-    data object ShowPanel : SecondSubtitleEvent()
-    data object DismissPanel : SecondSubtitleEvent()
 }
 
 internal fun PlayerRuntimeController.onSecondSubtitleEvent(event: SecondSubtitleEvent) {
@@ -375,9 +372,5 @@ internal fun PlayerRuntimeController.onSecondSubtitleEvent(event: SecondSubtitle
             relayoutSecondSubtitle()
             renderSecondCuesAtCurrentPosition()
         }
-        SecondSubtitleEvent.ShowPanel -> _uiState.update {
-            it.copy(showSecondSubtitlePanel = true, showMoreDialog = false, showControls = false)
-        }
-        SecondSubtitleEvent.DismissPanel -> _uiState.update { it.copy(showSecondSubtitlePanel = false) }
     }
 }

@@ -2218,7 +2218,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        SubtitleSelectionOverlay(
+        SubtitleSlotsOverlay( // Subtitle 1 / Subtitle 2 tabs (SubtitleSlots.kt), else SubtitleSelectionOverlay
             visible = uiState.showSubtitleOverlay,
             internalTracks = uiState.serverSubtitleTracks.ifEmpty { uiState.subtitleTracks },
             selectedInternalIndex = if (uiState.serverSubtitleTracks.isEmpty()) {
@@ -2242,12 +2242,12 @@ fun PlayerScreen(
             onOpenSyncPanel = { viewModel.onEvent(PlayerEvent.OnOpenSubtitleSyncPanel) },
             onEvent = { viewModel.onEvent(it) },
             onDismiss = { viewModel.onEvent(PlayerEvent.OnDismissTransientOverlay) },
+            secondSubtitle = secondSubtitleRail(uiState), // Dual subtitles (Nuvio One): the Subtitle 2 tab
             modifier = Modifier
                 .fillMaxSize()
                 .zIndex(2.6f)
                 .then(playerControlsDim)
         )
-        SecondSubtitlePanel(uiState, viewModel::onEvent) // Dual subtitles (Nuvio One): the More menu's panel
         var lastSubtitleSyncPanel by remember { mutableStateOf<SubtitleSyncPanelState?>(null) }
         uiState.subtitleSyncPanel?.let { lastSubtitleSyncPanel = it }
         AnimatedVisibility(
