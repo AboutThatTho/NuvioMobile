@@ -191,6 +191,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 AppsRowVisibility.set(context, appsRowShown)
             }
         )
+        HiddenAppsSettingsRow() // Fork: apps hidden from Home, the Apps page or the gear panel
         PageRow(
             label = stringResource(R.string.launcher_settings_tile_style),
             icon = Icons.Default.ViewModule,

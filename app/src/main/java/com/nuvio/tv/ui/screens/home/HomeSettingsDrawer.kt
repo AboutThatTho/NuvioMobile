@@ -71,7 +71,9 @@ fun HomeSettingsDrawer(
     appsViewModel: InstalledAppsViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val apps by appsViewModel.apps.collectAsStateWithLifecycle()
+    val allApps by appsViewModel.apps.collectAsStateWithLifecycle()
+    // Apps hidden from this panel are listed in Settings > Hidden apps, where they're brought back.
+    val apps = remember(allApps) { allApps.filterNot { it.hiddenInGear } }
     var mode by remember(startInApps) { mutableStateOf(if (startInApps) DrawerMode.APPS else DrawerMode.MENU) }
     var actionsFor by remember { mutableStateOf<InstalledApp?>(null) }
     val move = rememberAppMoveState()
@@ -160,8 +162,7 @@ fun HomeSettingsDrawer(
                                         modifier = if (app == apps.first()) Modifier.focusRequester(first) else Modifier,
                                         moving = move.carrying == app.packageName,
                                         width = 158.dp,
-                                        menu = true,
-                                        showHiddenBadges = true
+                                        menu = true
                                     )
                                 }
                             }
@@ -185,6 +186,7 @@ fun HomeSettingsDrawer(
                 iconChooser = appsViewModel.iconChooser(app),
                 onSetHidden = { appsViewModel.setHidden(app, it) },
                 onSetHiddenOnPage = { appsViewModel.setHiddenOnPage(app, it) },
+                onSetHiddenInGear = { appsViewModel.setHiddenInGear(app, it) },
                 onSetPinned = { appsViewModel.setPinned(app, it) },
                 onDismiss = { actionsFor = null },
                 onHome = onDismiss

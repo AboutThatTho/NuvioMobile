@@ -49,6 +49,8 @@ fun InstalledAppActionsDialog(
     onSetHidden: ((Boolean) -> Unit)? = null,
     /** When given, a button hides this app from the Apps page (or shows it there again). It stays in the gear panel's Apps. */
     onSetHiddenOnPage: ((Boolean) -> Unit)? = null,
+    /** When given, a button hides this app from the gear panel's Apps (Settings > Hidden apps shows it again). */
+    onSetHiddenInGear: ((Boolean) -> Unit)? = null,
     /** When given, a button pins this app to the side menu (or unpins it). */
     onSetPinned: ((Boolean) -> Unit)? = null,
     onDismiss: () -> Unit,
@@ -78,6 +80,12 @@ fun InstalledAppActionsDialog(
             NuvioMenuRow(
                 stringResource(if (app.hiddenOnPage) R.string.app_action_show_on_page else R.string.app_action_hide_from_page),
                 onClick = { onDismiss(); onSetHiddenOnPage(!app.hiddenOnPage) }
+            )
+        }
+        if (onSetHiddenInGear != null && !app.hiddenInGear) {
+            NuvioMenuRow(
+                stringResource(R.string.app_action_hide_from_gear),
+                onClick = { onDismiss(); onSetHiddenInGear(true) }
             )
         }
         if (onSetPinned != null) {
