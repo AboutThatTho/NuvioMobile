@@ -837,6 +837,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubeMiniWindow.kt`: NuTubeMiniWindow, NuTubeMiniWindowHost(), NuTubeMiniWindowSettingRow()
 - `NuTubeRepeat.kt`: NuTubeRepeat
+- `NuTubeRowScroll.kt`: rememberNuTubeRowScroll()
 - `NuTubeStart.kt`: NuTubeStart
 - `NuTubeTitleCase.kt`: nuTubeTitleCase()
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
