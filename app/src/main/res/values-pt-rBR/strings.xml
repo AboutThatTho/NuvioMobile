@@ -648,8 +648,6 @@
     <string name="advanced_rgb565_subtitle">Usa cores de 16 bits que ocupam menos memória em imagens opacas compatíveis. Ao mudar essa opção, o app será reiniciado.</string>
     <string name="advanced_hardware_bitmaps">Decodificação de imagens por hardware</string>
     <string name="advanced_hardware_bitmaps_subtitle">Mantém as imagens decodificadas apenas na memória gráfica. Usa menos RAM, mas carregar novas imagens pode travar em GPUs mais fracas.</string>
-    <string name="advanced_memory_only_vertical_scroll">Rolagem vertical via memória</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">Não carrega imagens ao rolar as fileiras</string>
     <string name="advanced_compose_highlighter">Destacador de interface</string>
     <string name="advanced_compose_highlighter_subtitle">Destaca elementos recarregados na tela</string>
     <string name="advanced_clear_cw_cache">Limpar cache de "Continuar Assistindo"</string>
@@ -831,7 +829,6 @@
     <string name="playback_exo_chapters_sub">Lê os capítulos dos arquivos MKV para marcá-los na barra de progresso e pular entre eles.</string>
     <string name="playback_chapter_title_title">Mostrar título do capítulo</string>
     <string name="playback_chapter_title_sub">Mostra o nome do capítulo atual acima da barra de progresso.</string>
-    <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Reproduzir trailers Automaticamente</string>
     <string name="audio_autoplay_trailers_sub">Reproduzir automaticamente trailers nas telas de detalhes e após reprodução</string>
     <string name="audio_autoplay_trailers_sub_direct_only">Reproduz trailers automaticamente nas telas de detalhes e pós-reprodução. Requer um addon de metadados que retorne streams diretos de trailers; trailers do YouTube não são suportados nesta versão.</string>
@@ -1327,7 +1324,6 @@
     <string name="mdblist_ratings_key_override_subtitle">Uma chave de API substitui sua conta conectada para avaliações. Apague-a para voltar a usar a conta conectada.</string>
     <string name="mdblist_show_on_hero_title">Usar avaliações no destaque</string>
     <string name="mdblist_show_on_hero_subtitle">Exiba avaliações do MDBList no carrossel de destaque (moderno e clássico/grade)</string>
-    <string name="mdblist_rating_order_title">Ordem das avaliações</string>
     <string name="mdblist_rating_order_subtitle">As 3 primeiras avaliações ativadas e disponíveis são mostradas no destaque moderno. Use o botão de reordenar para mudar a ordem.</string>
     <string name="mdblist_dialog_title">Chave API MDBList</string>
     <string name="mdblist_dialog_placeholder">Digite sua chave API MDBList</string>
@@ -1951,7 +1947,6 @@
     <string name="subtitle_built_in">Embutida</string>
     <string name="subtitle_bold">Negrito</string>
     <string name="subtitle_style_title">Estilo da legenda</string>
-    <string name="subtitle_style_customize">Personalizar</string>
     <string name="subtitle_style_customize_ass">Personalizar estilo ASS/SSA</string>
     <string name="subtitle_style_color">Cor</string>
     <string name="subtitle_style_reset">Redefinir</string>

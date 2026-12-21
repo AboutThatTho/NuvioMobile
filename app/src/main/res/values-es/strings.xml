@@ -652,8 +652,6 @@
     <string name="advanced_rgb565_subtitle">Usa color de 16 bits de menor consumo de memoria para imágenes opacas compatibles. Cambiar esto reinicia la app.</string>
     <string name="advanced_hardware_bitmaps">Decodificación de imágenes por hardware</string>
     <string name="advanced_hardware_bitmaps_subtitle">Mantiene las imágenes decodificadas solo en la memoria gráfica. Usa menos RAM, pero la carga de imágenes nuevas puede dar tirones en GPU poco potentes.</string>
-    <string name="advanced_memory_only_vertical_scroll">Desplazamiento vertical solo en memoria</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">Omite solicitudes de imágenes de disco y red al desplazarte verticalmente por las filas de inicio.</string>
     <string name="advanced_compose_highlighter">Resaltador de Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Destella bordes alrededor de elementos de la interfaz que se recomponen, para depurar el rendimiento.</string>
     <string name="advanced_clear_cw_cache">Borrar caché de Continuar viendo</string>
@@ -836,7 +834,6 @@
     <string name="playback_exo_chapters_sub">Lee los capítulos de los archivos MKV para marcarlos en la barra de progreso y saltar entre ellos.</string>
     <string name="playback_chapter_title_title">Mostrar título del capítulo</string>
     <string name="playback_chapter_title_sub">Muestra el nombre del capítulo actual encima de la barra de progreso.</string>
-    <string name="audio_trailer_section">Tráiler</string>
     <string name="audio_autoplay_trailers">Reproducción automática de tráilers</string>
     <string name="audio_autoplay_trailers_sub">Reproduce automáticamente tráilers en la pantalla de detalles después de un período de inactividad</string>
     <string name="audio_autoplay_trailers_sub_direct_only">Reproduce automáticamente los tráileres en las pantallas de detalles y de fin de reproducción. Requiere un complemento de metadatos que devuelva transmisiones directas de tráileres; los tráileres de YouTube no son compatibles en esta versión.</string>
@@ -1334,7 +1331,6 @@
     <string name="mdblist_ratings_key_override_subtitle">Una clave API anula tu cuenta conectada para las calificaciones. Límpiala para volver a usar la cuenta conectada.</string>
     <string name="mdblist_show_on_hero_title">Usar valoraciones en la cabecera</string>
     <string name="mdblist_show_on_hero_subtitle">Muestra las valoraciones de MDBList en el carrusel de cabecera (moderno y clásico/cuadrícula)</string>
-    <string name="mdblist_rating_order_title">Orden de valoraciones</string>
     <string name="mdblist_rating_order_subtitle">Se muestran en la sección destacada moderna las 3 primeras calificaciones activadas y disponibles. Usa el botón de reordenar para cambiar su orden.</string>
     <string name="mdblist_dialog_title">Clave API de MDBList</string>
     <string name="mdblist_dialog_placeholder">Introduce clave API de MDBList</string>
@@ -1966,7 +1962,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="subtitle_built_in">Incorporado</string>
     <string name="subtitle_bold">Negrita</string>
     <string name="subtitle_style_title">Estilo de subtítulo</string>
-    <string name="subtitle_style_customize">Personalizar</string>
     <string name="subtitle_style_customize_ass">Personalizar el estilo ASS/SSA</string>
     <string name="subtitle_style_color">Color</string>
     <string name="subtitle_style_reset">Restablecer</string>

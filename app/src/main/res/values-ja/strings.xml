@@ -648,8 +648,6 @@
     <string name="advanced_rgb565_subtitle">対象となる不透明画像に低メモリの16ビットカラーを使用。変更するとアプリが再起動します。</string>
     <string name="advanced_hardware_bitmaps">ハードウェア画像デコード</string>
     <string name="advanced_hardware_bitmaps_subtitle">デコードした画像をグラフィックメモリにのみ保持します。RAM の使用量は減りますが、性能の低い GPU では新しい画像の読み込みがカクつくことがあります。</string>
-    <string name="advanced_memory_only_vertical_scroll">メモリのみの垂直スクロール</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">ホーム行を垂直スクロール中にディスクやネットワークの画像リクエストをスキップします。</string>
     <string name="advanced_compose_highlighter">Composeハイライター</string>
     <string name="advanced_compose_highlighter_subtitle">再コンポーズされるUI要素の周囲に境界線をフラッシュしてパフォーマンスをデバッグします。</string>
     <string name="advanced_clear_cw_cache">視聴を続けるキャッシュをクリア</string>
@@ -831,7 +829,6 @@
     <string name="playback_exo_chapters_sub">MKVファイルのチャプターを読み取って進行バーにマークし、それらの間をスキップします。</string>
     <string name="playback_chapter_title_title">チャプタータイトルを表示</string>
     <string name="playback_chapter_title_sub">進行状況バーの上に現在のチャプター名を表示します。</string>
-    <string name="audio_trailer_section">予告編</string>
     <string name="audio_autoplay_trailers">予告編の自動再生</string>
     <string name="audio_autoplay_trailers_sub">詳細画面で一定時間操作がない場合に自動で予告編を再生</string>
     <string name="audio_autoplay_trailers_sub_direct_only">詳細画面と再生後の画面で予告編を自動再生します。予告編の直接ストリームを返すメタアドオンが必要です。このバージョンでは YouTube の予告編には対応していません。</string>
@@ -1327,7 +1324,6 @@
     <string name="mdblist_ratings_key_override_subtitle">APIキーは評価用の接続アカウントを上書きします。接続アカウントを再度使用するにはクリアしてください。</string>
     <string name="mdblist_show_on_hero_title">ヒーローで評価を使用</string>
     <string name="mdblist_show_on_hero_subtitle">ヒーローカルーセルでMDBList評価を表示(モダンとクラシック/グリッド)</string>
-    <string name="mdblist_rating_order_title">評価の順序</string>
     <string name="mdblist_rating_order_subtitle">有効で利用可能な最初の3つの評価がモダンヒーローに表示されます。並べ替えボタンで順番を変更できます。</string>
     <string name="mdblist_dialog_title">MDBList APIキー</string>
     <string name="mdblist_dialog_placeholder">MDBList APIキーを入力</string>
@@ -1951,7 +1947,6 @@
     <string name="subtitle_built_in">内蔵</string>
     <string name="subtitle_bold">太字</string>
     <string name="subtitle_style_title">字幕スタイル</string>
-    <string name="subtitle_style_customize">カスタマイズ</string>
     <string name="subtitle_style_customize_ass">ASS/SSA のスタイルをカスタマイズ</string>
     <string name="subtitle_style_color">色</string>
     <string name="subtitle_style_reset">リセット</string>
