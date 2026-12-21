@@ -219,6 +219,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/profile
 
 - `ActiveProfile.kt`: ActiveProfile
+- `ProfileGuard.kt`: ProfileGuardStore, SettingsUnlock, ProfileGuardViewModel
 
 ## tv/core/tmdb
 
@@ -229,6 +230,10 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
+
+## tv/core/vpn
+
+- `VpnPhoneServer.kt`: VpnPhoneServer, labels, file
 
 ## tv/data/local
 
@@ -276,6 +281,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OneTubeAutoSignIn.kt`: OneTubeAutoSignIn(), OneTubeAutoSignInState
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
+- `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
 
 ## tv/livetv/calendar
 
@@ -812,8 +818,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
+- `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
+- `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
 - `YouTubeTabOrderEditor.kt`: TabOrderEditor()
@@ -3094,7 +3102,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
-- `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, ProfilePinEntryStage, ProfileSelectionScreen()
+- `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
 
