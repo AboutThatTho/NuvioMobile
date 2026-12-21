@@ -138,6 +138,9 @@ to change a line, change the KDoc.
   - `LightweightBoxCard()`
 - `LoadingIndicator.kt`
   - `LoadingIndicator()`
+- `LongListJumps.kt`
+  - `LongListJumps`: A long list in a dialog with buttons under it (Clear / Save): ▶ on any row goes straight to the buttons, and ◀ (on a row, or on the leftmost button) goes bac...
+  - `rememberLongListJumps()`
 - `MDBListRatingsRow.kt`
   - `MDBListRatingsRow()`
 - `MemberBrandWordmark.kt`
