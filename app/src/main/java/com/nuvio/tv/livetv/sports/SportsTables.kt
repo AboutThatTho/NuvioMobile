@@ -38,6 +38,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
@@ -996,13 +1001,30 @@ private fun gameLine(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
     return "$vs · $whenText$score"
 }
 
-/** A focus outline for something that isn't a button (a team's band on a game page). */
+/**
+ * A focus outline for something that isn't a button (a team's band on a game page). Drawn a little inside the
+ * band, its corners rounder than the card's less the inset: at the band's edge the card's rounded clip (14 dp)
+ * cut the ring's corners off.
+ */
 @Composable
 internal fun Modifier.teamSelectable(onClick: () -> Unit): Modifier {
     var focused by remember { mutableStateOf(false) }
-    val ring = NuvioTheme.focusRing.border(2.dp)
+    val ring = NuvioTheme.focusRing.brush()
     return this
         .onFocusChanged { focused = it.isFocused }
-        .then(if (focused) Modifier.border(ring, RoundedCornerShape(6.dp)) else Modifier)
+        .drawWithContent {
+            drawContent()
+            if (focused) {
+                val width = 2.dp.toPx()
+                val inset = 3.dp.toPx() + width / 2
+                drawRoundRect(
+                    brush = ring,
+                    topLeft = Offset(inset, inset),
+                    size = Size(size.width - inset * 2, size.height - inset * 2),
+                    cornerRadius = CornerRadius(10.dp.toPx()),
+                    style = Stroke(width)
+                )
+            }
+        }
         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
 }
