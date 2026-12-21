@@ -192,6 +192,7 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val subtitleShadowEnabledKey = booleanPreferencesKey("subtitle_shadow_enabled")
     internal val subtitleShadowOpacityKey = intPreferencesKey("subtitle_shadow_opacity")
     internal val subtitleShadowSizeKey = intPreferencesKey("subtitle_shadow_size")
+    internal val subtitleSecondStyleKey = stringPreferencesKey("subtitle_second_style")
     internal val subtitleCustomizeAssKey = booleanPreferencesKey("subtitle_customize_ass")
     internal val assSubtitleSizeKey = intPreferencesKey("ass_subtitle_size")
     internal val assSubtitleVerticalOffsetKey = intPreferencesKey("ass_subtitle_vertical_offset")
@@ -702,6 +703,7 @@ class PlayerSettingsDataStore @Inject constructor(
                             .coerceIn(SubtitleStyleSettings.SHADOW_SIZE_MIN, SubtitleStyleSettings.SHADOW_SIZE_MAX)
                     )
                 },
+                secondSubtitleStyle = SecondSubtitleStyle.decode(prefs[subtitleSecondStyleKey]),
                 bufferSettings = BufferSettings(
                     minBufferMs = prefs[minBufferMsKey] ?: BufferSettings.DEFAULT_MIN_BUFFER_MS,
                     maxBufferMs = prefs[maxBufferMsKey] ?: BufferSettings.DEFAULT_MAX_BUFFER_MS,

@@ -818,6 +818,7 @@ fun PlayerRuntimeController.onEvent(
                 message = "selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
             )
             disableSubtitlesByUser()
+            stopSecondAddonSubtitle()
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
@@ -830,6 +831,7 @@ fun PlayerRuntimeController.onEvent(
                 )
             }
         }
+        is SecondSubtitleEvent -> onSecondSubtitleEvent(event)
         is PlayerEvent.OnSelectAddonSubtitle -> {
             logSwitchTrace(
                 stage = "event-select-subtitle-addon",

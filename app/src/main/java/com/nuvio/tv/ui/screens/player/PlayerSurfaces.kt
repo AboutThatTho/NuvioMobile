@@ -305,6 +305,7 @@ internal fun ExoPlayerSurface(
 
     LaunchedEffect(playerView, subtitleStyle, assSubtitleStyle, subtitleLiftPx) {
         playerView.applySubtitleStyleIfNeeded(subtitleStyle, assSubtitleStyle, subtitleLiftPx)
+        controller.relayoutSecondSubtitle()
     }
 }
 
@@ -494,6 +495,8 @@ private fun PlayerView.applySubtitleStyleIfNeeded(
             val placement = subtitleBottomPlacement(height, subtitleStyle.verticalOffset, liftPx)
             setPadding(paddingLeft, paddingTop, paddingRight, placement.paddingPx)
             setBottomPaddingFraction(placement.fraction)
+            // Dual subtitles: the second line reads where the main line sits.
+            setTag(R.id.subtitle_view_bottom_fraction_tag, placement.fraction)
         }
         if (height > 0) applyPosition() else post { applyPosition() }
     }

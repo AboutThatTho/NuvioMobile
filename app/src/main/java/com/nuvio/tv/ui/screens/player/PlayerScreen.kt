@@ -2247,7 +2247,7 @@ fun PlayerScreen(
                 .zIndex(2.6f)
                 .then(playerControlsDim)
         )
-
+        SecondSubtitlePanel(uiState, viewModel::onEvent) // Dual subtitles (Nuvio One): the More menu's panel
         var lastSubtitleSyncPanel by remember { mutableStateOf<SubtitleSyncPanelState?>(null) }
         uiState.subtitleSyncPanel?.let { lastSubtitleSyncPanel = it }
         AnimatedVisibility(

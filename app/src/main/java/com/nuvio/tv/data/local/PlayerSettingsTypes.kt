@@ -305,6 +305,8 @@ data class PlayerSettings(
     val libassRenderScale: LibassRenderScale = LibassRenderScale.FULL,
     val libassRenderMode: LibassRenderMode = LibassRenderMode.DEFAULT,
     val subtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(),
+    /** Dual subtitles: the second line's own look (follows the main style where left null). */
+    val secondSubtitleStyle: SecondSubtitleStyle = SecondSubtitleStyle(),
     val assSubtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(size = SubtitleStyleSettings.ASS_SIZE_DEFAULT),
     val bufferSettings: BufferSettings = BufferSettings(),
     // Audio settings

@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.ZoomIn
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Info
@@ -692,6 +693,15 @@ internal fun PlayerControlsOverlay(
                                     onFocused = onResetHideTimer
                                 )
                             }
+                            // Dual subtitles (Nuvio One): a second subtitle line, in its own panel (SecondSubtitlePanel).
+                            if (!showYouTubeButton) ControlButton(
+                                icon = Icons.Default.Translate,
+                                contentDescription = stringResource(R.string.dual_sub_title),
+                                onClick = { viewModel.onEvent(SecondSubtitleEvent.ShowPanel) },
+                                upFocusRequester = progressUpTarget,
+                                onDownKey = onHideControls,
+                                onFocused = onResetHideTimer
+                            )
                             // Manual zoom (width, height, position) on top of the aspect mode.
                             ControlButton(
                                 icon = Icons.Default.ZoomIn,

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dual subtitles (ported from Nuvio One): the player's More menu -> Second Subtitle. -->
+<resources>
+    <string name="dual_sub_title">Second Subtitle</string>
+    <string name="dual_sub_description">A second subtitle shown with the main one, in its own style. Handy for learning a language.</string>
+    <string name="dual_sub_track">Subtitle</string>
+    <string name="dual_sub_off">Off</string>
+    <string name="dual_sub_exo_only">Works with ExoPlayer only. Switch the player engine to use it.</string>
+    <string name="dual_sub_none">This video has no add-on subtitles to show as a second one.</string>
+    <string name="dual_sub_size">Size</string>
+    <string name="dual_sub_size_hint">Left and right change it</string>
+    <string name="dual_sub_color">Color</string>
+    <string name="dual_sub_same_as_main">Same as main</string>
+    <string name="dual_sub_color_soft_yellow">Soft yellow</string>
+    <string name="dual_sub_color_white">White</string>
+    <string name="dual_sub_color_grey">Grey</string>
+    <string name="dual_sub_color_yellow">Yellow</string>
+    <string name="dual_sub_color_cyan">Cyan</string>
+    <string name="dual_sub_color_green">Green</string>
+    <string name="dual_sub_position">Position</string>
+    <string name="dual_sub_above_main">Above main</string>
+    <string name="dual_sub_top">Top of screen</string>
+</resources>

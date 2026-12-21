@@ -18,6 +18,9 @@ internal fun PlayerSettingsDataStore.clearShowOnlyPreferredWithoutLanguage(prefs
         prefs[subtitleShowOnlyPreferredLanguagesKey] = false
     }
 }
+suspend fun PlayerSettingsDataStore.setSecondSubtitleStyle(style: SecondSubtitleStyle) {
+    store().edit { it[subtitleSecondStyleKey] = style.encode() }
+}
 suspend fun PlayerSettingsDataStore.setSubtitleVerticalOffset(offset: Int, ass: Boolean = false) {
     store().edit { it[if (ass) assSubtitleVerticalOffsetKey else subtitleVerticalOffsetKey] = offset.coerceIn(-20, 50) }
 }

@@ -512,6 +512,19 @@ class PlayerRuntimeController(
         }
     internal var lastSidecarCueSignature: Long? = null
     internal var exoSubtitleViewRef: WeakReference<androidx.media3.ui.SubtitleView>? = null
+    /** Dual subtitles: the second track's own download/ticker, independent of the main sidecar. */
+    internal var secondSubtitleJob: Job? = null
+    internal var secondGenerationCounter: Long = 0L
+    internal var activeSecondGeneration: Long = 0L
+    internal var activeSecondSubtitleKey: String? = null
+    internal var secondTimedCues: List<androidx.media3.extractor.text.CuesWithTiming> = emptyList()
+    internal var lastSecondCueSignature: Long? = null
+    internal var secondSubtitleViewRef: WeakReference<androidx.media3.ui.SubtitleView>? = null
+    internal var appliedSecondStyle: com.nuvio.tv.data.local.SubtitleStyleSettings? = null
+    internal var secondShownMainTexts: List<CharSequence> = emptyList()
+    internal var secondMeasuredFor: Triple<String?, Float, Int>? = null
+    internal var secondMeasuredPx: Int = 0
+    internal var lastSecondLayout: Long = Long.MIN_VALUE
     /** Cancels previous TEXT-track bounce jobs when subtitle delay is adjusted repeatedly. */
     internal var subtitleTimingRefreshJob: Job? = null
     internal var nextEpisodeAutoPlayJob: Job? = null
