@@ -235,13 +235,14 @@ internal fun ModernSidebarBlurPanel(
                         },
                         onClick = { onDrawerItemClick(item.route) },
                         // Hold OK on an app for its menu (unpin, rename, icon).
-                        onLongClick = item.appPackage?.let { pkg -> { com.nuvio.tv.launcher.LauncherSidebarAppMenuRequest.show(pkg) } },
+                        onLongClick = com.nuvio.tv.launcher.SidebarPageMenuRequest.longClickFor(item), // apps and pages
                         // Recording dot.
                         badge = item.badge,
                         modifier = Modifier
                             .fillMaxWidth(0.92f)
                             .focusRequester(drawerItemFocusRequesters.getValue(item.route))
                             .then(com.nuvio.tv.ui.components.sidebarAppFade(item.appLeaving)) // A playing app fades
+                            .then(com.nuvio.tv.launcher.sidebarCarried(item)) // Move (hold OK on it)
                             .mobileTap(onClick = { onDrawerItemClick(item.route) }) // A finger tap on a phone held sideways
                     )
                 }

@@ -116,6 +116,9 @@ internal fun LegacySidebarScaffold(
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val drawerItemFocusRequesters = rememberDrawerItemFocusRequesters(drawerItems)
+    // Side-menu Move (hold OK on a page): what's shown, and the carried page keeps the focus.
+    androidx.compose.runtime.SideEffect { com.nuvio.tv.launcher.SidebarPageMenuRequest.publish(drawerItems, drawerState.currentValue == DrawerValue.Open) }
+    com.nuvio.tv.launcher.SidebarCarriedFocus(drawerItems, drawerItemFocusRequesters)
     val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Full screen now happens inside the Live TV screen (one video view that just
     // grows), which is one of the menu's pages, so the menu has to step aside for it.
@@ -615,7 +618,7 @@ private fun LegacySidebarButton(
     Card(
         onClick = onClick,
         // Hold OK on an app in the side menu for its menu (unpin, rename, icon).
-        onLongClick = launcherItem?.appPackage?.let { pkg -> { com.nuvio.tv.launcher.LauncherSidebarAppMenuRequest.show(pkg) } },
+        onLongClick = com.nuvio.tv.launcher.SidebarPageMenuRequest.longClickFor(launcherItem), // apps and pages
         modifier = modifier
             .then(com.nuvio.tv.ui.components.sidebarAppFade(launcherItem?.appLeaving)) // A playing app fades
             // Slimmer items, so every page fits in the one menu.
@@ -625,6 +628,7 @@ private fun LegacySidebarButton(
                 scaleY = itemScale
                 transformOrigin = TransformOrigin.Center
             }
+            .then(com.nuvio.tv.launcher.sidebarCarried(launcherItem)) // Move
             .focusProperties { canFocus = expanded }
             .onFocusChanged { isFocused = it.hasFocus },
         colors = CardDefaults.colors(

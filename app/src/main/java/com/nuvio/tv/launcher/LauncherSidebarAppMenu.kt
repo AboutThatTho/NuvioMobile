@@ -26,13 +26,14 @@ fun LauncherSidebarAppMenu() {
     val requested by LauncherSidebarAppMenuRequest.app.collectAsState()
     val pkg = requested ?: return
     val viewModel: InstalledAppsViewModel = hiltViewModel()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val apps by viewModel.apps.collectAsState()
     val app = apps.firstOrNull { it.packageName == pkg } ?: return
     InstalledAppActionsDialog(
         app = app,
-        canMove = false,
+        canMove = true,
         onOpen = { LauncherSidebarAppMenuRequest.close(); LauncherMenuActions.open(pkg) },
-        onMove = null, // the side menu's order is set in Menu & Features → Pages
+        onMove = { SidebarPageMenuRequest.pickUp(LauncherMenuOrder.appId(pkg), context) }, // as on the Apps row
         onAppInfo = { viewModel.openAppInfo(app) },
         onRename = { viewModel.rename(app, it) },
         iconChooser = viewModel.iconChooser(app),
