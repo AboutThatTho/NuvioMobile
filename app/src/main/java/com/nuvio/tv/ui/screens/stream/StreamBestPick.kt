@@ -16,11 +16,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
@@ -34,6 +34,7 @@ import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.ui.screens.detail.describeSource
+import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -73,11 +74,15 @@ internal fun StreamBestPickCard(
         onClick = { onPlay(stream) },
         modifier = modifier.fillMaxWidth().padding(bottom = 8.dp),
         shape = CardDefaults.shape(RoundedCornerShape(14.dp)),
+        // Like the source cards below: the theme's focus ring, not a white fill.
         colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.08f),
-            contentColor = Color.White,
-            focusedContainerColor = Color.White,
-            focusedContentColor = Color(0xFF0E2433)
+            containerColor = NuvioTheme.colors.BackgroundElevated,
+            contentColor = NuvioTheme.colors.TextPrimary,
+            focusedContainerColor = NuvioTheme.colors.BackgroundElevated,
+            focusedContentColor = NuvioTheme.colors.TextPrimary
+        ),
+        border = CardDefaults.border(
+            focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = RoundedCornerShape(14.dp))
         ),
         scale = CardDefaults.scale(focusedScale = 1.02f)
     ) {

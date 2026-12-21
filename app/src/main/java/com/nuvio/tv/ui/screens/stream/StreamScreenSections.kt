@@ -3,6 +3,12 @@
 package com.nuvio.tv.ui.screens.stream
 
 import com.nuvio.tv.ui.util.towardEnd
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -389,7 +395,15 @@ internal fun RightStreamSection(
 
                 // Best quality's pick for this TV, and why (Nuvio One's Play best box).
                 if (!downloadMode && sharedStream == null && streams.isNotEmpty()) {
-                    StreamBestPickCard(streams, onStreamSelected, Modifier.focusRequester(bestPickFocus), onShown = { bestPickShown = it })
+                    // Up goes to the chosen source chip, as from the first source card, not the nearest one.
+                    val selectedChip = if (selectedAddonFilter == null) 1 else orderedAddonNames.indexOf(selectedAddonFilter) + 2
+                    StreamBestPickCard(
+                        streams, onStreamSelected,
+                        Modifier.focusRequester(bestPickFocus).onKeyEvent { event ->
+                            if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionUp) { requestChipFocus(selectedChip); true } else false
+                        },
+                        onShown = { bestPickShown = it }
+                    )
                 }
 
                 if (sourceNotice != null) {
@@ -440,7 +454,8 @@ internal fun RightStreamSection(
                                 hasBadgeRules = hasBadgeRules,
                                 onAddonFilterSelected = { onAddonFilterSelectedGuarded(it) },
                                 orderedAddonNames = orderedAddonNames,
-                                onRequestChipFocus = { requestChipFocus(it) },
+                                // Up from the first source: Play Best when it's there, not past it to the chips.
+                                onRequestChipFocus = { if (bestPickShown) bestPickFocus.tryRequestFocus() else requestChipFocus(it) },
                                 onUserNavigatedFromFirstResult = {
                                     userMovedFromFirstResult = true
                                 },
