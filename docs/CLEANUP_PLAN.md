@@ -105,10 +105,30 @@ what's left to do on the new base.
 Written for the next collaborator, person or AI. Read this section first; it says where the work stopped and how
 to continue without the history of the conversation that got it here.
 
-### Where we left off (Dec 15, latest)
+### Where we left off (Dec 20, latest)
 
-Read this first; the rest of the Handoff below is from Dec 9 and is kept as history (its branch, `1.3.0-npi`, is
-no longer the work branch).
+Read this first, then the Dec 15 notes under it (still true unless this says otherwise); the rest of the Handoff is
+from Dec 9 and is kept as history.
+
+- **Branch:** `1.2.6-brock` (made from `1.2.6`). Commit and push there only.
+- **Since Dec 15:** Nuvio's stock tabs everywhere (`NuvioTabs`, `NuvioSubTab`: Calendar, Sports, nuTube); Calendar's
+  tabs at the top and its sizes on `CalendarType` (no written-out text sizes left there); nuTube's search on the tab
+  line, Home's row scrolling (`NuTubeRowScroll`) and a focus ring on the thumbnail only, its titles at 14; bold text
+  really bold (the variable fonts in `ui/theme/Type.kt` set their weight axis); Right/Left jumps in long lists in
+  dialogs (`LongListJumps`); sports Home rows of any mix (#108); the standby compile no longer repeats at every
+  wake (#111); updates checked on waking and installed at standby (`UpdateOnWake`); Return to Profile Picker on
+  Standby; dual subtitles from Nuvio One (`PlayerSecondSubtitles`, `SecondSubtitlePanel`).
+- **Theme check counts left (text + sizes + colours):** upstream `ui/` 1,505, Music 609, Live TV guide
+  (`livetv/ui`) 469, Calendar 89 (colours only), Recordings 85, On Demand 81, Multiview 61, nuTube 26.
+- **Unit tests don't compile (found Dec 20):** `ProfileManagerActiveProfileReadyTest`, `HomeProfileSwitchIsolationTest`,
+  `HomeSmoothnessStartupTest`, `HomeStartupReviewFixesTest` and `ProfileDeleteRemoteStepsTest` build their objects
+  with constructors that have since gained parameters (`WatchStatsRepository`, `homeLiveRows`,
+  `backgroundTrailerController`, `liveTvPreferences`). CI doesn't run the unit tests, so nothing caught it. To fix
+  before the next full run.
+- **Next, in order:** Calendar's colours (now), then the Live TV guide, Music, Recordings, On Demand, Multiview,
+  nuTube, then the D-pad pass, loading / empty / error states and accessibility (Step 6).
+
+### Where we left off (Dec 15)
 
 - **Branch:** `1.2.6`, pushed. Commit and push there only. `1.2.6-splits` is retired (same code); leave it on
   GitHub unless the owner asks to delete it. `dev` was merged in on Dec 15 (`2d6dfa476`); if `dev` gets new commits,
@@ -1559,6 +1579,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-20 | 6 | Handoff: "Where we left off (Dec 20)"; unit tests found not compiling | this commit |
 | 2026-12-15 | - | `dev` merged into `1.2.6` (16 commits: OneTube and Music new links when YouTube refuses one, new README); 5,796 tests | `2d6dfa476` |
 | 2026-12-15 | 6 | Launcher app tiles: ring over neighbours, hidden app's ring whole, focus after hiding an app, hidden badges in pills and circles | this push |
 | 2026-12-15 | 6 | Sports background: team-colour glow, painted off the main thread | `7203db2ea` to `f6270a63e` |
