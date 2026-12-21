@@ -278,6 +278,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarGames.kt`: GameArt(), GameHubCard()
 - `CalendarGrids.kt`: PosterGrid(), FollowingGrid()
 - `CalendarHero.kt`: entryLine(), HeroBackdrop(), Hero()
+- `CalendarLook.kt`: CalendarLook
 - `CalendarMonth.kt`: MonthView()
 - `CalendarParts.kt`: Pill(), TabPill(), SwitchPill(), Segmented(), Divider(), IconPill(), TagChip(), EmptyNote(), whenOf(), cardTime(), +3
 - `CalendarRepositoryBuild.kt`: build(), buildCheckpoint(), buildLocked(), gamesFingerprint(), followedEventLeagues(), withGames(), gameEntries()
