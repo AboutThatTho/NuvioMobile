@@ -116,7 +116,12 @@ data class PlaylistSource(
      * Add-on channel lists: their channels get listings from your guides by channel name (they
      * have no guide ids of their own). Switched off when the matches are wrong.
      */
-    val guideNameMatch: Boolean = true
+    val guideNameMatch: Boolean = true,
+    /**
+     * The profile this belongs to when that profile keeps its own playlists (Settings → Live TV →
+     * Playlists on This Profile); 0 = shared by the profiles that share playlists. Others don't see it.
+     */
+    val ownerProfileId: Int = 0
 ) {
     /** The user agent requests for this playlist go out with ("" = the app default). */
     val effectiveUserAgent: String get() = userAgent.ifBlank { fallbackUserAgent }
@@ -328,7 +333,12 @@ data class EpgSource(
     val userAgent: String = "",
     /** With none typed in: the one that worked when the app's default was turned away (a media
      *  player's), remembered on this TV. Blank: the app's default. */
-    val fallbackUserAgent: String = ""
+    val fallbackUserAgent: String = "",
+    /**
+     * The profile this belongs to when that profile keeps its own playlists (Settings → Live TV →
+     * Playlists on This Profile); 0 = shared by the profiles that share playlists. Others don't see it.
+     */
+    val ownerProfileId: Int = 0
 )
 
 data class CatchupInfo(

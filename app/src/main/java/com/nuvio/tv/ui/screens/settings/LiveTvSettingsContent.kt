@@ -291,6 +291,7 @@ internal fun LiveTvSettingsContent(
                     onToggle = { toggle("sources") }
                 ) {
                     SubHeading(context.getString(R.string.iptv_settings_playlists))
+                    PrivatePlaylistsRow(viewModel)
                     SettingsActionRow(
                         title = context.getString(R.string.iptv_settings_add_from_your_phone),
                         subtitle = context.getString(R.string.iptv_settings_scan_a_qr_code_then_paste_your_playlist),
@@ -2059,7 +2060,8 @@ internal fun LiveTvSettingsContent(
                 // Which Nuvio profiles see this playlist (with more than one profile, or when it's
                 // still hidden on a profile, e.g. set when there were more or from sync, so it can
                 // be shown again).
-                if (profiles.size > 1 || profiles.any { d.source.id in hiddenPlaylistsByProfile[it.id].orEmpty() }) {
+                // A profile's own playlist is only ever on that profile.
+                if (d.source.ownerProfileId == 0 && (profiles.size > 1 || profiles.any { d.source.id in hiddenPlaylistsByProfile[it.id].orEmpty() })) {
                     val shownOn = profiles.count { d.source.id !in hiddenPlaylistsByProfile[it.id].orEmpty() }
                     context.getString(
                         R.string.iptv_settings_show_on_profiles_value,

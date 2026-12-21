@@ -1,5 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.data.setKeepOwnPlaylists
+import com.nuvio.tv.livetv.data.keepsOwnPlaylists
+import com.nuvio.tv.livetv.data.myEpgSources
+import com.nuvio.tv.livetv.data.myPlaylists
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -145,10 +149,18 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun setPlaylistShownOn(playlistId: String, profileId: Int, shown: Boolean) =
         viewModelScope.launch { prefs.setPlaylistShownOn(playlistId, profileId, shown) }
 
+    // Only the playlists and guides this profile sees (another profile's own stay out of sight).
     val playlists: StateFlow<List<PlaylistSource>> =
-        prefs.playlists.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+        prefs.myPlaylists.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val epgSources: StateFlow<List<EpgSource>> =
-        prefs.epgSources.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+        prefs.myEpgSources.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    /** Settings → Live TV → Playlists on This Profile: this profile keeps its own playlists. */
+    val keepsOwnPlaylists: StateFlow<Boolean> =
+        prefs.keepsOwnPlaylists.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    fun setKeepOwnPlaylists(own: Boolean, copyShared: Boolean) = viewModelScope.launch {
+        prefs.setKeepOwnPlaylists(own, copyShared)
+        if (own && copyShared) repository.refreshAll()
+    }
     val settings: StateFlow<LiveTvSettings> =
         prefs.settings.stateIn(viewModelScope, SharingStarted.Eagerly, LiveTvSettings())
     val userState: StateFlow<LiveUserState> =

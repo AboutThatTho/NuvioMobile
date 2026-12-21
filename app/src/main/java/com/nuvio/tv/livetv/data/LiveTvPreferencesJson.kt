@@ -51,7 +51,8 @@ internal fun LiveTvPreferences.decodePlaylists(raw: String?): List<PlaylistSourc
                 addonType = o.optString("addonType"),
                 addonCatalog = o.optString("addonCatalog"),
                 guideNameMatch = o.optBoolean("guideNameMatch", true),
-                dispatcharr = o.optBoolean("dispatcharr", false)
+                dispatcharr = o.optBoolean("dispatcharr", false),
+                ownerProfileId = o.optInt("owner", 0)
             )
         }
     }.getOrDefault(emptyList())
@@ -83,6 +84,7 @@ internal fun LiveTvPreferences.encodePlaylists(list: List<PlaylistSource>): Stri
                 .put("catchupShiftMinutes", s.catchupShiftMinutes)
                 .apply {
                     if (s.dispatcharr) put("dispatcharr", true)
+                    if (s.ownerProfileId > 0) put("owner", s.ownerProfileId)
                     if (s.addonCatalog.isNotBlank()) put("addonType", s.addonType).put("addonCatalog", s.addonCatalog)
                     if (!s.guideNameMatch) put("guideNameMatch", false)
                     if (s.guidesOff.isNotEmpty()) put("guidesOff", JSONArray(s.guidesOff.sorted()))
@@ -110,7 +112,8 @@ internal fun LiveTvPreferences.decodeEpgs(raw: String?): List<EpgSource> {
                 programCount = o.optInt("programCount"),
                 shiftMinutes = o.optInt("shiftMinutes", 0),
                 userAgent = o.optString("userAgent"),
-                fallbackUserAgent = o.optString("fallbackUserAgent")
+                fallbackUserAgent = o.optString("fallbackUserAgent"),
+                ownerProfileId = o.optInt("owner", 0)
             )
         }
     }.getOrDefault(emptyList())
@@ -125,6 +128,7 @@ internal fun LiveTvPreferences.encodeEpgs(list: List<EpgSource>): String {
                 .put("lastError", s.lastError ?: "").put("programCount", s.programCount)
                 .put("shiftMinutes", s.shiftMinutes)
                 .put("userAgent", s.userAgent).put("fallbackUserAgent", s.fallbackUserAgent)
+                .apply { if (s.ownerProfileId > 0) put("owner", s.ownerProfileId) }
         )
     }
     return arr.toString()

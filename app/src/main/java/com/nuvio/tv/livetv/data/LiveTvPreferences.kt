@@ -598,7 +598,7 @@ class LiveTvPreferences @Inject internal constructor(
     }
 
     val userState: Flow<LiveUserState> = kotlinx.coroutines.flow.combine(store.data, deviceStore.data, profileManager.activeProfileId, guideIdAliases) { p0, d, id, aliases ->
-        userStateMemo.get(p0, d, id) { buildUserState(profileView(p0, id), d) }.withGuideAliases(aliases)
+        userStateMemo.get(p0, d, id) { buildUserState(profileView(p0, id), d).withPrivatePlaylists(privatelyHiddenPlaylists(p0, id)) }.withGuideAliases(aliases)
     // Read off the main thread: this runs on every settings change, and on a slow box with
     // memory nearly full it used to hold up the screen until Android closed the app.
     }.flowOn(Dispatchers.Default).distinctUntilChanged()
@@ -613,7 +613,7 @@ class LiveTvPreferences @Inject internal constructor(
         var removed = emptySet<String>()
         store.edit { p ->
             val before = decodePlaylists(p[Keys.playlists])
-            val after = transform(before)
+            val after = claimNewPlaylists(p, before, transform(before))
             removed = before.map { it.id }.toSet() - after.map { it.id }.toSet()
             p[Keys.playlists] = encodePlaylists(after)
         }
@@ -624,7 +624,7 @@ class LiveTvPreferences @Inject internal constructor(
         var removed = emptySet<String>()
         store.edit { p ->
             val before = decodeEpgs(p[Keys.epgs])
-            val after = transform(before)
+            val after = claimNewEpgs(p, before, transform(before))
             removed = before.map { it.id }.toSet() - after.map { it.id }.toSet()
             p[Keys.epgs] = encodeEpgs(after)
         }

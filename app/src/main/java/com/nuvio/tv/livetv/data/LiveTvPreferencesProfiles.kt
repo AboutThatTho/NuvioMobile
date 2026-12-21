@@ -168,6 +168,7 @@ suspend fun LiveTvPreferences.forgetProfile(id: Int) {
         p.remove(menuSeededKey(id))
     }
     com.nuvio.tv.livetv.startup.StartPage.forget(context, id)
+    forgetOwnPlaylists(id)
 }
 /**
  * Group by Playlist, switched on once for everyone (people with several playlists kept asking
