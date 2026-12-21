@@ -602,13 +602,7 @@ internal fun homeRowGames(all: List<SportsWatchGame>, row: HomeLiveRow): List<Sp
     val source = row.source
     return all.asSequence()
         .filter { it.channels.isNotEmpty() }
-        .filter { g ->
-            when {
-                source.startsWith("league:") -> g.event.leagueId == source.removePrefix("league:")
-                source.startsWith("sport:") -> SportsCatalog.league(g.event.leagueId)?.sport?.name == source.removePrefix("sport:")
-                else -> true
-            }
-        }
+        .filter { g -> SportsRowSource.matches(source, g.event.leagueId) }
         .filter { row.startingSoon || it.event.state == GameState.LIVE }
         .let { if (row.limit == HomeLiveRow.ALL) it else it.take(row.limit) }
         .toList()
@@ -630,13 +624,7 @@ internal fun homeRowFallbackEvents(
     val until = now + UPCOMING_DAYS * 24 * 3_600_000L
     return events.asSequence()
         .filter { it.leagueId !in settings.hiddenLeagues }
-        .filter { ev ->
-            when {
-                source.startsWith("league:") -> ev.leagueId == source.removePrefix("league:")
-                source.startsWith("sport:") -> SportsCatalog.league(ev.leagueId)?.sport?.name == source.removePrefix("sport:")
-                else -> true
-            }
-        }
+        .filter { ev -> SportsRowSource.matches(source, ev.leagueId) }
         .filter { ev ->
             com.nuvio.tv.livetv.sports.SportsWatchPolicy.liveEvent(ev, now) ||
                 (ev.state == GameState.PRE && ev.hasTime && ev.startMs > now && ev.startMs <= until)

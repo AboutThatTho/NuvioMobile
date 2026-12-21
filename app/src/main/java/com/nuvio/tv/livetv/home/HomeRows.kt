@@ -41,7 +41,7 @@ data class HomeLiveRow(
     val kind: String,
     /**
      * Channels: the group (Favorites, Recently watched, a playlist group or one of your own).
-     * Sports: "" for every sport, "sport:<SPORT>" or "league:<league id>".
+     * Sports: "" for every sport, "sport:<SPORT>", "league:<league id>" or several ("mix:…", [SportsRowSource]).
      * On Demand: "recent:movie", "recent:series" or "group:<category uid>".
      */
     val source: String,
@@ -386,6 +386,7 @@ class HomeLiveRows @Inject constructor(
     companion object {
         /** A Sports row's own name: every sport, one sport or one league. */
         fun sportsTitle(ctx: android.content.Context, source: String): String = when {
+            SportsRowSource.isMix(source) -> SportsRowSource.mixTitle(ctx, source)
             source.startsWith("sport:") -> com.nuvio.tv.livetv.sports.Sport.entries
                 .firstOrNull { it.name == source.removePrefix("sport:") }
                 ?.let { ctx.getString(R.string.home_rows_sports_one_title, it.label) }
