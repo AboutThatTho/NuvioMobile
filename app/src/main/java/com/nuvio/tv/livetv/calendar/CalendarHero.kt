@@ -75,14 +75,14 @@ internal fun HeroBackdrop(e: CalendarEntry?, use24h: Boolean) {
                     // Left edge: clear to solid across the first 60%. Bottom: solid to clear over the last 45%.
                     if (!phone) drawRect(
                         Brush.horizontalGradient(
-                            0f to Color.Transparent, 0.18f to Color.Black.copy(alpha = 0.25f),
-                            0.42f to Color.Black.copy(alpha = 0.75f), 0.62f to Color.Black
+                            0f to Color.Transparent, 0.18f to CalendarLook.Shade.copy(alpha = 0.25f),
+                            0.42f to CalendarLook.Shade.copy(alpha = 0.75f), 0.62f to CalendarLook.Shade
                         ),
                         blendMode = BlendMode.DstIn
                     )
                     drawRect(
-                        if (phone) Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.5f), 0.45f to Color.Black.copy(alpha = 0.4f), 0.85f to Color.Black.copy(alpha = 0.1f), 1f to Color.Transparent)
-                        else Brush.verticalGradient(0f to Color.Black, 0.55f to Color.Black, 0.8f to Color.Black.copy(alpha = 0.45f), 1f to Color.Transparent),
+                        if (phone) Brush.verticalGradient(0f to CalendarLook.Shade.copy(alpha = 0.5f), 0.45f to CalendarLook.Shade.copy(alpha = 0.4f), 0.85f to CalendarLook.Shade.copy(alpha = 0.1f), 1f to Color.Transparent)
+                        else Brush.verticalGradient(0f to CalendarLook.Shade, 0.55f to CalendarLook.Shade, 0.8f to CalendarLook.Shade.copy(alpha = 0.45f), 1f to Color.Transparent),
                         blendMode = BlendMode.DstIn
                     )
                 }
@@ -90,7 +90,7 @@ internal fun HeroBackdrop(e: CalendarEntry?, use24h: Boolean) {
             if (e != null && e.kind == CalendarKind.GAME && e.teams.size == 2) {
                 GameArt(e, use24h, big = true, modifier = Modifier.fillMaxSize())
             } else {
-                Crossfade(targetState = art, animationSpec = tween(350), label = "calendarHero") { url ->
+                Crossfade(targetState = art, animationSpec = tween(350), label = "calendarHero") { url -> // theme-check: ok (an animation label, never shown)
                     if (url != null) {
                         coil3.compose.AsyncImage(
                             model = url, contentDescription = null, contentScale = ContentScale.Crop,
@@ -132,10 +132,10 @@ internal fun Hero(
         val plain = e.key.startsWith("follow|")
         if (!plain) Row(horizontalArrangement = if (ph) Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally) else Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically, modifier = if (ph) Modifier.fillMaxWidth() else Modifier) {
             val heroContext = androidx.compose.ui.platform.LocalContext.current
-            if (onNow) LiveTag(stringResource(R.string.iptv_calendar_badge_on_now), LIVE_RED, Color.White)
+            if (onNow) LiveTag(stringResource(R.string.iptv_calendar_badge_on_now), LIVE_RED, CalendarLook.OnImage)
             e.tags.take(2).forEach { TagChip(it) }
-            LiveTag(soonText(e, now, today, heroContext).uppercase(), Color.White.copy(alpha = 0.16f), Color.White)
-            if (e.watched) LiveTag(stringResource(R.string.iptv_calendar_badge_watched), Color.White.copy(alpha = 0.16f), Color.White)
+            LiveTag(soonText(e, now, today, heroContext).uppercase(), CalendarLook.QuietTag, CalendarLook.OnImage)
+            if (e.watched) LiveTag(stringResource(R.string.iptv_calendar_badge_watched), CalendarLook.QuietTag, CalendarLook.OnImage)
             LiveBadges(st)
         }
         LiveText(e.title.uppercase(), size = com.nuvio.tv.mobile.mobileSp(CalendarType.Big, CalendarType.Headline).let { it }, weight = FontWeight.ExtraBold, shadow = true, modifier = phWide, align = phText, maxLines = if (ph) 2 else 1)

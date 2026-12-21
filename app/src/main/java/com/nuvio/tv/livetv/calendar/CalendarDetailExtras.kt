@@ -191,7 +191,7 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
         modifier = Modifier
             .padding(bottom = 10.dp)
             .clip(RoundedCornerShape(50))
-            .background(Color.Black.copy(alpha = 0.62f))
+            .background(CalendarLook.Shade.copy(alpha = 0.62f))
             .padding(start = 6.dp, end = 14.dp, top = 5.dp, bottom = 5.dp)
     ) {
         // The Live TV button first: Down from the page's buttons lands on it, right under Play.
@@ -211,9 +211,9 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
             )
             Spacer(Modifier.width(10.dp))
         } else Spacer(Modifier.width(6.dp))
-        androidx.tv.material3.Icon(Icons.Default.DateRange, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+        androidx.tv.material3.Icon(Icons.Default.DateRange, contentDescription = null, tint = CalendarLook.OnImage, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(8.dp))
-        androidx.tv.material3.Text(text, color = Color.White, fontSize = CalendarType.Body, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        androidx.tv.material3.Text(text, color = CalendarLook.OnImage, fontSize = CalendarType.Body, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
     LiveMenuHost(live, kicker = stringResource(R.string.iptv_calendar_kicker_next_episode))
 }
@@ -274,18 +274,18 @@ private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, 
         Modifier
             .clip(shape)
             // Solid dark, so it reads on any picture; the ring marks the highlighted one.
-            .background(Color(0xFF2A2A30))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)), shape)
+            .background(CalendarLook.ImageButton)
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, CalendarLook.OnImage.copy(alpha = 0.35f)), shape)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 12.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(Color(0xFFE53935)))
+        Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(CalendarLook.Live))
         Spacer(Modifier.width(7.dp))
         androidx.tv.material3.Text(
             text, fontSize = CalendarType.Body, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-            color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis
+            color = CalendarLook.OnImage, maxLines = 1, overflow = TextOverflow.Ellipsis
         )
     }
 }

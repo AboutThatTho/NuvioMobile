@@ -165,15 +165,15 @@ internal fun whenLabel(ms: Long, now: Long, use24h: Boolean, context: android.co
 /** Little tags for where an entry stands with Live TV: REC, SERIES, REMINDER, WAITING FOR GUIDE, RECORDED. */
 @Composable
 internal fun LiveBadges(st: CalendarLiveStatus, compact: Boolean = false) {
-    val dim = Color.Black.copy(alpha = 0.78f)
+    val dim = CalendarLook.ImageTag
     val rec = stringResource(R.string.iptv_calendar_badge_rec); val series = stringResource(R.string.iptv_calendar_badge_series); val reminder = stringResource(R.string.iptv_calendar_badge_reminder)
     val waiting = stringResource(R.string.iptv_calendar_badge_waiting); val waitingForGuide = stringResource(R.string.iptv_calendar_badge_waiting_for_guide); val recorded = stringResource(R.string.iptv_calendar_badge_recorded)
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (st.recording) LiveTag("● $rec", LIVE_RED, Color.White)
-        if (st.series) LiveTag(if (compact) series else "● $series", if (st.recording) dim else LIVE_RED.copy(alpha = 0.85f), Color.White)
-        if (st.reminder) LiveTag(if (compact) "⏰" else "⏰ $reminder", dim, Color.White)
-        if (st.waitRecord || st.waitRemind) LiveTag(if (compact) waiting else waitingForGuide, dim, Color(0xFFFFD27A))
-        if (st.recordedId != null) LiveTag("▶ $recorded", Color(0xFF1C6B45), Color.White)
+        if (st.recording) LiveTag("● $rec", LIVE_RED, CalendarLook.OnImage)
+        if (st.series) LiveTag(if (compact) series else "● $series", if (st.recording) dim else LIVE_RED.copy(alpha = 0.85f), CalendarLook.OnImage)
+        if (st.reminder) LiveTag(if (compact) "⏰" else "⏰ $reminder", dim, CalendarLook.OnImage)
+        if (st.waitRecord || st.waitRemind) LiveTag(if (compact) waiting else waitingForGuide, dim, CalendarLook.Reminder)
+        if (st.recordedId != null) LiveTag("▶ $recorded", CalendarLook.Good, CalendarLook.OnImage)
     }
 }
 
@@ -295,15 +295,15 @@ internal fun ChannelPicker(
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (isRecording(h)) LiveTag("● ${stringResource(R.string.iptv_calendar_badge_rec)}", LIVE_RED, Color.White)
+                        if (isRecording(h)) LiveTag("● ${stringResource(R.string.iptv_calendar_badge_rec)}", LIVE_RED, CalendarLook.OnImage)
                         when {
-                            h.mine -> LiveTag(stringResource(R.string.iptv_calendar_badge_your_channel), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
-                            h.channelKey == pickedKey -> LiveTag(stringResource(R.string.iptv_calendar_badge_your_channel), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
-                            i == 0 && !h.later -> LiveTag(stringResource(R.string.iptv_calendar_badge_best_match), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
-                            h.later -> LiveTag(stringResource(R.string.iptv_calendar_badge_later), Color.White.copy(alpha = 0.16f), focusedTextColor(focused))
+                            h.mine -> LiveTag(stringResource(R.string.iptv_calendar_badge_your_channel), CalendarLook.QuietTag, focusedTextColor(focused))
+                            h.channelKey == pickedKey -> LiveTag(stringResource(R.string.iptv_calendar_badge_your_channel), CalendarLook.QuietTag, focusedTextColor(focused))
+                            i == 0 && !h.later -> LiveTag(stringResource(R.string.iptv_calendar_badge_best_match), CalendarLook.QuietTag, focusedTextColor(focused))
+                            h.later -> LiveTag(stringResource(R.string.iptv_calendar_badge_later), CalendarLook.QuietTag, focusedTextColor(focused))
                             else -> Unit
                         }
-                        if (h.confirmed) LiveTag(stringResource(R.string.iptv_calendar_badge_this_episode), Color(0xFF1C6B45), Color.White)
+                        if (h.confirmed) LiveTag(stringResource(R.string.iptv_calendar_badge_this_episode), CalendarLook.Good, CalendarLook.OnImage)
                     }
                 }
             }
@@ -339,9 +339,9 @@ internal fun ChannelPicker(
 internal fun SwitchMark(on: Boolean) {
     Box(
         Modifier.size(width = 34.dp, height = 19.dp).clip(RoundedCornerShape(50))
-            .background(if (on) Color(0xFF2E7D4F) else Color.White.copy(alpha = 0.22f)),
+            .background(if (on) CalendarLook.Good else CalendarLook.OnImage.copy(alpha = 0.22f)),
         contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart
-    ) { Box(Modifier.padding(2.dp).size(15.dp).clip(RoundedCornerShape(50)).background(Color.White)) }
+    ) { Box(Modifier.padding(2.dp).size(15.dp).clip(RoundedCornerShape(50)).background(CalendarLook.OnImage)) }
 }
 
 /**

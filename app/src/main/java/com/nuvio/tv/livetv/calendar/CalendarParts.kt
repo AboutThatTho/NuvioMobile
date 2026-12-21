@@ -137,14 +137,14 @@ internal fun IconPill(modifier: Modifier = Modifier, onClick: () -> Unit) {
 @Composable
 internal fun TagChip(tag: CalendarTag) {
     val (bg, fg) = when (tag) {
-        CalendarTag.NEW -> LIVE_RED to Color.White
+        CalendarTag.NEW -> LIVE_RED to CalendarLook.OnImage
         // Nuvio's own badge colours (Continue Watching and Nuvio's Calendar).
-        CalendarTag.SERIES_PREMIERE -> com.nuvio.tv.ui.components.CwPremiereBadgeColor to Color.White
-        CalendarTag.SEASON_PREMIERE -> com.nuvio.tv.ui.components.CwNewSeasonBadgeColor to Color.White
-        CalendarTag.SEASON_FINALE, CalendarTag.SERIES_FINALE -> Color(0xFF8A4B12) to Color(0xFFFFE2C7)
-        CalendarTag.AT_HOME -> Color(0xFF1C6B45) to Color(0xFFD6F5E4)
-        CalendarTag.IN_THEATERS, CalendarTag.ON_DISC -> Color(0xFF3A3D48) to Color(0xFFE6E8EE)
-        CalendarTag.ON_TV -> Color(0xFF2B4C8C) to Color(0xFFDCE6FF)
+        CalendarTag.SERIES_PREMIERE -> com.nuvio.tv.ui.components.CwPremiereBadgeColor to CalendarLook.OnImage
+        CalendarTag.SEASON_PREMIERE -> com.nuvio.tv.ui.components.CwNewSeasonBadgeColor to CalendarLook.OnImage
+        CalendarTag.SEASON_FINALE, CalendarTag.SERIES_FINALE -> CalendarLook.Finale to CalendarLook.OnImage
+        CalendarTag.AT_HOME -> CalendarLook.Good to CalendarLook.OnImage
+        CalendarTag.IN_THEATERS, CalendarTag.ON_DISC -> CalendarLook.Release to CalendarLook.ReleaseInk
+        CalendarTag.ON_TV -> CalendarLook.OnTv to CalendarLook.OnImage
     }
     LiveTag(tag.label.uppercase(), bg, fg)
 }

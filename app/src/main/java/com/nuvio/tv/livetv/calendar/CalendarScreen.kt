@@ -62,7 +62,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 /** Band and badge colour for a team the feed gives no colour. */
-internal val NoTeamColor = Color(0xFF3A4150)
+internal val NoTeamColor = CalendarLook.NoTeam
 
 private enum class CalTab { UPCOMING, RECENT, AIRING, FOLLOWING, HIDDEN }
 private enum class CalKind { ALL, SHOWS, MOVIES, SPORTS, ON_TV }

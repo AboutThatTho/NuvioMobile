@@ -193,7 +193,7 @@ private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolea
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 LiveText(e.title, size = CalendarType.Title, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
-                if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
+                if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, CalendarLook.OnImage)
                 else e.tags.firstOrNull()?.let { TagChip(it) }
                 if (st != null && st != CalendarLiveStatus()) LiveBadges(st, compact = true)
             }
@@ -251,12 +251,12 @@ private fun MiniCard(
                 if (art != null) coil3.compose.AsyncImage(model = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
             Row(Modifier.align(Alignment.TopStart).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                LiveTag(cardTime(e, use24h), Color.Black.copy(alpha = 0.78f), Color.White)
-                if (st.recording || st.series) LiveTag("●", LIVE_RED, Color.White)
+                LiveTag(cardTime(e, use24h), CalendarLook.ImageTag, CalendarLook.OnImage)
+                if (st.recording || st.series) LiveTag("●", LIVE_RED, CalendarLook.OnImage)
             }
             val airMs = e.airMs
             if (e.live || (airMs != null && now in airMs until airMs + (e.runtimeMin ?: 30) * 60_000L)) {
-                Box(Modifier.align(Alignment.TopEnd).padding(5.dp)) { LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White) }
+                Box(Modifier.align(Alignment.TopEnd).padding(5.dp)) { LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, CalendarLook.OnImage) }
             }
         }
         LiveText(

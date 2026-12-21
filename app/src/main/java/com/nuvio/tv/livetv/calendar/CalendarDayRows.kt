@@ -248,17 +248,17 @@ private fun WideCard(
                         modifier = Modifier.align(Alignment.Center).size(height * 0.5f))
                 }
                 // A dark edge at the bottom so the name reads on any picture.
-                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.88f))))
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to CalendarLook.Shade.copy(alpha = 0.88f))))
             }
             if (!game) {
                 Row(Modifier.align(Alignment.TopStart).padding(7.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    LiveTag(cardTime(e, use24h), Color.Black.copy(alpha = 0.78f), Color.White)
+                    LiveTag(cardTime(e, use24h), CalendarLook.ImageTag, CalendarLook.OnImage)
                     LiveBadges(st, compact = true)
                 }
                 Box(Modifier.align(Alignment.TopEnd).padding(7.dp)) {
                     when {
-                        onNow -> LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
-                        e.watched -> LiveTag("✓", Color.Black.copy(alpha = 0.78f), Color.White)
+                        onNow -> LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, CalendarLook.OnImage)
+                        e.watched -> LiveTag("✓", CalendarLook.ImageTag, CalendarLook.OnImage)
                         e.tags.isNotEmpty() -> TagChip(e.tags.first())
                         else -> Unit
                     }
@@ -268,12 +268,12 @@ private fun WideCard(
                 Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal = 9.dp, vertical = 7.dp), verticalAlignment = Alignment.Bottom) {
                     LiveText(
                         if (e.kind == CalendarKind.GAME) e.score?.let { "${e.title}  ·  $it" } ?: e.title else e.title.uppercase(),
-                        size = CalendarType.Body, weight = FontWeight.ExtraBold, color = Color.White, shadow = true,
+                        size = CalendarType.Body, weight = FontWeight.ExtraBold, color = CalendarLook.OnImage, shadow = true,
                         modifier = Modifier.weight(1f), marquee = focused
                     )
                     (e.guide?.channelName ?: e.network)?.let {
                         Spacer(Modifier.width(6.dp))
-                        LiveTag(it.take(14), Color.White.copy(alpha = 0.9f), Color(0xFF111111))
+                        LiveTag(it.take(14), CalendarLook.OnImage.copy(alpha = 0.9f), CalendarLook.LightTagInk)
                     }
                 }
             }

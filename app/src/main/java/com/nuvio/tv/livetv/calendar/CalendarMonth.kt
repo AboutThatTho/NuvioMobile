@@ -284,7 +284,7 @@ private fun DayCell(
             Row(Modifier.align(Alignment.TopEnd).padding(top = 3.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 if (inGuide) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).background(theme.Secondary))
                 if (recording) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).background(LIVE_RED))
-                if (reminder) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).border(1.5.dp, Color(0xFFFFD27A), RoundedCornerShape(50)))
+                if (reminder) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).border(1.5.dp, CalendarLook.Reminder, RoundedCornerShape(50)))
             }
             if (entries.isNotEmpty()) ArtStack(entries, Modifier.align(Alignment.BottomStart))
         }
@@ -446,7 +446,7 @@ private fun PanelRow(
                 size = CalendarType.Small, color = theme.TextSecondary, marquee = focused
             )
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
+                if (onNow) LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, CalendarLook.OnImage)
                 e.tags.firstOrNull { it != CalendarTag.ON_TV }?.let { TagChip(it) }
                 (e.guide?.channelName)?.let { LiveTag(stringResource(R.string.iptv_calendar_on_my_tv, it).uppercase().take(26), theme.Secondary.copy(alpha = 0.22f), theme.TextPrimary) }
                 if (st != CalendarLiveStatus()) LiveBadges(st, compact = true)

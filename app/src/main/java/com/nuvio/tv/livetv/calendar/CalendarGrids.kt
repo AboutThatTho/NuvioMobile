@@ -84,7 +84,7 @@ private fun PosterCard(
             if (poster != null) coil3.compose.AsyncImage(model = poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             else LiveText(title, size = CalendarType.Body, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.align(Alignment.Center).padding(8.dp))
             Row(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                corner?.let { LiveTag(it, Color.Black.copy(alpha = 0.78f), Color.White) }
+                corner?.let { LiveTag(it, CalendarLook.ImageTag, CalendarLook.OnImage) }
                 Spacer(Modifier.weight(1f))
                 if (bell) Box(Modifier.size(20.dp).clip(RoundedCornerShape(50)).background(NuvioTheme.colors.Secondary), contentAlignment = Alignment.Center) {
                     androidx.tv.material3.Icon(Icons.Default.Notifications, contentDescription = stringResource(R.string.iptv_cx_bell_on), tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(12.dp))
