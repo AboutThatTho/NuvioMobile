@@ -227,6 +227,16 @@ class LauncherHost(
     /** What a mapped button asks the launcher to do while it is in front. */
     private val foregroundButtonHandler = object : ForegroundButtonActionHandler {
         override fun onExecuteAction(action: ButtonAction): Boolean = executeForegroundButtonAction(action)
+
+        /**
+         * A plain Back press on a Back button that also has a long or double press mapped: the press was held to see
+         * which it was, so it's this app's own Back now. Without this it went to the accessibility service's global
+         * Back, which does nothing while that service is off, so single Back stopped working.
+         */
+        override fun onPassthroughBack(): Boolean {
+            activity.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+            return true
+        }
     }
 
     private fun openMappedRoute(route: String) {
