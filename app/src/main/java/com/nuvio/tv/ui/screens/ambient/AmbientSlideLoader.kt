@@ -14,6 +14,7 @@ import com.nuvio.tv.domain.model.skipStep
 import com.nuvio.tv.domain.model.supportsExtra
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
+import com.nuvio.tv.ui.screens.home.extractYear
 import com.nuvio.tv.ui.screens.home.shouldShowOnHome
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -52,14 +53,16 @@ class AmbientSlideLoader @Inject constructor(
         val hideUnreleased = layoutPreferenceDataStore.hideUnreleasedContent.first()
 
         val rows = chosen.map { entry -> async { fetchItems(entry, hideUnreleased) } }.awaitAll()
-        val items = rows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
+        val items = rows.interleave().distinctBy { it.slideKey() }.take(MAX_SLIDES)
+        val catalogNames = HashMap<String, String>()
+        rows.forEachIndexed { i, row -> row.forEach { catalogNames.putIfAbsent(it.slideKey(), chosen[i].catalog.name) } }
 
         val tmdbSettings = tmdbSettingsDataStore.settings.value
         val useTmdb = tmdbSettings.enabled &&
             (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
         val enriched = if (useTmdb) metaPreviewEnricher.enrich(items, tmdbSettings) else items
 
-        enriched.mapNotNull { it.toSlide() }.shuffled()
+        enriched.mapNotNull { it.toSlide(catalogNames[it.slideKey()]) }.shuffled()
     }
 
     private suspend fun fetchItems(entry: AmbientCatalog, hideUnreleased: Boolean): List<MetaPreview> {
@@ -84,19 +87,23 @@ class AmbientSlideLoader @Inject constructor(
         return (0 until longest).flatMap { index -> mapNotNull { it.getOrNull(index) } }
     }
 
-    private fun MetaPreview.toSlide(): AmbientSlide? {
+    private fun MetaPreview.slideKey() = "$apiType:$id"
+
+    private fun MetaPreview.toSlide(catalogName: String?): AmbientSlide? {
         val backdrop = background?.takeIf { it.isNotBlank() }
             ?: landscapePoster?.takeIf { it.isNotBlank() }
             ?: return null
         return AmbientSlide(
-            id = "$apiType:$id",
+            id = slideKey(),
             title = name,
             backdropUrl = backdrop,
             logoUrl = logo?.takeIf { it.isNotBlank() },
             genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) },
             itemId = id,
             apiType = apiType,
-            rating = imdbRating?.let { String.format("%.1f", it) }
+            rating = imdbRating?.let { String.format("%.1f", it) },
+            year = extractYear(releaseInfo),
+            catalogName = catalogName?.takeIf { it.isNotBlank() }
         )
     }
 }

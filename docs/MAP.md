@@ -275,7 +275,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
 - `LauncherNavEffects.kt`: LauncherNavEffects()
-- `LauncherNuvioFixes.kt`: rememberMusicActive(), liveTvOnTopRow()
+- `LauncherNuvioFixes.kt`: rememberMusicActive()
 - `LauncherSectionBack.kt`: LauncherSectionBack()
 - `LauncherSidebarAppMenu.kt`: LauncherSidebarAppMenuRequest, LauncherSidebarAppMenu()
 - `OneTubeAutoSignIn.kt`: OneTubeAutoSignIn(), OneTubeAutoSignInState
@@ -333,6 +333,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeAppRows.kt`: HomeAppRowActions, NuTubeHomeRows, nuTubeHomeCards()
 - `HomeMusicRows.kt`: MusicHomeFeed, musicRowCards(), playMusicCard()
 - `HomeRowDesc.kt`: homeRowDesc()
+- `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost(), drawerPush()
 - `SportsRowMix.kt`: SportsRowSource, SportsRowMixDialog()
 
 ## tv/livetv/lists
@@ -626,8 +627,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
-- `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
-- `HeroLandingSlides.kt`: HeroLandingSlides()
+- `HeroLanding.kt`: HERO_PEEK_FRACTION, HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
+- `HeroLandingArt.kt`: isLightHeroDevice(), heroPictureRequest(), HeroLandingArt(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
+- `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), heroGlowPixels(), bakeHeroFade(), bakeHeroGlow(), +3
+- `HeroLandingSlides.kt`: HeroLandingSlides(), heroMetaLine()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
 - `HomeCatalogPrefetcher.kt`: HOME_EAGER_CATALOG_COUNT, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
 - `HomeMusicPill.kt`: HomeMusicPill()
@@ -1042,6 +1045,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LiveTvPrivatePlaylistsTest.kt`: LiveTvPrivatePlaylistsTest
 
+## app/src/test/java/com/nuvio/tv/livetv/home
+
+- `LiveTvHomeDrawerTest.kt`: LiveTvHomeDrawerTest
+
 ## app/src/test/java/com/nuvio/tv/livetv/lists
 
 - `ListChannelModelsTest.kt`: ListChannelModelsTest
@@ -1085,6 +1092,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `HeroLandingTest.kt`: HeroLandingTest
 - `HomeCatalogVisibilityTest.kt`: HomeCatalogVisibilityTest
 - `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest
 - `HomeSmoothnessStartupTest.kt`: HomeSmoothnessStartupTest
@@ -2290,7 +2298,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvHomeItemMenu.kt`
 - `LiveTvHomeLinks.kt`
 - `LiveTvHomeProvider.kt`
-- `LiveTvHomeRow.kt`: LiveTvHomeActions, LocalLiveTvHomeActions, rememberLiveTvHomeRowPosition(), LiveTvHomeReveal, upOpensLiveTvRow(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeRow(), LiveTvHomeFocus, LocalLiveTvPageListState, +2
+- `LiveTvHomeRow.kt`: LiveTvHomeActions, LocalLiveTvHomeActions, rememberLiveTvHomeRowOn(), LiveTvHomeFocus, LiveTvHomeRow()
 - `LiveTvHomeRowViewModel.kt`: LiveTvHomeRowViewModel
 - `LiveTvLauncherRows.kt`: LiveTvLauncherRows, LauncherRowsReceiver
 - `LiveTvTonightScreen.kt`

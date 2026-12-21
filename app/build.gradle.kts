@@ -760,6 +760,8 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.conscrypt:conscrypt-openjdk-uber:2.5.2")
     testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4) // Remote-key tests of Compose screens, under Robolectric
     // Robolectric's newer BOM conflicts with the app's strict crypto pin. Keep test
     // providers aligned with the runtime we ship, including bcutil/bcpkix.
     testImplementation(enforcedPlatform("org.bouncycastle:bc-jdk18on-bom:${libs.versions.bouncycastle.get()}"))

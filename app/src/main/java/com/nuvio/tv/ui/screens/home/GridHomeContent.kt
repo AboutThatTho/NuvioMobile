@@ -1,6 +1,11 @@
 package com.nuvio.tv.ui.screens.home
 
-import com.nuvio.tv.livetv.home.upOpensLiveTvRow
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
+import com.nuvio.tv.livetv.home.LiveTvHomeRow
+import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
+import com.nuvio.tv.livetv.home.rememberLiveTvHomeRowOn
+import com.nuvio.tv.livetv.home.upOpensLiveTvDrawer
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -130,8 +135,8 @@ fun GridHomeContent(
      */
     stickyTitle: String? = null
 ) {
-    // Where the Live TV row goes (null = hidden).
-    val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
+    // The Live TV row is a drawer over the page's first row (LiveTvHomeDrawer.kt).
+    val liveTvRowOn = rememberLiveTvHomeRowOn()
     val gridState = rememberLazyGridState(
         initialFirstVisibleItemIndex = gridFocusState.verticalScrollIndex,
         initialFirstVisibleItemScrollOffset = gridFocusState.verticalScrollOffset
@@ -532,7 +537,7 @@ fun GridHomeContent(
                             cwPendingScrollToStart.intValue = 0
                         }
                     }
-                    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvRowAbove == true && !cwPlaced)) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && !cwPlaced)) {
                     GridContinueWatchingSection(
                         modifier = Modifier.fillMaxWidth(),
                         fullWidth = gridWidth,
@@ -663,15 +668,44 @@ fun GridHomeContent(
                         posterCardHeight = posterCardStyle.height
                     )
         }
+        val firstRowIndex = preItems.size // the grid's item under the drawer: the first one after the hero
+        // The first poster row's own first card (there may be a heading over it), for when no full-width row is on top.
+        val firstCardKey = remember(trimmedPostItems) {
+            trimmedPostItems.firstOrNull { it.first !is GridItem.SectionDivider && it.first !is GridItem.CollectionHeader }
+                ?.takeIf { it.first is GridItem.Content || it.first is GridItem.SeeAll || it.first is GridItem.CollectionFolder }?.second
+        }
+        val topSectionShown = hasContinueWatching || (showUpcoming && !upcomingPlaced)
+        LiveTvHomeDrawerHost(
+            enabled = liveTvRowOn,
+            anchorTop = {
+                val info = gridState.layoutInfo
+                info.visibleItemsInfo.firstOrNull { it.index == firstRowIndex }?.let { it.offset.y - info.viewportStartOffset }
+            },
+            rowAbove = { hasHero },
+            focusRows = { contentFocusRequester.tryRequestFocus() },
+            modifier = Modifier.fillMaxSize().onFocusChanged { contentHasFocus.value = it.hasFocus },
+            row = {
+                LiveTvHomeRow(
+                    startPadding = NuvioTheme.spacing.xxxl,
+                    titleStyle = MaterialTheme.typography.headlineMedium,
+                    topGap = 0.dp,
+                    titleGap = NuvioTheme.spacing.lg,
+                    bottomGap = NuvioTheme.spacing.lg
+                )
+            }
+        ) { drawerModifier ->
         LazyVerticalGrid(
             state = gridState,
             columns = GridCells.Adaptive(minSize = gridColumnMinSize),
-            modifier = Modifier
+            modifier = drawerModifier
                 .fillMaxSize()
-                // Fork: the Live TV row closing: the page glides up into its space (as Modern).
-                .graphicsLayer { translationY = com.nuvio.tv.livetv.home.LiveTvRowSlide.offset() }
-                .onFocusChanged {
-                    contentHasFocus.value = it.hasFocus
+                // Up from a card in the first poster row (the full-width rows above have their own).
+                .upOpensLiveTvDrawer {
+                    liveTvRowOn && !topSectionShown && firstCardKey != null && activeCwRowKey.value == null && run {
+                        val cards = gridState.layoutInfo.visibleItemsInfo
+                        val focusedRow = cards.firstOrNull { it.key == lastFocusedGridItemKey.value }?.row
+                        focusedRow != null && focusedRow == cards.firstOrNull { it.key == firstCardKey }?.row
+                    }
                 }
                 .focusRequester(contentFocusRequester)
                 .focusRestorer {
@@ -763,36 +797,23 @@ fun GridHomeContent(
             }
 
             // Emit Continue Watching as a dedicated item
-            // The Live TV row, above Continue watching (when set so).
-            if (liveTvRowAbove == true) item(key = "live_tv_home_above", span = { GridItemSpan(maxLineSpan) }, contentType = "live_tv_home") {
-                // Fork: closes as in Modern, the page gliding up (LocalLiveTvRowGlides, LiveTvHomeRow.kt).
-                androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvRowGlides provides true) {
-                    com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
-                }
-            }
-            // Fork: Up on the row right under the tucked-away Live TV row opens it (upOpensLiveTvRow, LiveTvHomeRow.kt).
-            val cwUnderLiveTv = liveTvRowAbove == true && continueWatchingItems.isNotEmpty() && !cwPlaced
             if (continueWatchingItems.isNotEmpty() && !cwPlaced) {
                 item(key = "continue_watching", span = { GridItemSpan(maxLineSpan) }, contentType = "continue_watching") {
-                    androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(cwUnderLiveTv)) { cwSection() }
+                    androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { liveTvRowOn }) { cwSection() }
                 }
             }
 
             // Videos started on the YouTube page, in their own row.
             if (showYouTubeCw && !youTubePlaced) {
                 item(key = "youtube_continue_watching", span = { GridItemSpan(maxLineSpan) }, contentType = "youtube_continue_watching") {
-                    androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(liveTvRowAbove == true && !cwUnderLiveTv)) { youTubeSection() }
+                    androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { liveTvRowOn && (continueWatchingItems.isEmpty() || cwPlaced) }) { youTubeSection() }
                 }
             }
 
             // Emit Upcoming section if SPLIT_UPCOMING mode has upcoming items
-            // The Live TV row, below Continue watching (the default).
-            if (liveTvRowAbove == false) item(key = "live_tv_home_below", span = { GridItemSpan(maxLineSpan) }, contentType = "live_tv_home") {
-                com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
-            }
             if (showUpcoming && !upcomingPlaced) {
                 item(key = "upcoming_section", span = { GridItemSpan(maxLineSpan) }, contentType = "upcoming_section") {
-                    upcomingSection()
+                    androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { liveTvRowOn && !hasContinueWatching }) { upcomingSection() }
                 }
             }
 
@@ -822,6 +843,10 @@ fun GridHomeContent(
                         }
                     }
                 ) { (gridItem, itemKey) ->
+                // A full-width row that is the page's first: Up from it opens the Live TV drawer.
+                val topRowModifier = Modifier.upOpensLiveTvDrawer {
+                    liveTvRowOn && !topSectionShown && itemKey == trimmedPostItems.first().second
+                }
                 when (gridItem) {
                         is GridItem.Hero -> {
                             HeroCarousel(
@@ -961,14 +986,16 @@ fun GridHomeContent(
                         SectionDivider(catalogName = gridItem.title)
                     }
 
-                    is GridItem.Placed -> when (gridItem.key) {
-                        MODERN_CONTINUE_WATCHING_ROW_KEY -> cwSection()
-                        MODERN_YOUTUBE_ROW_KEY -> youTubeSection()
-                        MODERN_UPCOMING_ROW_KEY -> upcomingSection()
-                        else -> Unit
+                    is GridItem.Placed -> androidx.compose.foundation.layout.Box(topRowModifier) {
+                        when (gridItem.key) {
+                            MODERN_CONTINUE_WATCHING_ROW_KEY -> cwSection()
+                            MODERN_YOUTUBE_ROW_KEY -> youTubeSection()
+                            MODERN_UPCOMING_ROW_KEY -> upcomingSection()
+                            else -> Unit
+                        }
                     }
 
-                    is GridItem.InstalledAppsRow -> {
+                    is GridItem.InstalledAppsRow -> androidx.compose.foundation.layout.Box(topRowModifier) {
                         // The installed apps, placed like any other row; landscape or portrait by its own setting.
                         val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
                         com.nuvio.tv.ui.components.InstalledAppsHomeRow(
@@ -980,7 +1007,7 @@ fun GridHomeContent(
                         )
                     }
                     // A Live TV or Sports row across the grid, sized like its posters.
-                    is GridItem.LiveRow -> {
+                    is GridItem.LiveRow -> androidx.compose.foundation.layout.Box(topRowModifier) {
                         com.nuvio.tv.livetv.home.HomeLiveRowSection(
                             rowKey = gridItem.key,
                             style = com.nuvio.tv.livetv.home.HomeLiveRowStyle.fromPoster(
@@ -1017,6 +1044,7 @@ fun GridHomeContent(
             }
 
         } // end LazyVerticalGrid
+        } // end LiveTvHomeDrawerHost
         } // end BoxWithConstraints
 
         // Sticky header overlay

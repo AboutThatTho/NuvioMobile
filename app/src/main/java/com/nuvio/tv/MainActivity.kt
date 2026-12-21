@@ -1382,7 +1382,7 @@ open class MainActivity : ComponentActivity() {
                     )
                     // The Live TV row on Home lets Up through to the banner while it shows.
                     LaunchedEffect(updateBannerState.showBanner, updateBannerState.update != null) {
-                        com.nuvio.tv.livetv.home.LiveTvHomeReveal.updateBannerShown.value =
+                        com.nuvio.tv.livetv.home.LiveTvHomeDrawer.updateBannerShown =
                             updateBannerState.showBanner && updateBannerState.update != null
                     }
 

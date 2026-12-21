@@ -72,7 +72,9 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.tryRequestFocus
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -100,6 +102,10 @@ object HomeTopBarFocus {
     internal var attached by mutableStateOf(false)
     /** Where Down from the bar goes when the layout's hero sits under it (set by [downFromHomeTopBar]). */
     internal var below by mutableStateOf<FocusRequester?>(null)
+
+    /** Down from the bar: the Live TV row if it was left open, the full-screen hero, or [below]. */
+    internal fun leaveDownward(): Boolean =
+        LiveTvHomeDrawer.focusIfOpen() || HeroLanding.focusHero() || below?.tryRequestFocus() == true
 }
 
 /**
@@ -212,10 +218,7 @@ fun HomeTopBarHeader(
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
             .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)
-                val below = HomeTopBarFocus.below
-                if (below != null && event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
-                    runCatching { below.requestFocus() }.isSuccess
-                } else false
+                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward()
             }
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically,

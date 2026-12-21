@@ -49,7 +49,7 @@ class LiveTvHomeRowViewModel @Inject constructor(
     @Suppress("unused") private val hooks: com.nuvio.tv.livetv.player.LiveTvPlayerHooks
 ) : ViewModel() {
 
-    private val settings: StateFlow<LiveTvSettings> = prefs.settings
+    val settings: StateFlow<LiveTvSettings> = prefs.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, LiveTvSettings())
     private val userState: StateFlow<LiveUserState> = prefs.userState
         .stateIn(viewModelScope, SharingStarted.Eagerly, LiveUserState())

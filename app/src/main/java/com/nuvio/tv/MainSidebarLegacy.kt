@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
@@ -179,11 +180,7 @@ internal fun LegacySidebarScaffold(
         }
     }
 
-    // Back from the menu to Home, the Live TV row gets the highlight back only if
-    // it had it when the menu opened (otherwise Nuvio returns to the row you were on).
     LaunchedEffect(drawerState.currentValue) {
-        if (drawerState.currentValue == DrawerValue.Open) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuOpened()
-        else if (currentRoute == Screen.Home.route) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuClosed()
         onSidebarExpandedChange(drawerState.currentValue == DrawerValue.Open)
     }
 
@@ -223,7 +220,8 @@ internal fun LegacySidebarScaffold(
             return@LaunchedEffect
         }
         repeat(2) { withFrameNanos { } }
-        runCatching { contentFocusRequester.requestFocus() }
+        // Opened from Home's Live TV row: back to it, else to the row the page was on.
+        if (!LiveTvHomeDrawer.focusIfOpen()) runCatching { contentFocusRequester.requestFocus() }
         pendingContentFocusTransfer = false
     }
 

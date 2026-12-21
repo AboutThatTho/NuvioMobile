@@ -6,9 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,6 +22,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -31,18 +30,19 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.LocalContentFocusRequester
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.tryRequestFocus
 
-/** How much of the screen's bottom the rows keep while the hero covers the page. */
-private const val PEEK_FRACTION = 0.24f
+/** How much of the screen's bottom the rows keep while the hero covers the page: its text stays clear of that. */
+internal const val HERO_PEEK_FRACTION = 0.24f
 
 /** How far (of the screen height) the rows are pushed down while the hero shows; the hero moves the same distance. */
 private const val ROWS_SHIFT_FRACTION = 0.31f
-
-/** The hero's art runs this far (of the screen height) down behind the first row, fading to the background there. */
-private const val HERO_OVERLAP_FRACTION = 0.08f
 private const val SLIDE_MS = 450
 
 /**
@@ -59,11 +59,11 @@ object HeroLanding {
     internal var covering by androidx.compose.runtime.mutableStateOf(false)
 
     /** Moves the highlight onto the hero. True when it took it. */
-    fun focusHero(): Boolean = attached && requester.tryRequestFocus()
+    fun focusHero(): Boolean = (attached && requester.tryRequestFocus()).also { if (it) LiveTvHomeDrawer.close() }
 }
 
 /**
- * Modern Home with a full-screen hero on top (Settings › Layout › Hero Landing). Home lands on the hero; only the
+ * Modern Home with a full-screen hero on top (Settings › Layout › Full Hero Carousel). Home lands on the hero; only the
  * top of the first row shows at the bottom. Down slides the rows up over the hero, Up from the first row slides
  * them back down. Up from the hero reaches the top bar (the gear).
  *
@@ -95,7 +95,14 @@ internal fun HeroLandingHost(
         viewModel.landing = landing
         viewModel.slideIndex = slideIndex
     }
+    // The last page change was the remote's: the carousel then waits longer before it moves on by itself.
+    var pagedByHand by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
+    // The rows' own way in, straight to the row Home was left on (never the Live TV row above it).
+    val rowsRequester = LocalContentFocusRequester.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val nextKey = if (rtl) Key.DirectionLeft else Key.DirectionRight
+    val previousKey = if (rtl) Key.DirectionRight else Key.DirectionLeft
 
     LaunchedEffect(enabled) { if (enabled) viewModel.refreshIfStale() }
 
@@ -148,12 +155,12 @@ internal fun HeroLandingHost(
             Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .fillMaxWidth()
-                    .fillMaxHeight(1f - PEEK_FRACTION + HERO_OVERLAP_FRACTION)
+                    .fillMaxSize()
                     .graphicsLayer {
-                        // Moves with the rows (one page): the hero's bottom edge stays on the rows' top edge.
-                        translationY = -progress * size.height * (ROWS_SHIFT_FRACTION / (1f - PEEK_FRACTION + HERO_OVERLAP_FRACTION))
+                        // Moves with the rows, as one page. Fading each part by itself saves a full-screen buffer.
+                        translationY = -progress * size.height * ROWS_SHIFT_FRACTION
                         alpha = 1f - progress
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
                     }
                     .focusRequester(HeroLanding.requester)
                     .onFocusChanged {
@@ -171,11 +178,12 @@ internal fun HeroLandingHost(
                                 true
                             }
                             event.type != KeyEventType.KeyDown -> false
-                            // Right only (wraps); Left is left for the side menu.
-                            event.key == Key.DirectionRight -> { slideIndex = (slideIndex + 1) % slides.size; true }
+                            // Like a row of cards: on (and round again), back, and from the first out to the side menu.
+                            event.key == nextKey -> { slideIndex = (slideIndex + 1) % slides.size; pagedByHand = true; true }
+                            event.key == previousKey && slideIndex > 0 -> { slideIndex--; pagedByHand = true; true }
                             event.key == Key.DirectionDown -> {
                                 downIntent = true
-                                if (!focusManager.moveFocus(FocusDirection.Down)) downIntent = false
+                                if (!rowsRequester.tryRequestFocus() && !focusManager.moveFocus(FocusDirection.Down)) downIntent = false
                                 true
                             }
                             else -> false
@@ -190,8 +198,9 @@ internal fun HeroLandingHost(
                 HeroLandingSlides(
                     slides = slides,
                     index = slideIndex.coerceIn(0, slides.lastIndex),
-                    onIndexChange = { slideIndex = it },
-                    advancing = showLanding,
+                    onAdvance = { slideIndex = (slideIndex + 1) % slides.size; pagedByHand = false },
+                    pagedByHand = pagedByHand,
+                    visible = showLanding,
                     focused = heroFocused
                 )
             }

@@ -106,7 +106,8 @@ class CatalogOrderViewModelTest {
             homeLiveRows = mockk(relaxed = true) {
                 every { rows } returns MutableStateFlow(emptyList())
                 every { names } returns MutableStateFlow(emptyMap())
-            }
+            },
+            appContext = mockk(relaxed = true)
         )
         return Harness(vm, layoutPrefs, syncService, diskOrderFlow, followFlow)
     }

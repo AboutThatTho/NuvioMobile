@@ -8,6 +8,7 @@ import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
@@ -29,7 +30,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
@@ -54,7 +54,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.ui.ExperimentalComposeUiApi
 import coil3.imageLoader
 import coil3.request.ImageRequest
@@ -62,11 +64,17 @@ import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.isPlaceholder
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
+import com.nuvio.tv.livetv.home.LiveTvHomeRow
+import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
+import com.nuvio.tv.livetv.home.rememberLiveTvHomeRowOn
 import com.nuvio.tv.ui.util.StableList
 import com.nuvio.tv.ui.util.StableMap
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import com.nuvio.tv.ui.util.recompositionHighlighter
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
@@ -157,8 +165,10 @@ internal fun ModernHomeRowsList(
     blockLeftOnFirstExpandedItem: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    // Where the Live TV row goes (null = hidden).
-    val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
+    // The Live TV row is a drawer over the row it belongs to: Continue Watching, or the first row without it.
+    val liveTvRowOn = rememberLiveTvHomeRowOn()
+    val liveTvAnchorIndex = carouselRows.list.indexOfFirst { it.key == MODERN_CONTINUE_WATCHING_ROW_KEY }.coerceAtLeast(0)
+    val liveTvAnchorKey = carouselRows.list.getOrNull(liveTvAnchorIndex)?.key
     // Unwrap StableRef wrappers for internal use (not passed to child composables)
     val focusedItemByRowMap = focusedItemByRow.value
     val rowListStatesMap = rowListStates.value
@@ -295,68 +305,55 @@ internal fun ModernHomeRowsList(
         LocalFastScrollActive provides isFastScrolling,
         LocalVerticalRowsScrolling provides isVerticalRowsScrollingState
     ) {
-        LazyColumn(
-            state = verticalRowListState,
+        LiveTvHomeDrawerHost(
+            enabled = liveTvRowOn,
+            anchorTop = {
+                val info = verticalRowListState.layoutInfo
+                info.visibleItemsInfo.firstOrNull { it.index == liveTvAnchorIndex }?.let { it.offset - info.viewportStartOffset }
+            },
+            rowAbove = { liveTvAnchorIndex > 0 },
+            focusRows = { contentFocusRequester.tryRequestFocus() },
             modifier = modifier
                 .fillMaxWidth()
+                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxHeight() else Modifier.height(rowsViewportHeight)), // Fork
+            row = {
+                LiveTvHomeRow(
+                    startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp),
+                    titleStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    topGap = 6.dp,
+                    titleGap = 14.dp, // rowTitleBottom
+                    bottomGap = NuvioTheme.spacing.xl
+                )
+            }
+        ) { drawerModifier ->
+        LazyColumn(
+            state = verticalRowListState,
+            modifier = drawerModifier
+                .fillMaxSize()
                 .recompositionHighlighter()
-                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxHeight() else Modifier.height(rowsViewportHeight)) // Fork
                 .padding(bottom = catalogBottomPadding)
-                .clipToBounds()
-                // The Live TV row above Continue Watching closing: the rows glide up into its space.
-                .graphicsLayer { translationY = com.nuvio.tv.livetv.home.LiveTvRowSlide.offset() }
                 .focusRequester(contentFocusRequester)
+                .downFromHomeTopBar()
                 .focusProperties {
                     onEnter = {
                         focusRestorerRequester().takeIf { it != FocusRequester.Default }?.requestFocus()
                     }
                 }
                 .onPreviewKeyEvent { event ->
-                    // The Live TV row has the highlight: its own keys (Up leaves it for the top bar and keeps it open).
-                    // Handling Up here as well moved the highlight without the row knowing, so it closed.
-                    if (com.nuvio.tv.livetv.home.LiveTvHomeFocus.rowHasFocus) return@onPreviewKeyEvent false
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
-                    // The Live TV Favorites row is tucked above the first carousel row.
-                    val liveTvOnTop = com.nuvio.tv.launcher.liveTvOnTopRow(liveTvRowAbove, carouselRows.list.map { it.key }) // Launcher
-                    val liveTvAbove = liveTvOnTop &&
-                        com.nuvio.tv.livetv.home.LiveTvHomeReveal.available.value
-                    // Hero Landing: Up from the top row goes back to the full-screen hero (the Live TV row, if there
-                    // is one, has had its turn first: it is above this row and Up from it comes here too).
-                    if (event.type == KeyEventType.KeyDown &&
-                        event.key == Key.DirectionUp &&
-                        activeRowKey.value == firstRowKey &&
-                        !liveTvAbove &&
-                        HeroLanding.focusHero()
-                    ) return@onPreviewKeyEvent true
-                    // Not when the Live TV row is waiting above the top row (with no
-                    // Continue watching, the top row is a catalog whose card expands, and this
-                    // swallowed Up, so the Live TV row could never be opened).
-                    if (event.type == KeyEventType.KeyDown &&
-                        event.key == Key.DirectionUp &&
-                        effectiveExpandEnabled &&
-                        expandedCatalogFocusKey.value != null &&
-                        activeRowKey.value == firstRowKey &&
-                        !liveTvAbove
-                    ) return@onPreviewKeyEvent true
-                    // Up from the top row opens a Live TV row tucked away above it, so it is
-                    // checked after everything above.
-                    //
-                    // It used to swallow the press whenever there was a Live TV row above, unless
-                    // the row had already reported itself "available" — which it does from its own
-                    // composition, later than the first Up. In that window Up went elsewhere
-                    // instead of opening the tucked-away row.
-                    //
-                    // Now the reveal target is asked to take the highlight: if it does, it gets the
-                    // press and this returns false.
-                    if (event.type == KeyEventType.KeyDown &&
-                        event.key == Key.DirectionUp &&
-                        activeRowKey.value == firstRowKey
-                    ) {
-                        // Open the Live TV row directly; a plain "move Up" can reach the launcher's
-                        // top-right buttons instead when the row's reveal spot is out of reach.
-                        if (liveTvOnTop && com.nuvio.tv.livetv.home.LiveTvHomeReveal.revealFromBelow()) {
+                    if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionUp) {
+                        // One way up: the Live TV row, then the full-screen hero, then the top bar.
+                        if (liveTvRowOn && activeRowKey.value == liveTvAnchorKey && LiveTvHomeDrawer.openFromBelow()) {
                             return@onPreviewKeyEvent true
+                        }
+                        if (activeRowKey.value == firstRowKey) {
+                            if (HeroLanding.focusHero()) return@onPreviewKeyEvent true
+                            // An open card (its trailer playing) would swallow Up, leaving the top bar out of reach.
+                            if (effectiveExpandEnabled && expandedCatalogFocusKey.value != null) {
+                                if (HomeTopBarFocus.attached) HomeTopBarFocus.requester.tryRequestFocus()
+                                return@onPreviewKeyEvent true
+                            }
                         }
                     }
                     if (event.type == KeyEventType.KeyDown &&
@@ -443,11 +440,6 @@ internal fun ModernHomeRowsList(
                     }
                 }
             ) { rowIndex, row ->
-                // The Live TV row sits with Continue watching (above or below it),
-                // or above the first row when there's no Continue watching.
-                val hasContinueWatching = carouselRows.list.any { it.key == MODERN_CONTINUE_WATCHING_ROW_KEY }
-                val liveTvHere = liveTvRowAbove != null &&
-                    (if (hasContinueWatching) row.key == MODERN_CONTINUE_WATCHING_ROW_KEY else rowIndex == 0)
                 val stableOnContinueWatchingOptions = remember(onContinueWatchingOptions) {
                     { item: ContinueWatchingItem -> onContinueWatchingOptions(item) }
                 }
@@ -521,14 +513,7 @@ internal fun ModernHomeRowsList(
                             compositingStrategy = CompositingStrategy.ModulateAlpha
                         }
                 ) {
-                androidx.compose.foundation.layout.Column {
-                if (liveTvHere && (liveTvRowAbove == true || !hasContinueWatching)) {
-                    // The page's list: closing the row gives its height back without the rows below jumping.
-                    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvPageListState provides verticalRowListState) {
-                    com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = liveTvRowAbove == true, startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp), titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
-                    }
-                }
-                androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvHere && liveTvRowAbove == true)) {
+                CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && rowIndex == liveTvAnchorIndex)) {
                 // A Live TV or Sports row, sized like this layout's cards.
                 if (com.nuvio.tv.livetv.home.isLiveHomeRowKey(row.key)) {
                     com.nuvio.tv.livetv.home.HomeLiveRowSection(
@@ -610,15 +595,9 @@ internal fun ModernHomeRowsList(
                     }
                 )
                 }
-                if (liveTvHere && liveTvRowAbove == false && hasContinueWatching) {
-                    // The page's list: closing the row gives its height back without the rows below jumping.
-                    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvPageListState provides verticalRowListState) {
-                    com.nuvio.tv.livetv.home.LiveTvHomeRow(hideUnlessFocused = true, above = false, startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp), titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
-                    }
-                }
-                }
                 }
             }
         }
+        } // LiveTvHomeDrawerHost
     }
 }

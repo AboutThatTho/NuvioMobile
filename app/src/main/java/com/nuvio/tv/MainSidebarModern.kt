@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -274,11 +275,7 @@ internal fun ModernSidebarScaffold(
     val sidebarIconScale = 1f
     val sidebarDeflateOffsetY = NuvioTheme.spacing.none
 
-    // Back from the sidebar to Home, the Live TV row gets the highlight back only if
-    // it had it when the sidebar opened (otherwise Nuvio returns to the row you were on).
     LaunchedEffect(isSidebarExpanded) {
-        if (isSidebarExpanded) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuOpened()
-        else if (currentRoute == Screen.Home.route) com.nuvio.tv.livetv.home.LiveTvHomeFocus.menuClosed()
         onSidebarExpandedChange(isSidebarExpanded)
     }
 
@@ -319,7 +316,8 @@ internal fun ModernSidebarScaffold(
             return@LaunchedEffect
         }
         repeat(2) { withFrameNanos { } }
-        runCatching { contentFocusRequester.requestFocus() }
+        // Opened from Home's Live TV row: back to it, else to the row the page was on.
+        if (!LiveTvHomeDrawer.focusIfOpen()) runCatching { contentFocusRequester.requestFocus() }
         pendingContentFocusTransfer = false
     }
 
