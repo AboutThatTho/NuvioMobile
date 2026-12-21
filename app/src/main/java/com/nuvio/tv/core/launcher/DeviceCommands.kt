@@ -65,7 +65,9 @@ object DeviceCommands {
      * has been idle and charging for a while, which on a TV is rare; measured on a TiVo Stream 4K this took the launcher's
      * start from about 2.1 s to 1.1 s. `speed-profile` was faster than `speed` there, and smaller. An update undoes it.
      */
-    fun optimizeSpeed(pkg: String) = "cmd package compile -m speed-profile -f $pkg"
+    // Not forced (-f): Android skips it when the app is already compiled this way, so a TV that is (#111) isn't
+    // recompiled for a minute at every standby.
+    fun optimizeSpeed(pkg: String) = "cmd package compile -m speed-profile $pkg"
     /**
      * Fire TV: alarms fire with no minimum delay, so [FireTvHomeCover] can start the launcher from an alarm the moment
      * Home is pressed (Android holds every other launch for 5 seconds). Android 11 and older read the global setting,

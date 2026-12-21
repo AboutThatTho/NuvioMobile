@@ -229,7 +229,8 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
             else "The commands ran, but this TV didn't confirm the Doze exemption. Some TVs ignore parts of this; the rest still applies."
         }
         DeviceAction.OPTIMIZE_SPEED -> {
-            val result = shell(manager, DeviceCommands.optimizeSpeed(context.packageName))
+            // A compile takes over a minute on a slow TV (TCL G08, #111): 20 s called it failed and it ran again at every standby.
+            val result = shell(manager, DeviceCommands.optimizeSpeed(context.packageName), COMPILE_TIMEOUT_S)
             if (result.contains("Success", ignoreCase = true)) "Done. The app is compiled for speed, so it should start faster. An app update undoes it; this app repeats it after an update on a TV it has been set up on."
             else "The TV did not accept the compile command (${result.trim().take(120).ifEmpty { "no answer" }}). Nothing was changed."
         }
@@ -334,14 +335,14 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
     }
 
     /** Runs a shell command and returns its output, which is often empty. */
-    private fun shell(manager: AbsAdbConnectionManager, command: String): String {
+    private fun shell(manager: AbsAdbConnectionManager, command: String, timeoutS: Long = SHELL_TIMEOUT_S): String {
         // A command the TV never answers must not hold setup forever: give up on it and let the next step run.
         val result = java.util.concurrent.CompletableFuture.supplyAsync({ runShell(manager, command) }, shellExecutor)
         return try {
-            result.get(SHELL_TIMEOUT_S, TimeUnit.SECONDS)
+            result.get(timeoutS, TimeUnit.SECONDS)
         } catch (e: java.util.concurrent.TimeoutException) {
             result.cancel(true)
-            Log.w(TAG, "adb shell $command: no answer in ${SHELL_TIMEOUT_S}s, moving on")
+            Log.w(TAG, "adb shell $command: no answer in ${timeoutS}s, moving on")
             throw IOException("No answer to: $command", e)
         } catch (e: java.util.concurrent.ExecutionException) {
             throw e.cause ?: e
@@ -371,6 +372,8 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         /** How long network debugging's "Allow debugging?" prompt is given to be answered on the remote. */
         const val ALLOW_TIMEOUT_S = 90L
         const val SHELL_TIMEOUT_S = 20L
+        /** The speed-up compile: well over a minute on a slow 32-bit TV. */
+        const val COMPILE_TIMEOUT_S = 5 * 60L
         /** Fire OS refuses the TV's own connection within a moment; a real "Allow?" prompt takes longer. */
         const val SELF_REFUSED_MS = 5_000L
         val shellExecutor: java.util.concurrent.Executor = java.util.concurrent.Executors.newCachedThreadPool()
