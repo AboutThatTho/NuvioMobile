@@ -639,7 +639,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
 - `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
-- `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), upToHomeTopBar(), HomeTopBarHeader(), ScreensaverClock(), topBarTextStyle(), LauncherClockFormat
+- `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), downFromHomeTopBar(), upToHomeTopBar(), HomeTopBarHeader(), ScreensaverClock(), topBarTextStyle(), LauncherClockFormat
 - `HomeTopBarPlayingSlot.kt`: HomeTopBarPlayingSlot()
 - `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
 - `HomeViewModelCwEnrichment.kt`: enrichVisibleContinueWatchingItems(), enrichPremiereNextUpItem(), applyContinueWatchingEnrichmentOverlay(), clearStaleFullyWatchedForAiredNextUp(), hasEpisodeAired()
@@ -2283,7 +2283,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvHomeItemMenu.kt`
 - `LiveTvHomeLinks.kt`
 - `LiveTvHomeProvider.kt`
-- `LiveTvHomeRow.kt`: LiveTvHomeActions, LocalLiveTvHomeActions, rememberLiveTvHomeRowPosition(), LiveTvHomeReveal, LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeRow(), LiveTvHomeFocus, LocalLiveTvPageListState, LiveTvRowSlide
+- `LiveTvHomeRow.kt`: LiveTvHomeActions, LocalLiveTvHomeActions, rememberLiveTvHomeRowPosition(), LiveTvHomeReveal, upOpensLiveTvRow(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeRow(), LiveTvHomeFocus, LocalLiveTvPageListState, +2
 - `LiveTvHomeRowViewModel.kt`: LiveTvHomeRowViewModel
 - `LiveTvLauncherRows.kt`: LiveTvLauncherRows, LauncherRowsReceiver
 - `LiveTvTonightScreen.kt`
