@@ -902,7 +902,9 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.RecordingSettings.route) {
-            com.nuvio.tv.ui.screens.settings.RecordingSettingsScreen()
+            com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = { navController.popBackStack() }) {
+                com.nuvio.tv.ui.screens.settings.RecordingSettingsScreen()
+            }
         }
 
         forkPageComposable(Screen.Calendar.route) {
@@ -1120,6 +1122,10 @@ private fun PlaybackNavHost(
         }
 
         rootComposable(Screen.Settings.route) {
+            // Fork: a profile the primary profile locked needs its PIN first (SettingsLockGate.kt).
+            com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = {
+                if (!navController.popBackStack()) navController.navigate(Screen.Home.route)
+            }) {
             SettingsScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onNavigateToSportsTeams = {
@@ -1143,6 +1149,7 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToWatchParty = { navController.navigate(Screen.WatchParty.createRoute()) }
             )
+            }
         }
 
         composable(
@@ -1220,10 +1227,12 @@ private fun PlaybackNavHost(
         }
 
         composable(Screen.AddonManager.route) {
+            com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = { navController.popBackStack() }) {
             AddonManagerScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onBackPress = { navController.popBackStack() }
             )
+            }
         }
 
         composable(Screen.CatalogOrder.route) {

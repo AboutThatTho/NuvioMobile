@@ -321,6 +321,7 @@ internal fun ProfilePinOverlay(
             state is ProfilePinOverlayState.VerifyCurrentForChange -> stringResource(R.string.profile_pin_overlay_change_verify_heading, state.profile.name)
             state is ProfilePinOverlayState.VerifyCurrentForRemove -> stringResource(R.string.profile_pin_overlay_remove_verify_heading, state.profile.name)
             state is ProfilePinOverlayState.VerifyCurrentForDelete -> stringResource(R.string.profile_pin_overlay_delete_verify_heading, state.profile.name)
+            state is ProfilePinOverlayState.AdminUnlock -> stringResource(R.string.profile_guard_pin_heading, state.profile.name)
             entryStage == ProfilePinEntryStage.Confirm -> stringResource(R.string.profile_pin_overlay_confirm_heading)
             else -> stringResource(R.string.profile_pin_overlay_set_heading, state.profile.name)
         }
@@ -332,6 +333,7 @@ internal fun ProfilePinOverlay(
             state is ProfilePinOverlayState.VerifyCurrentForChange -> stringResource(R.string.profile_pin_overlay_change_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForRemove -> stringResource(R.string.profile_pin_overlay_remove_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForDelete -> stringResource(R.string.profile_pin_overlay_delete_verify_support)
+            state is ProfilePinOverlayState.AdminUnlock -> adminPinSupport(state.purpose)
             entryStage == ProfilePinEntryStage.Confirm -> stringResource(R.string.profile_pin_overlay_confirm_support)
             else -> stringResource(R.string.profile_pin_overlay_set_support)
         }
@@ -392,7 +394,8 @@ internal fun ProfilePinOverlay(
             if (state is ProfilePinOverlayState.Unlock ||
                 state is ProfilePinOverlayState.VerifyCurrentForChange ||
                 state is ProfilePinOverlayState.VerifyCurrentForRemove ||
-                state is ProfilePinOverlayState.VerifyCurrentForDelete
+                state is ProfilePinOverlayState.VerifyCurrentForDelete ||
+                state is ProfilePinOverlayState.AdminUnlock
             ) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
@@ -566,3 +569,12 @@ private fun ProfilePinBoxes(
     }
     }
 }
+
+@Composable
+private fun adminPinSupport(purpose: AdminPinPurpose): String = stringResource(
+    when (purpose) {
+        AdminPinPurpose.AddProfile -> R.string.profile_guard_pin_add_support
+        AdminPinPurpose.Settings -> R.string.profile_guard_pin_settings_support
+        AdminPinPurpose.ChangeLock -> R.string.profile_guard_pin_change_support
+    }
+)
