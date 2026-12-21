@@ -1104,7 +1104,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                         // Grid layout: skip placeholders (grid loads all at once)
                     }
                     is HomeRow.LiveRow -> add(GridItem.LiveRow(homeRow.key, homeRow.title))
-                    is HomeRow.Placed -> Unit // The grid keeps these rows at the top
+                    is HomeRow.Placed -> add(GridItem.Placed(homeRow.key, homeRow.hidden))
                 }
             }
         }.let { replaceGridHeroItemsPipeline(it, baseHeroItems) }

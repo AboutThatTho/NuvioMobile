@@ -236,6 +236,9 @@ sealed class GridItem {
     ) : GridItem()
     @Immutable
     data class InstalledAppsRow(val apps: List<com.nuvio.tv.core.apps.InstalledApp>) : GridItem()
+    /** Continue Watching, nuTube's or Upcoming where it was put in Home Screen Rows (HomePlacedRows.kt). */
+    @Immutable
+    data class Placed(val key: String, val hidden: Boolean) : GridItem()
 
     @Immutable
     data class CollectionFolder(

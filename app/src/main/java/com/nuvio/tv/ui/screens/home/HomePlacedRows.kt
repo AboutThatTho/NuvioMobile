@@ -3,9 +3,9 @@ package com.nuvio.tv.ui.screens.home
 /**
  * Rows Home adds by itself (Continue Watching, nuTube's Continue Watching, Upcoming) can be moved and turned
  * off in Settings › Content & Discovery › Home Screen Rows, like the Apps row. Until one is placed there it
- * stays at the top, as before. A placed one goes in Home's row list as a [HomeRow.Placed] marker, and the
- * Modern layout draws the row there (ModernHomePresentation.kt). Classic keeps them at the top but leaves out
- * one that is turned off; Grid keeps them as they were.
+ * stays at the top, as before. A placed one goes in Home's row list as a [HomeRow.Placed] marker (a
+ * GridItem.Placed for Grid), and every layout draws the row there: ModernHomePresentation.kt,
+ * ClassicHomeContent.kt and GridHomeContent.kt.
  */
 internal val HOME_PLACED_ROW_KEYS = listOf(
     MODERN_CONTINUE_WATCHING_ROW_KEY,

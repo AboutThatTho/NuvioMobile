@@ -2,5 +2,5 @@
 <resources>
     <!-- Home Screen Rows: Continue Watching, nuTube's Continue Watching and Upcoming. Shown as "Continue Watching - Built-in". -->
     <string name="home_placed_row_type">Built-in</string>
-    <string name="home_placed_row_note">Moves on the Modern home layout. Classic and Grid keep it at the top.</string>
+    <string name="home_placed_row_note">Built into Home. Stays at the top until you move it.</string>
 </resources>
