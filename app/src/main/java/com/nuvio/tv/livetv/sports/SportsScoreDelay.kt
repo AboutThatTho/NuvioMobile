@@ -86,7 +86,7 @@ internal class SportsScoreDelay {
 
     companion object {
         /** Choices in Sports settings, in seconds. */
-        val CHOICES = listOf(0, 15, 30, 60, 120, 180, 300)
+        val CHOICES = listOf(0, 15, 30, 45, 60, 120, 180, 300)
 
         fun label(seconds: Int): String = when {
             seconds <= 0 -> sportsText(R.string.sportsui_delay_off)
