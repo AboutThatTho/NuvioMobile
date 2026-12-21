@@ -857,7 +857,6 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
 - `YouTubeContentRegion.kt`: YouTubeContentRegion
 - `YouTubeFeedNavigation.kt`: FeedNavigation, rememberFeedNavigation(), pageNeedsSignIn(), focusSoon(), FeedRowsBack(), FeedGridBack(), feedRowsKeys(), feedRow()
-- `YouTubeFocusBackdrop.kt`: YouTubeFocusBackdrop, YouTubeFocusBackdropLayer()
 - `YouTubeLiveBadge.kt`: YouTubeLiveBadge()
 - `YouTubeMenuWarmup.kt`: MenuWarmup, warmMenu(), takeMenuWarmup()
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
