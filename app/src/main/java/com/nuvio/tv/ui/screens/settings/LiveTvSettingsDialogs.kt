@@ -100,7 +100,9 @@ internal fun PlaylistProfilesDialog(
         subtitle = context.getString(R.string.iptv_settings_show_on_profiles_description, source.name),
         width = 560.dp
     ) {
+        val jumps = com.nuvio.tv.ui.components.rememberLongListJumps() // ▶ to Done, ◀ to the top
         LazyColumn(
+            state = jumps.state,
             modifier = Modifier.heightIn(max = 360.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
         ) {
@@ -111,12 +113,12 @@ internal fun PlaylistProfilesDialog(
                     subtitle = null,
                     checked = shown,
                     onToggle = { onToggle(p.id, !shown) },
-                    modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
+                    modifier = (if (i == 0) Modifier.focusRequester(first) else Modifier).then(jumps.item(first = i == 0))
                 )
             }
         }
         SettingsDialogActionRow {
-            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true)
+            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true, modifier = jumps.actions().then(jumps.leftmostAction()))
         }
     }
 }
@@ -141,7 +143,9 @@ internal fun PlaylistGuidesDialog(
         subtitle = context.getString(R.string.iptv_settings_guides_description, source.name),
         width = 560.dp
     ) {
+        val jumps = com.nuvio.tv.ui.components.rememberLongListJumps() // ▶ to Done, ◀ to the top
         LazyColumn(
+            state = jumps.state,
             modifier = Modifier.heightIn(max = 360.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
         ) {
@@ -151,7 +155,7 @@ internal fun PlaylistGuidesDialog(
                     subtitle = r.subtitle,
                     checked = r.on,
                     onToggle = { if (r.key == null) onOwnGuide(!r.on) else onGuide(r.key, !r.on) },
-                    modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
+                    modifier = (if (i == 0) Modifier.focusRequester(first) else Modifier).then(jumps.item(first = i == 0))
                 )
             }
         }
@@ -164,7 +168,7 @@ internal fun PlaylistGuidesDialog(
             )
         }
         SettingsDialogActionRow {
-            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true)
+            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true, modifier = jumps.actions().then(jumps.leftmostAction()))
         }
     }
 }

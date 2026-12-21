@@ -1072,6 +1072,8 @@ internal fun <T> SettingsMultiChoiceDialog(
     val firstSelectedIndex = options.indexOfFirst { option -> selectedValues.contains(option.value) }
         .let { if (it >= 0) it else 0 }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = firstSelectedIndex)
+    // Fork: ▶ goes to Save, ◀ back to the top (LongListJumps).
+    val jumps = com.nuvio.tv.ui.components.rememberLongListJumps(listState)
 
     LaunchedEffect(firstSelectedIndex) {
         focusRequester.requestFocusAfterFrames()
@@ -1116,6 +1118,7 @@ internal fun <T> SettingsMultiChoiceDialog(
                             modifier = Modifier.mobileTap(onClick = { if (isSelected) selected.remove(option.value) else if (maxSelections == null || selected.size < maxSelections) selected.add(option.value) })
                                 .fillMaxWidth()
                                 .then(if (index == firstSelectedIndex) Modifier.focusRequester(focusRequester) else Modifier)
+                                .then(jumps.item(first = index == 0))
                                 .semantics {
                                     role = Role.Checkbox
                                     toggleableState = if (isSelected) ToggleableState.On else ToggleableState.Off
@@ -1166,7 +1169,8 @@ internal fun <T> SettingsMultiChoiceDialog(
             SettingsDialogActionRow {
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_clear),
-                    onClick = { selected.clear() }
+                    onClick = { selected.clear() },
+                    modifier = jumps.leftmostAction()
                 )
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_save),
@@ -1174,7 +1178,8 @@ internal fun <T> SettingsMultiChoiceDialog(
                         onValuesSelected(if (preserveSelectionOrder) selected.toList()
                             else options.map { it.value }.filter { it in selected })
                     },
-                    primary = true
+                    primary = true,
+                    modifier = jumps.actions()
                 )
             }
         }

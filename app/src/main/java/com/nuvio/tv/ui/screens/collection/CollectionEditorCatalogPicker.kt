@@ -62,6 +62,8 @@ fun CatalogPickerContent(
     val firstCatalogFocusRequester = remember { FocusRequester() }
     val doneButtonFocusRequester = remember { FocusRequester() }
     val pickerListState = rememberLazyListState()
+    // Fork: ▶ goes to Done, ◀ back to the top (LongListJumps).
+    val jumps = com.nuvio.tv.ui.components.rememberLongListJumps(pickerListState, actionsAtTop = true)
 
     LaunchedEffect(Unit) {
         val target = if (catalogs.isNotEmpty()) firstCatalogFocusRequester else doneButtonFocusRequester
@@ -89,6 +91,7 @@ fun CatalogPickerContent(
                 onClick = onBack,
                 modifier = Modifier
                     .focusRequester(doneButtonFocusRequester)
+                    .then(jumps.actions()).then(jumps.leftmostAction())
                     .focusProperties { canFocus = pickerListState.firstVisibleItemIndex == 0 }
                     .blockHorizontalFocus()
             ) { Text(stringResource(R.string.collections_editor_done)) }
@@ -116,6 +119,7 @@ fun CatalogPickerContent(
                         .fillMaxWidth()
                         .blockHorizontalFocus()
                         .then(if (index == 0) Modifier.focusRequester(firstCatalogFocusRequester) else Modifier)
+                        .then(jumps.item(first = index == 0))
                         .semantics {
                             role = Role.Checkbox
                             toggleableState = if (isAdded) ToggleableState.On else ToggleableState.Off
