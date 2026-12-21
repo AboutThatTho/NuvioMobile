@@ -66,7 +66,8 @@ internal object HomeOverridePolicy {
     fun buttonsNeedService(): Boolean? = mappedButtonsNeed
 
     /** True when the override does nothing on this TV. */
-    fun unneeded(context: Context): Boolean = mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context)
+    fun unneeded(context: Context): Boolean =
+        mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context) && !WakeHomeRecovery.enabled(context) // Wake-up Recovery needs it
 
     /**
      * Called when the service connects. Only switches off where the app can switch it back on by itself

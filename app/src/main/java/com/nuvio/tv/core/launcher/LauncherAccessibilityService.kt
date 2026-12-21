@@ -23,6 +23,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     private var recheckPending = false
     /** Fire TV only: covers Amazon's home and launches past Android's 5-second hold (see [FireTvHomeCover]). */
     private var fireCover: FireTvHomeCover? = null
+    /** Wake-up Recovery (TCL): looks after each wake for the TV's own home screen in front (see [WakeHomeRecovery]). */
+    private var wake: WakeHomeRecovery? = null
     private val recheckHome = Runnable {
         recheckPending = false
         if (HomeForegroundDelivery.isResumed) return@Runnable
@@ -57,6 +59,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             info.flags = LauncherKeyFilter.serviceFlags(this)
             serviceInfo = info
             fireCover = FireTvHomeCover.forThisTv(this)?.also { it.attach() }
+            if (fireCover == null) wake = WakeHomeRecovery(this) { launchHome(SystemClock.uptimeMillis()) }.also { it.attach() }
             LauncherSetup.observeNativeHome(this, LauncherSetup.isDefaultHome(this))
             operational.value = true
             LauncherSetup.noteOverrideWasOn(this)
@@ -92,6 +95,7 @@ class LauncherAccessibilityService : AccessibilityService() {
      */
     override fun onKeyEvent(event: KeyEvent): Boolean {
         // Held volume buttons lose their repeats when keys pass through this service: change the volume here.
+        wake?.onKey(event)
         if (LauncherVolumeKeys.handle(this, event)) return true
         if (mappedKeyHandled(event)) return true
         if (AppsKeyStore.matches(this, event.keyCode)) return onAppsKey(event)
@@ -180,6 +184,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
         val className = event.className?.toString() ?: return
+        wake?.onWindow(pkg, className)
         if (pkg == packageName) {
             delivery.onOtherApplicationWindow()
             return
@@ -241,6 +246,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     override fun onUnbind(intent: Intent?): Boolean {
         fireCover?.detach()
         fireCover = null
+        wake?.detach()
+        wake = null
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {
@@ -257,6 +264,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         fireCover?.detach()
         fireCover = null
+        wake?.detach()
+        wake = null
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {
@@ -289,7 +298,9 @@ class LauncherAccessibilityService : AccessibilityService() {
         }
         try {
             if (!HomeForegroundDelivery.deliver(pressedAtMs)) {
-                val intent = Intent(this, MainActivity::class.java).apply {
+                // As a Home start (MAIN + HOME), like Android's own: on a TCL Google TV a plain component start left
+                // Home on screen with the remote dead after standby (Aperture's fix, Dec 20).
+                val intent = Intent(Intent.ACTION_MAIN, null, this, MainActivity::class.java).addCategory(Intent.CATEGORY_HOME).apply {
                     putExtra(LauncherHomeRequest.EXTRA_GO_HOME, true)
                     putExtra(LauncherHomeRequest.EXTRA_HOME_PRESS_UPTIME_MS, pressedAtMs)
                     if (!fromKeyPress) putExtra(StartPageReturn.EXTRA_START_PAGE, true) // Fork: not a Home press

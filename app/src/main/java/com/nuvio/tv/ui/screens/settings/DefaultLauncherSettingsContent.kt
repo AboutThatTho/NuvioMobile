@@ -371,6 +371,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                     }
                 )
             }
+            WakeHomeRecoveryToggle() // Wake-up Recovery (TCL), WakeHomeRecovery.kt
             // The launcher tools that were on the phone page's More options.
             if (selfSetup != null) LauncherDeviceTools(selfSetup)
             if (selfSetup == null) {
