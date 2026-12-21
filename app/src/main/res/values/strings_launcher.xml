@@ -363,6 +363,8 @@
     <string name="apps_row_wallpaper_failed">That picture could not be used.</string>
     <string name="profile_idle_title">Return to Profile Picker After</string>
     <string name="profile_idle_subtitle">Go back to the profile picker when the remote has not been used for a while. Off while Remember Last Profile is on.</string>
+    <string name="profile_standby_title">Return to Profile Picker on Standby</string>
+    <string name="profile_standby_subtitle">Show the profile picker as soon as the TV is turned off, so it is waiting when the TV is turned back on. Off while Remember Last Profile is on.</string>
     <string name="profile_idle_dialog_subtitle">Does not apply while video or music is playing</string>
     <string name="profile_idle_never">Off</string>
     <plurals name="profile_idle_minutes">

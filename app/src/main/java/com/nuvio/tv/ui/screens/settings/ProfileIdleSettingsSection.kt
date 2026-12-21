@@ -50,7 +50,7 @@ private fun idleLabel(minutes: Int): String = when {
 }
 
 /**
- * "Return to Profile Picker After", a row in Settings -> Launcher -> Home (TV only, like that page). The limit
+ * "Return to Profile Picker After" and "Return to Profile Picker on Standby", rows in Settings -> Launcher -> Home (TV only, like that page). The limit
  * itself is read by ProfileIdleReturn.
  */
 @Composable
@@ -66,6 +66,14 @@ fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector
         value = idleLabel(current),
         onClick = { showDialog = true },
         leadingIcon = icon
+    )
+    val onStandbySaved by ProfileIdleStore.onStandby.collectAsState()
+    val onStandby = onStandbySaved ?: ProfileIdleStore.onStandby(context)
+    SettingsToggleRow(
+        title = stringResource(R.string.profile_standby_title),
+        subtitle = stringResource(R.string.profile_standby_subtitle),
+        checked = onStandby,
+        onToggle = { ProfileIdleStore.setOnStandby(context, !onStandby) }
     )
 
     if (showDialog) {
