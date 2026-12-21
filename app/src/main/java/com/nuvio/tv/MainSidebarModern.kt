@@ -132,6 +132,11 @@ internal fun ModernSidebarScaffold(
     androidx.compose.runtime.SideEffect { com.nuvio.tv.launcher.SidebarPageMenuRequest.publish(drawerItems, isSidebarExpanded) }
     com.nuvio.tv.launcher.SidebarCarriedFocus(drawerItems, drawerItemFocusRequesters)
     var sidebarCollapsePending by remember { mutableStateOf(false) }
+    // The menu stays open while a page is carried (the dialog that chose Move can fold it away).
+    val sidebarCarrying = com.nuvio.tv.launcher.SidebarPageMenuRequest.move.carrying
+    LaunchedEffect(sidebarCarrying) {
+        if (sidebarCarrying != null && showSidebar) { isSidebarExpanded = true; sidebarCollapsePending = false }
+    }
     var pendingContentFocusTransfer by remember { mutableStateOf(false) }
     var pendingSidebarFocusRequest by remember { mutableStateOf(false) }
     var sidebarHasFocus by remember { mutableStateOf(false) }
@@ -478,6 +483,8 @@ internal fun ModernSidebarScaffold(
                         if (!isSidebarExpanded || keyEvent.type != KeyEventType.KeyDown) {
                             return@onPreviewKeyEvent false
                         }
+                        // A page being moved (hold OK → Move) takes Up and Down itself.
+                        if (com.nuvio.tv.launcher.SidebarPageMenuRequest.move.carrying != null) return@onPreviewKeyEvent false
                         val focusedDrawerIndex = focusedDrawerIndexState.intValue
                         when (keyEvent.key) {
                             Key.DirectionUp -> {

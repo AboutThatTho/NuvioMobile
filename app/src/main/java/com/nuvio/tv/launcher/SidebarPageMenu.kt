@@ -9,7 +9,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -55,11 +54,17 @@ object SidebarPageMenuRequest {
     fun publish(items: List<DrawerItem>, open: Boolean = true) {
         val ids = items.mapNotNull { idOf(it) }
         if (ids != _shown.value) _shown.value = ids
-        if (!open && move.carrying != null) move.drop()
+        if (move.carrying == null) return
+        // Closing the menu puts the page down, but only once it has been open with the page carried: the menu
+        // dialog that chose Move can fold the side menu away for a moment.
+        if (open) carriedInOpenMenu = true else if (carriedInOpenMenu) move.drop()
     }
+
+    private var carriedInOpenMenu = false
 
     fun pickUp(id: String, context: android.content.Context) {
         close()
+        carriedInOpenMenu = false
         move.pickUp(id)
         android.widget.Toast.makeText(context, R.string.sidebar_page_move_hint, android.widget.Toast.LENGTH_SHORT).show()
     }
@@ -67,12 +72,15 @@ object SidebarPageMenuRequest {
     /** Whether [item] is the one being carried. */
     fun isCarried(item: DrawerItem?): Boolean = item != null && move.carrying != null && idOf(item) == move.carrying
 
-    /** The carried entry's D-pad: Up and Down step it, OK or Back puts it down, Left and Right do nothing. */
-    fun Modifier.sidebarMoveKeys(): Modifier = onPreviewKeyEvent { event ->
-        val id = move.carrying ?: return@onPreviewKeyEvent false
-        val native = event.nativeKeyEvent
+    /**
+     * The D-pad while something is carried: Up and Down step it, OK or Back puts it down, Left and Right do
+     * nothing. Called from the top of the app (MainActivity), so it works wherever the focus is (the menu dialog
+     * that chose Move can leave it elsewhere). True when the key was used.
+     */
+    fun handleKey(native: AndroidKeyEvent): Boolean {
+        val id = move.carrying ?: return false
         val down = native.action == AndroidKeyEvent.ACTION_DOWN
-        when (native.keyCode) {
+        return when (native.keyCode) {
             AndroidKeyEvent.KEYCODE_DPAD_UP -> { if (down) step?.invoke(id, true); true }
             AndroidKeyEvent.KEYCODE_DPAD_DOWN -> { if (down) step?.invoke(id, false); true }
             AndroidKeyEvent.KEYCODE_DPAD_LEFT, AndroidKeyEvent.KEYCODE_DPAD_RIGHT -> true
@@ -217,20 +225,16 @@ fun SidebarPageMenu() {
 
 /**
  * For a side-menu entry's modifier: while [item] is carried by Move it gets the moving outline (as an app
- * on the Apps row does) and the D-pad steps it. Nothing otherwise.
+ * on the Apps row does). The keys are [SidebarPageMenuRequest.handleKey]'s.
  */
 @Composable
 fun sidebarCarried(item: DrawerItem?): Modifier {
     if (!SidebarPageMenuRequest.isCarried(item)) return Modifier
-    return with(SidebarPageMenuRequest) {
-        Modifier
-            .border(
-                com.nuvio.tv.ui.theme.NuvioStrokes.tokens.heavy,
-                com.nuvio.tv.ui.theme.NuvioTheme.colors.Secondary,
-                com.nuvio.tv.ui.theme.NuvioTheme.shapes.navItem
-            )
-            .sidebarMoveKeys()
-    }
+    return Modifier.border(
+        com.nuvio.tv.ui.theme.NuvioStrokes.tokens.heavy,
+        com.nuvio.tv.ui.theme.NuvioTheme.colors.Secondary,
+        com.nuvio.tv.ui.theme.NuvioTheme.shapes.navItem
+    )
 }
 
 /** After each step the carried entry gets the focus back (the menu redraws in its new order). */

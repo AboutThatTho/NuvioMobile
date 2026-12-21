@@ -818,7 +818,8 @@ open class MainActivity : ComponentActivity() {
                     // Wrap everything in a Box. This prevents any black flash between
                     // profile selection and the home content
                     Box(modifier = com.nuvio.tv.core.launcher.WakeFocusRescue.trackWakeFocus(Modifier.fillMaxSize()).onPreviewKeyEvent {
-                        intro?.playing == true && it.key != Key.Back
+                        (intro?.playing == true && it.key != Key.Back) ||
+                            com.nuvio.tv.launcher.SidebarPageMenuRequest.handleKey(it.nativeKeyEvent) // Side-menu Move
                     }) {
 
                     var startupDestination = StartupDestination.Loading

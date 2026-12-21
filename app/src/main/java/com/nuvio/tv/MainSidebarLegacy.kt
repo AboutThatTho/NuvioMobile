@@ -119,6 +119,9 @@ internal fun LegacySidebarScaffold(
     // Side-menu Move (hold OK on a page): what's shown, and the carried page keeps the focus.
     androidx.compose.runtime.SideEffect { com.nuvio.tv.launcher.SidebarPageMenuRequest.publish(drawerItems, drawerState.currentValue == DrawerValue.Open) }
     com.nuvio.tv.launcher.SidebarCarriedFocus(drawerItems, drawerItemFocusRequesters)
+    // The menu stays open while a page is carried (the dialog that chose Move can close it).
+    val sidebarCarrying = com.nuvio.tv.launcher.SidebarPageMenuRequest.move.carrying
+    LaunchedEffect(sidebarCarrying) { if (sidebarCarrying != null) drawerState.setValue(DrawerValue.Open) }
     val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Full screen now happens inside the Live TV screen (one video view that just
     // grows), which is one of the menu's pages, so the menu has to step aside for it.
