@@ -24,7 +24,8 @@ internal fun YouTubeViewModel.toRows(groups: List<MediaGroup>?): List<YtRow> =
  */
 internal fun YouTubeViewModel.orderedHomeRows(rows: List<YtRow>): List<YtRow> {
     val priority = listOf("recommended", "recently uploaded", "continue watching", "trending", "live", "music")
-    return rows.filterNot { row -> row.items.all { it.kind == YtKind.PLAYLIST } }.sortedBy { row ->
+    val hidden = NuTubeHiddenRows.matcher(context) // Fork: rows hidden from a card's menu (NuTubePins.kt)
+    return rows.filterNot { row -> row.items.all { it.kind == YtKind.PLAYLIST } || hidden(row.title) }.sortedBy { row ->
         val title = row.title.lowercase()
         priority.indexOfFirst { title.contains(it) }.let { if (it < 0) priority.size else it }
     }
@@ -60,7 +61,8 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                                     loading = false,
                                     grid = emptyList(),
                                     canLoadMore = false,
-                                    rows = if (label == YtTab.HOME.title) orderedHomeRows(rows) else rows
+                                    rows = if (label == YtTab.HOME.title) orderedHomeRows(rows)
+                                        else if (s.channel != null) dedupeChannelRows(rows) else rows
                                 )
                             }
                             if (firstEver) {
@@ -129,7 +131,10 @@ internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
                 when (feed) {
                     Feed.Nothing -> _state.update { it.copy(loading = false) }
                     is Feed.Rows -> {
-                        _state.update { it.copy(loading = false, rows = feed.rows, grid = emptyList(), canLoadMore = false) }
+                        _state.update {
+                            val rows = if (it.channel != null) dedupeChannelRows(feed.rows) else feed.rows // Fork
+                            it.copy(loading = false, rows = rows, grid = emptyList(), canLoadMore = false)
+                        }
                         // The first lookup after the app starts is slow (YouTube's player scripts
                         // load then), so do it now, while you're still choosing.
                         feed.rows.firstOrNull()?.items?.firstOrNull { it.kind == YtKind.VIDEO }?.let { lookup(it) }

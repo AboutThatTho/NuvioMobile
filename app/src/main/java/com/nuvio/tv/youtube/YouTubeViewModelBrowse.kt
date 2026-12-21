@@ -139,6 +139,7 @@ fun YouTubeViewModel.search(query: String) {
 /** Opens a channel or playlist on top of the current page. */
 fun YouTubeViewModel.open(item: YtItem) {
     _error.value = null
+    pendingReturnKey = item.uniqueKey()
     // A channel card with nothing behind it would make the engine return null ("fromNullable
     // result is null"), so say it plainly instead of trying to open it.
     if (item.kind == YtKind.CHANNEL && item.source.reloadPageKey == null && item.channelId == null) {
@@ -181,6 +182,10 @@ fun YouTubeViewModel.open(item: YtItem) {
         it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false,
             subTitle = item.title)
     }
+    // Fork: a channel's page gets its header (NuTubeChannelPage.kt); the card already has its picture and count.
+    if (item.kind == YtKind.CHANNEL && item.channelId != null) {
+        loadChannelDetails(item.channelId, item.title, avatar = item.thumbnail, subscribers = item.meta?.let(::subscriberCountOnly))
+    }
     load(item.title) {
         when (item.kind) {
             // A channel from the Channels list opens its uploads by its reload key; any other by its id.
@@ -199,6 +204,7 @@ fun YouTubeViewModel.openChannel(channelId: String, name: String) {
     _state.update {
         it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false, subTitle = name)
     }
+    loadChannelDetails(channelId, name) // Fork: the page's header
     loadRows(name) { content.getChannelObserve(channelId) }
 }
 /**
@@ -235,7 +241,9 @@ internal fun YouTubeViewModel.pushPage() {
     // A new page is not a playlist until the open call says so.
     openedPlaylistId = null
     // A page that's still loading has nothing to come back to.
-    if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn))
+    val returnKey = pendingReturnKey.also { pendingReturnKey = null }
+    if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey))
+    _state.update { it.copy(channel = null) } // Fork: a channel's header is its page's alone
 }
 /** Takes the top page off. Returns false when there's nothing to go back to. */
 fun YouTubeViewModel.back(): Boolean {
@@ -246,6 +254,7 @@ fun YouTubeViewModel.back(): Boolean {
     currentGroup = page.group
     channelBlockOn = page.channelBlockOn
     _state.value = page.state.copy(loading = false)
+    refocusKey.value = page.returnKey // Fork: back onto the card that opened the page
     return true
 }
 /** Loads the next page of row [index], when you're getting near its end. */

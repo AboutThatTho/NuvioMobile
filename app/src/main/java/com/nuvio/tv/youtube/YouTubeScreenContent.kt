@@ -227,6 +227,14 @@ internal fun Content(
           // Up and Down go back to that card instead of whichever sits nearest; Back steps out as Home does.
           val nav = rememberFeedNavigation(state.tab, state.subTitle)
           FeedRowsBack(nav, state, feedRowKeys, rowsState, firstCardFocus)
+          // Fork: back from a channel or playlist, its card's row and place come into view so the card can take focus.
+          LaunchedEffect(refocusKey, state.rows) {
+              val key = refocusKey ?: return@LaunchedEffect
+              val r = state.rows.indexOfFirst { row -> row.items.any { itemKey(it) == key } }
+              if (r < 0) return@LaunchedEffect
+              rowsState.scrollToItem(r)
+              nav.rowState(feedRowKeys[r]).scrollToItem(state.rows[r].items.indexOfFirst { itemKey(it) == key }.coerceAtLeast(0))
+          }
           // The next two rows' on-screen thumbnails, so moving down quickly finds them on the TV already.
           val prefetchContext = LocalContext.current
           val prefetchDensity = LocalDensity.current
@@ -289,7 +297,7 @@ internal fun Content(
                                         onFeedRowFocused(rowIndex)
                                     }
                                     if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(rowIndex)
-                                }, onLongClick = { viewModel.openMenu(v) }) {
+                                }, onLongClick = { viewModel.openMenu(v, rowTitle = row.title.takeIf { state.tab == YtTab.HOME && state.subTitle == null && it.isNotBlank() }) }) {
                                     viewModel.start(v, row.items, onPlay)
                                 }
                             }

@@ -10,7 +10,8 @@ import kotlinx.coroutines.withContext
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
 
 /** Opens the long-press menu for [item] and starts looking up its channel and playlist state. */
-fun YouTubeViewModel.openMenu(item: YtItem) {
+fun YouTubeViewModel.openMenu(item: YtItem, rowTitle: String? = null) {
+    menuRowTitle = rowTitle
     val playlistId = item.source.playlistId
     val pinned = item.kind == YtKind.PLAYLIST && playlistId != null &&
         YouTubeSettings.pinnedPlaylists(context).any { it.first == playlistId }

@@ -85,7 +85,9 @@ data class YtUiState(
     val grid: List<YtItem> = emptyList(),
     val canLoadMore: Boolean = false,
     /** Set while looking at a channel, playlist or search opened from a feed; Back returns to the feed. */
-    val subTitle: String? = null
+    val subTitle: String? = null,
+    /** On a channel's page: its header (NuTubeChannelPage.kt). */
+    val channel: NuTubeChannel? = null
 ) {
     val isEmpty get() = rows.isEmpty() && grid.isEmpty()
 }
@@ -205,7 +207,17 @@ class YouTubeViewModel @Inject constructor(
     internal val content: ContentService get() = service.contentService
 
     /** The page being shown: pages opened from it go on top, and Back takes them off. */
-    internal class Page(val state: YtUiState, val group: MediaGroup?, val channelBlockOn: Boolean)
+    internal class Page(
+        val state: YtUiState,
+        val group: MediaGroup?,
+        val channelBlockOn: Boolean,
+        /** Fork: the card that opened the next page, highlighted again on the way back. */
+        val returnKey: String? = null
+    )
+    /** Fork: the card being opened, for the page [pushPage] saves. */
+    internal var pendingReturnKey: String? = null
+    /** The Home row of the card whose menu is open, for its Hide this row (NuTubePins.kt); null elsewhere. */
+    internal var menuRowTitle: String? = null
     internal val backStack = ArrayDeque<Page>()
     internal var currentGroup: MediaGroup? = null
     internal var loadJob: Job? = null

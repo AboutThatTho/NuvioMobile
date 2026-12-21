@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -201,11 +202,15 @@ internal fun ItemCard(
     ) {
         // Shorts keep the regular 16:9 card shape: the vertical thumbnail is letterboxed
         // instead of making the whole row taller.
+        // A channel is its round picture, as on YouTube, centred in the same space so its row lines up with the others.
+        val isChannel = item.kind == YtKind.CHANNEL
+        val shape = if (isChannel) CircleShape else thumbShape
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f), contentAlignment = Alignment.Center) {
         Box(
-            Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+            (if (isChannel) Modifier.fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
                 .graphicsLayer { scaleX = scale; scaleY = scale }
-                .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), thumbShape)
-                .clip(thumbShape).background(Color.Black)
+                .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+                .clip(shape).background(Color.Black)
         ) {
             AsyncImage(
                 model = item.thumbnail,
@@ -238,7 +243,7 @@ internal fun ItemCard(
             }
             val badge = when {
                 item.isLive -> "LIVE"
-                item.kind == YtKind.CHANNEL -> stringResource(R.string.onetube_channel_tag)
+                isChannel -> null
                 item.kind == YtKind.PLAYLIST -> stringResource(R.string.onetube_playlist_tag)
                 else -> item.badge
             }
@@ -255,6 +260,8 @@ internal fun ItemCard(
                 )
             }
         }
+        }
+        val textAlign = if (isChannel) androidx.compose.ui.text.style.TextAlign.Center else null
         Column(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp, top = 10.dp, bottom = 2.dp)) {
             // Home's card text styles. Two lines kept for the title on every card, so the rows line up.
             Text(
@@ -262,15 +269,17 @@ internal fun ItemCard(
                 // A step under Home's 16: Nuvio's font is wider than the system one nuTube used before.
                 style = androidx.tv.material3.MaterialTheme.typography.titleSmall,
                 color = NuvioTheme.colors.TextPrimary,
-                minLines = 2,
-                maxLines = 2,
+                textAlign = textAlign,
+                modifier = Modifier.fillMaxWidth(),
+                minLines = if (isChannel) 1 else 2,
+                maxLines = if (isChannel) 1 else 2,
                 overflow = TextOverflow.Ellipsis
             )
             val (channelText, detailText) = remember(item) { cardInfoLines(item) }
             val infoStyle = androidx.tv.material3.MaterialTheme.typography.labelMedium
             // Both info lines keep their height when the feed leaves one out.
-            Text(channelText.orEmpty(), style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(detailText, style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (!isChannel || !channelText.isNullOrBlank()) Text(channelText.orEmpty(), style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, textAlign = textAlign, modifier = Modifier.fillMaxWidth(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detailText, style = infoStyle, textAlign = textAlign, modifier = Modifier.fillMaxWidth(), color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

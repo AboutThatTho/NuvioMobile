@@ -231,6 +231,22 @@ fun YouTubeScreen(
     }
     LaunchedEffect(tabHidden) { if (tabHidden > 0) focusSoon(selectedTabFocus) }
     var pinnedPlaylists by remember { mutableStateOf(YouTubeSettings.pinnedPlaylists(appContext)) }
+    val channelHeaderFocus = remember { androidx.compose.ui.focus.FocusRequester() } // the channel header's first button
+    // Fork: channels pinned from their page's header share the line (NuTubePins.kt); hold OK on one to unpin it.
+    val pinnedChannels = remember(NuTubePinnedChannels.changes) { NuTubePinnedChannels.all(appContext) }
+    var unpinChannel by remember { mutableStateOf<NuTubePinnedChannels.Pin?>(null) }
+    // The Pinned line sits between the tabs and the rows: Down from a tab and Up from the first row stop there.
+    // (Down used to jump past it to the rows, so pinned playlists couldn't be reached with the remote.)
+    val pinnedShown = (pinnedPlaylists.isNotEmpty() || pinnedChannels.isNotEmpty()) && state.subTitle == null
+    val pinnedFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    unpinChannel?.let { pin ->
+        com.nuvio.tv.ui.components.NuvioMenuDialog(title = pin.name, onDismiss = { unpinChannel = null }) {
+            com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(R.string.nutube_pinned_unpin), onClick = {
+                NuTubePinnedChannels.unpin(appContext, pin.id)
+                unpinChannel = null
+            })
+        }
+    }
     // Pinning or unpinning happens in the card menu; refresh the row when that closes.
     LaunchedEffect(cardMenu) {
         if (cardMenu == null) pinnedPlaylists = YouTubeSettings.pinnedPlaylists(appContext)
@@ -315,10 +331,12 @@ fun YouTubeScreen(
     BackHandler(enabled = state.subTitle == null && !suggestionsOpen && !searchExpanded && !sidebarExpanded) { openNuvioSidebar() }
     BackHandler(enabled = state.subTitle != null) {
         viewModel.back()
-        // Put focus back on the tab strip so Down can enter the restored feed. Without this,
-        // focus stayed on the removed channel/playlist page and the remote seemed stuck.
-        headerHidden = false
-        focusHeaderAfterBack = true
+        // Back onto the card that opened the page (it's highlighted by the feed); otherwise put focus back on the tab
+        // strip so Down can enter the restored feed. Without either, focus stayed on the removed page.
+        if (viewModel.refocusKey.value == null) {
+            headerHidden = false
+            focusHeaderAfterBack = true
+        }
     }
     // Back out of a search closes the suggestions and the box together, and the highlight returns to the magnifier.
     BackHandler(enabled = suggestionsOpen || searchExpanded) {
@@ -373,7 +391,10 @@ fun YouTubeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         val subTitle = state.subTitle
-                        if (subTitle != null) {
+                        if (subTitle != null && state.channel != null) {
+                            // A channel's name is in its header, under this line.
+                            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                        } else if (subTitle != null) {
                             Text(
                                 subTitle,
                                 color = Color.White,
@@ -407,7 +428,7 @@ fun YouTubeScreen(
                                             focusRequester = if (state.tab == tab) selectedTabFocus else null,
                                             upFocusRequester = searchIconFocus,
                                             downFocusRequester = tabsDownFocus,
-                                            onDownKey = focusFeedFromTabs,
+                                            onDownKey = if (pinnedShown) ({ runCatching { pinnedFocus.requestFocus() }; Unit }) else focusFeedFromTabs,
                                             stopHeldLeft = tab == tabs.first(),
                                             onLongClick = { tabMenu = tab },
                                             modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
@@ -681,11 +702,15 @@ fun YouTubeScreen(
                         }
                     )
                 }
+                // Fork: a channel's page has its header under the top line (NuTubeChannelPage.kt).
+                state.channel?.let { channel ->
+                    NuTubeChannelHeader(channel, state, viewModel, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) }
+                }
             }
         }
 
         // Playlists pinned from their card menu, so they're one press away from the top of the page.
-        if (pinnedPlaylists.isNotEmpty() && state.subTitle == null) {
+        if (pinnedShown) {
             LazyRow(
                 Modifier.padding(start = CARD_EDGE - CHIP_FOCUS_GAP, bottom = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -694,10 +719,26 @@ fun YouTubeScreen(
                 item {
                     Text(stringResource(R.string.onetube_pinned), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.labelLarge)
                 }
+                items(pinnedChannels, key = { "c:" + it.id }) { pin ->
+                    TabChip(
+                        pin.name,
+                        selected = false,
+                        focusRequester = if (pin == pinnedChannels.first()) pinnedFocus else null,
+                        upFocusRequester = if (!headerHidden) selectedTabFocus else null,
+                        downFocusRequester = tabsDownFocus,
+                        onDownKey = focusFeedFromTabs,
+                        onLongClick = { unpinChannel = pin }
+                    ) {
+                        query = ""
+                        collapseSearch()
+                        viewModel.openChannel(pin.id, pin.name)
+                    }
+                }
                 items(pinnedPlaylists) { (id, title) ->
                     TabChip(
                         title,
                         selected = false,
+                        focusRequester = if (pinnedChannels.isEmpty() && id == pinnedPlaylists.first().first) pinnedFocus else null,
                         upFocusRequester = if (!headerHidden) selectedTabFocus else null,
                         downFocusRequester = tabsDownFocus,
                         onDownKey = focusFeedFromTabs
@@ -740,7 +781,8 @@ fun YouTubeScreen(
             // Up from the first row should land on the tab that's actually selected, not
             // whichever tab happens to sit under the card by geometry. A channel or playlist
             // has no selected tab, so there is nothing to point at then.
-            tabsFocus = if (!headerHidden && state.subTitle == null) selectedTabFocus else null,
+            tabsFocus = if (!headerHidden && state.subTitle == null) (if (pinnedShown) pinnedFocus else selectedTabFocus)
+                else if (!headerHidden && state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
             firstCardFocus = firstCardFocus,
             feedScrollToTopTick = feedScrollToTopTick,
             onFeedRowFocused = { row -> headerHidden = row > 0 }
@@ -769,7 +811,9 @@ fun YouTubeScreen(
             onDeletePlaylist = { viewModel.menuDeletePlaylist() },
             onNotInterested = { viewModel.menuNotInterested() },
             onBlockChannel = { viewModel.menuBlockChannel() },
-            onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() }
+            onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() },
+            rowTitle = viewModel.menuRowTitle,
+            onHideRow = { viewModel.menuHideRow() }
         )
     }
 }

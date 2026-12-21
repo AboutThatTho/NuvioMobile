@@ -32,7 +32,10 @@ internal fun YouTubeItemMenuDialog(
     onDeletePlaylist: () -> Unit,
     onNotInterested: () -> Unit,
     onBlockChannel: () -> Unit,
-    onRemoveFromPlaylist: () -> Unit
+    onRemoveFromPlaylist: () -> Unit,
+    /** On Home: the card's row, which the menu can hide (NuTubePins.kt). */
+    rowTitle: String? = null,
+    onHideRow: () -> Unit = {}
 ) {
     val menuKey = menu.item.videoId ?: menu.item.channelId ?: menu.item.title
     var showPlaylists by remember(menuKey) { mutableStateOf(false) }
@@ -157,6 +160,13 @@ internal fun YouTubeItemMenuDialog(
                 }
                 if (isVideo) {
                     NuvioMenuRow(stringResource(R.string.onetube_not_interested), onClick = onNotInterested, enabled = !menu.busy)
+                }
+                if (rowTitle != null) {
+                    NuvioMenuRow(
+                        stringResource(R.string.nutube_hide_row),
+                        description = stringResource(R.string.nutube_hide_row_desc, rowTitle),
+                        onClick = onHideRow
+                    )
                 }
             }
         }
