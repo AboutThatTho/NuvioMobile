@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -51,6 +52,7 @@ private sealed interface VpnDialog {
     data class ProfileMenu(val id: String) : VpnDialog
     data class Remove(val id: String) : VpnDialog
     data class Credentials(val id: String) : VpnDialog
+    data object Phone : VpnDialog // Fork: Add From Your Phone
 }
 
 private tailrec fun Context.vpnActivity(): Activity? = when (this) {
@@ -76,6 +78,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val topRequester = initialFocusRequester ?: ownTopRequester
     val modeRequester = remember { FocusRequester() }
     val applyRequester = remember { FocusRequester() }
+    val phoneRequester = remember { FocusRequester() }
     val profileRequesters = remember { mutableMapOf<String, FocusRequester>() }
     // The row that opened the dialog now showing; focus goes back to it when the dialog closes.
     var returnFocus by remember { mutableStateOf<FocusRequester?>(null) }
@@ -194,6 +197,13 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         leadingIcon = Icons.Default.Add,
                         onClick = { choose(openVpn = true) }
                     )
+                    SettingsActionRow(
+                        title = stringResource(R.string.vpn_phone_add),
+                        subtitle = stringResource(R.string.vpn_phone_add_detail),
+                        leadingIcon = Icons.Default.PhoneAndroid,
+                        onClick = { if (!busy) { returnFocus = phoneRequester; dialog = VpnDialog.Phone } },
+                        modifier = Modifier.focusRequester(phoneRequester)
+                    )
                     // Import results and errors show right under the buttons that caused them.
                     val notice = current?.notice
                     if (notice != null) {
@@ -287,6 +297,10 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
 
     when (val open = dialog) {
         null -> Unit
+        VpnDialog.Phone -> VpnPhoneDialog(
+            onDismiss = { dialog = null },
+            onProfile = { bytes, name -> pickerMissing = false; controller.importProfileBytes(bytes, name) }
+        )
         VpnDialog.Mode -> {
             val modes = listOf(
                 VpnSettingsController.MODE_OFF,
