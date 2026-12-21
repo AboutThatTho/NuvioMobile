@@ -270,7 +270,7 @@ internal fun Content(
                         )
                     }
                     Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
-                        CompositionLocalProvider(LocalBringIntoViewSpec provides defaultBringIntoViewSpec) {
+                        CompositionLocalProvider(LocalBringIntoViewSpec provides rememberNuTubeRowScroll(defaultBringIntoViewSpec, rowState, FOCUS_ROOM)) { // Home's: the card stays at the row's start
                         LazyRow(
                             modifier = Modifier.feedRow(nav, rowKey),
                             state = rowState,
