@@ -112,6 +112,8 @@ to change a line, change the KDoc.
 - `LaunchAnimation.kt`
   - `LaunchAnimationState`
   - `LaunchAnimation()`: The launch splash.
+- `LaunchAnimationGpu.kt`
+  - `LaunchAnimationGpu`
 - `LaunchAnimationPlayer.kt`
   - `LaunchAnimationPlayer`: Draws the whole launch splash (background, Lottie wordmark, loading spinner and fade-out) on its own thread and surface, so it stays smooth while the main th...
 - `LauncherLogo.kt`
@@ -297,6 +299,8 @@ to change a line, change the KDoc.
   - `rememberDrawerItemFocusRequesters()`
 - `GenreLabelFormatter.kt`
   - `localizedGenreLabel()`
+- `GridFocusRestorer.kt`
+  - `restoreGridFocus()`
 - `HeroMetadataFormatter.kt`
   - `formatHeroRuntime()`
 - `ImeTeardownKeyBypass.kt`
