@@ -58,6 +58,11 @@ fun LauncherNavEffects(navController: NavHostController) {
         com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collect { if (it) OneTubeBackground.stop() }
     }
 
+    // Live TV's Picture-in-Picture button: the channel shrinks to the small window, over Home.
+    LaunchedEffect(navController) {
+        com.nuvio.tv.livetv.ui.LiveTvPip.leaveRequests.collect { navController.openMenuPage(Screen.Home.route) }
+    }
+
     // OK on the card for Nuvio's own Music: its page.
     LaunchedEffect(navController) {
         NowPlaying.navRequests.collect { route -> navController.openMenuPage(route) }

@@ -181,6 +181,16 @@ Added from **Reorder Home Catalogs → Add a row → Saved**.
 | **OK** on "Couldn't play this recording" (while watching one) | Try it again from the same spot |
 | **OK** while **Skip commercials** pops up (bottom right, while watching one) | Skip to the end of the commercial break · any other button works as usual |
 
+### Picture-in-Picture
+Press the **Picture-in-Picture** button in the nuTube player, or on the Live TV play bar (**OK** in full screen). The video shrinks to a small window that stays up while you use the rest of Nuvio. nuTube's **headphones** button carries on with the sound alone.
+
+| Button | Action |
+|---|---|
+| **Hold Back** | The window's menu: **Full Screen**, **Move Window**, **Close** (let go of Back to open it) |
+| **◀ / ▶ / ▲ / ▼** after **Move Window** | Moves it along the screen's edge (eight places) · **OK** or **Back** when done |
+
+Its size is in **Settings → nuTube → Picture-in-Picture Size**, for both. While the window is up, **Hold Back** goes to it instead of opening the side menu.
+
 ### Multiview
 | Button | Action |
 |---|---|

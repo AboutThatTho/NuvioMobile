@@ -25,6 +25,7 @@ Read these before grepping; grep only inside the package they point to.
 | Movie/series player | `ui/screens/player/PlayerScreen.kt` (+ `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs`), `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt` (+ `PlayerSettingsDataStore<Topic>`, `PlayerSettingsTypes`), `ui/screens/settings/Playback*Settings.kt` |
 | Subtitles | `ui/screens/player/Subtitle*.kt`, `PlayerLibassCompat.kt`; style `ui/screens/settings/SubtitleAppearanceEditor.kt` |
 | Audio sync (speech engine download) | `ui/screens/player/audiosync/`, `.../asr/AsrModel.kt`; `launcher/SherpaRuntime.kt` |
+| Picture-in-picture window (nuTube, Live TV) | `launcher/PipWindow.kt` (state, Hold Back, moving), `launcher/PipWindowHost.kt` (window, menu, size setting); sources `youtube/OneTubeBackground.kt`, `livetv/ui/LiveTvPip.kt` |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |

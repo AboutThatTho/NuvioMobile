@@ -171,7 +171,7 @@ fun PlayerScreen(
     onYouTubeChat: (() -> Unit)? = null,
     youtubeChatOn: Boolean = false,
     /** nuTube's repeat button, and what happens when the video ends. */
-    onYouTubeLoop: (() -> Unit)? = null,
+    onYouTubeLoop: (() -> Unit)? = null, onYouTubeCarryOn: ((com.nuvio.tv.youtube.OneTubeBackground.CarryOn) -> Unit)? = null,
     youtubeRepeat: com.nuvio.tv.youtube.NuTubeRepeat = com.nuvio.tv.youtube.NuTubeRepeat.NEXT,
     /** Previous and next videos of this session (null while a live stream is on). */
     onYouTubePrevious: (() -> Unit)? = null,
@@ -1691,7 +1691,7 @@ fun PlayerScreen(
                 youtubeDislikeCount = youtubeDislikeCount,
                 onYouTubeChat = onYouTubeChat,
                 youtubeChatOn = youtubeChatOn,
-                onYouTubeLoop = onYouTubeLoop,
+                onYouTubeLoop = onYouTubeLoop, onYouTubeCarryOn = onYouTubeCarryOn,
                 youtubeRepeat = youtubeRepeat,
                 onYouTubeQuality = if (showYouTubeButton && !youtubeLive) ({ showNuTubeQuality = true }) else null,
                 onYouTubePrevious = onYouTubePrevious,
