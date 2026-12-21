@@ -284,9 +284,14 @@ fun ClassicHomeContent(
             focusState.verticalScrollIndex == 0 &&
             focusState.verticalScrollOffset == 0
     }
+    // Continue Watching, nuTube's and Upcoming stay at the top here; one turned off in Home Screen Rows is left out.
+    val classicHidden = remember(uiState.homeRows) { hiddenPlacedRowKeys(uiState.homeRows) }
+    val showCw = uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty() &&
+        MODERN_CONTINUE_WATCHING_ROW_KEY !in classicHidden
+    val showYouTubeCw = uiState.youtubeContinueWatchingItems.isNotEmpty() && MODERN_YOUTUBE_ROW_KEY !in classicHidden
     val visibleHomeRows = remember(uiState.homeRows, uiState.catalogRows) {
         if (uiState.homeRows.isNotEmpty()) {
-            uiState.homeRows
+            uiState.homeRows.filterNot { it is HomeRow.Placed } // This layout keeps those rows at the top
         } else {
             uiState.catalogRows.filter { it.items.isNotEmpty() }.map { HomeRow.Catalog(it) }
         }
@@ -299,6 +304,7 @@ fun ClassicHomeContent(
                 is HomeRow.InstalledApps -> com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
                 is HomeRow.PlaceholderCatalog -> row.stableCatalogKey
                 is HomeRow.LiveRow -> row.key
+                is HomeRow.Placed -> row.key
             }
         }
     }
@@ -503,8 +509,8 @@ fun ClassicHomeContent(
             val rows = latestVisibleHomeRows.value
             // Offset for hero + CW sections that precede homeRows in LazyColumn
             val heroOffset = if (uiState.heroSectionEnabled && uiState.heroItems.isNotEmpty()) 1 else 0
-            val cwOffset = if (uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()) 1 else 0
-            val youtubeOffset = if (uiState.youtubeContinueWatchingItems.isNotEmpty()) 1 else 0
+            val cwOffset = if (showCw) 1 else 0
+            val youtubeOffset = if (showYouTubeCw && uiState.continueWatchingEnabled) 1 else 0
             val rowsOffset = heroOffset + cwOffset + youtubeOffset
             for (idx in firstVisible.coerceAtLeast(0)..(lastVisible + prefetchAhead)) {
                 val rowIdx = idx - rowsOffset
@@ -676,7 +682,7 @@ fun ClassicHomeContent(
         if (liveTvRowAbove == true) item(key = "live_tv_home_above", contentType = "live_tv_home") {
             com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
         }
-        if (uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()) {
+        if (showCw) {
             item(key = "continue_watching", contentType = "continue_watching") {
             androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvRowAbove == true)) {
                 LaunchedEffect(cwPendingScrollToStart.intValue) {
@@ -754,7 +760,7 @@ fun ClassicHomeContent(
         }
 
         // Videos started on the YouTube page, in their own row.
-        if (uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty()) {
+        if (uiState.continueWatchingEnabled && showYouTubeCw) {
             item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
                 val youtubeRowContext = androidx.compose.ui.platform.LocalContext.current
                 ContinueWatchingSection(
@@ -791,7 +797,9 @@ fun ClassicHomeContent(
         if (liveTvRowAbove == false) item(key = "live_tv_home_below", contentType = "live_tv_home") {
             com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
         }
-        if (uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty()) {
+        if (uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty() &&
+            MODERN_UPCOMING_ROW_KEY !in classicHidden
+        ) {
             item(key = "upcoming_section", contentType = "upcoming_section") {
                 LaunchedEffect(upcomingPendingScrollToStart.intValue) {
                     if (upcomingPendingScrollToStart.intValue > 0) {
@@ -874,6 +882,7 @@ fun ClassicHomeContent(
                     is HomeRow.InstalledApps -> com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
                     is HomeRow.PlaceholderCatalog -> "${item.stableCatalogKey}_$index"
                     is HomeRow.LiveRow -> item.key
+                    is HomeRow.Placed -> item.key
                 }
             },
             contentType = { _, item ->
@@ -883,6 +892,7 @@ fun ClassicHomeContent(
                     is HomeRow.InstalledApps -> "installed_apps_row"
                     is HomeRow.PlaceholderCatalog -> "catalog_row"
                     is HomeRow.LiveRow -> "live_home_row"
+                    is HomeRow.Placed -> "placed_row"
                 }
             }
         ) { index, homeRow ->
@@ -913,8 +923,8 @@ fun ClassicHomeContent(
                     val shouldInitialFocusFirstCatalogRow =
                         shouldRequestInitialFocus &&
                             !heroVisible &&
-                            (!uiState.continueWatchingEnabled || uiState.continueWatchingItems.isEmpty()) &&
-                            uiState.youtubeContinueWatchingItems.isEmpty() &&
+                            !showCw &&
+                            !(uiState.continueWatchingEnabled && showYouTubeCw) &&
                             // The first poster row (a Live TV row may be above it).
                             index == visibleHomeRows.indexOfFirst { it is HomeRow.Catalog }
                     val focusedItemIndex = when {
@@ -1035,6 +1045,8 @@ fun ClassicHomeContent(
                 }
 
                 is HomeRow.PlaceholderCatalog -> { }
+
+                is HomeRow.Placed -> { } // Left out above
 
                 // A Live TV or Sports row, sized like this layout's posters.
                 is HomeRow.LiveRow -> {

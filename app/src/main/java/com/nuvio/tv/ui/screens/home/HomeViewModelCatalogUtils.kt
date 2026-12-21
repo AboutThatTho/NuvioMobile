@@ -232,7 +232,8 @@ internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
     val defaultOrder = buildDefaultCatalogOrder(addons)
     // Live TV and Sports rows move between addons like collections.
     val collectionKeys = collectionsCache.map { "collection_${it.id}" } + liveRowsCache.map { it.first } +
-        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY // The Apps row
+        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY + // The Apps row
+        homePlacedRowKeysIn(homeCatalogOrderKeys) // Continue Watching and the like, once moved (HomePlacedRows.kt)
     val allAvailable = (defaultOrder + collectionKeys).toSet()
 
     if (followAddonsOrderEnabled) {

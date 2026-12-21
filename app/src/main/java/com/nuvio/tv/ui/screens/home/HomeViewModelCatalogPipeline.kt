@@ -947,7 +947,12 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         val vodSnapshot = vodRowsCache
         val vodKeysSnapshot = vodRowKeys
         val emptySnapshot = emptyLiveRowKeys
+        // Continue Watching, nuTube's and Upcoming where they were put (HomePlacedRows.kt); one turned off but
+        // never moved is marked too, so it isn't drawn at the top.
+        HOME_PLACED_ROW_KEYS.filter { it in disabledHomeCatalogKeys && it !in orderedKeys }
+            .forEach { add(HomeRow.Placed(it, hidden = true)) }
         for (key in orderedKeys) {
+            if (isHomePlacedRowKey(key)) { add(HomeRow.Placed(key, hidden = key in disabledHomeCatalogKeys)); continue }
             if (key in disabledHomeCatalogKeys) continue
             if (key == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) { // The Apps row
                 installedAppsCache.takeIf { it.isNotEmpty() }?.let { add(HomeRow.InstalledApps(it)) }
@@ -1099,6 +1104,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                         // Grid layout: skip placeholders (grid loads all at once)
                     }
                     is HomeRow.LiveRow -> add(GridItem.LiveRow(homeRow.key, homeRow.title))
+                    is HomeRow.Placed -> Unit // The grid keeps these rows at the top
                 }
             }
         }.let { replaceGridHeroItemsPipeline(it, baseHeroItems) }
