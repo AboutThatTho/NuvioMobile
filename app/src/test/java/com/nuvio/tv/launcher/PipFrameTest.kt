@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config
 
 /** The picture-in-picture window as drawn: its buttons, and the slide between spots. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 class PipFrameTest {
     @get:Rule val compose = createComposeRule()
 

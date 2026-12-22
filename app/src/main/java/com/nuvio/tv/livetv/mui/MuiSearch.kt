@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.livetv.ui.SearchScope
@@ -188,8 +189,10 @@ internal fun MuiSearchTabs(
         if (upTo != null) up = upTo
         if (downTo != null) down = downTo
     }
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     Row(
-        modifier.fillMaxWidth().padding(horizontal = 52.dp),
+        // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
+        if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp) else modifier.fillMaxWidth().padding(horizontal = 52.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -201,7 +204,7 @@ internal fun MuiSearchTabs(
                 onClick = { model.setTab(t) },
             )
         }
-        Spacer(Modifier.weight(1f))
+        if (!upright) Spacer(Modifier.weight(1f))
         MuiFocusBox(keep, shape = CircleShape, scale = 1f, requester = gearFocus, onClick = onGear) { _ ->
             Box(Modifier.size(44.dp).clip(CircleShape).background(Mui.Card), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), tint = Mui.Text, modifier = Modifier.size(20.dp))

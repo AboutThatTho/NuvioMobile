@@ -15,6 +15,7 @@ import com.nuvio.tv.livetv.sports.updateFollows
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import androidx.activity.compose.BackHandler
@@ -1703,7 +1704,9 @@ private fun MyRows(
         SportsHighlight(spotId, listState) { id ->
             val spot = id?.let { page?.heroes?.firstOrNull { it.id == id } ?: page?.byId?.get(id) } ?: firstGame
             if (spot != null) {
-                MuiMySpotlight(vm, spot, follows, matches, now, use24h, hideScores, Modifier.padding(end = 48.dp))
+                val spotOpener = remember { FocusRequester() }
+                MuiMySpotlight(vm, spot, follows, matches, now, use24h, hideScores, Modifier.padding(end = 48.dp)
+                    .mobileTap(onClick = { onOpen(spot, spotOpener) }, onLongPress = onHold?.let { h -> { h(spot) } }))
                 Spacer(Modifier.height(12.dp))
             }
         }

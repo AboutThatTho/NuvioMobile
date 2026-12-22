@@ -209,7 +209,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
                 .background(NuvioTheme.colors.Background)
                 .mobilePipDrag(PipWindow::move)
                 .mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() })
-                .then(if (focused) Modifier else Modifier.semantics { contentDescription = windowName }.spokenTap(Role.Button) { PipWindow.focus() })
+                .then(if (focused || !com.nuvio.tv.mobile.rememberIsPhoneDevice()) Modifier else Modifier.semantics { contentDescription = windowName }.spokenTap(Role.Button) { PipWindow.focus() })
         ) {
             picture()
             AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut(tween(if (focused) HINT_CUT_MS else HINT_FADE_MS, easing = LinearEasing))) {

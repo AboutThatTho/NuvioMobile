@@ -144,6 +144,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LivePlayerSurface
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.PauseLiveTvInBackground
@@ -676,6 +677,7 @@ internal fun MuiLiveTvScreen(
                 settings.showPreview && r != null -> Modifier
                     .absoluteOffset { IntOffset((r.left - rootPos.x).roundToInt(), (r.top - rootPos.y).roundToInt()) }
                     .size(with(sd) { r.width.toDp() }, with(sd) { r.height.toDp() })
+                    .mobileTap(onClick = ::enterFullscreen) // Phone: the video itself opens full screen
                     .clip(RoundedCornerShape(14.dp))
                 else -> Modifier.size(1.dp)
             }

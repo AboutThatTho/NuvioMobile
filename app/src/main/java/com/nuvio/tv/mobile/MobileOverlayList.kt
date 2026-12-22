@@ -1,6 +1,8 @@
 package com.nuvio.tv.mobile
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -43,3 +45,9 @@ internal fun Modifier.mobileTapBeside(onClose: () -> Unit): Modifier = mobileTap
 /** The panel itself: a tap on an empty part of it doesn't count as beside it. */
 @Composable
 internal fun Modifier.mobileTapWithin(): Modifier = mobileTap(onClick = { MobileTouch.tap() })
+
+/** Phone held sideways with the side menu [open]: a tap beside the menu closes it (the TV's Right key), and nothing under it. */
+@Composable
+internal fun MobileMenuBackdrop(open: Boolean, onClose: () -> Unit) {
+    if (open && rememberIsPhoneDevice()) Box(Modifier.fillMaxSize().mobileTap(onClick = onClose))
+}

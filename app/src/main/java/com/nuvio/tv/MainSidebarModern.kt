@@ -469,6 +469,7 @@ internal fun ModernSidebarScaffold(
             }
         }
 
+        com.nuvio.tv.mobile.MobileMenuBackdrop(isSidebarExpanded) { isSidebarExpanded = false; sidebarCollapsePending = false }
         if ((showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) || sidebarHasPresence) {
             val panelShape = remember(sidebarTokens.panelRadius) {
                 RoundedCornerShape(sidebarTokens.panelRadius)
