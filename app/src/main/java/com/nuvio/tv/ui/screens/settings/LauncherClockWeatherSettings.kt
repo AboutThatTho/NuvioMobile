@@ -65,7 +65,7 @@ internal fun LauncherClockWeatherSettings() {
     if (ordering) {
         OrderEditor(
             title = stringResource(R.string.launcher_settings_top_bar_order),
-            subtitle = stringResource(R.string.launcher_settings_top_bar_order_hint),
+            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.launcher_settings_top_bar_order_hint, R.string.mobile_order_hint_touch)),
             order = rememberHomeTopBarOrder(),
             label = { stringResource(it.labelRes) },
             isHidden = { it.hiddenBy in hidden },

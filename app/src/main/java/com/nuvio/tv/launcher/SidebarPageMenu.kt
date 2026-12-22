@@ -66,7 +66,7 @@ object SidebarPageMenuRequest {
         close()
         carriedInOpenMenu = false
         move.pickUp(id)
-        android.widget.Toast.makeText(context, R.string.sidebar_page_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+        android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.sidebar_page_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
     }
 
     /** Whether [item] is the one being carried. */
