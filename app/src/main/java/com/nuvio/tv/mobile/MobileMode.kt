@@ -14,31 +14,37 @@ import androidx.compose.ui.platform.LocalConfiguration
  * Hooks into other files are listed in README.md.
  */
 object MobileMode {
-    /** Set while a phone plays full screen in landscape: the phone layout stays (turning the screen must not swap the whole layout and lose the player). */
-    var hold by androidx.compose.runtime.mutableStateOf(false)
+    /**
+     * The view (true: the phone's, false: the sideways one) kept while a phone plays full screen, null otherwise.
+     * Turning the screen for a video must not swap the whole layout and lose the player, whichever way the phone
+     * was held when it started. Set and ended by [MobileOrientationHold].
+     */
+    var heldView by androidx.compose.runtime.mutableStateOf<Boolean?>(null)
+
+    /** A full-screen player is keeping the view ([heldView]). */
+    val hold: Boolean get() = heldView != null
 
     /** True while the mobile scaffold is on screen. Code outside Compose asks this (a context can lag a rotation). */
     @Volatile
     var scaffoldShown: Boolean = false
 
-    /** Goes back to the profile picker; set by MainActivity so Settings can offer "Switch profile". */
+    /** A phone, held either way ([rememberIsPhoneDevice]), for code outside Compose. Set as the app is drawn. */
+    @Volatile
+    var phoneDevice: Boolean = false
+
     /** The player is up and playing on a phone: leaving the app (home button) shrinks it to a picture-in-picture window instead of pausing. */
     @Volatile
     var pipReady: Boolean = false
 
+    /** Goes back to the profile picker; set by MainActivity so Settings can offer "Switch profile". */
     @Volatile
     var switchProfile: (() -> Unit)? = null
 
     /**
-     * A full-screen player just closed and the phone is turning back upright: [hold] stays on and the screen is
-     * covered (MobileRotationCover) until it has, so the app isn't seen sideways on the way.
+     * A full-screen player just closed and the phone is turning back upright: [heldView] stays and the screen is
+     * covered (MobileRotationCover) until it has, so the app isn't seen sideways, or turning, on the way.
      */
     var turningBack by androidx.compose.runtime.mutableStateOf(false)
-
-    /** Ends [hold]: at once if the screen is already upright, otherwise once the phone has turned back. */
-    fun releaseHold(c: Context) {
-        if (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT) hold = false else turningBack = true
-    }
 
     /** [rememberIsPhoneDevice] outside Compose (a view model): a small screen that isn't a TV. */
     fun isPhoneDevice(c: Context): Boolean {
@@ -48,12 +54,15 @@ object MobileMode {
     }
 
     /** The screen is taller than it is wide: show the mobile view. */
-    fun isMobileView(c: Context): Boolean = hold || c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+    fun isMobileView(c: Context): Boolean = heldView ?: (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT)
 }
 
 /** [MobileMode.isMobileView] for the current composition; follows a rotation (the Activity handles the change itself). */
 @Composable
-fun rememberIsMobileView(): Boolean = MobileMode.hold || LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
+fun rememberIsMobileView(): Boolean {
+    val upright = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
+    return MobileMode.heldView ?: upright
+}
 
 /**
  * The device is a phone (small screen), whichever way it is held; the player runs in landscape on one and still needs touch.

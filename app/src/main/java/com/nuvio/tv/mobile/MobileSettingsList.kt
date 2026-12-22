@@ -56,7 +56,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 24.dp),
     ) {
         item {
-            Text("Settings", color = NuvioTheme.colors.TextPrimary, fontSize = 38.sp, fontWeight = FontWeight.Bold)
+            Text(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nav_settings), color = NuvioTheme.colors.TextPrimary, fontSize = 38.sp, fontWeight = FontWeight.Bold)
         }
         itemsIndexed(entries) { index, entry ->
             val first = index == 0 || entry.startsGroup
@@ -104,7 +104,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
                     ) {
                         Icon(Icons.Default.Person, contentDescription = null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(24.dp))
                     }
-                    Text("Switch profile", color = NuvioTheme.colors.TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(start = 16.dp))
+                    Text(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_switch_profile), color = NuvioTheme.colors.TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(start = 16.dp))
                 }
             }
         }
@@ -168,7 +168,7 @@ fun MobileSettingsHeader(title: String, onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = NuvioTheme.colors.TextPrimary)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = NuvioTheme.colors.TextPrimary)
         }
         Text(title, color = NuvioTheme.colors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
     }

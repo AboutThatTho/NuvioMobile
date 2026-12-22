@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.asPaddingValues
@@ -32,28 +34,36 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
-import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Every page the menu shows, as the mobile view can list them (no groups, children, apps, or the Apps page). */
 private fun pageItems(all: List<DrawerItem>): List<DrawerItem> =
     all.filter { !it.isGroup && !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
 
-/** The bar shows the three main pages (the official mobile layout); everything else goes in the More list. */
+/** The bar shows these pages; everything else goes in the More list. */
 private val mainRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.Home.route,
     com.nuvio.tv.ui.navigation.Screen.Search.route,
     com.nuvio.tv.ui.navigation.Screen.Library.route,
-    com.nuvio.tv.ui.navigation.Screen.LiveTv.route, // the sixth icon, after Library
+    com.nuvio.tv.ui.navigation.Screen.LiveTv.route,
+)
+
+/** One more button, the first of these that is on the menu. */
+private val extraRoutes = listOf(
+    com.nuvio.tv.ui.navigation.Screen.YouTube.route,
+    com.nuvio.tv.ui.navigation.Screen.Sports.route,
+    com.nuvio.tv.ui.navigation.Screen.Music.route,
+    com.nuvio.tv.ui.navigation.Screen.Calendar.route,
 )
 
 private fun barItems(pages: List<DrawerItem>): List<DrawerItem> =
-    mainRoutes.mapNotNull { r -> pages.firstOrNull { it.route == r } }
+    (mainRoutes + listOfNotNull(extraRoutes.firstOrNull { r -> pages.any { it.route == r } })).mapNotNull { r -> pages.firstOrNull { it.route == r } }
 
 private fun morePages(pages: List<DrawerItem>): List<DrawerItem> {
     val bar = barItems(pages)
@@ -87,6 +97,10 @@ fun MobileScaffold(
     val statusActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     androidx.compose.runtime.LaunchedEffect(statusActivity) {
         val window = statusActivity?.window ?: return@LaunchedEffect
+        // The TV theme is full screen. Left on, Android could keep the page below the status bar and tell it there was
+        // no navigation bar (seen on a first start after an install).
+        window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
             .show(androidx.core.view.WindowInsetsCompat.Type.statusBars())
     }
@@ -108,8 +122,11 @@ fun MobileScaffold(
             onDismiss = { showMore = false },
         )
     }
-    Box(Modifier.fillMaxSize()) { // Fork: the cover while a player hands back the phone upright (MobileRotationCover)
-    Column(Modifier.fillMaxSize()) {
+    // The bar's own height, once drawn; before that, what it will be.
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val navigationRoom = androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.asPaddingValues().calculateBottomPadding()
+    var barHeight by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BAR_HEIGHT + navigationRoom) }
+    Box(Modifier.fillMaxSize()) {
         // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
         val baseRoute = currentRoute?.substringBefore('?')
         val liveFullNow by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
@@ -122,12 +139,23 @@ fun MobileScaffold(
         val insets = Modifier.padding(top = animTop).then(
             if (padTop) Modifier.consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.Companion.statusBars) else Modifier
         )
-        Box(Modifier.weight(1f).fillMaxWidth().then(insets)) {
-            NuvioNavHost(
-                navController = navController,
-                startDestination = startDestination,
-                hideBuiltInHeaders = hideBuiltInHeaders,
-                discoverIsRoot = com.nuvio.tv.ui.navigation.Screen.Discover.route in rootRoutes,
+        Box(Modifier.fillMaxSize().then(insets)) {
+            // Each page keeps clear of the bar itself (mobilePage), so it doesn't change size as the bar goes.
+            androidx.compose.runtime.CompositionLocalProvider(
+                LocalMobileBarRoom provides MobileBarRoom(rootRoutes, if (liveFullNow) 0.dp else barHeight)
+            ) {
+                AppPages(
+                    navController = navController,
+                    startDestination = startDestination,
+                    hideBuiltInHeaders = hideBuiltInHeaders,
+                    discoverIsRoot = com.nuvio.tv.ui.navigation.Screen.Discover.route in rootRoutes,
+                )
+            }
+            // A title's page is drawn behind the clock and scrolls under it: a dark fade keeps the two apart.
+            if (baseRoute?.substringBefore('/') == "detail" && !liveFullNow) Box(
+                Modifier.fillMaxWidth().height(topInset * 1.6f).background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background.let { listOf(it.copy(alpha = 0.9f), it.copy(alpha = 0.7f), it.copy(alpha = 0f)) })
+                )
             )
             if (currentRoute != null && currentRoute.substringBefore('?') in routesNeedingBack) {
                 Box(
@@ -135,14 +163,19 @@ fun MobileScaffold(
                         .background(Color.Black.copy(alpha = 0.55f))
                         .clickable(role = Role.Button) { navController.popBackStack() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White) }
+                ) { Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = Color.White) }
             }
         }
-        val liveFull by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
-        if (currentRoute in rootRoutes && !liveFull) {
+        if (!liveFullNow) androidx.compose.animation.AnimatedVisibility(
+            visible = currentRoute in rootRoutes,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
+            exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
+        ) {
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .onSizeChanged { barHeight = with(density) { it.height.toDp() } }
                     .background(NuvioTheme.colors.BackgroundElevated)
                     .navigationBarsPadding(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -171,14 +204,10 @@ fun MobileScaffold(
             }
         }
     }
-    // A full-screen player is still holding the phone sideways but is no longer the page shown (it is closing):
-    // the page behind would be seen sideways, so it is covered until the phone has turned back.
-    val shownRoute = currentRoute?.substringBefore('?')?.substringBefore('/')
-    val leavingFullScreen = MobileMode.hold && shownRoute !in routesHoldingLandscape &&
-        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState().value
-    MobileRotationCover(leavingFullScreen)
-    }
 }
+
+/** The height of the bar's buttons. */
+private val BAR_HEIGHT = 56.dp
 
 @Composable
 private fun RowScope.MobileBarButton(item: DrawerItem, selected: Boolean, onClick: () -> Unit) {
@@ -186,7 +215,7 @@ private fun RowScope.MobileBarButton(item: DrawerItem, selected: Boolean, onClic
     Column(
         Modifier
             .weight(1f)
-            .heightIn(min = 56.dp)
+            .heightIn(min = BAR_HEIGHT)
             .clickable(role = Role.Tab, onClick = onClick)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -202,7 +231,7 @@ private fun RowScope.MobileProfileButton(profile: com.nuvio.tv.domain.model.User
     Column(
         Modifier
             .weight(1f)
-            .heightIn(min = 56.dp)
+            .heightIn(min = BAR_HEIGHT)
             .clickable(role = Role.Tab, onClick = onClick)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -224,13 +253,13 @@ private fun RowScope.MobileMoreButton(selected: Boolean, onClick: () -> Unit) {
     Column(
         Modifier
             .weight(1f)
-            .heightIn(min = 56.dp)
+            .heightIn(min = BAR_HEIGHT)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(Icons.Default.Menu, contentDescription = "More", tint = tint)
+        Icon(Icons.Default.Menu, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_more), tint = tint)
     }
 }
 
@@ -276,13 +305,13 @@ private val routesNeedingBack = setOf(
     "sync_code_claim", "collections", "collection_editor", "trakt", "watch_party", "on_demand",
 )
 
+/** Pages that play full screen, sideways on a phone ([MobileMode.hold]). */
+internal val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv_multiview", "sports_multiview")
+
 /**
  * Pages drawn behind the status bar on purpose: Home's hero, a title's backdrop, the players, the profile picker.
  * Every other page sits below it; listing the pages that needed it missed Library, Apps, Settings and more.
  */
-/** Pages that play full screen, sideways on a phone ([MobileMode.hold]). */
-private val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv_multiview", "sports_multiview")
-
 private val routesBehindStatusBar = setOf(
     "home", "detail", "player", "live_tv_player", "live_tv_multiview", "sports_multiview", "profile_selection",
 )

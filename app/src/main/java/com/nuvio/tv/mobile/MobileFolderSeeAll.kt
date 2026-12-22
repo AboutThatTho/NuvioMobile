@@ -54,7 +54,7 @@ fun MobileFolderSeeAll(
     Column(Modifier.fillMaxSize().background(Color(0xFF0D0E11)).statusBarsPadding()) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = Color.White)
             }
             Text(row.catalogName, color = Color.White, fontSize = 22.sp, modifier = Modifier.padding(start = 8.dp))
         }

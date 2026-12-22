@@ -19,11 +19,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import androidx.compose.ui.text.style.TextOverflow
+import com.nuvio.tv.R
 
 /** Home on a phone: the hero's "View Details" button and the page dots under it, like the official app. */
 @Composable
@@ -40,7 +42,7 @@ fun MobileHomeHeroActions(canOpen: Boolean, onOpen: () -> Unit, count: Int, inde
                     .padding(horizontal = 28.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("View Details", color = Color(0xFF111111), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.hero_view_details), color = Color(0xFF111111), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
         if (count > 1) {

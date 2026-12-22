@@ -3,7 +3,9 @@ package com.nuvio.tv.mobile
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,13 +25,18 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
-/** Home on a phone: the share of the screen height the rows get (small: the hero picture above gets most of the screen). */
+/** Home's title logo: big on the upright phone, small on one held sideways, where the TV's ran off the top. */
 @Composable
-fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.36f else tv
+fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsMobileView()) 130.dp else if (rememberIsPhoneDevice()) 64.dp else tv
+
+/** Home on a phone: the share of the screen height the rows get (two rows show under the hero picture). */
+@Composable
+fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.475f else tv
 
 /**
  * A finger tap on a TV card. The TV cards act on D-pad select and accessibility clicks only, so on a phone a tap did
- * nothing; this adds the tap. On a TV it adds nothing.
+ * nothing; this adds the tap. Without [onLongPress], a press and hold does what Hold OK does on that card, if
+ * anything. On a TV it adds nothing.
  */
 @Composable
 fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): Modifier {
@@ -37,7 +44,7 @@ fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): 
     val latest = androidx.compose.runtime.rememberUpdatedState(onClick)
     val latestLong = androidx.compose.runtime.rememberUpdatedState(onLongPress)
     return pointerInput(Unit) {
-        detectTapGestures(onTap = { latest.value() }, onLongPress = { latestLong.value?.invoke() })
+        detectTapGestures(onTap = { latest.value() }, onLongPress = { latestLong.value?.invoke() ?: MobileTouch.longPress() })
     }
 }
 
@@ -46,10 +53,15 @@ fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): 
 fun Modifier.mobileScrollX(): Modifier =
     if (rememberIsMobileView()) horizontalScroll(rememberScrollState()) else this
 
-/** In the mobile view, a tap opens [url] in the browser (the phone cannot scan its own QR code). No-op elsewhere. */
+/** [mobileScrollX] for a phone held either way: a player's row of buttons is wider than the phone sideways too. */
+@Composable
+fun Modifier.mobileRowScroll(): Modifier =
+    if (rememberIsPhoneDevice()) horizontalScroll(rememberScrollState()) else this
+
+/** On a phone, a tap opens [url] in the browser (the phone cannot scan its own QR code). No-op elsewhere. */
 @androidx.compose.runtime.Composable
 fun Modifier.mobileOpenLink(url: String): Modifier {
-    if (!rememberIsMobileView()) return this
+    if (!rememberIsPhoneDevice()) return this
     val context = androidx.compose.ui.platform.LocalContext.current
     return this.clickable {
         val target = if (url.startsWith("http")) url else "https://$url"
@@ -172,7 +184,7 @@ fun MobileBackArrow(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         androidx.compose.material3.Icon(
             androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = "Back",
+            contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back),
             tint = androidx.compose.ui.graphics.Color.White
         )
     }
@@ -185,7 +197,7 @@ fun mobileSp(tv: androidx.compose.ui.unit.TextUnit, mobile: androidx.compose.ui.
 /** The small "‹ Back" label on a detail page: bigger touch target, finger tap on a phone. */
 @Composable
 fun Modifier.mobileTapBack(onBack: () -> Unit): Modifier =
-    if (rememberIsMobileView()) this.mobileTap(onClick = onBack).padding(end = 16.dp, top = 10.dp, bottom = 10.dp) else this
+    if (rememberIsPhoneDevice()) this.mobileTap(onClick = onBack).padding(end = 16.dp, top = 10.dp, bottom = 10.dp) else this
 
 /** Tap and long-press by finger for a card that has no TV button of its own. Nothing when [enabled] is false. */
 @Composable
@@ -196,6 +208,80 @@ fun Modifier.mobileTapLong(enabled: Boolean, onClick: () -> Unit, onLongPress: (
     return pointerInput(Unit) { detectTapGestures(onTap = { tap.value() }, onLongPress = { long.value() }) }
 }
 
+/**
+ * A finger moving a slider or fader on a phone: [onChange] gets how far along it is (0 to 1; bottom to top when
+ * [vertical]), on a tap and all through a drag. The TV moves it with the arrow keys. A sideways slider leaves an
+ * up or down drag to the list it is in. [thin]: a bar too narrow to hit gets room above and below for the finger.
+ */
+@Composable
+fun Modifier.mobileScrub(vertical: Boolean = false, thin: Boolean = false, onChange: (Float) -> Unit): Modifier {
+    if (!rememberIsPhoneDevice()) return this
+    val change = androidx.compose.runtime.rememberUpdatedState(onChange)
+    if (!vertical) {
+        return pointerInput(Unit) {
+            detectTapGestures { p -> change.value((p.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)) }
+        }.pointerInput(Unit) {
+            detectHorizontalDragGestures { moved, _ ->
+                moved.consume()
+                change.value((moved.position.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f))
+            }
+        }.padding(vertical = if (thin) 14.dp else 0.dp)
+    }
+    return pointerInput(Unit) {
+        fun at(p: androidx.compose.ui.geometry.Offset) {
+            change.value((1f - p.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f))
+        }
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            down.consume()
+            at(down.position)
+            while (true) {
+                val moved = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                moved.consume()
+                if (!moved.pressed) break
+                at(moved.position)
+            }
+        }
+    }
+}
+
+/**
+ * A "◀ value ▶" on a phone: a tap on its left half is Left on the remote ([onStep] with -1), on its right half
+ * Right (1). Show the arrows without waiting for the highlight there.
+ */
+@Composable
+fun Modifier.mobileStepTap(onStep: (Int) -> Unit): Modifier {
+    if (!rememberIsPhoneDevice()) return this
+    val step = androidx.compose.runtime.rememberUpdatedState(onStep)
+    return pointerInput(Unit) { detectTapGestures { p -> step.value(if (p.x < size.width / 2f) -1 else 1) } }
+        .padding(horizontal = 8.dp, vertical = 8.dp)
+}
+
+/**
+ * Moving a picked-up row with a finger on a phone while [active]: every [step] pixels dragged calls [onMove] with 1
+ * (down) or -1 (up). The TV moves it with Up and Down.
+ */
+@Composable
+fun Modifier.mobileReorderDrag(active: Boolean, step: () -> Float, onMove: (Int) -> Unit): Modifier {
+    if (!active || !rememberIsPhoneDevice()) return this
+    val rowStep = androidx.compose.runtime.rememberUpdatedState(step)
+    val move = androidx.compose.runtime.rememberUpdatedState(onMove)
+    return pointerInput(Unit) {
+        var pulled = 0f
+        detectVerticalDragGestures(onDragStart = { pulled = 0f }) { change, delta ->
+            change.consume()
+            pulled += delta
+            val size = rowStep.value().coerceAtLeast(1f)
+            // Most of a row's height is enough, so the row keeps up with the finger.
+            if (kotlin.math.abs(pulled) >= size * 0.7f) {
+                val direction = if (pulled > 0) 1 else -1
+                pulled -= direction * size
+                move.value(direction)
+            }
+        }
+    }
+}
+
 /** The player's surface on a phone: tap shows or hides the controls, double-tap the left or right half skips back or forward. */
 @Composable
 fun Modifier.mobilePlayerTap(onTap: () -> Unit, onSkip: (forward: Boolean) -> Unit): Modifier {
@@ -204,7 +290,9 @@ fun Modifier.mobilePlayerTap(onTap: () -> Unit, onSkip: (forward: Boolean) -> Un
     val skip = androidx.compose.runtime.rememberUpdatedState(onSkip)
     return pointerInput(Unit) {
         detectTapGestures(
-            onTap = { tap.value() },
+            // A TV button drawn over the video (a panel's, a prompt's) comes first: this covers all of them.
+            onTap = { if (!MobileTouch.tap()) tap.value() },
+            onLongPress = { MobileTouch.longPress() },
             onDoubleTap = { offset -> skip.value(offset.x > size.width / 2f) },
         )
     }
