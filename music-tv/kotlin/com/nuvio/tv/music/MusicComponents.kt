@@ -118,6 +118,8 @@ import kotlinx.coroutines.launch
 internal fun MusicCardRow(
     /** Changes when the row's cards are replaced (a refreshed list): the row goes back to its start unless you're in it. */
     resetKey: Any? = null,
+    /** A row with only wide video pictures doesn't need the height of a square cover (see [LocalMusicEvenRow]). */
+    square: Boolean = true,
     content: androidx.compose.foundation.lazy.LazyListScope.(first: Modifier) -> Unit,
 ) {
     val first = remember { FocusRequester() }
@@ -131,7 +133,7 @@ internal fun MusicCardRow(
         if (!focused && rowState.firstVisibleItemIndex + rowState.firstVisibleItemScrollOffset > 0) rowState.scrollToItem(0)
     }
     com.nuvio.tv.livetv.mui.MuiRowScroll(27.dp) {
-      androidx.compose.runtime.CompositionLocalProvider(LocalMusicEvenRow provides true) {
+      androidx.compose.runtime.CompositionLocalProvider(LocalMusicEvenRow provides square) {
         LazyRow(
             state = rowState,
             modifier = Modifier
@@ -150,7 +152,7 @@ internal fun MusicCardRow(
 }
 
 /**
- * True inside a [MusicCardRow]: every card there takes the height of a square card, with a video's wider picture
+ * True inside a [MusicCardRow] with square covers: every card there takes the height of a square card, with a video's wider picture
  * sitting at the bottom of that space. A row of mixed square and video cards otherwise changed height as you moved
  * along it, and the whole page jumped up and down.
  */

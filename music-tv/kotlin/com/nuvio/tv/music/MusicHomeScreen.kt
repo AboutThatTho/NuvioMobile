@@ -351,7 +351,7 @@ internal fun MusicCuratedSongsRow(
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
-        MusicCardRow(resetKey = songs) { first ->
+        MusicCardRow(resetKey = songs, square = songs.any { !it.isVideo }) { first ->
             itemsIndexed(
                 items = songs,
                 key = { index, song -> "${song.videoId}#$index" }
