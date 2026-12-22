@@ -133,6 +133,7 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
 
     val progress = currentWatchProgress(parentContentId, parentContentType, position, duration, System.currentTimeMillis())
         .copy(progressPercent = fallbackPercent)
+    val inMix = isInMix()
     // Past the app's own bar, a progress source that counts a watch only from a higher point decides
     // whether this stop finished the item: below its bar the source keeps a pause, and marking the
     // item watched here would show it watched next to the position the source offers to resume.
@@ -157,6 +158,7 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                     null
                 }
             )
+            runCatching { episodeShufflePlayback.noteMixPlay(profileId, normalizedProgress, inMix) }
             if (normalizedProgress.isCompleted()) {
                 if (!hasMarkedCurrentEpisodeCompleted) {
                     hasMarkedCurrentEpisodeCompleted = true

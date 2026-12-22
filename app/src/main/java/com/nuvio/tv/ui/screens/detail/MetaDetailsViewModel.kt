@@ -108,7 +108,8 @@ class MetaDetailsViewModel @Inject constructor(
     internal val itemId: String = savedStateHandle["itemId"] ?: ""
     internal val isServerItem = ServerItemRef.isServerId(itemId)
     internal val itemType: String = savedStateHandle["itemType"] ?: ""
-    internal val preferredAddonBaseUrl: String? = savedStateHandle["addonBaseUrl"]
+    internal val preferredAddonBaseUrl: String? = savedStateHandle.get<String>("addonBaseUrl")
+        ?.takeUnless { it.startsWith(com.nuvio.tv.core.catalog.BuiltInCatalogs.BASE_PREFIX) }
 
     internal val _uiState = MutableStateFlow(MetaDetailsUiState())
     private val shuffleVisit = System.nanoTime()
@@ -172,6 +173,7 @@ class MetaDetailsViewModel @Inject constructor(
     internal val _optimisticUnmarks = mutableSetOf<Pair<Int, Int>>()
 
     init {
+        if (com.nuvio.tv.domain.model.ScoutFeature.available) com.nuvio.tv.core.scout.ScoutOpenedLog.mark(context, itemId, itemType)
         applyTrailerHandoff()
         posterOptions.bind(viewModelScope)
         observeMetaViewSettings()

@@ -804,6 +804,10 @@ private fun HeroTitleContent(
             }
         }
 
+        preview.scoutReason?.takeIf { it.isNotBlank() }?.let {
+            HeroScoutLine(it, labelMedium, Modifier.graphicsLayer { alpha = metaAlpha })
+        }
+
         if (secondaryHighlightText != null || ageRatingBadge != null || reserveImdbInSecondary || statusBadge != null || secondaryDetails.isNotEmpty() || hasMdbListRatings) {
             Row(
                 modifier = Modifier
@@ -885,6 +889,10 @@ private fun HeroTitleContent(
             }
         }
 
+        if (preview.logos.isNotEmpty()) {
+            HeroLogoRow(preview.logos, metaScale, Modifier.graphicsLayer { alpha = metaAlpha })
+        }
+
         preview.description?.takeIf { it.isNotBlank() && !com.nuvio.tv.mobile.MobileMode.scaffoldShown }?.let { description -> // No description on the phone hero
             val descriptionStyle = remember(description, scaledDescriptionStyle) {
                 scaledDescriptionStyle.copy(textDirection = description.contentTextDirection())
@@ -893,7 +901,7 @@ private fun HeroTitleContent(
                 text = description,
                 style = descriptionStyle,
                 color = NuvioTheme.colors.TextPrimary,
-                maxLines = descriptionMaxLines,
+                maxLines = heroDescriptionLines(descriptionMaxLines, !preview.scoutReason.isNullOrBlank()),
                 autoScrollEnabled = descriptionAutoScrollEnabled,
                 paused = trailerPlaying,
                 modifier = Modifier.graphicsLayer { alpha = metaAlpha }

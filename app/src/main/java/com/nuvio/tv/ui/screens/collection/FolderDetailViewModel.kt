@@ -108,7 +108,9 @@ class FolderDetailViewModel @Inject constructor(
     internal val traktPublicListSourceResolver: TraktPublicListSourceResolver,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
+    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None,
+    private val scoutFolders: com.nuvio.tv.core.scout.ScoutFolderSupport? = null
 ) : ViewModel() {
 
     internal val collectionId: String = savedStateHandle["collectionId"] ?: ""
@@ -179,6 +181,19 @@ class FolderDetailViewModel @Inject constructor(
             }
         }
     }
+
+    /** The Scout tile this page shows, if it is one. */
+    private val scoutSliceId: String? get() = scoutFolders?.sliceId(collectionId, folderId)
+    val scoutSliceSaved: kotlinx.coroutines.flow.Flow<Boolean>?
+        get() = scoutSliceId?.let { id -> scoutFolders?.isSaved(id) }
+
+    fun toggleScoutSlice() {
+        val id = scoutSliceId ?: return
+        viewModelScope.launch { scoutFolders?.toggleSaved(id) }
+    }
+
+    internal suspend fun scoutVisible(items: List<MetaPreview>): List<MetaPreview> =
+        if (scoutSliceId != null) scoutFolders?.withoutSeen(items) ?: items else items
 
     internal val hasAllTab: Boolean
         get() {

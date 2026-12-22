@@ -52,7 +52,7 @@ private data class CatalogUpdateResult(
 internal fun HomeViewModel.observeCollectionsPipeline() {
     viewModelScope.launch {
         var emittedInitial = false
-        collectionsDataStore.collections
+        combine(collectionsDataStore.collections, builtInCatalogs.collections) { saved, builtIn -> saved + builtIn }
             .distinctUntilChanged()
             .debounce {
                 if (!emittedInitial) {
@@ -193,9 +193,10 @@ internal fun HomeViewModel.observeInstalledAddonsPipeline() {
         combine(
             addonRepository.getInstalledAddons(),
             addonRepository.installedAddonsLoaded,
-            serverCatalog.addons
-        ) { installed, installedLoaded, servers ->
-            (installed.enabledAddons() + servers) to installedLoaded
+            serverCatalog.addons,
+            builtInCatalogs.addons
+        ) { installed, installedLoaded, servers, builtIn ->
+            (installed.enabledAddons() + servers + builtIn) to installedLoaded
         }
             .distinctUntilChanged()
             .collectLatest { (addons, installedLoaded) ->
@@ -347,7 +348,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
             val custom = titlesSnapshot[key]
             val baseName = if (!custom.isNullOrBlank()) custom else catalog.name
             val catalogName = baseName.replaceFirstChar { it.uppercase() }
-            if (!showTypeSuffix) return catalogName
+            if (!showTypeSuffix || builtInCatalogs.skipsTypeSuffix(addon.id)) return catalogName
             val typeLabel = when (catalog.apiType.lowercase()) {
                 "movie" -> strTypeMovie.ifBlank { catalog.apiType.replaceFirstChar { it.uppercase() } }
                 "series" -> strTypeSeries.ifBlank { catalog.apiType.replaceFirstChar { it.uppercase() } }

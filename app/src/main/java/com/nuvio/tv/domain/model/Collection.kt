@@ -28,7 +28,9 @@ data class TmdbCollectionSource(
     val tmdbId: Int? = null,
     val mediaType: TmdbCollectionMediaType = TmdbCollectionMediaType.MOVIE,
     val sortBy: String = TmdbCollectionSort.POPULAR_DESC.value,
-    val filters: TmdbCollectionFilters = TmdbCollectionFilters()
+    val filters: TmdbCollectionFilters = TmdbCollectionFilters(),
+    /** A fixed list of TMDB ids; when set, the source shows exactly these titles. */
+    val ids: List<Int> = emptyList()
 ) : CollectionSource
 
 @Immutable
@@ -113,7 +115,14 @@ data class TmdbCollectionFilters(
     val year: Int? = null,
     val watchRegion: String? = null,
     val withWatchProviders: String? = null,
-    val withoutWatchProviders: String? = null
+    val withoutWatchProviders: String? = null,
+    val voteCountLte: Int? = null,
+    val withRuntimeLte: Int? = null,
+    val withRuntimeGte: Int? = null,
+    val withStatus: String? = null,
+    val certificationCountry: String? = null,
+    val certificationLte: String? = null,
+    val withType: String? = null
 )
 
 @Immutable
@@ -138,7 +147,9 @@ data class CollectionFolder(
     val heroDescription: String? = null,
     val heroTypeText: String? = null,
     val heroYearText: String? = null,
-    val heroPlaceText: String? = null
+    val heroPlaceText: String? = null,
+    /** A Scout Mix tile: its picture and the shows it names. */
+    val scoutMix: ScoutMixTile? = null
 ) {
     val catalogSources: List<CollectionCatalogSource>
         get() = sources.mapNotNull { source ->

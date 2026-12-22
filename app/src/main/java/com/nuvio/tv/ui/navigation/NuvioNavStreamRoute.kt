@@ -196,6 +196,10 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
             navArgument("downloadMode") {
                 type = NavType.StringType
                 defaultValue = "false"
+            },
+            navArgument("pickForMe") {
+                type = NavType.StringType
+                defaultValue = "false"
             }
         )
     ) { backStackEntry ->

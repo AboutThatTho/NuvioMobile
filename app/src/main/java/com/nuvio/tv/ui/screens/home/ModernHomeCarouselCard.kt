@@ -59,9 +59,11 @@ import androidx.compose.ui.unit.constrain
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.painter.ColorPainter
@@ -230,7 +232,9 @@ internal fun ModernCarouselCard(
     } else {
         item.imageUrl ?: item.heroPreview.poster ?: item.heroPreview.backdrop
     }
+    val mixRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val imageUrl = when {
+        payload?.scoutMix != null -> (if (mixRtl) payload.scoutMix.deckMirrored else payload.scoutMix.deck) ?: baseImageUrl
         payload == null -> baseImageUrl
         !payload.focusGifEnabled -> baseImageUrl
         else -> baseImageUrl
@@ -358,7 +362,9 @@ internal fun ModernCarouselCard(
     val titleSmall = MaterialTheme.typography.titleSmall
     val labelTitleStyle = remember(titleSmall) { titleSmall.posterTitleStyle() }
 
-    val cardBaseModifier = (if (showLabels) {
+    // A Mix card has its name on the card itself.
+    val labelled = showLabels && payload?.scoutMix == null
+    val cardBaseModifier = (if (labelled) {
         Modifier.fillMaxWidth()
     } else {
         modifier
@@ -540,6 +546,8 @@ internal fun ModernCarouselCard(
                 )
             }
 
+            payload?.scoutMix?.let { mix -> ScoutMixCardWords(name = item.title, shows = mix.shows, rtl = mixRtl) }
+
             if (hasLandscapeLogo) {
                 AsyncImage(
                     model = logoModel,
@@ -588,7 +596,7 @@ internal fun ModernCarouselCard(
         }
     }
 
-    if (showLabels) {
+    if (labelled) {
         Column(
             modifier = modifier
                 .animatedWidth(animatedCardWidthState)

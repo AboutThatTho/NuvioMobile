@@ -109,7 +109,9 @@ class HomeViewModel @Inject constructor(
         tmdbService,
         tmdbMetadataService,
         mdbListRepository
-    )
+    ),
+    // Scout's rows.
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
@@ -477,6 +479,7 @@ class HomeViewModel @Inject constructor(
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
             observeInstalledAppsRowPipeline()
+            observeBuiltInRowChangesPipeline()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()

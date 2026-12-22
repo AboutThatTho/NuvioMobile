@@ -261,6 +261,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                     add(GifDecoder.Factory())
                 }
                 add(SvgDecoder.Factory())
+                add(com.nuvio.tv.core.image.ScoutMixArt.Factory())
                 // Coil's own two decoders, sharing a lock that eases off while the page is moving. Four decodes at
                 // once spike the memory of a small box.
                 val decodes = ScrollAwareDecodeLock(if (PerformanceMode.smallBox || MemoryBudget.isLowRamTier) 2 else 4)

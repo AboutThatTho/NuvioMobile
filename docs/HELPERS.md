@@ -277,6 +277,8 @@ to change a line, change the KDoc.
   - `PosterOptionsState`
 - `PosterOptionsViewModel.kt`
   - `PosterOptionsViewModel`: Standalone ViewModel that owns a [PosterOptionsController] for screens that don't have a dedicated ViewModel of their own (e.g.
+- `PosterTitleIdentity.kt`
+  - `PosterTitleIdentity`: The id and type a poster's title is saved under: the same ones the details page saves it under.
 
 ## ui/util
 

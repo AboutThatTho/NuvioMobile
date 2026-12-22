@@ -647,6 +647,7 @@ fun MetaDetailsScreen(
                     heroBackdropUrl = heroBackdropUrl,
                     meta = meta,
                     entryEpisodeFocus = entryEpisodeFocus,
+                    openedWithId = viewModel.itemId,
                     detailReturnEpisodeFocusRequest = DetailReturnEpisodeFocusRequest(
                         season = returnFocusSeason,
                         episode = returnFocusEpisode,

@@ -54,6 +54,7 @@ internal fun FolderDetailViewModel.loadFolder() {
     viewModelScope.launch {
         val collections = collectionsDataStore.collections.first()
         val collection = collections.find { it.id == collectionId }
+            ?: builtInCatalogs.collectionForFolders(collectionId)
         val folder = collection?.folders?.find { it.id == folderId }
 
         if (folder == null || folder.sources.isEmpty()) {

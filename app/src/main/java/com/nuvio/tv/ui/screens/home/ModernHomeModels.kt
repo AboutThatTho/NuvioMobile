@@ -70,7 +70,11 @@ data class HeroPreview(
      *  even after navigation away and back. */
     val frozenBackdropUrl: String? = null,
     /** Same idea for the logo URL. */
-    val frozenLogoUrl: String? = null
+    val frozenLogoUrl: String? = null,
+    /** Why Scout picked the title. */
+    val scoutReason: String? = null,
+    /** Several shows' logos in a row, for a hero that stands for more than one title (a Mix). */
+    val logos: StableList<String> = emptyList<String>().asStable()
 )
 
 @Immutable
@@ -101,7 +105,8 @@ sealed class ModernPayload {
         val titleLogoUrl: String?,
         val coverEmoji: String? = null,
         val textCardTint: Long? = null,
-        val textCardLocked: Boolean = false
+        val textCardLocked: Boolean = false,
+        val scoutMix: com.nuvio.tv.domain.model.ScoutMixTile? = null
     ) : ModernPayload()
 }
 
@@ -596,7 +601,8 @@ internal fun buildCatalogItem(
         mdbListRatings = item.mdbListRatings,
         mdbListRatingOrder = item.mdbListRatingOrder,
         frozenBackdropUrl = frozenBackdrop,
-        frozenLogoUrl = frozenLogo
+        frozenLogoUrl = frozenLogo,
+        scoutReason = item.scoutReason
     )
 
     return ModernCarouselItem(
@@ -638,6 +644,7 @@ internal fun buildCollectionFolderItem(
     // Don't use it as a static poster — it would still animate via Coil's GIF decoder.
     val imageUrl = firstNonBlank(folder.coverImageUrl, collection.backdropImageUrl)
     val heroBackdrop = firstNonBlank(folder.heroBackdropUrl, folder.coverImageUrl, collection.backdropImageUrl)
+    val mix = folder.scoutMix
 
     return ModernCarouselItem(
         key = "collection_${collection.id}_${folder.id}_$occurrence",
@@ -647,15 +654,17 @@ internal fun buildCollectionFolderItem(
         heroPreview = HeroPreview(
             title = if (folder.hideTitle) "" else title,
             logo = folder.titleLogoUrl,
-            description = folder.heroDescription,
-            contentTypeText = folder.heroTypeText,
+            description = mix?.about?.takeIf(String::isNotBlank) ?: folder.heroDescription,
+            contentTypeText = mix?.kind ?: folder.heroTypeText,
             yearText = folder.heroYearText,
+            runtimeText = mix?.shows,
             imdbText = null,
             countryText = folder.heroPlaceText,
-            genres = emptyList<String>().asStable(),
+            genres = listOfNotNull(mix?.genre).asStable(),
             poster = imageUrl,
             backdrop = heroBackdrop,
-            imageUrl = imageUrl
+            imageUrl = imageUrl,
+            logos = mix?.logos.orEmpty().asStable()
         ),
         payload = ModernPayload.CollectionFolder(
             focusKey = "collection_${collection.id}::${folder.id}",
@@ -671,7 +680,8 @@ internal fun buildCollectionFolderItem(
             titleLogoUrl = folder.titleLogoUrl,
             coverEmoji = folder.coverEmoji,
             textCardTint = folder.textCardTint,
-            textCardLocked = folder.textCardLocked
+            textCardLocked = folder.textCardLocked,
+            scoutMix = mix
         )
     )
 }
