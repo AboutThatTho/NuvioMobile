@@ -171,7 +171,7 @@ internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier {
             drawContent()
             if (start <= 0f && end <= 0f) return@drawWithContent
             val edge = (TAB_FADE_WIDTH.toPx() / size.width).coerceAtMost(0.5f)
-            val opaque = Color.Black // theme-check: ok (a mask, not a colour on screen)
+            val opaque = OneTubeColors.Shade // theme-check: ok (a mask, not a colour on screen)
             drawRect(
                 Brush.horizontalGradient(
                     0f to opaque.copy(alpha = 1f - start),

@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -152,6 +153,7 @@ internal fun ItemCard(
     Column(
         modifier
             .zIndex(if (focused) 1f else 0f)
+            .mobileHold(onLongClick)
             .focusRequester(focusRequester)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
@@ -210,7 +212,7 @@ internal fun ItemCard(
             (if (isChannel) Modifier.fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
                 .graphicsLayer { scaleX = scale; scaleY = scale }
                 .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
-                .clip(shape).background(Color.Black)
+                .clip(shape).background(OneTubeColors.Shade)
         ) {
             AsyncImage(
                 model = item.thumbnail,
@@ -233,7 +235,7 @@ internal fun ItemCard(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(1.5.dp))
                         .height(3.dp)
-                        .background(Color.Black.copy(alpha = 0.3f))
+                        .background(OneTubeColors.Shade.copy(alpha = 0.3f))
                 ) {
                     Box(
                         Modifier.fillMaxWidth(watched / 100f).clip(RoundedCornerShape(1.5.dp)).height(3.dp)
@@ -242,7 +244,7 @@ internal fun ItemCard(
                 }
             }
             val badge = when {
-                item.isLive -> "LIVE"
+                item.isLive -> stringResource(R.string.onetube_live_badge)
                 isChannel -> null
                 item.kind == YtKind.PLAYLIST -> stringResource(R.string.onetube_playlist_tag)
                 else -> item.badge
@@ -250,12 +252,12 @@ internal fun ItemCard(
             if (!badge.isNullOrBlank()) {
                 Text(
                     badge,
-                    color = Color.White,
+                    color = OneTubeColors.OnImage,
                     style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
-                        .background(if (item.isLive) YtRed else Color(0xCC000000), RoundedCornerShape(4.dp))
+                        .background(if (item.isLive) YtRed else OneTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }

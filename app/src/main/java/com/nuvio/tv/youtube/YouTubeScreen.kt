@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -404,7 +405,7 @@ fun YouTubeScreen(
                         } else if (subTitle != null) {
                             Text(
                                 subTitle,
-                                color = Color.White,
+                                color = NuvioTheme.colors.TextPrimary,
                                 style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -572,8 +573,8 @@ fun YouTubeScreen(
                                         viewModel.suggest(it)
                                     },
                                     singleLine = true,
-                                    textStyle = androidx.tv.material3.MaterialTheme.typography.bodyLarge.copy(color = Color.White),
-                                    cursorBrush = SolidColor(Color.White),
+                                    textStyle = androidx.tv.material3.MaterialTheme.typography.bodyLarge.copy(color = NuvioTheme.colors.TextPrimary),
+                                    cursorBrush = SolidColor(NuvioTheme.colors.TextPrimary),
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                     keyboardActions = KeyboardActions(onSearch = {
                                         // Close the keyboard and move on to the results.
@@ -630,7 +631,7 @@ fun YouTubeScreen(
                                             }
                                         },
                                     decorationBox = { inner ->
-                                        if (query.isEmpty()) Text(stringResource(R.string.onetube_search), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
+                                        if (query.isEmpty()) Text(stringResource(R.string.onetube_search), color = NuvioTheme.colors.TextTertiary, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
                                         inner()
                                     }
                                 )
@@ -641,7 +642,7 @@ fun YouTubeScreen(
                                             .size(24.dp)
                                             .clip(CircleShape)
                                             .background(
-                                                if (clearFocused) Color.White.copy(alpha = 0.16f)
+                                                if (clearFocused) NuvioTheme.colors.TextPrimary.copy(alpha = 0.16f)
                                                 else Color.Transparent
                                             )
                                             .focusRequester(clearFocus)
@@ -660,7 +661,7 @@ fun YouTubeScreen(
                                         Icon(
                                             Icons.Default.Close,
                                             contentDescription = stringResource(R.string.onetube_clear_search),
-                                            tint = if (clearFocused) Color.White else Color.Gray,
+                                            tint = if (clearFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
                                             modifier = Modifier.size(16.dp)
                                         )
                                     }
@@ -722,7 +723,7 @@ fun YouTubeScreen(
                 item {
                     // Level with the pinned names, which sit above their tab's accent line.
                     Text(
-                        stringResource(R.string.onetube_pinned), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.labelLarge,
+                        stringResource(R.string.onetube_pinned), color = NuvioTheme.colors.TextTertiary, style = androidx.tv.material3.MaterialTheme.typography.labelLarge,
                         modifier = Modifier.padding(bottom = com.nuvio.tv.ui.components.NUVIO_SUB_TAB_TEXT_LIFT * 2)
                     )
                 }

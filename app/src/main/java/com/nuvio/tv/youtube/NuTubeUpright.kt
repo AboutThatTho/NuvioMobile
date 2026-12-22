@@ -1,37 +1,57 @@
 package com.nuvio.tv.youtube
 
 import android.content.Context
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * Phone only: nuTube videos play upright, as in the YouTube app: the video at the top, its title and channel under
- * it, and full screen when the phone is turned sideways. Off, they always play full screen in landscape.
+ * it, and full screen when the phone is turned sideways or with the button on the video (a phone whose rotation is
+ * locked never turns). On unless switched off; off, they always play full screen in landscape.
  */
 object NuTubeUpright {
     private const val PREFS = "nutube_upright"
     private const val KEY = "enabled"
 
+    /** What the full-screen button chose: true sideways, false upright, null as the phone is held. */
+    var sideways by mutableStateOf<Boolean?>(null)
+
+    /** Back while the full-screen button has the phone sideways: upright again, as in the YouTube app. True when it did that. */
+    fun leaveFullScreen(): Boolean {
+        if (sideways != true) return false
+        sideways = null
+        return true
+    }
+
+    /** The full-screen button. Leaving a full screen it opened follows the phone again. */
+    fun toggleFullScreen(uprightNow: Boolean) {
+        sideways = when {
+            uprightNow -> true
+            sideways == true -> null
+            else -> false
+        }
+    }
+
     fun enabled(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, true)
 
     fun setEnabled(context: Context, on: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, on).apply()
@@ -56,44 +76,33 @@ fun NuTubeUprightSettingRow() {
 }
 
 /** True inside the upright video: the controls leave out what the details under it already show. */
-val LocalNuTubeUpright = androidx.compose.runtime.staticCompositionLocalOf { false }
+val LocalNuTubeUpright = androidx.compose.runtime.compositionLocalOf { false }
 
-/** The player: full size, or while [upright] the video at the top (16:9 inside [content]) with [details] under it. */
+/**
+ * The player: full size, or while [upright] the video at the top (16:9 inside [content]) with [details] under it.
+ * While [enabled] (a phone with the setting on) [content] stays in one place in the layout: turning the phone must
+ * not build the player and its video surface again.
+ */
 @Composable
-fun NuTubeUprightFrame(upright: Boolean, details: @Composable () -> Unit, content: @Composable () -> Unit) {
-    if (!upright) {
+fun NuTubeUprightFrame(enabled: Boolean, upright: Boolean, details: @Composable () -> Unit, content: @Composable () -> Unit) {
+    if (!enabled) {
         content()
         return
     }
-    Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).statusBarsPadding()) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalNuTubeUpright provides true) { content() }
-        details()
+    Column(
+        Modifier.fillMaxSize()
+            .then(if (upright) Modifier.background(NuvioTheme.colors.Background) else Modifier)
+            // Under the status bar: behind it, the clock was on the video and Back on the buttons.
+            .then(if (upright) Modifier.statusBarsPadding() else Modifier)
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalNuTubeUpright provides upright) { content() }
+        if (upright) details()
     }
 }
 
-/** Under the upright video: its title, and the channel with its subscribers. */
+/** The room nuTube's own overlays get: all of the player, or with [underVideo] the part under the upright video (comments, playlists). */
 @Composable
-fun NuTubeUprightDetails(title: String?, channel: String?, subscribers: String?) {
-    Column(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg)) {
-        title?.takeIf { it.isNotBlank() }?.let {
-            Text(
-                it,
-                style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        channel?.takeIf { it.isNotBlank() }?.let { name ->
-            val line = subscribers?.let { subscriberCountOnly(it) }
-                ?.let { stringResource(R.string.nutube_channel_subscribers, name, it) } ?: name
-            Text(
-                line,
-                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
-                color = NuvioTheme.colors.TextSecondary,
-                modifier = Modifier.padding(top = NuvioTheme.spacing.sm),
-            )
-        }
-    }
+fun BoxScope.NuTubeUprightPanelRoom(underVideo: Boolean, content: @Composable BoxScope.() -> Unit) {
+    val videoHeight = LocalConfiguration.current.screenWidthDp.dp * 9 / 16
+    Box(Modifier.matchParentSize().padding(top = if (underVideo) videoHeight else 0.dp), content = content)
 }

@@ -41,7 +41,9 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +65,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
@@ -181,7 +185,7 @@ fun BoxScope.YouTubePlayerPanel(
             val pageScroll by animateFloatAsState(
                 targetValue = if (started) scrollFraction else 0f,
                 animationSpec = tween(460),
-                label = "youtube-page-scroll"
+                label = "youtube-page-scroll" // theme-check: ok (an animation label, never shown)
             )
             val rootFocus = remember { FocusRequester() }
             val firstItemFocus = remember { FocusRequester() }
@@ -262,6 +266,7 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.REPLIES -> state.repliesLoading && state.replies.isEmpty()
             }
 
+            val panelContext = androidx.compose.ui.platform.LocalContext.current
             val entries: List<PanelEntry> = when (mode) {
                 PanelMode.HOME -> buildList {
                     val chapters = info?.chapters.orEmpty()
@@ -296,9 +301,9 @@ fun BoxScope.YouTubePlayerPanel(
                         title = c.text,
                         author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
                         detail = listOfNotNull(
-                            "Liked  ✓".takeIf { c.liked },
-                            c.likes?.let { "$it likes" },
-                            c.replyCount?.let { if (c.replyKey == null) null else if (it.any { ch -> ch.isLetter() }) it else "$it replies" }
+                            panelContext.getString(R.string.onetube_liked).takeIf { c.liked },
+                            c.likes?.let { panelContext.getString(R.string.onetube_n_likes, it) },
+                            c.replyCount?.let { if (c.replyKey == null) null else if (it.any { ch -> ch.isLetter() }) it else panelContext.getString(R.string.onetube_n_replies, it) }
                         ).joinToString("  ·  "),
                         titleLines = 5,
                         // Hold OK to like a comment (or take the like back), the way SmartTube does.
@@ -318,7 +323,7 @@ fun BoxScope.YouTubePlayerPanel(
                     PanelEntry(
                         title = c.text,
                         author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
-                        detail = c.likes?.let { "$it likes" },
+                        detail = c.likes?.let { panelContext.getString(R.string.onetube_n_likes, it) },
                         titleLines = 5
                     )
                 }
@@ -347,7 +352,14 @@ fun BoxScope.YouTubePlayerPanel(
                     startAt = if (mode == PanelMode.COMMENTS) commentsIndex else 0,
                     onSelectedChange = { if (mode == PanelMode.COMMENTS) commentsIndex = it },
                     header = if (mode == PanelMode.COMMENTS) {
-                        { focused -> SortBar(sort = state.commentsSort, focused = focused) }
+                        { focused ->
+                            SortBar(sort = state.commentsSort, focused = focused) { next ->
+                                if (next != state.commentsSort) {
+                                    commentsIndex = 0
+                                    viewModel.loadComments(newest = next == 1)
+                                }
+                            }
+                        }
                     } else null,
                     onHeaderStep = { delta ->
                         val next = (state.commentsSort + delta).coerceIn(0, 1)
@@ -612,14 +624,14 @@ private fun ChannelRecommendationCard(
             }
             Text(
                 stringResource(R.string.onetube_channel_tag),
-                color = Color.White,
+                color = OneTubeColors.OnImage,
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(6.dp)
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color.Black.copy(alpha = 0.75f))
+                    .background(OneTubeColors.Shade.copy(alpha = 0.75f))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )
         }
@@ -636,7 +648,7 @@ private fun ChannelRecommendationCard(
 /** Room around a row of cards, so the highlighted one can grow without its edges being cut off by the row. */
 private val CARD_ROW_ROOM = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
 
-private fun formatChapterTime(timeMs: Long): String {
+internal fun formatChapterTime(timeMs: Long): String {
     val totalSeconds = (timeMs / 1000L).coerceAtLeast(0L)
     val hours = totalSeconds / 3600L
     val minutes = (totalSeconds % 3600L) / 60L
@@ -647,7 +659,7 @@ private fun formatChapterTime(timeMs: Long): String {
 
 /** The "Top / Newest" choice above the comments, like the one on the YouTube page. */
 @Composable
-private fun SortBar(sort: Int, focused: Boolean) {
+private fun SortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -665,6 +677,7 @@ private fun SortBar(sort: Int, focused: Boolean) {
                 color = if (index == sort) NuvioTheme.colors.OnSecondary else TextMain,
                 modifier = Modifier
                     .clip(RoundedCornerShape(NuvioTheme.radii.xl))
+                    .mobileTap(onClick = { onTap(index) })
                     .background(if (index == sort) NuvioTheme.colors.Secondary else RowBg)
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             )
@@ -713,6 +726,14 @@ private fun NavigableList(
         val row = info.visibleItemsInfo.firstOrNull { it.index == selected }
         val fullyVisible = row != null && row.offset >= 0 && row.offset + row.size <= info.viewportEndOffset
         if (!fullyVisible) listState.animateScrollToItem(selected)
+    }
+    // Phone: a finger scrolls the list without moving the highlight, so the next page loads by what's in view.
+    if (rememberIsPhoneDevice()) {
+        val nearEnd by rememberUpdatedState(onNearEnd)
+        LaunchedEffect(listState, entries.size) {
+            snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
+                .collect { if (listState.isScrollInProgress && it >= entries.lastIndex - 2) nearEnd() }
+        }
     }
 
     Column(
@@ -777,12 +798,14 @@ private fun NavigableList(
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
+                // Phone: tap a row, or press and hold it (likes a comment)
+                val touch = Modifier.mobileTap(onClick = { selected = index; entry.onClick() }, onLongPress = { entry.onLongClick?.invoke() })
                 if (entry.author != null) {
-                    CommentRow(entry, isSelected)
+                    CommentRow(entry, isSelected, touch)
                     return@itemsIndexed
                 }
                 Row(
-                    Modifier
+                    touch
                         .fillMaxWidth()
                         .clip(RowShape)
                         .background(if (isSelected) RowFocusedBg else RowBg)
@@ -824,9 +847,9 @@ private fun NavigableList(
 
 /** A comment as SmartTube lists it: no card, just the author and time, the text, then likes and replies. */
 @Composable
-private fun CommentRow(entry: PanelEntry, selected: Boolean) {
+private fun CommentRow(entry: PanelEntry, selected: Boolean, modifier: Modifier) {
     Column(
-        Modifier
+        modifier
             .fillMaxWidth()
             .clip(RowShape)
             .background(if (selected) RowFocusedBg else Color.Transparent)

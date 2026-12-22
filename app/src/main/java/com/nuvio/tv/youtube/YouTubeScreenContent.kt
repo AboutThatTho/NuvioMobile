@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -537,7 +538,7 @@ private fun ChannelsSplit(
             if (!preview.loading && preview.items.isEmpty()) {
                 Text(
                     stringResource(R.string.onetube_choose_channel),
-                    color = Color.Gray,
+                    color = NuvioTheme.colors.TextTertiary,
                     style = androidx.tv.material3.MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.align(Alignment.Center)
                 )

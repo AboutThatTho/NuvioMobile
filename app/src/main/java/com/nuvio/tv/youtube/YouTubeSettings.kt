@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.R
 import android.content.Context
 import java.util.Locale
 
@@ -108,16 +109,16 @@ object YouTubeSettings {
     fun setChatBackgroundOpacity(context: Context, percent: Int) =
         prefs(context).edit().putInt(KEY_CHAT_BACKGROUND, percent.coerceIn(0, 100)).apply()
 
-    /** SponsorBlock's segment types, in the order they're listed. */
-    val sponsorCategories: List<Pair<String, String>> = listOf(
-        "sponsor" to "Sponsor",
-        "selfpromo" to "Self-promotion",
-        "interaction" to "Like and subscribe reminders",
-        "intro" to "Intros",
-        "outro" to "Outros and end cards",
-        "preview" to "Previews and recaps",
-        "music_offtopic" to "Non-music parts",
-        "filler" to "Filler"
+    /** SponsorBlock's segment types and their names (string resources), in the order they're listed. */
+    val sponsorCategories: List<Pair<String, Int>> = listOf(
+        "sponsor" to R.string.onetube_skip_sponsor,
+        "selfpromo" to R.string.onetube_skip_selfpromo,
+        "interaction" to R.string.onetube_skip_interaction,
+        "intro" to R.string.onetube_skip_intro,
+        "outro" to R.string.onetube_skip_outro,
+        "preview" to R.string.onetube_skip_preview,
+        "music_offtopic" to R.string.onetube_skip_music_offtopic,
+        "filler" to R.string.onetube_skip_filler
     )
 
     private val defaultCategories = setOf("sponsor", "selfpromo", "interaction")
@@ -294,11 +295,11 @@ object YouTubeSettings {
         prefs(context).edit().putString(KEY_CODEC, codec).apply()
     }
 
-    fun codecLabel(codec: String) = when (codec) {
-        "avc" -> "H.264 (most compatible)"
+    fun codecLabel(context: Context, codec: String): String = when (codec) {
+        "avc" -> context.getString(R.string.onetube_codec_h264)
         "vp9" -> "VP9"
         "av1" -> "AV1"
-        else -> "Auto"
+        else -> context.getString(R.string.onetube_quality_auto)
     }
 
     /** Video MIME types in the order to try them. Auto leaves AV1 for last: few boxes decode it well. */
@@ -321,7 +322,7 @@ object YouTubeSettings {
         prefs(context).edit().putInt(KEY_QUALITY, height).apply()
     }
 
-    fun qualityLabel(height: Int) = if (height <= 0) "Auto" else "${height}p"
+    fun qualityLabel(context: Context, height: Int): String = if (height <= 0) context.getString(R.string.onetube_quality_auto) else "${height}p"
 
     /**
      * The order the settings row cycles through. On a device using compatibility, the safe
@@ -359,22 +360,22 @@ object YouTubeSettings {
         YouTubeCompatibility.deviceProfile(context).compatibilityHeight
 
     fun compatibilityLabel(context: Context, mode: String = compatibilityMode(context)): String = when (mode) {
-        COMPATIBILITY_ON -> "On"
-        COMPATIBILITY_OFF -> "Off"
-        else -> if (compatibilityActive(context)) "Auto (${compatibilityMaxHeight(context)}p)" else "Auto"
+        COMPATIBILITY_ON -> context.getString(R.string.onetube_compat_on)
+        COMPATIBILITY_OFF -> context.getString(R.string.onetube_compat_off)
+        else -> if (compatibilityActive(context)) context.getString(R.string.onetube_compat_auto, compatibilityMaxHeight(context)) else context.getString(R.string.onetube_quality_auto)
     }
 
     fun compatibilityDescription(context: Context, mode: String = compatibilityMode(context)): String = when (mode) {
         COMPATIBILITY_ON ->
-            "Always prefer H.264 and cap the starting quality for smoother playback."
+            context.getString(R.string.onetube_compat_on_sub)
         COMPATIBILITY_OFF ->
-            "Full codec and quality selection. Pick Automatic to let this device choose again."
+            context.getString(R.string.onetube_compat_off_sub)
         else -> {
             val profile = YouTubeCompatibility.deviceProfile(context)
             if (profile.needsCompatibility) {
-                "This device starts with H.264 and ${profile.compatibilityHeight}p (${profile.reason.lowercase()})."
+                context.getString(R.string.onetube_compat_auto_sub, profile.compatibilityHeight, profile.reason(context))
             } else {
-                "This device can use its best codecs and resolution."
+                context.getString(R.string.onetube_compat_best_sub)
             }
         }
     }
