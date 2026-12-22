@@ -24,6 +24,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.TextInputDialog
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.*
@@ -153,7 +154,7 @@ internal fun MusicScreen(session: MusicSession) {
         } else {
             if (current.kind == "queue" && shown.isNotEmpty()) {
                 item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(Modifier.mobileRowScroll(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         MediaButton(if (session.shuffle) "Shuffle on" else "Shuffle off") { session.toggleShuffle() }
                         MediaButton(when (session.repeat) {
                             Player.REPEAT_MODE_ALL -> "Repeat all"

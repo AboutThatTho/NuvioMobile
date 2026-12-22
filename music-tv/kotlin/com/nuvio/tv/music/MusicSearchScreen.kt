@@ -199,7 +199,7 @@ internal fun MusicSearchScreen(
         ) {
             SearchFilter.entries.forEachIndexed { index, filter ->
                 MusicSubTab(
-                    label = filter.label,
+                    label = stringResource(filter.nameRes),
                     selected = state.filter == filter,
                     onClick = { onFilterChange(filter) },
                     modifier = if (index == 0) Modifier.focusRequester(firstFilterFocus) else Modifier
@@ -610,3 +610,12 @@ private fun TrackResult(
     )
 }
 
+private val SearchFilter.nameRes: Int
+    get() = when (this) {
+        SearchFilter.ALL -> R.string.music_lib_all
+        SearchFilter.SONGS -> R.string.music_search_songs
+        SearchFilter.VIDEOS -> R.string.music_search_videos
+        SearchFilter.ALBUMS -> R.string.music_navidrome_albums
+        SearchFilter.ARTISTS -> R.string.music_search_artists
+        SearchFilter.PLAYLISTS -> R.string.music_navidrome_playlists
+    }

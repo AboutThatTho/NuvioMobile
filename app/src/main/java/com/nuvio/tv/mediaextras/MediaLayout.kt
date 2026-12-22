@@ -20,6 +20,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.LocalSidebarExpanded
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 @Composable
@@ -33,13 +35,13 @@ internal fun MediaPage(
     val first = remember { FocusRequester() }
     val sidebar = LocalSidebarExpanded.current
     Column(
-        Modifier.fillMaxSize().background(NuvioTheme.colors.Background)
-            .padding(horizontal = 36.dp, vertical = 24.dp),
+        Modifier.fillMaxSize().background(NuvioTheme.colors.Page)
+            .padding(horizontal = mobileDp(36.dp, 20.dp), vertical = mobileDp(24.dp, 12.dp)),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
         Text(description, color = NuvioTheme.colors.TextSecondary, style = MaterialTheme.typography.bodyMedium, maxLines = 3)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.mobileRowScroll(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             actions(Modifier.focusRequester(first))
         }
         key(focusKey) {
@@ -61,8 +63,7 @@ internal fun MediaPage(
 
 @Composable
 internal fun MediaButton(text: String, modifier: Modifier = Modifier, action: () -> Unit) =
-    // The Modern pill: the highlight is a ring in the Appearance accent colour (it was a white fill).
-    com.nuvio.tv.livetv.mui.MuiPill(text, selected = false, modifier = modifier, height = 40.dp, off = com.nuvio.tv.livetv.mui.Mui.Raised, onClick = action)
+    com.nuvio.tv.music.MusicButton(text, action, modifier)
 
 internal fun LazyListScope.choice(label: String, detail: String? = null, action: () -> Unit) {
     item { SettingsActionRow(label, detail, onClick = action) }

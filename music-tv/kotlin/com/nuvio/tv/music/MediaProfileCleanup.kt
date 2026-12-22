@@ -62,6 +62,6 @@ internal class MediaProfileCleanup(private val app: Context) : ProfileScopedCred
     }
 
     private val mediaFile by lazy {
-        Regex("""(?:youtube_(?:settings|progress)_|music_library_|nuvio_music_[a-z_]+_p)([0-9]+)\.xml""")
+        Regex("""(?:youtube_(?:settings|progress)_|music_library_|(?:nuvio_)?music_[a-z_]+_p)([0-9]+)\.xml""")
     }
 }
