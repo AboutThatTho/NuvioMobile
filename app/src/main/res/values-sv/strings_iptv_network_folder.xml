@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Byt adresser för samma delade mapp.</string>
     <string name="iptv_network_location_home">Hem</string>
     <string name="iptv_network_location_away">Utanför hemmet</string>
+    <string name="iptv_smb_gone">Nätverksmappen är inte längre inställd</string>
+    <string name="iptv_smb_failed">Nätverksmappen fungerade inte</string>
+    <string name="iptv_smb_failed_detail">Nätverksmappen fungerade inte (%1$s)</string>
+    <string name="iptv_smb_password">Fel användarnamn eller lösenord för %1$s</string>
+    <string name="iptv_smb_disabled">Kontot är avstängt på %1$s</string>
+    <string name="iptv_smb_expired">Kontots lösenord har gått ut på %1$s</string>
+    <string name="iptv_smb_no_share">Det finns ingen delad mapp som heter ”%1$s” på %2$s</string>
+    <string name="iptv_smb_read_only">Det går inte att spara i mappen. Dela den med läs- och skrivbehörighet för användaren</string>
+    <string name="iptv_smb_missing">Mappen finns inte och kunde inte skapas</string>
+    <string name="iptv_smb_full">Nätverksmappen är full</string>
+    <string name="iptv_smb_version">%1$s tillåter inte det. Kontrollera att fildelning med SMB 2 eller 3 är på</string>
+    <string name="iptv_smb_said_no">%1$s nekade (%2$s)</string>
+    <string name="iptv_smb_unknown_host">Hittade inte ”%1$s”. Prova datorns IP-adress i stället (t.ex. 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">Kunde inte nå %1$s. Kontrollera att den är på, i samma nätverk och att fildelning är aktiverad</string>
+    <string name="iptv_smb_timeout">%1$s svarade inte i tid. Kontrollera att den är vaken och i samma nätverk</string>
+    <string name="iptv_smb_old">%1$s har bara gammal fildelning (SMB 1). Slå på SMB 2 eller 3</string>
+    <string name="iptv_smb_test_short">En testfil kunde inte sparas där i sin helhet</string>
+    <string name="iptv_smb_no_list">%1$s lämnade inte ut listan över delade mappar</string>
+    <string name="iptv_smb_list_refused">Datorn lämnade inte ut listan över delade mappar</string>
+    <string name="iptv_smb_list_forbidden">Användaren får inte se listan över delade mappar</string>
 </resources>

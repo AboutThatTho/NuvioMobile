@@ -680,4 +680,20 @@
         <item quantity="many">%d nastavení</item>
         <item quantity="other">%d nastavení</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profily v tomto televízore, synchronizácia s ostatnými zariadeniami a zálohy na jednom mieste.</string>
+    <string name="sharing_section_profiles">Profily</string>
+    <string name="sharing_section_profiles_summary">Spravujte profily a kopírujte medzi nimi nastavenia</string>
+    <string name="sharing_manage_profiles_summary">Pridávajte, upravujte, odstraňujte a zamykajte profily.</string>
+    <string name="sharing_section_backups">Zálohy</string>
+    <string name="sharing_section_choices">Voľby pre každé nastavenie</string>
+    <string name="sharing_section_choices_summary">Ktoré nastavenia profily zdieľajú a ktoré sa synchronizujú</string>
+    <string name="sharing_more">Viac</string>
+    <string name="sharing_copy_choose_label">Nastavenia na skopírovanie</string>
+    <string name="sharing_google_drive">Disk Google</string>
+    <string name="sharing_drive_disconnect">Prestať používať Disk Google</string>
+    <string name="live_sync_shortcut_title">Synchronizácia a zálohy</string>
+    <string name="live_sync_shortcut_on">Synchronizácia je zapnutá</string>
+    <string name="live_sync_shortcut_off">Synchronizácia je vypnutá</string>
+    <string name="live_sync_shortcut_opens">Otvorí Nastavenia › Profily a synchronizácia</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER má farbu ikony"</string>
 </resources>

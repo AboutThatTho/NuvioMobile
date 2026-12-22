@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">Recent bekeken gewist</string>
     <string name="iptv_guide_notice_no_channels_in">Geen zenders in %1$s</string>
     <string name="iptv_guide_shows_matching">Programma\'s die overeenkomen met “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Waar Logo wijzigen zoekt. Zet uit wat je niet in de lijst wilt."</string>
+    <string name="iptv_guide_no_program_guide">Geen programmagids beschikbaar</string>
 </resources>

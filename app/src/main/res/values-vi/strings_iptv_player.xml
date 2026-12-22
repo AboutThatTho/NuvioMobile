@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">Bản sao lưu</string>
     <string name="iptv_player_watching">Đang xem</string>
     <string name="iptv_player_stops_playback_after">Dừng phát sau</string>
-    <string name="iptv_player_tv_guide">\"Hướng dẫn TV\"</string>
+    <string name="iptv_player_tv_guide">"Hướng dẫn TV"</string>
     <string name="iptv_player_no_channels_here_yet">Chưa có kênh nào ở đây</string>
     <string name="iptv_player_watching_caps">ĐANG XEM</string>
     <string name="iptv_player_clear">Xóa hết</string>
@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Bấm chuông</string>
     <string name="iptv_player_a11y_bell_on">Đã bật chuông</string>
     <string name="iptv_player_a11y_back">"Quay lại"</string>
+    <string name="iptv_player_notice_torrent_only">"Tựa này chỉ có dạng torrent ngang hàng, kênh danh sách chưa phát được"</string>
+    <string name="iptv_player_a11y_back_30">"Lùi 30 giây"</string>
+    <string name="iptv_player_a11y_forward_30">"Tới 30 giây"</string>
+    <string name="iptv_player_a11y_pin">"Ghim"</string>
+    <string name="iptv_player_a11y_settings">"Cài đặt trình phát"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

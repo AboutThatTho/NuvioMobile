@@ -34,7 +34,7 @@
     <string name="sportsui_sx_check_preview">Automat cu previzualizare</string>
     <string name="sportsui_sx_check_preview_short">Cu previzualizare</string>
     <string name="sportsui_sx_check_preview_desc">Verifică în timp ce se redă video live dacă acea autentificare IPTV are o conexiune liberă.</string>
-    <string name="sportsui_sx_turn_on">\"Activează\"</string>
+    <string name="sportsui_sx_turn_on">"Activează"</string>
     <string name="sportsui_sx_follow_nothing">Nimic încă. Urmărește echipe și ligi pentru a le vedea în Sportul meu.</string>
     <string name="sportsui_sx_and_more"> și încă %1$d</string>
     <string name="sportsui_sx_region_sub">Fiecare meci listează doar canalele din această regiune (sau limbă), celelalte fiind la un clic distanță. Și pe pagina fiecărui meci</string>
@@ -47,4 +47,10 @@
     <string name="sportsui_sx_from_guide">Din ghidul tău</string>
     <string name="sportsui_sx_channel_gone">Canalul nu mai este în listele tale de redare</string>
     <string name="sportsui_sx_forget_all">Uită toate reparările de canale</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Scoruri afișate în timpul vizionării"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"cu %d minut înainte"</item>
+        <item quantity="few">"cu %d minute înainte"</item>
+        <item quantity="other">"cu %d de minute înainte"</item>
+    </plurals>
 </resources>

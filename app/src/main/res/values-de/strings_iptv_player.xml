@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">Sicherungen</string>
     <string name="iptv_player_watching">Wird angesehen</string>
     <string name="iptv_player_stops_playback_after">Stoppt die Wiedergabe nach</string>
-    <string name="iptv_player_tv_guide">\"TV-Programmführer\"</string>
+    <string name="iptv_player_tv_guide">"TV-Programmführer"</string>
     <string name="iptv_player_no_channels_here_yet">Hier noch keine Sender</string>
     <string name="iptv_player_watching_caps">WIRD GESEHEN</string>
     <string name="iptv_player_clear">Löschen</string>
@@ -35,4 +35,11 @@
     <string name="iptv_player_a11y_bell">Glocke läuten</string>
     <string name="iptv_player_a11y_bell_on">Glocke an</string>
     <string name="iptv_player_a11y_back">"Zurück"</string>
+    <string name="iptv_player_notice_torrent_only">"Diesen Titel gibt es nur als Peer-to-Peer-Torrent, den Listen-Sender noch nicht abspielen können"</string>
+    <string name="iptv_player_a11y_back_30">"30 Sekunden zurück"</string>
+    <string name="iptv_player_a11y_forward_30">"30 Sekunden vor"</string>
+    <string name="iptv_player_a11y_pin">"Anpinnen"</string>
+    <string name="iptv_player_a11y_settings">"Player-Einstellungen"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

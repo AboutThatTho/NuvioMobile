@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Zazvoniť na zvonček</string>
     <string name="iptv_player_a11y_bell_on">Zvonček zapnutý</string>
     <string name="iptv_player_a11y_back">Späť</string>
+    <string name="iptv_player_notice_torrent_only">"Tento titul je dostupný len ako peer-to-peer torrent, ktorý kanály zo zoznamov zatiaľ nevedia prehrať"</string>
+    <string name="iptv_player_a11y_back_30">"Späť o 30 sekúnd"</string>
+    <string name="iptv_player_a11y_forward_30">"Vpred o 30 sekúnd"</string>
+    <string name="iptv_player_a11y_pin">"Pripnúť"</string>
+    <string name="iptv_player_a11y_settings">"Nastavenia prehrávača"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

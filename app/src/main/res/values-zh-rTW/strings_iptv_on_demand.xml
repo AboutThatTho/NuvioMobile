@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">未連線 · 請插入 %1$s</string>
     <string name="iptv_on_demand_choose_version">選擇版本</string>
     <string name="iptv_on_demand_choose_version_hint">你的提供方有多個同名內容。</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"劇集"</string>
     <string name="iptv_on_demand_kind_movie">電影</string>
     <string name="iptv_od_dl_folder_failed">無法開啟下載資料夾。</string>
+    <string name="iptv_od_download_badge">"下載"</string>
+    <string name="iptv_od_adding_genres">"正在新增類型…還剩 %1$s"</string>
+    <string name="iptv_od_find_in">在 On Demand 中尋找</string>
+    <string name="iptv_od_find_none">找不到任何內容。請嘗試更短的名稱，或您的服務商使用的名稱。</string>
 </resources>

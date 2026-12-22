@@ -35,4 +35,11 @@
     <string name="iptv_player_a11y_bell">Ενεργοποίηση καμπανακιού</string>
     <string name="iptv_player_a11y_bell_on">Καμπανάκι ενεργό</string>
     <string name="iptv_player_a11y_back">Πίσω</string>
+    <string name="iptv_player_notice_torrent_only">"Αυτός ο τίτλος υπάρχει μόνο ως torrent peer-to-peer, που τα κανάλια λίστας δεν παίζουν ακόμα"</string>
+    <string name="iptv_player_a11y_back_30">"Πίσω 30 δευτερόλεπτα"</string>
+    <string name="iptv_player_a11y_forward_30">"Μπροστά 30 δευτερόλεπτα"</string>
+    <string name="iptv_player_a11y_pin">"Καρφίτσωμα"</string>
+    <string name="iptv_player_a11y_settings">"Ρυθμίσεις player"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

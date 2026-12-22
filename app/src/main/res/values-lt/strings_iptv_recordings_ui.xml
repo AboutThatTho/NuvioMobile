@@ -20,7 +20,7 @@
     <string name="iptv_recui_keep_last">Palikti paskutines %1$d</string>
     <string name="iptv_recui_keep_all">Palikti visas</string>
     <string name="iptv_recui_stopping">Sustabdoma</string>
-    <string name="iptv_recui_of_count">\" (%1$d iš %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d iš %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s iš %2$s</string>
     <string name="iptv_recui_stops_when_done">Sustabdoma, kai šis įrašymas baigsis</string>
     <string name="iptv_recui_stopping_dots">Stabdoma…</string>
@@ -34,10 +34,10 @@
     <string name="iptv_recui_episodes_to_keep">Serijos, kurias palikti</string>
     <string name="iptv_recui_record_new_only">Įrašyti: tik naujas serijas</string>
     <string name="iptv_recui_record_all">Įrašyti: visas serijas</string>
-    <string name="iptv_recui_keep_all_value">\"Visi\"</string>
-    <string name="iptv_recui_start_early">\"Pradėti įrašymą anksčiau\"</string>
+    <string name="iptv_recui_keep_all_value">"Visi"</string>
+    <string name="iptv_recui_start_early">"Pradėti įrašymą anksčiau"</string>
     <string name="iptv_recui_default_value">Numatytasis (%1$s)</string>
-    <string name="iptv_recui_keep_after">\"Tęsti įrašymą po\"</string>
+    <string name="iptv_recui_keep_after">"Tęsti įrašymą po"</string>
     <string name="iptv_recui_repeat_detail">%1$s · %2$s %3$s. Sustabdžius taip pat atšaukiamos suplanuotos, bet dar neprasidėjusios transliacijos; tai, kas įrašyta, išlieka.</string>
     <string name="iptv_recui_stop_repeating">Stabdyti kartojimą</string>
     <string name="iptv_recui_pad_pre_detail">%1$s: įrašymas prasideda tiek anksčiau prieš kiekvieną seriją. Jau suplanuotos serijos taip pat keičiasi. Numatytasis nustatymas pagal Nustatymai › Live TV › Įrašai.</string>
@@ -48,7 +48,7 @@
     <string name="iptv_recui_resume">Tęsti</string>
     <string name="iptv_recui_play">Leisti</string>
     <string name="iptv_recui_play_from_beginning">Leisti nuo pradžių</string>
-    <string name="iptv_recui_stop_recording">\"Stabdyti įrašymą\"</string>
+    <string name="iptv_recui_stop_recording">"Stabdyti įrašymą"</string>
     <string name="iptv_recui_mark_unwatched">Žymėti kaip nežiūrėta</string>
     <string name="iptv_recui_mark_watched">Žymėti kaip žiūrėta</string>
     <string name="iptv_recui_move_to">Perkelti į…</string>
@@ -56,7 +56,7 @@
     <string name="iptv_recui_information">Informacija</string>
     <string name="iptv_recui_delete">Ištrinti</string>
     <string name="iptv_recui_fix_match_scope">Taikoma visiems šios laidos įrašams, dabar ir vėliau</string>
-    <string name="iptv_recui_move_busy_network">\" Į tinklo aplanką arba iš jo perkėlimas sustoja, kai baigiamas dabar perkeliamas įrašas.\"</string>
+    <string name="iptv_recui_move_busy_network">" Į tinklo aplanką arba iš jo perkėlimas sustoja, kai baigiamas dabar perkeliamas įrašas."</string>
     <string name="iptv_recui_stop_moving">Sustabdyti perkėlimą</string>
     <string name="iptv_recui_keep_going">Tęsti</string>
     <string name="iptv_recui_move_one">Perkelti „%1$s“</string>
@@ -67,7 +67,7 @@
     <string name="iptv_recui_delete_all_title">Ištrinti viską iš „%1$s“?</string>
     <string name="iptv_recui_delete_all_detail">Tai ištrins visas %1$d serijas. To atšaukti nebus galima.</string>
     <string name="iptv_recui_delete_all">Ištrinti viską</string>
-    <string name="iptv_recui_delete_title">\"Ištrinti „%1$s“?\"</string>
+    <string name="iptv_recui_delete_title">"Ištrinti „%1$s“?"</string>
     <string name="iptv_recui_delete_recording_detail">Vis dar įrašoma. Tai sustabdys įrašymą ir ištrins tai, kas įrašyta.</string>
     <string name="iptv_recui_cant_undo">To atšaukti nebus galima.</string>
     <string name="iptv_recui_starting">Paleidžiama…</string>
@@ -95,7 +95,7 @@
     <string name="iptv_recui_live_other_tv">Tiesiogiai, kaip rodoma, kitame televizoriuje</string>
     <string name="iptv_recui_live_aired">Tiesiogiai, kaip rodoma</string>
     <string name="iptv_recui_kept_forever">Visam laikui (niekada netrinama dėl senumo)</string>
-    <string name="iptv_recui_this_device">\"Šis įrenginys\"</string>
+    <string name="iptv_recui_this_device">"Šis įrenginys"</string>
     <string name="iptv_recui_drive_unplugged">Neprijungtas diskas</string>
     <string name="iptv_recui_today">Šiandien</string>
     <string name="iptv_recui_tomorrow">Rytoj</string>
@@ -109,4 +109,19 @@
     <string name="iptv_recui_mark_all_watched">Žymėti viską kaip žiūrėta</string>
     <string name="iptv_recui_move_all">Perkelti viską į…</string>
     <string name="iptv_recui_delete_all_episodes">Ištrinti visas serijas</string>
+    <string name="iptv_recui_n_new">"%1$d nauji"</string>
+    <string name="iptv_recui_keep_last_value">"Paskutiniai %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"„%1$s“%2$s · %3$s. Jau perkelti įrašai lieka perkelti; kiti lieka ten, kur yra."</string>
+    <string name="iptv_recui_add_recording">"+ Naujas įrašas"</string>
+    <string name="iptv_recui_nothing_yet_why">"„%1$s“ dar nieko neįrašė: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"„%1$s“ dar nieko neįrašė. Palaukite kelias sekundes."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_aired">"Parodyta"</string>
+    <string name="iptv_recui_yesterday">"Vakar"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d serija"</item>
+        <item quantity="few">"%d serijos"</item>
+        <item quantity="many">"%d serijos"</item>
+        <item quantity="other">"%d serijų"</item>
+    </plurals>
 </resources>

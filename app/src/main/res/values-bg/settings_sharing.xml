@@ -678,4 +678,20 @@
         <item quantity="one">%d настройка</item>
         <item quantity="other">%d настройки</item>
     </plurals>
+    <string name="sharing_page_subtitle">Профилите на този телевизор, синхронизирането с другите ви устройства и резервните копия на едно място.</string>
+    <string name="sharing_section_profiles">Профили</string>
+    <string name="sharing_section_profiles_summary">Управлявайте профили и копирайте настройки между тях</string>
+    <string name="sharing_manage_profiles_summary">Добавяйте, редактирайте, изтривайте и заключвайте профили.</string>
+    <string name="sharing_section_backups">Резервни копия</string>
+    <string name="sharing_section_choices">Избор за всяка настройка</string>
+    <string name="sharing_section_choices_summary">Кои настройки профилите споделят и кои се синхронизират</string>
+    <string name="sharing_more">Още</string>
+    <string name="sharing_copy_choose_label">Настройки за копиране</string>
+    <string name="sharing_google_drive">Google Диск</string>
+    <string name="sharing_drive_disconnect">Спри да използваш Google Диск</string>
+    <string name="live_sync_shortcut_title">Синхронизиране и резервни копия</string>
+    <string name="live_sync_shortcut_on">Синхронизирането е включено</string>
+    <string name="live_sync_shortcut_off">Синхронизирането е изключено</string>
+    <string name="live_sync_shortcut_opens">Отваря Настройки › Профили и синхронизация</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER следва цвета на иконата"</string>
 </resources>

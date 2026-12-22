@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">Недавно просмотренное очищено</string>
     <string name="iptv_guide_notice_no_channels_in">В %1$s нет каналов</string>
     <string name="iptv_guide_shows_matching">Шоу, совпадающие с «%1$s»</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Где ищет «Сменить логотип». Выключите то, что не нужно в списке."</string>
+    <string name="iptv_guide_no_program_guide">Телепрограмма недоступна</string>
 </resources>

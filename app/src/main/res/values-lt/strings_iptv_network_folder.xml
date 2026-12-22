@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Perjunkite to paties bendrinamo aplanko adresus.</string>
     <string name="iptv_network_location_home">Pagrindinis</string>
     <string name="iptv_network_location_away">Ne namuose</string>
+    <string name="iptv_smb_gone">Tinklo aplankas nebėra nustatytas</string>
+    <string name="iptv_smb_failed">Tinklo aplankas neveikė</string>
+    <string name="iptv_smb_failed_detail">Tinklo aplankas neveikė (%1$s)</string>
+    <string name="iptv_smb_password">Neteisingas %1$s naudotojo vardas arba slaptažodis</string>
+    <string name="iptv_smb_disabled">Ši paskyra išjungta įrenginyje %1$s</string>
+    <string name="iptv_smb_expired">Šios paskyros slaptažodis įrenginyje %1$s nebegalioja</string>
+    <string name="iptv_smb_no_share">Įrenginyje %2$s nėra bendrinamo aplanko „%1$s“</string>
+    <string name="iptv_smb_read_only">Į šį aplanką įrašyti negalima. Bendrinkite jį šiam naudotojui su skaitymo ir rašymo teise</string>
+    <string name="iptv_smb_missing">Šio aplanko nėra ir jo sukurti nepavyko</string>
+    <string name="iptv_smb_full">Tinklo aplankas pilnas</string>
+    <string name="iptv_smb_version">%1$s to neleidžia. Įsitikinkite, kad įjungtas SMB 2 ar 3 failų bendrinimas</string>
+    <string name="iptv_smb_said_no">%1$s atsisakė (%2$s)</string>
+    <string name="iptv_smb_unknown_host">Nepavyko rasti „%1$s“. Pabandykite kompiuterio IP adresą (pvz., 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">Nepavyko pasiekti %1$s. Patikrinkite, ar jis įjungtas, tame pačiame tinkle ir ar įjungtas failų bendrinimas</string>
+    <string name="iptv_smb_timeout">%1$s laiku neatsakė. Patikrinkite, ar jis nemiega ir yra tame pačiame tinkle</string>
+    <string name="iptv_smb_old">%1$s siūlo tik seną failų bendrinimą (SMB 1). Įjunkite jame SMB 2 arba 3</string>
+    <string name="iptv_smb_test_short">Nepavyko ten visiškai įrašyti bandomojo failo</string>
+    <string name="iptv_smb_no_list">%1$s nepateikė bendrinamų aplankų sąrašo</string>
+    <string name="iptv_smb_list_refused">Kompiuteris nepateikė bendrinamų aplankų sąrašo</string>
+    <string name="iptv_smb_list_forbidden">Šiam naudotojui neleidžiama matyti bendrinamų aplankų sąrašo</string>
 </resources>

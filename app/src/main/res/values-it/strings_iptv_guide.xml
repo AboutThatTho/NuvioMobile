@@ -129,4 +129,7 @@
     <string name="iptv_guide_notice_recent_cleared">Visti di recente cancellati</string>
     <string name="iptv_guide_notice_no_channels_in">Nessun canale in %1$s</string>
     <string name="iptv_guide_shows_matching">Programmi che corrispondono a \"%1$s\"</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Dove cerca Cambia logo. Disattiva quelli che non vuoi nell\'elenco."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Guida TV non disponibile</string>
 </resources>

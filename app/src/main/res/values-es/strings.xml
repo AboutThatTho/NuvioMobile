@@ -1772,15 +1772,7 @@
     <string name="youtube_resolving_stream">Cargando vídeo de YouTube</string>
     <string name="youtube_resolution_failed">No se ha podido cargar este vídeo de YouTube.</string>
     <string name="p2p_consent_title">Fuentes P2P</string>
-    <string name="p2p_consent_body">Esta fuente utiliza tecnología de redes P2P (torrent). Al activar P2P, reconoces y aceptas que:
-
-• Tu dirección IP será visible para otros nodos de la red
-• Eres el único responsable del contenido al que accedes
-• Confirmas que tienes el derecho legal de reproducir este contenido en tu jurisdicción
-• Nuvio no aloja, distribuye ni controla ningún contenido P2P
-• Nuvio no asume ninguna responsabilidad por las consecuencias legales derivadas del uso de fuentes P2P
-
-Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar en cualquier momento desde Ajustes.</string>
+    <string name="p2p_consent_body">Esta fuente utiliza tecnología de redes P2P (torrent). Al activar P2P, reconoces y aceptas que:\n\n• Tu dirección IP será visible para otros nodos de la red\n• Eres el único responsable del contenido al que accedes\n• Confirmas que tienes el derecho legal de reproducir este contenido en tu jurisdicción\n• Nuvio no aloja, distribuye ni controla ningún contenido P2P\n• Nuvio no asume ninguna responsabilidad por las consecuencias legales derivadas del uso de fuentes P2P\n\nUtilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar en cualquier momento desde Ajustes.</string>
     <string name="p2p_consent_enable">Activar P2P</string>
     <string name="p2p_consent_cancel">Cancelar</string>
     <string name="settings_p2p_title">Fuentes P2P</string>
@@ -3250,7 +3242,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="playback_cache_info_free_disk">Espacio libre en disco disponible: %1$s.</string>
     <string name="playback_cache_info_restart">El nuevo límite de caché se aplica tras reiniciar la aplicación al cambiar entre modos/tamaños.</string>
     <string name="playback_cache_write_warning">En dispositivos con almacenamiento integrado, la actividad de escritura es constante y puede provocar desgaste con el tiempo.</string>
-    <string name="playback_reset_to_default">Restablecer valores predeterminados</string>
+    <string name="playback_reset_to_default">Restablecer</string>
     <string name="playback_net_custom">Red personalizada</string>
     <string name="playback_net_custom_sub">Usa varias conexiones paralelas para obtener transmisiones progresivas. Cuando está desactivado, se usa una sola conexión.</string>
     <string name="playback_net_parallel">Conexiones paralelas</string>
@@ -3365,7 +3357,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="shuffle_again">Reproducir otro aleatoriamente</string>
     <string name="shuffle_only_episode">Este es el único episodio en tu selección.</string>
     <string name="shuffle_artwork_hidden">Imágenes ocultas para evitar spoilers</string>
-    <string name="shuffle_stop">Detener reproducción aleatoria</string>
+    <string name="shuffle_stop">Quitar aleatorio</string>
     <string name="shuffle_enabled_all">Aleatorio activado · Todos los episodios</string>
     <string name="shuffle_enabled_unwatched">Aleatorio activado · Episodios no vistos</string>
     <string name="shuffle_disabled">Aleatorio desactivado</string>
@@ -3382,7 +3374,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="autosync_tolerance_value">%1$d ms</string>
     <string name="autosync_thorough_title">Búsqueda exhaustiva de sincronización automática</string>
     <string name="autosync_thorough_description">Continúa comparando otros subtítulos y pistas integradas para lograr un ajuste más preciso antes de sincronizar. Si está desactivada, se utiliza antes la primera coincidencia clara. Solo se aplican coincidencias fiables.</string>
-    <string name="autosync_label_synced">Sincronizado automáticamente</string>
+    <string name="autosync_label_synced">Autosincronizado</string>
     <string name="autosync_status_title">Estado de la sincronización automática</string>
     <string name="autosync_status_synced">Sincronizados</string>
     <string name="autosync_status_partial">Sincronizados en parte</string>
@@ -3429,4 +3421,67 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
     <string name="music_downloads_channel_name">"Descargas de música"</string>
     <string name="music_party_channel_name">"fiesta de musica"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" sigue el color del icono"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Activado: la palabra LAUNCHER de la animación de inicio toma los colores del icono"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Desactivado: la palabra LAUNCHER de la animación de inicio es blanca"</string>
+    <string name="search_placeholder_live">"Buscar canales y programas"</string>
+    <string name="search_placeholder_on_demand">"Buscar en On Demand"</string>
+    <string name="search_placeholder_live_on_demand">"Buscar canales, programas y On Demand"</string>
+    <string name="search_start_subtitle_live">"Escribe el nombre o número de un canal, o un programa"</string>
+    <string name="search_start_subtitle_on_demand">"Escribe el nombre de una película o serie"</string>
+    <string name="search_no_results_live">"No se encontraron canales ni programas"</string>
+    <string name="search_no_results_on_demand">"Sin resultados en On Demand"</string>
+    <string name="search_no_results_live_on_demand">"No se encontraron canales, programas ni contenido On Demand"</string>
+    <string name="music_settings_detail_hide_explicit">"Omite las canciones marcadas como explícitas en listas, modo aleatorio, radio y cola. Las que una fuente no marque se siguen reproduciendo."</string>
+    <string name="music_settings_hide_explicit">"Ocultar canciones explícitas"</string>
+    <string name="player_zoom_both">"Zoom"</string>
+    <string name="player_zoom_height">"Altura"</string>
+    <string name="player_zoom_position_horizontal">"Posición horizontal"</string>
+    <string name="player_zoom_position_vertical">"Posición vertical"</string>
+    <string name="player_zoom_remember">"Recordar el zoom de cada serie"</string>
+    <string name="player_zoom_remember_sub">"El siguiente episodio se abre con el zoom que ajustes. Las películas también se recuerdan."</string>
+    <string name="player_zoom_reset">"Restablecer zoom"</string>
+    <string name="player_zoom_title">"Zoom manual"</string>
+    <string name="player_zoom_unavailable_tunneling">"El zoom manual no está disponible con el tunneling activado"</string>
+    <string name="player_zoom_width">"Anchura"</string>
+    <string name="vod_downloads_title">"Descargas"</string>
+    <string name="youtube_continue_unavailable">"No se puede abrir este vídeo de YouTube ahora mismo."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Seguir viendo en Inicio"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Muestra los vídeos que empezaste en la página de YouTube en su propia fila de la pantalla de inicio de Nuvio."</string>
+    <string name="ambient_mode_music_subtitle">"Permite que se active el salvapantallas mientras suena música de fondo"</string>
+    <string name="ambient_mode_music_title">"Salvapantallas con música"</string>
+    <string name="youtube_continue_watching">"Seguir viendo - nuTube"</string>
+    <string name="youtube_continue_watching_video">"Vídeo de YouTube"</string>
+    <string name="sub_libass_mode">"Modo de renderizado libass"</string>
+    <string name="debrid_dialog_title">"Clave API de Torbox"</string>
+    <string name="debrid_stream_min_quality_title">"Calidad mínima"</string>
+    <string name="player_mark_link_not_working">"Marcar como enlace caído"</string>
+    <string name="player_mark_dead_title">"¿Marcar como enlace caído?"</string>
+    <string name="player_mark_dead_message">"Este enlace se marcará como caído en esta tele. Saldrá de la lista de fuentes y la reproducción automática en la mejor calidad lo omitirá a partir de ahora. No se puede deshacer en esta tele."</string>
+    <string name="player_mark_dead_confirm">"Marcar como caído"</string>
+    <string name="dead_link_title">"Este enlace no funciona"</string>
+    <string name="dead_link_body">"Este vídeo es mucho más corto de lo que debería ser el título, así que parece un relleno. No se volverá a elegir."</string>
+    <string name="dead_link_play_next_best">"Reproducir la siguiente mejor"</string>
+    <string name="dead_link_keep_watching">"Seguir viendo"</string>
+    <string name="stream_play_best">Mejor fuente  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Elegida para este televisor: reproduce %1$s</string>
+    <string name="stream_picked_speed">%1$s · internet a unos %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">hasta 1080p</string>
+    <string name="stream_picked_and">%1$s y %2$s</string>
+    <string name="detail_finding_best_source">Buscando la mejor fuente…</string>
+    <string name="detail_ring_bell_long">Activar la campana: nuevos episodios en Inicio y en tu calendario</string>
+    <string name="poster_menu_ring_bell">Avisar de nuevos episodios</string>
+    <string name="hero_view_details">Ver detalles</string>
+    <string name="cw_dialog_not_today">Hoy no</string>
+    <string name="cw_dialog_not_today_desc">Volverá a Inicio mañana.</string>
+    <string name="search_still_searching">Seguimos buscando…</string>
+    <string name="search_looking_on_demand">Revisando tus películas y series de On Demand</string>
+    <string name="auth_qr_or">o</string>
+    <string name="auth_qr_sign_in_link">Iniciar sesión con enlace</string>
+    <string name="player_no_previous_video">No hay vídeo anterior</string>
+    <string name="player_no_next_video">No hay vídeo siguiente</string>
+    <string name="setup_adb_connect_intro">Usa la dirección y el código de vinculación de Opciones de desarrollador → Depuración inalámbrica → Vincular dispositivo con código de vinculación y después conéctate con la dirección de la pantalla principal de Depuración inalámbrica (su puerto es distinto). Sustituye PORT abajo por ese puerto de conexión.</string>
+    <string name="setup_adb_wireless">Depuración inalámbrica (Android 11 y posteriores)</string>
+    <string name="setup_adb_network">Depuración por red (televisores antiguos, muchos Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Canales creados con las filas de Inicio, las carpetas de colecciones y las listas de la biblioteca: reproducen un título tras otro, como la TV en directo</string>
 </resources>

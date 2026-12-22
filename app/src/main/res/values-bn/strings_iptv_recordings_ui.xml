@@ -20,7 +20,7 @@
     <string name="iptv_recui_keep_last">শেষ %1$dটি রাখুন</string>
     <string name="iptv_recui_keep_all">সব রাখুন</string>
     <string name="iptv_recui_stopping">বন্ধ হচ্ছে</string>
-    <string name="iptv_recui_of_count">\" (%2$d-এর মধ্যে %1$d)\"</string>
+    <string name="iptv_recui_of_count">" (%2$d-এর মধ্যে %1$d)"</string>
     <string name="iptv_recui_size_of">%2$s-এর মধ্যে %1$s</string>
     <string name="iptv_recui_stops_when_done">এই রেকর্ডিং শেষ হলে থামবে</string>
     <string name="iptv_recui_stopping_dots">থামছে…</string>
@@ -34,10 +34,10 @@
     <string name="iptv_recui_episodes_to_keep">কতগুলো পর্ব রাখবেন</string>
     <string name="iptv_recui_record_new_only">রেকর্ড: শুধু নতুন পর্ব</string>
     <string name="iptv_recui_record_all">রেকর্ড: সব পর্ব</string>
-    <string name="iptv_recui_keep_all_value">\"সব\"</string>
-    <string name="iptv_recui_start_early">\"আগে রেকর্ডিং শুরু করুন\"</string>
+    <string name="iptv_recui_keep_all_value">"সব"</string>
+    <string name="iptv_recui_start_early">"আগে রেকর্ডিং শুরু করুন"</string>
     <string name="iptv_recui_default_value">ডিফল্ট (%1$s)</string>
-    <string name="iptv_recui_keep_after">\"পরে রেকর্ডিং চালিয়ে যান\"</string>
+    <string name="iptv_recui_keep_after">"পরে রেকর্ডিং চালিয়ে যান"</string>
     <string name="iptv_recui_repeat_detail">%1$s · %2$s, %3$s-এ। এটি বন্ধ করলে যেসব সম্প্রচার সেট করা হয়েছে কিন্তু শুরু হয়নি, সেগুলোও বাতিল হবে; যা রেকর্ড হয়েছে তা থাকবে।</string>
     <string name="iptv_recui_stop_repeating">পুনরাবৃত্তি বন্ধ করুন</string>
     <string name="iptv_recui_pad_pre_detail">%1$s: প্রতিটি পর্বের এতক্ষণ আগে শুরু হয়। ইতিমধ্যে সেট করা পর্বও বদলে যাবে। ডিফল্ট সেটিংস › Live TV › রেকর্ডিং অনুযায়ী।</string>
@@ -48,7 +48,7 @@
     <string name="iptv_recui_resume">আবার শুরু করুন</string>
     <string name="iptv_recui_play">প্লে</string>
     <string name="iptv_recui_play_from_beginning">শুরু থেকে চালান</string>
-    <string name="iptv_recui_stop_recording">\"রেকর্ডিং বন্ধ করুন\"</string>
+    <string name="iptv_recui_stop_recording">"রেকর্ডিং বন্ধ করুন"</string>
     <string name="iptv_recui_mark_unwatched">না দেখা হিসেবে চিহ্নিত করুন</string>
     <string name="iptv_recui_mark_watched">দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
     <string name="iptv_recui_move_to">সরান…</string>
@@ -56,7 +56,7 @@
     <string name="iptv_recui_information">তথ্য</string>
     <string name="iptv_recui_delete">মুছুন</string>
     <string name="iptv_recui_fix_match_scope">এই অনুষ্ঠানের প্রতিটি রেকর্ডিংয়ে ব্যবহৃত হয়, এখন ও পরে</string>
-    <string name="iptv_recui_move_busy_network">\" নেটওয়ার্ক ফোল্ডারে বা সেখান থেকে সরাতে, এখন যে রেকর্ডিং সরানো হচ্ছে সেটি শেষ হলে থামবে।\"</string>
+    <string name="iptv_recui_move_busy_network">" নেটওয়ার্ক ফোল্ডারে বা সেখান থেকে সরাতে, এখন যে রেকর্ডিং সরানো হচ্ছে সেটি শেষ হলে থামবে।"</string>
     <string name="iptv_recui_stop_moving">সরানো বন্ধ করুন</string>
     <string name="iptv_recui_keep_going">চালিয়ে যান</string>
     <string name="iptv_recui_move_one">\"%1$s\" সরান</string>
@@ -95,7 +95,7 @@
     <string name="iptv_recui_live_other_tv">লাইভ, যেমন সম্প্রচার হয়েছিল, অন্য টিভিতে</string>
     <string name="iptv_recui_live_aired">লাইভ, যেমন সম্প্রচার হয়েছিল</string>
     <string name="iptv_recui_kept_forever">চিরকাল (বয়সের জন্য কখনও মুছবে না)</string>
-    <string name="iptv_recui_this_device">\"এই ডিভাইস\"</string>
+    <string name="iptv_recui_this_device">"এই ডিভাইস"</string>
     <string name="iptv_recui_drive_unplugged">এমন একটি ড্রাইভ যা লাগানো নেই</string>
     <string name="iptv_recui_today">আজ</string>
     <string name="iptv_recui_tomorrow">আগামীকাল</string>
@@ -109,4 +109,17 @@
     <string name="iptv_recui_mark_all_watched">সব দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
     <string name="iptv_recui_move_all">সব সরান…</string>
     <string name="iptv_recui_delete_all_episodes">সব পর্ব মুছুন</string>
+    <string name="iptv_recui_n_new">"%1$dটি নতুন"</string>
+    <string name="iptv_recui_keep_last_value">"শেষ %1$dটি"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s। যে রেকর্ডিং সরানো হয়েছে সেগুলো সেখানেই থাকবে; বাকিগুলো যেখানে আছে সেখানেই থাকবে।"</string>
+    <string name="iptv_recui_add_recording">"+ নতুন রেকর্ডিং"</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" এখনও কিছু রেকর্ড করেনি: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" এখনও কিছু রেকর্ড করেনি। কয়েক সেকেন্ড দিন।"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_aired">"সম্প্রচারিত"</string>
+    <string name="iptv_recui_yesterday">"গতকাল"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%dটি পর্ব"</item>
+        <item quantity="other">"%dটি পর্ব"</item>
+    </plurals>
 </resources>

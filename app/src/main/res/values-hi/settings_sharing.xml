@@ -678,4 +678,20 @@
         <item quantity="one">%d सेटिंग</item>
         <item quantity="other">%d सेटिंग</item>
     </plurals>
+    <string name="sharing_page_subtitle">इस टीवी की प्रोफ़ाइलें, आपके दूसरे डिवाइसों से सिंक और बैकअप, सब एक जगह।</string>
+    <string name="sharing_section_profiles">प्रोफ़ाइलें</string>
+    <string name="sharing_section_profiles_summary">प्रोफ़ाइलें प्रबंधित करें और उनके बीच सेटिंग्स कॉपी करें</string>
+    <string name="sharing_manage_profiles_summary">प्रोफ़ाइल जोड़ें, बदलें, हटाएँ और लॉक करें।</string>
+    <string name="sharing_section_backups">बैकअप</string>
+    <string name="sharing_section_choices">हर सेटिंग के विकल्प</string>
+    <string name="sharing_section_choices_summary">प्रोफ़ाइलें कौन-सी सेटिंग्स साझा करती हैं और कौन-सी सिंक होती हैं</string>
+    <string name="sharing_more">और</string>
+    <string name="sharing_copy_choose_label">कॉपी करने के लिए सेटिंग्स</string>
+    <string name="sharing_drive_disconnect">Google Drive का इस्तेमाल बंद करें</string>
+    <string name="live_sync_shortcut_title">सिंक और बैकअप</string>
+    <string name="live_sync_shortcut_on">सिंक चालू है</string>
+    <string name="live_sync_shortcut_off">सिंक बंद है</string>
+    <string name="live_sync_shortcut_opens">सेटिंग्स › प्रोफ़ाइल और सिंक खोलता है</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER आइकन के रंग के अनुसार"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

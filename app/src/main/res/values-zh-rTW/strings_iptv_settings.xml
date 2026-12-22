@@ -836,4 +836,16 @@
     <string name="iptv_side_menu_notice_pick_other_start">請先在“開啟應用程式時顯示”中選擇其他頁面</string>
     <string name="iptv_side_menu_notice_order_reset">選單順序已恢復</string>
     <string name="iptv_side_menu_notice_shows_again">正在重新查詢你的節目</string>
+    <string name="iptv_settings_groups_on_hold_left">"按住左鍵開啟分組"</string>
+    <string name="iptv_settings_groups_on_hold_left_hint">"在指南中按左鍵會直接進入側邊選單。"</string>
+    <string name="iptv_gear_screen_size_back">"‹  螢幕大小"</string>
+    <string name="iptv_gear_play_bar_layout_back">"‹  播放列版面配置"</string>
+    <string name="iptv_gear_add_a_playlist_group_back">"‹  新增播放清單分組"</string>
+    <string name="iptv_gear_quick_channels_back">"‹  快速頻道"</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"應用程式包含的內容、它們在側邊選單中的順序，以及開啟時的頁面。關閉的頁面在所有位置都會關閉。"</string>
+    <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"按 OK 開啟或關閉頁面。方向箭頭可在選單中上移或下移。「設定」在選單中時一律位於底部。你釘選的應用程式（在應用程式上按住 OK → 釘選到側邊選單）也會顯示在這裡。"</string>
+    <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"關閉：「設定」會從側邊選單移除。首頁頂端的齒輪仍可開啟它。"</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio 頁面與 Live TV 頁面之間的細線。關閉：頁面之間更緊湊。"</string>
+    <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"你的影集新集數和電影的推出時間（已開啟鈴鐺的影集、你的媒體庫以及正在觀看的內容）"</string>
+    <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"在 Live TV 指南中的集數上按 OK，可開啟其 Live TV 選項（觀看、錄製、提醒）或影集頁面"</string>
 </resources>

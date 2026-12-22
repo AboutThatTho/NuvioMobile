@@ -70,4 +70,6 @@
         <item quantity="one">%d módosítva</item>
         <item quantity="other">%d módosítva</item>
     </plurals>
+    <string name="best_match_title">"Legjobb találat"</string>
+    <string name="best_match_sub">"Egy cím oldalának megnyitásakor rögtön forrásokat keres, és kiválasztja a legjobbat ehhez a TV-hez, hogy a Lejátszásnál kész legyen. A választás a cím alatt látszik, és a forráslista tetején Legjobb lejátszása néven. Kapcsold ki, ha egy kiegészítő kereséskor tartalmat ad hozzá vagy tölt le."</string>
 </resources>

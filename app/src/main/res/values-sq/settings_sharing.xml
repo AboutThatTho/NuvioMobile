@@ -678,4 +678,20 @@
         <item quantity="one">%d cilësim</item>
         <item quantity="other">%d cilësime</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profilet në këtë televizor, sinkronizimi me pajisjet e tjera dhe kopjet rezervë, të gjitha në një vend.</string>
+    <string name="sharing_section_profiles">Profilet</string>
+    <string name="sharing_section_profiles_summary">Menaxho profilet dhe kopjo cilësime mes tyre</string>
+    <string name="sharing_manage_profiles_summary">Shto, modifiko, fshi dhe kyç profile.</string>
+    <string name="sharing_section_backups">Kopjet rezervë</string>
+    <string name="sharing_section_choices">Zgjedhjet për çdo cilësim</string>
+    <string name="sharing_section_choices_summary">Cilat cilësime ndajnë profilet dhe cilat sinkronizohen</string>
+    <string name="sharing_more">Më shumë</string>
+    <string name="sharing_copy_choose_label">Cilësimet për t\'u kopjuar</string>
+    <string name="sharing_drive_disconnect">Ndalo përdorimin e Google Drive</string>
+    <string name="live_sync_shortcut_title">Sinkronizimi dhe kopjet rezervë</string>
+    <string name="live_sync_shortcut_on">Sinkronizimi është aktiv</string>
+    <string name="live_sync_shortcut_off">Sinkronizimi është joaktiv</string>
+    <string name="live_sync_shortcut_opens">Hap Cilësimet › Profilet &amp; Sinkronizimi</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER ndjek ngjyrën e ikonës"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

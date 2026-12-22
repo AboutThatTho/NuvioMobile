@@ -70,4 +70,6 @@
         <item quantity="one">"%d geändert"</item>
         <item quantity="other">"%d geändert"</item>
     </plurals>
+    <string name="best_match_title">"Beste Wahl"</string>
+    <string name="best_match_sub">"Sucht nach Quellen, sobald die Seite eines Titels geöffnet wird, und wählt die beste für diesen Fernseher, damit sie beim Drücken auf Abspielen bereit ist. Die Wahl steht unter dem Titel und als Beste abspielen oben in der Quellenliste. Schalte das aus, wenn ein Add-on beim Suchen Inhalte hinzufügt oder herunterlädt."</string>
 </resources>

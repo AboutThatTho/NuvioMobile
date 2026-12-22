@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Nije povezano · priključi %1$s</string>
     <string name="iptv_on_demand_choose_version">Odaberite verziju</string>
     <string name="iptv_on_demand_choose_version_hint">Tvoj pružatelj ima ovaj naslov više puta.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serija</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Mapa za preuzimanje nije se mogla otvoriti.</string>
+    <string name="iptv_od_download_badge">"PREUZ"</string>
+    <string name="iptv_od_adding_genres">"Dodajem žanrove… preostalo %1$s"</string>
+    <string name="iptv_od_find_in">Pronađi u On Demand</string>
+    <string name="iptv_od_find_none">Ništa nije pronađeno. Pokušaj s kraćim nazivom ili onim koji koristi tvoj pružatelj usluge.</string>
 </resources>

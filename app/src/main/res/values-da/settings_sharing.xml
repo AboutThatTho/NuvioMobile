@@ -678,4 +678,20 @@
         <item quantity="one">%d indstilling</item>
         <item quantity="other">%d indstillinger</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profiler på dette tv, synkronisering til dine andre enheder og sikkerhedskopier – alt ét sted.</string>
+    <string name="sharing_section_profiles">Profiler</string>
+    <string name="sharing_section_profiles_summary">Administrer profiler, og kopiér indstillinger mellem dem</string>
+    <string name="sharing_manage_profiles_summary">Tilføj, rediger, slet og lås profiler.</string>
+    <string name="sharing_section_backups">Sikkerhedskopier</string>
+    <string name="sharing_section_choices">Valg for hver indstilling</string>
+    <string name="sharing_section_choices_summary">Hvilke indstillinger profiler deler, og hvilke der synkroniseres</string>
+    <string name="sharing_more">Mere</string>
+    <string name="sharing_copy_choose_label">Indstillinger, der skal kopieres</string>
+    <string name="sharing_google_drive">Google Drev</string>
+    <string name="sharing_drive_disconnect">Stop med at bruge Google Drev</string>
+    <string name="live_sync_shortcut_title">Synkronisering &amp; sikkerhedskopier</string>
+    <string name="live_sync_shortcut_on">Synkronisering er slået til</string>
+    <string name="live_sync_shortcut_off">Synkronisering er slået fra</string>
+    <string name="live_sync_shortcut_opens">Åbner Indstillinger › Profiler og synkronisering</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER følger ikonfarven"</string>
 </resources>

@@ -44,5 +44,5 @@
         <item quantity="few">\\\"%1$s\\\" istječe za %2$d dana</item>
         <item quantity="other">\\\"%1$s\\\" istječe za %2$d dana</item>
     </plurals>
-    <string name="iptv_repository_status_storage_full_short">\"Nema dovoljno prostora za pohranu na ovom uređaju. Prethodni vodič se čuva.\"</string>
+    <string name="iptv_repository_status_storage_full_short">"Nema dovoljno prostora za pohranu na ovom uređaju. Prethodni vodič se čuva."</string>
 </resources>

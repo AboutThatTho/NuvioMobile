@@ -678,4 +678,20 @@
         <item quantity="one">%dটি সেটিংস</item>
         <item quantity="other">%dটি সেটিংস</item>
     </plurals>
+    <string name="sharing_page_subtitle">এই টিভির প্রোফাইল, আপনার অন্য ডিভাইসে সিঙ্ক এবং ব্যাকআপ, সব এক জায়গায়।</string>
+    <string name="sharing_section_profiles">প্রোফাইল</string>
+    <string name="sharing_section_profiles_summary">প্রোফাইল পরিচালনা করুন ও তাদের মধ্যে সেটিং কপি করুন</string>
+    <string name="sharing_manage_profiles_summary">প্রোফাইল যোগ, সম্পাদনা, মুছুন ও লক করুন।</string>
+    <string name="sharing_section_backups">ব্যাকআপ</string>
+    <string name="sharing_section_choices">প্রতিটি সেটিংয়ের পছন্দ</string>
+    <string name="sharing_section_choices_summary">প্রোফাইলগুলো কোন সেটিং শেয়ার করে আর কোনগুলো সিঙ্ক হয়</string>
+    <string name="sharing_more">আরও</string>
+    <string name="sharing_copy_choose_label">কপি করার সেটিং</string>
+    <string name="sharing_drive_disconnect">Google Drive ব্যবহার বন্ধ করুন</string>
+    <string name="live_sync_shortcut_title">সিঙ্ক ও ব্যাকআপ</string>
+    <string name="live_sync_shortcut_on">সিঙ্ক চালু</string>
+    <string name="live_sync_shortcut_off">সিঙ্ক বন্ধ</string>
+    <string name="live_sync_shortcut_opens">সেটিংস › প্রোফাইল ও সিঙ্ক খোলে</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER আইকনের রং অনুসরণ করে"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

@@ -34,10 +34,10 @@
     <string name="iptv_recui_episodes_to_keep">Епизоди за пазене</string>
     <string name="iptv_recui_record_new_only">Запис: само нови епизоди</string>
     <string name="iptv_recui_record_all">Запис: всички епизоди</string>
-    <string name="iptv_recui_keep_all_value">\"Всички\"</string>
-    <string name="iptv_recui_start_early">\"Започване на записа по-рано\"</string>
+    <string name="iptv_recui_keep_all_value">"Всички"</string>
+    <string name="iptv_recui_start_early">"Започване на записа по-рано"</string>
     <string name="iptv_recui_default_value">По подразбиране (%1$s)</string>
-    <string name="iptv_recui_keep_after">\"Продължаване на записа след края\"</string>
+    <string name="iptv_recui_keep_after">"Продължаване на записа след края"</string>
     <string name="iptv_recui_repeat_detail">%1$s · %2$s в %3$s. Спирането отменя и зададените излъчвания, които още не са започнали; записаното се пази.</string>
     <string name="iptv_recui_stop_repeating">Спри повторението</string>
     <string name="iptv_recui_pad_pre_detail">%1$s: започва толкова по-рано преди всеки епизод. Вече зададените епизоди също се променят. По подразбиране следва Настройки › Live TV › Записи.</string>
@@ -46,9 +46,9 @@
     <string name="iptv_recui_keep_the_last">Пази последните %1$d</string>
     <string name="iptv_recui_keep_all_episodes">Пази всички епизоди</string>
     <string name="iptv_recui_resume">Биография</string>
-    <string name="iptv_recui_play">Учаватват</string>
+    <string name="iptv_recui_play">Пускане</string>
     <string name="iptv_recui_play_from_beginning">Пусни отначало</string>
-    <string name="iptv_recui_stop_recording">\"Спиране на записа\"</string>
+    <string name="iptv_recui_stop_recording">"Спиране на записа"</string>
     <string name="iptv_recui_mark_unwatched">Отбележи като негледано</string>
     <string name="iptv_recui_mark_watched">Отбележи като гледано</string>
     <string name="iptv_recui_move_to">Премести в…</string>
@@ -67,7 +67,7 @@
     <string name="iptv_recui_delete_all_title">Да изтрия ли всички от \"%1$s\"?</string>
     <string name="iptv_recui_delete_all_detail">Това изтрива всичките %1$d епизода. Не може да се върне.</string>
     <string name="iptv_recui_delete_all">Изтрий всички</string>
-    <string name="iptv_recui_delete_title">\"Изтриване на „%1$s“?\"</string>
+    <string name="iptv_recui_delete_title">"Изтриване на „%1$s“?"</string>
     <string name="iptv_recui_delete_recording_detail">Все още се записва. Това го спира и изтрива записаното досега.</string>
     <string name="iptv_recui_cant_undo">Това не може да се върне.</string>
     <string name="iptv_recui_starting">Започване…</string>
@@ -95,7 +95,7 @@
     <string name="iptv_recui_live_other_tv">На живо, както е излъчено, на друг телевизор</string>
     <string name="iptv_recui_live_aired">На живо, както е излъчено</string>
     <string name="iptv_recui_kept_forever">Завинаги (никога не се изтрива по възраст)</string>
-    <string name="iptv_recui_this_device">\"Това устройство\"</string>
+    <string name="iptv_recui_this_device">"Това устройство"</string>
     <string name="iptv_recui_drive_unplugged">Устройство, което не е включено</string>
     <string name="iptv_recui_today">Днес</string>
     <string name="iptv_recui_tomorrow">Утре</string>
@@ -109,4 +109,17 @@
     <string name="iptv_recui_mark_all_watched">Отбележи всички като гледани</string>
     <string name="iptv_recui_move_all">Премести всички в…</string>
     <string name="iptv_recui_delete_all_episodes">Изтрий всички епизоди</string>
+    <string name="iptv_recui_n_new">"%1$d нови"</string>
+    <string name="iptv_recui_keep_last_value">"Последните %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"„%1$s“%2$s · %3$s. Вече преместените записи остават преместени; останалите остават на мястото си."</string>
+    <string name="iptv_recui_add_recording">"+ Нов запис"</string>
+    <string name="iptv_recui_nothing_yet_why">"„%1$s“ още не е записало нищо: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"„%1$s“ още не е записало нищо. Изчакайте няколко секунди."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_aired">"Излъчен"</string>
+    <string name="iptv_recui_yesterday">"Вчера"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d епизод"</item>
+        <item quantity="other">"%d епизода"</item>
+    </plurals>
 </resources>

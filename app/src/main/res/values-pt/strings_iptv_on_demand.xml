@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Não conectado · conecte %1$s</string>
     <string name="iptv_on_demand_choose_version">Escolha uma versão</string>
     <string name="iptv_on_demand_choose_version_hint">Seu provedor tem este título mais de uma vez.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"Séries"</string>
     <string name="iptv_on_demand_kind_movie">Filme</string>
     <string name="iptv_od_dl_folder_failed">Não foi possível abrir a pasta de downloads.</string>
+    <string name="iptv_od_download_badge">"BAIXAR"</string>
+    <string name="iptv_od_adding_genres">"Adicionando gêneros… faltam %1$s"</string>
+    <string name="iptv_od_find_in">Procurar em On Demand</string>
+    <string name="iptv_od_find_none">Nada encontrado. Tente um nome mais curto ou o que o seu fornecedor usa.</string>
 </resources>

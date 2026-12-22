@@ -46,5 +46,5 @@
         <item quantity="many">\\\"%1$s\\\" vyprší o %2$d dní</item>
         <item quantity="other">\\\"%1$s\\\" vyprší o %2$d dní</item>
     </plurals>
-    <string name="iptv_repository_status_storage_full_short">\"Nedostatok úložného miesta v tomto zariadení. Predchádzajúci sprievodca sa ponechá.\"</string>
+    <string name="iptv_repository_status_storage_full_short">"Nedostatok úložného miesta v tomto zariadení. Predchádzajúci sprievodca sa ponechá."</string>
 </resources>

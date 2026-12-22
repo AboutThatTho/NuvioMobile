@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">Récemment regardés effacés</string>
     <string name="iptv_guide_notice_no_channels_in">Aucune chaîne dans %1$s</string>
     <string name="iptv_guide_shows_matching">Émissions correspondant à « %1$s »</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Où Changer le logo effectue sa recherche. Désactivez ceux que vous ne voulez pas dans la liste."</string>
+    <string name="iptv_guide_no_program_guide">Aucun guide des programmes disponible</string>
 </resources>

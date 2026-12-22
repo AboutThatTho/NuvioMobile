@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Føj til favoritgrupper\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Fjern fra favoritgrupper\"</string>
+    <string name="iptv_guide_add_favorite_group">"Føj til favoritgrupper"</string>
+    <string name="iptv_guide_remove_favorite_group">"Fjern fra favoritgrupper"</string>
     <string name="iptv_guide_sort_a_z">"Sortér efter navn (A–Å)"</string>
     <string name="iptv_guide_no_description">Ingen beskrivelse tilgængelig.</string>
     <string name="iptv_guide_no_playlists_yet">Ingen playlister endnu</string>
@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">Ny gruppe</string>
     <string name="iptv_guide_group_name">Gruppenavn</string>
     <string name="iptv_guide_rename_group">Omdøb gruppe</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Ingen oplysninger</string>
     <string name="iptv_guide_search">Søg</string>
     <string name="iptv_guide_assign_epg">Tildel EPG</string>
@@ -76,7 +76,7 @@
     <string name="iptv_guide_unassigned_channels">Ikke-tildelte kanaler</string>
     <string name="iptv_guide_unassigned_no_guide">Ikke tildelt: ingen guide (Automatisk sætter den tilbage)</string>
     <string name="iptv_guide_assign_search">Søg</string>
-    <string name="iptv_guide_assign_all_channels">\"Alle kanaler\"</string>
+    <string name="iptv_guide_assign_all_channels">"Alle kanaler"</string>
     <string name="iptv_guide_assign_unassigned">Ikke tildelt</string>
     <string name="iptv_guide_assign_full_scan">Fuld scanning</string>
     <string name="iptv_channel_edit_rename_channel">Omdøb kanal</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">Senest sete ryddet</string>
     <string name="iptv_guide_notice_no_channels_in">Ingen kanaler i %1$s</string>
     <string name="iptv_guide_shows_matching">Programmer, der passer til “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Hvor Skift logo leder. Slå dem fra, du ikke vil have på listen."</string>
+    <string name="iptv_guide_no_program_guide">Ingen programoversigt tilgængelig</string>
 </resources>

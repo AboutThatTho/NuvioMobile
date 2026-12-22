@@ -32,4 +32,6 @@
     <string name="iptv_bar_catchup">Reluare</string>
     <string name="iptv_bar_mv_exit">Ieși</string>
     <string name="iptv_bar_tied">la egalitate</string>
+    <string name="iptv_bar_mv_live_tv">"TV ÎN DIRECT"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
 </resources>

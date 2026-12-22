@@ -533,7 +533,7 @@
     <string name="sharing_f_profile_player_settings_resize_mode">Tamanho de imagem</string>
     <string name="sharing_f_profile_player_settings_show_player_loading_status">@string/playback_show_loading_status</string>
     <string name="sharing_f_profile_player_settings_skip_intro_enabled">@string/playback_skip_intro</string>
-    <string name="sharing_f_profile_player_settings_still_watching_enabled">Ainda estás a ver?</string>
+    <string name="sharing_f_profile_player_settings_still_watching_enabled">Ainda está a ver?</string>
     <string name="sharing_f_profile_player_settings_still_watching_episode_threshold">Perguntar após (episódios)</string>
     <string name="sharing_f_profile_player_settings_stream_auto_play_fallback_max_sources">Reprodução automática: fontes a tentar</string>
     <string name="sharing_f_profile_player_settings_stream_auto_play_fallback_on_failure">Reprodução automática: tentar fonte seguinte em caso de falha</string>
@@ -679,4 +679,20 @@
         <item quantity="many">%d definições</item>
         <item quantity="other">%d definições</item>
     </plurals>
+    <string name="sharing_page_subtitle">Perfis nesta TV, sincronização com os seus outros dispositivos e cópias de segurança, tudo num só lugar.</string>
+    <string name="sharing_section_profiles">Perfis</string>
+    <string name="sharing_section_profiles_summary">Gerir perfis e copiar definições entre eles</string>
+    <string name="sharing_manage_profiles_summary">Adicione, edite, elimine e bloqueie perfis.</string>
+    <string name="sharing_section_backups">Cópias de segurança</string>
+    <string name="sharing_section_choices">Escolhas para cada definição</string>
+    <string name="sharing_section_choices_summary">Que definições os perfis partilham e quais sincronizam</string>
+    <string name="sharing_more">Mais</string>
+    <string name="sharing_copy_choose_label">Definições a copiar</string>
+    <string name="sharing_drive_disconnect">Deixar de usar o Google Drive</string>
+    <string name="live_sync_shortcut_title">Sincronização e cópias de segurança</string>
+    <string name="live_sync_shortcut_on">A sincronização está ligada</string>
+    <string name="live_sync_shortcut_off">A sincronização está desligada</string>
+    <string name="live_sync_shortcut_opens">Abre Definições › Perfis e Sincronização</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER segue a cor do ícone"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

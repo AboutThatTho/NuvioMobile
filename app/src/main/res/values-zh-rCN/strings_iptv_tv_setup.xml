@@ -68,4 +68,6 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"已更改 %d 项"</item>
     </plurals>
+    <string name="best_match_title">"最佳匹配"</string>
+    <string name="best_match_sub">"影片页面一打开就搜索来源，并为此电视挑选最佳来源，按播放时即可就绪。所选来源显示在标题下方，并以“播放最佳”显示在来源列表顶部。如果某个扩展在被搜索时会添加或抓取内容，请关闭此项。"</string>
 </resources>

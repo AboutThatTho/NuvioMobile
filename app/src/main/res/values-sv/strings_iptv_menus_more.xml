@@ -10,4 +10,9 @@
     <string name="iptv_mx_watching">Tittar på</string>
     <string name="iptv_mx_channels">Kanaler</string>
     <string name="iptv_mx_a11y_playing">Spelar</string>
+    <string name="iptv_mx_tag_upcoming">"KOMMANDE"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"%d kanal till matchar"</item>
+        <item quantity="other">"%d kanaler till matchar"</item>
+    </plurals>
 </resources>

@@ -34,9 +34,9 @@
     <string name="sportsui_sx_check_preview">Automatikus, előnézettel</string>
     <string name="sportsui_sx_check_preview_short">Előnézettel</string>
     <string name="sportsui_sx_check_preview_desc">Ellenőrzés élő videó lejátszása közben, ha az adott IPTV-bejelentkezésnek van szabad kapcsolata.</string>
-    <string name="sportsui_sx_turn_on">\"Bekapcsolás\"</string>
+    <string name="sportsui_sx_turn_on">"Bekapcsolás"</string>
     <string name="sportsui_sx_follow_nothing">Még semmi. Követhetsz csapatokat és ligákat, hogy lásd őket a Saját Sportom oldalon.</string>
-    <string name="sportsui_sx_and_more">\" és még %1$d\"</string>
+    <string name="sportsui_sx_and_more">" és még %1$d"</string>
     <string name="sportsui_sx_region_sub">Minden meccs csak ennek a régiónak (vagy nyelvnek) a csatornáit listázza, a többi egy kattintásra van. Minden meccs oldalán is</string>
     <string name="sportsui_sx_groups_sub">Az ezekben a csoportokban lévő csatornák minden meccs listájának tetejére kerülnek (például a brit sportcsatornáid). Nélkülük a régiód csatornái kerülnek előre</string>
     <string name="sportsui_sx_none">Nincs</string>
@@ -47,4 +47,9 @@
     <string name="sportsui_sx_from_guide">A műsorújságodból</string>
     <string name="sportsui_sx_channel_gone">A csatorna már nincs a lejátszási listáidban</string>
     <string name="sportsui_sx_forget_all">Összes csatornajavítás elfelejtése</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Felugró eredmények nézés közben"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d perccel előtte"</item>
+        <item quantity="other">"%d perccel előtte"</item>
+    </plurals>
 </resources>

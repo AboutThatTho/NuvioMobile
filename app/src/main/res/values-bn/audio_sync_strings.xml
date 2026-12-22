@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_model_download">"ডাউনলোড"</string>
+    <string name="audio_sync_model_delete">"মুছুন"</string>
+    <string name="audio_sync_sampling_off">"বন্ধ"</string>
+    <string name="audio_sync_setting_title">"অডিওর সাথে সাবটাইটেল সিঙ্ক"</string>
+    <string name="audio_sync_setting_description">"অটো সিঙ্ক নির্ভরযোগ্য মিল না পেলে সংলাপের সাথে সাবটাইটেল মিলিয়ে দেয়।"</string>
+    <string name="audio_sync_model_title">"ইংরেজি স্পিচ মডেল (%1$d MB)"</string>
+    <string name="audio_sync_model_description">"ঐচ্ছিক। ইংরেজি কথা শনাক্ত করে বাইরের ইংরেজি সাবটাইটেলের সাথে মেলায়, ফলে সিঙ্ক দ্রুত ও নির্ভুল হয়। বেশি CPU ও মেমরি লাগে।"</string>
+    <string name="audio_sync_model_downloading">"ডাউনলোড হচ্ছে… %1$d%%"</string>
+    <string name="audio_sync_model_ready">"ডাউনলোড হয়েছে। প্লেব্যাকে সমস্যা হলে এটি মুছে শুধু স্পিচ শনাক্তকরণ দিয়ে সিঙ্ক করুন।"</string>
+    <string name="audio_sync_model_failed">"ডাউনলোড ব্যর্থ। আবার চেষ্টা করতে সিলেক্ট করুন। স্পিচ শনাক্তকরণ এখনও কাজ করে।"</string>
+    <string name="audio_sync_sampling_title">"অডিও স্যাম্পলিং"</string>
+    <string name="audio_sync_sampling_description">"প্লেব্যাকের আগে থেকেই সংলাপ শোনে, তাই সিঙ্ক দ্রুত পাওয়া যায়।"</string>
+    <string name="audio_sync_sampling_low">"কম"</string>
+    <string name="audio_sync_sampling_high">"বেশি"</string>
+    <string name="audio_sync_sampling_off_description">"যা চলছে শুধু তাই শোনে, তাই সিঙ্ক করতে বেশি সময় লাগে। mpv প্লেয়ারে কাজ করে না।"</string>
+    <string name="audio_sync_sampling_low_description">"একটি অতিরিক্ত সংযোগে সামনের কয়েকটি সংলাপের দৃশ্য আগে থেকে শোনে, প্রতি টাইটেলে সর্বোচ্চ 75 MB। মিটারযুক্ত নেটওয়ার্কে বেশি-এর বদলে এটিই ব্যবহৃত হয়।"</string>
+    <string name="audio_sync_sampling_high_description">"সবচেয়ে দ্রুত সিঙ্ক। কয়েকটি সংযোগে আরও বেশি দৃশ্য আগে থেকে শোনে, সাধারণত প্রতি টাইটেলে 150 MB পর্যন্ত, এবং বেশি CPU ব্যবহার করে। কিছু সার্ভার সংযোগের সংখ্যা সীমিত রাখে।"</string>
+    <string name="licenses_attributions_audio_sync_title">"অডিও সাবটাইটেল সিঙ্ক"</string>
+    <string name="licenses_attributions_audio_sync_body">"স্পিচ শনাক্তকরণে Silero VAD v5 ওয়েট (MIT, Silero Team) ব্যবহৃত হয়। ঐচ্ছিক স্পিচ রিকগনিশনে sherpa-onnx (Apache-2.0, k2-fsa) ও এর Zipformer GigaSpeech ইংরেজি মডেল (Apache-2.0) ব্যবহৃত হয়। সম্পূর্ণ নোটিশ অ্যাপের licenses/audio_sync_NOTICE.md ফাইলে আছে।"</string>
+</resources>

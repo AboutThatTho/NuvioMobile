@@ -31,4 +31,7 @@
     <string name="iptv_bar_mv_full_screen">Ekran i plotë</string>
     <string name="iptv_bar_mv_exit">Dil</string>
     <string name="iptv_bar_tied">barazim</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
+    <string name="iptv_bar_tag_catchup">"CATCH-UP"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

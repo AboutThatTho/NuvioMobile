@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"প্রিয় গ্রুপে যোগ করুন\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"প্রিয় গ্রুপ থেকে সরান\"</string>
+    <string name="iptv_guide_add_favorite_group">"প্রিয় গ্রুপে যোগ করুন"</string>
+    <string name="iptv_guide_remove_favorite_group">"প্রিয় গ্রুপ থেকে সরান"</string>
     <string name="iptv_guide_sort_a_z">"নাম অনুযায়ী সাজান (A–Z)"</string>
     <string name="iptv_guide_no_description">কোনো বিবরণ নেই।</string>
     <string name="iptv_guide_no_playlists_yet">এখনও কোনো প্লেলিস্ট নেই</string>
@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">নতুন গ্রুপ</string>
     <string name="iptv_guide_group_name">গ্রুপের নাম</string>
     <string name="iptv_guide_rename_group">গ্রুপের নাম বদলান</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">কোনো তথ্য নেই</string>
     <string name="iptv_guide_search">সার্চ</string>
     <string name="iptv_guide_assign_epg">EPG বরাদ্দ করুন</string>
@@ -76,7 +76,7 @@
     <string name="iptv_guide_unassigned_channels">দেওয়া হয়নি এমন চ্যানেল</string>
     <string name="iptv_guide_unassigned_no_guide">দেওয়া হয়নি: কোনো গাইড নেই (অটোমেটিক ফিরিয়ে দেয়)</string>
     <string name="iptv_guide_assign_search">সার্চ</string>
-    <string name="iptv_guide_assign_all_channels">\"সব চ্যানেল\"</string>
+    <string name="iptv_guide_assign_all_channels">"সব চ্যানেল"</string>
     <string name="iptv_guide_assign_unassigned">দেওয়া হয়নি</string>
     <string name="iptv_guide_assign_full_scan">পুরো স্ক্যান</string>
     <string name="iptv_channel_edit_rename_channel">চ্যানেলের নাম বদলান</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">সম্প্রতি দেখা মুছে ফেলা হয়েছে</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s-এ কোনো চ্যানেল নেই</string>
     <string name="iptv_guide_shows_matching">“%1$s”-এর সঙ্গে মিলে যাওয়া শো</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"\"লোগো বদলান\" কোথায় খোঁজে। তালিকায় যেগুলো চান না সেগুলো বন্ধ করুন।"</string>
+    <string name="iptv_guide_no_program_guide">কোনো প্রোগ্রাম গাইড নেই</string>
 </resources>

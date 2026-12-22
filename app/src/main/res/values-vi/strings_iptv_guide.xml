@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">Nhóm mới</string>
     <string name="iptv_guide_group_name">Tên nhóm</string>
     <string name="iptv_guide_rename_group">Đổi tên nhóm</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Không có thông tin</string>
     <string name="iptv_guide_search">Tìm kiếm</string>
     <string name="iptv_guide_assign_epg">Gán EPG</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">Đã xóa mục đã xem gần đây</string>
     <string name="iptv_guide_notice_no_channels_in">Không có kênh trong %1$s</string>
     <string name="iptv_guide_shows_matching">Các chương trình khớp với “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Nơi Đổi logo tìm kiếm. Tắt những nguồn bạn không muốn có trong danh sách."</string>
+    <string name="iptv_guide_no_program_guide">Không có lịch phát sóng</string>
 </resources>

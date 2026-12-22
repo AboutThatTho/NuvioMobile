@@ -19,7 +19,7 @@
     <string name="iptv_recui_keep_last">Mbaj %1$d të fundit</string>
     <string name="iptv_recui_keep_all">Mbaji të gjitha</string>
     <string name="iptv_recui_stopping">Duke ndaluar</string>
-    <string name="iptv_recui_of_count">\" (%1$d nga %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d nga %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s nga %2$s</string>
     <string name="iptv_recui_stops_when_done">Ndalon kur të mbarojë ky regjistrim</string>
     <string name="iptv_recui_stopping_dots">Po ndalet…</string>
@@ -33,10 +33,10 @@
     <string name="iptv_recui_episodes_to_keep">Episodet për t\'u mbajtur</string>
     <string name="iptv_recui_record_new_only">Regjistro: Vetëm episodet e reja</string>
     <string name="iptv_recui_record_all">Regjistro: Të gjitha episodet</string>
-    <string name="iptv_recui_keep_all_value">\"Të gjitha\"</string>
-    <string name="iptv_recui_start_early">\"Fillo regjistrimin herët\"</string>
+    <string name="iptv_recui_keep_all_value">"Të gjitha"</string>
+    <string name="iptv_recui_start_early">"Fillo regjistrimin herët"</string>
     <string name="iptv_recui_default_value">Parazgjedhja (%1$s)</string>
-    <string name="iptv_recui_keep_after">\"Vazhdo regjistrimin pas\"</string>
+    <string name="iptv_recui_keep_after">"Vazhdo regjistrimin pas"</string>
     <string name="iptv_recui_repeat_detail">%1$s · %2$s në %3$s. Ndalimi i tij anulon edhe transmetimet e caktuara që nuk kanë nisur; çfarë është regjistruar ruhet.</string>
     <string name="iptv_recui_stop_repeating">Ndalo përsëritjen</string>
     <string name="iptv_recui_pad_pre_detail">%1$s: nis kaq herët para çdo episodi. Ndryshojnë edhe episodet e caktuara tashmë. Parazgjedhja ndjek Cilësimet › Live TV › Regjistrimet.</string>
@@ -47,7 +47,7 @@
     <string name="iptv_recui_resume">Vazhdo</string>
     <string name="iptv_recui_play">Luaj</string>
     <string name="iptv_recui_play_from_beginning">Luaj nga fillimi</string>
-    <string name="iptv_recui_stop_recording">\"Ndalo regjistrimin\"</string>
+    <string name="iptv_recui_stop_recording">"Ndalo regjistrimin"</string>
     <string name="iptv_recui_mark_unwatched">Shëno si të pashikuar</string>
     <string name="iptv_recui_mark_watched">Shëno si të parë</string>
     <string name="iptv_recui_move_to">Zhvendos te…</string>
@@ -55,7 +55,7 @@
     <string name="iptv_recui_information">Informacione</string>
     <string name="iptv_recui_delete">Fshi</string>
     <string name="iptv_recui_fix_match_scope">Përdoret për çdo regjistrim të këtij emisioni, tani dhe më vonë</string>
-    <string name="iptv_recui_move_busy_network">\" Te ose nga dosja e rrjetit, ndalon sapo të mbarojë regjistrimi që po zhvendoset tani.\"</string>
+    <string name="iptv_recui_move_busy_network">" Te ose nga dosja e rrjetit, ndalon sapo të mbarojë regjistrimi që po zhvendoset tani."</string>
     <string name="iptv_recui_stop_moving">Ndalo zhvendosjen</string>
     <string name="iptv_recui_keep_going">Vazhdo</string>
     <string name="iptv_recui_move_one">Zhvendos \"%1$s\"</string>
@@ -94,7 +94,7 @@
     <string name="iptv_recui_live_other_tv">Direkt, siç u transmetua, në një TV tjetër</string>
     <string name="iptv_recui_live_aired">Direkt, siç u transmetua</string>
     <string name="iptv_recui_kept_forever">Përgjithmonë (nuk fshihet kurrë nga vjetërsia)</string>
-    <string name="iptv_recui_this_device">\"Kjo pajisje\"</string>
+    <string name="iptv_recui_this_device">"Kjo pajisje"</string>
     <string name="iptv_recui_drive_unplugged">Një disk që nuk është i lidhur</string>
     <string name="iptv_recui_today">Sot</string>
     <string name="iptv_recui_tomorrow">Nesër</string>
@@ -107,4 +107,19 @@
     <string name="iptv_recui_mark_all_watched">Shëno të gjitha si të parë</string>
     <string name="iptv_recui_move_all">Zhvendos të gjitha te…</string>
     <string name="iptv_recui_delete_all_episodes">Fshi të gjitha episodet</string>
+    <string name="iptv_recui_n_new">"%1$d të reja"</string>
+    <string name="iptv_recui_keep_last_value">"%1$d të fundit"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Regjistrimet e zhvendosura mbeten të zhvendosura; të tjerat mbeten aty ku janë."</string>
+    <string name="iptv_recui_add_recording">"+ Regjistrim i ri"</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" nuk ka regjistruar ende asgjë: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" nuk ka regjistruar ende asgjë. Prit disa sekonda."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_aired">"U transmetua"</string>
+    <string name="iptv_recui_yesterday">"Dje"</string>
+    <string name="iptv_recui_duration_h">"%1$d orë %2$d min"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d episod"</item>
+        <item quantity="other">"%d episode"</item>
+    </plurals>
 </resources>

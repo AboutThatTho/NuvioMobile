@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Csengő bekapcsolása</string>
     <string name="iptv_player_a11y_bell_on">Csengő bekapcsolva</string>
     <string name="iptv_player_a11y_back">Vissza</string>
+    <string name="iptv_player_notice_torrent_only">"Ez a cím csak peer-to-peer torrentként érhető el, amit a listacsatornák még nem tudnak lejátszani"</string>
+    <string name="iptv_player_a11y_back_30">"Vissza 30 másodpercet"</string>
+    <string name="iptv_player_a11y_forward_30">"Előre 30 másodpercet"</string>
+    <string name="iptv_player_a11y_pin">"Kitűzés"</string>
+    <string name="iptv_player_a11y_settings">"Lejátszó beállításai"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

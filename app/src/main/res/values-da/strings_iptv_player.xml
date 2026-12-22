@@ -34,4 +34,12 @@
     <string name="iptv_player_a11y_bell">Ring klokken</string>
     <string name="iptv_player_a11y_bell_on">Klokke til</string>
     <string name="iptv_player_a11y_back">Tilbage</string>
+    <string name="iptv_player_notice_torrent_only">"Denne titel findes kun som en peer-to-peer-torrent, som listekanaler ikke kan afspille endnu"</string>
+    <string name="iptv_player_a11y_back_30">"30 sekunder tilbage"</string>
+    <string name="iptv_player_a11y_forward_30">"30 sekunder frem"</string>
+    <string name="iptv_player_a11y_pin">"Fastgør"</string>
+    <string name="iptv_player_a11y_settings">"Afspillerindstillinger"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_a11y_pause">"Pause"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

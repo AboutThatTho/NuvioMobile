@@ -33,4 +33,5 @@
     <string name="iptv_bar_catchup">ক্যাচ আপ</string>
     <string name="iptv_bar_mv_exit">প্রস্থান</string>
     <string name="iptv_bar_tied">সমান</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

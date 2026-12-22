@@ -15,7 +15,7 @@
     <string name="iptv_player_backups">Backup</string>
     <string name="iptv_player_watching">In visione</string>
     <string name="iptv_player_stops_playback_after">Interrompe la riproduzione dopo</string>
-    <string name="iptv_player_tv_guide">\"Guida TV\"</string>
+    <string name="iptv_player_tv_guide">"Guida TV"</string>
     <string name="iptv_player_no_channels_here_yet">Ancora nessun canale qui</string>
     <string name="iptv_player_watching_caps">GUARDANDO</string>
     <string name="iptv_player_clear">Cancella</string>
@@ -34,4 +34,12 @@
     <string name="iptv_player_a11y_bell">Attiva la campanella</string>
     <string name="iptv_player_a11y_bell_on">Campanella attiva</string>
     <string name="iptv_player_a11y_back">"Indietro"</string>
+    <string name="iptv_player_notice_torrent_only">"Questo titolo è disponibile solo come torrent peer-to-peer, che i canali di liste non possono ancora riprodurre"</string>
+    <string name="iptv_player_a11y_back_30">"Indietro di 30 secondi"</string>
+    <string name="iptv_player_a11y_forward_30">"Avanti di 30 secondi"</string>
+    <string name="iptv_player_a11y_pin">"Fissa"</string>
+    <string name="iptv_player_a11y_settings">"Impostazioni del lettore"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

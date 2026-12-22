@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">இணைக்கப்படவில்லை · %1$s ஐ செருகவும்</string>
     <string name="iptv_on_demand_choose_version">ஒரு பதிப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="iptv_on_demand_choose_version_hint">உங்கள் வழங்குநரிடம் இந்தத் தலைப்பு ஒன்றுக்கு மேற்பட்ட முறை உள்ளது.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">தொடர்</string>
     <string name="iptv_on_demand_kind_movie">திரைப்படம்</string>
     <string name="iptv_od_dl_folder_failed">பதிவிறக்கக் கோப்புறையைத் திறக்க முடியவில்லை.</string>
+    <string name="iptv_od_download_badge">"பதிவி."</string>
+    <string name="iptv_od_adding_genres">"வகைகளைச் சேர்க்கிறது… மீதம் %1$s"</string>
+    <string name="iptv_od_find_in">On Demand-இல் தேடு</string>
+    <string name="iptv_od_find_none">எதுவும் கிடைக்கவில்லை. சிறிய பெயரையோ உங்கள் வழங்குநர் பயன்படுத்தும் பெயரையோ முயலவும்.</string>
 </resources>

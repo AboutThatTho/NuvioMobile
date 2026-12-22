@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Įjungti varpelį</string>
     <string name="iptv_player_a11y_bell_on">Varpelis įjungtas</string>
     <string name="iptv_player_a11y_back">Atgal</string>
+    <string name="iptv_player_notice_torrent_only">"Šis kūrinys pasiekiamas tik kaip peer-to-peer torentas, kurių sąrašų kanalai dar negali leisti"</string>
+    <string name="iptv_player_a11y_back_30">"Atgal 30 sekundžių"</string>
+    <string name="iptv_player_a11y_forward_30">"Pirmyn 30 sekundžių"</string>
+    <string name="iptv_player_a11y_pin">"Prisegti"</string>
+    <string name="iptv_player_a11y_settings">"Grotuvo nustatymai"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

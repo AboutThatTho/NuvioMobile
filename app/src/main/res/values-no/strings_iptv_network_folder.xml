@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Bytt adresser for den samme delte mappen.</string>
     <string name="iptv_network_location_home">Hjem</string>
     <string name="iptv_network_location_away">Borte</string>
+    <string name="iptv_smb_gone">Nettverksmappen er ikke lenger satt opp</string>
+    <string name="iptv_smb_failed">Nettverksmappen virket ikke</string>
+    <string name="iptv_smb_failed_detail">Nettverksmappen virket ikke (%1$s)</string>
+    <string name="iptv_smb_password">Feil brukernavn eller passord for %1$s</string>
+    <string name="iptv_smb_disabled">Kontoen er deaktivert på %1$s</string>
+    <string name="iptv_smb_expired">Passordet til kontoen har utløpt på %1$s</string>
+    <string name="iptv_smb_no_share">Det finnes ingen delt mappe som heter «%1$s» på %2$s</string>
+    <string name="iptv_smb_read_only">Kan ikke lagre i mappen. Del den med lese- og skrivetilgang for denne brukeren</string>
+    <string name="iptv_smb_missing">Mappen finnes ikke og kunne ikke opprettes</string>
+    <string name="iptv_smb_full">Nettverksmappen er full</string>
+    <string name="iptv_smb_version">%1$s tillater ikke dette. Sørg for at fildeling med SMB 2 eller 3 er slått på</string>
+    <string name="iptv_smb_said_no">%1$s avviste (%2$s)</string>
+    <string name="iptv_smb_unknown_host">Fant ikke «%1$s». Prøv datamaskinens IP-adresse i stedet (f.eks. 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">Får ikke kontakt med %1$s. Sjekk at den er på, på samme nettverk og at fildeling er på</string>
+    <string name="iptv_smb_timeout">%1$s svarte ikke i tide. Sjekk at den er våken og på samme nettverk</string>
+    <string name="iptv_smb_old">%1$s tilbyr bare gammel fildeling (SMB 1). Slå på SMB 2 eller 3</string>
+    <string name="iptv_smb_test_short">En testfil kunne ikke lagres fullstendig der</string>
+    <string name="iptv_smb_no_list">%1$s ga ikke ut listen over delte mapper</string>
+    <string name="iptv_smb_list_refused">Datamaskinen ville ikke gi ut listen over delte mapper</string>
+    <string name="iptv_smb_list_forbidden">Denne brukeren får ikke se listen over delte mapper</string>
 </resources>

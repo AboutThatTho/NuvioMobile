@@ -46,5 +46,5 @@
         <item quantity="few">\\\"%1$s\\\" poteče čez %2$d dnevi</item>
         <item quantity="other">\\\"%1$s\\\" poteče čez %2$d dni</item>
     </plurals>
-    <string name="iptv_repository_status_storage_full_short">\"Na tej napravi ni dovolj prostora za shranjevanje. Ohrani se prejšnji spored.\"</string>
+    <string name="iptv_repository_status_storage_full_short">"Na tej napravi ni dovolj prostora za shranjevanje. Ohrani se prejšnji spored."</string>
 </resources>

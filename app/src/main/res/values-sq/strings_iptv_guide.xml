@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Shto në grupet e preferuara\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Hiq nga grupet e preferuara\"</string>
+    <string name="iptv_guide_add_favorite_group">"Shto në grupet e preferuara"</string>
+    <string name="iptv_guide_remove_favorite_group">"Hiq nga grupet e preferuara"</string>
     <string name="iptv_guide_sort_a_z">"Rendit sipas emrit (A–Z)"</string>
     <string name="iptv_guide_no_description">Nuk ka përshkrim të disponueshëm.</string>
     <string name="iptv_guide_no_playlists_yet">Ende nuk ka lista luajtjeje</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Grup i ri</string>
     <string name="iptv_guide_group_name">Emri i grupit</string>
     <string name="iptv_guide_rename_group">Riemërto grupin</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Nuk ka informacion</string>
     <string name="iptv_guide_search">Kërko</string>
     <string name="iptv_guide_assign_epg">Cakto EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Kanalet e pacaktuara</string>
     <string name="iptv_guide_unassigned_no_guide">E pacaktuar: nuk ka udhëzues (Automatike e kthen)</string>
     <string name="iptv_guide_assign_search">Kërko</string>
-    <string name="iptv_guide_assign_all_channels">\"Të gjitha kanalet\"</string>
+    <string name="iptv_guide_assign_all_channels">"Të gjitha kanalet"</string>
     <string name="iptv_guide_assign_unassigned">E pacaktuar</string>
     <string name="iptv_guide_assign_full_scan">Skanim i plotë</string>
     <string name="iptv_channel_edit_rename_channel">Riemërto kanalin</string>
@@ -129,4 +129,7 @@
     <string name="iptv_guide_notice_recent_cleared">Të shikuarat së fundi u pastruan</string>
     <string name="iptv_guide_notice_no_channels_in">Nuk ka kanale te %1$s</string>
     <string name="iptv_guide_shows_matching">Emisionet që përputhen me “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Ku kërkon Ndrysho logon. Çaktivizo ato që nuk i do në listë."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Udhëzuesi i programeve nuk ofrohet</string>
 </resources>

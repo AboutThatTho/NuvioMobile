@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Lägg till i favoritgrupper\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Ta bort från favoritgrupper\"</string>
+    <string name="iptv_guide_add_favorite_group">"Lägg till i favoritgrupper"</string>
+    <string name="iptv_guide_remove_favorite_group">"Ta bort från favoritgrupper"</string>
     <string name="iptv_guide_sort_a_z">"Sortera efter namn (A–Ö)"</string>
     <string name="iptv_guide_no_description">Ingen beskrivning tillgänglig.</string>
     <string name="iptv_guide_no_playlists_yet">Inga spellistor än</string>
@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">Ny grupp</string>
     <string name="iptv_guide_group_name">Gruppnamn</string>
     <string name="iptv_guide_rename_group">Byt namn på grupp</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Ingen information</string>
     <string name="iptv_guide_search">Sök</string>
     <string name="iptv_guide_assign_epg">Tilldela EPG</string>
@@ -76,7 +76,7 @@
     <string name="iptv_guide_unassigned_channels">Otilldelade kanaler</string>
     <string name="iptv_guide_unassigned_no_guide">Otilldelad: ingen guide (Automatiskt lägger tillbaka den)</string>
     <string name="iptv_guide_assign_search">Sök</string>
-    <string name="iptv_guide_assign_all_channels">\"Alla kanaler\"</string>
+    <string name="iptv_guide_assign_all_channels">"Alla kanaler"</string>
     <string name="iptv_guide_assign_unassigned">Otilldelad</string>
     <string name="iptv_guide_assign_full_scan">Fullständig skanning</string>
     <string name="iptv_channel_edit_rename_channel">Byt namn på kanal</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">Nyligen sedda rensade</string>
     <string name="iptv_guide_notice_no_channels_in">Inga kanaler i %1$s</string>
     <string name="iptv_guide_shows_matching">Program som matchar ”%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Var Byt logotyp letar. Stäng av dem du inte vill ha i listan."</string>
+    <string name="iptv_guide_no_program_guide">Ingen programguide tillgänglig</string>
 </resources>

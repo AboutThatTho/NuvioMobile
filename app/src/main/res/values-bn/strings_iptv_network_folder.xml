@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">একই শেয়ার করা ফোল্ডারের জন্য ঠিকানা বদলান।</string>
     <string name="iptv_network_location_home">হোম</string>
     <string name="iptv_network_location_away">অ্যাওয়ে</string>
+    <string name="iptv_smb_gone">নেটওয়ার্ক ফোল্ডার আর সেট করা নেই</string>
+    <string name="iptv_smb_failed">নেটওয়ার্ক ফোল্ডার কাজ করেনি</string>
+    <string name="iptv_smb_failed_detail">নেটওয়ার্ক ফোল্ডার কাজ করেনি (%1$s)</string>
+    <string name="iptv_smb_password">%1$s-এর জন্য ভুল ইউজারনেম বা পাসওয়ার্ড</string>
+    <string name="iptv_smb_disabled">%1$s-এ ওই অ্যাকাউন্ট বন্ধ করা আছে</string>
+    <string name="iptv_smb_expired">%1$s-এ ওই অ্যাকাউন্টের পাসওয়ার্ডের মেয়াদ শেষ</string>
+    <string name="iptv_smb_no_share">%2$s-এ \"%1$s\" নামে কোনো শেয়ার করা ফোল্ডার নেই</string>
+    <string name="iptv_smb_read_only">ওই ফোল্ডারে সেভ করা যায় না। এই ইউজারের জন্য পড়া/লেখার অনুমতি দিয়ে শেয়ার করুন</string>
+    <string name="iptv_smb_missing">ওই ফোল্ডার নেই এবং তৈরি করাও যায়নি</string>
+    <string name="iptv_smb_full">নেটওয়ার্ক ফোল্ডার ভর্তি</string>
+    <string name="iptv_smb_version">%1$s এটি করতে দেয় না। SMB 2 বা 3 ফাইল শেয়ারিং চালু আছে কিনা দেখুন</string>
+    <string name="iptv_smb_said_no">%1$s প্রত্যাখ্যান করেছে (%2$s)</string>
+    <string name="iptv_smb_unknown_host">\"%1$s\" পাওয়া যায়নি। বরং কম্পিউটারের IP ঠিকানা দিয়ে চেষ্টা করুন (যেমন 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">%1$s-এ পৌঁছানো যাচ্ছে না। এটি চালু, একই নেটওয়ার্কে আছে এবং ফাইল শেয়ারিং চালু কিনা দেখুন</string>
+    <string name="iptv_smb_timeout">%1$s সময়মতো সাড়া দেয়নি। এটি জেগে আছে ও একই নেটওয়ার্কে কিনা দেখুন</string>
+    <string name="iptv_smb_old">%1$s শুধু পুরোনো ফাইল শেয়ারিং (SMB 1) দেয়। এতে SMB 2 বা 3 চালু করুন</string>
+    <string name="iptv_smb_test_short">সেখানে টেস্ট ফাইল পুরোপুরি সেভ করা যায়নি</string>
+    <string name="iptv_smb_no_list">%1$s শেয়ার করা ফোল্ডারের তালিকা দেয়নি</string>
+    <string name="iptv_smb_list_refused">কম্পিউটার শেয়ার করা ফোল্ডারের তালিকা দেয়নি</string>
+    <string name="iptv_smb_list_forbidden">এই ইউজারের শেয়ার করা ফোল্ডারের তালিকা দেখার অনুমতি নেই</string>
 </resources>

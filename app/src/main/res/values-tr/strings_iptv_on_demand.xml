@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Bağlı değil · %1$s tak</string>
     <string name="iptv_on_demand_choose_version">Bir sürüm seçin</string>
     <string name="iptv_on_demand_choose_version_hint">Sağlayıcında bu başlık birden fazla var.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"Diziler"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">İndirme klasörü açılamadı.</string>
+    <string name="iptv_od_download_badge">"İND"</string>
+    <string name="iptv_od_adding_genres">"Türler ekleniyor… kalan: %1$s"</string>
+    <string name="iptv_od_find_in">On Demand içinde bul</string>
+    <string name="iptv_od_find_none">Hiçbir şey bulunamadı. Daha kısa bir ad veya sağlayıcınızın kullandığı adı deneyin.</string>
 </resources>

@@ -15,7 +15,7 @@
     <string name="iptv_player_backups">Back-ups</string>
     <string name="iptv_player_watching">Aan het kijken</string>
     <string name="iptv_player_stops_playback_after">Stopt afspelen na</string>
-    <string name="iptv_player_tv_guide">\"Tv-gids\"</string>
+    <string name="iptv_player_tv_guide">"Tv-gids"</string>
     <string name="iptv_player_no_channels_here_yet">Nog geen zenders hier</string>
     <string name="iptv_player_watching_caps">AAN HET KIJKEN</string>
     <string name="iptv_player_clear">Wissen</string>
@@ -34,4 +34,12 @@
     <string name="iptv_player_a11y_bell">Bel aanzetten</string>
     <string name="iptv_player_a11y_bell_on">Bel aan</string>
     <string name="iptv_player_a11y_back">"Terug"</string>
+    <string name="iptv_player_notice_torrent_only">"Deze titel is alleen beschikbaar als peer-to-peer-torrent, en die kunnen lijstzenders nog niet afspelen"</string>
+    <string name="iptv_player_a11y_back_30">"30 seconden terug"</string>
+    <string name="iptv_player_a11y_forward_30">"30 seconden vooruit"</string>
+    <string name="iptv_player_a11y_pin">"Vastzetten"</string>
+    <string name="iptv_player_a11y_settings">"Spelerinstellingen"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

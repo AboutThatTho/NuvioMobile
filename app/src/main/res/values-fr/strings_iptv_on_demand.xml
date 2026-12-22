@@ -203,4 +203,8 @@
     <string name="iptv_on_demand_kind_series">"Séries"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Impossible d\'ouvrir le dossier de téléchargement.</string>
+    <string name="iptv_od_download_badge">"TÉL"</string>
+    <string name="iptv_od_adding_genres">"Ajout des genres… %1$s restants"</string>
+    <string name="iptv_od_find_in">Trouver dans À la demande</string>
+    <string name="iptv_od_find_none">Aucun résultat. Essayez un nom plus court ou celui utilisé par votre fournisseur.</string>
 </resources>

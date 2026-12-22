@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Nije povezano · priključite %1$s</string>
     <string name="iptv_on_demand_choose_version">Izaberite verziju</string>
     <string name="iptv_on_demand_choose_version_hint">Vaš provajder ima ovaj naslov više puta.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serija</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Fascikla za preuzimanje nije mogla da se otvori.</string>
+    <string name="iptv_od_download_badge">"PREUZ"</string>
+    <string name="iptv_od_adding_genres">"Dodavanje žanrova… još %1$s"</string>
+    <string name="iptv_od_find_in">Pronađi u On Demand</string>
+    <string name="iptv_od_find_none">Ništa nije pronađeno. Probaj kraći naziv ili onaj koji koristi tvoj provajder.</string>
 </resources>

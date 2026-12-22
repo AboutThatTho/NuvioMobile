@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"பிடித்த குழுக்களில் சேர்க்கவும்\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"பிடித்த குழுக்களிலிருந்து அகற்றவும்\"</string>
+    <string name="iptv_guide_add_favorite_group">"பிடித்த குழுக்களில் சேர்க்கவும்"</string>
+    <string name="iptv_guide_remove_favorite_group">"பிடித்த குழுக்களிலிருந்து அகற்றவும்"</string>
     <string name="iptv_guide_sort_a_z">"பெயர்படி வரிசைப்படுத்து (A–Z)"</string>
     <string name="iptv_guide_no_description">விளக்கம் எதுவும் இல்லை.</string>
     <string name="iptv_guide_no_playlists_yet">இன்னும் பிளேலிஸ்ட்கள் இல்லை</string>
@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">புதிய குழு</string>
     <string name="iptv_guide_group_name">குழுவின் பெயர்</string>
     <string name="iptv_guide_rename_group">குழுவைப் பெயர்மாற்று</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">தகவல் இல்லை</string>
     <string name="iptv_guide_search">தேடல்</string>
     <string name="iptv_guide_assign_epg">EPG-ஐ ஒதுக்கு</string>
@@ -76,7 +76,7 @@
     <string name="iptv_guide_unassigned_channels">ஒதுக்கப்படாத சேனல்கள்</string>
     <string name="iptv_guide_unassigned_no_guide">ஒதுக்கப்படவில்லை: வழிகாட்டி இல்லை (தானியங்கி அதைத் திரும்ப வைக்கும்)</string>
     <string name="iptv_guide_assign_search">தேடல்</string>
-    <string name="iptv_guide_assign_all_channels">\"எல்லா சேனல்களும்\"</string>
+    <string name="iptv_guide_assign_all_channels">"எல்லா சேனல்களும்"</string>
     <string name="iptv_guide_assign_unassigned">ஒதுக்கப்படவில்லை</string>
     <string name="iptv_guide_assign_full_scan">முழு ஸ்கேன்</string>
     <string name="iptv_channel_edit_rename_channel">சேனலின் பெயரை மாற்று</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">சமீபத்தில் பார்த்தவை அழிக்கப்பட்டன</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s இல் சேனல்கள் இல்லை</string>
     <string name="iptv_guide_shows_matching">“%1$s”-உடன் பொருந்தும் நிகழ்ச்சிகள்</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"\"லோகோவை மாற்றவும்\" எங்கே தேடும் என்பது. பட்டியலில் வேண்டாதவற்றை முடக்கவும்."</string>
+    <string name="iptv_guide_no_program_guide">நிகழ்ச்சி வழிகாட்டி இல்லை</string>
 </resources>

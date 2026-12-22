@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">النسخ الاحتياطية</string>
     <string name="iptv_player_watching">أشاهده الآن</string>
     <string name="iptv_player_stops_playback_after">إيقاف التشغيل بعد</string>
-    <string name="iptv_player_tv_guide">\"دليل التلفزيون\"</string>
+    <string name="iptv_player_tv_guide">"دليل التلفزيون"</string>
     <string name="iptv_player_no_channels_here_yet">لا توجد قنوات هنا بعد</string>
     <string name="iptv_player_watching_caps">تشاهد</string>
     <string name="iptv_player_clear">مسح</string>
@@ -37,4 +37,9 @@
     <string name="iptv_player_a11y_bell_on">الجرس مفعّل</string>
     <string name="iptv_player_a11y_now">%1$s، %2$s</string>
     <string name="iptv_player_a11y_back">"رجوع"</string>
+    <string name="iptv_player_notice_torrent_only">"هذا العنوان متاح فقط كتورنت من نظير إلى نظير، ولا تستطيع قنوات القوائم تشغيله بعد"</string>
+    <string name="iptv_player_a11y_back_30">"رجوع 30 ثانية"</string>
+    <string name="iptv_player_a11y_forward_30">"تقديم 30 ثانية"</string>
+    <string name="iptv_player_a11y_pin">"تثبيت"</string>
+    <string name="iptv_player_a11y_settings">"إعدادات المشغّل"</string>
 </resources>

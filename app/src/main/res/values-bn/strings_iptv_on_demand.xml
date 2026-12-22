@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">সংযুক্ত নেই · %1$s লাগান</string>
     <string name="iptv_on_demand_choose_version">একটি সংস্করণ বেছে নিন</string>
     <string name="iptv_on_demand_choose_version_hint">আপনার প্রোভাইডারের কাছে এই টাইটেল একাধিকবার আছে।</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">সিরিজ</string>
     <string name="iptv_on_demand_kind_movie">মুভি</string>
     <string name="iptv_od_dl_folder_failed">ডাউনলোড ফোল্ডার খোলা যায়নি।</string>
+    <string name="iptv_od_download_badge">"ডাউন."</string>
+    <string name="iptv_od_adding_genres">"ধরন যোগ হচ্ছে… বাকি %1$s"</string>
+    <string name="iptv_od_find_in">On Demand-এ খুঁজুন</string>
+    <string name="iptv_od_find_none">কিছু পাওয়া যায়নি। ছোট নাম বা আপনার প্রোভাইডার যে নাম ব্যবহার করে সেটি দিয়ে চেষ্টা করুন।</string>
 </resources>

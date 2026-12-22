@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Nincs csatlakoztatva · csatlakoztasd: %1$s</string>
     <string name="iptv_on_demand_choose_version">Válassz verziót</string>
     <string name="iptv_on_demand_choose_version_hint">A szolgáltatód ezt a címet többször is tartalmazza.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Sorozat</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Nem sikerült megnyitni a letöltési mappát.</string>
+    <string name="iptv_od_download_badge">"LETÖLT"</string>
+    <string name="iptv_od_adding_genres">"Műfajok hozzáadása… még %1$s"</string>
+    <string name="iptv_od_find_in">Keresés az On Demandban</string>
+    <string name="iptv_od_find_none">Nincs találat. Próbálj rövidebb nevet, vagy azt, amelyet a szolgáltatód használ.</string>
 </resources>

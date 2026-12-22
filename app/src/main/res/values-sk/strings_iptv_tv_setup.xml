@@ -74,4 +74,6 @@
         <item quantity="many">%d zmenených</item>
         <item quantity="other">%d zmenených</item>
     </plurals>
+    <string name="best_match_title">"Najlepšia zhoda"</string>
+    <string name="best_match_sub">"Hľadá zdroje hneď po otvorení stránky titulu a vyberie najlepší pre tento televízor, aby bol pripravený, keď stlačíte Prehrať. Výber je pod názvom a ako Prehrať najlepší hore v zozname zdrojov. Vypnite to, ak niektorý doplnok pri hľadaní pridáva alebo sťahuje obsah."</string>
 </resources>

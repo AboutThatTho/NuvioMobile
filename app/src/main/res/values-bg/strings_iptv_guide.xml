@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Добавяне към любимите групи\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Премахване от любимите групи\"</string>
+    <string name="iptv_guide_add_favorite_group">"Добавяне към любимите групи"</string>
+    <string name="iptv_guide_remove_favorite_group">"Премахване от любимите групи"</string>
     <string name="iptv_guide_sort_a_z">"Подреди по име (А–Я)"</string>
     <string name="iptv_guide_no_description">Няма налично описание.</string>
     <string name="iptv_guide_no_playlists_yet">Все още няма плейлисти</string>
@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">Нова група</string>
     <string name="iptv_guide_group_name">Име на групата</string>
     <string name="iptv_guide_rename_group">Преименувай групата</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Няма информация</string>
     <string name="iptv_guide_search">Търсене</string>
     <string name="iptv_guide_assign_epg">Присвояване на EPG</string>
@@ -76,7 +76,7 @@
     <string name="iptv_guide_unassigned_channels">Незададени канали</string>
     <string name="iptv_guide_unassigned_no_guide">Незададено: няма програма (Автоматично го връща)</string>
     <string name="iptv_guide_assign_search">Търсене</string>
-    <string name="iptv_guide_assign_all_channels">\"Всички канали\"</string>
+    <string name="iptv_guide_assign_all_channels">"Всички канали"</string>
     <string name="iptv_guide_assign_unassigned">Незададено</string>
     <string name="iptv_guide_assign_full_scan">Пълно сканиране</string>
     <string name="iptv_channel_edit_rename_channel">Преименувай канал</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">Наскоро гледаните са изчистени</string>
     <string name="iptv_guide_notice_no_channels_in">Няма канали в %1$s</string>
     <string name="iptv_guide_shows_matching">Съвпадащи предавания с “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Къде търси „Смени логото“. Изключете източниците, които не искате в списъка."</string>
+    <string name="iptv_guide_no_program_guide">Няма налична телевизионна програма</string>
 </resources>

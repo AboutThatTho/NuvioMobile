@@ -46,5 +46,5 @@
         <item quantity="many">\\\"%1$s\\\" baigiasi po %2$d dienos</item>
         <item quantity="other">\\\"%1$s\\\" baigiasi po %2$d dienų</item>
     </plurals>
-    <string name="iptv_repository_status_storage_full_short">\"Šiame įrenginyje nepakanka vietos. Išsaugomas ankstesnis gidas.\"</string>
+    <string name="iptv_repository_status_storage_full_short">"Šiame įrenginyje nepakanka vietos. Išsaugomas ankstesnis gidas."</string>
 </resources>

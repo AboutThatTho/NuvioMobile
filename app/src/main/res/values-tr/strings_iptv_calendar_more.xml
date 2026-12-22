@@ -5,4 +5,5 @@
     <string name="iptv_cx_ok_live">OK  Live TV seçenekleri</string>
     <string name="iptv_cx_ok_show">OK  Program sayfası</string>
     <string name="iptv_cx_bell_on">Zil açık</string>
+    <string name="iptv_cx_on_demand_playlist">"On Demand - %1$s"</string>
 </resources>

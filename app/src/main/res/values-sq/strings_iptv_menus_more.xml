@@ -10,4 +10,9 @@
     <string name="iptv_mx_watching">Duke shikuar</string>
     <string name="iptv_mx_channels">Kanalet</string>
     <string name="iptv_mx_a11y_playing">Duke luajtur</string>
+    <string name="iptv_mx_tag_upcoming">"SË SHPEJTI"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"%d kanal tjetër përputhet"</item>
+        <item quantity="other">"%d kanale të tjera përputhen"</item>
+    </plurals>
 </resources>

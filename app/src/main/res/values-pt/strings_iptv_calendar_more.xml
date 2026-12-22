@@ -5,4 +5,5 @@
     <string name="iptv_cx_ok_live">OK  Opções de Live TV</string>
     <string name="iptv_cx_ok_show">OK  Página do programa</string>
     <string name="iptv_cx_bell_on">Sino ligado</string>
+    <string name="iptv_cx_on_demand_playlist">"On Demand - %1$s"</string>
 </resources>

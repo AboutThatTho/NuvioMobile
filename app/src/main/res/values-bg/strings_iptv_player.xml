@@ -27,7 +27,7 @@
     <string name="iptv_player_notice_pause_failed">Този канал не можа да се запише, за да се спре на пауза, затова се върна на живо</string>
     <string name="iptv_player_notice_switched_same_game">%1$s не работи в момента. Превключено към %2$s, показва същия мач.</string>
     <string name="iptv_player_notice_thumbs_paused">Миниатюрите за търсене са спрени, за да остане възпроизвеждането гладко (малко памет)</string>
-    <string name="iptv_player_a11y_play">Учаватват</string>
+    <string name="iptv_player_a11y_play">Пускане</string>
     <string name="iptv_player_a11y_pause">Пауза</string>
     <string name="iptv_player_game">Мач</string>
     <string name="iptv_player_a11y_sources">Източници</string>
@@ -35,4 +35,11 @@
     <string name="iptv_player_a11y_bell">Включи камбанката</string>
     <string name="iptv_player_a11y_bell_on">Камбанката е включена</string>
     <string name="iptv_player_a11y_back">Назад</string>
+    <string name="iptv_player_notice_torrent_only">"Това заглавие е налично само като peer-to-peer торент, който каналите от списъци още не могат да пускат"</string>
+    <string name="iptv_player_a11y_back_30">"Назад 30 секунди"</string>
+    <string name="iptv_player_a11y_forward_30">"Напред 30 секунди"</string>
+    <string name="iptv_player_a11y_pin">"Закачане"</string>
+    <string name="iptv_player_a11y_settings">"Настройки на плейъра"</string>
+    <string name="iptv_player_live">"НА ЖИВО"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

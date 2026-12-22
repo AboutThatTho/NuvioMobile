@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Pridėti prie mėgstamų grupių\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Pašalinti iš mėgstamų grupių\"</string>
+    <string name="iptv_guide_add_favorite_group">"Pridėti prie mėgstamų grupių"</string>
+    <string name="iptv_guide_remove_favorite_group">"Pašalinti iš mėgstamų grupių"</string>
     <string name="iptv_guide_sort_a_z">"Rikiuoti pagal pavadinimą (A–Z)"</string>
     <string name="iptv_guide_no_description">Aprašymo nėra.</string>
     <string name="iptv_guide_no_playlists_yet">Grojaraščių dar nėra</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Nauja grupė</string>
     <string name="iptv_guide_group_name">Grupės pavadinimas</string>
     <string name="iptv_guide_rename_group">Pervadinti grupę</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Informacijos nėra</string>
     <string name="iptv_guide_search">Paieška</string>
     <string name="iptv_guide_assign_epg">Priskirti EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Nepriskirti kanalai</string>
     <string name="iptv_guide_unassigned_no_guide">Nepriskirta: nėra programos (Automatinis grąžina)</string>
     <string name="iptv_guide_assign_search">Paieška</string>
-    <string name="iptv_guide_assign_all_channels">\"Visi kanalai\"</string>
+    <string name="iptv_guide_assign_all_channels">"Visi kanalai"</string>
     <string name="iptv_guide_assign_unassigned">Nepriskirta</string>
     <string name="iptv_guide_assign_full_scan">Pilnas nuskaitymas</string>
     <string name="iptv_channel_edit_rename_channel">Pervadinti kanalą</string>
@@ -129,4 +129,7 @@
     <string name="iptv_guide_notice_recent_cleared">Neseniai žiūrėti išvalyti</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s kanalų nėra</string>
     <string name="iptv_guide_shows_matching">Laidos, atitinkančios „%1$s“</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Kur ieško „Keisti logotipą“. Išjunkite tuos, kurių sąraše nenorite."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Programų gido nėra</string>
 </resources>

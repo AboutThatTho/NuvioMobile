@@ -36,7 +36,7 @@
     <string name="sportsui_sx_check_preview_desc">Controleer terwijl er livevideo speelt als die IPTV-login een vrije verbinding heeft.</string>
     <string name="sportsui_sx_turn_on">"Aanzetten"</string>
     <string name="sportsui_sx_follow_nothing">Nog niets. Volg teams en competities om ze te zien op Mijn Sport.</string>
-    <string name="sportsui_sx_and_more">\" en nog %1$d\"</string>
+    <string name="sportsui_sx_and_more">" en nog %1$d"</string>
     <string name="sportsui_sx_region_sub">Elke wedstrijd toont alleen de zenders van deze regio (of taal), de andere zijn één klik verder. Ook op de pagina van elke wedstrijd</string>
     <string name="sportsui_sx_groups_sub">Zenders in deze groepen komen bovenaan de lijst van elke wedstrijd (bijvoorbeeld je Britse sportzenders). Zonder groepen komen zenders uit je regio eerst</string>
     <string name="sportsui_sx_none">Geen</string>
@@ -47,4 +47,9 @@
     <string name="sportsui_sx_from_guide">Uit je gids</string>
     <string name="sportsui_sx_channel_gone">Zender staat niet meer in je afspeellijsten</string>
     <string name="sportsui_sx_forget_all">Alle zendercorrecties vergeten</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Scoremeldingen tijdens het kijken"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minuut ervoor"</item>
+        <item quantity="other">"%d minuten ervoor"</item>
+    </plurals>
 </resources>

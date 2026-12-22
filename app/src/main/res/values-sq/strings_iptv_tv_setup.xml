@@ -70,4 +70,6 @@
         <item quantity="one">%d u ndryshua</item>
         <item quantity="other">%d u ndryshuan</item>
     </plurals>
+    <string name="best_match_title">"Përputhja më e mirë"</string>
+    <string name="best_match_sub">"Kërkon burime sapo hapet faqja e një titulli dhe zgjedh më të mirin për këtë televizor, që të jetë gati kur shtyp Luaj. Zgjedhja shfaqet nën titull dhe si Luaj më të mirin në krye të listës së burimeve. Çaktivizoje nëse një shtesë shton ose shkarkon përmbajtje kur kërkohet."</string>
 </resources>

@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">קבוצה חדשה</string>
     <string name="iptv_guide_group_name">שם הקבוצה</string>
     <string name="iptv_guide_rename_group">שינוי שם הקבוצה</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">אין מידע</string>
     <string name="iptv_guide_search">חיפוש</string>
     <string name="iptv_guide_assign_epg">שיוך EPG</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">נצפים לאחרונה נוקו</string>
     <string name="iptv_guide_notice_no_channels_in">אין ערוצים ב-%1$s</string>
     <string name="iptv_guide_shows_matching">תוכניות שתואמות ל-“%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"איפה שינוי הלוגו מחפש. כבו את אלה שלא רוצים ברשימה."</string>
+    <string name="iptv_guide_no_program_guide">אין מדריך תוכניות זמין</string>
 </resources>

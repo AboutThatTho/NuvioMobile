@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Dodaj u omiljene grupe\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Ukloni iz omiljenih grupa\"</string>
+    <string name="iptv_guide_add_favorite_group">"Dodaj u omiljene grupe"</string>
+    <string name="iptv_guide_remove_favorite_group">"Ukloni iz omiljenih grupa"</string>
     <string name="iptv_guide_sort_a_z">"Poredaj po nazivu (A–Z)"</string>
     <string name="iptv_guide_no_description">Nema dostupnog opisa.</string>
     <string name="iptv_guide_no_playlists_yet">Još nema listi</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Nova grupa</string>
     <string name="iptv_guide_group_name">Naziv grupe</string>
     <string name="iptv_guide_rename_group">Preimenuj grupu</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Nema informacija</string>
     <string name="iptv_guide_search">Pretraga</string>
     <string name="iptv_guide_assign_epg">Dodijeli EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Nedodijeljeni kanali</string>
     <string name="iptv_guide_unassigned_no_guide">Nedodijeljeno: nema vodiča (Automatski ga vraća)</string>
     <string name="iptv_guide_assign_search">Pretraga</string>
-    <string name="iptv_guide_assign_all_channels">\"Svi kanali\"</string>
+    <string name="iptv_guide_assign_all_channels">"Svi kanali"</string>
     <string name="iptv_guide_assign_unassigned">Nedodijeljeno</string>
     <string name="iptv_guide_assign_full_scan">Potpuno skeniranje</string>
     <string name="iptv_channel_edit_rename_channel">Preimenuj kanal</string>
@@ -129,4 +129,7 @@
     <string name="iptv_guide_notice_recent_cleared">Nedavno gledano obrisano</string>
     <string name="iptv_guide_notice_no_channels_in">Nema kanala u %1$s</string>
     <string name="iptv_guide_shows_matching">Emisije koje odgovaraju “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Gdje traži Promijeni logo. Isključi one koje ne želiš na listi."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Programski vodič nije dostupan</string>
 </resources>

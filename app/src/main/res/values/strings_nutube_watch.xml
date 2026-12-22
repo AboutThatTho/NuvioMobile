@@ -51,6 +51,8 @@
     <string name="nutube_hidden_rows_none">None</string>
     <string name="nutube_hidden_rows_show">Show on Home again</string>
     <!-- Phone: nuTube videos upright, as in the YouTube app -->
-    <string name="nutube_upright_title">Play videos upright</string>
-    <string name="nutube_upright_sub">On a phone, the video plays at the top with its title under it, like the YouTube app. Turn the phone sideways for full screen.</string>
+    <string name="nutube_upright_title">Play Videos Upright</string>
+    <string name="nutube_upright_sub">On a phone, the video plays at the top with its details and related videos under it, like the YouTube app. Turn the phone sideways, or tap the full-screen button, for full screen.</string>
+    <string name="nutube_full_screen">Full screen</string>
+    <string name="nutube_full_screen_exit">Leave full screen</string>
 </resources>

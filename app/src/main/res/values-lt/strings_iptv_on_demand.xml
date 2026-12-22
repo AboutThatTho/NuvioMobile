@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Neprijungta · prijunkite %1$s</string>
     <string name="iptv_on_demand_choose_version">Pasirinkite versiją</string>
     <string name="iptv_on_demand_choose_version_hint">Jūsų teikėjas šį pavadinimą turi daugiau nei vieną kartą.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serialas</string>
     <string name="iptv_on_demand_kind_movie">Filmas</string>
     <string name="iptv_od_dl_folder_failed">Nepavyko atidaryti atsisiuntimų aplanko.</string>
+    <string name="iptv_od_download_badge">"ATS"</string>
+    <string name="iptv_od_adding_genres">"Pridedami žanrai… liko %1$s"</string>
+    <string name="iptv_od_find_in">Rasti On Demand</string>
+    <string name="iptv_od_find_none">Nieko nerasta. Pabandykite trumpesnį pavadinimą arba tą, kurį naudoja jūsų tiekėjas.</string>
 </resources>

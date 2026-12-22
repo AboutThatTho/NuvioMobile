@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Neconectat · conectează %1$s</string>
     <string name="iptv_on_demand_choose_version">Alege o versiune</string>
     <string name="iptv_on_demand_choose_version_hint">Furnizorul tău are acest titlu de mai multe ori.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serial</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Nu s-a putut deschide dosarul de descărcare.</string>
+    <string name="iptv_od_download_badge">"DESC"</string>
+    <string name="iptv_od_adding_genres">"Se adaugă genuri… mai sunt %1$s"</string>
+    <string name="iptv_od_find_in">Caută în On Demand</string>
+    <string name="iptv_od_find_none">Nu s-a găsit nimic. Încearcă un nume mai scurt sau cel folosit de furnizorul tău.</string>
 </resources>

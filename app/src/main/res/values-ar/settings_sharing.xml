@@ -66,7 +66,7 @@
     <string name="sharing_cat_channels">Live TV والقنوات</string>
     <string name="sharing_cat_guide">الدليل والمشاهدة اللاحقة</string>
     <string name="sharing_cat_sports">الرياضة</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">الرئيسية والقائمة والتقويم</string>
     <string name="sharing_cat_playback">التشغيل</string>
     <string name="sharing_cat_appearance">المظهر وإمكانية الوصول</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">الرئيسية والاكتشاف</string>
     <string name="sharing_sec_home_menu_calendar">الرئيسية والقائمة والتقويم</string>
     <string name="sharing_sec_image_memory_rendering">ذاكرة الصور والعرض</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">تشغيل Live TV</string>
     <string name="sharing_sec_memory">الذاكرة</string>
     <string name="sharing_sec_multiview">العرض المتعدد</string>
@@ -352,7 +352,7 @@
     <string name="sharing_f_live_home_row_limit">طول صف Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">صف Live TV يفتح الدليل</string>
     <string name="sharing_f_live_home_row_playlist_names">أسماء قوائم التشغيل على صف Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"إظهار التالي\"</string>
+    <string name="sharing_f_live_home_row_show_next">"إظهار التالي"</string>
     <string name="sharing_f_live_home_row_sort">ترتيب صف Live TV</string>
     <string name="sharing_f_live_home_row_source">مصدر صف Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +444,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">تعزيز مستوى الصوت (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">قنوات الإخراج الصوتي</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">مخزن الرجوع (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"ترك التطبيق يحدد حجم المخزن المؤقت\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"ترك التطبيق يحدد حجم المخزن المؤقت"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">محرك المخزن المؤقت</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">المخزن قبل التشغيل (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">المخزن بعد التوقف (ms)</string>
@@ -479,7 +479,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">مجموعات بث منخفضة الجودة</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">قواعد جودة البث</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">إعادة استخدام آخر رابط لمدة (ساعات)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"إزالة بيانات HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"إزالة بيانات HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">ذاكرة المخزن المستهدفة</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">ملء السطح عبر النفق</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">النفق</string>
@@ -682,4 +682,20 @@
         <item quantity="many">%d إعدادًا</item>
         <item quantity="other">%d إعداد</item>
     </plurals>
+    <string name="sharing_page_subtitle">الملفات الشخصية على هذا التلفاز والمزامنة مع أجهزتك الأخرى والنسخ الاحتياطية، كلها في مكان واحد.</string>
+    <string name="sharing_section_profiles">الملفات الشخصية</string>
+    <string name="sharing_section_profiles_summary">أدر الملفات الشخصية وانسخ الإعدادات بينها</string>
+    <string name="sharing_manage_profiles_summary">أضف الملفات الشخصية وعدّلها واحذفها واقفلها.</string>
+    <string name="sharing_section_backups">النسخ الاحتياطية</string>
+    <string name="sharing_section_choices">خيارات كل إعداد</string>
+    <string name="sharing_section_choices_summary">الإعدادات التي تتشاركها الملفات الشخصية والتي تتم مزامنتها</string>
+    <string name="sharing_more">المزيد</string>
+    <string name="sharing_copy_choose_label">الإعدادات المراد نسخها</string>
+    <string name="sharing_drive_disconnect">التوقف عن استخدام Google Drive</string>
+    <string name="live_sync_shortcut_title">المزامنة والنسخ الاحتياطية</string>
+    <string name="live_sync_shortcut_on">المزامنة تعمل</string>
+    <string name="live_sync_shortcut_off">المزامنة متوقفة</string>
+    <string name="live_sync_shortcut_opens">يفتح الإعدادات › الملفات الشخصية والمزامنة</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER يتبع لون الأيقونة"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

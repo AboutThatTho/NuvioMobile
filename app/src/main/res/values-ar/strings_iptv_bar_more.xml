@@ -33,4 +33,5 @@
     <string name="iptv_bar_catchup">المشاهدة اللاحقة</string>
     <string name="iptv_bar_mv_exit">خروج</string>
     <string name="iptv_bar_tied">متعادل</string>
+    <string name="iptv_bar_mv_live_tv">"بث مباشر"</string>
 </resources>

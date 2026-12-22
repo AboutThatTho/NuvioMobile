@@ -72,4 +72,6 @@
         <item quantity="few">%d promenjena</item>
         <item quantity="other">%d promenjeno</item>
     </plurals>
+    <string name="best_match_title">"Najbolji izbor"</string>
+    <string name="best_match_sub">"Traži izvore čim se otvori stranica naslova i bira najbolji za ovaj TV, da bude spreman kad pritisneš Pusti. Izbor se prikazuje ispod naslova i kao Pusti najbolji na vrhu liste izvora. Isključi ovo ako neki dodatak pri pretrazi dodaje ili preuzima sadržaj."</string>
 </resources>

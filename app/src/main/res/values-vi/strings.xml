@@ -2641,7 +2641,7 @@
     <string name="collections_editor_choose_emoji">Chọn biểu tượng cảm xúc</string>
     <string name="collections_editor_back">Quay lại</string>
     <string name="collections_editor_edit_collection">Chỉnh sửa bộ sưu tập</string>
-    <string name="collections_editor_source_count">%1$d nguồn · %2$s</string>
+    <string name="collections_editor_source_count">%1$d nguồn</string>
     <string name="collections_editor_sources">Nguồn</string>
     <string name="collections_editor_source">Nguồn</string>
     <string name="collections_editor_view_mode_tabs">Thẻ</string>
@@ -3079,7 +3079,7 @@
 
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">Đã lưu mã PIN cho %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">Đã gỡ khóa mã PIN cho %1$s. %1$s.</string>
+    <string name="profile_pin_lock_removed_for_profile">Đã gỡ khóa mã PIN cho %1$s.</string>
 
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Yêu cầu liên quan đến Trakt đã thất bại</string>
@@ -3409,4 +3409,69 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clip</item>
     </plurals>
+    <string name="appearance_app_icon_launcher_colour">"LAUNCHER đổi màu theo biểu tượng"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Bật: chữ LAUNCHER trong hoạt ảnh khởi động lấy màu của biểu tượng"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Tắt: chữ LAUNCHER trong hoạt ảnh khởi động có màu trắng"</string>
+    <string name="search_placeholder_live">"Tìm kênh và chương trình"</string>
+    <string name="search_placeholder_on_demand">"Tìm trong On Demand"</string>
+    <string name="search_placeholder_live_on_demand">"Tìm kênh, chương trình và On Demand"</string>
+    <string name="search_start_subtitle_live">"Nhập tên kênh, số kênh hoặc tên chương trình"</string>
+    <string name="search_start_subtitle_on_demand">"Nhập tên phim hoặc loạt phim"</string>
+    <string name="search_no_results_live">"Không tìm thấy kênh hay chương trình nào"</string>
+    <string name="search_no_results_on_demand">"Không tìm thấy gì trong On Demand"</string>
+    <string name="search_no_results_live_on_demand">"Không tìm thấy kênh, chương trình hay nội dung On Demand"</string>
+    <string name="music_downloads_channel_name">"Tải nhạc xuống"</string>
+    <string name="music_party_channel_name">"Tiệc nhạc"</string>
+    <string name="music_settings_detail_hide_explicit">"Bỏ qua bài hát có đánh dấu nội dung nhạy cảm trong danh sách phát, phát ngẫu nhiên, radio và hàng chờ. Bài hát mà nguồn không đánh dấu vẫn được phát."</string>
+    <string name="music_settings_hide_explicit">"Ẩn bài hát nhạy cảm"</string>
+    <string name="player_zoom_both">"Thu phóng"</string>
+    <string name="player_zoom_height">"Chiều cao"</string>
+    <string name="player_zoom_position_horizontal">"Vị trí ngang"</string>
+    <string name="player_zoom_position_vertical">"Vị trí dọc"</string>
+    <string name="player_zoom_remember">"Nhớ mức thu phóng cho từng chương trình"</string>
+    <string name="player_zoom_remember_sub">"Tập tiếp theo sẽ mở với mức thu phóng bạn đã đặt. Phim lẻ cũng được ghi nhớ."</string>
+    <string name="player_zoom_reset">"Đặt lại thu phóng"</string>
+    <string name="player_zoom_title">"Thu phóng thủ công"</string>
+    <string name="player_zoom_unavailable_tunneling">"Không thể thu phóng thủ công khi đang bật tunneling"</string>
+    <string name="player_zoom_width">"Chiều rộng"</string>
+    <string name="vod_downloads_title">"Tải xuống"</string>
+    <string name="youtube_continue_unavailable">"Hiện không mở được video YouTube này."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Tiếp tục xem trên Trang chủ"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Hiện các video bạn đã xem dở trên trang YouTube thành một hàng riêng trên Trang chủ Nuvio."</string>
+    <string name="ambient_mode_music_subtitle">"Cho phép trình bảo vệ màn hình chạy khi nhạc đang phát ở chế độ nền"</string>
+    <string name="ambient_mode_music_title">"Trình bảo vệ màn hình khi phát nhạc"</string>
+    <string name="youtube_continue_watching">"Tiếp tục xem - nuTube"</string>
+    <string name="youtube_continue_watching_video">"Video YouTube"</string>
+    <string name="sub_libass_mode">"Chế độ kết xuất Libass"</string>
+    <string name="debrid_dialog_title">"Khóa API Torbox"</string>
+    <string name="debrid_stream_min_quality_title">"Chất lượng tối thiểu"</string>
+    <string name="player_mark_link_not_working">"Đánh dấu liên kết hỏng"</string>
+    <string name="player_mark_dead_title">"Đánh dấu là liên kết hỏng?"</string>
+    <string name="player_mark_dead_message">"Liên kết này sẽ bị đánh dấu là hỏng trên TV này. Nó sẽ bị loại khỏi danh sách nguồn và tính năng tự phát chất lượng tốt nhất sẽ bỏ qua nó từ nay. Không thể hoàn tác trên TV này."</string>
+    <string name="player_mark_dead_confirm">"Đánh dấu hỏng"</string>
+    <string name="dead_link_title">"Liên kết này không hoạt động"</string>
+    <string name="dead_link_body">"Video này ngắn hơn nhiều so với thời lượng thực của nội dung, nên có vẻ là video giữ chỗ. Nó sẽ không được chọn lại."</string>
+    <string name="dead_link_play_next_best">"Phát nguồn phù hợp tiếp theo"</string>
+    <string name="dead_link_keep_watching">"Tiếp tục xem"</string>
+    <string name="stream_play_best">Nguồn tốt nhất  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Chọn cho TV này: phát %1$s</string>
+    <string name="stream_picked_speed">%1$s · internet khoảng %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">tối đa 1080p</string>
+    <string name="stream_picked_and">%1$s và %2$s</string>
+    <string name="detail_finding_best_source">Đang tìm nguồn tốt nhất…</string>
+    <string name="detail_ring_bell_long">Bật chuông: tập mới trên Trang chủ và trong lịch của bạn</string>
+    <string name="poster_menu_ring_bell">Báo khi có tập mới</string>
+    <string name="hero_view_details">Xem chi tiết</string>
+    <string name="cw_dialog_not_today">Không phải hôm nay</string>
+    <string name="cw_dialog_not_today_desc">Ngày mai sẽ trở lại Trang chủ.</string>
+    <string name="search_still_searching">Vẫn đang tìm…</string>
+    <string name="search_looking_on_demand">Đang xem qua phim và phim bộ On Demand của bạn</string>
+    <string name="auth_qr_or">hoặc</string>
+    <string name="auth_qr_sign_in_link">Đăng nhập bằng liên kết</string>
+    <string name="player_no_previous_video">Không có video trước</string>
+    <string name="player_no_next_video">Không có video tiếp theo</string>
+    <string name="setup_adb_connect_intro">Dùng địa chỉ và mã ghép nối trong Tùy chọn cho nhà phát triển → Gỡ lỗi qua Wi-Fi → Ghép nối thiết bị bằng mã ghép nối, sau đó kết nối bằng địa chỉ trên màn hình chính của Gỡ lỗi qua Wi-Fi (cổng ở đó khác). Thay PORT bên dưới bằng cổng kết nối đó.</string>
+    <string name="setup_adb_wireless">Gỡ lỗi qua Wi-Fi (Android 11 trở lên)</string>
+    <string name="setup_adb_network">Gỡ lỗi qua mạng (TV đời cũ, nhiều Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Các kênh tạo từ hàng trên Trang chủ, thư mục bộ sưu tập và danh sách trong thư viện: phát lần lượt từng tựa như truyền hình trực tiếp</string>
 </resources>

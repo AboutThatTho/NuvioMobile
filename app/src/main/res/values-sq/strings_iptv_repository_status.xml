@@ -42,5 +42,5 @@
         <item quantity="one">\\\"%1$s\\\" skadon pas %2$d dite</item>
         <item quantity="other">\\\"%1$s\\\" skadon pas %2$d ditësh</item>
     </plurals>
-    <string name="iptv_repository_status_storage_full_short">\"Nuk ka hapësirë të mjaftueshme ruajtjeje në këtë pajisje. Udhëzuesi i mëparshëm ruhet.\"</string>
+    <string name="iptv_repository_status_storage_full_short">"Nuk ka hapësirë të mjaftueshme ruajtjeje në këtë pajisje. Udhëzuesi i mëparshëm ruhet."</string>
 </resources>

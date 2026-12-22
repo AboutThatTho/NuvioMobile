@@ -129,4 +129,7 @@
     <string name="iptv_guide_notice_recent_cleared">Son izlenenler temizlendi</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s içinde kanal yok</string>
     <string name="iptv_guide_shows_matching">“%1$s” ile eşleşen programlar</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Logoyu Değiştir\'in arama yaptığı yerler. Listede istemediklerini kapat."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Program rehberi yok</string>
 </resources>

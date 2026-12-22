@@ -30,4 +30,8 @@
     <string name="iptv_bar_mv_full_screen">Cijeli zaslon</string>
     <string name="iptv_bar_mv_exit">Izađi</string>
     <string name="iptv_bar_tied">izjednačeno</string>
+    <string name="iptv_bar_mv_live_tv">"TV UŽIVO"</string>
+    <string name="iptv_bar_tag_catchup">"ARHIVA"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
+    <string name="iptv_bar_catchup">"Sustigni"</string>
 </resources>

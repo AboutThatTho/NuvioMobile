@@ -14,7 +14,7 @@
     <string name="iptv_player_backups">Secours</string>
     <string name="iptv_player_watching">En cours</string>
     <string name="iptv_player_stops_playback_after">Arrête la lecture après</string>
-    <string name="iptv_player_tv_guide">\"Guide TV\"</string>
+    <string name="iptv_player_tv_guide">"Guide TV"</string>
     <string name="iptv_player_no_channels_here_yet">Aucune chaîne ici pour le moment</string>
     <string name="iptv_player_watching_caps">EN COURS DE VISIONNAGE</string>
     <string name="iptv_player_clear">Effacer</string>
@@ -32,4 +32,14 @@
     <string name="iptv_player_a11y_bell">Activer la cloche</string>
     <string name="iptv_player_a11y_bell_on">Cloche activée</string>
     <string name="iptv_player_a11y_back">"Retour"</string>
+    <string name="iptv_player_notice_torrent_only">"Ce titre n\'existe qu\'en torrent pair à pair, que les chaînes de listes ne savent pas encore lire"</string>
+    <string name="iptv_player_a11y_back_30">"Reculer de 30 secondes"</string>
+    <string name="iptv_player_a11y_forward_30">"Avancer de 30 secondes"</string>
+    <string name="iptv_player_a11y_pin">"Épingler"</string>
+    <string name="iptv_player_a11y_settings">"Paramètres du lecteur"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_a11y_pause">"Pause"</string>
+    <string name="iptv_player_a11y_sources">"Sources"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

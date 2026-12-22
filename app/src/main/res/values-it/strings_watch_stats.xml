@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_stats_title">Statistiche di visione</string>
+    <string name="watch_stats_title">Statistiche</string>
     <string name="watch_stats_entry_detail">Totali visti e attività di visione per profilo</string>
     <string name="watch_stats_track">Registra l\'attività di visione</string>
     <string name="watch_stats_track_detail">Salva conteggi riproduzioni e tempo di visione su questa TV per tutti i profili. Disattivato per impostazione predefinita.</string>

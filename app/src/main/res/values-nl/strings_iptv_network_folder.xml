@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Wissel adressen voor dezelfde gedeelde map.</string>
     <string name="iptv_network_location_home">Startscherm</string>
     <string name="iptv_network_location_away">Onderweg</string>
+    <string name="iptv_smb_gone">De netwerkmap is niet meer ingesteld</string>
+    <string name="iptv_smb_failed">De netwerkmap werkte niet</string>
+    <string name="iptv_smb_failed_detail">De netwerkmap werkte niet (%1$s)</string>
+    <string name="iptv_smb_password">Verkeerde gebruikersnaam of wachtwoord voor %1$s</string>
+    <string name="iptv_smb_disabled">Dat account is uitgeschakeld op %1$s</string>
+    <string name="iptv_smb_expired">Het wachtwoord van dat account is verlopen op %1$s</string>
+    <string name="iptv_smb_no_share">Er is geen gedeelde map met de naam ‘%1$s’ op %2$s</string>
+    <string name="iptv_smb_read_only">In die map kan niet worden opgeslagen. Deel haar met lees- en schrijfrechten voor deze gebruiker</string>
+    <string name="iptv_smb_missing">Die map bestaat niet en kon niet worden gemaakt</string>
+    <string name="iptv_smb_full">De netwerkmap is vol</string>
+    <string name="iptv_smb_version">%1$s staat dit niet toe. Controleer of bestandsdeling via SMB 2 of 3 aanstaat</string>
+    <string name="iptv_smb_said_no">%1$s weigerde (%2$s)</string>
+    <string name="iptv_smb_unknown_host">‘%1$s’ niet gevonden. Probeer het IP-adres van de computer (bijvoorbeeld 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">%1$s is niet bereikbaar. Controleer of het aanstaat, op hetzelfde netwerk zit en bestandsdeling aanstaat</string>
+    <string name="iptv_smb_timeout">%1$s reageerde niet op tijd. Controleer of het wakker is en op hetzelfde netwerk zit</string>
+    <string name="iptv_smb_old">%1$s biedt alleen oude bestandsdeling (SMB 1). Zet SMB 2 of 3 aan</string>
+    <string name="iptv_smb_test_short">Een testbestand kon daar niet volledig worden opgeslagen</string>
+    <string name="iptv_smb_no_list">%1$s gaf de lijst met gedeelde mappen niet</string>
+    <string name="iptv_smb_list_refused">De computer wilde de lijst met gedeelde mappen niet geven</string>
+    <string name="iptv_smb_list_forbidden">Deze gebruiker mag de lijst met gedeelde mappen niet zien</string>
 </resources>

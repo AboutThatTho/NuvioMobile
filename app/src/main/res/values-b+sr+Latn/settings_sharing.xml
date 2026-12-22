@@ -679,4 +679,20 @@
         <item quantity="few">%d podešavanja</item>
         <item quantity="other">%d podešavanja</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profili na ovom televizoru, sinhronizacija sa drugim uređajima i rezervne kopije na jednom mestu.</string>
+    <string name="sharing_section_profiles">Profili</string>
+    <string name="sharing_section_profiles_summary">Upravljajte profilima i kopirajte podešavanja među njima</string>
+    <string name="sharing_manage_profiles_summary">Dodajte, izmenite, izbrišite i zaključajte profile.</string>
+    <string name="sharing_section_backups">Rezervne kopije</string>
+    <string name="sharing_section_choices">Izbori za svako podešavanje</string>
+    <string name="sharing_section_choices_summary">Koja podešavanja profili dele, a koja se sinhronizuju</string>
+    <string name="sharing_more">Više</string>
+    <string name="sharing_copy_choose_label">Podešavanja za kopiranje</string>
+    <string name="sharing_drive_disconnect">Prestani da koristiš Google Drive</string>
+    <string name="live_sync_shortcut_title">Sinhronizacija i rezervne kopije</string>
+    <string name="live_sync_shortcut_on">Sinhronizacija je uključena</string>
+    <string name="live_sync_shortcut_off">Sinhronizacija je isključena</string>
+    <string name="live_sync_shortcut_opens">Otvara Podešavanja › Profili i sinhronizacija</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER prati boju ikone"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

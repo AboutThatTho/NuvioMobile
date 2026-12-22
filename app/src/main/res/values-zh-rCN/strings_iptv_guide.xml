@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">新建分组</string>
     <string name="iptv_guide_group_name">分组名称</string>
     <string name="iptv_guide_rename_group">重命名分组</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">无信息</string>
     <string name="iptv_guide_search">搜索</string>
     <string name="iptv_guide_assign_epg">分配 EPG</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">最近观看已清除</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s 中没有频道</string>
     <string name="iptv_guide_shows_matching">与“%1$s”匹配的节目</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"“更换标志”查找的位置。关闭你不想在列表中看到的来源。"</string>
+    <string name="iptv_guide_no_program_guide">暂无节目单</string>
 </resources>

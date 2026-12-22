@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_library_followed_artists">"Отслеживаемые артисты"</string>
+    <string name="music_library_followed_artists_empty">"Здесь появятся артисты, на которых вы подписаны в YouTube Music."</string>
+</resources>

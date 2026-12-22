@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Переключение адресов для одной общей папки.</string>
     <string name="iptv_network_location_home">Главная</string>
     <string name="iptv_network_location_away">Вне дома</string>
+    <string name="iptv_smb_gone">Сетевая папка больше не настроена</string>
+    <string name="iptv_smb_failed">Сетевая папка не сработала</string>
+    <string name="iptv_smb_failed_detail">Сетевая папка не сработала (%1$s)</string>
+    <string name="iptv_smb_password">Неверное имя пользователя или пароль для %1$s</string>
+    <string name="iptv_smb_disabled">Эта учётная запись отключена на %1$s</string>
+    <string name="iptv_smb_expired">Срок пароля этой учётной записи на %1$s истёк</string>
+    <string name="iptv_smb_no_share">На %2$s нет общей папки с названием «%1$s»</string>
+    <string name="iptv_smb_read_only">В эту папку нельзя сохранять. Откройте этому пользователю доступ на чтение и запись</string>
+    <string name="iptv_smb_missing">Этой папки нет, и создать её не удалось</string>
+    <string name="iptv_smb_full">Сетевая папка заполнена</string>
+    <string name="iptv_smb_version">%1$s не разрешает это. Убедитесь, что включён общий доступ к файлам по SMB 2 или 3</string>
+    <string name="iptv_smb_said_no">%1$s отказал (%2$s)</string>
+    <string name="iptv_smb_unknown_host">Не удалось найти «%1$s». Попробуйте IP-адрес компьютера (например, 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">Нет связи с %1$s. Проверьте, что он включён, в той же сети и что общий доступ к файлам включён</string>
+    <string name="iptv_smb_timeout">%1$s не ответил вовремя. Проверьте, что он не спит и находится в той же сети</string>
+    <string name="iptv_smb_old">%1$s поддерживает только старый общий доступ (SMB 1). Включите SMB 2 или 3</string>
+    <string name="iptv_smb_test_short">Не удалось полностью сохранить там тестовый файл</string>
+    <string name="iptv_smb_no_list">%1$s не выдал список общих папок</string>
+    <string name="iptv_smb_list_refused">Компьютер не выдал список общих папок</string>
+    <string name="iptv_smb_list_forbidden">Этому пользователю нельзя видеть список общих папок</string>
 </resources>

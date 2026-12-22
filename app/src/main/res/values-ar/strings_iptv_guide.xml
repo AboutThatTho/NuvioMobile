@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">مجموعة جديدة</string>
     <string name="iptv_guide_group_name">اسم المجموعة</string>
     <string name="iptv_guide_rename_group">إعادة تسمية المجموعة</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">لا توجد معلومات</string>
     <string name="iptv_guide_search">بحث</string>
     <string name="iptv_guide_assign_epg">تعيين EPG</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">تم مسح ما شُاهد مؤخرًا</string>
     <string name="iptv_guide_notice_no_channels_in">لا توجد قنوات في %1$s</string>
     <string name="iptv_guide_shows_matching">عروض تطابق «%1$s»</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"الأماكن التي يبحث فيها تغيير الشعار. أوقف ما لا تريده في القائمة."</string>
+    <string name="iptv_guide_no_program_guide">لا يتوفر دليل برامج</string>
 </resources>

@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Превключване на адреси за една и съща споделена папка.</string>
     <string name="iptv_network_location_home">Начало</string>
     <string name="iptv_network_location_away">Отдалеч</string>
+    <string name="iptv_smb_gone">Мрежовата папка вече не е настроена</string>
+    <string name="iptv_smb_failed">Мрежовата папка не проработи</string>
+    <string name="iptv_smb_failed_detail">Мрежовата папка не проработи (%1$s)</string>
+    <string name="iptv_smb_password">Грешно потребителско име или парола за %1$s</string>
+    <string name="iptv_smb_disabled">Този акаунт е изключен на %1$s</string>
+    <string name="iptv_smb_expired">Паролата на този акаунт на %1$s е изтекла</string>
+    <string name="iptv_smb_no_share">На %2$s няма споделена папка с име „%1$s“</string>
+    <string name="iptv_smb_read_only">В тази папка не може да се записва. Споделете я с права за четене и запис за този потребител</string>
+    <string name="iptv_smb_missing">Тази папка я няма и не можа да бъде създадена</string>
+    <string name="iptv_smb_full">Мрежовата папка е пълна</string>
+    <string name="iptv_smb_version">%1$s не позволява това. Уверете се, че споделянето на файлове по SMB 2 или 3 е включено</string>
+    <string name="iptv_smb_said_no">%1$s отказа (%2$s)</string>
+    <string name="iptv_smb_unknown_host">„%1$s“ не беше намерен. Опитайте с IP адреса на компютъра (например 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">Няма връзка с %1$s. Проверете дали е включен, в същата мрежа и със споделяне на файлове</string>
+    <string name="iptv_smb_timeout">%1$s не отговори навреме. Проверете дали не спи и е в същата мрежа</string>
+    <string name="iptv_smb_old">%1$s предлага само старото споделяне на файлове (SMB 1). Включете SMB 2 или 3</string>
+    <string name="iptv_smb_test_short">Там не можа да се запише целият тестов файл</string>
+    <string name="iptv_smb_no_list">%1$s не предостави списъка със споделени папки</string>
+    <string name="iptv_smb_list_refused">Компютърът не предостави списъка със споделени папки</string>
+    <string name="iptv_smb_list_forbidden">Този потребител няма право да вижда списъка със споделени папки</string>
 </resources>

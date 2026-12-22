@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"पसंदीदा ग्रुप में जोड़ें\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"पसंदीदा ग्रुप से हटाएँ\"</string>
+    <string name="iptv_guide_add_favorite_group">"पसंदीदा ग्रुप में जोड़ें"</string>
+    <string name="iptv_guide_remove_favorite_group">"पसंदीदा ग्रुप से हटाएँ"</string>
     <string name="iptv_guide_sort_a_z">"नाम से क्रमबद्ध करें (A–Z)"</string>
     <string name="iptv_guide_no_description">कोई विवरण उपलब्ध नहीं है।</string>
     <string name="iptv_guide_no_playlists_yet">अभी कोई प्लेलिस्ट नहीं है</string>
@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">नया ग्रुप</string>
     <string name="iptv_guide_group_name">ग्रुप का नाम</string>
     <string name="iptv_guide_rename_group">ग्रुप का नाम बदलें</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">कोई जानकारी नहीं</string>
     <string name="iptv_guide_search">खोज</string>
     <string name="iptv_guide_assign_epg">EPG असाइन करें</string>
@@ -76,7 +76,7 @@
     <string name="iptv_guide_unassigned_channels">असाइन नहीं किए गए चैनल</string>
     <string name="iptv_guide_unassigned_no_guide">असाइन नहीं है: कोई गाइड नहीं है (ऑटोमैटिक इसे वापस लाता है)</string>
     <string name="iptv_guide_assign_search">खोज</string>
-    <string name="iptv_guide_assign_all_channels">\"सभी चैनल\"</string>
+    <string name="iptv_guide_assign_all_channels">"सभी चैनल"</string>
     <string name="iptv_guide_assign_unassigned">असाइन नहीं है</string>
     <string name="iptv_guide_assign_full_scan">पूरी स्कैन</string>
     <string name="iptv_channel_edit_rename_channel">चैनल का नाम बदलें</string>
@@ -130,4 +130,6 @@
     <string name="iptv_guide_notice_recent_cleared">हाल में देखे गए हटाए गए</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s में कोई चैनल नहीं है</string>
     <string name="iptv_guide_shows_matching">“%1$s” से मेल खाते शो</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"\"लोगो बदलें\" कहाँ खोजता है। सूची में जो नहीं चाहिए उन्हें बंद करें।"</string>
+    <string name="iptv_guide_no_program_guide">कोई प्रोग्राम गाइड उपलब्ध नहीं</string>
 </resources>

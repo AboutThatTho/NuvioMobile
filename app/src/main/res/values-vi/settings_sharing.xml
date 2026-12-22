@@ -66,7 +66,7 @@
     <string name="sharing_cat_channels">Live TV &amp; kênh</string>
     <string name="sharing_cat_guide">Lịch phát sóng &amp; xem lại</string>
     <string name="sharing_cat_sports">Thể thao</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">Trang chủ, menu và Lịch</string>
     <string name="sharing_cat_playback">Phát lại</string>
     <string name="sharing_cat_appearance">Giao diện &amp; trợ năng</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">Trang chủ &amp; khám phá</string>
     <string name="sharing_sec_home_menu_calendar">Trang chủ, menu và Lịch</string>
     <string name="sharing_sec_image_memory_rendering">Bộ nhớ hình ảnh và kết xuất</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Phát Live TV</string>
     <string name="sharing_sec_memory">Bộ nhớ</string>
     <string name="sharing_sec_multiview">Multiview</string>
@@ -352,7 +352,7 @@
     <string name="sharing_f_live_home_row_limit">Độ dài hàng Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">Hàng Live TV mở lịch phát sóng</string>
     <string name="sharing_f_live_home_row_playlist_names">Tên danh sách phát trên hàng Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"Hiện chương trình tiếp theo\"</string>
+    <string name="sharing_f_live_home_row_show_next">"Hiện chương trình tiếp theo"</string>
     <string name="sharing_f_live_home_row_sort">Thứ tự hàng Live TV</string>
     <string name="sharing_f_live_home_row_source">Nguồn hàng Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +444,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">Tăng âm lượng (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">Kênh đầu ra âm thanh</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">Đệm tua lại (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"Để ứng dụng chọn bộ đệm\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"Để ứng dụng chọn bộ đệm"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">Công cụ bộ đệm</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">Bộ đệm trước khi phát (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">Bộ đệm sau khi đứng hình (ms)</string>
@@ -479,7 +479,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">Nhóm luồng chất lượng thấp</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">Quy tắc chất lượng luồng</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">Dùng lại liên kết gần nhất trong (giờ)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"Bỏ dữ liệu HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"Bỏ dữ liệu HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">Bộ nhớ đệm mục tiêu</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">Lấp đầy bề mặt tunneled</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">Tunneling</string>
@@ -677,4 +677,20 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d cài đặt</item>
     </plurals>
+    <string name="sharing_page_subtitle">Hồ sơ trên TV này, đồng bộ với thiết bị khác và bản sao lưu, tất cả ở một nơi.</string>
+    <string name="sharing_section_profiles">Hồ sơ</string>
+    <string name="sharing_section_profiles_summary">Quản lý hồ sơ và sao chép cài đặt giữa chúng</string>
+    <string name="sharing_manage_profiles_summary">Thêm, sửa, xóa và khóa hồ sơ.</string>
+    <string name="sharing_section_backups">Bản sao lưu</string>
+    <string name="sharing_section_choices">Lựa chọn cho từng cài đặt</string>
+    <string name="sharing_section_choices_summary">Cài đặt nào các hồ sơ dùng chung và cài đặt nào được đồng bộ</string>
+    <string name="sharing_more">Thêm nữa</string>
+    <string name="sharing_copy_choose_label">Cài đặt cần sao chép</string>
+    <string name="sharing_drive_disconnect">Ngừng dùng Google Drive</string>
+    <string name="live_sync_shortcut_title">Đồng bộ và bản sao lưu</string>
+    <string name="live_sync_shortcut_on">Đồng bộ đang bật</string>
+    <string name="live_sync_shortcut_off">Đồng bộ đang tắt</string>
+    <string name="live_sync_shortcut_opens">Mở Cài đặt › Hồ sơ &amp; Đồng bộ</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER theo màu biểu tượng"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

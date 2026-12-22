@@ -33,4 +33,5 @@
     <string name="iptv_bar_catchup">कैच-अप</string>
     <string name="iptv_bar_mv_exit">बाहर निकलें</string>
     <string name="iptv_bar_tied">बराबर</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

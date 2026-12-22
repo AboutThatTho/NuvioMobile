@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">Kanały zapasowe</string>
     <string name="iptv_player_watching">Oglądane</string>
     <string name="iptv_player_stops_playback_after">Zatrzymuje odtwarzanie po</string>
-    <string name="iptv_player_tv_guide">\"Program TV\"</string>
+    <string name="iptv_player_tv_guide">"Program TV"</string>
     <string name="iptv_player_no_channels_here_yet">Brak jeszcze kanałów tutaj</string>
     <string name="iptv_player_watching_caps">OGLĄDANE</string>
     <string name="iptv_player_clear">Wyczyść</string>
@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Włącz dzwonek</string>
     <string name="iptv_player_a11y_bell_on">Dzwonek włączony</string>
     <string name="iptv_player_a11y_back">"Wstecz"</string>
+    <string name="iptv_player_notice_torrent_only">"Ten tytuł jest dostępny tylko jako torrent peer-to-peer, którego kanały z list jeszcze nie odtwarzają"</string>
+    <string name="iptv_player_a11y_back_30">"30 sekund wstecz"</string>
+    <string name="iptv_player_a11y_forward_30">"30 sekund do przodu"</string>
+    <string name="iptv_player_a11y_pin">"Przypnij"</string>
+    <string name="iptv_player_a11y_settings">"Ustawienia odtwarzacza"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

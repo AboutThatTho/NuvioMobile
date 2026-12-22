@@ -35,4 +35,11 @@
     <string name="iptv_player_a11y_bell">Ring bjellen</string>
     <string name="iptv_player_a11y_bell_on">Bjelle på</string>
     <string name="iptv_player_a11y_back">Tilbake</string>
+    <string name="iptv_player_notice_torrent_only">"Denne tittelen finnes bare som en peer-to-peer-torrent, som listekanaler ikke kan spille ennå"</string>
+    <string name="iptv_player_a11y_back_30">"30 sekunder tilbake"</string>
+    <string name="iptv_player_a11y_forward_30">"30 sekunder frem"</string>
+    <string name="iptv_player_a11y_pin">"Fest"</string>
+    <string name="iptv_player_a11y_settings">"Spillerinnstillinger"</string>
+    <string name="iptv_player_a11y_pause">"Pause"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

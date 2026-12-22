@@ -331,7 +331,7 @@
     <string name="sportsui_now_caps">NOW</string>
     <string name="sportsui_now_prefix">"Now: "</string>
     <string name="sportsui_nuvio_sports_tip">" Tip: %1$s (%2$s) has replays of most games: add it in Add-ons."</string>
-    <string name="sportsui_nxt">NXT</string>
+    <string name="sportsui_nxt" translatable="false">NXT</string>
     <string name="sportsui_off_player">Off: %1$s</string>
     <string name="sportsui_ok_follow">OK TO FOLLOW</string>
     <string name="sportsui_ok_full_table">OK · FULL TABLE ›</string>

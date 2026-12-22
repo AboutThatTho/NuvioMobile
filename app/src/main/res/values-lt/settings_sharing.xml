@@ -680,4 +680,20 @@
         <item quantity="many">%d nustatymai</item>
         <item quantity="other">%d nustatymų</item>
     </plurals>
+    <string name="sharing_page_subtitle">Šio televizoriaus profiliai, sinchronizavimas su kitais įrenginiais ir atsarginės kopijos vienoje vietoje.</string>
+    <string name="sharing_section_profiles">Profiliai</string>
+    <string name="sharing_section_profiles_summary">Tvarkykite profilius ir kopijuokite nustatymus tarp jų</string>
+    <string name="sharing_manage_profiles_summary">Pridėkite, redaguokite, ištrinkite ir užrakinkite profilius.</string>
+    <string name="sharing_section_backups">Atsarginės kopijos</string>
+    <string name="sharing_section_choices">Kiekvieno nustatymo pasirinkimai</string>
+    <string name="sharing_section_choices_summary">Kuriais nustatymais profiliai dalijasi ir kurie sinchronizuojami</string>
+    <string name="sharing_more">Daugiau</string>
+    <string name="sharing_copy_choose_label">Kopijuojami nustatymai</string>
+    <string name="sharing_google_drive">„Google“ diskas</string>
+    <string name="sharing_drive_disconnect">Nebenaudoti „Google“ disko</string>
+    <string name="live_sync_shortcut_title">Sinchronizavimas ir atsarginės kopijos</string>
+    <string name="live_sync_shortcut_on">Sinchronizavimas įjungtas</string>
+    <string name="live_sync_shortcut_off">Sinchronizavimas išjungtas</string>
+    <string name="live_sync_shortcut_opens">Atidaro Nustatymai › Profiliai ir sinchronizavimas</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER pagal piktogramos spalvą"</string>
 </resources>

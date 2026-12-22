@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">एक ही साझा फ़ोल्डर के पते बदलें।</string>
     <string name="iptv_network_location_home">होम</string>
     <string name="iptv_network_location_away">दूर</string>
+    <string name="iptv_smb_gone">नेटवर्क फ़ोल्डर अब सेट नहीं है</string>
+    <string name="iptv_smb_failed">नेटवर्क फ़ोल्डर ने काम नहीं किया</string>
+    <string name="iptv_smb_failed_detail">नेटवर्क फ़ोल्डर ने काम नहीं किया (%1$s)</string>
+    <string name="iptv_smb_password">%1$s के लिए गलत उपयोगकर्ता नाम या पासवर्ड</string>
+    <string name="iptv_smb_disabled">%1$s पर वह खाता बंद है</string>
+    <string name="iptv_smb_expired">%1$s पर उस खाते का पासवर्ड एक्सपायर हो गया है</string>
+    <string name="iptv_smb_no_share">%2$s पर \"%1$s\" नाम का कोई शेयर किया गया फ़ोल्डर नहीं है</string>
+    <string name="iptv_smb_read_only">उस फ़ोल्डर में सेव नहीं किया जा सकता। इस उपयोगकर्ता के लिए उसे पढ़ने/लिखने की अनुमति के साथ शेयर करें</string>
+    <string name="iptv_smb_missing">वह फ़ोल्डर मौजूद नहीं है और बनाया नहीं जा सका</string>
+    <string name="iptv_smb_full">नेटवर्क फ़ोल्डर भर गया है</string>
+    <string name="iptv_smb_version">%1$s इसकी अनुमति नहीं देता। पक्का करें कि SMB 2 या 3 फ़ाइल शेयरिंग चालू है</string>
+    <string name="iptv_smb_said_no">%1$s ने मना कर दिया (%2$s)</string>
+    <string name="iptv_smb_unknown_host">\"%1$s\" नहीं मिला। इसके बजाय कंप्यूटर का IP पता आज़माएँ (जैसे 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">%1$s तक नहीं पहुँच सके। जाँचें कि वह चालू है, उसी नेटवर्क पर है और फ़ाइल शेयरिंग चालू है</string>
+    <string name="iptv_smb_timeout">%1$s ने समय पर जवाब नहीं दिया। जाँचें कि वह जागा हुआ है और उसी नेटवर्क पर है</string>
+    <string name="iptv_smb_old">%1$s सिर्फ़ पुरानी फ़ाइल शेयरिंग (SMB 1) देता है। उस पर SMB 2 या 3 चालू करें</string>
+    <string name="iptv_smb_test_short">वहाँ टेस्ट फ़ाइल पूरी तरह सेव नहीं हो सकी</string>
+    <string name="iptv_smb_no_list">%1$s ने शेयर किए गए फ़ोल्डरों की सूची नहीं दी</string>
+    <string name="iptv_smb_list_refused">कंप्यूटर ने शेयर किए गए फ़ोल्डरों की सूची नहीं दी</string>
+    <string name="iptv_smb_list_forbidden">इस उपयोगकर्ता को शेयर किए गए फ़ोल्डरों की सूची देखने की अनुमति नहीं है</string>
 </resources>

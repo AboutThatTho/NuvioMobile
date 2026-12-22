@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">未接続 · %1$s を接続してください</string>
     <string name="iptv_on_demand_choose_version">バージョンを選択</string>
     <string name="iptv_on_demand_choose_version_hint">プロバイダーにはこのタイトルが複数あります。</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"シリーズ"</string>
     <string name="iptv_on_demand_kind_movie">映画</string>
     <string name="iptv_od_dl_folder_failed">ダウンロードフォルダーを開けませんでした。</string>
+    <string name="iptv_od_download_badge">"DL中"</string>
+    <string name="iptv_od_adding_genres">"ジャンルを追加中…残り%1$s"</string>
+    <string name="iptv_od_find_in">On Demandで探す</string>
+    <string name="iptv_od_find_none">見つかりませんでした。短い名前か、プロバイダーが使っている名前で試してください。</string>
 </resources>

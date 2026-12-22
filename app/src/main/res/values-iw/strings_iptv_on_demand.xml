@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">לא מחובר · יש לחבר את %1$s</string>
     <string name="iptv_on_demand_choose_version">בחרו גרסה</string>
     <string name="iptv_on_demand_choose_version_hint">לספק שלכם יש את הכותרת הזו יותר מפעם אחת.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"סדרות"</string>
     <string name="iptv_on_demand_kind_movie">סרט</string>
     <string name="iptv_od_dl_folder_failed">לא ניתן היה לפתוח את תיקיית ההורדות.</string>
+    <string name="iptv_od_download_badge">"הורדה"</string>
+    <string name="iptv_od_adding_genres">"מוסיפים ז׳אנרים… נותרו %1$s"</string>
+    <string name="iptv_od_find_in">חיפוש ב-On Demand</string>
+    <string name="iptv_od_find_none">לא נמצא דבר. נסו שם קצר יותר או את השם שהספק שלכם משתמש בו.</string>
 </resources>

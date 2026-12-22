@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">Nepripojené · pripojte %1$s</string>
     <string name="iptv_on_demand_choose_version">Vyberte verziu</string>
     <string name="iptv_on_demand_choose_version_hint">Váš poskytovateľ má tento titul viac ako raz.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Seriál</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Nepodarilo sa otvoriť priečinok stiahnutých súborov.</string>
+    <string name="iptv_od_download_badge">"STIAH"</string>
+    <string name="iptv_od_adding_genres">"Pridávajú sa žánre… zostáva %1$s"</string>
+    <string name="iptv_od_find_in">Nájsť v On Demand</string>
+    <string name="iptv_od_find_none">Nič sa nenašlo. Skúste kratší názov alebo ten, ktorý používa váš poskytovateľ.</string>
 </resources>

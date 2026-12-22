@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">גיבויים</string>
     <string name="iptv_player_watching">בצפייה</string>
     <string name="iptv_player_stops_playback_after">מפסיק את ההפעלה לאחר</string>
-    <string name="iptv_player_tv_guide">\"מדריך הטלוויזיה\"</string>
+    <string name="iptv_player_tv_guide">"מדריך הטלוויזיה"</string>
     <string name="iptv_player_no_channels_here_yet">עדיין אין כאן ערוצים</string>
     <string name="iptv_player_watching_caps">צופים ב</string>
     <string name="iptv_player_clear">ניקוי</string>
@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">צלצול בפעמון</string>
     <string name="iptv_player_a11y_bell_on">הפעמון דולק</string>
     <string name="iptv_player_a11y_back">"חזרה"</string>
+    <string name="iptv_player_notice_torrent_only">"הכותר הזה זמין רק כטורנט עמית־לעמית, שערוצי רשימות עדיין לא יכולים לנגן"</string>
+    <string name="iptv_player_a11y_back_30">"30 שניות אחורה"</string>
+    <string name="iptv_player_a11y_forward_30">"30 שניות קדימה"</string>
+    <string name="iptv_player_a11y_pin">"הצמדה"</string>
+    <string name="iptv_player_a11y_settings">"הגדרות הנגן"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

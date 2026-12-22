@@ -5,4 +5,5 @@
     <string name="iptv_cx_ok_live">OK  خيارات Live TV</string>
     <string name="iptv_cx_ok_show">OK  صفحة العرض</string>
     <string name="iptv_cx_bell_on">الجرس مفعّل</string>
+    <string name="iptv_cx_on_demand_playlist">"On Demand - %1$s"</string>
 </resources>

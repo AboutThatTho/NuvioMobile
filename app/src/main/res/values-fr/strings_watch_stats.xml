@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_stats_title">Statistiques de visionnage</string>
+    <string name="watch_stats_title">Statistiques</string>
     <string name="watch_stats_entry_detail">Totaux de visionnage et activité par profil</string>
     <string name="watch_stats_track">Suivre le visionnage</string>
     <string name="watch_stats_track_detail">Enregistrer le nombre de lectures et le temps de visionnage sur ce téléviseur pour tous les profils. Désactivé par défaut.</string>

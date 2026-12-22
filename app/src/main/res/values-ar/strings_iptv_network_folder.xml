@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">بدّل العناوين للمجلد المشترك نفسه.</string>
     <string name="iptv_network_location_home">الرئيسية</string>
     <string name="iptv_network_location_away">الخارج</string>
+    <string name="iptv_smb_gone">لم يعد مجلد الشبكة مُعدًّا</string>
+    <string name="iptv_smb_failed">لم يعمل مجلد الشبكة</string>
+    <string name="iptv_smb_failed_detail">لم يعمل مجلد الشبكة (%1$s)</string>
+    <string name="iptv_smb_password">اسم المستخدم أو كلمة المرور خاطئة لـ %1$s</string>
+    <string name="iptv_smb_disabled">هذا الحساب معطّل على %1$s</string>
+    <string name="iptv_smb_expired">انتهت صلاحية كلمة مرور هذا الحساب على %1$s</string>
+    <string name="iptv_smb_no_share">لا يوجد مجلد مشترك باسم \"%1$s\" على %2$s</string>
+    <string name="iptv_smb_read_only">لا يمكن الحفظ في هذا المجلد. شاركه بصلاحية القراءة والكتابة لهذا المستخدم</string>
+    <string name="iptv_smb_missing">هذا المجلد غير موجود وتعذّر إنشاؤه</string>
+    <string name="iptv_smb_full">مجلد الشبكة ممتلئ</string>
+    <string name="iptv_smb_version">%1$s لا يسمح بذلك. تأكد من تشغيل مشاركة الملفات SMB 2 أو 3</string>
+    <string name="iptv_smb_said_no">رفض %1$s ‏(%2$s)</string>
+    <string name="iptv_smb_unknown_host">تعذّر العثور على \"%1$s\". جرّب عنوان IP للكمبيوتر بدلًا من ذلك (مثل 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">تعذّر الوصول إلى %1$s. تأكد من أنه قيد التشغيل وعلى الشبكة نفسها وأن مشاركة الملفات مفعّلة</string>
+    <string name="iptv_smb_timeout">لم يرد %1$s في الوقت المناسب. تأكد من أنه مستيقظ وعلى الشبكة نفسها</string>
+    <string name="iptv_smb_old">%1$s يوفر مشاركة الملفات القديمة فقط (SMB 1). شغّل SMB 2 أو 3 عليه</string>
+    <string name="iptv_smb_test_short">تعذّر حفظ ملف اختبار كاملًا هناك</string>
+    <string name="iptv_smb_no_list">لم يقدّم %1$s قائمة المجلدات المشتركة</string>
+    <string name="iptv_smb_list_refused">لم يقدّم الكمبيوتر قائمة المجلدات المشتركة</string>
+    <string name="iptv_smb_list_forbidden">لا يُسمح لهذا المستخدم برؤية قائمة المجلدات المشتركة</string>
 </resources>

@@ -186,8 +186,8 @@
     <string name="iptv_settings_shows_each_movie_or_series_once_even_when">"Показывает каждый фильм или сериал один раз, даже если у провайдера несколько копий (другое качество, категории или провайдеры). Версию можно выбрать при воспроизведении."</string>
     <string name="iptv_settings_play_straight_from_my_provider">"Воспроизводить сразу от моего провайдера"</string>
     <string name="iptv_settings_play_on_a_title_opened_from_on_demand">"«Воспроизвести» для фильма, открытого из On Demand, сразу запускает копию провайдера. Выключено: показываются все источники, копия провайдера — как On Demand. Удерживайте «Воспроизвести», чтобы в любом случае увидеть все источники."</string>
-    <string name="iptv_settings_use_posters_from_my_addons">"Использовать постеры из моих дополнений"</string>
-    <string name="iptv_settings_your_addons_posters_where_they_have_the_title">"Постеры из ваших дополнений, если у них есть этот фильм. Выключено: только изображения провайдера."</string>
+    <string name="iptv_settings_use_posters_from_my_addons">"Использовать постеры из моих аддонов"</string>
+    <string name="iptv_settings_your_addons_posters_where_they_have_the_title">"Постеры из ваших аддонов, если у них есть этот фильм. Выключено: только изображения провайдера."</string>
     <string name="iptv_settings_show_hidden_categories">"Показать скрытые категории"</string>
     <string name="iptv_settings_brings_back_every_on_demand_category_you_hid">"Возвращает все скрытые вами категории On Demand"</string>
     <string name="iptv_settings_show_hidden_categories_2">"Показать скрытые категории?"</string>
@@ -208,7 +208,7 @@
     <string name="iptv_settings_darkest">"Самое тёмное"</string>
     <string name="iptv_settings_lightest">"Самое светлое"</string>
     <string name="iptv_settings_show_posters">"Показывать постеры"</string>
-    <string name="iptv_settings_posters_for_what_s_on_from_your_addons">"Постеры текущих передач из ваших дополнений. Выключено: только логотип канала."</string>
+    <string name="iptv_settings_posters_for_what_s_on_from_your_addons">"Постеры текущих передач из ваших аддонов. Выключено: только логотип канала."</string>
     <string name="iptv_settings_show_playlist_name_in_info_panel">"Показывать название плейлиста на панели информации"</string>
     <string name="iptv_settings_which_playlist_the_highlighted_channel_comes_from">"Из какого плейлиста выделенный канал"</string>
     <string name="iptv_settings_info_panel_parts">"Элементы панели информации"</string>
@@ -358,9 +358,9 @@
     <string name="iptv_settings_how_far_back_the_guide_keeps_shows_for">"На сколько назад телегид хранит передачи для catch-up"</string>
     <string name="iptv_settings_guide_time_shift_is_set_for_each_guide">"Сдвиг времени задаётся для каждого телегида: выберите плейлист (его встроенный телегид) или источник EPG."</string>
     <string name="iptv_settings_clear_posters_and_show_info">"Очистить постеры и описания передач"</string>
-    <string name="iptv_settings_forgets_the_posters_and_show_info_found_for">"Забывает найденные для прямого эфира постеры и описания, чтобы заново искать их в ваших дополнениях"</string>
+    <string name="iptv_settings_forgets_the_posters_and_show_info_found_for">"Забывает найденные для прямого эфира постеры и описания, чтобы заново искать их в ваших аддонах"</string>
     <string name="iptv_settings_clear_posters_and_show_info_2">"Очистить постеры и описания передач?"</string>
-    <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Прямой эфир забудет все найденные постеры и описания передач. Они будут снова найдены в ваших дополнениях при просмотре."</string>
+    <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Прямой эфир забудет все найденные постеры и описания передач. Они будут снова найдены в ваших аддонах при просмотре."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Постеры и описания передач очищены"</string>
     <string name="iptv_settings_home_screen_nuvio">"Главный экран и Nuvio"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Ряд прямого эфира на главной странице Nuvio и меню"</string>
@@ -398,12 +398,12 @@
     <string name="iptv_settings_search_from_the_guide_shows">"Поиск из телегида показывает"</string>
     <string name="iptv_settings_channels_and_shows_in_the_guide">"Каналы и передачи в телегиде"</string>
     <string name="iptv_settings_movies_series_2">"Фильмы и сериалы"</string>
-    <string name="iptv_settings_titles_from_your_nuvio_addons">"Фильмы и сериалы из ваших дополнений Nuvio"</string>
+    <string name="iptv_settings_titles_from_your_nuvio_addons">"Фильмы и сериалы из ваших аддонов Nuvio"</string>
     <string name="iptv_settings_your_provider_s_own_movies_and_series">"Собственные фильмы и сериалы вашего провайдера"</string>
     <string name="iptv_settings_search_from_on_demand_shows">"Поиск из On Demand показывает"</string>
     <string name="iptv_settings_streams_list">"Список потоков"</string>
     <string name="iptv_settings_on_demand_in_streams">"On Demand в потоках"</string>
-    <string name="iptv_settings_your_provider_s_copy_offered_with_your_addon">"Копия провайдера, предлагаемая вместе с потоками дополнений для фильмов и серий"</string>
+    <string name="iptv_settings_your_provider_s_copy_offered_with_your_addon">"Копия провайдера, предлагаемая вместе с потоками аддонов для фильмов и серий"</string>
     <string name="iptv_settings_on_demand_tab_position">"Положение вкладки On Demand"</string>
     <string name="iptv_settings_where_its_tab_goes_in_the_stream_list">"Где находится её вкладка в списке потоков, слева направо после «Все»"</string>
     <string name="iptv_settings_let_auto_play_pick_on_demand">"Разрешить автовоспроизведению выбирать On Demand"</string>
@@ -455,7 +455,7 @@
     <string name="iptv_settings_what_live_tv_did_while_loading_this_time">"Что делал прямой эфир при этой загрузке, сколько это заняло и что не удалось"</string>
     <string name="iptv_settings_developer_tools">"Инструменты разработчика"</string>
     <string name="iptv_settings_test_poster_lookup">"Проверить поиск постеров"</string>
-    <string name="iptv_settings_what_your_addons_return_for_a_title">"Что ваши дополнения возвращают для названия"</string>
+    <string name="iptv_settings_what_your_addons_return_for_a_title">"Что ваши аддоны возвращают для названия"</string>
     <string name="iptv_settings_remote_button_tester">"Проверка кнопок пульта"</string>
     <string name="iptv_settings_shows_every_button_the_remote_sends">"Показывает каждую кнопку, которую отправляет пульт"</string>
     <string name="iptv_settings_add_m3u_playlist_2">"Добавить плейлист M3U"</string>
@@ -626,11 +626,11 @@
     <string name="iptv_settings_nothing_is_hidden">"Ничего не скрыто."</string>
     <string name="iptv_settings_select_an_item_to_show_it_again">"Выберите элемент, чтобы снова его показать."</string>
     <string name="iptv_settings_first">"Первой"</string>
-    <string name="iptv_settings_after_the_first_addon">"После первого дополнения"</string>
+    <string name="iptv_settings_after_the_first_addon">"После первого аддона"</string>
     <string name="iptv_settings_last">"Последней"</string>
     <string name="iptv_settings_live_tv_channels">"Каналы прямого эфира"</string>
     <string name="iptv_settings_on_demand_your_provider">"On Demand (ваш провайдер)"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">"Каталоги Nuvio (дополнения)"</string>
+    <string name="iptv_settings_nuvio_catalogs_addons">"Каталоги Nuvio (аддоны)"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">"«Вверх» / «Вниз» — переместить, OK — поставить сюда"</string>
     <string name="iptv_settings_moving">"Перемещение"</string>
     <string name="iptv_settings_source_counts">"%1$s · %2$s"</string>
@@ -839,4 +839,16 @@
     <string name="iptv_side_menu_notice_pick_other_start">«Сначала выберите другую страницу в «Открывать приложение на»»</string>
     <string name="iptv_side_menu_notice_order_reset">«Порядок меню возвращён»</string>
     <string name="iptv_side_menu_notice_shows_again">«Ищу ваши шоу снова»</string>
+    <string name="iptv_settings_groups_on_hold_left">"Удерживать «Влево» для групп"</string>
+    <string name="iptv_settings_groups_on_hold_left_hint">"Влево из телегида открывает сразу боковое меню."</string>
+    <string name="iptv_gear_screen_size_back">"‹  Размер экрана"</string>
+    <string name="iptv_gear_play_bar_layout_back">"‹  Вид панели воспроизведения"</string>
+    <string name="iptv_gear_add_a_playlist_group_back">"‹  Добавить группу плейлиста"</string>
+    <string name="iptv_gear_quick_channels_back">"‹  Быстрые каналы"</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Что есть в приложении, порядок в боковом меню и стартовая страница. Выключенная страница выключена везде."</string>
+    <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK включает или выключает страницу. Стрелки двигают её по меню. Настройки остаются внизу, если они есть в меню. Закреплённые приложения (удерживайте OK на приложении → Закрепить в боковом меню) тоже появятся здесь."</string>
+    <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Выкл: Настроек нет в боковом меню. Их по-прежнему открывает шестерёнка вверху главной."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тонкая линия между страницами Nuvio и страницами Live TV. Выкл: страницы стоят чуть ближе."</string>
+    <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Когда выходят новые серии ваших сериалов и ваши фильмы (с включённым колокольчиком, из Библиотеки и то, что вы смотрите)"</string>
+    <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK на серии из телегида Live TV открывает её параметры (смотреть, записать, напомнить) или страницу сериала"</string>
 </resources>

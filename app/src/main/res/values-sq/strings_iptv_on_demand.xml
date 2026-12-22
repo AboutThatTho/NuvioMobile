@@ -199,8 +199,12 @@
     <string name="iptv_od_not_connected">E palidhur · fut %1$s</string>
     <string name="iptv_on_demand_choose_version">Zgjidh një version</string>
     <string name="iptv_on_demand_choose_version_hint">Ofruesi juaj e ka këtë titull më shumë se një herë.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serial</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Dosja e shkarkimeve nuk u hap dot.</string>
+    <string name="iptv_od_download_badge">"SHK"</string>
+    <string name="iptv_od_adding_genres">"Po shtohen zhanret… edhe %1$s"</string>
+    <string name="iptv_od_find_in">Gjej në On Demand</string>
+    <string name="iptv_od_find_none">Nuk u gjet asgjë. Provo një emër më të shkurtër ose atë që përdor ofruesi yt.</string>
 </resources>

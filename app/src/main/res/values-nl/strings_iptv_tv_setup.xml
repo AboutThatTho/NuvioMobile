@@ -70,4 +70,6 @@
         <item quantity="one">"%d gewijzigd"</item>
         <item quantity="other">"%d gewijzigd"</item>
     </plurals>
+    <string name="best_match_title">"Beste keuze"</string>
+    <string name="best_match_sub">"Zoekt bronnen zodra de pagina van een titel opent en kiest de beste voor deze tv, zodat die klaarstaat als je op Afspelen drukt. De keuze staat onder de titel en als Beste afspelen bovenaan de bronnenlijst. Zet dit uit als een add-on tijdens het zoeken inhoud toevoegt of ophaalt."</string>
 </resources>

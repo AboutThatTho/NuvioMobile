@@ -70,4 +70,6 @@
         <item quantity="one">%d ändrad</item>
         <item quantity="other">%d ändrade</item>
     </plurals>
+    <string name="best_match_title">"Bästa matchning"</string>
+    <string name="best_match_sub">"Söker efter källor så fort en titels sida öppnas och väljer den bästa för den här TV:n, så att den är redo när du trycker på Spela. Valet visas under titeln och som Spela bästa överst i källistan. Stäng av om ett tillägg lägger till eller hämtar innehåll när det genomsöks."</string>
 </resources>

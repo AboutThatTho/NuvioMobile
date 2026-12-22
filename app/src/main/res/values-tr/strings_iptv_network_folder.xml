@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Aynı paylaşılan klasör için adresleri değiştir.</string>
     <string name="iptv_network_location_home">Ana Sayfa</string>
     <string name="iptv_network_location_away">Uzak</string>
+    <string name="iptv_smb_gone">Ağ klasörü artık ayarlı değil</string>
+    <string name="iptv_smb_failed">Ağ klasörü çalışmadı</string>
+    <string name="iptv_smb_failed_detail">Ağ klasörü çalışmadı (%1$s)</string>
+    <string name="iptv_smb_password">%1$s için kullanıcı adı veya parola yanlış</string>
+    <string name="iptv_smb_disabled">O hesap %1$s üzerinde devre dışı</string>
+    <string name="iptv_smb_expired">O hesabın parolasının süresi %1$s üzerinde dolmuş</string>
+    <string name="iptv_smb_no_share">%2$s üzerinde \"%1$s\" adlı paylaşılan klasör yok</string>
+    <string name="iptv_smb_read_only">O klasöre kayıt yapılamıyor. Bu kullanıcı için okuma/yazma izniyle paylaşın</string>
+    <string name="iptv_smb_missing">O klasör yok ve oluşturulamadı</string>
+    <string name="iptv_smb_full">Ağ klasörü dolu</string>
+    <string name="iptv_smb_version">%1$s buna izin vermiyor. SMB 2 veya 3 dosya paylaşımının açık olduğundan emin olun</string>
+    <string name="iptv_smb_said_no">%1$s reddetti (%2$s)</string>
+    <string name="iptv_smb_unknown_host">\"%1$s\" bulunamadı. Bunun yerine bilgisayarın IP adresini deneyin (192.168.1.20 gibi)</string>
+    <string name="iptv_smb_unreachable">%1$s adresine ulaşılamadı. Açık olduğunu, aynı ağda olduğunu ve dosya paylaşımının açık olduğunu kontrol edin</string>
+    <string name="iptv_smb_timeout">%1$s zamanında yanıt vermedi. Uyanık ve aynı ağda olduğunu kontrol edin</string>
+    <string name="iptv_smb_old">%1$s yalnızca eski dosya paylaşımını (SMB 1) sunuyor. SMB 2 veya 3\'ü açın</string>
+    <string name="iptv_smb_test_short">Oraya bir test dosyası tam olarak kaydedilemedi</string>
+    <string name="iptv_smb_no_list">%1$s paylaşılan klasör listesini vermedi</string>
+    <string name="iptv_smb_list_refused">Bilgisayar paylaşılan klasör listesini vermedi</string>
+    <string name="iptv_smb_list_forbidden">Bu kullanıcının paylaşılan klasör listesini görme izni yok</string>
 </resources>

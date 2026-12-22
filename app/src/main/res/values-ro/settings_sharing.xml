@@ -679,4 +679,20 @@
         <item quantity="few">%d setări</item>
         <item quantity="other">%d de setări</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profilurile de pe acest televizor, sincronizarea cu celelalte dispozitive și copiile de rezervă, toate într-un loc.</string>
+    <string name="sharing_section_profiles">Profiluri</string>
+    <string name="sharing_section_profiles_summary">Gestionează profilurile și copiază setări între ele</string>
+    <string name="sharing_manage_profiles_summary">Adaugă, editează, șterge și blochează profiluri.</string>
+    <string name="sharing_section_backups">Copii de rezervă</string>
+    <string name="sharing_section_choices">Opțiuni pentru fiecare setare</string>
+    <string name="sharing_section_choices_summary">Ce setări împart profilurile și care se sincronizează</string>
+    <string name="sharing_more">Mai multe</string>
+    <string name="sharing_copy_choose_label">Setări de copiat</string>
+    <string name="sharing_drive_disconnect">Nu mai folosi Google Drive</string>
+    <string name="live_sync_shortcut_title">Sincronizare și copii de rezervă</string>
+    <string name="live_sync_shortcut_on">Sincronizarea este pornită</string>
+    <string name="live_sync_shortcut_off">Sincronizarea este oprită</string>
+    <string name="live_sync_shortcut_opens">Deschide Setări › Profiluri și sincronizare</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER urmează culoarea pictogramei"</string>
+    <string name="sharing_google_drive">"Google Drive"</string>
 </resources>

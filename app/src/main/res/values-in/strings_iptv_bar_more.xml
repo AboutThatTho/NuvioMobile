@@ -30,4 +30,8 @@
     <string name="iptv_bar_catchup">Tonton ulang</string>
     <string name="iptv_bar_mv_exit">Keluar</string>
     <string name="iptv_bar_tied">seri</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
+    <string name="iptv_bar_tag_live">"● LIVE"</string>
+    <string name="iptv_bar_tag_catchup">"SIARAN ULANG"</string>
 </resources>

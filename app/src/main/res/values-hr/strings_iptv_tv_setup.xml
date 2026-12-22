@@ -72,4 +72,6 @@
         <item quantity="few">%d promijenjene</item>
         <item quantity="other">%d promijenjeno</item>
     </plurals>
+    <string name="best_match_title">"Najbolje podudaranje"</string>
+    <string name="best_match_sub">"Traži izvore čim se otvori stranica naslova i bira najbolji za ovaj TV, da bude spreman kad pritisneš Reproduciraj. Odabir je ispod naslova i kao Pusti najbolje na vrhu popisa izvora. Isključi ako neki dodatak pri pretraživanju dodaje ili preuzima sadržaj."</string>
 </resources>

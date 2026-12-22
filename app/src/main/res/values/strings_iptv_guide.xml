@@ -131,4 +131,5 @@
     <string name="iptv_guide_notice_recent_cleared">"Recently watched cleared"</string>
     <string name="iptv_guide_notice_no_channels_in">"No channels in %1$s"</string>
     <string name="iptv_guide_shows_matching">"Shows matching “%1$s”"</string>
+    <string name="iptv_guide_no_program_guide">No Program Guide Available</string>
 </resources>

@@ -72,4 +72,6 @@
         <item quantity="many">"%d modifiés"</item>
         <item quantity="other">"%d modifiés"</item>
     </plurals>
+    <string name="best_match_title">"Meilleur choix"</string>
+    <string name="best_match_sub">"Cherche des sources dès l\'ouverture de la page d\'un titre et choisit la meilleure pour cette TV, prête quand vous appuyez sur Lecture. Le choix s\'affiche sous le titre et comme Lire la meilleure en haut de la liste des sources. Désactivez-le si une extension ajoute ou récupère du contenu lors d\'une recherche."</string>
 </resources>

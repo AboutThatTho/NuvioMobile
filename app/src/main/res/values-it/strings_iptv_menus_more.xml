@@ -10,4 +10,10 @@
     <string name="iptv_mx_watching">In visione</string>
     <string name="iptv_mx_channels">"Canali"</string>
     <string name="iptv_mx_a11y_playing">Riproducendo</string>
+    <string name="iptv_mx_tag_upcoming">"IN ARRIVO"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Corrisponde %d altro canale"</item>
+        <item quantity="many">"Corrispondono altri %d canali"</item>
+        <item quantity="other">"Corrispondono altri %d canali"</item>
+    </plurals>
 </resources>

@@ -56,4 +56,24 @@
     <string name="iptv_network_location_description">Cambia indirizzo per la stessa cartella condivisa.</string>
     <string name="iptv_network_location_home">Home</string>
     <string name="iptv_network_location_away">Fuori casa</string>
+    <string name="iptv_smb_gone">La cartella di rete non è più configurata</string>
+    <string name="iptv_smb_failed">La cartella di rete non ha funzionato</string>
+    <string name="iptv_smb_failed_detail">La cartella di rete non ha funzionato (%1$s)</string>
+    <string name="iptv_smb_password">Nome utente o password errati per %1$s</string>
+    <string name="iptv_smb_disabled">Quell\'account è disattivato su %1$s</string>
+    <string name="iptv_smb_expired">La password di quell\'account è scaduta su %1$s</string>
+    <string name="iptv_smb_no_share">Su %2$s non c\'è nessuna cartella condivisa chiamata «%1$s»</string>
+    <string name="iptv_smb_read_only">Non si può salvare in quella cartella. Condividila in lettura/scrittura per questo utente</string>
+    <string name="iptv_smb_missing">Quella cartella non esiste e non è stato possibile crearla</string>
+    <string name="iptv_smb_full">La cartella di rete è piena</string>
+    <string name="iptv_smb_version">%1$s non lo consente. Assicurati che la condivisione file SMB 2 o 3 sia attiva</string>
+    <string name="iptv_smb_said_no">%1$s ha rifiutato (%2$s)</string>
+    <string name="iptv_smb_unknown_host">«%1$s» non trovato. Prova con l\'indirizzo IP del computer (ad esempio 192.168.1.20)</string>
+    <string name="iptv_smb_unreachable">Impossibile raggiungere %1$s. Controlla che sia acceso, sulla stessa rete e con la condivisione file attiva</string>
+    <string name="iptv_smb_timeout">%1$s non ha risposto in tempo. Controlla che sia attivo e sulla stessa rete</string>
+    <string name="iptv_smb_old">%1$s offre solo la vecchia condivisione file (SMB 1). Attiva SMB 2 o 3</string>
+    <string name="iptv_smb_test_short">Non è stato possibile salvarvi un file di prova completo</string>
+    <string name="iptv_smb_no_list">%1$s non ha fornito l\'elenco delle cartelle condivise</string>
+    <string name="iptv_smb_list_refused">Il computer non ha voluto fornire l\'elenco delle cartelle condivise</string>
+    <string name="iptv_smb_list_forbidden">Questo utente non è autorizzato a vedere l\'elenco delle cartelle condivise</string>
 </resources>

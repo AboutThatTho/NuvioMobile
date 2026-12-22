@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_library_followed_artists">"フォロー中のアーティスト"</string>
+    <string name="music_library_followed_artists_empty">"YouTube Musicでフォローしているアーティストがここに表示されます。"</string>
+</resources>

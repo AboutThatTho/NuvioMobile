@@ -14,7 +14,7 @@
     <string name="iptv_player_backups">Cadangan</string>
     <string name="iptv_player_watching">Sedang Ditonton</string>
     <string name="iptv_player_stops_playback_after">Menghentikan pemutaran setelah</string>
-    <string name="iptv_player_tv_guide">\"Panduan TV\"</string>
+    <string name="iptv_player_tv_guide">"Panduan TV"</string>
     <string name="iptv_player_no_channels_here_yet">Belum ada channel di sini</string>
     <string name="iptv_player_watching_caps">MENONTON</string>
     <string name="iptv_player_clear">Kosongkan</string>
@@ -33,4 +33,13 @@
     <string name="iptv_player_a11y_bell">Nyalakan lonceng</string>
     <string name="iptv_player_a11y_bell_on">Lonceng aktif</string>
     <string name="iptv_player_a11y_back">"Kembali"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_notice_torrent_only">"Judul ini hanya tersedia sebagai torrent peer-to-peer, yang belum bisa diputar saluran daftar"</string>
+    <string name="iptv_player_a11y_back_30">"Mundur 30 detik"</string>
+    <string name="iptv_player_a11y_forward_30">"Maju 30 detik"</string>
+    <string name="iptv_player_a11y_pin">"Sematkan"</string>
+    <string name="iptv_player_a11y_settings">"Pengaturan pemutar"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

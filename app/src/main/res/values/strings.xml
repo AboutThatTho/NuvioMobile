@@ -3492,4 +3492,25 @@
     <string name="dead_link_body">This video is much shorter than the title should be, so it looks like a placeholder. It won\'t be picked again.</string>
     <string name="dead_link_play_next_best">Play Next Best Match</string>
     <string name="dead_link_keep_watching">Keep Watching</string>
+    <string name="stream_play_best">Play Best  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Picked for this TV: plays %1$s</string>
+    <string name="stream_picked_speed">%1$s · internet about %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">up to 1080p</string>
+    <string name="stream_picked_and">%1$s and %2$s</string>
+    <string name="detail_finding_best_source">Finding the best source…</string>
+    <string name="detail_ring_bell_long">Ring the bell: new episodes on Home and in your Calendar</string>
+    <string name="poster_menu_ring_bell">Ring the Bell for New Episodes</string>
+    <string name="hero_view_details">View Details</string>
+    <string name="cw_dialog_not_today">Not Today</string>
+    <string name="cw_dialog_not_today_desc">Back on Home tomorrow.</string>
+    <string name="search_still_searching">Still searching…</string>
+    <string name="search_looking_on_demand">Looking through your On Demand movies and series</string>
+    <string name="auth_qr_or">or</string>
+    <string name="auth_qr_sign_in_link">Sign In with Link</string>
+    <string name="player_no_previous_video">No previous video</string>
+    <string name="player_no_next_video">No next video</string>
+    <string name="setup_adb_connect_intro">Use the pairing address and code from Developer options → Wireless debugging → Pair device with pairing code, then connect with the address on the main Wireless debugging screen (its port is different). Replace PORT below with that connection port.</string>
+    <string name="setup_adb_wireless">Wireless debugging (Android 11 and newer)</string>
+    <string name="setup_adb_network">Network debugging (older TVs, many Fire TVs)</string>
+    <string name="live_tv_list_channels_desc">Channels made from your Home rows, collection folders and library lists: they play one title after another, like live TV</string>
 </resources>

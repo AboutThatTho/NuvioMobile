@@ -73,4 +73,5 @@
     <string name="iptv_live_notice_finding_in_nuvio">正在 Nuvio 中查找“%1$s”…</string>
     <string name="iptv_live_notice_not_in_group">该频道已不在此分组中，因此无法移动。</string>
     <string name="iptv_live_notice_not_restarted">上次 %1$s 启动时 Live TV 已关闭，因此没有再次启动。请选择它重试。</string>
+    <string name="iptv_setup_sync_keep_body">"你的播放列表（包括登录信息）、指南、收藏、体育和日历选择以及 Live TV 设置都会保存，因此你登录的每台电视都有相同的设置。手机保留自己的外观和布局。你可以随时在设置 → Live TV → 设置同步中更改包含的内容或将其关闭。"</string>
 </resources>
