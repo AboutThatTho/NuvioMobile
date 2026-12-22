@@ -199,7 +199,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
 
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { muiTakeFocus(first) }
-    MuiDialogFrame(title = stringResource(R.string.iptv_manual_recording_title), subtitle = stringResource(R.string.iptv_manual_recording_hint), onClose = onClose, width = 620.dp) {
+    MuiDialogFrame(title = stringResource(R.string.iptv_manual_recording_title), subtitle = if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.iptv_manual_recording_hint) else channel.name, onClose = onClose, width = 620.dp) {
         Column3(Modifier) {
             StepRow(stringResource(R.string.iptv_manual_recording_channel), channel.name, requester = first) { }
             val custom = REPEAT_NAMES[repeat] == R.string.iptv_manual_recording_repeat_custom

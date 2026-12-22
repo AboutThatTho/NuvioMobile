@@ -792,7 +792,7 @@ private fun DownloadRow(
         }
         Spacer(Modifier.width(12.dp))
         when (entry.status) {
-            VodDownloadStatus.FAILED -> LiveText(stringResource(R.string.iptv_od_ok_retry), size = LiveType.Body, color = colors.TextTertiary)
+            VodDownloadStatus.FAILED -> LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_od_ok_retry, R.string.iptv_od_retry_download)), size = LiveType.Body, color = colors.TextTertiary)
             VodDownloadStatus.QUEUED -> LiveText(stringResource(R.string.iptv_od_waiting), size = LiveType.Body, color = colors.TextTertiary)
             else -> Unit
         }

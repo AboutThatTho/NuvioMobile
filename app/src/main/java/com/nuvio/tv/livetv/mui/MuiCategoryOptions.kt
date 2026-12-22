@@ -288,9 +288,13 @@ internal fun MuiChecklist(
         onClose = { if (checked != checked0) onSave(checked); onBack() },
         onLeft = { checked = emptySet() },
         onRight = { checked = rows.map { it.first }.toSet() },
-        header = { MuiText(stringResource(R.string.mui_checklist_keys), size = 14, color = Mui.Dim, modifier = Modifier.padding(start = 6.dp, bottom = 8.dp)) },
+        header = { if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.mui_checklist_keys), size = 14, color = Mui.Dim, modifier = Modifier.padding(start = 6.dp, bottom = 8.dp)) },
         items = buildList {
             add(MuiItem(stringResource(R.string.mui7_save), icon = Icons.Filled.Check) { onSave(checked); onClose() })
+            if (!com.nuvio.tv.mobile.keyHintsShown) { // A phone has no Left and Right
+                add(MuiItem(stringResource(R.string.iptv_od_select_all)) { checked = rows.map { it.first }.toSet() })
+                add(MuiItem(stringResource(R.string.iptv_od_deselect_all)) { checked = emptySet() })
+            }
             rows.forEach { (key, label) ->
                 val on = key in checked
                 add(MuiItem(label, hint = if (on) onLabel else offLabel, selected = on, icon = if (on) onIcon else offIcon) {

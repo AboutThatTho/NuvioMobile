@@ -63,6 +63,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiActionRound
 import com.nuvio.tv.livetv.mui.MuiFocusBox
@@ -115,7 +116,7 @@ internal fun MuiDownloadsHeader(
     onMoveAll: () -> Unit,
     onSettings: () -> Unit,
 ) {
-    Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+    Row(Modifier.muiTopBarRow().mobileRowScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
         Row(
             Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -140,7 +141,7 @@ internal fun MuiDownloadsHeader(
             }
         }
         Spacer(Modifier.weight(1f))
-        if (savingText != null) MuiText(savingText, size = 14, color = Mui.Dim)
+        if (savingText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(savingText, size = 14, color = Mui.Dim)
         if (canMoveAll) MuiTopRound(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_all), onClick = onMoveAll)
         // A plain round ⚙ (its name shows while highlighted). It opens the folder picker: the only download setting.
         MuiTopRound(
@@ -168,7 +169,7 @@ internal fun MuiDownloadingNow(entry: VodDownload, onCancel: () -> Unit, onMenu:
     ) {
         MuiText(stringResource(R.string.mui_dl_downloading), size = 15, strong = true)
         MuiText(label, size = 15, color = Mui.Text.copy(alpha = 0.8f), modifier = Modifier.weight(1f))
-        MuiProgress(entry.fraction(), Modifier.width(220.dp))
+        if (!com.nuvio.tv.mobile.rememberIsMobileView()) MuiProgress(entry.fraction(), Modifier.width(220.dp))
         MuiText(progress, size = 14, color = Mui.Dim)
         MuiPill(stringResource(R.string.iptv_od_cancel), selected = false, height = 32.dp, onLong = onMenu, onClick = onCancel)
     }
@@ -274,8 +275,9 @@ internal fun MuiDownloadsTab(
 
     Row(Modifier.fillMaxSize().padding(bottom = 18.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
         // ---- The titles.
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView() // Phone: the list alone; a show opens its own page
         LazyColumn(
-            Modifier.width(360.dp).fillMaxHeight().muiGlowRoom()
+            (if (upright) Modifier.weight(1f) else Modifier.width(360.dp)).fillMaxHeight().muiGlowRoom()
                 .focusProperties { enter = { rowReqs[shown.key] ?: FocusRequester.Default } }
                 .focusGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -326,13 +328,17 @@ internal fun MuiDownloadsTab(
                     wide = item is DlMovie && item.d.video,
                     onFocus = { focusedKey = item.key },
                     onLong = { if (item is DlShow) onOpenShow(item.key) else onOptions((item as DlMovie).d) },
+                    alone = upright,
                     onClick = {
-                        if (item is DlShow) episodeReqs.values.firstOrNull()?.let { runCatching { it.requestFocus() } }
+                        if (item is DlShow && upright) onOpenShow(item.key)
+                        else if (item is DlShow) episodeReqs.values.firstOrNull()?.let { runCatching { it.requestFocus() } }
                         else onOk((item as DlMovie).d)
                     },
                 )
             }
         }
+
+        if (upright) return@Row
 
         // ---- A NuTube video: its picture, channel and facts, Resume / Play from start / Open channel / Move To / Remove.
         if (shown is DlMovie && shown.d.video) {
@@ -520,7 +526,7 @@ private fun MuiDownloadRow(
                 }
                 val where = listOfNotNull(
                     entry.folderLabel.takeIf { it.isNotBlank() },
-                    stringResource(R.string.iptv_od_ok_retry).takeIf { failed },
+                    stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_od_ok_retry, R.string.iptv_od_retry_download)).takeIf { failed },
                     stringResource(R.string.iptv_od_waiting).takeIf { entry.status == VodDownloadStatus.QUEUED },
                 ).joinToString(" · ")
                 if (where.isNotEmpty()) MuiText(where, size = 12, color = Mui.Dim, modifier = Modifier.padding(top = 4.dp))

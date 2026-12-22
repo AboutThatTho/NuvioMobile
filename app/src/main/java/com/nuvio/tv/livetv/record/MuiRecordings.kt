@@ -616,6 +616,8 @@ internal fun MuiTitleRow(
     state: (@Composable () -> Unit)? = null,
     /** A wide (16:9) picture instead of a poster, for a NuTube video. */
     wide: Boolean = false,
+    /** Phone: a tap shows a title beside the list first, a second opens it; true where nothing is beside it. */
+    alone: Boolean = false,
 ) {
     MuiFocusBox(
         modifier = modifier.fillMaxWidth().onPreviewKeyEvent { e ->
@@ -626,7 +628,7 @@ internal fun MuiTitleRow(
         requester = requester,
         onFocusChange = { if (it) onFocus() },
         onLong = onLong,
-        onClick = onClick,
+        onClick = if (com.nuvio.tv.mobile.MobileMode.phoneDevice && !selected && !alone) onFocus else onClick,
     ) { focused ->
         Row(
             Modifier.fillMaxWidth().height(132.dp).clip(RoundedCornerShape(14.dp))

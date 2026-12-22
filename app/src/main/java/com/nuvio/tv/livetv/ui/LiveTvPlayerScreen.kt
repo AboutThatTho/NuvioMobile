@@ -1336,7 +1336,7 @@ fun LiveTvPlayerScreen(
                     else if (playback.reconnectAttempt > 8) stringResource(R.string.iptv_pl_stream_unavailable)
                     else stringResource(R.string.iptv_pl_reconnecting_attempt, playback.reconnectAttempt),
                 detail = reason,
-                modifier = Modifier.align(Alignment.Center)
+                modifier = Modifier.align(Alignment.Center).mobileTap(onClick = { viewModel.playback.retry() }) // Phone: tap to try again
             )
         }
         centerMessage?.let {

@@ -35,8 +35,8 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
  */
 @Composable
 fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignInFinished: () -> Unit): Boolean {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) {
-        // The mobile view has no launcher setup (no Home button to take over). Mark it done, so turning
+    if (com.nuvio.tv.mobile.rememberIsMobileView() || com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+        // A phone has no launcher setup, either way up (no Home button to take over). Mark it done, so turning
         // the phone sideways later does not bring the wizard up either.
         LaunchedEffect(Unit) { LauncherSetupWizardPrefs.markDone(activity) }
         return false
