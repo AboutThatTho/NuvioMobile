@@ -2,6 +2,9 @@ package com.nuvio.tv.launcher
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
@@ -10,6 +13,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -27,12 +31,14 @@ import org.robolectric.annotation.Config
 class PipFrameTest {
     @get:Rule val compose = createComposeRule()
 
+    private var room by mutableStateOf(0.dp)
+
     @Before fun show() {
         PipWindow.onShowing(true)
         compose.mainClock.autoAdvance = false
         compose.setContent {
             NuvioTheme {
-                Box(Modifier.fillMaxSize()) { PipFrame(playing = true) { Box(Modifier.fillMaxSize().testTag("picture")) } }
+                Box(Modifier.fillMaxSize()) { PipFrame(playing = true, startRoom = room) { Box(Modifier.fillMaxSize().testTag("picture")) } }
             }
         }
         settle()
@@ -56,6 +62,16 @@ class PipFrameTest {
         PipWindow.press(PipControl.MOVE)
         settle()
         compose.onNodeWithContentDescription("Pause").assertDoesNotExist()
+    }
+
+    @Test fun `on the left it stays clear of the classic side menu`() {
+        repeat(2) { PipWindow.move(-1, 0) }
+        settle()
+        val alone = left()
+        room = 72.dp
+        settle()
+        assertEquals(alone + 72f, left(), 1f)
+        assertTrue("${left()}", left() > 72f)
     }
 
     @Test fun `a move slides across quickly instead of jumping`() {

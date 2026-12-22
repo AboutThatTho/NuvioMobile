@@ -1,6 +1,5 @@
 package com.nuvio.tv.youtube
 
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -267,8 +266,8 @@ internal fun ItemCard(
         }
         val textAlign = if (isChannel) androidx.compose.ui.text.style.TextAlign.Center else null
         Column(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp, top = 10.dp, bottom = 2.dp)) {
-            // Two lines in all, so a card is hardly taller than its picture: the title, then the channel, views and
-            // time. A long line scrolls while its card is highlighted.
+            // Always three lines, so every card is as tall as the next: the title, the channel, then views and time.
+            // Only the title scrolls, while its card is highlighted.
             CardLine(
                 item.title,
                 androidx.tv.material3.MaterialTheme.typography.titleSmall,
@@ -276,15 +275,9 @@ internal fun ItemCard(
                 focused,
                 textAlign
             )
-            val (channelText, detailText) = remember(item) { cardInfoLines(item) }
-            val infoStyle = androidx.tv.material3.MaterialTheme.typography.labelMedium
-            val infoColor = NuvioTheme.extendedColors.textSecondary
-            if (focused || isChannel || channelText.isNullOrBlank() || detailText.isBlank()) {
-                CardLine(listOfNotNull(channelText, detailText).filter { it.isNotBlank() }.joinToString(INFO_DOT), infoStyle, infoColor, focused, textAlign)
-            } else Row(Modifier.fillMaxWidth()) {
-                // A long channel name gives way first, so the views and time are always readable.
-                Text(channelText, style = infoStyle, color = infoColor, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                Text(INFO_DOT + detailText, style = infoStyle, color = infoColor, maxLines = 1, softWrap = false)
+            val info = remember(item) { cardInfoLines(item).toList().filterNot { it.isNullOrBlank() } }
+            repeat(2) { line ->
+                CardLine(info.getOrNull(line).orEmpty(), androidx.tv.material3.MaterialTheme.typography.labelMedium, NuvioTheme.extendedColors.textSecondary, false, textAlign)
             }
         }
     }
@@ -325,7 +318,7 @@ internal fun shortPostTime(text: String): String = POST_TIME.replace(text) { m -
 private val POST_TIME = Regex("(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago", RegexOption.IGNORE_CASE)
 
 /**
- * What a card's info line says: the channel, then views and post time. Some feeds put the whole
+ * What a card's info lines say: the channel, then views and post time. Some feeds put the whole
  * "channel . @handle . channel . views" string in one field and add invisible bidi marks around
  * the parts, so both fields are cleaned and split together.
  */

@@ -63,6 +63,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.modern.ModernPrefs
+import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.livetv.mui.MuiSyncColors
+import com.nuvio.tv.livetv.ui.muiSheetColor
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
@@ -82,8 +86,8 @@ private class PanelEntry(
     val titleLines: Int = 2,
     val thumbnail: String? = null,
     val extraDetail: String? = null,
-    /** A comment's author and time: shown small above [title], in the compact comment style. */
-    val author: String? = null,
+    /** A comment or a reply ([CommentCard]). */
+    val comment: Boolean = false,
     /** Holding OK on the row, when it has something to do for that. */
     val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit = {}
@@ -149,6 +153,9 @@ fun BoxScope.YouTubePlayerPanel(
     }
     BackHandler { goBack() }
 
+    // Comments keep the look NuvioPlusIPTV gave them: its redesigned pages' colours, a touch see-through over the video.
+    val inComments = mode == PanelMode.COMMENTS || mode == PanelMode.REPLIES
+    if (inComments) MuiSyncColors()
     val panelLayout = if (mode == PanelMode.HOME) {
         // Sized to its content at the bottom, so the video stays visible above it.
         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
@@ -158,12 +165,12 @@ fun BoxScope.YouTubePlayerPanel(
         Modifier
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
-            .width(520.dp)
+            .width(if (inComments) 440.dp else 520.dp)
             .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
     }
     Box(
         panelLayout
-            .background(NuvioTheme.colors.BackgroundElevated)
+            .background(if (inComments) muiSheetColor(ModernPrefs.barGlass) else NuvioTheme.colors.BackgroundElevated)
             // Taking Back on the panel itself, before the activity's back dispatcher, is what makes
             // one press move one level while the panel has the remote.
             .onPreviewKeyEvent { e ->
@@ -294,13 +301,13 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.COMMENTS -> state.comments.map { c ->
                     PanelEntry(
                         title = c.text,
-                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
+                        comment = true,
                         detail = listOfNotNull(
                             "Liked  ✓".takeIf { c.liked },
-                            c.likes?.let { "$it likes" },
+                            c.author, c.published, c.likes?.let { "$it likes" },
                             c.replyCount?.let { if (c.replyKey == null) null else if (it.any { ch -> ch.isLetter() }) it else "$it replies" }
                         ).joinToString("  ·  "),
-                        titleLines = 5,
+                        titleLines = 6,
                         // Hold OK to like a comment (or take the like back), the way SmartTube does.
                         onLongClick = { viewModel.toggleCommentLike(c) },
                         onClick = {
@@ -317,9 +324,9 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.REPLIES -> state.replies.map { c ->
                     PanelEntry(
                         title = c.text,
-                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
-                        detail = c.likes?.let { "$it likes" },
-                        titleLines = 5
+                        comment = true,
+                        detail = listOfNotNull(c.author, c.published, c.likes?.let { "$it likes" }).joinToString("  ·  "),
+                        titleLines = 6
                     )
                 }
             }
@@ -773,12 +780,12 @@ private fun NavigableList(
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.author != null) 2.dp else 8.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
-                if (entry.author != null) {
-                    CommentRow(entry, isSelected)
+                if (entry.comment) {
+                    CommentCard(entry, isSelected)
                     return@itemsIndexed
                 }
                 Row(
@@ -822,22 +829,24 @@ private fun NavigableList(
     }
 }
 
-/** A comment as SmartTube lists it: no card, just the author and time, the text, then likes and replies. */
+/**
+ * A comment as NuvioPlusIPTV's nuTube shows it: a raised card for each, its text first, then one line with who wrote
+ * it, when, and its likes and replies.
+ */
 @Composable
-private fun CommentRow(entry: PanelEntry, selected: Boolean) {
+private fun CommentCard(entry: PanelEntry, selected: Boolean) {
+    val shape = RoundedCornerShape(NuvioTheme.radii.lg)
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RowShape)
-            .background(if (selected) RowFocusedBg else Color.Transparent)
-            .border(focusBorder(selected), RowShape)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+            .clip(shape)
+            .background(if (selected) Mui.Focus else Mui.Raised.copy(alpha = 0.6f))
+            .border(NuvioTheme.spacing.xxs, if (selected) Mui.accent else Color.Transparent, shape)
+            .padding(horizontal = 14.dp, vertical = 11.dp)
     ) {
-        Text(entry.author.orEmpty(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(entry.title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
+        Text(entry.title, style = MaterialTheme.typography.bodyLarge, color = Mui.Text, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
         if (!entry.detail.isNullOrBlank()) {
-            Text(entry.detail, style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1)
+            Text(entry.detail, style = MaterialTheme.typography.bodySmall, color = Mui.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

@@ -34,7 +34,7 @@
     <string name="nutube_channel_subscribers">%1$s · %2$s subscribers</string>
     <!-- A channel's page header -->
     <string name="nutube_channel_subscriber_count">%1$s subscribers</string>
-    <string name="nutube_channel_play_newest">Play newest</string>
+    <string name="nutube_channel_play_newest">Play Most Recent</string>
     <string name="nutube_channel_subscribe">Subscribe</string>
     <string name="nutube_channel_subscribed">Subscribed</string>
     <string name="nutube_channel_newest">Newest: %1$s</string>

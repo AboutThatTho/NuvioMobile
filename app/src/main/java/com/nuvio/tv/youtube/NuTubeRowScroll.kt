@@ -1,12 +1,9 @@
 package com.nuvio.tv.youtube
 
 import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -52,17 +49,18 @@ internal fun rememberNuTubeRowScroll(default: BringIntoViewSpec, state: LazyList
 }
 
 /**
- * A row's right edge fades into the page while there are more cards that way, like the tab strip's. Painted in the
+ * A row's right edge fades into the page while there are more cards that way, like the tab strip's. It is there from
+ * the first frame and only gives way as the last card arrives: read off the row's position, never animated. Painted in the
  * page's colour, not masked as the strip is: a layer for every row on screen is too much for the slower boxes.
  */
 @Composable
 internal fun Modifier.nuTubeRowEndFade(state: LazyListState): Modifier {
     val page = NuvioTheme.colors.Background
-    val fade by animateFloatAsState(if (state.canScrollForward) 1f else 0f, tween(220), label = "rowFadeEnd") // theme-check: ok (animation label)
     return drawWithContent {
         drawContent()
-        if (fade <= 0f) return@drawWithContent
         val width = TAB_FADE_WIDTH.toPx().coerceAtMost(size.width)
+        val fade = (state.distanceToEnd() / width).coerceIn(0f, 1f)
+        if (fade <= 0f) return@drawWithContent
         val clear = page.copy(alpha = 0f)
         val edge = page.copy(alpha = page.alpha * fade)
         val rtl = layoutDirection == LayoutDirection.Rtl
@@ -73,4 +71,12 @@ internal fun Modifier.nuTubeRowEndFade(state: LazyListState): Modifier {
             size = Size(width, size.height)
         )
     }
+}
+
+/** How far the row can still scroll, in pixels, once its last card is in sight; without end before that. */
+private fun LazyListState.distanceToEnd(): Float {
+    val info = layoutInfo
+    val last = info.visibleItemsInfo.lastOrNull() ?: return 0f
+    if (last.index < info.totalItemsCount - 1) return Float.POSITIVE_INFINITY
+    return (last.offset + last.size + info.afterContentPadding - info.viewportEndOffset).toFloat()
 }

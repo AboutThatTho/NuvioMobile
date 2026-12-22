@@ -1,19 +1,21 @@
 package com.nuvio.tv.youtube
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
+import androidx.tv.material3.Icon
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_TEXT_LIFT
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The Pinned line, between the tabs and the cards: channels pinned from their page, playlists from their card's menu. */
@@ -31,17 +33,17 @@ internal fun NuTubePinnedLine(
     onOpenPlaylist: (id: String, title: String) -> Unit
 ) {
     LazyRow(
-        Modifier.padding(start = CARD_EDGE - CHIP_FOCUS_GAP, bottom = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        Modifier.padding(bottom = HEADER_GAP),
+        contentPadding = PaddingValues(horizontal = CARD_EDGE),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         verticalAlignment = Alignment.CenterVertically
     ) {
         item {
-            // Level with the pinned names, which sit above their tab's accent line.
-            Text(
-                stringResource(R.string.onetube_pinned),
-                color = NuvioTheme.colors.TextSecondary,
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.padding(bottom = NUVIO_SUB_TAB_TEXT_LIFT * 2)
+            Icon(
+                Icons.Default.PushPin,
+                contentDescription = stringResource(R.string.onetube_pinned),
+                tint = NuvioTheme.colors.TextSecondary,
+                modifier = Modifier.size(20.dp)
             )
         }
         items(channels, key = { "c:" + it.id }) { pin ->
@@ -53,7 +55,7 @@ internal fun NuTubePinnedLine(
                 downFocusRequester = downFocus,
                 onDownKey = onDown,
                 onLongClick = { onUnpinChannel(pin) },
-                sub = true
+                lift = false
             ) { onOpenChannel(pin) }
         }
         items(playlists) { (id, title) ->
@@ -64,7 +66,7 @@ internal fun NuTubePinnedLine(
                 upFocusRequester = upFocus,
                 downFocusRequester = downFocus,
                 onDownKey = onDown,
-                sub = true
+                lift = false
             ) { onOpenPlaylist(id, title) }
         }
     }

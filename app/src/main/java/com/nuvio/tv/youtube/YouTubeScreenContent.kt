@@ -119,8 +119,8 @@ internal fun Content(
     header: (@Composable () -> Unit)? = null
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    // Cards are the size of Home's wide cards (Settings > Layout poster size), rows and grids alike; a phone fits two.
-    val cardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset)
+    // Cards follow Home's wide cards (Settings > Layout poster size); a phone fits two.
+    val cardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset, inRow = state.rows.isNotEmpty())
     var needsInitialFocus by remember { mutableStateOf(true) }
     // The row whose cards last held focus. Re-running the vertical animate-scroll for every
     // horizontal focus move made the whole feed bounce while browsing a row.

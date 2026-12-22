@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.nuvio.tv.R
@@ -118,7 +119,7 @@ fun BoxScope.PipWindowHost() {
     if (PipWindow.focused) BackHandler {}
     LaunchedEffect(PipWindow.spot) { PipWindow.saveSpot(context) }
 
-    PipFrame(playing) {
+    PipFrame(playing, com.nuvio.tv.classicSidebarRoom()) {
         if (live != null) {
             LiveTvPipPicture(live)
         } else if (videoId != null) {
@@ -128,9 +129,12 @@ fun BoxScope.PipWindowHost() {
     }
 }
 
-/** The window itself, at its spot: [picture] with the ring, buttons and arrows over it. */
+/**
+ * The window itself, at its spot: [picture] with the ring, buttons and arrows over it. It keeps clear of [startRoom],
+ * the classic side menu, which is drawn over the page.
+ */
 @Composable
-internal fun BoxScope.PipFrame(playing: Boolean, picture: @Composable () -> Unit) {
+internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: @Composable () -> Unit) {
     val focused = PipWindow.focused
     val moving = PipWindow.moving
     // The page dims while the window has the highlight, so it's clear where the remote is.
@@ -144,7 +148,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, picture: @Composable () -> Unit
     val down = animateFloatAsState(PipWindow.spot.row / 2f, slide)
     val ring by animateColorAsState(if (focused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border)
     val shape = RoundedCornerShape(NuvioTheme.radii.lg)
-    Box(Modifier.matchParentSize().padding(NuvioTheme.spacing.xl)) {
+    Box(Modifier.matchParentSize().padding(start = startRoom).padding(NuvioTheme.spacing.xl)) {
         Box(
             Modifier
                 // Read while placing only: a slide moves the picture without drawing anything again.

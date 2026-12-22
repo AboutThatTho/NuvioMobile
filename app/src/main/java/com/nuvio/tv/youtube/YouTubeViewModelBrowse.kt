@@ -133,7 +133,7 @@ private fun YouTubeViewModel.showSearch(search: YtSearch) {
     val label = "search: $query"  // theme-check: ok: for the log only
     fun only(options: Int) = content.getSearchObserve(query, options).blockingFirst()
     when (search.filter) {
-        YtSearchFilter.ALL -> searchAll(label, query)
+        YtSearchFilter.ALL -> load(label) { searchAll(query) }
         YtSearchFilter.VIDEOS -> load(label) { searchGrid(only(SearchOptions.TYPE_VIDEO)) }
         YtSearchFilter.CHANNELS -> load(label) { searchGrid(only(SearchOptions.TYPE_CHANNEL)) }
         YtSearchFilter.LIVE -> load(label) { searchGrid(only(SearchOptions.FEATURE_LIVE)) }
@@ -143,23 +143,32 @@ private fun YouTubeViewModel.showSearch(search: YtSearch) {
 /** A filtered search is one long section, shown as a grid that keeps loading. */
 private fun YouTubeViewModel.searchGrid(groups: List<MediaGroup>?): Feed =
     grid(groups.orEmpty().firstOrNull { !it.mediaItems.isNullOrEmpty() })
-private fun YouTubeViewModel.searchAll(label: String, query: String) {
-    loadRows(label) {
-        // Both searches run at once. The channel-filtered answer is always wanted: YouTube's default
-        // search often returns video rows when a channel card is expected, and its channel section can be empty.
-        val mixed = io.reactivex.Observable.fromCallable {
-            content.getSearchObserve(query).blockingFirst()
-        }.subscribeOn(io.reactivex.schedulers.Schedulers.io())
-        val channels = io.reactivex.Observable.fromCallable {
-            runCatching {
-                content.getSearchObserve(query, SearchOptions.TYPE_CHANNEL).blockingFirst()
-            }.getOrDefault(emptyList())
-        }.subscribeOn(io.reactivex.schedulers.Schedulers.io())
-        io.reactivex.Observable.zip(mixed, channels) { mixedGroups, channelGroups ->
-            Log.i(TAG, "search channels query=$query groups=${channelGroups.size} items=${channelGroups.sumOf { it.mediaItems?.size ?: 0 }}")
-            if (channelGroups.isEmpty()) mixedGroups else channelGroups + mixedGroups
-        }
-    }
+/**
+ * Everything a search finds, a row for each kind: videos, channels, Shorts, then live. Each row is its own filtered
+ * search (all at once), under our own title: YouTube's unfiltered answer mixes in sections of its choosing
+ * ("Over 20 minutes", a second row of channels) ahead of the videos.
+ */
+private fun YouTubeViewModel.searchAll(query: String): Feed {
+    class Section(val title: Int, val shorts: Boolean = false, val find: () -> List<MediaGroup>?)
+    fun filtered(options: Int) = { content.getSearchObserve(query, options).blockingFirst() }
+    val sections = listOfNotNull(
+        Section(YtSearchFilter.VIDEOS.labelRes, find = filtered(SearchOptions.TYPE_VIDEO)),
+        Section(YtSearchFilter.CHANNELS.labelRes, find = filtered(SearchOptions.TYPE_CHANNEL)),
+        Section(YtSearchFilter.SHORTS.labelRes, shorts = true) { NuTubeSearch.shorts(query) }
+            .takeUnless { YouTubeSettings.hideShorts(context) },
+        Section(YtSearchFilter.LIVE.labelRes, find = filtered(SearchOptions.FEATURE_LIVE))
+    )
+    val answers = sections.map { section ->
+        // Asked again when it fails, as the feeds are; a kind that still fails is left out, not the whole search.
+        io.reactivex.Observable.fromCallable { runCatching { section.find().orEmpty() }.recoverCatching { section.find().orEmpty() } }
+            .subscribeOn(io.reactivex.schedulers.Schedulers.io()).replay().apply { connect() }
+    }.map { it.blockingFirst() }
+    if (answers.all { it.isFailure }) answers.first().getOrThrow()
+    return Feed.Rows(sections.zip(answers).mapNotNull { (section, answer) ->
+        val group = answer.getOrNull()?.firstOrNull { !it.mediaItems.isNullOrEmpty() } ?: return@mapNotNull null
+        val items = toItems(group, section.shorts).ifEmpty { return@mapNotNull null }
+        YtRow(text(section.title), items, group, group.nextPageKey != null)
+    })
 }
 /**
  * Subscriptions, laid out like YouTube's: the newest-first list from the engine, plus the "Most relevant" row, your
@@ -328,7 +337,7 @@ fun YouTubeViewModel.loadMoreRow(index: Int) {
         val next = withContext(Dispatchers.IO) {
             runCatching { content.continueGroupObserve(group).blockingFirst() }.getOrNull()
         }
-        val more = next?.let { toItems(it) }.orEmpty()
+        val more = next?.let { toItems(it, forceShorts = row.items.all(YtItem::isShorts)) }.orEmpty()
         _state.update { s ->
             s.copy(rows = s.rows.map { r ->
                 if (r.group === group) r.copy(

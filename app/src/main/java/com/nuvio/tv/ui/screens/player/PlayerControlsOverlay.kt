@@ -62,6 +62,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -102,6 +103,9 @@ import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.PlaylistAdd
+
+/** How far above the controls the dark fade behind them starts. */
+private val CONTROLS_FADE_LEAD = 96.dp
 
 @Composable
 internal fun PlayerControlsOverlay(
@@ -209,14 +213,8 @@ internal fun PlayerControlsOverlay(
             )
         )
     }
-    val bottomGradientBrush = remember {
-        Brush.verticalGradient(
-            colors = listOf(
-                Color.Transparent,
-                Color.Black.copy(alpha = 0.8f)
-            )
-        )
-    }
+    // White text over video: a soft dark shadow behind it, on top of the fade.
+    val overlayShadow = remember { Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f) }
     val progressUpTarget = if (showYouTubeButton) {
         // OneTube: its action row sits above the seek bar; Up always reaches it.
         youtubeActionsFocusRequester
@@ -236,19 +234,23 @@ internal fun PlayerControlsOverlay(
                 .background(topGradientBrush)
         )
 
-        // Bottom gradient
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(200.dp)
-                .align(Alignment.BottomCenter)
-                .background(bottomGradientBrush)
-        )
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
+                // The fade from the bottom reaches above the title however tall the controls are, and is already dark
+                // behind it: on a bright picture the title and channel couldn't be read.
+                .drawWithCache {
+                    val top = -CONTROLS_FADE_LEAD.toPx()
+                    val fade = Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.3f to Color.Black.copy(alpha = 0.5f),
+                        1f to Color.Black.copy(alpha = 0.85f), // theme-check: ok: dark scrim over video
+                        startY = top,
+                        endY = size.height
+                    )
+                    onDrawBehind { drawRect(fade, topLeft = Offset(0f, top), size = size.copy(height = size.height - top)) }
+                }
                 .onGloballyPositioned { coordinates ->
                     val rootHeight = coordinates.findRootCoordinates().size.height
                     val top = coordinates.boundsInRoot().top
@@ -276,8 +278,6 @@ internal fun PlayerControlsOverlay(
                         uiState.title
                     }
 
-                    // OneTube overlay text: white with a soft dark shadow behind it, for legibility over video.
-                    val overlayShadow = Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f)
                     youtubeChannelName?.takeIf { it.isNotBlank() }?.let { channelName ->
                         Text(
                             text = youtubeSubscribers?.let { com.nuvio.tv.youtube.subscriberCountOnly(it) }?.let { androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_channel_subscribers, channelName, it) } ?: channelName,
@@ -293,7 +293,7 @@ internal fun PlayerControlsOverlay(
                     Text(
                         text = displayName,
                         modifier = Modifier.reportRightEdge("name", titleRights),
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineMedium.copy(shadow = overlayShadow),
                         color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -337,6 +337,7 @@ internal fun PlayerControlsOverlay(
                             text = episodeInfo,
                             modifier = Modifier.reportRightEdge("episode", titleRights),
                             style = MaterialTheme.typography.titleMedium.copy(
+                                shadow = overlayShadow,
                                 textDirection = (localizedEpisodeTitle ?: seasonEpisodeCode).contentTextDirection()
                             ),
                             color = Color.White.copy(alpha = 0.9f),
@@ -358,7 +359,7 @@ internal fun PlayerControlsOverlay(
                         Text(
                             text = uiState.releaseYear.orEmpty(),
                             modifier = Modifier.reportRightEdge("year", titleRights),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium.copy(shadow = overlayShadow),
                             color = Color.White.copy(alpha = 0.68f)
                         )
                     }

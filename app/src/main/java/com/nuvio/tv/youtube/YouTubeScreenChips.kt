@@ -1,7 +1,5 @@
 package com.nuvio.tv.youtube
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -17,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,8 +71,8 @@ internal fun TabChip(
     onLongClick: (() -> Unit)? = null,
     /** Goes first, so a tab being moved (YouTubeTabMenu.kt) gets the keys before the hold-to-open handling. */
     modifier: Modifier = Modifier,
-    /** A second-row tab ([com.nuvio.tv.ui.components.NuvioSubTab]), as under Calendar's and Sports' tabs: the Pinned line. */
-    sub: Boolean = false,
+    /** False for a strip of long names (suggestions, Pinned): see [com.nuvio.tv.ui.components.NuvioTab]. */
+    lift: Boolean = true,
     onClick: () -> Unit
 ) {
     // A hold is the OK key's long-press repeat; its release must not also select the tab.
@@ -114,8 +111,7 @@ internal fun TabChip(
                     false
                 }
             }
-    if (sub) com.nuvio.tv.ui.components.NuvioSubTab(text = label, selected = selected, onClick = onClick, modifier = wired)
-    else com.nuvio.tv.ui.components.NuvioTab(text = label, selected = selected, onClick = onClick, onLongClick = onLongClick, modifier = wired)
+    com.nuvio.tv.ui.components.NuvioTab(text = label, selected = selected, onClick = onClick, onLongClick = onLongClick, modifier = wired, lift = lift)
 }
 
 /** A round, focusable icon button, for the remote's header actions. A [pictureUrl] fills the circle in place of the icon. */
@@ -160,18 +156,16 @@ internal fun IconChip(
     }
 }
 
-/** Fades the tab strip's edge on each side that has more tabs beyond it; the fades come and go as you scroll. */
-@Composable
-internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier {
-    val moreBefore by remember(state) { derivedStateOf { state.value > 0 } }
-    val moreAfter by remember(state) { derivedStateOf { state.value < state.maxValue } }
-    val start by animateFloatAsState(if (moreBefore) 1f else 0f, tween(220), label = "tabFadeStart") // theme-check: ok (animation label)
-    val end by animateFloatAsState(if (moreAfter) 1f else 0f, tween(220), label = "tabFadeEnd") // theme-check: ok (animation label)
-    return graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+/** Fades the tab strip's edge on each side that has more tabs beyond it, by how far it can still scroll that way. */
+internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
+            val width = TAB_FADE_WIDTH.toPx()
+            val start = (state.value / width).coerceIn(0f, 1f)
+            val end = ((state.maxValue - state.value) / width).coerceIn(0f, 1f)
             if (start <= 0f && end <= 0f) return@drawWithContent
-            val edge = (TAB_FADE_WIDTH.toPx() / size.width).coerceAtMost(0.5f)
+            val edge = (width / size.width).coerceAtMost(0.5f)
             val opaque = Color.Black // theme-check: ok (a mask, not a colour on screen)
             drawRect(
                 Brush.horizontalGradient(
@@ -183,4 +177,3 @@ internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier {
                 blendMode = BlendMode.DstIn
             )
         }
-}

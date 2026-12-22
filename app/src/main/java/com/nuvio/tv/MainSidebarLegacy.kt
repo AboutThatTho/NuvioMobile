@@ -563,6 +563,14 @@ internal fun LegacySidebarScaffold(
     }
 }
 
+/**
+ * The room the classic side menu takes at the screen's start: its own width while it shows, none otherwise. The
+ * pages' shared inset ([LocalForkPageInset]) is narrower than the menu, which cuts off what starts right at it.
+ */
+@Composable
+internal fun classicSidebarRoom(): androidx.compose.ui.unit.Dp =
+    NuvioComponents.tokens.sidebar.legacyCollapsedWidth * (LocalForkPageInset.current / NuvioLayout.tokens.sidebarContentOffset)
+
 @Composable
 private fun LegacySidebarButton(
     label: String,

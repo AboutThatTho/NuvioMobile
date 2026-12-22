@@ -75,7 +75,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - An icon, logo or count goes in `leading` / `trailing`; an icon-only filter uses `NuvioTabSurface`. A strip whose
   focus the page moves itself (drawn, not focusable) uses `NuvioTabLook`.
 - A scrolling strip keeps `NUVIO_TAB_LIFT_ROOM` in its content padding and is at least the tab's lifted height, so a
-  focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`.
+  focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`. A strip of long names (nuTube's search
+  suggestions, its Pinned line) passes `lift = false`: 10% of a long name covers the tab beside it.
 - A second row under a strip of tabs (Calendar's All / Shows / Movies, Sports' days) uses `NuvioSubTab`: the name,
   an accent line under the selected one, `FocusBackground` and the focus ring when focused.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
@@ -111,6 +112,8 @@ Live TV, Sports, On Demand, Recordings, Downloads and Calendar keep NuvioPlusIPT
 draw `NuvioMenuDialog`, `NuvioDialog` and Nuvio's rows: text only, no icons. When taking a later release, keep this file
 and leave out upstream's versions of those functions. `AppColors` (`ui/theme/Theme.kt`) gives a pop-up the app's colours
 when the page under it has its own. A logo or picture in a menu row goes in `NuvioMenuRow`'s `leading`.
+
+nuTube's comments panel (`YouTubePlayerPanel`) also keeps NuvioPlusIPTV's look, in `Mui` colours (owner, Dec 22).
 
 ## 7. No new hard-coding (checked)
 

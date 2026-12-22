@@ -171,7 +171,6 @@ to change a line, change the KDoc.
   - `NUVIO_TAB_ROUND`: An icon-only tab ([NuvioTabSurface] at this size, no padding): round, the TV button's own height.
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's.
   - `NuvioSubTab()`: A second-row tab, under a strip of [NuvioTab]s (Calendar's All / Shows / Movies…, Sports' days): the name, with an accent line under the one you're on; the r...
-  - `NUVIO_SUB_TAB_TEXT_LIFT`: How far a [NuvioSubTab]'s name sits above the tab's middle (the line under it): a label beside the tabs lines up.
   - `NuvioTabDefaults`
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`

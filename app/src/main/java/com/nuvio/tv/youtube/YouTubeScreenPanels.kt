@@ -79,21 +79,25 @@ internal fun SuggestionRow(
     onClearHistory: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier.padding(start = CARD_EDGE - CHIP_FOCUS_GAP, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.padding(top = HEADER_GAP - HEADER_LINE_SLACK), verticalArrangement = Arrangement.spacedBy(HEADER_GAP)) {
         Text(
             if (recent) stringResource(R.string.onetube_recent_searches) else stringResource(R.string.onetube_suggestions),
             style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
-            modifier = Modifier.padding(start = CHIP_FOCUS_GAP)
+            modifier = Modifier.padding(start = CARD_EDGE)
         )
-        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        androidx.compose.foundation.lazy.LazyRow(
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = CARD_EDGE),
+            horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
+        ) {
             itemsIndexed(items) { i, text ->
                 TabChip(
                     text,
                     selected = false,
                     focusRequester = if (i == 0) first else null,
                     upFocusRequester = upFocusRequester,
-                    downFocusRequester = downFocusRequester
+                    downFocusRequester = downFocusRequester,
+                    lift = false
                 ) { onPick(text) }
             }
             if (recent) item {
@@ -102,6 +106,7 @@ internal fun SuggestionRow(
                     selected = false,
                     upFocusRequester = upFocusRequester,
                     downFocusRequester = downFocusRequester,
+                    lift = false,
                     onClick = onClearHistory
                 )
             }

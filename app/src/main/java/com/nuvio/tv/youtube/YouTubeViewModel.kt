@@ -77,13 +77,13 @@ enum class YtTab(
     CHANNELS("Channels", R.string.onetube_tab_channels, needsSignIn = true, grid = true)
 }
 
-/** The filter chips over search results, in YouTube's order. */
+/** The filter chips over search results, in the order they show. */
 enum class YtSearchFilter(@StringRes val labelRes: Int) {
     ALL(R.string.nutube_search_all),
     VIDEOS(R.string.nutube_search_videos),
-    SHORTS(R.string.onetube_tab_shorts),
     CHANNELS(R.string.onetube_tab_channels),
-    LIVE(R.string.onetube_tab_live)
+    LIVE(R.string.onetube_tab_live),
+    SHORTS(R.string.onetube_tab_shorts)
 }
 
 data class YtSearch(val query: String, val filter: YtSearchFilter = YtSearchFilter.ALL)

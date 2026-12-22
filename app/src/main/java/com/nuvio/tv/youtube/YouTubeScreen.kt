@@ -106,7 +106,10 @@ internal val HEADER_LINE = 52.dp
 internal val HEADER_TOP = 20.dp
 
 /** Space between the header and the cards. */
-internal val HEADER_GAP = 14.dp
+internal val HEADER_GAP = 12.dp
+
+/** What [HEADER_LINE] has free under its round buttons and search box. */
+internal val HEADER_LINE_SLACK = 4.dp
 
 /** How far down a channel's picture reaches: past its header, fading out behind the first row's name. */
 private val CHANNEL_BACKDROP_HEIGHT = 340.dp
@@ -304,11 +307,7 @@ fun YouTubeScreen(
     val sidebarExpanded = com.nuvio.tv.LocalSidebarExpanded.current
     val openNuvioSidebar = com.nuvio.tv.LocalOpenSidebar.current
     // Room for the side menu only while it is showing, plus a small edge margin, without black bands when it's hidden.
-    // The shared inset (54 dp) is narrower than the menu itself (72 dp): scaled up to the menu's width, so the
-    // highlighted card, the search list and the sign-in code aren't cut off by it.
-    val forkInset = com.nuvio.tv.LocalForkPageInset.current
-    val menuShare = forkInset / com.nuvio.tv.ui.theme.NuvioLayout.tokens.sidebarContentOffset
-    val pageStartInset = com.nuvio.tv.ui.theme.NuvioComponents.tokens.sidebar.legacyCollapsedWidth * menuShare + YouTubeEdgeInset
+    val pageStartInset = com.nuvio.tv.classicSidebarRoom() + YouTubeEdgeInset
     val pageEndInset = YouTubeEdgeInset
 
     // Leaving the search behind (another tab, a card, settings) should put the magnifier back,
@@ -739,7 +738,7 @@ fun YouTubeScreen(
         state.search?.let { search ->
             val downToResults = if (state.isEmpty) null else firstCardFocus
             Row(
-                Modifier.fillMaxWidth().focusGroup().padding(bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.sm, start = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM),
+                Modifier.fillMaxWidth().focusGroup().padding(bottom = HEADER_GAP, start = CARD_EDGE),
                 horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
             ) {
                 YtSearchFilter.entries.forEach { filter ->

@@ -63,9 +63,11 @@ fun NuvioTab(
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     /** An unselected tab's fill in place of the card colour (tabs sharing one bubble: clear). */
-    restColor: Color? = null
+    restColor: Color? = null,
+    /** False keeps a focused tab its own size (it still lights up): 10% of a long name covers the tab beside it. */
+    lift: Boolean = true
 ) {
-    NuvioTabSurface(selected, onClick, modifier, onLongClick = onLongClick, enabled = enabled, restColor = restColor) {
+    NuvioTabSurface(selected, onClick, modifier, onLongClick = onLongClick, enabled = enabled, restColor = restColor, lift = lift) {
         if (leading != null) {
             leading()
             Spacer(Modifier.width(NuvioTheme.spacing.sm))
@@ -92,6 +94,7 @@ fun NuvioTabSurface(
     enabled: Boolean = true,
     contentPadding: PaddingValues? = null,
     restColor: Color? = null,
+    lift: Boolean = true,
     content: @Composable RowScope.() -> Unit
 ) {
     Button(
@@ -106,6 +109,7 @@ fun NuvioTabSurface(
             },
         colors = if (restColor != null) NuvioTabDefaults.colors(selected, restColor) else NuvioTabDefaults.colors(selected),
         contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
+        scale = if (lift) ButtonDefaults.scale() else ButtonDefaults.scale(focusedScale = 1f),
         content = content
     )
 }
@@ -210,9 +214,6 @@ fun NuvioSubTab(text: String, selected: Boolean, onClick: () -> Unit, modifier: 
 /** The accent line under the selected [NuvioSubTab], and its gap from the name. */
 private val SUB_TAB_LINE = 3.dp
 private val SUB_TAB_LINE_GAP = 3.dp
-
-/** How far a [NuvioSubTab]'s name sits above the tab's middle (the line under it): a label beside the tabs lines up. */
-val NUVIO_SUB_TAB_TEXT_LIFT = (SUB_TAB_LINE + SUB_TAB_LINE_GAP) / 2
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 object NuvioTabDefaults {
