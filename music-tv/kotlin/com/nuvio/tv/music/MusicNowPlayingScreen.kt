@@ -343,6 +343,7 @@ internal fun MusicNowPlayingScreen(
                                     ?: when {
                                         it.videoId.startsWith("webdav:") -> stringResource(R.string.music_integrations_webdav)
                                         it.videoId.startsWith("navidrome:") -> stringResource(R.string.music_integrations_navidrome)
+                                        it.videoId.startsWith(MusicEmbyStore.PREFIX) -> stringResource(R.string.music_emby_name)
                                         it.localUri != null || it.videoId.startsWith("local:") -> stringResource(R.string.music_p2_this_device)
                                         else -> "YouTube"
                                     }

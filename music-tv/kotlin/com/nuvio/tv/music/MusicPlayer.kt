@@ -604,6 +604,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             song.videoId.startsWith("local:") ||
             song.videoId.startsWith("webdav:") ||
             song.videoId.startsWith("navidrome:") ||
+            song.videoId.startsWith(MusicEmbyStore.PREFIX) ||
             MusicAddonRegistry.isAddonTrack(song.videoId)
         ) {
             return
@@ -717,7 +718,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
             persistQueue()
             // Local files skip YouTube lookup entirely.
-            val localUri = song.localUri
+            val localUri = library.musicEmby.streamUrl(song) ?: song.localUri
             if (!localUri.isNullOrBlank()) {
                 currentHeaders = MusicWebDav.headersFor(localUri)
                 appContext?.let { MusicPlaybackService.start(it) }
@@ -806,6 +807,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return when {
             id.startsWith("webdav:") -> "WebDAV"
             id.startsWith("navidrome:") -> "Navidrome"
+            id.startsWith(MusicEmbyStore.PREFIX) -> if (MusicEmby.config.value.isJellyfin) "Jellyfin" else "Emby"
             id.startsWith("local:") || song.localUri != null -> text(R.string.music_p2_this_device, "This device")
             MusicAddonRegistry.isAddonTrack(id) -> MusicAddonRegistry.sourceName(id) ?: text(R.string.music_source_addon, "Addon")
             else -> "YouTube"

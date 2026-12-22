@@ -37,6 +37,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicAddonRegistry by lazy { MusicAddonRegistryStore(this) }
     val musicDownloads by lazy { MusicDownloadsStore(this) }
     val musicDriveUploader by lazy { MusicDriveUploaderStore(this) }
+    val musicEmby by lazy { MusicEmbyStore(this) }
     val musicEqualizer by lazy { MusicEqualizerStore(this) }
     val musicFeedCache by lazy { MusicFeedCacheStore(this) }
     val musicLibrary by lazy { MusicLibraryStore(this) }
@@ -63,7 +64,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
         MusicImport.run(app, this)
         for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
                 "nuvio_music_lastfm_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
-                "nuvio_music_drive")) {
+                "nuvio_music_drive", "nuvio_music_emby")) {
             musicSecurePreferences.open(app, store)
         }
     }
@@ -111,6 +112,7 @@ val MusicAccountRepository get() = library.musicAccountRepository
 val MusicAddonRegistry get() = library.musicAddonRegistry
 val MusicDownloads get() = library.musicDownloads
 val MusicDriveUploader get() = library.musicDriveUploader
+val MusicEmby get() = library.musicEmby
 val MusicEqualizer get() = library.musicEqualizer
 internal val MusicFeedCache get() = library.musicFeedCache
 val MusicLibrary get() = library.musicLibrary

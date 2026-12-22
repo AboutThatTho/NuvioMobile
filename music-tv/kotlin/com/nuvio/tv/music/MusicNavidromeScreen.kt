@@ -728,7 +728,7 @@ private fun PlaylistDetailContent(
 }
 
 @Composable
-private fun NavidromeSongList(
+internal fun NavidromeSongList(
     songs: List<Song>,
     loading: Boolean,
     error: String?,
@@ -771,7 +771,7 @@ private fun NavidromeSongList(
 }
 
 @Composable
-private fun NavidromeBrowseRow(
+internal fun NavidromeBrowseRow(
     title: String,
     subtitle: String,
     coverArt: String?,
@@ -839,7 +839,7 @@ private fun NavidromeField(
 
 
 @Composable
-private fun NavidromeEmpty(text: String) {
+internal fun NavidromeEmpty(text: String) {
     Box(Modifier.fillMaxWidth().height(220.dp), contentAlignment = Alignment.Center) {
         Text(text = text, color = MusicPalette.textSecondary, fontSize = MusicType.Body)
     }

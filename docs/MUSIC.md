@@ -1,7 +1,6 @@
 # Music
 
-NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It replaced Nuvio One's version, so Emby as a
-music source, Spotify playlist import and Gemini picks are gone. It is a port of
+NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a port of
 [BitChord](https://github.com/kushagrasinghx/BitChord) (GPL-3.0; credit in the README and `MEDIA_CREDITS.md`).
 
 - Code: `music-tv/` (its own source folder, built into the app). Keep it close to upstream's, so later releases port easily.
@@ -12,3 +11,4 @@ music source, Spotify playlist import and Gemini picks are gone. It is a port of
   text sizes from `MusicType`. Menus and pop-ups are `MuiMenu` / `NuvioDialog`. No page draws its own button.
 - Phones: every page works by touch, upright and sideways (`MusicPageHeader`, `MusicPair`, `MusicTextAndActions` and
   `NowPlayingHalves` stack there). A new hold-OK menu needs `mobileHold` beside its key handler.
+- Ours, not upstream's (keep them when porting): Emby / Jellyfin as a source (`MusicEmby*.kt`; song ids `emby:<id>`).

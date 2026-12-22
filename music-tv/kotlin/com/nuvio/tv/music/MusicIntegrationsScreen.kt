@@ -55,12 +55,14 @@ internal fun MusicIntegrationsScreen(
     onClose: () -> Unit,
     onOpenWebDav: () -> Unit,
     onOpenNavidrome: () -> Unit,
+    onOpenEmby: () -> Unit,
     onOpenSources: () -> Unit
 ) {
     val context = LocalContext.current
     val lastFm by MusicScrobbler.config.collectAsState()
     val webDav by MusicWebDav.config.collectAsState()
     val navidrome by MusicNavidrome.config.collectAsState()
+    val emby by MusicEmby.config.collectAsState()
     val addons by MusicAddonRegistry.configs.collectAsState()
     val closeFocus = remember { FocusRequester() }
     val lastFmLoginFocus = remember { FocusRequester() }
@@ -77,6 +79,7 @@ internal fun MusicIntegrationsScreen(
     LaunchedEffect(Unit) {
         MusicWebDav.init(context)
         MusicNavidrome.init(context)
+        MusicEmby.init(context)
         MusicScrobbler.init(context)
         MusicAddonRegistry.init(context)
         withFrameNanos { }
@@ -119,6 +122,22 @@ internal fun MusicIntegrationsScreen(
                         label = if (navidrome.configured) stringResource(R.string.music_integrations_open_navidrome)
                         else stringResource(R.string.music_integrations_link_navidrome),
                         onClick = onOpenNavidrome
+                    )
+                }
+
+                MusicServiceCard(
+                    icon = Icons.Default.Album,
+                    title = stringResource(R.string.music_emby_name),
+                    subtitle = if (emby.configured) {
+                        stringResource(R.string.music_mx_emby_connected, emby.server, if (emby.isJellyfin) "Jellyfin" else "Emby")
+                    } else {
+                        stringResource(R.string.music_mx_emby_card)
+                    }
+                ) {
+                    MusicButton(
+                        icon = Icons.Default.Album,
+                        label = if (emby.configured) stringResource(R.string.music_mx_open) else stringResource(R.string.music_mx_connect),
+                        onClick = onOpenEmby
                     )
                 }
 

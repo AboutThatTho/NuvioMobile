@@ -1370,6 +1370,7 @@ shared helpers: `docs/HELPERS.md`.
 ## music-tv/kotlin/com/nuvio/tv/music
 
 - `InAppMusic.kt`: InAppMusic
+- `MusicControls.kt`: LocalNuvioDensity, MusicNuvioSize(), rememberMusicCoverSize(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
 - `MusicImport.kt`: MusicImport
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()

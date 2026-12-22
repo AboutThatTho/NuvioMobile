@@ -23,7 +23,8 @@ internal object MusicImport {
 
     /** The old plain files, by where they go: files Music now encrypts, and files it keeps plain. */
     private val NOW_SECURE = listOf(
-        "nuvio_music_library", "nuvio_music_queue", "nuvio_music_webdav", "nuvio_music_navidrome", "nuvio_music_drive"
+        "nuvio_music_library", "nuvio_music_queue", "nuvio_music_webdav", "nuvio_music_navidrome", "nuvio_music_drive",
+        "nuvio_music_emby"
     )
     private val STILL_PLAIN = listOf("nuvio_music_settings", "nuvio_music_listening", "nuvio_music_mood_covers")
     /** Encrypted before and after; read with the key this device already has. */

@@ -99,7 +99,8 @@ private fun Song.hasMusicVideo(): Boolean =
     localUri == null &&
         !videoId.startsWith("local:") &&
         !videoId.startsWith("webdav:") &&
-        !videoId.startsWith("navidrome:")
+        !videoId.startsWith("navidrome:") &&
+        !videoId.startsWith(MusicEmbyStore.PREFIX)
 
 /** Queue picks and skip keys must start audio when there is no video to take over. */
 internal fun selectMusicQueueItem(queue: List<Song>, index: Int, select: (Song, Boolean) -> Unit) {
@@ -137,6 +138,7 @@ fun MusicScreen(
     var showIntegrations by remember { mutableStateOf(MusicLaunch.takeIntegrations()) }
     var showSources by remember { mutableStateOf(false) }
     var showNavidrome by remember { mutableStateOf(false) }
+    var showEmby by remember { mutableStateOf(false) }
     var showAccount by remember { mutableStateOf(false) }
     var lastAccountKey by remember { mutableStateOf<String?>(null) }
     var openPlaylistId by remember { mutableStateOf<String?>(null) }
@@ -306,6 +308,7 @@ fun MusicScreen(
         showWebDav = false
         showSources = false
         showNavidrome = false
+        showEmby = false
         // Leave a mood/genre detail instead of keeping it as a hidden overlay that would
         // swallow the first Back press on the new tab.
         if (state.explore.selected != null) viewModel.closeMood()
@@ -346,7 +349,7 @@ fun MusicScreen(
     val musicOverlayOpen = showNowPlaying || state.detail.open ||
         state.explore.selected != null || openPlaylistId != null ||
         showSettings || showParty || showWebDav ||
-        showIntegrations || showSources || showNavidrome || showAccount || musicVideo != null
+        showIntegrations || showSources || showNavidrome || showEmby || showAccount || musicVideo != null
 
     // Re-anchor focus to the selected top tab whenever the tab changes or an overlay closes.
     // Without this, tapping a tab (which does not move focus) or closing Integrations leaves
@@ -442,6 +445,18 @@ fun MusicScreen(
                             showNowPlaying = true
                         }
                     )
+                    showEmby -> MusicEmbyScreen(
+                        onClose = {
+                            showEmby = false
+                            showIntegrations = true
+                        },
+                        onPlay = { songs, index ->
+                            showEmby = false
+                            showIntegrations = false
+                            MusicPlayer.playQueue(songs, index)
+                            showNowPlaying = true
+                        }
+                    )
                     showSources -> MusicSourcesScreen(
                         onClose = {
                             showSources = false
@@ -457,6 +472,10 @@ fun MusicScreen(
                         onOpenNavidrome = {
                             showIntegrations = false
                             showNavidrome = true
+                        },
+                        onOpenEmby = {
+                            showIntegrations = false
+                            showEmby = true
                         },
                         onOpenSources = {
                             showIntegrations = false
@@ -677,6 +696,7 @@ fun MusicScreen(
                     showIntegrations = true
                     showWebDav = false
                     showNavidrome = false
+                    showEmby = false
                 }
             )
         }
