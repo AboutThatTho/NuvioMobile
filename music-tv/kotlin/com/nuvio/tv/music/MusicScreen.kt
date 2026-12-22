@@ -46,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -71,6 +72,7 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.YtMusicRepository
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
@@ -852,7 +854,11 @@ private fun MusicTopNavigation(
     val toSearch = if (downTarget != null) Modifier.focusProperties { down = downTarget } else Modifier
     val tabs: @Composable (Modifier) -> Unit = { width ->
         // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
-        NuvioTabRow(width.horizontalScroll(rememberScrollState()).padding(NUVIO_TAB_LIFT_ROOM)) {
+        // Up from the page lands on the tab you're on, not on whichever is right above.
+        val entry = Modifier.focusProperties {
+            enter = { if (it == FocusDirection.Up && MusicTopTabs.any { tab -> tab.first == selectedTab }) initialFocus else FocusRequester.Default }
+        }.focusGroup()
+        NuvioTabRow(width.then(entry).horizontalScroll(rememberScrollState()).padding(NUVIO_TAB_LIFT_ROOM)) {
             MusicTopTabs.forEachIndexed { index, (tab, label) ->
                 NuvioTab(
                     stringResource(label),
