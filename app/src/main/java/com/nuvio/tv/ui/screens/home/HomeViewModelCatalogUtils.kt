@@ -229,6 +229,7 @@ internal fun HomeViewModel.removeTruncatedRowCacheEntry(key: String) {
 }
 
 internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
+    val homeCatalogOrderKeys = builtInCatalogs.withDefaultFirst(homeCatalogOrderKeys)
     val defaultOrder = buildDefaultCatalogOrder(addons)
     // Live TV and Sports rows move between addons like collections.
     val collectionKeys = collectionsCache.map { "collection_${it.id}" } + liveRowsCache.map { it.first } +

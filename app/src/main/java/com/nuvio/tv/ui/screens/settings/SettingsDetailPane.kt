@@ -49,6 +49,8 @@ internal fun SettingsDetailPane(
     onNavigateToPlugins: () -> Unit,
     onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
+    onNavigateToScoutTaste: () -> Unit,
+    onNavigateToScoutRoute: (String) -> Unit,
     isAddonManagementReadOnly: Boolean,
     onNavigateToAuthQrSignIn: () -> Unit,
     onNavigateToSupportersContributors: () -> Unit,
@@ -168,6 +170,11 @@ internal fun SettingsDetailPane(
                 experienceModeViewModel = experienceModeViewModel
             )
         }
+        SettingsCategory.SCOUT -> ScoutSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.SCOUT] else null,
+            onOpenTaste = onNavigateToScoutTaste,
+            onOpenRoute = onNavigateToScoutRoute
+        )
         SettingsCategory.INTEGRATION -> IntegrationSettingsContent(
             selectedSection = integrationSection,
             onSelectSection = onSelectIntegrationSection,

@@ -71,6 +71,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val follows by calendar.follows.collectAsStateWithLifecycle()
     val discover by layout.discoverLocation.collectAsStateWithLifecycle(initialValue = DiscoverLocation.IN_SEARCH)
     val onDemandHas by onDemand.hasContent.collectAsStateWithLifecycle()
+    val scoutStore = remember { entry.scoutStore() }
+    val scoutOn = com.nuvio.tv.ui.scout.rememberScoutInMenu(scoutStore)
     val scope = rememberCoroutineScope()
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
     var dialog by remember { mutableStateOf<String?>(null) }
@@ -110,6 +112,10 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
         }
         SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.SCOUT -> PageRow(
+            "Scout",
+            "Picks from your taste, Mixes and Ask Scout. Its Home rows are switched in Settings → Scout", scoutOn
+        ) { scope.launch { scoutStore.update { it.copy(menuVisible = !it.menuVisible) } } }
         SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DISCOVER -> PageRow(
             "Discover", "Browse by genre, network and more", discover != DiscoverLocation.OFF,
