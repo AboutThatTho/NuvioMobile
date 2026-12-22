@@ -26,4 +26,7 @@
     <string name="nutube_tab_order_hint_touch">Tap a tab to pick it up, then tap the place it goes.</string>
     <string name="mobile_more">More</string>
     <string name="mobile_switch_profile">Switch Profile</string>
+    <string name="mobile_move_hint_touch">Tap the place it should go.</string>
+    <string name="mobile_order_hint_touch">Tap one to pick it up, then tap the place it should go.</string>
+    <string name="pip_size_sub_touch">How big the small window is, for nuTube and Live TV. Tap it for its buttons: pause, full screen, move and close.</string>
 </resources>

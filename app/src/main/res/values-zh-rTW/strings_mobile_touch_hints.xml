@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"點一下分頁將它拿起，再點一下要放置的位置。"</string>
     <string name="mobile_more">"更多"</string>
     <string name="mobile_switch_profile">"切換個人資料"</string>
+    <string name="mobile_move_hint_touch">點按要放到的位置。</string>
+    <string name="mobile_order_hint_touch">點按一項將其拿起，再點按要放到的位置。</string>
+    <string name="pip_size_sub_touch">nuTube 和直播電視小視窗的大小。點按它可顯示按鈕：暫停、全螢幕、移動和關閉。</string>
 </resources>

@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"اضغط على علامة تبويب لالتقاطها، ثم اضغط على المكان الذي تريد وضعها فيه."</string>
     <string name="mobile_more">"المزيد"</string>
     <string name="mobile_switch_profile">"تبديل الملف الشخصي"</string>
+    <string name="mobile_move_hint_touch">المس المكان الذي تريد نقله إليه.</string>
+    <string name="mobile_order_hint_touch">المس عنصرًا لالتقاطه، ثم المس المكان الذي تريد نقله إليه.</string>
+    <string name="pip_size_sub_touch">حجم النافذة الصغيرة في nuTube والبث المباشر. المسها لإظهار أزرارها: إيقاف مؤقت وملء الشاشة ونقل وإغلاق.</string>
 </resources>

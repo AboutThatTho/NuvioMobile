@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"タブをタップして選び、移動先をタップします。"</string>
     <string name="mobile_more">"その他"</string>
     <string name="mobile_switch_profile">"プロフィール切替"</string>
+    <string name="mobile_move_hint_touch">移動先をタップします。</string>
+    <string name="mobile_order_hint_touch">項目をタップして選び、移動先をタップします。</string>
+    <string name="pip_size_sub_touch">nuTube とライブTVの小さいウィンドウの大きさ。タップするとボタン（一時停止、全画面、移動、閉じる）が出ます。</string>
 </resources>

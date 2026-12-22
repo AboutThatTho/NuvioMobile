@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Tryck på en flik för att lyfta den och sedan på platsen där den ska ligga."</string>
     <string name="mobile_more">"Mer"</string>
     <string name="mobile_switch_profile">"Byt profil"</string>
+    <string name="mobile_move_hint_touch">Tryck på platsen dit den ska.</string>
+    <string name="mobile_order_hint_touch">Tryck på en för att ta upp den och sedan på platsen dit den ska.</string>
+    <string name="pip_size_sub_touch">Hur stort det lilla fönstret är, för nuTube och live-tv. Tryck på det för knapparna: pausa, helskärm, flytta och stäng.</string>
 </resources>

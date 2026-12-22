@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Ketuk tab untuk mengambilnya, lalu ketuk tempat tujuannya."</string>
     <string name="mobile_more">"Lainnya"</string>
     <string name="mobile_switch_profile">"Ganti Profil"</string>
+    <string name="mobile_move_hint_touch">Ketuk tempat tujuannya.</string>
+    <string name="mobile_order_hint_touch">Ketuk satu untuk mengambilnya, lalu ketuk tempat tujuannya.</string>
+    <string name="pip_size_sub_touch">Seberapa besar jendela kecil, untuk nuTube dan TV Langsung. Ketuk untuk melihat tombolnya: jeda, layar penuh, pindahkan, dan tutup.</string>
 </resources>

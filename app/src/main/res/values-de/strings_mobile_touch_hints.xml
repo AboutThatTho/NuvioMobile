@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Tippe einen Tab an und dann auf die Zielstelle."</string>
     <string name="mobile_more">"Mehr"</string>
     <string name="mobile_switch_profile">"Profil wechseln"</string>
+    <string name="mobile_move_hint_touch">Tippe auf die Zielstelle.</string>
+    <string name="mobile_order_hint_touch">Tippe einen Eintrag an und dann auf die Zielstelle.</string>
+    <string name="pip_size_sub_touch">Wie groß das kleine Fenster ist, für nuTube und Live-TV. Tippe darauf für seine Tasten: Pause, Vollbild, Verschieben und Schließen.</string>
 </resources>

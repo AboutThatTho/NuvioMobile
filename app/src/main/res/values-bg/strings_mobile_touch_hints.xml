@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Докоснете раздел, за да го вземете, после докоснете мястото му."</string>
     <string name="mobile_more">"Още"</string>
     <string name="mobile_switch_profile">"Смяна на профила"</string>
+    <string name="mobile_move_hint_touch">Докоснете мястото, където да отиде.</string>
+    <string name="mobile_order_hint_touch">Докоснете елемент, за да го вземете, после мястото, където да отиде.</string>
+    <string name="pip_size_sub_touch">Колко голям е малкият прозорец за nuTube и ТВ на живо. Докоснете го за бутоните му: пауза, цял екран, преместване и затваряне.</string>
 </resources>

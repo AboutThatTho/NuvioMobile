@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"点按一个标签将其拿起，再点按要放置的位置。"</string>
     <string name="mobile_more">"更多"</string>
     <string name="mobile_switch_profile">"切换个人资料"</string>
+    <string name="mobile_move_hint_touch">点按要放到的位置。</string>
+    <string name="mobile_order_hint_touch">点按一项将其拿起，再点按要放到的位置。</string>
+    <string name="pip_size_sub_touch">nuTube 和直播电视小窗口的大小。点按它可显示按钮：暂停、全屏、移动和关闭。</string>
 </resources>

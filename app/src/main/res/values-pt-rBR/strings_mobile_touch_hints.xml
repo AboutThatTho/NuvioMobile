@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Toque em uma aba para pegá-la e depois no lugar de destino."</string>
     <string name="mobile_more">"Mais"</string>
     <string name="mobile_switch_profile">"Trocar perfil"</string>
+    <string name="mobile_move_hint_touch">Toque no lugar para onde deve ir.</string>
+    <string name="mobile_order_hint_touch">Toque em um para pegá-lo e depois no lugar para onde deve ir.</string>
+    <string name="pip_size_sub_touch">O tamanho da janela pequena, para nuTube e TV ao vivo. Toque nela para ver os botões: pausar, tela cheia, mover e fechar.</string>
 </resources>

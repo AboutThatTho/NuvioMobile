@@ -57,6 +57,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
@@ -79,7 +80,9 @@ import com.nuvio.tv.livetv.calendar.CalendarNav
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LiveTvPipPicture
 import com.nuvio.tv.livetv.ui.rememberLiveTvPip
+import com.nuvio.tv.livetv.ui.spokenTap
 import com.nuvio.tv.mobile.keyHintsShown
+import com.nuvio.tv.mobile.mobilePipDrag
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
@@ -146,7 +149,7 @@ fun BoxScope.PipWindowHost() {
     }
     // A Back meant for the window must not also go back a page (Android 16 sends that apart from the key). Added
     // last, so it comes before the page's own.
-    if (PipWindow.focused) BackHandler {}
+    if (PipWindow.focused) BackHandler { if (!keyHintsShown) PipWindow.leave() } // A swipe back isn't a key
     LaunchedEffect(PipWindow.spot) { PipWindow.saveSpot(context) }
 
     PipFrame(playing, com.nuvio.tv.classicSidebarRoom()) {
@@ -171,7 +174,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
     val moving = PipWindow.moving
     // The page dims while the window has the highlight, so it's clear where the remote is.
     AnimatedVisibility(focused, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
-        Box(Modifier.fillMaxSize().background(NuvioTheme.colors.FocusScrim))
+        Box(Modifier.fillMaxSize().background(NuvioTheme.colors.FocusScrim).mobileTap(onClick = { PipWindow.leave() }))
     }
 
     // Quick, no bounce; pressed again mid-slide, it carries on from where it is.
@@ -186,6 +189,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
         if (!focused) delay(HINT_MS)
         hint = false
     }
+    val windowName = stringResource(R.string.camera_picture_in_picture)
     Box(Modifier.matchParentSize().padding(start = startRoom).padding(NuvioTheme.spacing.xl)) {
         Box(
             Modifier
@@ -199,11 +203,13 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
                         )
                     }
                 }
-                .fillMaxWidth(PipWindow.size.fraction)
+                .fillMaxWidth(com.nuvio.tv.mobile.mobilePipFraction(PipWindow.size.fraction))
                 .aspectRatio(16f / 9f)
                 .clip(shape)
                 .background(NuvioTheme.colors.Background)
+                .mobilePipDrag(PipWindow::move)
                 .mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() })
+                .then(if (focused) Modifier else Modifier.semantics { contentDescription = windowName }.spokenTap(Role.Button) { PipWindow.focus() })
         ) {
             picture()
             AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut(tween(if (focused) HINT_CUT_MS else HINT_FADE_MS, easing = LinearEasing))) {
@@ -285,6 +291,7 @@ private fun PipButton(control: PipControl, icon: ImageVector, @StringRes label: 
             .clip(CircleShape)
             .background(fill)
             .mobileTap(onClick = { PipWindow.press(control) })
+            .spokenTap(Role.Button) { PipWindow.press(control) }
             .semantics {
                 contentDescription = name
                 selected = on
@@ -323,7 +330,9 @@ private fun BoxScope.PipArrow(icon: ImageVector, dx: Int, dy: Int, edge: Alignme
             .mobileTap(onClick = { PipWindow.move(dx, dy) }),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.xl))
+        Icon(icon, contentDescription = stringResource(
+            when { dy < 0 -> R.string.cd_move_up; dy > 0 -> R.string.cd_move_down; dx < 0 -> R.string.mui_move_left; else -> R.string.mui_move_right }
+        ), tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.xl))
     }
 }
 
@@ -334,7 +343,7 @@ internal fun PipSizeSettingRow() {
     LaunchedEffect(Unit) { PipWindow.load(context) }
     SettingsActionRow(
         title = stringResource(R.string.pip_size_title),
-        subtitle = stringResource(R.string.pip_size_sub),
+        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.pip_size_sub, R.string.pip_size_sub_touch)),
         value = stringResource(PipWindow.size.label),
         onClick = { PipWindow.saveSize(context, PipSize.entries[(PipWindow.size.ordinal + 1) % PipSize.entries.size]) }
     )

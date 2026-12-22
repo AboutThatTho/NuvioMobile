@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Tryk på en fane for at tage den, og tryk derefter på stedet, den skal hen."</string>
     <string name="mobile_more">"Mere"</string>
     <string name="mobile_switch_profile">"Skift profil"</string>
+    <string name="mobile_move_hint_touch">Tryk på det sted, den skal hen.</string>
+    <string name="mobile_order_hint_touch">Tryk på en for at tage den, og tryk så på det sted, den skal hen.</string>
+    <string name="pip_size_sub_touch">Hvor stort det lille vindue er, til nuTube og live-tv. Tryk på det for at få dets knapper: pause, fuld skærm, flyt og luk.</string>
 </resources>

@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"কোনো ট্যাব তুলতে ট্যাপ করুন, তারপর যেখানে রাখবেন সেখানে ট্যাপ করুন।"</string>
     <string name="mobile_more">"আরও"</string>
     <string name="mobile_switch_profile">"প্রোফাইল বদলান"</string>
+    <string name="mobile_move_hint_touch">যেখানে যাবে সেই জায়গায় ট্যাপ করুন।</string>
+    <string name="mobile_order_hint_touch">তুলতে একটিতে ট্যাপ করুন, তারপর যেখানে যাবে সেখানে ট্যাপ করুন।</string>
+    <string name="pip_size_sub_touch">nuTube ও লাইভ টিভির ছোট উইন্ডো কত বড়। এর বোতামের জন্য ট্যাপ করুন: বিরতি, পূর্ণ স্ক্রিন, সরানো ও বন্ধ।</string>
 </resources>

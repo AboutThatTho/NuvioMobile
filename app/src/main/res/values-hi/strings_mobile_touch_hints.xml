@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"टैब उठाने के लिए उस पर टैप करें, फिर जहाँ रखना हो वहाँ टैप करें।"</string>
     <string name="mobile_more">"और"</string>
     <string name="mobile_switch_profile">"प्रोफ़ाइल बदलें"</string>
+    <string name="mobile_move_hint_touch">जहाँ ले जाना है, वहाँ टैप करें।</string>
+    <string name="mobile_order_hint_touch">उठाने के लिए किसी एक पर टैप करें, फिर जहाँ ले जाना है वहाँ टैप करें।</string>
+    <string name="pip_size_sub_touch">nuTube और लाइव टीवी की छोटी विंडो कितनी बड़ी है। इसके बटन के लिए टैप करें: रोकें, पूर्ण स्क्रीन, हटाएँ और बंद करें।</string>
 </resources>

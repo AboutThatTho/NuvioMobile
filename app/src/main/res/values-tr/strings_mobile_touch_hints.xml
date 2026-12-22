@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Bir sekmeyi almak için dokunun, sonra gideceği yere dokunun."</string>
     <string name="mobile_more">"Diğer"</string>
     <string name="mobile_switch_profile">"Profil Değiştir"</string>
+    <string name="mobile_move_hint_touch">Gideceği yere dokunun.</string>
+    <string name="mobile_order_hint_touch">Almak için birine dokunun, sonra gideceği yere dokunun.</string>
+    <string name="pip_size_sub_touch">nuTube ve Canlı TV için küçük pencerenin boyutu. Düğmeleri için dokunun: duraklat, tam ekran, taşı ve kapat.</string>
 </resources>

@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Toca una pestaña para cogerla y luego toca el sitio donde quieres ponerla."</string>
     <string name="mobile_more">"Más"</string>
     <string name="mobile_switch_profile">"Cambiar de perfil"</string>
+    <string name="mobile_move_hint_touch">Toca el lugar donde debe ir.</string>
+    <string name="mobile_order_hint_touch">Toca uno para cogerlo y luego toca el lugar donde debe ir.</string>
+    <string name="pip_size_sub_touch">Lo grande que es la ventana pequeña, para nuTube y TV en directo. Tócala para ver sus botones: pausa, pantalla completa, mover y cerrar.</string>
 </resources>
