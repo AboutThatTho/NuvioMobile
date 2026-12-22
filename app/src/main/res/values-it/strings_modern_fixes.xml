@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d giorni</string>
     <string name="mui_past_loading">Caricamento programmi passati…</string>
     <string name="mui_past_hint">OK: riproduci dall\'inizio · Tieni premuto OK: registra o cerca · ▲ / ▼ tra i giorni</string>
+    <string name="mui_disp_artwork">Immagine nel riquadro info</string>
+    <string name="mui_disp_artwork_note">Disattiva per un\'anteprima più grande</string>
 </resources>

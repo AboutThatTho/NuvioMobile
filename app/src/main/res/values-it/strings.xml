@@ -3307,4 +3307,9 @@
     <string name="setup_adb_network">Debug di rete (TV meno recenti, molte Fire TV)</string>
     <string name="live_tv_list_channels_desc">Canali creati dalle righe della Home, dalle cartelle delle raccolte e dalle liste della libreria: riproducono un titolo dopo l\'altro, come la TV in diretta</string>
     <string name="discover_loading">Caricamento\u2026</string>
+    <string name="home_poster_dialog_subtitle">Azioni sul titolo</string>
+    <string name="trakt_unaired_hidden">Nascosto</string>
+    <string name="profile_pin_unlock_action">Sblocca</string>
+    <string name="subtitle_on">Attivo</string>
+    <string name="livetv_guide_filter_unknown_help">Attiva Includi lingue sconosciute nei filtri dei canali per vedere i flussi senza lingua indicata.</string>
 </resources>

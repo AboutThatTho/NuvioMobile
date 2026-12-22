@@ -3292,4 +3292,9 @@
     <string name="setup_adb_network">Netwerkfoutopsporing (oudere tv\'s, veel Fire TV\'s)</string>
     <string name="live_tv_list_channels_desc">Zenders gemaakt van je Home-rijen, collectiemappen en bibliotheeklijsten: ze spelen de ene titel na de andere af, zoals live-tv</string>
     <string name="discover_loading">Laden\u2026</string>
+    <string name="home_poster_dialog_subtitle">Titelacties</string>
+    <string name="trakt_unaired_hidden">Verborgen</string>
+    <string name="profile_pin_unlock_action">Ontgrendelen</string>
+    <string name="subtitle_on">Aan</string>
+    <string name="livetv_guide_filter_unknown_help">Zet Onbekende talen opnemen aan bij de zenderfilters om feeds zonder taallabel te tonen.</string>
 </resources>
