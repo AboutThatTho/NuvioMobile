@@ -87,7 +87,7 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
             onOpen = { appsViewModel.launch(app) },
             onMove = {
                 appMove.pickUp(app.packageName)
-                android.widget.Toast.makeText(appMoveContext, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(appMoveContext, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
             },
             onAppInfo = { appsViewModel.openAppInfo(app) },
             onRename = { appsViewModel.rename(app, it) },
@@ -191,7 +191,7 @@ internal fun LazyItemScope.ModernAppsRowTile(
             loadImage = appsVm::image,
             onClick = {
                 onFocused()
-                appsVm.launch(payload.app)
+                if (!appMove.placeAt(payload.app.packageName, apps.shownApps().map { it.packageName })) appsVm.launch(payload.app)
             },
             onLongClick = { apps.contextMenuApp.value = payload.app },
             modifier = Modifier

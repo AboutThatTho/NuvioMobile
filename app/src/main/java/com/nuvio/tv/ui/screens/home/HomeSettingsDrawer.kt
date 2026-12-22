@@ -161,7 +161,7 @@ fun HomeSettingsDrawer(
                                     InstalledAppCard(
                                         app = app,
                                         loadImage = appsViewModel::image,
-                                        onClick = { if (appsViewModel.launch(app)) onDismiss() },
+                                        onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName }) && appsViewModel.launch(app)) onDismiss() },
                                         onLongClick = { actionsFor = app },
                                         modifier = if (app == apps.first()) Modifier.focusRequester(first) else Modifier,
                                         moving = move.carrying == app.packageName,
@@ -183,7 +183,7 @@ fun HomeSettingsDrawer(
                 onOpen = { if (appsViewModel.launch(app)) onDismiss() },
                 onMove = {
                     move.pickUp(app.packageName)
-                    android.widget.Toast.makeText(context, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+                    android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
                 },
                 onAppInfo = { appsViewModel.openAppInfo(app) },
             onRename = { appsViewModel.rename(app, it) },
