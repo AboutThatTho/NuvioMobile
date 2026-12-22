@@ -591,6 +591,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
 - `HeroLanding.kt`: HeroPeek, LocalHeroPeek, HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
+- `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons()
 - `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
 - `HeroLandingSlides.kt`: HeroLandingSlides(), heroMetaLine()
