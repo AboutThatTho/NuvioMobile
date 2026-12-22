@@ -1013,6 +1013,8 @@ internal fun MuiGuide(
                         // Maybe a tap: go round once the key comes back up (see endTap).
                         val other = if (up) channels.lastIndex else 0
                         endTap = other.takeIf { it != from }
+                        // One channel has no other end: Up goes to the tabs.
+                        if (up && other == from) onUpToTabs()
                     } else if (up) {
                         endTap = null
                         // Holding Up: stop on the first channel; held on there a moment more, up to the tabs.

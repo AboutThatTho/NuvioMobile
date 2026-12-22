@@ -1706,9 +1706,9 @@ private fun MyRows(
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-    // Budget 80dp of artwork, 56dp of spacing/badges, and the scaled heading
-    // and caption. Use natural heights when two rows would squeeze the artwork.
-    val minRowHeight = 80.dp + 56.dp + 46.dp * LocalDensity.current.fontScale
+    // A whole card, 56dp of spacing/badges, and the scaled heading and caption. Two rows share the
+    // height only where both fit; otherwise rows keep their own and the next one peeks in, as on Home.
+    val minRowHeight = CARD_H + 56.dp + 46.dp * LocalDensity.current.fontScale
     val fitPair = maxHeight >= minRowHeight * 2
     fun LazyItemScope.rowPlacement(): Modifier {
         val height = if (fitPair) Modifier.fillParentMaxHeight(0.5f) else Modifier
