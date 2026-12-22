@@ -391,7 +391,8 @@ internal fun buildContinueWatchingItem(
                 resumeLabel = context.getString(R.string.cw_resume),
                 percentWatchedLabel = context.getString(R.string.cw_percent_watched),
                 hoursMinLeftLabel = context.getString(R.string.cw_hours_min_left),
-                minLeftLabel = context.getString(R.string.cw_min_left)
+                minLeftLabel = context.getString(R.string.cw_min_left),
+                outNowLabel = context.getString(R.string.iptv_calendar_home_out_now)
             )
         }
         is ContinueWatchingItem.NextUp -> {

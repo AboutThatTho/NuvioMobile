@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.addon
 
 import com.nuvio.tv.MainDispatcherRule
+import com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
 import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.data.local.CollectionsDataStore
@@ -11,6 +12,8 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.repository.AddonRepository
+import com.nuvio.tv.ui.screens.home.HOME_PLACED_ROW_KEYS
+import com.nuvio.tv.ui.screens.home.MODERN_CONTINUE_WATCHING_ROW_KEY
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -58,20 +61,15 @@ class CatalogOrderViewModelTest {
         resources = emptyList()
     )
 
-    // Always listed before the catalogs: Continue Watching, nuTube's row, Upcoming and the Apps row.
-    private val fixedRows = listOf(
-        com.nuvio.tv.ui.screens.home.MODERN_CONTINUE_WATCHING_ROW_KEY,
-        com.nuvio.tv.ui.screens.home.MODERN_YOUTUBE_ROW_KEY,
-        com.nuvio.tv.ui.screens.home.MODERN_UPCOMING_ROW_KEY,
-        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
-    )
-
     private fun testCollection(id: String, pinToTop: Boolean = false): Collection = Collection(
         id = id,
         title = "Collection $id",
         pinToTop = pinToTop,
         folders = emptyList()
     )
+
+    /** The rows Home adds by itself: Continue Watching, nuTube's and Upcoming, then Apps. Listed first until moved. */
+    private val ownRowKeys = HOME_PLACED_ROW_KEYS + INSTALLED_APPS_CATALOG_KEY
 
     private data class Harness(
         val vm: CatalogOrderViewModel,
@@ -151,7 +149,7 @@ class CatalogOrderViewModelTest {
         // buildOrderedCatalogItems (keeping collection_c1 between addonA and addonB).
         assertEquals(
             listOf(keyA1, keyA2, keyCol1, keyB1),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys }
         )
 
         writeGate.complete(Unit)
@@ -160,7 +158,7 @@ class CatalogOrderViewModelTest {
 
         assertEquals(
             listOf(keyA1, keyA2, keyCol1, keyB1),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys }
         )
     }
 
@@ -193,7 +191,7 @@ class CatalogOrderViewModelTest {
 
         assertEquals(
             listOf(keyA1, keyA2, keyCol1, keyB1),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys }
         )
 
         writeGate.complete(Unit)
@@ -227,12 +225,12 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         h.vm.enterMoveMode(keyA1)
-        assertEquals(5, h.vm.moveDuringDrag(keyA1, 1)) // The fixed rows are at 0 to 3
+        assertEquals(5, h.vm.moveDuringDrag(keyA1, 1)) // Home's own four rows are at 0 to 3
         h.vm.confirmMove()
         runCurrent()
 
         assertNull(h.vm.uiState.value.movingKey)
-        assertEquals(listOf(keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
         coVerify(exactly = 0) { h.syncService.triggerPush() }
     }
 
@@ -256,11 +254,11 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         h.vm.enterMoveMode(keyCol1)
-        assertEquals(6, h.vm.moveDuringDrag(keyCol1, -1)) // The fixed rows are at 0 to 3
-        assertEquals(listOf(keyA1, keyA2, keyCol1, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(6, h.vm.moveDuringDrag(keyCol1, -1)) // Home's own four rows are at 0 to 3
+        assertEquals(listOf(keyA1, keyA2, keyCol1, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
 
         assertEquals(4, h.vm.moveDuringDrag(keyCol1, -1))
-        assertEquals(listOf(keyCol1, keyA1, keyA2, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyCol1, keyA1, keyA2, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
     }
 
     @Test
@@ -283,7 +281,7 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         val items = h.vm.uiState.value.items
-        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it in ownRowKeys })
 
         assertTrue(items[0].isPinnedToTop)
         assertFalse(items[0].canMove)
@@ -319,12 +317,33 @@ class CatalogOrderViewModelTest {
 
         h.vm.enterMoveMode(keyA2)
         assertEquals(5, h.vm.moveDuringDrag(keyA2, -1))
-        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
-        // Then above the four fixed rows, which sit right below the pinned collection.
+        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
+        // Then above Home's own four rows, which sit right below the pinned collection.
         for (index in 4 downTo 1) assertEquals(index, h.vm.moveDuringDrag(keyA2, -1))
 
         assertNull(h.vm.moveDuringDrag(keyA2, -1))
-        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
+    }
+
+    @Test
+    fun `first of Home's own rows moves down but not above a pinned collection`() = runTest {
+        val pinned = testCollection("p1", pinToTop = true)
+
+        val h = createHarness(
+            addons = emptyList(),
+            collections = listOf(pinned),
+            initialFollowAddons = false
+        )
+        runCurrent()
+
+        val first = h.vm.uiState.value.items[1]
+        assertEquals(MODERN_CONTINUE_WATCHING_ROW_KEY, first.key)
+        assertFalse(first.canMoveUp)
+        assertTrue(first.canMoveDown)
+
+        h.vm.enterMoveMode(first.key)
+        assertNull(h.vm.moveDuringDrag(first.key, -1))
+        assertEquals(2, h.vm.moveDuringDrag(first.key, 1))
     }
 
     @Test
@@ -346,14 +365,14 @@ class CatalogOrderViewModelTest {
         )
         runCurrent()
 
-        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
 
         h.vm.enterMoveMode(keyUnpinned)
         assertEquals(5, h.vm.moveDuringDrag(keyUnpinned, -1))
-        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
 
         assertNull(h.vm.moveDuringDrag(keyUnpinned, -1))
-        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys })
     }
 
     @Test
@@ -384,7 +403,7 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         val items = h.vm.uiState.value.items
-        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it in fixedRows })
+        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it in ownRowKeys })
         assertTrue(items[0].isPinnedToTop)
         assertFalse(items[0].canMove)
 
@@ -410,7 +429,7 @@ class CatalogOrderViewModelTest {
 
         assertEquals(
             listOf("collection_p1", "collection_p2", keyA1, "collection_u1"),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in ownRowKeys }
         )
     }
 }

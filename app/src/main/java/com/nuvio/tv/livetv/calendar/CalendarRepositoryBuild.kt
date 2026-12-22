@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import kotlinx.coroutines.CancellationException
@@ -20,8 +22,6 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.MAX_SHOWS
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.readableColor
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
 import androidx.annotation.StringRes
-import com.nuvio.tv.R
-import com.nuvio.tv.core.util.withAppLocale
 
 /** Shows looked up recently are left alone unless [force]. */
 internal suspend fun CalendarRepository.build(fetch: Boolean, force: Boolean = false): Unit = mutex.withLock {
@@ -49,7 +49,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         autoShows.value = emptyList()
         baseEntries = emptyList()
         _state.value = CalendarState()
-        CalendarHomeFeed.publish(context, emptyList(), emptyList())
+        CalendarHomeFeed.publish(context.withAppLocale(), emptyList(), emptyList())
         return
     }
     var all = candidates()

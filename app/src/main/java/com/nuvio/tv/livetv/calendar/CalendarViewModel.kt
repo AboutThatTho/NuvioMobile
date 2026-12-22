@@ -88,10 +88,10 @@ class CalendarViewModel @Inject constructor(
             val on = repo.toggleFollow(f)
             LiveTvNotice.show(
                 when {
-                    f.isAiring && on -> context.getString(R.string.iptv_calendar_is_on_calendar, f.name)
-                    f.isAiring -> context.getString(R.string.iptv_calendar_taken_off_calendar, f.name)
-                    on -> context.getString(R.string.iptv_calendar_bell_on_new_episodes, f.name)
-                    else -> context.getString(R.string.iptv_calendar_bell_turned_off, f.name)
+                    f.isAiring && on -> repo.text(R.string.iptv_calendar_is_on_calendar, f.name)
+                    f.isAiring -> repo.text(R.string.iptv_calendar_taken_off_calendar, f.name)
+                    on -> repo.text(R.string.iptv_calendar_bell_on_new_episodes, f.name)
+                    else -> repo.text(R.string.iptv_calendar_bell_turned_off, f.name)
                 }
             )
         }
@@ -189,7 +189,7 @@ class CalendarViewModel @Inject constructor(
     fun setShowChannel(e: CalendarEntry, channel: com.nuvio.tv.livetv.model.LiveChannel?) {
         viewModelScope.launch {
             repo.setShowChannel(e.contentId, channel?.key)
-            LiveTvNotice.show(if (channel != null) context.getString(R.string.iptv_calendar_uses_channel_now_on, e.title, channel.name) else context.getString(R.string.iptv_calendar_uses_guide_channels_again, e.title))
+            LiveTvNotice.show(if (channel != null) repo.text(R.string.iptv_calendar_uses_channel_now_on, e.title, channel.name) else repo.text(R.string.iptv_calendar_uses_guide_channels_again, e.title))
         }
     }
 

@@ -507,6 +507,7 @@ fun ContinueWatchingCard(
     val strPercentWatched = stringResource(R.string.cw_percent_watched)
     val strHoursMinLeft = stringResource(R.string.cw_hours_min_left)
     val strMinLeft = stringResource(R.string.cw_min_left)
+    val strOutNow = stringResource(R.string.iptv_calendar_home_out_now)
     // In wide and poster styles, use the short label to save space.
     val useShortLabels = isPosterStyle || isWideStyle
     val effectiveNextUpLabel = if (useShortLabels) strNextUpShort else strNextUp
@@ -553,7 +554,8 @@ fun ContinueWatchingCard(
                 resumeLabel = strResume,
                 percentWatchedLabel = strPercentWatched,
                 hoursMinLeftLabel = strHoursMinLeft,
-                minLeftLabel = strMinLeft
+                minLeftLabel = strMinLeft,
+                outNowLabel = strOutNow
             )
         }
     }

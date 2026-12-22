@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.idLike
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -16,7 +17,6 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isAhead
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.nuvioRelease
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeKey
 import androidx.annotation.StringRes
-import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 
 /** TVmaze's id from what's kept on the TV only (no network). */

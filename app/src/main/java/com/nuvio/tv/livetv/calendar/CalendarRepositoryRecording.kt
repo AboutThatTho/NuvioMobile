@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import kotlinx.coroutines.flow.drop
@@ -10,7 +11,6 @@ import com.nuvio.tv.livetv.data.editCalendarPlans
 import com.nuvio.tv.livetv.data.removeReminder
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.guideName
 import androidx.annotation.StringRes
-import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 
 /** True when [entry] on that channel is set to record. */

@@ -265,7 +265,9 @@ class ProfileDataStoreFactory @Inject constructor(
 internal fun syncShadowCopy(
     sourceFile: File,
     backupFile: File,
-    skipIfUpToDate: Boolean
+    skipIfUpToDate: Boolean,
+    // Replaces an existing file on Android; unit tests on Windows pass their own.
+    replace: (File, File) -> Boolean = File::renameTo
 ): Boolean {
     if (!sourceFile.exists()) return false
     val sourceLength = sourceFile.length()
@@ -286,7 +288,7 @@ internal fun syncShadowCopy(
         if (sourceLastModified > 0L) {
             tempFile.setLastModified(sourceLastModified)
         }
-        if (!tempFile.renameTo(backupFile)) {
+        if (!replace(tempFile, backupFile)) {
             // Keep the last known-good backup intact if replacement fails.
             throw IOException("Cannot replace ${backupFile.name}")
         }

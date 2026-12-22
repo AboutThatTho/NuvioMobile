@@ -595,10 +595,10 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
                         onClick = { scope.launch { repo.forgetSaved(c.pickKey) } }
                     ) { focused ->
                         Column(Modifier.weight(1f)) {
-                            LiveText(if (c.forShow) c.label else "${c.label} (network)", size = CalendarType.Title, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
+                            LiveText(if (c.forShow) c.label else stringResource(R.string.iptv_calendar_saved_network, c.label), size = CalendarType.Title, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
                             LiveText(c.channel, size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
                         }
-                        LiveText(if (focused) "OK: forget" else "", size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
+                        LiveText(if (focused) stringResource(R.string.iptv_calendar_ok_forget) else "", size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
                     }
                 }
             }

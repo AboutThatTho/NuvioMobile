@@ -192,4 +192,15 @@
         <item quantity="one">"%d on your calendar"</item>
         <item quantity="other">"%d on your calendar"</item>
     </plurals>
+    <string name="iptv_calendar_saved_network">"%1$s (network)"</string>
+    <string name="iptv_calendar_tag_new">"New"</string>
+    <string name="iptv_calendar_tag_series_premiere">"Series premiere"</string>
+    <string name="iptv_calendar_tag_season_premiere">"Season premiere"</string>
+    <string name="iptv_calendar_tag_season_finale">"Season finale"</string>
+    <string name="iptv_calendar_tag_series_finale">"Series finale"</string>
+    <string name="iptv_calendar_tag_on_tv">"On TV"</string>
+    <string name="iptv_calendar_why_watching">"WATCHING"</string>
+    <string name="iptv_calendar_why_library">"LIBRARY"</string>
+    <string name="iptv_calendar_why_lists">"YOUR LISTS"</string>
+    <string name="iptv_calendar_home_out_now">"Out now"</string>
 </resources>

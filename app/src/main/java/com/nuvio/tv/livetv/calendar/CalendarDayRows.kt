@@ -293,7 +293,7 @@ private fun WideCard(
             when (e.kind) {
                 CalendarKind.GAME ->
                     // A race session or a tournament day ("Qualifying", "Day 2 of 4") says which, in place of the league.
-                    if (compactCaption) listOfNotNull(e.teams.takeIf { it.size == 2 }?.joinToString(" vs ") { it.abbr ?: it.name }, e.note ?: e.league).joinToString(" · ")
+                    if (compactCaption) listOfNotNull(e.teams.takeIf { it.size == 2 }?.joinToString(" " + stringResource(R.string.iptv_calendar_vs) + " ") { it.abbr ?: it.name }, e.note ?: e.league).joinToString(" · ")
                     else listOfNotNull(e.note ?: e.league, e.guide?.channelName ?: e.network).joinToString(" · ")
                 CalendarKind.MOVIE -> e.note ?: stringResource(R.string.iptv_calendar_ui_movie)
                 else -> listOfNotNull(e.episodeCode, seasonDrop(e), if (e.spoiler) null else e.episodeTitle).joinToString(" · ")

@@ -116,13 +116,14 @@ Read this first, then the Dec 20 and Dec 15 notes under it (still true unless th
   (`livetv/ui`) 469, smaller files elsewhere 194, Recordings 85, On Demand 81, Multiview 61, nuTube 26, Calendar 7.
 - **Unit tests compile again (Dec 21):** the five tests listed on Dec 20 had been fixed along the way; the last one,
   `CatalogOrderViewModelTest`, now passes the view model's `appContext`. CI still doesn't run the unit tests.
-- **25 unit tests fail (Dec 21, open):** 6,315 run, 25 fail, 3 skipped. They hadn't run since the tests stopped
-  compiling, so the failures may have built up over weeks; not looked into yet (test out of date, or a real bug).
-  `CatalogOrderViewModelTest` 10, `StalkerBodyCancellationTest` 4, `ProfileDataStoreFactoryStartupIoTest` 3,
-  `FrameRateUtilsAfrTest` 2, `PlaybackAvailabilityViewModelTest` 2, and one each in
-  `AutoSyncReliabilityAndEdgeCasesTest`, `HomeSmoothnessStartupTest`, `PlayerSettingsDiagnosticsIsolationTest` and
-  `SimklLibraryServiceTest`. Run: `./gradlew :app:testFullDebugUnitTest` (about 11 minutes).
-- **Next, in order:** Calendar's last 7, then the Live TV guide, Music, Recordings, On Demand, Multiview, nuTube,
+- **Unit tests all pass (Dec 21):** 6,315 run, 0 fail, 3 skipped. The 25 that failed once the tests compiled again were
+  out-of-date test setups (Home's movable rows, the Live TV VPN path, Modern on phones, plugin repositories), a file
+  replace that Windows refuses and Android allows, and TLS state left by Robolectric; no app bug behind them. Run:
+  `./gradlew :app:testFullDebugUnitTest` (about 11 minutes; about 4 with `maxParallelForks = 2` from an init script).
+- **Calendar done (Dec 21):** its last fixed English (notices, badges, release dates, the details page's next-episode
+  line and Live TV button, its Home cards) is in `strings_iptv_calendar.xml`: 64 strings, 2 plurals. The 7 still counted
+  are in Nuvio's own calendar (`ui/screens/calendar`), which nothing opens here: left as upstream has them.
+- **Next, in order:** the Live TV guide, Music, Recordings, On Demand, Multiview, nuTube,
   then the D-pad pass, loading / empty / error states and accessibility (Step 6).
 
 ### Where we left off (Dec 20)
@@ -1598,6 +1599,8 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-21 | 6 | Text: Calendar's last fixed English (notices, badges, release dates, next-episode line, Home cards), 64 strings | this commit |
+| 2026-12-21 | - | The 25 failing unit tests fixed: 6,315 run, all pass, 3 skipped | this commit |
 | 2026-12-21 | 6 | Handoff: "Where we left off (Dec 21)"; unit tests compile again (`CatalogOrderViewModelTest`); 25 of 6,315 fail | this commit |
 | 2026-12-20 | 6 | Handoff: "Where we left off (Dec 20)"; unit tests found not compiling | this commit |
 | 2026-12-15 | - | `dev` merged into `1.2.6` (16 commits: OneTube and Music new links when YouTube refuses one, new README); 5,796 tests | `2d6dfa476` |

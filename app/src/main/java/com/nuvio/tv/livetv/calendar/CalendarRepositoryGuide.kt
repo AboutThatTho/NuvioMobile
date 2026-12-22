@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -21,7 +22,6 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.searchWord
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tmdbOf
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
 import androidx.annotation.StringRes
-import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 
 internal fun CalendarRepository.matchGuide() {

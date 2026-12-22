@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.EpgProgram
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -11,8 +13,6 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isSeries
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tmdbOf
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
 import androidx.annotation.StringRes
-import com.nuvio.tv.R
-import com.nuvio.tv.core.util.withAppLocale
 
 internal fun CalendarRepository.liveKey(p: EpgProgram, ch: com.nuvio.tv.livetv.model.LiveChannel?): String =
     com.nuvio.tv.livetv.data.LiveTvPosterResolver.searchTitleFor(p, ch).lowercase() + "|" + (p.year ?: "")
@@ -133,5 +133,5 @@ internal fun CalendarRepository.publishHome() {
         .filter { it.kind == CalendarKind.MOVIE && it.followed && CalendarTag.AT_HOME in it.tags && !it.watched &&
             !it.day.isAfter(today) && !it.day.isBefore(today.minusDays(14)) }
         .distinctBy { it.contentId }
-    CalendarHomeFeed.publish(context, released, upcoming, movies)
+    CalendarHomeFeed.publish(context.withAppLocale(), released, upcoming, movies)
 }
