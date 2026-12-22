@@ -32,6 +32,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.scout.ask.AskKeyVault
 import com.nuvio.tv.core.scout.ask.AskSpend
 import com.nuvio.tv.core.scout.ask.ScoutAskFeature
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -83,7 +84,7 @@ fun AskSearchLine(query: String, onClick: () -> Unit, modifier: Modifier = Modif
             focusedContentColor = NuvioTheme.colors.OnSecondary
         ),
         border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) {
         Row(

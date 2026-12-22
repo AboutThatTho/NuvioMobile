@@ -63,10 +63,12 @@ internal fun MuiSyncColors() {
     val c = NuvioTheme.colors
     val black = Color.Black
     val amoled = c.Background == black
-    val deep = amoled && c.BackgroundCard == black
+    val deep = c.blackSurfaces
     val accent = c.Secondary
     val onAccent = c.OnSecondary
-    remember(amoled, deep, accent, onAccent) { Mui.sync(amoled, deep, accent, onAccent) }
+    val skinned = c.skin.pages.takeUnless { deep } // Super AMOLED stays black in every theme
+    val page = if (skinned != null && !amoled) c.Page else null
+    remember(amoled, deep, accent, onAccent, skinned, page) { Mui.sync(amoled, deep, accent, onAccent, skinned, page) }
 }
 
 /**

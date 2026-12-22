@@ -63,6 +63,8 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationItem
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.time.Instant
@@ -105,7 +107,7 @@ fun NotificationsDrawer(
         Box(
             modifier = modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.65f))
+                .background(Color.Black.copy(alpha = NuvioTheme.skin.drawerScrim))
                 .onPreviewKeyEvent { event ->
                     val native = event.nativeKeyEvent
                     if (native.keyCode == AndroidKeyEvent.KEYCODE_BACK ||
@@ -143,12 +145,13 @@ fun NotificationsDrawer(
                         .fillMaxHeight()
                         .width(420.dp)
                         .padding(24.dp)
+                        .skinPanel(
+                            RoundedCornerShape(24.dp),
+                            fill = Color(0xFF16191E).copy(alpha = 0.96f),
+                            border = Color.White.copy(alpha = 0.12f)
+                        )
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { /* swallow click */ },
-                    shape = RoundedCornerShape(24.dp),
-                    colors = SurfaceDefaults.colors(
-                        containerColor = Color(0xFF16191E).copy(alpha = 0.96f)
-                    ),
-                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)))
+                    colors = SurfaceDefaults.colors(containerColor = Color.Transparent)
                 ) {
                     NotificationsDrawerContent(
                         notifications = notifications,
@@ -181,12 +184,9 @@ private fun NotificationPermissionDialog(
         modifier = modifier
             .width(460.dp)
             .padding(24.dp)
+            .skinPanel(RoundedCornerShape(20.dp), fill = Color(0xFF1E222B), border = Color.White.copy(alpha = 0.15f))
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { /* swallow click */ },
-        shape = RoundedCornerShape(20.dp),
-        colors = SurfaceDefaults.colors(
-            containerColor = Color(0xFF1E222B)
-        ),
-        border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)))
+        colors = SurfaceDefaults.colors(containerColor = Color.Transparent)
     ) {
         Column(
             modifier = Modifier.padding(24.dp),
@@ -306,7 +306,7 @@ private fun NotificationsDrawerContent(
                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                     border = ClickableSurfaceDefaults.border(
                         border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                        focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                        focusedBorder = Border(skinControlRing(2.dp))
                     ),
                     modifier = Modifier.focusRequester(initialFocusRequester)
                 ) {
@@ -381,7 +381,7 @@ private fun NotificationsDrawerContent(
                                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                                 border = ClickableSurfaceDefaults.border(
                                     border = Border.None,
-                                    focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                                    focusedBorder = Border(skinControlRing(2.dp))
                                 )
                             ) {
                                 Column(
@@ -474,7 +474,7 @@ private fun NotificationsDrawerContent(
                                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),
                                 border = ClickableSurfaceDefaults.border(
                                     border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))),
-                                    focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                                    focusedBorder = Border(skinControlRing(2.dp))
                                 )
                             ) {
                                 Box(

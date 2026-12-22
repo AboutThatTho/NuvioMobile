@@ -3,6 +3,9 @@ package com.nuvio.tv.youtube
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.tv.material3.MaterialTheme
 import androidx.compose.animation.core.animateFloatAsState
@@ -73,7 +76,7 @@ private val TextMain: Color @Composable get() = NuvioTheme.colors.TextPrimary
 private val TextMuted: Color @Composable get() = NuvioTheme.colors.TextSecondary
 private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(NuvioTheme.radii.xl)
 @Composable private fun focusBorder(focused: Boolean): BorderStroke =
-    if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
+    if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
 
 /** One row in the panel's lists. */
 private class PanelEntry(
@@ -151,21 +154,27 @@ fun BoxScope.YouTubePlayerPanel(
 
     // Comments look like YouTube's phone app, on black (NuTubeComments.kt).
     val inComments = mode == PanelMode.COMMENTS || mode == PanelMode.REPLIES
+    val panelShape = if (mode == PanelMode.HOME) {
+        RoundedCornerShape(topStart = NuvioTheme.spacing.lg, topEnd = NuvioTheme.spacing.lg)
+    } else {
+        RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg)
+    }
     val panelLayout = if (mode == PanelMode.HOME) {
         // Sized to its content at the bottom, so the video stays visible above it.
         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, topEnd = NuvioTheme.spacing.lg))
     } else {
         // Nuvio's side panel on the right, so the video stays visible on the left.
         Modifier
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
             .width(if (inComments) 440.dp else 520.dp)
-            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
     }
     Box(
         panelLayout
-            .background(if (inComments) CommentsBackground else NuvioTheme.colors.BackgroundElevated)
+            .then(
+                if (inComments) Modifier.clip(panelShape).background(CommentsBackground)
+                else Modifier.skinPanel(panelShape, border = null, kind = SkinPanelKind.OVER_VIDEO)
+            )
             // Taking Back on the panel itself, before the activity's back dispatcher, is what makes
             // one press move one level while the panel has the remote.
             .onPreviewKeyEvent { e ->

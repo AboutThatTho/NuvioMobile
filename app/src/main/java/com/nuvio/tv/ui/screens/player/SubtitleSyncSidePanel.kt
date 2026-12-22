@@ -39,6 +39,9 @@ import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncDetails
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncStatusIndicator
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncSyncedSubtitle
@@ -83,8 +86,11 @@ internal fun SubtitleSyncSidePanel(
         modifier = modifier
             .fillMaxHeight()
             .width(520.dp)
-            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
-            .background(NuvioTheme.colors.BackgroundElevated)
+            .skinPanel(
+                RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg),
+                border = null,
+                kind = SkinPanelKind.OVER_VIDEO
+            )
             .focusProperties { onExit = { if (trapFocus) cancelFocusChange() } }
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
@@ -165,7 +171,7 @@ private fun SubtitleSyncActionItem(
         ),
         border = CardDefaults.border(
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.xl)
             )
         ),

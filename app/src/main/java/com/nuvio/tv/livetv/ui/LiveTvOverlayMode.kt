@@ -62,6 +62,8 @@ import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -1230,9 +1232,10 @@ private fun DatesPanel(days: List<Long>, index: Int, focused: Boolean, today: Lo
  * A panel of overlay mode: a full-height strip on the classic look; with the Modern Interface a
  * floating card (rounded, inset from the edge and from its neighbour) so the video shows around it.
  */
+@Composable
 private fun Modifier.overlayPanel(width: androidx.compose.ui.unit.Dp, classic: Color): Modifier =
     if (ModernLook.on) this.padding(start = 20.dp, top = 20.dp, bottom = 20.dp).width(width).fillMaxHeight()
-        .clip(RoundedCornerShape(18.dp)).background(com.nuvio.tv.livetv.mui.Mui.Panel.copy(alpha = 0.92f))
+        .skinPanel(RoundedCornerShape(18.dp), fill = com.nuvio.tv.livetv.mui.Mui.Panel.copy(alpha = 0.92f), border = null, kind = SkinPanelKind.OVER_VIDEO)
     else this.width(width).fillMaxHeight().background(classic)
 
 /**

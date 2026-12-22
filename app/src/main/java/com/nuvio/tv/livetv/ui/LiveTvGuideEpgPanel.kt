@@ -56,6 +56,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
@@ -234,21 +236,24 @@ internal fun EpgSidePanel(
                 scaleY = sc
                 transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f)
             }
-            .clip(panelShape)
             .then(
-                if (style == LiveMenuStyle.MODERN_BLUR) {
-                    Modifier.hazeEffect(state = hazeState) {
-                        blurRadius = panelBlur
-                        noiseFactor = 0.04f
-                        inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
-                    }
-                } else Modifier
-            )
-            .background(panelBackground, panelShape)
-            .then(
-                if (!classic) {
-                    Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape)
-                } else Modifier
+                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO) else Modifier
+                    .clip(panelShape)
+                    .then(
+                        if (style == LiveMenuStyle.MODERN_BLUR) {
+                            Modifier.hazeEffect(state = hazeState) {
+                                blurRadius = panelBlur
+                                noiseFactor = 0.04f
+                                inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
+                            }
+                        } else Modifier
+                    )
+                    .background(panelBackground, panelShape)
+                    .then(
+                        if (!classic) {
+                            Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape)
+                        } else Modifier
+                    )
             )
             .padding(
                 horizontal = if (classic) NuvioTheme.spacing.card.outer else 16.dp,

@@ -621,7 +621,7 @@ fun SearchScreen(
                 }
                 false
             }
-            .background(NuvioTheme.colors.Background),
+            .background(NuvioTheme.colors.Page),
         contentAlignment = Alignment.TopCenter
     ) {
         // A channel picked in the results plays behind them (TiviMate style).

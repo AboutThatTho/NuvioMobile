@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.plugin
 
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.animation.AnimatedVisibility
@@ -163,7 +165,7 @@ internal fun RepositoryCard(
                         ),
                         border = ClickableSurfaceDefaults.border(
                             focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                border = skinControlRing(NuvioTheme.spacing.xxs),
                                 shape = RoundedCornerShape(NuvioTheme.radii.md)
                             )
                         ),
@@ -371,7 +373,7 @@ internal fun ScraperCard(
                             ),
                             border = ClickableSurfaceDefaults.border(
                                 focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                    border = skinControlRing(NuvioTheme.spacing.xxs),
                                     shape = RoundedCornerShape(NuvioTheme.radii.md)
                                 )
                             ),
@@ -410,7 +412,7 @@ internal fun ScraperCard(
                             onClick = { diagnosticsExpanded = !diagnosticsExpanded },
                             colors = ClickableSurfaceDefaults.colors(
                                 containerColor = NuvioTheme.colors.Surface,
-                                focusedContainerColor = NuvioTheme.colors.Surface,
+                                focusedContainerColor = skinFocusFill(NuvioTheme.colors.Surface),
                                 contentColor = NuvioTheme.colors.TextSecondary,
                                 focusedContentColor = NuvioTheme.colors.TextSecondary
                             ),

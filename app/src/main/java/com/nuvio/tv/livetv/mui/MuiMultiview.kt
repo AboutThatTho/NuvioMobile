@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 
 /*
  * The Modern Interface's look for Multiview's channel / game picker and its top bar (boards
@@ -44,10 +46,15 @@ internal fun MuiPickerHost(content: @Composable () -> Unit) {
 }
 
 /** The floating card the picker and the top bar sit in. */
+@Composable
 internal fun Modifier.muiPickerPanel(radius: Dp = 20.dp): Modifier {
     val shape = RoundedCornerShape(radius)
-    return this.clip(shape).background(Mui.Panel.copy(alpha = 0.94f), shape).then(
-        if (Mui.deepMode) Modifier.border(1.dp, Mui.Line, shape) else Modifier,
+    return this.skinPanel(
+        shape,
+        fill = Mui.Panel.copy(alpha = 0.94f),
+        border = Mui.Line.takeIf { Mui.deepMode },
+        borderWidth = 1.dp,
+        kind = SkinPanelKind.OVER_VIDEO,
     )
 }
 

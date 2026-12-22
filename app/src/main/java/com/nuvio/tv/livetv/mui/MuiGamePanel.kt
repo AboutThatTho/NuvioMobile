@@ -30,6 +30,8 @@ import com.nuvio.tv.livetv.sports.Sport
 import com.nuvio.tv.livetv.sports.SportsEvent
 import com.nuvio.tv.livetv.sports.TeamLogo
 import com.nuvio.tv.livetv.sports.displayStatus
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 
 /**
  * The live game panel over the video in the Modern look (board 8): a card on the right edge with
@@ -57,7 +59,7 @@ internal fun BoxScope.MuiGamePanelCard(
     Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.45f to Color.Transparent, 1f to Mui.Scrim)))
     Column(
         Modifier.align(Alignment.CenterEnd).padding(24.dp).width(470.dp).fillMaxHeight()
-            .clip(RoundedCornerShape(20.dp)).background(Mui.Panel.copy(alpha = 0.94f))
+            .skinPanel(RoundedCornerShape(20.dp), fill = Mui.Panel.copy(alpha = 0.94f), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .then(keys).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -128,7 +130,7 @@ internal fun BoxScope.MuiGamePanelCard(
         MuiText(
             stringResource(R.string.mgl_video_keeps_playing, channelName), size = 14, color = Mui.Text.copy(alpha = 0.85f),
             modifier = Modifier.align(Alignment.BottomStart).padding(24.dp)
-                .clip(RoundedCornerShape(14.dp)).background(Mui.Panel.copy(alpha = 0.88f)).padding(horizontal = 16.dp, vertical = 10.dp),
+                .skinPanel(RoundedCornerShape(14.dp), fill = Mui.Panel.copy(alpha = 0.88f), border = null, kind = SkinPanelKind.OVER_VIDEO).padding(horizontal = 16.dp, vertical = 10.dp),
         )
     }
 }

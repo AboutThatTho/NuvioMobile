@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.livetv.ui.muiRowFocus
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.focus.FocusRequester
@@ -61,6 +62,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.home.ClassicHomeContent
 import com.nuvio.tv.ui.screens.home.GridHomeContent
 import com.nuvio.tv.ui.screens.home.GridItem
@@ -817,7 +819,7 @@ private fun TopButton(icon: ImageVector, label: String, modifier: Modifier = Mod
             .size(48.dp)
             .clip(shape)
             .background(if (focused) colors.FocusBackground else Color.Black.copy(alpha = 0.45f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
@@ -849,7 +851,7 @@ private fun PlaylistPicker(
                 .height(40.dp)
                 .clip(shape)
                 .background(if (focused) colors.FocusBackground else Color.Black.copy(alpha = 0.45f))
-                .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
+                .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
                 .onFocusChanged { focused = it.isFocused }
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = true }
                 .padding(start = 18.dp, end = 12.dp),
@@ -871,8 +873,7 @@ private fun PlaylistPicker(
                 Column(
                     Modifier
                         .width(340.dp)
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(com.nuvio.tv.livetv.ui.muiSheetColor("solid"))
+                        .skinPanel(RoundedCornerShape(18.dp), border = null)
                         .padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -960,7 +961,7 @@ private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -
             .height(40.dp)
             .clip(shape)
             .background(if (focused) colors.FocusBackground else Color.Black.copy(alpha = 0.45f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = 18.dp, end = 10.dp),
@@ -1002,7 +1003,7 @@ internal fun KindTab(label: String, selected: Boolean, modifier: Modifier = Modi
                     else -> Color.Black.copy(alpha = 0.45f)
                 }
             )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0f else 0.18f)), shape)
+            .border(if (focused) skinControlRing(2.dp, filled = selected) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = if (selected) 0f else 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 20.dp),

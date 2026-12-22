@@ -64,6 +64,8 @@ internal object SharingCatalog {
         SharingField("shared:livetv_app_icon","launcher_follows_icon_color","LAUNCHER follows icon color",SharingCategory.APPEARANCE,"Theme, colors & language",false,false,null,emptyList(),false,null,"b",false),
         SharingField("shared:app_locale","locale_tag","App language",SharingCategory.APPEARANCE,"Theme, colors & language",false,false,null,emptyList(),false,null,"str",false),
         SharingField("profile:theme_settings","selected_font","Font",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
+        SharingField("profile:theme_settings","launcher_skin","Launcher theme",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
+        SharingField("profile:theme_settings","settings_skin","Settings theme",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("profile:theme_settings","settings_ui_style","Settings style",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("live","auto_backup_channel","Switch to a backup channel automatically",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","auto_play_last","Play last channel on start",SharingCategory.CHANNELS,"Channels, groups & favorites",true,true,null,emptyList(),true,null,"b",false),

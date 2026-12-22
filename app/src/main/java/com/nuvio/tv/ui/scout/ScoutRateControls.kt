@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.scout
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.annotation.StringRes
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -89,7 +90,7 @@ fun ScoutRateChip(
         ),
         border = ButtonDefaults.border(
             border = if (selected) Border(androidx.compose.foundation.BorderStroke(1.dp, secondary), shape = shape) else Border.None,
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         ),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
     ) { ChipContent(rating, 18.dp, MaterialTheme.typography.labelLarge) }

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.SkinPageColors
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.ui.semantics.Role
@@ -145,7 +146,15 @@ internal object Mui {
     /** The big screen panels and guide cells: solid cards with the background colour's slight tint. */
     val Sheer: Color get() = Card
 
-    fun sync(amoled: Boolean, deep: Boolean, accent: Color, onAccent: Color) {
+    /** The theme's own greys (Glass: see-through); null: the ones below. */
+    private var skinned by mutableStateOf<SkinPageColors?>(null)
+    /** The theme's page paint, for Match theme with no colour of its own; null: the flat [Bg]. */
+    internal var page by mutableStateOf<Brush?>(null)
+        private set
+
+    fun sync(amoled: Boolean, deep: Boolean, accent: Color, onAccent: Color, skinned: SkinPageColors? = null, page: Brush? = null) {
+        this.skinned = skinned
+        this.page = page
         this.amoled = amoled
         this.deep = deep
         this.accentColor = accent
@@ -157,9 +166,9 @@ internal object Mui {
      * With a background colour picked, the cards are darker and take a slight solid tint of that colour (no more plain
      * grey boxes on a coloured page); otherwise the flat Modern greys.
      */
-    val Card: Color get() = tinted(if (deep) Color(0xFF0B0B0B) else Color(0xFF242424), Color(0xFF16161A), 0.13f)
+    val Card: Color get() = skinned?.card ?: tinted(if (deep) Color(0xFF0B0B0B) else Color(0xFF242424), Color(0xFF16161A), 0.13f)
     val Panel: Color get() = Card
-    val Raised: Color get() = tinted(if (deep) Color(0xFF1A1A1A) else Color(0xFF2D2D2D), Color(0xFF1E1E23), 0.13f)
+    val Raised: Color get() = skinned?.raised ?: tinted(if (deep) Color(0xFF1A1A1A) else Color(0xFF2D2D2D), Color(0xFF1E1E23), 0.13f)
 
     private fun tinted(plain: Color, dark: Color, k: Float): Color {
         val t = tint ?: return plain
@@ -169,13 +178,15 @@ internal object Mui {
      * The highlight of the row the cursor is on: clearly lighter than the card (so it reads from the
      * couch) but nowhere near white, and nudged towards the Appearance accent.
      */
-    val Focus: Color get() = lerp(if (deep) Color(0xFF262626) else Color(0xFF3C3C3C), accentColor, 0.10f)
-    val Line: Color get() = if (deep) Color(0xFF2B2B2B) else Color(0xFF2E2E2E)
-    val Track: Color get() = if (deep) Color(0xFF2F2F2F) else Color(0xFF444444)
+    val Focus: Color get() = skinned?.focus ?: lerp(if (deep) Color(0xFF262626) else Color(0xFF3C3C3C), accentColor, 0.10f)
+    val Line: Color get() = skinned?.line ?: if (deep) Color(0xFF2B2B2B) else Color(0xFF2E2E2E)
+    val Track: Color get() = skinned?.track ?: if (deep) Color(0xFF2F2F2F) else Color(0xFF444444)
     /** The grey tile behind a channel logo. */
     val LogoBg: Color get() = if (deep) Color(0xFF262626) else Color(0xFF3A3A3A)
     /** Super AMOLED: the cards are nearly black, so they get a thin outline to stay visible. */
     val deepMode: Boolean get() = deep
+    /** Cards get a thin outline: Super AMOLED, and themes with their own greys. */
+    val outlined: Boolean get() = deep || skinned != null
     val Text = Color(0xFFFFFFFF)
     val Dim = Color(0xFF808080)
     val Live = Color(0xFFFF5A5F)
@@ -245,7 +256,7 @@ internal fun MuiTopClock(modifier: Modifier = Modifier) {
  */
 @Composable
 internal fun Modifier.muiScreenBackground(): Modifier {
-    if (!Mui.backdropOn) return this.background(Mui.Bg)
+    if (!Mui.backdropOn) return Mui.page?.let { this.background(it) } ?: this.background(Mui.Bg)
     val t = Mui.tint ?: return this.background(Color.Black)
     // One modifier per colour, kept across redraws (the gradients are built once per size, not on every change).
     val painter = remember(t) {
@@ -273,7 +284,7 @@ internal fun Modifier.muiScreenBackground(): Modifier {
 internal fun Modifier.muiCard(radius: Dp = 26.dp): Modifier {
     val shape = RoundedCornerShape(radius)
     return this.clip(shape).background(Mui.Sheer).then(
-        if (Mui.deepMode) Modifier.border(1.dp, Mui.Line, shape) else Modifier,
+        if (Mui.outlined) Modifier.border(1.dp, Mui.Line, shape) else Modifier,
     )
 }
 

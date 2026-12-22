@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -162,7 +164,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
     }
     LaunchedEffect(Unit) { delay(150); runCatching { firstSport.requestFocus() } }
 
-    Box(Modifier.fillMaxSize().background(colors.Background)) {
+    Box(Modifier.fillMaxSize().background(colors.Page)) {
         val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Phone layout
         Column(Modifier.fillMaxSize().then(if (phone) Modifier.statusBarsPadding() else Modifier).padding(start = if (phone) 12.dp else 56.dp, end = if (phone) 12.dp else 44.dp, top = if (phone) 12.dp else 26.dp)) {
             if (phone) {
@@ -560,8 +562,8 @@ private fun FollowPill(label: String, badge: (@Composable () -> Unit)?, modifier
     Row(
         modifier
             .clip(RoundedCornerShape(50))
-            .background(SportsLook.CardRaised)
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), RoundedCornerShape(50))
+            .background(if (focused) skinFocusFill(SportsLook.CardRaised) else SportsLook.CardRaised)
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), RoundedCornerShape(50))
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = if (badge != null) 4.dp else 10.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
@@ -587,9 +589,9 @@ private fun SportRow(sport: Sport, selected: Boolean, count: Int, modifier: Modi
             .height(40.dp)
             .clip(SportsLook.SmallShape)
             // Picked: filled with the theme colour. Only the remote's highlight is an outline.
-            .background(if (selected) accent else Color.Transparent)
+            .background(if (selected) accent else if (focused) skinFocusFill(Color.Transparent) else Color.Transparent)
             .border(
-                if (focused) NuvioTheme.focusRing.border(1.5.dp)
+                if (focused) skinControlRing(1.5.dp, filled = selected)
                 else androidx.compose.foundation.BorderStroke(1.5.dp, Color.Transparent),
                 SportsLook.SmallShape
             )

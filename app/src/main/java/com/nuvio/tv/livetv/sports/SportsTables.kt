@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.annotation.StringRes
 import com.nuvio.tv.ui.theme.NuvioColors
 
@@ -291,7 +292,7 @@ private fun LeagueButton(league: League, selected: Boolean, modifier: Modifier =
             .height(SportsSpace.Control)
             .clip(shape)
             .background(if (selected) accent else SportsLook.Card)
-            .border(if (focused) NuvioTheme.focusRing.border(1.5.dp) else androidx.compose.foundation.BorderStroke(1.5.dp, if (selected) accent else SportsLook.Border), shape)
+            .border(if (focused) skinControlRing(1.5.dp, filled = selected) else androidx.compose.foundation.BorderStroke(1.5.dp, if (selected) accent else SportsLook.Border), shape)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused && !selected) onClick() }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = 5.dp, end = 13.dp),
@@ -937,7 +938,7 @@ private fun PlayerList(roster: Roster, first: FocusRequester, onPick: (Player) -
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
                         .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
-                        .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), RoundedCornerShape(8.dp))
+                        .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), RoundedCornerShape(8.dp))
                         .onFocusChanged { focused = it.isFocused }
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onPick(p) }
                         .padding(horizontal = 8.dp, vertical = 5.dp),
@@ -988,7 +989,7 @@ private fun AllGames(team: TeamInfo, games: List<SportsEvent>, hide: Boolean, no
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
                     .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
-                    .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), RoundedCornerShape(8.dp))
+                    .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), RoundedCornerShape(8.dp))
                     .onFocusChanged { focused = it.isFocused }
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onOpen(ev) }
                     .padding(horizontal = 8.dp)

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -131,7 +132,7 @@ private fun ScoutGroupItem(label: String, selected: Boolean, onFocused: () -> Un
             focusedContentColor = NuvioTheme.colors.OnSecondary
         ),
         border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) {
         Text(

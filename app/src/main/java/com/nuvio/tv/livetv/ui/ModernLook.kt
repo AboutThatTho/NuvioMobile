@@ -63,7 +63,8 @@ internal fun ModernGuideTheme(content: @Composable () -> Unit) {
         return
     }
     val palette = NuvioTheme.palette
-    val modern = remember(palette) {
+    val skin = NuvioTheme.skin
+    val modern = remember(palette, skin) {
         NuvioColorScheme(
             palette.copy(
                 background = ModernLook.Background,
@@ -75,7 +76,8 @@ internal fun ModernGuideTheme(content: @Composable () -> Unit) {
                 field = Color(0xFF1B1D23),
                 menu = ModernLook.Surface,
                 modal = ModernLook.Panel
-            )
+            ),
+            skin = skin
         )
     }
     CompositionLocalProvider(LocalNuvioColors provides modern, LocalAppColors provides (LocalAppColors.current ?: NuvioTheme.colors)) { content() }

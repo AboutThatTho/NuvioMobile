@@ -303,7 +303,7 @@ private fun SliderStepButton(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
-    val flat = isFlatSettingsStyle()
+    val flat = settingsRowsAreSoft()
 
     Card(
         onClick = { if (enabled) onClick() },
@@ -315,8 +315,8 @@ private fun SliderStepButton(
             }
         },
         colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Background
+            containerColor = NuvioTheme.colors.Inset,
+            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Inset
         ),
         border = if (flat) {
             CardDefaults.border(border = Border.None, focusedBorder = Border.None)

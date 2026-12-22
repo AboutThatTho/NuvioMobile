@@ -2,8 +2,10 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.BorderStroke
@@ -358,17 +360,17 @@ private fun ColorChip(
 @Composable
 internal fun overlayCardColors(selected: Boolean) = CardDefaults.colors(
     containerColor = if (selected) NuvioTheme.colors.Secondary else Color.Transparent,
-    focusedContainerColor = if (selected) NuvioTheme.colors.Secondary else Color.Transparent
+    focusedContainerColor = if (selected) NuvioTheme.colors.Secondary else skinFocusFill(Color.Transparent)
 )
 
 @Composable
-internal fun overlayCardBorder() = CardDefaults.border(
+internal fun overlayCardBorder(selected: Boolean) = CardDefaults.border(
     border = Border(
         border = BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
         shape = RoundedCornerShape(NuvioTheme.radii.md)
     ),
     focusedBorder = Border(
-        border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+        border = skinControlRing(NuvioTheme.spacing.xxs, filled = selected),
         shape = RoundedCornerShape(NuvioTheme.radii.md)
     )
 )

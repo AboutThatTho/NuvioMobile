@@ -166,15 +166,15 @@ internal fun SettingsResetButton(
     modifier: Modifier = Modifier,
     onFocused: () -> Unit = {}
 ) {
-    val flat = isFlatSettingsStyle()
+    val flat = settingsRowsAreSoft()
     val shape = if (flat) settingsRowShape() else RoundedCornerShape(SettingsPillRadius)
     Button(
         onClick = onClick,
         modifier = modifier.mobileTap(onClick = { onClick() }).onFocusChanged { if (it.isFocused) onFocused() },
         shape = ButtonDefaults.shape(shape = shape),
         colors = ButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Background
+            containerColor = NuvioTheme.colors.Inset,
+            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Inset
         ),
         border = if (flat) {
             ButtonDefaults.border(border = Border.None, focusedBorder = Border.None)

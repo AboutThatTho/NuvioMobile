@@ -88,6 +88,11 @@ import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioLayout
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioStrokes
+import androidx.compose.foundation.layout.PaddingValues
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.accentBrush
 import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
@@ -147,7 +152,9 @@ internal fun LegacySidebarScaffold(
     val sidebarTokens = NuvioComponents.tokens.sidebar
     val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.legacyCollapsedWidth
     val openDrawerWidth = sidebarTokens.legacyExpandedWidth
-    val openDrawerItemWidth = sidebarTokens.itemWidth
+    val pill = NuvioTheme.skin.sideMenuPill
+    val itemInset = if (pill) SIDE_PILL_INSET else NuvioTheme.spacing.md
+    val openDrawerItemWidth = if (pill) openDrawerWidth - SIDE_PILL_MARGIN - SIDE_PILL_INSET * 2 else sidebarTokens.itemWidth
 
     val focusManager = LocalFocusManager.current
     val isRtl = isRtlLayout()
@@ -263,8 +270,21 @@ internal fun LegacySidebarScaffold(
                             alpha = legacySidebarPresence
                             translationX = -(1f - legacySidebarPresence) * 80.dp.toPx()
                         }
-                        .background(NuvioTheme.colors.Background)
-                        .padding(NuvioTheme.spacing.card.outer)
+                        .then(
+                            if (!pill) Modifier.background(NuvioTheme.colors.Background)
+                            // One long pill, frosted while it is open over the page.
+                            else Modifier
+                                .padding(vertical = SIDE_PILL_MARGIN)
+                                .padding(start = SIDE_PILL_MARGIN)
+                                .then(
+                                    if (drawerWidth <= SIDE_PILL_MARGIN) Modifier
+                                    else Modifier.skinPanel(
+                                        androidx.compose.foundation.shape.RoundedCornerShape(sidebarTokens.panelRadius),
+                                        kind = if (drawerValue == DrawerValue.Open) SkinPanelKind.FLOATING else SkinPanelKind.RESTING
+                                    )
+                                )
+                        )
+                        .padding(if (pill) SIDE_PILL_PADDING else PaddingValues(NuvioTheme.spacing.card.outer))
                         .selectableGroup()
                         .onFocusChanged { drawerHasFocus = it.hasFocus }
                         .onPreviewKeyEvent { keyEvent ->
@@ -303,7 +323,7 @@ internal fun LegacySidebarScaffold(
                                 val profileLabelStart = 60.dp
                                 val profileGapAfterAvatar =
                                     (profileLabelStart - profileLeadingInset - profileAvatarSize).coerceAtLeast(NuvioTheme.spacing.none)
-                                val profileBgColor = if (isProfileFocused) NuvioTheme.colors.FocusBackground else Color.Transparent
+                                val profileBgColor = skinNavFill(isProfileFocused, if (isProfileFocused) NuvioTheme.colors.FocusBackground else Color.Transparent)
                                 Box(
                                     modifier = Modifier.fillMaxWidth(),
                                     contentAlignment = Alignment.Center
@@ -332,7 +352,7 @@ internal fun LegacySidebarScaffold(
                                         Spacer(modifier = Modifier.width(profileGapAfterAvatar))
                                         Text(
                                             text = activeProfileName,
-                                            color = if (isProfileFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+                                            color = skinNavContent(isProfileFocused, if (isProfileFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary),
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                             textAlign = TextAlign.Start,
@@ -355,7 +375,8 @@ internal fun LegacySidebarScaffold(
                             colorHex = activeProfileColorHex,
                             avatarImageUrl = activeProfileAvatarImageUrl,
                             itemWidth = itemWidth,
-                            itemHeight = sidebarTokens.itemHeight
+                            itemHeight = sidebarTokens.itemHeight,
+                            startOffset = itemInset
                         )
                     }
 
@@ -369,7 +390,7 @@ internal fun LegacySidebarScaffold(
                                 if (item.sectionStart) {
                                     Box(
                                         Modifier
-                                            .offset(x = NuvioTheme.spacing.md)
+                                            .offset(x = itemInset)
                                             .width(itemWidth)
                                             .padding(horizontal = 12.dp, vertical = 5.dp)
                                             .height(1.dp)
@@ -414,7 +435,7 @@ internal fun LegacySidebarScaffold(
                                             if (i > 0) drawerItems.getOrNull(i - 1)?.let { p -> drawerItemFocusRequesters[p.route]?.let { up = it } }
                                         }
                                         .width(itemWidth)
-                                        .offset(x = NuvioTheme.spacing.md)
+                                        .offset(x = itemInset)
                                 )
                             }
                         }
@@ -563,6 +584,13 @@ internal fun LegacySidebarScaffold(
     }
 }
 
+/** The gap around the long pill, and its padding: the entries keep the height they have in the plain menu. */
+private val SIDE_PILL_MARGIN = 10.dp
+private val SIDE_PILL_PADDING = PaddingValues(vertical = 2.dp)
+
+/** From the pill's edge to its entries, the same on both sides whether it is open or not. */
+private val SIDE_PILL_INSET = 7.dp
+
 /**
  * The room the classic side menu takes at the screen's start: its own width while it shows, none otherwise. The
  * pages' shared inset ([LocalForkPageInset]) is narrower than the menu, which cuts off what starts right at it.
@@ -588,29 +616,29 @@ private fun LegacySidebarButton(
     var isFocused by remember { mutableStateOf(false) }
     val itemShape = NuvioTheme.shapes.navItem
     val backgroundColor by animateColorAsState(
-        targetValue = when {
+        targetValue = skinNavFill(isFocused, when {
             isFocused -> NuvioTheme.colors.FocusBackground
             expanded && selected -> NuvioTheme.colors.Secondary
             else -> Color.Transparent
-        },
+        }, selected = expanded && selected),
         label = "legacySidebarItemBackground"
     )
     val contentColor by animateColorAsState(
-        targetValue = when {
+        targetValue = skinNavContent(isFocused, when {
             isFocused -> NuvioTheme.colors.TextPrimary
             expanded && selected -> NuvioTheme.colors.OnSecondary
             else -> NuvioTheme.colors.TextSecondary
-        },
+        }, selected = expanded && selected),
         label = "legacySidebarItemContent"
     )
     val iconTint by animateColorAsState(
-        targetValue = when {
+        targetValue = skinNavContent(isFocused, when {
             isFocused -> NuvioTheme.colors.TextPrimary
             expanded && selected -> NuvioTheme.colors.OnSecondary
             selected -> NuvioTheme.colors.Secondary
             !expanded -> NuvioTheme.colors.TextTertiary
             else -> NuvioTheme.colors.TextSecondary
-        },
+        }, selected = expanded && selected),
         label = "legacySidebarItemIconTint"
     )
     val selectedCollapsedIconBrush = if (selected && !expanded) {
@@ -619,7 +647,8 @@ private fun LegacySidebarButton(
         null
     }
     val itemScale by animateFloatAsState(
-        targetValue = if (isFocused && expanded) 1.1f else 1f,
+        // The highlighted entry nearly fills the long pill: it has no room to grow as much.
+        targetValue = if (isFocused && expanded) (if (NuvioTheme.skin.sideMenuPill) 1.03f else 1.1f) else 1f,
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
         label = "legacySidebarItemScale"
     )

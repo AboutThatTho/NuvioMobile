@@ -36,6 +36,8 @@ import com.nuvio.tv.livetv.sports.probe.SportsProbeResult
 import com.nuvio.tv.livetv.sports.probe.SportsProbeStatusLine
 import com.nuvio.tv.livetv.ui.backupQuality
 import com.nuvio.tv.livetv.ui.titleMarks
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 
 /**
  * The Backups list in the Modern look: a compact card on the right, just above the play bar and only as tall as its
@@ -66,8 +68,7 @@ internal fun MuiBackupFlyout(
                         .padding(end = 28.dp, bottom = 150.dp)
                         .width(380.dp)
                         .heightIn(max = maxHeight * 0.66f)
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(Mui.Panel.copy(alpha = 0.96f))
+                        .skinPanel(RoundedCornerShape(18.dp), fill = Mui.Panel.copy(alpha = 0.96f), border = null, kind = SkinPanelKind.OVER_VIDEO)
                         .then(keys)
                         .padding(horizontal = 10.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),

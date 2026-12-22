@@ -108,6 +108,7 @@ import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.data.remote.supabase.AvatarRepository
 import com.nuvio.tv.data.simkl.SimklRewatchConsentRepository
 import com.nuvio.tv.domain.model.AppFont
+import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.AuthState
@@ -165,17 +166,12 @@ import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
 import com.nuvio.tv.livetv.calendar.start
 import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
-import androidx.compose.material.icons.filled.Movie
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.mediaextras.rememberMediaAccess
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.findRootCoordinates
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.colorResource
 import com.nuvio.tv.ui.components.StartupSplashScreen
 import androidx.core.view.doOnAttach
 import androidx.lifecycle.Lifecycle
-import kotlin.math.roundToInt
 
 val LocalSidebarExpanded = compositionLocalOf { false }
 val LocalRootContentInset = compositionLocalOf { 0.dp }
@@ -258,6 +254,7 @@ private data class MainUiPrefs(
     val fastHorizontalNavigationEnabled: Boolean = false,
     val composeHighlighterEnabled: Boolean = false,
     val settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
+    val launcherSkin: AppSkin = AppSkin.CLASSIC, val settingsSkin: AppSkin = AppSkin.CLASSIC,
     val cardDepthStyle: CardDepthStyle = CardDepthStyle(),
     val landscapePosterMode: Boolean = false,
     val alwaysBackdropWithLogo: Boolean = false
@@ -654,14 +651,15 @@ open class MainActivity : ComponentActivity() {
                     layoutPreferenceDataStore.smoothBringIntoViewEnabled,
                     layoutPreferenceDataStore.fastHorizontalNavigationEnabled,
                     layoutPreferenceDataStore.composeHighlighterEnabled,
-                    themeDataStore.settingsUiStyle,
-                ) { addonSetupSkipped, smoothBringIntoView, fastHorizontalNav, composeHighlighter, settingsUiStyle ->
+                    combine(themeDataStore.settingsUiStyle, themeDataStore.skins, ::Pair),
+                ) { addonSetupSkipped, smoothBringIntoView, fastHorizontalNav, composeHighlighter, (settingsUiStyle, skins) ->
                     MainUiPrefs(
                         addonSetupSkipped = addonSetupSkipped,
                         smoothBringIntoViewEnabled = smoothBringIntoView,
                         fastHorizontalNavigationEnabled = fastHorizontalNav,
                         composeHighlighterEnabled = composeHighlighter,
                         settingsUiStyle = settingsUiStyle,
+                        launcherSkin = skins.first, settingsSkin = skins.second,
                     )
                 }
                 val landscapePrefsFlow = combine(
@@ -688,6 +686,7 @@ open class MainActivity : ComponentActivity() {
                         fastHorizontalNavigationEnabled = extraPrefs.fastHorizontalNavigationEnabled,
                         composeHighlighterEnabled = extraPrefs.composeHighlighterEnabled,
                         settingsUiStyle = extraPrefs.settingsUiStyle,
+                        launcherSkin = extraPrefs.launcherSkin, settingsSkin = extraPrefs.settingsSkin,
                         cardDepthStyle = cardDepthStyle,
                         landscapePosterMode = landscapePosterMode,
                         alwaysBackdropWithLogo = alwaysBackdropWithLogo
@@ -711,7 +710,7 @@ open class MainActivity : ComponentActivity() {
                 appFont = mainUiPrefs.font,
                 amoledMode = mainUiPrefs.amoledMode,
                 amoledSurfacesMode = mainUiPrefs.amoledSurfacesMode,
-                settingsUiStyle = mainUiPrefs.settingsUiStyle
+                settingsUiStyle = mainUiPrefs.settingsUiStyle, launcherSkin = mainUiPrefs.launcherSkin, settingsSkin = mainUiPrefs.settingsSkin
             ) {
                 val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
                 val bringIntoViewSpec = if (mainUiPrefs.smoothBringIntoViewEnabled) {
@@ -951,7 +950,8 @@ open class MainActivity : ComponentActivity() {
                     val sidebarCollapsed = mainUiPrefs.sidebarCollapsed
                     val modernSidebarEnabled = mainUiPrefs.modernSidebarEnabled
                     val modernSidebarBlurEnabled =
-                        mainUiPrefs.modernSidebarBlurPref && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && // Glass: no live blur
+                            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
                     val hideBuiltInHeadersForFloatingPill = modernSidebarEnabled && !sidebarCollapsed
 
                     // "Open the App On": that page is the first screen, in place of

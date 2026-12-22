@@ -37,6 +37,7 @@ jobs:
         run: |
           python3 scripts/check_hardcoded.py
           PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded
+          python3 scripts/gen_theme_surfaces.py --check
 
       # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
       - name: Set up the Android build

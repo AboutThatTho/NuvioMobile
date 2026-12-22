@@ -88,6 +88,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -179,7 +181,7 @@ internal fun AskCard(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(NuvioTheme.radii.md),
     fill: Color = Color.Transparent,
-    focusedFill: Color = fill,
+    focusedFill: Color = skinFocusFill(fill),
     onLongClick: (() -> Unit)? = null,
     onFocused: () -> Unit = {},
     content: @Composable () -> Unit
@@ -198,7 +200,7 @@ internal fun AskCard(
             focusedContentColor = NuvioTheme.colors.TextPrimary
         ),
         border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) { content() }
 }
@@ -510,7 +512,7 @@ private fun StarterCard(starter: AskStarter, onClick: () -> Unit, onFocused: () 
         modifier = modifier.aspectRatio(16f / 9f),
         shape = shape,
         fill = NuvioTheme.colors.BackgroundCard,
-        focusedFill = NuvioTheme.colors.BackgroundCard
+        focusedFill = skinFocusFill(NuvioTheme.colors.BackgroundCard)
     ) {
         Box(Modifier.fillMaxSize().clip(shape)) {
             starter.meta?.background?.let {
@@ -545,7 +547,7 @@ private fun AskedCard(item: AskAsked, onClick: () -> Unit, onLongClick: () -> Un
         modifier = modifier.aspectRatio(16f / 9f),
         shape = shape,
         fill = NuvioTheme.colors.BackgroundCard,
-        focusedFill = NuvioTheme.colors.BackgroundCard
+        focusedFill = skinFocusFill(NuvioTheme.colors.BackgroundCard)
     ) {
         Box(Modifier.fillMaxSize().clip(shape)) {
             Row(Modifier.fillMaxSize()) {

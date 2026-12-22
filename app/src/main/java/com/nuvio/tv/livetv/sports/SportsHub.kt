@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import com.nuvio.tv.livetv.ondemand.query
@@ -816,7 +817,7 @@ private fun LeaguesBar(line: String, modifier: Modifier = Modifier, onClick: () 
             .fillMaxWidth()
             .clip(SportsLook.SmallShape)
             .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else NuvioColors.TextPrimary.copy(alpha = 0.05f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)), SportsLook.SmallShape)
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)), SportsLook.SmallShape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .height(SportsSpace.Control)

@@ -11,6 +11,9 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.towardEnd
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
@@ -104,8 +107,11 @@ internal fun VideoZoomDialog(
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(520.dp)
-                        .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
-                        .background(NuvioTheme.colors.BackgroundElevated)
+                        .skinPanel(
+                            RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg),
+                            border = null,
+                            kind = SkinPanelKind.OVER_VIDEO
+                        )
                         .padding(NuvioTheme.spacing.xl),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 ) {
@@ -174,7 +180,7 @@ internal fun VideoZoomDialog(
                         ),
                         border = CardDefaults.border(
                             focusedBorder = androidx.tv.material3.Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                border = skinControlRing(NuvioTheme.spacing.xxs),
                                 shape = RoundedCornerShape(NuvioTheme.radii.xl),
                             ),
                         ),

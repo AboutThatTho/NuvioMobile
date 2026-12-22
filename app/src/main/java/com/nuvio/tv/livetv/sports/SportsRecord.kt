@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.background
@@ -152,8 +154,8 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
         Modifier
             .fillMaxWidth()
             .clip(SportsLook.SmallShape)
-            .background(NuvioColors.TextPrimary.copy(alpha = 0.05f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
+            .background(NuvioColors.TextPrimary.copy(alpha = 0.05f).let { if (focused) skinFocusFill(it) else it })
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false

@@ -1,8 +1,8 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
 import android.view.KeyEvent as AndroidKeyEvent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -83,7 +83,7 @@ internal fun ManageListsDialog(
         Box(
             modifier = Modifier
                 .width(620.dp)
-                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(NuvioTheme.radii.xl))
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), border = null)
                 .padding(NuvioTheme.spacing.xl)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {

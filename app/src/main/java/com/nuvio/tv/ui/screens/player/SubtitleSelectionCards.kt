@@ -95,7 +95,7 @@ internal fun SubtitleLanguageCard(
             },
         colors = overlayCardColors(selected = isSelected),
         shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        border = overlayCardBorder(),
+        border = overlayCardBorder(selected = isSelected),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
@@ -191,7 +191,7 @@ internal fun SubtitleOptionCard(
             },
         colors = overlayCardColors(selected = item.isSelected),
         shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        border = overlayCardBorder(),
+        border = overlayCardBorder(selected = item.isSelected),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(

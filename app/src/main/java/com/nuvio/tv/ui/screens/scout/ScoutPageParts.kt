@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.BringIntoViewSpec
@@ -130,7 +131,7 @@ internal fun ScoutWord(
             focusedContainerColor = NuvioTheme.colors.Secondary
         ),
         border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) {
         Column(
@@ -241,7 +242,7 @@ private fun ScoutTab(item: ScoutTabItem, modifier: Modifier, onFocused: () -> Un
             focusedContainerColor = accent
         ),
         border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) {
         Text(
@@ -369,7 +370,7 @@ internal fun ScoutOptionRow(
             focusedContainerColor = NuvioTheme.colors.Secondary
         ),
         border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) {
         Row(

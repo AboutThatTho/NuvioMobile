@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.border
@@ -192,9 +194,9 @@ internal fun RegionButton(choice: String, modifier: Modifier = Modifier, onClick
         (ChannelRegions.shortNameRes(choice)?.let { stringResource(it) } ?: ChannelRegions.shortName(choice)) + "  ▾",
         modifier = modifier
             .clip(shape)
-            .background(if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.14f) else SportsLook.Card)
+            .background((if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.14f) else SportsLook.Card).let { if (focused) skinFocusFill(it) else it })
             .border(
-                if (focused) NuvioTheme.focusRing.border(2.dp)
+                if (focused) skinControlRing(2.dp)
                 else androidx.compose.foundation.BorderStroke(1.dp, if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.35f) else SportsLook.Border),
                 shape
             )

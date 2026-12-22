@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.ui
 
 
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -3033,8 +3034,7 @@ private fun LiveTvGuideScreenBody(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(top = 24.dp, end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp))
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(NuvioTheme.colors.BackgroundElevated)
+                    .skinPanel(RoundedCornerShape(10.dp), border = null, kind = com.nuvio.tv.ui.components.SkinPanelKind.OVER_VIDEO)
                     .padding(horizontal = 22.dp, vertical = 10.dp)
             ) {
                 LiveText(numberBuffer, size = 34.sp, weight = FontWeight.Bold)

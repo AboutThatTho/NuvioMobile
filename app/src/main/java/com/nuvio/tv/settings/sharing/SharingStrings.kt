@@ -146,6 +146,8 @@ internal object SharingStrings {
         "shared:livetv_app_icon/launcher_follows_icon_color" to R.string.sharing_f_shared_livetv_app_icon_launcher_colour,
         "shared:app_locale/locale_tag" to R.string.sharing_f_shared_app_locale_locale_tag,
         "profile:theme_settings/selected_font" to R.string.sharing_f_profile_theme_settings_selected_font,
+        "profile:theme_settings/launcher_skin" to R.string.sharing_f_profile_theme_settings_launcher_skin,
+        "profile:theme_settings/settings_skin" to R.string.sharing_f_profile_theme_settings_settings_skin,
         "profile:theme_settings/settings_ui_style" to R.string.sharing_f_profile_theme_settings_settings_ui_style,
         "live/auto_backup_channel" to R.string.sharing_f_live_auto_backup_channel,
         "live/auto_play_last" to R.string.sharing_f_live_auto_play_last,

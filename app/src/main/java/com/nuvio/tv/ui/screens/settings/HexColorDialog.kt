@@ -107,7 +107,7 @@ internal fun HexColorEditor(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(NuvioTheme.colors.Background, RoundedCornerShape(12.dp))
+                .background(NuvioTheme.colors.Inset, RoundedCornerShape(12.dp))
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)

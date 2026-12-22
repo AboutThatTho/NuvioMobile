@@ -6,6 +6,7 @@ import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.domain.model.AppIconOption
+import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CosmeticEntitlements
 import com.nuvio.tv.domain.model.CustomThemeColors
@@ -26,6 +27,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class ThemeSettingsUiState(
+    val launcherSkin: AppSkin = AppSkin.CLASSIC,
+    val settingsSkin: AppSkin = AppSkin.CLASSIC,
     val themesLoaded: Boolean = false,
     val selectedTheme: AppTheme = AppTheme.WHITE,
     val customThemeColors: CustomThemeColors = CustomThemeColors.solid(CustomThemeColors.Default.second),
@@ -40,6 +43,8 @@ data class ThemeSettingsUiState(
 )
 
 sealed class ThemeSettingsEvent {
+    data class SelectLauncherSkin(val skin: AppSkin) : ThemeSettingsEvent()
+    data class SelectSettingsSkin(val skin: AppSkin) : ThemeSettingsEvent()
     data class SelectTheme(val theme: AppTheme) : ThemeSettingsEvent()
     data class SaveCustomTheme(val colors: CustomThemeColors) : ThemeSettingsEvent()
     data class SelectFont(val font: AppFont) : ThemeSettingsEvent()
@@ -69,6 +74,11 @@ class ThemeSettingsViewModel @Inject constructor(
     }
 
     init {
+        viewModelScope.launch {
+            themeDataStore.skins.collectLatest { (launcher, settings) ->
+                _uiState.update { it.copy(launcherSkin = launcher, settingsSkin = settings) }
+            }
+        }
         viewModelScope.launch {
             combine(
                 themeDataStore.themeSelection,
@@ -141,6 +151,10 @@ class ThemeSettingsViewModel @Inject constructor(
 
     fun onEvent(event: ThemeSettingsEvent) {
         when (event) {
+            is ThemeSettingsEvent.SelectLauncherSkin ->
+                viewModelScope.launch { themeDataStore.setLauncherSkin(event.skin) }
+            is ThemeSettingsEvent.SelectSettingsSkin ->
+                viewModelScope.launch { themeDataStore.setSettingsSkin(event.skin) }
             is ThemeSettingsEvent.SelectTheme -> selectTheme(event.theme)
             is ThemeSettingsEvent.SaveCustomTheme -> saveCustomTheme(event.colors)
             is ThemeSettingsEvent.SelectFont -> selectFont(event.font)

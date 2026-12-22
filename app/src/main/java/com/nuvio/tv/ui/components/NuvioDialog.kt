@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextAlign
@@ -63,12 +64,6 @@ fun NuvioDialog(
     var isReady by remember { mutableStateOf(!suppressFirstKeyUp) }
     val maxDialogHeight = (LocalConfiguration.current.screenHeightDp.dp - NuvioTheme.spacing.xxxl).coerceAtLeast(320.dp)
     val containerShape = RoundedCornerShape(containerCornerRadius)
-    val backgroundModifier = if (containerBrush == null) {
-        Modifier.background(NuvioTheme.colors.BackgroundElevated, containerShape)
-    } else {
-        Modifier.background(containerBrush, containerShape)
-    }
-
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = usePlatformDefaultWidth)
@@ -83,12 +78,15 @@ fun NuvioDialog(
                     else Modifier.widthIn(min = 280.dp, max = 460.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)
                 )
                 .heightIn(max = maxDialogHeight)
-                .clip(containerShape)
-                .then(backgroundModifier)
-                .border(
-                    containerBorderWidth,
-                    containerBorderColor ?: NuvioTheme.colors.Border,
-                    containerShape
+                .then(
+                    if (containerBrush == null && containerBorderColor == null) {
+                        Modifier.skinPanel(containerShape, borderWidth = containerBorderWidth)
+                    } else {
+                        Modifier
+                            .clip(containerShape)
+                            .background(containerBrush ?: SolidColor(NuvioTheme.colors.BackgroundElevated), containerShape)
+                            .border(containerBorderWidth, containerBorderColor ?: NuvioTheme.colors.Border, containerShape)
+                    }
                 )
                 .onPreviewKeyEvent { event ->
                     val native = event.nativeKeyEvent

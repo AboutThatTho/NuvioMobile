@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.AppColors
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
@@ -72,6 +73,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.scale
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -454,7 +456,7 @@ internal fun liveCellColors(focused: Boolean, idle: Color, idleText: Color = Nuv
     if (!focused) return LiveCellColors(idle, Color.Transparent, idleText)
     // Focus is always the ring (with the theme's soft focus tint behind it); a solid
     // accent fill means "selected" and is never used for focus.
-    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
+    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRim ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
 }
 
 
@@ -671,7 +673,7 @@ internal fun Modifier.muiRowFocus(focused: Boolean, shape: androidx.compose.ui.g
     this.clip(shape)
         .background(if (focused) NuvioTheme.colors.FocusBackground else idle, shape)
         .border(
-            if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent),
+            if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent),
             shape
         )
 
@@ -724,9 +726,7 @@ internal fun LiveDialog(
                 }
                 .widthIn(min = minWidth, max = width)
                 .heightIn(max = 620.dp)
-                .clip(shape)
-                .background(NuvioTheme.colors.BackgroundElevated, shape)
-                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, shape)
+                .skinPanel(shape)
                 .padding(pad)
         ) {
             content()

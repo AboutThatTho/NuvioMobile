@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -409,7 +410,7 @@ private fun ScoutGenreRow(name: String, share: Float, strongest: Boolean, onClic
         scale = CardDefaults.scale(focusedScale = 1f),
         colors = CardDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = NuvioTheme.colors.Secondary.copy(alpha = .2f)),
         border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) {
         ScoutBarLine(name, share, strongest, Modifier.padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xxs))

@@ -201,6 +201,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_start_up_report, R.string.iptv_settings_what_live_tv_did_while_loading_this_time)
     }
     group(SettingsCategory.APPEARANCE) {
+        row(R.string.appearance_launcher_theme, R.string.appearance_launcher_theme_subtitle)
+        row(R.string.appearance_settings_theme, R.string.appearance_settings_theme_subtitle)
         row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)
         row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle)
         row(R.string.appearance_font, R.string.appearance_font_subtitle)

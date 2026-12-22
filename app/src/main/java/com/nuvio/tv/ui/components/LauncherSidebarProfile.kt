@@ -33,12 +33,13 @@ fun BoxScope.LauncherRailProfileAvatar(
     avatarImageUrl: String?,
     itemWidth: Dp,
     itemHeight: Dp,
+    startOffset: Dp = NuvioTheme.spacing.md,
 ) {
     Box(
         modifier = Modifier
             .align(Alignment.TopStart)
             .padding(top = 30.dp)
-            .offset(x = NuvioTheme.spacing.md)
+            .offset(x = startOffset)
             .width(itemWidth)
             .height(itemHeight)
             .focusProperties { canFocus = false }

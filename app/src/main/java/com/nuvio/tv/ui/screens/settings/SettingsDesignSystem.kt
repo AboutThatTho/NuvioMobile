@@ -98,6 +98,8 @@ import com.nuvio.tv.ui.components.FocusMarqueeText
 import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioRadii
@@ -140,7 +142,13 @@ internal fun isFlatSettingsStyle(): Boolean = NuvioTheme.settingsUiStyle != Sett
 
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
-internal fun settingsFocusFillColor(): Color = NuvioTheme.colors.TextPrimary.copy(alpha = 0.1f)
+internal fun settingsFocusFillColor(): Color =
+    if (NuvioTheme.skin.softRows) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.TextPrimary.copy(alpha = 0.1f)
+
+/** Rows light up in a fill with no ring: the flat settings styles, and themes that draw every row so. */
+@Composable
+@androidx.compose.runtime.ReadOnlyComposable
+internal fun settingsRowsAreSoft(): Boolean = isFlatSettingsStyle() || NuvioTheme.skin.softRows
 
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
@@ -153,7 +161,7 @@ internal fun settingsHeaderInset(): Dp = when (NuvioTheme.settingsUiStyle) {
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
 internal fun settingsRowShape(): RoundedCornerShape = when (NuvioTheme.settingsUiStyle) {
-    SettingsUiStyle.CLASSIC -> RoundedCornerShape(SettingsPillRadius)
+    SettingsUiStyle.CLASSIC -> if (NuvioTheme.skin.softRows) SettingsHorizonGroupShape else RoundedCornerShape(SettingsPillRadius)
     SettingsUiStyle.ZEN -> SettingsZenRowShape
     SettingsUiStyle.HORIZON -> SettingsHorizonRowShape
 }
@@ -164,15 +172,15 @@ internal fun settingsTallRowShape(): RoundedCornerShape =
     if (isFlatSettingsStyle()) settingsRowShape() else RoundedCornerShape(SettingsSecondaryCardRadius)
 
 @Composable
-internal fun settingsRowColors(): CardColors = if (isFlatSettingsStyle()) {
+internal fun settingsRowColors(): CardColors = if (settingsRowsAreSoft()) {
     CardDefaults.colors(
         containerColor = Color.Transparent,
         focusedContainerColor = settingsFocusFillColor()
     )
 } else {
     CardDefaults.colors(
-        containerColor = NuvioTheme.colors.Background,
-        focusedContainerColor = NuvioTheme.colors.Background
+        containerColor = NuvioTheme.colors.Inset,
+        focusedContainerColor = NuvioTheme.colors.Inset
     )
 }
 
@@ -180,7 +188,7 @@ internal fun settingsRowColors(): CardColors = if (isFlatSettingsStyle()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (isFlatSettingsStyle() || com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
+): CardBorder = if (settingsRowsAreSoft() || com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
 } else {
     CardDefaults.border(
@@ -260,13 +268,7 @@ internal fun SettingsBrandPanel(
 
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(SettingsContainerRadius))
-            .background(NuvioTheme.colors.BackgroundElevated)
-            .border(
-                width = NuvioTheme.spacing.hairline,
-                color = NuvioTheme.colors.Border,
-                shape = RoundedCornerShape(SettingsContainerRadius)
-            )
+            .skinPanel(RoundedCornerShape(SettingsContainerRadius), kind = SkinPanelKind.IN_PAGE)
             .padding(26.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.Start
@@ -348,13 +350,7 @@ internal fun SettingsWorkspaceSurface(
     } else {
         Box(
             modifier = modifier
-                .clip(RoundedCornerShape(SettingsContainerRadius))
-                .background(NuvioTheme.colors.BackgroundElevated)
-                .border(
-                    width = NuvioTheme.spacing.hairline,
-                    color = NuvioTheme.colors.Border,
-                    shape = RoundedCornerShape(SettingsContainerRadius)
-                )
+                .skinPanel(RoundedCornerShape(SettingsContainerRadius), kind = SkinPanelKind.IN_PAGE)
                 .padding(20.dp),
             content = content
         )
@@ -375,6 +371,7 @@ internal fun SettingsRailButton(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val zen = isFlatSettingsStyle()
+    val soft = settingsRowsAreSoft()
     val railShape = if (zen) SettingsZenRowShape else RoundedCornerShape(SettingsPillRadius)
     val appliedModifier = if (focusRequester != null) {
         modifier.focusRequester(focusRequester)
@@ -385,10 +382,11 @@ internal fun SettingsRailButton(
     // The highlight fades from one item to the next, as in the side menu, rather than jumping.
     val containerColor by animateColorAsState(
         targetValue = when {
-            isFocused -> if (zen) settingsFocusFillColor() else NuvioTheme.colors.BackgroundCard
+            isFocused -> if (soft) settingsFocusFillColor() else NuvioTheme.colors.BackgroundCard
             zen -> Color.Transparent
             showSelected -> NuvioTheme.colors.BackgroundCard
-            else -> NuvioTheme.colors.Background
+            soft -> Color.Transparent
+            else -> NuvioTheme.colors.Inset
         },
         label = "settingsRailContainer" // theme-check: ok
     )
@@ -396,9 +394,9 @@ internal fun SettingsRailButton(
         targetValue = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
         label = "settingsRailContent" // theme-check: ok
     )
-    val focusBorderAlpha by animateFloatAsState(if (isFocused && !zen) 1f else 0f, label = "settingsRailFocusBorder") // theme-check: ok
+    val focusBorderAlpha by animateFloatAsState(if (isFocused && !soft) 1f else 0f, label = "settingsRailFocusBorder") // theme-check: ok
     val selectedBorderAlpha by animateFloatAsState(
-        if (showSelected && !isFocused && !zen) 1f else 0f,
+        if (showSelected && !isFocused && !soft) 1f else 0f,
         label = "settingsRailSelectedBorder" // theme-check: ok
     )
 
@@ -434,7 +432,7 @@ internal fun SettingsRailButton(
                 .heightIn(min = SettingsRailItemHeight),
             contentAlignment = Alignment.CenterStart
         ) {
-            if (!zen) {
+            if (!soft) {
                 Box(
                     Modifier.matchParentSize()
                         .graphicsLayer { alpha = selectedBorderAlpha }
@@ -1259,7 +1257,7 @@ internal fun SettingsChoiceChip(
     multiSelect: Boolean = false
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val zen = isFlatSettingsStyle()
+    val zen = settingsRowsAreSoft()
 
     Card(
         onClick = onClick,
@@ -1283,12 +1281,12 @@ internal fun SettingsChoiceChip(
                 zen && selected -> NuvioTheme.colors.Secondary.copy(alpha = 0.18f)
                 zen -> Color.Transparent
                 selected -> NuvioTheme.colors.FocusRing.copy(alpha = 0.2f)
-                else -> NuvioTheme.colors.Background
+                else -> NuvioTheme.colors.Inset
             },
             focusedContainerColor = when {
                 zen -> settingsFocusFillColor()
                 selected -> NuvioTheme.colors.FocusRing.copy(alpha = 0.2f)
-                else -> NuvioTheme.colors.Background
+                else -> NuvioTheme.colors.Inset
             }
         ),
         border = if (zen) {
@@ -1334,7 +1332,7 @@ internal fun SettingsTogglePill(
     enabled: Boolean
 ) {
     val alpha = if (enabled) 1f else 0.35f
-    val zen = isFlatSettingsStyle()
+    val zen = settingsRowsAreSoft()
     val trackColor = when {
         zen && checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.9f * alpha)
         checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.35f * alpha)

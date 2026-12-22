@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.view.KeyEvent as AndroidKeyEvent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -39,7 +38,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
@@ -52,6 +50,7 @@ import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 private enum class DrawerMode { MENU, APPS }
@@ -92,7 +91,7 @@ fun HomeSettingsDrawer(
         Box(
             modifier = modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.65f))
+                .background(Color.Black.copy(alpha = NuvioTheme.skin.drawerScrim))
                 // Home always means "go to the launcher's home page": close the panel, let the press through.
                 .onPreviewKeyEvent { event ->
                     // An app is being carried: the app list takes the keys (Back and OK drop it).
@@ -116,11 +115,11 @@ fun HomeSettingsDrawer(
                     // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
                     .width(440.dp)
                     .padding(24.dp)
+                    .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner))
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
-                // Nuvio's dialog surface (docs/THEME.md).
-                shape = RoundedCornerShape(NuvioTheme.radii.xl),
-                colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundElevated),
-                border = Border(BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border))
+                // Drawn by skinPanel: Nuvio's dialog surface (docs/THEME.md), or the theme's glass.
+                shape = androidx.compose.ui.graphics.RectangleShape,
+                colors = SurfaceDefaults.colors(containerColor = Color.Transparent)
             ) {
                 when (mode) {
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).

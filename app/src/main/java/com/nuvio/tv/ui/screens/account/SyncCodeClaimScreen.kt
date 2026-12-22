@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -61,10 +63,7 @@ fun SyncCodeClaimScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth(0.5f)
-                .background(
-                    color = NuvioTheme.colors.BackgroundElevated,
-                    shape = RoundedCornerShape(20.dp)
-                )
+                .skinPanel(RoundedCornerShape(20.dp), border = null, kind = SkinPanelKind.IN_PAGE)
                 .padding(NuvioTheme.spacing.xxl),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

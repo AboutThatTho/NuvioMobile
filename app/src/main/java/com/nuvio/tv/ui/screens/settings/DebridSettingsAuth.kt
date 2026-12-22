@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
 import android.widget.Toast
@@ -358,7 +360,7 @@ internal fun DebridApiKeyDialog(
                 .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
             colors = CardDefaults.colors(
                 containerColor = NuvioTheme.colors.BackgroundElevated,
-                focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+                focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
             ),
             border = CardDefaults.border(
                 border = Border(
@@ -366,7 +368,7 @@ internal fun DebridApiKeyDialog(
                     shape = RoundedCornerShape(10.dp)
                 ),
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = skinControlRing(NuvioTheme.spacing.xxs),
                     shape = RoundedCornerShape(10.dp)
                 )
             ),

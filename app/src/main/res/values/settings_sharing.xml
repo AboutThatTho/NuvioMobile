@@ -194,6 +194,8 @@
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">LAUNCHER Follows Icon Color</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
+    <string name="sharing_f_profile_theme_settings_launcher_skin">@string/appearance_launcher_theme</string>
+    <string name="sharing_f_profile_theme_settings_settings_skin">@string/appearance_settings_theme</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
     <string name="sharing_f_live_auto_backup_channel">Switch to a backup channel automatically</string>
     <string name="sharing_f_live_auto_play_last">Play last channel on start</string>

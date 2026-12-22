@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.account
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -64,7 +66,7 @@ internal fun InputField(
         modifier = modifier.mobileTap(onClick = { isEditing = true }),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.BackgroundCard
+            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundCard)
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(
@@ -72,7 +74,7 @@ internal fun InputField(
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             ),
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             )
         ),

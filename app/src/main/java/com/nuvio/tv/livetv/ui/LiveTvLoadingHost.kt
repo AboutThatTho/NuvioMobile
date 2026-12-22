@@ -37,6 +37,8 @@ import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.data.PlaybackMemory
 import com.nuvio.tv.livetv.data.PlaybackMemory.Destination
 import com.nuvio.tv.livetv.ondemand.OnDemandRepository
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.EntryPoint
@@ -188,7 +190,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                         modifier = Modifier
                             .padding(top = 28.dp, end = 32.dp)
                             .width(430.dp)
-                            .background(com.nuvio.tv.livetv.mui.Mui.Raised, RoundedCornerShape(16.dp))
+                            .skinPanel(RoundedCornerShape(16.dp), fill = com.nuvio.tv.livetv.mui.Mui.Raised, border = null, kind = SkinPanelKind.OVER_VIDEO)
                             .padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -214,7 +216,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                     notice?.text.orEmpty(),
                     modifier = Modifier
                         .padding(bottom = 64.dp, start = 48.dp, end = 48.dp)
-                        .background(com.nuvio.tv.livetv.mui.Mui.Raised, RoundedCornerShape(50))
+                        .skinPanel(RoundedCornerShape(50), fill = com.nuvio.tv.livetv.mui.Mui.Raised, border = null, kind = SkinPanelKind.OVER_VIDEO)
                         .padding(horizontal = 22.dp, vertical = 12.dp),
                     size = 16,
                     maxLines = 3
@@ -223,8 +225,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                 notice?.text.orEmpty(),
                 modifier = Modifier
                     .padding(bottom = 64.dp, start = 48.dp, end = 48.dp)
-                    .background(Color.Black.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
-                    .border(1.dp, NuvioTheme.colors.Border, RoundedCornerShape(14.dp))
+                    .skinPanel(RoundedCornerShape(14.dp), fill = Color.Black.copy(alpha = 0.85f), kind = SkinPanelKind.OVER_VIDEO)
                     .padding(horizontal = 18.dp, vertical = 10.dp),
                 color = Color.White,
                 size = 15.sp,

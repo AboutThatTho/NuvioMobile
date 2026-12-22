@@ -7,7 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -35,6 +33,9 @@ import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -62,11 +63,11 @@ fun DeadLinkOverlay(
         Column(
             modifier = Modifier
                 .width(420.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xE3191919))
-                .border(
-                    BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.16f)),
+                .skinPanel(
                     RoundedCornerShape(14.dp),
+                    fill = Color(0xE3191919),
+                    border = Color.White.copy(alpha = 0.16f),
+                    kind = SkinPanelKind.OVER_VIDEO,
                 )
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
@@ -121,7 +122,7 @@ private fun DeadLinkButton(
                 shape = CircleShape,
             ),
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = CircleShape,
             ),
         ),

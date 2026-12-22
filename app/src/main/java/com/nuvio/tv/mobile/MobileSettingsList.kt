@@ -51,7 +51,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
     LazyColumn(
         Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .background(NuvioTheme.colors.Page)
             .statusBarsPadding(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 24.dp),
     ) {

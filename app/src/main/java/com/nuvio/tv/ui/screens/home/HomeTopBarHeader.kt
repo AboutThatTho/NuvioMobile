@@ -73,6 +73,8 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import java.text.SimpleDateFormat
@@ -163,8 +165,7 @@ fun HomeTopBarHeader(
         Dialog(onDismissRequest = { showInputPicker = false }) {
             Column(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFF1E1E1E))
+                    .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl))
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -188,7 +189,7 @@ fun HomeTopBarHeader(
                             .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier),
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                         colors = ClickableSurfaceDefaults.colors(
-                            containerColor = Color.White.copy(alpha = 0.08f),
+                            containerColor = NuvioTheme.colors.BackgroundCard,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground
                         )
                     ) {
@@ -236,14 +237,14 @@ fun HomeTopBarHeader(
                     .then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier),
                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                 colors = ClickableSurfaceDefaults.colors(
-                    containerColor = Color.Black.copy(alpha = 0.35f),
+                    containerColor = NuvioTheme.skin.overlayButton,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     pressedContainerColor = NuvioTheme.colors.FocusBackground
                 ),
                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                 border = ClickableSurfaceDefaults.border(
                     border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                    focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                    focusedBorder = Border(skinControlRing(2.dp))
                 )
             ) {
                 Box(
@@ -275,14 +276,14 @@ fun HomeTopBarHeader(
                 modifier = Modifier.size(36.dp),
                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                 colors = ClickableSurfaceDefaults.colors(
-                    containerColor = Color.Black.copy(alpha = 0.35f),
+                    containerColor = NuvioTheme.skin.overlayButton,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     pressedContainerColor = NuvioTheme.colors.FocusBackground
                 ),
                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                 border = ClickableSurfaceDefaults.border(
                     border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                    focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                    focusedBorder = Border(skinControlRing(2.dp))
                 )
             ) {
                 Box(
@@ -307,14 +308,14 @@ fun HomeTopBarHeader(
                 .wrapContentWidth(),
             shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
             colors = ClickableSurfaceDefaults.colors(
-                containerColor = Color.Black.copy(alpha = 0.35f),
+                containerColor = NuvioTheme.skin.overlayButton,
                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     pressedContainerColor = NuvioTheme.colors.FocusBackground
             ),
             scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
             border = ClickableSurfaceDefaults.border(
                 border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                focusedBorder = Border(skinControlRing(2.dp))
             )
         ) {
             Row(
@@ -360,14 +361,14 @@ fun HomeTopBarHeader(
             modifier = Modifier.size(36.dp),
             shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
             colors = ClickableSurfaceDefaults.colors(
-                containerColor = Color.Black.copy(alpha = 0.35f),
+                containerColor = NuvioTheme.skin.overlayButton,
                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     pressedContainerColor = NuvioTheme.colors.FocusBackground
             ),
             scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
             border = ClickableSurfaceDefaults.border(
                 border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                focusedBorder = Border(skinControlRing(2.dp))
             )
         ) {
             Box(

@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.background
@@ -100,11 +102,11 @@ internal fun LeagueChip(league: League?, label: String, selected: Boolean, modif
             .background(
                 when {
                     selected -> NuvioTheme.colors.Secondary
-                    focused -> SportsLook.CardRaised
+                    focused -> skinFocusFill(SportsLook.CardRaised)
                     else -> SportsLook.Card
                 }
             )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
+            .border(if (focused) skinControlRing(2.dp, filled = selected) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = if (league != null) 5.dp else 12.dp, end = 12.dp),

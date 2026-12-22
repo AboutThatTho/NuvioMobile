@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -143,7 +145,7 @@ fun MobileScaffold(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .background(NuvioTheme.colors.BackgroundElevated)
+                    .skinPanel(androidx.compose.ui.graphics.RectangleShape, border = null, kind = SkinPanelKind.IN_PAGE)
                     .navigationBarsPadding(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
@@ -241,7 +243,7 @@ private fun MobileMoreSheet(pages: List<DrawerItem>, selectedRoute: String?, onS
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(NuvioTheme.colors.BackgroundElevated, androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+                .skinPanel(androidx.compose.foundation.shape.RoundedCornerShape(20.dp), border = null)
                 .padding(vertical = 8.dp)
                 .androidx_verticalScroll(),
         ) {

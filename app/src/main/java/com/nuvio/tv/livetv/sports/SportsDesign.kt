@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.AppColors
 import com.nuvio.tv.livetv.ui.muiRowFocus
 import androidx.compose.animation.animateContentSize
@@ -83,6 +85,7 @@ import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.sports.probe.SportsProbeResult
 import com.nuvio.tv.livetv.sports.probe.SportsProbeStatusLine
 import com.nuvio.tv.livetv.sports.probe.sportsRowQuality
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -913,9 +916,9 @@ internal fun SportsAction(
         Row(
             modifier
                 .clip(shape)
-                .background(if (selected) NuvioTheme.colors.Secondary else SportsLook.Card)
+                .background(if (selected) NuvioTheme.colors.Secondary else if (focused) skinFocusFill(SportsLook.Card) else SportsLook.Card)
                 .border(
-                    if (focused) NuvioTheme.focusRing.border(2.dp)
+                    if (focused) skinControlRing(2.dp, filled = selected)
                     else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary else SportsLook.Border),
                     shape
                 )
@@ -934,9 +937,9 @@ internal fun SportsAction(
         text,
         modifier = modifier
             .clip(shape)
-            .background(if (selected) NuvioTheme.colors.Secondary else SportsLook.Card)
+            .background(if (selected) NuvioTheme.colors.Secondary else if (focused) skinFocusFill(SportsLook.Card) else SportsLook.Card)
             .border(
-                if (focused) NuvioTheme.focusRing.border(2.dp)
+                if (focused) skinControlRing(2.dp, filled = selected)
                 else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary else SportsLook.Border),
                 shape
             )
@@ -998,9 +1001,7 @@ internal fun SportsDialog(
                 .widthIn(min = 320.dp, max = width)
                 .heightIn(max = 620.dp)
                 // Nuvio's dialog frame (docs/THEME.md); the game's team colours stay in [header].
-                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                .background(NuvioTheme.colors.BackgroundElevated)
-                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(NuvioTheme.radii.xl))
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl))
         ) {
             header?.invoke()
             Column(Modifier.padding(NuvioTheme.spacing.xl)) { content() }

@@ -58,6 +58,8 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -375,7 +377,7 @@ internal fun MuiPlayer(
             // Floating panel: the same 24 gap on the left, right and bottom, wider and a little shorter.
             "panel" -> if (barVisible) Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp)
-                    .clip(RoundedCornerShape(26.dp)).background(Mui.Bg.copy(alpha = 0.95f)).padding(start = 32.dp, end = 32.dp, top = 28.dp, bottom = 24.dp)
+                    .skinPanel(RoundedCornerShape(26.dp), fill = Mui.Bg.copy(alpha = 0.95f), border = null, kind = SkinPanelKind.OVER_VIDEO).padding(start = 32.dp, end = 32.dp, top = 28.dp, bottom = 24.dp)
             ) { body() }
             "full" -> if (barVisible) Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Mui.Bg.copy(alpha = 0.96f))

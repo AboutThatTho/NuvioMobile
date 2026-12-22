@@ -26,6 +26,7 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
@@ -111,7 +112,9 @@ fun NuvioMenuRow(
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
-            contentColor = NuvioTheme.colors.TextPrimary
+            contentColor = NuvioTheme.colors.TextPrimary,
+            focusedContainerColor = skinFocusFill(NuvioButtonColors.focusedContainer),
+            focusedContentColor = if (NuvioTheme.skin.softRows) NuvioTheme.colors.TextPrimary else NuvioButtonColors.focusedContent
         )
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

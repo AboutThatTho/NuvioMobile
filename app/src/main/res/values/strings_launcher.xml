@@ -564,4 +564,14 @@
     <string name="performance_mode_automatic_off">Automatic (Off)</string>
     <string name="performance_mode_on">On</string>
     <string name="performance_mode_off">Off</string>
+
+    <!-- Themes: how menus, buttons and panels are drawn. Picked apart for the launcher and for Settings. -->
+    <string name="appearance_launcher_theme">Launcher Theme</string>
+    <string name="appearance_launcher_theme_subtitle">How menus, buttons and panels look everywhere but Settings</string>
+    <string name="appearance_settings_theme">Settings Theme</string>
+    <string name="appearance_settings_theme_subtitle">How the settings screens and their menus look</string>
+    <string name="theme_classic">Classic</string>
+    <string name="theme_classic_desc">Solid dark panels with a colored focus ring</string>
+    <string name="theme_glass">Glass</string>
+    <string name="theme_glass_desc">Frosted, see-through panels with soft highlights</string>
 </resources>

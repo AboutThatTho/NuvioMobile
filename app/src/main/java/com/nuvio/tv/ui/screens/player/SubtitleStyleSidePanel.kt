@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.keepLtr
 
@@ -109,8 +111,7 @@ internal fun SubtitleStyleSidePanel(
         modifier = modifier
             .width(760.dp)
             .height(330.dp)
-            .clip(RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp))
-            .background(Color(0xFF101010))
+            .skinPanel(RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp), fill = Color(0xFF101010), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, top = 22.dp, bottom = 10.dp)
     ) {
         Box(

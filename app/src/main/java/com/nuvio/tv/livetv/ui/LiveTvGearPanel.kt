@@ -1,11 +1,13 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
@@ -199,7 +201,7 @@ internal fun GearPanel(
                     .align(Alignment.CenterEnd)
                     .fillMaxHeight()
                     .width(470.dp)
-                    .background(muiSheetColor(background))
+                    .then(if (NuvioTheme.skin.panel == null) Modifier.background(muiSheetColor(background)) else Modifier.skinPanel(RectangleShape, kind = SkinPanelKind.OVER_VIDEO))
                     .padding(horizontal = 20.dp, vertical = 26.dp)
                     .verticalScroll(rememberScrollState())
             } else Modifier

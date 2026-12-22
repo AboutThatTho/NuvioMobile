@@ -78,6 +78,8 @@ import com.nuvio.tv.ui.components.LauncherPillProfileAvatar
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
 import dev.chrisbanes.haze.HazeState
@@ -726,18 +728,22 @@ private fun CollapsedSidebarPill(
         Box(
             modifier = Modifier
                 .height(NuvioTheme.sizes.player.control)
-                .clip(pillShape)
                 .then(
-                    if (blurEnabled && hazeState != null) {
-                        Modifier.hazeEffect(state = hazeState) {
-                            blurRadius = 24.dp
-                            inputScale = HazeInputScale.Fixed(0.66f)
-                        }
-                    } else {
-                        Modifier
-                    }
+                    if (NuvioTheme.skin.panel != null) Modifier.skinPanel(pillShape, kind = SkinPanelKind.RESTING)
+                    else Modifier
+                        .clip(pillShape)
+                        .then(
+                            if (blurEnabled && hazeState != null) {
+                                Modifier.hazeEffect(state = hazeState) {
+                                    blurRadius = 24.dp
+                                    inputScale = HazeInputScale.Fixed(0.66f)
+                                }
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .background(brush = pillBackgroundBrush, shape = pillShape)
                 )
-                .background(brush = pillBackgroundBrush, shape = pillShape)
         ) {
             Row(
                 modifier = Modifier

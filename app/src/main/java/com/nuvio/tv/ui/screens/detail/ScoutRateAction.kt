@@ -46,6 +46,7 @@ import com.nuvio.tv.domain.model.ScoutFeature
 import com.nuvio.tv.domain.model.ScoutRating
 import com.nuvio.tv.domain.model.ScoutTitle
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.scout.ScoutRateChip
 import com.nuvio.tv.ui.scout.ScoutRatingIcon
 import com.nuvio.tv.ui.scout.ScoutRatingViewModel
@@ -172,7 +173,7 @@ private fun ScoutRateButton(rating: ScoutRating?, focusRequester: FocusRequester
             focusedContentColor = NuvioTheme.colors.OnSecondary
         ),
         border = IconButtonDefaults.border(
-            focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = CircleShape)
+            focusedBorder = Border(border = skinControlRing(NuvioTheme.spacing.xxs), shape = CircleShape)
         ),
         shape = IconButtonDefaults.shape(shape = CircleShape)
     ) {

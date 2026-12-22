@@ -53,7 +53,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import android.widget.Toast
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -184,6 +183,20 @@ fun ThemeSettingsContent(
                 subtitle = stringResource(R.string.appearance_subtitle)
             )
 
+            SkinPickerGroup(
+                title = stringResource(R.string.appearance_launcher_theme),
+                subtitle = stringResource(R.string.appearance_launcher_theme_subtitle),
+                selected = uiState.launcherSkin,
+                onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectLauncherSkin(it)) }
+            )
+
+            SkinPickerGroup(
+                title = stringResource(R.string.appearance_settings_theme),
+                subtitle = stringResource(R.string.appearance_settings_theme_subtitle),
+                selected = uiState.settingsSkin,
+                onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(it)) }
+            )
+
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_color_theme),
@@ -276,8 +289,9 @@ fun ThemeSettingsContent(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         uiState.availableSettingsUiStyles.forEach { style ->
-                            SettingsStyleOptionCard(
-                                style = style,
+                            SettingsOptionCard(
+                                title = style.localizedName(),
+                                description = style.localizedDescription(),
                                 isSelected = style == uiState.settingsUiStyle,
                                 onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
                                 modifier = Modifier
@@ -296,8 +310,9 @@ fun ThemeSettingsContent(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     uiState.availableSettingsUiStyles.forEach { style ->
-                        SettingsStyleOptionCard(
-                            style = style,
+                        SettingsOptionCard(
+                            title = style.localizedName(),
+                            description = style.localizedDescription(),
                             isSelected = style == uiState.settingsUiStyle,
                             onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
                             modifier = Modifier
@@ -466,8 +481,8 @@ private fun ThemeSwatchChip(
                 }
             },
         colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
+            containerColor = NuvioTheme.colors.Inset,
+            focusedContainerColor = NuvioTheme.colors.Inset
         ),
         border = CardDefaults.border(
             border = Border.None,
@@ -514,83 +529,6 @@ private fun ThemeSwatchChip(
                 style = MaterialTheme.typography.labelMedium,
                 color = if (isFocused || isSelected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
                 maxLines = 1
-            )
-        }
-    }
-}
-
-@Composable
-private fun SettingsStyleOptionCard(
-    style: SettingsUiStyle,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    var isFocused by remember { mutableStateOf(false) }
-    val cardShape = RoundedCornerShape(18.dp)
-
-    Card(
-        onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .onFocusChanged { state ->
-                val nowFocused = state.isFocused
-                if (isFocused != nowFocused) {
-                    isFocused = nowFocused
-                }
-            }
-            .semantics {
-                role = Role.RadioButton
-                this.selected = isSelected
-            },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
-        ),
-        border = CardDefaults.border(
-            border = if (isSelected) Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
-                shape = cardShape
-            ) else Border.None,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = cardShape
-            )
-        ),
-        shape = CardDefaults.shape(cardShape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(NuvioTheme.spacing.md)
-        ) {
-            Box(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = style.localizedName(),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (isFocused || isSelected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-                    maxLines = 1,
-                    modifier = Modifier.align(Alignment.CenterStart)
-                )
-                if (isSelected) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = null,
-                        tint = NuvioTheme.colors.Secondary,
-                        modifier = Modifier
-                            .size(16.dp)
-                            .align(Alignment.CenterEnd)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
-
-            Text(
-                text = style.localizedDescription(),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextTertiary,
-                maxLines = 2
             )
         }
     }

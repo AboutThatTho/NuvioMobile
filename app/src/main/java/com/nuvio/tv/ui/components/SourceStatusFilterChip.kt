@@ -116,7 +116,7 @@ fun SourceStatusFilterChip(
                 border = if (isError) {
                     BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Error.copy(alpha = 0.8f))
                 } else {
-                    NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
+                    skinControlRing(NuvioTheme.spacing.xxs)
                 },
                 shape = RoundedCornerShape(20.dp)
             ),
@@ -128,7 +128,7 @@ fun SourceStatusFilterChip(
                 border = if (isError) {
                     BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Error.copy(alpha = 0.8f))
                 } else {
-                    NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
+                    skinControlRing(NuvioTheme.spacing.xxs)
                 },
                 shape = RoundedCornerShape(20.dp)
             )

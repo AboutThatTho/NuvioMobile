@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import com.nuvio.tv.ui.theme.SettingsTheme
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
@@ -159,6 +160,15 @@ private fun NavGraphBuilder.rootComposable(
             content(backStackEntry)
         }
     }
+}
+
+/** A page that belongs to Settings: drawn in the theme picked for Settings (docs/THEMES.md). */
+private fun NavGraphBuilder.settingsComposable(
+    route: String,
+    arguments: List<androidx.navigation.NamedNavArgument> = emptyList(),
+    content: @Composable (NavBackStackEntry) -> Unit
+) {
+    composable(route, arguments) { backStackEntry -> SettingsTheme { content(backStackEntry) } }
 }
 
 /**
@@ -917,7 +927,7 @@ private fun PlaybackNavHost(
             com.nuvio.tv.ui.screens.apps.AppsScreen()
         }
 
-        composable(Screen.RecordingSettings.route) {
+        settingsComposable(Screen.RecordingSettings.route) {
             com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = { navController.popBackStack() }) {
                 com.nuvio.tv.ui.screens.settings.RecordingSettingsScreen()
             }
@@ -1170,7 +1180,7 @@ private fun PlaybackNavHost(
 
         rootComposable(Screen.Settings.route) {
             // Fork: a profile the primary profile locked needs its PIN first (SettingsLockGate.kt).
-            com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = {
+            SettingsTheme { com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = {
                 if (!navController.popBackStack()) navController.navigate(Screen.Home.route)
             }) {
             SettingsScreen(
@@ -1198,7 +1208,7 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToWatchParty = { navController.navigate(Screen.WatchParty.createRoute()) }
             )
-            }
+            } }
         }
 
         composable(
@@ -1225,31 +1235,31 @@ private fun PlaybackNavHost(
             )
         }
 
-        composable(Screen.Tracking.route) {
+        settingsComposable(Screen.Tracking.route) {
             TrackingSettingsScreen(
                 onBackPress = { navController.popBackStack() }
             )
         }
 
-        composable(Screen.TmdbSettings.route) {
+        settingsComposable(Screen.TmdbSettings.route) {
             TmdbSettingsScreen(
                 onBackPress = { navController.popBackStack() }
             )
         }
 
-        composable(Screen.ThemeSettings.route) {
+        settingsComposable(Screen.ThemeSettings.route) {
             ThemeSettingsScreen(
                 onBackPress = { navController.popBackStack() }
             )
         }
 
-        composable(Screen.PlaybackSettings.route) {
+        settingsComposable(Screen.PlaybackSettings.route) {
             PlaybackSettingsScreen(
                 onBackPress = { navController.popBackStack() }
             )
         }
 
-        composable(Screen.About.route) {
+        settingsComposable(Screen.About.route) {
             AboutScreen(
                 onBackPress = { navController.popBackStack() },
                 onNavigateToSupportersContributors = {
@@ -1262,20 +1272,20 @@ private fun PlaybackNavHost(
         }
 
         if (AppFeaturePolicy.supportNuvioEnabled) {
-            composable(Screen.SupportersContributors.route) {
+            settingsComposable(Screen.SupportersContributors.route) {
                 SupportersContributorsScreen(
                     onBackPress = { navController.popBackStack() }
                 )
             }
         }
 
-        composable(Screen.LicensesAttributions.route) {
+        settingsComposable(Screen.LicensesAttributions.route) {
             LicensesAttributionsScreen(
                 onBackPress = { navController.popBackStack() }
             )
         }
 
-        composable(Screen.AddonManager.route) {
+        settingsComposable(Screen.AddonManager.route) {
             com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = { navController.popBackStack() }) {
             AddonManagerScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,
@@ -1284,13 +1294,13 @@ private fun PlaybackNavHost(
             }
         }
 
-        composable(Screen.CatalogOrder.route) {
+        settingsComposable(Screen.CatalogOrder.route) {
             CatalogOrderScreen(
                 onBackPress = { navController.popBackStack() }
             )
         }
 
-        composable(Screen.Collections.route) {
+        settingsComposable(Screen.Collections.route) {
             com.nuvio.tv.ui.screens.collection.CollectionManagementScreen(
                 onNavigateToEditor = { collectionId ->
                     navController.navigate(Screen.CollectionEditor.createRoute(collectionId))
@@ -1299,7 +1309,7 @@ private fun PlaybackNavHost(
             )
         }
 
-        composable(
+        settingsComposable(
             route = Screen.CollectionEditor.route,
             arguments = listOf(
                 navArgument("collectionId") {
@@ -1331,14 +1341,14 @@ private fun PlaybackNavHost(
         }
 
         if (AppFeaturePolicy.pluginsEnabled) {
-            composable(Screen.Plugins.route) {
+            settingsComposable(Screen.Plugins.route) {
                 PluginScreen(
                     onBackPress = { navController.popBackStack() }
                 )
             }
         }
 
-        composable(Screen.Account.route) {
+        settingsComposable(Screen.Account.route) {
             AuthQrSignInScreen(
                 onBackPress = { navController.popBackStack() }
             )
@@ -1356,7 +1366,7 @@ private fun PlaybackNavHost(
             )
         }
 
-        composable(Screen.LayoutSettings.route) {
+        settingsComposable(Screen.LayoutSettings.route) {
             LayoutSettingsScreen(
                 onBackPress = { navController.popBackStack() }
             )

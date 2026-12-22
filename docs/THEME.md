@@ -14,6 +14,8 @@ find the nearest upstream screen and match it.
 - No colour, size or font literals in a screen. A value the theme doesn't have goes into `ui/theme` with a name,
   or, for a single feature's palette, into that feature's named set (`SportsLook`, `GuideColors`, `OneTubeColors`)
   until Step 6 of `docs/CLEANUP_PLAN.md` folds those into the theme.
+- Dialogs, panels, menus and highlights are drawn by the shared pieces, so that they follow the theme the user picked
+  (Classic or Glass): `docs/THEMES.md`, checked by `scripts/gen_theme_surfaces.py`.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus
@@ -63,7 +65,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 
 ## 4. Focus (TV remote)
 
-- Everything that can take focus shows it, with the theme's focus ring (`NuvioTheme.focusRing`).
+- Everything that can take focus shows it: artwork with the theme's focus ring (`NuvioTheme.focusRing`), buttons and
+  rows with `skinControlRing` and `skinFocusFill` (the same ring in Classic, a lighter fill in Glass).
 - Request focus with `tryRequestFocus()` (`ui/util`), never `runCatching { requestFocus() }.isSuccess`.
 - No dead ends: every screen can be left with the D-pad and Back. Back returns focus to where it came from.
 

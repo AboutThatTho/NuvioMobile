@@ -108,6 +108,7 @@ fun NuvioTabSurface(
                 this.selected = selected
             },
         colors = if (restColor != null) NuvioTabDefaults.colors(selected, restColor) else NuvioTabDefaults.colors(selected),
+        border = ButtonDefaults.border(border = skinControlBorder(androidx.compose.foundation.shape.CircleShape)),
         contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
         scale = if (lift) ButtonDefaults.scale() else ButtonDefaults.scale(focusedScale = 1f),
         content = content
@@ -187,7 +188,7 @@ fun NuvioSubTab(text: String, selected: Boolean, onClick: () -> Unit, modifier: 
             .clip(shape)
             .background(if (focused) colors.FocusBackground else Color.Transparent)
             .border(
-                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
+                if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
                 shape
             )
             .onFocusChanged { focused = it.isFocused }

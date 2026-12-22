@@ -8,7 +8,7 @@ Settings › Advanced › Performance Mode: Automatic (default), On or Off. It b
 
 | What | While it is on |
 |---|---|
-| Effects | No side menu, stream list or Live TV panel blur, no expanding posters, no trailers on Home, no carousel motion, still loading placeholders |
+| Effects | No side menu, stream list, Live TV panel or Glass theme blur, no expanding posters, no trailers on Home, no carousel motion, still loading placeholders |
 | Home rows | 2 catalog rows loaded first instead of 4, 1 row ahead instead of 2; Modern rows start with 30 titles and open 30 more at their end (settled when Home is created) |
 | Backdrops | Loaded as if the screen were 960 px wide |
 | Live TV and Sports updates | Wait until the remote has been still for 5 seconds, at most a minute each time; what you ask for yourself never waits |

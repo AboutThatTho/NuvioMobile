@@ -78,13 +78,6 @@ to change a line, change the KDoc.
   - `focusScrollDurationMillis()`
   - `focusScrollOverflowPx()`
   - `FocusScrollingText()`
-- `GlassBackdrop.kt`
-  - `rememberGlassBackdrop()`: A frosted copy of whatever is behind a panel, made once when the panel opens.
-  - `GlassBackdropLayer()`: Draws the frosted copy and a glass tint over it, filling the panel.
-- `GlassSurface.kt`
-  - `GlassFill`: The shared "liquid glass" look for floating panels and pickers: a translucent gradient fill with a thin light rim.
-  - `GlassTintOverBlur`: Tint laid over the frosted copy (see [GlassBackdropLayer]).
-  - `GlassRimColor`: Rim colour for [NuvioDialog]'s border, matching the glass fill.
 - `GridContentCard.kt`
   - `GridContentCard()`
 - `GridContinueWatchingSection.kt`
@@ -226,6 +219,9 @@ to change a line, change the KDoc.
   - `rememberSkeletonShimmer()`
   - `shimmerBackground()`
   - `rememberShimmerBrush()`
+- `SkinFrost.kt`
+  - `Frost`: A blurred copy of the page: [image] stands for the area [size] at [origin] on the screen.
+  - `rememberFrost()`: A frosted copy of the page behind a floating panel, made once when the panel opens.
 - `SourceStatusFilterChip.kt`
   - `SourceChipStatus`
   - `SourceChipItem`
@@ -439,6 +435,7 @@ to change a line, change the KDoc.
   - `LocalSettingsUiStyle`
   - `LocalNuvioFocusRingStyle`
   - `NuvioTheme()`
+  - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
   - `NuvioTheme`
 - `ThemeColors.kt`
   - `ThemeColorPalette`

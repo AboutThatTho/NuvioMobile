@@ -63,6 +63,9 @@ import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
 import com.nuvio.tv.ui.theme.NuvioStrokes
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.accentBrush
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -145,15 +148,19 @@ internal fun ModernSidebarBlurPanel(
                 scaleY = s
                 transformOrigin = TransformOrigin(0f, 0f)
             }
-            .clip(panelShape)
-            .then(expandedPanelBlurModifier)
-            .background(brush = panelBackgroundBrush, shape = panelShape)
             .then(
-                if (panelBorderColor != Color.Transparent) {
-                    Modifier.border(width = NuvioStrokes.tokens.hairline, color = panelBorderColor, shape = panelShape)
-                } else {
-                    Modifier
-                }
+                if (NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape)
+                else Modifier
+                    .clip(panelShape)
+                    .then(expandedPanelBlurModifier)
+                    .background(brush = panelBackgroundBrush, shape = panelShape)
+                    .then(
+                        if (panelBorderColor != Color.Transparent) {
+                            Modifier.border(width = NuvioStrokes.tokens.hairline, color = panelBorderColor, shape = panelShape)
+                        } else {
+                            Modifier
+                        }
+                    )
             )
             .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs)
     ) {
@@ -311,12 +318,12 @@ private fun SidebarNavigationItem(
     val shape = RoundedCornerShape(NuvioRadii.tokens.full)
     val palette = NuvioTheme.palette
     val accentColor = palette.secondary
-    val backgroundColorTarget = when {
+    val backgroundColorTarget = skinNavFill(isFocused, when {
         isFocused && selected -> accentColor.copy(alpha = 0.28f)
         isFocused -> Color.White.copy(alpha = 0.12f)
         selected -> accentColor.copy(alpha = 0.15f)
         else -> Color.Transparent
-    }
+    })
     val animatedBackgroundColor by animateColorAsState(
         targetValue = backgroundColorTarget,
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast),
@@ -324,11 +331,11 @@ private fun SidebarNavigationItem(
     )
     val backgroundColor = if (selected && !isFocused) backgroundColorTarget else animatedBackgroundColor
 
-    val contentColorTarget = when {
+    val contentColorTarget = skinNavContent(isFocused, when {
         selected -> accentColor
         isFocused -> colors.TextPrimary
         else -> colors.text.onOverlay
-    }
+    })
     val animatedContentColor by animateColorAsState(
         targetValue = contentColorTarget,
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast),
@@ -336,12 +343,12 @@ private fun SidebarNavigationItem(
     )
     val contentColor = if (selected && !isFocused) contentColorTarget else animatedContentColor
 
-    val iconBrush = if (selected) palette.accentBrush() else null
-    val iconTintTarget = when {
+    val iconBrush = if (selected && !(isFocused && NuvioTheme.skin.navFocus != null)) palette.accentBrush() else null
+    val iconTintTarget = skinNavContent(isFocused, when {
         selected -> Color.White
         isFocused -> colors.TextPrimary
         else -> colors.text.onOverlay
-    }
+    })
     val animatedIconTint by animateColorAsState(
         targetValue = iconTintTarget,
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast),
@@ -490,7 +497,7 @@ private fun SidebarProfileItem(
     var isFocused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(NuvioRadii.tokens.full)
-    val backgroundColor = if (isFocused) Color.White.copy(alpha = 0.12f) else Color.Transparent
+    val backgroundColor = skinNavFill(isFocused, if (isFocused) Color.White.copy(alpha = 0.12f) else Color.Transparent)
     Card(
         onClick = onClick,
         modifier = modifier
@@ -538,7 +545,7 @@ private fun SidebarProfileItem(
         Spacer(modifier = Modifier.width(SidebarProfileContentGap))
         AutoResizeText(
             text = profileName,
-            color = colors.text.onOverlay,
+            color = skinNavContent(isFocused, colors.text.onOverlay),
             modifier = Modifier
                 .weight(1f)
                 .graphicsLayer { alpha = labelAlpha },

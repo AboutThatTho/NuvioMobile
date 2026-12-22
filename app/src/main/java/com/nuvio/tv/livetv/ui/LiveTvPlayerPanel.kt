@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.SolidColor
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
@@ -224,6 +225,7 @@ internal fun guideInfoGlass(level: String): Color {
 internal val GLASS_SHAPE = RoundedCornerShape(22.dp)
 
 /** A glass panel: rounded, see-through, with a faint edge (the bar, the gear panel). */
+@Composable
 internal fun Modifier.glass(
     color: Color,
     shape: androidx.compose.ui.graphics.Shape = GLASS_SHAPE,
@@ -232,7 +234,7 @@ internal fun Modifier.glass(
 ): Modifier =
     (if (clipContent) this.clip(shape) else this)
         .background(Brush.verticalGradient(listOf(color.copy(alpha = (color.alpha - 0.06f).coerceAtLeast(0f)), color)), shape)
-        .border(1.dp, Color.White.copy(alpha = 0.12f), shape)
+        .border(1.dp, NuvioTheme.skin.panel?.rim ?: SolidColor(Color.White.copy(alpha = 0.12f)), shape)
 
 /**
  * The full-screen player's bar: a floating glass card at the bottom. Poster (or the channel's

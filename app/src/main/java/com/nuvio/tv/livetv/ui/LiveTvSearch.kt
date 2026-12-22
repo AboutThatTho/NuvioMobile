@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.ui.focus.onFocusChanged
 import com.nuvio.tv.R
 import androidx.compose.ui.res.pluralStringResource
@@ -377,7 +378,7 @@ private fun ViewChip(label: String, modifier: Modifier, onClick: () -> Unit) {
             .clip(shape)
             .background(if (focused) Color.White.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.06f))
             .border(
-                if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
+                if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
                 shape
             )
             .onFocusChanged { focused = it.isFocused }

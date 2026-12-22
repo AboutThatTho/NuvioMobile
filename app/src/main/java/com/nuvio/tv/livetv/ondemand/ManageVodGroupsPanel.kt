@@ -51,6 +51,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The parts of a group's line, left to right. */
@@ -172,8 +173,7 @@ internal fun ManageVodGroupsPanel(
                     .padding(24.dp)
                     .width(500.dp)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(com.nuvio.tv.livetv.ui.muiSheetColor("solid"))
+                    .skinPanel(RoundedCornerShape(22.dp), border = null)
                     .padding(20.dp)
                     .focusRequester(keys)
                     .focusable()
