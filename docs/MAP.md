@@ -339,6 +339,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ListChannelModels.kt`: LIST_CHANNEL_SCHEME, LIST_CHANNELS_SOURCE_ID, LIST_CHANNELS_GROUP, LIST_CHANNEL_NUMBER_BASE, listChannelUrl(), isListChannelUrl(), listChannelIdOf(), listChannelGuideKey(), ListRef, ListChannel, +3
 - `ListChannelSettings.kt`: ListChannelSettings
+- `ListChannelSourcePage.kt`: ListChannelSourcePage
 - `ListChannels.kt`: ListChannelsEntryPoint, ListChannelUnavailableException, ListItem, ListChannels
 - `ListChannelsHooks.kt`: attachListChannelsToProfile()
 
@@ -451,12 +452,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileButton.kt`: MobileButton()
 - `MobileDiscoverInline.kt`: MobileDiscoverInline()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
-- `MobileFullscreen.kt`: MobileFullscreenLandscape(), mobileSwipeVertical()
+- `MobileFullscreen.kt`: MobileFullscreenLandscape(), MobileFullscreenFollowRotation(), mobileSwipeVertical(), MobileRotationCover()
 - `MobileHomeHero.kt`: MobileHomeHeroActions(), LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsPhoneDevice()
 - `MobileScaffold.kt`: MobileScaffold()
 - `MobileSemanticTap.kt`: mobileSemanticTap(), mobileSemanticTapFork()
-- `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsHeader()
+- `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), mobileDp(), +5
@@ -562,7 +563,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSidebarProfile.kt`: LauncherRailProfileAvatar(), LauncherPillProfileAvatar()
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
-- `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NuvioTabDefaults
+- `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_TEXT_LIFT, NuvioTabDefaults
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
@@ -867,7 +868,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
-- `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), dedupeChannelRows(), NuTubeChannelHeader()
+- `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), dedupeChannelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubeMiniWindow.kt`: NuTubeMiniWindow, NuTubeMiniWindowHost(), NuTubeMiniWindowSettingRow()
 - `NuTubePins.kt`: NuTubePinnedChannels, NuTubeHiddenRows, menuHideRow()
@@ -877,6 +878,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStart.kt`: NuTubeStart
 - `NuTubeStillWatching.kt`: NuTubeStillWatching, NuTubeStillWatchingDialog()
 - `NuTubeTitleCase.kt`: nuTubeTitleCase()
+- `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubeUprightDetails()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
 - `OneTubeColors.kt`: OneTubeColors
