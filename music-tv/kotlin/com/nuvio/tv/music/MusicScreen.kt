@@ -126,6 +126,7 @@ fun MusicScreen(
     val recents by MusicLibrary.recents.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val party by MusicPartyManager.state.collectAsState()
+    val homeRows by MusicHomeRows.config.collectAsState()
     val account by accountViewModel.state.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -525,6 +526,7 @@ fun MusicScreen(
                         localPlaylists = playlists,
                         accountPlaylists = state.accountLibrary.playlists,
                         geminiPicks = if (geminiOn.enabled) gemini.picks else GeminiMusicPicks(),
+                        homeRows = homeRows,
                         geminiGenerating = gemini.generating,
                         onPlayCurated = { songs, index -> play(songs, index) },
                         onPlayMix = { mix -> play(mix.tracks, 0) },

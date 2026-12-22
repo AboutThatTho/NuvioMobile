@@ -66,6 +66,8 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     // keystore must not take IPTV or the personal file picker down with it.
     fun prepare(app: Context) {
         MusicImport.run(app, this)
+        MusicHomeRows.init(app)
+        MusicHomeRows.useProfile(profile)
         for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
                 "nuvio_music_lastfm_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
                 "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {

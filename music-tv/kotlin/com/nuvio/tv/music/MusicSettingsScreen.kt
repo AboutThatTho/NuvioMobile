@@ -49,6 +49,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
             choice = { title, detail, options, selected, onSelect, requester ->
                 MuiChoiceRow(title, detail, options, selected, onSelect, requester = requester)
             },
+            action = { title, detail, value, modifier, onClick -> MuiActionRow(title, detail, onClick, modifier, value) },
             group = { title, content -> MuiSettingsGroup(title = title, content = content) },
         )
         // Where downloaded songs are saved and their quality: Settings › Downloads, with every other download.
@@ -94,6 +95,7 @@ internal fun MusicSettingsBody(
     runtime: MusicRuntime?,
     first: FocusRequester?,
     choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit, FocusRequester?) -> Unit,
+    action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
 ) {
     val context = LocalContext.current
@@ -168,6 +170,8 @@ internal fun MusicSettingsBody(
         }
 
         // Download quality moved to Settings › Downloads.
+
+        MusicHomeRowSettings(profile, choice, action, group)
 
         // The sleep timer belongs to a live player and is never saved.
         val playback = runtime?.musicPlayer?.state?.collectAsState()?.value ?: return@Column

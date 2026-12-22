@@ -69,6 +69,7 @@ internal fun MusicHomeScreen(
     accountPlaylists: List<MusicAccountPlaylist> = emptyList(),
     geminiPicks: GeminiMusicPicks = GeminiMusicPicks(),
     geminiGenerating: Boolean = false,
+    homeRows: MusicHomeRowConfig = MusicHomeRowConfig(),
     onPlayCurated: (List<Song>, Int) -> Unit = { _, _ -> },
     onPlayMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
@@ -98,6 +99,7 @@ internal fun MusicHomeScreen(
             accountPlaylists = accountPlaylists,
             geminiPicks = geminiPicks,
             geminiGenerating = geminiGenerating,
+            homeRows = homeRows,
             onPlayCurated = onPlayCurated,
             onPlayMix = onPlayMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
@@ -118,6 +120,7 @@ private fun MusicHomeFeed(
     accountPlaylists: List<MusicAccountPlaylist>,
     geminiPicks: GeminiMusicPicks,
     geminiGenerating: Boolean,
+    homeRows: MusicHomeRowConfig,
     onPlayCurated: (List<Song>, Int) -> Unit,
     onPlayMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
@@ -152,7 +155,16 @@ private fun MusicHomeFeed(
     // mixes. The list keeps its place on whatever was first, so it opened scrolled down past them. Until you press
     // a key in the feed, go back to the top whenever something new lands above.
     var feedUsed by remember { mutableStateOf(false) }
-    val topSections = listOf(heroItem != null, state.curation.quickPicks.isNotEmpty(), state.curation.dailyMixes.isNotEmpty(), jumpBackSongs.isNotEmpty())
+    val rows = homeRows.visibleRows()
+    val topSections = listOf(heroItem != null) + rows.map { row ->
+        when (row) {
+            MusicHomeRow.QUICK_PICKS -> state.curation.quickPicks.isNotEmpty()
+            MusicHomeRow.DAILY_MIXES -> state.curation.dailyMixes.isNotEmpty()
+            MusicHomeRow.JUMP_BACK -> jumpBackSongs.isNotEmpty()
+            MusicHomeRow.PLAYLISTS -> localPlaylists.isNotEmpty()
+            else -> false
+        }
+    }
     LaunchedEffect(topSections) {
         if (!feedUsed && listState.firstVisibleItemIndex + listState.firstVisibleItemScrollOffset > 0) listState.scrollToItem(0)
     }
@@ -178,79 +190,99 @@ private fun MusicHomeFeed(
             }
         }
         val curation = state.curation
-        if (curation.quickPicks.isNotEmpty()) {
-            item(key = "curated-quick") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_quick_picks),
-                    subtitle = stringResource(R.string.music_home_quick_picks_sub),
-                    songs = curation.quickPicks,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (curation.dailyMixes.isNotEmpty()) {
-            item(key = "curated-mixes") {
-                MusicCuratedMixesRow(
-                    title = stringResource(R.string.music_home_daily_mixes),
-                    subtitle = stringResource(R.string.music_home_daily_mixes_sub),
-                    mixes = curation.dailyMixes, onPlay = onPlayMix
-                )
-            }
-        }
-        if (jumpBackSongs.isNotEmpty()) {
-            item(key = "curated-recents") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_jump_back),
-                    songs = jumpBackSongs,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (curation.onRepeat.isNotEmpty()) {
-            item(key = "curated-repeat") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_on_repeat),
-                    subtitle = stringResource(R.string.music_home_on_repeat_sub),
-                    songs = curation.onRepeat,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        curation.because.forEachIndexed { index, feed ->
-            item(key = "curated-because-$index") {
-                MusicCuratedSongsRow(
-                    title = knownText(feed.title),
-                    songs = feed.tracks,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (curation.forgotten.isNotEmpty()) {
-            item(key = "curated-forgotten") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_forgotten),
-                    subtitle = stringResource(R.string.music_home_forgotten_sub),
-                    songs = curation.forgotten,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (geminiPicks.tracks.isNotEmpty()) {
-            item(key = "gemini-tracks") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_gemini_picks_title),
-                    subtitle = stringResource(R.string.music_gemini_picks_subtitle),
-                    songs = geminiPicks.tracks,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (geminiPicks.albums.isNotEmpty()) {
-            item(key = "gemini-albums") {
-                MusicCuratedMixesRow(
-                    title = stringResource(R.string.music_gemini_albums_title), subtitle = null,
-                    mixes = geminiPicks.albums, onPlay = onPlayMix
-                )
+        rows.forEach { row ->
+            when (row) {
+                MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
+                    item(key = "curated-quick") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_quick_picks),
+                            subtitle = stringResource(R.string.music_home_quick_picks_sub),
+                            songs = curation.quickPicks,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.DAILY_MIXES -> if (curation.dailyMixes.isNotEmpty()) {
+                    item(key = "curated-mixes") {
+                        MusicCuratedMixesRow(
+                            title = stringResource(R.string.music_home_daily_mixes),
+                            subtitle = stringResource(R.string.music_home_daily_mixes_sub),
+                            mixes = curation.dailyMixes, onPlay = onPlayMix
+                        )
+                    }
+                }
+                MusicHomeRow.JUMP_BACK -> if (jumpBackSongs.isNotEmpty()) {
+                    item(key = "curated-recents") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_jump_back),
+                            songs = jumpBackSongs,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.ON_REPEAT -> if (curation.onRepeat.isNotEmpty()) {
+                    item(key = "curated-repeat") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_on_repeat),
+                            subtitle = stringResource(R.string.music_home_on_repeat_sub),
+                            songs = curation.onRepeat,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.BECAUSE -> curation.because.forEachIndexed { index, feed ->
+                    item(key = "curated-because-$index") {
+                        MusicCuratedSongsRow(
+                            title = knownText(feed.title),
+                            songs = feed.tracks,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.FORGOTTEN -> if (curation.forgotten.isNotEmpty()) {
+                    item(key = "curated-forgotten") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_forgotten),
+                            subtitle = stringResource(R.string.music_home_forgotten_sub),
+                            songs = curation.forgotten,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.GEMINI_TRACKS -> if (geminiPicks.tracks.isNotEmpty()) {
+                    item(key = "gemini-tracks") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_gemini_picks_title),
+                            subtitle = stringResource(R.string.music_gemini_picks_subtitle),
+                            songs = geminiPicks.tracks,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.GEMINI_ALBUMS -> if (geminiPicks.albums.isNotEmpty()) {
+                    item(key = "gemini-albums") {
+                        MusicCuratedMixesRow(
+                            title = stringResource(R.string.music_gemini_albums_title), subtitle = null,
+                            mixes = geminiPicks.albums, onPlay = onPlayMix
+                        )
+                    }
+                }
+                MusicHomeRow.PLAYLISTS -> if (localPlaylists.isNotEmpty()) {
+                    item(key = "curated-playlists") {
+                        MusicCuratedPlaylistsRow(
+                            playlists = localPlaylists,
+                            onOpen = onOpenLocalPlaylist
+                        )
+                    }
+                }
+                MusicHomeRow.ACCOUNT_PLAYLISTS -> if (accountPlaylists.isNotEmpty()) {
+                    item(key = "curated-account-playlists") {
+                        MusicCuratedAccountPlaylistsRow(
+                            playlists = accountPlaylists,
+                            onOpen = onOpenAccountPlaylist
+                        )
+                    }
+                }
             }
         }
         if (geminiGenerating) {
@@ -260,22 +292,6 @@ private fun MusicHomeFeed(
                     color = MusicPalette.textSecondary,
                     fontSize = MusicType.Tiny,
                     modifier = Modifier.padding(horizontal = 26.dp)
-                )
-            }
-        }
-        if (localPlaylists.isNotEmpty()) {
-            item(key = "curated-playlists") {
-                MusicCuratedPlaylistsRow(
-                    playlists = localPlaylists,
-                    onOpen = onOpenLocalPlaylist
-                )
-            }
-        }
-        if (accountPlaylists.isNotEmpty()) {
-            item(key = "curated-account-playlists") {
-                MusicCuratedAccountPlaylistsRow(
-                    playlists = accountPlaylists,
-                    onOpen = onOpenAccountPlaylist
                 )
             }
         }

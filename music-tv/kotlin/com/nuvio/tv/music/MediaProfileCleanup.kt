@@ -56,6 +56,7 @@ internal class MediaProfileCleanup(private val app: Context) : ProfileScopedCred
             File(app.filesDir, base + id).delete()
         }
         MusicGeminiCache.clear(app, id)
+        MusicHomeRows.removeProfile(app, id)
         File(app.cacheDir, "MusicStream_p$id").deleteRecursively()
         val folder = app.getExternalFilesDir(Environment.DIRECTORY_MUSIC) ?: File(app.filesDir, "Music")
         File(folder, "NuvioDownloads_p$id").deleteRecursively()
