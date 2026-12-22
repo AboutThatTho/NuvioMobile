@@ -70,8 +70,8 @@ internal fun heroPictureRequest(context: Context, slide: AmbientSlide, light: Bo
 
 /** One picture on screen, with its own fade, drift and colour. */
 @Stable
-private class HeroPicture(val slideId: String, val image: ImageBitmap, val glow: ImageBitmap?, val motion: AmbientMotion) {
-    val shown = Animatable(0f)
+private class HeroPicture(val slideId: String, val image: ImageBitmap, val glow: ImageBitmap?, val motion: AmbientMotion, fadeIn: Boolean) {
+    val shown = Animatable(if (fadeIn) 0f else 1f)
     val drift = mutableFloatStateOf(0f)
 }
 
@@ -105,10 +105,15 @@ internal fun HeroLandingArt(
     // Bottom to top; more than one only while the top one fades in.
     val pictures = remember { mutableStateListOf<HeroPicture>() }
     var smooth by remember { mutableStateOf(true) }
+    // Let go of while the hero was away: back at once, as part of the page scrolling in.
+    var letGo by remember { mutableStateOf(false) }
 
     LaunchedEffect(slide.id, visible) {
         if (!visible) {
-            if (light) pictures.clear() // the rows want the memory; it comes back from the image cache
+            if (light && pictures.isNotEmpty()) {
+                pictures.clear() // the rows want the memory; it comes back from the image cache
+                letGo = true
+            }
             return@LaunchedEffect
         }
         if (pictures.lastOrNull()?.slideId == slide.id) return@LaunchedEffect
@@ -119,7 +124,8 @@ internal fun HeroLandingArt(
         val glow = if (light || color == null) null else withContext(Dispatchers.Default) { bakeHeroGlow(heroGlowColor(color)) }
         // One fade at a time: never more than two pictures are drawn, or held.
         snapshotFlow { pictures.size }.first { it <= 1 }
-        pictures += HeroPicture(slide.id, image, glow, nextAmbientMotion(pictures.lastOrNull()?.motion))
+        pictures += HeroPicture(slide.id, image, glow, nextAmbientMotion(pictures.lastOrNull()?.motion), fadeIn = !letGo)
+        letGo = false
         onAccent(color?.let { Color(heroAccent(it)) })
     }
 

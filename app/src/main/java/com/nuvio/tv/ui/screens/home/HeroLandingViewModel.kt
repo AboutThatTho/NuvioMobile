@@ -44,6 +44,9 @@ class HeroLandingViewModel @Inject constructor(
     var landing = true
     var slideIndex = 0
 
+    /** Kept too, so coming back doesn't draw a frame with the hero's text in the wrong place. */
+    internal val peek = HeroPeek()
+
     init {
         viewModelScope.launch {
             enabled.filter { it }.collectLatest { load() }

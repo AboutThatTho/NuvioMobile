@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,6 +47,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.lifecycle.Lifecycle
@@ -64,6 +67,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /** How long a title shows; longer after the remote paged to it. */
 private const val AUTO_ADVANCE_MS = 9_000L
@@ -89,6 +93,8 @@ private val LOGO_MAX_HEIGHT = 86.dp
 @Composable
 internal fun HeroLandingSlides(
     slides: List<AmbientSlide>,
+    /** How much of the screen's bottom (its height in px given) the row under the hero takes. */
+    textBottomPx: Density.(Float) -> Float,
     index: Int,
     onAdvance: () -> Unit,
     pagedByHand: Boolean,
@@ -128,7 +134,8 @@ internal fun HeroLandingSlides(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = START_PADDING, bottom = maxHeight * HERO_PEEK_FRACTION + NuvioTheme.spacing.lg)
+                .offset { IntOffset(0, -textBottomPx(constraints.maxHeight.toFloat()).roundToInt()) }
+                .padding(start = START_PADDING, bottom = NuvioTheme.spacing.xxxl)
         ) {
             val rise = with(LocalDensity.current) { TEXT_RISE.roundToPx() }
             AnimatedContent(

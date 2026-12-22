@@ -237,7 +237,6 @@ internal fun ModernRowSection(
             val rowTitleStyleWithDir = remember(rowTitle, rowTitleStyle) {
                 rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection())
             }
-            Row(modifier = textModifier, verticalAlignment = Alignment.CenterVertically) {
             NuvioFastText(
                 text = rowTitle,
                 style = rowTitleStyleWithDir,
@@ -245,10 +244,6 @@ internal fun ModernRowSection(
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
             // "Live TV ▲" hint when this is the top row.
-            com.nuvio.tv.livetv.home.LiveTvHomeHint()
-        }
-
-            // Live TV fork: "Live TV ▲" hint when this is the top row.
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
         val rowListState = rowListStates.getOrPut(row.key) {

@@ -309,6 +309,8 @@ internal fun ModernHomeRowsList(
         targetOffset = sharedPlaceholderShimmerOffsetState
     )
     val lastRapidNavRowKeyRef = remember { arrayOfNulls<String>(1) }
+    val heroPeek = LocalHeroPeek.current
+    val rowsViewportPx = with(density) { rowsViewportHeight.roundToPx() }
     val rowFadeDistancePx = with(LocalDensity.current) { 160.dp.toPx() }
 
     CompositionLocalProvider(
@@ -333,7 +335,7 @@ internal fun ModernHomeRowsList(
                     startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp),
                     titleStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     topGap = 6.dp,
-                    titleGap = 14.dp, // rowTitleBottom
+                    titleGap = MODERN_ROW_TITLE_GAP,
                     bottomGap = NuvioTheme.spacing.xl
                 )
             }
@@ -517,11 +519,16 @@ internal fun ModernHomeRowsList(
                     }
                 }
                 val rowBottomPx = remember { mutableFloatStateOf(Float.MAX_VALUE) }
+                val rowHeightPx = remember { mutableFloatStateOf(Float.MAX_VALUE) }
                 Box(
                     modifier = Modifier
-                        .onPlaced { rowBottomPx.floatValue = it.positionInParent().y + it.size.height }
+                        .onPlaced {
+                            rowBottomPx.floatValue = it.positionInParent().y + it.size.height
+                            rowHeightPx.floatValue = it.size.height.toFloat()
+                            if (rowIndex == 0) heroPeek?.measured(it.size.height, rowsViewportPx)
+                        }
                         .graphicsLayer {
-                            val visible = (rowBottomPx.floatValue / rowFadeDistancePx).coerceIn(0f, 1f)
+                            val visible = (rowBottomPx.floatValue / minOf(rowFadeDistancePx, rowHeightPx.floatValue).coerceAtLeast(1f)).coerceIn(0f, 1f)
                             alpha = visible * visible
                             compositingStrategy = CompositingStrategy.ModulateAlpha
                         }
@@ -540,7 +547,7 @@ internal fun ModernHomeRowsList(
                             startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp),
                             cornerRadius = posterCardCornerRadius,
                             titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
-                            titleBottom = 14.dp
+                            titleBottom = MODERN_ROW_TITLE_GAP
                         ),
                         // The row Home goes back to (from the side menu, or back from a page) is
                         // this one when a card here was the last one highlighted.
@@ -553,7 +560,7 @@ internal fun ModernHomeRowsList(
                     row = row,
                     isActiveRow = isActiveRowLambda,
                     rowFocusRequester = rowFocusRequesters.getOrPut(row.key) { FocusRequester() },
-                    rowTitleBottom = 14.dp, // rowTitleBottom
+                    rowTitleBottom = MODERN_ROW_TITLE_GAP,
                     defaultBringIntoViewSpec = defaultBringIntoViewSpec,
                     focusStateCatalogRowScrollIndex = focusState.catalogRowScrollStates[row.key] ?: 0,
                     focusStateCatalogRowScrollAnchor = focusState.catalogRowScrollAnchors[row.key],

@@ -54,6 +54,7 @@ class HeroLandingKeysTest {
         every { viewModel.slides } returns MutableStateFlow(slides)
         every { viewModel.landing } returns true
         every { viewModel.slideIndex } returns 0
+        every { viewModel.peek } returns HeroPeek()
         every { viewModel.slideIndex = any() } answers { index = firstArg() }
         compose.mainClock.autoAdvance = false
         compose.setContent {

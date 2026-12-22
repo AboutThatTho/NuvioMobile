@@ -69,4 +69,19 @@ class HeroLandingTest {
         assertEquals("Movie · 1984 · ★ 7.9 · Sci-Fi, Drama", heroMetaLine("Movie", slide))
         assertEquals("Movie", heroMetaLine("Movie", slide.copy(genres = emptyList(), rating = null, year = null)))
     }
+
+    @Test
+    fun `the whole first row shows under the hero, whatever its cards' size`() {
+        val screen = 1080f
+        val margin = 32f
+        val viewport = 562 // the rows fill the bottom of the screen, from 518 down
+        for (row in listOf(200, 304, 410)) {
+            val peek = HeroPeek().apply { measured(row, viewport) }
+            val rowTop = screen - viewport + peek.shiftPx(screen, margin)
+            assertEquals(screen - margin, rowTop + row, 0.01f)
+            assertEquals(rowTop, screen - peek.heightPx(screen, margin), 0.01f)
+        }
+        // Taller than the rows' own space: they stay where they are, never pushed up.
+        assertEquals(0f, HeroPeek().apply { measured(600, viewport) }.shiftPx(screen, margin), 0.01f)
+    }
 }

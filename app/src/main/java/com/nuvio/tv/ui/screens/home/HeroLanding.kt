@@ -6,14 +6,19 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,7 +26,8 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
@@ -37,13 +43,47 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
+import com.nuvio.tv.ui.screens.detail.upgradeTmdbImageUrl
+import com.nuvio.tv.ui.theme.NuvioSpacing
 import com.nuvio.tv.ui.util.tryRequestFocus
 
-/** How much of the screen's bottom the rows keep while the hero covers the page: its text stays clear of that. */
-internal const val HERO_PEEK_FRACTION = 0.24f
+/** The share of the screen's bottom kept for the first row until it has been measured: about one landscape card row. */
+private const val HERO_PEEK_FALLBACK = 0.31f
 
-/** How far (of the screen height) the rows are pushed down while the hero shows; the hero moves the same distance. */
-private const val ROWS_SHIFT_FRACTION = 0.31f
+/** Under the first row, so its cards don't touch the screen's edge. */
+private val PEEK_BOTTOM_MARGIN = NuvioSpacing.tokens.lg
+
+/**
+ * How much of the first row shows under the hero: all of it, whatever its card style and size. Measured by
+ * ModernHomeRowsList, whose rows fill a fixed height at the bottom of the screen.
+ */
+internal class HeroPeek {
+    private var rowPx by mutableIntStateOf(0)
+    private var viewportPx by mutableIntStateOf(0)
+
+    /** How far the page is scrolled past the hero: 0 = the hero, 1 = the rows (and always 1 without a hero). */
+    var scrolled by mutableStateOf<() -> Float>({ 1f })
+
+    fun measured(rowPx: Int, viewportPx: Int) {
+        this.rowPx = rowPx
+        this.viewportPx = viewportPx
+    }
+
+    /** The bottom of the screen the rows keep while the hero shows: its text stays clear of that. */
+    fun heightPx(screenPx: Float, marginPx: Float): Float =
+        if (rowPx == 0) screenPx * HERO_PEEK_FALLBACK else minOf(rowPx + marginPx, viewportPx.toFloat())
+
+    /** How far the rows are pushed down while the hero shows; the hero moves the same distance. */
+    fun shiftPx(screenPx: Float, marginPx: Float): Float =
+        if (rowPx == 0) screenPx * HERO_PEEK_FALLBACK else viewportPx - heightPx(screenPx, marginPx)
+
+    /** Where the rows are now, below their own place. */
+    fun rowsOffsetPx(screenPx: Float, marginPx: Float): Float = (1f - scrolled()) * shiftPx(screenPx, marginPx)
+}
+
+/** Set on the Home page under the full-screen hero only (collections reuse its rows). */
+internal val LocalHeroPeek = staticCompositionLocalOf<HeroPeek?> { null }
+
 private const val SLIDE_MS = 450
 
 /**
@@ -56,16 +96,13 @@ object HeroLanding {
     @Volatile
     internal var attached = false
 
-    /** True while the hero is on screen: Modern skips its own background and hero picture so the hero shows behind the rows. */
-    internal var covering by androidx.compose.runtime.mutableStateOf(false)
-
     /** Moves the highlight onto the hero. True when it took it. */
     fun focusHero(): Boolean = (attached && requester.tryRequestFocus()).also { if (it) LiveTvHomeDrawer.close() }
 }
 
 /**
  * Modern Home with a full-screen hero on top (Settings › Layout › Full Hero Carousel). Home lands on the hero; only the
- * top of the first row shows at the bottom. Down slides the rows up over the hero, Up from the first row slides
+ * first row shows at the bottom. Down slides the rows up over the hero, Up from the first row slides
  * them back down. Up from the hero reaches the top bar (the gear).
  *
  * The rows are the normal Modern Home, drawn underneath and pushed down while the hero shows, so everything
@@ -86,6 +123,7 @@ internal fun HeroLandingHost(
     val slides = if (enabled) allSlides else emptyList()
     val active = slides.isNotEmpty()
 
+    val peek = viewModel.peek
     var landing by remember { mutableStateOf(viewModel.landing) }
     var rowsFocused by remember { mutableStateOf(false) }
     var heroFocused by remember { mutableStateOf(false) }
@@ -137,11 +175,9 @@ internal fun HeroLandingHost(
         label = "heroLanding" // theme-check: ok: animation debug label, not shown
     )
 
-    // Follows the animation without recomposing this every frame.
-    LaunchedEffect(active) {
-        androidx.compose.runtime.snapshotFlow { active && progress < 1f }.collect { HeroLanding.covering = it }
-    }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { HeroLanding.covering = false } }
+    // Read while drawing, so the page follows the animation without recomposing every frame.
+    LaunchedEffect(active) { peek.scrolled = if (active) ({ progress }) else ({ 1f }) }
+    val onScreen by remember { derivedStateOf { progress < 1f } }
 
     Box(
         modifier = modifier
@@ -159,10 +195,9 @@ internal fun HeroLandingHost(
                     .align(Alignment.TopStart)
                     .fillMaxSize()
                     .graphicsLayer {
-                        // Moves with the rows, as one page. Fading each part by itself saves a full-screen buffer.
-                        translationY = -progress * size.height * ROWS_SHIFT_FRACTION
-                        alpha = 1f - progress
-                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                        // Scrolls with the rows, as one page: always solid, never fading in or out by itself.
+                        translationY = -progress * peek.shiftPx(size.height, PEEK_BOTTOM_MARGIN.toPx())
+                        alpha = if (progress < 1f) 1f else 0f // scrolled past: not drawn
                     }
                     .focusRequester(HeroLanding.requester)
                     .onFocusChanged {
@@ -176,7 +211,11 @@ internal fun HeroLandingHost(
                     .onPreviewKeyEvent { event ->
                         when {
                             event.type == KeyEventType.KeyUp && event.key.isSelectKey() -> {
-                                slides.getOrNull(slideIndex)?.let { onOpen(it.itemId, it.apiType) }
+                                slides.getOrNull(slideIndex)?.let {
+                                    // The page that opens shows this while it loads; left alone it is the first row's picture.
+                                    HeroBackdropState.update(upgradeTmdbImageUrl(it.backdropUrl))
+                                    onOpen(it.itemId, it.apiType)
+                                }
                                 true
                             }
                             event.type != KeyEventType.KeyDown -> false
@@ -200,27 +239,42 @@ internal fun HeroLandingHost(
                 }
                 HeroLandingSlides(
                     slides = slides,
+                    textBottomPx = { screenPx -> peek.heightPx(screenPx, PEEK_BOTTOM_MARGIN.toPx()) },
                     index = slideIndex.coerceIn(0, slides.lastIndex),
                     onAdvance = { slideIndex = (slideIndex + 1) % slides.size; pagedByHand = false },
                     pagedByHand = pagedByHand,
-                    visible = showLanding,
+                    visible = showLanding || onScreen,
                     focused = heroFocused
                 )
+                // Blends the picture's bottom edge into the page as it scrolls up.
+                Box(
+                    Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.3f)
+                        .graphicsLayer { alpha = (progress * 4f).coerceAtMost(1f) }
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)))
+                )
             }
+            // Covers the hero, all of it, as the rows' own hero comes in over it.
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = if (progress < 1f) rowsHeroAlphaAt(progress) else 0f }
+                    .background(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)
+            )
         }
 
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .graphicsLayer {
-                    translationY = if (active) (1f - progress) * ROWS_SHIFT_FRACTION * size.height else 0f
-                }
+                .graphicsLayer { translationY = peek.rowsOffsetPx(size.height, PEEK_BOTTOM_MARGIN.toPx()) }
                 .onFocusChanged {
                     rowsFocused = it.hasFocus
                     if (it.hasFocus && downIntent) landing = false
                 }
         ) {
-            content()
+            CompositionLocalProvider(LocalHeroPeek provides peek) { content() }
         }
 
     }
@@ -229,5 +283,15 @@ internal fun HeroLandingHost(
 private fun Key.isSelectKey(): Boolean =
     this == Key.DirectionCenter || this == Key.Enter || this == Key.NumPadEnter
 
-/** Skips a Modern Home layer while the full hero shows behind the rows (HeroLanding.covering). */
-internal fun Modifier.hiddenUnderHeroLanding(): Modifier = drawWithContent { if (!HeroLanding.covering) drawContent() }
+/**
+ * How much of Modern Home's own hero picture shows with the page scrolled by [progress] ([HeroPeek.scrolled]): none
+ * while the full hero does, and quickly in once the page has nearly scrolled past it.
+ */
+internal fun rowsHeroAlphaAt(progress: Float): Float = ((progress - 0.6f) / 0.4f).coerceIn(0f, 1f)
+
+/** Fades Modern Home's own hero in and out over the full one, in place: only the rows scroll. */
+internal fun Modifier.hiddenUnderHeroLanding(peek: HeroPeek?): Modifier = if (peek == null) this else graphicsLayer {
+    alpha = rowsHeroAlphaAt(peek.scrolled())
+    translationY = -peek.rowsOffsetPx(size.height, PEEK_BOTTOM_MARGIN.toPx())
+    compositingStrategy = CompositingStrategy.ModulateAlpha // each part by itself: saves a full-screen buffer
+}

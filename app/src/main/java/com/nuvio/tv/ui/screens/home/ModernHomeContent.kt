@@ -788,6 +788,7 @@ fun ModernHomeContent(
 
     val backgroundTrailerController = LocalBackgroundTrailerController.current
     val rootBackgroundColor = NuvioTheme.colors.Background
+    val heroPeek = LocalHeroPeek.current
     var phoneHeroIdx by remember { mutableIntStateOf(0) } // Which title the phone's hero shows (swipe to change)
     var phoneHeroCount by remember { mutableIntStateOf(0) }
     val phoneHeroSwipe = com.nuvio.tv.mobile.rememberIsMobileView() && !com.nuvio.tv.mobile.LocalMobileNoHero.current
@@ -819,7 +820,7 @@ fun ModernHomeContent(
                 }
             } else Modifier)
             .drawBehind {
-                if (!HeroLanding.covering && backgroundTrailerController?.isRenderingFor(HOME_HERO_TRAILER_OWNER) != true) drawRect(rootBackgroundColor)
+                if ((heroPeek == null || heroPeek.scrolled() >= 1f) && backgroundTrailerController?.isRenderingFor(HOME_HERO_TRAILER_OWNER) != true) drawRect(rootBackgroundColor)
             }
     ) {
             val posterCardCornerRadius = remember(uiState.posterCardCornerRadiusDp) { uiState.posterCardCornerRadiusDp.dp }
@@ -1098,9 +1099,9 @@ fun ModernHomeContent(
                         .getOrDefault(NuvioTheme.spacing.xl)
                 }
             }
-            val heroBackdropHeight = remember(screenHeight, rowsViewportHeight, rowTitleHeight) { (screenHeight - rowsViewportHeight + rowTitleHeight + 14.dp).coerceAtMost(screenHeight) }
-            val verticalRowBringIntoViewSpec = remember(localDensity, defaultBringIntoViewSpec) {
-                val topInsetPx = with(localDensity) { MODERN_ROW_HEADER_FOCUS_INSET.toPx() }
+            val heroBackdropHeight = remember(screenHeight, rowsViewportHeight, rowTitleHeight) { (screenHeight - rowsViewportHeight + rowTitleHeight + MODERN_ROW_TITLE_GAP).coerceAtMost(screenHeight) }
+            val verticalRowBringIntoViewSpec = remember(localDensity, defaultBringIntoViewSpec, rowTitleHeight) {
+                val topInsetPx = with(localDensity) { (rowTitleHeight + MODERN_ROW_TITLE_GAP + NuvioTheme.spacing.xxs).toPx() } // Room for the whole title above the card
                 @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
                 object : BringIntoViewSpec {
                     override val scrollAnimationSpec: AnimationSpec<Float> = defaultBringIntoViewSpec.scrollAnimationSpec
@@ -1170,7 +1171,7 @@ fun ModernHomeContent(
             }
 
             val phoneNoHero = com.nuvio.tv.mobile.LocalMobileNoHero.current // Fork
-            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }.hiddenUnderHeroLanding()) { // The phone's hero scrolls up and away with the rows
+            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }.hiddenUnderHeroLanding(heroPeek)) { // The phone's hero scrolls up and away with the rows
             if (livePreview?.active == true) {
                 com.nuvio.tv.livetv.home.HomePreviewSurface(
                     livePreview,
