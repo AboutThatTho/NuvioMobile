@@ -54,7 +54,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.qr.QrCodeGenerator
@@ -96,8 +95,8 @@ internal fun MusicAccountScreen(
                         text = stringResource(R.string.music_account_title),
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
-                        fontSize = 34.sp,
-                        lineHeight = 37.sp,
+                        fontSize = MusicType.Display,
+                        lineHeight = MusicType.HeadingLine,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(2.dp))
@@ -108,7 +107,7 @@ internal fun MusicAccountScreen(
                             else -> stringResource(R.string.music_account_not_signed_in)
                         },
                         color = MusicPalette.textMuted,
-                        fontSize = 13.sp
+                        fontSize = MusicType.Body
                     )
                 }
             }
@@ -172,7 +171,7 @@ private fun SignInCodePanel(
             Text(
                 text = stringResource(R.string.music_p2_sign_in_to_youtube_music),
                 color = MusicPalette.text,
-                fontSize = 22.sp,
+                fontSize = MusicType.Large,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
@@ -182,18 +181,18 @@ private fun SignInCodePanel(
                     stringResource(R.string.music_account_go_and_enter, account.url)
                 },
                 color = MusicPalette.textSecondary,
-                fontSize = 15.sp
+                fontSize = MusicType.Title
             )
             Text(
                 text = account.code.orEmpty(),
                 color = MusicPalette.text,
-                fontSize = 40.sp,
+                fontSize = MusicType.Display,
                 fontWeight = FontWeight.Bold
             )
             Text(
                 text = stringResource(R.string.music_account_waiting_approve),
                 color = MusicPalette.textMuted,
-                fontSize = 14.sp
+                fontSize = MusicType.Body
             )
             AccountAction(
                 icon = Icons.Default.Close,
@@ -265,16 +264,16 @@ private fun SignedOutPanel(
         Text(
             text = stringResource(R.string.music_p2_sign_in_to_youtube_music),
             color = MusicPalette.text,
-            fontSize = 24.sp,
+            fontSize = MusicType.Headline,
             fontWeight = FontWeight.Bold
         )
         Text(
             text = stringResource(R.string.music_account_follow_google),
             color = MusicPalette.textSecondary,
-            fontSize = 15.sp
+            fontSize = MusicType.Title
         )
         error?.let {
-            Text(it, color = MusicPalette.error, fontSize = 13.sp)
+            Text(it, color = MusicPalette.error, fontSize = MusicType.Body)
         }
         Spacer(Modifier.height(4.dp))
         AccountAction(
@@ -351,7 +350,7 @@ private fun AccountAction(
             Text(
                 text = label,
                 color = MusicPalette.text,
-                fontSize = 16.sp,
+                fontSize = MusicType.Title,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -360,7 +359,7 @@ private fun AccountAction(
                 Text(
                     text = it,
                     color = MusicPalette.textSecondary,
-                    fontSize = 12.sp,
+                    fontSize = MusicType.Small,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -370,7 +369,7 @@ private fun AccountAction(
             Text(
                 text = stringResource(R.string.music_account_current),
                 color = MusicPalette.accent,
-                fontSize = 12.sp,
+                fontSize = MusicType.Small,
                 fontWeight = FontWeight.SemiBold
             )
         }
@@ -384,10 +383,10 @@ private fun AccountCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
         Modifier
             .size(42.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else Color(0x33FFFFFF))
+            .background(if (focused) MusicLook.Focus else MusicLook.OnImage.copy(alpha = 0.2f))
             .border(
                 2.dp,
-                if (focused) Color.White else Color.Transparent,
+                if (focused) MusicLook.Focus else Color.Transparent,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -411,7 +410,7 @@ private fun AccountCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
         Icon(
             Icons.Default.KeyboardArrowDown,
             contentDescription = stringResource(R.string.music_account_close),
-            tint = if (focused) MusicPalette.background else Color.White,
+            tint = if (focused) MusicPalette.background else MusicLook.OnImage,
             modifier = Modifier.size(26.dp)
         )
     }

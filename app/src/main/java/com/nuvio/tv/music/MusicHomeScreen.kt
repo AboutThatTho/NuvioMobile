@@ -37,10 +37,10 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
@@ -48,6 +48,7 @@ import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.knownText
 
 @Composable
 internal fun MusicHomeScreen(
@@ -204,7 +205,7 @@ private fun MusicHomeFeed(
                 MusicHomeRow.BECAUSE -> curation.because.forEachIndexed { index, feed ->
                     item(key = "curated-because-$index") {
                         MusicCuratedSongsRow(
-                            title = feed.title,
+                            title = knownText(feed.title),
                             songs = feed.tracks,
                             onPlay = onPlayCurated
                         )
@@ -263,7 +264,7 @@ private fun MusicHomeFeed(
                 Text(
                     text = stringResource(R.string.music_gemini_generating),
                     color = MusicPalette.textMuted,
-                    fontSize = 10.5.sp,
+                    fontSize = MusicType.Tiny,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }
@@ -273,7 +274,7 @@ private fun MusicHomeFeed(
                 Text(
                     text = stringResource(R.string.music_home_building),
                     color = MusicPalette.textSecondary,
-                    fontSize = 10.5.sp,
+                    fontSize = MusicType.Tiny,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }
@@ -283,9 +284,9 @@ private fun MusicHomeFeed(
                 Text(
                     text = stringResource(R.string.music_home_from_youtube),
                     color = MusicPalette.textMuted,
-                    fontSize = 10.sp,
+                    fontSize = MusicType.Tiny,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.4.sp,
+                    letterSpacing = MusicType.LabelSpacing,
                     modifier = Modifier.padding(horizontal = 26.dp, vertical = 2.dp)
                 )
             }
@@ -366,7 +367,7 @@ private fun MusicCuratedMixesRow(
                 MusicCard(
                     modifier = Modifier.musicFirstTile(first, index),
                     item = ShelfItem(
-                        title = mix.name,
+                        title = knownText(mix.name),
                         subtitle = mix.artists.joinToString(" · "),
                         thumbnailUrl = cover?.thumbnailUrl,
                         videoId = cover?.videoId,
@@ -400,7 +401,11 @@ private fun MusicCuratedPlaylistsRow(
                     modifier = Modifier.musicFirstTile(first, index),
                     item = ShelfItem(
                         title = playlist.name,
-                        subtitle = if (playlist.songs.size == 1) "1 song" else "${playlist.songs.size} songs",
+                        subtitle = pluralStringResource(
+                            R.plurals.music_song_count,
+                            playlist.songs.size,
+                            playlist.songs.size
+                        ),
                         thumbnailUrl = playlist.songs.firstOrNull()?.thumbnailUrl,
                         videoId = null,
                         browseId = playlist.id,
@@ -434,7 +439,7 @@ private fun MusicCuratedAccountPlaylistsRow(
                     item = ShelfItem(
                         title = playlist.title,
                         subtitle = playlist.count?.let { count ->
-                            if (count == 1) "1 song" else "$count songs"
+                            pluralStringResource(R.plurals.music_song_count, count, count)
                         } ?: stringResource(R.string.music_screen_playlist),
                         thumbnailUrl = playlist.thumbnailUrl,
                         videoId = null,
@@ -483,7 +488,7 @@ private fun MusicHero(
                     )
                 )
             )
-            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(19.dp))
+            .border(1.dp, MusicLook.OnImage.copy(alpha = 0.08f), RoundedCornerShape(19.dp))
             .padding(horizontal = 18.dp, vertical = 18.dp)
     ) {
         Row(
@@ -534,8 +539,8 @@ private fun MusicHero(
                     text = item.title,
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
-                    fontSize = com.nuvio.tv.mobile.mobileSp(44.sp, 30.sp),
-                    lineHeight = com.nuvio.tv.mobile.mobileSp(42.sp, 30.sp),
+                    fontSize = com.nuvio.tv.mobile.mobileSp(MusicType.Hero, MusicType.Big),
+                    lineHeight = MusicType.HeroLine,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -545,7 +550,7 @@ private fun MusicHero(
                     Text(
                         text = heroSubtitle,
                         color = MusicPalette.textSecondary,
-                        fontSize = 14.sp,
+                        fontSize = MusicType.Body,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -602,7 +607,7 @@ private fun HeroAction(
             .background(background)
             .border(
                 1.dp,
-                if (focused) Color.White else Color.White.copy(alpha = 0.18f),
+                if (focused) MusicLook.Focus else MusicLook.OnImage.copy(alpha = 0.18f),
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -620,7 +625,7 @@ private fun HeroAction(
         Text(
             text = label,
             color = contentColor,
-            fontSize = 12.sp,
+            fontSize = MusicType.Small,
             fontWeight = FontWeight.Bold
         )
     }

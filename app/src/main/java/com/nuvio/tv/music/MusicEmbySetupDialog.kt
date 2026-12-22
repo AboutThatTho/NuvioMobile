@@ -26,7 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.nuvio.tv.core.util.knownText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -75,11 +75,11 @@ internal fun EmbyMusicSetupDialog(
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(stringResource(R.string.music_mx_emby_title), color = MusicPalette.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.music_mx_emby_title), color = MusicPalette.text, fontSize = MusicType.Large, fontWeight = FontWeight.Bold)
             Text(
                 stringResource(R.string.music_mx_emby_intro),
                 color = MusicPalette.textMuted,
-                fontSize = 12.sp
+                fontSize = MusicType.Small
             )
 
             MusicTextField(
@@ -87,7 +87,7 @@ internal fun EmbyMusicSetupDialog(
                 value = server,
                 placeholder = "192.168.1.20:8096",
                 onValueChange = { server = it },
-                fontSize = 14.sp,
+                fontSize = MusicType.Body,
                 onDone = { connect() },
             )
 
@@ -103,7 +103,7 @@ internal fun EmbyMusicSetupDialog(
                 value = username,
                 placeholder = "",
                 onValueChange = { username = it },
-                fontSize = 14.sp,
+                fontSize = MusicType.Body,
                 onDone = { connect() },
             )
             MusicTextField(
@@ -111,13 +111,13 @@ internal fun EmbyMusicSetupDialog(
                 value = password,
                 placeholder = "",
                 onValueChange = { password = it },
-                fontSize = 14.sp,
+                fontSize = MusicType.Body,
                 password = true,
                 onDone = { connect() },
             )
 
             error?.let {
-                Text(it, color = MusicPalette.accentCoral, fontSize = 12.sp)
+                Text(knownText(it), color = MusicPalette.accentCoral, fontSize = MusicType.Small)
             }
 
             Spacer(Modifier.height(4.dp))
@@ -146,7 +146,7 @@ internal fun EmbyMusicSetupDialog(
 /** The dialog chrome the other Music dialogs use: a raised panel over a dimmed backdrop. */
 @Composable
 private fun MusicDialogSurface(onDismiss: () -> Unit, content: @Composable () -> Unit) {
-    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+    com.nuvio.tv.mobile.MobileTouchDialog(onDismissRequest = onDismiss) {
         Column(
             Modifier
                 .clip(RoundedCornerShape(18.dp))
@@ -165,6 +165,6 @@ private fun MusicChoicePill(label: String, selected: Boolean, onClick: () -> Uni
             contentColor = if (selected) MusicPalette.background else MusicPalette.text,
         ),
     ) {
-        Text(label, fontSize = 13.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
+        Text(label, fontSize = MusicType.Body, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
     }
 }

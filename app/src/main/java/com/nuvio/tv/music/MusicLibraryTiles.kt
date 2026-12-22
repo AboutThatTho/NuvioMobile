@@ -34,13 +34,13 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 
@@ -72,7 +72,7 @@ internal fun LibraryHero(model: LibraryHeroModel) {
                     )
                 )
             )
-            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
+            .border(1.dp, MusicLook.OnImage.copy(alpha = 0.08f), shape)
             .padding(18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(20.dp)
@@ -88,8 +88,8 @@ internal fun LibraryHero(model: LibraryHeroModel) {
             Text(
                 text = model.badge,
                 color = MusicPalette.accentTeal,
-                fontSize = 9.5.sp,
-                letterSpacing = 1.7.sp,
+                fontSize = MusicType.Tiny,
+                letterSpacing = MusicType.LabelSpacing,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(4.dp))
@@ -97,8 +97,8 @@ internal fun LibraryHero(model: LibraryHeroModel) {
                 text = model.title,
                 color = MusicPalette.text,
                 fontFamily = MusicDisplay,
-                fontSize = 30.sp,
-                lineHeight = 33.sp,
+                fontSize = MusicType.Big,
+                lineHeight = MusicType.HeadingLine,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -107,8 +107,8 @@ internal fun LibraryHero(model: LibraryHeroModel) {
             Text(
                 text = model.subtitle,
                 color = MusicPalette.textSecondary,
-                fontSize = 12.5.sp,
-                lineHeight = 17.sp,
+                fontSize = MusicType.Small,
+                lineHeight = MusicType.SmallLine,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -186,7 +186,7 @@ private fun LibraryTileCard(
             }
             .clip(shape)
             .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, shape)
+            .border(2.dp, if (focused) MusicPalette.focusRing else Color.Transparent, shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = item.onClick)
             .padding(6.dp)
@@ -221,7 +221,7 @@ private fun LibraryTileCard(
         Text(
             text = item.title,
             color = MusicPalette.text,
-            fontSize = 14.sp,
+            fontSize = MusicType.Body,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -230,7 +230,7 @@ private fun LibraryTileCard(
         Text(
             text = item.subtitle,
             color = MusicPalette.textSecondary,
-            fontSize = 11.5.sp,
+            fontSize = MusicType.Small,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -260,13 +260,13 @@ internal fun LibrarySectionHeader(
             text = title,
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
-            fontSize = 21.sp,
+            fontSize = MusicType.Large,
             fontWeight = FontWeight.Bold
         )
         Text(
             text = count.toString(),
             color = MusicPalette.textMuted,
-            fontSize = 11.5.sp
+            fontSize = MusicType.Small
         )
         Spacer(Modifier.weight(1f))
         if (onPlayAll != null) {
@@ -304,7 +304,7 @@ internal fun LibraryHint(
         Text(
             text = text,
             color = MusicPalette.textSecondary,
-            fontSize = 14.sp
+            fontSize = MusicType.Body
         )
     }
 }
@@ -328,7 +328,7 @@ internal fun DownloadsLibraryRow(
             )
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) MusicLook.Focus else MusicPalette.border,
                 RoundedCornerShape(12.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -355,19 +355,23 @@ internal fun DownloadsLibraryRow(
             Text(
                 text = stringResource(R.string.music_downloads_title),
                 color = MusicPalette.text,
-                fontSize = 15.5.sp,
+                fontSize = MusicType.Title,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(Modifier.height(2.dp))
             Text(
                 text = when {
-                    active > 0 -> "$active downloading · $count on this device"
-                    count > 0 -> "$count track" + (if (count == 1) "" else "s") +
-                        " · ${formatDownloadBytes(bytes)} · plays offline"
+                    active > 0 -> stringResource(R.string.music_downloads_active_and_saved, active, count)
+                    count > 0 -> pluralStringResource(
+                        R.plurals.music_library_offline_count,
+                        count,
+                        count,
+                        formatDownloadBytes(bytes)
+                    )
                     else -> stringResource(R.string.music_p2_save_albums_and_playlists_for)
                 },
                 color = if (count > 0) MusicPalette.accentTeal else MusicPalette.textSecondary,
-                fontSize = 11.5.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -392,10 +396,10 @@ internal fun LibraryActionButton(
     Row(
         modifier
             .clip(RoundedCornerShape(50))
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) MusicLook.Focus else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -413,7 +417,7 @@ internal fun LibraryActionButton(
         Text(
             text = label,
             color = if (focused) MusicPalette.background else MusicPalette.text,
-            fontSize = 13.sp,
+            fontSize = MusicType.Body,
             fontWeight = FontWeight.SemiBold
         )
     }

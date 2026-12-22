@@ -42,7 +42,6 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
@@ -190,7 +189,7 @@ private fun MoodList(
                 Text(
                     text = stringResource(R.string.music_explore_loading),
                     color = MusicPalette.textSecondary,
-                    fontSize = 10.5.sp,
+                    fontSize = MusicType.Tiny,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }
@@ -205,15 +204,15 @@ private fun ExploreHeader() {
             text = stringResource(R.string.music_tab_explore),
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
-            fontSize = 40.sp,
-            lineHeight = 43.sp,
+            fontSize = MusicType.Display,
+            lineHeight = MusicType.HeadingLine,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(5.dp))
         Text(
             text = stringResource(R.string.music_p2_moods_moments_and_genres_for),
             color = MusicPalette.textSecondary,
-            fontSize = 14.sp
+            fontSize = MusicType.Body
         )
     }
 }
@@ -268,7 +267,7 @@ private fun MoodTile(
             .background(background)
             .border(
                 width = if (focused) 3.dp else 1.dp,
-                color = if (focused) Color.White else Color.White.copy(alpha = 0.12f),
+                color = if (focused) MusicLook.Focus else MusicLook.OnImage.copy(alpha = 0.12f),
                 shape = shape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -289,8 +288,8 @@ private fun MoodTile(
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                Color.Black.copy(alpha = 0.08f),
-                                Color.Black.copy(alpha = 0.5f)
+                                MusicLook.Shade.copy(alpha = 0.08f),
+                                MusicLook.Shade.copy(alpha = 0.5f)
                             )
                         )
                     )
@@ -303,14 +302,14 @@ private fun MoodTile(
                 .offset(x = 34.dp, y = 40.dp)
                 .size(124.dp)
                 .clip(CircleShape)
-                .border(1.dp, Color.White.copy(alpha = 0.18f), CircleShape)
+                .border(1.dp, MusicLook.OnImage.copy(alpha = 0.18f), CircleShape)
         )
         Text(
             text = mood.title,
-            color = Color.White,
+            color = MusicLook.OnImage,
             fontFamily = MusicDisplay,
-            fontSize = 22.sp,
-            lineHeight = 24.sp,
+            fontSize = MusicType.Large,
+            lineHeight = MusicType.TitleLine,
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -318,10 +317,10 @@ private fun MoodTile(
         )
         Text(
             text = stringResource(R.string.music_p2_browse),
-            color = Color.White.copy(alpha = 0.68f),
-            fontSize = 10.5.sp,
+            color = MusicLook.OnImage.copy(alpha = 0.68f),
+            fontSize = MusicType.Tiny,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
+            letterSpacing = MusicType.LabelSpacing,
             modifier = Modifier.align(Alignment.BottomStart)
         )
     }
@@ -357,10 +356,10 @@ private fun MoodDetail(
                     Modifier
                         .size(38.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+                        .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
                         .border(
                             2.dp,
-                            if (focused) Color.White else MusicPalette.border,
+                            if (focused) MusicLook.Focus else MusicPalette.border,
                             RoundedCornerShape(50)
                         )
                         .focusRequester(backFocus)
@@ -379,7 +378,7 @@ private fun MoodDetail(
                     text = mood.title,
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
-                    fontSize = 30.sp,
+                    fontSize = MusicType.Big,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis

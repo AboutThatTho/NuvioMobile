@@ -38,11 +38,13 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.knownText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -71,6 +73,8 @@ internal fun MusicEmbyScreen(
     var songsError by remember { mutableStateOf<String?>(null) }
     var showSetup by remember { mutableStateOf(false) }
     val closeFocus = remember { FocusRequester() }
+    val albumsError = stringResource(R.string.music_emby_albums_error)
+    val albumError = stringResource(R.string.music_emby_album_error)
 
     LaunchedEffect(Unit) {
         MusicEmby.init(context)
@@ -85,7 +89,7 @@ internal fun MusicEmbyScreen(
         error = null
         withContext(Dispatchers.IO) { MusicEmby.albums() }.fold(
             onSuccess = { albums = it },
-            onFailure = { error = it.message ?: "Couldn't read the albums." },
+            onFailure = { error = it.message ?: albumsError },
         )
         loading = false
     }
@@ -97,7 +101,7 @@ internal fun MusicEmbyScreen(
         songs = emptyList()
         withContext(Dispatchers.IO) { MusicEmby.albumSongs(album.id) }.fold(
             onSuccess = { songs = it },
-            onFailure = { songsError = it.message ?: "Couldn't read this album." },
+            onFailure = { songsError = it.message ?: albumError },
         )
         songsLoading = false
     }
@@ -128,33 +132,37 @@ internal fun MusicEmbyScreen(
                 ) {
                     androidx.compose.material3.Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Close",
+                        contentDescription = stringResource(R.string.action_close),
                         tint = MusicPalette.text,
                         modifier = Modifier.size(20.dp),
                     )
                 }
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = openAlbum?.name ?: "Emby music",
+                        text = openAlbum?.name ?: stringResource(R.string.music_emby_page_title),
                         color = MusicPalette.text,
-                        fontSize = 30.sp,
+                        fontSize = MusicType.Big,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
                         text = when {
                             openAlbum != null -> openAlbum?.artist.orEmpty()
                             config.configured ->
-                                "Connected to ${config.server}" + if (config.isJellyfin) " (Jellyfin)" else " (Emby)"
-                            else -> "Not connected"
+                                stringResource(
+                                    R.string.music_mx_emby_connected,
+                                    config.server,
+                                    if (config.isJellyfin) "Jellyfin" else "Emby"
+                                )
+                            else -> stringResource(R.string.tracking_status_disconnected)
                         },
                         color = MusicPalette.textMuted,
-                        fontSize = 12.sp,
+                        fontSize = MusicType.Small,
                     )
                 }
                 if (!config.configured) {
-                    PillButton("Connect") { showSetup = true }
+                    PillButton(stringResource(R.string.music_mx_connect)) { showSetup = true }
                 } else if (openAlbum == null) {
-                    PillButton("Disconnect") {
+                    PillButton(stringResource(R.string.music_mx_disconnect)) {
                         MusicEmby.disconnect(context)
                         albums = emptyList()
                     }
@@ -197,18 +205,18 @@ private fun AlbumGrid(
     onOpen: (EmbyAlbum) -> Unit,
 ) {
     when {
-        loading && albums.isEmpty() -> CenteredMessage("Reading your albums…")
+        loading && albums.isEmpty() -> CenteredMessage(stringResource(R.string.music_emby_reading_albums))
         error != null && albums.isEmpty() -> Column(
             Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(error, color = MusicPalette.error, fontSize = 13.sp)
+            Text(knownText(error), color = MusicPalette.error, fontSize = MusicType.Body)
             Spacer(Modifier.height(10.dp))
-            PillButton("Try again", onClick = onRetry)
+            PillButton(stringResource(R.string.onetube_try_again), onClick = onRetry)
         }
         albums.isEmpty() -> CenteredMessage(
-            "No music albums on this server. Check that the library is shared with your user."
+            stringResource(R.string.music_emby_no_albums)
         )
         else -> LazyVerticalGrid(
             columns = GridCells.Adaptive(150.dp),
@@ -246,11 +254,11 @@ private fun AlbumCard(album: EmbyAlbum, onClick: () -> Unit) {
         Text(
             album.name,
             color = MusicPalette.text,
-            fontSize = 13.sp,
+            fontSize = MusicType.Body,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
         )
-        Text(album.artist, color = MusicPalette.textMuted, fontSize = 11.sp, maxLines = 1)
+        Text(album.artist, color = MusicPalette.textMuted, fontSize = MusicType.Small, maxLines = 1)
     }
 }
 
@@ -263,9 +271,9 @@ private fun AlbumTracks(
     onPlay: (Int) -> Unit,
 ) {
     when {
-        loading -> CenteredMessage("Reading the tracks…")
-        error != null -> CenteredMessage(error, isError = true)
-        songs.isEmpty() -> CenteredMessage("This album has no tracks.")
+        loading -> CenteredMessage(stringResource(R.string.music_emby_reading_tracks))
+        error != null -> CenteredMessage(knownText(error), isError = true)
+        songs.isEmpty() -> CenteredMessage(stringResource(R.string.music_emby_no_tracks))
         else -> LazyColumn(
             verticalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier.fillMaxSize(),
@@ -284,18 +292,18 @@ private fun AlbumTracks(
                     Text(
                         "${index + 1}",
                         color = if (playing) MusicPalette.accentTeal else MusicPalette.textMuted,
-                        fontSize = 12.sp,
+                        fontSize = MusicType.Small,
                         modifier = Modifier.width(30.dp),
                     )
                     Text(
                         song.title,
                         color = if (playing) MusicPalette.accentTeal else MusicPalette.text,
-                        fontSize = 13.sp,
+                        fontSize = MusicType.Body,
                         fontWeight = if (playing) FontWeight.Bold else FontWeight.Normal,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                     )
-                    Text(song.durationText.orEmpty(), color = MusicPalette.textMuted, fontSize = 11.sp)
+                    Text(song.durationText.orEmpty(), color = MusicPalette.textMuted, fontSize = MusicType.Small)
                 }
             }
         }
@@ -308,7 +316,7 @@ private fun CenteredMessage(text: String, isError: Boolean = false) {
         Text(
             text,
             color = if (isError) MusicPalette.error else MusicPalette.textMuted,
-            fontSize = 13.sp,
+            fontSize = MusicType.Body,
         )
     }
 }
@@ -322,6 +330,6 @@ private fun PillButton(label: String, onClick: () -> Unit) {
             contentColor = MusicPalette.text,
         ),
     ) {
-        Text(label, fontSize = 12.sp)
+        Text(label, fontSize = MusicType.Small)
     }
 }

@@ -39,7 +39,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 
@@ -100,16 +99,16 @@ internal fun MusicLibraryScreen(
                 text = stringResource(R.string.music_tab_library),
                 color = MusicPalette.text,
                 fontFamily = MusicDisplay,
-                fontSize = 40.sp,
-                lineHeight = 43.sp,
+                fontSize = MusicType.Display,
+                lineHeight = MusicType.HeadingLine,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.music_p2_your_likes_playlists_and_listening),
                 color = MusicPalette.textSecondary,
-                fontSize = 13.sp,
-                lineHeight = 18.sp
+                fontSize = MusicType.Body,
+                lineHeight = MusicType.BodyLine
             )
             Spacer(Modifier.height(14.dp))
 
@@ -176,12 +175,12 @@ internal fun MusicLibraryScreen(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = if (downloads.totalBytes > 0L) {
-                    "${formatDownloadBytes(downloads.totalBytes)} on this device"
+                    stringResource(R.string.music_downloads_size_on_device, formatDownloadBytes(downloads.totalBytes))
                 } else {
                     stringResource(R.string.music_p2_nothing_downloaded_yet)
                 },
                 color = MusicPalette.textMuted,
-                fontSize = 10.5.sp,
+                fontSize = MusicType.Tiny,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -201,7 +200,7 @@ internal fun MusicLibraryScreen(
                             badge = stringResource(R.string.music_p2_your_history),
                             title = stringResource(R.string.music_section_jump_back_in),
                             subtitle = if (canPlay) {
-                                "${recents.size} tracks · pick up where you left off"
+                                pluralStringResource(R.plurals.music_library_recents_count, recents.size, recents.size)
                             } else {
                                 stringResource(R.string.music_p2_tracks_you_play_will_appear)
                             },
@@ -226,7 +225,7 @@ internal fun MusicLibraryScreen(
                             badge = stringResource(R.string.music_p2_liked_songs),
                             title = stringResource(R.string.music_section_songs_you_love),
                             subtitle = if (likedCount > 0) {
-                                "$likedCount tracks · the ones you keep coming back to"
+                                pluralStringResource(R.plurals.music_library_liked_count, likedCount, likedCount)
                             } else {
                                 stringResource(R.string.music_p2_songs_you_like_will_appear)
                             },
@@ -241,7 +240,7 @@ internal fun MusicLibraryScreen(
                             badge = stringResource(R.string.music_p2_collection),
                             title = stringResource(R.string.music_section_your_collection),
                             subtitle = if (playlistCount > 0) {
-                                "$playlistCount playlists · on this device and YouTube Music"
+                                pluralStringResource(R.plurals.music_library_playlists_count, playlistCount, playlistCount)
                             } else {
                                 stringResource(R.string.music_p2_create_a_playlist_then_add)
                             },
@@ -264,7 +263,11 @@ internal fun MusicLibraryScreen(
                             title = stringResource(R.string.music_library_followed_artists),
                             subtitle = when {
                                 accountName == null -> stringResource(R.string.music_p2_sign_in_to_youtube_music)
-                                accountArtists.isNotEmpty() -> "${accountArtists.size} artists · the ones you follow on YouTube Music"
+                                accountArtists.isNotEmpty() -> pluralStringResource(
+                                    R.plurals.music_library_artists_count,
+                                    accountArtists.size,
+                                    accountArtists.size
+                                )
                                 else -> stringResource(R.string.music_library_followed_artists_empty)
                             },
                             artworkUrl = firstArtist?.thumbnailUrl,
@@ -279,8 +282,12 @@ internal fun MusicLibraryScreen(
                             subtitle = if (downloadedSongs.isEmpty()) {
                                 stringResource(R.string.music_p2_save_albums_and_playlists_for)
                             } else {
-                                "${downloadedSongs.size} tracks · " +
-                                    "${formatDownloadBytes(downloads.totalBytes)} · plays offline"
+                                pluralStringResource(
+                                    R.plurals.music_library_offline_count,
+                                    downloadedSongs.size,
+                                    downloadedSongs.size,
+                                    formatDownloadBytes(downloads.totalBytes)
+                                )
                             },
                             artworkUrl = downloadedSongs.firstOrNull()?.thumbnailUrl,
                             primaryLabel = stringResource(R.string.music_action_open_downloads),
@@ -450,7 +457,7 @@ internal fun MusicLibraryScreen(
                                             artworkUrl = playlist.thumbnailUrl,
                                             title = playlist.title,
                                             subtitle = playlist.count?.let {
-                                                "$it track" + if (it == 1) "" else "s"
+                                                pluralStringResource(R.plurals.music_track_count, it, it)
                                             } ?: "YouTube Music",
                                             onClick = { onOpenAccountPlaylist(playlist) }
                                         )

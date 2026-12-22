@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -13,6 +14,8 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -97,7 +100,6 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
@@ -149,6 +151,8 @@ internal fun MusicNowPlayingScreen(
             downloadEntry.progress
         else -> null
     }
+    val sizes = rememberNowPlayingSizes()
+    val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
     val playFocus = remember { FocusRequester() }
     val firstPickerFocus = remember { FocusRequester() }
     val artistFocus = remember { FocusRequester() }
@@ -237,15 +241,15 @@ internal fun MusicNowPlayingScreen(
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            Color(0x5508070B),
-                            Color(0xCC08070B),
+                            MusicPalette.background.copy(alpha = 0.33f),
+                            MusicPalette.background.copy(alpha = 0.8f),
                             MusicPalette.background
                         )
                     )
                 )
         )
 
-        Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 14.dp)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = sizes.sidePadding, vertical = 14.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -259,9 +263,9 @@ internal fun MusicNowPlayingScreen(
                 Spacer(Modifier.width(14.dp))
                 Text(
                     text = stringResource(R.string.music_p2_now_playing),
-                    color = Color.White.copy(alpha = 0.62f),
-                    fontSize = 11.sp,
-                    letterSpacing = 2.4.sp,
+                    color = MusicLook.OnImage.copy(alpha = 0.62f),
+                    fontSize = MusicType.Small,
+                    letterSpacing = MusicType.LabelSpacing,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.weight(1f))
@@ -323,45 +327,41 @@ internal fun MusicNowPlayingScreen(
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 )
             } else {
-                Row(
-                    Modifier.weight(1f).fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(36.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                NowPlayingHalves(Modifier.weight(1f).fillMaxWidth(), artwork = { half ->
                     Box(
-                        Modifier.weight(0.92f).fillMaxHeight(),
+                        half,
                         contentAlignment = Alignment.Center
                     ) {
                         Box(
-                            Modifier.size(300.dp),
+                            Modifier.size(sizes.art),
                             contentAlignment = Alignment.Center
                         ) {
                             MusicVinyl(
                                 colors = colors,
                                 modifier = Modifier
-                                    .size(246.dp)
+                                    .size(sizes.art * 0.82f)
                                     .offset(x = 44.dp, y = 8.dp),
                                 spinning = state.isPlaying
                             )
                             MusicArtwork(
                                 url = song?.thumbnailUrl,
-                                modifier = Modifier.size(300.dp),
+                                modifier = Modifier.size(sizes.art),
                                 cornerRadius = 20.dp,
                                 iconSize = 72.dp,
                                 artworkPx = 1200
                             )
                         }
                     }
-
+                }) { half ->
                     Column(
-                        Modifier.weight(1.08f).fillMaxHeight(),
+                        half,
                         verticalArrangement = Arrangement.Center
                     ) {
                         val source = song?.let {
                             state.playbackSource?.takeIf { name -> name.isNotBlank() }
                                 ?: when {
-                                    it.videoId.startsWith("webdav:") -> "WebDAV"
-                                    it.videoId.startsWith("navidrome:") -> "Navidrome"
+                                    it.videoId.startsWith("webdav:") -> stringResource(R.string.music_integrations_webdav)
+                                    it.videoId.startsWith("navidrome:") -> stringResource(R.string.music_integrations_navidrome)
                                     it.localUri != null || it.videoId.startsWith("local:") -> stringResource(R.string.music_p2_this_device)
                                     else -> "YouTube"
                                 }
@@ -370,8 +370,8 @@ internal fun MusicNowPlayingScreen(
                             text = source?.let { stringResource(R.string.music_p2_playing_from_source, it.uppercase()) }
                                 ?: stringResource(R.string.music_p2_playing_from_nuvio_music),
                             color = MusicPalette.accentTeal,
-                            fontSize = 10.sp,
-                            letterSpacing = 1.8.sp,
+                            fontSize = MusicType.Tiny,
+                            letterSpacing = MusicType.LabelSpacing,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(6.dp))
@@ -379,8 +379,8 @@ internal fun MusicNowPlayingScreen(
                             text = song?.title ?: stringResource(R.string.music_p2_nothing_playing),
                             color = MusicPalette.text,
                             fontFamily = MusicDisplay,
-                            fontSize = 42.sp,
-                            lineHeight = 44.sp,
+                            fontSize = MusicType.Display,
+                            lineHeight = MusicType.HeadingLine,
                             fontWeight = FontWeight.Bold,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
@@ -391,7 +391,7 @@ internal fun MusicNowPlayingScreen(
                             Modifier
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
-                                    if (artistFocused) Color.White.copy(alpha = 0.10f)
+                                    if (artistFocused) MusicLook.OnImage.copy(alpha = 0.10f)
                                     else Color.Transparent
                                 )
                                 .focusRequester(artistFocus)
@@ -417,8 +417,8 @@ internal fun MusicNowPlayingScreen(
                                 Text(
                                     text = artistName,
                                     color = if (artistFocused) MusicPalette.accent
-                                    else Color.White.copy(alpha = 0.78f),
-                                    fontSize = 16.sp,
+                                    else MusicLook.OnImage.copy(alpha = 0.78f),
+                                    fontSize = MusicType.Title,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f, fill = false)
@@ -428,7 +428,7 @@ internal fun MusicNowPlayingScreen(
                                     Icons.Default.KeyboardArrowRight,
                                     contentDescription = stringResource(R.string.music_p2_open_artist),
                                     tint = if (artistFocused) MusicPalette.accent
-                                    else Color.White.copy(alpha = 0.35f),
+                                    else MusicLook.OnImage.copy(alpha = 0.35f),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -439,7 +439,7 @@ internal fun MusicNowPlayingScreen(
                                 Modifier
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(
-                                        if (albumFocused) Color.White.copy(alpha = 0.10f)
+                                        if (albumFocused) MusicLook.OnImage.copy(alpha = 0.10f)
                                         else Color.Transparent
                                     )
                                     .focusRequester(albumFocus)
@@ -475,8 +475,8 @@ internal fun MusicNowPlayingScreen(
                                     Text(
                                         text = name,
                                         color = if (albumFocused) MusicPalette.accent
-                                        else Color.White.copy(alpha = 0.44f),
-                                        fontSize = 11.5.sp,
+                                        else MusicLook.OnImage.copy(alpha = 0.44f),
+                                        fontSize = MusicType.Small,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f, fill = false)
@@ -487,7 +487,7 @@ internal fun MusicNowPlayingScreen(
                                             Icons.Default.KeyboardArrowRight,
                                             contentDescription = stringResource(R.string.music_p2_open_album),
                                             tint = if (albumFocused) MusicPalette.accent
-                                            else Color.White.copy(alpha = 0.30f),
+                                            else MusicLook.OnImage.copy(alpha = 0.30f),
                                             modifier = Modifier.size(16.dp)
                                         )
                                     }
@@ -498,7 +498,7 @@ internal fun MusicNowPlayingScreen(
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            modifier = if (canOpenArtist) {
+                            modifier = Modifier.horizontalScroll(rememberScrollState()).then(if (canOpenArtist) {
                                 Modifier.onPreviewKeyEvent { event ->
                                     if (event.type == KeyEventType.KeyDown &&
                                         event.key == Key.DirectionUp
@@ -511,7 +511,7 @@ internal fun MusicNowPlayingScreen(
                                 }
                             } else {
                                 Modifier
-                            }
+                            })
                         ) {
                             MusicActionChip(
                                 icon = if (isLiked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
@@ -595,19 +595,20 @@ internal fun MusicNowPlayingScreen(
                         ) {
                             Text(
                                 text = formatMusicTime(state.positionMs),
-                                color = Color.White.copy(alpha = 0.42f),
-                                fontSize = 10.sp
+                                color = MusicLook.OnImage.copy(alpha = 0.42f),
+                                fontSize = MusicType.Tiny
                             )
                             Text(
                                 text = formatMusicTime(state.durationMs),
-                                color = Color.White.copy(alpha = 0.42f),
-                                fontSize = 10.sp
+                                color = MusicLook.OnImage.copy(alpha = 0.42f),
+                                fontSize = MusicType.Tiny
                             )
                         }
 
                         Spacer(Modifier.height(4.dp))
                         Row(
                             Modifier.fillMaxWidth(),
+                            horizontalArrangement = if (onPhone) Arrangement.Center else Arrangement.Start,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             TransportButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous)) {
@@ -618,10 +619,10 @@ internal fun MusicNowPlayingScreen(
                                 Modifier
                                     .size(50.dp)
                                     .clip(CircleShape)
-                                    .background(if (playFocused) MusicPalette.accent else Color.White)
+                                    .background(if (playFocused) MusicPalette.accent else MusicLook.OnImage)
                                     .border(
                                         2.dp,
-                                        if (playFocused) Color.White else Color.Transparent,
+                                        if (playFocused) MusicPalette.focusRing else Color.Transparent,
                                         CircleShape
                                     )
                                     .focusRequester(playFocus)
@@ -634,7 +635,7 @@ internal fun MusicNowPlayingScreen(
                                 Icon(
                                     if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                                     contentDescription = if (state.isPlaying) stringResource(R.string.music_p2_pause) else stringResource(R.string.music_action_play),
-                                    tint = if (playFocused) Color.White else MusicPalette.background,
+                                    tint = if (playFocused) MusicLook.OnImage else MusicPalette.background,
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
@@ -658,12 +659,12 @@ internal fun MusicNowPlayingScreen(
                             Modifier
                                 .fillMaxWidth()
                                 .height(1.dp)
-                                .background(Color.White.copy(alpha = 0.10f))
+                                .background(MusicLook.OnImage.copy(alpha = 0.10f))
                         )
                         Box(
                             Modifier
                                 .fillMaxWidth()
-                                .height(160.dp)
+                                .height(sizes.panel)
                                 .padding(top = 7.dp)
                         ) {
                             when (nowTab) {
@@ -686,9 +687,9 @@ internal fun MusicNowPlayingScreen(
                         }
                         state.error?.let { error ->
                             Text(
-                                text = error,
+                                text = knownText(error),
                                 color = MusicPalette.error,
-                                fontSize = 12.sp,
+                                fontSize = MusicType.Small,
                                 modifier = Modifier.fillMaxWidth()
                             )
                         }
@@ -732,14 +733,14 @@ private fun NowHeaderButton(
             .clip(CircleShape)
             .background(
                 when {
-                    focused -> Color.White
+                    focused -> MusicLook.Focus
                     active -> MusicPalette.accent
-                    else -> Color.White.copy(alpha = 0.09f)
+                    else -> MusicLook.OnImage.copy(alpha = 0.09f)
                 }
             )
             .border(
                 1.dp,
-                if (focused) Color.White else Color.White.copy(alpha = 0.14f),
+                if (focused) MusicLook.Focus else MusicLook.OnImage.copy(alpha = 0.14f),
                 CircleShape
             )
             .drawBehind {
@@ -748,7 +749,7 @@ private fun NowHeaderButton(
                     val inset = stroke / 2f
                     val arcSize = Size(size.width - stroke, size.height - stroke)
                     drawArc(
-                        color = Color.White.copy(alpha = 0.22f),
+                        color = MusicLook.OnImage.copy(alpha = 0.22f),
                         startAngle = -90f,
                         sweepAngle = 360f,
                         useCenter = false,
@@ -777,7 +778,7 @@ private fun NowHeaderButton(
             tint = when {
                 focused -> MusicPalette.background
                 active -> MusicPalette.background
-                else -> Color.White.copy(alpha = 0.82f)
+                else -> MusicLook.OnImage.copy(alpha = 0.82f)
             },
             modifier = Modifier.size(18.dp)
         )
@@ -804,7 +805,7 @@ private fun NowPlayingTabButton(
             .border(
                 1.dp,
                 when {
-                    focused -> Color.White
+                    focused -> MusicLook.Focus
                     selected -> MusicPalette.accent.copy(alpha = 0.35f)
                     else -> Color.Transparent
                 },
@@ -817,9 +818,9 @@ private fun NowPlayingTabButton(
     ) {
         Text(
             text = label.uppercase(),
-            color = if (selected) Color.White else Color.White.copy(alpha = 0.44f),
-            fontSize = 9.sp,
-            letterSpacing = 1.2.sp,
+            color = if (selected) MusicLook.OnImage else MusicLook.OnImage.copy(alpha = 0.44f),
+            fontSize = MusicType.Tiny,
+            letterSpacing = MusicType.LabelSpacing,
             fontWeight = FontWeight.Bold,
             maxLines = 1
         )
@@ -847,7 +848,7 @@ private fun QueuePanel(
                     stringResource(R.string.music_p2_this_is_the_last_track)
                 },
                 color = MusicPalette.textMuted,
-                fontSize = 12.sp
+                fontSize = MusicType.Small
             )
         }
         return
@@ -914,14 +915,14 @@ private fun NowSeekBar(
         val clamped = progress.coerceIn(0f, 1f)
         val knobX = (size.width * clamped).coerceIn(7.dp.toPx(), size.width - 7.dp.toPx())
         drawLine(
-            color = Color.White.copy(alpha = 0.16f),
+            color = MusicLook.OnImage.copy(alpha = 0.16f),
             start = Offset(0f, centerY),
             end = Offset(size.width, centerY),
             strokeWidth = 4.dp.toPx(),
             cap = StrokeCap.Round
         )
         drawLine(
-            color = Color.White.copy(alpha = if (focused) 1f else 0.92f),
+            color = MusicLook.OnImage.copy(alpha = if (focused) 1f else 0.92f),
             start = Offset(0f, centerY),
             end = Offset(knobX, centerY),
             strokeWidth = 4.dp.toPx(),
@@ -935,7 +936,7 @@ private fun NowSeekBar(
             )
         }
         drawCircle(
-            color = Color.White,
+            color = MusicLook.OnImage,
             radius = 6.dp.toPx(),
             center = Offset(knobX, centerY)
         )
@@ -970,16 +971,16 @@ private fun NowInfoPanel(song: Song?, state: MusicPlayer.State, isLiked: Boolean
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = label.uppercase(),
-                            color = Color.White.copy(alpha = 0.38f),
-                            fontSize = 8.sp,
-                            letterSpacing = 1.2.sp,
+                            color = MusicLook.OnImage.copy(alpha = 0.38f),
+                            fontSize = MusicType.Tiny,
+                            letterSpacing = MusicType.LabelSpacing,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
                             text = value,
-                            color = Color.White.copy(alpha = 0.82f),
-                            fontSize = 11.sp,
+                            color = MusicLook.OnImage.copy(alpha = 0.82f),
+                            fontSize = MusicType.Small,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -1006,7 +1007,7 @@ private fun LyricsPanel(
                 Text(
                     text = stringResource(R.string.music_p2_play_a_track_to_see),
                     color = MusicPalette.textMuted,
-                    fontSize = 13.sp
+                    fontSize = MusicType.Body
                 )
             }
             MusicLyricsViewModel.State.Loading -> Box(
@@ -1019,14 +1020,14 @@ private fun LyricsPanel(
                     modifier = Modifier.size(26.dp)
                 )
             }
-            is MusicLyricsViewModel.State.Unavailable -> Box(
+            MusicLyricsViewModel.State.Unavailable -> Box(
                 Modifier.weight(1f).fillMaxWidth(),
                 contentAlignment = Alignment.TopStart
             ) {
                 Text(
-                    text = state.message,
+                    text = stringResource(R.string.music_lyrics_none),
                     color = MusicPalette.textMuted,
-                    fontSize = 13.sp
+                    fontSize = MusicType.Body
                 )
             }
             is MusicLyricsViewModel.State.Ready -> {
@@ -1065,7 +1066,7 @@ private fun LyricsPanel(
                             Text(
                                 text = stringResource(R.string.music_p2_lyrics_aren_t_time_synced),
                                 color = MusicPalette.textMuted,
-                                fontSize = 10.5.sp
+                                fontSize = MusicType.Tiny
                             )
                         }
                     }
@@ -1079,9 +1080,9 @@ private fun LyricsPanel(
                             val isCurrent = index == current
                             val nextLineTime = lyrics.lines.getOrNull(index + 1)?.timeMs
                             val baseColor = when {
-                                !timed -> Color.White.copy(alpha = 0.62f)
-                                line.timeMs < positionMs -> Color.White.copy(alpha = 0.20f)
-                                else -> Color.White.copy(alpha = 0.36f)
+                                !timed -> MusicLook.OnImage.copy(alpha = 0.62f)
+                                line.timeMs < positionMs -> MusicLook.OnImage.copy(alpha = 0.20f)
+                                else -> MusicLook.OnImage.copy(alpha = 0.36f)
                             }
                             // A left-to-right wipe instead of a whole-line fill. Word timings
                             // drive it where the provider has them; line-synced lyrics sweep
@@ -1107,12 +1108,12 @@ private fun LyricsPanel(
                                 label = "lyric-sweep"
                             )
                             val fontSize = when {
-                                isCurrent && expanded -> 38.sp
-                                isCurrent -> 22.sp
-                                expanded -> 24.sp
-                                else -> 16.sp
+                                isCurrent && expanded -> MusicType.Display
+                                isCurrent -> MusicType.Large
+                                expanded -> MusicType.Headline
+                                else -> MusicType.Title
                             }
-                            val lineHeight = if (expanded) 44.sp else 24.sp
+                            val lineHeight = if (expanded) MusicType.DisplayLine else MusicType.TitleLine
                             val weight = if (isCurrent) FontWeight.Bold else FontWeight.Normal
                             var textLayout by remember(line.text, fontSize, expanded) {
                                 mutableStateOf<TextLayoutResult?>(null)
@@ -1121,7 +1122,7 @@ private fun LyricsPanel(
                                 Text(
                                     text = line.text,
                                     color = if (isCurrent) {
-                                        Color.White.copy(alpha = 0.38f)
+                                        MusicLook.OnImage.copy(alpha = 0.38f)
                                     } else {
                                         baseColor
                                     },
@@ -1185,7 +1186,7 @@ private fun MusicActionChip(
             .clip(RoundedCornerShape(50))
             .background(
                 when {
-                    focused -> Color.White
+                    focused -> MusicLook.Focus
                     active -> MusicPalette.accentSoft
                     else -> MusicPalette.surfaceRaised
                 }
@@ -1193,7 +1194,7 @@ private fun MusicActionChip(
             .border(
                 2.dp,
                 when {
-                    focused -> Color.White
+                    focused -> MusicLook.Focus
                     active -> MusicPalette.accent
                     else -> MusicPalette.border
                 },
@@ -1222,7 +1223,7 @@ private fun MusicActionChip(
                 active -> MusicPalette.accent
                 else -> MusicPalette.textSecondary
             },
-            fontSize = 11.sp,
+            fontSize = MusicType.Small,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             softWrap = false
@@ -1239,7 +1240,7 @@ private fun PlaylistPickerOverlay(
     onCreate: () -> Unit
 ) {
     Box(
-        Modifier.fillMaxSize().background(Color(0xD9000000)),
+        Modifier.fillMaxSize().background(MusicLook.Shade.copy(alpha = 0.85f)),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -1252,7 +1253,7 @@ private fun PlaylistPickerOverlay(
             Text(
                 text = stringResource(R.string.music_p2_add_to_playlist),
                 color = MusicPalette.text,
-                fontSize = 22.sp,
+                fontSize = MusicType.Large,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(14.dp))
@@ -1306,7 +1307,7 @@ private fun PickerRow(
             .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
             .border(
                 2.dp,
-                if (focused) Color.White else Color.Transparent,
+                if (focused) MusicPalette.focusRing else Color.Transparent,
                 RoundedCornerShape(10.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -1318,13 +1319,13 @@ private fun PickerRow(
         Icon(
             icon,
             contentDescription = null,
-            tint = if (focused) Color.White else MusicPalette.textSecondary,
+            tint = if (focused) MusicLook.OnImage else MusicPalette.textSecondary,
             modifier = Modifier.size(20.dp)
         )
         Text(
             text = label,
             color = MusicPalette.text,
-            fontSize = 15.sp,
+            fontSize = MusicType.Title,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -1349,7 +1350,7 @@ private fun UpNextRow(
             .background(if (focused) MusicPalette.accent else Color.Transparent)
             .border(
                 width = 2.dp,
-                color = if (focused) Color.White else Color.Transparent,
+                color = if (focused) MusicPalette.focusRing else Color.Transparent,
                 shape = RoundedCornerShape(9.dp)
             )
             .onPreviewKeyEvent { event ->
@@ -1368,7 +1369,7 @@ private fun UpNextRow(
         Text(
             text = (index + 1).toString(),
             color = MusicPalette.textMuted,
-            fontSize = 12.sp,
+            fontSize = MusicType.Small,
             modifier = Modifier.width(18.dp)
         )
         MusicArtwork(
@@ -1381,7 +1382,7 @@ private fun UpNextRow(
             Text(
                 text = song.title,
                 color = MusicPalette.text,
-                fontSize = 14.sp,
+                fontSize = MusicType.Body,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1389,13 +1390,13 @@ private fun UpNextRow(
             Text(
                 text = song.artist,
                 color = MusicPalette.textSecondary,
-                fontSize = 11.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
         song.durationText?.let {
-            Text(text = it, color = MusicPalette.textMuted, fontSize = 11.sp)
+            Text(text = it, color = MusicPalette.textMuted, fontSize = MusicType.Small)
         }
     }
 }
@@ -1411,10 +1412,10 @@ private fun TransportButton(
         Modifier
             .size(42.dp)
             .clip(CircleShape)
-            .background(if (focused) Color(0x44FFFFFF) else Color.Transparent)
+            .background(if (focused) MusicLook.OnImage.copy(alpha = 0.27f) else Color.Transparent)
             .border(
                 2.dp,
-                if (focused) Color.White else Color.Transparent,
+                if (focused) MusicPalette.focusRing else Color.Transparent,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -1424,7 +1425,7 @@ private fun TransportButton(
         Icon(
             icon,
             contentDescription = label,
-            tint = Color.White,
+            tint = MusicLook.OnImage,
             modifier = Modifier.size(22.dp)
         )
     }

@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
+import androidx.annotation.StringRes
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -770,7 +771,7 @@ object MusicPlayer {
                     if (!reloading && !com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
-                    it.copy(isBuffering = false, playbackSource = "Download")
+                    it.copy(isBuffering = false, playbackSource = text(R.string.music_source_download, "Download"))
                 }
                 prefetchNext()
                 return@launch
@@ -812,6 +813,10 @@ object MusicPlayer {
      * The addon search runs beside the YouTube lookup and only gets a short window: if it has not
      * found a confident match by then, YouTube starts as usual. Setting is off by default.
      */
+    /** [id] in the app's language; [fallback] before [init] has run. */
+    private fun text(@StringRes id: Int, fallback: String): String =
+        appContext?.withAppLocale()?.getString(id) ?: fallback
+
     /** The real source of the current stream, for the Now Playing tagline. */
     private fun sourceLabel(song: Song, stream: ResolvedMusicStream? = null): String {
         stream?.sourceName?.takeIf { it.isNotBlank() }?.let { return it }
@@ -819,8 +824,8 @@ object MusicPlayer {
         return when {
             id.startsWith("webdav:") -> "WebDAV"
             id.startsWith("navidrome:") -> "Navidrome"
-            id.startsWith("local:") || song.localUri != null -> "This device"
-            MusicAddonRegistry.isAddonTrack(id) -> MusicAddonRegistry.sourceName(id) ?: "Addon"
+            id.startsWith("local:") || song.localUri != null -> text(R.string.music_p2_this_device, "This device")
+            MusicAddonRegistry.isAddonTrack(id) -> MusicAddonRegistry.sourceName(id) ?: text(R.string.music_source_addon, "Addon")
             else -> "YouTube"
         }
     }

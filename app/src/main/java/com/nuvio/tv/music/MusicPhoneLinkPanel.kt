@@ -36,14 +36,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.google.zxing.BarcodeFormat
@@ -51,6 +49,7 @@ import com.google.zxing.MultiFormatWriter
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.QrCode2
+import com.nuvio.tv.core.util.knownText
 
 /**
  * A reusable "scan this on your phone" panel for the simpler integrations.
@@ -79,7 +78,7 @@ internal fun MusicPhoneLinkPanel(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.68f)),
+            .background(MusicLook.Shade.copy(alpha = 0.68f)),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -106,13 +105,13 @@ internal fun MusicPhoneLinkPanel(
                     Text(
                         text = stringResource(R.string.music_phone_link_target, target.label),
                         color = MusicPalette.text,
-                        fontSize = 21.sp,
+                        fontSize = MusicType.Large,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = stringResource(R.string.music_phone_scan_help),
                         color = MusicPalette.textSecondary,
-                        fontSize = 11.sp
+                        fontSize = MusicType.Small
                     )
                 }
                 PhoneLinkCloseButton(
@@ -126,7 +125,7 @@ internal fun MusicPhoneLinkPanel(
                 Modifier
                     .size(240.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color.White)
+                    .background(MusicLook.QrPaper)
                     .padding(12.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -148,36 +147,36 @@ internal fun MusicPhoneLinkPanel(
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                text = state.url ?: state.error ?: stringResource(R.string.music_phone_starting),
+                text = state.url ?: state.error?.let { knownText(it) } ?: stringResource(R.string.music_phone_starting),
                 color = if (state.error != null) MusicPalette.error else MusicPalette.textMuted,
-                fontSize = 9.sp,
+                fontSize = MusicType.Tiny,
                 maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
             )
             state.progress?.let {
                 Spacer(Modifier.height(8.dp))
-                Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+                Text(text = knownText(it), color = MusicPalette.accentTeal, fontSize = MusicType.Small)
             }
             state.result?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = it,
+                    text = knownText(it),
                     color = MusicPalette.accentTeal,
-                    fontSize = 11.sp,
+                    fontSize = MusicType.Small,
                     textAlign = TextAlign.Center
                 )
             }
             state.message?.let {
                 Spacer(Modifier.height(8.dp))
-                Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+                Text(text = knownText(it), color = MusicPalette.accentTeal, fontSize = MusicType.Small)
             }
             state.error?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = it,
+                    text = knownText(it),
                     color = MusicPalette.error,
-                    fontSize = 11.sp,
+                    fontSize = MusicType.Small,
                     textAlign = TextAlign.Center
                 )
             }
@@ -185,7 +184,7 @@ internal fun MusicPhoneLinkPanel(
             Text(
                 text = stringResource(R.string.music_phone_wifi_help),
                 color = MusicPalette.textMuted,
-                fontSize = 9.sp,
+                fontSize = MusicType.Tiny,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(12.dp))
@@ -253,7 +252,7 @@ private fun PhoneLinkPill(
                 primary -> MusicPalette.background
                 else -> MusicPalette.text
             },
-            fontSize = 11.sp,
+            fontSize = MusicType.Small,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -266,8 +265,8 @@ private fun PhoneLinkCloseButton(modifier: Modifier = Modifier, onClick: () -> U
         modifier
             .size(34.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
-            .border(1.dp, if (focused) Color.White else MusicPalette.border, CircleShape)
+            .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
+            .border(1.dp, if (focused) MusicLook.Focus else MusicPalette.border, CircleShape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center

@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.res.pluralStringResource
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -51,7 +52,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
@@ -156,14 +156,14 @@ internal fun MusicDetailScreen(
                         text = stringResource(R.string.music_p2_popular),
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
-                        fontSize = 21.sp,
+                        fontSize = MusicType.Large,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = state.songs.size.toString(),
                         color = MusicPalette.textMuted,
-                        fontSize = 11.5.sp
+                        fontSize = MusicType.Small
                     )
                 }
             }
@@ -269,10 +269,10 @@ private fun MusicDetailHeader(
                 Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(if (backFocused) Color.White else MusicPalette.surfaceRaised)
+                    .background(if (backFocused) MusicLook.Focus else MusicPalette.surfaceRaised)
                     .border(
                         2.dp,
-                        if (backFocused) Color.White else MusicPalette.border,
+                        if (backFocused) MusicLook.Focus else MusicPalette.border,
                         RoundedCornerShape(50)
                     )
                     .onFocusChanged { backFocused = it.isFocused }
@@ -291,11 +291,11 @@ private fun MusicDetailHeader(
                 text = when (state.type) {
                     BrowseType.ALBUM -> stringResource(R.string.music_p2_album)
                     BrowseType.ARTIST -> stringResource(R.string.music_p2_artist)
-                    BrowseType.PLAYLIST -> "Playlist"
-                    BrowseType.OTHER -> "Music"
+                    BrowseType.PLAYLIST -> stringResource(R.string.music_screen_playlist)
+                    BrowseType.OTHER -> stringResource(R.string.music_nav_label)
                 }.uppercase(),
                 color = MusicPalette.textSecondary,
-                fontSize = 12.sp,
+                fontSize = MusicType.Small,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -316,8 +316,8 @@ private fun MusicDetailHeader(
                     text = state.title,
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
-                    fontSize = 40.sp,
-                    lineHeight = 45.sp,
+                    fontSize = MusicType.Display,
+                    lineHeight = MusicType.HeadingLine,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -328,7 +328,7 @@ private fun MusicDetailHeader(
                     Text(
                         text = detailSubtitle,
                         color = MusicPalette.textSecondary,
-                        fontSize = 16.sp,
+                        fontSize = MusicType.Title,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -336,9 +336,9 @@ private fun MusicDetailHeader(
                 if (state.songs.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = "${state.songs.size} track" + if (state.songs.size == 1) "" else "s",
+                        text = pluralStringResource(R.plurals.music_track_count, state.songs.size, state.songs.size),
                         color = MusicPalette.textMuted,
-                        fontSize = 13.sp
+                        fontSize = MusicType.Body
                     )
                 }
                 if ((state.type == BrowseType.ARTIST || state.type == BrowseType.ALBUM) &&
@@ -348,8 +348,8 @@ private fun MusicDetailHeader(
                     Text(
                         text = state.description,
                         color = MusicPalette.textSecondary,
-                        fontSize = 12.5.sp,
-                        lineHeight = 17.sp,
+                        fontSize = MusicType.Small,
+                        lineHeight = MusicType.SmallLine,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -384,13 +384,13 @@ private fun MusicDetailHeader(
                         Icon(
                             Icons.Default.PlayArrow,
                             contentDescription = null,
-                            tint = if (playFocused) MusicPalette.background else Color.White,
+                            tint = if (playFocused) MusicPalette.background else MusicLook.OnImage,
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
                             text = stringResource(R.string.music_action_play),
-                            color = if (playFocused) MusicPalette.background else Color.White,
-                            fontSize = 15.sp,
+                            color = if (playFocused) MusicPalette.background else MusicLook.OnImage,
+                            fontSize = MusicType.Title,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -464,7 +464,7 @@ private fun MusicDetailHeader(
                                     downloadActive -> {
                                         val percent = (downloadProgress * 100).roundToInt()
                                         if (percent > 0) {
-                                            "Downloading $percent%"
+                                            stringResource(R.string.music_p2_downloading_pct, percent)
                                         } else {
                                             stringResource(R.string.music_p2_preparing)
                                         }
@@ -477,7 +477,7 @@ private fun MusicDetailHeader(
                                     allDownloaded -> MusicPalette.accent
                                     else -> MusicPalette.text
                                 },
-                                fontSize = 15.sp,
+                                fontSize = MusicType.Title,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }

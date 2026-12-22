@@ -55,9 +55,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileStepTap
 import com.nuvio.tv.ui.components.SevenBandEqualizerFaders
 import com.nuvio.tv.core.audio.SevenBandPreset
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 
@@ -125,23 +125,23 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         text = stringResource(R.string.music_settings_screen_title),
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
-                        fontSize = 34.sp,
-                        lineHeight = 37.sp,
+                        fontSize = MusicType.Display,
+                        lineHeight = MusicType.HeadingLine,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_settings_subtitle),
                         color = MusicPalette.textMuted,
-                        fontSize = 13.sp
+                        fontSize = MusicType.Body
                     )
                 }
                 Spacer(Modifier.weight(1f))
                 Text(
                     text = stringResource(R.string.music_settings_hint),
                     color = MusicPalette.textMuted,
-                    fontSize = 9.5.sp,
-                    letterSpacing = 1.2.sp,
+                    fontSize = MusicType.Tiny,
+                    letterSpacing = MusicType.LabelSpacing,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -159,8 +159,8 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                 item(key = "audio-quality") {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_audio_quality),
-                        detail = audioQuality.detail,
-                        options = MusicAudioQuality.entries.map { it.label },
+                        detail = stringResource(audioQuality.detailRes),
+                        options = MusicAudioQuality.entries.map { stringResource(it.labelRes) },
                         selectedIndex = MusicAudioQuality.entries.indexOf(audioQuality),
                         onSelect = { MusicPlayer.setAudioQuality(MusicAudioQuality.entries[it]) },
                         modifier = Modifier.focusRequester(firstFocus)
@@ -251,7 +251,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         Text(
                             text = stringResource(R.string.music_mx_eq_hint),
                             color = MusicPalette.textMuted,
-                            fontSize = 11.sp,
+                            fontSize = MusicType.Small,
                             modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
                         )
                     }
@@ -261,8 +261,8 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                 item(key = "download-quality") {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_download_quality),
-                        detail = stringResource(R.string.music_mx_quality_detail, downloadQuality.detail),
-                        options = MusicAudioQuality.entries.map { it.label },
+                        detail = stringResource(R.string.music_mx_quality_detail, stringResource(downloadQuality.detailRes)),
+                        options = MusicAudioQuality.entries.map { stringResource(it.labelRes) },
                         selectedIndex = MusicAudioQuality.entries.indexOf(downloadQuality),
                         onSelect = { MusicSettings.setDownloadQuality(MusicAudioQuality.entries[it]) }
                     )
@@ -364,8 +364,8 @@ private fun SettingsSection(title: String) {
     Text(
         text = title.uppercase(),
         color = MusicPalette.accent,
-        fontSize = 10.sp,
-        letterSpacing = 1.8.sp,
+        fontSize = MusicType.Tiny,
+        letterSpacing = MusicType.LabelSpacing,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 2.dp)
     )
@@ -439,7 +439,7 @@ private fun SettingsSelector(
             Text(
                 text = title,
                 color = MusicPalette.text,
-                fontSize = 16.sp,
+                fontSize = MusicType.Title,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -448,7 +448,7 @@ private fun SettingsSelector(
             Text(
                 text = detail,
                 color = MusicPalette.textMuted,
-                fontSize = 11.5.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -461,16 +461,16 @@ private fun SettingsSelector(
             Icon(
                 Icons.Default.KeyboardArrowLeft,
                 contentDescription = null,
-                tint = if (focused) Color.White else MusicPalette.textMuted,
+                tint = if (focused) MusicLook.OnImage else MusicPalette.textMuted,
                 modifier = Modifier.size(15.dp)
             )
             Box(
                 Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+                    .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
                     .border(
                         1.dp,
-                        if (focused) Color.White else MusicPalette.border,
+                        if (focused) MusicLook.Focus else MusicPalette.border,
                         RoundedCornerShape(50)
                     )
                     .padding(horizontal = 12.dp, vertical = 6.dp)
@@ -478,7 +478,7 @@ private fun SettingsSelector(
                 Text(
                     text = value,
                     color = if (focused) MusicPalette.background else MusicPalette.accent,
-                    fontSize = 12.sp,
+                    fontSize = MusicType.Small,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -487,7 +487,7 @@ private fun SettingsSelector(
             Icon(
                 Icons.Default.KeyboardArrowRight,
                 contentDescription = null,
-                tint = if (focused) Color.White else MusicPalette.textMuted,
+                tint = if (focused) MusicLook.OnImage else MusicPalette.textMuted,
                 modifier = Modifier.size(15.dp)
             )
         }
@@ -543,7 +543,7 @@ private fun SettingsToggle(
             Text(
                 text = title,
                 color = MusicPalette.text,
-                fontSize = 16.sp,
+                fontSize = MusicType.Title,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -552,7 +552,7 @@ private fun SettingsToggle(
             Text(
                 text = detail,
                 color = MusicPalette.textMuted,
-                fontSize = 11.5.sp,
+                fontSize = MusicType.Small,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -641,7 +641,7 @@ private fun SettingsOrderRow(
             Text(
                 text = title,
                 color = if (hidden) MusicPalette.textMuted else MusicPalette.text,
-                fontSize = 15.sp,
+                fontSize = MusicType.Title,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -650,16 +650,19 @@ private fun SettingsOrderRow(
             Text(
                 text = "$status · $detail",
                 color = MusicPalette.textMuted,
-                fontSize = 11.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
         Spacer(Modifier.width(12.dp))
+        val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
         Text(
-            text = if (hidden) "—" else "≡",
+            // Phone: the two halves move the row up and down (Left and Right on a remote)
+            text = if (phone) "▲   ▼" else if (hidden) "—" else "≡",
+            modifier = Modifier.mobileStepTap { if (if (it < 0) canMoveUp else canMoveDown) onMove(it) },
             color = if (hidden) MusicPalette.textMuted else MusicPalette.accent,
-            fontSize = 18.sp,
+            fontSize = MusicType.Large,
             fontWeight = FontWeight.Bold
         )
     }
@@ -709,7 +712,7 @@ private fun SettingsActionRow(title: String, detail: String, onClick: () -> Unit
             Text(
                 text = title,
                 color = MusicPalette.text,
-                fontSize = 15.sp,
+                fontSize = MusicType.Title,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
             )
@@ -717,12 +720,12 @@ private fun SettingsActionRow(title: String, detail: String, onClick: () -> Unit
             Text(
                 text = detail,
                 color = MusicPalette.textMuted,
-                fontSize = 11.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
-        Text("›", color = MusicPalette.textMuted, fontSize = 18.sp)
+        Text("›", color = MusicPalette.textMuted, fontSize = MusicType.Large)
     }
 }
 
@@ -733,10 +736,10 @@ private fun SettingsCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
         Modifier
             .size(36.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else Color(0x33FFFFFF))
+            .background(if (focused) MusicLook.Focus else MusicLook.OnImage.copy(alpha = 0.2f))
             .border(
                 2.dp,
-                if (focused) Color.White else Color.Transparent,
+                if (focused) MusicLook.Focus else Color.Transparent,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -754,7 +757,7 @@ private fun SettingsCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
         Icon(
             Icons.Default.KeyboardArrowDown,
             contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) MusicPalette.background else Color.White,
+            tint = if (focused) MusicPalette.background else MusicLook.OnImage,
             modifier = Modifier.size(22.dp)
         )
     }

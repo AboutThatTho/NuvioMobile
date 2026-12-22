@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.ui.draw.clip
@@ -52,10 +53,10 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.core.util.knownText
 
 /** Browse and stream a WebDAV music collection. */
 @Composable
@@ -90,13 +91,14 @@ internal fun MusicWebDavScreen(
         }
     }
 
+    val folderError = stringResource(R.string.music_webdav_folder_error)
     LaunchedEffect(config.configured, browseUrl, reload) {
         if (!config.configured || browseUrl.isBlank()) return@LaunchedEffect
         loading = true
         error = null
         MusicWebDav.list(context, browseUrl).fold(
             onSuccess = { entries = it },
-            onFailure = { error = it.message ?: "Couldn't read that folder." }
+            onFailure = { error = it.message ?: folderError }
         )
         loading = false
     }
@@ -119,15 +121,15 @@ internal fun MusicWebDavScreen(
                         text = stringResource(R.string.music_integrations_webdav),
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
-                        fontSize = 34.sp,
-                        lineHeight = 37.sp,
+                        fontSize = MusicType.Display,
+                        lineHeight = MusicType.HeadingLine,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_webdav_subtitle),
                         color = MusicPalette.textMuted,
-                        fontSize = 13.sp
+                        fontSize = MusicType.Body
                     )
                 }
                 if (config.configured && !editing) {
@@ -238,7 +240,7 @@ private fun WebDavConnectForm(
                 Text(
                     text = stringResource(R.string.music_webdav_connect),
                     color = MusicPalette.text,
-                    fontSize = 22.sp,
+                    fontSize = MusicType.Large,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -246,14 +248,14 @@ private fun WebDavConnectForm(
             Text(
                 text = stringResource(R.string.music_webdav_help),
                 color = MusicPalette.textSecondary,
-                fontSize = 12.sp,
-                lineHeight = 17.sp
+                fontSize = MusicType.Small,
+                lineHeight = MusicType.SmallLine
             )
             Spacer(Modifier.height(18.dp))
             WebDavField(
                 label = stringResource(R.string.music_server_url),
                 value = url,
-                placeholder = "https://example.com/music/",
+                placeholder = stringResource(R.string.music_example_webdav),
                 onValueChange = { url = it },
                 onDone = { keyboard?.hide() }
             )
@@ -279,7 +281,7 @@ private fun WebDavConnectForm(
             }
             error?.let {
                 Spacer(Modifier.height(10.dp))
-                Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
+                Text(text = knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
             }
             val urlError = stringResource(R.string.music_webdav_url_error)
             Spacer(Modifier.height(20.dp))
@@ -333,7 +335,7 @@ private fun WebDavField(
         onValueChange = onValueChange,
         modifier = modifier,
         password = password,
-        fontSize = 14.sp,
+        fontSize = MusicType.Body,
         onDone = onDone
     )
 }
@@ -353,6 +355,7 @@ private fun WebDavBrowser(
     onRetry: () -> Unit
 ) {
     val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
+    val folders = entries.count { it.isDirectory }
     Column(modifier) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 4.dp),
@@ -370,15 +373,16 @@ private fun WebDavBrowser(
             Text(
                 text = folderLabel(browseUrl, rootUrl),
                 color = MusicPalette.text,
-                fontSize = 18.sp,
+                fontSize = MusicType.Large,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = "${entries.count { it.isDirectory }} folders · ${audio.size} tracks",
+                text = pluralStringResource(R.plurals.music_folder_count, folders, folders) + " · " +
+                    pluralStringResource(R.plurals.music_track_count, audio.size, audio.size),
                 color = MusicPalette.textMuted,
-                fontSize = 11.sp
+                fontSize = MusicType.Small
             )
         }
         if (audio.isNotEmpty()) {
@@ -405,7 +409,7 @@ private fun WebDavBrowser(
             Text(
                 text = stringResource(R.string.music_webdav_no_files),
                 color = MusicPalette.textSecondary,
-                fontSize = 13.sp
+                fontSize = MusicType.Body
             )
         }
         else -> LazyColumn(
@@ -440,7 +444,7 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
             .border(
                 2.dp,
-                if (focused) Color.White else Color.Transparent,
+                if (focused) MusicPalette.focusRing else Color.Transparent,
                 RoundedCornerShape(11.dp)
             )
             .onFocusChanged { focused = it.isFocused }
@@ -459,21 +463,21 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
             Text(
                 text = if (entry.isDirectory) entry.name else entry.name.substringBeforeLast('.'),
                 color = MusicPalette.text,
-                fontSize = 13.sp,
+                fontSize = MusicType.Body,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = if (entry.isDirectory) "Folder" else formatDownloadBytes(entry.size),
+                text = if (entry.isDirectory) stringResource(R.string.music_webdav_folder) else formatDownloadBytes(entry.size),
                 color = MusicPalette.textMuted,
-                fontSize = 10.sp
+                fontSize = MusicType.Tiny
             )
         }
         Text(
-            text = if (entry.isDirectory) "Open" else "Play",
+            text = if (entry.isDirectory) stringResource(R.string.music_p2_open) else stringResource(R.string.music_action_play),
             color = MusicPalette.textSecondary,
-            fontSize = 10.sp,
+            fontSize = MusicType.Tiny,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -526,7 +530,7 @@ private fun WebDavPill(
                 primary -> MusicPalette.background
                 else -> MusicPalette.text
             },
-            fontSize = 12.sp,
+            fontSize = MusicType.Small,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -539,10 +543,10 @@ private fun WebDavCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit
         modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) MusicLook.Focus else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -566,10 +570,11 @@ private fun webDavSong(entry: WebDavEntry): Song = Song(
     localUri = entry.url
 )
 
+@Composable
 private fun folderLabel(url: String, rootUrl: String): String {
-    if (url == rootUrl) return "Music library"
+    if (url == rootUrl) return stringResource(R.string.music_webdav_root)
     val decoded = runCatching { java.net.URLDecoder.decode(url, "UTF-8") }.getOrDefault(url)
-    return decoded.trimEnd('/').substringAfterLast('/').ifBlank { "Folder" }
+    return decoded.trimEnd('/').substringAfterLast('/').ifBlank { stringResource(R.string.music_webdav_folder) }
 }
 
 private fun parentUrl(url: String): String {

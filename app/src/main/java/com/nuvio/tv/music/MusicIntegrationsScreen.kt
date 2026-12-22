@@ -50,10 +50,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.core.util.knownText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -133,15 +133,15 @@ internal fun MusicIntegrationsScreen(
                         text = stringResource(R.string.music_integrations_title),
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
-                        fontSize = 34.sp,
-                        lineHeight = 37.sp,
+                        fontSize = MusicType.Display,
+                        lineHeight = MusicType.HeadingLine,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(R.string.music_integrations_subtitle),
                         color = MusicPalette.textMuted,
-                        fontSize = 13.sp
+                        fontSize = MusicType.Body
                     )
                 }
             }
@@ -180,7 +180,7 @@ internal fun MusicIntegrationsScreen(
                 IntegrationCard(
                     icon = Icons.Default.Album,
                     tint = MusicPalette.accentTeal,
-                    title = "Emby / Jellyfin",
+                    title = stringResource(R.string.music_emby_name),
                     subtitle = if (emby.configured) {
                         stringResource(R.string.music_mx_emby_connected, emby.server, if (emby.isJellyfin) "Jellyfin" else "Emby")
                     } else {
@@ -218,7 +218,7 @@ internal fun MusicIntegrationsScreen(
                         Text(
                             text = stringResource(R.string.music_integrations_signed_in_as, lastFm.username),
                             color = MusicPalette.textSecondary,
-                            fontSize = 12.sp
+                            fontSize = MusicType.Small
                         )
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -271,8 +271,8 @@ internal fun MusicIntegrationsScreen(
                         Text(
                             text = stringResource(R.string.music_integrations_lastfm_privacy),
                             color = MusicPalette.textMuted,
-                            fontSize = 10.sp,
-                            lineHeight = 14.sp
+                            fontSize = MusicType.Tiny,
+                            lineHeight = MusicType.SmallLine
                         )
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -315,11 +315,11 @@ internal fun MusicIntegrationsScreen(
                     }
                     lastFmMessage?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.accentTeal, fontSize = MusicType.Small)
                     }
                     lastFmError?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
                     }
                 }
 
@@ -419,37 +419,37 @@ internal fun MusicIntegrationsScreen(
                         Text(
                             text = stringResource(R.string.music_integrations_spotify_sign_in_help),
                             color = MusicPalette.textMuted,
-                            fontSize = 10.sp,
-                            lineHeight = 14.sp
+                            fontSize = MusicType.Tiny,
+                            lineHeight = MusicType.SmallLine
                         )
                     }
                     spotifyWebMessage?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.accentTeal, fontSize = MusicType.Small)
                     }
                     webSync.progress?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.textSecondary, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.textSecondary, fontSize = MusicType.Small)
                     }
                     webSync.result?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.accentTeal, fontSize = MusicType.Small)
                     }
                     webSync.error?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
                     }
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(R.string.music_integrations_or_import),
                         color = MusicPalette.textMuted,
-                        fontSize = 10.sp
+                        fontSize = MusicType.Tiny
                     )
                     Spacer(Modifier.height(6.dp))
                     IntegrationField(
                         label = stringResource(R.string.music_integrations_playlist_link),
                         value = spotifyUrl,
-                        placeholder = "https://open.spotify.com/playlist/…",
+                        placeholder = stringResource(R.string.music_example_spotify_playlist),
                         onValueChange = { spotifyUrl = it },
                         downFocus = spotifyImportFocus
                     )
@@ -511,15 +511,15 @@ internal fun MusicIntegrationsScreen(
                     }
                     importProgress?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.textSecondary, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.textSecondary, fontSize = MusicType.Small)
                     }
                     importResult?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.accentTeal, fontSize = MusicType.Small)
                     }
                     importError?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
+                        Text(text = knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
                     }
                 }
 
@@ -582,10 +582,10 @@ private fun IntegrationCard(
                 Text(
                     text = title,
                     color = MusicPalette.text,
-                    fontSize = 18.sp,
+                    fontSize = MusicType.Large,
                     fontWeight = FontWeight.Bold
                 )
-                Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = 11.sp)
+                Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small)
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -664,7 +664,7 @@ private fun IntegrationPill(
                 primary -> MusicPalette.background
                 else -> MusicPalette.text
             },
-            fontSize = 12.sp,
+            fontSize = MusicType.Small,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -677,10 +677,10 @@ private fun IntegrationCloseButton(modifier: Modifier = Modifier, onClick: () ->
         modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) MusicLook.Focus else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }

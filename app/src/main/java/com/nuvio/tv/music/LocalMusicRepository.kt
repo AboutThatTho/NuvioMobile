@@ -12,6 +12,8 @@ import android.provider.MediaStore
 import android.util.Log
 import androidx.core.content.ContextCompat
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -66,7 +68,7 @@ object LocalMusicRepository {
         if (_scanning.value) return
         val app = context.applicationContext
         if (!hasPermission(app)) {
-            _error.value = "Storage access is needed to scan for music files."
+            _error.value = app.withAppLocale().getString(R.string.music_local_needs_access)
             return
         }
         scope.launch {
@@ -80,7 +82,7 @@ object LocalMusicRepository {
                 },
                 onFailure = {
                     Log.w(TAG, "local scan failed: ${it.message}")
-                    _error.value = it.message ?: "The local music scan failed."
+                    _error.value = it.message ?: app.withAppLocale().getString(R.string.music_local_scan_failed)
                 }
             )
             _scanning.value = false

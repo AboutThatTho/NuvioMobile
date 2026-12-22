@@ -47,7 +47,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseItem
@@ -139,7 +138,7 @@ internal fun MusicSearchScreen(
                     singleLine = true,
                     textStyle = TextStyle(
                         color = MusicPalette.text,
-                        fontSize = 16.sp,
+                        fontSize = MusicType.Title,
                         fontFamily = MusicSans
                     ),
                     cursorBrush = SolidColor(MusicPalette.accent),
@@ -162,7 +161,7 @@ internal fun MusicSearchScreen(
                             Text(
                                 text = stringResource(R.string.music_p2_search_songs_albums_artists_and),
                                 color = MusicPalette.textMuted,
-                                fontSize = 16.sp
+                                fontSize = MusicType.Title
                             )
                         }
                         inner()
@@ -271,14 +270,14 @@ internal fun MusicSearchScreen(
                             text = stringResource(R.string.music_p2_results),
                             color = MusicPalette.text,
                             fontFamily = MusicDisplay,
-                            fontSize = 21.sp,
+                            fontSize = MusicType.Large,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
                             text = state.rows.size.toString(),
                             color = MusicPalette.textMuted,
-                            fontSize = 11.5.sp
+                            fontSize = MusicType.Small
                         )
                     }
                     LazyColumn(
@@ -502,8 +501,8 @@ private fun SearchTopResult(
             Text(
                 text = stringResource(R.string.music_search_top_result),
                 color = MusicPalette.accentTeal,
-                fontSize = 10.sp,
-                letterSpacing = 1.8.sp,
+                fontSize = MusicType.Tiny,
+                letterSpacing = MusicType.LabelSpacing,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(6.dp))
@@ -511,8 +510,8 @@ private fun SearchTopResult(
                 text = title,
                 color = MusicPalette.text,
                 fontFamily = MusicDisplay,
-                fontSize = 30.sp,
-                lineHeight = 32.sp,
+                fontSize = MusicType.Big,
+                lineHeight = MusicType.HeadingLine,
                 fontWeight = FontWeight.Bold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -522,7 +521,7 @@ private fun SearchTopResult(
                 Text(
                     text = subtitle,
                     color = MusicPalette.textSecondary,
-                    fontSize = 13.sp,
+                    fontSize = MusicType.Body,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -552,7 +551,7 @@ private fun SearchGroupHeader(
             text = title,
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
-            fontSize = 19.sp,
+            fontSize = MusicType.Large,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.weight(1f))
@@ -606,7 +605,7 @@ private fun SuggestionPill(
         Text(
             text = text,
             color = MusicPalette.text,
-            fontSize = 13.sp,
+            fontSize = MusicType.Body,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

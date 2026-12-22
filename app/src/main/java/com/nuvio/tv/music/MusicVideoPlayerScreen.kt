@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import android.graphics.Color as AndroidColor
+import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.ui.util.tryRequestFocus
 import android.content.Context
 import android.view.LayoutInflater
@@ -82,7 +83,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -346,7 +346,7 @@ internal fun MusicVideoPlayerScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(MusicLook.Shade)
             .focusRequester(rootFocus)
             .focusable()
             .onPreviewKeyEvent { event ->
@@ -385,7 +385,7 @@ internal fun MusicVideoPlayerScreen(
                     .height(170.dp)
                     .background(
                         Brush.verticalGradient(
-                            listOf(Color.Black.copy(alpha = 0.78f), Color.Transparent)
+                            listOf(MusicLook.Shade.copy(alpha = 0.78f), Color.Transparent)
                         )
                     )
             )
@@ -402,7 +402,7 @@ internal fun MusicVideoPlayerScreen(
                     .height(210.dp)
                     .background(
                         Brush.verticalGradient(
-                            listOf(Color.Transparent, Color.Black.copy(alpha = 0.86f))
+                            listOf(Color.Transparent, MusicLook.Shade.copy(alpha = 0.86f))
                         )
                     )
             )
@@ -436,25 +436,25 @@ internal fun MusicVideoPlayerScreen(
                 Text(
                     text = stringResource(R.string.music_video_label),
                     color = MusicPalette.accentTeal,
-                    fontSize = 10.sp,
-                    letterSpacing = 2.sp,
+                    fontSize = MusicType.Tiny,
+                    letterSpacing = MusicType.LabelSpacing,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = video.title,
-                    color = Color.White,
+                    color = MusicLook.OnImage,
                     fontFamily = MusicDisplay,
-                    fontSize = 28.sp,
-                    lineHeight = 31.sp,
+                    fontSize = MusicType.Big,
+                    lineHeight = MusicType.HeadingLine,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = video.artist,
-                    color = Color.White.copy(alpha = 0.62f),
-                    fontSize = 12.5.sp,
+                    color = MusicLook.OnImage.copy(alpha = 0.62f),
+                    fontSize = MusicType.Small,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -486,23 +486,23 @@ internal fun MusicVideoPlayerScreen(
                 Modifier
                     .align(Alignment.Center)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color.Black.copy(alpha = 0.72f))
-                    .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(16.dp))
+                    .background(MusicLook.Shade.copy(alpha = 0.72f))
+                    .border(1.dp, MusicLook.OnImage.copy(alpha = 0.14f), RoundedCornerShape(16.dp))
                     .padding(horizontal = 36.dp, vertical = 28.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = stringResource(R.string.music_video_unavailable),
-                    color = Color.White,
+                    color = MusicLook.OnImage,
                     fontFamily = MusicDisplay,
-                    fontSize = 26.sp,
+                    fontSize = MusicType.Headline,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = message,
-                    color = Color.White.copy(alpha = 0.62f),
-                    fontSize = 13.sp
+                    text = knownText(message),
+                    color = MusicLook.OnImage.copy(alpha = 0.62f),
+                    fontSize = MusicType.Body
                 )
                 Spacer(Modifier.height(18.dp))
                 LibraryActionButton(
@@ -532,13 +532,13 @@ internal fun MusicVideoPlayerScreen(
             ) {
                 Text(
                     text = formatMusicTime(positionMs),
-                    color = Color.White.copy(alpha = 0.62f),
-                    fontSize = 11.sp
+                    color = MusicLook.OnImage.copy(alpha = 0.62f),
+                    fontSize = MusicType.Small
                 )
                 Text(
                     text = formatMusicTime(durationMs),
-                    color = Color.White.copy(alpha = 0.62f),
-                    fontSize = 11.sp
+                    color = MusicLook.OnImage.copy(alpha = 0.62f),
+                    fontSize = MusicType.Small
                 )
             }
             Spacer(Modifier.height(5.dp))
@@ -547,7 +547,7 @@ internal fun MusicVideoPlayerScreen(
                     .fillMaxWidth()
                     .height(3.dp)
                     .clip(RoundedCornerShape(3.dp))
-                    .background(Color.White.copy(alpha = 0.18f))
+                    .background(MusicLook.OnImage.copy(alpha = 0.18f))
             ) {
                 Box(
                     Modifier
@@ -644,8 +644,8 @@ internal fun MusicVideoPlayerScreen(
             Spacer(Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.music_video_back_resumes),
-                color = Color.White.copy(alpha = 0.34f),
-                fontSize = 10.sp
+                color = MusicLook.OnImage.copy(alpha = 0.34f),
+                fontSize = MusicType.Tiny
             )
         }
         }
@@ -655,7 +655,7 @@ internal fun MusicVideoPlayerScreen(
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.9f))
+                    .background(MusicLook.Shade.copy(alpha = 0.9f))
                     .padding(horizontal = 56.dp, vertical = 36.dp)
             ) {
                 Column(Modifier.fillMaxSize()) {
@@ -666,15 +666,15 @@ internal fun MusicVideoPlayerScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.music_p2_up_next),
-                            color = Color.White,
+                            color = MusicLook.OnImage,
                             fontFamily = MusicDisplay,
-                            fontSize = 26.sp,
+                            fontSize = MusicType.Headline,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = stringResource(R.string.music_p2_close),
-                            color = Color.White.copy(alpha = 0.7f),
-                            fontSize = 13.sp,
+                            color = MusicLook.OnImage.copy(alpha = 0.7f),
+                            fontSize = MusicType.Body,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
                                 .clickable { showQueue = false }
@@ -705,21 +705,21 @@ internal fun MusicVideoPlayerScreen(
                             ) {
                                 Text(
                                     text = "${index + 1}",
-                                    color = Color.White.copy(alpha = 0.4f),
-                                    fontSize = 11.sp,
+                                    color = MusicLook.OnImage.copy(alpha = 0.4f),
+                                    fontSize = MusicType.Small,
                                     modifier = Modifier.width(28.dp)
                                 )
                                 Text(
                                     text = song.title,
-                                    color = if (index == musicState.index) MusicPalette.accent else Color.White,
-                                    fontSize = 13.sp,
+                                    color = if (index == musicState.index) MusicPalette.accent else MusicLook.OnImage,
+                                    fontSize = MusicType.Body,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f)
                                 )
                                 song.durationText?.let {
                                     Spacer(Modifier.width(10.dp))
-                                    Text(text = it, color = Color.White.copy(alpha = 0.45f), fontSize = 11.sp)
+                                    Text(text = it, color = MusicLook.OnImage.copy(alpha = 0.45f), fontSize = MusicType.Small)
                                 }
                             }
                         }
@@ -763,7 +763,7 @@ private fun MiniVideoPlayerSurface(
     BackHandler(enabled = miniHasFocus) { onExitFocus() }
     Box(
         modifier
-            .background(Color.Black)
+            .background(MusicLook.Shade)
             .onFocusChanged { miniHasFocus = it.hasFocus }
     ) {
         player?.let { exo ->
@@ -780,23 +780,23 @@ private fun MiniVideoPlayerSurface(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color.Black.copy(alpha = 0.72f), Color.Transparent)
+                        listOf(MusicLook.Shade.copy(alpha = 0.72f), Color.Transparent)
                     )
                 )
                 .padding(horizontal = 9.dp, vertical = 6.dp)
         ) {
             Text(
                 text = title,
-                color = Color.White,
-                fontSize = 10.sp,
+                color = MusicLook.OnImage,
+                fontSize = MusicType.Tiny,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = artist,
-                color = Color.White.copy(alpha = 0.6f),
-                fontSize = 8.sp,
+                color = MusicLook.OnImage.copy(alpha = 0.6f),
+                fontSize = MusicType.Tiny,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -813,11 +813,11 @@ private fun MiniVideoPlayerSurface(
         error?.let {
             Text(
                 text = stringResource(R.string.music_video_unavailable),
-                color = Color.White,
-                fontSize = 10.sp,
+                color = MusicLook.OnImage,
+                fontSize = MusicType.Tiny,
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .background(Color.Black.copy(alpha = 0.72f))
+                    .background(MusicLook.Shade.copy(alpha = 0.72f))
                     .padding(horizontal = 10.dp, vertical = 6.dp)
             )
         }
@@ -828,7 +828,7 @@ private fun MiniVideoPlayerSurface(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color.Transparent, Color.Black.copy(alpha = 0.78f))
+                        listOf(Color.Transparent, MusicLook.Shade.copy(alpha = 0.78f))
                     )
                 )
                 .padding(vertical = 6.dp),
@@ -870,10 +870,10 @@ private fun MiniVideoButton(
         modifier
             .size(34.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else Color.White.copy(alpha = 0.16f))
+            .background(if (focused) MusicLook.Focus else MusicLook.OnImage.copy(alpha = 0.16f))
             .border(
                 1.dp,
-                if (focused) Color.White else Color.White.copy(alpha = 0.24f),
+                if (focused) MusicLook.Focus else MusicLook.OnImage.copy(alpha = 0.24f),
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -883,7 +883,7 @@ private fun MiniVideoButton(
         Icon(
             icon,
             contentDescription = label,
-            tint = if (focused) MusicPalette.background else Color.White,
+            tint = if (focused) MusicPalette.background else MusicLook.OnImage,
             modifier = Modifier.size(17.dp)
         )
     }
@@ -904,17 +904,17 @@ private fun VideoCircleButton(
             .clip(CircleShape)
             .background(
                 when {
-                    focused -> Color.White
+                    focused -> MusicLook.Focus
                     active -> MusicPalette.accent.copy(alpha = 0.24f)
-                    else -> Color.White.copy(alpha = 0.14f)
+                    else -> MusicLook.OnImage.copy(alpha = 0.14f)
                 }
             )
             .border(
                 2.dp,
                 when {
-                    focused -> Color.White
+                    focused -> MusicLook.Focus
                     active -> MusicPalette.accent.copy(alpha = 0.75f)
-                    else -> Color.White.copy(alpha = 0.22f)
+                    else -> MusicLook.OnImage.copy(alpha = 0.22f)
                 },
                 CircleShape
             )
@@ -928,7 +928,7 @@ private fun VideoCircleButton(
             tint = when {
                 focused -> MusicPalette.background
                 active -> MusicPalette.accent
-                else -> Color.White
+                else -> MusicLook.OnImage
             },
             modifier = Modifier.size(23.dp)
         )

@@ -35,13 +35,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 
@@ -75,10 +74,10 @@ internal fun MusicLocalPlaylistScreen(
                         Modifier
                             .size(36.dp)
                             .clip(RoundedCornerShape(50))
-                            .background(if (backFocused) Color.White else MusicPalette.surfaceRaised)
+                            .background(if (backFocused) MusicLook.Focus else MusicPalette.surfaceRaised)
                             .border(
                                 2.dp,
-                                if (backFocused) Color.White else MusicPalette.border,
+                                if (backFocused) MusicLook.Focus else MusicPalette.border,
                                 RoundedCornerShape(50)
                             )
                             .onFocusChanged { backFocused = it.isFocused }
@@ -96,7 +95,7 @@ internal fun MusicLocalPlaylistScreen(
                     Text(
                         text = stringResource(R.string.music_library_playlist_label),
                         color = MusicPalette.textSecondary,
-                        fontSize = 12.sp,
+                        fontSize = MusicType.Small,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -105,17 +104,17 @@ internal fun MusicLocalPlaylistScreen(
                     text = playlist.name,
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
-                    fontSize = 40.sp,
-                    lineHeight = 45.sp,
+                    fontSize = MusicType.Display,
+                    lineHeight = MusicType.HeadingLine,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "${songs.size} track" + if (songs.size == 1) "" else "s",
+                    text = pluralStringResource(R.plurals.music_track_count, songs.size, songs.size),
                     color = MusicPalette.textMuted,
-                    fontSize = 13.sp
+                    fontSize = MusicType.Body
                 )
                 Spacer(Modifier.height(18.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

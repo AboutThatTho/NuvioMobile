@@ -1,10 +1,13 @@
 package com.nuvio.tv.music
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.R
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.util.withAppLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -75,11 +78,11 @@ class MusicGeminiViewModel @Inject constructor(
     fun saveKey(key: String) {
         val profileId = currentProfileId() ?: return
         if (key.isBlank()) {
-            _state.value = _state.value.copy(error = "Paste a Gemini API key first.")
+            _state.value = _state.value.copy(error = text(R.string.music_gemini_paste_first))
             return
         }
         keyStore.write(profileId, key)
-        _state.value = _state.value.copy(configured = true, error = null, notice = "Gemini key saved.")
+        _state.value = _state.value.copy(configured = true, error = null, notice = text(R.string.music_gemini_key_saved))
     }
 
     fun removeKey() {
@@ -91,7 +94,7 @@ class MusicGeminiViewModel @Inject constructor(
             tracks = emptyList(),
             albums = emptyList(),
             error = null,
-            notice = "Gemini key removed.",
+            notice = text(R.string.music_gemini_key_removed),
         )
     }
 
@@ -133,7 +136,7 @@ class MusicGeminiViewModel @Inject constructor(
         val profileId = currentProfileId() ?: return
         val key = keyStore.read(profileId)
         if (key.isNullOrBlank()) {
-            _state.value = _state.value.copy(error = "Add a Gemini API key first.")
+            _state.value = _state.value.copy(error = text(R.string.music_gemini_add_first))
             return
         }
         val settings = MusicGeminiSettings.load(profileId)
@@ -154,18 +157,22 @@ class MusicGeminiViewModel @Inject constructor(
                         lastGeneratedAtMs = System.currentTimeMillis(),
                         notice = when {
                             picks.tracks.isEmpty() && picks.albums.isEmpty() ->
-                                "Gemini didn't return anything playable this time."
+                                text(R.string.music_gemini_nothing_playable)
                             picks.unmatched > 0 ->
-                                "${picks.tracks.size + picks.albums.size} suggestions ready; " +
-                                    "${picks.unmatched} couldn't be found."
-                            else -> "Gemini suggestions updated."
+                                context.withAppLocale().resources.getQuantityString(
+                                    R.plurals.music_gemini_ready_unmatched,
+                                    picks.tracks.size + picks.albums.size,
+                                    picks.tracks.size + picks.albums.size,
+                                    picks.unmatched
+                                )
+                            else -> text(R.string.music_gemini_updated)
                         },
                     )
                 },
                 onFailure = { error ->
                     _state.value = _state.value.copy(
                         generating = false,
-                        error = error.message ?: "Couldn't get Gemini suggestions.",
+                        error = error.message ?: text(R.string.music_gemini_failed),
                     )
                 },
             )
@@ -175,8 +182,10 @@ class MusicGeminiViewModel @Inject constructor(
     fun clearSuggestions() {
         val profileId = currentProfileId() ?: return
         MusicGeminiCache.clear(context, profileId)
-        _state.value = _state.value.copy(tracks = emptyList(), albums = emptyList(), notice = "Suggestions cleared.")
+        _state.value = _state.value.copy(tracks = emptyList(), albums = emptyList(), notice = text(R.string.music_gemini_cleared))
     }
+
+    private fun text(@StringRes id: Int): String = context.withAppLocale().getString(id)
 
     private fun currentProfileId(): Int? =
         profileManager.activeProfileId.value.takeIf { it > 0 }

@@ -55,15 +55,16 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.core.util.knownText
 import java.util.Locale
 
 /**
@@ -120,24 +121,24 @@ internal fun MusicDownloadsScreen(
                         text = stringResource(R.string.music_downloads_title),
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
-                        fontSize = 34.sp,
-                        lineHeight = 37.sp,
+                        fontSize = MusicType.Display,
+                        lineHeight = MusicType.HeadingLine,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = buildString {
-                            append("${completed.size} track")
-                            if (completed.size != 1) append("s")
+                            append(pluralStringResource(R.plurals.music_track_count, completed.size, completed.size))
                             if (downloads.totalBytes > 0) {
                                 append(" · ${formatDownloadBytes(downloads.totalBytes)}")
                             }
                             if (freeBytes > 0) {
-                                append(" · ${formatDownloadBytes(freeBytes)} free")
+                                append(" · ")
+                                append(stringResource(R.string.music_downloads_size_free, formatDownloadBytes(freeBytes)))
                             }
                         },
                         color = MusicPalette.textMuted,
-                        fontSize = 13.sp
+                        fontSize = MusicType.Body
                     )
                 }
                 if (active.isNotEmpty()) {
@@ -170,7 +171,7 @@ internal fun MusicDownloadsScreen(
 
             downloads.error?.let { message ->
                 Spacer(Modifier.height(14.dp))
-                DownloadsNotice(icon = Icons.Default.Close, text = message, error = true)
+                DownloadsNotice(icon = Icons.Default.Close, text = knownText(message), error = true)
             }
 
             if (downloads.starting.isNotEmpty()) {
@@ -309,7 +310,7 @@ private fun DownloadRow(
             )
             .border(
                 2.dp,
-                if (focused) Color.White else Color.Transparent,
+                if (focused) MusicPalette.focusRing else Color.Transparent,
                 rowShape
             )
             .clickable(onClick = {
@@ -330,7 +331,7 @@ private fun DownloadRow(
             Text(
                 text = item.song.title,
                 color = if (isCurrent) MusicPalette.accent else MusicPalette.text,
-                fontSize = 14.sp,
+                fontSize = MusicType.Body,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -349,7 +350,7 @@ private fun DownloadRow(
                     MusicDownloadStatus.COMPLETE -> MusicPalette.accentTeal
                     else -> MusicPalette.textSecondary
                 },
-                fontSize = 11.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -368,7 +369,7 @@ private fun DownloadRow(
             Text(
                 text = formatDownloadBytes(item.totalBytes.coerceAtLeast(item.bytes)),
                 color = MusicPalette.textMuted,
-                fontSize = 11.sp
+                fontSize = MusicType.Small
             )
         }
         if (onDelete != null) {
@@ -428,7 +429,7 @@ private fun DownloadsSectionHeader(
             text = title,
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
-            fontSize = 19.5.sp,
+            fontSize = MusicType.Large,
             fontWeight = FontWeight.Bold
         )
     }
@@ -445,7 +446,7 @@ private fun DownloadsNotice(
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(
-                if (error) Color(0x33FF6B6B) else MusicPalette.accentSoft
+                if (error) MusicPalette.error.copy(alpha = 0.2f) else MusicPalette.accentSoft
             )
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -460,7 +461,7 @@ private fun DownloadsNotice(
         Text(
             text = text,
             color = if (error) MusicPalette.error else MusicPalette.textSecondary,
-            fontSize = 12.sp
+            fontSize = MusicType.Small
         )
     }
 }
@@ -482,14 +483,14 @@ private fun DownloadsEmptyState(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.music_p2_no_downloads_yet),
             color = MusicPalette.text,
-            fontSize = 22.sp,
+            fontSize = MusicType.Large,
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.music_p2_choose_download_on_an_album),
             color = MusicPalette.textSecondary,
-            fontSize = 13.sp
+            fontSize = MusicType.Body
         )
     }
 }
@@ -525,7 +526,7 @@ private fun DownloadsPillButton(
         Text(
             text = label,
             color = if (focused) MusicPalette.background else MusicPalette.text,
-            fontSize = 12.sp,
+            fontSize = MusicType.Small,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -543,11 +544,11 @@ private fun DownloadsRowAction(
             .size(34.dp)
             .clip(CircleShape)
             .background(
-                if (focused) Color.White else MusicPalette.surfaceRaised
+                if (focused) MusicLook.Focus else MusicPalette.surfaceRaised
             )
             .border(
                 1.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) MusicLook.Focus else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -576,10 +577,10 @@ private fun DownloadsCircleButton(
         modifier
             .size(36.dp)
             .clip(CircleShape)
-            .background(if (focused) Color.White else MusicPalette.surfaceRaised)
+            .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) MusicLook.Focus else MusicPalette.border,
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }

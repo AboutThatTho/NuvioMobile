@@ -19,9 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.knownText
 
 /**
  * Music → Integrations → Gemini. The key is write-only from the UI's point of view: once saved,
@@ -55,7 +55,7 @@ internal fun MusicGeminiCard(
             Text(
                 text = stringResource(R.string.music_gemini_configured),
                 color = MusicPalette.textSecondary,
-                fontSize = 12.sp,
+                fontSize = MusicType.Small,
             )
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -75,7 +75,7 @@ internal fun MusicGeminiCard(
                 )
                 SourcePill(
                     icon = Icons.Default.PlayArrow,
-                    label = if (state.enabled) "Suggestions on" else "Suggestions off",
+                    label = if (state.enabled) stringResource(R.string.music_gemini_suggestions_on) else stringResource(R.string.music_gemini_suggestions_off),
                     primary = state.enabled,
                     onClick = { onSetEnabled(!state.enabled) },
                 )
@@ -125,7 +125,7 @@ internal fun MusicGeminiCard(
                 Text(
                     text = stringResource(R.string.music_gemini_no_key),
                     color = MusicPalette.textMuted,
-                    fontSize = 10.sp,
+                    fontSize = MusicType.Tiny,
                 )
             }
         }
@@ -143,9 +143,9 @@ internal fun MusicGeminiCard(
         Text(
             text = stringResource(R.string.music_gemini_share_title),
             color = MusicPalette.textMuted,
-            fontSize = 10.sp,
+            fontSize = MusicType.Tiny,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.sp,
+            letterSpacing = MusicType.LabelSpacing,
         )
         Spacer(Modifier.height(7.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -196,18 +196,18 @@ internal fun MusicGeminiCard(
 
         state.error?.let {
             Spacer(Modifier.height(9.dp))
-            Text(it, color = MusicPalette.error, fontSize = 11.sp)
+            Text(knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
         }
         state.notice?.let {
             Spacer(Modifier.height(9.dp))
-            Text(it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+            Text(it, color = MusicPalette.accentTeal, fontSize = MusicType.Small)
         }
         Spacer(Modifier.height(9.dp))
         Text(
             text = stringResource(R.string.music_gemini_note),
             color = MusicPalette.textMuted,
-            fontSize = 10.sp,
-            lineHeight = 14.sp,
+            fontSize = MusicType.Tiny,
+            lineHeight = MusicType.SmallLine,
         )
     }
 }

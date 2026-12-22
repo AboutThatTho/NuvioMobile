@@ -55,8 +55,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -398,13 +397,13 @@ fun MusicScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 26.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0x33FF6B6B))
+                        .background(MusicPalette.error.copy(alpha = 0.2f))
                         .padding(horizontal = 16.dp, vertical = 10.dp)
                 ) {
                     Text(
                         text = playback.error.orEmpty(),
                         color = MusicPalette.error,
-                        fontSize = 13.sp
+                        fontSize = MusicType.Body
                     )
                 }
             }
@@ -672,7 +671,7 @@ fun MusicScreen(
                         Text(
                             text = spotifySync.progress ?: stringResource(R.string.music_spotify_syncing),
                             color = MusicPalette.text,
-                            fontSize = 12.sp,
+                            fontSize = MusicType.Small,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.widthIn(max = 380.dp)
@@ -836,6 +835,7 @@ private fun MusicTopNavigation(
     onOpenNuvioMenu: () -> Unit,
     initialFocus: FocusRequester
 ) {
+    val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
     Column(
         Modifier
             .fillMaxWidth()
@@ -852,8 +852,8 @@ private fun MusicTopNavigation(
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(96.dp)
-                .padding(horizontal = 24.dp)
+                .height(if (onPhone) 60.dp else 96.dp)
+                .padding(horizontal = if (onPhone) 16.dp else 24.dp)
         ) {
             MusicNavigationPill(
                 selectedTab = selectedTab,
@@ -864,7 +864,7 @@ private fun MusicTopNavigation(
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
                 // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
-                modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
+                modifier = if (onPhone) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Modifier.align(Alignment.CenterStart) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
             )
             Column(
                 modifier = Modifier.align(Alignment.CenterEnd),
@@ -882,7 +882,7 @@ private fun MusicTopNavigation(
                     )
                     MusicSettingsButton(onClick = onOpenSettings)
                 }
-                if (playback.song != null) {
+                if (playback.song != null && !onPhone) {
                     NowPlayingChip(
                         playback = playback,
                         onClick = onOpenNowPlaying,
@@ -890,6 +890,14 @@ private fun MusicTopNavigation(
                     )
                 }
             }
+        }
+        if (playback.song != null && onPhone) { // On its own line on a phone, where it covered the tabs
+            NowPlayingChip(
+                playback = playback,
+                onClick = onOpenNowPlaying,
+                onLongClick = onStopAndClear,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().height(48.dp)
+            )
         }
     }
 }
@@ -911,7 +919,7 @@ private fun MusicNavigationPill(
             .height(40.dp)
             .clip(shape)
             .background(MusicPalette.surface.copy(alpha = 0.96f))
-            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
+            .border(1.dp, MusicLook.OnImage.copy(alpha = 0.08f), shape)
             .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier) // Fork
             .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1022,7 +1030,7 @@ private fun MusicTopNavItem(
             .clip(shape)
             .background(
                 when {
-                    selected -> Color.White
+                    selected -> MusicLook.OnImage
                     focused -> MusicPalette.surfaceFocused
                     else -> Color.Transparent
                 }
@@ -1031,7 +1039,7 @@ private fun MusicTopNavItem(
                 width = 2.dp,
                 color = when {
                     focused && selected -> MusicPalette.accent
-                    focused -> Color.White
+                    focused -> MusicLook.Focus
                     else -> Color.Transparent
                 },
                 shape = shape
@@ -1057,7 +1065,7 @@ private fun MusicTopNavItem(
                 focused -> MusicPalette.text
                 else -> MusicPalette.textSecondary
             },
-            fontSize = 12.sp,
+            fontSize = MusicType.Small,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
             maxLines = 1
         )
@@ -1083,7 +1091,7 @@ internal fun NowPlayingChip(
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
             .border(
                 2.dp,
-                if (focused) Color.White else MusicPalette.border,
+                if (focused) MusicLook.Focus else MusicPalette.border,
                 RoundedCornerShape(50)
             )
             .onFocusChanged {
@@ -1138,7 +1146,7 @@ internal fun NowPlayingChip(
             Text(
                 text = playback.song?.title.orEmpty(),
                 color = MusicPalette.text,
-                fontSize = 9.5.sp,
+                fontSize = MusicType.Tiny,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -1146,7 +1154,7 @@ internal fun NowPlayingChip(
             Text(
                 text = playback.song?.artist.orEmpty(),
                 color = MusicPalette.textSecondary,
-                fontSize = 7.5.sp,
+                fontSize = MusicType.Tiny,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
