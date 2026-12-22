@@ -89,8 +89,8 @@ class StalkerGuideStorageTest {
         every { prefs.userState } returns flowOf(LiveUserState(epgOverrides = mapOf(unassigned.key to EpgAssignment.None)))
         coEvery { client.channelDay("10", any()) } returns listOf(show)
         repo.fillStalkerGuide(listOf(external, unassigned, row), now)
-        assertEquals(setOf(row.key), repo.programs.value.keys)
-        assertEquals("Game", repo.programs.value.getValue(row.key).single().title)
+        assertEquals(setOf(row.key), repo._programs.value.keys)
+        assertEquals("Game", repo._programs.value.getValue(row.key).single().title)
         repo.fillStalkerGuide(listOf(row), now)
         coVerify(exactly = 1) { client.channelDay(any(), any()) }
     }
@@ -110,7 +110,7 @@ class StalkerGuideStorageTest {
         val dates = mutableListOf<String>()
         coEvery { client.archiveGuide("10", capture(dates)) } returns listOf(show)
         repo.readArchive()
-        assertEquals("Game", repo.programs.value[row.key]?.firstOrNull()?.title)
+        assertEquals("Game", repo._programs.value[row.key]?.firstOrNull()?.title)
         org.junit.Assert.assertTrue(dates.size in 1..2)
         assertEquals(dates.distinct(), dates)
     }
@@ -129,7 +129,7 @@ class StalkerGuideStorageTest {
             }
         }
         repo.readArchive()
-        assertEquals("id", repo.programs.value[row.key]?.single()?.providerProgramId)
+        assertEquals("id", repo._programs.value[row.key]?.single()?.providerProgramId)
         repo.readArchive()
         org.junit.Assert.assertTrue(calls > 2)
     }
