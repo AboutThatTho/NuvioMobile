@@ -293,4 +293,5 @@
     <string name="onetube_settings_in_use">"בשימוש"</string>
     <string name="onetube_label_like">"לייק"</string>
     <string name="onetube_label_subscribe">"הרשמה"</string>
+    <string name="onetube_label_background_audio">ניגון שמע ברקע</string>
 </resources>

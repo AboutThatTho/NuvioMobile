@@ -3560,4 +3560,5 @@
     <string name="stream_test_btn_start">Bắt đầu kiểm tra</string>
     <string name="stream_test_btn_run_again">Chạy lại</string>
     <string name="discover_loading">Đang tải...</string>
+    <string name="livetv_guide_filter_unknown_help">Bật Gồm cả ngôn ngữ không xác định trong bộ lọc kênh để hiện các luồng không gắn nhãn ngôn ngữ.</string>
 </resources>

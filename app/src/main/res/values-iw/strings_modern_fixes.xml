@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">צפייה חוזרת %1$d ימים</string>
     <string name="mui_past_loading">טוען תוכניות קודמות…</string>
     <string name="mui_past_hint">OK: הפעלה מההתחלה · החזק OK: הקלטה או חיפוש · ▲ / ▼ בין הימים</string>
+    <string name="mui_disp_artwork">תמונה בחלונית המידע</string>
+    <string name="mui_disp_artwork_note">כבו כדי להגדיל את התצוגה המקדימה</string>
 </resources>
