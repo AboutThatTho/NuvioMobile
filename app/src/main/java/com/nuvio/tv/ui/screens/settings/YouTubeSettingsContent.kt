@@ -229,6 +229,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
+            com.nuvio.tv.youtube.NuTubeUprightSettingRow() // Phone only: play upright, like the YouTube app
             com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
             com.nuvio.tv.youtube.NuTubeMiniWindowSettingRow()
             SettingsActionRow(

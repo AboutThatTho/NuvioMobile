@@ -50,4 +50,7 @@
     <string name="nutube_hidden_rows_sub">Rows you hid from a card\'s menu. Pick one to show it again.</string>
     <string name="nutube_hidden_rows_none">None</string>
     <string name="nutube_hidden_rows_show">Show on Home again</string>
+    <!-- Phone: nuTube videos upright, as in the YouTube app -->
+    <string name="nutube_upright_title">Play videos upright</string>
+    <string name="nutube_upright_sub">On a phone, the video plays at the top with its title under it, like the YouTube app. Turn the phone sideways for full screen.</string>
 </resources>

@@ -531,7 +531,13 @@ fun PlayerScreen(
     // A phone plays in landscape, and goes back to however it was held when the player closes
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     // Full screen on a phone (no status or navigation bar), and a picture-in-picture window when the app is left
-    com.nuvio.tv.mobile.MobileFullscreenLandscape()
+    // nuTube upright (NuTubeUpright.kt): the phone turns as it is held; sideways is full screen, upright shows the
+    // video at the top. Otherwise a phone always plays full screen in landscape.
+    val uprightSetting = phoneDevice && viewModel.isYouTubePlayback() && remember { com.nuvio.tv.youtube.NuTubeUpright.enabled(context) }
+    com.nuvio.tv.mobile.MobileFullscreenLandscape(active = !uprightSetting)
+    val uprightNow = uprightSetting &&
+        androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+    com.nuvio.tv.mobile.MobileFullscreenFollowRotation(active = uprightSetting, fullScreen = !uprightNow)
     val pipPlaying = phoneDevice && uiState.isPlaying
     DisposableEffect(pipPlaying) {
         com.nuvio.tv.mobile.MobileMode.pipReady = pipPlaying
@@ -676,9 +682,14 @@ fun PlayerScreen(
     // the video surface and its subtitles are never inside this layer.
     val playerControlsDim = Modifier.playerControlsBrightness(uiState.playerControlsBrightness)
 
+    // Fork: a phone can play nuTube upright (NuTubeUpright.kt): the video at the top, its title under it.
+    com.nuvio.tv.youtube.NuTubeUprightFrame(
+        upright = uprightNow,
+        details = { com.nuvio.tv.youtube.NuTubeUprightDetails(uiState.title, youtubeChannelName, youtubeSubscribers) },
+    ) {
     Box(
         modifier = Modifier
-            .fillMaxSize()
+            .then(if (uprightNow) Modifier.fillMaxWidth().aspectRatio(16f / 9f) else Modifier.fillMaxSize()) // Fork: nuTube upright on a phone
             .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
@@ -1579,7 +1590,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        val showClockOverlay = uiState.showControls &&
+        val showClockOverlay = uiState.showControls && !uprightNow && // Fork: no room in the upright nuTube video
             uiState.osdClockEnabled &&
             uiState.error == null &&
             !uiState.showLoadingOverlay &&
@@ -2269,6 +2280,7 @@ fun PlayerScreen(
             )
         }
     }
+    } // NuTubeUprightFrame
 }
 
 internal fun formatTime(millis: Long): String {
