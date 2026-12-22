@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Remover das categorias favoritas</string>
+    <string name="live_category_favorite">Adicionar às categorias favoritas</string>
+    <string name="live_leagues_top">Principais ligas</string>
+    <string name="live_leagues_international">Taças internacionais e continentais</string>
+    <string name="live_leagues_club_cups">Taças de clubes</string>
+    <string name="live_leagues_national">Torneios de seleções</string>
+    <string name="live_leagues_domestic">Principais ligas e taças nacionais</string>
+    <string name="live_leagues_womens_football">Futebol feminino</string>
+    <string name="live_leagues_all_mens">Todas as competições masculinas</string>
+    <string name="live_leagues_all_womens">Todas as competições femininas</string>
+    <string name="live_leagues_mens">Competições masculinas</string>
+    <string name="live_leagues_womens">Competições femininas</string>
+    <string name="live_leagues_hide_all">Ocultar todas as competições</string>
+    <string name="live_leagues_show_all">Mostrar todas as competições</string>
+    <string name="live_picture_quality">Qualidade da imagem</string>
+    <string name="live_reload_video">Recarregar o vídeo</string>
+    <string name="live_channel_hidden">Oculto. Reponha-o em Gerir visibilidade.</string>
+    <string name="live_cant_replay">Este canal não pode repetir isso</string>
+    <string name="live_sleep_timer_minutes">Temporizador: %1$d min</string>
+    <string name="live_info_resolution">Resolução</string>
+    <string name="live_info_captions">Legendas</string>
+    <string name="live_in_the_bar">Na barra</string>
+    <string name="live_not_in_the_bar">Fora da barra</string>
+    <string name="live_official_trailer">Trailer oficial</string>
+    <string name="live_next_event">PRÓXIMO EVENTO · %1$s</string>
+    <string name="live_showing_it">A TRANSMITIR</string>
+    <string name="live_maybe_showing">TALVEZ</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">O acesso ao áudio foi recusado. Pode selecionar ficheiros individualmente.</string>
+    <string name="music_source_loading">A carregar…</string>
+    <string name="music_source_empty">Nenhuma música encontrada aqui.</string>
+    <string name="music_source_failed">Não foi possível carregar esta música. Verifique a fonte e tente novamente.</string>
+    <string name="music_source_no_picker">Esta TV não tem seletor de ficheiros do sistema. Experimente Nesta TV.</string>
+    <string name="music_source_new_name">Escolha um novo nome para a playlist.</string>
+    <string name="music_source_checking">A verificar o servidor…</string>
+    <string name="music_source_disconnected">Desligado.</string>
+    <string name="music_source_connected">Ligado.</string>
+    <string name="music_source_connection_failed">A ligação falhou. Verifique o endereço HTTPS e os dados de acesso.</string>
+    <plurals name="live_channel_count">
+        <item quantity="one">%1$d canal</item>
+        <item quantity="other">%1$d canais</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="one">%1$d cópia</item>
+        <item quantity="other">%1$d cópias</item>
+    </plurals>
+</resources>
