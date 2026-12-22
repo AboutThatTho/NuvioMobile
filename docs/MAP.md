@@ -90,6 +90,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AreaLink.kt`: AreaLink
 
+## tv/core/di
+
+- `MusicGeminiModule.kt`: MusicGeminiModule
+
 ## tv/core/image
 
 - `ScoutMixArt.kt`: ScoutMixArt
@@ -1369,10 +1373,17 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/kotlin/com/nuvio/tv/music
 
+- `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
 - `MusicControls.kt`: LocalNuvioDensity, MusicNuvioSize(), rememberMusicCoverSize(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
 - `MusicEmbyScreen.kt`: MusicEmbyScreen()
+- `MusicGemini.kt`: MusicGeminiState, MusicGeminiStore
+- `MusicGeminiCache.kt`: MusicGeminiCache
+- `MusicGeminiCard.kt`: MusicGeminiCard()
+- `MusicGeminiClient.kt`: GeminiSuggestion, MusicGeminiClient
+- `MusicGeminiRepository.kt`: GeminiMusicPicks, MusicGeminiRepository
+- `MusicGeminiSettings.kt`: GeminiSettings, MusicGeminiSettings
 - `MusicImport.kt`: MusicImport
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
@@ -1392,6 +1403,7 @@ shared helpers: `docs/HELPERS.md`.
 ## music-tv/test/com/nuvio/tv/music
 
 - `MusicEmbyTest.kt`: MusicEmbyTest
+- `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 
