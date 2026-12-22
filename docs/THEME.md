@@ -108,8 +108,17 @@ which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on to
 
 ### The redesigned pages (NuvioPlusIPTV 1.2.0)
 
-Live TV, Sports, On Demand, Recordings, Downloads and Calendar keep NuvioPlusIPTV's redesign (`Mui*.kt`, colours in
-`Mui`). Only the pages do: everything that opens over them is Nuvio's. `MuiMenu`, `MuiDialogFrame`, `MuiSidePanel`,
+Live TV, Sports, On Demand, Recordings, Downloads, Calendar and Discover keep NuvioPlusIPTV's page layouts (`Mui*.kt`,
+`ui/screens/scout`), drawn with Nuvio's theme:
+
+- **Colours:** `Mui.*` reads `NuvioTheme.colors` (set in `MuiTheme`), and so does `ModernLook` for code outside
+  composition. No second set of greys.
+- **Buttons and tabs** (`MuiPill`, `MuiRoundButton`, `MuiMiniPill`, or `Modifier.muiButton` for a hand-made one): white
+  with dark text when focused, `FocusBackground` when selected, slightly bigger when focused, no ring. Discover uses `NuvioTab`.
+- **Cards and rows** (`MuiFocusBox`): one 2 dp ring in the theme's `FocusRing`, no glow. The accent colour is for badges,
+  progress and switches, not for filling a button.
+
+Everything that opens over those pages is Nuvio's too. `MuiMenu`, `MuiDialogFrame`, `MuiSidePanel`,
 `MuiConfirmDialog` and the rest in `livetv/mui/MuiNuvioMenus.kt` keep upstream's names, so its code ports easily, but
 draw `NuvioMenuDialog`, `NuvioDialog` and Nuvio's rows: text only, no icons. When taking a later release, keep this file
 and leave out upstream's versions of those functions. `AppColors` (`ui/theme/Theme.kt`) gives a pop-up the app's colours

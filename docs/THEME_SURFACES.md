@@ -9,10 +9,6 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 55 files.
 
-- `./`
-  - `MainSidebarLegacy.kt`
-  - `MainSidebarModern.kt`
-  - `ModernSidebarBlurPanel.kt`
 - `livetv/mui/`
   - `MuiBackups.kt`
   - `MuiGamePanel.kt` ×2
@@ -41,8 +37,13 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvOverlayMode.kt` ×5
   - `LiveTvPlayerPanel.kt`
   - `LiveTvPlayerScreen.kt` ×3
+- `./`
+  - `MainSidebarLegacy.kt`
+  - `MainSidebarModern.kt`
 - `mobile/`
   - `MobileScaffold.kt` ×2
+- `./`
+  - `ModernSidebarBlurPanel.kt`
 - `ui/components/`
   - `NuvioDialog.kt`
   - `P2pConsentDialog.kt`
@@ -84,7 +85,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 299 in 170 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 300 in 171 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -123,6 +124,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlaylistDownloadActions.kt`
   - `PlaylistDownloadFolderPicker.kt`
   - `PlaylistDownloadsScreen.kt` ×5
+  - `VodFindCopy.kt`
   - `VodSortPicker.kt`
 - `livetv/record/`
   - `ManualRecordingDialog.kt` ×4
@@ -204,6 +206,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
+- `ui/screens/scout/ask/`
+  - `AskScreen.kt` ×2
 - `ui/screens/scout/`
   - `ScoutAddToMix.kt` ×2
   - `ScoutCountryPage.kt`
@@ -211,8 +215,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ScoutScreen.kt`
   - `ScoutScreenDialogs.kt` ×2
   - `ScoutTasteScreen.kt` ×2
-- `ui/screens/scout/ask/`
-  - `AskScreen.kt` ×2
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -239,9 +241,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvSettingsContent.kt`
   - `LiveTvSettingsDialogs.kt` ×6
   - `LiveTvSettingsSync.kt` ×4
-  - `MDBListSettingsScreen.kt`
   - `MdbListAccountDialog.kt`
   - `MdbListLibraryListsDialog.kt`
+  - `MDBListSettingsScreen.kt`
   - `MediaServerSettingsScreen.kt`
   - `NetworkFolderDialog.kt`
   - `OrderEditor.kt`
@@ -293,8 +295,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 `NuvioMenuRow`. 152 in 37 files.
 
 - `cameras/`
-  - `CameraView.kt` ×2
   - `CamerasPanel.kt` ×16
+  - `CameraView.kt` ×2
 - `launcher/`
   - `SidebarPageMenu.kt` ×2
 - `livetv/calendar/`
@@ -351,7 +353,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 12 in 9 files.
+`NuvioTab`, `NuvioTabSurface`. 14 in 10 files.
 
 - `livetv/calendar/`
   - `CalendarParts.kt` ×3
@@ -365,6 +367,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `NuvioTabs.kt`
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
+- `ui/screens/scout/`
+  - `ScoutPageParts.kt` ×2
 - `ui/screens/settings/`
   - `LiveTvSettingsParts.kt`
 - `youtube/`
@@ -372,9 +376,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 207 in 87 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 207 in 88 files.
 
 - `livetv/ondemand/`
+  - `ManageVodGroupsPanel.kt`
   - `OnDemandHomeScreen.kt` ×4
   - `OnDemandSeeAll.kt`
 - `livetv/sports/`
@@ -401,9 +406,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `TrackingAddonConsentDialog.kt` ×4
 - `ui/scout/`
   - `ScoutRateControls.kt`
-- `ui/screens/`
-  - `ExperienceModeSelectionScreen.kt`
-  - `LayoutSelectionScreen.kt` ×3
 - `ui/screens/account/`
   - `AccountSettingsContent.kt`
   - `InputField.kt` ×2
@@ -427,11 +429,15 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `HeroSection.kt` ×2
   - `RatingActionButton.kt`
   - `ScoutRateAction.kt`
+- `ui/screens/`
+  - `ExperienceModeSelectionScreen.kt`
 - `ui/screens/home/`
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
   - `HomeTopBarHeader.kt` ×4
   - `NotificationsDrawer.kt` ×3
+- `ui/screens/`
+  - `LayoutSelectionScreen.kt` ×3
 - `ui/screens/library/`
   - `LibraryCloud.kt` ×3
   - `LibrarySelectors.kt`
@@ -451,14 +457,14 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `PluginCards.kt` ×5
   - `PluginDialogs.kt` ×5
   - `PluginRepos.kt` ×3
-- `ui/screens/scout/`
-  - `ScoutPageParts.kt` ×2
-  - `ScoutPickerScreen.kt`
-  - `ScoutScreen.kt`
-  - `ScoutTasteScreen.kt`
 - `ui/screens/scout/ask/`
   - `AskScreen.kt` ×4
   - `AskSearchLine.kt`
+- `ui/screens/scout/`
+  - `ScoutPageParts.kt`
+  - `ScoutPickerScreen.kt`
+  - `ScoutScreen.kt`
+  - `ScoutTasteScreen.kt`
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt` ×2
   - `AppIconPicker.kt`
@@ -549,20 +555,19 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 24 in 16 files.
+Other values of the theme (`NuvioTheme.skin`). 23 in 15 files.
 
-- `./`
-  - `MainActivity.kt`
-  - `MainSidebarLegacy.kt` ×2
-  - `MainSidebarModern.kt`
-  - `ModernSidebarBlurPanel.kt` ×2
 - `livetv/ui/`
   - `LiveTvComponents.kt`
   - `LiveTvGearPanel.kt`
   - `LiveTvGuideEpgPanel.kt`
   - `LiveTvGuideLogoPanel.kt`
   - `LiveTvPlayerPanel.kt`
-  - `ModernLook.kt`
+- `./`
+  - `MainActivity.kt`
+  - `MainSidebarLegacy.kt` ×2
+  - `MainSidebarModern.kt`
+  - `ModernSidebarBlurPanel.kt` ×2
 - `ui/components/`
   - `NuvioMenu.kt`
 - `ui/screens/home/`
@@ -581,9 +586,9 @@ Windows that keep one look in every theme.
 |---|---|
 | `cameras/CameraView.kt` | A full-screen video. |
 | `livetv/ui/RemoteButtonTester.kt` | A full black page to read key codes on. |
+| `mobile/MobileTouchDialog.kt` | Only adds touch to a dialog; the screens that use it draw the themed body. |
 | `ui/components/Synopsis.kt` | A full page of text over the title's own artwork. |
 | `ui/screens/detail/EpisodeOptionsOverlay.kt` | A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme. |
 | `ui/screens/detail/SharedTrailerOverlay.kt` | A full-screen video. |
-| `ui/screens/profile/ProfileSelectionPin.kt` | A full page in the profile's own colours. |
-| `ui/screens/settings/SettingsLockGate.kt` | The same PIN page. |
+| `ui/screens/settings/SettingsLockGate.kt` | The PIN page, full screen. |
 | `youtube/ShortsPlayer.kt` | A full-screen video. |
