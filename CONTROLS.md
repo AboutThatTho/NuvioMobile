@@ -186,8 +186,10 @@ Press the **Picture-in-Picture** button in the nuTube player, or on the Live TV 
 
 | Button | Action |
 |---|---|
-| **Hold Back** | The window's menu: **Full Screen**, **Move Window**, **Close** (let go of Back to open it) |
-| **◀ / ▶ / ▲ / ▼** after **Move Window** | Moves it along the screen's edge (eight places) · **OK** or **Back** when done |
+| **Hold Back** | Puts the highlight on the window: a ring, with its buttons along the bottom |
+| **◀ / ▶**, then **OK** | **Play / Pause**, **Full Screen**, **Move Window**, **Close** |
+| **◀ / ▶ / ▲ / ▼** after **Move Window** | Slides it along the screen's edge (eight places) · **OK** when done, **Back** for its buttons |
+| **Back** | Back to the page, where you left it |
 
 Its size is in **Settings → nuTube → Picture-in-Picture Size**, for both. While the window is up, **Hold Back** goes to it instead of opening the side menu.
 

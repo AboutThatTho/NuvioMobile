@@ -1,47 +1,82 @@
 package com.nuvio.tv.launcher
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.OpenWith
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Icon
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.calendar.CalendarNav
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LiveTvPipPicture
 import com.nuvio.tv.livetv.ui.rememberLiveTvPip
-import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.music.MusicPlaybackService
 import com.nuvio.tv.music.MusicPlayer
-import com.nuvio.tv.ui.components.NuvioMenuDialog
-import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeWindowPicture
 import com.nuvio.tv.youtube.OneTubeBackground
+import kotlin.math.roundToInt
 
 /**
  * The picture-in-picture window, drawn once over Nuvio's pages (NuvioNavHost): a nuTube video or a Live TV channel
- * left with the player's Picture-in-Picture button. Holding Back opens its menu: Full Screen, Move Window, Close.
+ * left with the player's Picture-in-Picture button. Holding Back puts the highlight on it: a ring, and its buttons
+ * slide up (play/pause, expand, move, close). Moving shows an arrow at each edge, and the window slides across.
  */
 @Composable
 fun BoxScope.PipWindowHost() {
@@ -53,82 +88,181 @@ fun BoxScope.PipWindowHost() {
     val videoId = carried?.takeIf { OneTubeBackground.inWindow && live == null && route?.startsWith("player") != true }
     if (live == null && videoId == null) return
 
-    DisposableEffect(Unit) {
-        PipWindow.load(context)
-        PipWindow.onShowing(true)
-        onDispose { PipWindow.onShowing(false) }
+    // Before anything is drawn, so the window starts at its place instead of sliding there.
+    remember { PipWindow.load(context) }
+    val sound by MusicPlayer.state.collectAsState()
+    val playing = live?.let { !it.state.userPaused } ?: (sound.isPlaying || sound.isBuffering)
+    val onControl by rememberUpdatedState<(PipControl) -> Unit> { control ->
+        when (control) {
+            PipControl.PLAY_PAUSE -> if (live != null) live.togglePause() else MusicPlayer.toggle()
+            PipControl.EXPAND -> {
+                PipWindow.leave()
+                if (videoId != null) OneTubeBackground.requestReopen(videoId) else CalendarNav.openLiveTv()
+            }
+            PipControl.CLOSE -> if (live != null) live.close() else {
+                OneTubeBackground.stop()
+                MusicPlaybackService.stopAndClear(context)
+            }
+            PipControl.MOVE -> Unit
+        }
     }
-    // A Back held for the window, or one that ends a move, must not also go back a page (Android 16 sends that
-    // apart from the key). Added last, so it comes before the page's own.
-    if (PipWindow.held || PipWindow.moving) BackHandler {}
-    LaunchedEffect(PipWindow.moving) { if (!PipWindow.moving) PipWindow.saveSpot(context) }
+    DisposableEffect(Unit) {
+        PipWindow.onControl = { onControl(it) }
+        PipWindow.onShowing(true)
+        onDispose {
+            PipWindow.onShowing(false)
+            PipWindow.onControl = {}
+        }
+    }
+    // A Back meant for the window must not also go back a page (Android 16 sends that apart from the key). Added
+    // last, so it comes before the page's own.
+    if (PipWindow.focused) BackHandler {}
+    LaunchedEffect(PipWindow.spot) { PipWindow.saveSpot(context) }
 
-    val shape = RoundedCornerShape(NuvioTheme.radii.lg)
-    val lit = PipWindow.held || PipWindow.menuOpen || PipWindow.moving
-    Box(
-        Modifier
-            .align(BiasAbsoluteAlignment(PipWindow.spot.column - 1f, PipWindow.spot.row - 1f))
-            .padding(NuvioTheme.spacing.xl)
-            .fillMaxWidth(PipWindow.size.fraction)
-            .aspectRatio(16f / 9f)
-            .clip(shape)
-            .background(NuvioTheme.colors.Background)
-            .mobileTap(onClick = PipWindow::openMenu)
-    ) {
+    PipFrame(playing) {
         if (live != null) {
             LiveTvPipPicture(live)
         } else if (videoId != null) {
-            val sound by MusicPlayer.state.collectAsState()
             KeepScreenAwake(sound.isPlaying)
             NuTubeWindowPicture(videoId)
         }
-        if (PipWindow.moving) {
-            Text(
-                stringResource(R.string.pip_move_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextPrimary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .background(NuvioTheme.colors.VideoControlsScrim)
-                    .padding(NuvioTheme.spacing.sm)
-            )
-        }
-        // Over the picture, so its corners can't cover the outline.
-        Box(
-            Modifier
-                .matchParentSize()
-                .border(
-                    if (lit) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
-                    if (lit) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
-                    shape
-                )
-        )
+    }
+}
+
+/** The window itself, at its spot: [picture] with the ring, buttons and arrows over it. */
+@Composable
+internal fun BoxScope.PipFrame(playing: Boolean, picture: @Composable () -> Unit) {
+    val focused = PipWindow.focused
+    val moving = PipWindow.moving
+    // The page dims while the window has the highlight, so it's clear where the remote is.
+    AnimatedVisibility(focused, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
+        Box(Modifier.fillMaxSize().background(NuvioTheme.colors.FocusScrim))
     }
 
-    if (PipWindow.menuOpen) {
-        NuvioMenuDialog(
-            title = live?.channelName ?: MusicPlayer.state.collectAsState().value.song?.title.orEmpty(),
-            onDismiss = PipWindow::closeMenu,
-            suppressFirstKeyUp = false
-        ) {
-            NuvioMenuRow(stringResource(R.string.pip_full_screen), onClick = {
-                PipWindow.closeMenu()
-                if (videoId != null) OneTubeBackground.requestReopen(videoId) else CalendarNav.openLiveTv()
-            })
-            // The arrows move it: a phone has none.
-            if (!MobileMode.scaffoldShown) {
-                NuvioMenuRow(stringResource(R.string.pip_move), onClick = PipWindow::startMoving)
-            }
-            NuvioMenuRow(stringResource(R.string.pip_close), onClick = {
-                PipWindow.closeMenu()
-                if (live != null) live.close() else {
-                    OneTubeBackground.stop()
-                    MusicPlaybackService.stopAndClear(context)
+    // Quick, no bounce; pressed again mid-slide, it carries on from where it is.
+    val slide = spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = SLIDE_STIFFNESS)
+    val across = animateFloatAsState(PipWindow.spot.column / 2f, slide)
+    val down = animateFloatAsState(PipWindow.spot.row / 2f, slide)
+    val ring by animateColorAsState(if (focused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border)
+    val shape = RoundedCornerShape(NuvioTheme.radii.lg)
+    Box(Modifier.matchParentSize().padding(NuvioTheme.spacing.xl)) {
+        Box(
+            Modifier
+                // Read while placing only: a slide moves the picture without drawing anything again.
+                .layout { measurable, constraints ->
+                    val window = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+                    layout(constraints.maxWidth, constraints.maxHeight) {
+                        window.place(
+                            ((constraints.maxWidth - window.width) * across.value).roundToInt(),
+                            ((constraints.maxHeight - window.height) * down.value).roundToInt()
+                        )
+                    }
                 }
-            })
+                .fillMaxWidth(PipWindow.size.fraction)
+                .aspectRatio(16f / 9f)
+                .clip(shape)
+                .background(NuvioTheme.colors.Background)
+                .mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() })
+        ) {
+            picture()
+            AnimatedVisibility(
+                visible = focused && !moving,
+                modifier = Modifier.align(Alignment.BottomCenter),
+                enter = slideInVertically { it } + fadeIn(),
+                exit = slideOutVertically { it } + fadeOut()
+            ) {
+                PipControls(playing)
+            }
+            AnimatedVisibility(moving, Modifier.matchParentSize(), enter = fadeIn(), exit = fadeOut()) {
+                PipArrows()
+            }
+            // Over the picture, so its corners can't cover the outline.
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .border(if (focused) RING_WIDTH else NuvioTheme.spacing.hairline, ring, shape)
+            )
         }
+    }
+}
+
+/** Between Compose's "medium low" and "medium": about a quarter of a second. */
+private const val SLIDE_STIFFNESS = 600f
+private val RING_WIDTH = 3.dp
+
+/** The window's buttons on a dark fade along its bottom edge. */
+@Composable
+private fun PipControls(playing: Boolean) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Color.Transparent, NuvioTheme.colors.VideoControlsScrim)))
+            .padding(top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.md),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.CenterHorizontally)
+    ) {
+        PipButton(
+            PipControl.PLAY_PAUSE,
+            if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+            if (playing) R.string.cd_pause else R.string.cd_play
+        )
+        PipButton(PipControl.EXPAND, Icons.AutoMirrored.Filled.OpenInNew, R.string.pip_full_screen)
+        PipButton(PipControl.MOVE, Icons.Default.OpenWith, R.string.pip_move)
+        PipButton(PipControl.CLOSE, Icons.Default.Close, R.string.pip_close)
+    }
+}
+
+/** One round button, white when highlighted, as the player's own. */
+@Composable
+private fun PipButton(control: PipControl, icon: ImageVector, @StringRes label: Int) {
+    val on = PipWindow.control == control
+    val name = stringResource(label)
+    val fill by animateColorAsState(if (on) Color.White else Color.Transparent) // theme-check: ok: the player's button colours
+    val tint by animateColorAsState(if (on) Color.Black else Color.White) // theme-check: ok: the player's button colours
+    Box(
+        Modifier
+            .size(NuvioTheme.spacing.xxl)
+            .clip(CircleShape)
+            .background(fill)
+            .mobileTap(onClick = { PipWindow.press(control) })
+            .semantics {
+                contentDescription = name
+                selected = on
+                // The highlight isn't Compose's focus, so the screen reader is told when it moves here.
+                if (on) liveRegion = LiveRegionMode.Polite
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(NuvioTheme.spacing.lg + NuvioTheme.spacing.xs))
+    }
+}
+
+/** An arrow at each edge while the window is being moved; one that has nowhere to go fades back. */
+@Composable
+private fun PipArrows() {
+    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.FocusScrim).padding(NuvioTheme.spacing.sm)) {
+        PipArrow(Icons.Default.KeyboardArrowUp, 0, -1, Alignment.TopCenter)
+        PipArrow(Icons.Default.KeyboardArrowDown, 0, 1, Alignment.BottomCenter)
+        PipArrow(Icons.AutoMirrored.Filled.KeyboardArrowLeft, -1, 0, AbsoluteAlignment.CenterLeft)
+        PipArrow(Icons.AutoMirrored.Filled.KeyboardArrowRight, 1, 0, AbsoluteAlignment.CenterRight)
+    }
+}
+
+@Composable
+private fun BoxScope.PipArrow(icon: ImageVector, dx: Int, dy: Int, edge: Alignment) {
+    val canMove = PipWindow.spot.moved(dx, dy) != PipWindow.spot
+    val alpha by animateFloatAsState(if (canMove) 1f else 0.25f)
+    Box(
+        Modifier
+            .align(edge)
+            .graphicsLayer { this.alpha = alpha }
+            .size(NuvioTheme.spacing.xxl)
+            .clip(CircleShape)
+            .background(NuvioTheme.colors.VideoControlsScrim)
+            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.FocusRing, CircleShape)
+            .mobileTap(onClick = { PipWindow.move(dx, dy) }),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(NuvioTheme.spacing.xl))
     }
 }
 

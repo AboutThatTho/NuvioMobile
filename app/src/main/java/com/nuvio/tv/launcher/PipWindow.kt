@@ -29,9 +29,13 @@ enum class PipSize(val fraction: Float, @StringRes val label: Int) {
     LARGE(0.5f, R.string.pip_size_large)
 }
 
+/** The window's buttons, left to right. */
+enum class PipControl { PLAY_PAUSE, EXPAND, MOVE, CLOSE }
+
 /**
- * The picture-in-picture window's state, shared by nuTube and Live TV ([PipWindowHost] draws it). The window takes no
- * focus, so the remote keeps working the page underneath; holding Back goes to it ([onKey]) and opens its menu.
+ * The picture-in-picture window's state, shared by nuTube and Live TV ([PipWindowHost] draws it). The remote keeps
+ * working the page underneath until Back is held: then the window has the highlight and its buttons slide up ([onKey]).
+ * The page keeps its own focus meanwhile, so it is where you left it afterwards.
  *
  * Everything here runs on the main thread.
  */
@@ -50,20 +54,23 @@ object PipWindow {
     /** The window is on screen. */
     var showing by mutableStateOf(false)
         private set
-    /** Back is being held: the window lights up, and its menu opens when Back is let go. */
-    var held by mutableStateOf(false)
+    /** The highlight is on the window: its buttons are up, or it's being moved. */
+    var focused by mutableStateOf(false)
         private set
-    var menuOpen by mutableStateOf(false)
+    /** The highlighted button. */
+    var control by mutableStateOf(PipControl.PLAY_PAUSE)
         private set
     /** The arrows move the window. */
     var moving by mutableStateOf(false)
         private set
 
     private val main by lazy { Handler(Looper.getMainLooper()) }
-    private val hold = Runnable { if (showing && backDown) held = true }
+    private val hold = Runnable { if (showing && backDown) focus() }
     private var backDown = false
-    /** OK or Back went down while moving: letting it go ends the move (not the OK that picked Move Window). */
-    private var finishing = false
+    /** The OK or Back that went down with the highlight on the window: it acts when let go. */
+    private var pressed = 0
+    /** Does the buttons' work ([PipWindowHost]). */
+    var onControl: (PipControl) -> Unit = {}
     /** The OK that pressed a Picture-in-Picture button is still down: its release isn't a click on the next page. */
     private var swallowOk = false
 
@@ -89,28 +96,38 @@ object PipWindow {
         showing = on
         main.removeCallbacks(hold)
         backDown = false
-        finishing = false
-        held = false
-        menuOpen = false
-        moving = false
+        leave()
     }
 
     /** A Picture-in-Picture button that acts while OK is still down was pressed (Live TV's play bar). */
     fun swallowHeldOk() { swallowOk = true }
 
-    fun openMenu() { menuOpen = true }
-
-    fun closeMenu() { menuOpen = false }
-
-    fun startMoving() {
-        menuOpen = false
-        finishing = false
-        moving = true
+    /** Puts the highlight on the window, on its first button. */
+    fun focus() {
+        control = PipControl.PLAY_PAUSE
+        moving = false
+        pressed = 0
+        focused = true
     }
+
+    /** Back to the page. */
+    fun leave() {
+        focused = false
+        moving = false
+        pressed = 0
+    }
+
+    fun press(which: PipControl) {
+        control = which
+        if (which == PipControl.MOVE) moving = true else onControl(which)
+    }
+
+    /** Slides the window one spot over. */
+    fun move(dx: Int, dy: Int) { spot = spot.moved(dx, dy) }
 
     /**
      * First look at the remote's keys while the window shows (LauncherHost). Returns true when the key was the
-     * window's: the rest of a held Back, or anything that moves the window. The start of a Back press goes on to the
+     * window's: the rest of a held Back, or the arrows, OK and Back while it has the highlight. The start of a Back press goes on to the
      * page as usual, so a short press is still the page's Back.
      */
     fun onKey(event: KeyEvent): Boolean {
@@ -120,32 +137,28 @@ object PipWindow {
             if (newPress || !down) swallowOk = false
             if (!newPress) return true
         }
-        if (!showing || menuOpen) return false
-        if (moving) return onMoveKey(event.keyCode, down, event.repeatCount)
-        if (event.keyCode != KeyEvent.KEYCODE_BACK) return false
-        if (down && event.repeatCount == 0) {
-            held = false
+        if (!showing) return false
+        if (event.keyCode == KeyEvent.KEYCODE_BACK && backDown && !(down && event.repeatCount == 0)) {
+            // The rest of a Back press. Judged by the clock too: a busy page can be late to mark the hold.
+            if (down) return true
+            backDown = false
+            main.removeCallbacks(hold)
+            if (!focused && event.eventTime - event.downTime >= HOLD_MS) focus()
+            return focused
+        }
+        if (focused) return onFocusedKey(event.keyCode, down, event.repeatCount)
+        if (event.keyCode == KeyEvent.KEYCODE_BACK && down && event.repeatCount == 0) {
             backDown = true
             main.removeCallbacks(hold)
             main.postDelayed(hold, HOLD_MS)
-            return false
         }
-        // A press that began before the window was there isn't its own.
-        if (!backDown) return false
-        if (down) return true
-        backDown = false
-        main.removeCallbacks(hold)
-        // Judged by the clock too: a busy page can be late to mark the hold.
-        val wasHeld = held || event.eventTime - event.downTime >= HOLD_MS
-        held = false
-        if (wasHeld) menuOpen = true
-        return wasHeld
+        return false
     }
 
     private fun isOk(keyCode: Int) = keyCode == KeyEvent.KEYCODE_DPAD_CENTER ||
         keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
 
-    private fun onMoveKey(keyCode: Int, down: Boolean, repeat: Int): Boolean {
+    private fun onFocusedKey(keyCode: Int, down: Boolean, repeat: Int): Boolean {
         val step = when (keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT -> -1 to 0
             KeyEvent.KEYCODE_DPAD_RIGHT -> 1 to 0
@@ -153,16 +166,23 @@ object PipWindow {
             KeyEvent.KEYCODE_DPAD_DOWN -> 0 to 1
             else -> null
         }
-        if (step != null) {
-            if (down) spot = spot.moved(step.first, step.second)
-            return true
-        }
-        if (!isOk(keyCode) && keyCode != KeyEvent.KEYCODE_BACK) return false
-        if (down) {
-            if (repeat == 0) finishing = true
-        } else if (finishing) {
-            finishing = false
-            moving = false
+        when {
+            // One step a press: a held arrow would run the window straight across.
+            step != null -> if (down && repeat == 0) {
+                if (moving) move(step.first, step.second)
+                else control = PipControl.entries[(control.ordinal + step.first).coerceIn(0, PipControl.entries.lastIndex)]
+            }
+            !isOk(keyCode) && keyCode != KeyEvent.KEYCODE_BACK -> return false
+            down -> if (repeat == 0) pressed = keyCode
+            pressed == keyCode -> {
+                pressed = 0
+                when {
+                    keyCode == KeyEvent.KEYCODE_BACK -> if (moving) moving = false else leave()
+                    // Put down where it is: back to the page.
+                    moving -> leave()
+                    else -> press(control)
+                }
+            }
         }
         return true
     }

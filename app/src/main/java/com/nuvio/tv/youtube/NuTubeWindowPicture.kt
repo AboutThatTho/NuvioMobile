@@ -18,6 +18,7 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import com.nuvio.tv.music.MusicPlayer
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 /**
@@ -50,10 +51,9 @@ internal fun NuTubeWindowPicture(videoId: String) {
         )
         player.seekTo(MusicPlayer.currentPositionMs())
         player.prepare()
-        // Follow the sound: play and pause with it, and catch up when the two drift apart.
+        // Follow the sound: play and pause with it at once, and catch up when the two drift apart.
+        launch { MusicPlayer.state.collect { player.playWhenReady = it.isPlaying } }
         while (isActive) {
-            val sound = MusicPlayer.state.value
-            player.playWhenReady = sound.isPlaying
             val drift = MusicPlayer.currentPositionMs() - player.currentPosition
             if (abs(drift) > 400L) player.seekTo(MusicPlayer.currentPositionMs())
             delay(1_000L)
