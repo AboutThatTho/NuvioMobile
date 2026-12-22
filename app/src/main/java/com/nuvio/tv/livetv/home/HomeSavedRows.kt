@@ -40,6 +40,13 @@ object SavedHomeIds {
     const val RECORDINGS_ADDON = "nuvio-iptv-recordings"
     const val NUTUBE_ADDON = "nuvio-nutube"
     const val MUSIC_ADDON = "nuvio-music"
+
+    /**
+     * A Downloads, Recordings, nuTube or Music row: Home draws it as a catalog of films, but it isn't one, so its name
+     * goes without the catalog's " - Movie" (it read "nuTube: Recommended - Movie").
+     */
+    fun isSavedRow(addonId: String): Boolean =
+        addonId == DOWNLOADS_ADDON || addonId == RECORDINGS_ADDON || addonId == NUTUBE_ADDON || addonId == MUSIC_ADDON
     private const val DOWNLOAD = "nuviodl:"
     private const val DOWNLOAD_SHOW = "nuviodlshow:"
     private const val RECORDING = "nuviorec:"

@@ -195,6 +195,8 @@ class NuTubeRemoteKeysTest {
     @Test
     fun `a channel's first row fits on the page under the header`() {
         showChannel()
+        assertEquals("Play newest", focused())
+        press(Key.DirectionDown)
         assertEquals("Live Now 0", focused())
         assertTrue("${focusedBounds()} in ${screen()}", focusedBounds().bottom <= screen().bottom - 16)
         press(Key.DirectionUp)
@@ -211,6 +213,8 @@ class NuTubeRemoteKeysTest {
     fun `it fits with Home's wide cards as well`() {
         cardStyle.value = ContinueWatchingCardStyle.WIDE
         showChannel()
+        assertEquals("Play newest", focused())
+        press(Key.DirectionDown)
         assertEquals("Live Now 0", focused())
         assertTrue("${focusedBounds()} in ${screen()}", focusedBounds().bottom <= screen().bottom - 16)
         press(Key.DirectionUp)

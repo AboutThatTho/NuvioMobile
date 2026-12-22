@@ -41,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import com.nuvio.tv.livetv.lists.isListChannelUrl
+import com.nuvio.tv.livetv.sports.swallowPressFromBefore
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
@@ -603,6 +604,15 @@ fun LiveTvPlayerScreen(
             sourcesUi = sourcesState(streams, null, loading = false, error = if (streams.isEmpty()) playerText(R.string.iptv_pl_no_sources) else null)
         }
     }
+    // Fork: a source picked for this channel on the source page (ListChannelSourcePage.kt) plays on it.
+    val sourcePick by com.nuvio.tv.livetv.lists.ListChannelSourcePage.picked.collectAsState()
+    LaunchedEffect(sourcePick, current?.url) {
+        val pick = sourcePick ?: return@LaunchedEffect
+        val ch = current?.takeIf { it.url == pick.channelUrl } ?: return@LaunchedEffect
+        com.nuvio.tv.livetv.lists.ListChannelSourcePage.picked.value = null
+        toast = playerText(R.string.iptv_pl_switching_source)
+        viewModel.playback.playListSource(ch, ch.copy(url = pick.url, headers = pick.headers))
+    }
     // Sports: the live game on this channel, if it can be pinned to the corner.
     val pinGame = com.nuvio.tv.livetv.sports.rememberPinnableGame(current?.key).takeIf { playback.catchupTitle == null }
     val sportsEligible = current != null && playback.catchupTitle == null && !playingRecording && sportsSettings.showInSidebar
@@ -810,7 +820,11 @@ fun LiveTvPlayerScreen(
                 com.nuvio.tv.livetv.record.LiveTvNotice.show(if (pinned) playerText(R.string.iptv_pl_score_pinned) else playerText(R.string.iptv_pl_score_unpinned))
             }
             PanelControl.BACKUPS -> dialog = PlayerDialog.BACKUPS
-            PanelControl.SOURCES -> current?.let { openSources(it) }
+            // Fork: the same source page movies and episodes use (ListChannelSourcePage.kt); the panel if it can't open
+            PanelControl.SOURCES -> current?.let {
+                if (com.nuvio.tv.livetv.lists.ListChannelSourcePage.canOpen(it.url)) com.nuvio.tv.livetv.lists.ListChannelSourcePage.open(it.url)
+                else openSources(it)
+            }
             PanelControl.SPORTS -> openMultiview()
             PanelControl.MORE -> openGear()
             PanelControl.TIMELINE -> Unit
@@ -1986,7 +2000,9 @@ fun LiveTvPlayerScreen(
             val ch = current
             val close = { dialog = PlayerDialog.NONE; scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }; Unit }
             BackHandler(onBack = close)
-            Box(Modifier.fillMaxSize()) {
+            // Fork: the bar's Sources button opens this on OK going down; letting go of OK (or holding it) mustn't
+            // also pick the first source, which gets the highlight.
+            Box(Modifier.fillMaxSize().swallowPressFromBefore()) {
                 com.nuvio.tv.ui.screens.player.StreamSourcesSidePanel(
                     uiState = sourcesUi,
                     currentFilename = null,

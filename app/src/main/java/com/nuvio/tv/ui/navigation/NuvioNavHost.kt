@@ -808,11 +808,12 @@ private fun PlaybackNavHost(
         }
 
         forkPageComposable(Screen.LiveTv.route) {
+            com.nuvio.tv.livetv.lists.ListChannelSourcePage.Navigator(navController) // A list channel's Sources: the full source page
             com.nuvio.tv.livetv.ui.LiveTvGuideScreen(
                 // Only these sit on top of the guide and come back to it; anywhere else counts as leaving Live TV.
                 leftLiveTv = {
                     navController.currentDestination?.route !in setOf(
-                        Screen.LiveTvPlayer.route, Screen.Settings.route, Screen.Recordings.route,
+                        Screen.LiveTvPlayer.route, Screen.Settings.route, Screen.Recordings.route, Screen.Stream.route,
                         Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route
                     )
                 },

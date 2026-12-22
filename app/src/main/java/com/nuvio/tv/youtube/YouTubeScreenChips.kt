@@ -74,17 +74,14 @@ internal fun TabChip(
     onLongClick: (() -> Unit)? = null,
     /** Goes first, so a tab being moved (YouTubeTabMenu.kt) gets the keys before the hold-to-open handling. */
     modifier: Modifier = Modifier,
+    /** A second-row tab ([com.nuvio.tv.ui.components.NuvioSubTab]), as under Calendar's and Sports' tabs: the Pinned line. */
+    sub: Boolean = false,
     onClick: () -> Unit
 ) {
     // A hold is the OK key's long-press repeat; its release must not also select the tab.
     var held by remember { mutableStateOf(false) }
     var longFired by remember { mutableStateOf(false) }
-    com.nuvio.tv.ui.components.NuvioTab(
-        text = label,
-        selected = selected,
-        onClick = onClick,
-        onLongClick = onLongClick,
-        modifier = modifier
+    val wired = modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
@@ -117,7 +114,8 @@ internal fun TabChip(
                     false
                 }
             }
-    )
+    if (sub) com.nuvio.tv.ui.components.NuvioSubTab(text = label, selected = selected, onClick = onClick, modifier = wired)
+    else com.nuvio.tv.ui.components.NuvioTab(text = label, selected = selected, onClick = onClick, onLongClick = onLongClick, modifier = wired)
 }
 
 /** A round, focusable icon button, for the remote's header actions. A [pictureUrl] fills the circle in place of the icon. */
