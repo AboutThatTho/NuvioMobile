@@ -120,7 +120,7 @@ internal fun MuiPlayerSheet(
                         if (vm.canWatchFromStart(channel)) add { m -> MuiGearButton(stringResource(vm.restartLabel(channel)), m) {
                             if (vm.watchFromStart(channel)) close() else LiveTvNotice.show(context.getString(R.string.live_cant_replay))
                         } }
-                        add { m -> val gearContext = androidx.compose.ui.platform.LocalContext.current; MuiGearButton(stringResource(R.string.mui_add_to_multiview), m) {
+                        if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) add { m -> val gearContext = androidx.compose.ui.platform.LocalContext.current; MuiGearButton(stringResource(R.string.mui_add_to_multiview), m) {
                             com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(gearContext, channel.key); close()
                         } }
                         if (!recording) add { m -> MuiGearButton(stringResource(R.string.mui7_record_until), m) { open(PlayerSheet.RECORD_UNTIL) } }

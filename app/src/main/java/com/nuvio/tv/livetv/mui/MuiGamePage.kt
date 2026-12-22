@@ -421,7 +421,7 @@ internal fun MuiGamePage(
                             Modifier.align(Alignment.BottomStart).fillMaxWidth()
                                 .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Transparent, Color(0xBF000000))))
                                 .padding(start = 12.dp, end = 12.dp, top = 18.dp, bottom = 8.dp)
-                        ) { MuiText(stringResource(R.string.msp_ok_again_full_screen), size = 12, color = Color(0xFFE3E7EE)) }
+                        ) { if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.msp_ok_again_full_screen), size = 12, color = Color(0xFFE3E7EE)) }
                     }
                     Box(Modifier.weight(1f).fillMaxHeight()) { GameHeader(ev, league, sides, two, use24h, hideScores, x, st, now, compact = true) }
                 }
@@ -1429,7 +1429,7 @@ private fun LazyListScope.tableTab(st: Standings?, cut: TableCut?, x: GameExtras
                 MuiPill(stringResource(R.string.msp_full_table), false, height = 40.dp, off = Mui.Raised, onClick = onFull)
             }
         }
-        item(key = "tb:hint") { MuiText(if (full) stringResource(R.string.msp_table_shaded) else stringResource(R.string.msp_table_hint), size = 14, color = Mui.Dim) }
+        item(key = "tb:hint") { MuiText(if (full) stringResource(R.string.msp_table_shaded) else if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.msp_table_hint) else stringResource(R.string.msp_table_shaded), size = 14, color = Mui.Dim) }
         return
     }
     // The game feed's own short table (no league table read yet).

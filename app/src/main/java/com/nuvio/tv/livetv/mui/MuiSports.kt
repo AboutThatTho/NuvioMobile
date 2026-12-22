@@ -319,6 +319,7 @@ internal fun MuiSportsScreen(
         replayReopened = true
         if (drawer == null) drawer = found
     }
+    com.nuvio.tv.mobile.MobileSportsTurn.Opened(drawer?.id, origin)
     BackHandler(enabled = origin != null && drawer == null) { origin?.let { onReturnTo(it.route) } }
 
     fun watch(ev: SportsEvent, m: ChannelMatch) {
@@ -510,7 +511,7 @@ internal fun MuiSportsScreen(
                     MuiTopRound(if (settings.hideScores) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
                         if (settings.hideScores) stringResource(R.string.sports_hub_show_scores) else stringResource(R.string.sports_hub_hide_scores),
                         selected = settings.hideScores) { vm.repo.updateSettings { it.copy(hideScores = !it.hideScores) } }
-                    MuiTopRound(Icons.Outlined.GridView, stringResource(R.string.mui_multiview)) { onOpenMultiview(vm.prepareMultiview()) }
+                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) MuiTopRound(Icons.Outlined.GridView, stringResource(R.string.mui_multiview)) { onOpenMultiview(vm.prepareMultiview()) }
                     MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mui_follow)) { followTab = MuiFollowTab.TEAMS; followOpen = true }
                     MuiTopRound(Icons.Filled.Settings, stringResource(R.string.msp_sports_settings)) { onOpenSettings() }
                     // As on the classic page: only when the scores haven't updated for a while does the bar say how old they
@@ -632,7 +633,7 @@ internal fun MuiSportsScreen(
             if (key in sportHidden && sportPick == key) { sportPick = null; leaguePick = null }
         }
         MuiMenu(
-            title = stringResource(R.string.mui_top_bar), subtitle = stringResource(R.string.mui_top_bar_hint), onClose = { manageOpen = false },
+            title = stringResource(R.string.mui_top_bar), subtitle = if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.mui_top_bar_hint) else null, onClose = { manageOpen = false },
             items = buildList {
                 add(MuiItem(stringResource(R.string.mui_all_events), hint = if (showAll) stringResource(R.string.live_in_the_bar) else stringResource(R.string.live_not_in_the_bar), selected = showAll, icon = Icons.Filled.Schedule) { toggle(ALL_PILL) })
                 add(MuiItem("UFC", hint = if (showUfc) stringResource(R.string.live_in_the_bar) else stringResource(R.string.live_not_in_the_bar), selected = showUfc, icon = Icons.Filled.SportsMma) { toggle(UFC_PILL) })
@@ -1320,7 +1321,7 @@ private fun Sections(
         }
     }
     }
-    if (panel != null) MuiText(stringResource(R.string.msp_sections_hint), size = 13, color = Mui.Dim, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
+    if (panel != null) MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_sections_hint, R.string.sportsui_hint_touch)), size = 13, color = Mui.Dim, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
     }
 }
 

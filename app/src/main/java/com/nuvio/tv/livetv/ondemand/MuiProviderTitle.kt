@@ -39,7 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
@@ -186,7 +186,7 @@ internal fun MuiProviderTitle(
                                         }
                                     }
                                 }
-                                if (canDownload) MuiText(stringResource(R.string.mui_od_hold_download), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = 56.dp))
+                                if (canDownload) MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_od_hold_download, R.string.iptv_calendar_hold_more_touch)), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = 56.dp))
                             } else if (info != null) {
                                 MuiText(stringResource(R.string.iptv_od_no_episodes), size = 15, color = Mui.Dim, modifier = Modifier.padding(horizontal = 56.dp))
                             }

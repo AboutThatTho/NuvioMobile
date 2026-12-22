@@ -123,7 +123,7 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                         if (tab == MuiFollowTab.TEAMS) stringResource(R.string.mfo_pick_your_teams) else stringResource(R.string.mfo_edit_league_list),
                         size = 28, strong = true,
                     )
-                    MuiText(
+                    if (tab == MuiFollowTab.TEAMS || com.nuvio.tv.mobile.keyHintsShown) MuiText(
                         if (tab == MuiFollowTab.TEAMS) stringResource(R.string.mfo_follow_hint) else stringResource(R.string.mfo_list_hint),
                         size = 16, color = Mui.Dim, modifier = Modifier.padding(top = 2.dp),
                     )
@@ -386,11 +386,11 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
         contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp),
     ) {
         if (teams.isNotEmpty()) {
-            item(key = "h:teams") { PaneHeading(stringResource(R.string.mfo_teams_n, teams.size), stringResource(R.string.mfo_ok_unfollows)) }
+            item(key = "h:teams") { PaneHeading(stringResource(R.string.mfo_teams_n, teams.size), stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch))) }
             teamGrid("f", teams, follows) { vm.repo.toggleTeam(it) }
         }
         if (leagues.isNotEmpty()) {
-            item(key = "h:leagues") { PaneHeading(stringResource(R.string.mfo_leagues_n, leagues.size), if (teams.isEmpty()) stringResource(R.string.mfo_ok_unfollows) else null) }
+            item(key = "h:leagues") { PaneHeading(stringResource(R.string.mfo_leagues_n, leagues.size), if (teams.isEmpty()) stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch)) else null) }
             leagues.chunked(TEAM_COLUMNS).forEach { row ->
                 item(key = "fl:${row.first().id}") {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

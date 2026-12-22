@@ -264,6 +264,7 @@ internal fun LiveTvPlayerPanel(
     paused: Boolean,
     controls: List<PanelControl>,
     focused: PanelControl?,
+    touch: com.nuvio.tv.mobile.PlayBarTouch? = null, // A finger on the Modern bar (phone)
     onControl: ((PanelControl) -> Unit)? = null, // A finger on a bar button (phone)
     onSeekBy: ((Long) -> Unit)? = null, // A finger on the timeline (phone): move by this many milliseconds
     captionsOn: Boolean,
@@ -331,7 +332,7 @@ internal fun LiveTvPlayerPanel(
             playingKey = playingKey, browsing = browsing, modifier = modifier, audioBadge = audioBadge,
             background = background, hidden = hidden, bellOn = bellOn, pinOn = pinOn,
             onBackupsBounds = onBackupsBounds, programAt = programAt,
-            audioLabel = audioLabel, favoriteOn = favoriteOn, recordingOn = recordingOn, playingRecording = playingRecording,
+            audioLabel = audioLabel, favoriteOn = favoriteOn, recordingOn = recordingOn, playingRecording = playingRecording, touch = touch,
         )
         return
     }

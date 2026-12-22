@@ -19,6 +19,11 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileDetailLoading.kt` | The title page's shading while it loads |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
 | `MobilePlayer.kt` | The player's picture-in-picture and its Back and full-screen buttons |
+| `MobileRedesign.kt` | Which of the redesigned pages (`livetv/mui/`) a phone gets (`redesignedPage`: sideways only; upright keeps our phone pages) and their size (`mobileMuiFactor`); `MobileSportsTurn` keeps the open game while the phone turns |
+| `MobilePlayBar.kt`, `MobileOverlayList.kt` | Touch for Live TV's play bar and for its channel list over the video, whose highlight is drawn by hand (`PlayBarTouch`, `overlayTap`, `mobileTapBeside`) |
+| `MobilePip.kt` | The picture-in-picture window's size and moving it with a finger |
+| `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |
+| `MobileDiscover.kt` | Margins, scrolling and the two-line top row of the Discover pages |
 
 New phone code goes here. A file outside this package gets one line that calls in.
 
@@ -127,3 +132,11 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/search/SearchInputField.kt`, `SearchDiscoverSection.kt` | Upright: narrower side room in the search box; long filter values leave room for the arrow |
 | `livetv/sports/SportsTables.kt`, `SportsDesign.kt` | Upright: the streak instead of the last five squares; the two teams under each other |
 | `ui/screens/settings/SettingsScreen.kt` | A page that asks for one section opens it, not the section list (`mobileDetailOpen`) |
+| `livetv/mui/MuiKit.kt`, `ui/navigation/NuvioNavHost.kt`, `livetv/calendar/CalendarScreen.kt`, `livetv/record/RecordingsScreen.kt` | `redesignedPage()`: the redesigned page sideways, our phone page upright |
+| `livetv/mui/MuiGuide.kt`, `MuiLiveTv.kt` | Sideways: the day heading opens the groups; full screen by touch |
+| `livetv/ui/ModernPlayBar.kt`, `LiveTvPlayerScreen.kt`, `LiveTvBackupFlyout.kt`, `livetv/mui/MuiBackups.kt`, `MuiGamePanel.kt` | Phone: buttons, seek line, Quick Channels, backups and game tabs by touch |
+| `livetv/ui/LiveTvOverlayMode.kt` | Phone: `MobileOverlayTouch` and `overlayTap` on each row |
+| `launcher/PipWindowHost.kt`, `cameras/CameraView.kt`, `youtube/ShortsPlayer.kt` | Phone: picture-in-picture, cameras and Shorts by touch |
+| `ui/components/AppMoveMode.kt` | Phone: a picked-up tile goes where you tap (`placeAt`) |
+| `ui/screens/scout/*` | Phone: Discover upright and by touch |
+| Any hint about remote keys | Hidden, or said for touch (`keyHintsShown`, `touchHint`) |

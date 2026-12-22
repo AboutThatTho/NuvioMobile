@@ -863,7 +863,7 @@ private fun QuickChannelsPages(
             }
             LiveText(stringResource(if (settings.panelRowOpens == "first") R.string.iptv_quick_channels_first_list else R.string.iptv_quick_channels_last_used), size = rowSp, weight = FontWeight.Medium, color = gearText(focused))
         }
-        LiveText(
+        if (com.nuvio.tv.mobile.keyHintsShown) LiveText(
             stringResource(R.string.iptv_gear_lists_hint),
             size = hintSp, weight = FontWeight.SemiBold, color = LiveLook.Tint.copy(alpha = 0.55f),
             modifier = Modifier.spokenHeading().padding(start = 10.dp, top = 8.dp, bottom = 2.dp)

@@ -154,7 +154,7 @@ internal fun MuiArchiveSheet(
                 }
             }
         }
-        MuiText(stringResource(R.string.mui_past_hint), size = 13, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 8.dp))
+        if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.mui_past_hint), size = 13, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 8.dp))
     }
     menuFor?.let { p ->
         MuiMenu(

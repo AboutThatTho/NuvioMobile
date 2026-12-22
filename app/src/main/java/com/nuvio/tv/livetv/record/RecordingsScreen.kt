@@ -141,7 +141,7 @@ fun RecordingsScreen(
     val look by viewModel.look.collectAsStateWithLifecycle()
     val storage by viewModel.storage.collectAsStateWithLifecycle()
     // The Modern Interface (Settings > Live TV > Look): the approved Recordings board.
-    val modern = com.nuvio.tv.livetv.ui.ModernLook.on
+    val modern = com.nuvio.tv.mobile.redesignedPage()
 
     val now = recordings.filter { it.isRecording }
     val done = recordings.filter { !it.isRecording }
@@ -449,7 +449,7 @@ fun RecordingsScreen(
                         )
                     }
                     else -> {
-                        if (!hasSeries) EmptyNote(androidx.compose.ui.res.stringResource(R.string.iptv_rec_empty_series))
+                        if (!hasSeries) EmptyNote(androidx.compose.ui.res.stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_rec_empty_series, R.string.iptv_recui_empty_series_touch)))
                         else if (modern) MuiSeriesTab(
                             entries = seriesRules.map { MuiRuleEntry.Series(it) } + repeatRules.map { MuiRuleEntry.Repeat(it) },
                             titlePosters = titlePosters,

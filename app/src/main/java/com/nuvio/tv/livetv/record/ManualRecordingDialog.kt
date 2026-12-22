@@ -395,7 +395,7 @@ private fun RepeatDaysPicker(selected: Set<Int>, onToggle: (Int) -> Unit, onDone
     val names = remember { java.text.DateFormatSymbols.getInstance().weekdays }
     LiveDialog(onDismiss = onDone, width = 420.dp) {
         LiveText(stringResource(R.string.iptv_manual_rec_repeat_on), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
-        LiveText(stringResource(R.string.iptv_manual_rec_ok_ticks_a_day), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+        if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_manual_rec_ok_ticks_a_day), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             // Monday first, Sunday last.

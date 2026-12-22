@@ -472,7 +472,7 @@ internal fun MuiRecordedTab(
                     }
                 }
             }
-            MuiText(stringResource(R.string.mui_rec_hold_hint), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = 26.dp, vertical = 10.dp))
+            MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_rec_hold_hint, R.string.iptv_calendar_hold_more_touch)), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = 26.dp, vertical = 10.dp))
         }
     }
 }

@@ -28,6 +28,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
+import com.nuvio.tv.mobile.mobileStepTap
 import androidx.compose.ui.unit.dp
 
 /*
@@ -154,7 +155,7 @@ internal fun MuiChoiceRow(
     ) { shell ->
         Row(shell.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Titles(title, detail, Modifier.weight(1f))
-            MuiText("‹  ${options.getOrElse(safe) { "" }}  ›", size = 13, weight = FontWeight.Bold, color = Mui.Text.copy(alpha = 0.85f), modifier = Modifier.padding(start = 8.dp))  // theme-check: ok: only arrows round a name
+            MuiText("‹  ${options.getOrElse(safe) { "" }}  ›", size = 13, weight = FontWeight.Bold, color = Mui.Text.copy(alpha = 0.85f), modifier = Modifier.padding(start = 8.dp).mobileStepTap(step))  // theme-check: ok: only arrows round a name
         }
     }
 }

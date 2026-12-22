@@ -48,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.mobileTapBeside
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -147,7 +149,7 @@ internal fun BackupFlyoutContent(
     LaunchedEffect(menuOpen) { if (!menuOpen) { delay(60); runCatching { focus.requestFocus() } } }
     // Closes itself after a while without a key press, like overlay mode (not while its menu is up).
     LaunchedEffect(activity, menuOpen) {
-        if (menuOpen) return@LaunchedEffect
+        if (menuOpen || com.nuvio.tv.mobile.MobileMode.phoneDevice) return@LaunchedEffect // Touch isn't a key press
         delay(15_000)
         onClose()
     }
@@ -212,11 +214,12 @@ internal fun BackupFlyoutContent(
             .focusable()
     if (modern) {
         val channelName = remember(playingKey, copies) { copies.firstOrNull { it.key == playingKey }?.name ?: viewModel.channelByKey(playingKey)?.name.orEmpty() }
-        Box(modifier.fillMaxSize()) {
+        androidx.activity.compose.BackHandler(enabled = !menuOpen && com.nuvio.tv.mobile.rememberIsPhoneDevice(), onBack = onClose)
+        Box(modifier.fillMaxSize().mobileTapBeside(onClose)) { // A tap beside the list closes it
             com.nuvio.tv.livetv.mui.MuiBackupFlyout(
                 keys = keys, channelName = channelName, count = channels.size,
                 gameTitle = if (gameChannels.isNotEmpty()) gameTitle else "",
-                showEdit = editable, editFocused = index < 0, state = state,
+                showEdit = editable, editFocused = index < 0, onEdit = { onEditOrder?.invoke() }, state = state,
                 list = {
                     var start = 0
                     sections.forEach { sec ->
@@ -227,6 +230,8 @@ internal fun BackupFlyoutContent(
                             val i = base + j
                             val p = programs[ch.key]?.firstOrNull { now >= it.startMs && now < it.stopMs } ?: viewModel.currentProgram(ch.key)
                             com.nuvio.tv.livetv.mui.MuiBackupRow(
+                                modifier = Modifier.mobileTap(onClick = { onPick(ch) }, onLongPress = { onLongPress(ch) })
+                                    .spokenTap(androidx.compose.ui.semantics.Role.Button, chosen = ch.key == playingKey, onHold = { onLongPress(ch) }) { onPick(ch) },
                                 ch = ch, focused = i == index, playing = ch.key == playingKey, showLogo = settings.showChannelLogos,
                                 from = playlistNames[ch.sourceId] ?: ch.sourceName, program = p, now = now,
                                 guide = if (ch.key in gameKeys) gameGuide(ch, p) else null,

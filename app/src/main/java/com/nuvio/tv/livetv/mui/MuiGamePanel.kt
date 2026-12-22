@@ -25,6 +25,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.mobile.mobileRowScroll
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.livetv.sports.GameState
 import com.nuvio.tv.livetv.sports.Sport
 import com.nuvio.tv.livetv.sports.SportsEvent
@@ -50,6 +53,8 @@ internal fun BoxScope.MuiGamePanelCard(
     zone: Int,
     keys: Modifier,
     channelName: String,
+    onTab: (Int) -> Unit = {}, // A finger (phone)
+    onFullPage: () -> Unit = {},
     body: @Composable () -> Unit,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -93,7 +98,7 @@ internal fun BoxScope.MuiGamePanelCard(
                 TeamLogo(s.team, 38.dp)
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.mobileRowScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             tabLabels.forEachIndexed { i, label ->
                 val selected = i == tabIndex
                 val focused = selected && zone == 0
@@ -102,6 +107,7 @@ internal fun BoxScope.MuiGamePanelCard(
                     Modifier.height(34.dp).clip(shape)
                         .background(if (selected) Mui.accent else Mui.Card)
                         .then(if (focused) Modifier.border(2.5.dp, Mui.Text, shape) else Modifier)
+                        .mobileTap(onClick = { onTab(i) }).spokenTap(androidx.compose.ui.semantics.Role.Tab, chosen = selected) { onTab(i) }
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) { MuiText(label, size = 14, strong = selected, color = if (selected) Mui.onAccent else Mui.Text) }
@@ -119,11 +125,12 @@ internal fun BoxScope.MuiGamePanelCard(
                 Modifier.height(40.dp).clip(pill)
                     .background(if (on) Mui.accent else Mui.Card)
                     .then(if (on) Modifier.border(2.5.dp, Mui.Text, pill) else Modifier)
+                    .mobileTap(onClick = onFullPage).spokenTap(androidx.compose.ui.semantics.Role.Button, onTap = onFullPage)
                     .padding(horizontal = 18.dp),
                 contentAlignment = Alignment.Center,
             ) { MuiText(stringResource(R.string.iptv_sports_open_full_game_page), size = 14, strong = true, color = if (on) Mui.onAccent else Mui.Text) }
             Spacer(Modifier.weight(1f))
-            MuiText(stringResource(R.string.iptv_sports_panel_hint), size = 12, color = Mui.Dim)
+            if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.iptv_sports_panel_hint), size = 12, color = Mui.Dim)
         }
     }
     if (channelName.isNotBlank()) {
