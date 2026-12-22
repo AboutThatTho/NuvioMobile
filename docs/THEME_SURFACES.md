@@ -87,7 +87,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 305 in 176 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 175 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -160,8 +160,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvPlayerScreenDialogs.kt` ×5
   - `LiveTvSearch.kt`
   - `LoadReportDialog.kt`
-- `mediaextras/`
-  - `MusicScreen.kt` ×2
 - `ui/components/`
   - `AppBackgroundDialog.kt`
   - `AppIconChoiceDialog.kt`
@@ -533,7 +531,7 @@ Rows, rail and chips of the settings screens. 19 in 6 files.
 
 ## Page paint
 
-What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 32 in 29 files.
+What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 31 in 28 files.
 
 - `livetv/calendar/`
   - `MuiCalendar.kt`
@@ -548,8 +546,6 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
   - `RecordingsScreen.kt`
 - `livetv/sports/`
   - `SportsPicker.kt`
-- `mediaextras/`
-  - `MediaLayout.kt`
 - `mobile/`
   - `MobileSettingsList.kt`
 - `ui/screens/addon/`
