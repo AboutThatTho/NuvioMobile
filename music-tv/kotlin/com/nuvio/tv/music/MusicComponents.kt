@@ -6,9 +6,7 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -20,7 +18,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -100,15 +97,18 @@ import com.music.bitchord.data.model.artworkAt
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.mobile.mobileHold
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.spokenPlaying
-import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlin.math.max
 import kotlinx.coroutines.launch
 
-/** Nuvio One's Music palette: an ink canvas with album-derived violet/cyan light. */
 /**
  * A row of cards that scrolls like the rows on Home: the highlighted card stays at the left edge and the row slides
  * under it, and coming into the row from above or below lands on the card you were last on (the first time: the first
@@ -156,31 +156,6 @@ internal fun MusicCardRow(
  */
 internal val LocalMusicEvenRow = androidx.compose.runtime.staticCompositionLocalOf { false }
 
-/**
- * Music's colours are the new look's (Settings > Appearance: theme colour, AMOLED, background tint), so the section
- * matches Calendar, Recordings and the rest of the app instead of carrying its own purple palette.
- */
-internal object MusicPalette {
-    private val mui get() = com.nuvio.tv.livetv.mui.Mui
-    val background: Color get() = mui.Bg
-    val backgroundTop: Color get() = mui.Bg
-    val surface: Color get() = mui.Card
-    val surfaceRaised: Color get() = mui.Raised
-    val surfaceFocused: Color get() = mui.Focus
-    val border: Color get() = mui.Line
-    val text: Color get() = mui.Text
-    val textSecondary = Color(0xFFBDBDBD)
-    val textMuted = Color(0xFF8C8C8C)
-    val accent: Color get() = mui.accent
-    val accentPurple: Color get() = mui.accent
-    val accentSoft: Color get() = mui.accent.copy(alpha = 0.18f)
-    /** Ready / connected / playing marks: the theme colour too. */
-    val accentTeal: Color get() = mui.accent
-    /** Locked, declined, failed: the new look's red. */
-    val accentCoral: Color get() = mui.Live
-    val error: Color get() = mui.Live
-}
-
 /** Music's text uses the app's own font (Settings > Appearance > Fonts), like every other page. */
 internal object MusicFonts {
     var family: FontFamily = FontFamily.Default
@@ -189,15 +164,6 @@ internal val MusicSans: FontFamily get() = MusicFonts.family
 
 /** The display face is the same family, so headings and lyrics share one voice. */
 internal val MusicDisplay: FontFamily get() = MusicFonts.family
-
-/**
- * Colours for the record behind the artwork and placeholder art: the card grey shading into a little of the theme
- * colour, the same for every album (no rainbow glows, so it sits with the rest of the app).
- */
-internal fun musicAuroraColors(@Suppress("UNUSED_PARAMETER") seed: String?): Pair<Color, Color> {
-    val m = com.nuvio.tv.livetv.mui.Mui
-    return m.Raised to androidx.compose.ui.graphics.lerp(m.Raised, m.accent, 0.35f)
-}
 
 /** The spinning record that peeks out from behind the artwork. */
 @Composable
@@ -245,10 +211,9 @@ internal fun MusicVinyl(
 /** A soft two-colour wash for the hero and the Now Playing screen. */
 @Composable
 internal fun MusicAuroraBackground(
-    seed: String?,
     modifier: Modifier = Modifier
 ) {
-    val (first, second) = musicAuroraColors(seed)
+    val (first, second) = musicAuroraColors()
     Box(
         modifier.background(
             Brush.linearGradient(
@@ -302,7 +267,6 @@ internal fun MusicTag(text: String, color: Color = MusicPalette.textSecondary) {
  * mockup's 1.5x television proportions rather than its CSS pixel values.
  */
 internal val MusicScreenPadding = PaddingValues(horizontal = 26.dp)
-internal val MusicCardWidth = 154.dp
 
 @Composable
 internal fun MusicArtwork(
@@ -313,7 +277,7 @@ internal fun MusicArtwork(
     artworkPx: Int = 480
 ) {
     val shape = RoundedCornerShape(cornerRadius)
-    val (first, second) = musicAuroraColors(url)
+    val (first, second) = musicAuroraColors()
     // YouTube serves every size from the same image URL. Ask for a sharp source instead of
     // the 60-120px shelf hint, otherwise the hero and Now Playing upscale a thumbnail.
     val imageUrl = url?.artworkAt(artworkPx)
@@ -365,10 +329,9 @@ internal fun MusicCard(
         label = "musicCardScale"
     )
     val artShape = RoundedCornerShape(12.dp)
-    val cardShape = RoundedCornerShape(14.dp)
     Column(
         modifier
-            .width(MusicCardWidth)
+            .width(rememberMusicCoverSize())
             // Drawn bigger, not resized: a resized focused card made the taller square cards in a mixed row
             // count as "below" it, so Down jumped along the row instead of to the next row.
             .drawWithContent {
@@ -378,15 +341,7 @@ internal fun MusicCard(
             }
             .onFocusChanged { focused = it.isFocused }
             .then(holdKeys)
-            .clip(cardShape)
-            .background(if (focused) MusicPalette.surfaceRaised else Color.Transparent)
-            .border(
-                width = 2.dp,
-                color = if (focused) Mui.accent else Color.Transparent,
-                shape = cardShape
-            )
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(6.dp)
+            .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
     ) {
         val evenRow = LocalMusicEvenRow.current
         Box(
@@ -409,7 +364,7 @@ internal fun MusicCard(
                 Box(
                     Modifier
                         .matchParentSize()
-                        .border(2.dp, MusicLook.OnImage.copy(alpha = 0.85f), artShape)
+                        .border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), artShape)
                 )
             }
             // The mockup only reveals the play affordance on the focused card.
@@ -518,15 +473,6 @@ internal fun MusicTrackRow(
     var menu by remember { mutableStateOf(false) }
     val holdScope = androidx.compose.runtime.rememberCoroutineScope()
     val hold = remember { MusicHold() }
-    val background by animateColorAsState(
-        targetValue = when {
-            focused -> MusicPalette.surfaceFocused
-            isCurrent -> MusicPalette.accentSoft
-            else -> Color.Transparent
-        },
-        animationSpec = tween(120),
-        label = "musicTrackRowBackground"
-    )
     Row(
         modifier
             .fillMaxWidth()
@@ -534,14 +480,9 @@ internal fun MusicTrackRow(
             .onFocusChanged { focused = it.isFocused }
             .spokenPlaying(isCurrent)
             .onPreviewKeyEvent { e -> hold.onKey(e, holdScope) { menu = true } }
+            .mobileHold { menu = true }
             .clickable(role = Role.Button, onClick = onClick)
-            .clip(RoundedCornerShape(10.dp))
-            .background(background)
-            .border(
-                width = 2.dp,
-                color = if (focused) Mui.accent else Color.Transparent,
-                shape = RoundedCornerShape(10.dp)
-            )
+            .musicHighlight(focused, RoundedCornerShape(10.dp), if (isCurrent) MusicPalette.accentSoft else Color.Transparent)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -660,13 +601,7 @@ internal fun MusicBrowseRow(
             .onFocusChanged { focused = it.isFocused }
             .then(holdKeys)
             .clickable(role = Role.Button, onClick = onClick)
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
-            .border(
-                width = 2.dp,
-                color = if (focused) Mui.accent else Color.Transparent,
-                shape = RoundedCornerShape(10.dp)
-            )
+            .musicHighlight(focused, RoundedCornerShape(10.dp))
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -712,65 +647,6 @@ internal fun MusicBrowseRow(
     }
 }
 
-@Composable
-internal fun MusicPill(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    compact: Boolean = false
-) {
-    var focused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(
-        targetValue = if (focused) 1.06f else 1f,
-        animationSpec = tween(140),
-        label = "musicPillScale"
-    )
-    val background by animateColorAsState(
-        targetValue = when {
-            selected -> MusicPalette.accent
-            focused -> MusicPalette.surfaceFocused
-            else -> MusicPalette.surface
-        },
-        animationSpec = tween(140),
-        label = "musicPillBackground"
-    )
-    Box(
-        modifier
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
-            .clip(RoundedCornerShape(50))
-            .background(background)
-            .border(
-                width = 2.dp,
-                color = when {
-                    !focused -> Color.Transparent
-                    // On the theme colour's fill the ring is the text colour, so it still shows.
-                    selected -> Mui.Text
-                    else -> Mui.accent
-                },
-                shape = RoundedCornerShape(50)
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .spokenChosen(selected)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(
-                horizontal = if (compact) 11.dp else 20.dp,
-                vertical = if (compact) 7.dp else 9.dp
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = label,
-            color = if (selected) Mui.onAccent else MusicPalette.text,
-            fontSize = if (compact) MusicType.Small else MusicType.Body,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1
-        )
-    }
-}
 
 @Composable
 internal fun MusicSectionHeader(
@@ -845,45 +721,21 @@ private var retriedAtMs = 0L
 
 @Composable
 private fun MusicRetryButton(onRetry: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) {
         val again = retriedAtMs > 0L && android.os.SystemClock.elapsedRealtime() - retriedAtMs < 30_000L
         retriedAtMs = 0L
         if (again) focus.tryRequestFocus()
     }
-    Row(
-        Modifier
-            .clip(RoundedCornerShape(50))
-            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surfaceRaised)
-            .border(
-                2.dp,
-                if (focused) Mui.accent else MusicPalette.border,
-                RoundedCornerShape(50)
-            )
-            .focusRequester(focus)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, onClick = {
-                retriedAtMs = android.os.SystemClock.elapsedRealtime()
-                onRetry()
-            })
-            .padding(horizontal = 22.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Icon(
-            Icons.Default.Refresh,
-            contentDescription = null,
-            tint = MusicPalette.text,
-            modifier = Modifier.size(18.dp)
-        )
-        Text(
-            text = stringResource(R.string.music_error_try_again),
-            color = MusicPalette.text,
-            fontSize = MusicType.Body,
-            fontWeight = FontWeight.SemiBold
-        )
-    }
+    MusicButton(
+        label = stringResource(R.string.music_error_try_again),
+        icon = Icons.Default.Refresh,
+        modifier = Modifier.focusRequester(focus),
+        onClick = {
+            retriedAtMs = android.os.SystemClock.elapsedRealtime()
+            onRetry()
+        }
+    )
 }
 
 @Composable
@@ -945,13 +797,9 @@ internal fun formatMusicTime(milliseconds: Long): String {
     }
 }
 
-/**
- * A TV text field that does not open the keyboard just because it received focus. The remote
- * lands on the field first, and Center starts editing.
- */
 /** The three dancing bars in the now-playing chip. Static when playback is paused. */
 @Composable
-internal fun MusicPlayingIndicator(playing: Boolean, modifier: Modifier = Modifier) {
+internal fun MusicPlayingIndicator(playing: Boolean, modifier: Modifier = Modifier, color: Color = MusicPalette.accent) {
     val transition = rememberInfiniteTransition(label = "nowPlayingIndicator")
     val fast by transition.animateFloat(
         initialValue = 0.30f,
@@ -992,12 +840,16 @@ internal fun MusicPlayingIndicator(playing: Boolean, modifier: Modifier = Modifi
                     .width(2.5.dp)
                     .fillMaxHeight(fraction.coerceIn(0.2f, 1f))
                     .clip(RoundedCornerShape(2.dp))
-                    .background(MusicPalette.accentTeal)
+                    .background(color)
             )
         }
     }
 }
 
+/**
+ * A TV text field that does not open the keyboard just because it received focus. The remote
+ * lands on the field first, and Center starts editing; on a phone a tap does.
+ */
 @Composable
 internal fun MusicTextField(
     label: String,
@@ -1015,6 +867,8 @@ internal fun MusicTextField(
     val focusManager = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
+    val phone = rememberIsPhoneDevice()
+    LaunchedEffect(editing) { if (editing && phone) keyboard?.show() }
 
     Column(modifier) {
         Text(
@@ -1029,10 +883,9 @@ internal fun MusicTextField(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(MusicPalette.backgroundTop)
+                .background(NuvioTheme.colors.Field)
                 .border(
-                    2.dp,
-                    if (focused) MusicPalette.accent else MusicPalette.border,
+                    if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, MusicPalette.border),
                     RoundedCornerShape(10.dp)
                 )
                 .padding(horizontal = 12.dp, vertical = 11.dp)
@@ -1066,7 +919,7 @@ internal fun MusicTextField(
                         if (!it.isFocused) {
                             editing = false
                             keyboard?.hide()
-                        }
+                        } else if (phone) editing = true
                     }
                     .onPreviewKeyEvent { event ->
                         if (event.type != KeyEventType.KeyDown) {
@@ -1087,7 +940,7 @@ internal fun MusicTextField(
                             }
                             !editing && event.key == Key.DirectionDown -> {
                                 val moved = downFocus != null &&
-                                    runCatching { downFocus.requestFocus() }.getOrDefault(false)
+                                    downFocus.tryRequestFocus()
                                 if (!moved) {
                                     focusManager.moveFocus(FocusDirection.Down)
                                 }

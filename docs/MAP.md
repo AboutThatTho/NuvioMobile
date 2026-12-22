@@ -404,6 +404,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/mui
 
+- `MuiCardSize.kt`: rememberMuiWideCardSize()
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), MuiSwitchRow(), +1
 
@@ -1372,7 +1373,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InAppMusic.kt`: InAppMusic
 - `MusicImport.kt`: MusicImport
 - `MusicLinks.kt`: MusicLinks, searchMusic()
-- `MusicLook.kt`: MusicLook
+- `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicType.kt`: MusicType
 
@@ -1548,6 +1549,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LibrarySyncModule.kt`: LibrarySyncModule
 - `MdbListModule.kt`: MdbListModule
 - `MediaServerModule.kt`: MediaServerModule
+- `MusicGeminiModule.kt`: MusicGeminiModule
 - `NetworkModule.kt`: NetworkModule
 - `ProfileModule.kt`: ProfileModule
 - `RepositoryModule.kt`: RepositoryModule
@@ -2431,7 +2433,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGuide.kt`: MuiGuide(), MuiGuideShowMenu(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), canStepLeft(), GuideTitlePace, +6
 - `MuiGuideDisplay.kt`: MuiDisplayTab, MuiGuideDisplayPanel()
 - `MuiHighlights.kt`: HighlightsRow()
-- `MuiKit.kt`: Mui, MuiScale(), LocalMuiK, LocalMuiScaled, MuiTopClock(), muiScreenBackground(), muiCard(), MuiMargin, MuiTopBarHeight, muiNavPillInset(), +44
+- `MuiKit.kt`: MuiThemeColors, Mui, MuiScale(), LocalMuiK, LocalMuiScaled, MuiTopClock(), muiScreenBackground(), muiCard(), MuiMargin, MuiTopBarHeight, +49
 - `MuiLeagueBadge.kt`: LeagueBadgeWindow, LEAGUE_MARK_FRACTION, knownLeagueBadge(), loadBadge(), GameLeagueBadge()
 - `MuiLeagueList.kt`: LeagueOrigin, MuiTopFootball, leagueOrigin(), MuiCountryRank(), MuiLeagueList()
 - `MuiLeagueNetworks.kt`: MuiLeagueNetworks(), MuiNetworkPicker(), MuiNetworkMenu(), MuiSportsVideo()
@@ -2792,7 +2794,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvViewModel.kt`: LiveMenuStyle, LiveTvAppOpens, LiveTvSession, LiveTvUiState, LiveTvViewModel, ROW_LIST_MAX, CONTINUE_MS, ZONE_WAIT_MS, zoneWarned, toMeta(), +1
 - `LoadReportDialog.kt`: LoadReportDialog()
 - `ModernGear.kt`: GearSection(), ModernGearMain()
-- `ModernLook.kt`: ModernLook, ModernGuideTheme()
+- `ModernLook.kt`: ModernLook, syncModernLook()
 - `ModernPlayBar.kt`: ModernPlayBar(), FitButtonsRow(), shortDuration(), ModernPausedChip()
 - `NuvioTitleFind.kt`: NuvioTitle, guideSeasonEpisode()
 - `OkTapOrHold.kt`: okTapOrHold()
@@ -3487,7 +3489,7 @@ shared helpers: `docs/HELPERS.md`.
 - `Theme.kt`: NuvioExtendedColors, LocalNuvioColors, LocalAppColors, AppColors(), LocalNuvioExtendedColors, LocalNuvioTextStyles, LocalAppTheme, LocalThemePalette, LocalSettingsUiStyle, LocalNuvioFocusRingStyle, +3
 - `ThemeBranding.kt`: brandWordmarkResource
 - `ThemeColors.kt`: ThemeColorPalette, ThemeColors
-- `Type.kt`: DMSansFamily, InterFamily, OpenSansFamily, MuiStrongFamily, getFontFamily(), NuvioTextStyleTokens, buildNuvioTypography(), NuvioTypography, buildNuvioTextStyles(), NuvioTextStyles
+- `Type.kt`: DMSansFamily, InterFamily, OpenSansFamily, getFontFamily(), NuvioTextStyleTokens, buildNuvioTypography(), NuvioTypography, buildNuvioTextStyles(), NuvioTextStyles
 
 ## tv/ui/util
 

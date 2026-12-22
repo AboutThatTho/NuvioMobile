@@ -60,6 +60,7 @@ import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.mobile.MobileTouchDialog
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
@@ -193,7 +194,7 @@ private fun GroupButton(group: ChannelGroup, on: Boolean, onClick: () -> Unit, o
 @Composable
 private fun AllGroups(groups: List<ChannelGroup>, selectedId: String?, onPick: (ChannelGroup) -> Unit, onHold: (ChannelGroup) -> Unit, onDismiss: () -> Unit) {
     MobileTouchDialog(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(NuvioTheme.colors.BackgroundElevated).padding(vertical = 12.dp)) {
+        Column(Modifier.fillMaxWidth().skinPanel(RoundedCornerShape(20.dp)).padding(vertical = 12.dp)) {
             LiveText(stringResource(R.string.mobile_live_all_groups), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading().padding(horizontal = 20.dp, vertical = 8.dp))
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
                 items(groups, key = { it.id }) { g ->

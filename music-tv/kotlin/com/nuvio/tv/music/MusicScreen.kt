@@ -6,37 +6,17 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.GridView
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.ui.platform.LocalConfiguration
-import com.nuvio.tv.livetv.mui.LocalMuiK
-import com.nuvio.tv.livetv.mui.LocalMuiScaled
 import com.nuvio.tv.livetv.modern.ModernPrefs
-import com.nuvio.tv.livetv.mui.MuiFocusBox
-import com.nuvio.tv.livetv.mui.MuiMargin
-import com.nuvio.tv.livetv.mui.MuiText
-import com.nuvio.tv.livetv.mui.MuiTheme
-import com.nuvio.tv.livetv.mui.MuiTopBarClockGap
-import com.nuvio.tv.livetv.mui.MuiTopBarGap
-import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopClock
-import com.nuvio.tv.livetv.mui.MuiTopRound
-import com.nuvio.tv.livetv.mui.muiTopBarRow
 import com.nuvio.tv.livetv.mui.muiTopBarInset
 import com.nuvio.tv.livetv.mui.MuiChrome
-import com.nuvio.tv.livetv.mui.MuiTopBarRowHeight
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,12 +25,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -72,21 +49,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.core.util.knownText
@@ -95,21 +65,26 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
-import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.YtMusicRepository
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import com.nuvio.tv.livetv.mui.muiNavPillInset
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
+import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
+import com.nuvio.tv.ui.components.NuvioTab
+import com.nuvio.tv.ui.components.NuvioTabRow
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
-import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -124,7 +99,8 @@ private fun Song.hasMusicVideo(): Boolean =
     localUri == null &&
         !videoId.startsWith("local:") &&
         !videoId.startsWith("webdav:") &&
-        !videoId.startsWith("navidrome:")
+        !videoId.startsWith("navidrome:") &&
+        !videoId.startsWith(MusicEmbyStore.PREFIX)
 
 /** Queue picks and skip keys must start audio when there is no video to take over. */
 internal fun selectMusicQueueItem(queue: List<Song>, index: Int, select: (Song, Boolean) -> Unit) {
@@ -157,12 +133,15 @@ fun MusicScreen(
     var showNowPlaying by remember { mutableStateOf(false) }
     var musicVideo by remember { mutableStateOf<MusicVideoRequest?>(null) }
     var showSettings by remember { mutableStateOf(false) }
-    var showDownloads by remember { mutableStateOf(false) }
     var showParty by remember { mutableStateOf(false) }
     var showWebDav by remember { mutableStateOf(false) }
     var showIntegrations by remember { mutableStateOf(MusicLaunch.takeIntegrations()) }
     var showSources by remember { mutableStateOf(false) }
+    val gemini by MusicGemini.state.collectAsState()
+    val geminiOn by MusicGeminiSettings.state.collectAsState()
+    LaunchedEffect(Unit) { MusicGemini.init(context) }
     var showNavidrome by remember { mutableStateOf(false) }
+    var showEmby by remember { mutableStateOf(false) }
     var showAccount by remember { mutableStateOf(false) }
     var lastAccountKey by remember { mutableStateOf<String?>(null) }
     var openPlaylistId by remember { mutableStateOf<String?>(null) }
@@ -332,6 +311,7 @@ fun MusicScreen(
         showWebDav = false
         showSources = false
         showNavidrome = false
+        showEmby = false
         // Leave a mood/genre detail instead of keeping it as a hidden overlay that would
         // swallow the first Back press on the new tab.
         if (state.explore.selected != null) viewModel.closeMood()
@@ -371,8 +351,8 @@ fun MusicScreen(
 
     val musicOverlayOpen = showNowPlaying || state.detail.open ||
         state.explore.selected != null || openPlaylistId != null ||
-        showSettings || showDownloads || showParty || showWebDav ||
-        showIntegrations || showSources || showNavidrome || showAccount || musicVideo != null
+        showSettings || showParty || showWebDav ||
+        showIntegrations || showSources || showNavidrome || showEmby || showAccount || musicVideo != null
 
     // Re-anchor focus to the selected top tab whenever the tab changes or an overlay closes.
     // Without this, tapping a tab (which does not move focus) or closing Integrations leaves
@@ -380,7 +360,7 @@ fun MusicScreen(
     LaunchedEffect(state.tab, musicOverlayOpen) {
         if (!musicOverlayOpen) {
             kotlinx.coroutines.delay(250)
-            runCatching { topNavFocus.requestFocus() }
+            topNavFocus.tryRequestFocus()
         }
     }
 
@@ -406,11 +386,10 @@ fun MusicScreen(
     }
 
     MusicTextTheme {
-        val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
         Column(
             Modifier
                 .fillMaxSize()
-                .background(MusicPalette.background)
+                .background(NuvioTheme.colors.Page)
         ) {
             MusicTopNavigation(
                 selectedTab = state.tab,
@@ -469,6 +448,18 @@ fun MusicScreen(
                             showNowPlaying = true
                         }
                     )
+                    showEmby -> MusicEmbyScreen(
+                        onClose = {
+                            showEmby = false
+                            showIntegrations = true
+                        },
+                        onPlay = { songs, index ->
+                            showEmby = false
+                            showIntegrations = false
+                            MusicPlayer.playQueue(songs, index)
+                            showNowPlaying = true
+                        }
+                    )
                     showSources -> MusicSourcesScreen(
                         onClose = {
                             showSources = false
@@ -484,6 +475,10 @@ fun MusicScreen(
                         onOpenNavidrome = {
                             showIntegrations = false
                             showNavidrome = true
+                        },
+                        onOpenEmby = {
+                            showIntegrations = false
+                            showEmby = true
                         },
                         onOpenSources = {
                             showIntegrations = false
@@ -529,6 +524,8 @@ fun MusicScreen(
                         recentSongs = recents.map { it.toSong() },
                         localPlaylists = playlists,
                         accountPlaylists = state.accountLibrary.playlists,
+                        geminiPicks = if (geminiOn.enabled) gemini.picks else GeminiMusicPicks(),
+                        geminiGenerating = gemini.generating,
                         onPlayCurated = { songs, index -> play(songs, index) },
                         onPlayMix = { mix -> play(mix.tracks, 0) },
                         onOpenLocalPlaylist = { playlist ->
@@ -704,19 +701,7 @@ fun MusicScreen(
                     showIntegrations = true
                     showWebDav = false
                     showNavidrome = false
-                }
-            )
-        }
-    }
-
-    if (showDownloads) {
-        MusicOverlayDialog(onDismiss = { showDownloads = false }) {
-            MusicDownloadsScreen(
-                onClose = { showDownloads = false },
-                onPlay = { songs, index ->
-                    showDownloads = false
-                    MusicPlayer.playQueue(songs, index)
-                    showNowPlaying = true
+                    showEmby = false
                 }
             )
         }
@@ -765,6 +750,7 @@ private fun MusicTextTheme(content: @Composable () -> Unit) {
     // Music's text follows the app's font (Settings > Appearance > Fonts) like the other pages.
     androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily?.let { MusicFonts.family = it }
     CompositionLocalProvider(
+        LocalNuvioDensity provides density,
         LocalTextStyle provides base.copy(fontFamily = MusicSans),
         // Music is a dense, editorial section; the TV UI reads better slightly tighter than
         // the host shell. One scale here keeps every screen, row and overlay consistent.
@@ -832,6 +818,19 @@ private fun MusicOverlayDialog(
     }
 }
 
+private val MusicTopTabs = listOf(
+    MusicTab.HOME to R.string.music_tab_home,
+    MusicTab.DISCOVER to R.string.music_tab_discover,
+    MusicTab.EXPLORE to R.string.music_tab_explore,
+    MusicTab.LIBRARY to R.string.music_tab_library,
+    MusicTab.LOCAL to R.string.music_tab_local,
+    MusicTab.SEARCH to R.string.music_tab_search,
+)
+
+/** The tabs and the room they need to grow when focused. */
+private val TopBarHeight = NUVIO_TAB_ROUND + NUVIO_TAB_LIFT_ROOM * 2
+
+/** Music's top bar: its tabs, then what is playing, Party, the account, settings and the time. */
 @Composable
 private fun MusicTopNavigation(
     selectedTab: MusicTab,
@@ -848,144 +847,69 @@ private fun MusicTopNavigation(
     initialFocus: FocusRequester,
     downTarget: FocusRequester? = null
 ) {
-    // The same top bar as the other new-look pages (Calendar, Recordings, Downloads): round tab buttons on the
-    // left (the tab you're on shows its name), then Now playing, Party, the account, a plain round ⚙ and the
-    // clock on the right. Drawn at the new look's scale, so it matches those pages whatever Music's own size.
-    MusicMuiScale {
-        Row(
-            // Same height from the top as the other new-look pages (level with the navigation pill, or 27 from
-            // the top); it used to sit higher than those pages.
-            Modifier.muiTopBarInset(MuiChrome.reserveNavPill, 27.dp, MuiTopBarRowHeight)
-                .padding(horizontal = MuiMargin).muiTopBarRow()
-                // On the Search page, Down from any top-bar button lands on the search bar (it used to skip it and go
-                // to the filter buttons under it).
-                .focusProperties { if (downTarget != null) down = downTarget },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)
-        ) {
-            val tabs = listOf(
-                Triple(MusicTab.HOME, R.string.music_tab_home, Icons.Default.Home),
-                Triple(MusicTab.DISCOVER, R.string.music_tab_discover, Icons.Default.Explore),
-                Triple(MusicTab.EXPLORE, R.string.music_tab_explore, Icons.Default.GridView),
-                Triple(MusicTab.LIBRARY, R.string.music_tab_library, Icons.Default.LibraryMusic),
-                Triple(MusicTab.LOCAL, R.string.music_tab_local, Icons.Default.Folder),
-                Triple(MusicTab.SEARCH, R.string.music_tab_search, Icons.Default.Search),
-            )
-            tabs.forEachIndexed { index, (tab, label, icon) ->
-                // Left from the first tab opens Nuvio's menu, like the other pages.
-                val leftEdge = if (index == 0) Modifier.onPreviewKeyEvent { event ->
-                    if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft) {
-                        onOpenNuvioMenu(); true
-                    } else false
-                } else Modifier
-                MuiTopRound(
-                    icon, stringResource(label),
-                    selected = selectedTab == tab, showName = selectedTab == tab,
-                    modifier = leftEdge,
-                    requester = if (selectedTab == tab) initialFocus else null,
+    val upright = rememberIsMobileView()
+    // On the Search page, Down from any top-bar button lands on the search bar, not on the filters under it.
+    val toSearch = if (downTarget != null) Modifier.focusProperties { down = downTarget } else Modifier
+    val tabs: @Composable (Modifier) -> Unit = { width ->
+        // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
+        NuvioTabRow(width.horizontalScroll(rememberScrollState()).padding(NUVIO_TAB_LIFT_ROOM)) {
+            MusicTopTabs.forEachIndexed { index, (tab, label) ->
+                NuvioTab(
+                    stringResource(label),
+                    selected = selectedTab == tab,
                     onClick = { onTabSelected(tab) },
+                    modifier = toSearch
+                        .then(if (selectedTab == tab) Modifier.focusRequester(initialFocus) else Modifier)
+                        // Left from the first tab opens Nuvio's menu, like the other pages.
+                        .then(if (index > 0) Modifier else Modifier.onPreviewKeyEvent { event ->
+                            (event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft).also { if (it) onOpenNuvioMenu() }
+                        })
                 )
             }
-            Spacer(Modifier.weight(1f))
-            if (playback.song != null) NowPlayingChip(playback = playback, onClick = onOpenNowPlaying)
-            // Party stays filled in the theme colour while a party is running.
-            MuiTopRound(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), selected = partyRunning, onClick = onOpenParty)
-            MusicAccountButton(name = accountName, avatar = accountAvatar, onClick = onOpenAccount)
-            MuiTopRound(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onClick = onOpenSettings)
-            MuiTopClock(Modifier.padding(start = MuiTopBarClockGap - MuiTopBarGap))
         }
     }
-}
-
-/**
- * Lays [content] out at the new look's scale ([MuiScale]'s 1280-wide design, following Interface size) even though the
- * Music page itself is drawn at its own density, so the top bar is the same size as on Calendar or Recordings.
- */
-@Composable
-private fun MusicMuiScale(content: @Composable () -> Unit) {
-    val configuration = LocalConfiguration.current
-    val screenDensity = LocalContext.current.resources.displayMetrics.density
-    val k = (minOf(configuration.screenWidthDp / 1280f, configuration.screenHeightDp / 720f) * ModernPrefs.sizeFactor)
-        .coerceIn(0.5f, 2.4f)
-    val fontScale = LocalDensity.current.fontScale
-    MuiTheme {
-        CompositionLocalProvider(
-            LocalDensity provides Density(screenDensity * k, fontScale),
-            LocalMuiK provides k,
-            LocalMuiScaled provides true,
-        ) { content() }
+    val chip: @Composable () -> Unit = {
+        if (playback.song != null) NowPlayingChip(playback = playback, onClick = onOpenNowPlaying, modifier = toSearch)
     }
-}
-
-@Composable
-internal fun NowPlayingChip(
-    playback: MusicPlayerStore.State,
-    onClick: () -> Unit,
-    onLongClick: (() -> Unit)? = null
-) {
-    MuiFocusBox(Modifier, shape = RoundedCornerShape(50), scale = 1f, onLong = onLongClick, onClick = onClick) { _ ->
-        Row(
-            Modifier
-                .height(MuiTopBarHeight)
-                .widthIn(max = 260.dp)
-                .clip(RoundedCornerShape(50))
-                .background(Mui.Card)
-                .padding(start = 7.dp, end = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            MusicArtwork(
-                url = playback.song?.thumbnailUrl,
-                modifier = Modifier.size(30.dp),
-                cornerRadius = 15.dp,
-                iconSize = 13.dp,
-                artworkPx = 180
-            )
-            Spacer(Modifier.width(9.dp))
-            Column(Modifier.weight(1f, fill = false)) {
-                MuiText(playback.song?.title.orEmpty(), size = 14, weight = FontWeight.SemiBold)
-                MuiText(playback.song?.artist.orEmpty(), size = 12, color = Mui.Dim)
+    val buttons: @Composable () -> Unit = {
+        // Party stays lit while a party is running.
+        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toSearch, active = partyRunning)
+        MusicRoundButton(
+            Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
+            onOpenAccount, toSearch, picture = accountAvatar
+        )
+        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toSearch)
+    }
+    MusicNuvioSize {
+        if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
+            tabs(Modifier.fillMaxWidth())
+            Row(
+                Modifier.fillMaxWidth().padding(start = NUVIO_TAB_LIFT_ROOM, end = NUVIO_TAB_LIFT_ROOM, bottom = NuvioTheme.spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+            ) {
+                chip()
+                Spacer(Modifier.weight(1f))
+                buttons()
             }
-            Spacer(Modifier.width(8.dp))
-            MusicPlayingIndicator(
-                playing = playback.isPlaying,
-                modifier = Modifier.width(14.dp)
-            )
-        }
-    }
-}
-
-@Composable
-private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Unit) {
-    val label = name ?: stringResource(R.string.music_p2_sign_in_to_youtube_music)
-    if (avatar == null) {
-        MuiTopRound(Icons.Default.AccountCircle, label, onClick = onClick)
-        return
-    }
-    // With a signed-in account the round button shows its picture; its name shows while highlighted.
-    MuiFocusBox(Modifier, shape = RoundedCornerShape(50), scale = 1f, onClick = onClick) { focused ->
-        Row(
-            Modifier
-                .height(MuiTopBarHeight)
-                .widthIn(min = MuiTopBarHeight)
-                .clip(RoundedCornerShape(50))
-                .background(Mui.Card)
-                .padding(horizontal = if (focused) 7.dp else 0.dp),
+        } else Row(
+            // Level with the navigation pill when there is one, like the other pages' top bars.
+            Modifier.muiTopBarInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, TopBarHeight)
+                .padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.xl)
+                .fillMaxWidth()
+                .height(TopBarHeight)
+                .muiNavPillInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, gap = NuvioTheme.spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
-            AsyncImage(
-                model = avatar,
-                contentDescription = if (focused) null else label,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.size(30.dp).clip(CircleShape)
-            )
-            if (focused) {
-                Spacer(Modifier.width(8.dp))
-                MuiText(label, size = 16, modifier = Modifier.padding(end = 7.dp))
-            }
+            tabs(Modifier.weight(1f))
+            chip()
+            buttons()
+            MuiTopClock()
         }
     }
 }
+
 
 /** The browse id prefixes YouTube Music uses, for cards that don't carry a type. */
 private fun browseTypeOf(browseId: String): BrowseType = when {

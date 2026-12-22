@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,7 +30,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Download
@@ -62,13 +59,17 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.mui.Mui
-import com.nuvio.tv.livetv.mui.MuiActionRound
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.ui.unit.Dp
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.mui.MuiFocusBox
-import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.mui.MuiTextPrompt
-import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
 
@@ -149,7 +150,7 @@ internal fun MusicLibraryScreen(
             SongListPage(
                 title = stringResource(R.string.music_p2_liked_songs),
                 icon = Icons.Filled.Favorite,
-                tint = Mui.accent,
+                tint = MusicPalette.accent,
                 songs = likedAll,
                 isYoutube = { it.videoId in accountIds },
                 onBack = { songList = null },
@@ -163,7 +164,7 @@ internal fun MusicLibraryScreen(
             SongListPage(
                 title = stringResource(R.string.music_lib_history),
                 icon = Icons.Filled.History,
-                tint = Mui.Live,
+                tint = MusicPalette.error,
                 songs = recents,
                 isYoutube = { it.localUri.isNullOrBlank() },
                 onBack = { songList = null },
@@ -231,48 +232,56 @@ internal fun MusicLibraryScreen(
         }
     }
     val shownSongs = shown.mapNotNull { it.song }
+    val cover = rememberMusicCoverSize()
 
-    Column(modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            LibChip.entries.forEach { c ->
-                MuiPill(stringResource(c.label), selected = chip == c, height = 38.dp, onClick = { chip = if (chip == c) null else c })
+    Column(modifier.fillMaxSize().padding(horizontal = mobileDp(26.dp, 16.dp), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        MusicTextAndActions(
+            text = { width ->
+                Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                    LibChip.entries.forEach { c ->
+                        MusicSubTab(stringResource(c.label), selected = chip == c, onClick = { chip = if (chip == c) null else c })
+                    }
+                }
+            },
+            actions = {
+                MusicButton(
+                    stringResource(sort.label), icon = Icons.Filled.SwapVert,
+                    onClick = { sort = LibSort.entries[(sort.ordinal + 1) % LibSort.entries.size] },
+                )
+                MusicRoundButton(
+                    if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView,
+                    stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid),
+                    onClick = { grid = !grid }, named = true,
+                )
+                MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist, named = true)
             }
-            Spacer(Modifier.weight(1f))
-            MuiPill(
-                stringResource(sort.label), selected = false, height = 38.dp, vector = Icons.Filled.SwapVert,
-                onClick = { sort = LibSort.entries[(sort.ordinal + 1) % LibSort.entries.size] },
-            )
-            MuiTopRound(
-                if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView,
-                stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid),
-                onClick = { grid = !grid },
-            )
-            MuiTopRound(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
-        }
+        )
 
         LazyVerticalGrid(
-            columns = if (grid && chip != LibChip.SONGS) GridCells.Adaptive(168.dp) else GridCells.Fixed(1),
+            columns = if (grid && chip != LibChip.SONGS) GridCells.Adaptive(cover) else GridCells.Fixed(1),
             modifier = Modifier.fillMaxWidth().weight(1f).muiGlowRoom(),
             horizontalArrangement = Arrangement.spacedBy(22.dp),
             verticalArrangement = Arrangement.spacedBy(if (grid) 20.dp else 6.dp),
             contentPadding = muiGlowPadding(bottom = 32.dp),
         ) {
             if (chip == null || chip == LibChip.PLAYLISTS) item(key = "pins", span = { GridItemSpan(maxLineSpan) }) {
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    PinCard(Icons.Filled.Favorite, Mui.accent, stringResource(R.string.music_p2_liked_songs),
+                val pins: @Composable (Modifier) -> Unit = { width ->
+                    PinCard(width, Icons.Filled.Favorite, MusicPalette.accent, stringResource(R.string.music_p2_liked_songs),
                         pluralStringResource(R.plurals.music_dl_songs, likedAll.size, likedAll.size) + " · " + stringResource(R.string.music_lib_liked_where)) {
                         songList = SongListKind.LIKED
                     }
-                    PinCard(Icons.Filled.Download, Mui.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
+                    PinCard(width, Icons.Filled.Download, MusicPalette.accent.copy(alpha = 0.7f), stringResource(R.string.music_dl_downloaded),
                         pluralStringResource(R.plurals.music_dl_songs, downloads.items.size, downloads.items.size) + " · " + stringResource(R.string.music_lib_offline),
                         onClick = onOpenLocal)
-                    PinCard(Icons.Filled.History, Mui.Live, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub)) {
+                    PinCard(width, Icons.Filled.History, MusicPalette.error, stringResource(R.string.music_lib_history), stringResource(R.string.music_lib_history_sub)) {
                         songList = SongListKind.HISTORY
                     }
                 }
+                if (rememberIsMobileView()) Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { pins(Modifier) }
+                else Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { pins(Modifier.weight(1f)) }
             }
             if (shown.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-                MuiText(stringResource(R.string.music_lib_empty), size = 14, color = Mui.Dim, maxLines = 3)
+                MuiText(stringResource(R.string.music_lib_empty), size = 14, color = MusicPalette.textSecondary, maxLines = 3)
             }
             items(shown, key = { it.key }) { item ->
                 val song = item.song
@@ -284,7 +293,7 @@ internal fun MusicLibraryScreen(
                 val click: () -> Unit = if (song != null) ({
                     onPlay(shownSongs, shownSongs.indexOfFirst { it.videoId == song.videoId }.coerceAtLeast(0))
                 }) else item.open
-                if (grid && chip != LibChip.SONGS) LibCard(item, onLong = long, onClick = click) else LibRow(item, onLong = long, onClick = click)
+                if (grid && chip != LibChip.SONGS) LibCard(item, cover, onLong = long, onClick = click) else LibRow(item, onLong = long, onClick = click)
             }
         }
     }
@@ -310,20 +319,19 @@ internal fun MusicLibraryScreen(
 }
 
 @Composable
-private fun RowScope.PinCard(icon: ImageVector, color: Color, title: String, sub: String, onClick: () -> Unit) {
-    MuiFocusBox(Modifier.weight(1f), shape = RoundedCornerShape(16.dp), scale = 1f, onClick = onClick) { focused ->
+private fun PinCard(modifier: Modifier, icon: ImageVector, color: Color, title: String, sub: String, onClick: () -> Unit) {
+    MuiFocusBox(modifier, scale = 1f, ring = false, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(92.dp).clip(RoundedCornerShape(16.dp))
-                .background(if (focused) Mui.Raised else Mui.Card).padding(horizontal = 14.dp),
+            Modifier.fillMaxWidth().height(92.dp).musicHighlight(focused, RoundedCornerShape(16.dp), MusicPalette.surfaceRaised).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Box(Modifier.size(64.dp).clip(RoundedCornerShape(12.dp)).background(color), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
+                Icon(icon, contentDescription = null, tint = musicInkOn(color), modifier = Modifier.size(28.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 MuiText(title, size = 17, strong = true)
-                MuiText(sub, size = 13, color = Mui.Dim)
+                MuiText(sub, size = 13, color = MusicPalette.textSecondary)
             }
         }
     }
@@ -331,29 +339,28 @@ private fun RowScope.PinCard(icon: ImageVector, color: Color, title: String, sub
 
 @Composable
 private fun Badge(youtube: Boolean) {
-    Box(Modifier.clip(RoundedCornerShape(4.dp)).background(Mui.Text.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
-        MuiText(stringResource(if (youtube) R.string.music_lib_badge_yt else R.string.music_lib_badge_tv), size = 10, strong = true, color = Mui.Bg)
+    Box(Modifier.clip(RoundedCornerShape(4.dp)).background(MusicPalette.text.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
+        MuiText(stringResource(if (youtube) R.string.music_lib_badge_yt else R.string.music_lib_badge_tv), size = 10, strong = true, color = MusicPalette.background)
     }
 }
 
 @Composable
-private fun LibCard(item: LibItem, onLong: (() -> Unit)?, onClick: () -> Unit) {
-    val round = item.kind == LibKind.ARTIST
-    MuiFocusBox(
-        Modifier.width(168.dp), shape = RoundedCornerShape(if (round) 84.dp else 12.dp), scale = 1f,
-        onLong = onLong, onClick = onClick, ring = false,
-    ) { focused ->
+private fun LibCard(item: LibItem, cover: Dp, onLong: (() -> Unit)?, onClick: () -> Unit) {
+    val corner = if (item.kind == LibKind.ARTIST) cover / 2 else NuvioTheme.radii.md
+    MuiFocusBox(Modifier.width(cover), scale = 1f, onLong = onLong, onClick = onClick, ring = false) { focused ->
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(
-                Modifier.size(168.dp).clip(RoundedCornerShape(if (round) 84.dp else 12.dp))
-                    .background(if (focused) Mui.accent else Color.Transparent).padding(if (focused) 3.dp else 0.dp),
-            ) {
-                MusicArtwork(url = item.art, modifier = Modifier.fillMaxSize(), cornerRadius = if (round) 84.dp else 10.dp, artworkPx = 480)
-            }
+            MusicArtwork(
+                url = item.art,
+                modifier = Modifier.size(cover).border(
+                    if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
+                    RoundedCornerShape(corner)
+                ),
+                cornerRadius = corner, artworkPx = 480
+            )
             MuiText(item.title, size = 15, strong = true)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Badge(item.youtube)
-                MuiText(item.sub, size = 13, color = Mui.Dim)
+                MuiText(item.sub, size = 13, color = MusicPalette.textSecondary)
             }
         }
     }
@@ -362,17 +369,16 @@ private fun LibCard(item: LibItem, onLong: (() -> Unit)?, onClick: () -> Unit) {
 @Composable
 private fun LibRow(item: LibItem, onLong: (() -> Unit)?, onClick: () -> Unit) {
     val round = item.kind == LibKind.ARTIST
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, onLong = onLong, onClick = onClick) { focused ->
+    MuiFocusBox(Modifier.fillMaxWidth(), scale = 1f, ring = false, onLong = onLong, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(12.dp))
-                .background(if (focused) Mui.Raised else Color.Transparent).padding(horizontal = 10.dp),
+            Modifier.fillMaxWidth().height(64.dp).musicHighlight(focused, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             MusicArtwork(url = item.art, modifier = Modifier.size(48.dp), cornerRadius = if (round) 24.dp else 8.dp, iconSize = 20.dp)
             Column(Modifier.weight(1f)) {
                 MuiText(item.title, size = 15, strong = true)
-                MuiText(item.sub, size = 13, color = Mui.Dim)
+                MuiText(item.sub, size = 13, color = MusicPalette.textSecondary)
             }
             Badge(item.youtube)
         }
@@ -423,11 +429,12 @@ private fun SongListPage(
             s.durationText?.split(':')?.mapNotNull { it.trim().toIntOrNull() }?.fold(0) { acc, n -> acc * 60 + n } ?: 0
         } / 60
     }
-    Row(modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-        Column(Modifier.width(340.dp).fillMaxHeight().focusGroup(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            MuiTopRound(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.music_p2_back), onClick = onBack)
-            Box(Modifier.size(200.dp).clip(RoundedCornerShape(18.dp)).background(tint), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(80.dp))
+    val phone = rememberIsPhoneDevice()
+    val about: @Composable (Modifier) -> Unit = { shape ->
+        Column(shape.focusGroup(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            MusicBackButton(onBack)
+            Box(Modifier.size(if (phone) 120.dp else 200.dp).clip(RoundedCornerShape(18.dp)).background(tint), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, tint = musicInkOn(tint), modifier = Modifier.size(if (phone) 48.dp else 80.dp))
             }
             MuiText(title, size = 32, strong = true, maxLines = 2)
             MuiText(
@@ -435,62 +442,71 @@ private fun SongListPage(
                     pluralStringResource(R.plurals.music_dl_songs, songs.size, songs.size),
                     minutes.takeIf { it > 0 }?.let { if (it >= 60) "${it / 60} h ${it % 60} min" else "$it min" },
                 ).joinToString(" · "),
-                size = 15, color = Mui.Text.copy(alpha = 0.8f),
+                size = 15, color = MusicPalette.text.copy(alpha = 0.8f),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            MusicActions {
                 if (list.isNotEmpty()) {
-                    MuiActionRound(Icons.Filled.PlayArrow, stringResource(R.string.music_action_play), onClick = { onPlay(list, 0) })
-                    MuiActionRound(Icons.Filled.Shuffle, stringResource(R.string.music_p2_shuffle), onClick = { onPlay(list.shuffled(), 0) })
-                    MuiActionRound(Icons.Filled.Download, stringResource(R.string.music_lib_download_all), onClick = {
+                    MusicRoundButton(Icons.Filled.PlayArrow, stringResource(R.string.music_action_play), named = true, onClick = { onPlay(list, 0) })
+                    MusicRoundButton(Icons.Filled.Shuffle, stringResource(R.string.music_p2_shuffle), named = true, onClick = { onPlay(list.shuffled(), 0) })
+                    MusicRoundButton(Icons.Filled.Download, stringResource(R.string.music_lib_download_all), named = true, onClick = {
                         runCatching { MusicDownloads.downloadAll(list.filter { it.localUri.isNullOrBlank() && it.videoId !in saved }) }
                     })
                 }
-                MuiActionRound(Icons.Filled.Search, stringResource(R.string.music_lib_search), selected = query.isNotBlank(), onClick = { searching = true })
-                MuiActionRound(Icons.Filled.SwapVert, stringResource(R.string.music_lib_sort), onClick = {
+                MusicRoundButton(Icons.Filled.Search, stringResource(R.string.music_lib_search), named = true, active = query.isNotBlank(), onClick = { searching = true })
+                MusicRoundButton(Icons.Filled.SwapVert, stringResource(R.string.music_lib_sort), named = true, onClick = {
                     sort = SongSort.entries[(sort.ordinal + 1) % SongSort.entries.size]
                 })
             }
         }
-        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                SongFilter.entries.forEach { f ->
-                    MuiPill(stringResource(f.label), selected = filter == f, height = 36.dp, onClick = { filter = f })
+    }
+    val filters: @Composable () -> Unit = {
+        MusicTextAndActions(
+            text = { width ->
+                Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                    SongFilter.entries.forEach { f ->
+                        MusicSubTab(stringResource(f.label), selected = filter == f, onClick = { filter = f })
+                    }
                 }
-                Spacer(Modifier.weight(1f))
-                MuiText(stringResource(R.string.music_lib_sorted_by, stringResource(sort.label)), size = 14, color = Mui.Dim)
-            }
-            if (list.isEmpty()) MuiText(stringResource(R.string.music_lib_no_match), size = 14, color = Mui.Dim)
+            },
+            actions = { MuiText(stringResource(R.string.music_lib_sorted_by, stringResource(sort.label)), size = 14, color = MusicPalette.textSecondary) }
+        )
+        if (list.isEmpty()) MuiText(stringResource(R.string.music_lib_no_match), size = 14, color = MusicPalette.textSecondary)
+    }
+    val songRow: @Composable (Int, Song) -> Unit = { i, s ->
+        MusicTrackRow(
+            song = s,
+            index = i,
+            isCurrent = playback.song?.videoId == s.videoId,
+            isPlaying = playback.isPlaying && playback.song?.videoId == s.videoId,
+            onClick = { onPlay(list, i) },
+            trailing = {
+                if (s.videoId in saved) MuiText("✓", size = 14, color = MusicPalette.accent, strong = true)
+                Badge(isYoutube(s))
+            },
+        )
+    }
+    val page = modifier.fillMaxSize().padding(horizontal = mobileDp(26.dp, 16.dp), vertical = 8.dp)
+    if (phone) LazyColumn(page, verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
+        item { about(Modifier.fillMaxWidth()) }
+        item { Column(Modifier.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { filters() } }
+        itemsIndexed(list, key = { i, s -> s.videoId + "#" + i }) { i, s -> songRow(i, s) }
+    } else Row(page, horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+        about(Modifier.width(380.dp).fillMaxHeight())
+        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            filters()
             LazyColumn(
                 Modifier.fillMaxWidth().weight(1f).muiGlowRoom(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 contentPadding = muiGlowPadding(bottom = 24.dp),
             ) {
-                itemsIndexed(list, key = { i, s -> s.videoId + "#" + i }) { i, s ->
-                    MusicTrackRow(
-                        song = s,
-                        index = i,
-                        isCurrent = playback.song?.videoId == s.videoId,
-                        isPlaying = playback.isPlaying && playback.song?.videoId == s.videoId,
-                        onClick = { onPlay(list, i) },
-                        trailing = {
-                            if (s.videoId in saved) MuiText("✓", size = 14, color = Mui.accent, strong = true)
-                            Badge(isYoutube(s))
-                        },
-                    )
-                }
+                itemsIndexed(list, key = { i, s -> s.videoId + "#" + i }) { i, s -> songRow(i, s) }
             }
         }
     }
-    // Its own window: this page sits inside Music's layout, which has no room for a full-screen prompt.
-    if (searching) androidx.compose.ui.window.Dialog(
-        onDismissRequest = { searching = false },
-        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
-    ) {
-        MuiTextPrompt(
-            title = stringResource(R.string.music_lib_search),
-            initial = query,
-            onDone = { query = it; searching = false },
-            onClose = { searching = false },
-        )
-    }
+    if (searching) MuiTextPrompt(
+        title = stringResource(R.string.music_lib_search),
+        initial = query,
+        onDone = { query = it; searching = false },
+        onClose = { searching = false },
+    )
 }

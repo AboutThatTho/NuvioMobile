@@ -85,7 +85,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
 - Upstream's own tab strips (Settings top bar, season tabs, profile editor) are theirs: leave them as they are.
-  Music's tabs stay only until its redesign is merged in; the new ones are `NuvioTab`s (section 9).
+- Music's pages are laid out a little smaller than the app; its tabs, buttons and cards come from `MusicControls.kt`
+  (`music-tv/`), which draws Nuvio's pieces at Nuvio's own size.
 
 ## 5. Text and phones
 
@@ -151,7 +152,7 @@ A card of the same kind is the same size on every page, and follows the user's p
   size of Home's: poster width x 1.24 x 1.34, 16:9.
 - **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): Continue Watching's thumbnail size, or
   nuTube's own Card Size setting.
-- **Square covers** (Music): as tall as the wide cards. Music's own `MusicCardWidth` goes when its redesign is merged.
+- **Square covers** (Music): as tall as the wide cards, `rememberMusicCoverSize()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
 - Corners, the gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
 - On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.

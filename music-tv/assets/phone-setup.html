@@ -79,6 +79,11 @@
         <input id="lf-pass" type="password" autocomplete="current-password" placeholder="Last.fm password">
       </div>
 
+      <div id="spotify" class="target hidden">
+        <label for="sp-playlist">Playlist link</label>
+        <input id="sp-playlist" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://open.spotify.com/playlist/...">
+      </div>
+
       <button id="connect" type="submit">Connect</button>
     </form>
 
@@ -98,7 +103,7 @@
 <script>
 (() => {
   const target = new URLSearchParams(location.search).get('target') || 'webdav';
-  if (target !== 'webdav' && target !== 'lastfm') {
+  if (target !== 'webdav' && target !== 'lastfm' && target !== 'spotify') {
     document.getElementById('form').remove();
     document.getElementById('title').textContent = 'Invalid setup link';
     document.getElementById('lead').textContent = 'Open a new link from your TV.';
@@ -113,15 +118,18 @@
   const successText = document.getElementById('success-text');
   const notes = {
     webdav: 'The TV tests the folder before saving. Credentials are stored on the TV for streaming.',
-    lastfm: 'Sign in with your Last.fm account. The password is sent once to Last.fm and never stored; only the session key stays on the TV.'
+    lastfm: 'Sign in with your Last.fm account. The password is sent once to Last.fm and never stored; only the session key stays on the TV.',
+    spotify: 'The playlist must be public. The first 100 songs are matched on YouTube Music.'
   };
   const titles = {
     webdav: 'Link WebDAV',
-    lastfm: 'Link Last.fm'
+    lastfm: 'Link Last.fm',
+    spotify: 'Copy a Spotify playlist'
   };
   const leads = {
     webdav: 'Type the collection URL and credentials here instead of the TV remote.',
-    lastfm: 'Type your Last.fm username and password here instead of the TV remote.'
+    lastfm: 'Type your Last.fm username and password here instead of the TV remote.',
+    spotify: 'Paste the link of a public playlist; the TV copies it into your Library.'
   };
   document.getElementById(target).classList.remove('hidden');
   document.getElementById('title').textContent = titles[target] || 'Link a service';
@@ -144,6 +152,7 @@
       username: document.getElementById('wd-user').value.trim(),
       password: document.getElementById('wd-pass').value,
       lastfmUsername: document.getElementById('lf-user').value.trim(),
+      playlist: document.getElementById('sp-playlist').value.trim(),
       lastfmPassword: document.getElementById('lf-pass').value
     };
   }

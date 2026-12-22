@@ -74,7 +74,8 @@ internal object MusicFilters {
             localUri == null &&
             !videoId.startsWith("local:") &&
             !videoId.startsWith("webdav:") &&
-            !videoId.startsWith("navidrome:")
+            !videoId.startsWith("navidrome:") &&
+            !videoId.startsWith(MusicEmbyStore.PREFIX)
 
     /**
      * A track the curator may put on a personal shelf. Live/Shorts are not in the

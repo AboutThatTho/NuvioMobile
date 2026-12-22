@@ -1,10 +1,17 @@
 # Music
 
-NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It replaced Nuvio One's version, so Emby as a
-music source, Spotify playlist import and Gemini picks are gone. It is a port of
+NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a port of
 [BitChord](https://github.com/kushagrasinghx/BitChord) (GPL-3.0; credit in the README and `MEDIA_CREDITS.md`).
 
 - Code: `music-tv/` (its own source folder, built into the app). Keep it close to upstream's, so later releases port easily.
 - The app's side: `app/src/main/java/com/nuvio/tv/mediaextras/` (one session per profile, own files, WebDAV, Navidrome,
   songs on the shared Downloads page).
-- Its long-press menus and confirmations are Nuvio's (`docs/THEME.md`), not upstream's: keep that when porting.
+- Its look is Nuvio's (`docs/THEME.md`), not upstream's: keep that when porting. Buttons, filters, player buttons,
+  highlights, page headers and panels all come from `MusicControls.kt`; colours from `MusicPalette` (`MusicLook.kt`),
+  text sizes from `MusicType`. Menus and pop-ups are `MuiMenu` / `NuvioDialog`. No page draws its own button.
+- Phones: every page works by touch, upright and sideways (`MusicPageHeader`, `MusicPair`, `MusicTextAndActions` and
+  `NowPlayingHalves` stack there). A new hold-OK menu needs `mobileHold` beside its key handler.
+- Ours, not upstream's (keep them when porting): Emby / Jellyfin as a source (`MusicEmby*.kt`; song ids `emby:<id>`);
+  Spotify (`MusicSpotify*.kt`, `SpotifyLoginActivity.kt`, `spotifyweb/`): sign in on Spotify's own page and copy your
+  playlists and Liked Songs, or copy one public playlist by its link;
+  Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.

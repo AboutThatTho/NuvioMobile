@@ -55,12 +55,13 @@ internal class MediaProfileCleanup(private val app: Context) : ProfileScopedCred
         for (base in listOf("music_curation.json_p", "music_feed_cache.json_p", "music_account_library.json_p")) {
             File(app.filesDir, base + id).delete()
         }
+        MusicGeminiCache.clear(app, id)
         File(app.cacheDir, "MusicStream_p$id").deleteRecursively()
         val folder = app.getExternalFilesDir(Environment.DIRECTORY_MUSIC) ?: File(app.filesDir, "Music")
         File(folder, "NuvioDownloads_p$id").deleteRecursively()
     }
 
     private val mediaFile by lazy {
-        Regex("""(?:youtube_(?:settings|progress)_|music_library_|nuvio_music_[a-z_]+_p)([0-9]+)\.xml""")
+        Regex("""(?:youtube_(?:settings|progress)_|music_library_|(?:nuvio_)?music_[a-z_]+_p)([0-9]+)\.xml""")
     }
 }

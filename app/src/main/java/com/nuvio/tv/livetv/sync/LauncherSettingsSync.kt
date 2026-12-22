@@ -43,6 +43,7 @@ internal object LauncherSettingsSync {
         Store("launcher_menu_names"),
         Store("youtube_settings", local = setOf("last_tab")),
         Store("launcher_pip"),
+        Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
     )
     private val byName = stores.associateBy { it.name }
 
@@ -186,5 +187,6 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)
         com.nuvio.tv.ui.screens.profile.ProfileIdleStore.reload(context)
         com.nuvio.tv.youtube.YouTubeSettings.reload()
+        com.nuvio.tv.music.MusicGeminiSettings.reload()
     }
 }
