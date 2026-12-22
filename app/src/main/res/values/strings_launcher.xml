@@ -334,6 +334,17 @@
     <string name="quick_settings_accessibility">Accessibility</string>
     <string name="quick_settings_google_home">Google Home</string>
     <string name="launcher_settings_section_clock_weather">Quick Settings Bar</string>
+    <string name="launcher_settings_top_bar_order">Button Order</string>
+    <string name="launcher_settings_top_bar_order_desc">The order of the buttons, clock and weather at the top right of Home.</string>
+    <string name="launcher_settings_top_bar_order_hint">The top of the list is the left of the bar. Press OK to pick one up, Up and Down to move it, then OK to put it down. Back when you\'re done.</string>
+    <string name="launcher_settings_hidden_tiles">Hidden Tiles</string>
+    <string name="launcher_settings_hidden_tiles_desc">Tiles you\'ve hidden from the gear menu. Hold OK on a tile there to move or hide it.</string>
+    <string name="launcher_settings_hidden_tiles_hint">Select one to show it again</string>
+    <string name="home_top_bar_now_playing">Now Playing &amp; Scores</string>
+    <string name="home_top_bar_vpn">VPN Badge</string>
+    <string name="home_top_bar_profile_settings">Profile &amp; Settings</string>
+    <string name="home_top_bar_clock">Clock</string>
+    <string name="home_top_bar_weather">Weather</string>
     <string name="launcher_settings_clock_format">Clock</string>
     <string name="launcher_settings_clock_format_desc">On Home, in the gear panel and on the screensaver. Automatic follows the TV\'s Date &amp; Time setting.</string>
     <string name="launcher_settings_clock_auto">Automatic</string>
@@ -565,7 +576,7 @@
     <string name="launcher_settings_notifications_in_gear">Combine Settings &amp; Notifications</string>
     <string name="launcher_settings_notifications_in_gear_desc">Hides the Notifications button on Home and lists your notifications in the gear panel instead.</string>
     <string name="launcher_settings_section_apps_desc">The apps row on Home and the Apps page: tile style, size, background and icon pack.</string>
-    <string name="launcher_settings_section_clock_weather_desc">The clock, weather and badges at the top of Home and in Ambient Mode.</string>
+    <string name="launcher_settings_section_clock_weather_desc">The order of the buttons at the top of Home, and the clock, weather and badges there and in Ambient Mode.</string>
     <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>
     <string name="performance_mode">Performance Mode</string>
     <string name="performance_mode_desc">Makes Nuvio lighter on slower boxes: no blur, expanding posters, trailers on Home or moving artwork, smaller backdrops, and updates wait while you browse. Your own settings come back when it is off.</string>

@@ -381,9 +381,12 @@ internal fun YouTubeSettingsContent(
             )
             if (reordering) {
                 // A Nuvio dialog over the page, not rows in the middle of the scrolling settings.
-                TabOrderEditor(
+                OrderEditor(
+                    title = stringResource(R.string.onetube_settings_change_the_order),
+                    subtitle = stringResource(R.string.launcher_mx_tab_order_hint),
                     order = tabOrder,
-                    hidden = hiddenTabs,
+                    label = { stringResource(it.titleRes) },
+                    isHidden = { it.name in hiddenTabs },
                     onChange = {
                         tabOrder = it
                         YouTubeSettings.setTabOrder(context, it)

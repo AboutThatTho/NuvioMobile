@@ -96,7 +96,7 @@ fun HomeSettingsDrawer(
                 .background(Color.Black.copy(alpha = 0.65f))
                 // Home always means "go to the launcher's home page": close the panel, let the press through.
                 .onPreviewKeyEvent { event ->
-                    // An app is being carried: the app list takes the keys (Back and OK drop it).
+                    // An app or a tile is being carried: its list takes the keys (Back and OK drop it).
                     if (move.carrying != null) return@onPreviewKeyEvent false
                     val native = event.nativeKeyEvent
                     // Back steps back one level (the app list goes back to the menu, the menu closes).
@@ -127,6 +127,7 @@ fun HomeSettingsDrawer(
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
                         firstFocus = first,
+                        move = move,
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenCameras = { mode = DrawerMode.CAMERAS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
