@@ -110,7 +110,7 @@ private fun songsFor(context: Context, source: String): List<Song> {
     fun picks(read: (MusicCuration) -> List<Song>?): List<Song>? = MusicCurator.loadCached(context)?.let(read)
     val songs: List<Song>? = when (source) {
         MusicHomeFeed.RECENT -> MusicLibrary.recents.value.map { it.toSong() }
-        MusicHomeFeed.LIKED -> MusicLibrary.liked.value.map { it.toSong() }
+        MusicHomeFeed.LIKED -> likedSongs(context)
         MusicHomeFeed.QUICK_PICKS -> picks { it.quickPicks }
         MusicHomeFeed.ON_REPEAT -> picks { it.onRepeat }
         MusicHomeFeed.FORGOTTEN -> picks { it.forgotten }
@@ -158,6 +158,18 @@ private fun mixCards(mixes: List<MusicCuratedMix>): List<SavedCard> =
             mix.artists.take(3).joinToString(", ").ifBlank { null }
         )
     }
+
+/**
+ * Liked Songs, as Music's Library shows them: the songs liked in the app, then the YouTube Music account's Liked Music
+ * when signed in. Only the app's were read before, so an account full of likes showed an empty row.
+ */
+private fun likedSongs(context: Context): List<Song> {
+    val local = MusicLibrary.liked.value.map { it.toSong() }
+    MusicAccountRepository.init(context)
+    if (!MusicAccountRepository.isSignedIn()) return local
+    val account = MusicAccountRepository.library().getOrNull()?.liked.orEmpty()
+    return (local + account).distinctBy { it.videoId }
+}
 
 /** Your YouTube Music playlists. Empty when Music isn't signed in. */
 private fun playlistCards(context: Context): List<SavedCard> {
