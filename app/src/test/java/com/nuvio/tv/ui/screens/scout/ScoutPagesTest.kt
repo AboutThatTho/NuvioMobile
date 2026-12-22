@@ -183,9 +183,9 @@ class ScoutPagesTest {
         press(Key.DirectionDown)
         named("Play").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight))
-        named("Add to Channel").assertIsFocused()
+        named("Add to Custom Channel").assertIsFocused()
         press(Key.DirectionRight)
-        named("Add to Channel").assertIsFocused()
+        named("Add to Custom Channel").assertIsFocused()
         press(Key.DirectionDown)
         named("Title 0").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionRight))
@@ -199,14 +199,15 @@ class ScoutPagesTest {
     }
 
     @Test
-    fun `a film has no Add to Channel button, and a show's opens the channels it can go in`() {
+    fun `Add to Custom Channel is there for films and shows, and opens the channels it can go in`() {
         show()
         press(listOf(Key.DirectionDown, Key.DirectionDown, Key.DirectionRight))
-        assertEquals(0, compose.onAllNodesWithText("Add to Channel", useUnmergedTree = true).fetchSemanticsNodes().size)
+        named("Title 1").assertIsFocused()
+        named("Add to Custom Channel").assertExists()
         press(listOf(Key.DirectionLeft, Key.DirectionUp))
-        named("Add to Channel").performSemanticsAction(SemanticsActions.OnClick)
+        named("Add to Custom Channel").performSemanticsAction(SemanticsActions.OnClick)
         settle()
-        assertTrue(compose.onAllNodesWithText("Add Title 0 to a Channel").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("Add Title 0 to a Custom Channel").fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test
