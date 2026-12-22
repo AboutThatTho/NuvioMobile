@@ -601,13 +601,13 @@ internal fun ModernSidebarScaffold(
             // Profile mode needs more than one profile; otherwise the page pill stays.
             // Home has the picture on its settings button already.
             val pillShowsProfile = floatingPillShowsProfile && showProfileSelector && activeProfileName.isNotEmpty() &&
-                selectedDrawerItem.route != com.nuvio.tv.ui.navigation.Screen.Home.route
+                currentRoute != Screen.Home.route
             if (
                 !sidebarCollapsed &&
                 sidebarShowCollapsedPill &&
                 selectedDrawerRoute != Screen.Search.route &&
-                // The profile picture only floats over Home: on other pages it sat on top of the page's title.
-                (!pillShowsProfile || selectedDrawerRoute == Screen.Home.route)
+                // On other pages the profile picture sat on top of the page's title.
+                !pillShowsProfile
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
                 val pillStart = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
