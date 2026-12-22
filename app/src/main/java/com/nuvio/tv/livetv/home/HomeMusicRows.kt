@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.home
 
 import android.content.Context
+import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -29,6 +30,7 @@ import com.nuvio.tv.music.MusicCurator
 import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
 import com.nuvio.tv.music.MusicRuntime
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -80,17 +82,24 @@ private val queues = ConcurrentHashMap<String, Pair<List<Song>, Int>>()
 internal fun musicRowCards(source: String): List<SavedCard> {
     val context = LocalContext.current.applicationContext
     val cards by produceState(emptyList<SavedCard>(), source) {
-        if (source == MusicHomeFeed.DOWNLOADED) {
-            // Downloads fill in as the store reads its index, so follow it instead of reading once.
-            val downloads = InAppMusic.open(context).musicDownloads
-            withContext(Dispatchers.Main) { downloads.init(context) }
-            downloads.state.collect { state ->
-                value = songCards(source, state.completed.map { it.song })
+        // Music can fail to open (its files are encrypted with a key some devices lose): no row then, not a crash.
+        try {
+            if (source == MusicHomeFeed.DOWNLOADED) {
+                // Downloads fill in as the store reads its index, so follow it instead of reading once.
+                val downloads = InAppMusic.open(context).musicDownloads
+                withContext(Dispatchers.Main) { downloads.init(context) }
+                downloads.state.collect { state ->
+                    value = songCards(source, state.completed.map { it.song })
+                }
+            } else {
+                value = InAppMusic.open(context).let { music ->
+                    withContext(Dispatchers.IO) { MusicRowReader(context, music).cards(source) }
+                }
             }
-        } else {
-            value = InAppMusic.open(context).let { music ->
-                withContext(Dispatchers.IO) { MusicRowReader(context, music).cards(source) }
-            }
+        } catch (cancel: CancellationException) {
+            throw cancel
+        } catch (e: Exception) {
+            Log.w("HomeMusicRows", "couldn't load $source", e)
         }
     }
     return cards

@@ -1041,6 +1041,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/home
 
+- `HomeMusicRowsTest.kt`: HomeMusicRowsTest
 - `LiveTvHomeDrawerTest.kt`: LiveTvHomeDrawerTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/lists
@@ -1055,6 +1056,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/player
 
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
+
+## app/src/test/java/com/nuvio/tv/ui/navigation
+
+- `NavSessionViewModelStoreTest.kt`: NavSessionViewModelStoreTest
 
 ## app/src/test/java/com/nuvio/tv/ui/scout
 

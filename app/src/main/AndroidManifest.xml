@@ -61,6 +61,10 @@
     <!-- The Apps row wallpaper picture browser. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
+    <!-- Brought in by the YouTube library; nothing here needs them. -->
+    <uses-feature android:name="android.hardware.usb.host" tools:node="remove" />
+    <uses-permission android:name="android.permission.BLUETOOTH" tools:node="remove" />
+
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
@@ -162,6 +166,24 @@
             android:name=".core.player.ExternalPlaybackKeepAliveService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Keeps audio playing while the music screens are closed. -->
+        <service
+            android:name=".music.MusicPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Downloads continue while the viewer browses other sections. -->
+        <service
+            android:name=".music.MusicDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Keeps the Party LAN page reachable while the viewer browses. -->
+        <service
+            android:name=".music.MusicPartyService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <activity
             android:name=".MainActivity"

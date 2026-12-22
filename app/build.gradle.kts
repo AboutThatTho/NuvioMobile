@@ -596,9 +596,6 @@ android {
         assets.srcDir(musicSources.resolve("assets"))
     }
     sourceSets.getByName("test").java.srcDir(musicSources.resolve("test"))
-    buildTypes.forEach { type ->
-        sourceSets.getByName(type.name).manifest.srcFile(musicSources.resolve("AndroidManifest.xml"))
-    }
 }
 
 dependencies {
