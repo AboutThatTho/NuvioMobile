@@ -532,7 +532,7 @@
     <string name="home_assistant_change">Mudar o endereço ou o token</string>
     <string name="home_assistant_wrong_token">O Home Assistant não aceitou esse token.</string>
     <string name="home_assistant_no_answer">O Home Assistant não respondeu. Verifique o endereço e se a TV está na mesma rede.</string>
-    <string name="home_assistant_no_cameras">O Home Assistant ainda não tem câmeras.</string>
+    <string name="home_assistant_no_cameras">O Home Assistant ainda não tem câmaras.</string>
     <string name="cameras_done">Concluído</string>
     <string name="camera_phone_title">Adicionar câmaras a partir do telemóvel</string>
     <string name="camera_phone_sub">Leia o código com um telemóvel na mesma rede Wi-Fi.</string>
