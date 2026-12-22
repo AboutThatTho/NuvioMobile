@@ -1080,9 +1080,6 @@
     <string name="iptv_sports_record_extra_after">(s %1$d min dodatno)</string>
     <string name="iptv_sports_opening_video">Otvaranje videa…</string>
     <string name="iptv_sports_video_cant_play">Taj video se trenutno ne može pustiti. Probajte drugi.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Zadržan original: snimci iz zajedničke mape se ne konvertuju na ovom TV-u</string>
-    <string name="iptv_rec_hevc_paused_off">Pauzirano: optimizacija snimaka je isključena</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Privremene datoteke konverzije se nisu mogle ukloniti; original zadržan</string>
     <string name="iptv_sports_channels_from">Kanali iz</string>
     <string name="iptv_sports_channels_from_desc">Prikazuje samo kanale te regije za svaku utakmicu (praktično za komentar na vašem jeziku). Podsjetnici i Gledaj sada ih također koriste prvo. Ostali su na jedan klik.</string>
     <string name="iptv_sports_region_all">Sve regije</string>
@@ -1335,7 +1332,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Odredište konverzije već postoji.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Odredište konverzije se nije moglo rezervisati.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Nepotpuni HEVC izlaz se nije mogao ukloniti; originalni snimak je nepromijenjen.</string>
-    <string name="iptv_rec_hevc_failed">HEVC konverzija se nije mogla završiti: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">konverzija nije uspjela</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Snimak se još uvijek finalizira</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Ovaj snimak treba svoju originalnu listu da sačuva zapise ili tajming</string>

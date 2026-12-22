@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">(%1$d মিনিট বাড়তি)</string>
     <string name="iptv_sports_opening_video">ভিডিও খোলা হচ্ছে…</string>
     <string name="iptv_sports_video_cant_play">সেই ভিডিও এখন চালানো যাবে না। আরেকটি চেষ্টা করুন।</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">আসলটি রাখা হয়েছে: শেয়ার করা ফোল্ডারের রেকর্ডিং এই টিভিতে রূপান্তর করা হয় না</string>
-    <string name="iptv_rec_hevc_paused_off">বিরতি: রেকর্ডিং অপটিমাইজেশন বন্ধ আছে</string>
-    <string name="iptv_rec_hevc_cleanup_failed">অস্থায়ী রূপান্তর ফাইল সরানো যায়নি; আসলটি রাখা হয়েছে</string>
     <string name="iptv_sports_channels_from">এখান থেকে চ্যানেল</string>
     <string name="iptv_sports_channels_from_desc">প্রতিটি খেলার জন্য শুধু সেই অঞ্চলের চ্যানেল দেখায় (আপনার ভাষায় ধারাভাষ্যের জন্য সুবিধাজনক)। রিমাইন্ডার ও এখনই দেখুন-ও প্রথমে সেগুলোই ব্যবহার করে। অন্যগুলো এক ক্লিকে।</string>
     <string name="iptv_sports_region_all">সব অঞ্চল</string>
@@ -1332,7 +1329,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">রূপান্তরের গন্তব্য ইতিমধ্যে আছে।</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">রূপান্তরের গন্তব্য রাখা যায়নি।</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">অসম্পূর্ণ HEVC আউটপুট সরানো যায়নি; আসল রেকর্ডিং যেমন ছিল তেমনই আছে।</string>
-    <string name="iptv_rec_hevc_failed">HEVC রূপান্তর শেষ করা যায়নি: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">রূপান্তর ব্যর্থ হয়েছে</string>
     <string name="iptv_rec_hevc_bundle_finalizing">রেকর্ডিং এখনও শেষ করা হচ্ছে</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">এই রেকর্ডিংয়ের ট্র্যাক বা সময় রাখতে এর আসল প্লেলিস্ট দরকার</string>

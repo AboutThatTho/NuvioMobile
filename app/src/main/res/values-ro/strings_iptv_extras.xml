@@ -1082,9 +1082,6 @@
     <string name="iptv_sports_record_extra_after">(cu %1$d min în plus)</string>
     <string name="iptv_sports_opening_video">Se deschide videoclipul…</string>
     <string name="iptv_sports_video_cant_play">Acest videoclip nu poate fi redat acum. Încearcă altul.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Originalul a fost păstrat: înregistrările din dosarul partajat nu sunt convertite pe acest televizor</string>
-    <string name="iptv_rec_hevc_paused_off">Întrerupt: optimizarea înregistrărilor este dezactivată</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Fișierele temporare de conversie nu au putut fi eliminate; originalul a fost păstrat</string>
     <string name="iptv_sports_channels_from">Canale din</string>
     <string name="iptv_sports_channels_from_desc">Afișează doar canalele acelei regiuni pentru fiecare meci (util pentru comentarii în limba ta). Mementourile și Urmărește acum le folosesc primele. Celelalte sunt la un clic distanță.</string>
     <string name="iptv_sports_region_all">Toate regiunile</string>
@@ -1336,7 +1333,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Destinația conversiei există deja.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Destinația conversiei nu a putut fi rezervată.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Ieșirea HEVC incompletă nu a putut fi eliminată; înregistrarea originală este neschimbată.</string>
-    <string name="iptv_rec_hevc_failed">Nu s-a putut termina conversia HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">conversia a eșuat</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Înregistrarea încă se finalizează</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Această înregistrare are nevoie de lista sa originală de redare pentru a-și păstra pistele sau sincronizarea</string>

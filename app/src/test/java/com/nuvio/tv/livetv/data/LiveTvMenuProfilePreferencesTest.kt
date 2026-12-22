@@ -81,15 +81,18 @@ class LiveTvMenuProfilePreferencesTest {
     }
 
     @Test
-    fun `a profile's Music choice is its own unless copied`() = runTest {
+    fun `a profile follows the first profile's Music choice until it has its own`() = runTest {
         assertTrue(preferences.currentSettings().musicWhileBrowsing)
         preferences.updateSettings { it.copy(musicWhileBrowsing = false) }
         activeProfile.value = 2
-        assertTrue(preferences.currentSettings().musicWhileBrowsing)
-        preferences.copyProfileChoices(sourceId = 1, targetId = 2)
         assertFalse(preferences.currentSettings().musicWhileBrowsing)
-        activeProfile.value = 3
+        preferences.updateSettings { it.copy(musicWhileBrowsing = true) }
         assertTrue(preferences.currentSettings().musicWhileBrowsing)
+        activeProfile.value = 1
+        assertFalse(preferences.currentSettings().musicWhileBrowsing)
+        preferences.copyProfileChoices(sourceId = 1, targetId = 2)
+        activeProfile.value = 2
+        assertFalse(preferences.currentSettings().musicWhileBrowsing)
     }
 
     @Test

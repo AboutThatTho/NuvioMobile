@@ -25,7 +25,7 @@ import kotlin.test.*
 class MediaSharingTest {
     private val music = MediaSharing.MUSIC
     private val autoplay = SharingCatalog.byId.getValue("$music/autoplay")
-    private val quality = SharingCatalog.byId.getValue("$music/fade_seconds")
+    private val quality = SharingCatalog.byId.getValue("$music/equalizer_preset") // This TV only unless switched on
 
     @BeforeTest fun setup() = install(SharingRules())
     @AfterTest fun reset() = install(SharingRules())
@@ -38,7 +38,7 @@ class MediaSharingTest {
         val groups = listOf(SharingCategory.MUSIC)
         assertTrue(SharingOrder.categories.containsAll(groups))
         val shown = groups.flatMap(SharingOrder::fields).filter(SharingOrder::shown)
-        assertEquals(9, shown.count { it.owner == music })
+        assertEquals(8, shown.count { it.owner == music })
         assertEquals(setOf("music_background_play", "music_while_browsing"),
             shown.filter { it.owner == "live" }.map { it.key }.toSet())
         assertTrue(MediaSharing.fields.all { it.canCopy && it.canBridge && it.directBridge })
@@ -89,7 +89,7 @@ class MediaSharingTest {
         val q = SharingTransfer.wire(quality, 2)
         val view = buildJsonObject {
             put(a, SharingTransfer.entry(autoplay, 2, SharingValue.encode(false)))
-            put(q, SharingTransfer.entry(quality, 2, SharingValue.encode(3)))
+            put(q, SharingTransfer.entry(quality, 2, SharingValue.encode("FLAT")))
         }
         assertEquals(setOf(a), SharingTransfer.live(view, strip = true).keys)
         assertNull(SharingTransfer.incoming(q, view.getValue(q)))

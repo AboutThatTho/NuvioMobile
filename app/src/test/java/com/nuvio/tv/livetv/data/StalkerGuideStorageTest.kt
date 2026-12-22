@@ -54,8 +54,8 @@ class StalkerGuideStorageTest {
 
     private suspend fun download(repo: LiveTvRepository, file: File): Boolean =
         suspendCoroutineUninterceptedOrReturn { continuation ->
-            LiveTvRepository::class.java.declaredMethods.single { it.name == "downloadStalkerGuide" }
-                .apply { isAccessible = true }.invoke(repo, source, file, LiveTvSettings(), continuation)
+            Class.forName("com.nuvio.tv.livetv.data.LiveTvRepositoryProvidersKt").declaredMethods.single { it.name == "downloadStalkerGuide" }
+                .apply { isAccessible = true }.invoke(null, repo, source, file, LiveTvSettings(), continuation)
         }
 
     @Suppress("UNCHECKED_CAST")

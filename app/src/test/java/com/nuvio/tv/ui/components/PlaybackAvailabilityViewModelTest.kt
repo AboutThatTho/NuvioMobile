@@ -50,6 +50,7 @@ class PlaybackAvailabilityViewModelTest {
             val metaRepository = mockk<MetaRepository>()
             every { addonRepository.getInstalledAddons() } returns addons
             every { pluginDataStore.scrapers } returns scrapers
+            every { pluginDataStore.repositories } returns MutableStateFlow(listOf(mockk { every { id } returns "repo" }))
             every { pluginDataStore.pluginsEnabled } returns pluginsEnabled
             every { metaRepository.getCachedMeta(any(), any()) } returns null
             val usenetSettings = mockk<UsenetSourceSettings>()
@@ -123,6 +124,7 @@ class PlaybackAvailabilityViewModelTest {
             val metaRepository = mockk<MetaRepository>()
             every { addonRepository.getInstalledAddons() } returns MutableStateFlow(emptyList())
             every { pluginDataStore.scrapers } returns MutableStateFlow(emptyList())
+            every { pluginDataStore.repositories } returns MutableStateFlow(emptyList())
             every { pluginDataStore.pluginsEnabled } returns MutableStateFlow(true)
             every { metaRepository.getCachedMeta(any(), any()) } returns null
             val ready = UsenetSourceConfiguration(enabled = true,

@@ -1080,9 +1080,6 @@
     <string name="iptv_sports_record_extra_after">(s %1$d min navíc)</string>
     <string name="iptv_sports_opening_video">Otevírám video…</string>
     <string name="iptv_sports_video_cant_play">Toto video se teď nepodařilo přehrát. Zkuste jiné.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Ponechán originál: nahrávky ze sdílené složky se na této TV nepřevádějí</string>
-    <string name="iptv_rec_hevc_paused_off">Pozastaveno: optimalizace nahrávek je vypnutá</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Dočasné soubory převodu se nepodařilo odebrat; originál ponechán</string>
     <string name="iptv_sports_channels_from">\"Kanály z\"</string>
     <string name="iptv_sports_channels_from_desc">Zobrazuje jen kanály daného regionu pro každý zápas (hodí se pro komentář ve vašem jazyce). Připomenutí a Sledovat teď je používají první. Ostatní jsou na jedno kliknutí.</string>
     <string name="iptv_sports_region_all">Všechny regiony</string>
@@ -1336,7 +1333,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Cíl převodu už existuje.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Cíl převodu se nepodařilo rezervovat.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Neúplný výstup HEVC se nepodařilo odebrat; původní nahrávka je beze změny.</string>
-    <string name="iptv_rec_hevc_failed">Převod do HEVC se nepodařilo dokončit: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">převod selhal</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Nahrávka se stále dokončuje</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Tato nahrávka potřebuje svůj původní playlist, aby zachovala stopy nebo časování</string>

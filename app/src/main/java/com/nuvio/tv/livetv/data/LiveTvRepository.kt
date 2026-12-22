@@ -699,7 +699,7 @@ class LiveTvRepository @Inject constructor(
     internal suspend fun fillGuideHistory(channel: LiveChannel, from: Long, before: Long) {
         if (channel.catchup == null || from >= before) return
         val key = ChannelPlacement.baseKeyOf(channel.key)
-        if (key in archiveFetched || guideKeyFor(channel.key) != key) return
+        if (archiveFetched[key]?.isCompleted == false || guideKeyFor(channel.key) != key) return
         val generation = guideShowing.get()
         val profile = prefs.activeProfileId.value
         if (listingsBetween(key, from, before).isNotEmpty()) return

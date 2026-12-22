@@ -1080,9 +1080,6 @@
     <string name="iptv_sports_record_extra_after">(%1$d perc ráhagyással)</string>
     <string name="iptv_sports_opening_video">Videó megnyitása…</string>
     <string name="iptv_sports_video_cant_play">Ez a videó most nem játszható le. Próbálj egy másikat.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Eredeti megtartva: a megosztott mappás felvételek ezen a tévén nem konvertálódnak</string>
-    <string name="iptv_rec_hevc_paused_off">Szüneteltetve: a felvételi optimalizálás ki van kapcsolva</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Az ideiglenes konvertálási fájlokat nem sikerült eltávolítani; eredeti megtartva</string>
     <string name="iptv_sports_channels_from">Csatornák innen:</string>
     <string name="iptv_sports_channels_from_desc">Minden meccshez csak az adott régió csatornáit mutatja (hasznos a saját nyelveden szóló kommentárhoz). Az emlékeztetők és a Nézés most is először ezeket használják. A többi egy kattintásra van.</string>
     <string name="iptv_sports_region_all">Minden régió</string>
@@ -1334,7 +1331,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">A konvertálás célhelye már létezik.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">A konvertálás célhelye nem foglalható le.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">A hiányos HEVC kimenet nem távolítható el; az eredeti felvétel változatlan.</string>
-    <string name="iptv_rec_hevc_failed">Nem sikerült befejezni a HEVC konvertálást: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">a konvertálás nem sikerült</string>
     <string name="iptv_rec_hevc_bundle_finalizing">A felvétel még véglegesítés alatt van</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Ennek a felvételnek az eredeti lejátszási listájára van szüksége a sávok vagy az időzítés megőrzéséhez</string>

@@ -1079,9 +1079,6 @@
     <string name="iptv_sports_record_extra_after">(thêm %1$d phút)</string>
     <string name="iptv_sports_opening_video">Đang mở video…</string>
     <string name="iptv_sports_video_cant_play">Hiện không phát được video này. Hãy thử video khác.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Giữ nguyên bản gốc: các bản ghi trong thư mục dùng chung không được chuyển đổi trên TV này</string>
-    <string name="iptv_rec_hevc_paused_off">Đã tạm dừng: tối ưu hóa ghi hình đang Tắt</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Không thể xóa các tệp chuyển đổi tạm thời; giữ nguyên bản gốc</string>
     <string name="iptv_sports_channels_from">\"Kênh từ\"</string>
     <string name="iptv_sports_channels_from_desc">Chỉ hiển thị kênh của khu vực đó cho mọi trận (tiện khi nghe bình luận bằng ngôn ngữ của bạn). Nhắc nhở và Xem ngay cũng ưu tiên dùng các kênh đó. Các kênh khác chỉ cách một lần nhấn.</string>
     <string name="iptv_sports_region_all">Tất cả các khu vực</string>
@@ -1332,7 +1329,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Đích chuyển đổi đã tồn tại.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Không thể giữ chỗ cho đích chuyển đổi.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Không thể xóa đầu ra HEVC chưa hoàn thành; bản ghi gốc không thay đổi.</string>
-    <string name="iptv_rec_hevc_failed">Không thể hoàn thành chuyển đổi HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">chuyển đổi thất bại</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Bản ghi vẫn đang được hoàn thiện</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Bản ghi này cần danh sách phát gốc để giữ nguyên các bản hoặc thời gian</string>

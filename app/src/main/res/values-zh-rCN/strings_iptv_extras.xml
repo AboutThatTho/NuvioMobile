@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">（延长 %1$d 分钟）</string>
     <string name="iptv_sports_opening_video">正在打开视频…</string>
     <string name="iptv_sports_video_cant_play">该视频目前无法播放。请尝试另一个。</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">保留原文件：共享文件夹中的录制不会在本电视上转换</string>
-    <string name="iptv_rec_hevc_paused_off">已暂停：录制优化已关闭</string>
-    <string name="iptv_rec_hevc_cleanup_failed">无法删除临时转换文件；保留原文件</string>
     <string name="iptv_sports_channels_from">\"频道来源\"</string>
     <string name="iptv_sports_channels_from_desc">每场比赛只显示该地区的频道（方便收听你语言的解说）。提醒和“立即观看”也会优先使用它们。其他频道一键可达。</string>
     <string name="iptv_sports_region_all">全部地区</string>
@@ -1331,7 +1328,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">转换目标已存在。</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">无法预留转换目标。</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">无法删除不完整的 HEVC 输出；原始录制未更改。</string>
-    <string name="iptv_rec_hevc_failed">无法完成 HEVC 转换：%1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">转换失败</string>
     <string name="iptv_rec_hevc_bundle_finalizing">录制仍在完成处理中</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">此录制需要原始播放列表来保留其轨道或时间</string>

@@ -1079,9 +1079,6 @@
     <string name="iptv_sports_record_extra_after">(su %1$d min. papildomai)</string>
     <string name="iptv_sports_opening_video">Atidaromas vaizdo įrašas…</string>
     <string name="iptv_sports_video_cant_play">Šio vaizdo įrašo šiuo metu nepavyko paleisti. Bandykite kitą.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Paliktas originalas: bendro aplanko įrašai šiame televizoriuje nekonvertuojami</string>
-    <string name="iptv_rec_hevc_paused_off">Pristabdyta: įrašų optimizavimas išjungtas</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Laikinų konvertavimo failų nepavyko pašalinti; originalas paliktas</string>
     <string name="iptv_sports_channels_from">Kanalai iš</string>
     <string name="iptv_sports_channels_from_desc">Rodo tik to regiono kanalus kiekvienoms rungtynėms (patogu komentarams jūsų kalba). Priminimai ir „Žiūrėti dabar“ taip pat pirmiausia naudoja juos. Kiti – vienu paspaudimu.</string>
     <string name="iptv_sports_region_all">Visi regionai</string>
@@ -1335,7 +1332,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Konvertavimo paskirties vieta jau egzistuoja.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Konvertavimo paskirties vietos nepavyko rezervuoti.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Nepilno HEVC rezultato nepavyko pašalinti; originalus įrašas nepakitęs.</string>
-    <string name="iptv_rec_hevc_failed">Nepavyko baigti HEVC konvertavimo: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">konvertavimas nepavyko</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Įrašas vis dar baigiamas</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Šiam įrašui reikia originalaus grojaraščio, kad išsaugotų takelius ar laiką</string>

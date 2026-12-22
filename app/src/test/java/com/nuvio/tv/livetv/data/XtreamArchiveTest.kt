@@ -40,7 +40,15 @@ class XtreamArchiveTest {
 
     private fun field(name: String) = LiveTvRepository::class.java.getDeclaredField(name).apply { isAccessible = true }
 
+    // The guide database's reads and writes are extension functions, so their files are mocked too.
+    private val dbFiles = arrayOf("com.nuvio.tv.livetv.data.EpgDatabaseReadsKt", "com.nuvio.tv.livetv.data.EpgDatabaseWritesKt")
+
     init {
+        mockkStatic(*dbFiles)
+        every { db.channelRange(any(), any(), any()) } returns emptyList()
+        every { db.channelEnd(any()) } returns null
+        every { db.putChannelRange(any(), any(), any(), any()) } just Runs
+        every { db.nowNext(any(), channels = any()) } returns emptyMap()
         every { prefs.playlists } returns flowOf(listOf(source))
         every { prefs.userState } returns flowOf(LiveUserState())
         coEvery { prefs.currentPlaylists() } returns listOf(source)
@@ -50,6 +58,8 @@ class XtreamArchiveTest {
         every { client.newCall(any()) } returns call
         field("http").set(repository, client)
     }
+
+    @org.junit.After fun tearDown() = unmockkStatic(*dbFiles)
 
     private fun answer(ageSeconds: Long = 0): Response {
         val now = System.currentTimeMillis() / 1000 - ageSeconds
@@ -81,15 +91,15 @@ class XtreamArchiveTest {
         rewind(copy)
         rewind(live)
         verify(exactly = 1) { call.execute() }
-        assertEquals("News", repository.programs.value[live.key]?.single()?.title)
-        assertNull(repository.programs.value[copy.key])
+        assertEquals("News", repository._programs.value[live.key]?.single()?.title)
+        assertNull(repository._programs.value[copy.key])
     }
 
     @Test fun rewindChecksDiskBeforeNetworkAndRespectsChannelEligibility() = runBlocking {
         val live = channel.copy(catchup = CatchupInfo("xtream", null, 3))
         field("guideInDb").setBoolean(repository, true)
         every { db.channelRange(live.key, any(), any()) } answers {
-            listOf(EpgProgram(secondArg<Long>(), thirdArg<Long>(), "Saved"))
+            listOf(EpgProgram(arg<Long>(2), arg<Long>(3), "Saved"))
         }
         rewind(channel)
         rewind(live)
@@ -103,9 +113,9 @@ class XtreamArchiveTest {
     @Test fun revisitAfterNetworkFailureCanRecoverWithoutRestart() = runBlocking {
         every { call.execute() } throws IOException("offline") andThen answer()
         visit()
-        assertTrue(repository.programs.value.isEmpty())
+        assertTrue(repository._programs.value.isEmpty())
         visit()
-        assertEquals("News", repository.programs.value[channel.key]?.single()?.title)
+        assertEquals("News", repository._programs.value[channel.key]?.single()?.title)
         verify(exactly = 2) { call.execute() }
     }
 
@@ -116,7 +126,7 @@ class XtreamArchiveTest {
         }
         visit()
         verify(exactly = 1) { call.execute() }
-        assertTrue(repository.programs.value.isEmpty())
+        assertTrue(repository._programs.value.isEmpty())
     }
 
     @Test fun replacementWithTheSameIdCannotInheritOldArchiveRows() = runBlocking {
@@ -128,7 +138,7 @@ class XtreamArchiveTest {
         visit()
         verify(exactly = 1) { call.execute() }
         verify(exactly = 0) { db.putChannelRange(any(), any(), any(), any()) }
-        assertTrue(repository.programs.value.isEmpty())
+        assertTrue(repository._programs.value.isEmpty())
     }
 
     @Test fun compactPlaybackKeepsArchiveOnDiskWithoutReopeningNowNext() = runBlocking {
@@ -143,7 +153,7 @@ class XtreamArchiveTest {
             verify(exactly = 1) { db.putChannelRange(channel.key, any(), any(), any()) }
             // Only the initial missing-listings check before the network call.
             verify(exactly = 1) { db.nowNext(any(), channels = listOf(channel.key)) }
-            assertTrue(repository.programs.value.isEmpty())
+            assertTrue(repository._programs.value.isEmpty())
         } finally {
             compact.value = previous
         }
@@ -162,11 +172,11 @@ class XtreamArchiveTest {
         verify(exactly = 0) { call.execute() }
         coEvery { prefs.currentSettings() } returns LiveTvSettings(epgPastHours = 6)
         repository.fillPastShows(ch)
-        assertEquals(listOf("News"), repository.programs.value[ch.key]?.map { it.title })
+        assertEquals(listOf("News"), repository._programs.value[ch.key]?.map { it.title })
         coEvery { prefs.currentSettings() } returns LiveTvSettings(epgPastHours = 72)
         repository.fillPastShows(ch)
         repository.fillPastShows(ch)
-        assertEquals(listOf("Game", "News"), repository.programs.value[ch.key]?.map { it.title })
+        assertEquals(listOf("Game", "News"), repository._programs.value[ch.key]?.map { it.title })
         verify(exactly = 2) { call.execute() }
     }
 
@@ -179,7 +189,7 @@ class XtreamArchiveTest {
         verify(exactly = 1) { call.execute() }
         org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(31))
         repository.fillPastShows(ch)
-        assertEquals("News", repository.programs.value[ch.key]?.single()?.title)
+        assertEquals("News", repository._programs.value[ch.key]?.single()?.title)
         verify(exactly = 2) { call.execute() }
     }
 
@@ -190,7 +200,7 @@ class XtreamArchiveTest {
         every { call.execute() } returns answer(7 * 3600)
         repository.fillPastShows(catchup)
         verify(exactly = 1) { call.execute() }
-        assertEquals("The shifted airing falls inside six hours", "News", repository.programs.value[channel.key]?.firstOrNull()?.title)
+        assertEquals("The shifted airing falls inside six hours", "News", repository._programs.value[channel.key]?.firstOrNull()?.title)
     }
 
     @Test fun currentOnlyResponseShouldNotCertifyAnArchive() = runBlocking {
@@ -200,10 +210,10 @@ class XtreamArchiveTest {
         val current = answer().newBuilder().body(js.toResponseBody()).build()
         every { call.execute() } returns current andThen answer(3600)
         repository.fillPastShows(catchup)
-        assertEquals("Live", repository.programs.value[channel.key]?.firstOrNull()?.title)
+        assertEquals("Live", repository._programs.value[channel.key]?.firstOrNull()?.title)
         org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMinutes(5))
         repository.fillPastShows(catchup)
-        assertTrue("Retry after 5 min should retrieve older broadcasts", repository.programs.value[channel.key].orEmpty().any { it.title == "News" })
+        assertTrue("Retry after 5 min should retrieve older broadcasts", repository._programs.value[channel.key].orEmpty().any { it.title == "News" })
     }
 
     @Test fun switchingProfileDuringRequestShouldNotSwallowNewRead() = runBlocking {
@@ -221,7 +231,7 @@ class XtreamArchiveTest {
         val two = launch(start = CoroutineStart.UNDISPATCHED) { repository.fillPastShows(catchup) }
         release.countDown()
         joinAll(one, two)
-        assertEquals("New profile should have its own reply","News",repository.programs.value[channel.key]?.firstOrNull()?.title)
+        assertEquals("New profile should have its own reply","News",repository._programs.value[channel.key]?.firstOrNull()?.title)
     }
     @Test fun changingHistoryWhileLoadingShouldReturnExpandedArchive() = runBlocking {
         val began = java.util.concurrent.CountDownLatch(1)
@@ -239,7 +249,7 @@ class XtreamArchiveTest {
         val two = launch(start = CoroutineStart.UNDISPATCHED) { repository.fillPastShows(catchup) }
         release.countDown()
         joinAll(one, two)
-        assertEquals("expanded while a six-hour lookup was running", "News",repository.programs.value[channel.key]?.firstOrNull()?.title)
+        assertEquals("expanded while a six-hour lookup was running", "News",repository._programs.value[channel.key]?.firstOrNull()?.title)
     }
 
     @Test fun completeCoverageIncludesPartialFirstAndLastShowsButNotInteriorGaps() {
@@ -256,7 +266,7 @@ class XtreamArchiveTest {
         assertEquals(listOf("First", "Last"), archiveGaps(rows, listOf(saved)).map { it.title })
         field("guideInDb").setBoolean(repository, true)
         every { db.channelRange(channel.key, any(), any()) } answers {
-            listOf(saved.copy(startMs = secondArg<Long>(), stopMs = thirdArg<Long>()))
+            listOf(saved.copy(startMs = arg<Long>(2), stopMs = arg<Long>(3)))
         }
         every { call.execute() } returns answer(1800)
         repository.fillPastShows(catchup)

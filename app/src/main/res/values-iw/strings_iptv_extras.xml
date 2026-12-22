@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">(עם %1$d דקות נוספות)</string>
     <string name="iptv_sports_opening_video">פותח את הסרטון…</string>
     <string name="iptv_sports_video_cant_play">לא ניתן להפעיל את הסרטון הזה כרגע. נסו סרטון אחר.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">נשמר המקור: הקלטות מתיקייה משותפת לא מומרות בטלוויזיה הזו</string>
-    <string name="iptv_rec_hevc_paused_off">מושהה: אופטימיזציית ההקלטות כבויה</string>
-    <string name="iptv_rec_hevc_cleanup_failed">לא ניתן היה להסיר קבצי המרה זמניים; המקור נשמר</string>
     <string name="iptv_sports_channels_from">\"ערוצים מתוך\"</string>
     <string name="iptv_sports_channels_from_desc">מציג רק את הערוצים של האזור הזה לכל משחק (נוח לפרשנות בשפה שלכם). תזכורות וצפייה עכשיו משתמשים בהם קודם. האחרים בלחיצה אחת.</string>
     <string name="iptv_sports_region_all">כל האזורים</string>
@@ -1333,7 +1330,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">יעד ההמרה כבר קיים.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">לא ניתן היה לשמור את יעד ההמרה.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">לא ניתן היה להסיר את פלט ה-HEVC הלא שלם; ההקלטה המקורית לא השתנתה.</string>
-    <string name="iptv_rec_hevc_failed">לא ניתן היה לסיים את המרת HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">ההמרה נכשלה</string>
     <string name="iptv_rec_hevc_bundle_finalizing">ההקלטה עדיין מסתיימת</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">ההקלטה הזו צריכה את רשימת ההשמעה המקורית שלה כדי לשמור על הרצועות או התזמון</string>

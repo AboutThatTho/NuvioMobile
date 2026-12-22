@@ -1080,9 +1080,6 @@
     <string name="iptv_sports_record_extra_after">(με %1$d λεπτά επιπλέον)</string>
     <string name="iptv_sports_opening_video">Άνοιγμα του βίντεο…</string>
     <string name="iptv_sports_video_cant_play">Αυτό το βίντεο δεν μπορεί να αναπαραχθεί αυτή τη στιγμή. Δοκιμάστε ένα άλλο.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Διατηρήθηκε το πρωτότυπο: οι εγγραφές κοινόχρηστου φακέλου δεν μετατρέπονται σε αυτή την τηλεόραση</string>
-    <string name="iptv_rec_hevc_paused_off">Σε παύση: η βελτιστοποίηση εγγραφών είναι απενεργοποιημένη</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Δεν ήταν δυνατή η αφαίρεση των προσωρινών αρχείων μετατροπής· το πρωτότυπο διατηρήθηκε</string>
     <string name="iptv_sports_channels_from">Κανάλια από</string>
     <string name="iptv_sports_channels_from_desc">Εμφανίζει μόνο τα κανάλια αυτής της περιοχής για κάθε αγώνα (βολικό για σχολιασμό στη γλώσσα σας). Οι υπενθυμίσεις και η Παρακολούθηση τώρα τα χρησιμοποιούν πρώτα. Τα υπόλοιπα είναι ένα κλικ μακριά.</string>
     <string name="iptv_sports_region_all">Όλες οι περιοχές</string>
@@ -1334,7 +1331,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Ο προορισμός μετατροπής υπάρχει ήδη.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Δεν ήταν δυνατή η κράτηση του προορισμού μετατροπής.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Δεν ήταν δυνατή η αφαίρεση της ημιτελούς εξόδου HEVC· η αρχική εγγραφή δεν άλλαξε.</string>
-    <string name="iptv_rec_hevc_failed">Δεν ήταν δυνατή η ολοκλήρωση της μετατροπής HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">η μετατροπή απέτυχε</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Η εγγραφή εξακολουθεί να ολοκληρώνεται</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Αυτή η εγγραφή χρειάζεται την αρχική της λίστα αναπαραγωγής για να διατηρήσει τα κομμάτια ή τον χρονισμό της</string>

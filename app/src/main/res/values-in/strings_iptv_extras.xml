@@ -1080,9 +1080,6 @@
     <string name="iptv_sports_record_extra_after">(dengan tambahan %1$d mnt)</string>
     <string name="iptv_sports_opening_video">Membuka video…</string>
     <string name="iptv_sports_video_cant_play">Video itu tidak bisa diputar sekarang. Coba video lain.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Aslinya dipertahankan: rekaman folder bersama tidak dikonversi di TV ini</string>
-    <string name="iptv_rec_hevc_paused_off">Dijeda: optimasi rekaman Mati</string>
-    <string name="iptv_rec_hevc_cleanup_failed">File konversi sementara gagal dihapus; aslinya dipertahankan</string>
     <string name="iptv_sports_channels_from">\"Saluran dari\"</string>
     <string name="iptv_sports_channels_from_desc">Hanya menampilkan channel wilayah itu untuk setiap pertandingan (berguna untuk komentar dalam bahasamu). Pengingat dan Tonton sekarang juga memakai channel itu dulu. Yang lainnya sekali klik.</string>
     <string name="iptv_sports_region_all">Semua wilayah</string>
@@ -1333,7 +1330,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Tujuan konversi sudah ada.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Tujuan konversi tidak bisa dipesan.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Output HEVC yang tidak lengkap gagal dihapus; rekaman asli tidak berubah.</string>
-    <string name="iptv_rec_hevc_failed">Gagal menyelesaikan konversi HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">konversi gagal</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Rekaman masih diselesaikan</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Rekaman ini membutuhkan playlist aslinya untuk mempertahankan trek atau pewaktuannya</string>

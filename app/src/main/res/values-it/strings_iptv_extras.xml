@@ -1080,9 +1080,6 @@
     <string name="iptv_sports_record_extra_after">(con %1$d min extra)</string>
     <string name="iptv_sports_opening_video">Apertura del video…</string>
     <string name="iptv_sports_video_cant_play">Quel video non può essere riprodotto al momento. Provane un altro.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Originale tenuto: le registrazioni in cartella condivisa non vengono convertite su questa TV</string>
-    <string name="iptv_rec_hevc_paused_off">In pausa: l\'ottimizzazione delle registrazioni è disattivata</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Non è stato possibile rimuovere i file temporanei di conversione; originale tenuto</string>
     <string name="iptv_sports_channels_from">\"Canali da\"</string>
     <string name="iptv_sports_channels_from_desc">Mostra solo i canali di quella regione per ogni partita (comodo per la telecronaca nella tua lingua). Anche Promemoria e Guarda ora li usano per primi. Gli altri sono a un clic.</string>
     <string name="iptv_sports_region_all">Tutte le regioni</string>
@@ -1335,7 +1332,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">La destinazione della conversione esiste già.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Non è stato possibile prenotare la destinazione della conversione.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Non è stato possibile rimuovere l\'output HEVC incompleto; la registrazione originale è invariata.</string>
-    <string name="iptv_rec_hevc_failed">Non è stato possibile finire la conversione HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">conversione non riuscita</string>
     <string name="iptv_rec_hevc_bundle_finalizing">La registrazione è ancora in fase di finalizzazione</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Questa registrazione ha bisogno della sua playlist originale per conservare tracce o tempi</string>

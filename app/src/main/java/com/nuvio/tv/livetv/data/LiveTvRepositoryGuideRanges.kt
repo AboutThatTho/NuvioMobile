@@ -348,7 +348,8 @@ internal fun LiveTvRepository.requestArchive(channels: List<LiveChannel>, missin
         if (missingOnly) ch.stalkerRef == null && _programs.value[ch.key].isNullOrEmpty()
         else ch.catchup != null
     }
-    val pending = candidates.filterNot { it.key in archiveFetched }
+    // A lookup that just finished may still be listed for a moment: only a running one is shared.
+    val pending = candidates.filter { archiveFetched[it.key]?.isCompleted != false }
     if (pending.isEmpty()) return candidates.singleOrNull()?.let { archiveFetched[it.key] }
 
     val profile = prefs.activeProfileId.value
@@ -495,8 +496,8 @@ internal fun LiveTvRepository.requestArchive(channels: List<LiveChannel>, missin
     }
     pending.forEach { archiveFetched[it.key] = job }
     job.invokeOnCompletion {
-        synchronized(archiveFetched) { pending.forEach { archiveFetched.remove(it.key) } }
-}
+        synchronized(archiveFetched) { pending.forEach { if (archiveFetched[it.key] === job) archiveFetched.remove(it.key) } }
+    }
     job.start()
     job
 }

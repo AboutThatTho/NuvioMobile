@@ -1079,9 +1079,6 @@
     <string name="iptv_sports_record_extra_after">(med %1$d min ekstra)</string>
     <string name="iptv_sports_opening_video">Åpner videoen …</string>
     <string name="iptv_sports_video_cant_play">Den videoen kan ikke spilles akkurat nå. Prøv en annen.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Beholdt originalen: opptak i delte mapper konverteres ikke på denne TV-en</string>
-    <string name="iptv_rec_hevc_paused_off">Pauset: opptaksoptimalisering er av</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Midlertidige konverteringsfiler kunne ikke fjernes; originalen beholdes</string>
     <string name="iptv_sports_channels_from">Kanaler fra</string>
     <string name="iptv_sports_channels_from_desc">Viser bare den regionens kanaler for hver kamp (praktisk for kommentarer på ditt språk). Påminnelser og Se nå bruker dem først også. De andre er ett klikk unna.</string>
     <string name="iptv_sports_region_all">Alle regioner</string>
@@ -1333,7 +1330,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Konverteringsmålet finnes allerede.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Konverteringsmålet kunne ikke reserveres.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Den ufullstendige HEVC-utgangen kunne ikke fjernes; det opprinnelige opptaket er uendret.</string>
-    <string name="iptv_rec_hevc_failed">Kunne ikke fullføre HEVC-konvertering: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">konvertering mislyktes</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Opptaket ferdigstilles fortsatt</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Dette opptaket trenger den opprinnelige spillelisten sin for å bevare sporene eller timingen</string>

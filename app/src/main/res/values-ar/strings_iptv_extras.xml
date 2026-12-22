@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">(مع %1$d دقيقة إضافية)</string>
     <string name="iptv_sports_opening_video">جارٍ فتح الفيديو…</string>
     <string name="iptv_sports_video_cant_play">تعذّر تشغيل هذا الفيديو الآن. جرّب فيديو آخر.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">تم الاحتفاظ بالأصل: تسجيلات المجلد المشترك لا تُحوَّل على هذا التلفاز</string>
-    <string name="iptv_rec_hevc_paused_off">متوقف مؤقتًا: تحسين التسجيل متوقف</string>
-    <string name="iptv_rec_hevc_cleanup_failed">تعذّرت إزالة ملفات التحويل المؤقتة؛ وتم الاحتفاظ بالأصل</string>
     <string name="iptv_sports_channels_from">\"القنوات من\"</string>
     <string name="iptv_sports_channels_from_desc">يعرض قنوات تلك المنطقة فقط لكل مباراة (مفيد للتعليق بلغتك). وتستخدمها التذكيرات و«شاهد الآن» أولًا أيضًا. والباقي على بُعد نقرة.</string>
     <string name="iptv_sports_region_all">كل المناطق</string>
@@ -1336,7 +1333,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">وجهة التحويل موجودة مسبقًا.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">تعذّر حجز وجهة التحويل.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">تعذّرت إزالة مخرجات HEVC غير المكتملة؛ والتسجيل الأصلي دون تغيير.</string>
-    <string name="iptv_rec_hevc_failed">تعذّر إكمال تحويل HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">فشل التحويل</string>
     <string name="iptv_rec_hevc_bundle_finalizing">ما زال التسجيل قيد الإنهاء</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">يحتاج هذا التسجيل إلى قائمة التشغيل الأصلية للحفاظ على مساراته أو توقيته</string>

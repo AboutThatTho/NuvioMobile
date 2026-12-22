@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">(%1$d मिनट अतिरिक्त के साथ)</string>
     <string name="iptv_sports_opening_video">वीडियो खुल रहा है…</string>
     <string name="iptv_sports_video_cant_play">वह वीडियो अभी नहीं चलाया जा सकता। दूसरा आज़माएँ।</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">मूल रखा गया: साझा-फ़ोल्डर रिकॉर्डिंग इस टीवी पर कन्वर्ट नहीं होतीं</string>
-    <string name="iptv_rec_hevc_paused_off">रुका हुआ: रिकॉर्डिंग ऑप्टिमाइज़ेशन बंद है</string>
-    <string name="iptv_rec_hevc_cleanup_failed">अस्थायी कन्वर्ज़न फ़ाइलें हटाई नहीं जा सकीं; मूल रखा गया</string>
     <string name="iptv_sports_channels_from">से चैनल</string>
     <string name="iptv_sports_channels_from_desc">हर गेम के लिए सिर्फ़ उस क्षेत्र के चैनल दिखाता है (आपकी भाषा में कमेंट्री के लिए अच्छा)। रिमाइंडर और अभी देखें भी उन्हें पहले इस्तेमाल करते हैं। बाकी एक क्लिक दूर हैं।</string>
     <string name="iptv_sports_region_all">सभी क्षेत्र</string>
@@ -1332,7 +1329,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">कन्वर्ज़न गंतव्य पहले से मौजूद है।</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">कन्वर्ज़न गंतव्य आरक्षित नहीं हो सका।</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">अधूरा HEVC आउटपुट हटाया नहीं जा सका; मूल रिकॉर्डिंग वैसी की वैसी है।</string>
-    <string name="iptv_rec_hevc_failed">HEVC कन्वर्ज़न पूरा नहीं हो सका: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">कन्वर्ज़न नहीं हो सका</string>
     <string name="iptv_rec_hevc_bundle_finalizing">रिकॉर्डिंग अब भी अंतिम रूप में आ रही है</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">इस रिकॉर्डिंग को अपने ट्रैक या समय बचाने के लिए अपनी मूल प्लेलिस्ट चाहिए</string>

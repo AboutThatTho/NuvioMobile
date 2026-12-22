@@ -142,7 +142,7 @@ internal class RecordingHevcQueue(
             val work = File(dir, WORK)
             try {
                 val why = withContext(Dispatchers.Default) { engine.unavailableReason() }
-                if (why != null) { finish(rec, text(R.string.iptv_rec_hevc_kept_original, why)); continue }
+                if (why != null) { finish(rec, text(R.string.iptv_rec_hevc_kept_original, HevcSkipReason.resolve(context.withAppLocale(), why))); continue }
                 BackgroundWork.recordingConversionActive.value = true
                 _state.value = State(rec.id, rec.title, text(R.string.iptv_rec_hevc_preparing), cancellable = true)
                 val jobContext = currentCoroutineContext()
@@ -156,7 +156,7 @@ internal class RecordingHevcQueue(
                 }
                 currentCoroutineContext().ensureActive()
                 when (result) {
-                    is HevcConversionResult.Skipped -> finish(rec, text(R.string.iptv_rec_hevc_kept_original, result.reason))
+                    is HevcConversionResult.Skipped -> finish(rec, text(R.string.iptv_rec_hevc_kept_original, HevcSkipReason.resolve(context.withAppLocale(), result.reason)))
                     is HevcConversionResult.Ready -> {
                         if (blocked(rec)) continue
                         val committed = withContext(Dispatchers.IO) {
@@ -195,8 +195,8 @@ internal class RecordingHevcQueue(
     private fun failureDetail(e: Throwable): String {
         val code = e.message
         val messageRes = code?.let { HevcSkipReason.fromCode(it)?.messageRes ?: HevcBundleReason.fromCode(it)?.messageRes }
-        return messageRes?.let { context.getString(it) }
-            ?: code ?: context.getString(R.string.iptv_rec_hevc_failed_unknown)
+        return messageRes?.let { text(it) }
+            ?: code ?: text(R.string.iptv_rec_hevc_failed_unknown)
     }
 
     private fun finish(rec: LiveTvRecording, message: String) {

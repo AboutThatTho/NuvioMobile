@@ -1079,9 +1079,6 @@
     <string name="iptv_sports_record_extra_after">(%1$d dk ek süreyle)</string>
     <string name="iptv_sports_opening_video">Video açılıyor…</string>
     <string name="iptv_sports_video_cant_play">Bu video şu anda oynatılamıyor. Başka birini dene.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Orijinal korundu: paylaşılan klasördeki kayıtlar bu TV\'de dönüştürülmez</string>
-    <string name="iptv_rec_hevc_paused_off">Duraklatıldı: kayıt iyileştirme Kapalı</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Geçici dönüştürme dosyaları kaldırılamadı; orijinal korundu</string>
     <string name="iptv_sports_channels_from">\"Kanalların kaynağı\"</string>
     <string name="iptv_sports_channels_from_desc">Her maç için yalnızca o bölgenin kanallarını gösterir (kendi dilinde anlatım için kullanışlı). Hatırlatmalar ve Şimdi İzle de önce bunları kullanır. Diğerleri bir tık uzakta.</string>
     <string name="iptv_sports_region_all">Tüm bölgeler</string>
@@ -1333,7 +1330,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Dönüştürme hedefi zaten var.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Dönüştürme hedefi ayrılamadı.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Tamamlanmamış HEVC çıktısı kaldırılamadı; orijinal kayıt değişmedi.</string>
-    <string name="iptv_rec_hevc_failed">HEVC dönüştürme tamamlanamadı: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">dönüştürme başarısız oldu</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Kayıt hâlâ tamamlanıyor</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Bu kayıt, parçalarını veya zamanlamasını korumak için orijinal çalma listesine ihtiyaç duyuyor</string>

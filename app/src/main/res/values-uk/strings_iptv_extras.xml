@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">(з додатковими %1$d хв)</string>
     <string name="iptv_sports_opening_video">Відкриття відео…</string>
     <string name="iptv_sports_video_cant_play">Це відео зараз не можна відтворити. Спробуйте інше.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Збережено оригінал: записи зі спільної папки на цьому ТБ не перетворюються</string>
-    <string name="iptv_rec_hevc_paused_off">Призупинено: оптимізація записів вимкнена</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Не вдалося видалити тимчасові файли перетворення; оригінал збережено</string>
     <string name="iptv_sports_channels_from">\"Канали з\"</string>
     <string name="iptv_sports_channels_from_desc">Показує лише канали цього регіону для кожної гри (зручно для коментарів вашою мовою). Нагадування та «Дивитися зараз» теж спочатку використовують їх. Решта — за один клік.</string>
     <string name="iptv_sports_region_all">Усі регіони</string>
@@ -1332,7 +1329,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Місце призначення перетворення вже існує.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Не вдалося зарезервувати місце призначення перетворення.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Не вдалося видалити незавершений вихід HEVC; оригінальний запис не змінено.</string>
-    <string name="iptv_rec_hevc_failed">Не вдалося завершити перетворення на HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">перетворення не вдалося</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Запис досі завершується</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Цьому запису потрібен оригінальний плейлист, щоб зберегти доріжки або синхронізацію</string>

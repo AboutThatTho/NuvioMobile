@@ -1080,9 +1080,6 @@
     <string name="iptv_sports_record_extra_after">(me %1$d min shtesë)</string>
     <string name="iptv_sports_opening_video">Po hapet video…</string>
     <string name="iptv_sports_video_cant_play">Ajo video nuk mund të luhet tani. Provoni një tjetër.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">U mbajt origjinali: regjistrimet e dosjes së përbashkët nuk konvertohen në këtë TV</string>
-    <string name="iptv_rec_hevc_paused_off">Në pauzë: optimizimi i regjistrimit është Fikur</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Skedarët e përkohshëm të konvertimit nuk u hoqën dot; origjinali u mbajt</string>
     <string name="iptv_sports_channels_from">Kanalet nga</string>
     <string name="iptv_sports_channels_from_desc">Tregon vetëm kanalet e atij rajoni për çdo ndeshje (e dobishme për komentin në gjuhën tuaj). Kujtesat dhe Shiko tani i përdorin edhe ato të parat. Të tjerat janë një klik larg.</string>
     <string name="iptv_sports_region_all">Të gjitha rajonet</string>
@@ -1334,7 +1331,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Destinacioni i konvertimit ekziston tashmë.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Destinacioni i konvertimit nuk u rezervua dot.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Dalja e paplotë HEVC nuk u hoq dot; regjistrimi origjinal është i pandryshuar.</string>
-    <string name="iptv_rec_hevc_failed">Konvertimi HEVC nuk u përfundua dot: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">konvertimi dështoi</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Regjistrimi prapë po finalizohet</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Ky regjistrim ka nevojë për listën e tij origjinale të luajtjes për të ruajtur pistat ose kohën e tij</string>

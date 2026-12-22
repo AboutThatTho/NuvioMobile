@@ -426,9 +426,9 @@ class HomeViewModel @Inject constructor(
         get() = trailerPreviewAudioUrlsState
 
     init {
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
+        viewModelScope.launch {
             com.nuvio.tv.livetv.data.PlaybackMemory.compact.collect { compact ->
-                if (compact) {
+                if (compact) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
                     synchronized(catalogStateLock) { truncatedRowCache.clear() }
                     modernCarouselRowBuildCache.apply {
                         catalogItemCache.clear()

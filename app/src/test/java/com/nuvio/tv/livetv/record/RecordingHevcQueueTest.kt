@@ -45,7 +45,7 @@ class RecordingHevcQueueTest {
         context = mockk(relaxed = true) {
             every { applicationContext } returns this
             every { getString(R.string.iptv_rec_hevc_waiting) } returns "waiting"
-            every { getString(R.string.iptv_rec_hevc_paused_off) } returns "disabled"
+            every { getString(R.string.iptv_rec_hevc_paused) } returns "disabled"
         }
         engine = mockk { every { unavailableReason() } returns null }
         BackgroundWork.nuvioPlaying.value = false

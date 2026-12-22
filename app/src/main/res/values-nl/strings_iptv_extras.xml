@@ -1081,9 +1081,6 @@
     <string name="iptv_sports_record_extra_after">(met %1$d min extra)</string>
     <string name="iptv_sports_opening_video">Video openen…</string>
     <string name="iptv_sports_video_cant_play">Die video kan op dit moment niet worden afgespeeld. Probeer een andere.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Origineel behouden: opnames in gedeelde mappen worden op deze tv niet geconverteerd</string>
-    <string name="iptv_rec_hevc_paused_off">Gepauzeerd: opname-optimalisatie staat uit</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Tijdelijke conversiebestanden konden niet worden verwijderd; origineel behouden</string>
     <string name="iptv_sports_channels_from">\"Zenders uit\"</string>
     <string name="iptv_sports_channels_from_desc">Toont alleen de zenders van die regio voor elke wedstrijd (handig voor commentaar in je taal). Herinneringen en Nu kijken gebruiken ze ook eerst. De andere zijn één klik verder.</string>
     <string name="iptv_sports_region_all">Alle regio\'s</string>
@@ -1335,7 +1332,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">De conversiebestemming bestaat al.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">De conversiebestemming kon niet worden gereserveerd.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">De onvolledige HEVC-uitvoer kon niet worden verwijderd; de originele opname is ongewijzigd.</string>
-    <string name="iptv_rec_hevc_failed">HEVC-conversie kon niet worden voltooid: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">conversie mislukt</string>
     <string name="iptv_rec_hevc_bundle_finalizing">De opname wordt nog afgerond</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Deze opname heeft zijn originele afspeellijst nodig om tracks of timing te behouden</string>

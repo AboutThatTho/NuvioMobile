@@ -1079,9 +1079,6 @@
     <string name="iptv_sports_record_extra_after">(%1$d நிமிடம் கூடுதலாக)</string>
     <string name="iptv_sports_opening_video">வீடியோவைத் திறக்கிறது…</string>
     <string name="iptv_sports_video_cant_play">அந்த வீடியோவை இப்போது இயக்க முடியாது. வேறு ஒன்றை முயற்சிக்கவும்.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">அசல் வைக்கப்பட்டது: பகிரப்பட்ட கோப்புறைப் பதிவுகள் இந்த டிவியில் மாற்றப்படுவதில்லை</string>
-    <string name="iptv_rec_hevc_paused_off">இடைநிறுத்தப்பட்டது: பதிவு மேம்படுத்தல் முடக்கப்பட்டுள்ளது</string>
-    <string name="iptv_rec_hevc_cleanup_failed">தற்காலிக மாற்றக் கோப்புகளை அகற்ற முடியவில்லை; அசல் வைக்கப்பட்டது</string>
     <string name="iptv_sports_channels_from">சேனல்கள் இதிலிருந்து</string>
     <string name="iptv_sports_channels_from_desc">ஒவ்வொரு விளையாட்டிற்கும் அந்தப் பகுதியின் சேனல்களை மட்டும் காட்டும் (உங்கள் மொழியில் வர்ணனைக்கு வசதி). நினைவூட்டல்களும் இப்போது பார்க்கவும் அவற்றை முதலில் பயன்படுத்தும். மற்றவை ஒரு கிளிக் தூரத்தில்.</string>
     <string name="iptv_sports_region_all">எல்லாப் பகுதிகளும்</string>
@@ -1333,7 +1330,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">மாற்ற இலக்கு ஏற்கனவே உள்ளது.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">மாற்ற இலக்கை ஒதுக்க முடியவில்லை.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">முழுமையற்ற HEVC வெளியீட்டை அகற்ற முடியவில்லை; அசல் பதிவு மாறாமல் உள்ளது.</string>
-    <string name="iptv_rec_hevc_failed">HEVC மாற்றத்தை முடிக்க முடியவில்லை: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">மாற்றம் தோல்வியடைந்தது</string>
     <string name="iptv_rec_hevc_bundle_finalizing">பதிவு இன்னும் இறுதி செய்யப்படுகிறது</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">இந்தப் பதிவு அதன் டிராக்குகள் அல்லது நேரத்தைப் பாதுகாக்க அதன் அசல் பிளேலிஸ்ட் தேவை</string>

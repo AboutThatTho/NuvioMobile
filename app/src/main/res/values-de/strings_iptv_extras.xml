@@ -1079,9 +1079,6 @@
     <string name="iptv_sports_record_extra_after">(mit %1$d Min. extra)</string>
     <string name="iptv_sports_opening_video">Video wird geöffnet…</string>
     <string name="iptv_sports_video_cant_play">Dieses Video kann gerade nicht abgespielt werden. Versuch ein anderes.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Original behalten: Aufnahmen im geteilten Ordner werden auf diesem TV nicht umgewandelt</string>
-    <string name="iptv_rec_hevc_paused_off">Pausiert: Aufnahmeoptimierung ist aus</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Temporäre Umwandlungsdateien konnten nicht entfernt werden; Original behalten</string>
     <string name="iptv_sports_channels_from">\"Sender aus\"</string>
     <string name="iptv_sports_channels_from_desc">Zeigt nur die Sender dieser Region für jedes Spiel (praktisch für Kommentare in deiner Sprache). Erinnerungen und „Jetzt ansehen“ nutzen sie auch zuerst. Die anderen sind einen Klick entfernt.</string>
     <string name="iptv_sports_region_all">Alle Regionen</string>
@@ -1333,7 +1330,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">Das Umwandlungsziel existiert bereits.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">Das Umwandlungsziel konnte nicht reserviert werden.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">Die unvollständige HEVC-Ausgabe konnte nicht entfernt werden; die Originalaufnahme ist unverändert.</string>
-    <string name="iptv_rec_hevc_failed">HEVC-Umwandlung konnte nicht abgeschlossen werden: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">Umwandlung fehlgeschlagen</string>
     <string name="iptv_rec_hevc_bundle_finalizing">Die Aufnahme wird noch fertiggestellt</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Diese Aufnahme braucht ihre Original-Playlist, um ihre Tracks oder ihr Timing zu erhalten</string>

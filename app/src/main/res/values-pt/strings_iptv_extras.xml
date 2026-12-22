@@ -1081,9 +1081,6 @@
     <string name="iptv_sports_record_extra_after">(com %1$d min a mais)</string>
     <string name="iptv_sports_opening_video">Abrindo o vídeo…</string>
     <string name="iptv_sports_video_cant_play">Esse vídeo não pode ser reproduzido agora. Tente outro.</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">Original mantido: gravações de pasta compartilhada não são convertidas nesta TV</string>
-    <string name="iptv_rec_hevc_paused_off">Pausado: a otimização de gravações está desligada</string>
-    <string name="iptv_rec_hevc_cleanup_failed">Os arquivos temporários de conversão não puderam ser removidos; original mantido</string>
     <string name="iptv_sports_channels_from">\"Canais de\"</string>
     <string name="iptv_sports_channels_from_desc">Mostra só os canais dessa região para todos os jogos (bom para narração no seu idioma). Lembretes e Assistir agora também os usam primeiro. Os outros estão a um clique.</string>
     <string name="iptv_sports_region_all">Todas as regiões</string>
@@ -1336,7 +1333,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">O destino da conversão já existe.</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">O destino da conversão não pôde ser reservado.</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">A saída HEVC incompleta não pôde ser removida; a gravação original não mudou.</string>
-    <string name="iptv_rec_hevc_failed">Não foi possível concluir a conversão HEVC: %1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">a conversão falhou</string>
     <string name="iptv_rec_hevc_bundle_finalizing">A gravação ainda está sendo finalizada</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">Esta gravação precisa da playlist original para preservar suas faixas ou seu tempo</string>

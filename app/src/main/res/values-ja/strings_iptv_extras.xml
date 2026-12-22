@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">（%1$d分の延長付き）</string>
     <string name="iptv_sports_opening_video">動画を開いています…</string>
     <string name="iptv_sports_video_cant_play">その動画は今再生できません。別の動画を試してください。</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">元のまま保持：共有フォルダーの録画はこのテレビでは変換されません</string>
-    <string name="iptv_rec_hevc_paused_off">一時停止中：録画の最適化はオフです</string>
-    <string name="iptv_rec_hevc_cleanup_failed">一時的な変換ファイルを削除できませんでした。元のまま保持します</string>
     <string name="iptv_sports_channels_from">\"チャンネルの元\"</string>
     <string name="iptv_sports_channels_from_desc">すべての試合でその地域のチャンネルのみを表示します（あなたの言語での実況に便利です）。リマインダーと「今すぐ観る」もそれらを優先します。他はワンクリックで見られます。</string>
     <string name="iptv_sports_region_all">すべての地域</string>
@@ -1331,7 +1328,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">変換先がすでに存在します。</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">変換先を確保できませんでした。</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">未完了のHEVC出力を削除できませんでした。元の録画は変更されていません。</string>
-    <string name="iptv_rec_hevc_failed">HEVC変換を完了できませんでした：%1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">変換に失敗しました</string>
     <string name="iptv_rec_hevc_bundle_finalizing">録画はまだ最終処理中です</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">この録画は、トラックやタイミングを維持するために元のプレイリストが必要です</string>

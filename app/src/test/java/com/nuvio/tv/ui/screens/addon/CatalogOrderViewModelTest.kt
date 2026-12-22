@@ -58,6 +58,14 @@ class CatalogOrderViewModelTest {
         resources = emptyList()
     )
 
+    // Always listed before the catalogs: Continue Watching, nuTube's row, Upcoming and the Apps row.
+    private val fixedRows = listOf(
+        com.nuvio.tv.ui.screens.home.MODERN_CONTINUE_WATCHING_ROW_KEY,
+        com.nuvio.tv.ui.screens.home.MODERN_YOUTUBE_ROW_KEY,
+        com.nuvio.tv.ui.screens.home.MODERN_UPCOMING_ROW_KEY,
+        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+    )
+
     private fun testCollection(id: String, pinToTop: Boolean = false): Collection = Collection(
         id = id,
         title = "Collection $id",
@@ -143,7 +151,7 @@ class CatalogOrderViewModelTest {
         // buildOrderedCatalogItems (keeping collection_c1 between addonA and addonB).
         assertEquals(
             listOf(keyA1, keyA2, keyCol1, keyB1),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
         )
 
         writeGate.complete(Unit)
@@ -152,7 +160,7 @@ class CatalogOrderViewModelTest {
 
         assertEquals(
             listOf(keyA1, keyA2, keyCol1, keyB1),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
         )
     }
 
@@ -185,7 +193,7 @@ class CatalogOrderViewModelTest {
 
         assertEquals(
             listOf(keyA1, keyA2, keyCol1, keyB1),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
         )
 
         writeGate.complete(Unit)
@@ -219,12 +227,12 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         h.vm.enterMoveMode(keyA1)
-        assertEquals(2, h.vm.moveDuringDrag(keyA1, 1)) // The Apps row is at 0
+        assertEquals(5, h.vm.moveDuringDrag(keyA1, 1)) // The fixed rows are at 0 to 3
         h.vm.confirmMove()
         runCurrent()
 
         assertNull(h.vm.uiState.value.movingKey)
-        assertEquals(listOf(keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(listOf(keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
         coVerify(exactly = 0) { h.syncService.triggerPush() }
     }
 
@@ -248,11 +256,11 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         h.vm.enterMoveMode(keyCol1)
-        assertEquals(3, h.vm.moveDuringDrag(keyCol1, -1)) // The Apps row is at 0
-        assertEquals(listOf(keyA1, keyA2, keyCol1, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(6, h.vm.moveDuringDrag(keyCol1, -1)) // The fixed rows are at 0 to 3
+        assertEquals(listOf(keyA1, keyA2, keyCol1, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
 
-        assertEquals(1, h.vm.moveDuringDrag(keyCol1, -1))
-        assertEquals(listOf(keyCol1, keyA1, keyA2, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(4, h.vm.moveDuringDrag(keyCol1, -1))
+        assertEquals(listOf(keyCol1, keyA1, keyA2, keyB1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
     }
 
     @Test
@@ -275,7 +283,7 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         val items = h.vm.uiState.value.items
-        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it in fixedRows })
 
         assertTrue(items[0].isPinnedToTop)
         assertFalse(items[0].canMove)
@@ -310,33 +318,13 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         h.vm.enterMoveMode(keyA2)
-        assertEquals(2, h.vm.moveDuringDrag(keyA2, -1))
-        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
-        // Then above the Apps row, which sits right below the pinned collection.
-        assertEquals(1, h.vm.moveDuringDrag(keyA2, -1))
+        assertEquals(5, h.vm.moveDuringDrag(keyA2, -1))
+        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
+        // Then above the four fixed rows, which sit right below the pinned collection.
+        for (index in 4 downTo 1) assertEquals(index, h.vm.moveDuringDrag(keyA2, -1))
 
         assertNull(h.vm.moveDuringDrag(keyA2, -1))
-        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
-    }
-
-    @Test
-    fun `single unpinned item below pinned collection cannot enter move mode`() = runTest {
-        // The Apps row is always listed, so it is the single unpinned item when no addon has catalogs.
-        val pinned = testCollection("p1", pinToTop = true)
-
-        val keyA1 = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
-
-        val h = createHarness(
-            addons = emptyList(),
-            collections = listOf(pinned),
-            initialFollowAddons = false
-        )
-        runCurrent()
-
-        val items = h.vm.uiState.value.items
-        assertFalse(items[1].canMove)
-        h.vm.enterMoveMode(keyA1)
-        assertNull(h.vm.uiState.value.movingKey)
+        assertEquals(listOf(keyPinned, keyA2, keyA1), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
     }
 
     @Test
@@ -358,14 +346,14 @@ class CatalogOrderViewModelTest {
         )
         runCurrent()
 
-        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
 
         h.vm.enterMoveMode(keyUnpinned)
-        assertEquals(2, h.vm.moveDuringDrag(keyUnpinned, -1))
-        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(5, h.vm.moveDuringDrag(keyUnpinned, -1))
+        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
 
         assertNull(h.vm.moveDuringDrag(keyUnpinned, -1))
-        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(listOf(keyPinned, keyUnpinned, keyA1, keyA2), h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows })
     }
 
     @Test
@@ -396,7 +384,7 @@ class CatalogOrderViewModelTest {
         runCurrent()
 
         val items = h.vm.uiState.value.items
-        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY })
+        assertEquals(listOf(keyPinned, keyA1, keyA2, keyUnpinned), items.map { it.key }.filterNot { it in fixedRows })
         assertTrue(items[0].isPinnedToTop)
         assertFalse(items[0].canMove)
 
@@ -422,7 +410,7 @@ class CatalogOrderViewModelTest {
 
         assertEquals(
             listOf("collection_p1", "collection_p2", keyA1, "collection_u1"),
-            h.vm.uiState.value.items.map { it.key }.filterNot { it == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY }
+            h.vm.uiState.value.items.map { it.key }.filterNot { it in fixedRows }
         )
     }
 }

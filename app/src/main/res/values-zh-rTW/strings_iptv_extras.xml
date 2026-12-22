@@ -1078,9 +1078,6 @@
     <string name="iptv_sports_record_extra_after">（延長 %1$d 分鐘）</string>
     <string name="iptv_sports_opening_video">正在開啟影片…</string>
     <string name="iptv_sports_video_cant_play">該影片目前無法播放。請嘗試另一個。</string>
-    <string name="iptv_rec_hevc_kept_shared_folder">保留原檔案：共享資料夾中的錄製不會在本電視上轉換</string>
-    <string name="iptv_rec_hevc_paused_off">已暫停：錄製最佳化已關閉</string>
-    <string name="iptv_rec_hevc_cleanup_failed">無法刪除臨時轉換檔案；保留原檔案</string>
     <string name="iptv_sports_channels_from">\"頻道來源\"</string>
     <string name="iptv_sports_channels_from_desc">每場比賽只顯示該地區的頻道（方便收聽你語言的解說）。提醒和“立即觀看”也會優先使用它們。其他頻道一鍵可達。</string>
     <string name="iptv_sports_region_all">全部地區</string>
@@ -1331,7 +1328,6 @@
     <string name="iptv_rec_hevc_fail_dest_exists">轉換目標已存在。</string>
     <string name="iptv_rec_hevc_fail_dest_unreservable">無法預留轉換目標。</string>
     <string name="iptv_rec_hevc_fail_output_cleanup">無法刪除不完整的 HEVC 輸出；原始錄製未更改。</string>
-    <string name="iptv_rec_hevc_failed">無法完成 HEVC 轉換：%1$s</string>
     <string name="iptv_rec_hevc_failed_unknown">轉換失敗</string>
     <string name="iptv_rec_hevc_bundle_finalizing">錄製仍在完成處理中</string>
     <string name="iptv_rec_hevc_bundle_needs_playlist">此錄製需要原始播放清單來保留其軌道或時間</string>
