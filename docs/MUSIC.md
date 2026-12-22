@@ -13,4 +13,5 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
   `NowPlayingHalves` stack there). A new hold-OK menu needs `mobileHold` beside its key handler.
 - Ours, not upstream's (keep them when porting): Emby / Jellyfin as a source (`MusicEmby*.kt`; song ids `emby:<id>`);
   Spotify (`MusicSpotify*.kt`, `SpotifyLoginActivity.kt`, `spotifyweb/`): sign in on Spotify's own page and copy your
-  playlists and Liked Songs, or copy one public playlist by its link.
+  playlists and Liked Songs, or copy one public playlist by its link;
+  Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.

@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music 忙碌中；等待 20 秒。"</string>
     <string name="music_youtube_music_limited">"YouTube Music 暫時限制了請求。請等幾分鐘後再次同步。已加入的曲目不受影響。"</string>
     <string name="music_spotify_syncing">"正在同步 Spotify…"</string>
+    <string name="music_gemini_title">"Gemini 建議"</string>
+    <string name="music_gemini_subtitle">"使用你自己的 Gemini 金鑰取得專輯和曲目建議。Gemini 絕不會選擇播放來源。"</string>
+    <string name="music_gemini_key">"Gemini API 金鑰"</string>
+    <string name="music_gemini_key_placeholder">"貼上你的 Gemini API 金鑰"</string>
+    <string name="music_gemini_save">"儲存金鑰"</string>
+    <string name="music_gemini_replace">"更換金鑰"</string>
+    <string name="music_gemini_remove">"移除金鑰"</string>
+    <string name="music_gemini_cancel">"取消"</string>
+    <string name="music_gemini_generate">"產生建議"</string>
+    <string name="music_gemini_generating">"正在詢問 Gemini…"</string>
+    <string name="music_gemini_clear">"清除建議"</string>
+    <string name="music_gemini_model">"模型"</string>
+    <string name="music_gemini_share_title">"傳送給 Gemini 的喜好"</string>
+    <string name="music_gemini_top_artists">"熱門藝人"</string>
+    <string name="music_gemini_liked">"喜歡的歌曲"</string>
+    <string name="music_gemini_recents">"最近播放"</string>
+    <string name="music_gemini_playlists">"播放清單"</string>
+    <string name="music_gemini_note">"建議會與 YouTube Music 核對。播放仍優先使用你的擴充套件，然後是 YouTube。"</string>
+    <string name="music_gemini_no_key">"新增 Gemini 金鑰即可為此個人檔案啟用建議。"</string>
+    <string name="music_gemini_picks_title">"由 Gemini 挑選"</string>
+    <string name="music_gemini_picks_subtitle">"根據此個人檔案的收聽習慣產生的建議"</string>
+    <string name="music_gemini_albums_title">"Gemini 精選專輯"</string>
 </resources>

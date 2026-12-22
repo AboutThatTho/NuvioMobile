@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music が混雑しています。20秒待っています。"</string>
     <string name="music_youtube_music_limited">"YouTube Music が一時的にリクエストを制限しています。数分待ってからもう一度同期してください。追加済みの曲は保持されます。"</string>
     <string name="music_spotify_syncing">"Spotify を同期中…"</string>
+    <string name="music_gemini_title">"Geminiのおすすめ"</string>
+    <string name="music_gemini_subtitle">"自分のGeminiキーでアルバムと曲のおすすめを表示します。Geminiが再生元を選ぶことはありません。"</string>
+    <string name="music_gemini_key">"Gemini APIキー"</string>
+    <string name="music_gemini_key_placeholder">"Gemini APIキーを貼り付け"</string>
+    <string name="music_gemini_save">"キーを保存"</string>
+    <string name="music_gemini_replace">"キーを置き換え"</string>
+    <string name="music_gemini_remove">"キーを削除"</string>
+    <string name="music_gemini_cancel">"キャンセル"</string>
+    <string name="music_gemini_generate">"おすすめを作成"</string>
+    <string name="music_gemini_generating">"Geminiに問い合わせ中…"</string>
+    <string name="music_gemini_clear">"おすすめを消去"</string>
+    <string name="music_gemini_model">"モデル"</string>
+    <string name="music_gemini_share_title">"Geminiに送る好み"</string>
+    <string name="music_gemini_top_artists">"よく聴くアーティスト"</string>
+    <string name="music_gemini_liked">"高く評価した曲"</string>
+    <string name="music_gemini_recents">"最近再生した項目"</string>
+    <string name="music_gemini_playlists">"プレイリスト"</string>
+    <string name="music_gemini_note">"おすすめはYouTube Musicで確認されます。再生はこれまでどおり、アドオン、YouTubeの順に使います。"</string>
+    <string name="music_gemini_no_key">"Geminiキーを追加すると、このプロフィールでおすすめが使えます。"</string>
+    <string name="music_gemini_picks_title">"Geminiが選んだ曲"</string>
+    <string name="music_gemini_picks_subtitle">"このプロフィールの再生傾向に基づくおすすめ"</string>
+    <string name="music_gemini_albums_title">"Geminiが選んだアルバム"</string>
 </resources>

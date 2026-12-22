@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music je zauzet; čeka se 20 sekundi."</string>
     <string name="music_youtube_music_limited">"YouTube Music privremeno ograničava zahtjeve. Sačekaj nekoliko minuta pa ponovo sinhronizuj. Već dodane pjesme su sigurne."</string>
     <string name="music_spotify_syncing">"Sinhronizuje se Spotify…"</string>
+    <string name="music_gemini_title">"Gemini prijedlozi"</string>
+    <string name="music_gemini_subtitle">"Koristi vlastiti Gemini ključ za prijedloge albuma i pjesama. Gemini nikad ne bira izvor reprodukcije."</string>
+    <string name="music_gemini_key">"Gemini API ključ"</string>
+    <string name="music_gemini_key_placeholder">"Zalijepi svoj Gemini API ključ"</string>
+    <string name="music_gemini_save">"Sačuvaj ključ"</string>
+    <string name="music_gemini_replace">"Zamijeni ključ"</string>
+    <string name="music_gemini_remove">"Ukloni ključ"</string>
+    <string name="music_gemini_cancel">"Otkaži"</string>
+    <string name="music_gemini_generate">"Napravi prijedloge"</string>
+    <string name="music_gemini_generating">"Pitamo Gemini…"</string>
+    <string name="music_gemini_clear">"Obriši prijedloge"</string>
+    <string name="music_gemini_model">"Model"</string>
+    <string name="music_gemini_share_title">"Ukus poslan Geminiju"</string>
+    <string name="music_gemini_top_artists">"Top izvođači"</string>
+    <string name="music_gemini_liked">"Pjesme koje ti se sviđaju"</string>
+    <string name="music_gemini_recents">"Nedavno reproducirano"</string>
+    <string name="music_gemini_playlists">"Plejliste"</string>
+    <string name="music_gemini_note">"Prijedlozi se provjeravaju na YouTube Musicu. Reprodukcija i dalje prvo koristi tvoje addone, pa YouTube."</string>
+    <string name="music_gemini_no_key">"Dodaj Gemini ključ da uključiš prijedloge za ovaj profil."</string>
+    <string name="music_gemini_picks_title">"Odabrao Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Prijedlozi prema slušanju ovog profila"</string>
+    <string name="music_gemini_albums_title">"Gemini izbor albuma"</string>
 </resources>

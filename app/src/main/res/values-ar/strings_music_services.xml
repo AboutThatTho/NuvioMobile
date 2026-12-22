@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music مشغول؛ انتظر 20 ثانية."</string>
     <string name="music_youtube_music_limited">"يقوم YouTube Music بتقييد الطلبات مؤقتًا. انتظر بضع دقائق، ثم قم بالمزامنة مرة أخرى. المقاطع الصوتية التي تمت إضافتها بالفعل آمنة."</string>
     <string name="music_spotify_syncing">"جارٍ مزامنة سبوتيفي..."</string>
+    <string name="music_gemini_title">"اقتراحات Gemini"</string>
+    <string name="music_gemini_subtitle">"استخدم مفتاح Gemini الخاص بك لاقتراح ألبومات ومقاطع. لا يختار Gemini مصدر التشغيل أبدًا."</string>
+    <string name="music_gemini_key">"مفتاح Gemini API"</string>
+    <string name="music_gemini_key_placeholder">"الصق مفتاح Gemini API"</string>
+    <string name="music_gemini_save">"حفظ المفتاح"</string>
+    <string name="music_gemini_replace">"استبدال المفتاح"</string>
+    <string name="music_gemini_remove">"إزالة المفتاح"</string>
+    <string name="music_gemini_cancel">"إلغاء"</string>
+    <string name="music_gemini_generate">"إنشاء اقتراحات"</string>
+    <string name="music_gemini_generating">"جارٍ سؤال Gemini…"</string>
+    <string name="music_gemini_clear">"مسح الاقتراحات"</string>
+    <string name="music_gemini_model">"النموذج"</string>
+    <string name="music_gemini_share_title">"الذوق المُرسل إلى Gemini"</string>
+    <string name="music_gemini_top_artists">"أهم الفنانين"</string>
+    <string name="music_gemini_liked">"الأغاني التي أعجبتني"</string>
+    <string name="music_gemini_recents">"شُغّل مؤخرًا"</string>
+    <string name="music_gemini_playlists">"قوائم التشغيل"</string>
+    <string name="music_gemini_note">"يتم التحقق من الاقتراحات عبر YouTube Music. ويستخدم التشغيل إضافاتك أولًا ثم YouTube."</string>
+    <string name="music_gemini_no_key">"أضف مفتاح Gemini لتفعيل الاقتراحات لهذا الملف الشخصي."</string>
+    <string name="music_gemini_picks_title">"من اختيار Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"اقتراحات مبنية على ما يسمعه هذا الملف الشخصي"</string>
+    <string name="music_gemini_albums_title">"ألبومات اختارها Gemini"</string>
 </resources>

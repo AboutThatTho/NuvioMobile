@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music është i zënë; po pritet 20 sekonda."</string>
     <string name="music_youtube_music_limited">"YouTube Music po kufizon përkohësisht kërkesat. Prit disa minuta, pastaj sinkronizo përsëri. Këngët e shtuara tashmë janë të sigurta."</string>
     <string name="music_spotify_syncing">"Po sinkronizohet Spotify…"</string>
+    <string name="music_gemini_title">"Sugjerimet e Gemini"</string>
+    <string name="music_gemini_subtitle">"Përdor çelësin tënd Gemini për sugjerime albumesh dhe këngësh. Gemini nuk e zgjedh kurrë burimin e luajtjes."</string>
+    <string name="music_gemini_key">"Çelësi API i Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Ngjit çelësin tënd API të Gemini"</string>
+    <string name="music_gemini_save">"Ruaj çelësin"</string>
+    <string name="music_gemini_replace">"Zëvendëso çelësin"</string>
+    <string name="music_gemini_remove">"Hiq çelësin"</string>
+    <string name="music_gemini_cancel">"Anulo"</string>
+    <string name="music_gemini_generate">"Krijo sugjerime"</string>
+    <string name="music_gemini_generating">"Po pyetet Gemini…"</string>
+    <string name="music_gemini_clear">"Pastro sugjerimet"</string>
+    <string name="music_gemini_model">"Modeli"</string>
+    <string name="music_gemini_share_title">"Shija e dërguar te Gemini"</string>
+    <string name="music_gemini_top_artists">"Artistët kryesorë"</string>
+    <string name="music_gemini_liked">"Këngët e pëlqyera"</string>
+    <string name="music_gemini_recents">"Të luajtura së fundi"</string>
+    <string name="music_gemini_playlists">"Listat e kanaleve"</string>
+    <string name="music_gemini_note">"Sugjerimet verifikohen me YouTube Music. Luajtja përdor gjithsesi së pari shtesat e tua, pastaj YouTube."</string>
+    <string name="music_gemini_no_key">"Shto një çelës Gemini për të aktivizuar sugjerimet për këtë profil."</string>
+    <string name="music_gemini_picks_title">"Zgjedhur nga Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Sugjerime sipas dëgjimeve të këtij profili"</string>
+    <string name="music_gemini_albums_title">"Albumet e zgjedhura nga Gemini"</string>
 </resources>

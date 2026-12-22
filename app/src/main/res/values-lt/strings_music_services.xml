@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"„YouTube Music“ užimta; laukiama 20 sekundžių."</string>
     <string name="music_youtube_music_limited">"„YouTube Music“ laikinai riboja užklausas. Palaukite kelias minutes ir sinchronizuokite dar kartą. Jau pridėti kūriniai nedings."</string>
     <string name="music_spotify_syncing">"Sinchronizuojama Spotify…"</string>
+    <string name="music_gemini_title">"Gemini pasiūlymai"</string>
+    <string name="music_gemini_subtitle">"Naudokite savo Gemini raktą albumų ir dainų pasiūlymams. Gemini niekada nesirenka atkūrimo šaltinio."</string>
+    <string name="music_gemini_key">"Gemini API raktas"</string>
+    <string name="music_gemini_key_placeholder">"Įklijuokite savo Gemini API raktą"</string>
+    <string name="music_gemini_save">"Įrašyti raktą"</string>
+    <string name="music_gemini_replace">"Pakeisti raktą"</string>
+    <string name="music_gemini_remove">"Pašalinti raktą"</string>
+    <string name="music_gemini_cancel">"Atšaukti"</string>
+    <string name="music_gemini_generate">"Kurti pasiūlymus"</string>
+    <string name="music_gemini_generating">"Klausiama Gemini…"</string>
+    <string name="music_gemini_clear">"Išvalyti pasiūlymus"</string>
+    <string name="music_gemini_model">"Modelis"</string>
+    <string name="music_gemini_share_title">"Gemini siunčiamas skonis"</string>
+    <string name="music_gemini_top_artists">"Populiariausi atlikėjai"</string>
+    <string name="music_gemini_liked">"Patikusios dainos"</string>
+    <string name="music_gemini_recents">"Neseniai klausyta"</string>
+    <string name="music_gemini_playlists">"Grojaraščiai"</string>
+    <string name="music_gemini_note">"Pasiūlymai patikrinami YouTube Music. Atkūrimui pirmiausia naudojami jūsų priedai, tada YouTube."</string>
+    <string name="music_gemini_no_key">"Pridėkite Gemini raktą, kad įjungtumėte pasiūlymus šiam profiliui."</string>
+    <string name="music_gemini_picks_title">"Parinko Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Pasiūlymai pagal šio profilio klausymą"</string>
+    <string name="music_gemini_albums_title">"Gemini parinkti albumai"</string>
 </resources>

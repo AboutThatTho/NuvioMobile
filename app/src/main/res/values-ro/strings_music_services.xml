@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music e ocupat; se așteaptă 20 de secunde."</string>
     <string name="music_youtube_music_limited">"YouTube Music limitează temporar cererile. Așteaptă câteva minute, apoi sincronizează din nou. Piesele deja adăugate sunt în siguranță."</string>
     <string name="music_spotify_syncing">"Se sincronizează Spotify…"</string>
+    <string name="music_gemini_title">"Sugestii Gemini"</string>
+    <string name="music_gemini_subtitle">"Folosește propria cheie Gemini pentru sugestii de albume și piese. Gemini nu alege niciodată sursa redării."</string>
+    <string name="music_gemini_key">"Cheie API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Lipește cheia API Gemini"</string>
+    <string name="music_gemini_save">"Salvează cheia"</string>
+    <string name="music_gemini_replace">"Înlocuiește cheia"</string>
+    <string name="music_gemini_remove">"Elimină cheia"</string>
+    <string name="music_gemini_cancel">"Anulează"</string>
+    <string name="music_gemini_generate">"Generează sugestii"</string>
+    <string name="music_gemini_generating">"Se întreabă Gemini…"</string>
+    <string name="music_gemini_clear">"Șterge sugestiile"</string>
+    <string name="music_gemini_model">"Model AI"</string>
+    <string name="music_gemini_share_title">"Gusturi trimise la Gemini"</string>
+    <string name="music_gemini_top_artists">"Artiști preferați"</string>
+    <string name="music_gemini_liked">"Piese apreciate"</string>
+    <string name="music_gemini_recents">"Redate recent"</string>
+    <string name="music_gemini_playlists">"Playlisturi"</string>
+    <string name="music_gemini_note">"Sugestiile sunt verificate în YouTube Music. Redarea folosește tot mai întâi addon-urile tale, apoi YouTube."</string>
+    <string name="music_gemini_no_key">"Adaugă o cheie Gemini ca să activezi sugestiile pentru acest profil."</string>
+    <string name="music_gemini_picks_title">"Alese de Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Sugestii după ce ascultă acest profil"</string>
+    <string name="music_gemini_albums_title">"Albume alese de Gemini"</string>
 </resources>

@@ -67,6 +67,8 @@ internal fun MusicHomeScreen(
     recentSongs: List<Song> = emptyList(),
     localPlaylists: List<StoredPlaylist> = emptyList(),
     accountPlaylists: List<MusicAccountPlaylist> = emptyList(),
+    geminiPicks: GeminiMusicPicks = GeminiMusicPicks(),
+    geminiGenerating: Boolean = false,
     onPlayCurated: (List<Song>, Int) -> Unit = { _, _ -> },
     onPlayMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
@@ -74,7 +76,7 @@ internal fun MusicHomeScreen(
     modifier: Modifier = Modifier
 ) {
     val hasPersonal = !state.curation.isEmpty || recentSongs.isNotEmpty() ||
-        localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty()
+        localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty() || !geminiPicks.isEmpty
     when {
         state.loading && state.shelves.isEmpty() && !hasPersonal ->
             MusicLoading(modifier.fillMaxSize())
@@ -94,6 +96,8 @@ internal fun MusicHomeScreen(
             recentSongs = recentSongs,
             localPlaylists = localPlaylists,
             accountPlaylists = accountPlaylists,
+            geminiPicks = geminiPicks,
+            geminiGenerating = geminiGenerating,
             onPlayCurated = onPlayCurated,
             onPlayMix = onPlayMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
@@ -112,6 +116,8 @@ private fun MusicHomeFeed(
     recentSongs: List<Song>,
     localPlaylists: List<StoredPlaylist>,
     accountPlaylists: List<MusicAccountPlaylist>,
+    geminiPicks: GeminiMusicPicks,
+    geminiGenerating: Boolean,
     onPlayCurated: (List<Song>, Int) -> Unit,
     onPlayMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
@@ -184,7 +190,11 @@ private fun MusicHomeFeed(
         }
         if (curation.dailyMixes.isNotEmpty()) {
             item(key = "curated-mixes") {
-                MusicCuratedMixesRow(mixes = curation.dailyMixes, onPlay = onPlayMix)
+                MusicCuratedMixesRow(
+                    title = stringResource(R.string.music_home_daily_mixes),
+                    subtitle = stringResource(R.string.music_home_daily_mixes_sub),
+                    mixes = curation.dailyMixes, onPlay = onPlayMix
+                )
             }
         }
         if (jumpBackSongs.isNotEmpty()) {
@@ -222,6 +232,34 @@ private fun MusicHomeFeed(
                     subtitle = stringResource(R.string.music_home_forgotten_sub),
                     songs = curation.forgotten,
                     onPlay = onPlayCurated
+                )
+            }
+        }
+        if (geminiPicks.tracks.isNotEmpty()) {
+            item(key = "gemini-tracks") {
+                MusicCuratedSongsRow(
+                    title = stringResource(R.string.music_gemini_picks_title),
+                    subtitle = stringResource(R.string.music_gemini_picks_subtitle),
+                    songs = geminiPicks.tracks,
+                    onPlay = onPlayCurated
+                )
+            }
+        }
+        if (geminiPicks.albums.isNotEmpty()) {
+            item(key = "gemini-albums") {
+                MusicCuratedMixesRow(
+                    title = stringResource(R.string.music_gemini_albums_title), subtitle = null,
+                    mixes = geminiPicks.albums, onPlay = onPlayMix
+                )
+            }
+        }
+        if (geminiGenerating) {
+            item(key = "gemini-building") {
+                Text(
+                    text = stringResource(R.string.music_gemini_generating),
+                    color = MusicPalette.textSecondary,
+                    fontSize = MusicType.Tiny,
+                    modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }
         }
@@ -314,15 +352,14 @@ internal fun MusicCuratedSongsRow(
 
 @Composable
 private fun MusicCuratedMixesRow(
+    title: String,
+    subtitle: String?,
     mixes: List<MusicCuratedMix>,
     onPlay: (MusicCuratedMix) -> Unit
 ) {
     if (mixes.isEmpty()) return
     Column(Modifier.fillMaxWidth()) {
-        MusicSectionHeader(
-            title = stringResource(R.string.music_home_daily_mixes),
-            subtitle = stringResource(R.string.music_home_daily_mixes_sub)
-        )
+        MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
         MusicCardRow(resetKey = mixes) { first ->
             itemsIndexed(mixes, key = { _, mix -> mix.id }) { cardIndex, mix ->

@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music är upptaget; väntar 20 sekunder."</string>
     <string name="music_youtube_music_limited">"YouTube Music begränsar tillfälligt förfrågningarna. Vänta några minuter och synka igen. Spåren som redan lagts till finns kvar."</string>
     <string name="music_spotify_syncing">"Synkar Spotify…"</string>
+    <string name="music_gemini_title">"Förslag från Gemini"</string>
+    <string name="music_gemini_subtitle">"Använd din egen Gemini-nyckel för förslag på album och låtar. Gemini väljer aldrig uppspelningskälla."</string>
+    <string name="music_gemini_key">"API-nyckel för Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Klistra in din API-nyckel för Gemini"</string>
+    <string name="music_gemini_save">"Spara nyckel"</string>
+    <string name="music_gemini_replace">"Byt nyckel"</string>
+    <string name="music_gemini_remove">"Ta bort nyckel"</string>
+    <string name="music_gemini_cancel">"Avbryt"</string>
+    <string name="music_gemini_generate">"Skapa förslag"</string>
+    <string name="music_gemini_generating">"Frågar Gemini…"</string>
+    <string name="music_gemini_clear">"Rensa förslag"</string>
+    <string name="music_gemini_model">"Modell"</string>
+    <string name="music_gemini_share_title">"Smak som skickas till Gemini"</string>
+    <string name="music_gemini_top_artists">"Toppartister"</string>
+    <string name="music_gemini_liked">"Gillade låtar"</string>
+    <string name="music_gemini_recents">"Nyligen spelat"</string>
+    <string name="music_gemini_playlists">"Spellistor"</string>
+    <string name="music_gemini_note">"Förslagen kontrolleras mot YouTube Music. Uppspelningen använder fortfarande dina tillägg först och sedan YouTube."</string>
+    <string name="music_gemini_no_key">"Lägg till en Gemini-nyckel för att få förslag i den här profilen."</string>
+    <string name="music_gemini_picks_title">"Valt av Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Förslag utifrån vad profilen lyssnar på"</string>
+    <string name="music_gemini_albums_title">"Geminis albumval"</string>
 </resources>

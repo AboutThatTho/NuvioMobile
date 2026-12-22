@@ -1376,12 +1376,24 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicImport.kt`: MusicImport
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
+- `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
+- `MusicSpotifyCard.kt`: MusicSpotifyCard(), MusicSpotifyImportText(), CardLine()
+- `MusicSpotifyImport.kt`: SpotifyImportState, MusicSpotifyImportStore
+- `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSessionStore
+- `MusicSpotifyWebSync.kt`: SpotifyWebSyncState, MusicSpotifyWebSyncStore
 - `MusicType.kt`: MusicType
+- `SpotifyLoginActivity.kt`: SpotifyLoginActivity
+
+## music-tv/kotlin/com/nuvio/tv/music/spotifyweb
+
+- `SpotifyWebClient.kt`: SpotifyTrack, SpotifyPlaylist, SpotifySource, SpotifyEntry, SpotifyAccount, SpotifyWebClient
 
 ## music-tv/test/com/nuvio/tv/music
 
 - `MusicEmbyTest.kt`: MusicEmbyTest
+- `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
+- `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 

@@ -40,6 +40,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicEmby by lazy { MusicEmbyStore(this) }
     val musicEqualizer by lazy { MusicEqualizerStore(this) }
     val musicFeedCache by lazy { MusicFeedCacheStore(this) }
+    val musicGemini by lazy { MusicGeminiStore(this) }
     val musicLibrary by lazy { MusicLibraryStore(this) }
     val musicListeningStore by lazy { MusicListeningStorage(this) }
     val musicLosslessOutput by lazy { MusicLosslessOutputStore(this) }
@@ -118,6 +119,7 @@ val MusicDriveUploader get() = library.musicDriveUploader
 val MusicEmby get() = library.musicEmby
 val MusicEqualizer get() = library.musicEqualizer
 internal val MusicFeedCache get() = library.musicFeedCache
+val MusicGemini get() = library.musicGemini
 val MusicLibrary get() = library.musicLibrary
 internal val MusicListeningStore get() = library.musicListeningStore
 val MusicLosslessOutput get() = library.musicLosslessOutput

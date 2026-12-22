@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music je zaneprázdnený; čaká sa 20 sekúnd."</string>
     <string name="music_youtube_music_limited">"YouTube Music dočasne obmedzuje požiadavky. Počkajte niekoľko minút a synchronizujte znova. Už pridané skladby sú v bezpečí."</string>
     <string name="music_spotify_syncing">"Synchronizuje sa Spotify…"</string>
+    <string name="music_gemini_title">"Návrhy Gemini"</string>
+    <string name="music_gemini_subtitle">"Použite vlastný kľúč Gemini na návrhy albumov a skladieb. Gemini nikdy nevyberá zdroj prehrávania."</string>
+    <string name="music_gemini_key">"Kľúč API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Vložte svoj kľúč API Gemini"</string>
+    <string name="music_gemini_save">"Uložiť kľúč"</string>
+    <string name="music_gemini_replace">"Nahradiť kľúč"</string>
+    <string name="music_gemini_remove">"Odstrániť kľúč"</string>
+    <string name="music_gemini_cancel">"Zrušiť"</string>
+    <string name="music_gemini_generate">"Vytvoriť návrhy"</string>
+    <string name="music_gemini_generating">"Pýtame sa Gemini…"</string>
+    <string name="music_gemini_clear">"Vymazať návrhy"</string>
+    <string name="music_gemini_model">"Model AI"</string>
+    <string name="music_gemini_share_title">"Vkus poslaný do Gemini"</string>
+    <string name="music_gemini_top_artists">"Top interpreti"</string>
+    <string name="music_gemini_liked">"Obľúbené skladby"</string>
+    <string name="music_gemini_recents">"Nedávno prehrané"</string>
+    <string name="music_gemini_playlists">"Playlisty"</string>
+    <string name="music_gemini_note">"Návrhy sa overujú v YouTube Music. Prehrávanie stále používa najprv vaše doplnky, potom YouTube."</string>
+    <string name="music_gemini_no_key">"Pridajte kľúč Gemini a zapnite návrhy pre tento profil."</string>
+    <string name="music_gemini_picks_title">"Vybralo Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Návrhy podľa toho, čo tento profil počúva"</string>
+    <string name="music_gemini_albums_title">"Albumy vybrané Gemini"</string>
 </resources>

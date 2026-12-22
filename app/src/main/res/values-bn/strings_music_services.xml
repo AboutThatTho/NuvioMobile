@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music ব্যস্ত; 20 সেকেন্ড অপেক্ষা।"</string>
     <string name="music_youtube_music_limited">"YouTube Music সাময়িকভাবে অনুরোধ সীমিত করছে। কয়েক মিনিট পর আবার সিঙ্ক করুন। যোগ করা ট্র্যাকগুলো নিরাপদ।"</string>
     <string name="music_spotify_syncing">"Spotify সিঙ্ক হচ্ছে…"</string>
+    <string name="music_gemini_title">"Gemini-র প্রস্তাব"</string>
+    <string name="music_gemini_subtitle">"অ্যালবাম ও ট্র্যাকের প্রস্তাবের জন্য নিজের Gemini কী ব্যবহার করুন। Gemini কখনও প্লেব্যাকের সোর্স বাছে না।"</string>
+    <string name="music_gemini_key">"Gemini API কী"</string>
+    <string name="music_gemini_key_placeholder">"আপনার Gemini API কী পেস্ট করুন"</string>
+    <string name="music_gemini_save">"কী সেভ করুন"</string>
+    <string name="music_gemini_replace">"কী বদলান"</string>
+    <string name="music_gemini_remove">"কী সরান"</string>
+    <string name="music_gemini_cancel">"বাতিল"</string>
+    <string name="music_gemini_generate">"প্রস্তাব তৈরি করুন"</string>
+    <string name="music_gemini_generating">"Gemini-কে জিজ্ঞাসা করা হচ্ছে…"</string>
+    <string name="music_gemini_clear">"প্রস্তাব মুছুন"</string>
+    <string name="music_gemini_model">"মডেল"</string>
+    <string name="music_gemini_share_title">"Gemini-তে পাঠানো রুচি"</string>
+    <string name="music_gemini_top_artists">"সেরা শিল্পী"</string>
+    <string name="music_gemini_liked">"পছন্দের গান"</string>
+    <string name="music_gemini_recents">"সম্প্রতি বাজানো"</string>
+    <string name="music_gemini_playlists">"প্লেলিস্ট"</string>
+    <string name="music_gemini_note">"প্রস্তাবগুলো YouTube Music-এ যাচাই করা হয়। প্লেব্যাক আগে আপনার অ্যাডন, তারপর YouTube ব্যবহার করে।"</string>
+    <string name="music_gemini_no_key">"এই প্রোফাইলের প্রস্তাব চালু করতে একটি Gemini কী যোগ করুন।"</string>
+    <string name="music_gemini_picks_title">"Gemini-র বাছাই"</string>
+    <string name="music_gemini_picks_subtitle">"এই প্রোফাইলে শোনা গান অনুযায়ী প্রস্তাব"</string>
+    <string name="music_gemini_albums_title">"Gemini-র বাছা অ্যালবাম"</string>
 </resources>

@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"„YouTube Music jest zajęty; czekam 20 sekund”."</string>
     <string name="music_youtube_music_limited">"„YouTube Music tymczasowo ogranicza żądania. Poczekaj kilka minut, a następnie zsynchronizuj ponownie. Dodane już utwory są bezpieczne”."</string>
     <string name="music_spotify_syncing">"„Synchronizacja Spotify…”"</string>
+    <string name="music_gemini_title">"Sugestie Gemini"</string>
+    <string name="music_gemini_subtitle">"Użyj własnego klucza Gemini, aby dostawać sugestie albumów i utworów. Gemini nigdy nie wybiera źródła odtwarzania."</string>
+    <string name="music_gemini_key">"Klucz API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Wklej swój klucz API Gemini"</string>
+    <string name="music_gemini_save">"Zapisz klucz"</string>
+    <string name="music_gemini_replace">"Zmień klucz"</string>
+    <string name="music_gemini_remove">"Usuń klucz"</string>
+    <string name="music_gemini_cancel">"Anuluj"</string>
+    <string name="music_gemini_generate">"Utwórz sugestie"</string>
+    <string name="music_gemini_generating">"Pytam Gemini…"</string>
+    <string name="music_gemini_clear">"Wyczyść sugestie"</string>
+    <string name="music_gemini_model">"Model"</string>
+    <string name="music_gemini_share_title">"Gust wysyłany do Gemini"</string>
+    <string name="music_gemini_top_artists">"Najczęstsi artyści"</string>
+    <string name="music_gemini_liked">"Polubione utwory"</string>
+    <string name="music_gemini_recents">"Ostatnio odtwarzane"</string>
+    <string name="music_gemini_playlists">"Playlisty"</string>
+    <string name="music_gemini_note">"Sugestie są sprawdzane w YouTube Music. Odtwarzanie nadal korzysta najpierw z dodatków, a potem z YouTube."</string>
+    <string name="music_gemini_no_key">"Dodaj klucz Gemini, aby włączyć sugestie dla tego profilu."</string>
+    <string name="music_gemini_picks_title">"Wybrane przez Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Sugestie według tego, czego słucha ten profil"</string>
+    <string name="music_gemini_albums_title">"Albumy wybrane przez Gemini"</string>
 </resources>

@@ -121,8 +121,9 @@ internal fun MusicSpotifyImportText() {
     CardLine(import.error, MusicPalette.error)
 }
 
+/** A line of text under a service card's buttons; nothing when there is none. */
 @Composable
-private fun CardLine(text: String?, color: Color) {
+internal fun CardLine(text: String?, color: Color) {
     if (text.isNullOrBlank()) return
     Spacer(Modifier.height(NuvioTheme.spacing.sm))
     Text(knownText(text), color = color, fontSize = MusicType.Small)

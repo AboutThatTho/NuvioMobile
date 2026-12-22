@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"«YouTube Music занят; ожидание 20 секунд»."</string>
     <string name="music_youtube_music_limited">"«YouTube Music временно ограничивает запросы. Подождите несколько минут, затем повторите синхронизацию. Уже добавленные треки безопасны»."</string>
     <string name="music_spotify_syncing">"«Синхронизация Spotify…»"</string>
+    <string name="music_gemini_title">"Рекомендации Gemini"</string>
+    <string name="music_gemini_subtitle">"Используйте свой ключ Gemini для рекомендаций альбомов и треков. Gemini никогда не выбирает источник воспроизведения."</string>
+    <string name="music_gemini_key">"Ключ API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Вставьте ключ API Gemini"</string>
+    <string name="music_gemini_save">"Сохранить ключ"</string>
+    <string name="music_gemini_replace">"Заменить ключ"</string>
+    <string name="music_gemini_remove">"Удалить ключ"</string>
+    <string name="music_gemini_cancel">"Отмена"</string>
+    <string name="music_gemini_generate">"Создать рекомендации"</string>
+    <string name="music_gemini_generating">"Спрашиваем Gemini…"</string>
+    <string name="music_gemini_clear">"Очистить рекомендации"</string>
+    <string name="music_gemini_model">"Модель"</string>
+    <string name="music_gemini_share_title">"Что отправлено Gemini о вкусе"</string>
+    <string name="music_gemini_top_artists">"Любимые артисты"</string>
+    <string name="music_gemini_liked">"Понравившиеся песни"</string>
+    <string name="music_gemini_recents">"Недавно прослушано"</string>
+    <string name="music_gemini_playlists">"Плейлисты"</string>
+    <string name="music_gemini_note">"Рекомендации проверяются по YouTube Music. Воспроизведение по-прежнему идёт сначала через аддоны, затем через YouTube."</string>
+    <string name="music_gemini_no_key">"Добавьте ключ Gemini, чтобы включить рекомендации для этого профиля."</string>
+    <string name="music_gemini_picks_title">"Выбор Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Рекомендации по прослушиваниям этого профиля"</string>
+    <string name="music_gemini_albums_title">"Альбомы от Gemini"</string>
 </resources>

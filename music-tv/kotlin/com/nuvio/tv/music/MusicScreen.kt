@@ -137,6 +137,9 @@ fun MusicScreen(
     var showWebDav by remember { mutableStateOf(false) }
     var showIntegrations by remember { mutableStateOf(MusicLaunch.takeIntegrations()) }
     var showSources by remember { mutableStateOf(false) }
+    val gemini by MusicGemini.state.collectAsState()
+    val geminiOn by MusicGeminiSettings.state.collectAsState()
+    LaunchedEffect(Unit) { MusicGemini.init(context) }
     var showNavidrome by remember { mutableStateOf(false) }
     var showEmby by remember { mutableStateOf(false) }
     var showAccount by remember { mutableStateOf(false) }
@@ -521,6 +524,8 @@ fun MusicScreen(
                         recentSongs = recents.map { it.toSong() },
                         localPlaylists = playlists,
                         accountPlaylists = state.accountLibrary.playlists,
+                        geminiPicks = if (geminiOn.enabled) gemini.picks else GeminiMusicPicks(),
+                        geminiGenerating = gemini.generating,
                         onPlayCurated = { songs, index -> play(songs, index) },
                         onPlayMix = { mix -> play(mix.tracks, 0) },
                         onOpenLocalPlaylist = { playlist ->

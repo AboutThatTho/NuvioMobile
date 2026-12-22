@@ -280,6 +280,8 @@ internal fun MusicIntegrationsScreen(
                     )
                 }
 
+                MusicGeminiCard()
+
                 MusicSpotifyCard(onLinkWithPhone = { phoneTarget = MusicPhoneTarget.SPOTIFY })
 
                 MusicServiceCard(

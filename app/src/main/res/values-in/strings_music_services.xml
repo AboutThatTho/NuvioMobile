@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music sibuk; menunggu 20 detik."</string>
     <string name="music_youtube_music_limited">"YouTube Music sementara membatasi permintaan. Tunggu beberapa menit lalu sinkronkan lagi. Lagu yang sudah ditambahkan aman."</string>
     <string name="music_spotify_syncing">"Menyinkronkan Spotify…"</string>
+    <string name="music_gemini_title">"Saran Gemini"</string>
+    <string name="music_gemini_subtitle">"Gunakan kunci Gemini Anda sendiri untuk saran album dan lagu. Gemini tidak pernah memilih sumber pemutaran."</string>
+    <string name="music_gemini_key">"Kunci API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Tempelkan kunci API Gemini Anda"</string>
+    <string name="music_gemini_save">"Simpan kunci"</string>
+    <string name="music_gemini_replace">"Ganti kunci"</string>
+    <string name="music_gemini_remove">"Hapus kunci"</string>
+    <string name="music_gemini_cancel">"Batal"</string>
+    <string name="music_gemini_generate">"Buat saran"</string>
+    <string name="music_gemini_generating">"Bertanya kepada Gemini…"</string>
+    <string name="music_gemini_clear">"Hapus saran"</string>
+    <string name="music_gemini_model">"Model"</string>
+    <string name="music_gemini_share_title">"Selera yang dikirim ke Gemini"</string>
+    <string name="music_gemini_top_artists">"Artis teratas"</string>
+    <string name="music_gemini_liked">"Lagu yang disukai"</string>
+    <string name="music_gemini_recents">"Baru diputar"</string>
+    <string name="music_gemini_playlists">"Playlist"</string>
+    <string name="music_gemini_note">"Saran diverifikasi dengan YouTube Music. Pemutaran tetap memakai addon Anda dulu, lalu YouTube."</string>
+    <string name="music_gemini_no_key">"Tambahkan kunci Gemini untuk mengaktifkan saran bagi profil ini."</string>
+    <string name="music_gemini_picks_title">"Dipilih oleh Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Saran berdasarkan yang didengarkan profil ini"</string>
+    <string name="music_gemini_albums_title">"Album pilihan Gemini"</string>
 </resources>

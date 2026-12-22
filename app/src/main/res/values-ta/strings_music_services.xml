@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music பரபரப்பாக உள்ளது; 20 வினாடி காத்திருக்கிறது."</string>
     <string name="music_youtube_music_limited">"YouTube Music கோரிக்கைகளைத் தற்காலிகமாக வரம்பிடுகிறது. சில நிமிடங்கள் கழித்து மீண்டும் ஒத்திசைக்கவும். ஏற்கனவே சேர்த்த பாடல்கள் பாதுகாப்பாக உள்ளன."</string>
     <string name="music_spotify_syncing">"Spotify ஒத்திசைக்கிறது…"</string>
+    <string name="music_gemini_title">"Gemini பரிந்துரைகள்"</string>
+    <string name="music_gemini_subtitle">"ஆல்பம், பாடல் பரிந்துரைகளுக்கு உங்கள் சொந்த Gemini விசையைப் பயன்படுத்தவும். Gemini ஒருபோதும் இயக்க மூலத்தைத் தேர்ந்தெடுக்காது."</string>
+    <string name="music_gemini_key">"Gemini API விசை"</string>
+    <string name="music_gemini_key_placeholder">"உங்கள் Gemini API விசையை ஒட்டவும்"</string>
+    <string name="music_gemini_save">"விசையைச் சேமி"</string>
+    <string name="music_gemini_replace">"விசையை மாற்று"</string>
+    <string name="music_gemini_remove">"விசையை அகற்று"</string>
+    <string name="music_gemini_cancel">"ரத்து செய்"</string>
+    <string name="music_gemini_generate">"பரிந்துரைகளை உருவாக்கு"</string>
+    <string name="music_gemini_generating">"Gemini-இடம் கேட்கிறது…"</string>
+    <string name="music_gemini_clear">"பரிந்துரைகளை அழி"</string>
+    <string name="music_gemini_model">"மாடல்"</string>
+    <string name="music_gemini_share_title">"Gemini-க்கு அனுப்பிய ரசனை"</string>
+    <string name="music_gemini_top_artists">"முன்னணிக் கலைஞர்கள்"</string>
+    <string name="music_gemini_liked">"விரும்பிய பாடல்கள்"</string>
+    <string name="music_gemini_recents">"சமீபத்தில் ஒலித்தவை"</string>
+    <string name="music_gemini_playlists">"பிளேலிஸ்ட்கள்"</string>
+    <string name="music_gemini_note">"பரிந்துரைகள் YouTube Music-இல் சரிபார்க்கப்படும். இயக்கம் முதலில் உங்கள் ஆடான்களையும் பிறகு YouTube-ஐயும் பயன்படுத்தும்."</string>
+    <string name="music_gemini_no_key">"இந்தச் சுயவிவரத்திற்குப் பரிந்துரைகளை இயக்க Gemini விசையைச் சேர்க்கவும்."</string>
+    <string name="music_gemini_picks_title">"Gemini தேர்ந்தது"</string>
+    <string name="music_gemini_picks_subtitle">"இந்தச் சுயவிவரம் கேட்பவற்றைப் பொறுத்த பரிந்துரைகள்"</string>
+    <string name="music_gemini_albums_title">"Gemini ஆல்பம் தேர்வுகள்"</string>
 </resources>

@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music đang bận; chờ 20 giây."</string>
     <string name="music_youtube_music_limited">"YouTube Music đang tạm giới hạn yêu cầu. Hãy đợi vài phút rồi đồng bộ lại. Các bài đã thêm vẫn an toàn."</string>
     <string name="music_spotify_syncing">"Đang đồng bộ Spotify…"</string>
+    <string name="music_gemini_title">"Gợi ý của Gemini"</string>
+    <string name="music_gemini_subtitle">"Dùng khóa Gemini của riêng bạn để nhận gợi ý album và bài hát. Gemini không bao giờ chọn nguồn phát."</string>
+    <string name="music_gemini_key">"Khóa API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Dán khóa API Gemini của bạn"</string>
+    <string name="music_gemini_save">"Lưu khóa"</string>
+    <string name="music_gemini_replace">"Thay khóa"</string>
+    <string name="music_gemini_remove">"Xóa khóa"</string>
+    <string name="music_gemini_cancel">"Hủy"</string>
+    <string name="music_gemini_generate">"Tạo gợi ý"</string>
+    <string name="music_gemini_generating">"Đang hỏi Gemini…"</string>
+    <string name="music_gemini_clear">"Xóa gợi ý"</string>
+    <string name="music_gemini_model">"Mô hình"</string>
+    <string name="music_gemini_share_title">"Sở thích gửi cho Gemini"</string>
+    <string name="music_gemini_top_artists">"Nghệ sĩ hàng đầu"</string>
+    <string name="music_gemini_liked">"Bài hát đã thích"</string>
+    <string name="music_gemini_recents">"Phát gần đây"</string>
+    <string name="music_gemini_playlists">"Danh sách phát"</string>
+    <string name="music_gemini_note">"Gợi ý được kiểm tra với YouTube Music. Khi phát vẫn dùng tiện ích của bạn trước, rồi đến YouTube."</string>
+    <string name="music_gemini_no_key">"Thêm khóa Gemini để bật gợi ý cho hồ sơ này."</string>
+    <string name="music_gemini_picks_title">"Gemini chọn"</string>
+    <string name="music_gemini_picks_subtitle">"Gợi ý dựa trên những gì hồ sơ này nghe"</string>
+    <string name="music_gemini_albums_title">"Album do Gemini chọn"</string>
 </resources>

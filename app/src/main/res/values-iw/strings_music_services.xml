@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music עמוס; ממתין 20 שניות."</string>
     <string name="music_youtube_music_limited">"YouTube Music מגביל זמנית את הבקשות. המתינו כמה דקות וסנכרנו שוב. הרצועות שכבר נוספו שמורות."</string>
     <string name="music_spotify_syncing">"מסנכרן את Spotify…"</string>
+    <string name="music_gemini_title">"הצעות של Gemini"</string>
+    <string name="music_gemini_subtitle">"השתמשו במפתח Gemini שלכם לקבלת הצעות לאלבומים ולרצועות. Gemini אף פעם לא בוחר את מקור הניגון."</string>
+    <string name="music_gemini_key">"מפתח API של Gemini"</string>
+    <string name="music_gemini_key_placeholder">"הדביקו את מפתח ה-API של Gemini"</string>
+    <string name="music_gemini_save">"שמירת המפתח"</string>
+    <string name="music_gemini_replace">"החלפת המפתח"</string>
+    <string name="music_gemini_remove">"הסרת המפתח"</string>
+    <string name="music_gemini_cancel">"ביטול"</string>
+    <string name="music_gemini_generate">"יצירת הצעות"</string>
+    <string name="music_gemini_generating">"שואלים את Gemini…"</string>
+    <string name="music_gemini_clear">"ניקוי ההצעות"</string>
+    <string name="music_gemini_model">"מודל"</string>
+    <string name="music_gemini_share_title">"הטעם שנשלח ל-Gemini"</string>
+    <string name="music_gemini_top_artists">"האמנים המובילים"</string>
+    <string name="music_gemini_liked">"שירים שאהבתם"</string>
+    <string name="music_gemini_recents">"הושמעו לאחרונה"</string>
+    <string name="music_gemini_playlists">"רשימות השמעה"</string>
+    <string name="music_gemini_note">"ההצעות נבדקות מול YouTube Music. הניגון עדיין משתמש קודם בתוספים שלכם ואז ב-YouTube."</string>
+    <string name="music_gemini_no_key">"הוסיפו מפתח Gemini כדי להפעיל הצעות לפרופיל הזה."</string>
+    <string name="music_gemini_picks_title">"נבחר על ידי Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"הצעות לפי ההאזנה של הפרופיל הזה"</string>
+    <string name="music_gemini_albums_title">"אלבומים ש-Gemini בחר"</string>
 </resources>

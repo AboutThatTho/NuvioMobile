@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music er opptatt; venter 20 sekunder."</string>
     <string name="music_youtube_music_limited">"YouTube Music begrenser forespørsler midlertidig. Vent noen minutter og synkroniser igjen. Sporene som allerede er lagt til, er trygge."</string>
     <string name="music_spotify_syncing">"Synkroniserer Spotify…"</string>
+    <string name="music_gemini_title">"Gemini-forslag"</string>
+    <string name="music_gemini_subtitle">"Bruk din egen Gemini-nøkkel for forslag til album og spor. Gemini velger aldri avspillingskilden."</string>
+    <string name="music_gemini_key">"Gemini API-nøkkel"</string>
+    <string name="music_gemini_key_placeholder">"Lim inn Gemini API-nøkkelen din"</string>
+    <string name="music_gemini_save">"Lagre nøkkel"</string>
+    <string name="music_gemini_replace">"Bytt nøkkel"</string>
+    <string name="music_gemini_remove">"Fjern nøkkel"</string>
+    <string name="music_gemini_cancel">"Avbryt"</string>
+    <string name="music_gemini_generate">"Lag forslag"</string>
+    <string name="music_gemini_generating">"Spør Gemini…"</string>
+    <string name="music_gemini_clear">"Fjern forslag"</string>
+    <string name="music_gemini_model">"Modell"</string>
+    <string name="music_gemini_share_title">"Smak sendt til Gemini"</string>
+    <string name="music_gemini_top_artists">"Toppartister"</string>
+    <string name="music_gemini_liked">"Likte sanger"</string>
+    <string name="music_gemini_recents">"Nylig spilt"</string>
+    <string name="music_gemini_playlists">"Spillelister"</string>
+    <string name="music_gemini_note">"Forslag kontrolleres mot YouTube Music. Avspillingen bruker fortsatt tilleggene dine først, deretter YouTube."</string>
+    <string name="music_gemini_no_key">"Legg til en Gemini-nøkkel for å slå på forslag for denne profilen."</string>
+    <string name="music_gemini_picks_title">"Valgt av Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Forslag ut fra det denne profilen lytter til"</string>
+    <string name="music_gemini_albums_title">"Albumvalg fra Gemini"</string>
 </resources>

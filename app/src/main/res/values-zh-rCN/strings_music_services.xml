@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music 繁忙；等待 20 秒。"</string>
     <string name="music_youtube_music_limited">"YouTube Music 暂时限制了请求。请等几分钟后再次同步。已添加的曲目不受影响。"</string>
     <string name="music_spotify_syncing">"正在同步 Spotify…"</string>
+    <string name="music_gemini_title">"Gemini 建议"</string>
+    <string name="music_gemini_subtitle">"使用你自己的 Gemini 密钥获取专辑和曲目建议。Gemini 从不选择播放来源。"</string>
+    <string name="music_gemini_key">"Gemini API 密钥"</string>
+    <string name="music_gemini_key_placeholder">"粘贴你的 Gemini API 密钥"</string>
+    <string name="music_gemini_save">"保存密钥"</string>
+    <string name="music_gemini_replace">"更换密钥"</string>
+    <string name="music_gemini_remove">"移除密钥"</string>
+    <string name="music_gemini_cancel">"取消"</string>
+    <string name="music_gemini_generate">"生成建议"</string>
+    <string name="music_gemini_generating">"正在询问 Gemini…"</string>
+    <string name="music_gemini_clear">"清除建议"</string>
+    <string name="music_gemini_model">"模型"</string>
+    <string name="music_gemini_share_title">"发送给 Gemini 的口味"</string>
+    <string name="music_gemini_top_artists">"热门艺人"</string>
+    <string name="music_gemini_liked">"喜欢的歌曲"</string>
+    <string name="music_gemini_recents">"最近播放"</string>
+    <string name="music_gemini_playlists">"播放列表"</string>
+    <string name="music_gemini_note">"建议会与 YouTube Music 核对。播放仍优先使用你的扩展，然后是 YouTube。"</string>
+    <string name="music_gemini_no_key">"添加 Gemini 密钥可为此个人资料启用建议。"</string>
+    <string name="music_gemini_picks_title">"由 Gemini 挑选"</string>
+    <string name="music_gemini_picks_subtitle">"根据此个人资料的收听习惯生成的建议"</string>
+    <string name="music_gemini_albums_title">"Gemini 精选专辑"</string>
 </resources>

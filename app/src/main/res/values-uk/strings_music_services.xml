@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music зайнятий; чекаємо 20 секунд."</string>
     <string name="music_youtube_music_limited">"YouTube Music тимчасово обмежує запити. Зачекайте кілька хвилин і синхронізуйте знову. Додані треки збережені."</string>
     <string name="music_spotify_syncing">"Синхронізація Spotify…"</string>
+    <string name="music_gemini_title">"Поради Gemini"</string>
+    <string name="music_gemini_subtitle">"Використовуйте власний ключ Gemini для порад альбомів і треків. Gemini ніколи не вибирає джерело відтворення."</string>
+    <string name="music_gemini_key">"Ключ API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Вставте свій ключ API Gemini"</string>
+    <string name="music_gemini_save">"Зберегти ключ"</string>
+    <string name="music_gemini_replace">"Замінити ключ"</string>
+    <string name="music_gemini_remove">"Вилучити ключ"</string>
+    <string name="music_gemini_cancel">"Скасувати"</string>
+    <string name="music_gemini_generate">"Створити поради"</string>
+    <string name="music_gemini_generating">"Запит до Gemini…"</string>
+    <string name="music_gemini_clear">"Очистити поради"</string>
+    <string name="music_gemini_model">"Модель"</string>
+    <string name="music_gemini_share_title">"Смак, надісланий Gemini"</string>
+    <string name="music_gemini_top_artists">"Топ виконавців"</string>
+    <string name="music_gemini_liked">"Вподобані пісні"</string>
+    <string name="music_gemini_recents">"Нещодавно відтворені"</string>
+    <string name="music_gemini_playlists">"Плейлисти"</string>
+    <string name="music_gemini_note">"Поради перевіряються в YouTube Music. Відтворення, як і раніше, спершу використовує ваші адони, потім YouTube."</string>
+    <string name="music_gemini_no_key">"Додайте ключ Gemini, щоб увімкнути поради для цього профілю."</string>
+    <string name="music_gemini_picks_title">"Вибрано Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Поради за прослуховуваннями цього профілю"</string>
+    <string name="music_gemini_albums_title">"Альбоми від Gemini"</string>
 </resources>

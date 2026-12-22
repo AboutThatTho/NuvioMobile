@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"A YouTube Music foglalt; 20 másodperc várakozás."</string>
     <string name="music_youtube_music_limited">"A YouTube Music átmenetileg korlátozza a kéréseket. Várj pár percet, majd szinkronizálj újra. A már hozzáadott számok megmaradnak."</string>
     <string name="music_spotify_syncing">"Spotify szinkronizálása…"</string>
+    <string name="music_gemini_title">"Gemini-javaslatok"</string>
+    <string name="music_gemini_subtitle">"Használd a saját Gemini-kulcsodat album- és számjavaslatokhoz. A Gemini sosem választja meg a lejátszás forrását."</string>
+    <string name="music_gemini_key">"Gemini API-kulcs"</string>
+    <string name="music_gemini_key_placeholder">"Illeszd be a Gemini API-kulcsodat"</string>
+    <string name="music_gemini_save">"Kulcs mentése"</string>
+    <string name="music_gemini_replace">"Kulcs cseréje"</string>
+    <string name="music_gemini_remove">"Kulcs eltávolítása"</string>
+    <string name="music_gemini_cancel">"Mégse"</string>
+    <string name="music_gemini_generate">"Javaslatok készítése"</string>
+    <string name="music_gemini_generating">"A Gemini kérdezése…"</string>
+    <string name="music_gemini_clear">"Javaslatok törlése"</string>
+    <string name="music_gemini_model">"Modell"</string>
+    <string name="music_gemini_share_title">"A Gemininek küldött ízlés"</string>
+    <string name="music_gemini_top_artists">"Kedvenc előadók"</string>
+    <string name="music_gemini_liked">"Kedvelt számok"</string>
+    <string name="music_gemini_recents">"Legutóbb játszott"</string>
+    <string name="music_gemini_playlists">"Lejátszási listák"</string>
+    <string name="music_gemini_note">"A javaslatokat a YouTube Musicban ellenőrizzük. A lejátszás továbbra is előbb a kiegészítőidet, aztán a YouTube-ot használja."</string>
+    <string name="music_gemini_no_key">"Adj hozzá Gemini-kulcsot a javaslatokhoz ennél a profilnál."</string>
+    <string name="music_gemini_picks_title">"A Gemini választása"</string>
+    <string name="music_gemini_picks_subtitle">"Javaslatok a profil hallgatásai alapján"</string>
+    <string name="music_gemini_albums_title">"A Gemini albumválogatása"</string>
 </resources>

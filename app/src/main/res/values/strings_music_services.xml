@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music is busy; waiting 20 seconds."</string>
     <string name="music_youtube_music_limited">"YouTube Music is temporarily limiting requests. Wait a few minutes, then sync again. The tracks already added are safe."</string>
     <string name="music_spotify_syncing">"Syncing Spotify…"</string>
+    <string name="music_gemini_title">"Gemini suggestions"</string>
+    <string name="music_gemini_subtitle">"Use your own Gemini key for album and track suggestions. Gemini never chooses the playback source."</string>
+    <string name="music_gemini_key">"Gemini API key"</string>
+    <string name="music_gemini_key_placeholder">"Paste your Gemini API key"</string>
+    <string name="music_gemini_save">"Save key"</string>
+    <string name="music_gemini_replace">"Replace key"</string>
+    <string name="music_gemini_remove">"Remove key"</string>
+    <string name="music_gemini_cancel">"Cancel"</string>
+    <string name="music_gemini_generate">"Generate suggestions"</string>
+    <string name="music_gemini_generating">"Asking Gemini…"</string>
+    <string name="music_gemini_clear">"Clear suggestions"</string>
+    <string name="music_gemini_model">"Model"</string>
+    <string name="music_gemini_share_title">"Taste sent to Gemini"</string>
+    <string name="music_gemini_top_artists">"Top artists"</string>
+    <string name="music_gemini_liked">"Liked songs"</string>
+    <string name="music_gemini_recents">"Recently played"</string>
+    <string name="music_gemini_playlists">"Playlists"</string>
+    <string name="music_gemini_note">"Suggestions are verified against YouTube Music. Playback still uses your add-ons first, then YouTube."</string>
+    <string name="music_gemini_no_key">"Add a Gemini key to enable suggestions for this profile."</string>
+    <string name="music_gemini_picks_title">"Picked by Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Suggestions shaped by this profile's listening"</string>
+    <string name="music_gemini_albums_title">"Gemini album picks"</string>
 </resources>

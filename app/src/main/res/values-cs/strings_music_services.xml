@@ -35,4 +35,26 @@
     <string name="music_youtube_music_busy">"YouTube Music je vytížený; čeká se 20 sekund."</string>
     <string name="music_youtube_music_limited">"YouTube Music dočasně omezuje požadavky. Počkejte několik minut a synchronizujte znovu. Už přidané skladby jsou v bezpečí."</string>
     <string name="music_spotify_syncing">"Synchronizace Spotify…"</string>
+    <string name="music_gemini_title">"Návrhy Gemini"</string>
+    <string name="music_gemini_subtitle">"Použijte vlastní klíč Gemini pro návrhy alb a skladeb. Gemini nikdy nevybírá zdroj přehrávání."</string>
+    <string name="music_gemini_key">"Klíč API Gemini"</string>
+    <string name="music_gemini_key_placeholder">"Vložte svůj klíč API Gemini"</string>
+    <string name="music_gemini_save">"Uložit klíč"</string>
+    <string name="music_gemini_replace">"Nahradit klíč"</string>
+    <string name="music_gemini_remove">"Odebrat klíč"</string>
+    <string name="music_gemini_cancel">"Zrušit"</string>
+    <string name="music_gemini_generate">"Vytvořit návrhy"</string>
+    <string name="music_gemini_generating">"Dotazování Gemini…"</string>
+    <string name="music_gemini_clear">"Vymazat návrhy"</string>
+    <string name="music_gemini_model">"Model"</string>
+    <string name="music_gemini_share_title">"Vkus odeslaný Gemini"</string>
+    <string name="music_gemini_top_artists">"Top interpreti"</string>
+    <string name="music_gemini_liked">"Oblíbené skladby"</string>
+    <string name="music_gemini_recents">"Nedávno přehrané"</string>
+    <string name="music_gemini_playlists">"Playlisty"</string>
+    <string name="music_gemini_note">"Návrhy se ověřují v YouTube Music. Přehrávání dál používá nejdřív vaše doplňky, pak YouTube."</string>
+    <string name="music_gemini_no_key">"Přidejte klíč Gemini a zapněte návrhy pro tento profil."</string>
+    <string name="music_gemini_picks_title">"Vybralo Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Návrhy podle toho, co tento profil poslouchá"</string>
+    <string name="music_gemini_albums_title">"Alba vybraná Gemini"</string>
 </resources>
