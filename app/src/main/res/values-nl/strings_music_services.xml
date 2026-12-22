@@ -35,26 +35,4 @@
     <string name="music_youtube_music_busy">"YouTube Music is bezet; wacht 20 seconden."</string>
     <string name="music_youtube_music_limited">"YouTube Music beperkt tijdelijk de verzoeken. Wacht een paar minuten en synchroniseer opnieuw. De reeds toegevoegde nummers zijn veilig."</string>
     <string name="music_spotify_syncing">"Spotify synchroniseren..."</string>
-    <string name="music_gemini_title">"Suggesties van Gemini"</string>
-    <string name="music_gemini_subtitle">"Gebruik je eigen Gemini-sleutel voor suggesties van albums en nummers. Gemini kiest nooit de afspeelbron."</string>
-    <string name="music_gemini_key">"Gemini-API-sleutel"</string>
-    <string name="music_gemini_key_placeholder">"Plak je Gemini-API-sleutel"</string>
-    <string name="music_gemini_save">"Sleutel opslaan"</string>
-    <string name="music_gemini_replace">"Sleutel vervangen"</string>
-    <string name="music_gemini_remove">"Sleutel verwijderen"</string>
-    <string name="music_gemini_cancel">"Annuleren"</string>
-    <string name="music_gemini_generate">"Suggesties maken"</string>
-    <string name="music_gemini_generating">"Gemini vragen…"</string>
-    <string name="music_gemini_clear">"Suggesties wissen"</string>
-    <string name="music_gemini_model">"Model"</string>
-    <string name="music_gemini_share_title">"Smaak die naar Gemini is gestuurd"</string>
-    <string name="music_gemini_top_artists">"Topartiesten"</string>
-    <string name="music_gemini_liked">"Nummers die je leuk vindt"</string>
-    <string name="music_gemini_recents">"Onlangs afgespeeld"</string>
-    <string name="music_gemini_playlists">"Afspeellijsten"</string>
-    <string name="music_gemini_note">"Suggesties worden gecontroleerd met YouTube Music. Afspelen gebruikt nog steeds eerst je add-ons en dan YouTube."</string>
-    <string name="music_gemini_no_key">"Voeg een Gemini-sleutel toe om suggesties voor dit profiel aan te zetten."</string>
-    <string name="music_gemini_picks_title">"Gekozen door Gemini"</string>
-    <string name="music_gemini_picks_subtitle">"Suggesties op basis van wat dit profiel luistert"</string>
-    <string name="music_gemini_albums_title">"Albumkeuzes van Gemini"</string>
 </resources>

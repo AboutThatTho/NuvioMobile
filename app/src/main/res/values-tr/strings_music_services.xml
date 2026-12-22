@@ -35,26 +35,4 @@
     <string name="music_youtube_music_busy">"YouTube Music meşgul; 20 saniye bekliyor."</string>
     <string name="music_youtube_music_limited">"YouTube Music istekleri geçici olarak sınırlıyor. Birkaç dakika bekleyin, ardından tekrar senkronize edin. Halihazırda eklenmiş olan parçalar güvenlidir."</string>
     <string name="music_spotify_syncing">"Spotify senkronize ediliyor..."</string>
-    <string name="music_gemini_title">"Gemini önerileri"</string>
-    <string name="music_gemini_subtitle">"Albüm ve parça önerileri için kendi Gemini anahtarını kullan. Gemini oynatma kaynağını asla seçmez."</string>
-    <string name="music_gemini_key">"Gemini API anahtarı"</string>
-    <string name="music_gemini_key_placeholder">"Gemini API anahtarını yapıştır"</string>
-    <string name="music_gemini_save">"Anahtarı kaydet"</string>
-    <string name="music_gemini_replace">"Anahtarı değiştir"</string>
-    <string name="music_gemini_remove">"Anahtarı kaldır"</string>
-    <string name="music_gemini_cancel">"İptal"</string>
-    <string name="music_gemini_generate">"Öneri oluştur"</string>
-    <string name="music_gemini_generating">"Gemini\'ye soruluyor…"</string>
-    <string name="music_gemini_clear">"Önerileri temizle"</string>
-    <string name="music_gemini_model">"Model"</string>
-    <string name="music_gemini_share_title">"Gemini\'ye gönderilen zevk"</string>
-    <string name="music_gemini_top_artists">"Favori sanatçılar"</string>
-    <string name="music_gemini_liked">"Beğenilen şarkılar"</string>
-    <string name="music_gemini_recents">"Son çalınanlar"</string>
-    <string name="music_gemini_playlists">"Oynatma listeleri"</string>
-    <string name="music_gemini_note">"Öneriler YouTube Music ile doğrulanır. Oynatma yine önce eklentilerini, sonra YouTube\'u kullanır."</string>
-    <string name="music_gemini_no_key">"Bu profil için önerileri açmak üzere bir Gemini anahtarı ekle."</string>
-    <string name="music_gemini_picks_title">"Gemini seçti"</string>
-    <string name="music_gemini_picks_subtitle">"Bu profilin dinlediklerine göre öneriler"</string>
-    <string name="music_gemini_albums_title">"Gemini albüm seçimleri"</string>
 </resources>
