@@ -4149,4 +4149,9 @@
     <string name="setup_adb_network">Nätverksfelsökning (äldre tv-apparater, många Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanaler skapade av raderna på startsidan, samlingsmappar och bibliotekslistor: de spelar en titel efter en annan, som direktsänd tv</string>
     <string name="discover_loading">Laddar...</string>
+    <string name="home_poster_dialog_subtitle">Åtgärder för titeln</string>
+    <string name="trakt_unaired_hidden">Dold</string>
+    <string name="profile_pin_unlock_action">Lås upp</string>
+    <string name="subtitle_on">På</string>
+    <string name="livetv_guide_filter_unknown_help">Slå på Ta med okända språk i kanalfiltren för att visa strömmar utan språkmärkning.</string>
 </resources>

@@ -293,4 +293,5 @@
     <string name="onetube_skip_prompt">"Spring %1$s over?"</string>
     <string name="onetube_press_ok">"Tryk OK"</string>
     <string name="onetube_settings_video_format">"Codec"</string>
+    <string name="onetube_label_background_audio">Afspil lyd i baggrunden</string>
 </resources>

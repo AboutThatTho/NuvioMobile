@@ -293,4 +293,5 @@
     <string name="onetube_results_for">"Resultater for \"%1$s\""</string>
     <string name="onetube_skip_prompt">"Hoppe over %1$s?"</string>
     <string name="onetube_press_ok">"Trykk OK"</string>
+    <string name="onetube_label_background_audio">Spill av lyd i bakgrunnen</string>
 </resources>

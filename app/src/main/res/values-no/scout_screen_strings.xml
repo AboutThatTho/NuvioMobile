@@ -186,4 +186,9 @@
     <string name="scout_country_setting">Vis landet mitt i «Oppdagelse»</string>
     <string name="scout_country_setting_sub">En topp 10 å strømme, hva som går på kino og hva som lages i landet Android TV-en din er satt til</string>
     <string name="licenses_attributions_justwatch_body">Data om strømmetilgjengelighet fra JustWatch.</string>
+    <string name="scout_country_change">Bytt land</string>
+    <string name="scout_country_choose">Velg et land</string>
+    <string name="scout_country_this_tv">Denne TV-en</string>
+    <string name="scout_country_empty">Ingenting å vise for %1$s akkurat nå</string>
+    <string name="scout_country_empty_sub">Prøv igjen senere, eller bytt land.</string>
 </resources>

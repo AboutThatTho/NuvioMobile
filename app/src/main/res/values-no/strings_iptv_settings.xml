@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">Gjør til hoved</string>
     <string name="iptv_settings_detailed_guide_rows">Detaljerte rader</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Vis kamper over feednavn og kanalnumre. Marker en lang tittel for å rulle den.</string>
+    <string name="iptv_settings_modern_motion_smooth">Jevn</string>
+    <string name="iptv_settings_modern_motion_light">Lett</string>
+    <string name="iptv_settings_modern_motion_off">Av</string>
+    <string name="iptv_settings_modern_full_bar">Infolinje i fullskjerm</string>
+    <string name="iptv_settings_modern_full_bar_summary">Ton: tones inn og ut over bildet. Panel: et avrundet felt. Full bredde: en linje over hele skjermen.</string>
+    <string name="iptv_settings_modern_bar_fade">Ton</string>
+    <string name="iptv_settings_modern_bar_panel">Panel</string>
+    <string name="iptv_settings_modern_bar_full">Full bredde</string>
+    <string name="iptv_settings_modern_flags">Landflagg på kategorier</string>
+    <string name="iptv_settings_modern_flags_summary">Vis et flagg foran hver kanalkategori som nevner et land.</string>
+    <string name="iptv_settings_sports_only">Kun i sportshuben</string>
+    <string name="iptv_settings_sports_only_value">Kun i sportshuben: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Skjul disse kanalene i direkte-TV. Sportshuben kan fortsatt finne og spille dem.</string>
 </resources>

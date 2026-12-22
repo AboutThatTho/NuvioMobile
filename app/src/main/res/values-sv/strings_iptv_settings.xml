@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">Gör till huvud</string>
     <string name="iptv_settings_detailed_guide_rows">Detaljerade rader</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Visar matcher ovanför flödesnamn och kanalnummer. Markera en lång titel för att rulla den.</string>
+    <string name="iptv_settings_modern_motion_smooth">Mjuk</string>
+    <string name="iptv_settings_modern_motion_light">Lätt</string>
+    <string name="iptv_settings_modern_motion_off">Av</string>
+    <string name="iptv_settings_modern_full_bar">Infofält i helskärm</string>
+    <string name="iptv_settings_modern_full_bar_summary">Tona: tonar in och ut över bilden. Panel: en rundad ruta. Full bredd: ett fält över hela skärmen.</string>
+    <string name="iptv_settings_modern_bar_fade">Tona</string>
+    <string name="iptv_settings_modern_bar_panel">Panel</string>
+    <string name="iptv_settings_modern_bar_full">Full bredd</string>
+    <string name="iptv_settings_modern_flags">Landsflaggor på kategorier</string>
+    <string name="iptv_settings_modern_flags_summary">Visa en flagga före varje kanalkategori som nämner ett land.</string>
+    <string name="iptv_settings_sports_only">Endast i sporthubben</string>
+    <string name="iptv_settings_sports_only_value">Endast i sporthubben: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Dölj kanalerna i live-tv. Sporthubben kan fortfarande hitta och spela dem.</string>
 </resources>
