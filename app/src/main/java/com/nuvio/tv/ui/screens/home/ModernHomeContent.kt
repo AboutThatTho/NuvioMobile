@@ -809,10 +809,11 @@ fun ModernHomeContent(
             val posterCardCornerRadius = remember(uiState.posterCardCornerRadiusDp) { uiState.posterCardCornerRadiusDp.dp }
             val rowHorizontalPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Narrower on a phone
 
+            val phoneCatalogsLate = rememberPhoneCatalogsLate()
             val activeCarouselItemState = remember(carouselRows, rowByKey) {
                 derivedStateOf {
                     val activeKey = activeRowKey.value
-                    val phoneHeroRow = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } else null // The phone's hero is static: the first catalog row
+                    val phoneHeroRow = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) pickPhoneHeroRow(carouselRows.list, phoneCatalogsLate.value) else null // The phone's hero is static: the first catalog row
                     val row = if (phoneHeroRow != null) phoneHeroRow else if (activeKey == null) null
                     else rowByKey[activeKey]
                     
@@ -1334,9 +1335,9 @@ fun ModernHomeContent(
             )
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !phoneNoHero) { // View Details and the page dots, phone only
-                val heroRow = carouselRows.list.firstOrNull { r -> r.items.list.firstOrNull()?.payload is ModernPayload.Catalog } ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
-                val heroItem = heroRow?.items?.list?.getOrNull(phoneHeroIdx)
-                phoneHeroCount = minOf(heroRow?.items?.list?.size ?: 0, 6)
+                val heroRow = pickPhoneHeroRow(carouselRows.list, phoneCatalogsLate.value) ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
+                val heroItem = heroRow?.items?.list?.getOrNull(phoneHeroIdx.coerceAtMost(heroRow.items.size - 1))?.takeIf { it.title.isNotBlank() } // Not a row still loading
+                phoneHeroCount = if (heroRow == null || heroRow.isLoading && heroItem == null) 0 else minOf(heroRow.items.list.size, 6)
                 LaunchedEffect(phoneHeroIdx, phoneHeroCount) { // The phone's hero moves on by itself, like Nuvio's (a swipe restarts the wait)
                     if (phoneHeroCount > 1) {
                         kotlinx.coroutines.delay(5_000L)

@@ -52,6 +52,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -319,7 +320,7 @@ private fun LiveTvHomeRowContent(
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .semantics { contentDescription = catcherLabel }
+            .semantics { if (com.nuvio.tv.mobile.MobileMode.phoneDevice) hideFromAccessibility() else contentDescription = catcherLabel } // Remote only: an empty stop for TalkBack on a phone
             .focusRequester(catcherRequester)
             .focusProperties { canFocus = !open && !(bannerShown && rowHasFocus) }
             .onFocusChanged {

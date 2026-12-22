@@ -540,7 +540,7 @@ internal fun SportsHub(
                 onQuickWatch = onQuickWatch,
                 onPick = onPick
             )
-            LiveText(
+            if (status == null || !com.nuvio.tv.mobile.MobileMode.phoneDevice) LiveText( // On a phone both would sit on one line
                 sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
                     else if (videoOn) R.string.sportsui_hint_row_window else R.string.sportsui_hint_row),
                 color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
@@ -599,7 +599,7 @@ internal fun SportsHub(
             list(Modifier.weight(1f))
         }
     }
-    LiveText(
+    if (status == null || !com.nuvio.tv.mobile.MobileMode.phoneDevice) LiveText( // On a phone both would sit on one line
         sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
             else if (videoOn) R.string.sportsui_hint_window else R.string.sportsui_hint_watch),
         color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
