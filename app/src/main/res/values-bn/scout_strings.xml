@@ -61,7 +61,7 @@
     <string name="scout_slice_tears">কান্না-জাগানো</string>
     <string name="scout_slice_slow">ধীরে জমে</string>
     <string name="scout_slice_weird">অদ্ভুত ও চমৎকার</string>
-    <string name="scout_slice_decade">%1$s</string>
+    <string name="scout_slice_decade">%1$s-এর দশক</string>
     <string name="scout_slice_under_90">৯০ মিনিটের কম</string>
     <string name="scout_slice_under_120">২ ঘণ্টার কম</string>
     <string name="scout_slice_long_film">লম্বা সিনেমা</string>

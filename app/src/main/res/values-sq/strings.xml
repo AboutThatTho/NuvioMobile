@@ -3317,4 +3317,9 @@
     <string name="setup_adb_network">Korrigjim përmes rrjetit (televizorë më të vjetër, shumë Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanale të krijuara nga rreshtat e Kreut, dosjet e koleksioneve dhe listat e bibliotekës: luajnë një titull pas tjetrit, si TV drejtpërdrejt</string>
     <string name="discover_loading">Duke ngarkuar...</string>
+    <string name="home_poster_dialog_subtitle">Veprimet e titullit</string>
+    <string name="trakt_unaired_hidden">I fshehur</string>
+    <string name="profile_pin_unlock_action">Shkyç</string>
+    <string name="subtitle_on">Aktiv</string>
+    <string name="livetv_guide_filter_unknown_help">Aktivizo “Përfshi gjuhët e panjohura” te filtrat e kanaleve për të parë transmetimet pa etiketë gjuhe.</string>
 </resources>
