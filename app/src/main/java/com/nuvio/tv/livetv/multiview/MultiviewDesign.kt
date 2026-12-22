@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -184,7 +185,7 @@ internal fun MultiviewPane(
                 }
             }
             // The default focus indication darkens the video.
-            .clickable(interactionSource = null, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = null, indication = null, onClick = onClick)
     ) {
         if (pane.player != null) {
             // Panes are drawn like the rest of the screen, which shows a picture on every box (some
@@ -336,7 +337,7 @@ internal fun MultiviewLayoutButton(label: String, layout: MultiviewLayout, modif
     Row(
         modifier.onFocusChanged { focused = it.isFocused }
             .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,

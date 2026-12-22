@@ -36,6 +36,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.sports.TeamInfo
 import com.nuvio.tv.livetv.sports.TeamLogo
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * The text part of Home's hero for a highlighted Live TV or Sports card, in place of the
@@ -72,7 +73,8 @@ internal fun LiveHeroTitle(hero: LiveHero, modifier: Modifier = Modifier) {
                 Text(
                     hero.title,
                     style = type.headlineLarge,
-                    color = colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis
+                    color = colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.spokenHeading()
                 )
             }
 

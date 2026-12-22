@@ -57,6 +57,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -77,6 +78,8 @@ import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.ui.LONG_PRESS_MS
+import com.nuvio.tv.livetv.ui.spokenCursor
+import com.nuvio.tv.livetv.ui.spokenFold
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -703,6 +706,18 @@ internal fun MultiviewChannelPicker(
                         }
                         .onFocusChanged { hasFocus = it.hasFocus }
                         .focusRequester(listFocus)
+                        .spokenCursor(when {
+                            sportsMode && optionsGame != null -> listOf(stringResource(if (optionIndex == 0) R.string.iptv_multiview_change_stream else R.string.iptv_multiview_view_in_sports_hub))
+                            sportsMode && streamsGame != null -> listOf(streams.getOrNull(streamIndex)?.channel?.name)
+                            sportsMode -> (items.getOrNull(gameAt.getOrNull(gameCursor) ?: -1) as? PanelItem.Game)?.game?.let { listOf(it.event.title, it.channels.firstOrNull()?.channel?.name) }.orEmpty()
+                            searching -> results.getOrNull(searchIndex)?.let { listOf(it.title, shows[it.key]?.title) }.orEmpty()
+                            else -> when (val on = tree.getOrNull(index)) {
+                                is TreeItem.Head -> listOf(on.name, stringResource(if (on.collapsed) R.string.iptv_multiview_folded else R.string.iptv_multiview_open))
+                                is TreeItem.Group -> listOf(on.title, stringResource(if (on.isOpen) R.string.iptv_multiview_open else R.string.iptv_multiview_folded))
+                                is TreeItem.Channel -> listOf(on.option.title, shows[on.option.key]?.title)
+                                null -> emptyList()
+                            }
+                        })
                         .focusable()
                 ) {
                     when {
@@ -831,7 +846,7 @@ private fun PickerHeadRow(name: String, count: Int, collapsed: Boolean, selected
     Row(
         Modifier.fillMaxWidth().height(40.dp).padding(horizontal = 8.dp, vertical = 2.dp)
             .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
-            .clickable(onClick = onClick).padding(horizontal = 10.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -853,7 +868,7 @@ private fun PickerOptionRow(title: String, subtitle: String, selected: Boolean, 
     Column(
         Modifier.fillMaxWidth().height(58.dp).padding(horizontal = 8.dp, vertical = 3.dp)
             .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
-            .clickable(onClick = onClick).padding(horizontal = 14.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         LiveText(title, color = colors.text, size = LiveType.Title, weight = FontWeight.SemiBold)
@@ -875,7 +890,7 @@ private fun PickerStreamRow(
     Row(
         Modifier.fillMaxWidth().height(58.dp).padding(horizontal = 8.dp, vertical = 3.dp)
             .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
-            .clickable(onClick = onClick).padding(horizontal = 10.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -912,7 +927,7 @@ private fun PickerChannelRow(
     Row(
         Modifier.fillMaxWidth().height(62.dp).padding(start = 8.dp + indent, end = 8.dp, top = 3.dp, bottom = 3.dp)
             .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
-            .clickable(onClick = onClick).padding(horizontal = 8.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LiveText(option.number.toString(), modifier = Modifier.width(34.dp), align = TextAlign.End,
@@ -942,7 +957,8 @@ private fun PickerGroupRow(title: String, count: Int, isOpen: Boolean, selected:
     Row(
         Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp, vertical = 2.dp)
             .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
-            .clickable(onClick = onClick).padding(horizontal = 12.dp),
+            .spokenFold(isOpen)
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -1021,6 +1037,10 @@ internal fun MultiviewLayoutPicker(
                         }
                         .onFocusChanged { hasFocus = it.hasFocus }
                         .focusRequester(focus)
+                        .spokenCursor(
+                            stringResource(MULTIVIEW_LAYOUT_CHOICES[index].title), stringResource(MULTIVIEW_LAYOUT_CHOICES[index].subtitle),
+                            stringResource(R.string.cd_current).takeIf { MULTIVIEW_LAYOUT_CHOICES[index].layout == current }
+                        )
                         .focusable()
                 ) {
                     LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 4.dp)) {
@@ -1030,7 +1050,7 @@ internal fun MultiviewLayoutPicker(
                             Row(
                                 Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 8.dp, vertical = 3.dp)
                                     .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
-                                    .clickable {
+                                    .clickable(role = Role.Button) {
                                         onPick(choice.layout)
                                         onClose()
                                     }

@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -58,10 +59,11 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /**
- * The guide's ⚙: the same glass panel as the play bar's, with the switches for how the top of
+ * The guide's ⚙: the same panel as the play bar's, with the switches for how the top of
  * the guide looks. Sits at the top right so you can see the guide change as you flip them.
  */
 @Composable
@@ -89,8 +91,7 @@ internal fun GuideGearPanel(
         }
     }
 
-    // On a phone a tap beside the panel closes it, and upright it has a solid back: the list showed through its text.
-    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    // On a phone a tap beside the panel closes it. Its back is solid: the guide showed through its text.
     Box(Modifier.fillMaxSize().mobileTap(onDismiss, onLongPress = {})) {
         Column(
             Modifier
@@ -114,12 +115,12 @@ internal fun GuideGearPanel(
                     if (e.type == KeyEventType.KeyDown) focusManager.moveFocus(dir)
                     true
                 }
-                .then(if (upright) Modifier.background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(20.dp)) else Modifier)
+                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(20.dp))
                 .glass(glassColor("darker"), RoundedCornerShape(20.dp))
                 .padding(12.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
-                LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.spokenHeading().weight(1f))
                 LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
             }
             Spacer(Modifier.height(6.dp))
@@ -134,7 +135,7 @@ internal fun GuideGearPanel(
             @Composable
             fun heading(text: String) = LiveText(
                 text.uppercase(), size = LiveType.Tiny, weight = FontWeight.Bold, color = LiveLook.OnImage.copy(alpha = 0.5f),
-                modifier = Modifier.padding(start = 10.dp, top = 8.dp, bottom = 2.dp)
+                modifier = Modifier.spokenHeading().padding(start = 10.dp, top = 8.dp, bottom = 2.dp)
             )
             // The options scroll inside 360dp; a row cut at the bottom edge looked misaligned (Dec 13), so the
             // content fades out there while more of it is below.
@@ -263,6 +264,7 @@ internal fun GuideGearButton(modifier: Modifier = Modifier, onOpen: () -> Unit, 
                 } else false
             }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onOpen
@@ -299,6 +301,7 @@ internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> U
                 } else false
             }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null, onClick = { GuideHeaderReturn.mark(GuideHeaderReturn.MULTIVIEW); onOpen() }
             ),
@@ -361,6 +364,7 @@ internal fun GuideRecordingsButton(modifier: Modifier = Modifier, onOpen: () -> 
                 } else false
             }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = { GuideHeaderReturn.mark(GuideHeaderReturn.RECORDINGS); onOpen() }

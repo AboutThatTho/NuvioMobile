@@ -45,6 +45,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -55,6 +56,7 @@ import com.nuvio.tv.livetv.model.descriptionText
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.text.style.TextOverflow
 
@@ -118,7 +120,7 @@ internal fun GuideHeader(
             modifier = Modifier.fillMaxWidth().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = 24.dp, top = 8.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            LiveText(stringResource(R.string.iptv_guide_live_tv), size = LiveType.Title, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            LiveText(stringResource(R.string.iptv_guide_live_tv), size = LiveType.Title, weight = FontWeight.Bold, modifier = Modifier.spokenHeading().weight(1f))
             status?.let { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body) }
             Spacer(Modifier.width(16.dp))
             if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // No multiview on a phone
@@ -309,7 +311,7 @@ internal fun GuideHeader(
                     else -> null
                 }
                 overlay?.let {
-                    LiveText(it, modifier = Modifier.align(Alignment.Center), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                    PreviewHint(it, Modifier.align(Alignment.Center))
                 }
                 playbackError?.let {
                     PlayerStatusMessage(stringResource(R.string.iptv_gx_reconnecting), it, modifier = Modifier.align(Alignment.Center), compact = true)
@@ -400,7 +402,7 @@ internal fun GuideRow(
             .height(rowHeight)
             .padding(vertical = 2.dp)
             .graphicsLayer { alpha = if (visible == false) 0.45f else 1f }
-            .then(if (onToggleVisibility != null) Modifier.clickable(onClick = onToggleVisibility) else Modifier)
+            .then(if (onToggleVisibility != null) Modifier.clickable(role = Role.Button, onClick = onToggleVisibility) else Modifier)
     ) {
         // Channel cell
         // The channel cell is never highlighted; the program under the cursor is.
@@ -492,7 +494,7 @@ internal fun GuideRow(
             if (isFavorite && !reorderMode && !moving) {
                 Icon(
                     imageVector = Icons.Default.Star,
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.iptv_calendar_pick_favorite),
                     tint = NuvioTheme.colors.Rating,
                     modifier = Modifier.size(gdp(14f))
                 )
@@ -805,6 +807,19 @@ private fun ProgramBlock(
     }
 }
 
+/** The empty preview's words. The guide draws them over this spot too, so both use this and wrap alike. */
+@Composable
+internal fun PreviewHint(text: String, modifier: Modifier = Modifier) {
+    LiveText(
+        text,
+        modifier = modifier.padding(horizontal = 16.dp),
+        color = NuvioTheme.colors.TextSecondary,
+        size = LiveType.Body,
+        maxLines = 3,
+        align = TextAlign.Center
+    )
+}
+
 @Composable
 internal fun EmptyGuideMessage(title: String, body: String?, action: String?) {
     Column(
@@ -812,10 +827,10 @@ internal fun EmptyGuideMessage(title: String, body: String?, action: String?) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        LiveText(title, size = LiveType.Large, weight = FontWeight.SemiBold)
+        LiveText(title, size = LiveType.Large, weight = FontWeight.SemiBold, maxLines = 2, align = TextAlign.Center)
         body?.let {
             Spacer(Modifier.height(8.dp))
-            LiveText(it, color = NuvioTheme.colors.TextSecondary, maxLines = 3)
+            LiveText(it, color = NuvioTheme.colors.TextSecondary, maxLines = 3, align = TextAlign.Center)
         }
         if (action != null) {
             Spacer(Modifier.height(18.dp))

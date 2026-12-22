@@ -422,7 +422,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsPageWash.kt`: SportsPageWash, drawTeamWash()
 - `SportsPressGuard.kt`: swallowPressFromBefore()
 - `SportsRepositoryEvents.kt`: guideEvents(), publishGuide(), selectedListingContext(), selectedFixtureEvents(), reminderEvents(), matchingInputEvents(), restFingerprint(), plainEvents(), timed(), sameShowShifted(), +5
-- `SportsRepositoryFetch.kt`: updateTsdb(), applyTsdbIndex(), fetchScoreboard(), fetchViaSharedCache(), fetchWeekViaSharedCache(), describe(), coroutineScopeFetch(), updateTeamColors(), updateTv(), teamPlayers(), +11
+- `SportsRepositoryFetch.kt`: updateTsdb(), applyTsdbIndex(), fetchScoreboard(), fetchViaSharedCache(), fetchWeekViaSharedCache(), plainReason(), EMPTY_BRACKETS, describe(), coroutineScopeFetch(), updateTeamColors(), +13
 - `SportsRepositoryGames.kt`: openGame(), findChannelsNow(), findOnce(), vodFresh(), warmGame(), lookForVideos(), playableVideo(), lookInAddons(), closeGame(), nextChannelForGame(), +6
 - `SportsRepositoryLifecycle.kt`: awaitFirstRound(), followedGameOn(), setViewScope(), setViewing(), setForeground(), refreshNow(), allEspnLeagues(), followedLeagueIds(), isMine(), alertLeagueIds(), +5
 - `SportsRepositoryMatching.kt`: matchLoop(), kickMatch(), matchOrDefer(), watching(), videoBusy(), awaitVideoIdle(), awaitVideoIdleIfSmall(), awaitNotWatching(), saveMatches(), writeMatches(), +8
@@ -443,7 +443,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeCardSize.kt`: HomeCardSizeEntryPoint, rememberHomeWideCardSize(), homeWideCardSize()
 - `LiveTvGuideDialogs.kt`: ChannelContextMenu(), TextPrompt, GroupPickerDialog(), ActionMenuDialog(), GuideInfoPart, MenuHeader(), MenuItem(), ProgramInfoDialog(), SearchDialog(), GuideShowResults(), +2
 - `LiveTvGuideEpgPanel.kt`: EpgSidePanel(), epgTileColors(), EpgPanelButton(), epgClosestRow(), epgSearchSeed()
-- `LiveTvGuideGrid.kt`: channelColumnWidth(), channelNameScheduleLabel(), GuideHeader(), ProgressBar(), GuideRow(), ProgramArea(), EmptyGuideMessage()
+- `LiveTvGuideGrid.kt`: channelColumnWidth(), channelNameScheduleLabel(), GuideHeader(), ProgressBar(), GuideRow(), ProgramArea(), PreviewHint(), EmptyGuideMessage()
 - `LiveTvGuideGroups.kt`: GroupColumn(), groupListIndex()
 - `LiveTvGuideLogoPanel.kt`: LogoSidePanel()
 - `LiveTvGuidePhone.kt`: guidePhoneSwipe(), GuidePhoneGroupsButton()
@@ -891,7 +891,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/util
 
-- `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), spokenActions(), spokenMore(), spokenSlider(), spokenSliderTarget(), rememberSpokenPosition()
+- `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), rememberSpokenPosition()
 - `GridFocusRestorer.kt`: restoreGridFocus()
 - `ImeTeardownKeyBypass.kt`: ImeTeardownKeyBypass, imeTeardownKeyBypass()
 - `TryRequestFocus.kt`: tryRequestFocus()
@@ -958,7 +958,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeViewModelItems.kt`: toItems(), allowed(), toItem(), resolveBlocking(), lookup(), lookupById()
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
-- `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
+- `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
 - `YouTubeVoiceSearch.kt`: rememberYouTubeVoiceSearch()
 
 ## playstore/tv/core/launcher
@@ -3199,7 +3199,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EssentialPlaybackSettingsContent.kt`: EssentialPlaybackSettingsContent()
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
-- `HexColorDialog.kt`: HexColorDialog(), HexColorEditor()
+- `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
 - `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
 - `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutHomeContentSection(), LayoutSidebarSection()

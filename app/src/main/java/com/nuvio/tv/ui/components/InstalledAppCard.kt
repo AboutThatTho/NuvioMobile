@@ -50,6 +50,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -221,6 +222,7 @@ fun InstalledAppCard(
             overflow = TextOverflow.Ellipsis,
             textAlign = if (tileShape.usesIcon) TextAlign.Center else TextAlign.Start,
             modifier = Modifier
+                .then(if (image != null) Modifier.clearAndSetSemantics {} else Modifier) // The tile's picture says it; this is still here when it is not shown
                 .then(if (nameOverflows) Modifier.wrapContentWidth(unbounded = true).widthIn(max = 260.dp) else Modifier)
                 .padding(top = 8.dp, start = 2.dp, end = 2.dp)
                 .alpha(if (nameShown) 1f else 0f)

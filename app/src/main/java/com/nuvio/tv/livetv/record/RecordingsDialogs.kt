@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.livetv.record
 
-import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.plainProblem
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -83,11 +84,11 @@ internal fun RecordingInfoDialog(rec: LiveTvRecording, savedOn: String, playlist
         }))
         add(c.getString(R.string.iptv_recui_info_saved_on) to savedOn)
         if (rec.keepForever) add(c.getString(R.string.iptv_recui_info_kept) to c.getString(R.string.iptv_recui_kept_forever))
-        rec.problem?.let { add(c.getString(R.string.iptv_recui_info_note) to KnownText.of(c, it)) }
+        plainProblem(c, rec.problem)?.let { add(c.getString(R.string.iptv_recui_info_note) to it) }
         commercials?.let { add(commercialsTitle to it) }
     }
     com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(rec.title, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2)
+        LiveText(rec.title, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
         about?.let {
             Spacer(Modifier.height(8.dp))
             LiveText(it, size = LiveType.Body, color = NuvioTheme.colors.TextSecondary, maxLines = 6)

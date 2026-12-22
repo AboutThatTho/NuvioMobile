@@ -92,6 +92,7 @@ import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import kotlinx.coroutines.launch
 import java.util.Locale
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenHeading
 
 private data class EpisodeOverlayAction(
     val label: String,
@@ -512,7 +513,7 @@ internal fun EpisodeOptionsOverlay(
 
                     Text(
                         text = title,
-                        modifier = Modifier.align(title.contentTextDirection().toAbsoluteAlignment()),
+                        modifier = Modifier.spokenHeading().align(title.contentTextDirection().toAbsoluteAlignment()),
                         style = (if (isNoneStyle) MaterialTheme.typography.displayLarge else titleStyle)
                             .copy(textDirection = title.contentTextDirection()),
                         color = Color.White,

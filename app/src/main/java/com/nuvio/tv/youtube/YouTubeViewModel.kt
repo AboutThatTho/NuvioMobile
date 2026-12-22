@@ -221,6 +221,8 @@ class YouTubeViewModel @Inject constructor(
     internal val backStack = ArrayDeque<Page>()
     internal var currentGroup: MediaGroup? = null
     internal var loadJob: Job? = null
+    /** Loads the page being shown again, for its Try again; null after going back to an earlier page. */
+    internal var reloadPage: (() -> Unit)? = null
     /** When the feed last finished loading, used to refresh after the app has been away. */
     internal var lastFeedLoadedAt = 0L
     /** The nuTube page has asked for its feed (see ensureLoaded). */
@@ -311,6 +313,7 @@ class YouTubeViewModel @Inject constructor(
         val items: List<YtItem> = emptyList(),
         val loading: Boolean = false,
         val canLoadMore: Boolean = false,
+        val failed: Boolean = false,
         internal val group: MediaGroup? = null
     )
 

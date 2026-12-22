@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
@@ -130,7 +131,7 @@ fun EpisodeRatingsSection(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
                 color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp))
+                modifier = Modifier.spokenHeading().padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp))
             )
         }
 

@@ -59,6 +59,7 @@ import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -446,6 +447,14 @@ private fun OverlayModeContent(
                 true
             }
             .onSizeChanged { overlayWidthPx = it.width }
+            .spokenCursor(when (level) {
+                OverlayLevel.GROUPS -> listOf(headingAt?.let { playlistNames[it] } ?: groups.getOrNull(groupIndex)?.title)
+                OverlayLevel.CHANNELS -> channels.getOrNull(chIndex)?.let { ch ->
+                    listOf(ch.name, programs[ch.key]?.firstOrNull { now >= it.startMs && now < it.stopMs }?.let { titleMarks(it.title).title })
+                }.orEmpty()
+                OverlayLevel.SCHEDULE -> focusedShow?.program?.let { listOf(titleMarks(it.title).title, dayLabels.label(it.startMs, now), formatRange(it.startMs, it.stopMs, use24h)) }.orEmpty()
+                OverlayLevel.DATES -> listOf(days.getOrNull(dateIndex)?.let { dayLabels.label(it, now, fullWeekday = true) })
+            })
             .focusable()
     ) {
         Row(modifier = Modifier.fillMaxHeight().onSizeChanged { panelsWidthPx = it.width }) {
@@ -672,7 +681,7 @@ private fun OverlayModeContent(
                     false
                 }
             ) {
-                LiveText(titleMarks(p.title).title, size = osp(22f), weight = FontWeight.Bold, maxLines = 2)
+                LiveText(titleMarks(p.title).title, size = osp(22f), weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
                 Spacer(Modifier.height(6.dp))
                 val meta = listOfNotNull(
                     "${dayLabels.label(p.startMs, now, fullWeekday = true)}, ${formatRange(p.startMs, p.stopMs, use24h)}",
@@ -1280,6 +1289,7 @@ private fun BackupFlyoutContent(
                 }
                 true
             }
+            .spokenCursor(channels.getOrNull(index)?.name, stringResource(R.string.iptv_mx_a11y_playing).takeIf { channels.getOrNull(index)?.key == playingKey })
             .focusable()
     ) {
         PanelHeader {
@@ -1327,7 +1337,7 @@ private fun FlyoutSection(text: String, addon: Boolean, count: Int) {
             size = osp(11f),
             weight = FontWeight.SemiBold,
             maxLines = 1,
-            modifier = Modifier.weight(1f, fill = false)
+            modifier = Modifier.spokenHeading().weight(1f, fill = false)
         )
         if (addon) {
             Spacer(Modifier.width(6.dp))

@@ -41,6 +41,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -139,7 +140,7 @@ internal fun IconChip(
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
             .onFocusChanged { focused = it.isFocused; onFocusChange?.invoke(it.isFocused) }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .chipFocusRing(focused, CircleShape)
             .size(44.dp)
             .clip(CircleShape)

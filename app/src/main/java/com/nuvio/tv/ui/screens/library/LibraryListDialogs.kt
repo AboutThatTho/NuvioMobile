@@ -54,6 +54,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingListManagementCapabilities
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.screens.collection.requestFocusWhenReady
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -90,7 +91,8 @@ internal fun ManageListsDialog(
                 Text(
                     text = stringResource(R.string.library_manage_lists),
                     style = MaterialTheme.typography.titleLarge,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 if (errorMessage != null) {

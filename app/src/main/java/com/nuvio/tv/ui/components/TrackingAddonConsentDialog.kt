@@ -48,6 +48,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun TrackingAddonConsentDialog(
@@ -89,7 +90,8 @@ fun TrackingAddonConsentDialog(
                         text = stringResource(R.string.addon_tracking_consent_title),
                         style = MaterialTheme.typography.headlineSmall,
                         color = NuvioTheme.colors.TextPrimary,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.spokenHeading()
                     )
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))

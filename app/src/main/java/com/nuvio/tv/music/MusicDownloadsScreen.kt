@@ -59,12 +59,15 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.spokenPlaying
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 
 /**
@@ -123,7 +126,8 @@ internal fun MusicDownloadsScreen(
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -313,7 +317,8 @@ private fun DownloadRow(
                 if (focused) MusicPalette.focusRing else Color.Transparent,
                 rowShape
             )
-            .clickable(onClick = {
+            .spokenPlaying(isCurrent)
+            .clickable(role = Role.Button, onClick = {
                 onFocused()
                 onPrimary()
             })
@@ -430,7 +435,8 @@ private fun DownloadsSectionHeader(
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
             fontSize = MusicType.Large,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
     }
 }
@@ -512,7 +518,7 @@ private fun DownloadsPillButton(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -552,7 +558,7 @@ private fun DownloadsRowAction(
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -592,7 +598,7 @@ private fun DownloadsCircleButton(
                     false
                 }
             }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

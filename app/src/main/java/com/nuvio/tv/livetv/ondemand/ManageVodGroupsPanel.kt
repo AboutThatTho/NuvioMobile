@@ -46,13 +46,20 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.livetv.ui.spokenCursor
+import com.nuvio.tv.livetv.ui.spokenSwitch
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /** The parts of a group's line, left to right. */
 private enum class GroupControl { TOGGLE, SORT, RENAME, UP, DOWN }
@@ -178,6 +185,28 @@ internal fun ManageVodGroupsPanel(
                     .border(1.dp, LiveLook.Tint.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
                     .padding(20.dp)
                     .focusRequester(keys)
+                    .spokenCursor(when (val s = spot) {
+                        is PanelSpot.Line -> edited.getOrNull(s.index)?.let { g ->
+                            listOf(
+                                g.displayName,
+                                when (s.control) {
+                                    GroupControl.TOGGLE -> stringResource(if (g.visible) R.string.iptv_gx_a11y_shown else R.string.iptv_gx_a11y_hidden)
+                                    GroupControl.SORT -> stringResource(R.string.iptv_od_sort_button, sortLabel(g.sort) ?: stringResource(R.string.iptv_od_default))
+                                    GroupControl.RENAME -> stringResource(R.string.iptv_od_rename_group)
+                                    GroupControl.UP -> stringResource(R.string.cd_move_up)
+                                    GroupControl.DOWN -> stringResource(R.string.cd_move_down)
+                                }
+                            )
+                        }.orEmpty()
+                        is PanelSpot.Part -> parts.getOrNull(s.index)?.let { p ->
+                            listOf(p.label, stringResource(if (p.on) R.string.launcher_settings_on else R.string.launcher_settings_off))
+                        }.orEmpty()
+                        is PanelSpot.Hidden -> listOf(hidden.getOrNull(s.index)?.name, stringResource(R.string.iptv_od_unhide))
+                        PanelSpot.SelectAll -> listOf(stringResource(R.string.iptv_od_select_all))
+                        PanelSpot.DeselectAll -> listOf(stringResource(R.string.iptv_od_deselect_all))
+                        PanelSpot.Reset -> listOf(stringResource(R.string.iptv_od_reset_default))
+                        PanelSpot.Done -> listOf(stringResource(R.string.iptv_od_done))
+                    })
                     .focusable()
                     .onPreviewKeyEvent { e ->
                         if (renaming != null || sorting != null || confirmLeave) return@onPreviewKeyEvent false
@@ -234,7 +263,7 @@ internal fun ManageVodGroupsPanel(
                         }
                     }
             ) {
-                LiveText(stringResource(R.string.iptv_od_manage_groups), size = LiveType.Large, weight = FontWeight.Bold, color = colors.TextPrimary)
+                LiveText(stringResource(R.string.iptv_od_manage_groups), size = LiveType.Large, weight = FontWeight.Bold, color = colors.TextPrimary, modifier = Modifier.spokenHeading())
                 Spacer(Modifier.height(6.dp))
                 LiveText(
                     stringResource(R.string.iptv_od_manage_hint),
@@ -251,11 +280,12 @@ internal fun ManageVodGroupsPanel(
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(if (on) LiveLook.Tint.copy(alpha = 0.06f) else Color.Transparent)
-                                    .clickable { press(PanelSpot.Part(i)) }
+                                    .spokenSwitch(p.on)
+                                    .clickable(role = Role.Switch) { press(PanelSpot.Part(i)) }
                                     .padding(horizontal = 8.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                ToggleSwitch(on = p.on, focused = on, onClick = { press(PanelSpot.Part(i)) })
+                                ToggleSwitch(on = p.on, focused = on, name = null, onClick = { press(PanelSpot.Part(i)) })
                                 Spacer(Modifier.width(12.dp))
                                 LiveText(p.label, size = LiveType.Title, maxLines = 1, color = if (p.on) colors.TextPrimary else colors.TextSecondary)
                             }
@@ -298,6 +328,7 @@ internal fun ManageVodGroupsPanel(
                             ToggleSwitch(
                                 on = g.visible,
                                 focused = onLine && lineSpot?.control == GroupControl.TOGGLE,
+                                name = g.displayName,
                                 onClick = { press(PanelSpot.Line(i, GroupControl.TOGGLE)) }
                             )
                             Spacer(Modifier.width(12.dp))
@@ -312,11 +343,11 @@ internal fun ManageVodGroupsPanel(
                                 onClick = { press(PanelSpot.Line(i, GroupControl.SORT)) }
                             )
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.Edit, onLine && lineSpot?.control == GroupControl.RENAME, onClick = { press(PanelSpot.Line(i, GroupControl.RENAME)) })
+                            IconSquare(Icons.Default.Edit, stringResource(R.string.iptv_od_rename_group), onLine && lineSpot?.control == GroupControl.RENAME, onClick = { press(PanelSpot.Line(i, GroupControl.RENAME)) })
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.KeyboardArrowUp, onLine && lineSpot?.control == GroupControl.UP, enabled = i > 0, onClick = { press(PanelSpot.Line(i, GroupControl.UP)) })
+                            IconSquare(Icons.Default.KeyboardArrowUp, stringResource(R.string.cd_move_up), onLine && lineSpot?.control == GroupControl.UP, enabled = i > 0, onClick = { press(PanelSpot.Line(i, GroupControl.UP)) })
                             Spacer(Modifier.width(6.dp))
-                            IconSquare(Icons.Default.KeyboardArrowDown, onLine && lineSpot?.control == GroupControl.DOWN, enabled = i < edited.lastIndex, onClick = { press(PanelSpot.Line(i, GroupControl.DOWN)) })
+                            IconSquare(Icons.Default.KeyboardArrowDown, stringResource(R.string.cd_move_down), onLine && lineSpot?.control == GroupControl.DOWN, enabled = i < edited.lastIndex, onClick = { press(PanelSpot.Line(i, GroupControl.DOWN)) })
                         }
                     }
                 }
@@ -399,19 +430,20 @@ internal fun ManageVodGroupsPanel(
 private fun SectionTitle(text: String) {
     LiveText(
         text.uppercase(), size = LiveType.Small, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextSecondary,
-        modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 2.dp)
+        modifier = Modifier.spokenHeading().padding(start = 8.dp, top = 8.dp, bottom = 2.dp)
     )
 }
 
 @Composable
-private fun ToggleSwitch(on: Boolean, focused: Boolean, onClick: () -> Unit) {
+private fun ToggleSwitch(on: Boolean, focused: Boolean, name: String?, onClick: () -> Unit) { // No name: the row around it is the switch
     val colors = NuvioTheme.colors
     Box(
         modifier = Modifier
             .width(44.dp)
             .height(24.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
+            .then(if (name == null) Modifier.clearAndSetSemantics { } else Modifier.spokenSwitch(on).semantics { contentDescription = name })
+            .clickable(role = Role.Switch, onClick = onClick)
             .background(if (on) colors.Secondary else LiveLook.Tint.copy(alpha = 0.18f))
             .border(if (focused) 2.dp else 0.dp, if (focused) colors.FocusRing else Color.Transparent, RoundedCornerShape(12.dp))
             .padding(3.dp),
@@ -422,19 +454,19 @@ private fun ToggleSwitch(on: Boolean, focused: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, focused: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
+private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, focused: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
     val colors = NuvioTheme.colors
     Box(
         modifier = Modifier
             .size(34.dp)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            icon, contentDescription = null,
+            icon, contentDescription = label,
             tint = if (enabled) colors.TextPrimary else colors.TextTertiary,
             modifier = Modifier.size(18.dp)
         )
@@ -449,7 +481,7 @@ private fun PanelButton(label: String, primary: Boolean, focused: Boolean, onCli
         modifier = modifier
             .height(48.dp)
             .clip(shape)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .background(
                 when {
                     primary -> colors.Secondary
@@ -472,7 +504,7 @@ private fun SortChip(label: String, custom: Boolean, focused: Boolean, onClick: 
         modifier = Modifier
             .height(34.dp)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .background(
                 when {
                     custom -> colors.Secondary

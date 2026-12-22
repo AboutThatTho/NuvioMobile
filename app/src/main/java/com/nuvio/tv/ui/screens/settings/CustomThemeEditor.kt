@@ -242,13 +242,15 @@ internal fun CustomThemeEditor(
                 modifier = Modifier.mobileTap(onClick = { onDismiss() }) // A finger tap in the mobile view
                     .height(36.dp)
                     .focusRequester(cancelFocusRequester)
-                    .focusProperties { up = hexFocusRequester }
+                    .focusProperties { up = hexFocusRequester },
+                contentPadding = ShortButtonPadding
             ) {
                 Text(stringResource(R.string.action_cancel))
             }
             Button(
                 onClick = { onSave(colors) },
                 modifier = Modifier.mobileTap(onClick = { onSave(colors) }).height(36.dp).focusProperties { up = hexFocusRequester },
+                contentPadding = ShortButtonPadding,
                 colors = ButtonDefaults.colors(
                     containerColor = Color.White,
                     contentColor = Color.Black,

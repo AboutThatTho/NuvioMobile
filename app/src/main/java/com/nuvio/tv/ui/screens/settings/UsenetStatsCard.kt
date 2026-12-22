@@ -38,6 +38,7 @@ import com.nuvio.tv.core.usenet.UsenetIndexer
 import com.nuvio.tv.core.usenet.UsenetProvider
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.text.DateFormat
 import java.util.Date
 import kotlin.math.roundToInt
@@ -133,7 +134,7 @@ private fun StatsResetRow(onReset: () -> Unit) {
 @Composable
 private fun StatsHeader(title: String) {
     Text(title.uppercase(), style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.Primary,
-        maxLines = 1, overflow = TextOverflow.Ellipsis)
+        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(NuvioTheme.spacing.xs))
 }
 

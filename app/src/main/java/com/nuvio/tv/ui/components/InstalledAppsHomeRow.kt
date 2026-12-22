@@ -29,6 +29,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * The Apps row on Home (Classic and Grid layouts; the Modern layout draws its own tiles): the installed apps,
@@ -117,7 +118,7 @@ fun InstalledAppsHomeRow(
             text = stringResource(R.string.apps_title),
             style = titleStyle ?: MaterialTheme.typography.headlineMedium,
             color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.padding(start = startPadding, bottom = 10.dp)
+            modifier = Modifier.spokenHeading().padding(start = startPadding, bottom = 10.dp)
         )
         // The row eases into its end instead of stopping hard (rememberRowEndEase).
         androidx.compose.runtime.CompositionLocalProvider(

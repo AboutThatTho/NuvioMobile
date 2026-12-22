@@ -72,6 +72,7 @@ import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -144,7 +145,8 @@ fun CollectionRowSection(
                 ),
                 color = NuvioTheme.colors.TextPrimary,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
         }
 

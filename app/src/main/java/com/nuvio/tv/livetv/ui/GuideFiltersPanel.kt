@@ -31,6 +31,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.GuideChannelFilters
 import com.nuvio.tv.livetv.model.GuideChannelLanguages
 import com.nuvio.tv.livetv.model.GuideListings
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 
 private enum class FilterPage { FILTERS, LANGUAGE, LISTINGS }
@@ -58,7 +59,7 @@ internal fun GuideFiltersPanel(
             FilterPage.LANGUAGE -> R.string.livetv_guide_filter_language
             FilterPage.LISTINGS -> R.string.livetv_guide_filter_listings
         }
-        LiveText(stringResource(title), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(title), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         when (page) {
             FilterPage.FILTERS -> {
                 filterRow(Modifier.focusRequester(selectedFocus), stringResource(R.string.livetv_guide_filter_language), languageName) {

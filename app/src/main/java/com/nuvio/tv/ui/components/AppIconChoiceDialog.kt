@@ -200,7 +200,7 @@ private fun ColumnScope.PackIcons(
                         Box(Modifier.fillMaxWidth().height(72.dp).padding(6.dp), contentAlignment = Alignment.Center) {
                             Image(
                                 bitmap = entry.icon,
-                                contentDescription = entry.drawableName,
+                                contentDescription = entry.drawableName.replace('_', ' '),
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier.size(width = 100.dp, height = 60.dp)
                             )

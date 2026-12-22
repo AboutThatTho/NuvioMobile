@@ -53,11 +53,17 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileStepTap
 import com.nuvio.tv.ui.components.SevenBandEqualizerFaders
 import com.nuvio.tv.core.audio.SevenBandPreset
+import com.nuvio.tv.livetv.ui.spokenStep
+import com.nuvio.tv.livetv.ui.spokenSwitch
+import com.nuvio.tv.ui.util.spokenActions
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 
@@ -127,7 +133,8 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -367,7 +374,7 @@ private fun SettingsSection(title: String) {
         fontSize = MusicType.Tiny,
         letterSpacing = MusicType.LabelSpacing,
         fontWeight = FontWeight.Bold,
-        modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 2.dp)
+        modifier = Modifier.spokenHeading().padding(start = 4.dp, top = 12.dp, bottom = 2.dp)
     )
 }
 
@@ -431,7 +438,8 @@ private fun SettingsSelector(
                     else -> false
                 }
             }
-            .clickable { step(1) }
+            .spokenStep { step(it) }
+            .clickable(role = Role.Button) { step(1) }
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -535,7 +543,8 @@ private fun SettingsToggle(
                     else -> false
                 }
             }
-            .clickable { onToggle(!checked) }
+            .spokenSwitch(checked)
+            .clickable(role = Role.Switch) { onToggle(!checked) }
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -597,6 +606,8 @@ private fun SettingsOrderRow(
     onMove: (Int) -> Unit,
     onToggle: () -> Unit
 ) {
+    val moveUp = stringResource(R.string.cd_move_up)
+    val moveDown = stringResource(R.string.cd_move_down)
     val focusManager = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }
     Row(
@@ -633,7 +644,11 @@ private fun SettingsOrderRow(
                     else -> false
                 }
             }
-            .clickable { onToggle() }
+            .spokenActions(*listOfNotNull(
+                if (canMoveUp) moveUp to { onMove(-1) } else null,
+                if (canMoveDown) moveDown to { onMove(1) } else null
+            ).toTypedArray())
+            .clickable(role = Role.Button) { onToggle() }
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -660,7 +675,7 @@ private fun SettingsOrderRow(
         Text(
             // Phone: the two halves move the row up and down (Left and Right on a remote)
             text = if (phone) "▲   ▼" else if (hidden) "—" else "≡",
-            modifier = Modifier.mobileStepTap { if (if (it < 0) canMoveUp else canMoveDown) onMove(it) },
+            modifier = Modifier.clearAndSetSemantics { }.mobileStepTap { if (if (it < 0) canMoveUp else canMoveDown) onMove(it) },
             color = if (hidden) MusicPalette.textMuted else MusicPalette.accent,
             fontSize = MusicType.Large,
             fontWeight = FontWeight.Bold
@@ -704,7 +719,7 @@ private fun SettingsActionRow(title: String, detail: String, onClick: () -> Unit
                     else -> false
                 }
             }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -751,7 +766,7 @@ private fun SettingsCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
                     false
                 }
             }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

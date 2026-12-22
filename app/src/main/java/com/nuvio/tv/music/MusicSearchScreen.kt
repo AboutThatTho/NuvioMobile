@@ -55,7 +55,9 @@ import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun MusicSearchScreen(
@@ -271,7 +273,8 @@ internal fun MusicSearchScreen(
                             color = MusicPalette.text,
                             fontFamily = MusicDisplay,
                             fontSize = MusicType.Large,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.spokenHeading()
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
@@ -485,7 +488,7 @@ private fun SearchTopResult(
             .padding(horizontal = 26.dp, vertical = 6.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(MusicPalette.surface)
-            .clickable(onClick = action)
+            .clickable(role = Role.Button, onClick = action)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(18.dp)
@@ -552,7 +555,8 @@ private fun SearchGroupHeader(
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
             fontSize = MusicType.Large,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(Modifier.weight(1f))
         MusicPill(
@@ -598,7 +602,7 @@ private fun SuggestionPill(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center
     ) {

@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.plainProblem
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -54,6 +55,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * Recordings: what's recording now in a thin strip across the top, then three tabs: Recorded
@@ -169,7 +171,7 @@ fun RecordingsScreen(
     val playNow: (LiveTvRecording) -> Unit = { rec ->
         // Nothing saved yet (it's still connecting): say so instead of an error.
         if (rec.durationSec <= 0) LiveTvNotice.show(
-            rec.problem?.let { recContext.getString(R.string.iptv_recui_nothing_yet_why, rec.title, KnownText.of(recContext, it)) }
+            plainProblem(recContext, rec.problem)?.let { recContext.getString(R.string.iptv_recui_nothing_yet_why, rec.title, it) }
                 ?: recContext.getString(R.string.iptv_recui_nothing_yet, rec.title)
         )
         else onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
@@ -256,7 +258,7 @@ fun RecordingsScreen(
             if (recordings.isEmpty() && schedules.isEmpty() && seriesRules.isEmpty() && repeatRules.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        LiveText(stringResource(R.string.iptv_recordings_no_recordings_yet), size = LiveType.Large, weight = FontWeight.SemiBold)
+                        LiveText(stringResource(R.string.iptv_recordings_no_recordings_yet), size = LiveType.Large, weight = FontWeight.SemiBold, modifier = Modifier.spokenHeading())
                         Spacer(Modifier.height(8.dp))
                         LiveText(
                             stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recordings_in_the_live_tv_guide_hold_ok_on, R.string.iptv_recordings_guide_hold_touch)),
@@ -686,7 +688,7 @@ fun RecordingsScreen(
                 add(recContext.getString(R.string.iptv_recui_fix_match) to { menuFor = null; fixMatchFor = rec.title to (if (rec.episode.isNullOrBlank()) null else true) })
             add(recContext.getString(R.string.iptv_recui_delete) to { menuFor = null; confirmDelete = rec })
         }
-        RecordingActionDialog(title = rec.title, detail = rec.problem?.let { KnownText.of(recContext, it) }, actions = actions, onDismiss = { menuFor = null })
+        RecordingActionDialog(title = rec.title, detail = plainProblem(recContext, rec.problem), actions = actions, onDismiss = { menuFor = null })
     }
     fixMatchFor?.let { (title, series) ->
         val fix = viewModel.fixFor(title)

@@ -58,6 +58,7 @@ import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -178,7 +179,7 @@ private fun FindCopyDialog(title: FindCopyTitle, viewModel: VodFindCopyViewModel
     }
     LiveDialog(onDismiss = onDismiss, width = 720.dp) {
         val focusManager = LocalFocusManager.current // This window's own, not the page's behind it
-        LiveText(stringResource(R.string.iptv_od_find_in), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_od_find_in), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(
             title.name + if (title.season != null && title.episode != null) "  ·  S${title.season} E${title.episode}" else "",
             color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 2

@@ -49,7 +49,9 @@ import com.google.zxing.MultiFormatWriter
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * A reusable "scan this on your phone" panel for the simpler integrations.
@@ -106,7 +108,8 @@ internal fun MusicPhoneLinkPanel(
                         text = stringResource(R.string.music_phone_link_target, target.label),
                         color = MusicPalette.text,
                         fontSize = MusicType.Large,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Text(
                         text = stringResource(R.string.music_phone_scan_help),
@@ -230,7 +233,7 @@ private fun PhoneLinkPill(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -268,7 +271,7 @@ private fun PhoneLinkCloseButton(modifier: Modifier = Modifier, onClick: () -> U
             .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
             .border(1.dp, if (focused) MusicLook.Focus else MusicPalette.border, CircleShape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

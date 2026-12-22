@@ -39,12 +39,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
-import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -71,6 +73,7 @@ internal fun MusicEmbyScreen(
     var songs by remember { mutableStateOf<List<Song>>(emptyList()) }
     var songsLoading by remember { mutableStateOf(false) }
     var songsError by remember { mutableStateOf<String?>(null) }
+    var songsReload by remember { mutableStateOf(0) }
     var showSetup by remember { mutableStateOf(false) }
     val closeFocus = remember { FocusRequester() }
     val albumsError = stringResource(R.string.music_emby_albums_error)
@@ -89,19 +92,24 @@ internal fun MusicEmbyScreen(
         error = null
         withContext(Dispatchers.IO) { MusicEmby.albums() }.fold(
             onSuccess = { albums = it },
-            onFailure = { error = it.message ?: albumsError },
+            onFailure = { error = plainError(context, it, albumsError) },
         )
         loading = false
     }
 
     LaunchedEffect(openAlbum?.id) {
+        // The album pressed is gone from the screen: hold the remote on Back while its songs load.
+        if (openAlbum != null) closeFocus.tryRequestFocus()
+    }
+
+    LaunchedEffect(openAlbum?.id, songsReload) {
         val album = openAlbum ?: return@LaunchedEffect
         songsLoading = true
         songsError = null
         songs = emptyList()
         withContext(Dispatchers.IO) { MusicEmby.albumSongs(album.id) }.fold(
             onSuccess = { songs = it },
-            onFailure = { songsError = it.message ?: albumError },
+            onFailure = { songsError = plainError(context, it, albumError) },
         )
         songsLoading = false
     }
@@ -127,7 +135,7 @@ internal fun MusicEmbyScreen(
                         .clip(CircleShape)
                         .background(MusicPalette.surfaceRaised)
                         .focusRequester(closeFocus)
-                        .clickable { onClose() },
+                        .clickable(role = Role.Button) { onClose() },
                     contentAlignment = Alignment.Center,
                 ) {
                     androidx.compose.material3.Icon(
@@ -172,12 +180,13 @@ internal fun MusicEmbyScreen(
             Spacer(Modifier.height(14.dp))
 
             when {
-                config.configured.not() && showSetup.not() -> Unit
+                !config.configured -> CenteredMessage(stringResource(R.string.music_err_emby_off))
                 openAlbum != null -> AlbumTracks(
                     songs = songs,
                     loading = songsLoading,
                     error = songsError,
                     playbackSongId = playbackSongId,
+                    onRetry = { songsReload++ },
                     onPlay = { index -> if (songs.isNotEmpty()) onPlay(songs, index) },
                 )
                 else -> AlbumGrid(
@@ -206,15 +215,7 @@ private fun AlbumGrid(
 ) {
     when {
         loading && albums.isEmpty() -> CenteredMessage(stringResource(R.string.music_emby_reading_albums))
-        error != null && albums.isEmpty() -> Column(
-            Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(knownText(error), color = MusicPalette.error, fontSize = MusicType.Body)
-            Spacer(Modifier.height(10.dp))
-            PillButton(stringResource(R.string.onetube_try_again), onClick = onRetry)
-        }
+        error != null && albums.isEmpty() -> MusicErrorState(message = error, onRetry = onRetry)
         albums.isEmpty() -> CenteredMessage(
             stringResource(R.string.music_emby_no_albums)
         )
@@ -236,7 +237,7 @@ private fun AlbumCard(album: EmbyAlbum, onClick: () -> Unit) {
         Modifier
             .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
             .background(if (focused) MusicPalette.surfaceRaised else Color.Transparent)
-            .clickable { onClick() }
+            .clickable(role = Role.Button) { onClick() }
             .onFocusChanged { focused = it.isFocused }
             .padding(6.dp),
     ) {
@@ -268,11 +269,12 @@ private fun AlbumTracks(
     loading: Boolean,
     error: String?,
     playbackSongId: String?,
+    onRetry: () -> Unit,
     onPlay: (Int) -> Unit,
 ) {
     when {
         loading -> CenteredMessage(stringResource(R.string.music_emby_reading_tracks))
-        error != null -> CenteredMessage(knownText(error), isError = true)
+        error != null -> MusicErrorState(message = error, onRetry = onRetry)
         songs.isEmpty() -> CenteredMessage(stringResource(R.string.music_emby_no_tracks))
         else -> LazyColumn(
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -285,7 +287,7 @@ private fun AlbumTracks(
                         .fillMaxWidth()
                         .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
                         .background(if (playing) MusicPalette.surfaceRaised else Color.Transparent)
-                        .clickable { onPlay(index) }
+                        .clickable(role = Role.Button) { onPlay(index) }
                         .padding(horizontal = 10.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -311,11 +313,11 @@ private fun AlbumTracks(
 }
 
 @Composable
-private fun CenteredMessage(text: String, isError: Boolean = false) {
+private fun CenteredMessage(text: String) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(
             text,
-            color = if (isError) MusicPalette.error else MusicPalette.textMuted,
+            color = MusicPalette.textMuted,
             fontSize = MusicType.Body,
         )
     }

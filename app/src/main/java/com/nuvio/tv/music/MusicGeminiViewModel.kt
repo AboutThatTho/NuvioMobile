@@ -8,6 +8,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -172,7 +173,7 @@ class MusicGeminiViewModel @Inject constructor(
                 onFailure = { error ->
                     _state.value = _state.value.copy(
                         generating = false,
-                        error = error.message ?: text(R.string.music_gemini_failed),
+                        error = plainError(context, error, text(R.string.music_gemini_failed)),
                     )
                 },
             )

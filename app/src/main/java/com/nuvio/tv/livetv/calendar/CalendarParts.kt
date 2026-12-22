@@ -33,6 +33,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -75,7 +76,7 @@ internal fun SwitchPill(text: String, on: Boolean, modifier: Modifier = Modifier
             .background(colors.background)
             .border(if (focused) 2.dp else 1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
             .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = 7.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -172,7 +173,7 @@ internal fun EmptyNote(text: String, headline: String? = null, action: String? =
                         .background(theme.Secondary)
                         .focusRing(focused, shape)
                         .onFocusChanged { focused = it.isFocused }
-                        .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onAction)
+                        .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onAction)
                         .padding(horizontal = 16.dp, vertical = 7.dp)
                 ) { LiveText(action, size = CalendarType.Body, weight = FontWeight.SemiBold, color = theme.OnSecondary) }
             }

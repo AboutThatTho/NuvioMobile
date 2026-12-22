@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.player.LiveTrackOption
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 @Composable
@@ -52,7 +53,7 @@ internal fun TrackDialog(
     // Opened already when one of the extra tracks is the one on.
     var showMore by remember { mutableStateOf(more.any { it.selected }) }
     LiveDialog(onDismiss = onDismiss, width = 480.dp) {
-        LiveText(title, size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         if (options.isEmpty() && !allowOff) {
             LiveText(stringResource(R.string.iptv_player_no_tracks_available), color = NuvioTheme.colors.TextSecondary)
@@ -214,7 +215,7 @@ internal fun BackupChannelsDialog(
 private fun BackupsHeading(text: String, addon: Boolean, count: Int) {
     val dim = NuvioTheme.colors.TextSecondary
     Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        LiveText(text.uppercase(), size = LiveType.Tiny, weight = FontWeight.SemiBold, color = dim, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+        LiveText(text.uppercase(), size = LiveType.Tiny, weight = FontWeight.SemiBold, color = dim, maxLines = 1, modifier = Modifier.spokenHeading().weight(1f, fill = false))
         if (addon) {
             Spacer(Modifier.width(5.dp))
             LiveText(
@@ -237,7 +238,7 @@ internal fun ScreenSizeDialog(
 ) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 420.dp) {
-        LiveText(stringResource(R.string.iptv_gear_screen_size), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_gear_screen_size), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             com.nuvio.tv.ui.screens.player.AspectMode.entries.forEach { mode ->
@@ -277,7 +278,7 @@ internal fun StreamInfoDialog(
     val rows = streamInfoRows(textContext, player, channel, shape, captions)
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(stringResource(R.string.iptv_gear_stream_info), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_gear_stream_info), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         rows.forEach { (k, value) ->
             Row(modifier = Modifier.padding(vertical = 3.dp)) {
@@ -359,7 +360,7 @@ internal fun sleepLengthLabel(minutes: Int): String = when {
 internal fun SleepTimerDialog(onPick: (Int?) -> Unit, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 380.dp) {
-        LiveText(stringResource(R.string.iptv_gear_sleep_timer), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_gear_sleep_timer), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(stringResource(R.string.iptv_player_stops_playback_after), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

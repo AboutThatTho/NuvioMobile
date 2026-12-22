@@ -11,6 +11,7 @@ import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -39,7 +40,7 @@ internal fun MetaDetailsViewModel.toggleMovieWatched() {
             }
         }.onFailure { error ->
             showMessage(
-                message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_watched_failed),
+                message = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_watched_failed)),
                 isError = true
             )
         }
@@ -85,7 +86,7 @@ internal fun MetaDetailsViewModel.toggleSeriesWatched(meta: Meta) {
             )
         }.onFailure { error ->
             showMessage(
-                message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_watched_failed),
+                message = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_watched_failed)),
                 isError = true
             )
         }
@@ -122,7 +123,7 @@ internal fun MetaDetailsViewModel.toggleEpisodeWatched(video: Video) {
             }
         }.onFailure { error ->
             showMessage(
-                message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed),
+                message = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed)),
                 isError = true
             )
         }
@@ -193,7 +194,7 @@ internal fun MetaDetailsViewModel.markEpisodeRewatched(video: Video) {
             }
         }.onFailure { error ->
             showMessage(
-                message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed),
+                message = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed)),
                 isError = true
             )
         }
@@ -247,7 +248,7 @@ internal fun MetaDetailsViewModel.unmarkEpisodeRewatched(video: Video) {
             showMessage(localizedContext.getString(R.string.detail_episode_marked_not_rewatched))
         }.onFailure { error ->
             showMessage(
-                message = error.message ?: context.getString(R.string.detail_error_update_episode_watched_failed),
+                message = plainError(context, error, context.getString(R.string.detail_error_update_episode_watched_failed)),
                 isError = true
             )
         }

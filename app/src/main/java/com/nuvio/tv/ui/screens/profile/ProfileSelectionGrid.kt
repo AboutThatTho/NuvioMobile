@@ -64,6 +64,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.tv.material3.Button
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.CustomProfileBackgroundImage
@@ -72,6 +75,7 @@ import com.nuvio.tv.ui.components.ProfileGlowBackground
 import com.nuvio.tv.ui.components.ProfileBackgroundImage
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 
 @Composable
 internal fun ProfileSelectionBackground(
@@ -187,7 +191,7 @@ internal fun ProfileSelectionMainContent(
 
         if (!phoneLook || isManagementMode) Text(
             text = screenHint,
-            color = NuvioTheme.colors.TextTertiary.copy(alpha = 0.9f),
+            color = NuvioTheme.colors.TextTertiary,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium
         )
@@ -406,7 +410,11 @@ private fun ProfileCard(
                     )
                 }
             )
-            .semantics { role = Role.Button }
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                if (enabled) this.onClick { onClick(); true } else disabled() // The finger's own tap says neither
+            }
+            .spokenMore(onLongPress.takeIf { enabled })
             .padding(
                 horizontal = ProfileSelectionSpacing.CardPaddingHorizontal,
                 vertical = ProfileSelectionSpacing.CardPaddingVertical
@@ -417,7 +425,7 @@ private fun ProfileCard(
             modifier = Modifier.size(
                 if (compact) ProfileSelectionSpacing.CompactAvatarContainer
                 else ProfileSelectionSpacing.AvatarContainer
-            ),
+            ).clearAndSetSemantics {}, // The name and badge below say what the picture and star show
             contentAlignment = Alignment.Center
         ) {
             Box(

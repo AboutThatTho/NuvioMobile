@@ -487,7 +487,8 @@ fun LibraryScreen(
                 },
                 onItemClick = { itemId, itemType, addonBaseUrl -> onNavigateToDetail(itemId, itemType, addonBaseUrl) },
                 onSeeAll = { row -> onNavigateToCatalogSeeAll(row.catalogId, row.addonId, row.apiType) },
-                onItemLongPress = { item, addonBaseUrl -> viewModel.posterOptions.show(item, addonBaseUrl) }
+                onItemLongPress = { item, addonBaseUrl -> viewModel.posterOptions.show(item, addonBaseUrl) },
+                onRetry = serversViewModel::retry
             )
         } else {
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -539,6 +540,16 @@ fun LibraryScreen(
                         subtitle = stringResource(R.string.cloud_library_connect_message),
                         icon = Icons.Default.BookmarkBorder,
                         height = 260.dp
+                    )
+                }
+            } else if (uiState.cloudLibrary.items.isEmpty() && uiState.cloudLibrary.providers.any { it.errorMessage != null }) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    EmptyScreenState(
+                        title = stringResource(R.string.error_generic),
+                        subtitle = uiState.cloudLibrary.providers.firstNotNullOfOrNull { it.errorMessage },
+                        icon = Icons.Default.BookmarkBorder,
+                        height = 300.dp,
+                        onRetry = viewModel::refreshCloudLibrary
                     )
                 }
             } else if (uiState.visibleCloudItems.isEmpty()) {

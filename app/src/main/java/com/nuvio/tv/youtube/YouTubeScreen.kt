@@ -86,12 +86,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
@@ -409,7 +411,7 @@ fun YouTubeScreen(
                                 style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f).padding(start = CHIP_FOCUS_GAP)
+                                modifier = Modifier.spokenHeading().weight(1f).padding(start = CHIP_FOCUS_GAP)
                             )
                         } else {
                             // With every tab switched on the strip can be wider than the TV: its edges fade where
@@ -647,7 +649,7 @@ fun YouTubeScreen(
                                             )
                                             .focusRequester(clearFocus)
                                             .onFocusChanged { clearFocused = it.isFocused }
-                                            .clickable {
+                                            .clickable(role = Role.Button) {
                                                 query = ""
                                                 viewModel.suggest("")
                                                 if (searchEditing) {

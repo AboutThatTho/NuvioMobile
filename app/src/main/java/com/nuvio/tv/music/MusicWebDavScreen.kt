@@ -50,6 +50,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,6 +58,8 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.spokenHeading
 
 /** Browse and stream a WebDAV music collection. */
 @Composable
@@ -98,7 +101,7 @@ internal fun MusicWebDavScreen(
         error = null
         MusicWebDav.list(context, browseUrl).fold(
             onSuccess = { entries = it },
-            onFailure = { error = it.message ?: folderError }
+            onFailure = { error = plainError(context, it, folderError) }
         )
         loading = false
     }
@@ -123,7 +126,8 @@ internal fun MusicWebDavScreen(
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -241,7 +245,8 @@ private fun WebDavConnectForm(
                     text = stringResource(R.string.music_webdav_connect),
                     color = MusicPalette.text,
                     fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             Spacer(Modifier.height(6.dp))
@@ -376,7 +381,8 @@ private fun WebDavBrowser(
                 fontSize = MusicType.Large,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 text = pluralStringResource(R.plurals.music_folder_count, folders, folders) + " · " +
@@ -448,7 +454,7 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
                 RoundedCornerShape(11.dp)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -508,7 +514,7 @@ private fun WebDavPill(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -550,7 +556,7 @@ private fun WebDavCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

@@ -36,6 +36,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.DebuggingStatus
 import com.nuvio.tv.core.launcher.TvFamily
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -107,7 +108,7 @@ internal fun PreflightChecklist(onClose: () -> Unit) {
 
     TwoPaneLayout(
         left = {
-            Text(stringResource(R.string.preflight_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary)
+            Text(stringResource(R.string.preflight_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
             Spacer(Modifier.height(24.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PreflightRow(stringResource(R.string.preflight_item_dev), switches.devOptions, page == 0)
@@ -142,7 +143,8 @@ internal fun PreflightChecklist(onClose: () -> Unit) {
                     Text(
                         stringResource(if (ready) R.string.preflight_ready_title else R.string.preflight_not_ready_title),
                         style = MaterialTheme.typography.headlineMedium,
-                        color = NuvioTheme.colors.TextPrimary
+                        color = NuvioTheme.colors.TextPrimary,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(12.dp))
                     Text(
@@ -181,7 +183,7 @@ private fun PreflightPage(
 ) {
     Text(stringResource(R.string.setup_flow_step_of, step, 2), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
     Spacer(Modifier.height(8.dp))
-    Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+    Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(12.dp))
     Text(body, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
     Spacer(Modifier.height(24.dp))

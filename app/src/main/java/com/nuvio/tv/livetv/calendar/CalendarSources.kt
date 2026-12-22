@@ -74,6 +74,9 @@ internal class CalendarSources(context: Context) {
 
     private val tvmLock = Mutex()
     @Volatile private var lastTvmCall = 0L
+    /** The last request to TVmaze got no answer at all (no connection). */
+    @Volatile var unreachable = false
+        private set
 
     /** One TVmaze request, at most about two a second (TVmaze allows 20 every 10 seconds). */
     private suspend fun tvm(path: String): String? = tvmLock.withLock {
@@ -86,7 +89,9 @@ internal class CalendarSources(context: Context) {
                     http.newCall(Request.Builder().url("https://api.tvmaze.com$path").header("User-Agent", "NuvioTV").build())
                         .execute().use { r -> r.code to (if (r.isSuccessful) r.body?.string() else null) }
                 }.getOrNull()
-            } ?: return@withLock null
+            }
+            unreachable = result == null
+            if (result == null) return@withLock null
             when {
                 result.first == 429 && attempt == 0 -> delay(10_000)
                 else -> return@withLock result.second
@@ -120,7 +125,9 @@ internal class CalendarSources(context: Context) {
                             r.code to (fromLocation ?: fromBody?.takeIf { it > 0 })
                         }
                 }.getOrNull()
-            } ?: return@withLock null
+            }
+            unreachable = result == null
+            if (result == null) return@withLock null
             when {
                 result.first == 429 && attempt == 0 -> delay(10_000)
                 else -> return@withLock result.second
@@ -153,6 +160,8 @@ internal class CalendarSources(context: Context) {
             val tvdb = tmdbTvdbId(imdb, tmdbId)
             if (tvdb != null) found = tvmLookup("thetvdb=$tvdb")
         }
+        // No connection isn't "TVmaze doesn't know it" (that is remembered for a week).
+        if ((found ?: 0) <= 0 && unreachable) return null
         synchronized(ids) { ids.put(key, JSONObject().put("id", found ?: 0).put("at", System.currentTimeMillis())) }
         saveIds()
         return found?.takeIf { it > 0 }

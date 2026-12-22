@@ -31,6 +31,8 @@ data class SearchUiState(
     val discoverLocation: DiscoverLocation = DiscoverLocation.IN_SEARCH,
     val discoverInitialized: Boolean = false,
     val discoverLoading: Boolean = false,
+    /** The picked catalog couldn't be loaded (rather than having nothing in it). */
+    val discoverFailed: Boolean = false,
     val discoverLoadingMore: Boolean = false,
     val discoverCatalogs: List<DiscoverCatalog> = emptyList(),
     val selectedDiscoverType: String = "movie",

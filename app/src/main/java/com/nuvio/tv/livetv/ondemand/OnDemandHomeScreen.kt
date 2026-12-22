@@ -47,6 +47,9 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -61,6 +64,7 @@ import com.nuvio.tv.ui.screens.home.ClassicHomeContent
 import com.nuvio.tv.ui.screens.home.GridHomeContent
 import com.nuvio.tv.ui.screens.home.GridItem
 import com.nuvio.tv.domain.model.HomeLayout
+import com.nuvio.tv.livetv.ui.spokenSwitch
 import com.nuvio.tv.ui.screens.home.HomeRow
 import com.nuvio.tv.ui.screens.home.HomeScreenFocusState
 import com.nuvio.tv.ui.screens.home.HomeUiState
@@ -70,6 +74,7 @@ import com.nuvio.tv.ui.screens.home.ModernHomePresentationInput
 import com.nuvio.tv.ui.screens.home.ModernHomePresentationState
 import com.nuvio.tv.ui.screens.home.buildModernHomePresentation
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -102,6 +107,7 @@ fun OnDemandHomeScreen(
     androidx.compose.runtime.DisposableEffect(viewModel) { onDispose { viewModel.stopHome() } }
 
     var showManage by remember { mutableStateOf(false) }
+    val importStatus by viewModel.status.collectAsStateWithLifecycle()
     // The card last highlighted, for the Menu button's "Fix Match".
     var lastFocusedCard by remember { mutableStateOf<String?>(null) }
     var cardMenu by remember { mutableStateOf<VodItem?>(null) }
@@ -431,6 +437,7 @@ fun OnDemandHomeScreen(
                     stringResource(R.string.iptv_od_folder_empty), size = LiveType.Title, color = NuvioTheme.colors.TextSecondary
                 ) else LoadingIndicator()
             }
+            rows.isEmpty() && collections.isEmpty() && seeAllUid == null && importStatus.explains() -> OnDemandImportState(importStatus) { viewModel.repository.refreshNow() }
             rows.isEmpty() && collections.isEmpty() && seeAllUid == null -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 LiveText(stringResource(R.string.iptv_od_nothing_yet), size = LiveType.Large, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary)
                 Spacer(Modifier.height(6.dp))
@@ -611,8 +618,8 @@ fun OnDemandHomeScreen(
                 Spacer(Modifier.size(6.dp))
             }
             KindTab(stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
-            TopButton(Icons.Default.Search, onClick = onOpenSearch)
-            TopButton(Icons.Default.Tune, onClick = { showManage = true })
+            TopButton(Icons.Default.Search, stringResource(R.string.iptv_gx_search), onClick = onOpenSearch)
+            TopButton(Icons.Default.Tune, stringResource(R.string.iptv_od_manage_groups), onClick = { showManage = true })
         }
     }
 
@@ -716,7 +723,7 @@ internal fun FixMatchFor(item: VodItem, viewModel: OnDemandViewModel, onDone: ()
 }
 
 @Composable
-private fun TopButton(icon: ImageVector, onClick: () -> Unit) {
+private fun TopButton(icon: ImageVector, label: String, onClick: () -> Unit) {
     val colors = NuvioTheme.colors
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(12.dp)
@@ -727,10 +734,10 @@ private fun TopButton(icon: ImageVector, onClick: () -> Unit) {
             .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = null, tint = colors.TextPrimary, modifier = Modifier.size(24.dp))
+        Icon(icon, contentDescription = label, tint = colors.TextPrimary, modifier = Modifier.size(24.dp))
     }
 }
 
@@ -754,7 +761,7 @@ private fun PlaylistPicker(
                 .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
                 .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
                 .onFocusChanged { focused = it.isFocused }
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = true }
+                .clickable(role = Role.DropdownList, interactionSource = remember { MutableInteractionSource() }, indication = null) { open = true }
                 .padding(start = 18.dp, end = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -812,7 +819,9 @@ private fun PlaylistChoiceRow(name: String, detail: String?, selected: Boolean, 
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), shape)
             .onFocusChanged { focused = it.isFocused }
             // A hidden playlist can still be highlighted (to read why it's dimmed) but not picked.
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { if (enabled) onClick() }
+            .spokenChosen(selected)
+            .semantics { if (!enabled) disabled() }
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) { if (enabled) onClick() }
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -822,7 +831,7 @@ private fun PlaylistChoiceRow(name: String, detail: String?, selected: Boolean, 
         }
         Column(Modifier.weight(1f)) {
             LiveText(name, size = LiveType.Title, weight = if (selected) FontWeight.SemiBold else FontWeight.Medium, color = text, maxLines = 1)
-            if (detail != null) LiveText(detail, size = LiveType.Small, color = if (focused) colors.Background.copy(alpha = 0.75f) else colors.TextSecondary, maxLines = 1)
+            if (detail != null) LiveText(detail, size = LiveType.Small, color = colors.TextSecondary, maxLines = 1)
         }
     }
 }
@@ -867,7 +876,8 @@ private fun TidySwitch(on: Boolean, onClick: () -> Unit) {
             .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .spokenSwitch(on)
+            .clickable(role = Role.Switch, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = 18.dp, end = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)

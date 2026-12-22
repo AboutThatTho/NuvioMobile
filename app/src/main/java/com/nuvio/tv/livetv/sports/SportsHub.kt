@@ -75,6 +75,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.semantics.Role
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -448,7 +449,9 @@ internal fun SportsHub(
             emptyChip = effectiveChip,
             byDate = leagueView != null || pageData?.nextDay != null,
             notice = leagueNotice,
-            emptyText = leagueEmpty,
+            // No scores came in at all: that, and Retry, rather than "Nothing on this day."
+            emptyText = problem?.takeIf { events.isEmpty() } ?: leagueEmpty,
+            onRetry = if (problem != null && events.isEmpty()) ({ viewModel.repo.refreshNow() }) else null,
             anyToday = dayEvents.isNotEmpty(),
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
@@ -676,6 +679,7 @@ private fun GameList(
     notice: Pair<String, String>? = null,
     /** What the empty page says instead of the usual (a picked league with nothing coming up). */
     emptyText: String? = null,
+    onRetry: (() -> Unit)? = null,
     onShowAll: () -> Unit,
     onPick: () -> Unit,
     onOpen: (SportsEvent) -> Unit,
@@ -781,7 +785,7 @@ private fun GameList(
         }
         val hasContent = sections.live.isNotEmpty() || sections.upcoming.isNotEmpty() || sections.finished.isNotEmpty() || sections.weekLong.isNotEmpty()
         if (!hasContent) item(key = "empty") {
-            EmptyDay(chip = emptyChip, loading = false, anyToday = anyToday, followsEmpty = follows.isEmpty, onShowAll = onShowAll, onPick = onPick, text = emptyText)
+            EmptyDay(chip = emptyChip, loading = false, anyToday = anyToday, followsEmpty = follows.isEmpty, onShowAll = onShowAll, onPick = onPick, text = emptyText, onRetry = onRetry)
         }
     }
 }
@@ -797,7 +801,7 @@ private fun LeaguesBar(line: String, modifier: Modifier = Modifier, onClick: () 
             .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else NuvioColors.TextPrimary.copy(alpha = 0.05f))
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)), SportsLook.SmallShape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .height(SportsSpace.Control)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -1007,7 +1011,7 @@ internal fun ScoreboardStrip(
 }
 
 @Composable
-private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsEmpty: Boolean, onShowAll: () -> Unit, onPick: () -> Unit, text: String? = null) {
+private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsEmpty: Boolean, onShowAll: () -> Unit, onPick: () -> Unit, text: String? = null, onRetry: (() -> Unit)? = null) {
     Column(Modifier.padding(top = 24.dp, start = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         LiveText(
             when {
@@ -1021,6 +1025,7 @@ private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsE
             size = SportsType.Title, weight = FontWeight.Bold, maxLines = 2
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (onRetry != null) SportsAction(sportsText(R.string.action_retry), onClick = onRetry)
             if (chip != CHIP_ALL && anyToday) SportsAction(sportsText(R.string.sportsui_see_everything), onClick = onShowAll)
             if (chip == CHIP_MINE) SportsAction("✎  " + sportsText(R.string.sportsui_follow_teams_leagues), onClick = onPick)
         }

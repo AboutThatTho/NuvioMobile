@@ -8,6 +8,7 @@ import android.os.Build
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.core.server.DeviceIpAddress
+import com.nuvio.tv.livetv.ui.plainError
 import fi.iki.elonen.NanoHTTPD
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -64,7 +65,7 @@ object MusicShareServerManager {
         }.onFailure {
             Log.w("MusicShare", "Could not start share server: ${it.message}")
             runCatching { candidate.stop() }
-            _state.value = MusicShareState(error = it.message ?: app.withAppLocale().getString(R.string.music_share_start_failed))
+            _state.value = MusicShareState(error = plainError(app, it, app.withAppLocale().getString(R.string.music_share_start_failed)))
         }
     }
 

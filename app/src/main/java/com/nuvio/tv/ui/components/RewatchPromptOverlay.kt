@@ -44,6 +44,7 @@ import com.nuvio.tv.data.simkl.SimklRewatchConsentRepository
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * The rewatch question, drawn above whatever is on screen.
@@ -125,7 +126,8 @@ private fun RewatchQuestion(
                     text = stringResource(R.string.rewatch_prompt_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 Text(

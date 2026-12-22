@@ -74,7 +74,7 @@ internal fun LauncherDeviceTools(setup: LocalAdbSetup) {
             result = tool to outcome.fold(
                 onSuccess = { it },
                 onFailure = {
-                    friendlyError(it) + if (LauncherSelfSetup.wasSetUpFromPhone(context)) "" else "\n\n" + needsPairing
+                    friendlyError(context, it) + if (LauncherSelfSetup.wasSetUpFromPhone(context)) "" else "\n\n" + needsPairing
                 }
             )
         }

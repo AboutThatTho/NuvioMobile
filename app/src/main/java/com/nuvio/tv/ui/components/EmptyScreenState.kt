@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,12 +10,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Button
+import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -26,7 +32,9 @@ fun EmptyScreenState(
     subtitle: String? = null,
     icon: ImageVector? = null,
     modifier: Modifier = Modifier,
-    height: Dp = 400.dp
+    height: Dp = 400.dp,
+    /** It couldn't be loaded: a Retry button under the text. */
+    onRetry: (() -> Unit)? = null
 ) {
     Column(
         modifier = modifier
@@ -48,7 +56,8 @@ fun EmptyScreenState(
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall,
-            color = NuvioTheme.colors.TextPrimary
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading()
         )
 
         if (subtitle != null) {
@@ -58,6 +67,21 @@ fun EmptyScreenState(
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary
             )
+        }
+        if (onRetry != null) {
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+            Button(
+                onClick = onRetry,
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary,
+                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                    focusedContentColor = NuvioTheme.colors.Primary
+                ),
+                shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+            ) {
+                Text(stringResource(R.string.action_retry))
+            }
         }
     }
 }

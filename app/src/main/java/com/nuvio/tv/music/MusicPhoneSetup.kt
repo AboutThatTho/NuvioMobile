@@ -6,6 +6,7 @@ import android.os.Looper
 import com.nuvio.tv.R
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.ui.plainError
 import fi.iki.elonen.NanoHTTPD
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -92,7 +93,7 @@ object MusicPhoneSetup {
             server = null
             _state.value = MusicPhoneSetupState(
                 target = target,
-                error = it.message ?: app.withAppLocale().getString(R.string.music_phone_setup_failed)
+                error = plainError(app, it, app.withAppLocale().getString(R.string.music_phone_setup_failed))
             )
         }
         return _state.value
@@ -195,8 +196,7 @@ object MusicPhoneSetup {
                                 _state.update {
                                     it.copy(
                                         progress = null,
-                                        error = error.message
-                                            ?: app.withAppLocale().getString(R.string.music_integrations_import_failed)
+                                        error = plainError(app, error, app.withAppLocale().getString(R.string.music_integrations_import_failed))
                                     )
                                 }
                             }
@@ -260,7 +260,7 @@ private class PhoneSetupServer(
                     JSONObject()
                         .put("ok", false)
                         .put("status", "error")
-                        .put("message", error.message ?: "Couldn't save those details.")
+                        .put("message", plainError(context, error, "Couldn't save those details."))
                 )
             }
         )

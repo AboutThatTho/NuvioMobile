@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
@@ -35,6 +36,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -197,6 +200,7 @@ fun MobileScaffold(
                 if (settingsItem != null) {
                     MobileProfileButton(
                         profile = activeProfile,
+                        label = settingsItem.label,
                         selected = selectedDrawerRoute == settingsItem.route,
                         onClick = { onSelect(settingsItem) },
                     )
@@ -216,7 +220,7 @@ private fun RowScope.MobileBarButton(item: DrawerItem, selected: Boolean, onClic
         Modifier
             .weight(1f)
             .heightIn(min = BAR_HEIGHT)
-            .clickable(role = Role.Tab, onClick = onClick)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -227,12 +231,13 @@ private fun RowScope.MobileBarButton(item: DrawerItem, selected: Boolean, onClic
 }
 
 @Composable
-private fun RowScope.MobileProfileButton(profile: com.nuvio.tv.domain.model.UserProfile?, selected: Boolean, onClick: () -> Unit) {
+private fun RowScope.MobileProfileButton(profile: com.nuvio.tv.domain.model.UserProfile?, label: String, selected: Boolean, onClick: () -> Unit) {
     Column(
         Modifier
             .weight(1f)
             .heightIn(min = BAR_HEIGHT)
-            .clickable(role = Role.Tab, onClick = onClick)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .semantics { contentDescription = label } // It opens Settings; the picture alone would say the profile's name
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -280,7 +285,7 @@ private fun MobileMoreSheet(pages: List<DrawerItem>, selectedRoute: String?, onS
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clickable(role = Role.Button) { onSelect(item) }
+                        .selectable(selected = selected, role = Role.Button) { onSelect(item) }
                         .padding(horizontal = 24.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

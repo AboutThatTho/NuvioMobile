@@ -55,8 +55,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
@@ -69,6 +73,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
 import com.nuvio.tv.livetv.model.PanelRowList
 import com.nuvio.tv.livetv.model.PanelRowLists
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -229,9 +235,9 @@ internal fun GearPanel(
                     fun f(on: Boolean): Modifier = if (on && !firstSet) { firstSet = true; Modifier.focusRequester(first) } else Modifier
                     @Composable
                     fun choice(label: String, on: Boolean, focusHere: Boolean, indent: Boolean = false, onClick: () -> Unit) {
-                        GearRow(Modifier.fillMaxWidth().padding(start = if (indent) 14.dp else 0.dp).then(f(focusHere)), onClick = onClick) { focused ->
+                        GearRow(Modifier.fillMaxWidth().padding(start = if (indent) 14.dp else 0.dp).then(f(focusHere)).spokenChosen(on), onClick = onClick) { focused ->
                             LiveText(label, size = LiveType.Body, weight = if (focused || on) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
-                            if (on) LiveText("✓", size = LiveType.Body, color = gearText(focused, dim = true))
+                            if (on) LiveText("✓", modifier = Modifier.clearAndSetSemantics { }, size = LiveType.Body, color = gearText(focused, dim = true))
                         }
                     }
                     when (page) {
@@ -323,7 +329,7 @@ internal fun GearPanel(
                             val phone = rememberIsPhoneDevice()
                             var stopAt by remember { mutableStateOf((showEndStopMs ?: (earliest + 55 * 60_000L)).coerceIn(earliest, latest)) }
                             GearRow(
-                                Modifier.fillMaxWidth().focusRequester(first).onPreviewKeyEvent { e ->
+                                Modifier.fillMaxWidth().focusRequester(first).spokenStep { stopAt = (stopAt + it * 5 * 60_000L).coerceIn(earliest, latest) }.onPreviewKeyEvent { e ->
                                     if (e.type != androidx.compose.ui.input.key.KeyEventType.KeyDown) return@onPreviewKeyEvent false
                                     val step = 5 * 60_000L * (1 + minOf(e.nativeKeyEvent.repeatCount / 4, 5))
                                     when (e.nativeKeyEvent.keyCode) {
@@ -551,7 +557,7 @@ internal fun GearRow(modifier: Modifier, onClick: (() -> Unit)?, content: @Compo
             .onFocusChanged { focused = it.isFocused }
             .then(
                 if (onClick == null) Modifier.focusable()
-                else Modifier.combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+                else Modifier.combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             )
             .padding(horizontal = 10.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -625,7 +631,7 @@ private fun GearTile(
             .background(if (focused) NuvioTheme.colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(14.dp))
             .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onLongClick, onClick = onClick)
+            .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onLongClick, onClick = onClick)
             .padding(vertical = 9.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -644,7 +650,8 @@ internal fun Switch(on: Boolean, focused: Boolean) {
         focused -> NuvioTheme.colors.Primary
         else -> LiveLook.Tint.copy(alpha = 0.22f)
     }
-    Box(Modifier.width(34.dp).height(20.dp).clip(RoundedCornerShape(10.dp)).background(track)) {
+    val state = stringResource(if (on) R.string.launcher_settings_on else R.string.launcher_settings_off) // The row reads it out
+    Box(Modifier.width(34.dp).height(20.dp).clip(RoundedCornerShape(10.dp)).background(track).semantics { contentDescription = state }) {
         Box(
             Modifier.align(if (on) Alignment.CenterEnd else Alignment.CenterStart).padding(2.dp)
                 .size(16.dp).clip(CircleShape).background(LiveLook.OnImage)
@@ -706,7 +713,7 @@ private fun QuickChannelsPages(
                     LiveText(
                         heading.uppercase(), size = LiveType.Tiny, weight = FontWeight.SemiBold,
                         color = LiveLook.OnImage.copy(alpha = 0.55f),
-                        modifier = Modifier.padding(start = 10.dp, top = if (i == 0) 0.dp else 8.dp, bottom = 2.dp)
+                        modifier = Modifier.spokenHeading().padding(start = 10.dp, top = if (i == 0) 0.dp else 8.dp, bottom = 2.dp)
                     )
                 }
                 val on = g.id in chosen
@@ -820,7 +827,7 @@ private fun GearArrow(icon: ImageVector, desc: String, enabled: Boolean, onClick
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) LiveLook.Highlight else Color.Transparent)
             .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = { if (enabled) onClick() }),
+            .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = { if (enabled) onClick() }),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -863,7 +870,7 @@ private fun BackupOrderPage(
     @Composable
     fun heading(text: String) = LiveText(
         text.uppercase(), size = LiveType.Tiny, weight = FontWeight.SemiBold, color = LiveLook.OnImage.copy(alpha = 0.55f),
-        modifier = Modifier.padding(start = 10.dp, top = 8.dp, bottom = 2.dp)
+        modifier = Modifier.spokenHeading().padding(start = 10.dp, top = 8.dp, bottom = 2.dp)
     )
     @Composable
     fun orderRow(key: String, title: String, subtitle: String?, index: Int, size: Int, onMove: (Int) -> Unit) = androidx.compose.runtime.key(key) {
@@ -937,10 +944,12 @@ private fun BackupOrderPage(
 /** One line of the manual zoom page: its name, then [-] value [+], styled like the panel's other rows. */
 @Composable
 private fun ZoomLine(label: String, value: String, firstModifier: Modifier, onMinus: () -> Unit, onPlus: () -> Unit) {
+    val less = label + ", " + stringResource(R.string.cd_decrease)
+    val more = label + ", " + stringResource(R.string.cd_increase)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         LiveText(label, size = LiveType.Body, weight = FontWeight.Medium, color = gearText(false), modifier = Modifier.weight(1f).padding(start = 10.dp))
-        GearRow(firstModifier.width(44.dp), onClick = onMinus) { _ -> LiveText("−", size = LiveType.Title, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.weight(1f)) }
-        LiveText(value, size = LiveType.Body, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.width(64.dp))
-        GearRow(Modifier.width(44.dp), onClick = onPlus) { _ -> LiveText("+", size = LiveType.Title, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.weight(1f)) }
+        GearRow(firstModifier.width(44.dp), onClick = onMinus) { _ -> LiveText("−", size = LiveType.Title, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.weight(1f).semantics { contentDescription = less }) }
+        LiveText(value, size = LiveType.Body, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.width(64.dp).semantics { liveRegion = LiveRegionMode.Polite })
+        GearRow(Modifier.width(44.dp), onClick = onPlus) { _ -> LiveText("+", size = LiveType.Title, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.weight(1f).semantics { contentDescription = more }) }
     }
 }

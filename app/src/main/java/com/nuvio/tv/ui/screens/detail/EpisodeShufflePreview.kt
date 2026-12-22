@@ -56,6 +56,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 
 @Composable
@@ -121,7 +122,7 @@ internal fun EpisodeShufflePreview(
                     Text(stringResource(R.string.action_back), modifier = Modifier.padding(start = 8.dp))
                 }
                 Text(meta.name, style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.spokenHeading())
             }
             Row(
                 modifier = Modifier.weight(1f).fillMaxWidth(),

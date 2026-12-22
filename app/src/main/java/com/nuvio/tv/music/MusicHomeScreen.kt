@@ -44,11 +44,13 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun MusicHomeScreen(
@@ -78,7 +80,8 @@ internal fun MusicHomeScreen(
         state.shelves.isEmpty() && !hasPersonal -> MusicEmptyState(
             title = stringResource(R.string.music_p2_no_music_yet),
             message = stringResource(R.string.music_p2_the_music_service_didn_t),
-            modifier = modifier
+            modifier = modifier,
+            onRetry = onRetry
         )
         else -> MusicHomeFeed(
             state = state,
@@ -543,7 +546,8 @@ private fun MusicHero(
                     lineHeight = MusicType.HeroLine,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.spokenHeading()
                 )
                 if (heroSubtitle.isNotBlank()) {
                     Spacer(Modifier.height(7.dp))
@@ -611,7 +615,7 @@ private fun HeroAction(
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)

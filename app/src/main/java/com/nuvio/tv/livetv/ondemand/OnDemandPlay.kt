@@ -22,6 +22,7 @@ import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.MenuItem
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
@@ -90,7 +91,7 @@ fun OnDemandVersionPicker(
 ) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 560.dp) {
-        LiveText(stringResource(R.string.iptv_on_demand_choose_version), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_on_demand_choose_version), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(stringResource(R.string.iptv_on_demand_choose_version_hint), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))
         LazyColumn(modifier = Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

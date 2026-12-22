@@ -21,6 +21,7 @@ import com.nuvio.tv.core.tracking.TrackingListManagementCapabilities
 import com.nuvio.tv.core.tracking.TrackingLibraryProviderRegistry
 import com.nuvio.tv.core.tracking.providerId
 import com.nuvio.tv.core.poster.withCustomPosterUrls
+import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.LibraryPreferences
@@ -33,6 +34,7 @@ import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.LibraryListPrivacy
 import com.nuvio.tv.domain.repository.LibraryRepository
 import android.content.Context
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -389,7 +391,7 @@ class LibraryViewModel @Inject constructor(
                 }
             }.onFailure { error ->
                 if (error is CancellationException) return@launch
-                setError(error.message ?: context.getString(R.string.cloud_library_play_failed))
+                setError(plainError(context, error, context.getString(R.string.cloud_library_play_failed)))
                 _uiState.update { state ->
                     state.copy(cloudLibrary = state.cloudLibrary.copy(isLoaded = true, isRefreshing = false)).withVisibleCloudItems()
                 }
@@ -457,7 +459,7 @@ class LibraryViewModel @Inject constructor(
                     setError(context.getString(R.string.cloud_library_no_playable_files))
                 }
                 is CloudLibraryPlaybackResult.Failed -> {
-                    setError(result.message ?: context.getString(R.string.cloud_library_play_failed))
+                    setError(plainMessage(context, result.message, context.getString(R.string.cloud_library_play_failed)))
                 }
             }
         }
@@ -507,7 +509,7 @@ class LibraryViewModel @Inject constructor(
                 libraryRepository.refreshNow()
                 setTransientMessage(context.getString(R.string.library_synced))
             }.onFailure { error ->
-                setError(error.message ?: context.getString(R.string.library_error_refresh_failed))
+                setError(plainError(context, error, context.getString(R.string.library_error_refresh_failed)))
             }
         }
     }
@@ -632,7 +634,7 @@ class LibraryViewModel @Inject constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                if (isListManagementCurrent(operationContext)) setError(error.message ?: context.getString(errorMessage))
+                if (isListManagementCurrent(operationContext)) setError(plainError(context, error, context.getString(errorMessage)))
             } finally {
                 if (operationContext == listManagementContext) _uiState.update { it.copy(pendingOperation = false) }
             }

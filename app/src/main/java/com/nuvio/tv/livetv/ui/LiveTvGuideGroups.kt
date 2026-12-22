@@ -48,12 +48,17 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
@@ -402,7 +407,9 @@ private fun PlaylistHeader(
             .border(2.dp, colors.border, shape)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
+            .spokenFold(!collapsed)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -411,7 +418,7 @@ private fun PlaylistHeader(
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        LiveText(if (collapsed) "▸" else "▾", color = colors.text, size = gsp(13f), modifier = Modifier.width(16.dp))
+        LiveText(if (collapsed) "▸" else "▾", color = colors.text, size = gsp(13f), modifier = Modifier.width(16.dp).clearAndSetSemantics { })
         LiveText(
             name.uppercase(),
             color = colors.text,
@@ -443,6 +450,7 @@ private fun GroupSearchButton(modifier: Modifier, onFocusChange: (Boolean) -> Un
             .border(if (focused) 2.dp else 1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
             .onFocusChanged { focused = it.isFocused; onFocusChange(it.isFocused) }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -471,6 +479,7 @@ private fun GroupItem(
     onLongClick: (() -> Unit)?
 ) {
     var focused by remember { mutableStateOf(false) }
+    val movingLabel = stringResource(R.string.iptv_gx_a11y_moving)
     val shape = RoundedCornerShape(liveCorner())
     // Tiles like the channel rows; the group on screen is tinted, with a thin accent outline.
     val colors = liveCellColors(
@@ -497,7 +506,9 @@ private fun GroupItem(
                 focused = it.isFocused
                 if (it.isFocused) onFocused()
             }
+            .spokenChosen(selected && !moving)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -529,7 +540,7 @@ private fun GroupItem(
         } else if (group.locked) {
             Icon(Icons.Default.Lock, contentDescription = stringResource(R.string.iptv_gx_a11y_locked), tint = focusedSecondaryTextColor(focused), modifier = Modifier.size(gdp(14f)))
         } else if (moving) {
-            LiveText("⇅", color = colors.text, size = gsp(16f), weight = FontWeight.Bold)
+            LiveText("⇅", color = colors.text, size = gsp(16f), weight = FontWeight.Bold, modifier = Modifier.semantics { contentDescription = movingLabel })
         } else {
             // A favorite group's star, beside its count.
             if (group.favorite) {

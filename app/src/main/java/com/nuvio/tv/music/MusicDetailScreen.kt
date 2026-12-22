@@ -58,7 +58,9 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun MusicDetailScreen(
@@ -109,9 +111,13 @@ internal fun MusicDetailScreen(
             }
         }.div(downloadable.size).toFloat()
     }
+    val backFocus = remember { FocusRequester() }
     LaunchedEffect(state.browseId, state.loading) {
         if (!state.loading && state.songs.isNotEmpty()) {
             runCatching { playFocus.requestFocus() }
+        } else {
+            // The card that opened this page is gone: hold the remote on Back while it loads, or if it can't.
+            backFocus.tryRequestFocus()
         }
     }
 
@@ -124,6 +130,7 @@ internal fun MusicDetailScreen(
         item(key = "detail-header") {
             MusicDetailHeader(
                 state = state,
+                backFocus = backFocus,
                 playFocus = playFocus,
                 firstTrackFocus = firstTrackFocus,
                 downloadedCount = downloadedCount,
@@ -157,7 +164,8 @@ internal fun MusicDetailScreen(
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Large,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
@@ -183,7 +191,8 @@ internal fun MusicDetailScreen(
                 MusicEmptyState(
                     title = stringResource(R.string.music_p2_nothing_to_play),
                     message = stringResource(R.string.music_p2_this_page_didn_t_list),
-                    modifier = Modifier.fillMaxWidth().height(300.dp)
+                    modifier = Modifier.fillMaxWidth().height(300.dp),
+                    onRetry = onRetry
                 )
             }
             state.songs.isEmpty() -> Unit
@@ -244,6 +253,7 @@ internal fun MusicDetailScreen(
 @Composable
 private fun MusicDetailHeader(
     state: MusicDetailState,
+    backFocus: FocusRequester,
     playFocus: FocusRequester,
     firstTrackFocus: FocusRequester,
     downloadedCount: Int,
@@ -275,8 +285,9 @@ private fun MusicDetailHeader(
                         if (backFocused) MusicLook.Focus else MusicPalette.border,
                         RoundedCornerShape(50)
                     )
+                    .focusRequester(backFocus)
                     .onFocusChanged { backFocused = it.isFocused }
-                    .clickable(onClick = onBack),
+                    .clickable(role = Role.Button, onClick = onBack),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -320,7 +331,8 @@ private fun MusicDetailHeader(
                     lineHeight = MusicType.HeadingLine,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.spokenHeading()
                 )
                 val detailSubtitle = state.subtitle.withoutMusicServiceBrand()
                 if (detailSubtitle.isNotBlank()) {
@@ -376,7 +388,7 @@ private fun MusicDetailHeader(
                                     firstTrackFocus.tryRequestFocus()
                                 } else false
                             }
-                            .clickable(onClick = onPlay)
+                            .clickable(role = Role.Button, onClick = onPlay)
                             .padding(horizontal = 24.dp, vertical = 11.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -421,7 +433,7 @@ private fun MusicDetailHeader(
                                     firstTrackFocus.tryRequestFocus()
                                 } else false
                             }
-                            .clickable(onClick = onDownload)
+                            .clickable(role = Role.Button, onClick = onDownload)
                     ) {
                         if (downloadActive || allDownloaded) {
                             Box(Modifier.matchParentSize().clip(RoundedCornerShape(50))) {

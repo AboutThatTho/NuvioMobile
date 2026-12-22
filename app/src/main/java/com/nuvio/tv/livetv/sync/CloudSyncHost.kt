@@ -22,6 +22,7 @@ import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.MenuItem
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -55,7 +56,7 @@ fun CloudSyncHost() {
     when (prompt) {
         CloudPrompt.BackUp -> LiveDialog(onDismiss = { sync.answerBackUp(false) }, width = 520.dp) {
             LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_keep_question), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3)
+            LiveText(stringResource(R.string.iptv_setup_sync_keep_question), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())
             Spacer(Modifier.height(6.dp))
             LiveText(
                 stringResource(R.string.iptv_setup_sync_keep_body),
@@ -69,7 +70,7 @@ fun CloudSyncHost() {
         }
         CloudPrompt.Choose -> LiveDialog(onDismiss = { sync.answerChoose(CloudChoice.Later) }, width = 520.dp) {
             LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_saved_title), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3)
+            LiveText(stringResource(R.string.iptv_setup_sync_saved_title), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3, modifier = Modifier.spokenHeading())
             Spacer(Modifier.height(6.dp))
             LiveText(
                 stringResource(R.string.iptv_setup_sync_saved_body),

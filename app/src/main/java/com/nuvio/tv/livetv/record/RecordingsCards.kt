@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.livetv.record
 
-import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
@@ -44,13 +43,16 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LIVE_RED
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
+import com.nuvio.tv.livetv.ui.plainProblem
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -62,7 +64,7 @@ internal fun SectionTitle(text: String, color: Color = NuvioTheme.colors.TextSec
         size = LiveType.Body,
         weight = FontWeight.Bold,
         color = color,
-        modifier = Modifier.padding(bottom = 10.dp)
+        modifier = Modifier.spokenHeading().padding(bottom = 10.dp)
     )
 }
 
@@ -228,8 +230,8 @@ internal fun RecordingNowCard(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             LiveText(rec.title + (rec.episode?.let { " · $it" } ?: ""), size = LiveType.Title, weight = FontWeight.Bold, marquee = watchFocused || stopFocused)
             val status = when {
-                rec.durationSec <= 0 -> stringResource(R.string.iptv_recui_starting) + (rec.problem?.let { " (${knownText(it)})" } ?: "")
-                else -> stringResource(R.string.iptv_recui_recorded_length, durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec)) + (rec.problem?.let { " · " + knownText(it) } ?: "")
+                rec.durationSec <= 0 -> stringResource(R.string.iptv_recui_starting) + (plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem)?.let { " ($it)" } ?: "")
+                else -> stringResource(R.string.iptv_recui_recorded_length, durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec)) + (plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem)?.let { " · $it" } ?: "")
             }
             LiveText(
                 listOf(rec.channelName, time.format(Date(from)) + " – " + time.format(Date(to)), status).joinToString(" · "),
@@ -276,6 +278,7 @@ internal fun PillButton(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -303,6 +306,7 @@ internal fun RecordingsGearButton(onClick: () -> Unit) {
             .semantics { contentDescription = gearLabel }
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick

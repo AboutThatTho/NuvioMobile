@@ -97,6 +97,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 import java.util.Locale
 import kotlinx.coroutines.delay
 
@@ -769,6 +770,7 @@ private fun PostPlayRecommendationButton(
         },
         modifier = modifier
             .focusRequester(focusRequester)
+            .spokenMore(onLongPress)
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
                 if (onLongPress != null &&

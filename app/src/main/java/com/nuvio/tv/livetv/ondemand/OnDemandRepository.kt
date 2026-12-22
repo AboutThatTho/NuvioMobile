@@ -691,7 +691,7 @@ class OnDemandRepository @Inject constructor(
 
     /** A Stalker portal's errors never show account details (see StalkerGateway.safeUpdateError). */
     private fun problemText(pl: PlaylistSource, e: Throwable): String =
-        if (pl.isStalker) com.nuvio.tv.livetv.stalker.StalkerGateway.safeUpdateError(e) else e.message ?: e.javaClass.simpleName
+        if (pl.isStalker) com.nuvio.tv.livetv.stalker.StalkerGateway.safeUpdateError(e) else com.nuvio.tv.livetv.ui.plainError(context, e, text(R.string.iptv_repository_status_generic_error))
 
     /**
      * Streams one provider list straight into the database, a title at a time. If the provider

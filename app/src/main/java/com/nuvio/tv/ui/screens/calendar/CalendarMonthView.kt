@@ -73,6 +73,7 @@ import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
 import com.nuvio.tv.ui.util.isRtlLayout
+import com.nuvio.tv.ui.util.spokenHeading
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -268,7 +269,7 @@ private fun MonthNavigation(
             color = NuvioTheme.colors.TextPrimary,
             textAlign = TextAlign.Center,
             maxLines = 1,
-            modifier = Modifier
+            modifier = Modifier.spokenHeading()
                 .padding(horizontal = NuvioTheme.spacing.sm)
                 .widthIn(min = 180.dp)
         )

@@ -58,6 +58,7 @@ import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 
@@ -128,6 +129,7 @@ fun TmdbSourcePickerContent(
                             ),
                             style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                             color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading(),
                         )
                         NuvioButton(
                             onClick = onBack,

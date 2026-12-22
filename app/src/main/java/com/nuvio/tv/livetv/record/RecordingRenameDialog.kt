@@ -33,6 +33,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -66,7 +67,7 @@ internal fun RecordingRenameDialog(
         }
     }
     LiveDialog(onDismiss = { if (!saving) onDismiss() }, width = 520.dp) {
-        LiveText(stringResource(R.string.iptv_rec_rename_title), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_rec_rename_title), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         // BasicTextField consumes Down as cursor movement, so handle the remote before it does.
         Box(Modifier.onPreviewKeyEvent { event ->

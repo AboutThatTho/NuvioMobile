@@ -44,6 +44,7 @@ import com.nuvio.tv.ui.screens.player.autosync.AutoSyncStatusIndicator
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncSyncedSubtitle
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncVia
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import kotlin.math.abs
 import kotlinx.coroutines.delay
@@ -111,7 +112,8 @@ internal fun SubtitleSyncSidePanel(
                 Text(
                     text = stringResource(R.string.subtitle_sync_panel_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
                 DialogButton(
                     text = stringResource(R.string.episodes_panel_close),

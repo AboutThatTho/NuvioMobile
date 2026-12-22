@@ -8,6 +8,7 @@ import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.livetv.player.LiveWatching
 import com.nuvio.tv.livetv.record.optimize.AndroidHevcOptimizer
 import com.nuvio.tv.livetv.record.optimize.HevcConversionResult
+import com.nuvio.tv.livetv.ui.plainError
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
@@ -73,7 +74,7 @@ internal class RecordingHevcQueue(
             if (!dir.isDirectory) throw IOException("The recording folder is unavailable")
             File(dir, PENDING).writeText(recording.startedAtMs.toString())
         }.onFailure { e ->
-            _state.value = State(recording.id, recording.title, text(R.string.iptv_rec_hevc_couldnt_queue, e.message ?: text(R.string.iptv_rec_hevc_storage_unavailable)))
+            _state.value = State(recording.id, recording.title, text(R.string.iptv_rec_hevc_couldnt_queue, plainError(context, e, text(R.string.iptv_rec_hevc_storage_unavailable))))
             LiveTvLoadReport.add("Recording optimization: couldn't save pending work (${e.javaClass.simpleName})")
         }
         changed()
@@ -168,7 +169,7 @@ internal class RecordingHevcQueue(
                 // Leave the durable request: no output is published until the final guarded commit.
                 throw e
             } catch (e: Exception) {
-                finish(rec, text(R.string.iptv_rec_hevc_couldnt_finish, e.message ?: text(R.string.iptv_rec_hevc_conversion_failed)))
+                finish(rec, text(R.string.iptv_rec_hevc_couldnt_finish, plainError(context, e, text(R.string.iptv_rec_hevc_conversion_failed))))
             } finally {
                 BackgroundWork.recordingConversionActive.value = false
                 withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {

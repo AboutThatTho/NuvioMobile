@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.music.MusicAccountRepository
 import com.nuvio.tv.music.MusicCuratedMix
@@ -211,7 +212,11 @@ internal fun playMusicCard(context: Context, scope: CoroutineScope, id: String) 
             }
             loaded?.getOrNull().orEmpty() to 0
         }
-        if (songs.isEmpty()) return@launch
+        if (songs.isEmpty()) {
+            // Nothing came back (no connection, or an emptied playlist): say so rather than do nothing.
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(app.withAppLocale().getString(R.string.music_err_track_play))
+            return@launch
+        }
         MusicPlayer.init(app)
         MusicPlayer.playQueue(songs, start)
     }

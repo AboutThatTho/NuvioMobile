@@ -215,7 +215,7 @@ fun PictureBrowserDialog(
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                             AsyncImage(
                                 model = ImageRequest.Builder(context).data(uri).size(480, 270).build(),
-                                contentDescription = null,
+                                contentDescription = stringResource(R.string.a11y_picture_number, index + 1, list.size),
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .fillMaxWidth()

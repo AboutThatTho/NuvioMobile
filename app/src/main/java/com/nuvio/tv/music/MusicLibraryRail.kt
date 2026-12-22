@@ -32,8 +32,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenChosen
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 
@@ -53,7 +55,7 @@ internal fun LibraryRailAccount(
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
             .border(2.dp, if (focused) MusicLook.Focus else MusicPalette.border, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable { if (accountName == null) onSignIn() else onManage() }
+            .clickable(role = Role.Button) { if (accountName == null) onSignIn() else onManage() }
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -132,7 +134,8 @@ internal fun LibraryFilterRow(
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onSelect)
+            .spokenChosen(selected)
+            .clickable(role = Role.Button, onClick = onSelect)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -185,7 +188,7 @@ internal fun RailNewPlaylistButton(onClick: () -> Unit) {
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {

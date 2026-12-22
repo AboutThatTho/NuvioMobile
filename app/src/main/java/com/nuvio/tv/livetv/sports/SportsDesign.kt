@@ -83,8 +83,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.R
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioColors
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The Sports look, shared by every Sports page and pop-up so they all match: dark cards with a
@@ -547,6 +549,7 @@ internal fun GameCard(
             .sportsFrame(focused, premium, SportsLook.Gold)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -706,6 +709,7 @@ internal fun UpcomingRow(
             .sportsFrame(focused, false, accent, radius = 12.dp, clipContent = false)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -861,7 +865,7 @@ internal fun SectionHeader(
             Box(Modifier.size(8.dp).clip(CircleShape).background(SportsLook.Live))
             Spacer(Modifier.width(7.dp))
         }
-        LiveText(title, color = if (live) NuvioColors.TextPrimary else SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Black)
+        LiveText(title, color = if (live) NuvioColors.TextPrimary else SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Black, modifier = Modifier.spokenHeading())
         Spacer(Modifier.weight(1f))
         count?.let { LiveText(sportsText(R.string.sportsui_games_count, it), color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold) }
     }
@@ -896,7 +900,7 @@ internal fun SportsAction(
                     shape
                 )
                 .onFocusChanged { focused = it.isFocused }
-                .clickable(enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+                .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
                 .padding(horizontal = 14.dp, vertical = 7.dp),
             color = NuvioColors.TextPrimary.copy(alpha = if (enabled) 1f else 0.45f),
             size = SportsType.Small, weight = FontWeight.ExtraBold
@@ -914,7 +918,7 @@ internal fun SportsAction(
                     shape
                 )
                 .onFocusChanged { focused = it.isFocused }
-                .clickable(enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+                .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
                 .padding(horizontal = 14.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -935,7 +939,7 @@ internal fun SportsAction(
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp),
         color = (if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary).copy(alpha = if (enabled) 1f else 0.45f),
         size = SportsType.Small, weight = FontWeight.ExtraBold
@@ -1080,7 +1084,7 @@ internal fun SportsChannelRow(
             .height(56.dp)
             .sportsFrame(focused, false, accent, radius = 12.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
     ) {
         Row(
             Modifier.fillMaxSize().padding(horizontal = 12.dp).graphicsLayer { alpha = if (down && !focused) 0.6f else 1f },

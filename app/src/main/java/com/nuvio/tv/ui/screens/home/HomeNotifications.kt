@@ -59,6 +59,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationItem
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import java.time.Instant
 import java.time.ZoneId
@@ -108,7 +109,8 @@ internal fun QuickSettingsNotifications(
             Text(
                 stringResource(R.string.notifications_title),
                 style = MaterialTheme.typography.titleSmall,
-                color = NuvioTheme.colors.TextSecondary
+                color = NuvioTheme.colors.TextSecondary,
+                modifier = Modifier.spokenHeading()
             )
             if (hasAccess) {
                 Surface(

@@ -30,6 +30,7 @@ import com.music.bitchord.data.model.durationMillis
 import com.music.bitchord.data.YtMusicRepository
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -610,7 +611,7 @@ object MusicPlayer {
                 },
                 onFailure = { error ->
                     _state.update {
-                        it.copy(error = error.message ?: appContext?.withAppLocale()?.getString(R.string.music_player_radio_failed) ?: "Couldn't start the radio.")
+                        it.copy(error = plainFailure(error, R.string.music_player_radio_failed, "Couldn't start the radio."))
                     }
                 }
             )
@@ -799,7 +800,7 @@ object MusicPlayer {
                         it.copy(
                             isBuffering = false,
                             isPlaying = false,
-                            error = error.message ?: "This track couldn't be played."
+                            error = plainFailure(error, R.string.music_err_track_play, "This track couldn't be played.")
                         )
                     }
                 }
@@ -816,6 +817,9 @@ object MusicPlayer {
     /** [id] in the app's language; [fallback] before [init] has run. */
     private fun text(@StringRes id: Int, fallback: String): String =
         appContext?.withAppLocale()?.getString(id) ?: fallback
+
+    private fun plainFailure(error: Throwable, @StringRes id: Int, fallback: String): String =
+        appContext?.let { plainError(it, error, text(id, fallback)) } ?: fallback
 
     /** The real source of the current stream, for the Now Playing tagline. */
     private fun sourceLabel(song: Song, stream: ResolvedMusicStream? = null): String {
@@ -990,8 +994,7 @@ object MusicPlayer {
                 it.copy(
                     isPlaying = false,
                     isBuffering = false,
-                    error = appContext?.withAppLocale()?.getString(R.string.music_player_playback_failed, error.errorCodeName)
-                        ?: "Playback failed: ${error.errorCodeName}"
+                    error = plainFailure(error, R.string.music_err_track_play, "This track couldn't be played.")
                 )
             }
         }

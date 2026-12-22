@@ -6,6 +6,8 @@ import android.util.Base64
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.sources.TrackMatcher
+import com.nuvio.tv.livetv.ui.PlainErrorKind
+import com.nuvio.tv.livetv.ui.plainErrorKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -147,7 +149,7 @@ internal class MusicAddonClient(
         manifestRetryAt = 0L
         parsed
     }.onFailure {
-        lastManifestError = it.message ?: "The addon's manifest couldn't be read."
+        lastManifestError = it.message.takeIf { _ -> plainErrorKind(it) == PlainErrorKind.OWN_WORDS }
         manifestRetryAt = System.currentTimeMillis() + MANIFEST_RETRY_MS
     }
 

@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -143,7 +144,8 @@ internal fun HexColorEditor(
                                 .then(
                                     if (rowIndex == 0 && columnIndex == 0) Modifier.focusRequester(firstKeyFocusRequester)
                                     else Modifier
-                                )
+                                ),
+                            contentPadding = ShortButtonPadding
                         ) {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                 Text(character.toString(), style = MaterialTheme.typography.bodyMedium)
@@ -160,9 +162,10 @@ internal fun HexColorEditor(
         ) {
             Button(
                 onClick = { digits = ""; replaceOnInput = false },
-                modifier = Modifier.mobileTap(onClick = { digits = ""; replaceOnInput = false }).weight(1f).height(36.dp).focusRequester(clearFocusRequester)
+                modifier = Modifier.mobileTap(onClick = { digits = ""; replaceOnInput = false }).weight(1f).height(36.dp).focusRequester(clearFocusRequester),
+                contentPadding = ShortButtonPadding
             ) { Text(stringResource(R.string.custom_theme_hex_clear)) }
-            Button(onClick = ::delete, modifier = Modifier.weight(1f).height(36.dp)) {
+            Button(onClick = ::delete, modifier = Modifier.weight(1f).height(36.dp), contentPadding = ShortButtonPadding) {
                 Text(stringResource(R.string.custom_theme_hex_delete))
             }
         }
@@ -172,7 +175,8 @@ internal fun HexColorEditor(
         ) {
             Button(
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f).height(36.dp).focusRequester(cancelFocusRequester)
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f).height(36.dp).focusRequester(cancelFocusRequester),
+                contentPadding = ShortButtonPadding
             ) {
                 Text(stringResource(R.string.action_cancel))
             }
@@ -180,6 +184,7 @@ internal fun HexColorEditor(
                 onClick = { color?.let(onConfirm) },
                 enabled = color != null,
                 modifier = Modifier.weight(1f).height(36.dp),
+                contentPadding = ShortButtonPadding,
                 colors = ButtonDefaults.colors(
                     containerColor = Color.White,
                     contentColor = Color.Black,
@@ -190,3 +195,6 @@ internal fun HexColorEditor(
         }
     }
 }
+
+/** A 36dp button's padding: the usual sides, and no top or bottom, which cut letters off when the system text is bigger. */
+internal val ShortButtonPadding = PaddingValues(horizontal = 16.dp)

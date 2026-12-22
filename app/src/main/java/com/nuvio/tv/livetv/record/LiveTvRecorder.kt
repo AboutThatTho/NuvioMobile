@@ -16,6 +16,7 @@ import com.nuvio.stalker.StalkerStreamRef
 import com.nuvio.tv.livetv.stalker.StalkerGateway
 import com.nuvio.tv.livetv.player.LiveWatching
 import com.nuvio.tv.livetv.player.TsSegmenter
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -293,7 +294,7 @@ class LiveTvRecorder @Inject constructor(
         // end as a failed recording, not an error thrown into the scheduler (that closes the app).
         val prepared = preparedStorage ?: try { prepareStorage(title) } catch (e: Exception) {
             val problem = e.message ?: "The recording folder could not be created"
-            LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, KnownText.of(context, problem)))
+            LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, plainError(context, e, text(R.string.iptv_problem_folder_create))))
             val failedAt = System.currentTimeMillis()
             val failed = LiveTvRecording(
                 id = "rec$failedAt", channelKey = com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(channel.key), channelName = channel.name, channelLogo = channel.logo,
@@ -481,7 +482,7 @@ class LiveTvRecorder @Inject constructor(
                 } }
                 null
             } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { e.message ?: "The recording name could not be saved" }
+            catch (e: Exception) { plainError(context, e, text(R.string.iptv_problem_name_save)) }
         }
     }
 
@@ -762,7 +763,7 @@ class LiveTvRecorder @Inject constructor(
                         }
                     }.getOrElse {
                         if (it is MoveStopped) { stopped = true; return@getOrElse false }
-                        failure = it.message ?: text(R.string.iptv_recorder_something_wrong); false
+                        failure = plainError(context, it, text(R.string.iptv_recorder_something_wrong)); false
                     }
                     if (stopped) break
                     if (!ok) { if (failure == null) failure = text(R.string.iptv_recorder_move_failed_one, rec.title); break }

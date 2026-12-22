@@ -52,11 +52,13 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -254,7 +256,7 @@ internal fun EpgSidePanel(
             )
     ) {
         // Header
-        LiveText(stringResource(R.string.iptv_guide_assign_epg), modifier = Modifier.padding(start = 12.dp), size = LiveType.Headline, weight = FontWeight.ExtraBold)
+        LiveText(stringResource(R.string.iptv_guide_assign_epg), modifier = Modifier.spokenHeading().padding(start = 12.dp), size = LiveType.Headline, weight = FontWeight.ExtraBold)
         val filterName = sources.firstOrNull { it.sourceId == sourceFilter }?.name
         // What the channel uses now: your pick, or the automatic match (handy when a channel shows
         // the wrong listings, e.g. a guide's "Programming" placeholder).
@@ -472,6 +474,7 @@ private fun EpgPanelRow(row: EpgRow, selected: Boolean, autoMatch: Boolean = fal
             )
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -533,6 +536,7 @@ internal fun EpgPanelButton(
             .border(if (focused) 2.dp else 1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -540,7 +544,7 @@ internal fun EpgPanelButton(
             .padding(vertical = 10.dp, horizontal = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(icon, contentDescription = label, tint = colors.text, modifier = Modifier.size(20.dp))
+        Icon(icon, contentDescription = null, tint = colors.text, modifier = Modifier.size(20.dp))
         Spacer(Modifier.height(4.dp))
         LiveText(label, color = colors.text, size = LiveType.Small)
     }

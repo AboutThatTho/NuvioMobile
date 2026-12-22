@@ -68,6 +68,8 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyAction
 import com.nuvio.tv.core.party.PartyNotice
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlin.math.abs
@@ -199,7 +201,8 @@ internal fun ErrorOverlay(
             Text(
                 text = stringResource(R.string.player_error_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
+                color = Color.White,
+                modifier = Modifier.spokenHeading()
             )
 
             Text(
@@ -401,7 +404,7 @@ internal fun SpeedSelectionDialog(
                     text = stringResource(R.string.player_speed_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.lg)
                 )
 
                 LazyColumn(
@@ -454,7 +457,7 @@ internal fun DiscTitlesDialog(
                     text = stringResource(R.string.player_disc_titles),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.lg)
                 )
 
                 LazyColumn(
@@ -488,7 +491,7 @@ private fun DiscTitleItem(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().spokenChosen(isSelected),
         colors = CardDefaults.colors(
             containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = NuvioTheme.colors.FocusBackground

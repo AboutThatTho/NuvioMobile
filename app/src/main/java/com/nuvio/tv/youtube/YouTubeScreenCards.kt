@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -199,7 +200,7 @@ internal fun ItemCard(
                 }
                 true
             }
-            .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { opened = true; onClick() }
+            .clickable(role = Role.Button, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { opened = true; onClick() }
             .padding(CARD_PADDING)
     ) {
         // Shorts keep the regular 16:9 card shape: the vertical thumbnail is letterboxed

@@ -83,6 +83,7 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 internal const val MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS = 140L
@@ -237,7 +238,8 @@ internal fun ModernRowSection(
             NuvioFastText(
                 text = rowTitle,
                 style = rowTitleStyleWithDir,
-                color = textColor
+                color = textColor,
+                modifier = Modifier.spokenHeading()
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
             // "Live TV ▲" hint when this is the top row.

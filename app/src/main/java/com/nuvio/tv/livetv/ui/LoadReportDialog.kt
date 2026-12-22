@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * Developer tool: what Live TV did while loading this time (saved copies used or not and why,
@@ -75,7 +76,7 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
         handle?.url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 360) }.getOrNull() }
     }
     LiveDialog(onDismiss = onDismiss, width = 860.dp) {
-        LiveText(reportTitle, size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(reportTitle, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(
             stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_support_report_subtitle, R.string.iptv_settings_support_report_subtitle_touch)),
             color = NuvioTheme.colors.TextSecondary, size = LiveType.Body

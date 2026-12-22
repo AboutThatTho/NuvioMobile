@@ -31,6 +31,7 @@ import com.nuvio.tv.livetv.sports.SportsChannelRow
 import com.nuvio.tv.livetv.sports.probe.checkSummary
 import com.nuvio.tv.livetv.sports.probe.sportsGameChannelRows
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.launch
 
 /** The Sports stream rows, with the feeds belonging to one station in the current guide group. */
@@ -76,7 +77,7 @@ internal fun GroupedGuideChannelPicker(
             withFrameNanos { }
             runCatching { focus.requestFocus() }
         }
-        LiveText(station.name, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 1)
+        LiveText(station.name, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.spokenHeading())
         LiveText(
             pluralStringResource(R.plurals.iptv_grouped_stream_count, feeds.size, feeds.size),
             size = LiveType.Small, color = NuvioTheme.colors.TextSecondary,

@@ -47,6 +47,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LIVE_RED
 import com.nuvio.tv.livetv.ui.LiveTag
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -230,7 +232,7 @@ private fun WideCard(
                         .focusRing(focused, shape)
                 )
                 .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
-                .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
+                .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
         ) {
             if (sportsGame != null) {
                 CalendarSportsCard(sportsGame, e.guide?.channelName ?: e.network, now, use24h, focused)
@@ -259,7 +261,7 @@ private fun WideCard(
                 Box(Modifier.align(Alignment.TopEnd).padding(7.dp)) {
                     when {
                         onNow -> LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, CalendarLook.OnImage)
-                        e.watched -> LiveTag("✓", CalendarLook.ImageTag, CalendarLook.OnImage)
+                        e.watched -> LiveTag("✓", CalendarLook.ImageTag, CalendarLook.OnImage, Modifier.spokenName(stringResource(R.string.episodes_cd_watched)))
                         e.tags.isNotEmpty() -> TagChip(e.tags.first())
                         else -> Unit
                     }

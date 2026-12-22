@@ -25,12 +25,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LIVE_RED
 import com.nuvio.tv.livetv.ui.LiveTag
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -93,7 +95,7 @@ internal fun AgendaRow(e: CalendarEntry, use24h: Boolean, now: Long, st: Calenda
     val vs = stringResource(R.string.iptv_calendar_vs)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 84.dp).clip(RoundedCornerShape(14.dp)).background(NuvioTheme.colors.BackgroundCard)
-            .combinedClickable(onClick = onClick, onLongClick = onHold).padding(8.dp),
+            .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onHold).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(width = 120.dp, height = 68.dp).clip(RoundedCornerShape(10.dp)).background(NuvioTheme.colors.BackgroundElevated), contentAlignment = Alignment.Center) {
@@ -121,7 +123,7 @@ internal fun AgendaRow(e: CalendarEntry, use24h: Boolean, now: Long, st: Calenda
                     listOfNotNull(cardTime(e, use24h).takeIf { it.isNotBlank() }, e.guide?.channelName ?: e.network).joinToString(" · "),
                     size = CalendarType.Small, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.weight(1f, fill = false)
                 )
-                if (e.watched) LiveTag("✓", CalendarLook.ImageTag, CalendarLook.OnImage)
+                if (e.watched) LiveTag("✓", CalendarLook.ImageTag, CalendarLook.OnImage, Modifier.spokenName(stringResource(R.string.episodes_cd_watched)))
                 LiveBadges(st, compact = true)
             }
         }

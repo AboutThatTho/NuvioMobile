@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.livetv.record
 
-import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
@@ -42,11 +41,14 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
+import com.nuvio.tv.livetv.ui.plainProblem
+import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
 
@@ -87,7 +89,7 @@ internal fun PosterThumb(
         if (poster != null) {
             AsyncImage(
                 model = poster,
-                contentDescription = title,
+                contentDescription = null, // The title is beside it
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -152,6 +154,7 @@ internal fun SeriesPosterCard(
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onClick(); true } else false
             }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -197,6 +200,7 @@ internal fun RecordedCard(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -223,7 +227,7 @@ internal fun RecordedCard(
                 Box(
                     Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50))
                         .background(colors.Secondary).padding(horizontal = 8.dp, vertical = 2.dp)
-                ) { LiveText("✓", size = LiveType.Body, weight = FontWeight.Bold, color = colors.Background) }
+                ) { LiveText("✓", modifier = Modifier.spokenName(stringResource(R.string.episodes_cd_watched)), size = LiveType.Body, weight = FontWeight.Bold, color = colors.Background) }
             }
         }
         LiveText(
@@ -234,14 +238,14 @@ internal fun RecordedCard(
             marquee = focused
         )
         LiveText(
-            if (failed) rec.problem?.let { knownText(it) } ?: stringResource(R.string.iptv_recui_couldnt_record)
+            if (failed) plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem) ?: stringResource(R.string.iptv_recui_couldnt_record)
             else listOfNotNull(
                 shortDayLabel(androidx.compose.ui.platform.LocalContext.current, rec.programStartMs.takeIf { it > 0 } ?: rec.startedAtMs),
                 // Started but not finished: how much is left, instead of the full length.
                 resumeFraction?.takeIf { rec.durationSec > 0 && !watched }
                     ?.let { f -> stringResource(R.string.iptv_recui_min_left, (((1f - f) * rec.durationSec) / 60f).toInt().coerceAtLeast(1)) }
                     ?: durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec).takeIf { rec.durationSec > 0 }
-            ).joinToString(" · ") + (rec.problem?.let { " · " + knownText(it) } ?: ""),
+            ).joinToString(" · ") + (plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem)?.let { " · $it" } ?: ""),
             size = LiveType.Small,
             color = if (failed) colors.Error else colors.TextSecondary
         )

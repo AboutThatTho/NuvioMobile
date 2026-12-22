@@ -39,6 +39,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.DolbyVisionMetadataFormatter
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
+import com.nuvio.tv.ui.util.spokenHeading
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -277,7 +278,8 @@ private fun SectionHeader(label: String, subtitle: String? = null) {
     Text(
         text = label.uppercase(),
         style = MaterialTheme.typography.labelSmall,
-        color = NuvioTheme.colors.Primary
+        color = NuvioTheme.colors.Primary,
+        modifier = Modifier.spokenHeading()
     )
     if (subtitle != null) {
         Text(

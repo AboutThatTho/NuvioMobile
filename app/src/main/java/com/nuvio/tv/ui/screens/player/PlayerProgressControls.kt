@@ -66,6 +66,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.rememberSpokenPosition
+import com.nuvio.tv.ui.util.spokenMore
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -77,6 +79,9 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.launch
 
 @Composable
@@ -248,6 +253,7 @@ internal fun ControlButton(
         modifier = Modifier
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // A finger tap in the mobile view
+            .spokenMore(onLongClick)
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -368,6 +374,7 @@ internal fun ControlButton(
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 1,
             modifier = Modifier
+                .clearAndSetSemantics {} // The button itself says it
                 .layout { measurable, _ ->
                     val label = measurable.measure(androidx.compose.ui.unit.Constraints())
                     // Below the button, or above it for the row that sits above the seek bar.
@@ -401,6 +408,7 @@ private fun ProgressBar(
 ) {
     val accentBrush = NuvioTheme.palette.accentBrush()
     val seekBarLabel = stringResource(R.string.cd_seek_bar)
+    val spokenPosition = stringResource(R.string.a11y_seek_position, formatTime(rememberSpokenPosition(currentPosition)), formatTime(duration))
     val progress = if (duration > 0) {
         (currentPosition.toFloat() / duration.toFloat()).coerceIn(0f, 1f)
     } else 0f
@@ -447,7 +455,16 @@ private fun ProgressBar(
             .focusable()
             .semantics {
                 contentDescription = seekBarLabel
-                progressBarRangeInfo = ProgressBarRangeInfo(progress, 0f..1f)
+                // TalkBack moves it ten seconds at a time.
+                progressBarRangeInfo = ProgressBarRangeInfo(progress, 0f..1f, (duration / 10_000L - 1).coerceIn(0, 10_000).toInt())
+                if (duration > 0) {
+                    stateDescription = spokenPosition
+                    setProgress { target ->
+                        onSeekPreview((target.coerceIn(0f, 1f) * duration).toLong() - currentPosition)
+                        onSeekCommit()
+                        true
+                    }
+                }
             }
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {

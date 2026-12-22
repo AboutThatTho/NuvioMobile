@@ -40,6 +40,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun SyncCodeClaimScreen(
@@ -72,7 +73,8 @@ fun SyncCodeClaimScreen(
                 text = stringResource(R.string.sync_claim_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = NuvioTheme.colors.TextPrimary,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.spokenHeading()
             )
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))

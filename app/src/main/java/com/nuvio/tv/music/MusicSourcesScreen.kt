@@ -44,12 +44,15 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -109,7 +112,8 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -188,7 +192,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                                             },
                                             onFailure = { error ->
                                                 report(
-                                                    error.message ?: context.getString(R.string.music_sources_add_failed),
+                                                    plainError(context, error, context.getString(R.string.music_sources_add_failed)),
                                                     error = true
                                                 )
                                             }
@@ -319,7 +323,7 @@ internal fun MusicSourcesScreen(onClose: () -> Unit) {
                                                 },
                                                 onFailure = { error ->
                                                     report(
-                                                        error.message ?: context.getString(R.string.music_sources_no_answer),
+                                                        plainError(context, error, context.getString(R.string.music_sources_no_answer)),
                                                         error = true
                                                     )
                                                 }
@@ -423,7 +427,8 @@ internal fun SourceCard(
                     text = title,
                     color = MusicPalette.text,
                     fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
                 Text(
                     text = subtitle,
@@ -464,7 +469,7 @@ internal fun SourcePill(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -508,7 +513,7 @@ private fun SourceCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

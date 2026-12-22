@@ -39,8 +39,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 
@@ -81,7 +83,7 @@ internal fun MusicLocalPlaylistScreen(
                                 RoundedCornerShape(50)
                             )
                             .onFocusChanged { backFocused = it.isFocused }
-                            .clickable(onClick = onBack),
+                            .clickable(role = Role.Button, onClick = onBack),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -108,7 +110,8 @@ internal fun MusicLocalPlaylistScreen(
                     lineHeight = MusicType.HeadingLine,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.spokenHeading()
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(

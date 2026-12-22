@@ -649,7 +649,7 @@ class LiveTvViewModel @Inject constructor(
                     }
                     val until = if (untilStopped) vmText(R.string.iptv_vm_until_you_stop) else formatClock(stopAt, settings.value.use24HourClock)
                     if (request.isActive) onResult(when {
-                        !rec.isRecording -> rec.problem?.let { com.nuvio.tv.core.util.KnownText.of(recorder.appContext, it) } ?: vmText(R.string.iptv_vm_rec_not_started)
+                        !rec.isRecording -> plainProblem(recorder.appContext, rec.problem) ?: vmText(R.string.iptv_vm_rec_not_started)
                         freeBytes < needed -> vmText(R.string.iptv_vm_rec_until_low, title, until)
                         else -> vmText(R.string.iptv_vm_rec_until, title, until)
                     })
@@ -659,7 +659,7 @@ class LiveTvViewModel @Inject constructor(
             } catch (failure: Exception) {
                 if (request.isActive) {
                     if (handedOver && recorder.activeFor(channel.key) == null && playback.playingChannel?.key == channel.key) playback.resumeAfterRecordingFailure()
-                    onResult(vmText(R.string.iptv_vm_rec_start_failed, title, failure.message ?: vmText(R.string.iptv_vm_storage_unavailable)))
+                    onResult(vmText(R.string.iptv_vm_rec_start_failed, title, plainError(recorder.appContext, failure, vmText(R.string.iptv_vm_storage_unavailable))))
                 }
             } finally {
                 startingRecordings.remove(channel.key)

@@ -319,7 +319,16 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
                     // One line: the padding is set so the longest label ("Launcher Settings") fits the 440dp panel's tiles.
-                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = 1, softWrap = false)
+                    // With bigger system text it no longer fits: it takes a second line, or ends in dots above a value.
+                    val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1f
+                    Text(
+                        tile.label,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = LocalContentColor.current,
+                        maxLines = if (bigText && tile.value == null) 2 else 1,
+                        softWrap = bigText,
+                        overflow = if (bigText) androidx.compose.ui.text.style.TextOverflow.Ellipsis else androidx.compose.ui.text.style.TextOverflow.Clip
+                    )
                     tile.value?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)
                     }

@@ -109,7 +109,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenSeekBar
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 
 private enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
     LYRICS(R.string.music_p2_lyrics),
@@ -383,7 +387,8 @@ internal fun MusicNowPlayingScreen(
                             lineHeight = MusicType.HeadingLine,
                             fontWeight = FontWeight.Bold,
                             maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.spokenHeading()
                         )
                         Spacer(Modifier.height(4.dp))
                         val artistName = song?.artist.orEmpty()
@@ -407,7 +412,7 @@ internal fun MusicNowPlayingScreen(
                                         false
                                     }
                                 }
-                                .clickable { song?.let(onOpenArtist) }
+                                .clickable(role = Role.Button) { song?.let(onOpenArtist) }
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         } else {
                             Modifier
@@ -461,7 +466,7 @@ internal fun MusicNowPlayingScreen(
                                             else -> false
                                         }
                                     }
-                                    .clickable {
+                                    .clickable(role = Role.Button) {
                                         song?.let {
                                             onOpenAlbum(it.copy(albumId = albumId, albumName = name))
                                         }
@@ -586,7 +591,7 @@ internal fun MusicNowPlayingScreen(
                             onSeekFraction = { fraction ->
                                 MusicPlayer.seekTo((fraction * duration).toLong())
                             },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
                         )
                         Spacer(Modifier.height(4.dp))
                         Row(
@@ -595,12 +600,12 @@ internal fun MusicNowPlayingScreen(
                         ) {
                             Text(
                                 text = formatMusicTime(state.positionMs),
-                                color = MusicLook.OnImage.copy(alpha = 0.42f),
+                                color = MusicLook.OnImage.copy(alpha = 0.6f),
                                 fontSize = MusicType.Tiny
                             )
                             Text(
                                 text = formatMusicTime(state.durationMs),
-                                color = MusicLook.OnImage.copy(alpha = 0.42f),
+                                color = MusicLook.OnImage.copy(alpha = 0.6f),
                                 fontSize = MusicType.Tiny
                             )
                         }
@@ -627,6 +632,7 @@ internal fun MusicNowPlayingScreen(
                                     )
                                     .focusRequester(playFocus)
                                     .clickable(
+                                        role = Role.Button,
                                         interactionSource = playInteraction,
                                         indication = null
                                     ) { MusicPlayer.toggle() },
@@ -769,7 +775,7 @@ private fun NowHeaderButton(
                 }
             }
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -812,13 +818,14 @@ private fun NowPlayingTabButton(
                 RoundedCornerShape(8.dp)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .spokenChosen(selected)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = label.uppercase(),
-            color = if (selected) MusicLook.OnImage else MusicLook.OnImage.copy(alpha = 0.44f),
+            color = if (selected) MusicLook.OnImage else MusicLook.OnImage.copy(alpha = 0.6f),
             fontSize = MusicType.Tiny,
             letterSpacing = MusicType.LabelSpacing,
             fontWeight = FontWeight.Bold,
@@ -971,7 +978,7 @@ private fun NowInfoPanel(song: Song?, state: MusicPlayer.State, isLiked: Boolean
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = label.uppercase(),
-                            color = MusicLook.OnImage.copy(alpha = 0.38f),
+                            color = MusicLook.OnImage.copy(alpha = 0.6f),
                             fontSize = MusicType.Tiny,
                             letterSpacing = MusicType.LabelSpacing,
                             fontWeight = FontWeight.Bold
@@ -1122,7 +1129,7 @@ private fun LyricsPanel(
                                 Text(
                                     text = line.text,
                                     color = if (isCurrent) {
-                                        MusicLook.OnImage.copy(alpha = 0.38f)
+                                        MusicLook.OnImage.copy(alpha = 0.6f)
                                     } else {
                                         baseColor
                                     },
@@ -1201,7 +1208,7 @@ private fun MusicActionChip(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 7.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -1254,7 +1261,8 @@ private fun PlaylistPickerOverlay(
                 text = stringResource(R.string.music_p2_add_to_playlist),
                 color = MusicPalette.text,
                 fontSize = MusicType.Large,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(14.dp))
             LazyColumn(
@@ -1311,7 +1319,7 @@ private fun PickerRow(
                 RoundedCornerShape(10.dp)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -1361,7 +1369,7 @@ private fun UpNextRow(
                     if (onDown.invoke()) true else false
                 } else false
             }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -1419,7 +1427,7 @@ private fun TransportButton(
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

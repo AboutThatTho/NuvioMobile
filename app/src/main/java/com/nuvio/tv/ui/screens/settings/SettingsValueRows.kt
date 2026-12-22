@@ -42,10 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -56,6 +53,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenSlider
 import kotlin.math.roundToInt
 
 @Composable
@@ -195,13 +193,7 @@ private fun SliderSettingsItemLayout(
                     else -> false
                 }
             }
-            .semantics {
-                progressBarRangeInfo = ProgressBarRangeInfo(sliderValue, sliderRange)
-                setProgress { target ->
-                    onSliderProgressChange(target)
-                    true
-                }
-            },
+            .spokenSlider(sliderValue, sliderRange, touchStep.toFloat(), valueText, enabled, onSliderProgressChange),
         colors = settingsRowColors(),
         border = settingsRowBorder(contentAlpha = if (enabled) 1f else 0.3f, shape = shape),
         shape = CardDefaults.shape(shape = shape),
@@ -241,7 +233,8 @@ private fun SliderSettingsItemLayout(
                 Text(
                     text = valueText.keepLtr(),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = NuvioTheme.colors.Primary.copy(alpha = contentAlpha)
+                    color = NuvioTheme.colors.Primary.copy(alpha = contentAlpha),
+                    modifier = Modifier.clearAndSetSemantics {} // Spoken as the slider's value
                 )
             }
 

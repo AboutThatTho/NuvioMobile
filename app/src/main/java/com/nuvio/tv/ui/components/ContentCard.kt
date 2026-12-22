@@ -49,6 +49,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -72,6 +73,7 @@ import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 import kotlinx.coroutines.delay
 
 private const val BACKDROP_ASPECT_RATIO = 16f / 9f
@@ -320,6 +322,7 @@ fun ContentCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .mobileTap(onClick, onLongPress) // A finger tap and long press on a phone
+                .spokenMore(onLongPress)
                 .onFocusChanged { state ->
                     val focusedNow = state.isFocused
                     if (needsFocusState) {
@@ -759,6 +762,7 @@ private fun ContentCardCollapsedLabels(
             focused = focused,
             style = MaterialTheme.typography.titleMedium,
             color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.clearAndSetSemantics {}, // The card above says it
         )
         releaseInfo?.let { info ->
             Spacer(modifier = Modifier.height(2.dp))

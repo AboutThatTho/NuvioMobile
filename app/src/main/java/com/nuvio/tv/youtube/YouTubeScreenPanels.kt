@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
@@ -49,7 +50,7 @@ internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
                 Image(it, contentDescription = stringResource(R.string.onetube_qr_sign_in), modifier = Modifier.size(260.dp).clip(RoundedCornerShape(12.dp)))
             }
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(stringResource(R.string.onetube_sign_in_title), style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary)
+                Text(stringResource(R.string.onetube_sign_in_title), style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
                 Text(
                     if (qr != null) stringResource(R.string.onetube_scan_code_hint, account.url)
                     else stringResource(R.string.onetube_phone_code_hint, account.url),
@@ -119,7 +120,7 @@ internal fun Message(
 ) {
     Box(Modifier.fillMaxSize(), Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(title, style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center)
+            Text(title, style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, modifier = Modifier.spokenHeading())
             detail?.let { Text(it, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center) }
             if (action != null) TabChip(action, selected = true, upFocusRequester = upFocusRequester, onClick = onAction)
         }

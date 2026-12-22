@@ -127,7 +127,7 @@ class YouTubeAccountViewModel @Inject constructor(
                 { code -> _state.update { it.copy(code = code) } },
                 { e ->
                     Log.e(TAG, "sign-in failed", e)
-                    _state.update { it.copy(code = null, error = e.message ?: context.withAppLocale().getString(R.string.onetube_sign_in_start_failed)) }
+                    _state.update { it.copy(code = null, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.onetube_sign_in_start_failed))) }
                 },
                 {
                     // Approved on the other device. The new account is in this part's own set; keep a saved copy of it.

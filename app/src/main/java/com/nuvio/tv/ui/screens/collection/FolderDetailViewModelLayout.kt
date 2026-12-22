@@ -31,7 +31,10 @@ internal fun FolderDetailViewModel.rebuildAllTab() {
         tab.catalogRow?.takeIf { !it.isLoading }
     }
 
-    if (loadedRows.isEmpty()) return
+    if (loadedRows.isEmpty()) {
+        if (!anyLoading) failAllTab()
+        return
+    }
 
     val currentAllRow = state.tabs.getOrNull(0)?.catalogRow
 

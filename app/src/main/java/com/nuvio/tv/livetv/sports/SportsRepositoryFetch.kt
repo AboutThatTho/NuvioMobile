@@ -173,6 +173,14 @@ internal suspend fun SportsRepository.fetchWeekViaSharedCache(l: League, singleD
     } else emptyList()
     return have + direct
 }
+/** [describe] for the page: only reasons a person can use (null: none, so the page gives none). */
+internal fun plainReason(e: Throwable): String? = when (e) {
+    is java.net.UnknownHostException -> sportsText(R.string.sportsui_err_no_internet)
+    is java.net.SocketTimeoutException -> sportsText(R.string.sportsui_err_timed_out)
+    else -> null
+}
+/** "(…)" left empty when there was no reason to give. */
+internal val EMPTY_BRACKETS = Regex("""\s*[(（]\s*[)）]""")
 internal fun SportsRepository.describe(e: Throwable): String = when (e) {
     is java.net.UnknownHostException -> sportsText(R.string.sportsui_err_no_internet)
     is java.net.SocketTimeoutException -> sportsText(R.string.sportsui_err_timed_out)

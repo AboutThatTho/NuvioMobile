@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -68,12 +69,14 @@ import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.YtMusicRepository
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
+import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -401,7 +404,7 @@ fun MusicScreen(
                         .padding(horizontal = 16.dp, vertical = 10.dp)
                 ) {
                     Text(
-                        text = playback.error.orEmpty(),
+                        text = knownText(playback.error.orEmpty()),
                         color = MusicPalette.error,
                         fontSize = MusicType.Body
                     )
@@ -582,6 +585,7 @@ fun MusicScreen(
                         accountPlaylists = state.accountLibrary.playlists,
                         accountArtists = state.accountLibrary.artists,
                         accountLoading = state.accountLibrary.loading,
+                        accountError = state.accountLibrary.error,
                         onRefreshAccount = viewModel::refreshAccountLibrary,
                         onSignIn = {
                             showAccount = true
@@ -1045,7 +1049,8 @@ private fun MusicTopNavItem(
                 shape = shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .spokenChosen(selected)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp)
@@ -1127,6 +1132,7 @@ internal fun NowPlayingChip(
                 }
             }
             .combinedClickable(
+                role = Role.Button,
                 onClick = onClick,
                 onLongClickLabel = longClickLabel,
                 onLongClick = onLongClick
@@ -1180,7 +1186,7 @@ private fun MusicSettingsButton(onClick: () -> Unit) {
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -1206,7 +1212,7 @@ private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Un
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         if (avatar != null) {

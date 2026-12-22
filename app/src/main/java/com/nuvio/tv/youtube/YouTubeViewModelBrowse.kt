@@ -251,6 +251,7 @@ fun YouTubeViewModel.back(): Boolean {
     openedPlaylistId = null
     val page = backStack.removeLastOrNull() ?: return false
     loadJob?.cancel()
+    reloadPage = null
     currentGroup = page.group
     channelBlockOn = page.channelBlockOn
     _state.value = page.state.copy(loading = false)
@@ -294,6 +295,7 @@ fun YouTubeViewModel.previewChannel(channel: YtItem) {
             title = channel.title,
             items = group?.let(::toItems).orEmpty(),
             canLoadMore = group?.nextPageKey != null,
+            failed = group == null,
             group = group
         )
         if (group != null) previews[channel.title] = result

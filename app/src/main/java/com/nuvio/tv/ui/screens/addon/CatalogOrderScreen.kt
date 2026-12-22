@@ -70,6 +70,7 @@ import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 @Composable
@@ -278,6 +279,7 @@ private fun CatalogOrderHeader(
         text = stringResource(R.string.catalog_order_title),
         style = MaterialTheme.typography.headlineLarge,
         color = NuvioTheme.colors.TextPrimary,
+        modifier = Modifier.spokenHeading(),
     )
     Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
     Text(

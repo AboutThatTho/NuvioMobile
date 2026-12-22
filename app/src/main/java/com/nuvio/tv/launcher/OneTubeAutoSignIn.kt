@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 
 /**
  * Signed out, OneTube's tabs showed "Sign in to see …" in the middle with a button the remote didn't land on, and the
@@ -19,9 +20,17 @@ fun OneTubeAutoSignIn(needed: Boolean, code: String?, failed: Boolean, start: ()
     var started by remember { mutableStateOf(false) }
     var sawCode by remember { mutableStateOf(false) }
     if (code != null) sawCode = true
+    // No code and no error either: stop the spinner, so the page's message and its Sign in button show.
+    var gaveUp by remember { mutableStateOf(false) }
+    LaunchedEffect(started) {
+        if (started) {
+            delay(CODE_WAIT_MS)
+            gaveUp = true
+        }
+    }
     // From the moment the message would show until the code arrives, the page keeps its spinner instead (no flash of
     // the message). After a Cancel, or if sign-in fails, the page shows what it would anyway.
-    OneTubeAutoSignInState.covering = (needed && !started) || (started && !sawCode && code == null && !failed)
+    OneTubeAutoSignInState.covering = (needed && !started) || (started && !sawCode && code == null && !failed && !gaveUp)
     DisposableEffect(Unit) { onDispose { OneTubeAutoSignInState.covering = false } }
     LaunchedEffect(needed) {
         if (needed && !started) {
@@ -30,6 +39,8 @@ fun OneTubeAutoSignIn(needed: Boolean, code: String?, failed: Boolean, start: ()
         }
     }
 }
+
+private const val CODE_WAIT_MS = 20_000L
 
 /** Read by OneTube's page: keep its loading spinner while the automatic sign-in is getting its code. */
 object OneTubeAutoSignInState {

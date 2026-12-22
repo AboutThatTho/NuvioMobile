@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.ui.util.spokenHeading
 
 private enum class LibraryFilter(@androidx.annotation.StringRes val labelRes: Int) {
     RECENTS(R.string.music_section_recently_played),
@@ -60,6 +61,7 @@ internal fun MusicLibraryScreen(
     accountPlaylists: List<MusicAccountPlaylist>,
     accountArtists: List<MusicAccountArtist>,
     accountLoading: Boolean,
+    accountError: String?,
     onRefreshAccount: () -> Unit,
     onSignIn: () -> Unit,
     onManageAccount: () -> Unit,
@@ -101,7 +103,8 @@ internal fun MusicLibraryScreen(
                 fontFamily = MusicDisplay,
                 fontSize = MusicType.Display,
                 lineHeight = MusicType.HeadingLine,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(4.dp))
             Text(
@@ -372,7 +375,7 @@ internal fun MusicLibraryScreen(
                             item(key = "account-liked-empty") {
                                 LibraryHint(
                                     icon = Icons.Default.Favorite,
-                                    text = stringResource(R.string.music_p2_songs_you_like_on_youtube),
+                                    text = accountError ?: stringResource(R.string.music_p2_songs_you_like_on_youtube),
                                     horizontalPadding = 0.dp
                                 )
                             }
@@ -445,7 +448,10 @@ internal fun MusicLibraryScreen(
                             item(key = "account-playlists-empty") {
                                 LibraryHint(
                                     icon = Icons.Default.PlaylistPlay,
-                                    text = stringResource(R.string.music_p2_playlists_from_your_youtube_music),
+                                    text = when {
+                                        accountLoading -> stringResource(R.string.music_p2_refreshing)
+                                        else -> accountError ?: stringResource(R.string.music_p2_playlists_from_your_youtube_music)
+                                    },
                                     horizontalPadding = 0.dp
                                 )
                             }
@@ -515,7 +521,10 @@ internal fun MusicLibraryScreen(
                         accountArtists.isEmpty() -> item(key = "artists-empty") {
                             LibraryHint(
                                 icon = Icons.Default.Person,
-                                text = stringResource(R.string.music_library_followed_artists_empty),
+                                text = when {
+                                    accountLoading -> stringResource(R.string.music_p2_refreshing)
+                                    else -> accountError ?: stringResource(R.string.music_library_followed_artists_empty)
+                                },
                                 horizontalPadding = 0.dp
                             )
                         }

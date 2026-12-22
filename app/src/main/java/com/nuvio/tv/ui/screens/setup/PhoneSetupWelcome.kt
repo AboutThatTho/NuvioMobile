@@ -44,6 +44,7 @@ import com.nuvio.tv.core.launcher.PhoneSignInBridge
 import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.core.player.ExternalPlaybackKeepAliveService
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /**
@@ -113,7 +114,8 @@ internal fun PhoneSetupWelcome(
                 Text(
                     stringResource(R.string.setup_flow_title),
                     style = MaterialTheme.typography.displaySmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
                 Spacer(Modifier.height(24.dp))
                 OutlinedButton(onClick = { preflight = true }, modifier = Modifier.fillMaxWidth().focusRequester(preflightFocus)) {
@@ -131,7 +133,8 @@ internal fun PhoneSetupWelcome(
             Text(
                 stringResource(R.string.setup_phone_first_heading),
                 style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(10.dp))
             Text(

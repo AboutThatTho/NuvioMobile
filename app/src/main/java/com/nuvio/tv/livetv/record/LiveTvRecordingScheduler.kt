@@ -18,6 +18,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.guideDescriptionText
 import com.nuvio.stalker.StalkerContentKind
 import com.nuvio.stalker.StalkerStreamRef
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -502,7 +503,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                         recorder.start(channel, channel.url, title, full.episode, full.description,
                             program.startMs, program.stopMs, program.stopMs + padPost,
                             onFinished = { seriesId?.let { keepOnlyNewest(it) } }, seriesId = seriesId)
-                    }.onFailure { LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, it.message ?: text(R.string.iptv_recorder_storage_unavailable))) }
+                    }.onFailure { LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, plainError(context, it, text(R.string.iptv_recorder_storage_unavailable)))) }
                 }
             }
             return null to text(R.string.iptv_recorder_starting_now, title)

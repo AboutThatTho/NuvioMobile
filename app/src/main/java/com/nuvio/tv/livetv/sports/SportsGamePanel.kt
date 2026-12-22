@@ -46,6 +46,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -57,6 +58,9 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenCursor
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The game panel over the video: while a live game plays full screen, its live table, events
@@ -198,6 +202,7 @@ internal fun LiveGamePanel(
             .padding(end = 24.dp)
             .glass(background)
             .focusRequester(focus)
+            .spokenCursor(if (zone == 2) sportsText(R.string.sportsui_open_full_page) else shown?.label)
             .focusable()
             .onPreviewKeyEvent { e ->
                 val isOk = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter
@@ -256,6 +261,7 @@ internal fun LiveGamePanel(
                     sportsText(R.string.sportsui_open_full_page),
                     modifier = Modifier.clip(shape)
                         .mobileTap(onClick = onOpenGamePage)
+                        .spokenTap(Role.Button, onTap = onOpenGamePage)
                         .background(if (zone == 2) NuvioColors.TextPrimary else SportsLook.Card)
                         .border(if (zone == 2) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -271,7 +277,7 @@ internal fun LiveGamePanel(
 /** The panel's tabs are moved by the panel itself, so they're Nuvio's tab drawn only (ui/components/NuvioTabs.kt). */
 @Composable
 private fun PanelTabChip(text: String, selected: Boolean, focused: Boolean, onTap: () -> Unit) {
-    com.nuvio.tv.ui.components.NuvioTabLook(text, selected, focused, Modifier.mobileTap(onClick = onTap))
+    com.nuvio.tv.ui.components.NuvioTabLook(text, selected, focused, Modifier.mobileTap(onClick = onTap).spokenTap(Role.Tab, chosen = selected, onTap = onTap))
 }
 
 /** The two teams, the score and the clock. */
@@ -402,7 +408,7 @@ private fun teamOf(i: MatchIncident, home: TeamInfo?, away: TeamInfo?): TeamInfo
 
 @Composable
 private fun EventsHeading(text: String) {
-    LiveText(text, color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 4.dp))
+    LiveText(text, color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.spokenHeading().padding(start = 6.dp, end = 6.dp, bottom = 4.dp))
 }
 
 @Composable

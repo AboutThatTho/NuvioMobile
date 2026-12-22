@@ -2,6 +2,7 @@ package com.nuvio.tv.music
 
 import android.graphics.Color as AndroidColor
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.util.tryRequestFocus
 import android.content.Context
 import android.view.LayoutInflater
@@ -77,6 +78,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -98,6 +100,8 @@ import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.livetv.ui.spokenPlaying
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -240,7 +244,7 @@ internal fun MusicVideoPlayerScreen(
                     }
 
                     override fun onPlayerError(e: PlaybackException) {
-                        error = e.message ?: context.getString(R.string.music_video_play_failed)
+                        error = plainError(context, e, context.getString(R.string.music_video_play_failed))
                         loading = false
                     }
                 })
@@ -669,7 +673,8 @@ internal fun MusicVideoPlayerScreen(
                             color = MusicLook.OnImage,
                             fontFamily = MusicDisplay,
                             fontSize = MusicType.Headline,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.spokenHeading()
                         )
                         Text(
                             text = stringResource(R.string.music_p2_close),
@@ -677,7 +682,7 @@ internal fun MusicVideoPlayerScreen(
                             fontSize = MusicType.Body,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .clickable { showQueue = false }
+                                .clickable(role = Role.Button) { showQueue = false }
                                 .padding(horizontal = 10.dp, vertical = 6.dp)
                         )
                     }
@@ -696,7 +701,8 @@ internal fun MusicVideoPlayerScreen(
                                         else Color.Transparent
                                     )
                                     .clip(RoundedCornerShape(8.dp))
-                                    .clickable {
+                                    .spokenPlaying(index == musicState.index)
+                                    .clickable(role = Role.Button) {
                                         onSelectQueue(index)
                                         showQueue = false
                                     }
@@ -705,7 +711,7 @@ internal fun MusicVideoPlayerScreen(
                             ) {
                                 Text(
                                     text = "${index + 1}",
-                                    color = MusicLook.OnImage.copy(alpha = 0.4f),
+                                    color = MusicLook.OnImage.copy(alpha = 0.6f),
                                     fontSize = MusicType.Small,
                                     modifier = Modifier.width(28.dp)
                                 )
@@ -719,7 +725,7 @@ internal fun MusicVideoPlayerScreen(
                                 )
                                 song.durationText?.let {
                                     Spacer(Modifier.width(10.dp))
-                                    Text(text = it, color = MusicLook.OnImage.copy(alpha = 0.45f), fontSize = MusicType.Small)
+                                    Text(text = it, color = MusicLook.OnImage.copy(alpha = 0.6f), fontSize = MusicType.Small)
                                 }
                             }
                         }
@@ -877,7 +883,7 @@ private fun MiniVideoButton(
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -919,7 +925,7 @@ private fun VideoCircleButton(
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

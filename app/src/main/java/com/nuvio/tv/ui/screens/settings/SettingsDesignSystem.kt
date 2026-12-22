@@ -100,6 +100,7 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioRadii
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
 
 internal val SettingsContainerRadius = NuvioComponents.tokens.settings.containerRadius
 internal val SettingsPillRadius = NuvioRadii.tokens.full
@@ -309,7 +310,8 @@ internal fun SettingsBrandPanel(
             style = MaterialTheme.typography.headlineMedium,
             color = titleColor,
             maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.spokenHeading()
         )
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
@@ -623,7 +625,8 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             Text(
@@ -643,7 +646,8 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.SemiBold),
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             Text(
@@ -661,7 +665,8 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.headlineMedium,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             Text(
@@ -693,14 +698,14 @@ internal fun SettingsGroupCard(
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.2.sp,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextTertiary.copy(alpha = 0.8f),
+                    color = NuvioTheme.colors.TextTertiary,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
                 )
             }
@@ -732,7 +737,8 @@ internal fun SettingsGroupCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             if (!subtitle.isNullOrBlank()) {
@@ -789,7 +795,7 @@ internal fun SettingsToggleRow(
                 }
             },
         colors = settingsRowColors(),
-        border = settingsRowBorder(contentAlpha),
+        border = settingsRowBorder(contentAlpha, if (tall || expandSubtitleOnFocus) settingsTallRowShape() else settingsRowShape()),
         shape = CardDefaults.shape(if (tall || expandSubtitleOnFocus) settingsTallRowShape() else settingsRowShape()),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -885,7 +891,7 @@ internal fun SettingsActionRow(
                 }
             },
         colors = settingsRowColors(),
-        border = settingsRowBorder(contentAlpha),
+        border = settingsRowBorder(contentAlpha, if (tall) settingsTallRowShape() else settingsRowShape()),
         shape = CardDefaults.shape(if (tall) settingsTallRowShape() else settingsRowShape()),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -1343,6 +1349,14 @@ internal fun SettingsTogglePill(
             .height(NuvioTheme.spacing.xl)
             .clip(RoundedCornerShape(SettingsPillRadius))
             .background(trackColor)
+            .then(
+                // Off, the track is nearly the colour of a highlighted row: an outline keeps it visible.
+                if (zen && !checked) {
+                    Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.TextTertiary.copy(alpha = alpha), RoundedCornerShape(SettingsPillRadius))
+                } else {
+                    Modifier
+                }
+            )
             .padding(NuvioTheme.spacing.xxs),
         contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
     ) {

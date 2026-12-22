@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -67,6 +68,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * My Teams as rows, like a TV app's home: the next big game (with the video window beside it),
@@ -416,7 +418,7 @@ private fun RowHeader(row: SportsRow, follows: SportsFollows, place: String? = n
             SportsRow.Kind.WORD -> LiveText("★", color = SportsLook.Star, size = SportsType.Body)
         }
         Spacer(Modifier.width(9.dp))
-        LiveText(row.title, size = SportsType.Title, weight = FontWeight.Black)
+        LiveText(row.title, size = SportsType.Title, weight = FontWeight.Black, modifier = Modifier.spokenHeading())
         // Just to read (not a stop): where the team stands, from its league's table.
         place?.let { LiveText("  ·  $it", color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold) }
         Spacer(Modifier.weight(1f))
@@ -476,6 +478,7 @@ internal fun RowCard(
             .sportsFrame(focused, premium, SportsLook.Gold, radius = 12.dp)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -638,6 +641,7 @@ private fun HeroCard(
                 }
             }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,

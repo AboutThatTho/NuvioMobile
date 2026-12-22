@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -63,7 +65,7 @@ internal fun EmbyMusicSetupDialog(
             }
             busy = false
             result.onSuccess { onDismiss() }
-                .onFailure { error = it.message ?: context.getString(R.string.music_mx_emby_couldnt_connect) }
+                .onFailure { error = plainError(context, it, context.getString(R.string.music_mx_emby_couldnt_connect)) }
         }
     }
 
@@ -75,7 +77,7 @@ internal fun EmbyMusicSetupDialog(
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(stringResource(R.string.music_mx_emby_title), color = MusicPalette.text, fontSize = MusicType.Large, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.music_mx_emby_title), color = MusicPalette.text, fontSize = MusicType.Large, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading())
             Text(
                 stringResource(R.string.music_mx_emby_intro),
                 color = MusicPalette.textMuted,

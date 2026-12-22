@@ -35,6 +35,7 @@ internal fun YouTubeViewModel.orderedHomeRows(rows: List<YtRow>): List<YtRow> {
  * there are none left; so the first batch shows straight away, and the rest are added underneath as they come.
  */
 internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex.Observable<List<MediaGroup>>) {
+    reloadPage = { loadRows(label, source) }
     refreshHidden()
     loadJob?.cancel()
     currentGroup = null
@@ -94,14 +95,22 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
         fetchDeArrow()
     }
 }
+/** Try again on a page that failed or came back empty: that page, not the tab under it (a search, a channel, a playlist). */
+internal fun YouTubeViewModel.retryPage() {
+    val again = reloadPage
+    val page = _state.value
+    if (page.subTitle == null || again == null) {
+        selectTab(page.tab)
+        return
+    }
+    _state.update { it.copy(loading = true, error = null) }
+    again()
+}
 /** The message for a feed that failed. The engine's "fromNullable" wording means it got nothing back, not a fault the viewer can act on. */
 internal fun YouTubeViewModel.friendlyLoadError(e: Throwable): String {
-    val message = e.message
-    return if (message != null && message.contains("fromNullable")) {
-        text(R.string.onetube_error_unavailable)
-    } else {
-        message ?: text(R.string.onetube_load_failed)
-    }
+    if (e.message?.contains("fromNullable") == true) return text(R.string.onetube_error_unavailable)
+    // The page says "check your connection" under this itself; exception text means nothing to the viewer.
+    return text(R.string.onetube_load_failed)
 }
 internal fun <T> YouTubeViewModel.withRetry(block: () -> T): T {
     var last: Throwable? = null
@@ -120,6 +129,7 @@ internal fun YouTubeViewModel.rows(groups: List<MediaGroup>?): Feed =
     Feed.Rows(groups.orEmpty().map { YtRow(it.title.orEmpty(), toItems(it), it, it.nextPageKey != null) }.filter { it.items.isNotEmpty() })
 internal fun YouTubeViewModel.grid(group: MediaGroup?): Feed = if (group == null) Feed.Nothing else Feed.Grid(group)
 internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
+    reloadPage = { load(label, fetch) }
     refreshHidden()
     loadJob?.cancel()
     currentGroup = null

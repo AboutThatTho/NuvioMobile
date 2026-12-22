@@ -31,6 +31,15 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
@@ -40,6 +49,7 @@ import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.touchHint
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenActions
 import com.nuvio.tv.youtube.YtTab
 
 /**
@@ -68,6 +78,17 @@ internal fun TabOrderEditor(
         }
     }
 
+    // Up and Down move a highlight that TalkBack doesn't follow, so the list says where it is after each press.
+    val moving = stringResource(R.string.iptv_gx_a11y_moving)
+    val current = order.getOrNull(selected)?.let { stringResource(R.string.a11y_list_position, stringResource(it.titleRes), selected + 1, order.size) }.orEmpty()
+    val moveUp = stringResource(R.string.cd_move_up)
+    val moveDown = stringResource(R.string.cd_move_down)
+    fun move(from: Int, to: Int) {
+        if (to !in order.indices) return
+        onChange(order.toMutableList().also { it.add(to, it.removeAt(from)) })
+        selected = to
+    }
+
     NuvioDialog(
         onDismiss = onDone,
         title = stringResource(R.string.onetube_settings_change_the_order),
@@ -80,6 +101,10 @@ internal fun TabOrderEditor(
                 .heightIn(max = 340.dp)
                 .focusRequester(focus)
                 .focusable()
+                .semantics {
+                    contentDescription = if (grabbed) "$moving. $current" else current
+                    liveRegion = LiveRegionMode.Polite
+                }
                 .onPreviewKeyEvent { e ->
                     val handled = when (e.key) {
                         Key.DirectionDown, Key.DirectionUp, Key.DirectionLeft, Key.DirectionRight,
@@ -109,17 +134,24 @@ internal fun TabOrderEditor(
                 val isGrabbed = isSelected && grabbed
                 val shape = RoundedCornerShape(NuvioTheme.radii.lg)
                 val isHidden = tab.name in hidden
+                val press = { // Phone: tap a tab to pick it up, then the place it goes
+                    if (grabbed && index != selected) {
+                        onChange(order.toMutableList().also { it.add(index, it.removeAt(selected)) })
+                        grabbed = false
+                    } else grabbed = index != selected || !grabbed
+                    selected = index
+                }
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .clip(shape)
-                        .mobileTap(onClick = { // Phone: tap a tab to pick it up, then the place it goes
-                            if (grabbed && index != selected) {
-                                onChange(order.toMutableList().also { it.add(index, it.removeAt(selected)) })
-                                grabbed = false
-                            } else grabbed = index != selected || !grabbed
-                            selected = index
-                        })
+                        .mobileTap(onClick = press)
+                        .semantics(mergeDescendants = true) {
+                            role = Role.Button
+                            if (isGrabbed) stateDescription = moving
+                            onClick { press(); true }
+                        }
+                        .spokenActions(moveUp to { move(index, index - 1) }, moveDown to { move(index, index + 1) })
                         .background(
                             when {
                                 isGrabbed -> NuvioTheme.colors.Secondary
@@ -149,7 +181,7 @@ internal fun TabOrderEditor(
                         fontWeight = if (isGrabbed) FontWeight.Bold else FontWeight.Normal,
                         modifier = Modifier.weight(1f)
                     )
-                    if (isGrabbed) Text("▲ ▼", color = textColor, style = MaterialTheme.typography.bodyMedium)
+                    if (isGrabbed) Text("▲ ▼", color = textColor, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.clearAndSetSemantics {})
                 }
             }
         }

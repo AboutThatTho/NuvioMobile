@@ -97,6 +97,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import com.nuvio.tv.ui.components.LightweightBoxCard
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -479,7 +481,7 @@ internal fun ModernCarouselCard(
                 com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
             } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
                 Box(
-                    modifier = mediaLayerModifier,
+                    modifier = mediaLayerModifier.clearAndSetSemantics { contentDescription = item.title },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -488,7 +490,7 @@ internal fun ModernCarouselCard(
                     )
                 }
             } else {
-                MonochromePosterPlaceholder(modifier = mediaLayerModifier)
+                MonochromePosterPlaceholder(modifier = mediaLayerModifier, contentDescription = item.title)
             }
 
             // GIF overlay: renders on top of image or emoji, visible only once loaded
@@ -608,7 +610,7 @@ internal fun ModernCarouselCard(
                     color = NuvioTheme.colors.TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(
+                    modifier = Modifier.clearAndSetSemantics {}.padding( // The card above says it
                         top = NuvioTheme.spacing.sm,
                         start = labelHorizontalPadding,
                         end = labelHorizontalPadding

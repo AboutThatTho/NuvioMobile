@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.lists
 
+import com.nuvio.tv.core.util.withAppLocale
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CoroutineExceptionHandler
 import android.content.Context
@@ -742,7 +743,8 @@ internal object ListChannels {
         } catch (error: Exception) {
             // Anything unexpected is shown to the viewer, never thrown at the screen that asked.
             Log.w(TAG, "Could not play ${channel.name}", error)
-            val reason = "${error.javaClass.simpleName}: ${error.message.orEmpty()}".trim().take(160)
+            val reason = appContext?.let { com.nuvio.tv.livetv.ui.plainError(it, error, it.withAppLocale().getString(R.string.iptv_multiview_error_failed)) }
+                ?: "${error.javaClass.simpleName}: ${error.message.orEmpty()}".trim().take(160)
             lastFailure = reason
             throw ListChannelUnavailableException(reason)
         }

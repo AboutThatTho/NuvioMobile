@@ -23,6 +23,7 @@ import com.nuvio.tv.domain.model.supportsExtra
 import com.nuvio.tv.core.util.filterReleasedItems
 import com.nuvio.tv.core.util.isUnreleased
 import com.nuvio.tv.domain.repository.AddonRepository
+import com.nuvio.tv.livetv.ui.plainError
 import java.time.LocalDate
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
@@ -274,6 +275,7 @@ class SearchViewModel @Inject constructor(
             is SearchEvent.SelectDiscoverCatalog -> selectDiscoverCatalog(event.catalogKey)
             is SearchEvent.SelectDiscoverGenre -> selectDiscoverGenre(event.genre)
             SearchEvent.LoadNextDiscoverResults -> loadNextDiscoverResults()
+            SearchEvent.RetryDiscover -> fetchDiscoverContent(reset = true)
             SearchEvent.Retry -> {
                 // An explicit retry must refetch even though nothing about the request changed.
                 lastRequestKey = null
@@ -609,7 +611,7 @@ class SearchViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 if (generation == searchGeneration && activeSearchQuery == query) {
-                    _uiState.update { it.copy(isSearching = false, error = e.message ?: context.getString(com.nuvio.tv.R.string.search_error_load_addons_failed)) }
+                    _uiState.update { it.copy(isSearching = false, error = plainError(context, e, context.getString(com.nuvio.tv.R.string.search_error_load_addons_failed))) }
                 }
                 return@launch
             }
@@ -798,7 +800,7 @@ class SearchViewModel @Inject constructor(
                     pendingCatalogResponses = (pendingCatalogResponses - 1).coerceAtLeast(0)
                     // Ignore per-catalog errors unless we have nothing to show.
                     if (catalogsMap.isEmpty()) {
-                        _uiState.update { it.copy(error = result.message ?: context.getString(com.nuvio.tv.R.string.search_error_failed)) }
+                        _uiState.update { it.copy(error = result.message.ifBlank { context.getString(com.nuvio.tv.R.string.search_error_failed) }) }
                     }
                     scheduleCatalogRowsUpdate()
                 }
@@ -1105,6 +1107,7 @@ class SearchViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         discoverLoading = true,
+                        discoverFailed = false,
                         discoverResults = emptyList(),
                         pendingDiscoverResults = emptyList(),
                         discoverNextSkip = 0,
@@ -1187,6 +1190,7 @@ class SearchViewModel @Inject constructor(
                             it.copy(
                                 discoverLoading = false,
                                 discoverLoadingMore = false,
+                                discoverFailed = reset,
                                 discoverHasMore = false
                             )
                         }

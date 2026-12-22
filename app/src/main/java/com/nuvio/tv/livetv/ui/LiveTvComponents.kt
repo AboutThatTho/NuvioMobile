@@ -66,9 +66,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenChosen
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -410,7 +412,9 @@ internal fun LiveFocusRow(
                 focused = it.isFocused
                 if (it.isFocused) onFocused?.invoke()
             }
+            .spokenChosen(selected)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = interaction,
                 indication = null,
                 onClick = onClick,

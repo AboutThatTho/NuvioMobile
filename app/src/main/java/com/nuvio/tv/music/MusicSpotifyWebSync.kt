@@ -8,6 +8,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.sources.TrackMatcher
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.music.spotifyweb.SpotifySource
 import com.nuvio.tv.music.spotifyweb.SpotifyTrack
 import com.nuvio.tv.music.spotifyweb.SpotifyWebClient
@@ -430,7 +431,7 @@ object MusicSpotifyWebSync {
                 onFailure = { error ->
                     _state.value = SpotifyWebSyncState(
                         busy = false,
-                        error = error.message ?: app.withAppLocale().getString(R.string.music_spotify_library_sync_failed)
+                        error = plainError(app, error, app.withAppLocale().getString(R.string.music_spotify_library_sync_failed))
                     )
                 }
             )

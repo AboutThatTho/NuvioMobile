@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -62,7 +63,9 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
+import com.nuvio.tv.livetv.ui.spokenPlaying
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * How a home layout draws its rows, so a Live TV or Sports row lines up with the rows around it:
@@ -172,9 +175,9 @@ private fun RowTitle(title: String, style: HomeLiveRowStyle) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (style.titleStyle != null) {
-            androidx.tv.material3.Text(text = title, style = style.titleStyle, color = NuvioTheme.colors.TextPrimary)
+            androidx.tv.material3.Text(text = title, style = style.titleStyle, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
         } else {
-            LiveText(title, size = LiveType.Title, weight = FontWeight.SemiBold)
+            LiveText(title, size = LiveType.Title, weight = FontWeight.SemiBold, modifier = Modifier.spokenHeading())
         }
     }
 }
@@ -300,7 +303,9 @@ private fun ChannelCard(
             .height(height)
             .onFocusChanged { focused = it.isFocused }
             .homeCardFrame(focused, corner, bg)
+            .spokenPlaying(playing)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -310,7 +315,7 @@ private fun ChannelCard(
         if (drawn != null) {
             AsyncImage(
                 model = drawn,
-                contentDescription = p?.title ?: entry.channel.name,
+                contentDescription = listOfNotNull(entry.channel.name, p?.title, line).joinToString(", "),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -559,7 +564,9 @@ private fun DrawnGameCard(
             .height(height)
             .onFocusChanged { focused = it.isFocused }
             .homeCardFrame(focused, corner, bg)
+            .spokenPlaying(playing)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -577,7 +584,7 @@ private fun DrawnGameCard(
             }
             AsyncImage(
                 model = request,
-                contentDescription = ev.title,
+                contentDescription = listOfNotNull(ev.title, status, channel?.name).joinToString(", "),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )

@@ -102,6 +102,8 @@ import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.spokenMore
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
@@ -263,7 +265,7 @@ fun HeroContentSection(
                         style = MaterialTheme.typography.displayMedium,
                         color = NuvioTheme.colors.TextPrimary,
                         textAlign = if (mobileHero) androidx.compose.ui.text.style.TextAlign.Center else null,
-                        modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
+                        modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.sm)
                     )
                 }
             }
@@ -505,6 +507,7 @@ internal fun PlayButton(
         },
         modifier = modifier
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .spokenMore(onLongPress)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -675,6 +678,7 @@ private fun ActionIconButton(
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .spokenMore(onLongPress)
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }

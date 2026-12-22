@@ -48,6 +48,7 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /** What the buttons and cards under the upright video do. */
 class NuTubeUprightActions(
@@ -89,6 +90,12 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
             item(key = "related") { Heading(stringResource(R.string.onetube_related_videos), Modifier.padding(horizontal = edge)) }
             items(state.related) { item -> RelatedLine(item, actions, Modifier.padding(horizontal = edge)) }
         }
+        // The details couldn't be loaded: without this the page under the video was blank.
+        state.message?.takeIf { info == null && !state.loading }?.let { message ->
+            item(key = "message") {
+                Text(message, Modifier.padding(horizontal = edge), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+            }
+        }
         if (state.loading || state.relatedLoading) {
             item(key = "loading") {
                 Box(Modifier.fillMaxWidth().padding(edge), Alignment.Center) { LoadingIndicator() }
@@ -99,7 +106,7 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
 
 @Composable
 private fun Heading(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
+    Text(text, modifier.spokenHeading(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
 }
 
 /** The title, views and date, and the description, cut short until it's tapped. */
@@ -107,7 +114,7 @@ private fun Heading(text: String, modifier: Modifier = Modifier) {
 private fun TitleBlock(info: YtVideoInfo?, fallbackTitle: String, modifier: Modifier) {
     var open by remember(info?.videoId) { mutableStateOf(false) }
     Column(
-        modifier.fillMaxWidth().clickable { open = !open },
+        modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open },
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
     ) {
         Text(
@@ -142,7 +149,7 @@ private fun ChannelLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifi
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
-            Modifier.weight(1f).clickable(enabled = info.channelId != null, onClick = actions.onChannel),
+            Modifier.weight(1f).clickable(role = Role.Button, enabled = info.channelId != null, onClick = actions.onChannel),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -243,7 +250,7 @@ private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx
         ) {
             items(info.chapters) { (title, startMs) ->
                 Column(
-                    Modifier.fillParentMaxWidth(CHAPTER_WIDTH).clickable { onSeekTo(startMs) },
+                    Modifier.fillParentMaxWidth(CHAPTER_WIDTH).clickable(role = Role.Button) { onSeekTo(startMs) },
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
                 ) {
                     Picture(info.chapterThumbnails[startMs], formatChapterTime(startMs), Modifier.fillMaxWidth())
@@ -265,7 +272,7 @@ private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx
 private fun RelatedLine(item: YtItem, actions: NuTubeUprightActions, modifier: Modifier) {
     val channelId = item.channelId.takeIf { item.kind == YtKind.CHANNEL }
     Row(
-        modifier.fillMaxWidth().clickable { if (channelId != null) actions.onOpenChannel(channelId, item.title) else actions.onPlay(item) },
+        modifier.fillMaxWidth().clickable(role = Role.Button) { if (channelId != null) actions.onOpenChannel(channelId, item.title) else actions.onPlay(item) },
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
         Picture(item.thumbnail, item.badge, Modifier.weight(RELATED_PICTURE))

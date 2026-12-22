@@ -13,6 +13,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.tv.material3.Border
@@ -61,7 +66,10 @@ internal fun LauncherColourToggle(enabled: Boolean, onToggle: (Boolean) -> Unit)
     val shape = RoundedCornerShape(12.dp)
     Surface(
         onClick = { onToggle(!enabled) },
-        modifier = Modifier.fillMaxWidth().mobileTap(onClick = { onToggle(!enabled) }),
+        modifier = Modifier.fillMaxWidth().mobileTap(onClick = { onToggle(!enabled) }).semantics {
+            role = Role.Switch
+            toggleableState = ToggleableState(enabled)
+        },
         shape = ClickableSurfaceDefaults.shape(shape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,

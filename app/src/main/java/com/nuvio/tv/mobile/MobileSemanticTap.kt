@@ -82,7 +82,8 @@ internal object MobileTouch {
 
 private fun runClickAt(view: View, point: Offset): Boolean {
     val root = findRoot(view) ?: return false
-    val hit = clickableAt(root.semanticsOwner.rootSemanticsNode, point) ?: return false
+    val top = root.semanticsOwner.rootSemanticsNode
+    val hit = clickableAt(top, point) ?: nearestSmallAt(top, point) ?: return false
     hit.config[SemanticsActions.OnClick].action?.invoke()
     return true
 }
@@ -121,6 +122,34 @@ private fun clickableAt(node: SemanticsNode, p: Offset): SemanticsNode? {
         config[SemanticsActions.OnClick].action != null
     ) return node
     return null
+}
+
+/**
+ * A tap that just missed: the nearest component drawn smaller than a finger whose 48dp touch area has [p] in it, as
+ * Compose does for its own `clickable`.
+ */
+private fun nearestSmallAt(top: SemanticsNode, p: Offset): SemanticsNode? {
+    var best: SemanticsNode? = null
+    var bestDistance = Float.MAX_VALUE
+    fun look(node: SemanticsNode) {
+        if (!node.layoutInfo.isPlaced) return
+        node.children.forEach { look(it) }
+        val config = node.config
+        if (!config.contains(SemanticsActions.OnClick) || config.contains(SemanticsProperties.Disabled) ||
+            config[SemanticsActions.OnClick].action == null || !node.touchBoundsInRoot.contains(p)
+        ) return
+        val drawn = node.boundsInRoot
+        if (drawn.isEmpty) return // Scrolled out of sight
+        val dx = p.x - p.x.coerceIn(drawn.left, drawn.right)
+        val dy = p.y - p.y.coerceIn(drawn.top, drawn.bottom)
+        val distance = dx * dx + dy * dy
+        if (distance < bestDistance) {
+            best = node
+            bestDistance = distance
+        }
+    }
+    look(top)
+    return best
 }
 
 /** [mobileSemanticTap] under a name that reads as a hook in upstream files. */

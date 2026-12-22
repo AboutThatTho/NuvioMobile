@@ -7,6 +7,7 @@ import com.nuvio.tv.core.debrid.DebridProviders
 import com.nuvio.tv.core.debrid.DebridServiceCredential
 import com.nuvio.tv.core.debrid.supports
 import com.nuvio.tv.data.local.DebridSettingsDataStore
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -53,7 +54,9 @@ class CloudLibraryRepository @Inject constructor(
                     onFailure = { error ->
                         CloudLibraryProviderState(
                             provider = credential.provider,
-                            errorMessage = error.message
+                            errorMessage = plainError(
+                                context, error, context.getString(R.string.iptv_calendar_ui_check_your_connection_and_try_again)
+                            )
                         )
                     }
                 )

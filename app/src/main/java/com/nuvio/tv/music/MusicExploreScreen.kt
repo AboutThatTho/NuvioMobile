@@ -45,10 +45,12 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.MoodGenre
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -78,7 +80,8 @@ internal fun MusicExploreScreen(
             !hasAnything -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_nothing_to_explore),
                 message = stringResource(R.string.music_p2_service_no_moods),
-                modifier = modifier
+                modifier = modifier,
+                onRetry = onRetry
             )
             else -> MoodList(
                 state = state,
@@ -206,7 +209,8 @@ private fun ExploreHeader() {
             fontFamily = MusicDisplay,
             fontSize = MusicType.Display,
             lineHeight = MusicType.HeadingLine,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(Modifier.height(5.dp))
         Text(
@@ -271,7 +275,7 @@ private fun MoodTile(
                 shape = shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(15.dp)
     ) {
         coverUrl?.let { url ->
@@ -364,7 +368,7 @@ private fun MoodDetail(
                         )
                         .focusRequester(backFocus)
                         .onFocusChanged { focused = it.isFocused }
-                        .clickable(onClick = onBack),
+                        .clickable(role = Role.Button, onClick = onBack),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -396,6 +400,14 @@ private fun MoodDetail(
                     message = state.selectedError,
                     onRetry = onRetry,
                     modifier = Modifier.height(260.dp)
+                )
+            }
+            state.selectedShelves.isEmpty() -> item(key = "mood-empty") {
+                MusicEmptyState(
+                    title = stringResource(R.string.music_p2_nothing_to_play),
+                    message = stringResource(R.string.music_p2_this_page_didn_t_list),
+                    modifier = Modifier.height(300.dp),
+                    onRetry = onRetry
                 )
             }
             else -> itemsIndexed(

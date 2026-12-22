@@ -26,6 +26,7 @@ import androidx.media3.exoplayer.offline.DownloadService
 import androidx.media3.exoplayer.scheduler.Requirements
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
@@ -247,7 +248,7 @@ object MusicDownloads {
                 throw cancelled
             } catch (error: Exception) {
                 _state.update {
-                    it.copy(error = error.message ?: "Couldn't download this track.")
+                    it.copy(error = plainFailure(error, "Couldn't download this track."))
                 }
             } finally {
                 preparingJobs.remove(id)
@@ -417,6 +418,9 @@ object MusicDownloads {
         }
     }
 
+    private fun plainFailure(error: Throwable, fallback: String): String =
+        appContext?.let { plainError(it, error, fallback) } ?: fallback
+
     private suspend fun awaitPrepared(helper: DownloadHelper) {
         suspendCancellableCoroutine { continuation ->
             Handler(Looper.getMainLooper()).post {
@@ -493,7 +497,7 @@ object MusicDownloads {
                 }
             }.onFailure { error ->
                 _state.update {
-                    it.copy(error = "Couldn't save a copy to your folder: ${error.message ?: "unknown error"}")
+                    it.copy(error = "Couldn't save a copy to your folder: ${plainFailure(error, "The folder didn't accept a new file.")}")
                 }
             }
         }

@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,8 +86,13 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.spokenPlaying
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlin.math.max
 
 /** Schibsted Grotesk: the Music section's single sans family, close to the streaming apps. */
@@ -280,7 +286,7 @@ internal fun MusicCard(
                 color = if (focused) MusicPalette.focusRing else Color.Transparent,
                 shape = cardShape
             )
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(6.dp)
     ) {
         Box(
@@ -360,7 +366,8 @@ internal fun MusicShelfRow(
                 fontFamily = MusicDisplay,
                 fontSize = MusicType.Large,
                 lineHeight = MusicType.TitleLine,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
             val shelfSubtitle = shelf.subtitle.withoutMusicServiceBrand()
             if (shelfSubtitle.isNotBlank()) {
@@ -418,7 +425,8 @@ internal fun MusicTrackRow(
             .fillMaxWidth()
             .height(64.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .spokenPlaying(isCurrent)
+            .clickable(role = Role.Button, onClick = onClick)
             .clip(RoundedCornerShape(10.dp))
             .background(background)
             .border(
@@ -503,7 +511,7 @@ internal fun MusicBrowseRow(
             .fillMaxWidth()
             .height(68.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
             .border(
@@ -597,7 +605,8 @@ internal fun MusicPill(
                 shape = RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .spokenChosen(selected)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(
                 horizontal = if (compact) 11.dp else 20.dp,
                 vertical = if (compact) 7.dp else 9.dp
@@ -627,7 +636,8 @@ internal fun MusicSectionHeader(
             fontFamily = MusicDisplay,
             fontSize = MusicType.Large,
             lineHeight = MusicType.TitleLine,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
         if (!subtitle.isNullOrBlank()) {
             Spacer(Modifier.height(4.dp))
@@ -659,7 +669,6 @@ internal fun MusicErrorState(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var focused by remember { mutableStateOf(false) }
     Column(
         modifier.fillMaxSize().padding(40.dp),
         verticalArrangement = Arrangement.Center,
@@ -678,34 +687,53 @@ internal fun MusicErrorState(
             fontSize = MusicType.Body
         )
         Spacer(Modifier.height(20.dp))
-        Row(
-            Modifier
-                .clip(RoundedCornerShape(50))
-                .background(if (focused) MusicPalette.text else MusicPalette.surfaceRaised)
-                .border(
-                    2.dp,
-                    if (focused) MusicPalette.text else MusicPalette.border,
-                    RoundedCornerShape(50)
-                )
-                .onFocusChanged { focused = it.isFocused }
-                .clickable(onClick = onRetry)
-                .padding(horizontal = 22.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(
-                Icons.Default.Refresh,
-                contentDescription = null,
-                tint = if (focused) MusicPalette.background else MusicPalette.text,
-                modifier = Modifier.size(18.dp)
+        MusicRetryButton(onRetry)
+    }
+}
+
+/** When Try again was last pressed: the button goes away while it loads, and takes the focus back if it fails again. */
+private var retriedAtMs = 0L
+
+@Composable
+private fun MusicRetryButton(onRetry: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        val again = retriedAtMs > 0L && android.os.SystemClock.elapsedRealtime() - retriedAtMs < 30_000L
+        retriedAtMs = 0L
+        if (again) focus.tryRequestFocus()
+    }
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (focused) MusicPalette.text else MusicPalette.surfaceRaised)
+            .border(
+                2.dp,
+                if (focused) MusicPalette.text else MusicPalette.border,
+                RoundedCornerShape(50)
             )
-            Text(
-                text = stringResource(R.string.music_error_try_again),
-                color = if (focused) MusicPalette.background else MusicPalette.text,
-                fontSize = MusicType.Body,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
+            .focusRequester(focus)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable(role = Role.Button, onClick = {
+                retriedAtMs = android.os.SystemClock.elapsedRealtime()
+                onRetry()
+            })
+            .padding(horizontal = 22.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Icon(
+            Icons.Default.Refresh,
+            contentDescription = null,
+            tint = if (focused) MusicPalette.background else MusicPalette.text,
+            modifier = Modifier.size(18.dp)
+        )
+        Text(
+            text = stringResource(R.string.music_error_try_again),
+            color = if (focused) MusicPalette.background else MusicPalette.text,
+            fontSize = MusicType.Body,
+            fontWeight = FontWeight.SemiBold
+        )
     }
 }
 
@@ -713,7 +741,8 @@ internal fun MusicErrorState(
 internal fun MusicEmptyState(
     title: String,
     message: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRetry: (() -> Unit)? = null
 ) {
     Column(
         modifier.fillMaxSize().padding(40.dp),
@@ -747,6 +776,10 @@ internal fun MusicEmptyState(
             color = MusicPalette.textSecondary,
             fontSize = MusicType.Body
         )
+        if (onRetry != null) {
+            Spacer(Modifier.height(20.dp))
+            MusicRetryButton(onRetry)
+        }
     }
 }
 

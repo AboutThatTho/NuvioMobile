@@ -10,18 +10,21 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import com.nuvio.tv.ui.util.spokenMore
 
 /**
  * A finger pressed and held on a card whose menu only answered the remote's OK key: the same menu, with the phone's
  * short buzz. It looks at the touch before the card does, so letting go afterwards doesn't also open the card; a
- * swipe or a quick tap goes on to the card as before. Both ways up; nothing on a TV or without an [action].
+ * swipe or a quick tap goes on to the card as before. Both ways up; nothing without an [action]. TalkBack gets the
+ * menu as a named action, on a TV too.
  */
 @Composable
 fun Modifier.mobileHold(action: (() -> Unit)?): Modifier {
-    if (action == null || !rememberIsPhoneDevice()) return this
+    if (action == null) return this
+    if (!rememberIsPhoneDevice()) return spokenMore(action)
     val latest by rememberUpdatedState(action)
     val haptics = LocalHapticFeedback.current
-    return pointerInput(Unit) {
+    return spokenMore(action).pointerInput(Unit) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             val let = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {

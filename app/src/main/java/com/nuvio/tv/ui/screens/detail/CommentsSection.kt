@@ -100,6 +100,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalTvMaterial3Api::class)
 @Composable
@@ -259,7 +261,8 @@ fun CommentsSection(
             Text(
                 text = stringResource(R.string.detail_comments_title),
                 style = MaterialTheme.typography.titleLarge,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
         }
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
@@ -741,7 +744,7 @@ private fun EpisodeCommentPickerDialog(
                     }
                     Button(
                         onClick = { onEpisodeSelected(episode) },
-                        modifier = episodeModifier,
+                        modifier = episodeModifier.spokenChosen(episode.id == selectedEpisodeId),
                         colors = ButtonDefaults.colors(
                             containerColor = if (episode.id == selectedEpisodeId) {
                                 NuvioTheme.colors.FocusBackground
@@ -885,7 +888,7 @@ fun CommentOverlay(
                     text = stringResource(R.string.detail_comments_back_hint),
                     modifier = Modifier.padding(start = 18.dp),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.34f)
+                    color = Color.White.copy(alpha = 0.62f)
                 )
             }
         }
@@ -950,7 +953,8 @@ private fun CommentOverlayContent(
                     text = review.authorDisplayName,
                     style = MaterialTheme.typography.titleLarge,
                     color = Color.White,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.spokenHeading()
                 )
                 review.authorUsername
                     ?.takeIf { it.isNotBlank() }
@@ -1038,7 +1042,7 @@ private fun CommentOverlayContent(
                     Text(
                         text = "...",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.42f)
+                        color = Color.White.copy(alpha = 0.62f)
                     )
                 }
             }

@@ -51,6 +51,7 @@ import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.descriptionText
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
@@ -288,7 +289,7 @@ internal fun ProgramInfoDialog(
     val stepPx = with(androidx.compose.ui.platform.LocalDensity.current) { (LiveType.Title * 1.3f).toPx() } * 3
     LiveDialog(onDismiss = onDismiss, width = 640.dp) {
       Column(Modifier.dpadScrollsText(scroll, scope, stepPx)) {
-        LiveText(guideTitle(p?.infoTitleForGuide(englishEvent) ?: channelName), size = LiveType.Headline, weight = FontWeight.Bold, maxLines = 2)
+        LiveText(guideTitle(p?.infoTitleForGuide(englishEvent) ?: channelName), size = LiveType.Headline, weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(6.dp))
         if (block != null) {
             val meta = listOfNotNull(
@@ -371,7 +372,7 @@ internal fun SearchDialog(initial: String, onDismiss: () -> Unit, onSearch: (Str
     var text by remember { mutableStateOf(initial) }
     val fieldFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss) {
-        LiveText(stringResource(R.string.iptv_guide_search), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_guide_search), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         LiveTextField(value = text, onValueChange = { text = it }, hint = stringResource(R.string.iptv_guide_channel_number_or_show), focusRequester = fieldFocus, onDone = { onSearch(text) })
         Spacer(Modifier.height(16.dp))
@@ -405,7 +406,7 @@ internal fun GuideShowResults(
     }
     val firstFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 680.dp) {
-        LiveText(stringResource(R.string.iptv_guide_shows_matching, query), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2)
+        LiveText(stringResource(R.string.iptv_guide_shows_matching, query), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(10.dp))
         val list = results
         when {
@@ -459,7 +460,7 @@ internal fun TextInputDialog(
     var text by remember { mutableStateOf(initial) }
     val fieldFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss) {
-        LiveText(title, size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         LiveTextField(value = text, onValueChange = { text = it }, hint = hint, focusRequester = fieldFocus, numeric = numeric, onDone = { onConfirm(text) })
         Spacer(Modifier.height(16.dp))

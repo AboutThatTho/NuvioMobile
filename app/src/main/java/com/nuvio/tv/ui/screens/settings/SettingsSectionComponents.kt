@@ -39,6 +39,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 internal val SettingsRowContentInset = 18.dp
 
@@ -100,7 +101,8 @@ internal fun SettingsSectionLabel(
             text = text.uppercase(),
             style = MaterialTheme.typography.labelMedium,
             letterSpacing = 1.2.sp,
-            color = NuvioTheme.colors.TextTertiary
+            color = NuvioTheme.colors.TextTertiary,
+            modifier = Modifier.spokenHeading()
         )
         if (!description.isNullOrBlank()) {
             Text(

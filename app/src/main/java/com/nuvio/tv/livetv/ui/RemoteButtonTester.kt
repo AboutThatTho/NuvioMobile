@@ -32,6 +32,7 @@ import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.text.style.TextOverflow
 
 /**
@@ -91,7 +92,7 @@ fun RemoteButtonTester(onClose: () -> Unit) {
                 .padding(40.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                LiveText(stringResource(R.string.iptv_settings_support_remote_title), size = LiveType.Large, weight = FontWeight.Bold, color = LiveLook.OnImage)
+                LiveText(stringResource(R.string.iptv_settings_support_remote_title), size = LiveType.Large, weight = FontWeight.Bold, color = LiveLook.OnImage, modifier = Modifier.spokenHeading())
                 LiveText(
                     stringResource(R.string.iptv_settings_support_remote_instructions),
                     size = LiveType.Body, color = LiveLook.OnImage.copy(alpha = 0.7f), maxLines = 3

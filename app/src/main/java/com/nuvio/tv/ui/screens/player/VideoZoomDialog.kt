@@ -46,6 +46,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -60,6 +63,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlin.math.roundToInt
 
 /**
@@ -119,6 +123,7 @@ internal fun VideoZoomDialog(
                                 text = stringResource(R.string.player_zoom_title),
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = NuvioTheme.colors.TextPrimary,
+                                modifier = Modifier.spokenHeading(),
                             )
                             Text(
                                 text = VideoZoomPolicy.scaleLabel(zoom),
@@ -219,7 +224,7 @@ private fun ZoomRow(
             color = NuvioTheme.colors.TextPrimary,
             modifier = Modifier.weight(1f),
         )
-        ZoomStepButton(icon = Icons.Default.Remove, onClick = onDecrease, modifier = decreaseModifier)
+        ZoomStepButton(icon = Icons.Default.Remove, spokenLabel = "$label, ${stringResource(R.string.cd_decrease)}", onClick = onDecrease, modifier = decreaseModifier)
         Box(
             modifier = Modifier
                 .widthIn(min = 96.dp)
@@ -228,15 +233,21 @@ private fun ZoomRow(
                 .padding(horizontal = 10.dp, vertical = 6.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = value, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1)
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White,
+                maxLines = 1,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, // Said again after each step
+            )
         }
-        ZoomStepButton(icon = Icons.Default.Add, onClick = onIncrease)
+        ZoomStepButton(icon = Icons.Default.Add, spokenLabel = "$label, ${stringResource(R.string.cd_increase)}", onClick = onIncrease)
     }
 }
 
 /** D-pad focus must be unmistakable on TV: brighter fill AND a focus-ring border. */
 @Composable
-private fun ZoomStepButton(icon: ImageVector, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ZoomStepButton(icon: ImageVector, spokenLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     IconButton(
         onClick = onClick,
@@ -258,7 +269,7 @@ private fun ZoomStepButton(icon: ImageVector, onClick: () -> Unit, modifier: Mod
         ),
         shape = IconButtonDefaults.shape(shape = RoundedCornerShape(10.dp)),
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(NuvioTheme.spacing.lg))
+        Icon(icon, contentDescription = spokenLabel, modifier = Modifier.size(NuvioTheme.spacing.lg))
     }
 }
 

@@ -38,9 +38,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 
@@ -188,7 +190,7 @@ private fun LibraryTileCard(
             .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
             .border(2.dp, if (focused) MusicPalette.focusRing else Color.Transparent, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = item.onClick)
+            .clickable(role = Role.Button, onClick = item.onClick)
             .padding(6.dp)
     ) {
         if (item.isNew) {
@@ -261,7 +263,8 @@ internal fun LibrarySectionHeader(
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
             fontSize = MusicType.Large,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
         Text(
             text = count.toString(),
@@ -332,7 +335,7 @@ internal fun DownloadsLibraryRow(
                 RoundedCornerShape(12.dp)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -403,7 +406,7 @@ internal fun LibraryActionButton(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)

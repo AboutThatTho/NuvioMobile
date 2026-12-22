@@ -50,6 +50,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -64,6 +66,7 @@ import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenPlaying
 
 /** What the home screen row can do (provided by the navigation, so the home screen needn't know). */
 data class LiveTvHomeActions(
@@ -499,7 +502,9 @@ private fun HomeCard(
                 shape
             )
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
+            .spokenPlaying(playing)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -518,14 +523,18 @@ private fun HomeCard(
                     modifier = Modifier.size(if (compact) 34.dp else 42.dp).clip(RoundedCornerShape(6.dp))
                 )
             } else {
-                ChannelLogo(entry.channel.logo, backup = entry.channel.logoBackup, size = if (compact) 34.dp else 42.dp)
+                ChannelLogo(
+                    entry.channel.logo, backup = entry.channel.logoBackup, size = if (compact) 34.dp else 42.dp,
+                    // The text beside it is the show when there is one, so the logo says the channel
+                    modifier = if (p == null) Modifier else Modifier.semantics { contentDescription = entry.channel.name }
+                )
             }
         }
         Spacer(Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (playing) {
-                    LiveText("● ", color = NuvioTheme.colors.Error, size = LiveType.Tiny)
+                    LiveText("● ", modifier = Modifier.clearAndSetSemantics { }, color = NuvioTheme.colors.Error, size = LiveType.Tiny)
                 }
                 LiveText(
                     p?.title ?: entry.channel.name,

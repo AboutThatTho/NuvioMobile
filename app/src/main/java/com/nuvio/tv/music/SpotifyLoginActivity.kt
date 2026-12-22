@@ -27,6 +27,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.music.spotifyweb.SpotifyWebClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -294,7 +295,9 @@ class SpotifyLoginActivity : Activity() {
                 setResult(RESULT_OK, Intent().putExtra("spotify_account", account?.name))
                 finish()
             } else {
-                val error = result.exceptionOrNull()?.message
+                val error = result.exceptionOrNull()?.let {
+                    plainError(this@SpotifyLoginActivity, it, getString(R.string.account_error_generic_retry))
+                }
                 status.text = if (error.isNullOrBlank()) {
                     getString(R.string.music_spotify_waiting)
                 } else {

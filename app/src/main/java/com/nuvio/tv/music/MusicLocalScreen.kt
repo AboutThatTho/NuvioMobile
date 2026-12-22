@@ -54,7 +54,9 @@ import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun MusicLocalScreen(
@@ -64,6 +66,7 @@ internal fun MusicLocalScreen(
     val context = LocalContext.current
     val tracks by LocalMusicRepository.tracks.collectAsState()
     val scanning by LocalMusicRepository.scanning.collectAsState()
+    val scanned by LocalMusicRepository.scanned.collectAsState()
     val error by LocalMusicRepository.error.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
     val share by MusicShareServerManager.state.collectAsState()
@@ -108,7 +111,8 @@ internal fun MusicLocalScreen(
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(5.dp))
                     Text(
@@ -215,7 +219,7 @@ internal fun MusicLocalScreen(
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }
-        } else if (scanning) {
+        } else if (scanning || !scanned) {
             item(key = "local-scanning") {
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 26.dp, vertical = 24.dp),
@@ -264,7 +268,8 @@ internal fun MusicLocalScreen(
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Large,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.weight(1f))
                     Text(
@@ -319,7 +324,8 @@ private fun LocalSharePanel(
                     text = stringResource(R.string.music_p2_transfer_to_a_computer),
                     color = MusicPalette.text,
                     fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
                 Text(
                     text = stringResource(R.string.music_p2_open_the_address_in_a),
@@ -428,7 +434,8 @@ private fun LocalDrivePanel(
                     text = stringResource(R.string.music_p2_copy_to_google_drive),
                     color = MusicPalette.text,
                     fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
                 Text(
                     text = stringResource(R.string.music_p2_uploads_local_tracks_to_a),
@@ -591,7 +598,7 @@ private fun LocalActionButton(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -661,7 +668,7 @@ private fun LocalNotice(
                     RoundedCornerShape(50)
                 )
                 .onFocusChanged { focused = it.isFocused }
-                .clickable(onClick = onClick)
+                .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = 18.dp, vertical = 9.dp)
         ) {
             Text(

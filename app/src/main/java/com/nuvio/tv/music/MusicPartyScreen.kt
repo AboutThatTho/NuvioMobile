@@ -59,6 +59,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -68,6 +69,7 @@ import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * The TV half of Party Mode: hosts the phone page, shows the QR code, and gives the
@@ -117,7 +119,8 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -194,7 +197,8 @@ private fun PartyStartContent(
                 fontFamily = MusicDisplay,
                 fontSize = MusicType.Display,
                 lineHeight = MusicType.HeadingLine,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(8.dp))
             Text(
@@ -311,7 +315,8 @@ private fun PartyActiveContent(
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Large,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
@@ -359,7 +364,8 @@ private fun PartyActiveContent(
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
                     fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
@@ -694,7 +700,7 @@ private fun PartyMiniAction(
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -728,7 +734,7 @@ private fun PartyQueueRow(
                 RoundedCornerShape(11.dp)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onPlay)
+            .clickable(role = Role.Button, onClick = onPlay)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -781,7 +787,7 @@ private fun PartyTrashButton(onClick: () -> Unit) {
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -897,7 +903,7 @@ private fun PartyPillButton(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
@@ -944,7 +950,7 @@ private fun PartyCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit)
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

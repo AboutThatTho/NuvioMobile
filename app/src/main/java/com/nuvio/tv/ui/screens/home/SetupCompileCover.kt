@@ -26,6 +26,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.LauncherIdleCompile
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 
@@ -56,7 +57,8 @@ fun SetupCompileCover() {
                 stringResource(R.string.setup_compile_title),
                 style = MaterialTheme.typography.headlineSmall,
                 color = NuvioTheme.colors.TextPrimary,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 stringResource(R.string.setup_compile_body),

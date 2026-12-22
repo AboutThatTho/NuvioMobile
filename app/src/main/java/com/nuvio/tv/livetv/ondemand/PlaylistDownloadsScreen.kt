@@ -56,6 +56,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -603,6 +604,7 @@ private fun DownloadPosterCard(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -662,6 +664,7 @@ private fun DownloadRow(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -803,7 +806,7 @@ private fun EpisodeStill(picture: String?, title: String) {
         contentAlignment = Alignment.Center
     ) {
         if (picture != null) {
-            AsyncImage(model = picture, contentDescription = title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {
             LiveText(title, size = LiveType.Small, color = NuvioTheme.colors.TextSecondary, maxLines = 2,
                 align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(6.dp))

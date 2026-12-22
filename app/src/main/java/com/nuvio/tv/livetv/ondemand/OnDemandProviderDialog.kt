@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -57,6 +58,8 @@ import com.nuvio.tv.livetv.ui.guideSurface
 import com.nuvio.tv.livetv.ui.guideSurfaceVariant
 import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -80,7 +83,13 @@ internal fun ProviderDetailDialog(
         value = runCatching { vodDownloads(context).canSave(item) }.getOrDefault(false)
     }
     val download = rememberPlaylistDownloadAction()
-    val info by produceState<VodInfo?>(initialValue = null, item.uid) { value = viewModel.info(item) }
+    var infoTry by remember(item.uid) { mutableStateOf(0) }
+    var infoFailed by remember(item.uid) { mutableStateOf(false) }
+    val info by produceState<VodInfo?>(initialValue = null, item.uid, infoTry) {
+        infoFailed = false
+        value = try { viewModel.info(item) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { null }
+        infoFailed = value == null
+    }
     val poster by produceState<String?>(initialValue = item.icon, item.uid) { viewModel.posterFor(item)?.let { value = it } }
     var season by remember { mutableStateOf<Int?>(null) }
     val first = remember { FocusRequester() }
@@ -94,7 +103,7 @@ internal fun ProviderDetailDialog(
                 if (!img.isNullOrBlank()) AsyncImage(model = img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
             Column(modifier = Modifier.weight(1f)) {
-                LiveText(OnDemandDatabase.displayTitle(item.name), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2)
+                LiveText(OnDemandDatabase.displayTitle(item.name), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
                 val meta = listOfNotNull(
                     item.year?.toString() ?: info?.releaseDate?.take(4),
                     info?.genre,
@@ -111,7 +120,11 @@ internal fun ProviderDetailDialog(
                     DialogPill(removeLabel, selected = false, onClick = remove)
                 }
                 Spacer(Modifier.height(8.dp))
-                LiveText(info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "", color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6)
+                LiveText(info?.plot ?: when {
+                    infoFailed -> stringResource(R.string.cast_error_load_details_for, OnDemandDatabase.displayTitle(item.name))
+                    info == null -> stringResource(R.string.iptv_od_loading_details)
+                    else -> ""
+                }, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6)
                 Spacer(Modifier.height(12.dp))
                 if (item.kind == VodKind.MOVIE) {
                     val versions by produceState<List<OnDemandRepository.Version>>(initialValue = emptyList(), item.uid) {
@@ -163,6 +176,8 @@ internal fun ProviderDetailDialog(
                                 }
                             }
                         }
+                    } else if (infoFailed) {
+                        DialogPill(stringResource(R.string.action_retry), selected = false, focusRequester = first) { infoTry++ }
                     } else if (info != null) {
                         LiveText(stringResource(R.string.iptv_od_no_episodes), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                     }
@@ -170,7 +185,7 @@ internal fun ProviderDetailDialog(
             }
         }
     }
-    LaunchedEffect(info) { delay(80); runCatching { first.requestFocus() } }
+    LaunchedEffect(info, infoFailed) { delay(80); runCatching { first.requestFocus() } }
 }
 
 @Composable
@@ -199,7 +214,9 @@ private fun DialogPill(label: String, selected: Boolean, icon: Boolean = false, 
             .background(colors.background)
             .border(1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
             .onFocusChanged { focused = it.isFocused }
+            .spokenChosen(selected)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick

@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.livetv.record
 
-import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.focusGroup
@@ -58,11 +57,15 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.livetv.ui.liveCorner
+import com.nuvio.tv.livetv.ui.plainProblem
+import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import androidx.compose.foundation.layout.fillMaxHeight
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.Role
 
 /** What the Recorded grid shows: a recording on its own, or a folder holding a show's episodes. */
 internal sealed interface RecordedEntry {
@@ -190,6 +193,7 @@ internal fun RecordedFolderCard(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -412,7 +416,7 @@ private fun EpisodesHeader(parts: List<String>) {
             onTextLayout = {
                 if (it.didOverflowWidth && size > 8f) size -= 0.5f else ready = true
             },
-            modifier = Modifier.drawWithContent { if (ready) drawContent() }
+            modifier = Modifier.spokenHeading().drawWithContent { if (ready) drawContent() }
         )
     }
 }
@@ -448,6 +452,7 @@ private fun EpisodeRow(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -468,7 +473,7 @@ private fun EpisodeRow(
                 Box(
                     Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(50))
                         .background(colors.Secondary).padding(horizontal = 6.dp, vertical = 1.dp)
-                ) { LiveText("✓", size = LiveType.Small, weight = FontWeight.Bold, color = colors.Background) }
+                ) { LiveText("✓", modifier = Modifier.spokenName(stringResource(R.string.episodes_cd_watched)), size = LiveType.Small, weight = FontWeight.Bold, color = colors.Background) }
             }
         }
         Spacer(Modifier.width(16.dp))
@@ -492,7 +497,7 @@ private fun EpisodeRow(
                 marquee = focused
             )
             LiveText(
-                if (failed) rec.problem?.let { knownText(it) } ?: stringResource(R.string.iptv_recui_couldnt_record)
+                if (failed) plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem) ?: stringResource(R.string.iptv_recui_couldnt_record)
                 else listOfNotNull(
                     dateLabel(androidx.compose.ui.platform.LocalContext.current, airedMs(rec)),
                     durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec).takeIf { rec.durationSec > 0 },

@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.data.pruneReminders
 import com.nuvio.tv.livetv.data.removeReminder
+import com.nuvio.tv.ui.util.spokenHeading
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -103,7 +104,7 @@ fun LiveTvReminderHost(navController: NavController) {
             if (now < r.startMs) stringResource(R.string.iptv_reminder_starting_in_a_minute) else stringResource(R.string.iptv_reminder_starting_now),
             color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold
         )
-        LiveText(r.title, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2)
+        LiveText(r.title, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
         LiveText(
             "${com.nuvio.tv.livetv.ui.formatClock(r.startMs, com.nuvio.tv.livetv.ui.LiveClock.use24h)} · ${r.channelName}",
             color = NuvioTheme.colors.TextSecondary, size = LiveType.Body

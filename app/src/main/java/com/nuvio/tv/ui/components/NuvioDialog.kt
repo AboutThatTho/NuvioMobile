@@ -41,6 +41,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -120,7 +121,7 @@ fun NuvioDialog(
                             textDirection = title.contentTextDirection()
                         ),
                         color = NuvioTheme.colors.TextPrimary,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.spokenHeading().fillMaxWidth(),
                         textAlign = titleTextAlign,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

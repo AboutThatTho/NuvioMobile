@@ -8,9 +8,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -65,6 +64,8 @@ import com.nuvio.tv.core.notification.LauncherNotificationItem
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.quietTap
+import com.nuvio.tv.ui.util.spokenHeading
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -122,9 +123,7 @@ fun NotificationsDrawer(
                     }
                     false
                 }
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
-                    onDismiss()
-                }
+                .quietTap(onDismiss)
         ) {
             if (!hasAccess) {
                 NotificationPermissionDialog(
@@ -143,7 +142,7 @@ fun NotificationsDrawer(
                         .fillMaxHeight()
                         .width(420.dp)
                         .padding(24.dp)
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { /* swallow click */ },
+                        .quietTap(),
                     shape = RoundedCornerShape(24.dp),
                     colors = SurfaceDefaults.colors(
                         containerColor = Color(0xFF16191E).copy(alpha = 0.96f)
@@ -181,7 +180,7 @@ private fun NotificationPermissionDialog(
         modifier = modifier
             .width(460.dp)
             .padding(24.dp)
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { /* swallow click */ },
+            .quietTap(),
         shape = RoundedCornerShape(20.dp),
         colors = SurfaceDefaults.colors(
             containerColor = Color(0xFF1E222B)
@@ -205,7 +204,8 @@ private fun NotificationPermissionDialog(
                 Text(
                     text = stringResource(R.string.notification_access_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White
+                    color = Color.White,
+                    modifier = Modifier.spokenHeading()
                 )
             }
 
@@ -291,7 +291,8 @@ private fun NotificationsDrawerContent(
                 Text(
                     text = stringResource(R.string.notifications_title),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White
+                    color = Color.White,
+                    modifier = Modifier.spokenHeading()
                 )
             }
 
@@ -325,7 +326,8 @@ private fun NotificationsDrawerContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .focusRequester(initialFocusRequester)
-                    .focusable(),
+                    .focusable()
+                    .semantics(mergeDescendants = true) {},
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -341,7 +343,7 @@ private fun NotificationsDrawerContent(
                     Text(
                         text = stringResource(R.string.notifications_none),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White.copy(alpha = 0.5f)
+                        color = Color.White.copy(alpha = 0.62f)
                     )
                 }
             }
@@ -427,7 +429,7 @@ private fun NotificationsDrawerContent(
                                         Text(
                                             text = formatPostTime(item.postTime),
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = Color.White.copy(alpha = 0.45f)
+                                            color = Color.White.copy(alpha = 0.62f)
                                         )
                                     }
 

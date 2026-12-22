@@ -347,7 +347,7 @@ private fun CastDetailView(
                 }
                 AsyncImage(
                     model = photoRequest,
-                    contentDescription = member.name,
+                    contentDescription = null,
                     modifier = Modifier
                         .size(width = 160.dp, height = 240.dp)
                         .clip(RoundedCornerShape(NuvioTheme.radii.xl)),

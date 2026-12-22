@@ -21,6 +21,7 @@ import com.nuvio.tv.domain.model.libraryToggleMessage
 import com.nuvio.tv.domain.repository.LibraryRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import com.nuvio.tv.livetv.ui.plainError
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -282,7 +283,7 @@ class PosterOptionsController @Inject constructor(
                 _state.update { current ->
                     current.copy(
                         listPickerPending = false,
-                        listPickerError = error.message ?: appContext.getString(com.nuvio.tv.R.string.poster_options_error_load_lists_failed)
+                        listPickerError = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.poster_options_error_load_lists_failed))
                     )
                 }
             }
@@ -338,7 +339,7 @@ class PosterOptionsController @Inject constructor(
                 _state.update {
                     it.copy(
                         listPickerPending = false,
-                        listPickerError = error.message ?: appContext.getString(com.nuvio.tv.R.string.poster_options_error_update_lists_failed)
+                        listPickerError = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.poster_options_error_update_lists_failed))
                     )
                 }
             }
@@ -401,8 +402,7 @@ class PosterOptionsController @Inject constructor(
                     it.copy(
                         listPickerPending = false,
                         removalConfirmations = emptyList(),
-                        listPickerError = error.message
-                            ?: appContext.getString(com.nuvio.tv.R.string.poster_options_error_update_lists_failed)
+                        listPickerError = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.poster_options_error_update_lists_failed))
                     )
                 }
             }

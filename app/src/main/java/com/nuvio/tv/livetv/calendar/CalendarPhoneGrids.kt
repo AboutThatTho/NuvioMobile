@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.time.LocalDate
 import java.time.YearMonth
@@ -121,8 +122,8 @@ private fun Turner(title: String, away: Boolean, onBack: () -> Unit, onNext: () 
     Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         LiveText(title, size = CalendarType.Large, weight = FontWeight.Bold, modifier = Modifier.weight(1f).padding(start = 4.dp))
         if (away) Pill(stringResource(R.string.iptv_calendar_ui_today), false, onClick = onToday)
-        Pill("‹", false, onClick = onBack)
-        Pill("›", false, onClick = onNext)
+        Pill("‹", false, Modifier.spokenName(stringResource(R.string.music_p2_previous)), onClick = onBack)
+        Pill("›", false, Modifier.spokenName(stringResource(R.string.music_p2_next)), onClick = onNext)
     }
 }
 

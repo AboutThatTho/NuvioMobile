@@ -37,11 +37,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
@@ -51,6 +48,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.formatHexColor
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenSlider
 import kotlin.math.roundToInt
 
 private val colorSwatches = listOf(
@@ -170,13 +168,9 @@ private fun ColorChannelSlider(
                 }
                 true
             }
-            .semantics {
-                contentDescription = title
-                progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), 0f..maximum.toFloat())
-                setProgress { target ->
-                    onValueChange(target.roundToInt().coerceIn(0, maximum))
-                    true
-                }
+            .semantics { contentDescription = title }
+            .spokenSlider(value.toFloat(), 0f..maximum.toFloat(), step.toFloat(), valueLabel) {
+                onValueChange(it.roundToInt().coerceIn(0, maximum))
             },
         colors = CardDefaults.colors(
             containerColor = NuvioTheme.colors.Background,

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -91,6 +92,7 @@ import com.nuvio.tv.ui.screens.home.HomeScreenFocusState
 import com.nuvio.tv.ui.screens.home.key
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.screens.home.ModernHomeContent
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -119,6 +121,11 @@ fun FolderDetailScreen(
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(stringResource(R.string.folder_detail_not_found), color = NuvioTheme.colors.TextSecondary)
         }
+        return
+    }
+
+    if (uiState.viewMode != FolderViewMode.TABBED_GRID && uiState.nothingLoaded()) {
+        FolderNothingHere(uiState.tabs, onRetry = viewModel::retryFailedSources, focusRetry = true)
         return
     }
 
@@ -160,6 +167,7 @@ fun FolderDetailScreen(
             onNavigateToDetail = onNavigateToDetailWithTrailer,
             onLoadMoreCatalog = viewModel::loadMoreForCatalog,
             onSelectTab = viewModel::selectTab,
+            onRetry = viewModel::retryFailedSources,
             onLoadMoreForSelectedTab = { viewModel.loadMoreItems(viewModel.uiState.value.selectedTabIndex) },
             onSaveFocusState = { vi, vo, rk, ikm, m, ma, ri, ii ->
                 viewModel.saveFollowLayoutFocusState(vi, vo, rk, ikm, m, ma, ri, ii)
@@ -195,6 +203,7 @@ fun FolderDetailScreen(
                     folder = folder,
                     tabFocusState = tabFocusStates[uiState.selectedTabIndex] ?: FolderDetailGridFocusState(),
                     onSelectTab = viewModel::selectTab,
+                    onRetry = viewModel::retryFailedSources,
                     onNavigateToDetail = onNavigateToDetail,
                     isItemWatched = isItemWatched,
                     onLoadMore = { viewModel.loadMoreItems(uiState.selectedTabIndex) },
@@ -218,6 +227,7 @@ fun FolderDetailScreen(
                         onNavigateToDetail = onNavigateToDetail,
                         isItemWatched = isItemWatched,
                         onLoadMoreCatalog = viewModel::loadMoreForCatalog,
+                        onRetry = viewModel::retryFailedSources,
                         onSaveFocusState = { vi, vo, rk, ikm, m, ma, ri, ii ->
                             viewModel.saveRowsFocusState(vi, vo, rk, ikm, m, ma, ri, ii)
                         },
@@ -292,7 +302,8 @@ private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
             ),
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.spokenHeading()
         )
     }
 }
@@ -304,6 +315,7 @@ private fun TabbedGridContent(
     folder: com.nuvio.tv.domain.model.CollectionFolder,
     tabFocusState: FolderDetailGridFocusState,
     onSelectTab: (Int) -> Unit,
+    onRetry: () -> Unit,
     onNavigateToDetail: (String, String, String) -> Unit,
     onSaveFocusState: (Int, Int, String?) -> Unit,
     onLoadMore: () -> Unit = {},
@@ -357,7 +369,7 @@ private fun TabbedGridContent(
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 300.dp)
+            modifier = Modifier.spokenHeading().widthIn(max = 300.dp)
         )
 
         if (uiState.tabs.size > 1) {
@@ -418,12 +430,13 @@ private fun TabbedGridContent(
             }
         }
         currentTab.error != null -> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(
-                    text = currentTab.error,
-                    color = NuvioTheme.colors.TextSecondary
-                )
-            }
+            FolderNothingHere(listOf(currentTab), onRetry, focusRetry = uiState.tabs.size == 1)
+        }
+        currentTab.catalogRow != null && currentTab.catalogRow.items.isEmpty() && !currentTab.catalogRow.isLoading -> {
+            // "All" may still be waiting for its other sources.
+            if (currentTab.isAllTab && uiState.tabs.any { !it.isAllTab && it.isLoading }) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
+            } else FolderNothingHere(listOf(currentTab), onRetry, focusRetry = false)
         }
         currentTab.catalogRow != null -> {
             val items = currentTab.catalogRow.items
@@ -635,6 +648,7 @@ private fun RowsContent(
     focusState: HomeScreenFocusState,
     onNavigateToDetail: (String, String, String) -> Unit,
     onLoadMoreCatalog: (String, String, String) -> Unit = { _, _, _ -> },
+    onRetry: () -> Unit,
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     isItemWatched: (MetaPreview) -> Boolean = { false },
     onItemFocus: (MetaPreview) -> Unit = {},
@@ -846,7 +860,7 @@ private fun RowsContent(
                                 text = rowTitle,
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = NuvioTheme.colors.TextPrimary,
-                                modifier = Modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
+                                modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
                             )
                             Box(
                                 modifier = Modifier
@@ -864,15 +878,15 @@ private fun RowsContent(
                                 text = rowTitle,
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = NuvioTheme.colors.TextPrimary,
-                                modifier = Modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
+                                modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
                             )
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(containerHeight),
+                                    .heightIn(min = containerHeight),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(text = tab.error, color = NuvioTheme.colors.TextSecondary)
+                                com.nuvio.tv.ui.components.ErrorState(message = tab.error, onRetry = onRetry)
                             }
                         }
                     }
@@ -943,6 +957,7 @@ private fun FollowLayoutContent(
     onNavigateToDetail: (String, String, String) -> Unit,
     onLoadMoreCatalog: (String, String, String) -> Unit = { _, _, _ -> },
     onSelectTab: (Int) -> Unit = {},
+    onRetry: () -> Unit,
     onLoadMoreForSelectedTab: () -> Unit = {},
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     onSaveTabFocusState: (Int, Int, String?) -> Unit = { _, _, _ -> },
@@ -1018,6 +1033,7 @@ private fun FollowLayoutContent(
                     focusState = focusState,
                     onNavigateToDetail = onNavigateToDetail,
                     onLoadMoreCatalog = onLoadMoreCatalog,
+                    onRetry = onRetry,
                     onSaveFocusState = onSaveFocusState,
                     isItemWatched = isItemWatched,
                     onItemFocus = handleItemFocus,
@@ -1039,6 +1055,7 @@ private fun FollowLayoutContent(
                     folder = uiState.folder ?: return,
                     tabFocusState = tabFocusState,
                     onSelectTab = onSelectTab,
+                    onRetry = onRetry,
                     onNavigateToDetail = onNavigateToDetail,
                     isItemWatched = isItemWatched,
                     onLoadMore = onLoadMoreForSelectedTab,

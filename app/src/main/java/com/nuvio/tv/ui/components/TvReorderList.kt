@@ -62,6 +62,7 @@ import com.nuvio.tv.mobile.mobileReorderDrag
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenMoving
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -425,6 +426,9 @@ fun <T> TvReorderList(
         return true
     }
 
+    // The rows' content is kept between moves, so it reaches this one's newest version.
+    val spokenMove by rememberUpdatedState<(Int) -> Unit> { performMove(it) }
+
     fun confirmFromUi(fromOkKey: Boolean) {
         val activeKey = movingKey ?: return
         stopRepeat()
@@ -734,7 +738,8 @@ fun <T> TvReorderList(
                                                 val dragOffsetPx = dragOffsets[itemKey] ?: 0f
                                                 IntOffset(x = 0, y = dragOffsetPx.roundToInt())
                                             }
-                                            .zIndex(if (isMoving) 1f else 0f),
+                                            .zIndex(if (isMoving) 1f else 0f)
+                                            .spokenMoving(isMoving) { spokenMove(it) },
                                     ) {
                                         // A retained slot can recompose before removed rows are purged.
                                         if (itemKey in liveItemKeys) {

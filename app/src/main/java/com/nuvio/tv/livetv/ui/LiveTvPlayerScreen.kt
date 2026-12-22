@@ -1316,7 +1316,7 @@ fun LiveTvPlayerScreen(
             Box(
                 Modifier.align(Alignment.TopStart).padding(12.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
                     .background(LiveLook.Shade.copy(alpha = 0.55f))
-                    .clickable {
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) {
                         if (listVisible) channelOverlay = ChannelOverlay.NONE else onBack() // leaves the player; a channel list is closed first
                     },
                 contentAlignment = Alignment.Center
@@ -2020,7 +2020,7 @@ fun LiveTvPlayerScreen(
                                 } catch (cancel: kotlinx.coroutines.CancellationException) {
                                     throw cancel
                                 } catch (error: Exception) {
-                                    toast = error.message ?: playerText(R.string.iptv_pl_source_failed)
+                                    toast = plainError(context, error, playerText(R.string.iptv_pl_source_failed))
                                 }
                             }
                         }

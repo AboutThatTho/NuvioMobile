@@ -87,6 +87,7 @@ import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.restoreGridFocus
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -108,6 +109,7 @@ internal fun DiscoverSection(
     onSelectCatalog: (String) -> Unit,
     onSelectGenre: (String?) -> Unit,
     onLoadMore: () -> Unit,
+    onRetry: () -> Unit,
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
@@ -141,7 +143,8 @@ internal fun DiscoverSection(
         Text(
             text = stringResource(R.string.discover_title),
             style = MaterialTheme.typography.headlineMedium,
-            color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent
+            color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
+            modifier = Modifier.spokenHeading()
         )
 
         Row(
@@ -274,6 +277,15 @@ internal fun DiscoverSection(
                     title = stringResource(R.string.discover_empty_no_catalog_title),
                     subtitle = stringResource(R.string.discover_empty_no_catalog_subtitle),
                     icon = Icons.Default.Search
+                )
+            }
+
+            uiState.discoverFailed && !uiState.discoverLoading && selectedCatalog != null -> {
+                EmptyScreenState(
+                    title = stringResource(R.string.error_generic),
+                    subtitle = stringResource(R.string.iptv_calendar_ui_check_your_connection_and_try_again),
+                    icon = Icons.Default.Search,
+                    onRetry = onRetry
                 )
             }
 

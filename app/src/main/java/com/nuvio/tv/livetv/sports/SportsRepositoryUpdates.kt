@@ -183,6 +183,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
         val gate = Semaphore(if (smallMemory) 1 else 4)
         val failed = ArrayList<String>()
         val reasons = LinkedHashSet<String>()
+        val plainReasons = LinkedHashSet<String>()
         coroutineScopeFetch(due) { l ->
             gate.withPermit {
                 // Playback may have started after the list of due leagues was made.
@@ -280,7 +281,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
                     if (before != null && scoreDelayMs.value <= 0) noticeScoring(l, before, parsed)
                 }.onFailure { e ->
                     if (e is ScoreRefreshDeferred) return@onFailure
-                    synchronized(failed) { failed += l.name; reasons += describe(e) }
+                    synchronized(failed) { failed += l.name; reasons += describe(e); plainReason(e)?.let { plainReasons += it } }
                     leagueData.update { m ->
                         val old = m[l.id]
                         m + (l.id to LeagueData(old?.events.orEmpty(), old?.fetchedAt ?: (System.currentTimeMillis() - 4 * MINUTE), e.message))
@@ -289,7 +290,8 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
             }
         }
         val why = reasons.take(2).joinToString(", ")
-        _problem.value = if (failed.size >= due.size && due.isNotEmpty()) sportsText(R.string.sportsui_scores_unreachable, why) else null
+        val plainWhy = plainReasons.take(2).joinToString(", ")
+        _problem.value = if (failed.size >= due.size && due.isNotEmpty()) sportsText(R.string.sportsui_scores_unreachable, plainWhy).replace(EMPTY_BRACKETS, "") else null
         if (failed.isNotEmpty()) {
             val line = "Sports: couldn't get scores for ${failed.take(6).joinToString(", ")}${if (failed.size > 6) " and ${failed.size - 6} more" else ""} ($why)"
             if (line != lastFailLine) { lastFailLine = line; LiveTvLoadReport.add(line) }

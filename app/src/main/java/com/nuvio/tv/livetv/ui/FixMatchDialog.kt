@@ -35,11 +35,13 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.data.TitleMatchFixes
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /**
@@ -89,7 +91,7 @@ internal fun FixMatchDialog(
     }
 
     LiveDialog(onDismiss = onDismiss, width = 960.dp) {
-        LiveText(stringResource(R.string.iptv_fix_match_fix_match), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_fix_match_fix_match), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(2.dp))
         LiveText(title + "  ·  " + scopeNote, size = LiveType.Body, color = colors.TextSecondary, maxLines = 2)
         Spacer(Modifier.height(12.dp))
@@ -168,7 +170,7 @@ private fun MatchCard(c: TitleMatchFixes.Candidate, current: Boolean, modifier: 
         modifier
             .width(128.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
     ) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(2f / 3f)
@@ -177,7 +179,7 @@ private fun MatchCard(c: TitleMatchFixes.Candidate, current: Boolean, modifier: 
                 .border(if (focused) 3.dp else 1.dp, if (focused) colors.FocusRing else GuideGlassEdge, shape)
         ) {
             if (c.poster != null) AsyncImage(
-                model = c.poster, contentDescription = c.name, contentScale = ContentScale.Crop,
+                model = c.poster, contentDescription = null, contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxWidth().aspectRatio(2f / 3f).clip(shape)
             ) else LiveText(c.name, size = LiveType.Body, maxLines = 4, modifier = Modifier.padding(8.dp).align(Alignment.Center))
             if (current) Box(

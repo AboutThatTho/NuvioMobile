@@ -355,6 +355,7 @@ internal fun ArrowButton(up: Boolean, enabled: Boolean, onClick: () -> Unit) {
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 enabled = enabled,
+                role = androidx.compose.ui.semantics.Role.Button,
                 onClick = onClick
             ),
         contentAlignment = Alignment.Center

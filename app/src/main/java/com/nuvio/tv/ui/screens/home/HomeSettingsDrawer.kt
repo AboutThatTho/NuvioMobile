@@ -5,8 +5,6 @@ package com.nuvio.tv.ui.screens.home
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,6 +51,8 @@ import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.quietTap
+import com.nuvio.tv.ui.util.spokenHeading
 
 private enum class DrawerMode { MENU, APPS }
 
@@ -107,7 +107,7 @@ fun HomeSettingsDrawer(
                     if (native.keyCode == AndroidKeyEvent.KEYCODE_HOME && native.action == AndroidKeyEvent.ACTION_UP) onDismiss()
                     false
                 }
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onDismiss() }
+                .quietTap(onDismiss)
         ) {
             Surface(
                 modifier = Modifier
@@ -116,7 +116,7 @@ fun HomeSettingsDrawer(
                     // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
                     .width(440.dp)
                     .padding(24.dp)
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
+                    .quietTap(),
                 // Nuvio's dialog surface (docs/THEME.md).
                 shape = RoundedCornerShape(NuvioTheme.radii.xl),
                 colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundElevated),
@@ -135,7 +135,8 @@ fun HomeSettingsDrawer(
                         Text(
                             stringResource(R.string.apps_title),
                             style = MaterialTheme.typography.headlineSmall,
-                            color = NuvioTheme.colors.TextPrimary
+                            color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading()
                         )
                         if (apps.isEmpty()) {
                             Text(stringResource(R.string.apps_empty), color = NuvioTheme.colors.TextSecondary)

@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
@@ -48,6 +49,9 @@ fun Modifier.spokenButton(label: String, onPress: () -> Unit): Modifier = clearA
 fun Modifier.quietTap(onTap: () -> Unit = {}): Modifier =
     pointerInput(onTap) { detectTapGestures { onTap() } }.focusable()
 
+/** The chosen one of a list, for a row or card that shows it only with a colour or a tick. The others say nothing extra. */
+fun Modifier.spokenChosen(chosen: Boolean): Modifier = if (chosen) semantics { selected = true } else this
+
 /** Offers what otherwise takes a press and hold, a drag or a key as named actions in TalkBack's menu. */
 fun Modifier.spokenActions(vararg actions: Pair<String, () -> Unit>): Modifier =
     if (actions.isEmpty()) this else semantics {
@@ -58,6 +62,17 @@ fun Modifier.spokenActions(vararg actions: Pair<String, () -> Unit>): Modifier =
 @Composable
 fun Modifier.spokenMore(action: (() -> Unit)?): Modifier =
     if (action == null) this else spokenActions(stringResource(R.string.cd_more_actions) to action)
+
+/** A row picked up to be moved: said as moving, with Move Up and Move Down in TalkBack's menu ([onMove] gets -1 or 1). */
+@Composable
+fun Modifier.spokenMoving(moving: Boolean, onMove: (Int) -> Unit): Modifier {
+    if (!moving) return this
+    val state = stringResource(R.string.iptv_gx_a11y_moving)
+    return semantics(mergeDescendants = true) { stateDescription = state }.spokenActions(
+        stringResource(R.string.cd_move_up) to { onMove(-1) },
+        stringResource(R.string.cd_move_down) to { onMove(1) }
+    )
+}
 
 /**
  * A slider or fader for TalkBack: its value in words, and moving it one [step] at a time. Pass a [valueText] unless

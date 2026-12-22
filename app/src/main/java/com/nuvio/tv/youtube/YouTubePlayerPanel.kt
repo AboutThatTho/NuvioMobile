@@ -63,10 +63,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenCursor
+import com.nuvio.tv.livetv.ui.spokenTap
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.util.spokenHeading
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
@@ -245,11 +249,11 @@ fun BoxScope.YouTubePlayerPanel(
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
             when (mode) {
-                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain)
-                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain)
-                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
                 PanelMode.REPLIES -> {
-                    Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                    Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
                     replyingTo?.let {
                         Text(
                             "${it.author}: ${it.text}",
@@ -332,7 +336,7 @@ fun BoxScope.YouTubePlayerPanel(
             // The list, with its spinner and empty message laid over it: in the column above the list they pushed the
             // sort bar down each time a page of comments started loading.
             Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (!busy && entries.isEmpty()) {
+            if (!busy && entries.isEmpty() && state.message == null) {
                 Text(
                     when (mode) {
                         PanelMode.HOME -> if (state.relatedLoading) stringResource(R.string.onetube_loading_recommendations) else stringResource(R.string.onetube_no_chapters)
@@ -361,6 +365,7 @@ fun BoxScope.YouTubePlayerPanel(
                             }
                         }
                     } else null,
+                    headerSpoken = stringResource(R.string.onetube_sort_by) + ", " + stringResource(if (state.commentsSort == 1) R.string.onetube_newest else R.string.onetube_top),
                     onHeaderStep = { delta ->
                         val next = (state.commentsSort + delta).coerceIn(0, 1)
                         if (next != state.commentsSort) {
@@ -416,7 +421,7 @@ private fun RecommendationsContent(
                 color = TextMain,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.spokenHeading().weight(1f)
             )
             Text(stringResource(R.string.onetube_back_return), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
@@ -530,7 +535,7 @@ private fun RecommendationCard(
                 scaleY = scale
             }
             // No ripple or dim: the selection border is the focus indication.
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
         Box(
@@ -605,7 +610,7 @@ private fun ChannelRecommendationCard(
                 scaleY = scale
             }
             // No ripple or dim: the selection border is the focus indication.
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
         Box(
@@ -678,6 +683,7 @@ private fun SortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit) {
                 modifier = Modifier
                     .clip(RoundedCornerShape(NuvioTheme.radii.xl))
                     .mobileTap(onClick = { onTap(index) })
+                    .spokenTap(Role.Tab, chosen = index == sort) { onTap(index) }
                     .background(if (index == sort) NuvioTheme.colors.Secondary else RowBg)
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             )
@@ -702,6 +708,8 @@ private fun NavigableList(
     onSelectedChange: (Int) -> Unit = {},
     header: (@Composable (focused: Boolean) -> Unit)? = null,
     onHeaderStep: (Int) -> Unit = {},
+    /** What TalkBack says on the [header]. */
+    headerSpoken: String? = null,
     onNearEnd: () -> Unit = {}
 ) {
     val listState = rememberLazyListState()
@@ -740,6 +748,9 @@ private fun NavigableList(
         modifier = modifier
             .fillMaxWidth()
             .focusRequester(focus)
+            .spokenCursor(
+                if (onHeader) headerSpoken else entries.getOrNull(selected)?.let { listOfNotNull(it.author, it.title, it.detail, it.extraDetail).joinToString(", ") }
+            )
             .focusable()
             .onPreviewKeyEvent { e ->
                 // OK presses the row when it's let go; holding it (long press) does the row's other action, if
@@ -800,6 +811,7 @@ private fun NavigableList(
                 val isSelected = index == selected && !onHeader
                 // Phone: tap a row, or press and hold it (likes a comment)
                 val touch = Modifier.mobileTap(onClick = { selected = index; entry.onClick() }, onLongPress = { entry.onLongClick?.invoke() })
+                    .spokenTap(Role.Button, onHold = entry.onLongClick) { selected = index; entry.onClick() }
                 if (entry.author != null) {
                     CommentRow(entry, isSelected, touch)
                     return@itemsIndexed

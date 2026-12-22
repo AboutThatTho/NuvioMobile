@@ -51,6 +51,7 @@ import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AuthState
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.material.icons.automirrored.filled.Logout
 
 private const val SHOW_SYNC_CODE_FEATURES = false
@@ -86,7 +87,8 @@ fun AccountScreen(
                 text = stringResource(R.string.account_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
         }
@@ -130,7 +132,8 @@ fun AccountScreen(
                             text = stringResource(R.string.account_sync_code_title),
                             style = MaterialTheme.typography.titleLarge,
                             color = NuvioTheme.colors.TextPrimary,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.spokenHeading()
                         )
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
                         Text(

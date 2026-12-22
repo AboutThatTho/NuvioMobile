@@ -79,6 +79,7 @@ import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.SkeletonBar
 import com.nuvio.tv.ui.components.rememberShimmerBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -284,7 +285,7 @@ private fun AuthQrBrandPanel(
         Spacer(modifier = Modifier.height(32.dp))
         Text(
             text = stringResource(R.string.auth_qr_tagline),
-            modifier = Modifier.widthIn(max = 440.dp),
+            modifier = Modifier.spokenHeading().widthIn(max = 440.dp),
             style = MaterialTheme.typography.displayLarge.copy(
                 color = AuthTextPrimary,
                 fontSize = 40.sp,
@@ -470,7 +471,7 @@ private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStar
         if (!requested) {
             Box(
                 Modifier.fillMaxWidth().height(56.dp).clip(outline).border(1.dp, AuthSecondaryButtonBorder, outline)
-                    .clickable { onStart() },
+                    .clickable(role = Role.Button) { onStart() },
                 contentAlignment = Alignment.Center
             ) { Text(stringResource(R.string.auth_qr_sign_in_link), color = AuthTextPrimary, fontSize = 17.sp) }
         } else {
@@ -480,7 +481,7 @@ private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStar
             val url = uiState.qrLoginUrl ?: uiState.qrLoginVerificationUri
             Box(
                 Modifier.fillMaxWidth().height(52.dp).clip(outline).background(Color.White)
-                    .clickable(enabled = url != null) {
+                    .clickable(enabled = url != null, role = Role.Button) {
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                     },
                 contentAlignment = Alignment.Center

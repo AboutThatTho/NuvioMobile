@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenButton
+import com.nuvio.tv.ui.util.spokenHeading
 
 /** Home on a phone: the hero's "View Details" button and the page dots under it, like the official app. */
 @Composable
@@ -39,6 +41,7 @@ fun MobileHomeHeroActions(canOpen: Boolean, onOpen: () -> Unit, count: Int, inde
                     .clip(RoundedCornerShape(22.dp))
                     .background(Color(0xFFF5F6F8))
                     .mobileTap(onClick = onOpen)
+                    .spokenButton(stringResource(R.string.hero_view_details), onOpen)
                     .padding(horizontal = 28.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -70,7 +73,7 @@ val LocalMobileSeeAll = androidx.compose.runtime.staticCompositionLocalOf<(Strin
 fun MobileRowArrow(catalogId: String?, addonId: String?, type: String?) {
     if (!rememberIsMobileView() || catalogId == null || addonId == null || type == null) return
     val open = LocalMobileSeeAll.current
-    Box(Modifier.padding(start = 14.dp).size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).mobileTap(onClick = { open(catalogId, addonId, type) }), contentAlignment = Alignment.Center) {
+    Box(Modifier.padding(start = 14.dp).size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).mobileTap(onClick = { open(catalogId, addonId, type) }).spokenButton(stringResource(R.string.action_see_all)) { open(catalogId, addonId, type) }, contentAlignment = Alignment.Center) {
         Text("›", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
     }
 }
@@ -85,15 +88,15 @@ fun MobileFolderHeader(title: String, imageUrl: String?, onBack: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(170.dp).background(Color.Black), contentAlignment = Alignment.Center) {
             if (!imageUrl.isNullOrBlank()) {
-                coil3.compose.AsyncImage(model = imageUrl, contentDescription = title, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(24.dp))
+                coil3.compose.AsyncImage(model = imageUrl, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(24.dp))
             }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(44.dp).clip(CircleShape).mobileTap(onClick = onBack), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(44.dp).clip(CircleShape).mobileTap(onClick = onBack).spokenButton(stringResource(R.string.action_back), onBack), contentAlignment = Alignment.Center) {
                 androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
             }
             androidx.compose.foundation.layout.Spacer(Modifier.width(12.dp))
-            Text(title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.spokenHeading())
         }
     }
 }

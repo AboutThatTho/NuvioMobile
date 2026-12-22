@@ -52,11 +52,14 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.qr.QrCodeGenerator
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.YouTubeAccountState
 
 /** The Music section's YouTube account panel, using the same TV device-code sign-in as YouTube. */
@@ -97,7 +100,8 @@ internal fun MusicAccountScreen(
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -172,7 +176,8 @@ private fun SignInCodePanel(
                 text = stringResource(R.string.music_p2_sign_in_to_youtube_music),
                 color = MusicPalette.text,
                 fontSize = MusicType.Large,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 text = if (qr != null) {
@@ -265,7 +270,8 @@ private fun SignedOutPanel(
             text = stringResource(R.string.music_p2_sign_in_to_youtube_music),
             color = MusicPalette.text,
             fontSize = MusicType.Headline,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
         Text(
             text = stringResource(R.string.music_account_follow_google),
@@ -335,7 +341,8 @@ private fun AccountAction(
                     else -> false
                 }
             }
-            .clickable(onClick = onClick)
+            .spokenChosen(selected)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
@@ -404,7 +411,7 @@ private fun AccountCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
                     else -> false
                 }
             }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

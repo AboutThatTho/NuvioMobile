@@ -58,6 +58,7 @@ fun MobileDiscoverInline(
         onSelectCatalog = { viewModel.onEvent(SearchEvent.SelectDiscoverCatalog(it)) },
         onSelectGenre = { viewModel.onEvent(SearchEvent.SelectDiscoverGenre(it)) },
         onLoadMore = { viewModel.onEvent(SearchEvent.LoadNextDiscoverResults) },
+        onRetry = { viewModel.onEvent(SearchEvent.RetryDiscover) },
         onItemLongPress = { item, addonBaseUrl -> viewModel.posterOptions.show(item, addonBaseUrl) },
         modifier = modifier,
     )

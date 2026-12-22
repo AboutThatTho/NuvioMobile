@@ -48,12 +48,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -135,7 +138,8 @@ internal fun MusicIntegrationsScreen(
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -297,8 +301,7 @@ internal fun MusicIntegrationsScreen(
                                                         lastFmSigningIn = false
                                                     },
                                                     onFailure = { error ->
-                                                        lastFmError = error.message
-                                                            ?: context.getString(R.string.music_integrations_lastfm_rejected)
+                                                        lastFmError = plainError(context, error, context.getString(R.string.music_integrations_lastfm_rejected))
                                                         lastFmSigningIn = false
                                                     }
                                                 )
@@ -494,8 +497,7 @@ internal fun MusicIntegrationsScreen(
                                             },
                                             onFailure = { error ->
                                                 importProgress = null
-                                                importError = error.message
-                                                    ?: context.getString(R.string.music_integrations_import_failed)
+                                                importError = plainError(context, error, context.getString(R.string.music_integrations_import_failed))
                                                 importing = false
                                             }
                                         )
@@ -583,7 +585,8 @@ private fun IntegrationCard(
                     text = title,
                     color = MusicPalette.text,
                     fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
                 Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small)
             }
@@ -640,7 +643,7 @@ private fun IntegrationPill(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -684,7 +687,7 @@ private fun IntegrationCloseButton(modifier: Modifier = Modifier, onClick: () ->
                 CircleShape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

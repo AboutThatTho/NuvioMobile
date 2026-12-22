@@ -63,12 +63,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /** What the bottom panel is showing. */
 internal enum class PanelMode { LIVE, CATCHUP, SHIFT }
@@ -518,7 +520,7 @@ private fun PillButton(icon: ImageVector, label: String, focused: Boolean, onCli
             .background(if (focused) LiveLook.Highlight else LiveLook.Tint.copy(alpha = 0.10f))
             .border(if (focused) 2.dp else 1.dp,
                 LiveLook.Tint.copy(alpha = if (focused) 0.9f else 0.16f), shape)
-            .clickable(onClick = onClick).padding(horizontal = 10.dp),
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -539,7 +541,7 @@ private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, conte
             .clip(CircleShape)
             .background(if (focused) LiveLook.Highlight else LiveLook.Tint.copy(alpha = if (big) 0.18f else 0.10f))
             .border(if (focused) 3.dp else 0.dp, if (focused) LiveLook.Tint.copy(alpha = 0.25f) else Color.Transparent, CircleShape)
-            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier), // Touch
+            .then(if (onTap != null) Modifier.clickable(role = Role.Button, onClick = onTap) else Modifier), // Touch
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = contentDescription, tint = if (focused) LiveLook.HighlightInk else colors.TextPrimary, modifier = Modifier.size(if (big) 18.dp else 15.dp))
@@ -566,6 +568,7 @@ private fun GlassTimeline(playing: PanelTimeline, grabbed: Boolean, hint: Boolea
             modifier = Modifier.weight(1f).height(20.dp).then(
                 if (onSeekBy == null) Modifier
                 else Modifier.mobileSeek(playing.positionMs - playing.startMs, playing.endMs - playing.startMs, { fingerMs += it }) { onSeekBy(fingerMs); fingerMs = 0L }
+                    .spokenSeekBar(playing.positionMs - playing.startMs, playing.endMs - playing.startMs) { onSeekBy(it - (playing.positionMs - playing.startMs)) }
             )
         ) {
             val w = maxWidth
@@ -701,7 +704,7 @@ private fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFocu
         if (lists.size == 1) {
             Icon(rowIcon(selected.kind), contentDescription = null, tint = colors.TextSecondary, modifier = Modifier.size(12.dp))
             Spacer(Modifier.width(6.dp))
-            LiveText(selected.title, size = LiveType.Small, weight = FontWeight.Bold, color = colors.TextPrimary, modifier = Modifier.weight(1f))
+            LiveText(selected.title, size = LiveType.Small, weight = FontWeight.Bold, color = colors.TextPrimary, modifier = Modifier.spokenHeading().weight(1f))
         } else {
             androidx.compose.foundation.lazy.LazyRow(
                 state = state,
@@ -989,7 +992,7 @@ internal fun SkipCommercialsPopup(visible: Boolean, highlighted: Boolean, modifi
                 .clip(shape)
                 .background(if (highlighted) LiveLook.Highlight else LiveLook.Shade.copy(alpha = 0.62f))
                 .border(if (highlighted) 2.dp else 1.dp, LiveLook.Tint.copy(alpha = if (highlighted) 0.9f else 0.35f), shape)
-                .clickable(onClick = onClick)
+                .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = 20.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)

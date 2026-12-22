@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.util.spokenButton
 
 /** Home on a phone: the side margin (the TV's is wide for the overscan and the side menu). */
 @Composable
@@ -63,7 +64,7 @@ fun Modifier.mobileRowScroll(): Modifier =
 fun Modifier.mobileOpenLink(url: String): Modifier {
     if (!rememberIsPhoneDevice()) return this
     val context = androidx.compose.ui.platform.LocalContext.current
-    return this.clickable {
+    return this.clickable(role = androidx.compose.ui.semantics.Role.Button) {
         val target = if (url.startsWith("http")) url else "https://$url"
         runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(target))) }
     }
@@ -173,18 +174,20 @@ fun mobileDp(tv: Dp, mobile: Dp): Dp = if (rememberIsMobileView()) mobile else t
 @Composable
 fun MobileBackArrow(onBack: () -> Unit, modifier: Modifier = Modifier) {
     if (!rememberIsMobileView()) return
+    val backLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back)
     androidx.compose.foundation.layout.Box(
         modifier
             .statusBarsPadding()
             .padding(8.dp)
             .size(44.dp)
             .clip(androidx.compose.foundation.shape.CircleShape)
-            .mobileTap(onClick = onBack),
+            .mobileTap(onClick = onBack)
+            .spokenButton(backLabel, onBack),
         contentAlignment = androidx.compose.ui.Alignment.Center
     ) {
         androidx.compose.material3.Icon(
             androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back),
+            contentDescription = null, // The button's own label says it
             tint = androidx.compose.ui.graphics.Color.White
         )
     }
@@ -197,7 +200,7 @@ fun mobileSp(tv: androidx.compose.ui.unit.TextUnit, mobile: androidx.compose.ui.
 /** The small "‹ Back" label on a detail page: bigger touch target, finger tap on a phone. */
 @Composable
 fun Modifier.mobileTapBack(onBack: () -> Unit): Modifier =
-    if (rememberIsPhoneDevice()) this.mobileTap(onClick = onBack).padding(end = 16.dp, top = 10.dp, bottom = 10.dp) else this
+    if (rememberIsPhoneDevice()) this.mobileTap(onClick = onBack).spokenButton(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), onBack).padding(end = 16.dp, top = 10.dp, bottom = 10.dp) else this
 
 /** Tap and long-press by finger for a card that has no TV button of its own. Nothing when [enabled] is false. */
 @Composable

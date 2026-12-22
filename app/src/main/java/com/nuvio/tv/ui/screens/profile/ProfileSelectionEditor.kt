@@ -82,6 +82,7 @@ import com.nuvio.tv.ui.components.ProfileBackgroundPicker
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.ProfileEditorTab
 import com.nuvio.tv.ui.components.ProfileEditorTabs
+import com.nuvio.tv.ui.util.spokenHeading
 
 internal data class KeyboardVisibilityState(
     val isVisible: Boolean,
@@ -169,7 +170,8 @@ internal fun CreateProfileOverlay(
                     text = stringResource(R.string.profile_create_title),
                     color = Color.White,
                     fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     OverlayButton(

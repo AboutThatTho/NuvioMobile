@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -66,6 +67,10 @@ import androidx.tv.material3.Text
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -93,7 +98,9 @@ internal fun MusicNavidromeScreen(
     var playlists by remember { mutableStateOf<List<NavidromePlaylist>>(emptyList()) }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var playlistsError by remember { mutableStateOf<String?>(null) }
     var reload by remember { mutableIntStateOf(0) }
+    var detailReload by remember { mutableIntStateOf(0) }
     var albumDetail by remember { mutableStateOf<NavidromeAlbumDetail?>(null) }
     var playlistDetail by remember { mutableStateOf<NavidromePlaylistDetail?>(null) }
     var detailLoading by remember { mutableStateOf(false) }
@@ -125,35 +132,42 @@ internal fun MusicNavidromeScreen(
         if (!config.configured) return@LaunchedEffect
         loading = true
         error = null
+        playlistsError = null
         val albumsResult = withContext(Dispatchers.IO) { MusicNavidrome.albums() }
         val playlistsResult = withContext(Dispatchers.IO) { MusicNavidrome.playlists() }
         albumsResult.onSuccess { albums = it }
         playlistsResult.onSuccess { playlists = it }
-        error = albumsResult.exceptionOrNull()?.message
-            ?: playlistsResult.exceptionOrNull()?.message
+        val connectFailed = context.withAppLocale().getString(R.string.music_navidrome_connect_failed)
+        error = albumsResult.exceptionOrNull()?.let { plainError(context, it, connectFailed) }
+        playlistsError = playlistsResult.exceptionOrNull()?.let { plainError(context, it, connectFailed) }
         loading = false
     }
 
-    LaunchedEffect(albumDetail?.album?.id) {
+    LaunchedEffect(albumDetail != null || playlistDetail != null) {
+        // The row pressed is gone from the screen: hold the remote on Back while its songs load.
+        if (albumDetail != null || playlistDetail != null) closeFocus.tryRequestFocus()
+    }
+
+    LaunchedEffect(albumDetail?.album?.id, detailReload) {
         val album = albumDetail?.album ?: return@LaunchedEffect
         if (albumDetail?.songs?.isNotEmpty() == true) return@LaunchedEffect
         detailLoading = true
         detailError = null
         withContext(Dispatchers.IO) { MusicNavidrome.album(album.id) }.fold(
             onSuccess = { albumDetail = it },
-            onFailure = { detailError = it.message ?: context.withAppLocale().getString(R.string.music_navidrome_album_failed) }
+            onFailure = { detailError = plainError(context, it, context.withAppLocale().getString(R.string.music_navidrome_album_failed)) }
         )
         detailLoading = false
     }
 
-    LaunchedEffect(playlistDetail?.playlist?.id) {
+    LaunchedEffect(playlistDetail?.playlist?.id, detailReload) {
         val playlist = playlistDetail?.playlist ?: return@LaunchedEffect
         if (playlistDetail?.songs?.isNotEmpty() == true) return@LaunchedEffect
         detailLoading = true
         detailError = null
         withContext(Dispatchers.IO) { MusicNavidrome.playlist(playlist.id) }.fold(
             onSuccess = { playlistDetail = it },
-            onFailure = { detailError = it.message ?: context.withAppLocale().getString(R.string.music_navidrome_playlist_failed) }
+            onFailure = { detailError = plainError(context, it, context.withAppLocale().getString(R.string.music_navidrome_playlist_failed)) }
         )
         detailLoading = false
     }
@@ -190,7 +204,8 @@ internal fun MusicNavidromeScreen(
                         fontFamily = MusicDisplay,
                         fontSize = MusicType.Display,
                         lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
@@ -246,7 +261,7 @@ internal fun MusicNavidromeScreen(
                                     showServerSetup = false
                                     done()
                                 },
-                                onFailure = { failed(it.message ?: context.getString(R.string.music_navidrome_connect_failed)) }
+                                onFailure = { failed(plainError(context, it, context.getString(R.string.music_navidrome_connect_failed))) }
                             )
                         }
                     }
@@ -259,6 +274,7 @@ internal fun MusicNavidromeScreen(
                     playback = playback,
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     onBack = { albumDetail = null },
+                    onRetry = { detailReload++ },
                     onPlay = onPlay
                 )
 
@@ -270,6 +286,7 @@ internal fun MusicNavidromeScreen(
                     savedMessage = savedMessage,
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     onBack = { playlistDetail = null },
+                    onRetry = { detailReload++ },
                     onPlay = onPlay,
                     onSave = {
                         val detail = playlistDetail
@@ -286,7 +303,7 @@ internal fun MusicNavidromeScreen(
                     albums = albums,
                     playlists = playlists,
                     loading = loading,
-                    error = error,
+                    error = if (section == NavidromeSection.ALBUMS) error else playlistsError,
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     onRetry = { reload++ },
                     onAlbum = { albumDetail = NavidromeAlbumDetail(it, emptyList()) },
@@ -355,7 +372,8 @@ private fun NavidromePhoneCard(
                 text = stringResource(R.string.music_link_with_phone),
                 color = MusicPalette.text,
                 fontSize = MusicType.Large,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
         }
         Spacer(Modifier.height(6.dp))
@@ -456,7 +474,8 @@ private fun NavidromeManualCard(
                 text = stringResource(R.string.music_or_type_here),
                 color = MusicPalette.text,
                 fontSize = MusicType.Large,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
         }
         Spacer(Modifier.height(6.dp))
@@ -617,6 +636,7 @@ private fun AlbumDetailContent(
     playback: MusicPlayer.State,
     modifier: Modifier = Modifier,
     onBack: () -> Unit,
+    onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit
 ) {
     Column(modifier) {
@@ -638,7 +658,8 @@ private fun AlbumDetailContent(
                 fontSize = MusicType.Headline,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 text = detail.album.artist,
@@ -667,6 +688,7 @@ private fun AlbumDetailContent(
         error = error,
         playback = playback,
         modifier = Modifier.weight(1f),
+        onRetry = onRetry,
         onPlay = onPlay
     )
     }
@@ -681,6 +703,7 @@ private fun PlaylistDetailContent(
     savedMessage: String?,
     modifier: Modifier = Modifier,
     onBack: () -> Unit,
+    onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit,
     onSave: () -> Unit
 ) {
@@ -705,7 +728,8 @@ private fun PlaylistDetailContent(
                 fontSize = MusicType.Headline,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 text = detail.playlist.owner ?: stringResource(R.string.music_navidrome_playlist),
@@ -743,6 +767,7 @@ private fun PlaylistDetailContent(
         error = error,
         playback = playback,
         modifier = Modifier.weight(1f),
+        onRetry = onRetry,
         onPlay = onPlay
     )
     }
@@ -755,13 +780,14 @@ private fun NavidromeSongList(
     error: String?,
     playback: MusicPlayer.State,
     modifier: Modifier = Modifier,
+    onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit
 ) {
     when {
         loading -> MusicLoading(modifier)
         error != null -> MusicErrorState(
             message = error,
-            onRetry = {},
+            onRetry = onRetry,
             modifier = modifier
         )
         songs.isEmpty() -> Box(modifier, contentAlignment = Alignment.Center) {
@@ -811,7 +837,7 @@ private fun NavidromeBrowseRow(
                 RoundedCornerShape(11.dp)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -869,7 +895,8 @@ private fun NavidromeSectionPill(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .spokenChosen(selected)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -921,7 +948,7 @@ private fun NavidromePill(
                 RoundedCornerShape(50)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp)
@@ -979,7 +1006,7 @@ private fun NavidromeBackButton(onClick: () -> Unit) {
             .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
             .border(2.dp, if (focused) MusicLook.Focus else MusicPalette.border, CircleShape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -1001,7 +1028,7 @@ private fun NavidromeCloseButton(modifier: Modifier = Modifier, onClick: () -> U
             .background(if (focused) MusicLook.Focus else MusicPalette.surfaceRaised)
             .border(2.dp, if (focused) MusicLook.Focus else MusicPalette.border, CircleShape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

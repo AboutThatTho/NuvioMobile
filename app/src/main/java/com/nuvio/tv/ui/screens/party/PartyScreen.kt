@@ -70,6 +70,7 @@ import com.nuvio.tv.ui.screens.settings.settingsHeaderInset
 import com.nuvio.tv.ui.screens.stream.StreamBackdrop
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -302,6 +303,7 @@ private fun JoinContent(
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading(),
                         )
                         Text(
                             text = stringResource(R.string.party_join_description),
@@ -470,6 +472,7 @@ private fun JoinedContent(party: ActiveParty) {
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.SemiBold,
             color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading(),
         )
         MediaTitle(
             media = party.media,

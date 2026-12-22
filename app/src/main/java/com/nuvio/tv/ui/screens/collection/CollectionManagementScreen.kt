@@ -68,6 +68,7 @@ import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import kotlinx.coroutines.Dispatchers
@@ -213,6 +214,7 @@ fun CollectionManagementScreen(
                 text = stringResource(R.string.collections_header),
                 style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                 color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading(),
             )
             val headerActionsEnabled = uiState.movingCollectionKey == null
             Row(
@@ -469,6 +471,7 @@ internal fun ImportContent(
                     text = stringResource(R.string.collections_import_header),
                     style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                     color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading(),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                     NuvioButton(

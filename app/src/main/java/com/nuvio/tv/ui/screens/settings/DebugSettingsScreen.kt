@@ -51,6 +51,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.account.InputField
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun DebugSettingsContent(
@@ -63,7 +64,8 @@ fun DebugSettingsContent(
         Text(
             text = stringResource(R.string.debug_title),
             style = MaterialTheme.typography.headlineMedium,
-            color = NuvioTheme.colors.Secondary
+            color = NuvioTheme.colors.Secondary,
+            modifier = Modifier.spokenHeading()
         )
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
