@@ -52,7 +52,8 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `livetv/ui/LiveTvPlayerScreen` | `LiveTvPlayerScreenDialogs`, `LiveTvPlayerFrameRate` |
 | `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Listener (the player listener), Recording, Recovery, Shift, Stall, Tracks, Tune |
 | `livetv/ondemand/OnDemandViewModel` | Browse, HomeActions, HomeCache, HomePaging, HomeRows, Match, Tidy |
-| `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries |
+| `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries, Links (title keys, remembered copies) |
+| `livetv/ondemand/OnDemandRepository` | Lookup (a title's provider copies); title matching `VodTitleKeys.kt`, Continue Watching `OnDemandResume.kt` |
 | `livetv/sports/SportsRepository` | Events, Fetch, Games, Lifecycle, Matching, Scores, Settings, Updates |
 | `livetv/sports/SportsMatcher` | Guide, Store, Table, Terms |
 | `livetv/sports/SportsFeeds` | Football, Wrestling, Espn, Races, Summary; other feeds `SportsOtherFeeds` |

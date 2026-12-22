@@ -12,7 +12,7 @@ find the nearest upstream screen and match it.
 - Colours, spacing, corner radii, shapes, text styles, sizes and the focus ring come from `NuvioTheme`
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
 - No colour, size or font literals in a screen. A value the theme doesn't have goes into `ui/theme` with a name,
-  or, for a single feature's palette, into that feature's named set (`SportsLook`, `GuideColors`, `OneTubeColors`)
+  or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `OneTubeColors`)
   until Step 6 of `docs/CLEANUP_PLAN.md` folds those into the theme.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 

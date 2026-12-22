@@ -105,7 +105,26 @@ what's left to do on the new base.
 Written for the next collaborator, person or AI. Read this section first; it says where the work stopped and how
 to continue without the history of the conversation that got it here.
 
-### Where we left off (Dec 21, latest)
+### Where we left off (Dec 22, latest)
+
+Read this first, then the Dec 21 notes under it (still true unless this says otherwise). Everything here is uncommitted.
+
+- **Only Step 6 is open.** Theme check counts left (text + sizes + colours): upstream `ui/` 1,344, everything else 57
+  (`mobile` 36). The Live TV guide, Music and Calendar are at 0. Music keeps its own accent colours and font for now
+  (the owner decides).
+- **Translations:** all 38 languages have every text (Dec 22). Not checked on screen: long texts on small buttons.
+- **Phone:** Live TV, Calendar, Music, Recordings, Sports, the source list and Home laid out for a phone, upright and
+  sideways, and turning it keeps the open page (`mobile/README.md`).
+- **On Demand:** titles are also looked up by their Arabic name, a Fix Match pick is used in the source list, and
+  "Find in On Demand" on the source list lets you pick your provider's copy (`VodFindCopy.kt`).
+- **Unit tests:** 6,356 run, 0 fail, 3 skipped (Dec 22). Quick way: an init script with `maxParallelForks = 2`, and the same
+  `-P` flags for tests and test builds (different ones recompile the whole app each time).
+- **English saved or matched by its words** (a recording's problem, Music messages) is translated only when shown:
+  `core/util/KnownText.kt`.
+- **Next, in order:** the rest of the phone checks, the D-pad pass on the changed screens, loading / empty / error
+  states, accessibility, the redraw checks, then upstream's own screens where something looks wrong.
+
+### Dec 21
 
 Read this first, then the Dec 20 and Dec 15 notes under it (still true unless this says otherwise).
 
@@ -113,7 +132,7 @@ Read this first, then the Dec 20 and Dec 15 notes under it (still true unless th
   `63a54b801`); Copy Settings and the source list's focus ring in the Nuvio theme; Live TV list channels use the
   movie source page; phone fixes (status bar, Modern always, upright nuTube option, settings titles).
 - **Theme check counts left (text + sizes + colours):** upstream `ui/` 1,498, Music 609, Live TV guide
-  (`livetv/ui`) 469, smaller files elsewhere 194, Recordings 85, On Demand 81, Multiview 61, nuTube 26, Calendar 7.
+  (`livetv/ui`) 469, smaller files elsewhere 194, Calendar 7. Recordings, On Demand, Multiview and nuTube are at 0.
 - **Unit tests compile again (Dec 21):** the five tests listed on Dec 20 had been fixed along the way; the last one,
   `CatalogOrderViewModelTest`, now passes the view model's `appContext`. CI still doesn't run the unit tests.
 - **Unit tests all pass (Dec 21):** 6,315 run, 0 fail, 3 skipped. The 25 that failed once the tests compiled again were
@@ -123,7 +142,13 @@ Read this first, then the Dec 20 and Dec 15 notes under it (still true unless th
 - **Calendar done (Dec 21):** its last fixed English (notices, badges, release dates, the details page's next-episode
   line and Live TV button, its Home cards) is in `strings_iptv_calendar.xml`: 64 strings, 2 plurals. The 7 still counted
   are in Nuvio's own calendar (`ui/screens/calendar`), which nothing opens here: left as upstream has them.
-- **Next, in order:** the Live TV guide, Music, Recordings, On Demand, Multiview, nuTube,
+- **nuTube, Multiview, On Demand and Recordings done (Dec 21):** sizes on `LiveType` and whites and blacks over
+  pictures on `LiveLook` (both in the new `livetv/ui/LiveType.kt`, ready for the guide), nuTube's on `OneTubeColors`;
+  fixed English into strings (hints, stream errors, notices, nuTube's settings). Still English on purpose: why a
+  recording failed (`problem`), saved with it and matched by its words in `LiveTvRecordingScheduler`
+  (`storageProblem`, `looksOffline`), with the network folder and commercial check reasons it can carry; and
+  `RepeatRule.daysLabel`. Moving those needs a saved code in place of the words.
+- **Next, in order:** the Live TV guide, Music,
   then the D-pad pass, loading / empty / error states and accessibility (Step 6).
 
 ### Where we left off (Dec 20)
@@ -1005,8 +1030,8 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         its own tests, and a CI step after the code map (`docs/THEME.md` section 7).
   - [x] Dec 15: Sports background: the highlighted game's team colours as a two-colour glow, the theme's colours
         with no game (`SportsBackdrop.kt`); replaces the guide's backdrop on Sports. No frames drawn while idle.
-  - [ ] The other screens, one at a time: the Live TV guide first (most left), then Music, Calendar, Recordings,
-        OneTube. Lower the baseline after each.
+  - [ ] The other screens, one at a time: the Live TV guide first (most left), then Music. Done Dec 20-21: Calendar,
+        Recordings, On Demand, Multiview, nuTube. Lower the baseline after each.
 - [x] Launcher app tiles (Dec 15, owner's reports): the carried tile's ring went under the next tile (drawn on top
       now, `zIndex`); a hidden app's ring on the Apps page was cut off (only its picture and name fade, `dimmed`);
       hiding an app from the Home Apps row put the highlight two apps along (now the app that takes its place, Modern
@@ -1152,15 +1177,12 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         (`mobile/MobileTouchHints.kt`); arrow- and Back-only hints are left out there. Kept in TV words: TV-only
         screens (Multiview, the guide's move and edit modes, the Sports game strip), Settings descriptions, and On
         Demand's tidy panel (it has no press and hold on a phone yet).
-- [ ] Translations of our strings (asked Dec 14: later, not now). The English is all in string files, but most of
-      our files have no translations, so other languages show English there. Missing in French on Dec 14: Sports
-      550, launcher 342, Calendar 189, guide 257 (two files), Recordings 115, Live TV settings 97, Button Mapper 69
-      (2,237 in all); other languages miss about the same set, 2,200 to 6,100 strings each across 38 languages
-      (Polish has Sports). Plan: machine-translate our own string files, one commit per file, starting with the
-      languages that already have the most (fr, pl, it, ar, nl, tr). Leave alone: upstream's `strings.xml` gaps
-      (German misses 1,304, upstream's own) and the Usenet strings (waiting on the Usenet decision). Quote strings
-      that start or end with a space (see the Sports note above). Count the gaps again first: a script that lists,
-      per language, the names in `values/*.xml` (translatable) missing from `values-<lang>/`.
+- [ ] Translations of our strings: the big batch is in (`dd0ad15f1`, Dec 18: Live TV and Sports strings from Nuvio +
+      IPTV dev, about 55,000 lines). Counted Dec 21 against 9,777 English strings: French misses 1,301, Polish 1,234,
+      Arabic 1,270, Dutch 1,306, Italian 1,388, Turkish 1,451, German 3,294; the others 1,800 to 5,800. 1,206 are in no
+      language at all: launcher 427, nuTube 173, Button Mapper 92, Calendar 74, and what was moved out of the code on
+      Dec 21 (170, Calendar and the four pages). Quote strings that start or end with a space (see the Sports note above).
+      Some of the gaps are upstream's own (`strings.xml`): leave those to upstream.
 - [ ] Loading, empty and error states on every screen that loads data.
   - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
         Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
@@ -1599,6 +1621,8 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-21 | 6 | Theme: nuTube, Multiview, On Demand and Recordings: sizes, colours and fixed English (253 down to 0) | this commit |
+| 2026-12-21 | - | Settings: "Best Match" and "Include 4K and HDR" show their whole description when highlighted | this commit |
 | 2026-12-21 | 6 | Text: Calendar's last fixed English (notices, badges, release dates, next-episode line, Home cards), 64 strings | this commit |
 | 2026-12-21 | - | The 25 failing unit tests fixed: 6,315 run, all pass, 3 skipped | this commit |
 | 2026-12-21 | 6 | Handoff: "Where we left off (Dec 21)"; unit tests compile again (`CatalogOrderViewModelTest`); 25 of 6,315 fail | this commit |
