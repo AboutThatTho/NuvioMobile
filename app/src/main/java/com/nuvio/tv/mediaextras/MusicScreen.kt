@@ -7,6 +7,7 @@
  */
 package com.nuvio.tv.mediaextras
 
+import com.nuvio.tv.R
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -76,7 +77,7 @@ internal fun MusicScreen(session: MusicSession) {
     fun back() { history = history.dropLast(1) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
         if (allowed) open(LibraryPage("On this TV and USB", "device"))
-        else message = "Audio access was declined. You can select individual files instead."
+        else message = context.getString(R.string.music_source_declined)
     }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris.isNotEmpty()) {
@@ -93,15 +94,15 @@ internal fun MusicScreen(session: MusicSession) {
         listing = MusicListing()
         message = ""
         if (current == null || current.kind in setOf("queue", "saved")) return@LaunchedEffect
-        message = "Loading…"
+        message = context.getString(R.string.music_source_loading)
         try {
             listing = withContext(Dispatchers.IO) {
                 if (current.kind == "device") MusicListing(tracks = LocalMusicRepository.scan(app))
                 else session.browse(current)
             }
-            message = if (listing == MusicListing()) "No music found here." else ""
+            message = if (listing == MusicListing()) context.getString(R.string.music_source_empty) else ""
         } catch (cancel: CancellationException) { throw cancel }
-        catch (_: Exception) { message = "Could not load this music. Check the source and try again." }
+        catch (_: Exception) { message = context.getString(R.string.music_source_failed) }
     }
     val tracks = when (current?.kind) {
         "saved" -> session.collections[current.title].orEmpty()
@@ -133,7 +134,7 @@ internal fun MusicScreen(session: MusicSession) {
                 MediaButton("Next") { session.next() }
                 if (current?.kind != "queue") MediaButton("Queue") { open(LibraryPage("Up next", "queue")) }
             } else if (current == null) MediaButton("Choose files") {
-                runCatching { pick.launch(arrayOf("audio/*")) }.onFailure { message = "This TV has no system file picker. Try On this TV." }
+                runCatching { pick.launch(arrayOf("audio/*")) }.onFailure { message = context.getString(R.string.music_source_no_picker) }
             }
             if (tracks.isNotEmpty()) MediaButton("Find") { search = true }
         }
@@ -188,7 +189,7 @@ internal fun MusicScreen(session: MusicSession) {
         if (it.isNotBlank() && it.trim() !in session.collections) {
             session.save(it.trim(), session.queue)
             saveAs = false
-        } else message = "Choose a new playlist name."
+        } else message = context.getString(R.string.music_source_new_name)
     })
     if (search) TextInputDialog("Find a track", filter, "Artist or title", "Find", { search = false }, {
         filter = it.trim()
@@ -213,12 +214,12 @@ internal fun MusicScreen(session: MusicSession) {
         ServerDialog(dav, if (dav) session.hasWeb else session.hasNavi, { server = null }) { url, user, password ->
             server = null
             scope.launch {
-                message = "Checking server…"
+                message = context.getString(R.string.music_source_checking)
                 try {
                     session.configure(dav, url, user, password)
-                    message = if (url.isBlank()) "Disconnected." else "Connected."
+                    message = if (url.isBlank()) context.getString(R.string.music_source_disconnected) else context.getString(R.string.music_source_connected)
                 } catch (e: CancellationException) { throw e }
-                catch (_: Exception) { message = "Connection failed. Check the HTTPS address and sign-in details." }
+                catch (_: Exception) { message = context.getString(R.string.music_source_connection_failed) }
             }
         }
     }

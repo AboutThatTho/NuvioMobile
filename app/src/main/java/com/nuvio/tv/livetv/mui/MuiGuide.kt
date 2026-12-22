@@ -792,7 +792,7 @@ internal fun MuiGuide(
     val groupsW by androidx.compose.animation.core.animateDpAsState(
         targetValue = if (groupsOpen || emptyGuide) groupsFitW else 0.dp,
         animationSpec = androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.FastOutSlowInEasing),
-        label = "guideGroupsW",
+        label = "guideGroupsW",  // theme-check: ok: an animation name, not shown
     )
     val rulerH = if (settings.smallHeader) 42.dp else 46.dp
 

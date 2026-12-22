@@ -67,7 +67,7 @@ internal fun HighlightsRow(league: League?, onPlay: (SportsHighlights.Clip) -> U
                             // A YouTube Short: a small vertical-video mark in the free top corner (an icon, no words over the picture).
                             if (c.short) {
                                 Box(Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xB3000000)).padding(horizontal = 5.dp, vertical = 3.dp)) {
-                                    Icon(ShortsGlyph, contentDescription = "YouTube Short", tint = Color.White, modifier = Modifier.size(14.dp))
+                                    Icon(ShortsGlyph, contentDescription = stringResource(R.string.live_youtube_short), tint = Color.White, modifier = Modifier.size(14.dp))
                                 }
                             }
                             c.seconds?.let { s ->

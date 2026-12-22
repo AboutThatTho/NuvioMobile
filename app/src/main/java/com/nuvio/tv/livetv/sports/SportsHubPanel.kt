@@ -83,7 +83,7 @@ internal fun LeagueChip(league: League?, label: String, selected: Boolean, modif
                 contentAlignment = Alignment.Center
             ) {
                 if (league != null) LeagueMark(league, 30.dp)
-                else LiveText("All", color = Color.White, size = 13.sp, weight = FontWeight.Black)
+                else LiveText(stringResource(R.string.sportsui_all), color = Color.White, size = 13.sp, weight = FontWeight.Black)
             }
             Spacer(Modifier.height(3.dp))
             LiveText(

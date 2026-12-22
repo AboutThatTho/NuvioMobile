@@ -209,7 +209,7 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
                         })
                     }
                     if (!group.special) {
-                        add(MuiItem(if (fav) "Remove from favorite categories" else "Add to favorite categories", icon = Icons.Filled.Star) { vm.setGroupFavorite(group.id, !fav); onClose() })
+                        add(MuiItem(if (fav) stringResource(R.string.live_category_unfavorite) else stringResource(R.string.live_category_favorite), icon = Icons.Filled.Star) { vm.setGroupFavorite(group.id, !fav); onClose() })
                     }
                     if (group.id != ChannelGroup.FAVORITES && group.id != ChannelGroup.RECENT && group.id != ChannelGroup.SEARCH) {
                         add(MuiItem(stringResource(R.string.mui7_pick_favs), hint = stringResource(R.string.mui7_pick_favs_hint), icon = Icons.Filled.StarBorder) { sheet = GroupSheet.FAVORITES })

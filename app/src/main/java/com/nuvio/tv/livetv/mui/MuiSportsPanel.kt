@@ -120,7 +120,7 @@ internal fun MuiSportsSidePanel(
             return@Column
         }
         // ---- boards 35 / 36: the highlighted game. The content fades from one game to the next, not a hard swap.
-        androidx.compose.animation.Crossfade(targetState = highlighted, animationSpec = androidx.compose.animation.core.tween(180), label = "mspPanel") { shown ->
+        androidx.compose.animation.Crossfade(targetState = highlighted, animationSpec = androidx.compose.animation.core.tween(180), label = "mspPanel") { shown ->  // theme-check: ok: an animation name, not shown
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PanelHighlight(vm, shown, matches, follows, now, use24h, hideScores)
             }
@@ -197,7 +197,7 @@ internal fun PanelScoreBand(ev: SportsEvent, now: Long, use24h: Boolean, hideSco
                 !two -> MuiText(ev.title, size = 18, strong = true, maxLines = 2)
                 ev.hasScore && !hideScores -> MuiText("${sides[0].score} – ${sides[1].score}", size = 32, weight = FontWeight.Black)
                 ev.state == GameState.PRE && ev.hasTime -> MuiText(formatClock(ev.startMs, use24h), size = 28, weight = FontWeight.Black)
-                else -> MuiText("vs", size = 24, weight = FontWeight.Black)
+                else -> MuiText(stringResource(R.string.iptv_calendar_vs), size = 24, weight = FontWeight.Black)
             }
             league?.let { SpotlightChip(it.name) }
         }

@@ -10,5 +10,7 @@ before touching it.
   DASH manifests are served locally by `YouTubeMpdServer`; start-up buffering `OneTubeStartupBufferPolicy`.
 - Carrying on after the player closes (audio, or the picture-in-picture window): `OneTubeBackground`, picture `NuTubeWindowPicture`;
   the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
+- From NuvioPlusIPTV 1.2.0: the full-screen Shorts player (`ShortsPlayer`), search filters (`NuTubeSearch`), the Subscriptions page
+  (`NuTubeSubscriptions`), pictures while seeking (`NuTubeSeekPictures`) and downloads (shown on the shared Downloads page).
 - Captions: `YouTubeCaption*`, `YouTubeAutoCaptions`; live chat `YouTubeChatOverlay`; SponsorBlock, Up Next, thumbnails.
 - Colours: `OneTubeColors`. Settings: `YouTubeSettings`. Strings: `res/values/strings_youtube.xml`.

@@ -130,7 +130,7 @@ private fun YouTubeViewModel.showSearch(search: YtSearch) {
             subTitle = text(R.string.onetube_results_for, query), search = search)
     }
     // Never just the query: "Home" would order the rows as the Home tab's.
-    val label = "search: $query"
+    val label = "search: $query"  // theme-check: ok: for the log only
     fun only(options: Int) = content.getSearchObserve(query, options).blockingFirst()
     when (search.filter) {
         YtSearchFilter.ALL -> searchAll(label, query)

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.multiview
 
+import com.nuvio.tv.livetv.player.continueFromPane
 import com.nuvio.tv.livetv.player.buildPanePlayer
 import com.nuvio.tv.livetv.player.withAudioSync
 import android.os.SystemClock

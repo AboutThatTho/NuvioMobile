@@ -77,7 +77,7 @@ internal fun MuiRecordGameDialog(
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { muiTakeFocus(first) }
     MuiDialogFrame(title = stringResource(R.string.iptv_calendar_record_this_game), subtitle = ev.title, onClose = onClose, width = 560.dp) {
-        MuiText("CHANNEL", size = 13, weight = FontWeight.Bold, color = Mui.Dim, modifier = Modifier.padding(bottom = 8.dp))
+        MuiText(stringResource(R.string.iptv_sports_record_channel_heading), size = 13, weight = FontWeight.Bold, color = Mui.Dim, modifier = Modifier.padding(bottom = 8.dp))
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             list.forEachIndexed { i, m ->
                 val on = i == picked
@@ -107,7 +107,7 @@ internal fun MuiRecordGameDialog(
                                 .background(if (sure) Color(0x331FBF6B) else Color(0x33F5B041))
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
-                            MuiText(if (sure) "SHOWING IT" else "MAYBE", size = 12, weight = FontWeight.Black,
+                            MuiText(if (sure) stringResource(R.string.live_showing_it) else stringResource(R.string.live_maybe_showing), size = 12, weight = FontWeight.Black,
                                 color = if (sure) Color(0xFF3DDC84) else Mui.Star)
                         }
                     }

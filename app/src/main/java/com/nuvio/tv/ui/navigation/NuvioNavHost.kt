@@ -1,7 +1,5 @@
 package com.nuvio.tv.ui.navigation
 
-import com.nuvio.tv.livetv.model.LiveTvSettings
-import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
@@ -45,22 +43,14 @@ import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.domain.model.ExperienceMode
-import com.nuvio.tv.domain.model.Meta
-import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.ui.screens.CatalogSeeAllScreen
 import com.nuvio.tv.ui.screens.ExperienceModeSelectionScreen
 import com.nuvio.tv.ui.screens.LayoutSelectionScreen
-import com.nuvio.tv.ui.screens.detail.MetaDetailsScreen
-import com.nuvio.tv.ui.screens.detail.EpisodeDownloadChooser
 import com.nuvio.tv.ui.screens.home.HomeScreen
 import com.nuvio.tv.ui.screens.addon.AddonManagerScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.library.LibraryScreen
-import com.nuvio.tv.ui.screens.player.PlayerExitReason
-import com.nuvio.tv.ui.screens.player.PlayerScreen
-import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
-import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
 import com.nuvio.tv.ui.screens.party.PartyScreen
 import com.nuvio.tv.ui.screens.plugin.PluginScreen
 import com.nuvio.tv.ui.screens.search.DiscoverScreen
@@ -74,30 +64,19 @@ import com.nuvio.tv.ui.screens.settings.SupportersContributorsScreen
 import com.nuvio.tv.ui.screens.settings.ThemeSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TrackingSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TmdbSettingsScreen
-import com.nuvio.tv.ui.screens.stream.StreamScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.contentId
 import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import com.nuvio.tv.launcher.PipWindowHost
-import com.nuvio.tv.youtube.SponsorBlockUi
-import com.nuvio.tv.youtube.SponsorSkipCard
-import com.nuvio.tv.youtube.YouTubeChatOverlay
-import com.nuvio.tv.youtube.YouTubePlayerPanel
-import com.nuvio.tv.youtube.YouTubeUpNext
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import com.nuvio.tv.youtube.openChannel
 import com.nuvio.tv.youtube.playById
-import com.nuvio.tv.youtube.playNext
-import com.nuvio.tv.youtube.playPrevious
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 
 /** The player route for a YouTube video; used from the page and when autoplay moves on. */
@@ -181,31 +160,6 @@ private fun NavGraphBuilder.rootComposable(
             content(backStackEntry)
         }
     }
-}
-
-/** Plays a saved download as its movie/episode, so it saves its place (resume, Continue Watching). */
-internal fun playDownload(navController: NavHostController, play: com.nuvio.tv.livetv.ondemand.VodDownloadPlay) {
-    val id = play.contentId
-    navController.navigate(Screen.Player.createRoute(
-        streamUrl = play.uri.toString(), title = play.title,
-        contentType = if (id == null) Screen.PlaylistDownloads.CONTENT_TYPE else play.contentType,
-        contentId = id, contentName = id?.let { play.contentName }, poster = play.poster,
-        videoId = id?.let { play.videoId }, season = play.season, episode = play.episode,
-        episodeTitle = play.episodeTitle
-    ))
-}
-
-/** The Recordings page; a recording played from it comes back to [route]. */
-@Composable
-private fun RecordingsRoute(navController: NavHostController, route: String) {
-    com.nuvio.tv.livetv.record.RecordingsScreen(
-        onPlay = { _, _, poster, recordingId, fromStart ->
-            com.nuvio.tv.livetv.record.RecordingLaunch.open(recordingId, fromStart, route, poster)
-            navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
-        },
-        onOpenSettings = { navController.navigate(Screen.RecordingSettings.route) { launchSingleTop = true } },
-        onLeave = if (route == Screen.RecordingsOpened.route) ({ navController.popBackStack() }) else null
-    )
 }
 
 /**

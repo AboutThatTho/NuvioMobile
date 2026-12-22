@@ -81,7 +81,7 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
-- Upstream's own tab strips (Settings top bar, season tabs, profile editor) and Music's (Nuvio One) are theirs:
+- Upstream's own tab strips (Settings top bar, season tabs, profile editor) and Music's are theirs:
   leave them as they are.
 
 ## 5. Text and phones
@@ -103,6 +103,15 @@ Home row options is a settings sheet (values and switches), so it stays a `Nuvio
 Choice lists (audio track, screen size, sleep timer) and Sports' pop-ups use `LiveDialog` and `SportsDialog`,
 which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on top).
 
+### The redesigned pages (NuvioPlusIPTV 1.2.0)
+
+Live TV, Sports, On Demand, Recordings, Downloads and Calendar keep NuvioPlusIPTV's redesign (`Mui*.kt`, colours in
+`Mui`). Only the pages do: everything that opens over them is Nuvio's. `MuiMenu`, `MuiDialogFrame`, `MuiSidePanel`,
+`MuiConfirmDialog` and the rest in `livetv/mui/MuiNuvioMenus.kt` keep upstream's names, so its code ports easily, but
+draw `NuvioMenuDialog`, `NuvioDialog` and Nuvio's rows: text only, no icons. When taking a later release, keep this file
+and leave out upstream's versions of those functions. `AppColors` (`ui/theme/Theme.kt`) gives a pop-up the app's colours
+when the page under it has its own. A logo or picture in a menu row goes in `NuvioMenuRow`'s `leading`.
+
 ## 7. No new hard-coding (checked)
 
 `scripts/check_hardcoded.py` runs in the CI test build and fails when a Kotlin file gains any of:
@@ -112,7 +121,7 @@ which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on to
 - **sizes**: a text size written out (`14.sp`). Use `MaterialTheme.typography`.
 - **colours**: a colour written out (`Color(0xFF…)`, `Color.White`). Use `NuvioTheme.colors`.
 
-What's already there is the baseline (`scripts/hardcoded_baseline.txt`, counts per file); the theme pass removes
+What's already there (and what a NuvioPlusIPTV release brought in, taken in when it was ported) is the baseline (`scripts/hardcoded_baseline.txt`, counts per file); the theme pass removes
 it screen by screen, then `python scripts/check_hardcoded.py --update` lowers the baseline. Never raise it to
 let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): mark the line
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.modern
 
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.animation.animateColorAsState
@@ -194,8 +195,8 @@ internal fun modernRowColors(focused: Boolean, selected: Boolean): LiveCellColor
         selected -> ModernLook.TextPrimary
         else -> ModernLook.TextSecondary
     }
-    val bg by animateColorAsState(bgTarget, modernFade(140), label = "modernRowBg")
-    val text by animateColorAsState(textTarget, modernFade(140), label = "modernRowText")
+    val bg by animateColorAsState(bgTarget, modernFade(140), label = "modernRowBg")  // theme-check: ok: an animation name, not shown
+    val text by animateColorAsState(textTarget, modernFade(140), label = "modernRowText")  // theme-check: ok: an animation name, not shown
     return LiveCellColors(bg, if (focused) f.border else Color.Transparent, text)
 }
 
@@ -207,7 +208,7 @@ internal fun ModernLiveTag(modifier: Modifier = Modifier) {
             .padding(horizontal = 5.dp, vertical = 1.dp),
         contentAlignment = Alignment.Center
     ) {
-        LiveText("LIVE", color = Color.White, size = 9.sp, weight = FontWeight.Black)
+        LiveText(stringResource(R.string.iptv_gx_tag_live), color = Color.White, size = 9.sp, weight = FontWeight.Black)
     }
 }
 
@@ -423,7 +424,7 @@ internal fun ModernMatchCard(
                 LiveText("-", color = Color.White, size = 22.sp, weight = FontWeight.Black)
                 ScoreLabel(ev.id, b, dim = da != null && db != null && db < da, size = if (fill) 21.sp else 26.sp, teamId = sides[1].team.id)
             } else {
-                LiveText("vs", color = SportsLook.Dim, size = 20.sp, weight = FontWeight.Black)
+                LiveText(stringResource(R.string.iptv_calendar_vs), color = SportsLook.Dim, size = 20.sp, weight = FontWeight.Black)
             }
         }
         val status = footer?.takeIf { it.isNotBlank() }

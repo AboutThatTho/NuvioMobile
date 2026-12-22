@@ -1,5 +1,11 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.player.switchVideoQuality
+import com.nuvio.tv.livetv.player.videoQualityOptions
+import com.nuvio.tv.livetv.player.pickVideoQuality
+import com.nuvio.tv.livetv.player.isVideoQualityAuto
+import com.nuvio.tv.livetv.player.videoTracks
+import com.nuvio.tv.livetv.player.audioTracks
 import com.nuvio.tv.livetv.ui.toggleReminder
 import com.nuvio.tv.data.mdblist.number
 import com.nuvio.tv.livetv.player.ownTimelineNow
@@ -399,7 +405,7 @@ internal fun MuiPlayer(
                 val list = remember(channel?.key) { vm.zapList().take(400) }
                 MuiMenu(
                     title = stringResource(R.string.mui_channels),
-                    subtitle = "${list.size} channels",
+                    subtitle = androidx.compose.ui.res.pluralStringResource(R.plurals.live_channel_count, list.size, list.size),
                     onClose = { panel = MuiPanel.NONE },
                     wide = true,
                     focusIndex = list.indexOfFirst { it.key == channel?.key }.coerceAtLeast(0),
@@ -438,20 +444,20 @@ internal fun MuiPlayer(
                     }
                 }
                 MuiMenu(
-                    title = "Quality",
-                    subtitle = "Picture quality",
+                    title = stringResource(R.string.mpb_quality),
+                    subtitle = stringResource(R.string.live_picture_quality),
                     onClose = { panel = MuiPanel.NONE },
                     items = if (ytItems.isNotEmpty()) {
                         listOf(
                             // Auto is the best published height: selected while that height is playing.
-                            MuiItem("Auto", selected = pb.videoHeight == ytQualities.firstOrNull()?.height) {
+                            MuiItem(stringResource(R.string.mpb_auto), selected = pb.videoHeight == ytQualities.firstOrNull()?.height) {
                                 ytQualities.firstOrNull()?.let { vm.playback.switchVideoQuality(it) }
                                 panel = MuiPanel.NONE
                             }
                         ) + ytItems
                     } else {
                         listOf(
-                            MuiItem("Auto", selected = auto) {
+                            MuiItem(stringResource(R.string.mpb_auto), selected = auto) {
                                 vm.playback.pickVideoQuality(null); panel = MuiPanel.NONE
                             }
                         ) + tracks.map { t ->
@@ -509,7 +515,7 @@ private fun BarBody(
     val cur = list?.firstOrNull { now >= it.startMs && now < it.stopMs }
     val next = list?.firstOrNull { it.startMs >= now && it !== cur }
     // A video has no guide: its title is the video's own name, not "No guide for this channel".
-    val title = if (isVideo) channel?.name ?: "" else pb.catchupTitle ?: cur?.title ?: "No guide for this channel"
+    val title = if (isVideo) channel?.name ?: "" else pb.catchupTitle ?: cur?.title ?: stringResource(R.string.mui_no_guide_for_this_channel)
     if (wide) {
         // Full-width bar: channel + two guide lines on top, a line, then the buttons spread across.
         Column(Modifier.fillMaxWidth()) {
@@ -781,7 +787,7 @@ private fun StackedLine(time: String, live: Boolean, title: String, dim: Boolean
 private fun QualityChip(q: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.clip(RoundedCornerShape(6.dp)).background(Color.White).padding(horizontal = 7.dp, vertical = 1.dp)) {
-            MuiText("HD", size = 14, weight = FontWeight.Black, color = Color.Black)
+            MuiText("HD", size = 14, weight = FontWeight.Black, color = Color.Black)  // theme-check: ok: a picture badge, the same in every language
         }
         Spacer(Modifier.width(10.dp))
         MuiText(q, size = 17, weight = FontWeight.SemiBold)

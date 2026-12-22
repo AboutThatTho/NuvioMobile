@@ -176,7 +176,7 @@ internal fun MuiUfcPage(
                         Spacer(Modifier.width(24.dp))
                         Column(Modifier.weight(1f)) {
                             val whenText = dayFmt.format(Date(next.startMs)).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
-                            MuiText("NEXT EVENT · $whenText", size = 15, weight = FontWeight.Bold, color = Color(0xFFE6E8EC))
+                            MuiText(stringResource(R.string.live_next_event, whenText), size = 15, weight = FontWeight.Bold, color = Color(0xFFE6E8EC))
                             MuiText(next.title, size = 36, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                             val sub = listOfNotNull(next.subtitle, next.note).filter { it.isNotBlank() }.joinToString(" · ")
                             if (sub.isNotEmpty()) MuiText(sub, size = 17, color = Color(0xFFE6E8EC), maxLines = 1, modifier = Modifier.padding(top = 4.dp))
@@ -214,13 +214,13 @@ internal fun MuiUfcPage(
                                     }
                                     Box(
                                         Modifier.align(Alignment.TopStart).padding(8.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xB3000000)).padding(horizontal = 8.dp, vertical = 2.dp),
-                                    ) { MuiText("UFC", size = 12, weight = FontWeight.Black) }
+                                    ) { MuiText("UFC", size = 12, weight = FontWeight.Black) }  // theme-check: ok: a brand
                                     Box(Modifier.align(Alignment.Center).size(42.dp).clip(CircleShape).background(Color(0x990D0D0D)), contentAlignment = Alignment.Center) {
                                         Icon(Icons.Filled.PlayArrow, null, tint = Color.White, modifier = Modifier.size(24.dp))
                                     }
                                 }
                             }
-                            MuiText(shortName(ev.title) + " · " + (if (ev.state == GameState.POST) "Highlights" else "Official trailer"), size = 16, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(top = 8.dp))
+                            MuiText(shortName(ev.title) + " · " + (if (ev.state == GameState.POST) stringResource(R.string.msp_highlights) else stringResource(R.string.live_official_trailer)), size = 16, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(top = 8.dp))
                         }
                     }
                 }
@@ -350,7 +350,7 @@ internal fun MuiUfcEventPage(
                     }
                     if (ev.state == GameState.PRE) {
                         MuiPill(
-                            if (reminded) "Reminder on" else "Remind me", reminded, off = Mui.Raised,
+                            if (reminded) stringResource(R.string.mui7_reminder_on) else stringResource(R.string.mui_remind_me), reminded, off = Mui.Raised,
                             vector = if (reminded) Icons.Filled.NotificationsActive else Icons.Filled.NotificationsNone,
                             onClick = { vm.repo.toggleReminder(ev) },
                         )

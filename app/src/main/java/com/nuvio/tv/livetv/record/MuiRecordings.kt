@@ -488,7 +488,7 @@ private val MuiEpisodeOpenRoom = 100.dp
 internal fun Modifier.muiEpisodeBlock(): Modifier {
     var expanded by remember { mutableStateOf(false) }
     val target = if (expanded) MuiEpisodeBlock + MuiEpisodeOpenRoom else MuiEpisodeBlock
-    val h by androidx.compose.animation.core.animateDpAsState(target, label = "episodeBlock")
+    val h by androidx.compose.animation.core.animateDpAsState(target, label = "episodeBlock")  // theme-check: ok: an animation name, not shown
     return this.onFocusChanged { expanded = it.hasFocus }.height(h)
 }
 

@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -711,7 +713,7 @@ internal fun MuiFocusBox(
     // Guide cells opt out of scaling. They don't need an animation or a graphics layer per cell.
     val zoom = if (scale == 1f) Modifier else {
         val s by animateFloatAsState(if (focused && ModernPrefs.scaleOn) scale else 1f,
-            tween(80, easing = androidx.compose.animation.core.LinearOutSlowInEasing), label = "muiFocus")
+            tween(80, easing = androidx.compose.animation.core.LinearOutSlowInEasing), label = "muiFocus")  // theme-check: ok: an animation name, not shown
         Modifier.graphicsLayer { scaleX = s; scaleY = s }
     }
     val scope = rememberCoroutineScope()
@@ -987,7 +989,7 @@ internal fun MuiLiveTag(modifier: Modifier = Modifier, text: String = "LIVE", do
 @Composable
 internal fun MuiNextTag(modifier: Modifier = Modifier) {
     Box(modifier.clip(RoundedCornerShape(6.dp)).background(Mui.Raised).padding(horizontal = 9.dp, vertical = 3.dp)) {
-        MuiText("NEXT", size = 13, weight = FontWeight.Bold, color = Mui.Dim)
+        MuiText(stringResource(R.string.sportsui_next).uppercase(), size = 13, weight = FontWeight.Bold, color = Mui.Dim)
     }
 }
 

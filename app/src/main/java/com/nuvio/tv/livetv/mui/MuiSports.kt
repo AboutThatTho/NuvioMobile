@@ -634,11 +634,11 @@ internal fun MuiSportsScreen(
         MuiMenu(
             title = stringResource(R.string.mui_top_bar), subtitle = stringResource(R.string.mui_top_bar_hint), onClose = { manageOpen = false },
             items = buildList {
-                add(MuiItem(stringResource(R.string.mui_all_events), hint = if (showAll) "In the bar" else "Not in the bar", selected = showAll, icon = Icons.Filled.Schedule) { toggle(ALL_PILL) })
-                add(MuiItem("UFC", hint = if (showUfc) "In the bar" else "Not in the bar", selected = showUfc, icon = Icons.Filled.SportsMma) { toggle(UFC_PILL) })
+                add(MuiItem(stringResource(R.string.mui_all_events), hint = if (showAll) stringResource(R.string.live_in_the_bar) else stringResource(R.string.live_not_in_the_bar), selected = showAll, icon = Icons.Filled.Schedule) { toggle(ALL_PILL) })
+                add(MuiItem("UFC", hint = if (showUfc) stringResource(R.string.live_in_the_bar) else stringResource(R.string.live_not_in_the_bar), selected = showUfc, icon = Icons.Filled.SportsMma) { toggle(UFC_PILL) })
                 sportsActive.forEach { sp ->
                     val inBar = sp.name !in sportHidden
-                    add(MuiItem(stringResource(sp.labelRes), hint = if (inBar) "In the bar" else "Not in the bar", selected = inBar, icon = sportVector(sp)) { toggle(sp.name) })
+                    add(MuiItem(stringResource(sp.labelRes), hint = if (inBar) stringResource(R.string.live_in_the_bar) else stringResource(R.string.live_not_in_the_bar), selected = inBar, icon = sportVector(sp)) { toggle(sp.name) })
                 }
                 add(MuiItem(stringResource(R.string.mui_done), icon = Icons.Filled.Check) { manageOpen = false })
             },
@@ -1959,7 +1959,7 @@ internal fun MuiMatchCard(
                     Column(Modifier.fillMaxSize().padding(horizontal = 14.dp).padding(top = 28.dp), verticalArrangement = Arrangement.Center) {
                         if (two) {
                             MuiText(sides[0].team.name, size = 16, weight = FontWeight.Bold, maxLines = 1)
-                            MuiText("vs", size = 12, color = Color(0xFFE6E8EC))
+                            MuiText(stringResource(R.string.iptv_calendar_vs), size = 12, color = Color(0xFFE6E8EC))
                             MuiText(sides[1].team.name, size = 16, weight = FontWeight.Bold, maxLines = 1)
                         } else {
                             MuiText(ev.title, size = 17, weight = FontWeight.Bold, maxLines = 2)

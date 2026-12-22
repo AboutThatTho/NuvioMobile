@@ -377,12 +377,12 @@ private fun nuvioLicenseItem() = LicenseAttributionItem(
 @Composable
 private fun dataAttributionItems() = listOf(
     LicenseAttributionItem(
-        title = "SponsorBlock",
+        title = "SponsorBlock",  // theme-check: ok: a name
         body = stringResource(R.string.media_sponsorblock_credit),
         url = "https://sponsor.ajay.app/"
     ),
     LicenseAttributionItem(
-        title = "DeArrow",
+        title = "DeArrow",  // theme-check: ok: a name
         body = stringResource(R.string.media_dearrow_credit),
         url = "https://dearrow.ajay.app/"
     ),
@@ -438,22 +438,22 @@ private fun dataAttributionItems() = listOf(
 @Composable
 private fun playbackLicenseItems() = listOf(
     LicenseAttributionItem(
-        title = "Nuvio One",
+        title = "Nuvio One",  // theme-check: ok: a name
         body = stringResource(R.string.media_one_credit),
         url = "https://github.com/zoga2o3-ops/Nuvio-One"
     ),
     LicenseAttributionItem(
-        title = "BitChord",
+        title = "BitChord",  // theme-check: ok: a name
         body = stringResource(R.string.media_bitchord_credit),
         url = "https://github.com/kushagrasinghx/BitChord"
     ),
     LicenseAttributionItem(
-        title = "SmartTube / MediaServiceCore",
+        title = "SmartTube / MediaServiceCore",  // theme-check: ok: a name
         body = stringResource(R.string.media_smarttube_credit),
         url = "https://github.com/yuliskov/MediaServiceCore"
     ),
     LicenseAttributionItem(
-        title = "Schibsted Grotesk",
+        title = "Schibsted Grotesk",  // theme-check: ok: a name
         body = stringResource(R.string.media_music_font_credit),
         url = "https://github.com/schibsted/schibsted-grotesk"
     ),

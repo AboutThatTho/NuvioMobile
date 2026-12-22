@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.player.switchVideoQuality
+import com.nuvio.tv.livetv.player.videoQualityOptions
+import com.nuvio.tv.livetv.player.audioTracks
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale

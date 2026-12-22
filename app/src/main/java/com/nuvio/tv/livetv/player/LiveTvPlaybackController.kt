@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.player
 
-import androidx.media3.common.TrackSelectionOverride
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import android.content.Context
@@ -11,7 +10,6 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import android.util.Log
-import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import com.nuvio.tv.livetv.model.ChannelPlacement
@@ -593,7 +591,7 @@ class LiveTvPlaybackController @Inject constructor(
     internal var attachCount: Int
         get() = attachments.value
         set(value) { attachments.value = value }
-    private var releaseJob: Job? = null
+    internal var releaseJob: Job? = null
     internal var reconnectJob: Job? = null
     var autoReconnect: Boolean = true
 
@@ -686,61 +684,6 @@ class LiveTvPlaybackController @Inject constructor(
     internal fun paneHandoff(channel: LiveChannel, mime: String?): DirectTsHandoff? =
         if (com.nuvio.tv.BuildConfig.FAST_TS_REWIND && fastTsCandidate(channel, channel.url, mime))
             DirectTsHandoff(scope) else null
-
-    /** A pane created in the grid is already decoding. Install the single-screen observers
-     * and the actual resolved source before the Guide receives its normal channel handoff. */
-    internal fun continueFromPane(
-        p: ExoPlayer, source: LiveChannel, resolved: LiveChannel, policy: StalkerMediaPolicy?,
-        mime: String?, fallback: LiveStreamFormats.HlsFallback?, buffer: AdaptiveLiveBuffer,
-        response: DirectTsHandoff?,
-    ) {
-        releaseNow()
-        releaseJob?.cancel()
-        _player = p
-        currentChannel = source.copy(headers = resolved.headers)
-        currentUrl = resolved.url
-        directResponse = response
-        sawLive = p.isCurrentMediaItemLive
-        LiveWatching.sourceId = source.sourceId
-        activeStalkerRef = source.stalkerRef
-        stalkerMediaPolicy = policy
-        stalkerMimeType = mime.takeIf { policy != null }
-        activeAddonChannel = source.takeIf { com.nuvio.tv.livetv.data.AddonChannels.isRef(it.url) }
-        hlsFallback = fallback
-        forcedMime = mime
-        formatGuess = 0
-        triedBackups.clear()
-        triedBackupUrls.clear()
-        recentStalls.clear()
-        fallbackUrls.clear()
-        decoderFallback.reset()
-        neverStartedCount = 0
-        audioHandled = false
-        audioPrefPending = true
-        captionsHandled = false
-        resetFrameRate()
-        LiveCaptions.reset()
-        captionWatch?.cancel()
-        _state.value = LivePlaybackState(
-            channelKey = source.key, isPlaying = p.isPlaying, isBuffering = p.playbackState == Player.STATE_BUFFERING,
-            videoWidth = p.videoSize.width, videoHeight = p.videoSize.height, pixelRatio = p.videoSize.pixelWidthHeightRatio,
-        )
-        adaptiveBuffer = buffer
-        setPaneBudget(0)
-        adaptiveBuffer.attach(p)
-        p.setAudioAttributes(p.audioAttributes, true)
-        p.trackSelectionParameters = p.trackSelectionParameters.buildUpon()
-            .clearVideoSizeConstraints()
-            .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, false)
-            .build()
-        p.volume = 1f
-        bindLivePlayer(p)
-        installMediaSession(p)
-        startStallWatch()
-        // Reuse the ordinary cancellation-safe route grace period if navigation is interrupted.
-        attach()
-        detach()
-    }
 
     /** Releases the player shortly after the last screen detaches (lets route changes hand it over). */
     fun detach() {
@@ -1179,77 +1122,6 @@ class LiveTvPlaybackController @Inject constructor(
 
     internal var captionWatch: Job? = null
 
-    fun audioTracks(): List<LiveTrackOption> = tracksOf(C.TRACK_TYPE_AUDIO)
-
-    /** The video's available resolutions (one entry per height, highest first), for the Quality menu. */
-    fun videoTracks(): List<LiveTrackOption> {
-        val p = _player ?: return emptyList()
-        val byHeight = linkedMapOf<Int, LiveTrackOption>()
-        p.currentTracks.groups.forEachIndexed { gi, group ->
-            if (group.type != C.TRACK_TYPE_VIDEO) return@forEachIndexed
-            for (ti in 0 until group.length) {
-                if (!group.isTrackSupported(ti)) continue
-                val h = group.getTrackFormat(ti).height
-                if (h <= 0) continue
-                val existing = byHeight[h]
-                if (existing == null || group.isTrackSelected(ti)) {
-                    byHeight[h] = LiveTrackOption(gi, ti, "${h}p", group.isTrackSelected(ti))
-                }
-            }
-        }
-        return byHeight.entries.sortedByDescending { it.key }.map { it.value }
-    }
-
-    /** True when no video resolution is pinned: the player adapts on its own (the Quality menu's Auto). */
-    fun isVideoQualityAuto(): Boolean {
-        val p = _player ?: return true
-        val overrides = p.trackSelectionParameters.overrides
-        return p.currentTracks.groups.none { group ->
-            group.type == C.TRACK_TYPE_VIDEO && overrides.containsKey(group.mediaTrackGroup)
-        }
-    }
-
-    /** Picked in the Quality menu: that resolution stays; null is Auto (the player adapts on its own). */
-    fun pickVideoQuality(option: LiveTrackOption?) {
-        val p = _player ?: return
-        val builder = p.trackSelectionParameters.buildUpon()
-        if (option == null) {
-            builder.clearOverridesOfType(C.TRACK_TYPE_VIDEO)
-        } else {
-            val group = p.currentTracks.groups.getOrNull(option.groupIndex) ?: return
-            builder.setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, option.trackIndex))
-        }
-        p.trackSelectionParameters = builder.build()
-    }
-
-    /** The picture qualities the playing YouTube video was published in (one per height), or empty. */
-    fun videoQualityOptions(): List<com.nuvio.tv.data.trailer.YouTubeVideoQuality> {
-        val url = currentUrl ?: return emptyList()
-        if (currentChannel?.sourceId != com.nuvio.tv.livetv.sports.SportsVideos.SOURCE_ID) return emptyList()
-        return com.nuvio.tv.livetv.sports.SportsVideos.videoQualities(url)
-    }
-
-    /**
-     * Switch the playing YouTube video to another published height, keeping the same
-     * sound file and picking up where it left off.
-     */
-    fun switchVideoQuality(quality: com.nuvio.tv.data.trailer.YouTubeVideoQuality) {
-        val p = _player ?: return
-        val ch = currentChannel ?: return
-        val oldUrl = currentUrl ?: return
-        if (quality.url == oldUrl) return
-        // The sound file goes with the new picture file, or the switch plays silent.
-        com.nuvio.tv.livetv.sports.SportsVideos.soundFor(oldUrl)?.let { sound ->
-            com.nuvio.tv.livetv.sports.SportsVideos.setSound(quality.url, sound)
-        }
-        val position = p.currentPosition.coerceAtLeast(0L)
-        currentUrl = quality.url
-        p.setMediaSource(buildMediaSource(quality.url, ch.headers, isLive = _state.value.catchupTitle == null))
-        p.prepare()
-        p.seekTo(position)
-        p.playWhenReady = true
-    }
-
     /** Saved audio choices: channel key -> "language|label|channels" (kept up to date by Live TV). */
     var channelAudio: Map<String, String> = emptyMap()
     /** Called when you pick an audio track, to remember it for that channel. */
@@ -1592,17 +1464,4 @@ class LiveTvPlaybackController @Inject constructor(
         internal const val C_TIME_UNSET = Long.MIN_VALUE + 1
         internal const val TAG = "LiveTvPlayback"
     }
-}
-
-/**
- * The playlist Live TV's player is streaming from right now (null when nothing is playing). A
- * recording that drops checks this: many accounts allow one connection at a time, and watching
- * another channel from the same provider is the usual reason a recording gets cut off.
- */
-object LiveWatching {
-    /** Also tells the app a channel is on (Nuvio's idle slideshow stays away while one is). */
-    val active = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
-    var sourceId: String?
-        get() = active.value
-        set(value) { active.value = value }
 }

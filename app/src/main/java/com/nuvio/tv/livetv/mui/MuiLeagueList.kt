@@ -202,25 +202,25 @@ internal fun MuiLeagueList(
                 val byId = all.associateBy { it.id }
                 fun pick(ids: List<String>) = ids.mapNotNull { byId[it] }
                 val top = pick(FootballMenu.TOP)
-                if (top.isNotEmpty()) { item(key = "top:h") { Heading("Top leagues") }; leagueGrid("top", top, onMenu, onOpen) }
+                if (top.isNotEmpty()) { item(key = "top:h") { Heading(stringResource(R.string.live_leagues_top)) }; leagueGrid("top", top, onMenu, onOpen) }
                 val clubCups = pick(FootballMenu.CLUB_CUPS)
                 val national = pick(FootballMenu.NATIONAL_TOURNAMENTS) + all.filter { it.id.startsWith(FootballMenu.QUALIFIER_PREFIX) && !it.women }
                 if (clubCups.isNotEmpty() || national.isNotEmpty()) {
-                    item(key = "intl:h") { Heading("International and continental cups") }
-                    if (clubCups.isNotEmpty()) { item(key = "intl:club") { SubHeading("Club cups") }; leagueGrid("club", clubCups, onMenu, onOpen) }
-                    if (national.isNotEmpty()) { item(key = "intl:nat") { SubHeading("National team tournaments") }; leagueGrid("nat", national, onMenu, onOpen) }
+                    item(key = "intl:h") { Heading(stringResource(R.string.live_leagues_international)) }
+                    if (clubCups.isNotEmpty()) { item(key = "intl:club") { SubHeading(stringResource(R.string.live_leagues_club_cups)) }; leagueGrid("club", clubCups, onMenu, onOpen) }
+                    if (national.isNotEmpty()) { item(key = "intl:nat") { SubHeading(stringResource(R.string.live_leagues_national)) }; leagueGrid("nat", national, onMenu, onOpen) }
                 }
                 val domestic = FootballMenu.DOMESTIC.mapNotNull { (code, ids) -> pick(ids).takeIf { it.isNotEmpty() }?.let { code to it } }
                 if (domestic.isNotEmpty()) {
-                    item(key = "dom:h") { Heading("Top domestic leagues and cups") }
+                    item(key = "dom:h") { Heading(stringResource(R.string.live_leagues_domestic)) }
                     countrySection("dom", domestic.map { (code, ls) -> val o = leagueOrigin(ls.first()); CountryBlock(o, ls.filter { !isCup(it) }, ls.filter { isCup(it) }) }, onMenu, onOpen)
                 }
                 val women = pick(FootballMenu.WOMEN)
-                if (women.isNotEmpty()) { item(key = "women:h") { Heading("Women's football") }; leagueGrid("women", women, onMenu, onOpen) }
+                if (women.isNotEmpty()) { item(key = "women:h") { Heading(stringResource(R.string.live_leagues_womens_football)) }; leagueGrid("women", women, onMenu, onOpen) }
                 // Lower tiers and everything else: one toggle at the bottom, then the full list by country (men's, then women's).
                 item(key = "all:toggle") {
                     Row(Modifier.padding(top = 22.dp, bottom = 6.dp)) {
-                        MuiPill(if (showAll) "Hide all competitions" else "Show all competitions", showAll, onClick = { showAll = !showAll })
+                        MuiPill(if (showAll) stringResource(R.string.live_leagues_hide_all) else stringResource(R.string.live_leagues_show_all), showAll, onClick = { showAll = !showAll })
                     }
                 }
                 if (showAll) {
@@ -228,16 +228,16 @@ internal fun MuiLeagueList(
                     val rest = all.filter { it !in shown }
                     val men = rest.filter { !it.women }
                     val womenRest = rest.filter { it.women }
-                    if (men.isNotEmpty()) { item(key = "men:h") { Heading("All men's competitions") }; countrySection("men", countryBlocks(men), onMenu, onOpen) }
-                    if (womenRest.isNotEmpty()) { item(key = "womenall:h") { Heading("All women's competitions") }; countrySection("womenall", countryBlocks(womenRest), onMenu, onOpen) }
+                    if (men.isNotEmpty()) { item(key = "men:h") { Heading(stringResource(R.string.live_leagues_all_mens)) }; countrySection("men", countryBlocks(men), onMenu, onOpen) }
+                    if (womenRest.isNotEmpty()) { item(key = "womenall:h") { Heading(stringResource(R.string.live_leagues_all_womens)) }; countrySection("womenall", countryBlocks(womenRest), onMenu, onOpen) }
                 }
             } else {
                 if (men.isNotEmpty()) {
-                    if (women.isNotEmpty()) item(key = "${sport.name}:men:h") { Heading("Men's competitions") }
+                    if (women.isNotEmpty()) item(key = "${sport.name}:men:h") { Heading(stringResource(R.string.live_leagues_mens)) }
                     leagueGrid("${sport.name}:m", men, onMenu, onOpen)
                 }
                 if (women.isNotEmpty()) {
-                    item(key = "${sport.name}:women:h") { Heading("Women's competitions") }
+                    item(key = "${sport.name}:women:h") { Heading(stringResource(R.string.live_leagues_womens)) }
                     leagueGrid("${sport.name}:w", women, onMenu, onOpen)
                 }
             }

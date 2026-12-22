@@ -428,6 +428,8 @@ to change a line, change the KDoc.
 - `Theme.kt`
   - `NuvioExtendedColors`
   - `LocalNuvioColors`
+  - `LocalAppColors`: The app's own colours while a screen shows its own through [LocalNuvioColors]; null: none does.
+  - `AppColors()`: Pop-ups keep the app's colours, also over a screen that has its own (docs/THEME.md).
   - `LocalNuvioExtendedColors`
   - `LocalNuvioTextStyles`
   - `LocalAppTheme`
@@ -443,6 +445,7 @@ to change a line, change the KDoc.
   - `DMSansFamily`
   - `InterFamily`
   - `OpenSansFamily`
+  - `MuiStrongFamily`: The ONE place that draws a real bold.
   - `getFontFamily()`
   - `NuvioTextStyleTokens`
   - `buildNuvioTypography()`

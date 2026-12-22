@@ -1,6 +1,6 @@
 # Index: start here to find code
 
-`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), OneTube and Music from Nuvio One (hard fork: all of it is ours now).
+`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), OneTube from Nuvio One (hard fork: all of it is ours now).
 Every launcher file with its declarations: `docs/MAP.md` (generated). Clean-up in progress: `docs/CLEANUP_PLAN.md`.
 Read these before grepping; grep only inside the package they point to.
 
@@ -31,6 +31,7 @@ Read these before grepping; grep only inside the package they point to.
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |
 | Phone layout (portrait phone only; the TV never sees it) | `mobile/` (`MobileMode.scaffoldShown`, its `README.md` lists the hooks); touch-worded hints `mobile/MobileTouchHints.kt`; phone guide `livetv/ui/LiveTvGuidePhone.kt` |
+| Redesigned pages (Live TV, Sports, On Demand, Recordings, Downloads, Calendar) | `livetv/mui/Mui*.kt`, `livetv/record/MuiRecordings.kt`, `livetv/ondemand/Mui*.kt`, `livetv/calendar/MuiCalendar.kt`; shared pieces `MuiKit.kt`, `MuiTheme.kt`; every menu and pop-up on them `MuiNuvioMenus.kt` |
 | UI rules: theme, menus, dialogs, focus | `docs/THEME.md`; menus `ui/components/NuvioMenu.kt` (`NuvioMenuDialog`, `NuvioMenuRow`), dialogs `ui/components/NuvioDialog.kt` |
 | Colours of our screens | `ui/theme` (Nuvio's); named sets `livetv/sports/SportsDesign.kt` (`SportsLook`), `GuideColors` and backdrops in `livetv/ui/LiveTvComponents.kt`, `youtube/OneTubeColors.kt` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
@@ -52,7 +53,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `livetv/ui/LiveTvViewModel` | BackupNames, Backups, BuildUi, Catchup, Channels, Controls, Details, Editing, Guide, Recording, RecordingPlayback, Zap |
 | `livetv/ui/LiveTvGuideScreen` | `LiveTvGuide`: Dialogs, EpgPanel, Grid, Groups, LogoPanel, Scale |
 | `livetv/ui/LiveTvPlayerScreen` | `LiveTvPlayerScreenDialogs`, `LiveTvPlayerFrameRate` |
-| `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Listener (the player listener), Recording, Recovery, Shift, Stall, Tracks, Tune |
+| `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Listener (the player listener), Pane (from Multiview), Quality, Recording, Recovery, Shift, Stall, Tracks, Tune |
 | `livetv/ondemand/OnDemandViewModel` | Browse, HomeActions, HomeCache, HomePaging, HomeRows, Match, Tidy |
 | `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries |
 | `livetv/sports/SportsRepository` | Events, Fetch, Games, Lifecycle, Matching, Scores, Settings, Updates |
@@ -128,7 +129,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `domain/` | Models and repository interfaces |
 | `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
-| `music/` | Music section (Spotify, Emby, local, downloads) |
+| `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's, as it came; `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
 | `youtube/` | OneTube: screen, player, captions, chat; colours `OneTubeColors` |
 | `updater/` + `src/full/.../updater/` | In-app updater; `ui/LauncherUpdateBanner.kt` **(L)** |
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |
