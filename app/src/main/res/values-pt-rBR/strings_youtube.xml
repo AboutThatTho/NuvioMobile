@@ -293,4 +293,5 @@
     <string name="onetube_hidden">"Bloqueado: %1$s. Desbloqueie nas configurações do nuTube."</string>
     <string name="onetube_comments_newest_off">"Mais recentes primeiro não está disponível para este vídeo."</string>
     <string name="onetube_settings_video_format">"Codec"</string>
+    <string name="onetube_label_background_audio">Reproduzir áudio em segundo plano</string>
 </resources>
