@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Miksai</string>
     <string name="scout_premix_kind">Paruoštas miksas</string>
-    <string name="scout_premix_pick">Pasirinkite paruoštą miksą</string>
     <string name="scout_premix_own">Sukurkite savo miksą</string>
     <string name="scout_premix_save">Išsaugoti mano miksuose</string>
     <string name="scout_premix_saved">Išsaugota mano miksuose</string>
     <string name="scout_premix_adjust">Koreguoti šį miksą</string>
     <string name="scout_premix_and_more">%1$s ir kt.</string>
-    <string name="scout_premix_desc">%1$s ir kt., parinkta jums. Paleidžiama atsitiktinė serija, po jos kita.</string>
     <string name="scout_premix_desc_occasion">%1$s ir kitų serialų serijos atsitiktine tvarka.</string>
-    <string name="scout_premix_meta_weekly">Nauja kiekvieną pirmadienį • Be serialų, kuriuos jau baigėte žiūrėti</string>
-    <string name="scout_premix_meta_in_season">Aktualu dabar • Ne daugiau kaip 4 serijos iš vieno serialo</string>
-    <string name="scout_premix_meta_any_time">Tinka bet kuriuo metų laiku • Ne daugiau kaip 4 serijos iš vieno serialo</string>
+    <string name="scout_premix_meta_weekly">Nauja kiekvieną pirmadienį</string>
     <string name="scout_premix_in_season">Aktualu dabar</string>
     <string name="scout_premix_best_in">Geriausias metas: %1$s</string>
     <string name="scout_premix_more">Daugiau miksų</string>

@@ -107,7 +107,6 @@
     <string name="scout_who_you">你</string>
     <string name="scout_family_suitable">適合所有人</string>
     <string name="scout_for_you">為你推薦</string>
-    <string name="scout_details">詳情</string>
     <string name="scout_taste_titles">作品</string>
     <string name="scout_taste_shaping_short">影響推薦的內容</string>
     <string name="scout_mixes_coming_up">即將播放</string>
@@ -166,8 +165,6 @@
     <string name="scout_genre_thriller">驚悚</string>
     <string name="scout_genre_war">戰爭</string>
     <string name="scout_genre_western">西部片</string>
-    <string name="scout_licence_icon_title">「探索」 圖示</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">奧斯卡得主</string>
     <string name="scout_award_oscar_nominees">奧斯卡提名</string>
     <string name="scout_award_lion">金獅獎</string>
@@ -183,7 +180,6 @@
     <string name="scout_country_why_cinema">%2$s起在%1$s院線上映。</string>
     <string name="scout_country_why_made_series">%1$s出品的影集，目前最受歡迎之一。</string>
     <string name="scout_country_why_made_film">%1$s出品的電影，目前最受歡迎之一。</string>
-    <string name="scout_country_since">%1$s起</string>
     <string name="scout_country_setting">在 「探索」 中顯示我的國家</string>
     <string name="scout_country_setting_sub">串流 Top 10、院線上映中，以及你的 Android TV 所設國家出品的作品</string>
     <string name="licenses_attributions_justwatch_body">串流播放平台資料來自 JustWatch。</string>

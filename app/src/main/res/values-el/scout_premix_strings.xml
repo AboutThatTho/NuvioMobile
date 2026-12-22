@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Μείγματα</string>
     <string name="scout_premix_kind">Έτοιμο μείγμα</string>
-    <string name="scout_premix_pick">Επιλέξτε ένα έτοιμο μείγμα</string>
     <string name="scout_premix_own">Φτιάξτε το δικό σας μείγμα</string>
     <string name="scout_premix_save">Αποθήκευση στα μείγματά μου</string>
     <string name="scout_premix_saved">Αποθηκεύτηκε στα μείγματά μου</string>
     <string name="scout_premix_adjust">Προσαρμογή αυτού του μείγματος</string>
     <string name="scout_premix_and_more">%1$s και άλλα</string>
-    <string name="scout_premix_desc">%1$s και άλλα, διαλεγμένα για εσάς. Παίζει ένα τυχαίο επεισόδιο και μετά άλλο ένα.</string>
     <string name="scout_premix_desc_occasion">Επεισόδια από %1$s και άλλα, με τυχαία σειρά.</string>
-    <string name="scout_premix_meta_weekly">Νέο κάθε Δευτέρα • Παραλείπει σειρές που έχετε τελειώσει</string>
-    <string name="scout_premix_meta_in_season">Στην εποχή του τώρα • Έως 4 επεισόδια από κάθε σειρά</string>
-    <string name="scout_premix_meta_any_time">Κάθε εποχή του χρόνου • Έως 4 επεισόδια από κάθε σειρά</string>
+    <string name="scout_premix_meta_weekly">Νέο κάθε Δευτέρα</string>
     <string name="scout_premix_in_season">Στην εποχή του τώρα</string>
     <string name="scout_premix_best_in">Ιδανικό για: %1$s</string>
     <string name="scout_premix_more">Περισσότερα μείγματα</string>

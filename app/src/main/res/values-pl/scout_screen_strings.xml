@@ -116,7 +116,6 @@
     <string name="scout_who_you">Ty</string>
     <string name="scout_family_suitable">Dla wszystkich</string>
     <string name="scout_for_you">Dla Ciebie</string>
-    <string name="scout_details">Szczegóły</string>
     <string name="scout_taste_titles">Tytuły</string>
     <string name="scout_taste_shaping_short">Co kształtuje Twoje propozycje</string>
     <string name="scout_mixes_coming_up">Następne</string>
@@ -175,8 +174,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Wojenny</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Ikona „Odkrywaj”</string>
-    <string name="scout_licence_icon_body">Z Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscary: zwycięzcy</string>
     <string name="scout_award_oscar_nominees">Oscary: nominowani</string>
     <string name="scout_award_lion">Złoty Lew</string>
@@ -192,7 +189,6 @@
     <string name="scout_country_why_cinema">%1$s: w kinach od %2$s.</string>
     <string name="scout_country_why_made_series">Serial z tego kraju (%1$s), jeden z najpopularniejszych teraz.</string>
     <string name="scout_country_why_made_film">Film z tego kraju (%1$s), jeden z najpopularniejszych teraz.</string>
-    <string name="scout_country_since">Od %1$s</string>
     <string name="scout_country_setting">Pokaż mój kraj w „Odkrywaj”</string>
     <string name="scout_country_setting_sub">Top 10 w streamingu, filmy w kinach i produkcje z kraju ustawionego na Twoim Android TV</string>
     <string name="licenses_attributions_justwatch_body">Dane o dostępności w streamingu od JustWatch.</string>

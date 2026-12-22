@@ -105,12 +105,11 @@
     <string name="scout_just_me">Just me</string>
     <string name="scout_who_and">You and %1$s</string>
     <string name="scout_who_count">%1$d watching</string>
-    <string name="scout_or_just_ask">Or just ask</string>
+    <string name="scout_or_just_ask">Just Ask</string>
     <string name="scout_who_hint">Picks will suit everyone you tick</string>
     <string name="scout_who_you">You</string>
     <string name="scout_family_suitable">Suitable for everyone</string>
     <string name="scout_for_you">For you</string>
-    <string name="scout_details">Details</string>
     <string name="scout_taste_titles">Titles</string>
     <string name="scout_taste_shaping_short">Shaping your picks</string>
     <string name="scout_mixes_coming_up">Coming up</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">War</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Discover icon</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar winners</string>
     <string name="scout_award_oscar_nominees">Oscar nominees</string>
     <string name="scout_award_lion">Golden Lion</string>
@@ -186,8 +183,12 @@
     <string name="scout_country_why_cinema">In cinemas in %1$s since %2$s.</string>
     <string name="scout_country_why_made_series">A series made in %1$s, among the most popular right now.</string>
     <string name="scout_country_why_made_film">A film made in %1$s, among the most popular right now.</string>
-    <string name="scout_country_since">Since %1$s</string>
+    <string name="scout_country_change">Change Country</string>
+    <string name="scout_country_choose">Choose a Country</string>
+    <string name="scout_country_this_tv">This TV</string>
+    <string name="scout_country_empty">Nothing to show for %1$s right now</string>
+    <string name="scout_country_empty_sub">Try again later, or change the country.</string>
     <string name="scout_country_setting">Show My Country in Discover</string>
-    <string name="scout_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in the country your Android TV is set to</string>
+    <string name="scout_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in your country. It starts on the country your Android TV is set to; Change Country on the page picks another.</string>
     <string name="licenses_attributions_justwatch_body">Streaming availability data from JustWatch.</string>
 </resources>

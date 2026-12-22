@@ -1,46 +1,39 @@
-@file:OptIn(ExperimentalTvMaterial3Api::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalTvMaterial3Api::class)
 
 package com.nuvio.tv.ui.screens.scout
 
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.runtime.rememberCoroutineScope
-import com.nuvio.tv.domain.model.ScoutRating
-import com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
-import com.nuvio.tv.ui.scout.ScoutRatingIcon
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -52,14 +45,20 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.scout.ScoutPickDetail
 import com.nuvio.tv.core.scout.ScoutWhy
 import com.nuvio.tv.core.scout.scoutWhy
+import com.nuvio.tv.domain.model.ScoutMixes
+import com.nuvio.tv.domain.model.ScoutRating
+import com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
+import com.nuvio.tv.ui.scout.ScoutRatingIcon
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 private const val BULLET = " • "
 internal val LOGO_TALL = 80.dp
 internal val LOGO_SMALL = 56.dp
 
+/** The title the page is about: its logo, the facts, why it was picked, and what can be done with it. */
 @Composable
 internal fun ScoutHeroBlock(
     shown: ScoutShownPick,
@@ -69,70 +68,97 @@ internal fun ScoutHeroBlock(
     rating: ScoutRating?,
     focus: (String) -> Modifier,
     controller: PosterOptionsController,
-    onPlay: () -> Unit,
-    onDetails: () -> Unit,
+    onOpen: () -> Unit,
     onRate: () -> Unit,
     kind: String? = null
 ) {
     val pick = shown.pick
+    val preview = remember(pick.key) { pick.toPreview() }
     val scope = rememberCoroutineScope()
     var inLibrary by remember(pick.key) { mutableStateOf(false) }
-    LaunchedEffect(pick.key) { inLibrary = controller.isInLibrary(pick.toPreview()) }
-    ScoutHeroFit(NuvioTheme.spacing.md) {
-        kind?.let { Box(Modifier.layoutId(HERO_KIND)) { ScoutHeroKind(it, Icons.Default.Public) } }
+    var choosingChannel by remember(pick.key) { mutableStateOf(false) }
+    LaunchedEffect(pick.key) { inLibrary = controller.isInLibrary(preview) }
+    ScoutHeroFit(NuvioTheme.spacing.sm) {
+        kind?.let { ScoutHeroKind(it, modifier = Modifier.layoutId(HERO_KIND)) }
         ScoutHeroLogo(logo, pick.name, if (compact) LOGO_SMALL else LOGO_TALL)
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), modifier = Modifier.focusGroup()) {
-            ScoutChip(stringResource(R.string.hero_play), primary = true, onClick = onPlay, modifier = focus("hero_play"), icon = {
-                Icon(Icons.Default.PlayArrow, null, Modifier.size(18.dp))
-            })
-            ScoutChip(stringResource(R.string.scout_details), onClick = onDetails, modifier = focus("hero_details"), icon = {
-                Icon(Icons.Outlined.Info, null, Modifier.size(18.dp))
-            })
-            ScoutChip(
-                stringResource(if (inLibrary) R.string.hero_remove_from_library else R.string.hero_add_to_library),
-                onClick = { scope.launch { inLibrary = controller.toggleLibraryOf(pick.toPreview()) } },
-                modifier = focus("hero_library"),
-                icon = { Icon(if (inLibrary) Icons.Default.Check else Icons.Default.Add, null, Modifier.size(18.dp)) }
-            )
-            if (ratingsOn) {
-                ScoutChip(stringResource(R.string.scout_rate), onClick = onRate, modifier = focus("hero_rate"), icon = { ScoutRatingIcon(rating, 18.dp) })
-            }
-        }
+        Text(scoutMetaLine(shown), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
         Text(
             text = scoutReasonLine(shown),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.titleSmall,
             color = NuvioTheme.colors.TextPrimary,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth(.62f)
+            modifier = Modifier.layoutId(HERO_REASON).fillMaxWidth(.44f)
         )
         pick.overview?.takeIf { it.isNotBlank() }?.let { overview ->
             Text(
                 text = overview,
-                style = MaterialTheme.typography.bodyMedium.copy(textDirection = overview.contentTextDirection()),
-                color = NuvioTheme.colors.TextPrimary,
-                maxLines = if (compact) 1 else 2,
+                style = scoutReadingStyle().copy(textDirection = overview.contentTextDirection()),
+                color = NuvioTheme.colors.TextSecondary,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(.5f)
+                modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(.44f)
             )
         }
-        Text(scoutMetaLine(shown), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+        ScoutHeroActions {
+            ScoutCircle(stringResource(R.string.hero_play), onOpen, focus(SCOUT_FOCUS_PLAY)) { ScoutCircleIcon(Icons.Default.PlayArrow) }
+            ScoutCircle(
+                label = stringResource(if (inLibrary) R.string.cd_in_library else R.string.nav_library),
+                onClick = { scope.launch { inLibrary = controller.toggleLibraryOf(preview) } },
+                modifier = focus("hero_library")
+            ) { ScoutCircleIcon(if (inLibrary) Icons.Default.Check else Icons.Default.Add) }
+            if (ratingsOn) ScoutCircle(stringResource(R.string.scout_rate), onRate, focus("hero_rate")) { ScoutRatingIcon(rating, ICON) }
+            // A channel plays episodes, so a film has nothing to add to one.
+            if (ScoutMixes.available && ScoutMixes.canHold(preview.apiType)) {
+                ScoutCircle(stringResource(R.string.scout_mixes_add), { choosingChannel = true }, focus("hero_channel")) { ScoutCircleIcon(Icons.Default.Shuffle) }
+            }
+        }
     }
+    if (choosingChannel) ScoutAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false })
 }
 
-private const val HERO_KIND = "hero_kind"
-private const val HERO_OVERVIEW = "hero_overview"
-
-/** The hero's lines top to bottom. When they are taller than the room above the rows, the list label and then the overview step aside. */
+/** The row of round buttons under a hero. Up from the first strip of tiles always comes to its first one. */
 @Composable
-private fun ScoutHeroFit(spacing: Dp, content: @Composable () -> Unit) {
+internal fun ScoutHeroActions(buttons: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier.padding(top = NuvioTheme.spacing.xs).scoutRowBounds(),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl),
+        content = buttons
+    )
+}
+
+@Composable
+internal fun ScoutCircleIcon(icon: ImageVector) = Icon(icon, null, Modifier.size(ICON))
+
+/** The small line above a hero's name: what kind of list it comes from. */
+@Composable
+internal fun ScoutHeroKind(label: String, modifier: Modifier = Modifier) {
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.SemiBold,
+        color = NuvioTheme.colors.Secondary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier.fillMaxWidth(.5f)
+    )
+}
+
+internal const val SCOUT_FOCUS_PLAY = "hero_play"
+internal const val HERO_KIND = "hero_kind"
+internal const val HERO_REASON = "hero_reason"
+internal const val HERO_OVERVIEW = "hero_overview"
+private val ICON = 20.dp
+
+/** The hero's lines top to bottom. When they are taller than the room above the rows, the overview, the reason and then the list label step aside. */
+@Composable
+internal fun ScoutHeroFit(spacing: Dp, content: @Composable () -> Unit) {
     Layout(content) { measurables, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity)
         val gap = spacing.roundToPx()
         var rows = measurables.map { it.layoutId to it.measure(loose) }
         fun height() = rows.sumOf { it.second.height } + gap * (rows.size - 1).coerceAtLeast(0)
-        for (drop in listOf(HERO_KIND, HERO_OVERVIEW)) {
+        for (drop in listOf(HERO_OVERVIEW, HERO_REASON, HERO_KIND)) {
             if (!constraints.hasBoundedHeight || height() <= constraints.maxHeight) break
             rows = rows.filterNot { it.first == drop }
         }

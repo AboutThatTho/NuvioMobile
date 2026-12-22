@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Миксы</string>
     <string name="scout_premix_kind">Готовый микс</string>
-    <string name="scout_premix_pick">Выберите готовый микс</string>
     <string name="scout_premix_own">Соберите свой микс</string>
     <string name="scout_premix_save">Сохранить в мои миксы</string>
     <string name="scout_premix_saved">Сохранено в моих миксах</string>
     <string name="scout_premix_adjust">Настроить этот микс</string>
     <string name="scout_premix_and_more">%1$s и другие</string>
-    <string name="scout_premix_desc">%1$s и другие, подобранные для вас. Играет случайная серия, затем следующая.</string>
     <string name="scout_premix_desc_occasion">Серии из %1$s и других, в случайном порядке.</string>
-    <string name="scout_premix_meta_weekly">Обновляется каждый понедельник • Без сериалов, которые вы досмотрели</string>
-    <string name="scout_premix_meta_in_season">Сейчас самое время • Не больше 4 серий одного сериала</string>
-    <string name="scout_premix_meta_any_time">Подходит в любое время года • Не больше 4 серий одного сериала</string>
+    <string name="scout_premix_meta_weekly">Обновляется каждый понедельник</string>
     <string name="scout_premix_in_season">Сейчас самое время</string>
     <string name="scout_premix_best_in">Лучшее время: %1$s</string>
     <string name="scout_premix_more">Ещё миксы</string>

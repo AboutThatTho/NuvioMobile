@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">混合</string>
     <string name="scout_premix_kind">现成混合</string>
-    <string name="scout_premix_pick">选一个现成混合</string>
     <string name="scout_premix_own">自选混合</string>
     <string name="scout_premix_save">保存到我的混合</string>
     <string name="scout_premix_saved">已保存到我的混合</string>
     <string name="scout_premix_adjust">调整此混合</string>
     <string name="scout_premix_and_more">%1$s 等</string>
-    <string name="scout_premix_desc">%1$s 等，为你精选。随机播放一集，再接下一集。</string>
     <string name="scout_premix_desc_occasion">%1$s 等的剧集，随机播放。</string>
-    <string name="scout_premix_meta_weekly">每周一更新 • 不含你已看完的剧集</string>
-    <string name="scout_premix_meta_in_season">当季正合适 • 每部剧最多 4 集</string>
-    <string name="scout_premix_meta_any_time">全年皆宜 • 每部剧最多 4 集</string>
+    <string name="scout_premix_meta_weekly">每周一更新</string>
     <string name="scout_premix_in_season">当季正合适</string>
     <string name="scout_premix_best_in">%1$s 精选</string>
     <string name="scout_premix_more">更多混合</string>

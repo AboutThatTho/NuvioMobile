@@ -64,6 +64,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
+import com.nuvio.tv.ui.screens.home.centredUnderHero
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -210,7 +211,7 @@ private fun ChannelsRow(
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         HomeRowScroll(style.startPadding) {
         LazyRow(
-            modifier = Modifier.keepFocusIn(right = true),
+            modifier = Modifier.centredUnderHero(listState).keepFocusIn(right = true),
             state = listState,
             contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)
@@ -472,7 +473,7 @@ private fun SportsRow(
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         HomeRowScroll(style.startPadding) {
         LazyRow(
-            modifier = Modifier.keepFocusIn(right = true),
+            modifier = Modifier.centredUnderHero(listState).keepFocusIn(right = true),
             state = listState,
             contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)

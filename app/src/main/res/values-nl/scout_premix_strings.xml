@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mixen</string>
     <string name="scout_premix_kind">Kant-en-klare mix</string>
-    <string name="scout_premix_pick">Kies een kant-en-klare mix</string>
     <string name="scout_premix_own">Maak je eigen mix</string>
     <string name="scout_premix_save">Opslaan in mijn mixen</string>
     <string name="scout_premix_saved">Opgeslagen in mijn mixen</string>
     <string name="scout_premix_adjust">Deze mix aanpassen</string>
     <string name="scout_premix_and_more">%1$s en meer</string>
-    <string name="scout_premix_desc">%1$s en meer, voor jou gekozen. Er speelt een willekeurige aflevering, daarna weer een andere.</string>
     <string name="scout_premix_desc_occasion">Afleveringen van %1$s en meer, in willekeurige volgorde.</string>
-    <string name="scout_premix_meta_weekly">Elke maandag vers • Slaat series over die je uit hebt</string>
-    <string name="scout_premix_meta_in_season">Nu actueel • Maximaal 4 afleveringen per serie</string>
-    <string name="scout_premix_meta_any_time">Past het hele jaar • Maximaal 4 afleveringen per serie</string>
+    <string name="scout_premix_meta_weekly">Elke maandag vers</string>
     <string name="scout_premix_in_season">Nu actueel</string>
     <string name="scout_premix_best_in">Het best in %1$s</string>
     <string name="scout_premix_more">Meer mixen</string>

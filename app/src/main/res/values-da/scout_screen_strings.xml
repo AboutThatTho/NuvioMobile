@@ -110,7 +110,6 @@
     <string name="scout_who_you">Dig</string>
     <string name="scout_family_suitable">Passer til alle</string>
     <string name="scout_for_you">Til dig</string>
-    <string name="scout_details">Detaljer</string>
     <string name="scout_taste_titles">Titler</string>
     <string name="scout_taste_shaping_short">Det former dine forslag</string>
     <string name="scout_mixes_coming_up">Kommer næst</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Krig</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">”Opdag”-ikon</string>
-    <string name="scout_licence_icon_body">Fra Material Design Icons, Apache-licens 2.0.</string>
     <string name="scout_award_oscar_winners">Oscars: vindere</string>
     <string name="scout_award_oscar_nominees">Oscars: nominerede</string>
     <string name="scout_award_lion">Den Gyldne Løve</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s: i biografen siden %2$s.</string>
     <string name="scout_country_why_made_series">En serie fra dette land (%1$s), blandt de mest populære lige nu.</string>
     <string name="scout_country_why_made_film">En film fra dette land (%1$s), blandt de mest populære lige nu.</string>
-    <string name="scout_country_since">Siden %1$s</string>
     <string name="scout_country_setting">Vis mit land i ”Opdag”</string>
     <string name="scout_country_setting_sub">En top 10 at streame, hvad der går i biografen, og hvad der laves i det land, dit Android TV er indstillet til</string>
     <string name="licenses_attributions_justwatch_body">Data om streamingtilgængelighed fra JustWatch.</string>

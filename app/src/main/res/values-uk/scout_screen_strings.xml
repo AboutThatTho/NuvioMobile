@@ -116,7 +116,6 @@
     <string name="scout_who_you">Ви</string>
     <string name="scout_family_suitable">Підходить усім</string>
     <string name="scout_for_you">Для вас</string>
-    <string name="scout_details">Докладніше</string>
     <string name="scout_taste_titles">Назви</string>
     <string name="scout_taste_shaping_short">Що впливає на добірку</string>
     <string name="scout_mixes_coming_up">Далі</string>
@@ -175,8 +174,6 @@
     <string name="scout_genre_thriller">Трилер</string>
     <string name="scout_genre_war">Військовий</string>
     <string name="scout_genre_western">Вестерн</string>
-    <string name="scout_licence_icon_title">Значок «Навігатор»</string>
-    <string name="scout_licence_icon_body">З Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Оскар: переможці</string>
     <string name="scout_award_oscar_nominees">Оскар: номінанти</string>
     <string name="scout_award_lion">Золотий лев</string>
@@ -192,7 +189,6 @@
     <string name="scout_country_why_cinema">%1$s: у кіно з %2$s.</string>
     <string name="scout_country_why_made_series">Серіал із цієї країни (%1$s), зараз серед найпопулярніших.</string>
     <string name="scout_country_why_made_film">Фільм із цієї країни (%1$s), зараз серед найпопулярніших.</string>
-    <string name="scout_country_since">З %1$s</string>
     <string name="scout_country_setting">Показувати мою країну в «Навігатор»</string>
     <string name="scout_country_setting_sub">Топ-10 для стримінгу, що йде в кіно і що знімають у країні, вибраній на вашому Android TV</string>
     <string name="licenses_attributions_justwatch_body">Дані про доступність у стримінгу: JustWatch.</string>

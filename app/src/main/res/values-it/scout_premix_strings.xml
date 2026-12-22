@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mix</string>
     <string name="scout_premix_kind">Mix pronto</string>
-    <string name="scout_premix_pick">Scegli un mix pronto</string>
     <string name="scout_premix_own">Crea il tuo mix</string>
     <string name="scout_premix_save">Salva nei miei mix</string>
     <string name="scout_premix_saved">Salvato nei miei mix</string>
     <string name="scout_premix_adjust">Modifica questo mix</string>
     <string name="scout_premix_and_more">%1$s e altro</string>
-    <string name="scout_premix_desc">Una scelta per te: %1$s e altro. Parte un episodio a caso, poi un altro.</string>
     <string name="scout_premix_desc_occasion">Episodi di %1$s e altro, in ordine casuale.</string>
-    <string name="scout_premix_meta_weekly">Novità ogni lunedì • Esclude le serie che hai finito</string>
-    <string name="scout_premix_meta_in_season">Di stagione • Al massimo 4 episodi per serie</string>
-    <string name="scout_premix_meta_any_time">Va bene tutto l\'anno • Al massimo 4 episodi per serie</string>
+    <string name="scout_premix_meta_weekly">Novità ogni lunedì</string>
     <string name="scout_premix_in_season">Di stagione</string>
     <string name="scout_premix_best_in">Ideale per %1$s</string>
     <string name="scout_premix_more">Altri mix</string>

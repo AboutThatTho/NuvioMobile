@@ -110,7 +110,6 @@
     <string name="scout_who_you">Εσύ</string>
     <string name="scout_family_suitable">Κατάλληλο για όλους</string>
     <string name="scout_for_you">Για σένα</string>
-    <string name="scout_details">Λεπτομέρειες</string>
     <string name="scout_taste_titles">Τίτλοι</string>
     <string name="scout_taste_shaping_short">Τι διαμορφώνει τις προτάσεις σου</string>
     <string name="scout_mixes_coming_up">Ακολουθούν</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Θρίλερ</string>
     <string name="scout_genre_war">Πόλεμος</string>
     <string name="scout_genre_western">Γουέστερν</string>
-    <string name="scout_licence_icon_title">Εικονίδιο «Ανακάλυψη»</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Όσκαρ: νικητές</string>
     <string name="scout_award_oscar_nominees">Όσκαρ: υποψήφιοι</string>
     <string name="scout_award_lion">Χρυσός Λέων</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s: στους κινηματογράφους από %2$s.</string>
     <string name="scout_country_why_made_series">Σειρά από αυτή τη χώρα (%1$s), από τις πιο δημοφιλείς τώρα.</string>
     <string name="scout_country_why_made_film">Ταινία από αυτή τη χώρα (%1$s), από τις πιο δημοφιλείς τώρα.</string>
-    <string name="scout_country_since">Από %1$s</string>
     <string name="scout_country_setting">Εμφάνιση της χώρας μου στο «Ανακάλυψη»</string>
     <string name="scout_country_setting_sub">Ένα Top 10 για streaming, τι παίζεται στους κινηματογράφους και τι γυρίζεται στη χώρα του Android TV σας</string>
     <string name="licenses_attributions_justwatch_body">Δεδομένα διαθεσιμότητας streaming από το JustWatch.</string>

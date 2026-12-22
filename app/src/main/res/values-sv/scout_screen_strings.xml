@@ -110,7 +110,6 @@
     <string name="scout_who_you">Du</string>
     <string name="scout_family_suitable">Passar alla</string>
     <string name="scout_for_you">För dig</string>
-    <string name="scout_details">Detaljer</string>
     <string name="scout_taste_titles">Titlar</string>
     <string name="scout_taste_shaping_short">Det här formar dina förslag</string>
     <string name="scout_mixes_coming_up">Kommer härnäst</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Krig</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">”Utforska”-ikon</string>
-    <string name="scout_licence_icon_body">Från Material Design Icons, Apache-licens 2.0.</string>
     <string name="scout_award_oscar_winners">Oscars: vinnare</string>
     <string name="scout_award_oscar_nominees">Oscars: nominerade</string>
     <string name="scout_award_lion">Guldlejonet</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s: på bio sedan %2$s.</string>
     <string name="scout_country_why_made_series">En serie från det här landet (%1$s), bland de populäraste just nu.</string>
     <string name="scout_country_why_made_film">En film från det här landet (%1$s), bland de populäraste just nu.</string>
-    <string name="scout_country_since">Sedan %1$s</string>
     <string name="scout_country_setting">Visa mitt land i ”Utforska”</string>
     <string name="scout_country_setting_sub">En topp 10 att streama, vad som går på bio och vad som görs i landet din Android TV är inställd på</string>
     <string name="licenses_attributions_justwatch_body">Data om streamingtillgänglighet från JustWatch.</string>

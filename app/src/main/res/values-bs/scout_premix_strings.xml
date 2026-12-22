@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Miksevi</string>
     <string name="scout_premix_kind">Gotov miks</string>
-    <string name="scout_premix_pick">Odaberi gotov miks</string>
     <string name="scout_premix_own">Napravi svoj miks</string>
     <string name="scout_premix_save">Spremi u moje mikseve</string>
     <string name="scout_premix_saved">Spremljeno u moje mikseve</string>
     <string name="scout_premix_adjust">Prilagodi ovaj miks</string>
     <string name="scout_premix_and_more">%1$s i još</string>
-    <string name="scout_premix_desc">%1$s i još, odabrano za tebe. Pušta se nasumična epizoda, pa onda sljedeća.</string>
     <string name="scout_premix_desc_occasion">Epizode iz %1$s i još, nasumičnim redoslijedom.</string>
-    <string name="scout_premix_meta_weekly">Novo svakog ponedjeljka • Preskače serije koje si završio</string>
-    <string name="scout_premix_meta_in_season">Sada u sezoni • Najviše 4 epizode iz jedne serije</string>
-    <string name="scout_premix_meta_any_time">Pogodno za cijelu godinu • Najviše 4 epizode iz jedne serije</string>
+    <string name="scout_premix_meta_weekly">Novo svakog ponedjeljka</string>
     <string name="scout_premix_in_season">Sada u sezoni</string>
     <string name="scout_premix_best_in">Idealno za %1$s</string>
     <string name="scout_premix_more">Više miksova</string>

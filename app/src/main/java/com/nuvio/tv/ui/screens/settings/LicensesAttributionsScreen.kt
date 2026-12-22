@@ -471,10 +471,5 @@ private fun playbackLicenseItems() = listOf(
         title = stringResource(R.string.licenses_attributions_audio_sync_title),
         body = stringResource(R.string.licenses_attributions_audio_sync_body),
         url = SherpaOnnxUrl
-    ),
-    LicenseAttributionItem(
-        title = stringResource(R.string.scout_licence_icon_title),
-        body = stringResource(R.string.scout_licence_icon_body),
-        url = ApacheLicenseUrl
     )
 )

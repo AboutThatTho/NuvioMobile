@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mixy</string>
     <string name="scout_premix_kind">Hotový mix</string>
-    <string name="scout_premix_pick">Vyberte hotový mix</string>
     <string name="scout_premix_own">Vytvořte si vlastní mix</string>
     <string name="scout_premix_save">Uložit do mých mixů</string>
     <string name="scout_premix_saved">Uloženo do mých mixů</string>
     <string name="scout_premix_adjust">Upravit tento mix</string>
     <string name="scout_premix_and_more">%1$s a další</string>
-    <string name="scout_premix_desc">%1$s a další, vybrané pro vás. Přehraje se náhodný díl, pak další.</string>
     <string name="scout_premix_desc_occasion">Díly z %1$s a dalších v náhodném pořadí.</string>
-    <string name="scout_premix_meta_weekly">Novinky každé pondělí • Bez seriálů, které jste dokoukali</string>
-    <string name="scout_premix_meta_in_season">Právě v sezoně • Nejvýše 4 díly z jednoho seriálu</string>
-    <string name="scout_premix_meta_any_time">Vhodné kdykoli v roce • Nejvýše 4 díly z jednoho seriálu</string>
+    <string name="scout_premix_meta_weekly">Novinky každé pondělí</string>
     <string name="scout_premix_in_season">Právě v sezoně</string>
     <string name="scout_premix_best_in">Ideální na %1$s</string>
     <string name="scout_premix_more">Další mixy</string>

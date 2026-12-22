@@ -550,6 +550,8 @@
     <string name="button_mapper_global_status_inactive_value">"Configure"</string>
     <string name="layout_hero_landing">Full Hero Carousel</string>
     <string name="layout_hero_landing_sub">Home opens on a full-screen hero carousel with your rows peeking in below. Up from your rows returns to it.</string>
+    <string name="layout_hero_landing_centred_row">Center a Short First Row</string>
+    <string name="layout_hero_landing_centred_row_sub">While you are on the hero carousel, a first row that does not fill the screen, such as Apps, sits in the middle. It slides back to the left when you move down to it.</string>
     <string name="hero_landing_page_indicator">%1$d of %2$d</string>
     <string name="launcher_settings_notifications_in_gear">Combine Settings &amp; Notifications</string>
     <string name="launcher_settings_notifications_in_gear_desc">Hides the Notifications button on Home and lists your notifications in the gear panel instead.</string>

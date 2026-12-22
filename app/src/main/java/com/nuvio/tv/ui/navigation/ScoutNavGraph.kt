@@ -117,9 +117,6 @@ private fun ScoutPage(navController: NavHostController, startOnTaste: Boolean = 
     val askHasKey by askAccess.hasKey.collectAsStateWithLifecycle()
     ScoutScreen(
         onOpenTitle = { id, type -> navController.navigate(Screen.Detail.createRoute(id, type, null)) },
-        onPlayTitle = { id, type, backdrop, _ ->
-            navController.navigate(Screen.Detail.createRoute(id, type, null, heroBackdropUrl = backdrop, playOnLoad = true))
-        },
         onOpenPicker = { navController.navigate(Screen.ScoutPicker.route) },
         onOpenPerson = { id, name, crew -> navController.navigate(Screen.CastDetail.createRoute(id, name, crew)) },
         onOpenSlice = { sliceId ->
