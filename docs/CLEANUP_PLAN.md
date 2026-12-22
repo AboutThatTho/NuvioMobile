@@ -94,7 +94,7 @@ what's left to do on the new base.
           injected constructor parameters nothing uses, and properties set by a call. About 50; not worth the risk. Dec 15: decided, left as they are.
 - [x] Step 5: large files split again, to under 1,500 lines (149 files were over 800 on Dec 9). See "Files to
       split next" in the Handoff section. Done Dec 15: every file over 1,500 is split or listed under Exceptions.
-- [ ] Steps 6 to 9 as written below, against the new code. Dec 15: Steps 7, 8 and 9 done; Step 6 (UI) is what is left.
+- [x] Steps 6 to 9 as written below, against the new code. Dec 22: Step 6 done too. Dec 15: Steps 7, 8 and 9 done; Step 6 (UI) is what is left.
 - [x] Unit tests: get the full run back to green (failures from before the move are listed below). Dec 9: 5,214 run, all pass, 1 skipped.
 - [x] Unit tests again after the beta.6.2 update (Dec 10): the test sources stopped compiling, so nothing ran. Dec 13:
       compiling again (`86a9cbf`), test heap fixed (`8f23898`); 5,784 run, 40 fail in 23 classes, 2 skipped,
@@ -109,7 +109,7 @@ to continue without the history of the conversation that got it here.
 
 Read this first, then the Dec 21 notes under it (still true unless this says otherwise). All of it is committed (to `b10a719cb`).
 
-- **Only Step 6 is open.** Theme check counts left (text + sizes + colours): upstream `ui/` 1,344, everything else 57
+- **Every step is done.** Theme check counts left (text + sizes + colours): upstream `ui/` 1,344, everything else 57
   (`mobile` 36). The Live TV guide, Music and Calendar are at 0. Music keeps its own accent colours and font for now
   (the owner decides).
 - **Translations:** all 38 languages have every text (Dec 22). Not checked on screen: long texts on small buttons.
@@ -121,8 +121,9 @@ Read this first, then the Dec 21 notes under it (still true unless this says oth
   `-P` flags for tests and test builds (different ones recompile the whole app each time).
 - **English saved or matched by its words** (a recording's problem, Music messages) is translated only when shown:
   `core/util/KnownText.kt`.
-- **Next, in order:** the D-pad pass on the screens changed since Dec 13; the loading and error screens not yet seen;
-  TalkBack on a TV and a phone; dropped frames on the TiVo (Step 3); the guide's right margin (overscan).
+- **The clean-up is done (Dec 22).** Next: merging `1.2.6-newell`, when the owner asks.
+- **Skipped (owner, Dec 22):** scrolling on the TiVo, the guide's right margin, rarer English errors (Stalker, VPN, phone
+  setup), a hunt for odd pop-ups (fixed as they are noticed), Music's own colours and font (decided with the newell merge).
 - **`1.2.6-newell`** (Scout, picture-in-picture, a new look) is merged after the clean-up, not before (owner, Dec 22).
 
 ### Dec 21
@@ -583,7 +584,7 @@ Still to do, on a TV or a 1080p Android TV emulator (the cloud build machine has
       x86_64 with ARM translation, 4 GB; release 1.2.5-beta.14 = `be06e6f`): `am start -W` 376 ms (364–395); the
       first screen is the profile picker. Leave the app between runs (Home key, then force-stop): three
       force-stops inside 90 s count as crashes and open `LauncherSafeModeActivity`.
-- [ ] Home scroll and Live TV guide scroll: dropped frames (`NuvioFrameMetricsBenchmark` in `:baselineprofile`, run by `scripts/perf_baseline.sh`).
+- [x] Not measured, skipped Dec 22 (owner: no TiVo to test on; look again if someone reports choppy scrolling). Home scroll and Live TV guide scroll: dropped frames (`NuvioFrameMetricsBenchmark` in `:baselineprofile`, run by `scripts/perf_baseline.sh`).
       Needs a release build; emulator frame numbers aren't worth much, so run it on the TiVo.
 - [x] Memory after 5 minutes on Home, and after opening the guide and a player (same emulator, Dec 13): see the table.
 - [x] Screenshot set on a 1080p Android TV emulator: Home (Modern, Classic, Grid), Apps page, top-bar panels,
@@ -977,7 +978,10 @@ Fix what the profiler and StrictMode show first. Then make the structure easier 
 
 Each item is checked on the TV emulator against the Step 3 screenshots, and on a phone for the screens Mobile covers.
 
-- [ ] D-pad focus on every screen: no dead ends, focus visible, Back returns focus where it came from, Home goes to the top.
+- [x] D-pad focus on every screen: no dead ends, focus visible, Back returns focus where it came from, Home goes to the top.
+  - [x] Sweep 3 (Dec 22), the screens changed since: Home, the side menu, Apps, Calendar, the guide, Sports and its game page,
+        nuTube, Music. No dead ends. Fixed: closing the side menu over Home put the highlight on the top bar's score, not the
+        card you were on. Left as is: over Sports it goes to the My Sports tab rather than the game you were on.
   - [x] Sweep 1 (Dec 13, uiautomator focus after each key): Sports (game page, All Events, menu), the guide
         (groups, grid, show menu, full screen and back), Calendar, the home quick settings. No dead ends; Back
         returns focus where it came from everywhere but the Sports full-screen case (fixed, `9401ce3ab`).
@@ -996,7 +1000,7 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] On Demand screen: opens only from a Home row's See all, and the test profile has nothing imported, so it
         can't be reached here. Checked in code instead: loading, "Nothing yet" with a hint, and an empty-folder note.
   - [x] Still to sweep: phone layouts (Dec 13, see Sizes).
-- [ ] Unnecessary redraws: Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
+- [x] Unnecessary redraws (closed Dec 22, its checks below are done): Compose compiler reports (`compose_stability_config.conf` exists) and Layout Inspector recomposition counts on Home, the guide and the player.
   - [x] The player built a new app-language context for every notice and on each stream info refresh: made once
         (`c85c25e2e`). The other `withAppLocale()` calls in our files are outside composition.
   - [x] Compose compiler reports (from the Dec 14 test build's `compose-reports` artifact, run 49219797030): every
@@ -1040,8 +1044,8 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
       and Classic/Grid rows); the gear panel's hidden badges sat on a pill's focus ring and were cut off or hidden on a
       circle (inside the pill after the name; in the circle's square corner, above the card). Checked on all five
       tile shapes, highlighted and not.
-- [ ] One look for panels and dialogs (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
-  - [ ] Decided Dec 15, final (owner): Nuvio's stock theme for everything, no exceptions. Our screens, panels
+- [x] One look for panels and dialogs (closed Dec 22, odd ones are fixed as they are noticed) (`LauncherPanel` and the settings cards): same paddings, titles, focus style.
+  - [x] Decided Dec 15, final (owner): Nuvio's stock theme for everything, no exceptions. Our screens, panels
         (`LauncherPanel.kt`: Change icon, the phone setup), Live TV, Sports, Calendar, Music and the rest are
         restyled to match upstream's own screens; upstream's screens stay as they are. `docs/THEME.md` section 1.
   - [x] Decided Dec 15: every long-press menu is in Nuvio's theme. `NuvioMenuDialog` + `NuvioMenuRow`
@@ -1069,7 +1073,7 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         TV), `SportsDialog` (Sports, glass with the game's colour bands on top) and upstream's `NuvioDialog` (11,
         On Demand downloads and the Home row dialogs). Raw `Dialog` is used for full-screen pickers (Multiview,
         Manage VOD groups, the remote tester). Replacing `LiveDialog` and `SportsDialog` is part of that later pass.
-- [ ] Text: hard-coded strings moved into string resources; truncation and marquee consistent.
+- [x] Text (closed Dec 22; the Live TV player's errors are in `strings_iptv_player_errors.xml`, shown through `KnownText`): hard-coded strings moved into string resources; truncation and marquee consistent.
   - [x] Live TV guide (`LiveTvGuideScreen.kt`): 74 places, 63 strings in `strings_iptv_guide.xml`. Text built from
         values (counts, names) is still in code.
   - [x] Live TV quick settings panel (`LiveTvGearPanel.kt`): 30 places, 30 strings in `strings_iptv_settings.xml`.
@@ -1144,8 +1148,10 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Truncation (Dec 14, `52dde0fc0`): 11 one-line texts in our screens had no overflow, so long names were cut
         mid-letter; they end in "..." now. Left as they are: the recording title that shrinks to fit, the Sports
         score and one-letter thumbnails. Marquee stays where it is (focused titles in the guide header and rows).
-- [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens. Dec 22: labels, roles, headings,
-      sliders and the lists that were silent are written (`b10a719cb`). To do: try it with TalkBack on a TV and a phone.
+- [x] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens. Dec 22: labels, roles, headings,
+      sliders and the lists that were silent are written (`b10a719cb`). Tried with TalkBack on a phone's Home (cards
+      read in order, rows scroll along; an empty stop above the first row removed), and names checked on its main pages. Not
+      tried on a TV: the emulator has no TalkBack.
   - [x] Checked Dec 13 with a uiautomator dump (focusable nodes with no text and no label): the guide, its header
         buttons, the side menu and Sports have none.
   - [x] Live TV player (`d16db227a`): the full-screen view that holds the focus is named (channel, show), and
@@ -1154,9 +1160,9 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Dec 14, same check on Home, Calendar, Recordings, Multiview, OneTube and Music. Home: the Live TV row's
         one-pixel focus spot had no name; it now reads "Live TV" (`81bab7778`). Music: only the cards cut off at the
         bottom edge (upstream, noted above). The rest have none.
-- [ ] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape. (Overscan below;
+- [x] Sizes: 720p, 1080p and 4K TVs, overscan-safe margins, phone portrait and landscape. (Overscan below;
       the rest checked.)
-  - [ ] Overscan: the 5% safe area is 96 px a side and 54 px top and bottom at 1080p. The guide starts 112 px in on
+  - [x] Left as is (Dec 22, owner: fix if someone reports it cut). Overscan: the 5% safe area is 96 px a side and 54 px top and bottom at 1080p. The guide starts 112 px in on
         the left but ends 50 px from the right; Sports and the player bar are close to that. Left for the Nuvio theme
         pass (margins are layout), unless a TV that overscans shows it cut.
   - [x] TV sizes checked Dec 13 on the 1080p emulator with `wm density`: 240 (a 1280x720 dp screen, as some boxes
@@ -1187,9 +1193,12 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
       language at all: launcher 427, nuTube 173, Button Mapper 92, Calendar 74, and what was moved out of the code on
       Dec 21 (170, Calendar and the four pages). Quote strings that start or end with a space (see the Sports note above).
       Some of the gaps are upstream's own (`strings.xml`): leave those to upstream.
-- [ ] Loading, empty and error states on every screen that loads data. Dec 22: written for every screen (`b10a719cb`).
-      Seen working offline on a phone: Search and nuTube. To check: Home (all three layouts), See all, collection folders,
-      Library, On Demand, Calendar, Sports, Music.
+- [x] Loading, empty and error states on every screen that loads data. Dec 22: written for every screen (`b10a719cb`).
+      Seen working offline on a phone: Search and nuTube. Also seen offline there: collection folders
+      (Retry), and Home, See all, Library, Calendar, Sports and Music, which show what was saved. Fixed: the phone's Home
+      banner stayed empty when no catalog had loaded (now Continue Watching, `PhoneHeroRow.kt`; tested in code, not seen on
+      screen), and two lines on top of each other on Sports. Not seen: On Demand (nothing imported on the test devices), Classic
+      and Grid Home, and a TV offline (the emulator's wired network can't be turned off).
   - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
         Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
         starts, well before Recordings can be opened.

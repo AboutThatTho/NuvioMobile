@@ -697,6 +697,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
 - `ModernHomeStores.kt`: CardEnrichedArt, EnrichedCardArtStore, TargetFocusStore, FocusTargetClaimEffect(), rememberIsFocusTarget(), PLACEHOLDER_SHIMMER_DURATION_NANOS, PLACEHOLDER_SHIMMER_PARKED_OFFSET, computePlaceholderShimmerOffset(), PlaceholderShimmerClock, SharedPlaceholderShimmerDriver(), +1
 - `NotificationsDrawer.kt`: NotificationsDrawer()
+- `PhoneHeroRow.kt`: rememberPhoneCatalogsLate(), pickPhoneHeroRow()
 - `SetupCompileCover.kt`: SetupCompileCover()
 
 ## tv/ui/screens/library
@@ -1151,6 +1152,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHeroSceneStateTest.kt`: ModernHeroSceneStateTest
 - `ModernHomeHeroBackdropSlotTest.kt`: ModernHomeHeroBackdropSlotTest
 - `ModernHomeStoresTest.kt`: ModernHomeStoresTest
+- `PhoneHeroRowTest.kt`: PhoneHeroRowTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/library
 
