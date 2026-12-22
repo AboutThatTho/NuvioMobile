@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mixar</string>
     <string name="scout_premix_kind">Färdig mix</string>
-    <string name="scout_premix_pick">Välj en färdig mix</string>
     <string name="scout_premix_own">Mixa din egen</string>
     <string name="scout_premix_save">Spara i mina mixar</string>
     <string name="scout_premix_saved">Sparad i mina mixar</string>
     <string name="scout_premix_adjust">Justera den här mixen</string>
     <string name="scout_premix_and_more">%1$s med mera</string>
-    <string name="scout_premix_desc">%1$s med mera, utvalda åt dig. Ett slumpat avsnitt spelas, sedan nästa.</string>
     <string name="scout_premix_desc_occasion">Avsnitt av %1$s med mera, i slumpad ordning.</string>
-    <string name="scout_premix_meta_weekly">Nytt varje måndag • Utan serier du har sett klart</string>
-    <string name="scout_premix_meta_in_season">I säsong nu • Högst 4 avsnitt från samma serie</string>
-    <string name="scout_premix_meta_any_time">Passar när som helst på året • Högst 4 avsnitt från samma serie</string>
+    <string name="scout_premix_meta_weekly">Nytt varje måndag</string>
     <string name="scout_premix_in_season">I säsong nu</string>
     <string name="scout_premix_best_in">Bäst i %1$s</string>
     <string name="scout_premix_more">Fler mixar</string>

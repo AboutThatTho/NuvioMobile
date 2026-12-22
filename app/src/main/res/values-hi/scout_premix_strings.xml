@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">मिक्स</string>
     <string name="scout_premix_kind">तैयार मिक्स</string>
-    <string name="scout_premix_pick">कोई तैयार मिक्स चुनें</string>
     <string name="scout_premix_own">अपना मिक्स बनाएँ</string>
     <string name="scout_premix_save">मेरे मिक्स में सेव करें</string>
     <string name="scout_premix_saved">मेरे मिक्स में सेव हो गया</string>
     <string name="scout_premix_adjust">इस मिक्स को बदलें</string>
     <string name="scout_premix_and_more">%1$s और बहुत कुछ</string>
-    <string name="scout_premix_desc">%1$s और बहुत कुछ, आपके लिए चुना हुआ। एक बेतरतीब एपिसोड चलता है, फिर दूसरा।</string>
     <string name="scout_premix_desc_occasion">%1$s और बहुत कुछ के एपिसोड, बेतरतीब क्रम में।</string>
-    <string name="scout_premix_meta_weekly">हर सोमवार नया • आपके देख चुके शो शामिल नहीं</string>
-    <string name="scout_premix_meta_in_season">अभी सीज़न में • हर शो के ज़्यादा से ज़्यादा 4 एपिसोड</string>
-    <string name="scout_premix_meta_any_time">साल के किसी भी समय चलता है • हर शो के ज़्यादा से ज़्यादा 4 एपिसोड</string>
+    <string name="scout_premix_meta_weekly">हर सोमवार नया</string>
     <string name="scout_premix_in_season">अभी सीज़न में</string>
     <string name="scout_premix_best_in">%1$s में देखने लायक</string>
     <string name="scout_premix_more">और मिक्स</string>

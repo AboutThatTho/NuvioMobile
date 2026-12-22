@@ -116,7 +116,6 @@
     <string name="scout_who_you">Ty</string>
     <string name="scout_family_suitable">Vhodné pre všetkých</string>
     <string name="scout_for_you">Pre teba</string>
-    <string name="scout_details">Podrobnosti</string>
     <string name="scout_taste_titles">Tituly</string>
     <string name="scout_taste_shaping_short">Čo formuje tvoje tipy</string>
     <string name="scout_mixes_coming_up">Nasleduje</string>
@@ -175,8 +174,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Vojnový</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Ikona „Objavovať“</string>
-    <string name="scout_licence_icon_body">Z Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscary: víťazi</string>
     <string name="scout_award_oscar_nominees">Oscary: nominácie</string>
     <string name="scout_award_lion">Zlatý lev</string>
@@ -192,7 +189,6 @@
     <string name="scout_country_why_cinema">%1$s: v kinách od %2$s.</string>
     <string name="scout_country_why_made_series">Seriál z tejto krajiny (%1$s), teraz medzi najobľúbenejšími.</string>
     <string name="scout_country_why_made_film">Film z tejto krajiny (%1$s), teraz medzi najobľúbenejšími.</string>
-    <string name="scout_country_since">Od %1$s</string>
     <string name="scout_country_setting">Zobraziť moju krajinu v „Objavovať“</string>
     <string name="scout_country_setting_sub">Top 10 na streamovanie, čo beží v kinách a čo vzniká v krajine nastavenej na vašej Android TV</string>
     <string name="licenses_attributions_justwatch_body">Údaje o dostupnosti v streamovaní od JustWatch.</string>

@@ -142,8 +142,9 @@ fun ScoutAddToMixLine(item: MetaPreview, onDone: () -> Unit) {
     }
 }
 
+/** Which of the viewer's channels a show goes in, or a new one. */
 @Composable
-private fun ScoutAddToMixDialog(
+internal fun ScoutAddToMixDialog(
     item: MetaPreview,
     onDismiss: () -> Unit,
     onDone: () -> Unit,

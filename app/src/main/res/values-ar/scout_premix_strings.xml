@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">المزيج</string>
     <string name="scout_premix_kind">مزيج جاهز</string>
-    <string name="scout_premix_pick">اختر مزيجًا جاهزًا</string>
     <string name="scout_premix_own">أنشئ مزيجك الخاص</string>
     <string name="scout_premix_save">حفظ في مزائجي</string>
     <string name="scout_premix_saved">تم الحفظ في مزائجي</string>
     <string name="scout_premix_adjust">تعديل هذا المزيج</string>
     <string name="scout_premix_and_more">%1$s والمزيد</string>
-    <string name="scout_premix_desc">%1$s والمزيد، مختارة لك. تُشغَّل حلقة عشوائية ثم أخرى.</string>
     <string name="scout_premix_desc_occasion">حلقات من %1$s والمزيد، بترتيب عشوائي.</string>
-    <string name="scout_premix_meta_weekly">جديد كل اثنين • يستثني المسلسلات التي أنهيتها</string>
-    <string name="scout_premix_meta_in_season">في موسمه الآن • 4 حلقات كحد أقصى من كل مسلسل</string>
-    <string name="scout_premix_meta_any_time">يناسب أي وقت من السنة • 4 حلقات كحد أقصى من كل مسلسل</string>
+    <string name="scout_premix_meta_weekly">جديد كل اثنين</string>
     <string name="scout_premix_in_season">في موسمه الآن</string>
     <string name="scout_premix_best_in">الأفضل في %1$s</string>
     <string name="scout_premix_more">مزائج أخرى</string>

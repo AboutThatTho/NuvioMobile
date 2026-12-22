@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Bản trộn</string>
     <string name="scout_premix_kind">Bản trộn có sẵn</string>
-    <string name="scout_premix_pick">Chọn một bản trộn có sẵn</string>
     <string name="scout_premix_own">Tự trộn theo ý bạn</string>
     <string name="scout_premix_save">Lưu vào bản trộn của tôi</string>
     <string name="scout_premix_saved">Đã lưu vào bản trộn của tôi</string>
     <string name="scout_premix_adjust">Chỉnh bản trộn này</string>
     <string name="scout_premix_and_more">%1$s và nhiều hơn nữa</string>
-    <string name="scout_premix_desc">%1$s và nhiều hơn nữa, được chọn cho bạn. Một tập ngẫu nhiên sẽ phát, rồi đến tập khác.</string>
     <string name="scout_premix_desc_occasion">Các tập của %1$s và nhiều hơn nữa, theo thứ tự ngẫu nhiên.</string>
-    <string name="scout_premix_meta_weekly">Mới mỗi thứ Hai • Bỏ qua chương trình bạn đã xem hết</string>
-    <string name="scout_premix_meta_in_season">Đang vào mùa • Tối đa 4 tập mỗi chương trình</string>
-    <string name="scout_premix_meta_any_time">Hợp mọi thời điểm trong năm • Tối đa 4 tập mỗi chương trình</string>
+    <string name="scout_premix_meta_weekly">Mới mỗi thứ Hai</string>
     <string name="scout_premix_in_season">Đang vào mùa</string>
     <string name="scout_premix_best_in">Hay nhất vào %1$s</string>
     <string name="scout_premix_more">Thêm bản trộn</string>

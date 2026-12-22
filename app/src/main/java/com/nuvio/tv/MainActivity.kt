@@ -6,6 +6,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Apps
 import android.content.Context
 import android.content.Intent
@@ -165,7 +166,6 @@ import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
 import com.nuvio.tv.livetv.calendar.start
 import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
-import androidx.compose.material.icons.filled.Movie
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.mediaextras.rememberMediaAccess
 import androidx.compose.ui.layout.boundsInRoot
@@ -1318,7 +1318,7 @@ open class MainActivity : ComponentActivity() {
                         fun page(id: String): DrawerItem? = when (id) {
                             pages.HOME -> if (!homeHidden) DrawerItem(route = Screen.Home.route, label = strNavHome, icon = Icons.Default.Home) else null
                             pages.DISCOVER -> if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
-                                DrawerItem(route = Screen.Discover.route, label = strNavDiscover, iconRes = R.raw.sidebar_scout)
+                                DrawerItem(route = Screen.Discover.route, label = strNavDiscover, icon = Icons.Default.Explore)
                             } else null
                             pages.SEARCH -> if (id !in hiddenPages) DrawerItem(route = Screen.Search.route, label = strNavSearch, iconRes = R.raw.sidebar_search) else null
                             pages.LIBRARY -> if (id !in hiddenPages) DrawerItem(route = Screen.Library.route, label = strNavLibrary, iconRes = R.raw.sidebar_library) else null

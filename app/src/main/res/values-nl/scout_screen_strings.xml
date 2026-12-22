@@ -110,7 +110,6 @@
     <string name="scout_who_you">Jij</string>
     <string name="scout_family_suitable">Voor iedereen</string>
     <string name="scout_for_you">Voor jou</string>
-    <string name="scout_details">Details</string>
     <string name="scout_taste_titles">Titels</string>
     <string name="scout_taste_shaping_short">Dit vormt je suggesties</string>
     <string name="scout_mixes_coming_up">Hierna</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Oorlog</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">“Ontdekken”-pictogram</string>
-    <string name="scout_licence_icon_body">Van Material Design Icons, Apache-licentie 2.0.</string>
     <string name="scout_award_oscar_winners">Oscars: winnaars</string>
     <string name="scout_award_oscar_nominees">Oscars: genomineerden</string>
     <string name="scout_award_lion">Gouden Leeuw</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s: in de bioscoop sinds %2$s.</string>
     <string name="scout_country_why_made_series">Een serie uit dit land (%1$s), nu een van de populairste.</string>
     <string name="scout_country_why_made_film">Een film uit dit land (%1$s), nu een van de populairste.</string>
-    <string name="scout_country_since">Sinds %1$s</string>
     <string name="scout_country_setting">Mijn land tonen in “Ontdekken”</string>
     <string name="scout_country_setting_sub">Een top 10 om te streamen, wat er in de bioscoop draait en wat er gemaakt wordt in het land van je Android TV</string>
     <string name="licenses_attributions_justwatch_body">Gegevens over streamingbeschikbaarheid van JustWatch.</string>

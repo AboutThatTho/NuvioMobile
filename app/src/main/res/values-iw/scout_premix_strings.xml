@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">מיקסים</string>
     <string name="scout_premix_kind">מיקס מוכן</string>
-    <string name="scout_premix_pick">בחירת מיקס מוכן</string>
     <string name="scout_premix_own">יצירת מיקס משלך</string>
     <string name="scout_premix_save">שמירה במיקסים שלי</string>
     <string name="scout_premix_saved">נשמר במיקסים שלי</string>
     <string name="scout_premix_adjust">התאמת המיקס</string>
     <string name="scout_premix_and_more">%1$s ועוד</string>
-    <string name="scout_premix_desc">%1$s ועוד, נבחרו בשבילך. פרק אקראי מתנגן, ואז עוד אחד.</string>
     <string name="scout_premix_desc_occasion">פרקים מתוך %1$s ועוד, בסדר אקראי.</string>
-    <string name="scout_premix_meta_weekly">חדש בכל יום שני • בלי סדרות שסיימת</string>
-    <string name="scout_premix_meta_in_season">בעונה עכשיו • עד 4 פרקים מכל סדרה</string>
-    <string name="scout_premix_meta_any_time">מתאים לכל השנה • עד 4 פרקים מכל סדרה</string>
+    <string name="scout_premix_meta_weekly">חדש בכל יום שני</string>
     <string name="scout_premix_in_season">בעונה עכשיו</string>
     <string name="scout_premix_best_in">הכי טוב ב%1$s</string>
     <string name="scout_premix_more">עוד מיקסים</string>

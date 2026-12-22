@@ -536,7 +536,7 @@ internal fun ModernHomeRowsList(
                             compositingStrategy = CompositingStrategy.ModulateAlpha
                         }
                 ) {
-                CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && rowIndex == liveTvAnchorIndex)) {
+                CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && rowIndex == liveTvAnchorIndex), LocalCentredRowPeek provides heroPeek?.takeIf { rowIndex == 0 && it.centresShortRow }) {
                 // A Live TV or Sports row, sized like this layout's cards.
                 if (com.nuvio.tv.livetv.home.isLiveHomeRowKey(row.key)) {
                     com.nuvio.tv.livetv.home.HomeLiveRowSection(

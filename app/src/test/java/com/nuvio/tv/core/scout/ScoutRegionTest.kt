@@ -66,4 +66,12 @@ class ScoutRegionTest {
         val world = ScoutReadyMixes.tab(ScoutReadyTab.WORLD, false, today, scoutRegion("NZ", english))
         assertEquals(ScoutMixFrom.AUSTRALIA_NZ, world.first().recipe?.from)
     }
+
+    @Test
+    fun `the box's own country leads the choices and is listed once`() {
+        val choices = scoutCountryChoices("GB", Locale.ENGLISH)
+        assertEquals(listOf("GB", "AR", "AU"), choices.take(3))
+        assertEquals(1, choices.count { it == "GB" })
+        assertEquals("a country with no listings still leads", "MT", scoutCountryChoices("MT", Locale.ENGLISH).first())
+    }
 }

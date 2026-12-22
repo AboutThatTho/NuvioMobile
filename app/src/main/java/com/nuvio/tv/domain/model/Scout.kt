@@ -50,7 +50,9 @@ data class ScoutSettings(
     val tasteRow: String = "titles",
     val sendToTrackers: Boolean = false,
     val useTrackerRatings: Boolean = true,
-    val countryShelf: Boolean = true
+    val countryShelf: Boolean = true,
+    /** The country Scout's country page shows; blank follows the country the Android TV is set to. */
+    val shelfCountry: String = ""
 )
 
 data class ScoutProfile(

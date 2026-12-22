@@ -107,7 +107,6 @@
     <string name="scout_who_you">Bạn</string>
     <string name="scout_family_suitable">Phù hợp với mọi người</string>
     <string name="scout_for_you">Dành cho bạn</string>
-    <string name="scout_details">Chi tiết</string>
     <string name="scout_taste_titles">Tựa phim</string>
     <string name="scout_taste_shaping_short">Điều định hình gợi ý của bạn</string>
     <string name="scout_mixes_coming_up">Sắp tới</string>
@@ -166,8 +165,6 @@
     <string name="scout_genre_thriller">Giật gân</string>
     <string name="scout_genre_war">Chiến tranh</string>
     <string name="scout_genre_western">Viễn Tây</string>
-    <string name="scout_licence_icon_title">Biểu tượng “Khám phá”</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar: đoạt giải</string>
     <string name="scout_award_oscar_nominees">Oscar: được đề cử</string>
     <string name="scout_award_lion">Sư tử Vàng</string>
@@ -183,7 +180,6 @@
     <string name="scout_country_why_cinema">Đang chiếu rạp tại %1$s từ %2$s.</string>
     <string name="scout_country_why_made_series">Một bộ phim bộ sản xuất tại %1$s, thuộc nhóm được yêu thích nhất hiện nay.</string>
     <string name="scout_country_why_made_film">Một bộ phim sản xuất tại %1$s, thuộc nhóm được yêu thích nhất hiện nay.</string>
-    <string name="scout_country_since">Từ %1$s</string>
     <string name="scout_country_setting">Hiện quốc gia của tôi trong “Khám phá”</string>
     <string name="scout_country_setting_sub">Top 10 để xem trực tuyến, phim đang chiếu rạp và tác phẩm sản xuất tại quốc gia đặt trên Android TV của bạn</string>
     <string name="licenses_attributions_justwatch_body">Dữ liệu về nơi xem trực tuyến từ JustWatch.</string>

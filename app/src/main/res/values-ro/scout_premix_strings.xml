@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mixuri</string>
     <string name="scout_premix_kind">Mix gata făcut</string>
-    <string name="scout_premix_pick">Alege un mix gata făcut</string>
     <string name="scout_premix_own">Fă-ți propriul mix</string>
     <string name="scout_premix_save">Salvează în mixurile mele</string>
     <string name="scout_premix_saved">Salvat în mixurile mele</string>
     <string name="scout_premix_adjust">Ajustează acest mix</string>
     <string name="scout_premix_and_more">%1$s și altele</string>
-    <string name="scout_premix_desc">%1$s și altele, alese pentru tine. Rulează un episod la întâmplare, apoi altul.</string>
     <string name="scout_premix_desc_occasion">Episoade din %1$s și altele, în ordine aleatorie.</string>
-    <string name="scout_premix_meta_weekly">Nou în fiecare luni • Exclude serialele pe care le-ai terminat</string>
-    <string name="scout_premix_meta_in_season">Acum e sezonul • Cel mult 4 episoade dintr-un serial</string>
-    <string name="scout_premix_meta_any_time">Merge oricând în an • Cel mult 4 episoade dintr-un serial</string>
+    <string name="scout_premix_meta_weekly">Nou în fiecare luni</string>
     <string name="scout_premix_in_season">Acum e sezonul</string>
     <string name="scout_premix_best_in">Ideal în %1$s</string>
     <string name="scout_premix_more">Mai multe mixuri</string>

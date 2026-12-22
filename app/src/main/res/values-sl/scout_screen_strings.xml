@@ -116,7 +116,6 @@
     <string name="scout_who_you">Ti</string>
     <string name="scout_family_suitable">Primerno za vse</string>
     <string name="scout_for_you">Zate</string>
-    <string name="scout_details">Podrobnosti</string>
     <string name="scout_taste_titles">Naslovi</string>
     <string name="scout_taste_shaping_short">Kaj oblikuje tvoje predloge</string>
     <string name="scout_mixes_coming_up">Sledi</string>
@@ -175,8 +174,6 @@
     <string name="scout_genre_thriller">Triler</string>
     <string name="scout_genre_war">Vojni</string>
     <string name="scout_genre_western">Vestern</string>
-    <string name="scout_licence_icon_title">Ikona „Odkrij“</string>
-    <string name="scout_licence_icon_body">Iz Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oskarji: zmagovalci</string>
     <string name="scout_award_oscar_nominees">Oskarji: nominiranci</string>
     <string name="scout_award_lion">Zlati lev</string>
@@ -192,7 +189,6 @@
     <string name="scout_country_why_cinema">%1$s: v kinu od %2$s.</string>
     <string name="scout_country_why_made_series">Serija iz te države (%1$s), zdaj med najbolj priljubljenimi.</string>
     <string name="scout_country_why_made_film">Film iz te države (%1$s), zdaj med najbolj priljubljenimi.</string>
-    <string name="scout_country_since">Od %1$s</string>
     <string name="scout_country_setting">Pokaži mojo državo v „Odkrij“</string>
     <string name="scout_country_setting_sub">Top 10 za pretakanje, kaj je v kinu in kaj nastaja v državi, nastavljeni na vašem Android TV</string>
     <string name="licenses_attributions_justwatch_body">Podatki o razpoložljivosti pretakanja: JustWatch.</string>

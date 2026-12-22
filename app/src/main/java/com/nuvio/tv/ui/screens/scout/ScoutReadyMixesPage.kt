@@ -1,42 +1,25 @@
 package com.nuvio.tv.ui.screens.scout
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
@@ -46,14 +29,16 @@ import com.nuvio.tv.core.scout.ScoutReadyMixBuilder
 import com.nuvio.tv.core.scout.ScoutReadyMixes
 import com.nuvio.tv.core.scout.ScoutReadyTab
 import com.nuvio.tv.core.scout.ScoutTasteRepository
+import com.nuvio.tv.core.scout.scoutNameList
 import com.nuvio.tv.core.scout.scoutRegion
 import com.nuvio.tv.core.scout.suitsFamily
 import com.nuvio.tv.data.local.ScoutMixStore
-import com.nuvio.tv.ui.components.NuvioScrollDefaults
-import com.nuvio.tv.core.scout.scoutNameList
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
+import java.time.format.TextStyle
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -63,12 +48,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.format.TextStyle
-import javax.inject.Inject
 
 private const val NAMES_SHOWN = 4
-private const val TILE_NAMES = 2
 private const val READY_PREFIX = "ready_"
 private const val READY_TILE_PREFIX = "ready_tile_"
 private const val READY_TAB_PREFIX = "ready_tab_"
@@ -223,20 +204,16 @@ private fun namesLine(names: List<String>): String {
     return scoutNameList(names, locale) { it.joinToString(", ") }
 }
 
+/** When a holiday channel is at its best; the others say they are remade each week. */
 @Composable
-private fun readyTileLine(tile: ScoutReadyTileState): String? {
-    val occasion = tile.mix.occasion
+private fun readySeason(mix: ScoutReadyMix): String {
+    val occasion = mix.occasion ?: return stringResource(R.string.scout_premix_meta_weekly)
     val today = LocalDate.now()
-    if (occasion != null) {
-        if (occasion.inSeason(today)) return stringResource(R.string.scout_premix_in_season)
-        val month = occasion.nextStart(today).month.getDisplayName(TextStyle.FULL_STANDALONE, LocalConfiguration.current.locales[0])
-        return stringResource(R.string.scout_premix_best_in, month)
-    }
-    if (tile.names.isEmpty()) return null
-    return stringResource(R.string.scout_premix_and_more, namesLine(tile.names.take(TILE_NAMES)))
+    if (occasion.inSeason(today)) return stringResource(R.string.scout_premix_in_season)
+    return stringResource(R.string.scout_premix_best_in, occasion.nextStart(today).month.getDisplayName(TextStyle.FULL_STANDALONE, LocalConfiguration.current.locales[0]))
 }
 
-/** The hero for the focused ready-made mix, in place of the picks hero. */
+/** The hero for the focused premade channel, in place of the picks hero. */
 @Composable
 internal fun ScoutReadyHero(
     state: ScoutReadyState,
@@ -248,117 +225,91 @@ internal fun ScoutReadyHero(
     val tile = state.focusedTile ?: return
     val mix = tile.mix
     val saved = mix.id in state.savedIds
-    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-            Icon(Icons.Default.Shuffle, null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(NuvioTheme.spacing.lg))
-            Text(stringResource(R.string.scout_premix_kind), style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
-        }
+    ScoutHeroFit(NuvioTheme.spacing.sm) {
+        ScoutHeroKind(stringResource(R.string.scout_premix_kind) + " • " + readySeason(mix), Modifier.layoutId(HERO_KIND))
         Text(
             text = readyMixName(mix),
             style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
             color = NuvioTheme.colors.TextPrimary,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth(.62f)
+            modifier = Modifier.fillMaxWidth(.5f)
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), modifier = Modifier.focusGroup()) {
-            ScoutChip(stringResource(R.string.hero_play), onClick = { onPlay(mix.id) }, modifier = focus(READY_FOCUS_PLAY), icon = {
-                Icon(Icons.Default.PlayArrow, null, Modifier.size(18.dp))
-            })
-            ScoutChip(
-                stringResource(if (saved) R.string.scout_premix_saved else R.string.scout_premix_save),
-                onClick = { onSave(mix.id) },
-                enabled = !saved,
-                modifier = focus(READY_FOCUS_SAVE),
-                icon = { Icon(if (saved) Icons.Default.Check else Icons.Default.Add, null, Modifier.size(18.dp)) }
-            )
-            mix.recipe?.let { recipe ->
-                ScoutChip(stringResource(R.string.scout_premix_adjust), onClick = { onAdjust(recipe.encode()) }, modifier = focus(READY_FOCUS_ADJUST), icon = {
-                    Icon(Icons.Default.Tune, null, Modifier.size(18.dp))
-                })
-            }
-        }
         Text(
             text = readyWhy(mix),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.titleSmall,
             color = NuvioTheme.colors.TextPrimary,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth(.62f)
+            modifier = Modifier.layoutId(HERO_REASON).fillMaxWidth(.44f)
         )
         if (tile.names.isNotEmpty()) {
             Text(
-                text = stringResource(
-                    if (mix.occasion != null) R.string.scout_premix_desc_occasion else R.string.scout_premix_desc,
-                    namesLine(tile.names)
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextPrimary,
+                text = stringResource(R.string.scout_premix_and_more, namesLine(tile.names)),
+                style = scoutReadingStyle(),
+                color = NuvioTheme.colors.TextSecondary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth(.5f)
+                modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(.44f)
             )
         }
-        Text(
-            text = when {
-                mix.occasion == null -> stringResource(R.string.scout_premix_meta_weekly)
-                mix.occasion.inSeason(LocalDate.now()) -> stringResource(R.string.scout_premix_meta_in_season)
-                else -> stringResource(R.string.scout_premix_meta_any_time)
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = NuvioTheme.colors.TextSecondary,
-            maxLines = 1
-        )
+        ScoutHeroActions {
+            ScoutCircle(stringResource(R.string.hero_play), { onPlay(mix.id) }, focus(READY_FOCUS_PLAY)) { ScoutCircleIcon(Icons.Default.PlayArrow) }
+            ScoutCircle(
+                label = stringResource(if (saved) R.string.scout_premix_saved else R.string.scout_mixes_save),
+                onClick = { onSave(mix.id) },
+                modifier = focus(READY_FOCUS_SAVE),
+                enabled = !saved
+            ) { ScoutCircleIcon(if (saved) Icons.Default.Check else Icons.Default.Add) }
+            mix.recipe?.let { recipe ->
+                ScoutCircle(stringResource(R.string.scout_premix_adjust), { onAdjust(recipe.encode()) }, focus(READY_FOCUS_ADJUST)) { ScoutCircleIcon(Icons.Default.Tune) }
+            }
+        }
     }
 }
 
-/** The line, tabs and tiles under the hero. */
-@OptIn(ExperimentalFoundationApi::class)
+/** The tab focus lands on coming down from the top row. */
+internal fun scoutReadyTabKey(state: ScoutReadyState): String = READY_TAB_PREFIX + state.tab.name
+
+/** The kinds of channel, with making your own at the end. */
 @Composable
-internal fun ColumnScope.ScoutReadyRows(
+internal fun ScoutReadyTabs(
     state: ScoutReadyState,
-    tileHeight: Dp,
     focus: (String) -> Modifier,
-    entry: (String) -> androidx.compose.ui.focus.FocusRequester,
+    entry: (String) -> FocusRequester,
     onTab: (ScoutReadyTab) -> Unit,
-    onFocusMix: (String) -> Unit,
-    onOpen: (String) -> Unit,
     onOwn: () -> Unit
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth().height(44.dp).padding(horizontal = ScoutFocusRoom),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-    ) {
-        Text(stringResource(R.string.scout_premix_pick), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
-        ScoutChip(stringResource(R.string.scout_premix_own), onClick = onOwn, modifier = focus(READY_FOCUS_OWN), icon = {
-            Icon(Icons.Default.Tune, null, Modifier.size(18.dp))
-        })
-    }
-    val tabs = ScoutReadyTab.entries.map { ScoutTabItem(READY_TAB_PREFIX + it.name, stringResource(it.labelRes), it == state.tab) }
+    val tabs = ScoutReadyTab.entries.map { ScoutTabItem(READY_TAB_PREFIX + it.name, stringResource(it.labelRes), it == state.tab) } +
+        ScoutTabItem(READY_FOCUS_OWN, stringResource(R.string.scout_premix_own), false, Icons.Default.Add)
     ScoutTabs(
         items = tabs,
         selected = entry(READY_TAB_PREFIX + state.tab.name),
         entry = { entry(it.key) },
         focus = focus,
         onFocused = { item -> ScoutReadyTab.entries.firstOrNull { READY_TAB_PREFIX + it.name == item.key }?.let(onTab) },
-        onClick = { }
+        onClick = { if (it.key == READY_FOCUS_OWN) onOwn() },
+        down = entry(READY_FOCUS_PLAY)
     )
-    CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
-        val list = key(state.tab) { rememberLazyListState() }
-        LazyRow(
-            state = list,
-            modifier = Modifier.fillMaxWidth().height(tileHeight + NuvioTheme.spacing.md).scoutRowBounds()
-                .then(state.tiles.firstOrNull()?.let { Modifier.focusRestorer(entry(READY_TILE_PREFIX + it.mix.id)) } ?: Modifier),
-            contentPadding = PaddingValues(horizontal = ScoutFocusRoom, vertical = NuvioTheme.spacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
-        ) {
+}
+
+@Composable
+internal fun ScoutReadyTiles(
+    state: ScoutReadyState,
+    tileHeight: Dp,
+    focus: (String) -> Modifier,
+    entry: (String) -> FocusRequester,
+    onFocusMix: (String) -> Unit,
+    onOpen: (String) -> Unit
+) {
+    key(state.tab) {
+        ScoutStrip(tileHeight, up = entry(READY_FOCUS_PLAY), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }) {
             items(state.tiles, key = { it.mix.id }) { tile ->
                 ScoutWideTile(
                     picture = tile.art,
                     title = readyMixName(tile.mix),
-                    line = readyTileLine(tile),
+                    line = null,
                     height = tileHeight,
                     onClick = { onOpen(tile.mix.id) },
                     onFocused = { onFocusMix(tile.mix.id) },
@@ -370,11 +321,11 @@ internal fun ColumnScope.ScoutReadyRows(
 }
 
 /**
- * Focus lands on the first tile when the page opens, as it does on the picks. Coming back from a mix or Mix your own it
+ * Focus lands on the first tile when the page opens, as it does on the picks. Coming back from a channel or from making one it
  * returns to what was pressed. Tries for a while, as the page may still be sliding in.
  */
 @Composable
-internal fun ScoutReadyFirstFocus(state: ScoutReadyState, last: String?, entry: (String) -> androidx.compose.ui.focus.FocusRequester) {
+internal fun ScoutReadyFirstFocus(state: ScoutReadyState, last: String?, entry: (String) -> FocusRequester) {
     val first = state.tiles.firstOrNull()?.mix?.id ?: return
     LaunchedEffect(Unit) {
         val back = last?.takeIf { it.startsWith(READY_PREFIX) }

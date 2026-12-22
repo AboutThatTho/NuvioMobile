@@ -2,39 +2,29 @@ package com.nuvio.tv.ui.screens.scout
 
 import android.content.Context
 import android.text.format.DateFormat
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.key
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.tv.material3.Icon
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.scout.ScoutCountryRow
 import com.nuvio.tv.core.scout.ScoutCountryShelfSource
@@ -42,14 +32,18 @@ import com.nuvio.tv.core.scout.ScoutCountryTitle
 import com.nuvio.tv.core.scout.ScoutPickDetail
 import com.nuvio.tv.core.scout.ScoutPicksFinder
 import com.nuvio.tv.core.scout.scoutBoxRegion
+import com.nuvio.tv.core.scout.scoutCountryChoices
 import com.nuvio.tv.core.scout.scoutCountryNextRows
 import com.nuvio.tv.core.scout.scoutRegionName
 import com.nuvio.tv.data.local.ScoutStore
-import com.nuvio.tv.ui.components.NuvioScrollDefaults
+import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -59,19 +53,21 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import javax.inject.Inject
 
 internal const val COUNTRY_PREFIX = "country_"
 private const val COUNTRY_TILE_PREFIX = "country_tile_"
 private const val COUNTRY_TAB_PREFIX = "country_tab_"
+private const val COUNTRY_FOCUS_CHANGE = "country_change"
+private val DIALOG_LIST_HEIGHT = 320.dp
 private const val COUNTRY_FOCUS_TRIES = 8
 private const val COUNTRY_HERO_SETTLE_MS = 250L
 
 data class ScoutCountryState(
     val country: String = "",
     val on: Boolean = false,
+    /** The country the Android TV is set to, which the page follows until another is chosen. */
+    val box: String? = null,
+    val loading: Boolean = true,
     val rows: Map<ScoutCountryRow, List<ScoutCountryTitle>> = emptyMap(),
     val tab: ScoutCountryRow = ScoutCountryRow.TOP,
     val focused: String? = null,
@@ -82,9 +78,6 @@ data class ScoutCountryState(
     val shownTab: ScoutCountryRow? get() = tab.takeIf { it in tabs } ?: tabs.firstOrNull()
     val titles: List<ScoutCountryTitle> get() = shownTab?.let { rows[it] }.orEmpty()
     val focusedTitle: ScoutCountryTitle? get() = titles.firstOrNull { it.pick.key == focused } ?: titles.firstOrNull()
-
-    /** The country gets its word only when the switch is on and at least one row has enough titles. */
-    val available: Boolean get() = on && country.isNotBlank() && tabs.isNotEmpty()
 }
 
 @HiltViewModel
@@ -92,9 +85,9 @@ class ScoutCountryViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val source: ScoutCountryShelfSource,
     private val finder: ScoutPicksFinder,
-    store: ScoutStore
+    private val store: ScoutStore
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ScoutCountryState(country = scoutBoxRegion().orEmpty()))
+    private val _state = MutableStateFlow(ScoutCountryState(box = scoutBoxRegion()))
     val state: StateFlow<ScoutCountryState> = _state.asStateFlow()
     private var family: Boolean? = null
     private var kids = false
@@ -103,11 +96,21 @@ class ScoutCountryViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            store.profile.map { it.settings.countryShelf }.distinctUntilChanged().collect { on ->
-                _state.update { it.copy(on = on) }
+            store.profile.map { it.settings.countryShelf to it.settings.shelfCountry }.distinctUntilChanged().collect { (on, chosen) ->
+                val country = chosen.ifBlank { _state.value.box.orEmpty() }
+                heroJob?.cancel()
+                _state.update {
+                    if (it.country == country) it.copy(on = on)
+                    else ScoutCountryState(country = country, on = on, box = it.box, details = it.details, logos = it.logos)
+                }
                 if (on) family?.let { load(it) }
             }
         }
+    }
+
+    /** Shows another country from now on; the box's own goes back to following the box. */
+    fun choose(country: String) {
+        viewModelScope.launch { store.update { it.copy(shelfCountry = if (country == _state.value.box) "" else country) } }
     }
 
     /** Family night or a profile with a rating limit; the first call starts the rows. */
@@ -125,9 +128,10 @@ class ScoutCountryViewModel @Inject constructor(
 
     private fun load(family: Boolean) {
         loadJob?.cancel()
+        _state.update { it.copy(loading = true) }
         loadJob = viewModelScope.launch {
             kids = family || com.nuvio.tv.core.scout.scoutLimit(context) != null
-            val country = scoutBoxRegion().orEmpty()
+            val country = _state.value.country
             val result = try {
                 source.shelf(country, kids)
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -135,10 +139,8 @@ class ScoutCountryViewModel @Inject constructor(
             } catch (e: Exception) {
                 null
             }
-            _state.update { now ->
-                val rows = scoutCountryNextRows(now.rows, now.country, result, country)
-                if (rows === now.rows) now else now.copy(country = country, rows = rows)
-            }
+            _state.update { now -> now.copy(rows = scoutCountryNextRows(now.rows, now.country, result, country), loading = false) }
+            _state.value.focusedTitle?.let { showHero(it, kids) }
         }
     }
 
@@ -208,73 +210,54 @@ internal fun scoutCountryWhy(row: ScoutCountryRow, title: ScoutCountryTitle, cou
     }
 }
 
+/** The country's lists, with choosing another country at the end. */
 @Composable
-@ReadOnlyComposable
-private fun scoutCountryTileLine(row: ScoutCountryRow, title: ScoutCountryTitle): String? {
-    if (row == ScoutCountryRow.CINEMA) scoutCountryDate(title.opened, "dMMM")?.let { return stringResource(R.string.scout_country_since, it) }
-    val type = stringResource(if (title.pick.tv) R.string.type_series else R.string.type_movie)
-    return listOfNotNull(type, title.pick.released?.take(4)).joinToString(" • ")
+internal fun ScoutCountryTabs(
+    state: ScoutCountryState,
+    focus: (String) -> Modifier,
+    entry: (String) -> FocusRequester,
+    onTab: (ScoutCountryRow) -> Unit,
+    onChange: () -> Unit
+) {
+    val shown = state.shownTab
+    ScoutTabs(
+        items = state.tabs.map { ScoutTabItem(COUNTRY_TAB_PREFIX + it.code, scoutCountryRowName(it, state.country), it == shown) } +
+            ScoutTabItem(COUNTRY_FOCUS_CHANGE, stringResource(R.string.scout_country_change), false, Icons.Default.Public),
+        selected = entry(scoutCountryTabKey(state)),
+        entry = { entry(it.key) },
+        focus = focus,
+        onFocused = { item -> ScoutCountryRow.entries.firstOrNull { COUNTRY_TAB_PREFIX + it.code == item.key }?.let(onTab) },
+        onClick = { if (it.key == COUNTRY_FOCUS_CHANGE) onChange() },
+        down = entry(SCOUT_FOCUS_PLAY)
+    )
 }
 
-/** The small line above the hero's logo: what kind of list the title comes from. */
-@Composable
-internal fun ScoutHeroKind(label: String, icon: ImageVector) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-        Icon(icon, null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(NuvioTheme.spacing.lg))
-        Text(label, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
+/** The tab focus lands on coming down from the top row. */
+internal fun scoutCountryTabKey(state: ScoutCountryState): String =
+    state.shownTab?.let { COUNTRY_TAB_PREFIX + it.code } ?: COUNTRY_FOCUS_CHANGE
 
-/** The country's name, its lists as tabs, and the tiles of the list in view. */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun ColumnScope.ScoutCountryRows(
+internal fun ScoutCountryTiles(
     state: ScoutCountryState,
     tileHeight: Dp,
     focus: (String) -> Modifier,
     entry: (String) -> FocusRequester,
-    onTab: (ScoutCountryRow) -> Unit,
     onFocusTitle: (ScoutCountryTitle) -> Unit,
     onOpen: (ScoutCountryTitle) -> Unit,
     onLongPress: (ScoutCountryTitle) -> Unit
 ) {
-    val shown = state.shownTab ?: return
-    Row(
-        modifier = Modifier.fillMaxWidth().height(ScoutLineHeight).padding(horizontal = ScoutFocusRoom),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(scoutCountryName(state.country), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
-    }
-    val tabs = state.tabs.map { ScoutTabItem(COUNTRY_TAB_PREFIX + it.code, scoutCountryRowName(it, state.country), it == shown) }
-    ScoutTabs(
-        items = tabs,
-        selected = entry(COUNTRY_TAB_PREFIX + shown.code),
-        entry = { entry(it.key) },
-        focus = focus,
-        onFocused = { item -> ScoutCountryRow.entries.firstOrNull { COUNTRY_TAB_PREFIX + it.code == item.key }?.let(onTab) },
-        onClick = { }
-    )
-    val seen = stringResource(R.string.episodes_cd_watched)
-    CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
-        val list = key(shown) { rememberLazyListState() }
-        LazyRow(
-            state = list,
-            modifier = Modifier.fillMaxWidth().height(tileHeight + NuvioTheme.spacing.md).scoutRowBounds()
-                .then(state.titles.firstOrNull()?.let { Modifier.focusRestorer(entry(COUNTRY_TILE_PREFIX + it.pick.key)) } ?: Modifier),
-            contentPadding = PaddingValues(horizontal = ScoutFocusRoom, vertical = NuvioTheme.spacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
-        ) {
+    key(state.country, state.shownTab) {
+        ScoutStrip(tileHeight, up = entry(SCOUT_FOCUS_PLAY), first = state.titles.firstOrNull()?.let { entry(COUNTRY_TILE_PREFIX + it.pick.key) }) {
             items(state.titles, key = { it.pick.key }) { title ->
-                ScoutWideTile(
-                    picture = title.pick.backdrop ?: title.pick.poster,
+                ScoutPosterTile(
+                    picture = title.pick.poster ?: title.pick.backdrop,
                     title = title.pick.name,
-                    line = scoutCountryTileLine(shown, title),
                     height = tileHeight,
                     onClick = { onOpen(title) },
                     onLongClick = { onLongPress(title) },
                     onFocused = { onFocusTitle(title) },
-                    badge = if (title.watched) seen else null,
                     rank = title.rank,
+                    watched = title.watched,
                     modifier = focus(COUNTRY_TILE_PREFIX + title.pick.key)
                 )
             }
@@ -282,17 +265,49 @@ internal fun ColumnScope.ScoutCountryRows(
     }
 }
 
-/** Focus lands on the first tile when the page opens; coming back from a title it returns to what was pressed. */
+/** Which country the page shows. */
+@Composable
+internal fun ScoutCountryDialog(country: String, box: String?, onChoose: (String) -> Unit, onDismiss: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    val choices = remember(box, locale) { scoutCountryChoices(box, locale) }
+    val start = choices.indexOf(country).coerceAtLeast(0)
+    val first = remember { FocusRequester() }
+    NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.scout_country_choose)) {
+        LazyColumn(
+            state = rememberLazyListState((start - 1).coerceAtLeast(0)),
+            modifier = Modifier.heightIn(max = DIALOG_LIST_HEIGHT),
+            contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+        ) {
+            itemsIndexed(choices, key = { _, code -> code }) { index, code ->
+                ScoutOptionRow(
+                    label = scoutCountryName(code),
+                    on = code == country,
+                    onClick = { onChoose(code) },
+                    note = if (code == box) stringResource(R.string.scout_country_this_tv) else null,
+                    modifier = if (index == start) Modifier.focusRequester(first) else Modifier
+                )
+            }
+        }
+    }
+    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+}
+
+/**
+ * Focus lands on the first tile when the page opens, or on Change Country when there is nothing to show; coming back
+ * from a title it returns to what was pressed.
+ */
 @Composable
 internal fun ScoutCountryFirstFocus(state: ScoutCountryState, last: String?, entry: (String) -> FocusRequester) {
-    val first = state.titles.firstOrNull()?.pick?.key ?: return
+    val first = state.titles.firstOrNull()?.pick?.key
+    if (first == null && state.loading) return
     LaunchedEffect(Unit) {
         val back = last?.takeIf { it.startsWith(COUNTRY_PREFIX) }
         if (back != null) repeat(COUNTRY_FOCUS_TRIES) {
             if (entry(back).requestFocusAfterFrames()) return@LaunchedEffect
         }
         repeat(COUNTRY_FOCUS_TRIES) {
-            if (entry(COUNTRY_TILE_PREFIX + first).requestFocusAfterFrames()) return@LaunchedEffect
+            if (entry(first?.let { COUNTRY_TILE_PREFIX + it } ?: COUNTRY_FOCUS_CHANGE).requestFocusAfterFrames()) return@LaunchedEffect
         }
     }
 }

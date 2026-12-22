@@ -224,7 +224,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ScoutProfileFiles.kt`: ScoutProfileFiles, scoutDeleteProfileFiles(), ScoutProfileFilesModule
 - `ScoutReadyMixBuilder.kt`: SCOUT_READY_SHOWS, SCOUT_READY_FEWEST, SCOUT_READY_TOO_FEW, SCOUT_READY_RULES, SCOUT_OCCASION_FEWEST, ScoutWidened, ScoutMixPreview, ScoutOccasionEpisode, suitsFamily(), scoutOccasionChoice(), +5
 - `ScoutReadyMixes.kt`: ScoutReadyTab, ScoutOccasion, scoutEaster(), ScoutReadyMix, ScoutReadyMixes, scoutReadyFresh(), scoutReadyWeekSeed()
-- `ScoutRegion.kt`: scoutBoxRegion(), scoutRegion(), scoutRegionName(), scoutCertification()
+- `ScoutRegion.kt`: scoutBoxRegion(), scoutRegion(), scoutRegionName(), scoutCertification(), scoutCountryChoices()
 - `ScoutSlices.kt`: ScoutSliceGroup, ScoutAwardTab, ScoutAwardChoice, ScoutAwardTabTitles, ScoutAwardLists, ScoutAwardTitles, SCOUT_PINNED_ART, SCOUT_AWARD_MIN_TITLES, SCOUT_LUNAR_NEW_YEAR, scoutLunarNewYear(), +11
 - `ScoutTaste.kt`: SCOUT_TASTE_TITLES, SCOUT_FACTS_VERSION, SCOUT_TASTE_MIN_TITLES, SCOUT_FAILED_RETRY_MS, SCOUT_FACTS_MAX_AGE_MS, ScoutTastePerson, ScoutTasteTitle, ScoutKeyword, ScoutTasteBar, ScoutTasteSummary, +11
 
@@ -605,7 +605,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
-- `HeroLanding.kt`: HeroPeek, LocalHeroPeek, HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
+- `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
 - `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons()
 - `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
@@ -772,20 +772,20 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/scout
 
-- `ScoutAddToMix.kt`: ScoutAddToMixViewModel, scoutMixPreview(), HideDialogWindowWhile(), ScoutAddToMixLine(), ScoutMixNameDialog()
-- `ScoutCountryPage.kt`: COUNTRY_PREFIX, ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutHeroKind(), ScoutCountryRows(), ScoutCountryFirstFocus()
-- `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroLogo(), scoutMetaLine(), scoutReasonLine()
+- `ScoutAddToMix.kt`: ScoutAddToMixViewModel, scoutMixPreview(), HideDialogWindowWhile(), ScoutAddToMixLine(), ScoutAddToMixDialog(), ScoutMixNameDialog()
+- `ScoutCountryPage.kt`: COUNTRY_PREFIX, ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutCountryTabs(), scoutCountryTabKey(), ScoutCountryTiles(), ScoutCountryDialog(), +1
+- `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroActions(), ScoutCircleIcon(), ScoutHeroKind(), SCOUT_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +4
 - `ScoutMixNavViewModel.kt`: ScoutMixNavViewModel
 - `ScoutMixOwnScreen.kt`: ScoutMixOwnState, ScoutMixOwnViewModel, scoutFamilyRecipe(), ScoutMixOwnScreen()
 - `ScoutMixScreen.kt`: ScoutMixScreen()
 - `ScoutMixViewModel.kt`: comingWithout(), mixQueueTiles(), ScoutMixUiState, ScoutMixViewModel
 - `ScoutNavViewModel.kt`: ScoutNavViewModel
-- `ScoutPageParts.kt`: SCOUT_BACKDROP_WIDTH, SCOUT_TILE_IMAGE_WIDTH, ScoutBackdrop(), ScoutWord(), ScoutTabItem, ScoutTabs(), showWhole(), ScoutWideTile(), ScoutOptionRow()
+- `ScoutPageParts.kt`: SCOUT_BACKDROP_WIDTH, SCOUT_TILE_IMAGE_WIDTH, ScoutBackdrop(), ScoutWord(), scoutCentredStyle(), scoutCardColors(), scoutCardBorder(), ScoutCircle(), ScoutTabItem, ScoutTabs(), +5
 - `ScoutPickerScreen.kt`: ScoutPickerScreen()
 - `ScoutPickerViewModel.kt`: ScoutPickerTile, ScoutPickerState, ScoutPickerViewModel
 - `ScoutPicksScreens.kt`: SCOUT_QUICK_START_COUNT, ScoutQuickState, ScoutQuickStartViewModel, ScoutQuickStartGate(), ScoutQuickStartScreen(), ScoutWordsState, ScoutWordsViewModel, ScoutWordsScreen()
-- `ScoutReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, ScoutReadyTileState, ScoutReadyState, ScoutReadyMixesViewModel, scoutDistinctArt(), scoutDistinctNames(), readyMixName(), ScoutReadyHero(), ScoutReadyRows(), +1
-- `ScoutScreen.kt`: ScoutLineHeight, ScoutFocusRoom, scoutReadingStyle(), scoutPanel(), ScoutScreen(), toPreview(), ScoutPageTitle(), scoutRowBounds(), ScoutQuestion(), ScoutChip()
+- `ScoutReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, ScoutReadyTileState, ScoutReadyState, ScoutReadyMixesViewModel, scoutDistinctArt(), scoutDistinctNames(), readyMixName(), ScoutReadyHero(), scoutReadyTabKey(), +3
+- `ScoutScreen.kt`: ScoutFocusRoom, scoutReadingStyle(), scoutPanel(), ScoutScreen(), ScoutTopRow(), toPreview(), ScoutPageTitle(), scoutRowBounds(), scoutRowExit(), ScoutQuestion(), +1
 - `ScoutScreenDialogs.kt`: ScoutWhoLabel, scoutWhoLabel(), ScoutLengthDialog(), ScoutWhoDialog()
 - `ScoutTasteScreen.kt`: SCOUT_ROW_TITLES, SCOUT_ROW_DIRECTORS, SCOUT_ROW_ACTORS, ScoutTasteHero(), ScoutTasteBottom(), ScoutTasteDialogs()
 - `ScoutTasteViewModel.kt`: TasteRowChoice, TasteRowSaver, saveTasteRow(), ScoutShapingTitle, scoutShapingTitles(), ScoutTasteState, ScoutTasteViewModel
@@ -1090,16 +1090,13 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NavSessionViewModelStoreTest.kt`: NavSessionViewModelStoreTest
 
-## app/src/test/java/com/nuvio/tv/ui/scout
-
-- `ScoutMenuIconTest.kt`: ScoutMenuIconTest
-
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `HeroCentredRowTest.kt`: HeroCentredRowTest
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingLayoutTest.kt`: HeroLandingLayoutTest
 - `HeroLandingTest.kt`: HeroLandingTest
@@ -1123,6 +1120,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ScoutKidsLeftoversTest.kt`: ScoutKidsLeftoversTest
 - `ScoutKidsMoodsTest.kt`: ScoutKidsMoodsTest
 - `ScoutMixViewModelTest.kt`: ScoutMixViewModelTest
+- `ScoutPagesTest.kt`: ScoutPagesTest
 - `ScoutPickerViewModelTest.kt`: ScoutPickerViewModelTest
 - `ScoutReadyTilesTest.kt`: ScoutReadyTilesTest
 - `ScoutRowTurnTest.kt`: ScoutRowTurnTest

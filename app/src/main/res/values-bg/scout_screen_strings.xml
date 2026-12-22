@@ -110,7 +110,6 @@
     <string name="scout_who_you">Ти</string>
     <string name="scout_family_suitable">Подходящо за всички</string>
     <string name="scout_for_you">За теб</string>
-    <string name="scout_details">Подробности</string>
     <string name="scout_taste_titles">Заглавия</string>
     <string name="scout_taste_shaping_short">Какво оформя предложенията ти</string>
     <string name="scout_mixes_coming_up">Предстои</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Трилър</string>
     <string name="scout_genre_war">Война</string>
     <string name="scout_genre_western">Уестърн</string>
-    <string name="scout_licence_icon_title">Икона на „Открийте“</string>
-    <string name="scout_licence_icon_body">От Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Оскар: победители</string>
     <string name="scout_award_oscar_nominees">Оскар: номинирани</string>
     <string name="scout_award_lion">Златен лъв</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s: в кината от %2$s.</string>
     <string name="scout_country_why_made_series">Сериал от тази държава (%1$s), сред най-популярните в момента.</string>
     <string name="scout_country_why_made_film">Филм от тази държава (%1$s), сред най-популярните в момента.</string>
-    <string name="scout_country_since">От %1$s</string>
     <string name="scout_country_setting">Показвай моята държава в „Открийте“</string>
     <string name="scout_country_setting_sub">Топ 10 за стрийминг, какво върви в кината и какво се снима в държавата, зададена на вашия Android TV</string>
     <string name="licenses_attributions_justwatch_body">Данни за наличност в стрийминг от JustWatch.</string>

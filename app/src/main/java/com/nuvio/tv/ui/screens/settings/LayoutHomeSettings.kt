@@ -81,6 +81,12 @@ internal fun LayoutHomeLayoutSection(
             checked = uiState.modernHeroLandingEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetModernHeroLandingEnabled(!uiState.modernHeroLandingEnabled)) }
         )
+        if (uiState.modernHeroLandingEnabled) SettingsToggleRow(
+            title = stringResource(R.string.layout_hero_landing_centred_row),
+            subtitle = stringResource(R.string.layout_hero_landing_centred_row_sub),
+            checked = uiState.heroLandingCentredRowEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetHeroLandingCentredRowEnabled(!uiState.heroLandingCentredRowEnabled)) }
+        )
         SettingsToggleRow(
             title = stringResource(R.string.layout_fullscreen_hero_backdrop),
             subtitle = stringResource(R.string.layout_fullscreen_hero_backdrop_sub),

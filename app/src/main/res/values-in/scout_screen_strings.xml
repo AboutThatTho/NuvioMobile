@@ -107,7 +107,6 @@
     <string name="scout_who_you">Kamu</string>
     <string name="scout_family_suitable">Cocok untuk semua</string>
     <string name="scout_for_you">Untukmu</string>
-    <string name="scout_details">Detail</string>
     <string name="scout_taste_titles">Judul</string>
     <string name="scout_taste_shaping_short">Yang membentuk saranmu</string>
     <string name="scout_mixes_coming_up">Berikutnya</string>
@@ -166,8 +165,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Perang</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Ikon “Penemuan”</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar: pemenang</string>
     <string name="scout_award_oscar_nominees">Oscar: nominasi</string>
     <string name="scout_award_lion">Golden Lion</string>
@@ -183,7 +180,6 @@
     <string name="scout_country_why_cinema">Di bioskop di %1$s sejak %2$s.</string>
     <string name="scout_country_why_made_series">Serial buatan %1$s, salah satu yang terpopuler saat ini.</string>
     <string name="scout_country_why_made_film">Film buatan %1$s, salah satu yang terpopuler saat ini.</string>
-    <string name="scout_country_since">Sejak %1$s</string>
     <string name="scout_country_setting">Tampilkan negara saya di “Penemuan”</string>
     <string name="scout_country_setting_sub">Top 10 untuk streaming, yang tayang di bioskop, dan yang dibuat di negara yang disetel di Android TV Anda</string>
     <string name="licenses_attributions_justwatch_body">Data ketersediaan streaming dari JustWatch.</string>

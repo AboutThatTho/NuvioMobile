@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mix</string>
     <string name="scout_premix_kind">Færdigt mix</string>
-    <string name="scout_premix_pick">Vælg et færdigt mix</string>
     <string name="scout_premix_own">Lav dit eget mix</string>
     <string name="scout_premix_save">Gem i mine mix</string>
     <string name="scout_premix_saved">Gemt i mine mix</string>
     <string name="scout_premix_adjust">Tilpas dette mix</string>
     <string name="scout_premix_and_more">%1$s og mere</string>
-    <string name="scout_premix_desc">%1$s og mere, valgt til dig. Et tilfældigt afsnit spiller, så et nyt.</string>
     <string name="scout_premix_desc_occasion">Afsnit af %1$s og mere i tilfældig rækkefølge.</string>
-    <string name="scout_premix_meta_weekly">Nyt hver mandag • Udelader serier, du er færdig med</string>
-    <string name="scout_premix_meta_in_season">I sæson nu • Højst 4 afsnit fra hver serie</string>
-    <string name="scout_premix_meta_any_time">Passer hele året • Højst 4 afsnit fra hver serie</string>
+    <string name="scout_premix_meta_weekly">Nyt hver mandag</string>
     <string name="scout_premix_in_season">I sæson nu</string>
     <string name="scout_premix_best_in">Bedst i %1$s</string>
     <string name="scout_premix_more">Flere mix</string>

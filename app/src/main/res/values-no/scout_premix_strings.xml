@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mikser</string>
     <string name="scout_premix_kind">Ferdig miks</string>
-    <string name="scout_premix_pick">Velg en ferdig miks</string>
     <string name="scout_premix_own">Lag din egen miks</string>
     <string name="scout_premix_save">Lagre i mine mikser</string>
     <string name="scout_premix_saved">Lagret i mine mikser</string>
     <string name="scout_premix_adjust">Juster denne miksen</string>
     <string name="scout_premix_and_more">%1$s og mer</string>
-    <string name="scout_premix_desc">%1$s og mer, valgt for deg. En tilfeldig episode spilles, så en ny.</string>
     <string name="scout_premix_desc_occasion">Episoder av %1$s og mer, i tilfeldig rekkefølge.</string>
-    <string name="scout_premix_meta_weekly">Nytt hver mandag • Utelater serier du har sett ferdig</string>
-    <string name="scout_premix_meta_in_season">I sesong nå • Maks 4 episoder fra hver serie</string>
-    <string name="scout_premix_meta_any_time">Passer hele året • Maks 4 episoder fra hver serie</string>
+    <string name="scout_premix_meta_weekly">Nytt hver mandag</string>
     <string name="scout_premix_in_season">I sesong nå</string>
     <string name="scout_premix_best_in">Best i %1$s</string>
     <string name="scout_premix_more">Flere mikser</string>
