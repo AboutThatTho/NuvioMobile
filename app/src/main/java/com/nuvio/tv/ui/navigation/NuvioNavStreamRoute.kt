@@ -221,6 +221,7 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                 streamSavedState[SOURCE_SELECTION_RESTORE_STATE_KEY] = false
             },
             onBackPress = onBackPress@{
+                com.nuvio.tv.livetv.lists.ListChannelSourcePage.cancel() // Fork: a list channel keeps its source
                 if (downloadMode) {
                     navController.popBackStack()
                     return@onBackPress
@@ -257,7 +258,13 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                     navController.popBackStack()
                 }
             },
-            onStreamSelected = { playbackInfo ->
+            onStreamSelected = onStreamSelected@{ playbackInfo ->
+                // Fork: chosen for a Live TV list channel (ListChannelSourcePage.kt): back to the channel, which plays it
+                if (com.nuvio.tv.livetv.lists.ListChannelSourcePage.take(playbackInfo.url, playbackInfo.headers)) {
+                    com.nuvio.tv.livetv.ui.LiveTvFullscreen.request()
+                    navController.popBackStack()
+                    return@onStreamSelected
+                }
                 val streamUrl = playbackInfo.url
                     ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
                 streamUrl?.let { url ->
@@ -302,7 +309,12 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                     )
                 }
             },
-            onAutoPlayResolved = { playbackInfo ->
+            onAutoPlayResolved = onAutoPlayResolved@{ playbackInfo ->
+                if (com.nuvio.tv.livetv.lists.ListChannelSourcePage.take(playbackInfo.url, playbackInfo.headers)) { // Fork: as above
+                    com.nuvio.tv.livetv.ui.LiveTvFullscreen.request()
+                    navController.popBackStack()
+                    return@onAutoPlayResolved
+                }
                 val autoPlayUrl = playbackInfo.url
                     ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
                 autoPlayUrl?.let { url ->
