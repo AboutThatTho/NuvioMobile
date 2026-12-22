@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.server
 
+import com.nuvio.tv.core.util.localizedContext
 import android.content.Context
 import android.content.res.Configuration
 import com.nuvio.tv.R
@@ -16,7 +17,7 @@ object AddonWebPage {
         val context = if (!tag.isNullOrEmpty()) {
             val config = Configuration(baseContext.resources.configuration)
             config.setLocale(Locale.forLanguageTag(tag))
-            baseContext.createConfigurationContext(config)
+            baseContext.localizedContext(config)
         } else baseContext
         fun jsString(resId: Int): String = context.getString(resId)
             .replace("\\", "\\\\")

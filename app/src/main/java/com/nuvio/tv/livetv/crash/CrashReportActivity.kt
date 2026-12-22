@@ -21,6 +21,7 @@ import android.widget.TextView
  * cope with a second copy of itself running, so opening it closed the app on some boxes.
  */
 class CrashReportActivity : Activity() {
+    override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
 
     private var server: ReportServer.Handle? = null
 

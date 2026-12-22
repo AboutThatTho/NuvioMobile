@@ -124,6 +124,9 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         }
     }
 
+    /** With the TV's language added (services and receivers share these). */
+    override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
+
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
         LibassWorkerPolicy.apply(base)
