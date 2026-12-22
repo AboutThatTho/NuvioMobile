@@ -186,4 +186,9 @@
     <string name="scout_country_setting">“डिस्कवर” में मेरा देश दिखाएं</string>
     <string name="scout_country_setting_sub">स्ट्रीम करने के लिए टॉप 10, सिनेमाघरों में क्या है और आपके Android TV पर सेट देश में क्या बनता है</string>
     <string name="licenses_attributions_justwatch_body">स्ट्रीमिंग उपलब्धता डेटा JustWatch से.</string>
+    <string name="scout_country_change">देश बदलें</string>
+    <string name="scout_country_choose">देश चुनें</string>
+    <string name="scout_country_this_tv">यह टीवी</string>
+    <string name="scout_country_empty">अभी %1$s के लिए दिखाने को कुछ नहीं है</string>
+    <string name="scout_country_empty_sub">बाद में फिर कोशिश करें या देश बदलें।</string>
 </resources>

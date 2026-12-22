@@ -293,4 +293,5 @@
     <string name="onetube_skip_prompt">"%1$s छोड़ें?"</string>
     <string name="onetube_press_ok">"OK दबाएँ"</string>
     <string name="onetube_quality_auto">"ऑटो"</string>
+    <string name="onetube_label_background_audio">बैकग्राउंड में ऑडियो चलाएँ</string>
 </resources>

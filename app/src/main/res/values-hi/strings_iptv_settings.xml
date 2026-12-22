@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">मुख्य बनाएँ</string>
     <string name="iptv_settings_detailed_guide_rows">विस्तृत पंक्तियाँ</string>
     <string name="iptv_settings_detailed_guide_rows_desc">फ़ीड नामों और चैनल नंबरों के ऊपर मुकाबले दिखाएँ। लंबे शीर्षक को स्क्रॉल करने के लिए उसे हाइलाइट करें।</string>
+    <string name="iptv_settings_modern_motion_smooth">स्मूद</string>
+    <string name="iptv_settings_modern_motion_light">हल्का</string>
+    <string name="iptv_settings_modern_motion_off">बंद</string>
+    <string name="iptv_settings_modern_full_bar">पूरी स्क्रीन की जानकारी पट्टी</string>
+    <string name="iptv_settings_modern_full_bar_summary">फ़ेड: तस्वीर के ऊपर धीरे से आता और जाता है। पैनल: गोल कोनों वाला पैनल। पूरी चौड़ाई: पूरी स्क्रीन पर पट्टी।</string>
+    <string name="iptv_settings_modern_bar_fade">फ़ेड</string>
+    <string name="iptv_settings_modern_bar_panel">पैनल</string>
+    <string name="iptv_settings_modern_bar_full">पूरी चौड़ाई</string>
+    <string name="iptv_settings_modern_flags">श्रेणियों पर देशों के झंडे</string>
+    <string name="iptv_settings_modern_flags_summary">जिस चैनल श्रेणी में देश का नाम है, उसके आगे झंडा दिखाएँ।</string>
+    <string name="iptv_settings_sports_only">केवल स्पोर्ट्स हब में</string>
+    <string name="iptv_settings_sports_only_value">केवल स्पोर्ट्स हब में: %1$s</string>
+    <string name="iptv_settings_sports_only_help">इन चैनलों को लाइव टीवी से छिपाएँ। स्पोर्ट्स हब अब भी इन्हें खोजकर चला सकता है।</string>
 </resources>
