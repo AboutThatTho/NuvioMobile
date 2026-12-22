@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scout_leave_out_languages">மொழிகளை விலக்கு</string>
+    <string name="scout_leave_out_languages_sub">நீங்கள் ஒருபோதும் பார்க்க விரும்பாத மொழிகள்</string>
+    <string name="scout_language_indian">இந்திய மொழிகள்</string>
+</resources>

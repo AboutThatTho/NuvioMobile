@@ -3448,4 +3448,9 @@
     <string name="setup_adb_network">நெட்வொர்க் பிழைத்திருத்தம் (பழைய டிவிகள், பல Fire TV)</string>
     <string name="live_tv_list_channels_desc">உங்கள் முகப்பு வரிசைகள், தொகுப்புக் கோப்புறைகள், நூலகப் பட்டியல்களிலிருந்து உருவான சேனல்கள்: நேரலை டிவி போல ஒன்றன் பின் ஒன்றாக இயக்கும்</string>
     <string name="discover_loading">ஏற்றப்படுகிறது...</string>
+    <string name="home_poster_dialog_subtitle">தலைப்புச் செயல்கள்</string>
+    <string name="trakt_unaired_hidden">மறைக்கப்பட்டது</string>
+    <string name="profile_pin_unlock_action">திற</string>
+    <string name="subtitle_on">இயக்கத்தில்</string>
+    <string name="livetv_guide_filter_unknown_help">மொழிக் குறி இல்லாத ஊட்டங்களைக் காட்ட சேனல் வடிகட்டிகளில் \'தெரியாத மொழிகளையும் சேர்\' என்பதை இயக்கவும்.</string>
 </resources>
