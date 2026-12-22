@@ -7,6 +7,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,13 +29,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.home.HomeQuickTiles
+import com.nuvio.tv.ui.screens.home.HomeTopBarOrder
 import com.nuvio.tv.ui.screens.home.HomeWeather
 import com.nuvio.tv.ui.screens.home.LauncherClockFormat
 import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
 import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
+import com.nuvio.tv.ui.screens.home.rememberHomeQuickTiles
+import com.nuvio.tv.ui.screens.home.rememberHomeTopBarOrder
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.launch
 
-/** Settings → Launcher → Quick Settings Bar: what shows on Home and in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
+/** Settings → Launcher → Quick Settings Bar: the order of Home's top bar, what shows on Home and in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
 @Composable
 internal fun LauncherClockWeatherSettings() {
     val context = LocalContext.current
@@ -46,6 +55,25 @@ internal fun LauncherClockWeatherSettings() {
     var notFound by remember { mutableStateOf(false) }
 
     val hidden = rememberHiddenClockSpots()
+    var ordering by remember { mutableStateOf(false) }
+    PageRow(
+        label = stringResource(R.string.launcher_settings_top_bar_order),
+        icon = Icons.Default.SwapHoriz,
+        description = stringResource(R.string.launcher_settings_top_bar_order_desc),
+        onClick = { ordering = true }
+    )
+    if (ordering) {
+        OrderEditor(
+            title = stringResource(R.string.launcher_settings_top_bar_order),
+            subtitle = stringResource(R.string.launcher_settings_top_bar_order_hint),
+            order = rememberHomeTopBarOrder(),
+            label = { stringResource(it.labelRes) },
+            isHidden = { it.hiddenBy in hidden },
+            onChange = { HomeTopBarOrder.set(context, it) },
+            onDone = { ordering = false }
+        )
+    }
+    HiddenTilesSettingsRow()
     // Off by default: Notifications keep their own button. On, the button goes and the gear panel lists them.
     SettingsToggleRow(
         title = stringResource(R.string.launcher_settings_notifications_in_gear),
@@ -157,5 +185,43 @@ internal fun LauncherClockWeatherSettings() {
             ),
             modifier = Modifier.fillMaxWidth().focusRequester(focus)
         )
+    }
+}
+
+/** The gear panel's tiles hidden with a held OK; selecting one shows it again. */
+@Composable
+private fun HiddenTilesSettingsRow() {
+    val context = LocalContext.current
+    val tiles = rememberHomeQuickTiles()
+    val hidden = tiles.order.filter { it in tiles.hidden }
+    var open by remember { mutableStateOf(false) }
+    PageRow(
+        label = stringResource(R.string.launcher_settings_hidden_tiles),
+        icon = Icons.Default.VisibilityOff,
+        description = stringResource(R.string.launcher_settings_hidden_tiles_desc),
+        value = if (hidden.isEmpty()) stringResource(R.string.hidden_apps_none) else hidden.size.toString(),
+        enabled = hidden.isNotEmpty() || open,
+        onClick = { open = true }
+    )
+    if (!open) return
+    if (hidden.isEmpty()) {
+        open = false
+        return
+    }
+    val first = remember { FocusRequester() }
+    LaunchedEffect(hidden.size) { first.tryRequestFocus() }
+    NuvioMenuDialog(
+        title = stringResource(R.string.launcher_settings_hidden_tiles),
+        subtitle = stringResource(R.string.launcher_settings_hidden_tiles_hint),
+        onDismiss = { open = false },
+        suppressFirstKeyUp = false
+    ) {
+        hidden.forEachIndexed { i, tile ->
+            NuvioMenuRow(
+                stringResource(tile.labelRes),
+                onClick = { HomeQuickTiles.setHidden(context, tile, false) },
+                modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
+            )
+        }
     }
 }

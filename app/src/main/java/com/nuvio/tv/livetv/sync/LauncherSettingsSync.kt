@@ -179,6 +179,8 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.core.apps.InstalledAppsRepository.settingsRestored.value++
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
         com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeTopBarOrder.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeQuickTiles.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)

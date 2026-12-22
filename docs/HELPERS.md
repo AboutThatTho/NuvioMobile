@@ -123,7 +123,6 @@ to change a line, change the KDoc.
   - `LauncherSetupState`
   - `rememberLauncherSetupState()`: Shared by Apps and Settings so canceled/suppressed role dialogs never become silent dead ends.
 - `LauncherSidebarProfile.kt`
-  - `LauncherRailProfileAvatar()`: Collapsed rail: the profile's picture above Home, so you can see whose Home it is without opening the sidebar.
   - `LauncherPillProfileAvatar()`: The floating pill shows this profile (its picture, or colour and initial) in place of the page's icon.
 - `LayoutPreviewAnimation.kt`
   - `ClassicLayoutPreview()`: Preview of the classic horizontal row layout: 3 rows, the middle one scrolling when animated.
