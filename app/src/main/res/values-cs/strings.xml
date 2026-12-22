@@ -3463,4 +3463,9 @@
     <string name="setup_adb_network">Ladění po síti (starší televize, mnoho zařízení Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanály vytvořené z řad domovské obrazovky, složek sbírek a seznamů v knihovně: přehrávají jeden titul za druhým jako živá televize</string>
     <string name="discover_loading">Načítání...</string>
+    <string name="home_poster_dialog_subtitle">Akce s titulem</string>
+    <string name="trakt_unaired_hidden">Skryto</string>
+    <string name="profile_pin_unlock_action">Odemknout</string>
+    <string name="subtitle_on">Zapnuto</string>
+    <string name="livetv_guide_filter_unknown_help">Zapněte ve filtrech kanálů Zahrnout neznámé jazyky, aby se zobrazily streamy bez označení jazyka.</string>
 </resources>

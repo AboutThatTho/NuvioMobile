@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d dní</string>
     <string name="mui_past_loading">Načítavajú sa minulé relácie…</string>
     <string name="mui_past_hint">OK: prehrať od začiatku · Podržte OK: nahrať alebo nájsť · ▲ / ▼ po dňoch</string>
+    <string name="mui_disp_artwork">Grafika v informačnom paneli</string>
+    <string name="mui_disp_artwork_note">Vypnite pre väčší náhľad</string>
 </resources>
