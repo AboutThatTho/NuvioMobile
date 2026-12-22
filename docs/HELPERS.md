@@ -530,6 +530,9 @@ to change a line, change the KDoc.
 - `JobSchedulerExt.kt`
   - `hasPendingJob()`
   - `scheduleSafely()`
+- `LanguagePacks.kt`
+  - `LanguagePacks`: The app's translations.
+  - `localizedContext()`: A context set to [configuration], with its language's translations.
 - `ReleaseInfoUtils.kt`
   - `isUnreleased()`
   - `filterReleasedItems()`
