@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.data
 
 import android.content.Context
 import android.util.Log
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import com.nuvio.tv.livetv.model.EpgAssignment
@@ -491,9 +492,10 @@ class LiveTvRepository @Inject constructor(
     @Volatile internal var liveGuideKeysCache: Triple<List<LiveChannel>, Set<String>, Set<String>>? = null
 
     // This is optional browsing prefetch; the full guide always remains in SQLite.
-    internal val guidePrefetchLimit = if (com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier) 128 else MAX_FULL_RANGE_CHANNELS
+    private val smallMemoryBox = PerformanceMode.smallBox || com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier
+    internal val guidePrefetchLimit = if (smallMemoryBox) 128 else MAX_FULL_RANGE_CHANNELS
     internal val guideRangeCache = GuideRangeCache(maxChannels = guidePrefetchLimit,
-        maxPrograms = if (com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier) 24_000 else 80_000)
+        maxPrograms = if (smallMemoryBox) 24_000 else 80_000)
     internal var browseRangeJob: kotlinx.coroutines.Job? = null
     internal data class GuideViewport(val keys: Set<String>, val window: GuideRangeCache.Window?)
     @Volatile internal var guideViewport = GuideViewport(emptySet(), null)

@@ -33,6 +33,7 @@ Read these before grepping; grep only inside the package they point to.
 | Colours of our screens | `ui/theme` (Nuvio's); named sets `livetv/sports/SportsDesign.kt` (`SportsLook`), `GuideColors` and backdrops in `livetv/ui/LiveTvComponents.kt`, `youtube/OneTubeColors.kt` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
 | Ship to Brock (Brock's newest version branch + his dev + your work branch, Claude only on conflict/failure, quick check, PR) | `.github/workflows/launcher-ship.yml`; `scripts/launcher_send_pr.sh`; quick check `scripts/launcher_quick_check.sh`, `launcher-quick-check.yml` |
+| Performance Mode, small boxes (2 GB or less), slow-frame check | `core/performance/PerformanceMode.kt` (`active`, `smallBox`, `unlessPerformanceMode`); setting `ui/screens/settings/PerformanceModeRow.kt`; short Home rows `ui/screens/home/HomeShortRows.kt`; picture decoding eased while scrolling `core/image/ScrollAwareDecodeLock.kt`; what it changes: `docs/PERFORMANCE.md` |
 | Startup speed of our code (install-time compile list) | `app/src/main/baselineProfiles/launcher-baseline-prof.txt` (the generated profiles leave the launcher out) |
 | Work paused while another app is in front | `core/launcher/LauncherInFront.kt` (hooked into Live TV's `BackgroundWork.awaitIdle`) |
 

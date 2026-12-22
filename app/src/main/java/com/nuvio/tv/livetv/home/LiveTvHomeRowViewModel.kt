@@ -105,6 +105,7 @@ class LiveTvHomeRowViewModel @Inject constructor(
                 repository.loadChannelsNow(rowChannels.replayCache.lastOrNull()?.first.orEmpty().take(200).map { it.key })
                 repository.ensureRange(_now.value - 3 * 3_600_000L, _now.value + 12 * 3_600_000L)
                 delay(30_000)
+                com.nuvio.tv.livetv.data.BackgroundWork.awaitRemoteStill()
             }
         }
         // The row's channels: their listings straight away, if they aren't loaded yet.

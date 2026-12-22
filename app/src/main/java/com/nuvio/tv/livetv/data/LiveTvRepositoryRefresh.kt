@@ -30,6 +30,7 @@ internal suspend fun LiveTvRepository.refreshInternal(
     ))
 }
 internal suspend fun LiveTvRepository.waitForUpdateWindow(automatic: Boolean) {
+    if (automatic) BackgroundWork.awaitRemoteStill(urgent = { manualQueued.value })
     if (!automatic || !(BackgroundWork.nuvioPlaying.value || BackgroundWork.liveHold.value) || manualQueued.value) return
     LIVE_REPORT.add("Update check waiting while a channel is playing full screen or Nuvio's player is open")
     kotlinx.coroutines.flow.combine(BackgroundWork.nuvioPlaying, BackgroundWork.liveHold, manualQueued) { playing, hold, manual -> (!playing && !hold) || manual }

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,7 +57,9 @@ import coil3.compose.AsyncImage
 import coil3.imageLoader
 import coil3.request.ImageRequest
 import com.nuvio.tv.R
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientSlide
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
@@ -95,7 +98,8 @@ internal fun HeroLandingSlides(
 ) {
     val context = LocalContext.current
     val slide = slides[index]
-    val light = remember { isLightHeroDevice(context) }
+    val performance by PerformanceMode.active.collectAsState()
+    val light = performance || PerformanceMode.smallBox || MemoryBudget.isLowRamTier
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     // Behind another page or another app nothing moves and nothing is fetched.
     val running = visible && lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
@@ -120,7 +124,7 @@ internal fun HeroLandingSlides(
         label = "heroLandingAccent" // theme-check: ok: animation debug label, not shown
     )
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        HeroLandingArt(slide = slide, visible = running, light = light, context = context, onAccent = { pictureColor = it })
+        HeroLandingArt(slide = slide, visible = running, light = light, moving = !performance, context = context, onAccent = { pictureColor = it })
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)

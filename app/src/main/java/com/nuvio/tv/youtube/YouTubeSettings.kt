@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import android.content.Context
+import com.nuvio.tv.core.performance.PerformanceMode
 import java.util.Locale
 
 /** Country codes are identifiers; don't let the device's language rules rewrite them. */
@@ -61,7 +62,7 @@ object YouTubeSettings {
 
     /** Off by default on low-memory TVs: a preview player per highlighted card slows browsing there. */
     fun videoPreviews(context: Context) =
-        prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier)
+        prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !(PerformanceMode.smallBox || com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier))
     fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
 
     /** The poster width (dp) nuTube's cards are sized from, or 0 to follow Home's Continue Watching row. */

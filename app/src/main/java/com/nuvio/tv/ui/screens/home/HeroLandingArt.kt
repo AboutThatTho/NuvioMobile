@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.home
 
-import android.app.ActivityManager
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -42,7 +41,6 @@ import com.nuvio.tv.ui.screens.ambient.AmbientSlide
 import com.nuvio.tv.ui.screens.ambient.applyAmbientMotion
 import com.nuvio.tv.ui.screens.ambient.nextAmbientMotion
 import com.nuvio.tv.ui.screens.detail.upgradeTmdbImageUrl
-import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -61,16 +59,6 @@ private const val DRIFT_TRAVEL_MS = 18_000L
 
 /** The drift moves a few pixels a second: every other frame is as smooth, for half the drawing. */
 private const val DRIFT_STEP_MS = 24L
-
-private const val TWO_GB_CLASS_MAX_BYTES = 2_300L * 1024 * 1024
-
-/** A box with 2 GB or less: smaller pictures, no glow, and nothing kept while the hero is away. */
-internal fun isLightHeroDevice(context: Context): Boolean {
-    if (MemoryBudget.isLowRamTier) return true
-    val info = ActivityManager.MemoryInfo()
-    (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.getMemoryInfo(info)
-    return info.totalMem in 1..TWO_GB_CLASS_MAX_BYTES
-}
 
 /** The one request for a slide's picture, so fetching it ahead and showing it share the same copy. */
 internal fun heroPictureRequest(context: Context, slide: AmbientSlide, light: Boolean): ImageRequest =
@@ -96,6 +84,8 @@ private class HeroPicture(val slideId: String, val image: ImageBitmap, val glow:
  * drift and fades only change layers, so nothing is measured, recomposed or drawn again for them.
  *
  * @param visible the hero is on screen. Hidden, nothing moves.
+ * @param light a small box or Performance Mode: smaller pictures, no glow, and nothing kept while the hero is away.
+ * @param moving pictures zoom and pan; off, they only crossfade.
  * @param onAccent the shown picture's colour, for the text over it; null when it has none.
  */
 @Composable
@@ -103,6 +93,7 @@ internal fun HeroLandingArt(
     slide: AmbientSlide,
     visible: Boolean,
     light: Boolean,
+    moving: Boolean,
     context: Context,
     onAccent: (Color?) -> Unit,
     modifier: Modifier = Modifier
@@ -139,8 +130,8 @@ internal fun HeroLandingArt(
                     picture.shown.animateTo(1f, tween(PICTURE_FADE_MS, easing = LinearEasing))
                     while (pictures.firstOrNull().let { it != null && it !== picture }) pictures.removeAt(0)
                 }
-                LaunchedEffect(picture, visible, smooth) {
-                    if (visible && smooth) driftHeroPicture(picture.drift.floatValue, { picture.drift.floatValue = it }) { smooth = false }
+                LaunchedEffect(picture, visible, smooth, moving) {
+                    if (visible && smooth && moving) driftHeroPicture(picture.drift.floatValue, { picture.drift.floatValue = it }) { smooth = false }
                 }
                 Image(
                     bitmap = picture.image,
