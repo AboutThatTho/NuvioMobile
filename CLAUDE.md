@@ -17,6 +17,7 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 - Delete code your change made unused. Don't leave old and new side by side.
 
 ## Hard rules
+- Code from another branch or app (a merge, a port) is restyled to our theme, menus and card sizes before it lands: `docs/THEME.md` sections 8 and 9.
 - This is a hard fork (`LAUNCHER_RULES.md` section 0). We don't merge upstream releases, so all code here is ours to change, upstream bugs included: fix them here. To take a fix from NuvioPlusIPTV (or Nuvio One for OneTube/Music), copy it over by hand and name its tag in the commit message.
 - A clean-up is in progress: `docs/CLEANUP_PLAN.md`. Work from it, and tick each item there in the same commit that finishes it.
 - Changes must work from a plain APK install (no ADB) and need nothing hosted in this repo.

@@ -81,8 +81,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
-- Upstream's own tab strips (Settings top bar, season tabs, profile editor) and Music's (Nuvio One) are theirs:
-  leave them as they are.
+- Upstream's own tab strips (Settings top bar, season tabs, profile editor) are theirs: leave them as they are.
+  Music's tabs stay only until its redesign is merged in; the new ones are `NuvioTab`s (section 9).
 
 ## 5. Text and phones
 
@@ -117,3 +117,38 @@ it screen by screen, then `python scripts/check_hardcoded.py --update` lowers th
 let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): mark the line
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.
 Run it before committing a UI change: `python scripts/check_hardcoded.py`.
+
+## 8. Cards and tiles: one size across the app
+
+A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,
+`posterCardWidthDp`, 126 by default). Never write a card's width or height into a screen.
+
+- **Posters:** the poster size setting, through `PosterCardStyle` (`ui/components/PosterCardDefaults.kt`).
+- **Wide cards** (Sports, Calendar, Live TV and the like): `rememberHomeWideCardSize()` (`livetv/ui/HomeCardSize.kt`), the
+  size of Home's: poster width x 1.24 x 1.34, 16:9.
+- **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): Continue Watching's thumbnail size, or
+  nuTube's own Card Size setting.
+- **Square covers** (Music): as tall as the wide cards. Music's own `MusicCardWidth` goes when its redesign is merged.
+- **App tiles:** the launcher's tile size and shape settings (`core/apps`).
+- Corners, the gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
+- On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.
+
+## 9. Bringing in someone else's code
+
+For a merge from another branch, a port from another app, or a pasted screen. What it does is kept; how it looks is
+ours. This includes a whole redesign (Music): keep its pages, order and features, drawn with our pieces.
+
+1. **List before merging:** what each change adds, changes or removes. The owner picks. A merge never removes a feature,
+   a setting, the phone layout or a translation without the owner saying so.
+2. **Restyle before it lands on our branch:**
+   - its theme, colours and fonts go: `NuvioTheme` only, with no second theme file or "new look" switch;
+   - hold-OK and options menus become `NuvioMenuDialog` and `NuvioMenuRow`, other pop-ups `NuvioDialog`;
+   - tabs and filter chips become `NuvioTab` and `NuvioSubTab`; settings use Nuvio's settings rows;
+   - cards take their size from section 8;
+   - it uses our helper where we have one (`docs/HELPERS.md`), and its copy is deleted.
+3. **Text** goes into string resources, in all the app's languages, with no duplicate names.
+4. **It works everywhere:** remote (section 4), phone by touch upright and sideways, and for Home rows all three layouts.
+5. **Checks:** `scripts/check_hardcoded.py` with the baseline not raised, `scripts/gen_map.py --check`, both flavors
+   build, all unit tests pass, and screenshots of each changed page beside one of ours.
+
+Something that can't follow a rule is the owner's decision: ask, and write the exception down here.
