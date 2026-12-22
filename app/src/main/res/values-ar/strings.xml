@@ -3471,4 +3471,9 @@
     <string name="setup_adb_network">تصحيح الأخطاء عبر الشبكة (أجهزة التلفاز الأقدم، وكثير من أجهزة Fire TV)</string>
     <string name="live_tv_list_channels_desc">قنوات من صفوف الرئيسية ومجلدات المجموعات وقوائم المكتبة: تشغّل عنوانًا تلو الآخر مثل البث المباشر</string>
     <string name="discover_loading">جارٍ التحميل…</string>
+    <string name="home_poster_dialog_subtitle">إجراءات العنوان</string>
+    <string name="trakt_unaired_hidden">مخفي</string>
+    <string name="profile_pin_unlock_action">إلغاء القفل</string>
+    <string name="subtitle_on">تشغيل</string>
+    <string name="livetv_guide_filter_unknown_help">فعّل «تضمين اللغات غير المعروفة» في مرشحات القنوات لعرض البث دون تسمية لغة.</string>
 </resources>

@@ -3456,4 +3456,9 @@
     <string name="setup_adb_network">Ağ üzerinden hata ayıklama (eski TV\'ler, birçok Fire TV)</string>
     <string name="live_tv_list_channels_desc">Ana Sayfa satırlarınızdan, koleksiyon klasörlerinden ve kitaplık listelerinden oluşturulan kanallar: canlı TV gibi yapımları arka arkaya oynatır</string>
     <string name="discover_loading">Yükleniyor...</string>
+    <string name="home_poster_dialog_subtitle">İçerik işlemleri</string>
+    <string name="trakt_unaired_hidden">Gizli</string>
+    <string name="profile_pin_unlock_action">Kilidi aç</string>
+    <string name="subtitle_on">Açık</string>
+    <string name="livetv_guide_filter_unknown_help">Dil etiketi olmayan yayınları görmek için kanal filtrelerinde Bilinmeyen dilleri dahil et\'i açın.</string>
 </resources>

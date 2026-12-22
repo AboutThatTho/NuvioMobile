@@ -3432,4 +3432,9 @@
     <string name="setup_adb_network">Отладка по сети (старые телевизоры, многие Fire TV)</string>
     <string name="live_tv_list_channels_desc">Каналы из рядов главной страницы, папок коллекций и списков библиотеки: показывают фильмы и серии подряд, как прямой эфир</string>
     <string name="discover_loading">Загрузка...</string>
+    <string name="home_poster_dialog_subtitle">Действия с названием</string>
+    <string name="trakt_unaired_hidden">Скрыто</string>
+    <string name="profile_pin_unlock_action">Разблокировать</string>
+    <string name="subtitle_on">Вкл.</string>
+    <string name="livetv_guide_filter_unknown_help">Включите «Показывать неизвестные языки» в фильтрах каналов, чтобы видеть потоки без метки языка.</string>
 </resources>

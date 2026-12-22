@@ -293,4 +293,5 @@
     <string name="onetube_skip_notice_sub">"رسالة قصيرة مثل \"تم تخطي: رعاية\""</string>
     <string name="onetube_needs_account">"يتطلب حسابًا مسجّل الدخول"</string>
     <string name="onetube_settings_in_use">"قيد الاستخدام"</string>
+    <string name="onetube_label_background_audio">تشغيل الصوت في الخلفية</string>
 </resources>
