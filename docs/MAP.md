@@ -1069,6 +1069,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `HeroCentredRowTest.kt`: HeroCentredRowTest
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingLayoutTest.kt`: HeroLandingLayoutTest
 - `HeroLandingTest.kt`: HeroLandingTest
@@ -1092,6 +1093,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ScoutKidsLeftoversTest.kt`: ScoutKidsLeftoversTest
 - `ScoutKidsMoodsTest.kt`: ScoutKidsMoodsTest
 - `ScoutMixViewModelTest.kt`: ScoutMixViewModelTest
+- `ScoutPagesTest.kt`: ScoutPagesTest
 - `ScoutPickerViewModelTest.kt`: ScoutPickerViewModelTest
 - `ScoutReadyTilesTest.kt`: ScoutReadyTilesTest
 - `ScoutRowTurnTest.kt`: ScoutRowTurnTest
@@ -1375,8 +1377,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
-- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +3
-- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +3
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +3
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
@@ -3317,8 +3317,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
-- `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
-- `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()

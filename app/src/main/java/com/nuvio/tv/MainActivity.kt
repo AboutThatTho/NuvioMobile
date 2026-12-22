@@ -166,7 +166,6 @@ import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
 import com.nuvio.tv.livetv.calendar.start
 import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
-import androidx.compose.material.icons.filled.Movie
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.mediaextras.rememberMediaAccess
 import androidx.compose.ui.layout.boundsInRoot
