@@ -684,14 +684,14 @@ class PlayerSettingsDataStore @Inject constructor(
                         size = prefs[subtitleSizeKey] ?: 100,
                         verticalOffset = prefs[subtitleVerticalOffsetKey] ?: 5,
                         bold = prefs[subtitleBoldKey] ?: false,
-                        textColor = prefs[subtitleTextColorKey] ?: Color.White.toArgb(),
+                        textColor = prefs[subtitleTextColorKey] ?: Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
                         backgroundColor = prefs[subtitleBackgroundColorKey] ?: Color.Transparent.toArgb(),
                         outlineEnabled = prefs[subtitleOutlineEnabledKey] ?: true,
-                        outlineColor = prefs[subtitleOutlineColorKey] ?: Color.Black.toArgb(),
+                        outlineColor = prefs[subtitleOutlineColorKey] ?: Color.Black.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
                         outlineWidth = (prefs[subtitleOutlineWidthKey] ?: SubtitleStyleSettings.OUTLINE_WIDTH_DEFAULT)
                             .coerceIn(SubtitleStyleSettings.OUTLINE_WIDTH_MIN, SubtitleStyleSettings.OUTLINE_WIDTH_MAX),
                         hdrStyleEnabled = prefs[subtitleHdrStyleEnabledKey] ?: false,
-                        hdrTextColor = prefs[subtitleHdrTextColorKey] ?: Color.White.toArgb(),
+                        hdrTextColor = prefs[subtitleHdrTextColorKey] ?: Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
                         hdrBrightness = prefs[subtitleHdrBrightnessKey] ?: SubtitleStyleSettings.HDR_BRIGHTNESS_DEFAULT,
                         hdrDimPlayerControls = prefs[subtitleHdrDimPlayerControlsKey] ?: false,
                         fontId = SubtitleFontStore.get(context).currentId(prefs[subtitleFontIdKey] ?: SubtitleFonts.DEFAULT),
@@ -798,10 +798,10 @@ class PlayerSettingsDataStore @Inject constructor(
                 size = prefs[assSubtitleSizeKey] ?: SubtitleStyleSettings.ASS_SIZE_DEFAULT,
                 verticalOffset = prefs[assSubtitleVerticalOffsetKey] ?: defaults.verticalOffset,
                 bold = prefs[assSubtitleBoldKey] ?: defaults.bold,
-                textColor = prefs[assSubtitleTextColorKey] ?: defaults.textColor,
+                textColor = prefs[assSubtitleTextColorKey] ?: defaults.textColor, // theme-check: ok (the user's subtitle colour, not the app's)
                 backgroundColor = prefs[assSubtitleBackgroundColorKey] ?: defaults.backgroundColor,
                 outlineEnabled = prefs[assSubtitleOutlineEnabledKey] ?: defaults.outlineEnabled,
-                outlineColor = prefs[assSubtitleOutlineColorKey] ?: defaults.outlineColor,
+                outlineColor = prefs[assSubtitleOutlineColorKey] ?: defaults.outlineColor, // theme-check: ok (the user's subtitle colour, not the app's)
                 outlineWidth = (prefs[assSubtitleOutlineWidthKey] ?: defaults.outlineWidth)
                     .coerceIn(SubtitleStyleSettings.OUTLINE_WIDTH_MIN, SubtitleStyleSettings.OUTLINE_WIDTH_MAX),
                 fontId = SubtitleFontStore.get(context).currentId(prefs[assSubtitleFontIdKey] ?: defaults.fontId),

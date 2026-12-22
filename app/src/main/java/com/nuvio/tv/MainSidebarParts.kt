@@ -80,6 +80,10 @@ internal fun navigateToDrawerRoute(
     }
     com.nuvio.tv.launcher.SettingsCategoryLaunch.leaveSettingsOpenedOverPage(navController)
     try {
+        // The page is already open, under one opened from it (Search from Live TV): back to it. Restoring it, as below,
+        // brought that other page straight back, so Live TV couldn't be reached from its own Search.
+        val home = navController.graph.startDestinationRoute
+        if (targetRoute != home && navController.popBackStack(targetRoute, inclusive = false)) return
         navController.navigate(targetRoute) {
             popUpTo(navController.graph.startDestinationId) {
                 saveState = true
@@ -87,10 +91,17 @@ internal fun navigateToDrawerRoute(
             launchSingleTop = true
             restoreState = true
         }
+        // Coming back from another page: not to a menu page that was left open over this one.
+        if (targetRoute != home && navController.currentDestination?.route in MENU_PAGES_OPENED_OVER_OTHERS - targetRoute) {
+            navController.popBackStack(targetRoute, inclusive = false)
+        }
     } catch (e: IllegalArgumentException) {
         Log.w("NuvioNavigation", "Route not found in nav graph: $targetRoute", e)
     }
 }
+
+/** Menu pages other pages open too: Live TV has a Search, a Recordings and a Settings button. */
+private val MENU_PAGES_OPENED_OVER_OTHERS = setOf(Screen.Search.route, Screen.Recordings.route, Screen.Settings.route)
 
 internal fun isBlockedContentKey(key: Key): Boolean {
     return key == Key.DirectionUp ||

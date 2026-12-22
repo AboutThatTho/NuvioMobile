@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -198,6 +199,7 @@ private fun ColorChannelSlider(
             Box(
                 Modifier
                     .fillMaxWidth()
+                    .mobileScrub(thin = true) { x -> onValueChange((x * maximum).roundToInt()) } // Phone: tap or slide along the bar
                     .height(8.dp)
                     .drawWithContent {
                         drawContent()

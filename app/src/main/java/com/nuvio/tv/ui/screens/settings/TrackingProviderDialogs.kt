@@ -336,7 +336,7 @@ internal fun TrackingDeviceAuthContent(
             if (phoneLink) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     SettingsDialogActionButton(
-                        text = "Open ${displayUrl?.takeIf { it.isNotBlank() } ?: providerName}",
+                        text = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.button_mapper_open_page, displayUrl?.takeIf { it.isNotBlank() } ?: providerName),
                         onClick = {
                             runCatching {
                                 linkContext.startActivity(

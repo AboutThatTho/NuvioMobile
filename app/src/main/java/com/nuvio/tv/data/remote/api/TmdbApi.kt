@@ -310,6 +310,13 @@ interface TmdbApi {
         @Query("api_key") apiKey: String
     ): Response<TmdbMovieNamesResponse>
 
+    /** A show's name and year with every other name it goes by, in one request. */
+    @GET("tv/{tv_id}?append_to_response=alternative_titles,translations")
+    suspend fun getTvNames(
+        @Path("tv_id") tvId: Int,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbTvNamesResponse>
+
     /** Shows whose names match [query]: other shows of a show's name. */
     @GET("search/tv")
     suspend fun searchTv(
@@ -344,6 +351,15 @@ data class TmdbMovieNamesResponse(
 )
 
 @JsonClass(generateAdapter = true)
+data class TmdbTvNamesResponse(
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "original_name") val originalName: String? = null,
+    @Json(name = "first_air_date") val firstAirDate: String? = null,
+    @Json(name = "alternative_titles") val alternativeTitles: TmdbAlternativeTitlesResponse? = null,
+    @Json(name = "translations") val translations: TmdbTranslationsResponse? = null
+)
+
+@JsonClass(generateAdapter = true)
 data class TmdbTranslationsResponse(
     @Json(name = "translations") val translations: List<TmdbTranslation>? = null
 )
@@ -355,7 +371,9 @@ data class TmdbTranslation(
 
 @JsonClass(generateAdapter = true)
 data class TmdbTranslationData(
-    @Json(name = "title") val title: String? = null
+    @Json(name = "title") val title: String? = null,
+    /** A show's translated name (movies have [title]). */
+    @Json(name = "name") val name: String? = null
 )
 
 @JsonClass(generateAdapter = true)

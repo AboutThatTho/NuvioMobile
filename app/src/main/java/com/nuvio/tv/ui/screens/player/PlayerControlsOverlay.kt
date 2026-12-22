@@ -58,6 +58,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.nuvio.tv.mobile.mobileRowScroll
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -358,15 +360,16 @@ internal fun PlayerControlsOverlay(
                 }
             }
 
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+            if (!com.nuvio.tv.youtube.LocalNuTubeUpright.current) Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             // OneTube: Down from its action row goes to the seek bar, or to Play on a live stream.
             val youtubeDown = if (isLivePlayback) playPauseFocusRequester else progressBarFocusRequester
+            val underVideo = com.nuvio.tv.youtube.LocalNuTubeUpright.current // Phone: the page under an upright video has these buttons
             // YouTube actions, above the seek bar.
             if (showYouTubeButton) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalControlLabelAbove provides true) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().mobileRowScroll(), // Phone: the buttons past the edge scroll into view
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -377,7 +380,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeNext?.let { next ->
                             ControlButton(Icons.Default.SkipNext, contentDescription = stringResource(R.string.onetube_label_next), onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
                         }
-                        onYouTubeChannel?.let { channel ->
+                        if (!underVideo) onYouTubeChannel?.let { channel ->
                             ControlButton(
                                 icon = Icons.Default.AccountCircle,
                                 avatarUrl = youtubeChannelImage,
@@ -388,7 +391,7 @@ internal fun PlayerControlsOverlay(
                                 downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
-                        onYouTubeLike?.let { like ->
+                        if (!underVideo) onYouTubeLike?.let { like ->
                             ControlButton(
                                 icon = Icons.Default.ThumbUp,
                                 contentDescription = if (youtubeLiked) stringResource(R.string.onetube_label_unlike) else stringResource(R.string.onetube_label_like),
@@ -399,7 +402,7 @@ internal fun PlayerControlsOverlay(
                                 contentColor = if (youtubeLiked) NuvioTheme.colors.Secondary else Color.White
                             )
                         }
-                        onYouTubeDislike?.let { dislike ->
+                        if (!underVideo) onYouTubeDislike?.let { dislike ->
                             ControlButton(
                                 icon = Icons.Default.ThumbDown,
                                 contentDescription = if (youtubeDisliked) stringResource(R.string.onetube_label_undislike) else stringResource(R.string.onetube_label_dislike),
@@ -409,7 +412,7 @@ internal fun PlayerControlsOverlay(
                                 contentColor = if (youtubeDisliked) NuvioTheme.colors.Secondary else Color.White
                             )
                         }
-                        onYouTubeComments?.let { comments ->
+                        if (!underVideo) onYouTubeComments?.let { comments ->
                             ControlButton(
                                 icon = Icons.Default.Forum,
                                 contentDescription = stringResource(R.string.onetube_label_comments),
@@ -418,7 +421,7 @@ internal fun PlayerControlsOverlay(
                                 onFocused = onResetHideTimer
                             )
                         }
-                        if (YouTubePageScrollUi.ENABLED) {
+                        if (!underVideo && YouTubePageScrollUi.ENABLED) {
                             ControlButton(
                                 Icons.Default.Explore, contentDescription = stringResource(R.string.onetube_label_related),
                                 onClick = onShowYouTubeRecommendations,
@@ -426,7 +429,7 @@ internal fun PlayerControlsOverlay(
                                 onFocused = onResetHideTimer
                             )
                         }
-                        onYouTubeSubscribe?.let { subscribe ->
+                        if (!underVideo) onYouTubeSubscribe?.let { subscribe ->
                             ControlButton(
                                 icon = if (youtubeSubscribed) Icons.Default.NotificationsActive else Icons.Default.PersonAdd,
                                 contentDescription = if (youtubeSubscribed) stringResource(R.string.onetube_label_subscribed) else stringResource(R.string.onetube_label_subscribe),
@@ -523,7 +526,7 @@ internal fun PlayerControlsOverlay(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+                Spacer(modifier = Modifier.height(if (underVideo) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg)) // Little room upright
             } else {
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
             }
@@ -536,6 +539,8 @@ internal fun PlayerControlsOverlay(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
+                    // Phone: with More open the buttons ran under the time and off the screen; they scroll instead
+                    modifier = Modifier.then(if (rememberIsPhoneDevice()) Modifier.weight(1f, fill = false) else Modifier).mobileRowScroll(),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -690,7 +695,7 @@ internal fun PlayerControlsOverlay(
                                 onDownKey = onHideControls,
                                 onFocused = onResetHideTimer
                             )
-                            if (showYouTubeButton) onYouTubeSavePlaylist?.let { savePlaylist ->
+                            if (showYouTubeButton && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) onYouTubeSavePlaylist?.let { savePlaylist ->
                                 ControlButton(
                                     icon = Icons.Default.PlaylistAdd,
                                     contentDescription = stringResource(R.string.onetube_save_to_playlist),

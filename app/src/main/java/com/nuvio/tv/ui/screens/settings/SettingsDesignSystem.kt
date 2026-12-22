@@ -151,7 +151,8 @@ internal fun settingsHeaderInset(): Dp = when (NuvioTheme.settingsUiStyle) {
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
 internal fun settingsRowShape(): RoundedCornerShape = when (NuvioTheme.settingsUiStyle) {
-    SettingsUiStyle.CLASSIC -> RoundedCornerShape(SettingsPillRadius)
+    // On a phone the rows are several lines tall, and a pill's ends cut into the text.
+    SettingsUiStyle.CLASSIC -> RoundedCornerShape(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) SettingsSecondaryCardRadius else SettingsPillRadius)
     SettingsUiStyle.ZEN -> SettingsZenRowShape
     SettingsUiStyle.HORIZON -> SettingsHorizonRowShape
 }
@@ -746,6 +747,9 @@ internal fun SettingsGroupCard(
     }
 }
 
+/** Room for the longest descriptions, which run longer still in other languages; three lines cut some off. */
+private const val SETTINGS_SUBTITLE_LINES = 8
+
 @Composable
 internal fun SettingsToggleRow(
     title: String,
@@ -760,6 +764,7 @@ internal fun SettingsToggleRow(
     expandSubtitleOnFocus: Boolean = false
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
+    var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
     Card(
@@ -785,7 +790,7 @@ internal fun SettingsToggleRow(
             },
         colors = settingsRowColors(),
         border = settingsRowBorder(contentAlpha),
-        shape = CardDefaults.shape(settingsRowShape()),
+        shape = CardDefaults.shape(if (tall || expandSubtitleOnFocus) settingsTallRowShape() else settingsRowShape()),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
@@ -824,8 +829,9 @@ internal fun SettingsToggleRow(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
-                        maxLines = if (expandSubtitleOnFocus && isFocused) 8 else 3,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = SETTINGS_SUBTITLE_LINES,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { tall = it.lineCount > 2 }
                     )
                 }
             }
@@ -856,6 +862,7 @@ internal fun SettingsActionRow(
     valueColor: Color = NuvioTheme.colors.TextSecondary
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
+    var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
     Card(
@@ -879,7 +886,7 @@ internal fun SettingsActionRow(
             },
         colors = settingsRowColors(),
         border = settingsRowBorder(contentAlpha),
-        shape = CardDefaults.shape(settingsRowShape()),
+        shape = CardDefaults.shape(if (tall) settingsTallRowShape() else settingsRowShape()),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
@@ -929,8 +936,9 @@ internal fun SettingsActionRow(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = SETTINGS_SUBTITLE_LINES,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { tall = it.lineCount > 2 }
                     )
                 }
             }
@@ -943,7 +951,7 @@ internal fun SettingsActionRow(
                     color = valueColor.copy(alpha = contentAlpha),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.widthIn(max = 260.dp)
+                    modifier = Modifier.widthIn(max = com.nuvio.tv.mobile.mobileDp(260.dp, 130.dp))
                 )
             }
 

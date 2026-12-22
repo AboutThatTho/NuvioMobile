@@ -213,7 +213,7 @@ internal fun ModernSidebarBlurPanel(
                                 .padding(vertical = 5.dp)
                                 .height(1.dp)
                                 .graphicsLayer { alpha = sidebarLabelAlpha }
-                                .background(Color.White.copy(alpha = 0.14f))
+                                .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f))
                         )
                     }
                     SidebarNavigationItem(
@@ -442,7 +442,7 @@ private fun SidebarNavigationItem(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .size(9.dp)
-                        .background(Color(0xFFE53935), CircleShape)
+                        .background(NuvioTheme.colors.Error, CircleShape)
                 )
             }
             // This app is playing (the dot fades in and out).

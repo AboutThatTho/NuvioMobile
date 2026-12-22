@@ -384,6 +384,7 @@ private fun DiscoverDropdownPicker(
                 ) {
                     Text(
                         text = value,
+                        modifier = Modifier.weight(1f, fill = false), // A long name leaves room for the arrow
                         style = MaterialTheme.typography.titleMedium.copy(
                             textDirection = value.contentTextDirection()
                         ),

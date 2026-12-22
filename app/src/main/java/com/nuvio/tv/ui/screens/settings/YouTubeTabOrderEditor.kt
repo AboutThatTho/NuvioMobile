@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.touchHint
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.YtTab
@@ -69,7 +71,7 @@ internal fun TabOrderEditor(
     NuvioDialog(
         onDismiss = onDone,
         title = stringResource(R.string.onetube_settings_change_the_order),
-        subtitle = stringResource(R.string.launcher_mx_tab_order_hint)
+        subtitle = stringResource(touchHint(R.string.launcher_mx_tab_order_hint, R.string.nutube_tab_order_hint_touch))
     ) {
         LazyColumn(
             state = listState,
@@ -111,6 +113,13 @@ internal fun TabOrderEditor(
                     Modifier
                         .fillMaxWidth()
                         .clip(shape)
+                        .mobileTap(onClick = { // Phone: tap a tab to pick it up, then the place it goes
+                            if (grabbed && index != selected) {
+                                onChange(order.toMutableList().also { it.add(index, it.removeAt(selected)) })
+                                grabbed = false
+                            } else grabbed = index != selected || !grabbed
+                            selected = index
+                        })
                         .background(
                             when {
                                 isGrabbed -> NuvioTheme.colors.Secondary

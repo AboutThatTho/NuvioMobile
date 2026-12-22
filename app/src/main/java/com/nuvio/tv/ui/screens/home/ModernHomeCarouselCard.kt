@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.animation.core.VectorConverter
+import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -421,7 +422,7 @@ internal fun ModernCarouselCard(
                     onClick()
                 }
             },
-            modifier = cardBaseModifier,
+            modifier = cardBaseModifier.mobileHold(onLongPress),
             shape = cardShape,
             containerColor = backgroundCardColor,
             focusedBorder = if (isMobileView) transparentFocusBorder else focusedBorder,

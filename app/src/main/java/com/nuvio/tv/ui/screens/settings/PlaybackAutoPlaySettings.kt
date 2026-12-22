@@ -91,7 +91,8 @@ internal fun PlaybackStreamSelectionSection(
         title = stringResource(R.string.best_match_title),
         subtitle = stringResource(R.string.best_match_sub),
         checked = settings.bestMatch,
-        onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } }
+        onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } },
+        expandSubtitleOnFocus = true
     )
 
     SettingsActionRow(

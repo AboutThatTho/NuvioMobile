@@ -38,7 +38,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
+import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave room for the bottom bar
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
@@ -167,13 +167,13 @@ fun NuvioNavHost(
 // keeps a constant width while navigating between root and non-root routes.
 private fun NavGraphBuilder.rootComposable(
     route: String,
-    withInset: Boolean = true,
+    withInset: () -> Boolean = { true },
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        val inset = if (withInset) LocalRootContentInset.current else 0.dp
+        val inset = if (withInset()) LocalRootContentInset.current else 0.dp
         Box(modifier = Modifier.padding(start = inset)) {
-            if (withInset) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
+            if (withInset()) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             content(backStackEntry)
         }
     }
@@ -230,10 +230,14 @@ private fun NavGraphBuilder.forkPageComposable(
 private fun PlaybackNavHost(
     navController: NavHostController,
     startDestination: String,
-    hideBuiltInHeaders: Boolean,
-    discoverIsRoot: Boolean
+    hideBuiltInHeadersNow: Boolean,
+    discoverIsRootNow: Boolean
 ) {
-    val playbackAvailability = LocalPlaybackAvailability.current
+    // Read by the pages as they draw. Taken as plain values, a change made the NavHost build every page again, which
+    // threw away what was open (turning a phone changes the first).
+    val hideBuiltInHeaders by androidx.compose.runtime.rememberUpdatedState(hideBuiltInHeadersNow)
+    val discoverIsRoot by androidx.compose.runtime.rememberUpdatedState(discoverIsRootNow)
+    val playbackAvailability by androidx.compose.runtime.rememberUpdatedState(LocalPlaybackAvailability.current)
     val context = LocalContext.current
 
     // Music follows the user only when they asked for it, and never plays over a
@@ -473,6 +477,9 @@ private fun PlaybackNavHost(
                 return true
             }
 
+            // "Play Straight from My Provider": a title last played from On Demand resumes that copy.
+            val resumeOnDemand = com.nuvio.tv.livetv.ondemand.rememberOnDemandResume(navController)
+
             // Get Live TV ready in the background, so the guide is there when opened.
             androidx.compose.runtime.LaunchedEffect(Unit) {
                 runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.start(context) }
@@ -614,23 +621,25 @@ private fun PlaybackNavHost(
                     if (playYouTubeContinueWatching(item, startFromBeginning = false)) {
                         return@onContinueWatchingClick
                     }
-                    if (!playbackAvailability.canStream(item)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
-                        return@onContinueWatchingClick
+                    resumeOnDemand(item, false) {
+                        if (!playbackAvailability.canStream(item)) {
+                            Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        } else {
+                            navController.navigate(createContinueWatchingRoute(item))
+                        }
                     }
-                    navController.navigate(createContinueWatchingRoute(item))
                 },
                 onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning@{ item ->
                     if (playYouTubeContinueWatching(item, startFromBeginning = true)) {
                         return@onContinueWatchingStartFromBeginning
                     }
-                    if (!playbackAvailability.canStream(item)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
-                        return@onContinueWatchingStartFromBeginning
+                    resumeOnDemand(item, true) {
+                        if (!playbackAvailability.canStream(item)) {
+                            Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        } else {
+                            navController.navigate(createContinueWatchingRoute(item, startFromBeginning = true))
+                        }
                     }
-                    navController.navigate(
-                        createContinueWatchingRoute(item, startFromBeginning = true)
-                    )
                 },
                 onContinueWatchingPlayManually = onContinueWatchingPlayManually@{ item ->
                     if (!playbackAvailability.canStream(item)) {
@@ -738,7 +747,7 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route, withInset = discoverIsRoot) {
+        rootComposable(Screen.Discover.route, withInset = { discoverIsRoot }) {
             DiscoverScreen(
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->

@@ -57,7 +57,8 @@ internal fun PlaybackSeekThumbnailSection() {
         subtitle = context.getString(R.string.iptv_thumbs_include_4k_desc),
         checked = s.include4k,
         enabled = s.enabled,
-        onToggle = { update { it.copy(include4k = !it.include4k) } }
+        onToggle = { update { it.copy(include4k = !it.include4k) } },
+        expandSubtitleOnFocus = true
     )
     SettingsActionRow(
         title = context.getString(R.string.iptv_thumbs_when_to_make),

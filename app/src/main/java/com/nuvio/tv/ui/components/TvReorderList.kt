@@ -58,6 +58,8 @@ import androidx.compose.ui.zIndex
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
+import com.nuvio.tv.mobile.mobileReorderDrag
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
@@ -591,7 +593,9 @@ fun <T> TvReorderList(
                             placeable.place(0, 0)
                         }
                     }
-                    .verticalScroll(scrollState)
+                    // Phone: with a row picked up, a finger moves the row, not the list
+                    .mobileReorderDrag(movingKey != null, step = { defaultRowHeightPx() + rowSpacingPx }) { performMove(it) }
+                    .verticalScroll(scrollState, enabled = movingKey == null || !rememberIsPhoneDevice())
                     .onPreviewKeyEvent { event ->
                         val native = event.nativeKeyEvent
                         if (movingKey == null && native.action == KeyEvent.ACTION_DOWN) {

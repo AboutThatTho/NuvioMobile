@@ -463,7 +463,7 @@ private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStar
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.weight(1f).height(1.dp).background(AuthSecondaryButtonBorder))
-            Text("or", color = AuthTextSecondary, fontSize = 14.sp)
+            Text(stringResource(R.string.auth_qr_or), color = AuthTextSecondary, fontSize = 14.sp)
             Box(Modifier.weight(1f).height(1.dp).background(AuthSecondaryButtonBorder))
         }
         val code = uiState.qrLoginUserCode
@@ -472,7 +472,7 @@ private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStar
                 Modifier.fillMaxWidth().height(56.dp).clip(outline).border(1.dp, AuthSecondaryButtonBorder, outline)
                     .clickable { onStart() },
                 contentAlignment = Alignment.Center
-            ) { Text("Sign In with Link", color = AuthTextPrimary, fontSize = 17.sp) }
+            ) { Text(stringResource(R.string.auth_qr_sign_in_link), color = AuthTextPrimary, fontSize = 17.sp) }
         } else {
             Box(Modifier.fillMaxWidth().height(64.dp).clip(outline).border(1.dp, AuthSecondaryButtonBorder, outline), contentAlignment = Alignment.Center) {
                 Text(code ?: "…", color = AuthTextPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 4.sp)
@@ -484,9 +484,9 @@ private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStar
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                     },
                 contentAlignment = Alignment.Center
-            ) { Text("Open nuvio.tv/link", color = Color.Black, fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
-            Text(if (uiState.isLoading) "Signing in…" else "Waiting for approval…", color = AuthTextSecondary, fontSize = 14.sp)
-            Text("Cancel", color = AuthTextPrimary, fontSize = 15.sp, modifier = Modifier.clickable { onCancel() }.padding(8.dp))
+            ) { Text(stringResource(R.string.button_mapper_open_page, "nuvio.tv/link"), color = Color.Black, fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
+            Text(if (uiState.isLoading) stringResource(R.string.servers_signing_in) else stringResource(R.string.debrid_device_auth_waiting), color = AuthTextSecondary, fontSize = 14.sp)
+            Text(stringResource(R.string.action_cancel), color = AuthTextPrimary, fontSize = 15.sp, modifier = Modifier.clickable { onCancel() }.padding(8.dp))
         }
     }
 }

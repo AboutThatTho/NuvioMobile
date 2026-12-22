@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.components
 
 import com.nuvio.tv.ui.util.tryRequestFocus
+import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.ui.screens.home.continueWatchingItemKey
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -670,6 +671,7 @@ fun ContinueWatchingCard(
         },
         modifier = modifier
             .width(cardWidth)
+            .mobileHold(onLongPress)
             .recompositionHighlighter()
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent

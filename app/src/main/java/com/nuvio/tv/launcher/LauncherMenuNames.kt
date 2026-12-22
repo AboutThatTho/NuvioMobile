@@ -1,5 +1,6 @@
 package com.nuvio.tv.launcher
 
+import com.nuvio.tv.livetv.ui.LiveLook
 import android.content.Context
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -26,7 +27,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -85,7 +85,7 @@ object LauncherMenuNames {
 fun MenuNameButton(id: String, pages: PinnedPages) {
     var editing by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
-    val colors = liveCellColors(focused, Color.White.copy(alpha = 0.08f))
+    val colors = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.08f))
     val shape = RoundedCornerShape(12.dp)
     Box(
         Modifier

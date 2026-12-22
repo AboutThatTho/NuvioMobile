@@ -251,7 +251,8 @@ fun SettingsScreen(
     // Settings kept from an earlier visit (the section last open) would win over the requested one for the first
     // frames: put the requested one in before anything is drawn.
     remember(launchCategory) { if (launchCategory != null) selectedCategory = launchCategory }
-    var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first
+    var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first, or the section it was sent to
+    remember(launchCategory) { if (launchCategory != null) mobileDetailOpen = true }
     // One per section for the screen's life: made again when a section appeared late (Watch Party, on the first
     // visit), a focus attempt still holding the old ones missed and the rail stepped on to the section below.
     val railFocusRequesters = remember { SettingsCategory.entries.associateWith { FocusRequester() } }
@@ -462,7 +463,7 @@ fun SettingsScreen(
             searchJump = null
             returnToSearch = false
             allowDetailAutofocus = true
-            selectedCategory = SettingsCategory.SHARING
+            selectedCategory = SettingsCategory.SHARING; mobileDetailOpen = true
             pendingContentFocusCategory = SettingsCategory.SHARING
             pendingContentFocusRequestId += 1L
         }
@@ -476,7 +477,7 @@ fun SettingsScreen(
             searchJump = null
             returnToSearch = false
             allowDetailAutofocus = true
-            selectedCategory = wanted
+            selectedCategory = wanted; mobileDetailOpen = true
             railFocusCategoryName = wanted.name
             launchHold = wanted
             pendingContentFocusCategory = wanted
@@ -492,7 +493,7 @@ fun SettingsScreen(
             searchJump = null
             returnToSearch = false
             allowDetailAutofocus = true
-            selectedCategory = SettingsCategory.VPN
+            selectedCategory = SettingsCategory.VPN; mobileDetailOpen = true
             pendingContentFocusCategory = SettingsCategory.VPN
             pendingContentFocusRequestId += 1L
         }

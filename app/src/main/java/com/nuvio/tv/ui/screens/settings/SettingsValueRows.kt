@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -87,6 +88,7 @@ internal fun SliderSettingsItem(
             val newValue = target.roundToInt().coerceIn(minValue, maxValue)
             if (newValue != value) onValueChange(newValue)
         },
+        touchStep = step,
         onDecrease = {
             val newValue = (value - step).coerceAtLeast(minValue)
             if (newValue != value) onValueChange(newValue)
@@ -154,6 +156,8 @@ private fun SliderSettingsItemLayout(
     sliderValue: Float,
     sliderRange: ClosedFloatingPointRange<Float>,
     onSliderProgressChange: (Float) -> Unit,
+    /** A finger moves the slider by this much at a time, like + and -. */
+    touchStep: Int = 1,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
     onFocused: () -> Unit,
@@ -266,6 +270,10 @@ private fun SliderSettingsItemLayout(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .mobileScrub(thin = true) { x -> // Phone: tap or slide along the bar
+                            val steps = (if (isRtl) 1f - x else x) * (sliderRange.endInclusive - sliderRange.start) / touchStep.coerceAtLeast(1)
+                            if (enabled) onSliderProgressChange(sliderRange.start + steps.roundToInt() * touchStep.coerceAtLeast(1))
+                        }
                         .height(NuvioTheme.spacing.sm)
                         .clip(RoundedCornerShape(NuvioTheme.radii.xs))
                         .background(NuvioTheme.colors.BackgroundElevated)

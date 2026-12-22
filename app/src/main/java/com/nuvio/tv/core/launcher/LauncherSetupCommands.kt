@@ -22,7 +22,7 @@ object LauncherSetupCommands {
         fun adbAll(shell: List<String>) = shell.joinToString("\n") { adb(it) }
         return listOf(
             SetupSection(
-                title = "Connect ADB to this TV",
+                title = "Connect ADB to this TV", // theme-check: ok (the ADB command page stays in English)
                 intro = "Use the pairing address and code from Developer options → Wireless debugging → Pair device with pairing code, then connect with the address on the main Wireless debugging screen (its port is different). Replace PORT below with that connection port.",
                 commands = listOf(
                     SetupCommand("Wireless debugging (Android 11 and newer)", "", "adb pair $ip:PAIRING_PORT\nadb connect $target"),
@@ -30,7 +30,7 @@ object LauncherSetupCommands {
                 )
             ),
             SetupSection(
-                title = "Make this app the Home app",
+                title = "Make this app the Home app", // theme-check: ok (the ADB command page stays in English)
                 intro = "One command; the stock launcher is untouched, so it is easy to undo.",
                 commands = listOf(
                     SetupCommand("Set this app as the Home app", "", adb(DeviceCommands.setHome(component))),
@@ -43,7 +43,7 @@ object LauncherSetupCommands {
                 )
             ),
             SetupSection(
-                title = "Keep the app running in the background",
+                title = "Keep the app running in the background", // theme-check: ok (the ADB command page stays in English)
                 intro = "Stops Android limiting this app while the TV is idle, so scheduled recordings, guide and playlist updates and Drive sync run on time. Uses a little more power. Android may reset the standby setting after a restart; run it again if recordings stop firing.",
                 commands = listOf(
                     SetupCommand("Keep this app running", "Four commands: standby bucket, the two background app-ops, and the Doze exemption.", adbAll(DeviceCommands.keepRunning(component.substringBefore('/')))),
@@ -52,7 +52,7 @@ object LauncherSetupCommands {
                 )
             ),
             SetupSection(
-                title = "Optional: turn off the stock launcher (Google TV, Shield)",
+                title = "Optional: turn off the stock launcher (Google TV, Shield)", // theme-check: ok (the ADB command page stays in English)
                 intro = "Only if the TV keeps going back to its own launcher after the Home button override is on. This is FLauncher's method, and it is reversible.",
                 warning = "Most people should leave the TV's own launcher on: if it is on and the Home button override ever switches off, Home just opens Google TV. With it turned off or uninstalled, nothing else shows Home, so a lost override means a black screen or a loop on a recovery screen. Run the permission command below first: it lets this app switch its own Home button override back on after every restart. The remote's YouTube button also stops working (a button-remapping app such as Button Mapper, flar2.homebutton, can map it again). Only use this if the Home button override does not work. The re-enable command below undoes it.",
                 commands = listOf(

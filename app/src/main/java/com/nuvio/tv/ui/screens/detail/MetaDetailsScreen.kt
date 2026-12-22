@@ -454,6 +454,7 @@ fun MetaDetailsScreen(
                             contentScale = ContentScale.Crop,
                             alignment = Alignment.TopEnd
                         )
+                        com.nuvio.tv.mobile.MobileDetailLoadingShade()
                     } else if (loadingTrailerUrl != null) {
                         Box(
                             modifier = Modifier

@@ -127,13 +127,13 @@ data class SubtitleStyleSettings(
     val size: Int = 120, // Percentage (50-200)
     val verticalOffset: Int = 5, // Percentage from bottom (-20 to 50)
     val bold: Boolean = false,
-    val textColor: Int = Color.White.toArgb(),
+    val textColor: Int = Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
     val backgroundColor: Int = Color.Transparent.toArgb(),
     val outlineEnabled: Boolean = true,
-    val outlineColor: Int = Color.Black.toArgb(),
+    val outlineColor: Int = Color.Black.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
     val outlineWidth: Int = OUTLINE_WIDTH_DEFAULT, // 1-5
     val hdrStyleEnabled: Boolean = false,
-    val hdrTextColor: Int = Color.White.toArgb(),
+    val hdrTextColor: Int = Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
     val hdrBrightness: Int = HDR_BRIGHTNESS_DEFAULT, // 0-100, see hdrBrightnessFactor
     val hdrDimPlayerControls: Boolean = false,
     val fontId: String = SubtitleFonts.DEFAULT,

@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
+import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.core.util.formatRuntimeMinutes
 import android.view.KeyEvent as AndroidKeyEvent
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -271,6 +272,7 @@ internal fun EpisodeCard(
         },
         modifier = Modifier
             .width(cardMetrics.cardWidth)
+            .mobileHold(onLongPress)
             .focusRequester(focusRequester)
             .onFocusChanged {
                 isFocused = it.isFocused

@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.audio.SevenBandEqualizerSettings
+import com.nuvio.tv.mobile.mobileScrub
+import kotlin.math.roundToInt
 
 /** TV-remote-friendly graphic EQ faders; Up/Down changes a band in 1 dB steps. */
 @Composable
@@ -109,6 +111,7 @@ internal fun SevenBandEqualizerFaders(
                         .fillMaxWidth()
                         .height(trackHeight)
                         .padding(vertical = 8.dp)
+                        .mobileScrub(vertical = true) { y -> onBandChange(index, (y * 24f).roundToInt() - 12) } // Phone: slide a band
                 ) {
                     val thumbHeight = 20.dp
                     val progress = (gain + 12) / 24f

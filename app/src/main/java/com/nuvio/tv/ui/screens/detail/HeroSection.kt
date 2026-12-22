@@ -328,7 +328,7 @@ fun HeroContentSection(
                         onDownloadMovie?.let {
                             ActionIconButton(
                                 icon = Icons.Default.GetApp,
-                                contentDescription = "Download movie",
+                                contentDescription = stringResource(R.string.home_action_download_movie),
                                 onClick = it,
                                 onFocused = onHeroActionFocused
                             )
@@ -352,7 +352,7 @@ fun HeroContentSection(
                             ActionIconButton(
                                 icon = if (bell.on) Icons.Default.NotificationsActive
                                 else Icons.Default.NotificationsNone,
-                                contentDescription = if (bell.on) "Turn off the bell" else "Ring the bell: new episodes on Home and in your Calendar",
+                                contentDescription = if (bell.on) stringResource(R.string.iptv_calendar_menu_bell_off) else stringResource(R.string.detail_ring_bell_long),
                                 onClick = bell.toggle,
                                 selected = bell.on,
                                 selectedContainerColor = Color.White,

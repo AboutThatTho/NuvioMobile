@@ -903,8 +903,8 @@ fun SearchScreen(
                         liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() && onDemandResults.searching -> {
                         item {
                             EmptyScreenState(
-                                title = "Still searching…",
-                                subtitle = "Looking through your On Demand movies and series",
+                                title = stringResource(R.string.search_still_searching),
+                                subtitle = stringResource(R.string.search_looking_on_demand),
                                 icon = Icons.Default.Search
                             )
                         }

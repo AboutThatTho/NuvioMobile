@@ -71,7 +71,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.Text
-import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.components.LauncherPillProfileAvatar
 import com.nuvio.tv.ui.theme.NuvioComponents
@@ -450,7 +449,7 @@ internal fun ModernSidebarScaffold(
                     pendingSidebarFocusRequest = true
                 }
             ) {
-                NuvioNavHost(
+                com.nuvio.tv.mobile.AppPages( // NuvioNavHost, kept when a phone turns
                     navController = navController,
                     startDestination = startDestination,
                     hideBuiltInHeaders = hideBuiltInHeaders
@@ -609,6 +608,8 @@ internal fun ModernSidebarScaffold(
                 // The profile picture only floats over Home: on other pages it sat on top of the page's title.
                 (!pillShowsProfile || selectedDrawerRoute == Screen.Home.route)
             ) {
+                // On a sideways phone the picture touched the title: closer to the edge there
+                val pillStart = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
                 CollapsedSidebarPill(
                     profileName = if (pillShowsProfile) activeProfileName else null,
                     profileColorHex = activeProfileColorHex,
@@ -624,7 +625,7 @@ internal fun ModernSidebarScaffold(
                         .align(Alignment.TopStart)
                         .offset {
                             IntOffset(
-                                (NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs).roundToPx(),
+                                pillStart.roundToPx(),
                                 (NuvioTheme.spacing.lg + sidebarDeflateOffsetY).roundToPx()
                             )
                         }

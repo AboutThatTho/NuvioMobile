@@ -333,6 +333,8 @@ internal fun ControlButton(
             contentColor = contentColor,
             focusedContentColor = Color.Black
         ),
+        // Phone: no growing under the highlight; the row scrolls there, and cut the bigger button off at its edge.
+        scale = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) IconButtonDefaults.scale(focusedScale = 1f) else IconButtonDefaults.scale(),
         shape = IconButtonDefaults.shape(shape = CircleShape)
     ) {
         if (avatarUrl != null) {
@@ -356,7 +358,7 @@ internal fun ControlButton(
             )
         }
     }
-    if (isFocused && contentDescription.isNotBlank()) {
+    if (isFocused && contentDescription.isNotBlank() && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) { // No room in the small upright video
         val labelGap = NuvioTheme.spacing.xs
         val buttonHeight = NuvioTheme.spacing.xxxl
         val labelAbove = LocalControlLabelAbove.current

@@ -16,6 +16,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,6 +25,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
 import com.nuvio.tv.core.network.NetworkResult
@@ -77,7 +79,7 @@ internal fun SourceLineRow(line: SourceLine) {
         }
         Spacer(Modifier.width(8.dp))
         Text(
-            text = if (line.searching) "Finding the best source…" else line.text,
+            text = if (line.searching) stringResource(R.string.detail_finding_best_source) else line.text,
             color = Color.White.copy(alpha = if (line.searching) 0.6f else 0.85f),
             fontSize = 14.sp,
             maxLines = 1,

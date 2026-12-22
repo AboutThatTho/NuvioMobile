@@ -258,6 +258,7 @@ internal fun ModernRowSection(
 
         val firstItemKey = row.items.list.firstOrNull()?.key
         LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // A row that was at its start stays there when items are added in front
+        if (row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY) com.nuvio.tv.mobile.MobileRowShowsNewFirst(row.key, rowListState, firstItemKey)
 
         // When placeholder items are replaced by real data and this row
         // is the active row, re-request focus on the first real item.
