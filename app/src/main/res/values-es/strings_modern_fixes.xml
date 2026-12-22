@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d días</string>
     <string name="mui_past_loading">Cargando programas anteriores…</string>
     <string name="mui_past_hint">OK: reproducir desde el inicio · Mantén OK: grabar o buscar · ▲ / ▼ por los días</string>
+    <string name="mui_disp_artwork">Imagen del panel de información</string>
+    <string name="mui_disp_artwork_note">Desactívalo para una vista previa más grande</string>
 </resources>

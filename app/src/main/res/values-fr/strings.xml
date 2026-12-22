@@ -3310,4 +3310,9 @@
     <string name="setup_adb_network">Débogage réseau (anciens téléviseurs, nombreux Fire TV)</string>
     <string name="live_tv_list_channels_desc">Des chaînes créées à partir de vos rangées d\'accueil, dossiers de collections et listes de la bibliothèque : elles diffusent un titre après l\'autre, comme la TV en direct</string>
     <string name="discover_loading">Chargement…</string>
+    <string name="home_poster_dialog_subtitle">Actions sur le titre</string>
+    <string name="trakt_unaired_hidden">Masqué</string>
+    <string name="profile_pin_unlock_action">Déverrouiller</string>
+    <string name="subtitle_on">Activé</string>
+    <string name="livetv_guide_filter_unknown_help">Activez « Inclure les langues inconnues » dans les filtres de chaînes pour afficher les flux sans langue indiquée.</string>
 </resources>
