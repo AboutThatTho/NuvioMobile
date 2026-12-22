@@ -531,7 +531,7 @@ Rows, rail and chips of the settings screens. 19 in 6 files.
 
 ## Page paint
 
-What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 31 in 28 files.
+What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 32 in 29 files.
 
 - `livetv/calendar/`
   - `MuiCalendar.kt`
@@ -546,6 +546,8 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
   - `RecordingsScreen.kt`
 - `livetv/sports/`
   - `SportsPicker.kt`
+- `mediaextras/`
+  - `MediaLayout.kt`
 - `mobile/`
   - `MobileSettingsList.kt`
 - `ui/screens/addon/`
