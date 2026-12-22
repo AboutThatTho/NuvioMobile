@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">முழுத்திரை ஹீரோ பின்னணி (நவீன அமைப்பு வடிவம்)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">பார்த்த மிகத் தொலைவான அத்தியாயத்திலிருந்து அடுத்து</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">உள்ளமைக்கப்பட்டதை விட ஆடான் விவரங்களுக்கு முன்னுரிமை</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">சீரற்ற அத்தியாயம் பொத்தான்</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">தேடலில் கண்டறிதல்</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">அடுத்ததில் ஒளிபரப்பாகாத அத்தியாயங்களைக் காட்டவும்</string>

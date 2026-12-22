@@ -119,6 +119,7 @@ to change a line, change the KDoc.
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
   - `LauncherLogo()`: The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
+  - `launcherLogoPng()`: [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
   - `rememberLauncherSetupState()`: Shared by Apps and Settings so canceled/suppressed role dialogs never become silent dead ends.
@@ -240,7 +241,7 @@ to change a line, change the KDoc.
   - `LocalStartupLoadingState`
   - `LocalStartupSplashEnabled`
 - `StartupSplashScreen.kt`
-  - `StartupSplashScreen()`: The loading screen between the profile picker and Home: the picker's own background and logo, in the same places, so picking a profile reads as the profiles...
+  - `StartupSplashScreen()`: The loading screen between the profile picker and Home, a fade-through as in NuvioTV: over the picker's own background the profiles fade away, the logo comes...
 - `StreamBadgeChips.kt`
   - `StreamBadgeChips()`
   - `StreamImportedBadgeChip()`

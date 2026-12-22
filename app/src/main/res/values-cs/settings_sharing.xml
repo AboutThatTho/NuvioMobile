@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Pozadí hero sekce na celou obrazovku (moderní rozvržení)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Další od nejvzdálenější sledované epizody</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Upřednostnit detaily z doplňku před vestavěnými</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Tlačítko náhodné epizody</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Objevovat v hledání</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Zobrazit nevysílané epizody v Další</string>

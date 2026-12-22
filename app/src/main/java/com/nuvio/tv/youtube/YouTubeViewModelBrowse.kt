@@ -170,6 +170,19 @@ private fun YouTubeViewModel.searchAll(query: String): Feed {
         YtRow(text(section.title), items, group, group.nextPageKey != null)
     })
 }
+/** The app-wide search's nuTube part: a row of videos for [query], or a row for every kind. Empty when YouTube doesn't answer. */
+internal suspend fun YouTubeViewModel.searchRows(query: String, everyKind: Boolean): List<YtRow> = withContext(Dispatchers.IO) {
+    refreshHidden()
+    runCatching {
+        if (everyKind) (searchAll(query) as? Feed.Rows)?.rows.orEmpty()
+        else rowOf(YtSearchFilter.VIDEOS, content.getSearchObserve(query, SearchOptions.TYPE_VIDEO).blockingFirst())
+    }.onFailure { Log.w(TAG, "search failed", it) }.getOrDefault(emptyList())
+}
+private fun YouTubeViewModel.rowOf(kind: YtSearchFilter, groups: List<MediaGroup>?): List<YtRow> {
+    val group = groups.orEmpty().firstOrNull { !it.mediaItems.isNullOrEmpty() } ?: return emptyList()
+    val items = toItems(group).ifEmpty { return emptyList() }
+    return listOf(YtRow(text(kind.labelRes), items, group, group.nextPageKey != null))
+}
 /**
  * Subscriptions, laid out like YouTube's: the newest-first list from the engine, plus the "Most relevant" row, your
  * channels' Shorts and the channel list, which the engine leaves out ([SubscriptionsPage] reads them from the same

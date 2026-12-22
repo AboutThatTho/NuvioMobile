@@ -49,6 +49,7 @@ private fun PlayerRuntimeController.mixNextEpisodeInfo(): NextEpisodeInfo? {
         thumbnail = next.thumbnail,
         overview = null,
         released = null,
+        isOtherType = next.season == null, // a movie: its name alone
         hasAired = true,
         unairedMessage = null,
         mixName = next.mixName,

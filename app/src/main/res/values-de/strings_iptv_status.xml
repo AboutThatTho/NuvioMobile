@@ -61,10 +61,10 @@
     <string name="iptv_status_sync_limit">"Heute zu oft gespeichert. Die Synchronisierung geht morgen weiter."</string>
     <string name="iptv_status_sync_unreachable">"Synchronisierung nicht erreichbar. Wird erneut versucht."</string>
     <string name="iptv_setup_sync_heading">"Einrichtung synchronisieren"</string>
-    <string name="iptv_setup_sync_keep_question">\"Dein Live TV-Setup auf allen deinen Geräten behalten?\"</string>
+    <string name="iptv_setup_sync_keep_question">\"Dein Nuvio-Setup auf allen deinen Geräten behalten?\"</string>
     <string name="iptv_setup_sync_save">\"Mein Setup speichern\"</string>
     <string name="iptv_setup_sync_not_now">\"Nicht jetzt\"</string>
-    <string name="iptv_setup_sync_saved_title">\"Du hast ein gespeichertes Live TV-Setup\"</string>
+    <string name="iptv_setup_sync_saved_title">\"Du hast ein gespeichertes Nuvio-Setup\"</string>
     <string name="iptv_setup_sync_saved_body">\"Dieser TV hat auch sein eigenes Setup. Kombinieren behält die Playlists und Guides von beiden. Das gespeicherte Setup verwenden ersetzt, was auf diesem TV ist.\"</string>
     <string name="iptv_setup_sync_combine">\"Beide kombinieren\"</string>
     <string name="iptv_setup_sync_use_saved">\"Gespeichertes Setup verwenden\"</string>

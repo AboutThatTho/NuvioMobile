@@ -61,6 +61,6 @@ internal suspend fun <T> scoutKeepFitting(
 /** The mix with only the shows that fit the limit. */
 internal suspend fun ScoutMix.fittingLimit(limit: ScoutLimit?): ScoutMix {
     if (limit == null) return this
-    val fit = scoutKeepFitting(limit, shows) { it.id to "series" }
+    val fit = scoutKeepFitting(limit, shows) { it.id to if (it.movie) "movie" else "series" }
     return if (fit.size == shows.size) this else copy(shows = fit)
 }

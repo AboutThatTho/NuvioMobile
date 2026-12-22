@@ -225,7 +225,7 @@ internal fun BackupPhoneDialog(
     }
 }
 
-/** The backups saved on this TV (Downloads › Nuvio + IPTV), newest first: pick one to restore. */
+/** The backups saved on this TV (Downloads › Nuvio TV Launcher), newest first: pick one to restore. */
 @Composable
 internal fun BackupsOnTvDialog(
     viewModel: LiveTvSettingsViewModel,

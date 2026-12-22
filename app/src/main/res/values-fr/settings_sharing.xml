@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Fond plein écran à la une (disposition moderne)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">« À suivre » depuis l’épisode le plus avancé regardé</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Préférer les détails des addons aux détails intégrés</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Bouton d’épisode aléatoire</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Découvrir dans la recherche</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Afficher les épisodes non diffusés dans « À suivre »</string>

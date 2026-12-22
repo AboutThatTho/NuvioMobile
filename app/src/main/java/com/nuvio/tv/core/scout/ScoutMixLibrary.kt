@@ -14,6 +14,8 @@ import com.nuvio.tv.domain.model.suggestScoutMixName
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.nuvio.tv.domain.model.ScoutMixEpisodes
 import com.nuvio.tv.domain.model.ScoutMixShow
+import com.nuvio.tv.domain.model.ScoutMixes
+import com.nuvio.tv.domain.model.movieMixEpisodes
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import kotlinx.coroutines.flow.first
@@ -72,21 +74,23 @@ class ScoutMixLibrary @Inject constructor(
         if (!item.id.startsWith("tmdb:")) return item.id
         if (!item.imdbId.isNullOrBlank()) return item.imdbId
         val number = item.id.substringAfter(':').substringBefore(':').toIntOrNull() ?: return item.id
-        return withTimeoutOrNull(ID_TIMEOUT_MS) { tmdbService.tmdbToImdb(number, "tv") }?.takeIf(String::isNotBlank) ?: item.id
+        return withTimeoutOrNull(ID_TIMEOUT_MS) { tmdbService.tmdbToImdb(number, if (ScoutMixes.isMovie(item.apiType)) "movie" else "tv") }?.takeIf(String::isNotBlank) ?: item.id
     }
 
     /** The same artwork source as the show's own page, where an add-on's logo can be a dark one. */
     suspend fun bestLogo(show: ScoutMixShow): String? = withTimeoutOrNull(ID_TIMEOUT_MS) {
-        val id = runCatching { tmdbService.ensureTmdbId(show.imdbId ?: show.id, "tv")?.toIntOrNull() }.getOrNull() ?: return@withTimeoutOrNull null
-        finder.logo(id, tv = true)
+        val id = runCatching { tmdbService.ensureTmdbId(show.imdbId ?: show.id, if (show.movie) "movie" else "tv")?.toIntOrNull() }.getOrNull() ?: return@withTimeoutOrNull null
+        finder.logo(id, tv = !show.movie)
     }
 
     /** The episode of these shows stopped partway most recently, from saved progress alone, with no lookup. */
     suspend fun startedEpisode(shows: List<ScoutMixShow>): Pair<ScoutMixShow, com.nuvio.tv.domain.model.WatchProgress>? {
-        val partway = watchProgress.allProgress.first().filter { it.season != null && it.episode != null && it.isInProgress() }
+        val partway = watchProgress.allProgress.first().filter { it.isInProgress() }
         if (partway.isEmpty()) return null
         return shows.mapNotNull { show ->
-            partway.filter { it.contentId == show.id || it.contentId == show.imdbId }.maxByOrNull { it.lastWatched }?.let { show to it }
+            partway.filter {
+                (it.contentId == show.id || it.contentId == show.imdbId) && (show.movie || (it.season != null && it.episode != null))
+            }.maxByOrNull { it.lastWatched }?.let { show to it }
         }.maxByOrNull { it.second.lastWatched }
     }
 
@@ -94,6 +98,7 @@ class ScoutMixLibrary @Inject constructor(
         val result = metaRepository.getMetaFromAllAddons(show.type, show.id)
             .first { it !is NetworkResult.Loading }
         val meta = (result as? NetworkResult.Success)?.data ?: return@withTimeoutOrNull null
+        if (show.movie) return@withTimeoutOrNull movieMixEpisodes(meta, watched = watchProgress.isWatched(meta.id).first())
         val state = shufflePlayback.observe(profileId, meta.id, meta.apiType).first()
         val elsewhere = meta.videos.filter { video ->
             video.episode?.let { watchProgress.isWatchedByVideoId(video.id, it) } == true

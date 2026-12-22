@@ -57,7 +57,7 @@
     <string name="iptv_settings_delete_the_saved_setup">"Hapus penyiapan tersimpan?"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Salinan tersimpan dihapus dan TV ini berhenti menyinkronkan. TV ini tetap menyimpan penyiapannya sendiri."</string>
     <string name="iptv_settings_back_up_now">"Cadangkan sekarang?"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Salinan di Google Drive Anda diganti dengan penyiapan Live TV di TV ini."</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Salinan di Google Drive Anda diganti dengan penyiapan Nuvio di TV ini."</string>
     <string name="iptv_settings_back_up">"Cadangkan"</string>
     <string name="iptv_settings_disconnect_google_drive">"Putuskan Google Drive?"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"TV ini berhenti menyinkronkan. Cadangan Anda tetap ada di Google Drive."</string>
@@ -553,9 +553,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Sinkronisasi Google Drive harus disiapkan oleh pembuat aplikasi ini."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Playlist, panduan, favorit, saluran tersembunyi, dan pengaturan Live TV disimpan di Google Drive Anda sendiri, di folder aplikasi pribadi yang hanya bisa dilihat aplikasi ini. Tidak ada yang disimpan di tempat lain."</string>
     <string name="iptv_settings_connect_google_drive">"Hubungkan Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Menjaga penyiapan Live TV sama di setiap TV, memakai Google Drive Anda sendiri. Masuk dengan kode di ponsel."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Menjaga penyiapan Nuvio sama di setiap TV, memakai Google Drive Anda sendiri. Masuk dengan kode di ponsel."</string>
     <string name="iptv_settings_account_2">"Akun"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Akun Google tempat penyiapan Live TV disimpan"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Akun Google tempat penyiapan Nuvio disimpan"</string>
     <string name="iptv_settings_connected">"Terhubung"</string>
     <string name="iptv_settings_sync_automatically">"Sinkronkan Otomatis"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">"Mencadangkan perubahan, dan mengambil perubahan dari TV Anda yang lain"</string>
@@ -566,7 +566,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Hentikan sinkronisasi di TV ini (cadangan tetap ada di Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Masuk ke Nuvio untuk menggunakannya"</string>
     <string name="iptv_settings_setup_sync">"Sinkronisasi Penyiapan"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Masuk ke akun Nuvio Anda (Pengaturan → Akun) dan penyiapan Live TV Anda mengikuti ke setiap TV tempat Anda masuk. Tidak ada lagi yang perlu disiapkan."</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Masuk ke akun Nuvio Anda (Pengaturan → Akun) dan penyiapan Nuvio Anda mengikuti ke setiap TV tempat Anda masuk. Tidak ada lagi yang perlu disiapkan."</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Playlist (termasuk loginnya), panduan, favorit, pilihan Olahraga dan Kalender, serta pengaturan Live TV disimpan dan dijaga sama di setiap perangkat tempat Anda masuk. Setelah aktif, Anda memilih apa saja yang disertakan."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Simpan penyiapan TV ini dan jaga semua perangkat tetap sama"</string>
     <string name="iptv_settings_import_from_google_drive_2">"Impor dari Google Drive"</string>
@@ -615,7 +615,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Hanya masukkan nilai dari penyedia Anda"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Menambahkan saluran langsung penyedia ke panduan TV"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Menambahkan film dan serial penyedia ke On Demand dan ke daftar stream Nuvio"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Penyiapan Live TV di TV ini (playlist, panduan, favorit, dan pengaturan) diganti dengan salinan di Google Drive Anda."</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Penyiapan Nuvio di TV ini (playlist, panduan, favorit, dan pengaturan) diganti dengan salinan di Google Drive Anda."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nMemeriksa kapan disimpan…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"kurang dari satu jam yang lalu"</string>
     <string name="iptv_settings_this_tv">"TV ini"</string>

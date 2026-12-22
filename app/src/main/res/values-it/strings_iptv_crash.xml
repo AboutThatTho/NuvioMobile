@@ -3,7 +3,7 @@
     <string name="iptv_crash_no_details">Nessun dettaglio del crash salvato.</string>
     <string name="iptv_crash_freeze_recovered">Blocco all\'avvio del film recuperato</string>
     <string name="iptv_crash_slow_start">Avvio lento del film</string>
-    <string name="iptv_crash_stopped">Nuvio + IPTV si è fermato</string>
+    <string name="iptv_crash_stopped">Nuvio TV Launcher si è fermato</string>
     <string name="iptv_crash_restart">Riavvia app</string>
     <string name="iptv_crash_close">Chiudi</string>
 </resources>

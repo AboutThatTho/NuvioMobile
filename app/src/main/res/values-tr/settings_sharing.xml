@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Tam ekran hero arka planı (Modern düzen)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Sıradaki, izlenen en ileri bölümden</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Dahili yerine eklenti detaylarını tercih et</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Rastgele bölüm düğmesi</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Aramada Keşfet</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Yayınlanmamış bölümleri Sıradaki\'nde göster</string>

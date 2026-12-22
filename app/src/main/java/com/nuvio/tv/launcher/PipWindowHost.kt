@@ -70,6 +70,11 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.cameras.CameraFullScreen
+import com.nuvio.tv.cameras.CameraPicture
+import com.nuvio.tv.cameras.CameraPlayer
+import com.nuvio.tv.cameras.CameraView
+import com.nuvio.tv.cameras.rememberCameraPlayer
 import com.nuvio.tv.livetv.calendar.CalendarNav
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LiveTvPipPicture
@@ -86,7 +91,7 @@ import kotlin.math.roundToInt
 
 /**
  * The picture-in-picture window, drawn once over Nuvio's pages (NuvioNavHost): a nuTube video or a Live TV channel
- * left with the player's Picture-in-Picture button. Holding Back puts the highlight on it: a ring, and its buttons
+ * left with the player's Picture-in-Picture button, or a camera (which also shows over a player). Holding Back puts the highlight on it: a ring, and its buttons
  * slide up (play/pause, expand, move, close). Moving shows an arrow at each edge, and the window slides across.
  */
 @Composable
@@ -96,24 +101,38 @@ fun BoxScope.PipWindowHost() {
     val carried by OneTubeBackground.videoId.collectAsState()
     val route by OneTubeBackground.route.collectAsState()
     // Out of the way over a player: the video opening full screen again, say.
-    val videoId = carried?.takeIf { OneTubeBackground.inWindow && live == null && route?.startsWith("player") != true }
-    if (live == null && videoId == null) return
+    val overPlayer = route?.startsWith("player") == true
+    val videoId = carried?.takeIf { OneTubeBackground.inWindow && live == null && !overPlayer }
+    val camera = rememberCameraPlayer(filmPlaying = overPlayer)
+    val closeOther = {
+        if (live != null) live.close() else if (videoId != null) {
+            OneTubeBackground.stop()
+            InAppMusic.stopAndClear(context)
+        }
+    }
+    // One window: the one opened last has it.
+    LaunchedEffect(live != null, videoId) { if (live != null || videoId != null) CameraView.close() }
+    LaunchedEffect(camera != null) { if (camera != null) closeOther() }
+    if (camera != null && CameraView.fullScreen) { CameraFullScreen(camera); return }
+    if (live == null && videoId == null && camera == null) return
 
     // Before anything is drawn, so the window starts at its place instead of sliding there.
     remember { PipWindow.load(context) }
     val sound by InAppMusic.state.collectAsState()
-    val playing = live?.let { !it.state.userPaused } ?: (sound.isPlaying || sound.isBuffering)
+    val cameraState = camera?.state?.collectAsState()?.value
+    val playing = when {
+        camera != null -> cameraState != CameraPlayer.State.PAUSED && cameraState != CameraPlayer.State.FAILED
+        live != null -> !live.state.userPaused
+        else -> sound.isPlaying || sound.isBuffering
+    }
     val onControl by rememberUpdatedState<(PipControl) -> Unit> { control ->
         when (control) {
-            PipControl.PLAY_PAUSE -> if (live != null) live.togglePause() else InAppMusic.toggle()
+            PipControl.PLAY_PAUSE -> if (camera != null) { if (playing) camera.pause() else camera.start() } else if (live != null) live.togglePause() else InAppMusic.toggle()
             PipControl.EXPAND -> {
                 PipWindow.leave()
-                if (videoId != null) OneTubeBackground.requestReopen(videoId) else CalendarNav.openLiveTv()
+                if (camera != null) CameraView.toFullScreen() else if (videoId != null) OneTubeBackground.requestReopen(videoId) else CalendarNav.openLiveTv()
             }
-            PipControl.CLOSE -> if (live != null) live.close() else {
-                OneTubeBackground.stop()
-                InAppMusic.stopAndClear(context)
-            }
+            PipControl.CLOSE -> if (camera != null) CameraView.close() else closeOther()
             PipControl.MOVE -> Unit
         }
     }
@@ -131,7 +150,9 @@ fun BoxScope.PipWindowHost() {
     LaunchedEffect(PipWindow.spot) { PipWindow.saveSpot(context) }
 
     PipFrame(playing, com.nuvio.tv.classicSidebarRoom()) {
-        if (live != null) {
+        if (camera != null) {
+            CameraPicture(camera)
+        } else if (live != null) {
             LiveTvPipPicture(live)
         } else if (videoId != null) {
             KeepScreenAwake(sound.isPlaying)

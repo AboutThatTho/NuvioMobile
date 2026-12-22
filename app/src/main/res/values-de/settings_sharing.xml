@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Hero-Hintergrund im Vollbild (Modernes Layout)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">„Als Nächstes“ ab der am weitesten gesehenen Folge</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Add-on-Details den eingebauten vorziehen</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Schaltfläche für zufällige Folge</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Entdecken in der Suche</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Noch nicht ausgestrahlte Folgen in „Als Nächstes“ anzeigen</string>

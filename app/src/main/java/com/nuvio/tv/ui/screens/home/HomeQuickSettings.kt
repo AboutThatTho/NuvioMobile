@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsEthernet
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
@@ -82,6 +83,7 @@ import java.util.Locale
 internal fun HomeQuickSettingsPanel(
     firstFocus: FocusRequester,
     onOpenApps: () -> Unit,
+    onOpenCameras: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
     onOpenLibrary: () -> Unit,
     onDismiss: () -> Unit,
@@ -210,6 +212,7 @@ internal fun HomeQuickSettingsPanel(
             QuickTile(Icons.Default.VideoLibrary, stringResource(R.string.quick_settings_library), null) {
                 onDismiss(); onOpenLibrary()
             },
+            QuickTile(Icons.Default.Videocam, stringResource(R.string.cameras_title), null, onClick = onOpenCameras),
             // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
             QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null, art = true) {
                 val saver = ambient

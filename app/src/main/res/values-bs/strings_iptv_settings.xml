@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"Izbrisati spremljene postavke?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"Spremljena kopija se briše i ovaj TV prestaje sa sinhronizacijom. Ovaj TV zadržava vlastite postavke.\"</string>
     <string name="iptv_settings_back_up_now">\"Napraviti rezervu sada?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopija na Vašem Google Driveu zamjenjuje se postavkama Live TV-a ovog TV-a.\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopija na Vašem Google Driveu zamjenjuje se postavkama Nuvio-a ovog TV-a.\"</string>
     <string name="iptv_settings_back_up">\"Napravi rezervu\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Odspojiti Google Drive?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"Ovaj TV prestaje sa sinhronizacijom. Vaša rezerva ostaje na Vašem Google Driveu.\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Sinhronizacija s Google Drive-om mora biti postavljena od strane onoga ko gradi ovu aplikaciju.\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"Vaše plejliste, vodiči, omiljeni, sakriveni kanali i postavke Live TV-a čuvaju se u Vašem vlastitom Google Drive-u, u privatnom folderu aplikacije koji samo ova aplikacija može vidjeti. Ništa se ne čuva nigdje drugdje.\"</string>
     <string name="iptv_settings_connect_google_drive">\"Poveži Google Drive\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Održava Vaše postavke Live TV-a istim na svakom TV-u, koristeći Vaš vlastiti Google Drive. Prijavite se kodom na telefonu.\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Održava Vaše postavke Nuvio-a istim na svakom TV-u, koristeći Vaš vlastiti Google Drive. Prijavite se kodom na telefonu.\"</string>
     <string name="iptv_settings_account_2">\"Račun\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google račun na koji su sačuvane Vaše postavke Live TV-a\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google račun na koji su sačuvane Vaše postavke Nuvio-a\"</string>
     <string name="iptv_settings_connected">\"Povezano\"</string>
     <string name="iptv_settings_sync_automatically">\"Sinhronizuj automatski\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"Sačuvaj promjene i preuzmi promjene napravljene na Vašim drugim TV-ima\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Zaustavi sinhronizaciju na ovom TV-u (Vaša rezerva ostaje u Drive-u)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Prijavite se u Nuvio da biste koristili\"</string>
     <string name="iptv_settings_setup_sync">\"Sinhronizacija postavki\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prijavite se na svoj Nuvio račun (Postavke → Račun) i Vaše postavke Live TV-a prate Vas na svaki TV na koji se prijavite. Ništa drugo ne treba postavljati.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prijavite se na svoj Nuvio račun (Postavke → Račun) i Vaše postavke Nuvio-a prate Vas na svaki TV na koji se prijavite. Ništa drugo ne treba postavljati.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Vaše plejliste (uključujući njihove prijave), vodiči, omiljeni, izbori za Sports i Kalendar i postavke Live TV-a čuvaju se i održavaju istim na svakom uređaju na koji se prijavite. Kada se uključi, Vi birate šta je uključeno.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Sačuvaj postavke ovog TV-a i održavaj svaki uređaj istim\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Uvezi iz Google Drive-a\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Unosite samo vrijednosti koje je dostavio Vaš provajder\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Dodaje kanale uživo Vašeg provajdera u TV vodič\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Dodaje filmove i serije Vašeg provajdera u On Demand i u Nuvio listu streamova\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Postavke Live TV-a ovog TV-a (plejliste, vodiči, omiljeni i postavke) zamjenjuju se kopijom u Vašem Google Drive-u.\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Postavke Nuvio-a ovog TV-a (plejliste, vodiči, omiljeni i postavke) zamjenjuju se kopijom u Vašem Google Drive-u.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nProvjera kada je sačuvano…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"prije manje od sat vremena\"</string>
     <string name="iptv_settings_this_tv">\"ovaj TV\"</string>

@@ -3332,25 +3332,10 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="usenet_fallback_description">Si una transmisión de Usenet falla, prueba las siguientes fuentes de Usenet hasta el límite de intentos configurado. Las transmisiones de torrent y otras nunca cambian automáticamente.</string>
 
     <string name="random_episode_title">Aleatorio</string>
-    <string name="layout_random_episode_sub">Reproduce aleatoriamente episodios de cualquier serie. Si desactivas esta opción, se pausa la reproducción aleatoria.</string>
-    <string name="random_episode_unwatched">Episodios no vistos</string>
-    <string name="random_episode_include_watched">Todos los episodios</string>
-    <string name="random_episode_empty_subtitle">No hay episodios disponibles para reproducir aleatoriamente.</string>
-    <string name="random_episode_caught_up">Has visto todos los episodios. Elige Todos los episodios para verlos de nuevo.</string>
-    <string name="random_episode_loading">Cargando episodios…</string>
-    <string name="shuffle_starting">Iniciando reproducción aleatoria…</string>
-    <string name="shuffle_choose_episodes">Elige qué episodios reproducir aleatoriamente.</string>
-    <string name="shuffle_preview_title">Tu episodio</string>
-    <string name="shuffle_play_episode">Reproducir episodio</string>
-    <string name="shuffle_again">Reproducir otro aleatoriamente</string>
-    <string name="shuffle_only_episode">Este es el único episodio en tu selección.</string>
-    <string name="shuffle_artwork_hidden">Imágenes ocultas para evitar spoilers</string>
     <string name="shuffle_stop">Detener reproducción aleatoria</string>
     <string name="shuffle_enabled_all">Aleatorio activado · Todos los episodios</string>
     <string name="shuffle_enabled_unwatched">Aleatorio activado · Episodios no vistos</string>
     <string name="shuffle_disabled">Aleatorio desactivado</string>
-    <string name="shuffle_save_failed">No se ha podido actualizar la reproducción aleatoria. Inténtalo de nuevo.</string>
-    <string name="shuffle_change_selection">Elegir episodios</string>
     <string name="shuffle_badge">Reproducción aleatoria de episodios activada</string>
 
     <!-- Subtitle AutoSync -->

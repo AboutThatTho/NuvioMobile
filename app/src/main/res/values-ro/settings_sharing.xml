@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Fundal secțiune principală pe tot ecranul (aranjament Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Urmează de la cel mai avansat episod vizionat</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Preferă detaliile din addon în locul celor încorporate</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Buton episod aleatoriu</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Descoperă în Căutare</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Afișează episoadele nedifuzate în Urmează</string>

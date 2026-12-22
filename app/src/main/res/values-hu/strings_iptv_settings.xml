@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"Törlöd a mentett beállításokat?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"A mentett másolat törlődik, és ez a TV leáll a szinkronizálással. Ez a TV megtartja a saját beállításait.\"</string>
     <string name="iptv_settings_back_up_now">\"Mentés most?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"A Google Drive-odban lévő másolat lecserélődik ennek a TV-nek a Live TV-beállításaival.\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"A Google Drive-odban lévő másolat lecserélődik ennek a TV-nek a Nuvio-beállításaival.\"</string>
     <string name="iptv_settings_back_up">\"Mentés\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Google Drive leválasztása?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"Ez a TV leáll a szinkronizálással. A mentésed a Google Drive-odban marad.\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"A Google Drive-szinkronizálást annak kell beállítania, aki ezt az alkalmazást készíti.\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"A lejátszási listáid, műsorújságaid, kedvenceid, rejtett csatornáid és Live TV-beállításaid a saját Google Drive-odon mentődnek, egy privát alkalmazásmappában, amit csak ez az alkalmazás lát. Semmi nem tárolódik máshol.\"</string>
     <string name="iptv_settings_connect_google_drive">\"Google Drive csatlakoztatása\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Ugyanúgy tartja a Live TV-beállításaidat minden TV-n, a saját Google Drive-oddal. Jelentkezz be egy kóddal a telefonodon.\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Ugyanúgy tartja a Nuvio-beállításaidat minden TV-n, a saját Google Drive-oddal. Jelentkezz be egy kóddal a telefonodon.\"</string>
     <string name="iptv_settings_account_2">\"Fiók\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"A Google-fiók, ahová a Live TV-beállításaid mentődnek\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"A Google-fiók, ahová a Nuvio-beállításaid mentődnek\"</string>
     <string name="iptv_settings_connected">\"Csatlakozva\"</string>
     <string name="iptv_settings_sync_automatically">\"Automatikus szinkronizálás\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"Mentsd a változásokat, és vedd át a másik TV-iden készült változásokat\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Szinkronizálás leállítása ezen a TV-n (a mentésed megmarad a Drive-on)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Jelentkezz be a Nuvióba a használatához\"</string>
     <string name="iptv_settings_setup_sync">\"Beállítások szinkronizálása\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Jelentkezz be a Nuvio-fiókodba (Beállítások → Fiók), és a Live TV-beállításaid követnek minden TV-re, ahová bejelentkezel. Más beállítás nem kell.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Jelentkezz be a Nuvio-fiókodba (Beállítások → Fiók), és a Nuvio-beállításaid követnek minden TV-re, ahová bejelentkezel. Más beállítás nem kell.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"A lejátszási listáid (a bejelentkezéseikkel együtt), műsorújságaid, kedvenceid, Sport- és Naptárválasztásaid és Live TV-beállításaid mentődnek, és ugyanúgy maradnak minden eszközön, ahová bejelentkezel. Ha be van kapcsolva, te választod ki, mi legyen benne.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Ennek a TV-nek a beállításainak mentése, és minden eszköz ugyanúgy tartása\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Importálás a Google Drive-ról\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Csak a szolgáltatód által megadott értékeket add meg\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Hozzáadja a szolgáltató élő csatornáit a TV-műsorújsághoz\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Hozzáadja a szolgáltató filmjeit és sorozatait az On Demandhoz és a Nuvio streamlistájához\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Ennek a TV-nek a Live TV-beállításai (lejátszási listák, műsorújságok, kedvencek és beállítások) lecserélődnek a Google Drive-odon lévő másolatra.\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Ennek a TV-nek a Nuvio-beállításai (lejátszási listák, műsorújságok, kedvencek és beállítások) lecserélődnek a Google Drive-odon lévő másolatra.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nAnnak ellenőrzése, mikor mentették…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"kevesebb mint egy órája\"</string>
     <string name="iptv_settings_this_tv">\"ez a TV\"</string>

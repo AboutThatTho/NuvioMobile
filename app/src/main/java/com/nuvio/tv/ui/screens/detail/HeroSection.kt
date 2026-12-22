@@ -84,13 +84,12 @@ import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.ui.platform.LocalConfiguration
@@ -137,9 +136,7 @@ fun HeroContentSection(
     onTrailerClick: () -> Unit = {},
     showRandomEpisodeButton: Boolean = false,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings = com.nuvio.tv.domain.model.EpisodeShuffleSettings(),
-    shuffleActionPending: Boolean = false,
     onRandomEpisodeClick: () -> Unit = {},
-    randomEpisodeFocusRequester: FocusRequester? = null,
     hideLogoDuringTrailer: Boolean = false,
     mdbListRatings: MDBListRatings? = null,
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
@@ -421,12 +418,12 @@ fun HeroContentSection(
 
                         if (showRandomEpisodeButton) {
                             ActionIconButton(
-                                icon = if (episodeShuffle.enabled) Icons.Default.Stop else Icons.Default.Shuffle,
+                                icon = Icons.Default.Casino,
                                 contentDescription = stringResource(
                                     if (episodeShuffle.enabled) R.string.shuffle_stop else R.string.random_episode_title
                                 ),
-                                onClick = { if (!shuffleActionPending) onRandomEpisodeClick() },
-                                focusRequester = randomEpisodeFocusRequester,
+                                onClick = onRandomEpisodeClick,
+                                selected = episodeShuffle.enabled,
                                 onFocused = onHeroActionFocused
                             )
                         }

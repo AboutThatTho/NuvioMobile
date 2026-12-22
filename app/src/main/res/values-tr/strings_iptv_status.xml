@@ -61,10 +61,10 @@
     <string name="iptv_status_sync_limit">"Bugün çok fazla kayıt yapıldı. Eşitleme yarın devam eder."</string>
     <string name="iptv_status_sync_unreachable">"Eşitlemeye ulaşılamadı. Tekrar denenecek."</string>
     <string name="iptv_setup_sync_heading">"Kurulum eşitleme"</string>
-    <string name="iptv_setup_sync_keep_question">\"Live TV kurulumunu tüm cihazlarında koru?\"</string>
+    <string name="iptv_setup_sync_keep_question">\"Nuvio kurulumunu tüm cihazlarında koru?\"</string>
     <string name="iptv_setup_sync_save">\"Kurulumumu Kaydet\"</string>
     <string name="iptv_setup_sync_not_now">\"Şimdi Değil\"</string>
-    <string name="iptv_setup_sync_saved_title">\"Kaydedilmiş bir Live TV kurulumun var\"</string>
+    <string name="iptv_setup_sync_saved_title">\"Kaydedilmiş bir Nuvio kurulumun var\"</string>
     <string name="iptv_setup_sync_saved_body">\"Bu TV\'nin de kendi kurulumu var. Birleştir, ikisinin de çalma listelerini ve rehberlerini korur. Kaydedilmiş kurulumu kullan, bu TV\'dekinin yerine geçer.\"</string>
     <string name="iptv_setup_sync_combine">\"İkisini Birleştir\"</string>
     <string name="iptv_setup_sync_use_saved">\"Kaydedilmiş Kurulumu Kullan\"</string>

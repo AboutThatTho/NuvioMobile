@@ -129,7 +129,7 @@ fun NuvioNavHost(
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
                 }
                 ScoutAskOverlay(navController)
-                PipWindowHost() // The picture-in-picture window (nuTube, Live TV) over every page
+                PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
             }
         }
     }
@@ -649,6 +649,14 @@ private fun PlaybackNavHost(
             SearchScreen(
                 viewModel = searchViewModel,
                 onAskScout = { question -> navController.navigate(Screen.ScoutAskQuestion.createRoute(question)) },
+                onPlayNuTube = { item -> navController.navigate(youtubeStartRoute(item)) },
+                onOpenNuTube = { item ->
+                    com.nuvio.tv.youtube.NuTubeLinks.linkTo(item)?.let {
+                        com.nuvio.tv.youtube.NuTubeLinks.pending.value = it
+                        navController.navigate(Screen.YouTube.route) { launchSingleTop = true }
+                    }
+                },
+                onOpenMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } },
                 // The On Demand row (your provider's own titles).
                 onOpenOnDemand = { itemId, itemType, addonBaseUrl, onDemandUid ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
@@ -901,7 +909,8 @@ private fun PlaybackNavHost(
                 onOpenSettings = {
                     com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE)
                 },
-                onPlay = { item -> navController.navigate(youtubeStartRoute(item)) }
+                onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
+                onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
             )
         }
 

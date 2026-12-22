@@ -3277,25 +3277,10 @@
     <string name="usenet_fallback_description">Ako Usenet stream ne uspije, isprobaj sljedeće Usenet izvore do konfiguriranog ograničenja pokušaja. Torrent i ostali streamovi nikada se ne prebacuju automatski.</string>
 
     <string name="random_episode_title">Nasumično</string>
-    <string name="layout_random_episode_sub">Nasumično reproduciraj epizode bilo koje serije. Isključivanjem se pauzira nasumična reprodukcija.</string>
-    <string name="random_episode_unwatched">Nepogledane epizode</string>
-    <string name="random_episode_include_watched">Sve epizode</string>
-    <string name="random_episode_empty_subtitle">Nema dostupnih epizoda za nasumičnu reprodukciju.</string>
-    <string name="random_episode_caught_up">Sve epizode su pogledane. Odaberi Sve epizode za ponovno gledanje.</string>
-    <string name="random_episode_loading">Učitavanje epizoda…</string>
-    <string name="shuffle_starting">Pokretanje nasumične reprodukcije…</string>
-    <string name="shuffle_choose_episodes">Odaberi koje epizode nasumično reproducirati.</string>
-    <string name="shuffle_preview_title">Tvoja epizoda</string>
-    <string name="shuffle_play_episode">Reproduciraj epizodu</string>
-    <string name="shuffle_again">Ponovno nasumično</string>
-    <string name="shuffle_only_episode">Ovo je jedina epizoda u tvom odabiru.</string>
-    <string name="shuffle_artwork_hidden">Grafika skrivena kako bi se izbjegli spojleri</string>
     <string name="shuffle_stop">Zaustavi nasumično</string>
     <string name="shuffle_enabled_all">Nasumično uključeno · Sve epizode</string>
     <string name="shuffle_enabled_unwatched">Nasumično uključeno · Nepogledane epizode</string>
     <string name="shuffle_disabled">Nasumično isključeno</string>
-    <string name="shuffle_save_failed">Nije moguće ažurirati nasumičnu reprodukciju. Pokušaj ponovno.</string>
-    <string name="shuffle_change_selection">Odaberi epizode</string>
     <string name="shuffle_badge">Nasumična reprodukcija epizoda uključena</string>
     <string name="settings_home_screen_rows">Retci početnog zaslona</string>
     <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redaka na početnom zaslonu</string>

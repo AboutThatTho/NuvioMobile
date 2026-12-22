@@ -110,7 +110,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val cardDepthTrailersEnabledKey = booleanPreferencesKey("card_depth_trailers_enabled")
     private val blurUnwatchedEpisodesKey = booleanPreferencesKey("blur_unwatched_episodes")
     private val detailSeasonPostersEnabledKey = booleanPreferencesKey("detail_season_posters_enabled")
-    private val randomEpisodeEnabledKey = booleanPreferencesKey("random_episode_enabled")
     private val startupSplashEnabledKey = booleanPreferencesKey("startup_splash_enabled")
     private val alwaysShowLandscapeClearlogoKey = booleanPreferencesKey("always_show_landscape_clearlogo")
     private val heroDescriptionAutoScrollEnabledKey = booleanPreferencesKey("hero_description_auto_scroll_enabled")
@@ -380,13 +379,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     val detailSeasonPostersEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[detailSeasonPostersEnabledKey] ?: false
     }
-
-    val randomEpisodeEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[randomEpisodeEnabledKey] ?: false
-    }
-
-    fun randomEpisodeEnabledForProfile(profileId: Int): Flow<Boolean> =
-        factory.get(profileId, FEATURE).data.map { it[randomEpisodeEnabledKey] ?: false }
 
     val startupSplashEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[startupSplashEnabledKey] ?: true
@@ -828,12 +820,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setDetailSeasonPostersEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[detailSeasonPostersEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setRandomEpisodeEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[randomEpisodeEnabledKey] = enabled
         }
     }
 

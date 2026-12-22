@@ -3227,25 +3227,10 @@
     <string name="stream_test_error_connection">A ligação falhou. A hiperligação da última fonte reproduzida pode ter expirado ou estar inacessível. Reproduz o vídeo novamente e tenta outra vez.</string>
 
     <string name="random_episode_title">Aleatório</string>
-    <string name="layout_random_episode_sub">Reproduzir episódios aleatórios de qualquer série. Desativar isto pausa a reprodução aleatória.</string>
-    <string name="random_episode_unwatched">Episódios por ver</string>
-    <string name="random_episode_include_watched">Todos os episódios</string>
-    <string name="random_episode_empty_subtitle">Não há episódios disponíveis para reprodução aleatória.</string>
-    <string name="random_episode_caught_up">Já viste todos os episódios. Escolhe \"Todos os episódios\" para veres novamente.</string>
-    <string name="random_episode_loading">A carregar episódios…</string>
-    <string name="shuffle_starting">A iniciar reprodução aleatória…</string>
-    <string name="shuffle_choose_episodes">Escolhe quais os episódios a reproduzir aleatoriamente.</string>
-    <string name="shuffle_preview_title">O teu episódio</string>
-    <string name="shuffle_play_episode">Reproduzir episódio</string>
-    <string name="shuffle_again">Outro aleatório</string>
-    <string name="shuffle_only_episode">Este é o único episódio na tua seleção.</string>
-    <string name="shuffle_artwork_hidden">Imagem oculta para evitar spoilers</string>
     <string name="shuffle_stop">Parar aleatório</string>
     <string name="shuffle_enabled_all">Aleatório ativado · Todos os episódios</string>
     <string name="shuffle_enabled_unwatched">Aleatório ativado · Episódios por ver</string>
     <string name="shuffle_disabled">Aleatório desativado</string>
-    <string name="shuffle_save_failed">Não foi possível atualizar a reprodução aleatória. Tenta novamente.</string>
-    <string name="shuffle_change_selection">Escolher episódios</string>
     <string name="shuffle_badge">Modo aleatório de episódios ativado</string>
 
     <!-- Subtitle AutoSync -->

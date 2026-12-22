@@ -3253,25 +3253,10 @@
     <string name="usenet_fallback_description">Dacă un stream Usenet eșuează, încearcă următoarele surse Usenet până la limita de încercări configurată. Stream-urile Torrent și celelalte tipuri nu trec niciodată automat la altă sursă.</string>
 
     <string name="random_episode_title">Redare aleatorie</string>
-    <string name="layout_random_episode_sub">Redă aleatoriu episoade din orice serial. Oprirea acestei opțiuni pune redarea aleatorie pe pauză.</string>
-    <string name="random_episode_unwatched">Episoade nevăzute</string>
-    <string name="random_episode_include_watched">Toate episoadele</string>
-    <string name="random_episode_empty_subtitle">Nu există episoade disponibile pentru redare aleatorie.</string>
-    <string name="random_episode_caught_up">Ai văzut toate episoadele. Alege Toate episoadele pentru a le revedea.</string>
-    <string name="random_episode_loading">Se încarcă episoadele…</string>
-    <string name="shuffle_starting">Se pornește redarea aleatorie…</string>
-    <string name="shuffle_choose_episodes">Alege ce episoade să fie redate aleatoriu.</string>
-    <string name="shuffle_preview_title">Episodul tău</string>
-    <string name="shuffle_play_episode">Redă episodul</string>
-    <string name="shuffle_again">Alege altul</string>
-    <string name="shuffle_only_episode">Acesta este singurul episod din selecția ta.</string>
-    <string name="shuffle_artwork_hidden">Imaginea este ascunsă pentru a evita spoilerele</string>
     <string name="shuffle_stop">Oprește redarea aleatorie</string>
     <string name="shuffle_enabled_all">Redare aleatorie pornită · Toate episoadele</string>
     <string name="shuffle_enabled_unwatched">Redare aleatorie pornită · Episoade nevăzute</string>
     <string name="shuffle_disabled">Redare aleatorie oprită</string>
-    <string name="shuffle_save_failed">Nu s-a putut actualiza redarea aleatorie. Încearcă din nou.</string>
-    <string name="shuffle_change_selection">Alege episoadele</string>
     <string name="shuffle_badge">Redare aleatorie episoade activată</string>
 
     <!-- Subtitle AutoSync -->

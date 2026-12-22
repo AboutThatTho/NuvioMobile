@@ -15,6 +15,8 @@ import android.view.KeyEvent
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import com.google.common.util.concurrent.Futures
+import com.google.common.util.concurrent.ListenableFuture
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -1043,6 +1045,18 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * at a time, so the default commands have nothing to move through; route them to our queue.
      */
     private val mediaSessionCallback = object : MediaSession.Callback {
+        // "Play …" from an assistant or an automation: found and queued by us, so nothing is handed to the player here.
+        override fun onAddMediaItems(
+            session: MediaSession,
+            controller: MediaSession.ControllerInfo,
+            mediaItems: MutableList<MediaItem>
+        ): ListenableFuture<MutableList<MediaItem>> {
+            val words = mediaItems.firstNotNullOfOrNull { it.requestMetadata.searchQuery }
+                ?: return super.onAddMediaItems(session, controller, mediaItems)
+            appContext?.let { app -> scope.launch { MusicLinks.playWords(app, words) } }
+            return Futures.immediateFailedFuture(UnsupportedOperationException())
+        }
+
         override fun onPlayerCommandRequest(
             session: MediaSession,
             controller: MediaSession.ControllerInfo,

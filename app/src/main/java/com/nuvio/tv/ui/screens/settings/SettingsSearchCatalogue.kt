@@ -40,6 +40,8 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.SHARING, SharingSections.PROFILES, string(R.string.sharing_section_profiles)) {
         row(R.string.profile_manage_button, R.string.sharing_manage_profiles_summary)
         row(R.string.sharing_copy_title, R.string.sharing_copy_row_summary)
+        row(R.string.profile_idle_title, R.string.profile_idle_subtitle)
+        row(R.string.profile_standby_title, R.string.profile_standby_subtitle)
     }
     group(SettingsCategory.SHARING, SharingSections.SYNC, string(R.string.sharing_group_sync)) {
         row(R.string.iptv_settings_turn_on, R.string.iptv_settings_save_this_tv_s_setup_and_keep_every)
@@ -416,7 +418,6 @@ internal fun settingsSearchCatalogue(
     }
     if (!essentialMode) layout(LayoutSection.DETAIL_PAGE) {
             row(R.string.layout_episode_options_overlay, R.string.layout_episode_options_overlay_sub)
-            row(R.string.random_episode_title, R.string.layout_random_episode_sub)
             row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
             row(R.string.layout_blur_unwatched, R.string.layout_blur_unwatched_sub)
             row(R.string.layout_episode_ratings, R.string.layout_episode_ratings_sub)

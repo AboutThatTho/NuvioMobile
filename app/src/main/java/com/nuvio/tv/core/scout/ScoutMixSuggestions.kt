@@ -36,7 +36,7 @@ class ScoutMixSuggestions @Inject constructor(
     suspend fun forMix(mix: ScoutMix): List<MetaPreview> = withTimeoutOrNull(BUDGET_MS) {
         val language = tmdbSettings.settings.first().language
         val seeds = coroutineScope {
-            mix.shows.take(SEEDS).map { show ->
+            mix.shows.filterNot { it.movie }.take(SEEDS).map { show ->
                 async { runCatching { tmdbService.ensureTmdbId(show.imdbId ?: show.id, "tv")?.toIntOrNull() }.getOrNull() }
             }.awaitAll().filterNotNull()
         }

@@ -3,7 +3,7 @@
     <string name="iptv_crash_no_details">Nem mentődtek összeomlási részletek.</string>
     <string name="iptv_crash_freeze_recovered">Filmindítási lefagyás helyreállítva</string>
     <string name="iptv_crash_slow_start">Lassú filmindítás</string>
-    <string name="iptv_crash_stopped">A Nuvio + IPTV leállt</string>
+    <string name="iptv_crash_stopped">A Nuvio TV Launcher leállt</string>
     <string name="iptv_crash_restart">App újraindítása</string>
     <string name="iptv_crash_close">Bezárás</string>
 </resources>

@@ -3083,25 +3083,10 @@
     <string name="stream_test_error_connection">Връзката не бе успешна. Последната възпроизведена връзка за стрийминг може да е изтекла или е недостъпна. Моля, пуснете видеото отново и опитайте отново.</string>
     
     <string name="random_episode_title">Разбъркване</string>
-    <string name="layout_random_episode_sub">Разбъркване на епизоди от всеки сериал. Изключването на това действие паузира разбъркването.</string>
-    <string name="random_episode_unwatched">Негледани епизоди</string>
-    <string name="random_episode_include_watched">Всички епизоди</string>
-    <string name="random_episode_empty_subtitle">Няма епизоди за разбъркване.</string>
-    <string name="random_episode_caught_up">Гледали сте всички епизоди. Изберете „Всички епизоди“, за да гледате отново.</string>
-    <string name="random_episode_loading">Зареждане на епизоди…</string>
-    <string name="shuffle_starting">Стартиране на разбъркването…</string>
-    <string name="shuffle_choose_episodes">Изберете кои епизоди да се разбъркат.</string>
-    <string name="shuffle_preview_title">Вашият епизод</string>
-    <string name="shuffle_play_episode">Пусни епизода</string>
-    <string name="shuffle_again">Разбъркайте отново</string>
-    <string name="shuffle_only_episode">Това е единственият епизод във вашата селекция.</string>
-    <string name="shuffle_artwork_hidden">Илюстрациите са скрити, за да се избегнат спойлери</string>
     <string name="shuffle_stop">Спиране на разбъркването</string>
     <string name="shuffle_enabled_all">Разбъркването е включено · Всички епизоди</string>
     <string name="shuffle_enabled_unwatched">Разбъркване включено · Негледани епизоди</string>
     <string name="shuffle_disabled">Разбъркването е изключено</string>
-    <string name="shuffle_save_failed">Разбъркването не можа да се актуализира. Опитайте отново.</string>
-    <string name="shuffle_change_selection">Избор на епизоди</string>
     <string name="shuffle_badge">Разбърканото възпроизвеждане на епизоди е активирано</string>
 
 <!-- Subtitle AutoSync --> 

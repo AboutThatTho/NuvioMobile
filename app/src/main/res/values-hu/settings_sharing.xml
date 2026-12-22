@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Teljes képernyős hero háttér (Modern elrendezés)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Következő a legtávolabbi nézett epizódtól</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Kiegészítő részletek előnyben a beépítettel szemben</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Véletlen epizód gomb</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Felfedezés a keresésben</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Még nem sugárzott epizódok megjelenítése a Következő részben</string>

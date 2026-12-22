@@ -77,6 +77,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.only
 import com.nuvio.tv.ui.screens.scout.ask.AskAccessViewModel
 import com.nuvio.tv.ui.screens.scout.ask.AskSearchLine
 import com.nuvio.tv.ui.screens.scout.ask.askLineSentence
@@ -103,6 +104,10 @@ fun SearchScreen(
     onNavigateToSeeAll: (catalogId: String, addonId: String, type: String) -> Unit = { _, _, _ -> },
     onOpenDiscover: () -> Unit = {},
     onOpenLiveTv: () -> Unit = {},
+    // nuTube's and Music's rows: a video plays; channels, playlists, songs and albums open on their own page.
+    onPlayNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
+    onOpenNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
+    onOpenMusic: () -> Unit = {},
     onAskScout: (String) -> Unit = {},
     askAccess: AskAccessViewModel = hiltViewModel(),
     // Your provider's On Demand titles (the On Demand row).
@@ -323,26 +328,33 @@ fun SearchScreen(
     )
     val onDemandRowFocusRequester = remember { FocusRequester() }
     val hasOnDemandResults = trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH && onDemandResults.items.isNotEmpty()
-    // The first of the fork's rows (above the addon rows): where Down from the field goes.
-    val hasForkResults = hasLiveTvResults || hasOnDemandResults
-    val forkEntryFocusRequester = if (hasLiveTvResults) liveTvRowFocusRequester else onDemandRowFocusRequester
+    val nuTubeResults = rememberNuTubeSearch(trimmedSubmittedQuery, searchScope.nuTube, everyKind = searchScope.only("nutube"))
+    val nuTubeFocusRequester = remember { FocusRequester() }
+    val musicResults = rememberMusicSearch(trimmedSubmittedQuery, searchScope.music, everyKind = searchScope.only("music"))
+    val musicFocusRequester = remember { FocusRequester() }
+    val hasForkResults = hasLiveTvResults || hasOnDemandResults || nuTubeResults.rows.isNotEmpty() || musicResults.rows.isNotEmpty()
     // Live TV fork: a search that leaves out movies & series (opened from the guide or On Demand,
     // as set in Live TV settings) reads as what it searches, not as Nuvio's movie search: its own
     // wording, no Discover, no recent movie searches, and the addons aren't searched at all.
     LaunchedEffect(searchScope.catalog) { viewModel.setAddonSearchEnabled(searchScope.catalog) }
     val searchPlaceholder = when {
+        searchScope.catalog && (searchScope.nuTube || searchScope.music) -> stringResource(R.string.search_placeholder_everything)
         searchScope.catalog -> stringResource(R.string.search_placeholder)
+        searchScope.nuTube -> stringResource(R.string.search_placeholder_nutube)
+        searchScope.music -> stringResource(R.string.search_placeholder_music)
         searchScope.live && searchScope.onDemand -> stringResource(R.string.search_placeholder_live_on_demand)
         searchScope.live -> stringResource(R.string.search_placeholder_live)
         else -> stringResource(R.string.search_placeholder_on_demand)
     }
     val searchStartSubtitle = when {
         searchScope.catalog -> null
+        searchScope.nuTube -> stringResource(R.string.search_start_subtitle_nutube)
+        searchScope.music -> stringResource(R.string.search_start_subtitle_music)
         searchScope.live -> stringResource(R.string.search_start_subtitle_live)
         else -> stringResource(R.string.search_start_subtitle_on_demand)
     }
     val noResultsTitle = when {
-        searchScope.catalog -> stringResource(R.string.search_no_results_title)
+        searchScope.catalog || searchScope.nuTube || searchScope.music -> stringResource(R.string.search_no_results_title)
         searchScope.live && searchScope.onDemand -> stringResource(R.string.search_no_results_live_on_demand)
         searchScope.live -> stringResource(R.string.search_no_results_live)
         else -> stringResource(R.string.search_no_results_on_demand)
@@ -399,16 +411,22 @@ fun SearchScreen(
     }
     // The sections in the order set in Live TV settings (Search & Streams), only
     // the ones with results. Down from the field goes to the first; Up from each to the one above.
-    val presentSections = searchScope.order.filter { kind ->
+    // nuTube and Music come after them.
+    val sectionOrder = searchScope.order + listOf("nutube", "music")
+    val presentSections = sectionOrder.filter { kind ->
         when (kind) {
             "live" -> hasLiveTvResults
             "ondemand" -> hasOnDemandResults
+            "nutube" -> nuTubeResults.rows.isNotEmpty()
+            "music" -> musicResults.rows.isNotEmpty()
             else -> visibleCatalogRows.isNotEmpty()
         }
     }
     fun sectionEntry(kind: String): FocusRequester? = when (kind) {
         "live" -> liveTvRowFocusRequester
         "ondemand" -> onDemandRowFocusRequester
+        "nutube" -> nuTubeFocusRequester
+        "music" -> musicFocusRequester
         else -> null // the addon rows: their own focus handling
     }
     /** What Up from a section's first row goes to: the section above it, or the search field. */
@@ -418,9 +436,9 @@ fun SearchScreen(
         // Below the addon rows: plain Up reaches their last row.
         return sectionEntry(presentSections[i - 1])
     }
-    val catalogIndexInOrder = searchScope.order.indexOf("catalog").coerceAtLeast(0)
-    val forkBeforeCatalog = searchScope.order.take(catalogIndexInOrder)
-    val forkAfterCatalog = searchScope.order.drop(catalogIndexInOrder + 1)
+    val catalogIndexInOrder = sectionOrder.indexOf("catalog").coerceAtLeast(0)
+    val forkBeforeCatalog = sectionOrder.take(catalogIndexInOrder)
+    val forkAfterCatalog = sectionOrder.drop(catalogIndexInOrder + 1)
     LaunchedEffect(visibleRowKeys) {
         searchRowStates.keys.retainAll(visibleRowKeys)
         searchRowFocusRequesters.keys.retainAll(visibleRowKeys)
@@ -453,7 +471,7 @@ fun SearchScreen(
         noResults = trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
             !uiState.isSearching &&
             !hasPendingUnsubmittedQuery &&
-            !hasLiveTvResults && !hasOnDemandResults &&
+            !hasForkResults && !nuTubeResults.searching && !musicResults.searching &&
             uiState.catalogRows.none { it.items.isNotEmpty() }
     )
     LaunchedEffect(askLineFocusCount, showAskLine) {
@@ -792,6 +810,29 @@ fun SearchScreen(
                             )
                         }
                     }
+                    "nutube" -> if (nuTubeResults.rows.isNotEmpty()) {
+                        item(key = "nutube_results") {
+                            NuTubeSearchRows(
+                                nuTubeResults.rows, nuTubeFocusRequester, sectionUp("nutube"), posterCardStyle,
+                                onPlay = onPlayNuTube, onOpen = onOpenNuTube
+                            )
+                        }
+                    }
+                    "music" -> if (musicResults.rows.isNotEmpty()) {
+                        item(key = "music_results") {
+                            MusicSearchRows(
+                                musicResults.rows, musicFocusRequester, sectionUp("music"), posterCardStyle,
+                                onPlay = { songs, index ->
+                                    com.nuvio.tv.music.MusicLaunch.playOnOpen(songs, index)
+                                    onOpenMusic()
+                                },
+                                onOpen = { page ->
+                                    com.nuvio.tv.music.MusicLaunch.page.value = page
+                                    onOpenMusic()
+                                }
+                            )
+                        }
+                    }
                 }
             }
             forkBeforeCatalog.forEach { forkSection(it) }
@@ -884,23 +925,22 @@ fun SearchScreen(
                     }
                 }
 
-                // On Demand is still looking (big providers take a few seconds):
+                // On Demand (big providers take a few seconds), nuTube or Music is still looking:
                 // say so, instead of "no results" until its row turns up.
                 (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
                     visibleCatalogRows.isEmpty() &&
-                    liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() && onDemandResults.searching -> {
+                    !hasForkResults && (onDemandResults.searching || nuTubeResults.searching || musicResults.searching) -> {
                     item {
                         EmptyScreenState(
-                            title = "Still searching…",
-                            subtitle = "Looking through your On Demand movies and series",
+                            title = stringResource(R.string.search_still_searching),
+                            subtitle = stringResource(R.string.search_still_searching_subtitle),
                             icon = Icons.Default.Search
                         )
                     }
                 }
 
                 (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
-                    visibleCatalogRows.isEmpty() &&
-                    liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() -> {
+                    visibleCatalogRows.isEmpty() && !hasForkResults -> {
                     item {
                         EmptyScreenState(
                             title = noResultsTitle,

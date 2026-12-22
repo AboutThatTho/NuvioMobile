@@ -1116,10 +1116,9 @@ open class MainActivity : ComponentActivity() {
                     LaunchedEffect(navController, layoutChosen, pendingDeepLink) {
                         val url = pendingDeepLink ?: return@LaunchedEffect
                         if (!layoutChosen) return@LaunchedEffect
-                        // A launcher row's channel or game.
-                        if (url.startsWith("nuvio://livetv")) {
-                            pendingDeepLinkUrl.value = null
-                            runCatching { com.nuvio.tv.livetv.home.LiveTvLauncherRows.open(context, navController, url) }
+                        com.nuvio.tv.core.deeplink.AreaLink.parse(url)?.let { link ->
+                            pendingDeepLinkUrl.value = null // restarts this effect, so the link opens outside it
+                            lifecycleScope.launch { runCatching { com.nuvio.tv.launcher.AreaLinks.open(context, navController, link) } }
                             return@LaunchedEffect
                         }
                         when (val deepLink = DeepLinkParser.parse(url)) {
@@ -1560,7 +1559,7 @@ open class MainActivity : ComponentActivity() {
                                     currentRoute != Screen.SportsMultiview.route &&
                                     autoNextOverlay == null &&
                                     !isTrailerPlaying &&
-                                    liveTvPlaying == null && mediaWatching == 0 && !com.nuvio.tv.launcher.PipWindow.showing,
+                                    liveTvPlaying == null && mediaWatching == 0 && !com.nuvio.tv.launcher.PipWindow.showing && com.nuvio.tv.cameras.CameraView.camera == null,
                                 musicActive = musicActive,
                                 onShown = { trailerPlayerPool.stop() }
                             )
@@ -1770,7 +1769,7 @@ open class MainActivity : ComponentActivity() {
     private fun captureDeepLinkIntent(intent: Intent?) {
         // A VPN profile file opened from a file manager: Settings › VPN imports it.
         if (com.nuvio.tv.ui.screens.settings.VpnOpenedFile.offer(this, intent)) return
-        val url = intent?.dataString?.trim()?.takeIf(String::isNotBlank) ?: return
+        val url = (com.nuvio.tv.core.deeplink.AreaLink.of(intent) ?: intent?.dataString)?.trim()?.takeIf(String::isNotBlank) ?: return
         pendingDeepLinkUrl.value = url
     }
 

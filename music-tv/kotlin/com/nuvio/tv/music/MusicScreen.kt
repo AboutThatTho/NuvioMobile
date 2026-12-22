@@ -109,6 +109,7 @@ import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** One density scale for the whole Music section. */
@@ -343,7 +344,27 @@ fun MusicScreen(
             MusicPlayer.init(context)
             play(songs, index)
         }
-        if (MusicLaunch.takeNowPlaying() && MusicPlayer.state.value.song != null) showNowPlaying = true
+        launch {
+            MusicLaunch.nowPlaying.collect { asked ->
+                if (asked && MusicPlayer.state.value.song != null) showNowPlaying = true
+                MusicLaunch.nowPlaying.value = false
+            }
+        }
+        launch {
+            MusicLaunch.search.collect { words ->
+                if (words == null) return@collect
+                MusicLaunch.search.value = null
+                showNowPlaying = false
+                selectTab(MusicTab.SEARCH)
+                viewModel.submitSearch(words)
+            }
+        }
+        MusicLaunch.page.collect { item ->
+            if (item == null) return@collect
+            MusicLaunch.page.value = null
+            showNowPlaying = false
+            viewModel.openDetail(item.browseId, item.title, item.subtitle, item.thumbnailUrl, item.type)
+        }
     }
 
     val musicOverlayOpen = showNowPlaying || state.detail.open ||

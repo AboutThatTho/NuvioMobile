@@ -19,6 +19,7 @@ import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.openLiveTvFullscreen
+import com.nuvio.tv.livetv.ui.channelNamed
 import com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint
 import com.nuvio.tv.ui.navigation.Screen
 import dagger.hilt.android.EntryPointAccessors
@@ -404,8 +405,17 @@ object LiveTvLauncherRows {
         withTimeoutOrNull(15_000) { repo.channels.first { it.isNotEmpty() } }
         when (kind) {
             "channel" -> {
-                val ch = repo.channels.value.firstOrNull { it.key == arg }?.takeIf { channel ->
-                    entry.liveTvPreferences().currentPlaylists().any { it.id == channel.sourceId && it.liveEnabled && !it.sportsOnly }
+                val playlists = entry.liveTvPreferences().currentPlaylists().filter { it.liveEnabled && !it.sportsOnly }.map { it.id }.toSet()
+                val channels = repo.channels.value.filter { it.sourceId in playlists }
+                val ch = channels.firstOrNull { it.key == arg } ?: run {
+                    // Not a launcher row's own link: the channel's number or name, as the guide shows them.
+                    val mine = entry.liveTvPreferences().userState.first()
+                    channelNamed(
+                        arg,
+                        channels.filter { it.key !in mine.hiddenChannels && it.groupId !in mine.hiddenGroups },
+                        nameOf = { mine.channelNames[it.key] ?: it.name },
+                        numberOf = { mine.channelNumbers[it.key] ?: it.number }
+                    )
                 }
                 if (ch == null) {
                     navController.navigate(Screen.LiveTv.route) { launchSingleTop = true }

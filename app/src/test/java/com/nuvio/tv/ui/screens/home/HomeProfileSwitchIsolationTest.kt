@@ -346,7 +346,7 @@ class HomeProfileSwitchIsolationTest {
     fun `episode shuffle resets on profile switch and pairs profile 2 settings with profile 2 watched map`() =
         runTest(mainDispatcherRule.dispatcher) {
             val activeProfileId = MutableStateFlow(1)
-            val profilesFlow = MutableStateFlow(EpisodeShuffleProfile(profileId = 1, available = false))
+            val profilesFlow = MutableStateFlow(EpisodeShuffleProfile(profileId = 1))
             val watchedItems = MutableStateFlow(listOf(WatchedItem("show1", "series", "Show 1", 1, 1, 100L)))
             val viewModel = newViewModel(
                 profileManagerMock(activeProfileId, MutableStateFlow(false)),
@@ -405,7 +405,7 @@ class HomeProfileSwitchIsolationTest {
     private suspend fun HomeViewModel.cancelScope() { viewModelScope.coroutineContext[Job]?.cancelAndJoin() }
 
     private fun shuffleProfile(profileId: Int) = EpisodeShuffleProfile(
-        profileId, available = true, shows = mapOf("show1" to EpisodeShuffleSettings(enabled = true, includeWatched = false))
+        profileId, shows = mapOf("show1" to EpisodeShuffleSettings(enabled = true, includeWatched = false))
     )
 
     private fun awaitRealTime(block: suspend () -> Unit) = runBlocking { withTimeout(5_000) { block() } }
@@ -453,7 +453,7 @@ class HomeProfileSwitchIsolationTest {
     private fun newViewModel(
         profileManager: ProfileManager,
         cwEnrichmentCache: ContinueWatchingEnrichmentCache = mockk(relaxed = true) { every { cacheCleared } returns MutableStateFlow(0) },
-        episodeShuffleStore: EpisodeShuffleStore = mockk(relaxed = true) { every { profiles } returns MutableStateFlow(EpisodeShuffleProfile(1, false)) },
+        episodeShuffleStore: EpisodeShuffleStore = mockk(relaxed = true) { every { profiles } returns MutableStateFlow(EpisodeShuffleProfile(1)) },
         watchProgressRepository: WatchProgressRepository = defaultWatchProgressRepository(),
         dismissedNextUpKeys: Flow<Set<String>> = MutableStateFlow(emptySet()),
         watchProgressSource: MutableStateFlow<WatchProgressSource> = MutableStateFlow(WatchProgressSource.NUVIO_SYNC),

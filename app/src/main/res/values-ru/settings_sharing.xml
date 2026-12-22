@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Полноэкранный фон hero-блока (макет Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">«Далее» от самой дальней просмотренной серии</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Предпочитать сведения дополнений встроенным</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Кнопка случайной серии</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">«Обзор» в поиске</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Показывать ещё не вышедшие серии в «Далее»</string>

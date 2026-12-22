@@ -57,7 +57,7 @@
     <string name="iptv_settings_delete_the_saved_setup">"删除已保存的设置？"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"已保存的副本将被删除，这台电视停止同步。这台电视保留自己的设置。"</string>
     <string name="iptv_settings_back_up_now">"立即备份？"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Google Drive 中的副本将被替换为这台电视的 Live TV 设置。"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Google Drive 中的副本将被替换为这台电视的 Nuvio 设置。"</string>
     <string name="iptv_settings_back_up">"备份"</string>
     <string name="iptv_settings_disconnect_google_drive">"断开 Google Drive？"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"这台电视将停止同步。你的备份仍保留在 Google Drive 中。"</string>
@@ -553,9 +553,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Google Drive 同步需要由构建此应用的人进行设置。"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"你的播放列表、节目指南、收藏、隐藏频道和 Live TV 设置保存在你自己的 Google Drive 中，位于只有此应用能看到的私有应用文件夹里。不会存储在其他任何地方。"</string>
     <string name="iptv_settings_connect_google_drive">"连接 Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"使用你自己的 Google Drive，让每台电视上的 Live TV 设置保持一致。用手机上的代码登录。"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"使用你自己的 Google Drive，让每台电视上的 Nuvio 设置保持一致。用手机上的代码登录。"</string>
     <string name="iptv_settings_account_2">"账户"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"保存 Live TV 设置的 Google 账户"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"保存 Nuvio 设置的 Google 账户"</string>
     <string name="iptv_settings_connected">"已连接"</string>
     <string name="iptv_settings_sync_automatically">"自动同步"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">"备份更改，并获取在其他电视上所做的更改"</string>
@@ -566,7 +566,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"在这台电视上停止同步（备份保留在 Drive 中）"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"登录 Nuvio 后即可使用"</string>
     <string name="iptv_settings_setup_sync">"设置同步"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"登录你的 Nuvio 账户（设置 → 账户），你的 Live TV 设置就会跟随你到每台登录的电视。无需其他设置。"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"登录你的 Nuvio 账户（设置 → 账户），你的 Nuvio 设置就会跟随你到每台登录的电视。无需其他设置。"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"你的播放列表（包括登录信息）、节目指南、收藏、体育和日历选择以及 Live TV 设置都会保存，并在你登录的每台设备上保持一致。开启后可以选择包含哪些内容。"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"保存这台电视的设置，并让所有设备保持一致"</string>
     <string name="iptv_settings_import_from_google_drive_2">"从 Google Drive 导入"</string>
@@ -615,7 +615,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"仅输入提供商提供的值"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"将提供商的直播频道添加到电视节目指南"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"将提供商的电影和剧集添加到 On Demand 和 Nuvio 的来源列表"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"这台电视的 Live TV 设置（播放列表、节目指南、收藏和设置）将被替换为 Google Drive 中的副本。"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"这台电视的 Nuvio 设置（播放列表、节目指南、收藏和设置）将被替换为 Google Drive 中的副本。"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\n正在检查保存时间…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"不到一小时前"</string>
     <string name="iptv_settings_this_tv">"这台电视"</string>

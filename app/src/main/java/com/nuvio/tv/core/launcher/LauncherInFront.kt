@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 
@@ -20,6 +21,9 @@ import kotlinx.coroutines.flow.first
 object LauncherInFront {
     private val activityStarted = MutableStateFlow(true)
     private val screenOn = MutableStateFlow(true)
+
+    /** False while the TV is in standby. */
+    val screenIsOn: StateFlow<Boolean> = screenOn
 
     /** Waits while another app is in front of the launcher (and the screen is on). */
     suspend fun await() {

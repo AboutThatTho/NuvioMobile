@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scout_mixes_title">Mixes</string>
-    <string name="scout_mixes_add">Add to mix</string>
-    <string name="scout_mixes_add_title">Add %1$s to a mix</string>
-    <string name="scout_mixes_already_in">Already in this mix</string>
-    <string name="scout_mixes_new">New mix</string>
+    <string name="scout_mixes_add">Add to Custom Channel</string>
+    <string name="scout_mixes_add_title">Add %1$s to a Custom Channel</string>
+    <string name="scout_mixes_already_in">Already in this channel</string>
+    <string name="scout_mixes_new">New Custom Channel</string>
     <string name="scout_mixes_name_title">Name this mix</string>
     <string name="scout_mixes_name_label">Mix name</string>
     <string name="scout_mixes_name_default">%1$s mix</string>
@@ -16,8 +16,8 @@
     <string name="scout_mixes_save">Save</string>
     <string name="scout_mixes_cancel">Cancel</string>
     <plurals name="scout_mixes_shows">
-        <item quantity="one">%1$d show</item>
-        <item quantity="other">%1$d shows</item>
+        <item quantity="one">%1$d title</item>
+        <item quantity="other">%1$d titles</item>
     </plurals>
     <string name="scout_mixes_kind">Mix</string>
     <string name="scout_mixes_about">Random episodes from %1$s, one after another.</string>
@@ -45,7 +45,7 @@
     <string name="scout_mixes_all_seen">You have seen every episode in this mix</string>
     <string name="scout_mixes_all_seen_hint">Add a show to keep it going, or watch your favourites again.</string>
     <string name="scout_mixes_no_shows">This mix has no shows yet</string>
-    <string name="scout_mixes_add_hint">Add more shows from their long-press menu</string>
+    <string name="scout_mixes_add_hint">Add more movies and shows from their long-press menu</string>
     <string name="scout_mixes_unavailable">Could not load any episodes</string>
     <string name="scout_mixes_unavailable_hint">Your add-ons did not answer for these shows. Press Remix to try again.</string>
     <string name="scout_mixes_edit_title">Edit %1$s</string>

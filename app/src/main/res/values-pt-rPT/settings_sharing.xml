@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Fundo em destaque em ecrã inteiro (Layout moderno)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Seguinte a partir do episódio mais avançado visto</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Preferir detalhes do add-on aos incorporados</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Botão de episódio aleatório</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Descobrir na Pesquisa</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Mostrar episódios por estrear em Seguinte</string>

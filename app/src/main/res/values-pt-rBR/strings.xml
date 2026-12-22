@@ -3315,25 +3315,10 @@
     <string name="usenet_fallback_description">Se um stream Usenet falhar, tenta as próximas fontes Usenet até o limite de tentativas configurado. Streams torrent e outros nunca são trocados automaticamente.</string>
 
     <string name="random_episode_title">Aleatório</string>
-    <string name="layout_random_episode_sub">Embaralhe episódios de qualquer série. Desativar pausa o aleatório.</string>
-    <string name="random_episode_unwatched">Episódios não assistidos</string>
-    <string name="random_episode_include_watched">Todos os episódios</string>
-    <string name="random_episode_empty_subtitle">Nenhum episódio disponível para embaralhar.</string>
-    <string name="random_episode_caught_up">Você assistiu a todos os episódios. Escolha Todos os episódios para rever.</string>
-    <string name="random_episode_loading">Carregando episódios…</string>
-    <string name="shuffle_starting">Iniciando aleatório…</string>
-    <string name="shuffle_choose_episodes">Escolha quais episódios embaralhar.</string>
-    <string name="shuffle_preview_title">Seu episódio</string>
-    <string name="shuffle_play_episode">Reproduzir episódio</string>
-    <string name="shuffle_again">Embaralhar de novo</string>
-    <string name="shuffle_only_episode">Este é o único episódio da sua seleção.</string>
-    <string name="shuffle_artwork_hidden">Arte oculta para evitar spoilers</string>
     <string name="shuffle_stop">Parar aleatório</string>
     <string name="shuffle_enabled_all">Aleatório ativado · Todos os episódios</string>
     <string name="shuffle_enabled_unwatched">Aleatório ativado · Não assistidos</string>
     <string name="shuffle_disabled">Aleatório desativado</string>
-    <string name="shuffle_save_failed">Não foi possível atualizar o aleatório. Tente novamente.</string>
-    <string name="shuffle_change_selection">Escolher episódios</string>
     <string name="shuffle_badge">Embaralhamento de episódios ativado</string>
 
     <!-- Subtitle AutoSync -->

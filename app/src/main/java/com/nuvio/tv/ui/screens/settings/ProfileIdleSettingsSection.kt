@@ -49,12 +49,24 @@ private fun idleLabel(minutes: Int): String = when {
     else -> androidx.compose.ui.res.pluralStringResource(R.plurals.profile_idle_minutes, minutes, minutes)
 }
 
-/**
- * "Return to Profile Picker After" and "Return to Profile Picker on Standby", rows in Settings -> Launcher -> Home (TV only, like that page). The limit
- * itself is read by ProfileIdleReturn.
- */
+/** "Return to Profile Picker on Standby", in Settings › Account & Profiles (TV only). */
 @Composable
-fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector) {
+internal fun ProfilePickerStandbyRow(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val saved by ProfileIdleStore.onStandby.collectAsState()
+    val onStandby = saved ?: ProfileIdleStore.onStandby(context)
+    SettingsToggleRow(
+        title = stringResource(R.string.profile_standby_title),
+        subtitle = stringResource(R.string.profile_standby_subtitle),
+        checked = onStandby,
+        onToggle = { ProfileIdleStore.setOnStandby(context, !onStandby) },
+        modifier = modifier
+    )
+}
+
+/** "Return to Profile Picker After", in Settings › Account & Profiles (TV only). ProfileIdleReturn reads the limit. */
+@Composable
+internal fun ProfilePickerAfterRow(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val saved by ProfileIdleStore.minutes.collectAsState()
     val current = remember(saved) { ProfileIdleStore.get(context) }
@@ -65,15 +77,7 @@ fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector
         subtitle = stringResource(R.string.profile_idle_subtitle),
         value = idleLabel(current),
         onClick = { showDialog = true },
-        leadingIcon = icon
-    )
-    val onStandbySaved by ProfileIdleStore.onStandby.collectAsState()
-    val onStandby = onStandbySaved ?: ProfileIdleStore.onStandby(context)
-    SettingsToggleRow(
-        title = stringResource(R.string.profile_standby_title),
-        subtitle = stringResource(R.string.profile_standby_subtitle),
-        checked = onStandby,
-        onToggle = { ProfileIdleStore.setOnStandby(context, !onStandby) }
+        modifier = modifier
     )
 
     if (showDialog) {

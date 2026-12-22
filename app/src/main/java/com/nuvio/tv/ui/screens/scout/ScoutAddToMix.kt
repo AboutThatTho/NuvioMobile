@@ -66,7 +66,7 @@ class ScoutAddToMixViewModel @Inject constructor(
     }
 
     fun holds(mix: ScoutMix, item: MetaPreview): Boolean = mix.holds(
-        ScoutMixShow(id = item.id, name = item.name, imdbId = item.imdbId)
+        ScoutMixShow(id = item.id, name = item.name, type = item.apiType, imdbId = item.imdbId)
     )
 
     /** The show's own name is enough for a new mix, so this needs no lookup. */
@@ -123,7 +123,7 @@ internal fun HideDialogWindowWhile(hidden: Boolean) {
     }
 }
 
-/** The long-press menu's line, for shows only. */
+/** The long-press menu's line, for movies and shows. */
 @Composable
 fun ScoutAddToMixLine(item: MetaPreview, onDone: () -> Unit) {
     if (!ScoutMixes.available || !ScoutMixes.canHold(item.apiType)) return

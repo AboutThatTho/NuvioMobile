@@ -125,7 +125,7 @@ class NuTubeRemoteKeysTest {
                         } else false
                     }
                     Box(Modifier.fillMaxSize().then(sideMenu).background(NuvioTheme.colors.Background)) {
-                        YouTubeScreen(onPlay = {}, onOpenSettings = {}, viewModel = viewModel)
+                        YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, onOpenSettings = {}, viewModel = viewModel)
                     }
                 }
             }
