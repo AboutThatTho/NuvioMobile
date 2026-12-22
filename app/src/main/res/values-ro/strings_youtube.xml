@@ -293,4 +293,5 @@
     <string name="onetube_settings_video_format">"Codec"</string>
     <string name="onetube_label_like">"Apreciază"</string>
     <string name="onetube_label_subscribe">"Abonează-te"</string>
+    <string name="onetube_label_background_audio">Redă audio în fundal</string>
 </resources>

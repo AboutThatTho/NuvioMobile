@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">visszanézés %1$d nap</string>
     <string name="mui_past_loading">Korábbi műsorok betöltése…</string>
     <string name="mui_past_hint">OK: lejátszás az elejéről · OK nyomva tartva: felvétel vagy keresés · ▲ / ▼ a napok között</string>
+    <string name="mui_disp_artwork">Kép az infópanelen</string>
+    <string name="mui_disp_artwork_note">Kapcsold ki a nagyobb előnézethez</string>
 </resources>

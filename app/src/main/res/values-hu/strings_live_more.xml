@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Eltávolítás a kedvenc kategóriák közül</string>
+    <string name="live_category_favorite">Hozzáadás a kedvenc kategóriákhoz</string>
+    <string name="live_leagues_top">Topligák</string>
+    <string name="live_leagues_international">Nemzetközi és kontinentális kupák</string>
+    <string name="live_leagues_club_cups">Klubkupák</string>
+    <string name="live_leagues_national">Válogatott tornák</string>
+    <string name="live_leagues_domestic">Topligák és kupák országonként</string>
+    <string name="live_leagues_womens_football">Női labdarúgás</string>
+    <string name="live_leagues_all_mens">Minden férfi verseny</string>
+    <string name="live_leagues_all_womens">Minden női verseny</string>
+    <string name="live_leagues_mens">Férfi versenyek</string>
+    <string name="live_leagues_womens">Női versenyek</string>
+    <string name="live_leagues_hide_all">Minden verseny elrejtése</string>
+    <string name="live_leagues_show_all">Minden verseny megjelenítése</string>
+    <string name="live_picture_quality">Képminőség</string>
+    <string name="live_reload_video">Videó újratöltése</string>
+    <string name="live_channel_hidden">Elrejtve. A Láthatóság kezelése menüből hozhatod vissza.</string>
+    <string name="live_cant_replay">Ez a csatorna ezt nem tudja visszajátszani</string>
+    <string name="live_sleep_timer_minutes">Elalvási időzítő: %1$d perc</string>
+    <string name="live_info_resolution">Felbontás</string>
+    <string name="live_info_captions">Feliratok</string>
+    <string name="live_in_the_bar">A sávon</string>
+    <string name="live_not_in_the_bar">Nincs a sávon</string>
+    <string name="live_official_trailer">Hivatalos előzetes</string>
+    <string name="live_next_event">KÖVETKEZŐ ESEMÉNY · %1$s</string>
+    <string name="live_showing_it">KÖZVETÍTI</string>
+    <string name="live_maybe_showing">TALÁN</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">A hanghoz való hozzáférést elutasították. Helyette egyes fájlokat választhatsz.</string>
+    <string name="music_source_loading">Betöltés…</string>
+    <string name="music_source_empty">Itt nincs zene.</string>
+    <string name="music_source_failed">A zene nem tölthető be. Ellenőrizd a forrást, és próbáld újra.</string>
+    <string name="music_source_no_picker">Ezen a tévén nincs rendszerszintű fájlválasztó. Próbáld az Ezen a tévén lehetőséget.</string>
+    <string name="music_source_new_name">Válassz új nevet a lejátszási listának.</string>
+    <string name="music_source_checking">Szerver ellenőrzése…</string>
+    <string name="music_source_disconnected">Leválasztva.</string>
+    <string name="music_source_connected">Csatlakoztatva.</string>
+    <string name="music_source_connection_failed">Sikertelen csatlakozás. Ellenőrizd a HTTPS-címet és a bejelentkezési adatokat.</string>
+    <plurals name="live_channel_count">
+        <item quantity="one">%1$d csatorna</item>
+        <item quantity="other">%1$d csatorna</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="one">%1$d másolat</item>
+        <item quantity="other">%1$d másolat</item>
+    </plurals>
+</resources>
