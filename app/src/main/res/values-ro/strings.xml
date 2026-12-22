@@ -3305,4 +3305,9 @@
     <string name="setup_adb_network">Depanare în rețea (televizoare mai vechi, multe Fire TV)</string>
     <string name="live_tv_list_channels_desc">Canale create din rândurile de pe Acasă, dosarele de colecții și listele din bibliotecă: redau un titlu după altul, ca TV în direct</string>
     <string name="discover_loading">Se încarcă...</string>
+    <string name="home_poster_dialog_subtitle">Acțiuni pentru titlu</string>
+    <string name="trakt_unaired_hidden">Ascuns</string>
+    <string name="profile_pin_unlock_action">Deblochează</string>
+    <string name="subtitle_on">Activat</string>
+    <string name="livetv_guide_filter_unknown_help">Activează Include limbile necunoscute în filtrele de canale pentru a vedea fluxurile fără etichetă de limbă.</string>
 </resources>

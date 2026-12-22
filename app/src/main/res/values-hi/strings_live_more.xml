@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">पसंदीदा श्रेणियों से हटाएँ</string>
+    <string name="live_category_favorite">पसंदीदा श्रेणियों में जोड़ें</string>
+    <string name="live_leagues_top">शीर्ष लीग</string>
+    <string name="live_leagues_international">अंतरराष्ट्रीय और महाद्वीपीय कप</string>
+    <string name="live_leagues_club_cups">क्लब कप</string>
+    <string name="live_leagues_national">राष्ट्रीय टीम टूर्नामेंट</string>
+    <string name="live_leagues_domestic">शीर्ष घरेलू लीग और कप</string>
+    <string name="live_leagues_womens_football">महिला फ़ुटबॉल</string>
+    <string name="live_leagues_all_mens">सभी पुरुष प्रतियोगिताएँ</string>
+    <string name="live_leagues_all_womens">सभी महिला प्रतियोगिताएँ</string>
+    <string name="live_leagues_mens">पुरुष प्रतियोगिताएँ</string>
+    <string name="live_leagues_womens">महिला प्रतियोगिताएँ</string>
+    <string name="live_leagues_hide_all">सभी प्रतियोगिताएँ छिपाएँ</string>
+    <string name="live_leagues_show_all">सभी प्रतियोगिताएँ दिखाएँ</string>
+    <string name="live_picture_quality">तस्वीर की क्वालिटी</string>
+    <string name="live_reload_video">वीडियो फिर लोड करें</string>
+    <string name="live_channel_hidden">छिपा दिया। \'दृश्यता प्रबंधित करें\' से वापस लाएँ।</string>
+    <string name="live_cant_replay">यह चैनल उसे दोबारा नहीं चला सकता</string>
+    <string name="live_sleep_timer_minutes">स्लीप टाइमर: %1$d मिनट</string>
+    <string name="live_info_resolution">रिज़ॉल्यूशन</string>
+    <string name="live_info_captions">सबटाइटल</string>
+    <string name="live_in_the_bar">पट्टी पर</string>
+    <string name="live_not_in_the_bar">पट्टी पर नहीं</string>
+    <string name="live_official_trailer">आधिकारिक ट्रेलर</string>
+    <string name="live_next_event">अगला इवेंट · %1$s</string>
+    <string name="live_showing_it">दिखा रहा है</string>
+    <string name="live_maybe_showing">शायद</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">ऑडियो एक्सेस अस्वीकृत। आप इसके बजाय अलग-अलग फ़ाइलें चुन सकते हैं।</string>
+    <string name="music_source_loading">लोड हो रहा है…</string>
+    <string name="music_source_empty">यहाँ कोई संगीत नहीं मिला।</string>
+    <string name="music_source_failed">यह संगीत लोड नहीं हो सका। स्रोत जाँचें और फिर कोशिश करें।</string>
+    <string name="music_source_no_picker">इस टीवी में सिस्टम फ़ाइल पिकर नहीं है। \'इस टीवी पर\' आज़माएँ।</string>
+    <string name="music_source_new_name">नया प्लेलिस्ट नाम चुनें।</string>
+    <string name="music_source_checking">सर्वर जाँचा जा रहा है…</string>
+    <string name="music_source_disconnected">डिस्कनेक्ट हो गया।</string>
+    <string name="music_source_connected">कनेक्ट हो गया।</string>
+    <string name="music_source_connection_failed">कनेक्शन विफल। HTTPS पता और साइन-इन जानकारी जाँचें।</string>
+    <plurals name="live_channel_count">
+        <item quantity="one">%1$d चैनल</item>
+        <item quantity="other">%1$d चैनल</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="one">%1$d कॉपी</item>
+        <item quantity="other">%1$d कॉपी</item>
+    </plurals>
+</resources>

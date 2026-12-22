@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Favori kategorilerden çıkar</string>
+    <string name="live_category_favorite">Favori kategorilere ekle</string>
+    <string name="live_leagues_top">Büyük ligler</string>
+    <string name="live_leagues_international">Uluslararası ve kıta kupaları</string>
+    <string name="live_leagues_club_cups">Kulüp kupaları</string>
+    <string name="live_leagues_national">Milli takım turnuvaları</string>
+    <string name="live_leagues_domestic">Büyük ulusal ligler ve kupalar</string>
+    <string name="live_leagues_womens_football">Kadın futbolu</string>
+    <string name="live_leagues_all_mens">Tüm erkek müsabakaları</string>
+    <string name="live_leagues_all_womens">Tüm kadın müsabakaları</string>
+    <string name="live_leagues_mens">Erkek müsabakaları</string>
+    <string name="live_leagues_womens">Kadın müsabakaları</string>
+    <string name="live_leagues_hide_all">Tüm müsabakaları gizle</string>
+    <string name="live_leagues_show_all">Tüm müsabakaları göster</string>
+    <string name="live_picture_quality">Görüntü kalitesi</string>
+    <string name="live_reload_video">Videoyu yeniden yükle</string>
+    <string name="live_channel_hidden">Gizlendi. Görünürlüğü yönet\'ten geri getirin.</string>
+    <string name="live_cant_replay">Bu kanal bunu tekrar oynatamaz</string>
+    <string name="live_sleep_timer_minutes">Uyku zamanlayıcısı: %1$d dk</string>
+    <string name="live_info_resolution">Çözünürlük</string>
+    <string name="live_info_captions">Altyazılar</string>
+    <string name="live_in_the_bar">Çubukta</string>
+    <string name="live_not_in_the_bar">Çubukta değil</string>
+    <string name="live_official_trailer">Resmi fragman</string>
+    <string name="live_next_event">SONRAKİ ETKİNLİK · %1$s</string>
+    <string name="live_showing_it">YAYINLIYOR</string>
+    <string name="live_maybe_showing">BELKİ</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">Ses erişimi reddedildi. Bunun yerine tek tek dosya seçebilirsiniz.</string>
+    <string name="music_source_loading">Yükleniyor…</string>
+    <string name="music_source_empty">Burada müzik bulunamadı.</string>
+    <string name="music_source_failed">Müzik yüklenemedi. Kaynağı kontrol edip tekrar deneyin.</string>
+    <string name="music_source_no_picker">Bu TV\'de sistem dosya seçicisi yok. Bu TV\'de seçeneğini deneyin.</string>
+    <string name="music_source_new_name">Yeni bir liste adı seçin.</string>
+    <string name="music_source_checking">Sunucu kontrol ediliyor…</string>
+    <string name="music_source_disconnected">Bağlantı kesildi.</string>
+    <string name="music_source_connected">Bağlandı.</string>
+    <string name="music_source_connection_failed">Bağlantı başarısız. HTTPS adresini ve giriş bilgilerini kontrol edin.</string>
+    <plurals name="live_channel_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanal</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="one">%1$d kopya</item>
+        <item quantity="other">%1$d kopya</item>
+    </plurals>
+</resources>

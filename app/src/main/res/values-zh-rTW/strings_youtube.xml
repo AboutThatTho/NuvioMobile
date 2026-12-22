@@ -293,4 +293,5 @@
     <string name="onetube_settings_in_use">"使用中"</string>
     <string name="onetube_label_like">"喜歡"</string>
     <string name="onetube_label_subscribe">"訂閱"</string>
+    <string name="onetube_label_background_audio">背景播放音訊</string>
 </resources>

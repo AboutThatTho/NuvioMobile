@@ -293,4 +293,5 @@
     <string name="onetube_settings_skip_marked_segments">"Ignorar segmentos"</string>
     <string name="onetube_quality_auto">"Auto"</string>
     <string name="onetube_settings_in_use">"Em utilização"</string>
+    <string name="onetube_label_background_audio">Reproduzir áudio em segundo plano</string>
 </resources>

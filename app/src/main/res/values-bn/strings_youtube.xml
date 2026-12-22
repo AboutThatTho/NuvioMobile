@@ -293,4 +293,5 @@
     <string name="onetube_quality_auto">"অটো"</string>
     <string name="onetube_label_like">"লাইক"</string>
     <string name="onetube_label_subscribe">"সাবস্ক্রাইব"</string>
+    <string name="onetube_label_background_audio">ব্যাকগ্রাউন্ডে অডিও চালান</string>
 </resources>

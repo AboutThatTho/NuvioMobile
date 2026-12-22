@@ -1032,4 +1032,17 @@
     <string name="iptv_multiview_make_primary">Fă-l principal</string>
     <string name="iptv_settings_detailed_guide_rows">Rânduri detaliate</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Afișează meciurile deasupra numelor fluxurilor și numerelor canalelor. Evidențiază un titlu lung pentru a-l derula.</string>
+    <string name="iptv_settings_modern_motion_smooth">Fluid</string>
+    <string name="iptv_settings_modern_motion_light">Ușor</string>
+    <string name="iptv_settings_modern_motion_off">Dezactivat</string>
+    <string name="iptv_settings_modern_full_bar">Bară de informații pe tot ecranul</string>
+    <string name="iptv_settings_modern_full_bar_summary">Estompare: apare și dispare peste imagine. Panou: un panou rotunjit. Lățime completă: o bară pe tot ecranul.</string>
+    <string name="iptv_settings_modern_bar_fade">Estompare</string>
+    <string name="iptv_settings_modern_bar_panel">Panou</string>
+    <string name="iptv_settings_modern_bar_full">Lățime completă</string>
+    <string name="iptv_settings_modern_flags">Steaguri la categorii</string>
+    <string name="iptv_settings_modern_flags_summary">Arată un steag înaintea fiecărei categorii de canale care numește o țară.</string>
+    <string name="iptv_settings_sports_only">Doar în centrul sportiv</string>
+    <string name="iptv_settings_sports_only_value">Doar în centrul sportiv: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Ascunde aceste canale din TV în direct. Centrul sportiv le poate găsi și reda în continuare.</string>
 </resources>

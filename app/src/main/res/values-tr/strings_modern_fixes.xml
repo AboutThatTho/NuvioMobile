@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d gün</string>
     <string name="mui_past_loading">Geçmiş programlar yükleniyor…</string>
     <string name="mui_past_hint">OK: baştan oynat · OK basılı tut: kaydet veya bul · ▲ / ▼ günler arasında</string>
+    <string name="mui_disp_artwork">Bilgi paneli görseli</string>
+    <string name="mui_disp_artwork_note">Daha büyük önizleme için kapatın</string>
 </resources>

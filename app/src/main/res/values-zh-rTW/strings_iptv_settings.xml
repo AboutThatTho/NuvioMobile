@@ -1033,4 +1033,17 @@
     <string name="iptv_multiview_make_primary">設為主畫面</string>
     <string name="iptv_settings_detailed_guide_rows">詳細列</string>
     <string name="iptv_settings_detailed_guide_rows_desc">在來源名稱與頻道號碼上方顯示對戰。選取長標題即可捲動顯示。</string>
+    <string name="iptv_settings_modern_motion_smooth">流暢</string>
+    <string name="iptv_settings_modern_motion_light">輕量</string>
+    <string name="iptv_settings_modern_motion_off">關</string>
+    <string name="iptv_settings_modern_full_bar">全螢幕資訊列</string>
+    <string name="iptv_settings_modern_full_bar_summary">淡入淡出：在畫面上漸顯漸隱。面板：圓角面板。全寬：橫跨整個螢幕的列。</string>
+    <string name="iptv_settings_modern_bar_fade">淡入淡出</string>
+    <string name="iptv_settings_modern_bar_panel">面板</string>
+    <string name="iptv_settings_modern_bar_full">全寬</string>
+    <string name="iptv_settings_modern_flags">分類顯示國旗</string>
+    <string name="iptv_settings_modern_flags_summary">在每個含有國家名稱的頻道分類前顯示旗幟。</string>
+    <string name="iptv_settings_sports_only">僅限體育中心</string>
+    <string name="iptv_settings_sports_only_value">僅限體育中心：%1$s</string>
+    <string name="iptv_settings_sports_only_help">在電視直播中隱藏這些頻道。體育中心仍可找到並播放它們。</string>
 </resources>

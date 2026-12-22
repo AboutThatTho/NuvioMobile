@@ -293,4 +293,5 @@
     <string name="onetube_settings_in_use">"Používá se"</string>
     <string name="onetube_label_like">"To se mi líbí"</string>
     <string name="onetube_label_subscribe">"Odebírat"</string>
+    <string name="onetube_label_background_audio">Přehrávat zvuk na pozadí</string>
 </resources>

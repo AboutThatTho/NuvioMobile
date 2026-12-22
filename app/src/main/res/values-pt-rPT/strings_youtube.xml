@@ -293,4 +293,5 @@
     <string name="onetube_quality_auto">"Auto"</string>
     <string name="onetube_label_like">"Gosto"</string>
     <string name="onetube_label_subscribe">"Subscrever"</string>
+    <string name="onetube_label_background_audio">Reproduzir áudio em segundo plano</string>
 </resources>

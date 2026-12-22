@@ -293,4 +293,5 @@
     <string name="onetube_label_subscribe">"Pretplati se"</string>
     <string name="onetube_tab_gaming">"Igre"</string>
     <string name="onetube_settings_sign_in">"Prijava"</string>
+    <string name="onetube_label_background_audio">Reproduciraj zvuk u pozadini</string>
 </resources>

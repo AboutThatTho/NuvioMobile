@@ -293,4 +293,5 @@
     <string name="onetube_settings_video_format">"Codec"</string>
     <string name="onetube_quality_auto">"Auto"</string>
     <string name="onetube_settings_in_use">"In gebruik"</string>
+    <string name="onetube_label_background_audio">Audio op de achtergrond afspelen</string>
 </resources>

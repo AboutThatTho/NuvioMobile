@@ -3447,4 +3447,9 @@
     <string name="setup_adb_network">網路偵錯（較舊的電視、許多 Fire TV）</string>
     <string name="live_tv_list_channels_desc">由首頁各列、合輯資料夾和片庫清單組成的頻道：像電視直播一樣一部接一部播放</string>
     <string name="discover_loading">載入中…</string>
+    <string name="home_poster_dialog_subtitle">影片操作</string>
+    <string name="trakt_unaired_hidden">已隱藏</string>
+    <string name="profile_pin_unlock_action">解鎖</string>
+    <string name="subtitle_on">開</string>
+    <string name="livetv_guide_filter_unknown_help">在頻道篩選中開啟「包含未知語言」，即可顯示沒有語言標記的訊號源。</string>
 </resources>

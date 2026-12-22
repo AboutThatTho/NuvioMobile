@@ -3244,4 +3244,9 @@
     <string name="setup_adb_wireless">Depuração sem fios (Android 11 e posterior)</string>
     <string name="setup_adb_network">Depuração por rede (televisores antigos, muitos Fire TV)</string>
     <string name="live_tv_list_channels_desc">Canais criados a partir das filas do Início, pastas de coleções e listas da biblioteca: reproduzem um título a seguir ao outro, como a TV em direto</string>
+    <string name="home_poster_dialog_subtitle">Ações do título</string>
+    <string name="trakt_unaired_hidden">Oculto</string>
+    <string name="profile_pin_unlock_action">Desbloquear</string>
+    <string name="subtitle_on">Ligado</string>
+    <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver sinais sem idioma indicado.</string>
 </resources>

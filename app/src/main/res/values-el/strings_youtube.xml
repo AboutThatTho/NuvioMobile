@@ -293,4 +293,5 @@
     <string name="onetube_quality_auto">"Αυτόματο"</string>
     <string name="onetube_label_like">"Μου αρέσει"</string>
     <string name="onetube_label_subscribe">"Εγγραφή"</string>
+    <string name="onetube_label_background_audio">Αναπαραγωγή ήχου στο παρασκήνιο</string>
 </resources>

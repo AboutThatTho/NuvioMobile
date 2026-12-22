@@ -1033,4 +1033,17 @@
     <string name="iptv_multiview_make_primary">メインにする</string>
     <string name="iptv_settings_detailed_guide_rows">詳細な行</string>
     <string name="iptv_settings_detailed_guide_rows_desc">フィード名とチャンネル番号の上に対戦カードを表示します。長いタイトルはハイライトするとスクロールします。</string>
+    <string name="iptv_settings_modern_motion_smooth">なめらか</string>
+    <string name="iptv_settings_modern_motion_light">軽量</string>
+    <string name="iptv_settings_modern_motion_off">オフ</string>
+    <string name="iptv_settings_modern_full_bar">全画面の情報バー</string>
+    <string name="iptv_settings_modern_full_bar_summary">フェード: 映像の上でふわっと表示・非表示。パネル: 角丸のパネル。全幅: 画面いっぱいのバー。</string>
+    <string name="iptv_settings_modern_bar_fade">フェード</string>
+    <string name="iptv_settings_modern_bar_panel">パネル</string>
+    <string name="iptv_settings_modern_bar_full">全幅</string>
+    <string name="iptv_settings_modern_flags">カテゴリに国旗を表示</string>
+    <string name="iptv_settings_modern_flags_summary">国名が含まれるチャンネルカテゴリの前に国旗を表示します。</string>
+    <string name="iptv_settings_sports_only">スポーツハブのみ</string>
+    <string name="iptv_settings_sports_only_value">スポーツハブのみ: %1$s</string>
+    <string name="iptv_settings_sports_only_help">これらのチャンネルをライブTVから隠します。スポーツハブでは引き続き検索・再生できます。</string>
 </resources>

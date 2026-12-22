@@ -3452,4 +3452,9 @@
     <string name="setup_adb_network">Netzwerk-Debugging (ältere Fernseher, viele Fire TVs)</string>
     <string name="live_tv_list_channels_desc">Sender aus deinen Startseitenzeilen, Sammlungsordnern und Bibliothekslisten: Sie spielen einen Titel nach dem anderen, wie Live-TV</string>
     <string name="discover_loading">Wird geladen...</string>
+    <string name="home_poster_dialog_subtitle">Titelaktionen</string>
+    <string name="trakt_unaired_hidden">Ausgeblendet</string>
+    <string name="profile_pin_unlock_action">Entsperren</string>
+    <string name="subtitle_on">An</string>
+    <string name="livetv_guide_filter_unknown_help">Aktiviere in den Senderfiltern „Unbekannte Sprachen einschließen“, um Feeds ohne Sprachangabe anzuzeigen.</string>
 </resources>

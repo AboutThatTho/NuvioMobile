@@ -192,4 +192,9 @@
     <string name="scout_country_setting">Rodyti mano šalį „Atrasti“</string>
     <string name="scout_country_setting_sub">Top 10 transliacijoms, kas rodoma kino teatruose ir kas kuriama šalyje, nustatytoje jūsų Android TV</string>
     <string name="licenses_attributions_justwatch_body">Transliacijų prieinamumo duomenys iš JustWatch.</string>
+    <string name="scout_country_change">Keisti šalį</string>
+    <string name="scout_country_choose">Pasirinkite šalį</string>
+    <string name="scout_country_this_tv">Šis televizorius</string>
+    <string name="scout_country_empty">Šiuo metu nėra ką rodyti: %1$s</string>
+    <string name="scout_country_empty_sub">Bandykite vėliau arba pakeiskite šalį.</string>
 </resources>

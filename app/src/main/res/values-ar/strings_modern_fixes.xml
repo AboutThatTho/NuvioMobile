@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">الإعادة %1$d أيام</string>
     <string name="mui_past_loading">جارٍ تحميل العروض السابقة…</string>
     <string name="mui_past_hint">OK: تشغيله من البداية · اضغط مطولاً على OK: تسجيله أو البحث عنه · ▲ / ▼ عبر الأيام</string>
+    <string name="mui_disp_artwork">صورة لوحة المعلومات</string>
+    <string name="mui_disp_artwork_note">أوقفها للحصول على معاينة أكبر</string>
 </resources>

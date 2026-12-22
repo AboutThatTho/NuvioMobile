@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d zile</string>
     <string name="mui_past_loading">Se încarcă emisiunile trecute…</string>
     <string name="mui_past_hint">OK: redă de la început · Ține OK: înregistrează sau caută · ▲ / ▼ prin zile</string>
+    <string name="mui_disp_artwork">Imagine în panoul de informații</string>
+    <string name="mui_disp_artwork_note">Dezactivează pentru o previzualizare mai mare</string>
 </resources>

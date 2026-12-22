@@ -293,4 +293,5 @@
     <string name="onetube_settings_sign_in">"Prijava"</string>
     <string name="onetube_settings_video_format">"Kodek"</string>
     <string name="onetube_quality_auto">"Automatski"</string>
+    <string name="onetube_label_background_audio">Reproduciraj zvuk u pozadini</string>
 </resources>

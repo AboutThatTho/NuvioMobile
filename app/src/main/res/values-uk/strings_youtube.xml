@@ -293,4 +293,5 @@
     <string name="onetube_settings_in_use">"Використовується"</string>
     <string name="onetube_label_like">"Подобається"</string>
     <string name="onetube_label_subscribe">"Підписатися"</string>
+    <string name="onetube_label_background_audio">Відтворювати звук у фоні</string>
 </resources>

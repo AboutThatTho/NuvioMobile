@@ -293,4 +293,5 @@
     <string name="onetube_skip_notice_sub">"\"Atlandı: Sponsor\" gibi kısa bir mesaj"</string>
     <string name="onetube_needs_account">"Giriş yapılmış bir hesap gerekir"</string>
     <string name="onetube_settings_in_use">"Kullanımda"</string>
+    <string name="onetube_label_background_audio">Sesi arka planda çal</string>
 </resources>

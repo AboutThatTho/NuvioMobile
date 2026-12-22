@@ -3442,4 +3442,9 @@
     <string name="setup_adb_network">ניפוי באגים ברשת (טלוויזיות ישנות, הרבה מכשירי Fire TV)</string>
     <string name="live_tv_list_channels_desc">ערוצים מהשורות במסך הבית, מתיקיות האוספים ומרשימות הספרייה: הם מנגנים כותר אחר כותר, כמו טלוויזיה בשידור חי</string>
     <string name="discover_loading">טוען…</string>
+    <string name="home_poster_dialog_subtitle">פעולות לכותר</string>
+    <string name="trakt_unaired_hidden">מוסתר</string>
+    <string name="profile_pin_unlock_action">ביטול נעילה</string>
+    <string name="subtitle_on">פועל</string>
+    <string name="livetv_guide_filter_unknown_help">הפעילו את ״כלילת שפות לא ידועות״ במסנני הערוצים כדי להציג שידורים בלי תווית שפה.</string>
 </resources>

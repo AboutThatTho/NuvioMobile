@@ -293,4 +293,5 @@
     <string name="onetube_settings_in_use">"Đang dùng"</string>
     <string name="onetube_label_like">"Thích"</string>
     <string name="onetube_label_subscribe">"Đăng ký"</string>
+    <string name="onetube_label_background_audio">Phát âm thanh trong nền</string>
 </resources>

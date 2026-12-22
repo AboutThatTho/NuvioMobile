@@ -1034,4 +1034,17 @@
     <string name="iptv_multiview_make_primary">Maak hoofdvenster</string>
     <string name="iptv_settings_detailed_guide_rows">Gedetailleerde rijen</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Toont wedstrijden boven feednamen en zendernummers. Markeer een lange titel om hem te laten scrollen.</string>
+    <string name="iptv_settings_modern_motion_smooth">Vloeiend</string>
+    <string name="iptv_settings_modern_motion_light">Licht</string>
+    <string name="iptv_settings_modern_motion_off">Uit</string>
+    <string name="iptv_settings_modern_full_bar">Infobalk op volledig scherm</string>
+    <string name="iptv_settings_modern_full_bar_summary">Vervagen: verschijnt en verdwijnt over het beeld. Paneel: een afgerond vlak. Volle breedte: een balk over het hele scherm.</string>
+    <string name="iptv_settings_modern_bar_fade">Vervagen</string>
+    <string name="iptv_settings_modern_bar_panel">Paneel</string>
+    <string name="iptv_settings_modern_bar_full">Volle breedte</string>
+    <string name="iptv_settings_modern_flags">Landvlaggen bij categorieën</string>
+    <string name="iptv_settings_modern_flags_summary">Toon een vlag voor elke zendercategorie die een land noemt.</string>
+    <string name="iptv_settings_sports_only">Alleen in Sporthub</string>
+    <string name="iptv_settings_sports_only_value">Alleen in Sporthub: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Verberg deze zenders in Live TV. De Sporthub kan ze nog steeds vinden en afspelen.</string>
 </resources>

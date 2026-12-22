@@ -293,4 +293,5 @@
     <string name="onetube_settings_skip_marked_segments">"Segmente überspringen"</string>
     <string name="onetube_quality_auto">"Auto"</string>
     <string name="onetube_settings_in_use">"Aktiv"</string>
+    <string name="onetube_label_background_audio">Ton im Hintergrund abspielen</string>
 </resources>

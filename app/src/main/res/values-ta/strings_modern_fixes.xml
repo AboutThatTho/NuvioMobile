@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">கேட்ச்-அப் %1$d நாட்கள்</string>
     <string name="mui_past_loading">முந்தைய நிகழ்ச்சிகள் ஏற்றப்படுகின்றன…</string>
     <string name="mui_past_hint">OK: தொடக்கத்திலிருந்து இயக்கு · OK அழுத்திப் பிடி: பதிவு அல்லது தேடு · ▲ / ▼ நாட்கள் வழியாக</string>
+    <string name="mui_disp_artwork">தகவல் பலகையில் படம்</string>
+    <string name="mui_disp_artwork_note">பெரிய முன்னோட்டத்துக்கு முடக்கவும்</string>
 </resources>

@@ -9,4 +9,11 @@
     <string name="nutube_subs_most_relevant">Relevanteste</string>
     <string name="nutube_like">Gefällt mir</string>
     <string name="nutube_video_actions">Videoaktionen, Kommentare und Playlists</string>
+    <string name="media_music_open_failed">Musik konnte nicht geöffnet werden. Versuche es erneut.</string>
+    <string name="nutube_comment_likes">Likes</string>
+    <string name="nutube_comment_liked">Du hast „Mag ich“ gedrückt</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s Antwort</item>
+        <item quantity="other">%1$s Antworten</item>
+    </plurals>
 </resources>

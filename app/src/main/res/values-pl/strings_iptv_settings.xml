@@ -1036,4 +1036,17 @@
     <string name="iptv_multiview_make_primary">Ustaw jako główny</string>
     <string name="iptv_settings_detailed_guide_rows">Szczegółowe wiersze</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Pokazuje mecze nad nazwami transmisji i numerami kanałów. Zaznacz długi tytuł, aby go przewinąć.</string>
+    <string name="iptv_settings_modern_motion_smooth">Płynnie</string>
+    <string name="iptv_settings_modern_motion_light">Lekko</string>
+    <string name="iptv_settings_modern_motion_off">Wył.</string>
+    <string name="iptv_settings_modern_full_bar">Pełnoekranowy pasek informacji</string>
+    <string name="iptv_settings_modern_full_bar_summary">Przenikanie: pojawia się i znika na obrazie. Panel: zaokrąglone pole. Pełna szerokość: pasek przez cały ekran.</string>
+    <string name="iptv_settings_modern_bar_fade">Przenikanie</string>
+    <string name="iptv_settings_modern_bar_panel">Panel</string>
+    <string name="iptv_settings_modern_bar_full">Pełna szerokość</string>
+    <string name="iptv_settings_modern_flags">Flagi krajów przy kategoriach</string>
+    <string name="iptv_settings_modern_flags_summary">Pokazuj flagę przed każdą kategorią kanałów, która wskazuje kraj.</string>
+    <string name="iptv_settings_sports_only">Tylko w centrum sportu</string>
+    <string name="iptv_settings_sports_only_value">Tylko w centrum sportu: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Ukryj te kanały w TV na żywo. Centrum sportu nadal może je znaleźć i odtworzyć.</string>
 </resources>

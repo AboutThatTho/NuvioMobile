@@ -293,4 +293,5 @@
     <string name="onetube_live_badge">"DIREKT"</string>
     <string name="onetube_label_like">"Gilla"</string>
     <string name="onetube_label_subscribe">"Prenumerera"</string>
+    <string name="onetube_label_background_audio">Spela upp ljud i bakgrunden</string>
 </resources>

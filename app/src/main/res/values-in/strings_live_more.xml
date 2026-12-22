@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Hapus dari kategori favorit</string>
+    <string name="live_category_favorite">Tambah ke kategori favorit</string>
+    <string name="live_leagues_top">Liga teratas</string>
+    <string name="live_leagues_international">Piala internasional dan kontinental</string>
+    <string name="live_leagues_club_cups">Piala klub</string>
+    <string name="live_leagues_national">Turnamen tim nasional</string>
+    <string name="live_leagues_domestic">Liga dan piala domestik teratas</string>
+    <string name="live_leagues_womens_football">Sepak bola putri</string>
+    <string name="live_leagues_all_mens">Semua kompetisi putra</string>
+    <string name="live_leagues_all_womens">Semua kompetisi putri</string>
+    <string name="live_leagues_mens">Kompetisi putra</string>
+    <string name="live_leagues_womens">Kompetisi putri</string>
+    <string name="live_leagues_hide_all">Sembunyikan semua kompetisi</string>
+    <string name="live_leagues_show_all">Tampilkan semua kompetisi</string>
+    <string name="live_picture_quality">Kualitas gambar</string>
+    <string name="live_reload_video">Muat ulang video</string>
+    <string name="live_channel_hidden">Disembunyikan. Kembalikan lewat Kelola visibilitas.</string>
+    <string name="live_cant_replay">Channel ini tidak bisa memutar ulang itu</string>
+    <string name="live_sleep_timer_minutes">Timer tidur: %1$d mnt</string>
+    <string name="live_info_resolution">Resolusi</string>
+    <string name="live_info_captions">Teks</string>
+    <string name="live_in_the_bar">Di bar</string>
+    <string name="live_not_in_the_bar">Tidak di bar</string>
+    <string name="live_official_trailer">Trailer resmi</string>
+    <string name="live_next_event">ACARA BERIKUTNYA · %1$s</string>
+    <string name="live_showing_it">MENAYANGKAN</string>
+    <string name="live_maybe_showing">MUNGKIN</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">Akses audio ditolak. Anda bisa memilih file satu per satu.</string>
+    <string name="music_source_loading">Memuat…</string>
+    <string name="music_source_empty">Tidak ada musik di sini.</string>
+    <string name="music_source_failed">Musik tidak dapat dimuat. Periksa sumber dan coba lagi.</string>
+    <string name="music_source_no_picker">TV ini tidak punya pemilih file. Coba Di TV ini.</string>
+    <string name="music_source_new_name">Pilih nama playlist baru.</string>
+    <string name="music_source_checking">Memeriksa server…</string>
+    <string name="music_source_disconnected">Terputus.</string>
+    <string name="music_source_connected">Tersambung.</string>
+    <string name="music_source_connection_failed">Gagal tersambung. Periksa alamat HTTPS dan detail masuk.</string>
+    <plurals name="live_channel_count">
+        <item quantity="other">%1$d channel</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="other">%1$d salinan</item>
+    </plurals>
+</resources>

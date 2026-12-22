@@ -293,4 +293,5 @@
     <string name="onetube_settings_in_use">"Sedang dipakai"</string>
     <string name="onetube_label_like">"Suka"</string>
     <string name="onetube_label_subscribe">"Subscribe"</string>
+    <string name="onetube_label_background_audio">Putar Audio di Latar Belakang</string>
 </resources>

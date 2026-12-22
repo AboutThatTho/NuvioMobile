@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">お気に入りカテゴリから削除</string>
+    <string name="live_category_favorite">お気に入りカテゴリに追加</string>
+    <string name="live_leagues_top">トップリーグ</string>
+    <string name="live_leagues_international">国際・大陸カップ戦</string>
+    <string name="live_leagues_club_cups">クラブカップ戦</string>
+    <string name="live_leagues_national">代表チームの大会</string>
+    <string name="live_leagues_domestic">国内のトップリーグとカップ戦</string>
+    <string name="live_leagues_womens_football">女子サッカー</string>
+    <string name="live_leagues_all_mens">男子の全大会</string>
+    <string name="live_leagues_all_womens">女子の全大会</string>
+    <string name="live_leagues_mens">男子の大会</string>
+    <string name="live_leagues_womens">女子の大会</string>
+    <string name="live_leagues_hide_all">すべての大会を非表示</string>
+    <string name="live_leagues_show_all">すべての大会を表示</string>
+    <string name="live_picture_quality">画質</string>
+    <string name="live_reload_video">動画を再読み込み</string>
+    <string name="live_channel_hidden">非表示にしました。「表示の管理」から戻せます。</string>
+    <string name="live_cant_replay">このチャンネルは再生し直せません</string>
+    <string name="live_sleep_timer_minutes">スリープタイマー: %1$d分</string>
+    <string name="live_info_resolution">解像度</string>
+    <string name="live_info_captions">字幕</string>
+    <string name="live_in_the_bar">バーに表示</string>
+    <string name="live_not_in_the_bar">バーにない</string>
+    <string name="live_official_trailer">公式予告編</string>
+    <string name="live_next_event">次のイベント · %1$s</string>
+    <string name="live_showing_it">放送中</string>
+    <string name="live_maybe_showing">かもしれない</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">音声へのアクセスが拒否されました。代わりに個別のファイルを選択できます。</string>
+    <string name="music_source_loading">読み込み中…</string>
+    <string name="music_source_empty">ここには音楽がありません。</string>
+    <string name="music_source_failed">音楽を読み込めませんでした。ソースを確認してもう一度お試しください。</string>
+    <string name="music_source_no_picker">このテレビにはファイル選択機能がありません。「このテレビ内」をお試しください。</string>
+    <string name="music_source_new_name">新しいプレイリスト名を選んでください。</string>
+    <string name="music_source_checking">サーバーを確認中…</string>
+    <string name="music_source_disconnected">接続を解除しました。</string>
+    <string name="music_source_connected">接続しました。</string>
+    <string name="music_source_connection_failed">接続できません。HTTPSアドレスとログイン情報を確認してください。</string>
+    <plurals name="live_channel_count">
+        <item quantity="other">%1$dチャンネル</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="other">%1$d件のコピー</item>
+    </plurals>
+</resources>

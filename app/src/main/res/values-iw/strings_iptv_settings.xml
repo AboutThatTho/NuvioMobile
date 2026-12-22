@@ -1035,4 +1035,17 @@
     <string name="iptv_multiview_make_primary">הפוך לראשי</string>
     <string name="iptv_settings_detailed_guide_rows">שורות מפורטות</string>
     <string name="iptv_settings_detailed_guide_rows_desc">הצגת המשחקים מעל שמות השידור ומספרי הערוצים. סמנו כותרת ארוכה כדי לגלול אותה.</string>
+    <string name="iptv_settings_modern_motion_smooth">חלק</string>
+    <string name="iptv_settings_modern_motion_light">קל</string>
+    <string name="iptv_settings_modern_motion_off">כבוי</string>
+    <string name="iptv_settings_modern_full_bar">סרגל מידע במסך מלא</string>
+    <string name="iptv_settings_modern_full_bar_summary">דהייה: מופיע ונעלם מעל התמונה. חלונית: חלונית מעוגלת. רוחב מלא: סרגל לכל רוחב המסך.</string>
+    <string name="iptv_settings_modern_bar_fade">דהייה</string>
+    <string name="iptv_settings_modern_bar_panel">חלונית</string>
+    <string name="iptv_settings_modern_bar_full">רוחב מלא</string>
+    <string name="iptv_settings_modern_flags">דגלי מדינות בקטגוריות</string>
+    <string name="iptv_settings_modern_flags_summary">הצגת דגל לפני כל קטגוריית ערוצים שמזכירה מדינה.</string>
+    <string name="iptv_settings_sports_only">רק במרכז הספורט</string>
+    <string name="iptv_settings_sports_only_value">רק במרכז הספורט: %1$s</string>
+    <string name="iptv_settings_sports_only_help">הסתרת הערוצים האלה מהטלוויזיה החיה. מרכז הספורט עדיין יכול למצוא ולנגן אותם.</string>
 </resources>

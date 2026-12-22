@@ -1033,4 +1033,17 @@
     <string name="iptv_multiview_make_primary">Đặt làm chính</string>
     <string name="iptv_settings_detailed_guide_rows">Hàng chi tiết</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Hiện các trận đấu phía trên tên luồng và số kênh. Chọn một tiêu đề dài để cuộn.</string>
+    <string name="iptv_settings_modern_motion_smooth">Mượt</string>
+    <string name="iptv_settings_modern_motion_light">Nhẹ</string>
+    <string name="iptv_settings_modern_motion_off">Tắt</string>
+    <string name="iptv_settings_modern_full_bar">Thanh thông tin toàn màn hình</string>
+    <string name="iptv_settings_modern_full_bar_summary">Mờ dần: hiện và ẩn dần trên hình. Bảng: bảng bo góc. Toàn chiều rộng: thanh ngang hết màn hình.</string>
+    <string name="iptv_settings_modern_bar_fade">Mờ dần</string>
+    <string name="iptv_settings_modern_bar_panel">Bảng</string>
+    <string name="iptv_settings_modern_bar_full">Toàn chiều rộng</string>
+    <string name="iptv_settings_modern_flags">Cờ quốc gia ở danh mục</string>
+    <string name="iptv_settings_modern_flags_summary">Hiện cờ trước mỗi danh mục kênh có nhắc đến một quốc gia.</string>
+    <string name="iptv_settings_sports_only">Chỉ trong Trung tâm thể thao</string>
+    <string name="iptv_settings_sports_only_value">Chỉ trong Trung tâm thể thao: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Ẩn các kênh này khỏi TV trực tiếp. Trung tâm thể thao vẫn tìm và phát được.</string>
 </resources>

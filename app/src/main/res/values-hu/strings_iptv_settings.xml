@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">Legyen a fő</string>
     <string name="iptv_settings_detailed_guide_rows">Részletes sorok</string>
     <string name="iptv_settings_detailed_guide_rows_desc">A párosítások a műsorfolyam-nevek és csatornaszámok fölött jelennek meg. Jelölj ki egy hosszú címet a görgetéséhez.</string>
+    <string name="iptv_settings_modern_motion_smooth">Sima</string>
+    <string name="iptv_settings_modern_motion_light">Könnyű</string>
+    <string name="iptv_settings_modern_motion_off">Ki</string>
+    <string name="iptv_settings_modern_full_bar">Teljes képernyős információs sáv</string>
+    <string name="iptv_settings_modern_full_bar_summary">Áttűnés: a kép fölött tűnik elő és el. Panel: lekerekített panel. Teljes szélesség: a teljes képernyőn átnyúló sáv.</string>
+    <string name="iptv_settings_modern_bar_fade">Áttűnés</string>
+    <string name="iptv_settings_modern_bar_panel">Panel</string>
+    <string name="iptv_settings_modern_bar_full">Teljes szélesség</string>
+    <string name="iptv_settings_modern_flags">Országzászlók a kategóriáknál</string>
+    <string name="iptv_settings_modern_flags_summary">Zászló megjelenítése minden olyan csatornakategória előtt, amely országot nevez meg.</string>
+    <string name="iptv_settings_sports_only">Csak a Sportközpontban</string>
+    <string name="iptv_settings_sports_only_value">Csak a Sportközpontban: %1$s</string>
+    <string name="iptv_settings_sports_only_help">A csatornák elrejtése az élő TV-ből. A Sportközpont továbbra is megtalálja és lejátssza őket.</string>
 </resources>

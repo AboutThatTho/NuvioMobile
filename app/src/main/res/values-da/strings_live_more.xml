@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Fjern fra favoritkategorier</string>
+    <string name="live_category_favorite">Føj til favoritkategorier</string>
+    <string name="live_leagues_top">Topligaer</string>
+    <string name="live_leagues_international">Internationale og kontinentale pokalturneringer</string>
+    <string name="live_leagues_club_cups">Klubpokaler</string>
+    <string name="live_leagues_national">Landsholdsturneringer</string>
+    <string name="live_leagues_domestic">Topligaer og nationale pokaler</string>
+    <string name="live_leagues_womens_football">Kvindefodbold</string>
+    <string name="live_leagues_all_mens">Alle herreturneringer</string>
+    <string name="live_leagues_all_womens">Alle kvindeturneringer</string>
+    <string name="live_leagues_mens">Herreturneringer</string>
+    <string name="live_leagues_womens">Kvindeturneringer</string>
+    <string name="live_leagues_hide_all">Skjul alle turneringer</string>
+    <string name="live_leagues_show_all">Vis alle turneringer</string>
+    <string name="live_picture_quality">Billedkvalitet</string>
+    <string name="live_reload_video">Genindlæs video</string>
+    <string name="live_channel_hidden">Skjult. Hent den tilbage under Administrer synlighed.</string>
+    <string name="live_cant_replay">Denne kanal kan ikke afspille det igen</string>
+    <string name="live_sleep_timer_minutes">Sleeptimer: %1$d min.</string>
+    <string name="live_info_resolution">Opløsning</string>
+    <string name="live_info_captions">Undertekster</string>
+    <string name="live_in_the_bar">På linjen</string>
+    <string name="live_not_in_the_bar">Ikke på linjen</string>
+    <string name="live_official_trailer">Officiel trailer</string>
+    <string name="live_next_event">NÆSTE BEGIVENHED · %1$s</string>
+    <string name="live_showing_it">VISER DET</string>
+    <string name="live_maybe_showing">MÅSKE</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">Adgang til lyd blev afvist. Du kan i stedet vælge enkelte filer.</string>
+    <string name="music_source_loading">Indlæser…</string>
+    <string name="music_source_empty">Ingen musik fundet her.</string>
+    <string name="music_source_failed">Kunne ikke indlæse musikken. Tjek kilden, og prøv igen.</string>
+    <string name="music_source_no_picker">Dette tv har ingen filvælger. Prøv På dette tv.</string>
+    <string name="music_source_new_name">Vælg et nyt navn til playlisten.</string>
+    <string name="music_source_checking">Tjekker serveren…</string>
+    <string name="music_source_disconnected">Forbindelsen er afbrudt.</string>
+    <string name="music_source_connected">Forbundet.</string>
+    <string name="music_source_connection_failed">Forbindelsen mislykkedes. Tjek HTTPS-adressen og loginoplysningerne.</string>
+    <plurals name="live_channel_count">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanaler</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="one">%1$d kopi</item>
+        <item quantity="other">%1$d kopier</item>
+    </plurals>
+</resources>

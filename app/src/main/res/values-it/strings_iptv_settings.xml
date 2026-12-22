@@ -1035,4 +1035,17 @@
     <string name="iptv_multiview_make_primary">Rendi principale</string>
     <string name="iptv_settings_detailed_guide_rows">Righe dettagliate</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Mostra le partite sopra i nomi dei feed e i numeri dei canali. Evidenzia un titolo lungo per farlo scorrere.</string>
+    <string name="iptv_settings_modern_motion_smooth">Fluido</string>
+    <string name="iptv_settings_modern_motion_light">Leggero</string>
+    <string name="iptv_settings_modern_motion_off">Disattivato</string>
+    <string name="iptv_settings_modern_full_bar">Barra info a schermo intero</string>
+    <string name="iptv_settings_modern_full_bar_summary">Dissolvenza: appare e scompare sull\'immagine. Pannello: un riquadro arrotondato. Larghezza intera: una barra su tutto lo schermo.</string>
+    <string name="iptv_settings_modern_bar_fade">Dissolvenza</string>
+    <string name="iptv_settings_modern_bar_panel">Pannello</string>
+    <string name="iptv_settings_modern_bar_full">Larghezza intera</string>
+    <string name="iptv_settings_modern_flags">Bandiere sulle categorie</string>
+    <string name="iptv_settings_modern_flags_summary">Mostra una bandiera prima di ogni categoria di canali che nomina un paese.</string>
+    <string name="iptv_settings_sports_only">Solo nell\'hub sportivo</string>
+    <string name="iptv_settings_sports_only_value">Solo nell\'hub sportivo: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Nascondi questi canali dalla TV in diretta. L\'hub sportivo può comunque trovarli e riprodurli.</string>
 </resources>

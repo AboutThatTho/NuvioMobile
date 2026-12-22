@@ -3595,4 +3595,5 @@
     <string name="simkl_library_source_selected">Simkl wybrany dla Biblioteki</string>
     <string name="simkl_watch_progress_selected">Simkl wybrany dla Kontynuuj oglądanie</string>
     <string name="discover_loading">Ladowanie...</string>
+    <string name="livetv_guide_filter_unknown_help">Włącz „Uwzględniaj nieznane języki” w filtrach kanałów, aby widzieć strumienie bez oznaczenia języka.</string>
 </resources>

@@ -3285,4 +3285,9 @@
     <string name="setup_adb_network">Derinimas tinklu (senesni televizoriai, daug „Fire TV“)</string>
     <string name="live_tv_list_channels_desc">Kanalai iš pradžios ekrano eilučių, kolekcijų aplankų ir bibliotekos sąrašų: rodo vieną kūrinį po kito, kaip tiesioginė televizija</string>
     <string name="discover_loading">Įkeliama…</string>
+    <string name="home_poster_dialog_subtitle">Veiksmai su pavadinimu</string>
+    <string name="trakt_unaired_hidden">Paslėpta</string>
+    <string name="profile_pin_unlock_action">Atrakinti</string>
+    <string name="subtitle_on">Įjungta</string>
+    <string name="livetv_guide_filter_unknown_help">Kanalų filtruose įjunkite „Įtraukti nežinomas kalbas“, kad matytumėte srautus be kalbos žymės.</string>
 </resources>

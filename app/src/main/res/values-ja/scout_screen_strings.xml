@@ -183,4 +183,9 @@
     <string name="scout_country_setting">「ディスカバー」に自分の国を表示</string>
     <string name="scout_country_setting_sub">配信中のトップ10、劇場公開中の作品、Android TVで設定した国で制作された作品</string>
     <string name="licenses_attributions_justwatch_body">配信状況のデータ提供: JustWatch</string>
+    <string name="scout_country_change">国を変更</string>
+    <string name="scout_country_choose">国を選択</string>
+    <string name="scout_country_this_tv">このテレビ</string>
+    <string name="scout_country_empty">%1$sで表示できるものは今ありません</string>
+    <string name="scout_country_empty_sub">後でもう一度試すか、国を変更してください。</string>
 </resources>

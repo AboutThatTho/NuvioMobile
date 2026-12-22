@@ -218,4 +218,7 @@
     <string name="iptv_od_header">On Demand</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">Nem sikerült megnyitni a letöltési mappát.</string>
+    <string name="iptv_od_err_link">A forrás HTTP %1$d választ adott. Válaszd ki újra a forrást az új hivatkozáshoz.</string>
+    <string name="iptv_od_err_transfer">Megszakadt a kapcsolat. Próbáld újra a letöltést, vagy válassz másik forrást.</string>
+    <string name="iptv_od_err_write">A letöltés nem menthető. Ellenőrizd a szabad helyet, és csatlakoztasd újra a meghajtót vagy a hálózati mappát.</string>
 </resources>

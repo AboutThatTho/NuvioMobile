@@ -3346,4 +3346,9 @@
     <string name="setup_adb_network">Εντοπισμός σφαλμάτων μέσω δικτύου (παλιότερες τηλεοράσεις, πολλά Fire TV)</string>
     <string name="live_tv_list_channels_desc">Κανάλια από τις σειρές της Αρχικής, τους φακέλους συλλογών και τις λίστες της βιβλιοθήκης: παίζουν τον έναν τίτλο μετά τον άλλο, σαν ζωντανή TV</string>
     <string name="discover_loading">Φόρτωση…</string>
+    <string name="home_poster_dialog_subtitle">Ενέργειες τίτλου</string>
+    <string name="trakt_unaired_hidden">Κρυφό</string>
+    <string name="profile_pin_unlock_action">Ξεκλείδωμα</string>
+    <string name="subtitle_on">Ενεργό</string>
+    <string name="livetv_guide_filter_unknown_help">Ενεργοποιήστε τη «Συμπερίληψη άγνωστων γλωσσών» στα φίλτρα καναλιών για να εμφανίζονται ροές χωρίς ετικέτα γλώσσας.</string>
 </resources>

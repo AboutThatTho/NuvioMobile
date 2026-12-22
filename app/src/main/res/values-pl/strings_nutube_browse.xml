@@ -9,4 +9,13 @@
     <string name="nutube_subs_most_relevant">Najtrafniejsze</string>
     <string name="nutube_like">Lubię to</string>
     <string name="nutube_video_actions">Działania wideo, komentarze i playlisty</string>
+    <string name="media_music_open_failed">Nie udało się otworzyć Muzyki. Spróbuj ponownie.</string>
+    <string name="nutube_comment_likes">Polubienia</string>
+    <string name="nutube_comment_liked">Lubisz to</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s odpowiedź</item>
+        <item quantity="few">%1$s odpowiedzi</item>
+        <item quantity="many">%1$s odpowiedzi</item>
+        <item quantity="other">%1$s odpowiedzi</item>
+    </plurals>
 </resources>
