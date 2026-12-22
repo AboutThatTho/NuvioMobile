@@ -617,11 +617,14 @@ internal fun SettingsDetailHeader(
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = NuvioTheme.colors.TextPrimary
-            )
+            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
+            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = NuvioTheme.colors.TextPrimary
+                )
+            }
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
@@ -634,11 +637,14 @@ internal fun SettingsDetailHeader(
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = NuvioTheme.colors.TextPrimary
-            )
+            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
+            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.SemiBold),
+                    color = NuvioTheme.colors.TextPrimary
+                )
+            }
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
@@ -649,11 +655,14 @@ internal fun SettingsDetailHeader(
             modifier = modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
-            )
+            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
+            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = NuvioTheme.colors.TextPrimary
+                )
+            }
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
