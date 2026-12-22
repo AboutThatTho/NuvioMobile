@@ -105,10 +105,29 @@ what's left to do on the new base.
 Written for the next collaborator, person or AI. Read this section first; it says where the work stopped and how
 to continue without the history of the conversation that got it here.
 
-### Where we left off (Dec 20, latest)
+### Where we left off (Dec 21, latest)
 
-Read this first, then the Dec 15 notes under it (still true unless this says otherwise); the rest of the Handoff is
-from Dec 9 and is kept as history.
+Read this first, then the Dec 20 and Dec 15 notes under it (still true unless this says otherwise).
+
+- **Since Dec 20:** NuvioTV 1.2.0-beta.8 and beta.9 ported; Calendar in Nuvio's colours throughout (`CalendarLook`,
+  `63a54b801`); Copy Settings and the source list's focus ring in the Nuvio theme; Live TV list channels use the
+  movie source page; phone fixes (status bar, Modern always, upright nuTube option, settings titles).
+- **Theme check counts left (text + sizes + colours):** upstream `ui/` 1,498, Music 609, Live TV guide
+  (`livetv/ui`) 469, smaller files elsewhere 194, Recordings 85, On Demand 81, Multiview 61, nuTube 26, Calendar 7.
+- **Unit tests compile again (Dec 21):** the five tests listed on Dec 20 had been fixed along the way; the last one,
+  `CatalogOrderViewModelTest`, now passes the view model's `appContext`. CI still doesn't run the unit tests.
+- **25 unit tests fail (Dec 21, open):** 6,315 run, 25 fail, 3 skipped. They hadn't run since the tests stopped
+  compiling, so the failures may have built up over weeks; not looked into yet (test out of date, or a real bug).
+  `CatalogOrderViewModelTest` 10, `StalkerBodyCancellationTest` 4, `ProfileDataStoreFactoryStartupIoTest` 3,
+  `FrameRateUtilsAfrTest` 2, `PlaybackAvailabilityViewModelTest` 2, and one each in
+  `AutoSyncReliabilityAndEdgeCasesTest`, `HomeSmoothnessStartupTest`, `PlayerSettingsDiagnosticsIsolationTest` and
+  `SimklLibraryServiceTest`. Run: `./gradlew :app:testFullDebugUnitTest` (about 11 minutes).
+- **Next, in order:** Calendar's last 7, then the Live TV guide, Music, Recordings, On Demand, Multiview, nuTube,
+  then the D-pad pass, loading / empty / error states and accessibility (Step 6).
+
+### Where we left off (Dec 20)
+
+Kept as history; the Dec 21 notes above replace its counts, its unit test note and its "Next".
 
 - **Branch:** `1.2.6-brock` (made from `1.2.6`). Commit and push there only.
 - **Since Dec 15:** Nuvio's stock tabs everywhere (`NuvioTabs`, `NuvioSubTab`: Calendar, Sports, nuTube); Calendar's
@@ -1579,6 +1598,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-21 | 6 | Handoff: "Where we left off (Dec 21)"; unit tests compile again (`CatalogOrderViewModelTest`); 25 of 6,315 fail | this commit |
 | 2026-12-20 | 6 | Handoff: "Where we left off (Dec 20)"; unit tests found not compiling | this commit |
 | 2026-12-15 | - | `dev` merged into `1.2.6` (16 commits: OneTube and Music new links when YouTube refuses one, new README); 5,796 tests | `2d6dfa476` |
 | 2026-12-15 | 6 | Launcher app tiles: ring over neighbours, hidden app's ring whole, focus after hiding an app, hidden badges in pills and circles | this push |
