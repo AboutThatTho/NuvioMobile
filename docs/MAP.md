@@ -22,6 +22,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherRowStartKeeperTest.kt`: LauncherRowStartKeeperTest
 - `StartupSplashOverlayInstrumentedTest.kt`: StartupSplashOverlayInstrumentedTest
 
+## app/src/androidTest/java/com/nuvio/tv/ui/screens/scout
+
+- `ScoutChipFocusPathTest.kt`: ScoutChipFocusPathTest
+
 ## app/src/androidTest/java/com/nuvio/tv/ui/util
 
 - `GridFocusRestorerTest.kt`: GridFocusRestorerTest
@@ -980,11 +984,53 @@ shared helpers: `docs/HELPERS.md`.
 
 - `FrameRateUtilsHlsProbeTest.kt`: FrameRateUtilsHlsProbeTest
 - `PgsPassthroughSubtitleParserFactoryTest.kt`: PgsPassthroughSubtitleParserFactoryTest
+- `ScoutMixSessionTest.kt`: ScoutMixSessionTest
 - `SubtitleFontIdTest.kt`: SubtitleFontIdTest
 
 ## app/src/test/java/com/nuvio/tv/core/profile
 
 - `ProfileManagerActiveProfileReadyTest.kt`: ProfileManagerActiveProfileReadyTest
+
+## app/src/test/java/com/nuvio/tv/core/scout
+
+- `ScoutAiTagsTest.kt`: ScoutAiTagsTest
+- `ScoutAnimeRecapsTest.kt`: ScoutAnimeRecapsTest
+- `ScoutAnswersTest.kt`: ScoutAnswersTest
+- `ScoutArtworkTest.kt`: ScoutArtworkTest
+- `ScoutCatalogProviderTest.kt`: ScoutCatalogProviderTest
+- `ScoutCountryShelfTest.kt`: ScoutCountryShelfTest
+- `ScoutEngineTest.kt`: ScoutEngineTest
+- `ScoutFolderSupportTest.kt`: ScoutFolderSupportTest
+- `ScoutKeywordNamesTest.kt`: ScoutKeywordNamesTest
+- `ScoutLeaveOutLanguagesTest.kt`: ScoutLeaveOutLanguagesTest
+- `ScoutLeaveOutTest.kt`: ScoutLeaveOutTest
+- `ScoutLimitFitTest.kt`: ScoutLimitFitTest
+- `ScoutLocalAwardsTest.kt`: ScoutLocalAwardsTest
+- `ScoutMixCatalogTest.kt`: ScoutMixCatalogTest
+- `ScoutMixSuggestionsTest.kt`: ScoutMixSuggestionsTest
+- `ScoutMoodAiTest.kt`: ScoutMoodAiTest
+- `ScoutMoodArtTest.kt`: ScoutMoodArtTest
+- `ScoutPicksAndTasteTest.kt`: ScoutPicksAndTasteTest
+- `ScoutPicksLogicTest.kt`: ScoutPicksLogicTest
+- `ScoutProfileFilesTest.kt`: ScoutProfileFilesTest
+- `ScoutReadyMixesTest.kt`: ScoutReadyMixesTest
+- `ScoutRegionTest.kt`: ScoutRegionTest
+- `ScoutSeasonKeyTest.kt`: ScoutSeasonKeyTest
+- `ScoutSlicesTest.kt`: ScoutSlicesTest
+
+## app/src/test/java/com/nuvio/tv/core/scout/ask
+
+- `AskEngineTest.kt`: AskEngineTest, AskTitleMatchTest, AskStorageTest
+- `AskLimitTest.kt`: AskLimitTest
+- `AskPhoneServerTest.kt`: AskPhoneServerTest
+- `AskPicksAiTest.kt`: AskPicksAiTest
+- `AskRecipeTest.kt`: AskRecipeTest
+- `AskSpendTest.kt`: AskSpendTest
+- `AskSwitchTest.kt`: AskSwitchTest
+
+## app/src/test/java/com/nuvio/tv/core/scout/sync
+
+- `ScoutRatingSyncLogicTest.kt`: ScoutRatingSyncLogicTest
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
@@ -1012,6 +1058,9 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ContinueWatchingEnrichmentCacheProfileTest.kt`: ContinueWatchingEnrichmentCacheProfileTest
 - `ProfileDataStoreFactoryStartupIoTest.kt`: ProfileDataStoreFactoryStartupIoTest
+- `ScoutMixStoreTest.kt`: ScoutMixStoreTest
+- `ScoutStoreGenreRowsTest.kt`: ScoutStoreGenreRowsTest
+- `ScoutStoreSyncTest.kt`: ScoutStoreSyncTest
 - `SecondSubtitleStyleTest.kt`: SecondSubtitleStyleTest
 - `WatchedSeriesStateHolderLivenessTest.kt`: WatchedSeriesStateHolderLivenessTest
 - `WatchedSeriesTestFixtures.kt`: WATCHED_SERIES_FEATURE, WATCHED_SERIES_IDS_KEY, WATCHED_SERIES_REVALIDATE_KEY, WATCHED_SERIES_RESET_KEY, savedWatchedPrefs(), watchedSeriesFactory(), traktProgressProviderMock(), testWatchProgressRepository(), HookedPreferencesStore
@@ -1033,6 +1082,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/domain/model
 
 - `LibraryStatusRulesTest.kt`: LibraryStatusRulesTest
+- `ScoutAskOnCloseTest.kt`: ScoutAskOnCloseTest
+- `ScoutMixTest.kt`: ScoutMixTest
+- `ScoutPicksTest.kt`: ScoutPicksTest
+- `ScoutRatingTest.kt`: ScoutRatingTest
 
 ## app/src/test/java/com/nuvio/tv/launcher
 
@@ -1081,6 +1134,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailEntryEpisodeFocusRouteTest.kt`: DetailEntryEpisodeFocusRouteTest
 
+## app/src/test/java/com/nuvio/tv/ui/scout
+
+- `ScoutMenuIconTest.kt`: ScoutMenuIconTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
@@ -1095,6 +1152,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingTest.kt`: HeroLandingTest
+- `HeroScoutLineTest.kt`: HeroScoutLineTest
 - `HomeCatalogVisibilityTest.kt`: HomeCatalogVisibilityTest
 - `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest
 - `HomeSmoothnessStartupTest.kt`: HomeSmoothnessStartupTest
@@ -1132,6 +1190,20 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/profile
 
 - `ProfileDeleteRemoteStepsTest.kt`: ProfileDeleteRemoteStepsTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/scout
+
+- `ScoutKidsLeftoversTest.kt`: ScoutKidsLeftoversTest
+- `ScoutKidsMoodsTest.kt`: ScoutKidsMoodsTest
+- `ScoutMixViewModelTest.kt`: ScoutMixViewModelTest
+- `ScoutPickerViewModelTest.kt`: ScoutPickerViewModelTest
+- `ScoutReadyTilesTest.kt`: ScoutReadyTilesTest
+- `ScoutRowTurnTest.kt`: ScoutRowTurnTest
+- `TasteRowSaverTest.kt`: TasteRowSaverTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/scout/ask
+
+- `AskFocusTest.kt`: AskFocusTest
 
 ## app/src/test/java/com/nuvio/tv/ui/util
 
