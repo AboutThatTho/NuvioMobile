@@ -981,7 +981,7 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
 - [x] D-pad focus on every screen: no dead ends, focus visible, Back returns focus where it came from, Home goes to the top.
   - [x] Sweep 3 (Dec 22), the screens changed since: Home, the side menu, Apps, Calendar, the guide, Sports and its game page,
         nuTube, Music. No dead ends. Fixed: closing the side menu over Home put the highlight on the top bar's score, not the
-        card you were on. Left as is: over Sports it goes to the My Sports tab rather than the game you were on.
+        card you were on. Over Sports it now goes back to the game you were on, too.
   - [x] Sweep 1 (Dec 13, uiautomator focus after each key): Sports (game page, All Events, menu), the guide
         (groups, grid, show menu, full screen and back), Calendar, the home quick settings. No dead ends; Back
         returns focus where it came from everywhere but the Sports full-screen case (fixed, `9401ce3ab`).
