@@ -74,7 +74,7 @@ class OkHttpAskTransport @Inject constructor() : AskTransport {
         }
         request.body?.let { builder.post(it.toRequestBody("application/json".toMediaType())) }
         client.newCall(builder.build()).execute().use { response ->
-            val source = response.body.source()
+            val source = checkNotNull(response.body).source()
             source.request(MAX_RESPONSE_BYTES)
             AskHttpResponse(response.code, source.buffer.clone().readUtf8())
         }

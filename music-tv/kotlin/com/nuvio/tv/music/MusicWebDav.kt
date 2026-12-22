@@ -169,8 +169,8 @@ class MusicWebDavStore internal constructor(private val library: MusicRuntime) {
                     require(response.isSuccessful) {
                         "WebDAV returned HTTP ${response.code}."
                     }
-                    require(!response.body.source().request(8L * 1024 * 1024 + 1)) { "This folder is too large. Choose a smaller folder." }
-                    val body = response.body.string()
+                    require(!checkNotNull(response.body).source().request(8L * 1024 * 1024 + 1)) { "This folder is too large. Choose a smaller folder." }
+                    val body = checkNotNull(response.body).string()
                     parseEntries(body, url)
                 }
             }
