@@ -1,10 +1,8 @@
 package com.nuvio.tv.core.server
 
-import com.nuvio.tv.core.util.localizedContext
+import com.nuvio.tv.core.util.withAppLocale
 import android.content.Context
-import android.content.res.Configuration
 import com.nuvio.tv.R
-import java.util.Locale
 
 object AddonWebPage {
 
@@ -12,13 +10,7 @@ object AddonWebPage {
         baseContext: Context,
         webConfigMode: AddonWebConfigMode = AddonWebConfigMode.FULL
     ): String {
-        val tag = baseContext.getSharedPreferences("app_locale", Context.MODE_PRIVATE)
-            .getString("locale_tag", null)
-        val context = if (!tag.isNullOrEmpty()) {
-            val config = Configuration(baseContext.resources.configuration)
-            config.setLocale(Locale.forLanguageTag(tag))
-            baseContext.localizedContext(config)
-        } else baseContext
+        val context = baseContext.withAppLocale()
         fun jsString(resId: Int): String = context.getString(resId)
             .replace("\\", "\\\\")
             .replace("'", "\\'")
