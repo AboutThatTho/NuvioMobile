@@ -105,7 +105,8 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
             layoutPreferenceDataStore.catalogAddonNameEnabled
         ) { layout, heroCatalogKeys, heroSectionEnabled, (posterLabelsEnabled, modernPosterLabelsEnabled), catalogAddonNameEnabled ->
             CoreLayoutPrefs(
-                layout = layout,
+                // Fork: a phone always shows Modern, whatever layout the TV uses (Classic and Grid are made for the remote).
+                layout = if (com.nuvio.tv.mobile.MobileMode.isPhoneDevice(appContext)) com.nuvio.tv.domain.model.HomeLayout.MODERN else layout,
                 heroCatalogKeys = heroCatalogKeys,
                 heroSectionEnabled = heroSectionEnabled,
                 posterLabelsEnabled = posterLabelsEnabled,

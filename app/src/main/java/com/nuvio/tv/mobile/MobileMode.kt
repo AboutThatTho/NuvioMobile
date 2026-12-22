@@ -29,6 +29,24 @@ object MobileMode {
     @Volatile
     var switchProfile: (() -> Unit)? = null
 
+    /**
+     * A full-screen player just closed and the phone is turning back upright: [hold] stays on and the screen is
+     * covered (MobileRotationCover) until it has, so the app isn't seen sideways on the way.
+     */
+    var turningBack by androidx.compose.runtime.mutableStateOf(false)
+
+    /** Ends [hold]: at once if the screen is already upright, otherwise once the phone has turned back. */
+    fun releaseHold(c: Context) {
+        if (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT) hold = false else turningBack = true
+    }
+
+    /** [rememberIsPhoneDevice] outside Compose (a view model): a small screen that isn't a TV. */
+    fun isPhoneDevice(c: Context): Boolean {
+        val config = c.resources.configuration
+        return (config.uiMode and Configuration.UI_MODE_TYPE_MASK) != Configuration.UI_MODE_TYPE_TELEVISION &&
+            config.smallestScreenWidthDp < 600
+    }
+
     /** The screen is taller than it is wide: show the mobile view. */
     fun isMobileView(c: Context): Boolean = hold || c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
 }
