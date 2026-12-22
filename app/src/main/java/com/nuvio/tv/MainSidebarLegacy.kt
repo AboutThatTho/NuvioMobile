@@ -275,7 +275,7 @@ internal fun LegacySidebarScaffold(
                             val closeKey = if (isRtl) Key.DirectionLeft else Key.DirectionRight
                             if (keyEvent.key == closeKey && keyEvent.type == KeyEventType.KeyDown) {
                                 drawerState.setValue(DrawerValue.Closed)
-                                pendingContentFocusTransfer = false
+                                pendingContentFocusTransfer = true // Launcher: as Back does
                                 true
                             } else {
                                 false

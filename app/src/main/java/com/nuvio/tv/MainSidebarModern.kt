@@ -192,6 +192,7 @@ internal fun ModernSidebarScaffold(
         if (longPressBackHeld.value) return@BackHandler
         if (launcherMode()) {
             // As the Home app, Back must never leave: the sidebar collapses back onto the page it opened from.
+            pendingContentFocusTransfer = true // Launcher: to the card you were on, not the top bar's score
             sidebarCollapsePending = true
         } else {
             onExitApp()
@@ -290,6 +291,7 @@ internal fun ModernSidebarScaffold(
             if (longPressBackHeld.value) return@BackHandler
             // In the Live TV list, Back returns to the main menu first.
             if (drawerItems.any { it.isGroup && it.groupOpen }) { onToggleLiveTvGroup(); return@BackHandler }
+            pendingContentFocusTransfer = true
             sidebarCollapsePending = true
         }
     }
@@ -538,7 +540,7 @@ internal fun ModernSidebarScaffold(
                             Key.DirectionRight, Key.DirectionLeft -> {
                                 val collapseKey = if (isRtl) Key.DirectionLeft else Key.DirectionRight
                                 if (keyEvent.key == collapseKey) {
-                                    pendingContentFocusTransfer = false
+                                    pendingContentFocusTransfer = true // Launcher: as Back does
                                     sidebarCollapsePending = true
                                     true
                                 } else {
