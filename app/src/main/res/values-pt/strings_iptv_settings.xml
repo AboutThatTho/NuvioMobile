@@ -898,7 +898,6 @@
     <string name="iptv_panel_no_channels">Nenhum canal aqui ainda</string>
     <string name="iptv_panel_watching">ASSISTINDO</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu e recursos\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"O que há no app, sua ordem no menu lateral e a página em que ele abre. Uma página desligada fica desligada em todo lugar.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Continuar assistindo, cartões de episódios novos e suas fileiras. Para tirar a Tela inicial do menu, abra o app em outra página primeiro (acima).\"</string>
     <string name="iptv_settings_home_subtitle">\"Continuar assistindo, cartões de episódios novos e suas fileiras. Desligado: a Tela inicial sai do menu, e tudo que voltaria para a Tela inicial vai para a página em que o app abre.\"</string>
