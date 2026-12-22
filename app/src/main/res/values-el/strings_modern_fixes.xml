@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d ημέρες</string>
     <string name="mui_past_loading">Φόρτωση προηγούμενων εκπομπών…</string>
     <string name="mui_past_hint">OK: αναπαραγωγή από την αρχή · Κρατήστε OK: εγγραφή ή εύρεση · ▲ / ▼ στις ημέρες</string>
+    <string name="mui_disp_artwork">Εικόνα στο πλαίσιο πληροφοριών</string>
+    <string name="mui_disp_artwork_note">Απενεργοποιήστε για μεγαλύτερη προεπισκόπηση</string>
 </resources>
