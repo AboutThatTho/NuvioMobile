@@ -591,6 +591,8 @@ class LiveTvPreferences @Inject internal constructor(
     val settings: Flow<LiveTvSettings> = kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p0, id ->
         settingsMemo.get(p0, null, id) { buildSettings(withMyMenu(p0, id)) }
     }.distinctUntilChanged()
+        // The redesigned screens paint the picked background without each reading settings.
+        .onEach { com.nuvio.tv.livetv.mui.Mui.backdrop = it.guideBackdrop; com.nuvio.tv.livetv.mui.Mui.use24h = it.use24HourClock }
 
     /**
      * Channels and groups hidden in every profile that uses Live TV. No one sees them, so the

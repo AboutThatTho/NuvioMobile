@@ -5,6 +5,7 @@ import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.data.LiveTvStatus
 import com.nuvio.tv.livetv.data.M3uParser
+import com.nuvio.tv.livetv.data.providerGuideCoverage
 import com.nuvio.tv.livetv.model.GuideChannelFilters
 import com.nuvio.tv.livetv.model.GuideChannelLanguages
 import com.nuvio.tv.livetv.model.GuideListings
@@ -17,6 +18,8 @@ import com.nuvio.tv.livetv.model.LiveUserState
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkAll
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -146,9 +149,10 @@ class GuideChannelFiltersTest {
             every { guideChannels } returns sourceChannels
             every { status } returns sourceStatus
             every { guideGeneration } returns generation
-            coEvery { providerGuideCoverage(any(), any(), any()) } coAnswers {
-                (if (++reads == 1) firstRead else refreshRead).await()
-            }
+        }
+        mockkStatic("com.nuvio.tv.livetv.data.LiveTvRepositoryGuideRangesKt")
+        coEvery { repository.providerGuideCoverage(any(), any(), any()) } coAnswers {
+            (if (++reads == 1) firstRead else refreshRead).await()
         }
         val prefs = mockk<LiveTvPreferences> {
             every { guideChannelFilters } returns MutableStateFlow(GuideChannelFilters(listings = GuideListings.AVAILABLE))
@@ -249,4 +253,6 @@ class GuideChannelFiltersTest {
             "actual" to GuideListings.AVAILABLE, "mixed" to GuideListings.AVAILABLE
         ), scanner.result())
     }
+
+    @org.junit.After fun forgetMocks() = unmockkAll()
 }

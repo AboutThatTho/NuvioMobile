@@ -288,7 +288,7 @@ class LiveTvViewModel @Inject constructor(
 
     private val hasSources: StateFlow<Boolean> =
         combine(prefs.playlists, com.nuvio.tv.livetv.lists.ListChannels.liveChannelsFlow) { playlists, lists ->
-            playlists.isNotEmpty() || lists.isNotEmpty()
+            playlists.any { !it.sportsOnly } || lists.isNotEmpty() // A Sports-only playlist has no guide
         }.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /**

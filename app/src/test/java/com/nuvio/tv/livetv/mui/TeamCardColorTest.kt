@@ -10,6 +10,7 @@ package com.nuvio.tv.livetv.mui
 import com.nuvio.tv.livetv.sports.League
 import com.nuvio.tv.livetv.sports.Sport
 import com.nuvio.tv.livetv.sports.SportsFeeds
+import com.nuvio.tv.livetv.sports.team
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

@@ -29,7 +29,7 @@ internal fun LiveTvViewModel.switchToBackup(failedKey: String, canTry: (LiveChan
     val pick = backupsFor(failed).firstOrNull { it.key != failedKey && canTry(it) } ?: return false
     com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${failed.name} won't play: switched to ${pick.name} (${pick.group})")
     com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_switched_backup, failed.name, pick.name, pick.group))
-    preview(pick)
+    previewBackup(pick, failed)
     return true
 }
 /**

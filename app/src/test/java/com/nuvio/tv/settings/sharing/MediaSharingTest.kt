@@ -13,7 +13,6 @@ import android.content.SharedPreferences
 import com.nuvio.tv.livetv.sync.LiveTvBackupFile
 import com.nuvio.tv.music.MusicAudioQuality
 import com.nuvio.tv.music.MusicSettingsStore
-import com.nuvio.tv.youtube.YouTubeSettings
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -25,9 +24,8 @@ import kotlin.test.*
 
 class MediaSharingTest {
     private val music = MediaSharing.MUSIC
-    private val video = MediaSharing.NUTUBE
     private val autoplay = SharingCatalog.byId.getValue("$music/autoplay")
-    private val quality = SharingCatalog.byId.getValue("$video/preferred_height")
+    private val quality = SharingCatalog.byId.getValue("$music/fade_seconds")
 
     @BeforeTest fun setup() = install(SharingRules())
     @AfterTest fun reset() = install(SharingRules())
@@ -36,23 +34,20 @@ class MediaSharingTest {
         SharingPolicy.install(rules.encode()) { true }
     }
 
-    @Test fun bothGroupsIncludeOnlySettingsAndTheOriginalSwitches() {
-        val groups = listOf(SharingCategory.MUSIC, SharingCategory.NUTUBE)
+    @Test fun musicIncludesOnlySettingsAndTheOriginalSwitches() {
+        val groups = listOf(SharingCategory.MUSIC)
         assertTrue(SharingOrder.categories.containsAll(groups))
         val shown = groups.flatMap(SharingOrder::fields).filter(SharingOrder::shown)
         assertEquals(9, shown.count { it.owner == music })
-        assertEquals(32, shown.count { it.owner == video })
-        assertEquals(setOf("music_enabled", "music_background_play", "music_while_browsing", "videos_enabled"),
+        assertEquals(setOf("music_background_play", "music_while_browsing"),
             shown.filter { it.owner == "live" }.map { it.key }.toSet())
         assertTrue(MediaSharing.fields.all { it.canCopy && it.canBridge && it.directBridge })
         for (field in shown) {
             assertNotEquals(com.nuvio.tv.R.string.sharing_unknown_setting, SharingStrings.label(field))
             assertNotEquals(com.nuvio.tv.R.string.sharing_unknown_setting, SharingStrings.section(SharingOrder.section(field)))
         }
-        for (owner in listOf(music, video)) {
-            for (key in listOf("download_owner", "token", "history", "last_tab", "account")) {
-                assertNull(SharingTransfer.bridge("settings_share_v1_tv_p1/$owner/$key"))
-            }
+        for (key in listOf("download_owner", "token", "history", "last_tab", "account")) {
+            assertNull(SharingTransfer.bridge("settings_share_v1_tv_p1/$music/$key"))
         }
     }
 
@@ -60,7 +55,7 @@ class MediaSharingTest {
         install(SharingRules().withSync(autoplay, 2, false))
         val expected = MediaSharing.fields.associateWith { field ->
             SharingValue.encode(when (field.valueType) {
-                "i" -> if (field == quality) 1080 else 3
+                "i" -> 3
                 "f" -> 1.25f
                 "b" -> false
                 "str" -> "HIGH"
@@ -94,7 +89,7 @@ class MediaSharingTest {
         val q = SharingTransfer.wire(quality, 2)
         val view = buildJsonObject {
             put(a, SharingTransfer.entry(autoplay, 2, SharingValue.encode(false)))
-            put(q, SharingTransfer.entry(quality, 2, SharingValue.encode(1080)))
+            put(q, SharingTransfer.entry(quality, 2, SharingValue.encode(3)))
         }
         assertEquals(setOf(a), SharingTransfer.live(view, strip = true).keys)
         assertNull(SharingTransfer.incoming(q, view.getValue(q)))
@@ -110,9 +105,7 @@ class MediaSharingTest {
         assertEquals(0, MediaSharing.slot(music, "autoplay", 2, rules))
         assertEquals(3, MediaSharing.slot(music, "autoplay", 3, rules))
         assertEquals(2, MediaSharing.slot(music, "audio_quality", 2, rules))
-        assertEquals(2, MediaSharing.slot(video, "autoplay_next", 2, rules))
         assertEquals("nuvio_music_settings_p2", MediaSharing.file(music, 2))
-        assertEquals("youtube_settings_2", MediaSharing.file(video, 2))
         install(rules)
         val key = SharingTransfer.wire(autoplay, 2)
         assertTrue(SharingTransfer.isShared(key))
@@ -132,37 +125,29 @@ class MediaSharingTest {
         assertTrue(updated.canSync(autoplay, 2))
     }
 
-    @Test fun coldMusicSettingsAndNuTubeHomeUseTheirOwnProfileAndGroupStores() {
+    @Test fun coldMusicSettingsUseTheirOwnProfileAndGroupStores() {
         val app = mockk<Context>()
         val personal = mockk<SharedPreferences>(relaxed = true)
         val together = mockk<SharedPreferences>(relaxed = true)
-        val videoOnly = mockk<SharedPreferences>(relaxed = true)
-        val videoShared = mockk<SharedPreferences>(relaxed = true)
         every { app.applicationContext } returns app
         every { app.getSharedPreferences("nuvio_music_settings_p2", 0) } returns personal
         every { app.getSharedPreferences("nuvio_music_settings_p0", 0) } returns together
-        every { app.getSharedPreferences("youtube_settings_2", 0) } returns videoOnly
-        every { app.getSharedPreferences("youtube_settings_0", 0) } returns videoShared
         every { personal.getString("audio_quality", null) } returns "LOW"
         every { personal.getBoolean("autoplay", true) } returns false
         every { together.getBoolean("autoplay", true) } returns true
-        every { videoShared.getBoolean("continue_watching_home", false) } returns true
-        val home = SharingCatalog.byId.getValue("$video/continue_watching_home")
         val cold = MusicSettingsStore(2).apply { init(app) }
         assertFalse(cold.autoplay.value)
-        assertFalse(YouTubeSettings.homeEnabled(app, 2))
-        install(SharingRules().join(autoplay, 2).join(home, 2))
+        install(SharingRules().join(autoplay, 2))
         val switched = MusicSettingsStore(2).apply { init(app) }
         assertEquals(MusicAudioQuality.LOW, switched.audioQuality.value)
         assertTrue(switched.autoplay.value)
-        assertTrue(YouTubeSettings.homeEnabled(app, 2))
         switched.setAutoplay(false)
         verify { together.edit().putBoolean("autoplay", false) }
         verify(exactly = 0) { personal.edit() }
     }
 
     @Test fun rejectIncorrectTypesAndUnsafeSpeedBeforeApplying() {
-        for ((field, value) in listOf(autoplay to "true", SharingCatalog.byId.getValue("$video/playback_speed") to 0f)) {
+        for ((field, value) in listOf(autoplay to "true", SharingCatalog.byId.getValue("$music/playback_speed") to 0f)) {
             val entry = SharingTransfer.entry(field, 1, SharingValue.encode(value))
             assertFailsWith<IllegalArgumentException> {
                 SharingTransfer.incoming(SharingTransfer.wire(field, 1), entry, force = true)

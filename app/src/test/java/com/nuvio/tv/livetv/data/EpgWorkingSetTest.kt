@@ -78,9 +78,9 @@ class EpgWorkingSetTest {
             assertEquals(keys.isNotEmpty(), database.storedCoverage(at, false)?.hasListings)
         }
         db.execSQL("DELETE FROM auto")
-        assertEquals(EpgDatabase.StoredCoverage(true, 0), database.storedCoverage(0, true))
+        assertEquals(StoredCoverage(true, 0), database.storedCoverage(0, true))
         db.execSQL("DELETE FROM listings")
-        assertEquals(EpgDatabase.StoredCoverage(false, 0), database.storedCoverage(0, false))
+        assertEquals(StoredCoverage(false, 0), database.storedCoverage(0, false))
     }
 
     @Test fun `coverage checks yield between pages and can be interrupted without reporting holes`() {
@@ -98,7 +98,7 @@ class EpgWorkingSetTest {
         } catch (_: BackgroundWork.ProjectionReleased) {
             assertEquals(2, checkpoints)
         }
-        assertEquals(EpgDatabase.StoredCoverage(true, 1), database.storedCoverage(0, true))
+        assertEquals(StoredCoverage(true, 1), database.storedCoverage(0, true))
     }
 
     @Test fun `baseline has two shared models while the complete schedule stays in SQLite`() {

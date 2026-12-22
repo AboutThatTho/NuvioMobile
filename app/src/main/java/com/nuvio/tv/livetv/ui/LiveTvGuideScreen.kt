@@ -2068,10 +2068,6 @@ private fun LiveTvGuideScreenBody(
                                 ) {
                                     itemsIndexed(channels, key = { _, c -> c.key }) { index, ch ->
                                         val rowFocus by rememberGuideRowFocus(index, { row }) { guideRowFocus(column, focusedBlockState.value, gridFocused, epgPickerFor != null || logoPickerFor != null, nameFocus, reorderActive, reorderActive && reorderKey == null) }
-                                        // Moving the cursor should invalidate the old and new rows only.
-                                        val selectedRow by remember(index) {
-                                            derivedStateOf(androidx.compose.runtime.structuralEqualityPolicy()) { index == row }
-                                        }
                                         androidx.compose.runtime.CompositionLocalProvider(LocalGuideScale provides guideScale(settings)) { GuideRow(
                                             channel = ch,
                                             channelName = guideChannelName(ch),
@@ -2087,7 +2083,7 @@ private fun LiveTvGuideScreenBody(
                                             now = now,
                                             isFavorite = if (favoritesMode) ch.key in pendingFavorites else ch.key in user.favorites,
                                             // Preview window off: nothing plays behind the guide, so mark the channel last watched.
-                                            isPlaying = ch.key == ui.rowKey(playback.channelKey ?: if (!settings.showPreview) user.lastChannelKey else null),
+                                            isPlaying = ch.key == playingRowKey,
                                             focusColumn = rowFocus?.column,
                                             focusedBlock = rowFocus?.block,
                                             visible = if (visibilityMode) ch.key !in pendingHidden else null,

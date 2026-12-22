@@ -5,7 +5,7 @@ import org.junit.Test
 
 class GuideNameMatchersTest {
     @Test fun `reused matchers preserve name cleanup and country detection across inputs`() {
-        val matchers = LiveTvRepository.GuideNameMatchers()
+        val matchers = GuideNameMatchers()
         val inputs = listOf(
             "",
             " WXYZ 60 FPS HD ",
