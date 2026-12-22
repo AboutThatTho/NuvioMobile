@@ -36,20 +36,44 @@ class PipWindowTest {
     @Test fun `a short Back is the page's own`() {
         assertFalse(key(KeyEvent.KEYCODE_BACK, down = true))
         assertFalse(key(KeyEvent.KEYCODE_BACK, down = false, heldMs = 120))
-        assertFalse(PipWindow.menuOpen)
+        assertFalse(PipWindow.focused)
     }
 
-    @Test fun `a held Back opens the menu when let go, with or without repeats`() {
+    private fun press(code: Int) { key(code, down = true); key(code, down = false) }
+
+    @Test fun `a held Back puts the highlight on play-pause, with or without repeats`() {
         assertFalse(key(KeyEvent.KEYCODE_BACK, down = true))
         assertTrue(key(KeyEvent.KEYCODE_BACK, down = true, repeat = 1, heldMs = 400))
-        assertFalse(PipWindow.menuOpen)
         assertTrue(key(KeyEvent.KEYCODE_BACK, down = false, heldMs = 700))
-        assertTrue(PipWindow.menuOpen)
+        assertTrue(PipWindow.focused)
+        assertEquals(PipControl.PLAY_PAUSE, PipWindow.control)
 
-        PipWindow.closeMenu()
+        press(KeyEvent.KEYCODE_BACK)
+        assertFalse(PipWindow.focused)
         key(KeyEvent.KEYCODE_BACK, down = true)
         assertTrue(key(KeyEvent.KEYCODE_BACK, down = false, heldMs = 700))
-        assertTrue(PipWindow.menuOpen)
+        assertTrue(PipWindow.focused)
+    }
+
+    @Test fun `letting go of the held Back does not leave again`() {
+        key(KeyEvent.KEYCODE_BACK, down = true)
+        PipWindow.focus() // the hold timer
+        assertTrue(key(KeyEvent.KEYCODE_BACK, down = false, heldMs = 700))
+        assertTrue(PipWindow.focused)
+    }
+
+    @Test fun `left and right step through the buttons and OK presses one`() {
+        val done = mutableListOf<PipControl>()
+        PipWindow.onControl = { done += it }
+        PipWindow.focus()
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        repeat(5) { press(KeyEvent.KEYCODE_DPAD_RIGHT) }
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        PipWindow.onControl = {}
+        assertEquals(listOf(PipControl.PLAY_PAUSE, PipControl.EXPAND, PipControl.CLOSE), done)
     }
 
     @Test fun `no window, no keys taken, nor a press begun before it showed`() {
@@ -58,7 +82,7 @@ class PipWindowTest {
         assertFalse(key(KeyEvent.KEYCODE_BACK, down = false, heldMs = 900))
         PipWindow.onShowing(true)
         assertFalse(key(KeyEvent.KEYCODE_BACK, down = false, heldMs = 900))
-        assertFalse(PipWindow.menuOpen)
+        assertFalse(PipWindow.focused)
     }
 
     @Test fun `the release of the OK that shrank the channel is not a click on Home`() {
@@ -69,16 +93,20 @@ class PipWindowTest {
         assertFalse(key(KeyEvent.KEYCODE_DPAD_CENTER, down = false))
     }
 
-    @Test fun `moving takes the arrows until OK, but not the OK that started it`() {
-        PipWindow.startMoving()
-        key(KeyEvent.KEYCODE_DPAD_CENTER, down = false)
+    @Test fun `moving goes one spot a press, Back returns to the buttons and OK to the page`() {
+        PipWindow.focus()
+        PipWindow.press(PipControl.MOVE)
         assertTrue(PipWindow.moving)
         val from = PipWindow.spot
         assertTrue(key(KeyEvent.KEYCODE_DPAD_UP, down = true))
+        assertTrue(key(KeyEvent.KEYCODE_DPAD_UP, down = true, repeat = 1))
         assertEquals(from.moved(0, -1), PipWindow.spot)
         assertFalse(key(KeyEvent.KEYCODE_VOLUME_UP, down = true))
-        key(KeyEvent.KEYCODE_DPAD_CENTER, down = true)
-        key(KeyEvent.KEYCODE_DPAD_CENTER, down = false)
+        press(KeyEvent.KEYCODE_BACK)
         assertFalse(PipWindow.moving)
+        assertTrue(PipWindow.focused)
+        PipWindow.press(PipControl.MOVE)
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertFalse(PipWindow.focused)
     }
 }

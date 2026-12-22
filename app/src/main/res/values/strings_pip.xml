@@ -5,9 +5,8 @@
     <string name="pip_full_screen">Full Screen</string>
     <string name="pip_move">Move Window</string>
     <string name="pip_close">Close</string>
-    <string name="pip_move_hint">Use the arrows to move, OK when done</string>
     <string name="pip_size_title">Picture-in-Picture Size</string>
-    <string name="pip_size_sub">How big the small window is, for nuTube and Live TV. Hold Back while it\'s on screen to make it full screen, move it or close it.</string>
+    <string name="pip_size_sub">How big the small window is, for nuTube and Live TV. Hold Back while it\'s on screen for its buttons: pause, full screen, move and close.</string>
     <string name="pip_size_small">Small</string>
     <string name="pip_size_medium">Medium</string>
     <string name="pip_size_large">Large</string>

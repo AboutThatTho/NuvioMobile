@@ -71,7 +71,7 @@ interface LiveTvPipEntryPoint {
 
 /** The channel in the window. */
 internal class LiveTvPipSession(val entry: LiveTvPipEntryPoint, val state: LivePlaybackState) {
-    val channelName: String get() = entry.liveTvPlayback().playingChannel?.name.orEmpty()
+    fun togglePause() = entry.liveTvPlayback().togglePause()
 
     fun close() {
         entry.liveTvPlayback().stop()
