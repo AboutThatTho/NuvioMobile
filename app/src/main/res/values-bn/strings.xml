@@ -3222,4 +3222,9 @@
     <string name="setup_adb_network">নেটওয়ার্ক ডিবাগিং (পুরোনো টিভি, অনেক Fire TV)</string>
     <string name="live_tv_list_channels_desc">আপনার হোমের সারি, কালেকশন ফোল্ডার ও লাইব্রেরি তালিকা থেকে তৈরি চ্যানেল: লাইভ টিভির মতো একটির পর একটি টাইটেল চালায়</string>
     <string name="discover_loading">লোড হচ্ছে…</string>
+    <string name="home_poster_dialog_subtitle">শিরোনামের অ্যাকশন</string>
+    <string name="trakt_unaired_hidden">লুকানো</string>
+    <string name="profile_pin_unlock_action">আনলক করুন</string>
+    <string name="subtitle_on">চালু</string>
+    <string name="livetv_guide_filter_unknown_help">ভাষার লেবেল ছাড়া ফিড দেখতে চ্যানেল ফিল্টারে \'অজানা ভাষা অন্তর্ভুক্ত করুন\' চালু করুন।</string>
 </resources>

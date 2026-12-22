@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">প্রধান করুন</string>
     <string name="iptv_settings_detailed_guide_rows">বিস্তারিত সারি</string>
     <string name="iptv_settings_detailed_guide_rows_desc">ফিডের নাম ও চ্যানেল নম্বরের উপরে ম্যাচ দেখান। লম্বা শিরোনাম স্ক্রল করতে সেটি হাইলাইট করুন।</string>
+    <string name="iptv_settings_modern_motion_smooth">মসৃণ</string>
+    <string name="iptv_settings_modern_motion_light">হালকা</string>
+    <string name="iptv_settings_modern_motion_off">বন্ধ</string>
+    <string name="iptv_settings_modern_full_bar">পুরো স্ক্রিনের তথ্য বার</string>
+    <string name="iptv_settings_modern_full_bar_summary">ফেড: ছবির উপর ধীরে আসে ও মিলিয়ে যায়। প্যানেল: গোল কোণার প্যানেল। পূর্ণ প্রস্থ: স্ক্রিনজুড়ে বার।</string>
+    <string name="iptv_settings_modern_bar_fade">ফেড</string>
+    <string name="iptv_settings_modern_bar_panel">প্যানেল</string>
+    <string name="iptv_settings_modern_bar_full">পূর্ণ প্রস্থ</string>
+    <string name="iptv_settings_modern_flags">বিভাগে দেশের পতাকা</string>
+    <string name="iptv_settings_modern_flags_summary">যে চ্যানেল বিভাগে কোনো দেশের নাম আছে তার আগে পতাকা দেখান।</string>
+    <string name="iptv_settings_sports_only">শুধু স্পোর্টস হাবে</string>
+    <string name="iptv_settings_sports_only_value">শুধু স্পোর্টস হাবে: %1$s</string>
+    <string name="iptv_settings_sports_only_help">এই চ্যানেলগুলো লাইভ টিভি থেকে লুকান। স্পোর্টস হাব তবুও এগুলো খুঁজে চালাতে পারবে।</string>
 </resources>

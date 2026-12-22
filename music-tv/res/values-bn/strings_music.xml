@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">সেটিংস</string>
+    <string name="music_settings_applied">মিউজিক প্লেয়ারে প্রয়োগ হয়েছে।</string>
+</resources>

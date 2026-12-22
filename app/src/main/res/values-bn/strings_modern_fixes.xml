@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">ক্যাচ-আপ %1$d দিন</string>
     <string name="mui_past_loading">আগের অনুষ্ঠান লোড হচ্ছে…</string>
     <string name="mui_past_hint">OK: শুরু থেকে চালান · OK ধরে রাখুন: রেকর্ড বা খুঁজুন · ▲ / ▼ দিনগুলোর মধ্যে</string>
+    <string name="mui_disp_artwork">তথ্য প্যানেলে ছবি</string>
+    <string name="mui_disp_artwork_note">বড় প্রিভিউয়ের জন্য বন্ধ করুন</string>
 </resources>
