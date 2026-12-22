@@ -39,8 +39,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,20 +59,25 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.calendar.CalendarNav
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LiveTvPipPicture
 import com.nuvio.tv.livetv.ui.rememberLiveTvPip
+import com.nuvio.tv.mobile.keyHintsShown
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeWindowPicture
 import com.nuvio.tv.youtube.OneTubeBackground
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /**
@@ -148,6 +155,12 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
     val down = animateFloatAsState(PipWindow.spot.row / 2f, slide)
     val ring by animateColorAsState(if (focused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border)
     val shape = RoundedCornerShape(NuvioTheme.radii.lg)
+    // How to get to the window, for its first seconds, or until it's been done.
+    var hint by remember { mutableStateOf(keyHintsShown) }
+    LaunchedEffect(focused) {
+        if (!focused) delay(HINT_MS)
+        hint = false
+    }
     Box(Modifier.matchParentSize().padding(start = startRoom).padding(NuvioTheme.spacing.xl)) {
         Box(
             Modifier
@@ -168,6 +181,19 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
                 .mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() })
         ) {
             picture()
+            AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut()) {
+                Text(
+                    stringResource(R.string.pip_hold_back_hint),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = NuvioTheme.colors.TextPrimary,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, NuvioTheme.colors.VideoControlsScrim)))
+                        .padding(top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.md)
+                )
+            }
             AnimatedVisibility(
                 visible = focused && !moving,
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -192,6 +218,9 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
 /** Between Compose's "medium low" and "medium": about a quarter of a second. */
 private const val SLIDE_STIFFNESS = 600f
 private val RING_WIDTH = 3.dp
+
+/** How long the window says how to get to it. */
+private const val HINT_MS = 10_000L
 
 /** The window's buttons on a dark fade along its bottom edge. */
 @Composable

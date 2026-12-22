@@ -269,9 +269,9 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[modernHeroFullScreenBackdropKey] ?: false
     }
 
-    /** Modern Home opens on a full-screen hero carousel (HeroLanding.kt). */
+    /** Modern Home opens on a full-screen hero carousel (HeroLanding.kt): on unless it was switched off. */
     val modernHeroLandingEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[modernHeroLandingKey] ?: false
+        prefs[modernHeroLandingKey] ?: true
     }
 
     val heroSectionEnabled: Flow<Boolean> = profileFlow { prefs ->

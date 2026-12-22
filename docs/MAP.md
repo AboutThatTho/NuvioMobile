@@ -1110,6 +1110,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/youtube
 
 - `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
+- `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `OneTubeStartupBufferPolicyTest.kt`: OneTubeStartupBufferPolicyTest
 - `OneTubeStreamRefreshTest.kt`: OneTubeStreamRefreshTest

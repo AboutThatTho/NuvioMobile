@@ -8,8 +8,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -86,8 +88,8 @@ private val LOGO_MAX_WIDTH = 440.dp
 private val LOGO_MAX_HEIGHT = 86.dp
 
 /**
- * The full-screen hero: the moving artwork (HeroLandingArt.kt) and, low on the left, the catalog's name, the title's
- * logo, one line about it, and a Play pill with the page dots beside it. The layout follows Vesper Home. Focus lives
+ * The full-screen hero: the moving artwork (HeroLandingArt.kt) and, low on the left, the title's logo, one line about
+ * it, and a Play pill with the catalog's name over the page dots beside it. The layout follows Vesper Home. Focus lives
  * on the Box around it (HeroLanding.kt), which also opens the title on OK.
  */
 @Composable
@@ -148,35 +150,46 @@ internal fun HeroLandingSlides(
                         fadeOut(tween(TEXT_OUT_MS)) using null
                 },
                 label = "heroLandingText" // theme-check: ok: animation debug label, not shown
-            ) { HeroLandingText(it, accent = { accent }) }
+            ) { HeroLandingText(it) }
             Spacer(Modifier.height(NuvioTheme.spacing.md))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 HeroLandingPlayPill(focused)
-                HeroLandingDots(count = slides.size, selected = index, accent = { accent })
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    HeroLandingCatalog(slide.catalogName, accent = { accent })
+                    HeroLandingDots(count = slides.size, selected = index, accent = { accent })
+                }
             }
         }
     }
 }
 
+/** The catalog the title is from, over the page dots. It changes with the rest of the text, only when it's another one. */
 @Composable
-private fun HeroLandingText(slide: AmbientSlide, accent: () -> Color) {
+private fun HeroLandingCatalog(name: String?, accent: () -> Color) {
+    AnimatedContent(
+        targetState = name,
+        transitionSpec = { fadeIn(tween(TEXT_IN_MS, delayMillis = TEXT_OUT_MS)) togetherWith fadeOut(tween(TEXT_OUT_MS)) using null },
+        label = "heroLandingCatalog" // theme-check: ok: animation debug label, not shown
+    ) {
+        if (it != null) Text(
+            text = it.uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.18.em).onArt(),
+            color = accent(),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.widthIn(max = LOGO_MAX_WIDTH)
+        )
+    }
+}
+
+@Composable
+private fun HeroLandingText(slide: AmbientSlide) {
     var logoFailed by remember(slide.logoUrl) { mutableStateOf(false) }
     val showLogo = !slide.logoUrl.isNullOrBlank() && !logoFailed
     val type = localizedContentType(slide.apiType)
     val meta = remember(slide, type) { heroMetaLine(type, slide) }
 
     Column(horizontalAlignment = Alignment.Start) {
-        slide.catalogName?.let {
-            Text(
-                text = it.uppercase(),
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.18.em).onArt(),
-                color = accent(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = LOGO_MAX_WIDTH)
-            )
-            Spacer(Modifier.height(NuvioTheme.spacing.sm))
-        }
         if (showLogo) {
             AsyncImage(
                 model = slide.logoUrl,
@@ -201,7 +214,7 @@ private fun HeroLandingText(slide: AmbientSlide, accent: () -> Color) {
             Spacer(Modifier.height(NuvioTheme.spacing.sm))
             Text(
                 text = meta,
-                style = MaterialTheme.typography.titleSmall.onArt(),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal).onArt(),
                 color = NuvioTheme.colors.TextPrimary.copy(alpha = 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -211,20 +224,19 @@ private fun HeroLandingText(slide: AmbientSlide, accent: () -> Color) {
     }
 }
 
-/** "Movie · 1982 · ★ 7.9 · Sci-Fi, Drama", leaving out what isn't known. */
-internal fun heroMetaLine(type: String, slide: AmbientSlide): String = listOfNotNull(
+/** "Movie  •  1982  •  ★ 7.9  •  Sci-Fi  •  Drama", spaced as the standby screen's genres, leaving out what isn't known. */
+internal fun heroMetaLine(type: String, slide: AmbientSlide): String = (listOfNotNull(
     type.takeIf { it.isNotBlank() },
     slide.year,
-    slide.rating?.let { "★ $it" },
-    slide.genres.take(2).joinToString(", ").takeIf { it.isNotBlank() }
-).joinToString(" · ")
+    slide.rating?.let { "★ $it" }
+) + slide.genres.take(2).filter { it.isNotBlank() }).joinToString("  •  ")
 
 /** A soft shadow, so text stays readable where the art behind it is bright. */
 @Composable
 private fun TextStyle.onArt(): TextStyle =
     copy(shadow = Shadow(NuvioTheme.colors.Background.copy(alpha = 0.6f), offset = Offset(0f, 2f), blurRadius = 8f))
 
-/** Looks like a button; the hero itself takes the focus and the OK press, so this only shows it: solid with the focus, glass without. */
+/** Looks like a button; the hero itself takes the focus and the OK press, so this only shows it: solid and ringed with the focus, glass without. */
 @Composable
 private fun HeroLandingPlayPill(focused: Boolean) {
     val fill by animateColorAsState(
@@ -236,6 +248,7 @@ private fun HeroLandingPlayPill(focused: Boolean) {
         modifier = Modifier
             .clip(CircleShape)
             .background(fill)
+            .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
             .padding(start = 14.dp, end = 18.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)

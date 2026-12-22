@@ -406,7 +406,8 @@
 <string name="launcher_settings_row_orientation_desc">Landscape or portrait app tiles on Home\'s Apps row and the Apps page, whatever the poster cards use.</string>
 <string name="launcher_settings_row_orientation_landscape">Landscape</string>
 <string name="launcher_settings_row_orientation_portrait">Portrait</string>
-<string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are, at the poster cards\' sizes.</string>
+<string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are: the poster cards\' sizes, and a smaller one.</string>
+<string name="launcher_settings_size_small">Small</string>
 <string name="launcher_settings_background_custom">Custom</string>
 <string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colours.</string>
 <string name="launcher_settings_background_artwork_desc">Behind Home while an app is highlighted: that app\'s own artwork, blurred.</string>

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.isFocusable
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.pressKey
 import androidx.test.core.app.ApplicationProvider
@@ -112,7 +113,11 @@ class HeroLandingLayoutTest(private val style: ContinueWatchingCardStyle) {
         settle(20)
         val title = bounds("Continue Watching")
         val play = bounds("Play")
-        assertEquals("in line with the hero's text", bounds("AI FOR YOU").left.value, title.left.value, 0.6f)
+        assertEquals("in line with the hero's text", bounds("Title 0").left.value, title.left.value, 0.6f)
+        val tag = bounds("AI FOR YOU")
+        val dots = compose.onNodeWithContentDescription("1 of 3", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertTrue("the catalog's name is over the dots, beside Play", tag.bottom <= dots.top && tag.left == dots.left && tag.left > play.right)
+        assertEquals("both centred on Play", (play.top + play.bottom).value / 2, (tag.top + dots.bottom).value / 2, 1f)
         assertTrue("clear of Play: $play $title", title.top - play.bottom >= 40.dp)
         val rowBottom = compose.onAllNodes(isFocusable(), useUnmergedTree = true).fetchSemanticsNodes()
             .map { it.boundsInRoot }.filter { it.top / 2f > title.bottom.value - 1f && it.top / 2f < title.bottom.value + 20f }.maxOf { it.bottom / 2f }

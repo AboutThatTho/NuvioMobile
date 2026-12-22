@@ -13,6 +13,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.After
@@ -64,6 +65,23 @@ class PipFrameTest {
         compose.onNodeWithContentDescription("Pause").assertDoesNotExist()
     }
 
+    @Test fun `it says how to get to it for ten seconds`() {
+        compose.onNodeWithText(HINT).assertIsDisplayed()
+        settle(8_000)
+        compose.onNodeWithText(HINT).assertIsDisplayed()
+        settle(2_000)
+        compose.onNodeWithText(HINT).assertDoesNotExist()
+    }
+
+    @Test fun `the hint is over once the window has been reached`() {
+        PipWindow.focus()
+        settle()
+        compose.onNodeWithText(HINT).assertDoesNotExist()
+        PipWindow.leave()
+        settle()
+        compose.onNodeWithText(HINT).assertDoesNotExist()
+    }
+
     @Test fun `on the left it stays clear of the classic side menu`() {
         repeat(2) { PipWindow.move(-1, 0) }
         settle()
@@ -86,5 +104,9 @@ class PipFrameTest {
         settle()
         assertTrue("$start $midway $end", (midway - start) * dx > 1f && (end - midway) * dx > 1f)
         assertEquals("still sliding after half a second", left(), end, 1f)
+    }
+
+    private companion object {
+        const val HINT = "Hold Back for controls"
     }
 }

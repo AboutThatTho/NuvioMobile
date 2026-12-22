@@ -66,7 +66,7 @@ class HeroLandingTest {
     @Test
     fun `the text line leaves out what is not known`() {
         val slide = AmbientSlide("1", "Dune", "", null, listOf("Sci-Fi", "Drama", "Action"), rating = "7.9", year = "1984")
-        assertEquals("Movie · 1984 · ★ 7.9 · Sci-Fi, Drama", heroMetaLine("Movie", slide))
+        assertEquals("Movie  •  1984  •  ★ 7.9  •  Sci-Fi  •  Drama", heroMetaLine("Movie", slide))
         assertEquals("Movie", heroMetaLine("Movie", slide.copy(genres = emptyList(), rating = null, year = null)))
     }
 
