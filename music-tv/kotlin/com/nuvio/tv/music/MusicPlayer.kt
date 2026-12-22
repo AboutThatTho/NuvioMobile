@@ -306,8 +306,9 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         persistQueue()
     }
 
+    /** Also when a trailer has only paused it for a moment, or it would carry on by itself over the video. */
     fun pauseForVideo() {
-        if (_state.value.isPlaying || _state.value.isBuffering) pause()
+        if (_state.value.isPlaying || _state.value.isBuffering || player?.playWhenReady == true) pause()
     }
 
     fun next(auto: Boolean = false) {

@@ -69,7 +69,7 @@ class PipFrameTest {
         compose.onNodeWithText(HINT).assertIsDisplayed()
         settle(8_000)
         compose.onNodeWithText(HINT).assertIsDisplayed()
-        settle(2_000)
+        settle(4_000) // the ten seconds, then its fade
         compose.onNodeWithText(HINT).assertDoesNotExist()
     }
 
@@ -107,6 +107,6 @@ class PipFrameTest {
     }
 
     private companion object {
-        const val HINT = "Hold Back for controls"
+        const val HINT = "Hold Back for Controls"
     }
 }

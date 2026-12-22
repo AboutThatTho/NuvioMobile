@@ -81,7 +81,9 @@ data class YtComment(
     val replyKey: String?,
     val replyCount: String?,
     /** You've liked this comment. */
-    val liked: Boolean = false
+    val liked: Boolean = false,
+    /** The writer's picture. */
+    val photo: String? = null
 ) {
     /** This comment after its like is flipped, with the count moved by one when it's a plain number. */
     fun withLikeFlipped(): YtComment {
@@ -348,7 +350,8 @@ class YouTubePlayerViewModel @Inject constructor(
         published = c.publishedDate,
         replyKey = c.nestedCommentsKey?.takeIf { it.isNotBlank() },
         replyCount = c.replyCount?.takeIf { it.isNotBlank() },
-        liked = c.isLiked
+        liked = c.isLiked,
+        photo = c.authorPhoto
     )
 
     /** Loads the comments in the chosen order. Does nothing if that order is already showing. */

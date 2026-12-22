@@ -2,6 +2,7 @@ package com.nuvio.tv.youtube;
 
 import com.liskovsoft.googlecommon.common.helpers.RetrofitHelper;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
+import com.liskovsoft.mediaserviceinterfaces.data.MediaItem;
 import com.liskovsoft.youtubeapi.app.AppService;
 import com.liskovsoft.youtubeapi.common.helpers.PostDataHelper;
 import com.liskovsoft.youtubeapi.common.models.impl.mediagroup.SearchSectionMediaGroup;
@@ -29,14 +30,36 @@ public final class NuTubeSearch {
     private NuTubeSearch() {
     }
 
-    /** Shorts for [query]. Blocking; call it off the main thread. Empty when YouTube sent nothing. */
+    /**
+     * Shorts for [query]. Blocking; call it off the main thread. YouTube's TV search doesn't always answer the Shorts
+     * filter, so then they are picked out of an unfiltered search. Empty when that has none either.
+     */
     public static List<MediaGroup> shorts(String query) {
-        return search(query, SHORTS);
+        List<MediaGroup> filtered = search(query, SHORTS);
+        for (MediaGroup group : filtered) {
+            if (group.getMediaItems() != null && !group.getMediaItems().isEmpty()) return filtered;
+        }
+        List<MediaItem> shorts = new ArrayList<>();
+        List<MediaGroup> all = search(query + " #shorts", null);
+        for (MediaGroup group : all) {
+            if (group.getMediaItems() == null) continue;
+            for (MediaItem item : group.getMediaItems()) {
+                if (item != null && item.isShorts()) shorts.add(item);
+            }
+        }
+        if (shorts.isEmpty()) return filtered;
+        // One row, with no next page: that would bring back everything else the search found.
+        SearchSectionMediaGroup row = (SearchSectionMediaGroup) all.get(0);
+        row.setMediaItems(shorts);
+        row.setNextPageKey(null);
+        List<MediaGroup> result = new ArrayList<>();
+        result.add(row);
+        return result;
     }
 
     private static List<MediaGroup> search(String query, String params) {
         List<MediaGroup> groups = new ArrayList<>();
-        String data = "\"query\":" + JSONObject.quote(query) + ",\"params\":\"" + params + "\"";
+        String data = "\"query\":" + JSONObject.quote(query) + (params != null ? ",\"params\":\"" + params + "\"" : "");
         SearchApi api = RetrofitHelper.create(SearchApi.class);
         SearchResult result = RetrofitHelper.get(
                 api.getSearchResult(PostDataHelper.createQueryTV(data), AppService.instance().getVisitorData()));

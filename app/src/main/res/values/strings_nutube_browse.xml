@@ -10,4 +10,12 @@
     <string name="nutube_like">Like</string>
     <string name="nutube_video_actions">Video actions, comments &amp; playlists</string>
     <string name="media_music_open_failed">"Couldn't open Music. Try again."</string>
+    <!-- The thumb beside a comment's like count, for the screen reader. -->
+    <string name="nutube_comment_likes">Likes</string>
+    <string name="nutube_comment_liked">You liked this</string>
+    <!-- %1$s: the number as YouTube writes it ("16", "1.2K"). -->
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s reply</item>
+        <item quantity="other">%1$s replies</item>
+    </plurals>
 </resources>

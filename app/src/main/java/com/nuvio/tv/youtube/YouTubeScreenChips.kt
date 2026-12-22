@@ -123,19 +123,15 @@ internal fun IconChip(
     downFocusRequester: FocusRequester? = null,
     onFocusChange: ((Boolean) -> Unit)? = null,
     pictureUrl: String? = null,
-    /** Left held down stops here instead of carrying on into the side menu; a fresh press still goes on. */
-    stopHeldLeft: Boolean = false,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     Box(
-        Modifier
+        modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
             .onFocusChanged { focused = it.isFocused; onFocusChange?.invoke(it.isFocused) }
-            .onPreviewKeyEvent {
-                stopHeldLeft && it.type == KeyEventType.KeyDown && it.key == Key.DirectionLeft && it.nativeKeyEvent.repeatCount > 0
-            }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .chipFocusRing(focused, CircleShape)
             .size(44.dp)

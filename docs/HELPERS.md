@@ -303,6 +303,8 @@ to change a line, change the KDoc.
   - `localizedGenreLabel()`
 - `GridFocusRestorer.kt`
   - `restoreGridFocus()`
+- `HeldLeftModifier.kt`
+  - `stopHeldLeft()`: Left held down stops at the first item in here instead of running on into the side menu; a fresh press goes on.
 - `HeroMetadataFormatter.kt`
   - `formatHeroRuntime()`
 - `ImeTeardownKeyBypass.kt`

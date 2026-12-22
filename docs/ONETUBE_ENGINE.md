@@ -8,7 +8,7 @@ redesign's P2.5.
 ## Where we are (audit, Dec 16)
 
 `mediaservicecore/` is a copy, not a submodule, with our own Gradle files. Closest upstream:
-MediaServiceCore `4010903f` (Nov 6; 370 of 408 source files identical) and SharedModules `5b6b5d1` (Nov 2).
+MediaServiceCore `4010903f` (Nov 6; 369 of 408 source files identical) and SharedModules `5b6b5d1` (Nov 2).
 Since then we deleted 92 unused upstream files (cleanup pass, `73eaf6d`) and changed 44, added 1:
 
 | Kind | Files | Under a pin |
@@ -26,7 +26,7 @@ Since then we deleted 92 unused upstream files (cleanup pass, `73eaf6d`) and cha
   it. Clone with submodules (GitHub Desktop does; on the command line `git submodule update --init --recursive`).
 - `mediaservicecore/<module>/` keeps our Gradle file, manifest, resources, assets and native libraries. Its Java and
   Kotlin come from the pin.
-- Our changed files (40) and our one added file live in `mediaservicecore/<module>/ours/`, at the same paths.
+- Our changed files (41) and our one added file live in `mediaservicecore/<module>/ours/`, at the same paths.
   `mediaservicecore/engine-files.txt` lists them, each with a fingerprint of the SmartTube file ours was made from,
   plus the 73 SmartTube files we don't compile.
 - `prepareEngineSources` (root `build.gradle.kts`) puts the pin's sources, minus those, plus `ours/`, in

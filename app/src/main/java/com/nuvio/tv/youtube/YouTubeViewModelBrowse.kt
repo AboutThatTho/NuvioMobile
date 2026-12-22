@@ -144,7 +144,7 @@ private fun YouTubeViewModel.showSearch(search: YtSearch) {
 private fun YouTubeViewModel.searchGrid(groups: List<MediaGroup>?): Feed =
     grid(groups.orEmpty().firstOrNull { !it.mediaItems.isNullOrEmpty() })
 /**
- * Everything a search finds, a row for each kind: videos, channels, Shorts, then live. Each row is its own filtered
+ * Everything a search finds, a row for each kind: videos, channels, live, then Shorts. Each row is its own filtered
  * search (all at once), under our own title: YouTube's unfiltered answer mixes in sections of its choosing
  * ("Over 20 minutes", a second row of channels) ahead of the videos.
  */
@@ -154,9 +154,9 @@ private fun YouTubeViewModel.searchAll(query: String): Feed {
     val sections = listOfNotNull(
         Section(YtSearchFilter.VIDEOS.labelRes, find = filtered(SearchOptions.TYPE_VIDEO)),
         Section(YtSearchFilter.CHANNELS.labelRes, find = filtered(SearchOptions.TYPE_CHANNEL)),
+        Section(YtSearchFilter.LIVE.labelRes, find = filtered(SearchOptions.FEATURE_LIVE)),
         Section(YtSearchFilter.SHORTS.labelRes, shorts = true) { NuTubeSearch.shorts(query) }
-            .takeUnless { YouTubeSettings.hideShorts(context) },
-        Section(YtSearchFilter.LIVE.labelRes, find = filtered(SearchOptions.FEATURE_LIVE))
+            .takeUnless { YouTubeSettings.hideShorts(context) }
     )
     val answers = sections.map { section ->
         // Asked again when it fails, as the feeds are; a kind that still fails is left out, not the whole search.
@@ -278,11 +278,12 @@ fun YouTubeViewModel.openChannel(channelId: String, name: String) {
     loadRows(name) { content.getChannelObserve(channelId) }
 }
 /**
- * Opens a subscribed channel's full page (its videos, playlists and so on). The Channels list knows a channel only by
- * the key to its uploads, so its id comes from the channel itself, else from a video of its that is already on screen,
- * else from a lookup of that video. Failing all of those, the uploads list opens instead.
+ * Opens a subscribed channel's full page (its videos, playlists and so on). Back returns to [returnKey]'s line. If
+ * YouTube's list came without the channel's id, it comes from a video of its that is already on screen, else from a
+ * lookup of that video. Failing all of those, the uploads list opens instead.
  */
-fun YouTubeViewModel.openSubscribedChannel(channel: YtItem) {
+fun YouTubeViewModel.openSubscribedChannel(channel: YtItem, returnKey: String = channel.uniqueKey()) {
+    pendingReturnKey = returnKey
     channel.channelId?.let { openChannel(it, channel.title); return }
     val shown = _preview.value.takeIf { it.title == channel.title }?.items.orEmpty()
     shown.firstNotNullOfOrNull { it.channelId?.takeIf(String::isNotBlank) }?.let { openChannel(it, channel.title); return }

@@ -4,9 +4,11 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -59,6 +61,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -181,9 +185,9 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
                 .mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() })
         ) {
             picture()
-            AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut()) {
+            AnimatedVisibility(hint && !focused, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut(tween(if (focused) HINT_CUT_MS else HINT_FADE_MS, easing = LinearEasing))) {
                 Text(
-                    stringResource(R.string.pip_hold_back_hint),
+                    AnnotatedString.fromHtml(stringResource(R.string.pip_hold_back_hint)),
                     style = MaterialTheme.typography.labelLarge,
                     color = NuvioTheme.colors.TextPrimary,
                     textAlign = TextAlign.Center,
@@ -221,6 +225,10 @@ private val RING_WIDTH = 3.dp
 
 /** How long the window says how to get to it. */
 private const val HINT_MS = 10_000L
+/** Slow enough to be seen fading. */
+private const val HINT_FADE_MS = 1_200
+/** Out of the way of the buttons sliding up in its place. */
+private const val HINT_CUT_MS = 200
 
 /** The window's buttons on a dark fade along its bottom edge. */
 @Composable

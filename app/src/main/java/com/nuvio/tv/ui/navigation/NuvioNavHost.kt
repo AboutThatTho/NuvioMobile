@@ -205,7 +205,9 @@ private fun PlaybackNavHost(
     com.nuvio.tv.launcher.LauncherNavEffects(navController) // Now playing and OneTube background audio.
     androidx.compose.runtime.LaunchedEffect(musicRoute) {
         if (musicRoute == Screen.Player.route) {
-            // OneTube audio carried on keeps sounding until the video plays (OneTubeBackgroundPlayerHooks).
+            // A nuTube video carried on keeps sounding until another nuTube video plays (OneTubeBackgroundPlayerHooks).
+            // A film or show stops it at once.
+            if (musicRouteEntry?.arguments?.getString("contentType") != "youtube") com.nuvio.tv.youtube.OneTubeBackground.stop()
             if (!com.nuvio.tv.youtube.OneTubeBackground.isCarrying) com.nuvio.tv.music.InAppMusic.pauseForVideo()
         }
     }

@@ -35,7 +35,7 @@ internal fun YouTubeViewModel.allowed(i: MediaItem, askedForShorts: Boolean = fa
     if (i.type == MediaItem.TYPE_CHANNEL || i.type == MediaItem.TYPE_PLAYLIST) return true
     if (i.isShorts && !askedForShorts && YouTubeSettings.hideShorts(context)) return false
     // The Sports shelves come with Shorts in them; they aren't sports fixtures.
-    if (i.isShorts && _state.value.tab == YtTab.SPORTS) return false
+    if (i.isShorts && !askedForShorts && _state.value.tab == YtTab.SPORTS) return false
     if (i.isUpcoming && YouTubeSettings.hideUpcoming(context)) return false
     if (hiddenWords.isNotEmpty()) {
         val text = "${i.title.orEmpty()} ${i.author.orEmpty()}".lowercase()

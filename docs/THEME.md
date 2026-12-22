@@ -113,7 +113,7 @@ draw `NuvioMenuDialog`, `NuvioDialog` and Nuvio's rows: text only, no icons. Whe
 and leave out upstream's versions of those functions. `AppColors` (`ui/theme/Theme.kt`) gives a pop-up the app's colours
 when the page under it has its own. A logo or picture in a menu row goes in `NuvioMenuRow`'s `leading`.
 
-nuTube's comments panel (`YouTubePlayerPanel`) also keeps NuvioPlusIPTV's look, in `Mui` colours (owner, Dec 22).
+nuTube's comments panel (`NuTubeComments`) is laid out like YouTube's phone app, on black (owner, Dec 22).
 
 ## 7. No new hard-coding (checked)
 

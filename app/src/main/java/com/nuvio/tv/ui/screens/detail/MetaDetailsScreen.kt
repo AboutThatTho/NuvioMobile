@@ -401,7 +401,6 @@ fun MetaDetailsScreen(
                                 videoUrl = url,
                                 audioUrl = uiState.trailerAudioUrl,
                                 isPaused = isTrailerPaused,
-                                takesSound = true,
                                 cropToFill = uiState.isBackgroundTrailerPlaying,
                                 autoCropLetterbox = uiState.isBackgroundTrailerPlaying,
                                 onEnded = { viewModel.onEvent(MetaDetailsEvent.OnTrailerEnded) }

@@ -270,6 +270,7 @@ fun PostPlayRecommendationOverlay(
                     trailerAudioUrl = recommendation.trailerAudioUrl,
                     isPlaying = state.isTrailerPlaying,
                     onEnded = onTrailerEnded,
+                    takesSound = false,
                     cropToFill = true,
                     modifier = Modifier.fillMaxSize()
                 )

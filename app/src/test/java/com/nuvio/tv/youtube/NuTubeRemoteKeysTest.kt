@@ -5,18 +5,27 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -39,6 +48,7 @@ import io.mockk.unmockkAll
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -59,11 +69,12 @@ class NuTubeRemoteKeysTest {
     private lateinit var viewModel: YouTubeViewModel
     private val cardStyle = MutableStateFlow(ContinueWatchingCardStyle.CARD)
     private val posterWidth = MutableStateFlow(126)
+    private var menuOpened = 0
 
     @Before
     fun setUp() {
         mockkObject(YouTubeAccountScopes)
-        every { YouTubeAccountScopes.engine(any(), any()) } returns mockk(relaxed = true)
+        every { YouTubeAccountScopes.engine(any(), any()) } returns mockk(relaxed = true) { every { signInService.isSigned } returns true }
         val layout = mockk<LayoutPreferenceDataStore>(relaxed = true) {
             every { posterCardWidthDp } returns posterWidth
             every { continueWatchingCardStyle } returns cardStyle
@@ -105,7 +116,15 @@ class NuTubeRemoteKeysTest {
         compose.setContent {
             NuvioTheme {
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner, LocalInputModeManager provides remote) {
-                    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                    // As the side menu does: Left that has nowhere to go on the page opens it.
+                    val focusManager = LocalFocusManager.current
+                    val sideMenu = Modifier.onKeyEvent {
+                        if (it.type == KeyEventType.KeyDown && it.key == Key.DirectionLeft) {
+                            if (!focusManager.moveFocus(FocusDirection.Left)) menuOpened++
+                            true
+                        } else false
+                    }
+                    Box(Modifier.fillMaxSize().then(sideMenu).background(NuvioTheme.colors.Background)) {
                         YouTubeScreen(onPlay = {}, onOpenSettings = {}, viewModel = viewModel)
                     }
                 }
@@ -122,6 +141,14 @@ class NuTubeRemoteKeysTest {
     private fun press(key: Key, times: Int = 1, settleMs: Long = 700) = repeat(times) {
         compose.onRoot().performKeyInput { pressKey(key) }
         settle(settleMs)
+    }
+
+    /** Holds [key] down long enough to run along the whole page. */
+    private fun hold(key: Key) {
+        compose.onRoot().performKeyInput { keyDown(key) }
+        repeat(40) { compose.onRoot().performKeyInput { advanceEventTime(100) }; settle(50) }
+        compose.onRoot().performKeyInput { keyUp(key) }
+        settle()
     }
 
     /** The highlighted thing's name: a card's or tab's first text, or an icon's label. */
@@ -220,5 +247,93 @@ class NuTubeRemoteKeysTest {
         press(Key.DirectionUp)
         assertEquals("Play Most Recent", focused())
         assertTrue(focusedBounds().height >= 36)
+    }
+
+    @Test
+    fun `the header stays and the pinned line goes further down the page`() {
+        NuTubePinnedChannels.toggle(ApplicationProvider.getApplicationContext(), "UC1", "Pinned One")
+        show(YtUiState(rows = List(4) { row("R$it") }))
+        compose.onNodeWithText("Pinned One").assertExists()
+        press(Key.DirectionDown, times = 2)
+        assertEquals("R2 0", focused())
+        compose.onNodeWithText("Pinned One").assertDoesNotExist()
+        compose.onNode(hasContentDescription("Search")).assertIsDisplayed()
+        compose.onNodeWithText("Subscriptions").assertIsDisplayed()
+        press(Key.DirectionUp, times = 3)
+        assertEquals("Pinned One", focused())
+        press(Key.DirectionUp)
+        assertEquals("Home", focused())
+    }
+
+    @Test
+    fun `holding left stops at the first card and at search, and one more press opens the menu`() {
+        show(YtUiState(rows = listOf(row("A"), row("B"))))
+        press(Key.DirectionRight, times = 5)
+        hold(Key.DirectionLeft)
+        assertEquals("A 0", focused())
+        assertEquals(0, menuOpened)
+        press(Key.DirectionLeft)
+        assertEquals(1, menuOpened)
+        press(Key.DirectionUp)
+        press(Key.DirectionRight, times = 4)
+        hold(Key.DirectionLeft)
+        assertEquals("Search", focused())
+        assertEquals(1, menuOpened)
+        press(Key.DirectionLeft)
+        assertEquals(2, menuOpened)
+    }
+
+    private fun channel(name: String) = YtItem(
+        kind = YtKind.CHANNEL, videoId = null, title = name, author = null, meta = null, thumbnail = null,
+        badge = null, isLive = false, channelId = "UC$name", percentWatched = 0, source = mockk<MediaItem>(relaxed = true)
+    )
+
+    private fun showSubscriptions() {
+        val channels = List(5) { channel("Channel $it") }
+        channels.forEach { viewModel.previews[it.title] = YouTubeViewModel.ChannelPreview(it.title, row(it.title).items) }
+        show(YtUiState(tab = YtTab.SUBSCRIPTIONS, grid = row("New").items, subs = YtSubsPage(relevant = row("Relevant").items, channels = channels)))
+    }
+
+    /** The channel list shows names, not just pictures. */
+    private fun listOpen() = compose.onAllNodesWithText("Channel 1").fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun `subscriptions open on the first video with the channel list closed, also from the header`() {
+        showSubscriptions()
+        assertEquals("Relevant 0", focused())
+        assertFalse(listOpen())
+        press(Key.DirectionUp)
+        assertEquals("Subscriptions", focused())
+        assertFalse(listOpen())
+        press(Key.DirectionDown)
+        assertEquals("Relevant 0", focused())
+        press(Key.DirectionRight, times = 6)
+        hold(Key.DirectionLeft)
+        assertEquals("Relevant 0", focused())
+        assertFalse(listOpen())
+        press(Key.DirectionRight, times = 6)
+        press(Key.DirectionUp)
+        press(Key.DirectionDown)
+        assertEquals("the row goes back to its start", "Relevant 0", focused())
+    }
+
+    @Test
+    fun `moving down the subscriptions list shows each channel's videos, and ok opens its page`() {
+        showSubscriptions()
+        press(Key.DirectionLeft)
+        assertTrue(listOpen())
+        press(Key.DirectionDown, times = 2)
+        assertEquals("Channel 1", focused())
+        compose.onNodeWithText("Channel 1 0").assertExists()
+        press(Key.DirectionRight)
+        assertFalse(listOpen())
+        press(Key.DirectionLeft)
+        assertEquals("Channel 1", focused())
+        press(Key.DirectionCenter)
+        assertEquals("Channel 1", viewModel.state.value.subTitle)
+        viewModel.loadJob?.cancel()
+        compose.runOnUiThread { viewModel.back() }
+        settle()
+        assertEquals("back on the channel", "Channel 1", focused())
     }
 }

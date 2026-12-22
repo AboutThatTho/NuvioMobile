@@ -27,12 +27,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -76,10 +76,12 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.stopHeldLeft
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** The channel list's width, and its width while the highlight is in the videos (just the pictures). */
+/** The channel list's width while the highlight is in it, and otherwise (just the pictures). */
 private val LIST_WIDTH = 260.dp
 private val LIST_WIDTH_SMALL = 60.dp
 
@@ -95,18 +97,20 @@ private class SubsEntry(val key: String, val channel: YtItem?)
 private fun YtItem.channelKey(): String = channelId ?: source.reloadPageKey ?: title
 
 /** Asks for the highlight over the next few frames, until what it's for has been placed. */
-private suspend fun FocusRequester.requestSoon() {
+private suspend fun FocusRequester.requestSoon(): Boolean {
     repeat(10) {
         withFrameNanos { }
-        if (runCatching { requestFocus() }.getOrDefault(false)) return
+        if (tryRequestFocus()) return true
     }
+    return false
 }
 
 /**
  * Subscriptions, laid out like YouTube's: your channels down the left (All, the channels YouTube lists first, then
  * A to Z), and beside them what's picked. All shows "Most relevant", the Shorts from your channels and then everything
- * newest first; a channel shows its videos with its Shorts after the first line. The list shrinks to the channels'
- * pictures while the highlight is in the videos, and comes back with Left or Back.
+ * newest first; a channel shows its videos with its Shorts after the first line. The page opens on the first video,
+ * with the list shrunk to the channels' pictures; it opens out while the highlight is in it (Left or Back from the
+ * videos). As on the Channels page, moving down it shows each channel's videos, and OK opens the channel's page.
  */
 @Composable
 internal fun NuTubeSubscriptions(
@@ -118,6 +122,8 @@ internal fun NuTubeSubscriptions(
     firstFocus: FocusRequester?,
     scrollToTopTick: Int,
     upFocus: FocusRequester?,
+    /** The line of videos the highlight just moved to, counted from the top. */
+    onRowFocused: (Int) -> Unit,
     onInitialFocus: () -> Unit
 ) {
     val preview by viewModel.preview.collectAsState()
@@ -130,22 +136,33 @@ internal fun NuTubeSubscriptions(
         }.distinctBy { it.key }
     }
     val azStart = entries.indexOfFirst { it.key.startsWith("a:") }
-    var pickedKey by rememberSaveable { mutableStateOf(ALL) }
+    // Back from a channel's page: the line that opened it.
+    var pickedKey by rememberSaveable { mutableStateOf(entries.firstOrNull { it.key == refocusKey }?.key ?: ALL) }
     val pickedIndex = entries.indexOfFirst { it.key == pickedKey }.coerceAtLeast(0)
     val picked = entries[pickedIndex].channel
+    var inList by remember { mutableStateOf(false) }
     var inVideos by remember { mutableStateOf(false) }
-    val listWidth by animateDpAsState(if (inVideos) LIST_WIDTH_SMALL else LIST_WIDTH, tween(220), label = "subsList") // theme-check: ok (animation label)
+    val listWidth by animateDpAsState(if (inList) LIST_WIDTH else LIST_WIDTH_SMALL, tween(220), label = "subsList") // theme-check: ok (animation label)
     val pickedFocus = remember { FocusRequester() }
-    val videosFocus = remember { FocusRequester() }
-    var videosWhenReady by remember { mutableStateOf(false) }
+    val videosFocus = firstFocus ?: remember { FocusRequester() }
     val listState = rememberLazyListState()
+    // Where the videos are scrolled to; another channel starts at its top.
+    val videosState = remember(pickedKey) { LazyGridState() }
+    // And how far along its first row is, when that is a row (Most relevant, Shorts).
+    val firstRowState = remember(pickedKey) { LazyListState() }
     val scope = rememberCoroutineScope()
 
     suspend fun focusPicked() {
         if (listState.layoutInfo.visibleItemsInfo.none { it.index == pickedIndex }) listState.scrollToItem(pickedIndex)
         pickedFocus.requestSoon()
     }
-    // A channel picked before (this page was rebuilt): its videos again.
+    /** Onto the first video, or the list when there are none. */
+    suspend fun focusFirstVideo() {
+        videosState.scrollToItem(0)
+        if (firstRowState.layoutInfo.totalItemsCount > 0) firstRowState.scrollToItem(0)
+        if (!videosFocus.requestSoon()) focusPicked()
+    }
+    // Its videos, after a short pause while scrolling past (previewChannel).
     LaunchedEffect(pickedKey) {
         picked?.let { if (viewModel.preview.value.title != it.title) viewModel.previewChannel(it) }
     }
@@ -157,26 +174,26 @@ internal fun NuTubeSubscriptions(
     // The video you came back from, or the card that takes over from one that was removed.
     val returnKey = refocusKey ?: viewModel.lastPlayedVideoId.takeIf { needsInitialFocus }?.let { id -> shown.firstOrNull { it.videoId == id }?.uniqueKey() }
     val returning = returnKey != null && shown.any { it.uniqueKey() == returnKey }
-    LaunchedEffect(entries.size > 1 || shown.isNotEmpty()) {
-        if (needsInitialFocus && !returning) {
+    LaunchedEffect(Unit) {
+        if (refocusKey == pickedKey) {
             focusPicked()
             onInitialFocus()
         }
     }
-    // Down from the tabs: onto the picked line.
+    val loaded = shown.isNotEmpty() || (if (picked == null) entries.size > 1 else preview.title == picked.title && !preview.loading)
+    val toFirstVideo = needsInitialFocus && !returning && refocusKey == null && loaded
+    LaunchedEffect(toFirstVideo) {
+        if (toFirstVideo) {
+            focusFirstVideo()
+            onInitialFocus()
+        }
+    }
+    // Down from the tabs.
     var handledTick by remember { mutableIntStateOf(scrollToTopTick) }
     LaunchedEffect(scrollToTopTick) {
         if (scrollToTopTick > handledTick) {
             handledTick = scrollToTopTick
-            focusPicked()
-        }
-    }
-    // OK on a line: once its videos are there, the highlight moves onto the first one.
-    val ready = picked == null || (preview.title == picked.title && preview.items.isNotEmpty())
-    LaunchedEffect(videosWhenReady, ready, pickedKey) {
-        if (videosWhenReady && ready) {
-            videosWhenReady = false
-            videosFocus.requestSoon()
+            focusFirstVideo()
         }
     }
     BackHandler(enabled = inVideos) { scope.launch { focusPicked() } }
@@ -184,9 +201,15 @@ internal fun NuTubeSubscriptions(
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.width(listWidth).fillMaxHeight().focusProperties {
+            modifier = Modifier.width(listWidth).fillMaxHeight().onFocusChanged { inList = it.hasFocus }.focusProperties {
+                // Always onto the picked line: landing on another would change the videos.
                 onEnter = {
-                    if (listState.layoutInfo.visibleItemsInfo.any { it.index == pickedIndex }) pickedFocus.requestFocus()
+                    if (listState.layoutInfo.visibleItemsInfo.any { it.index == pickedIndex }) {
+                        pickedFocus.requestFocus()
+                    } else {
+                        cancelFocusChange()
+                        scope.launch { focusPicked() }
+                    }
                 }
             },
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
@@ -194,7 +217,7 @@ internal fun NuTubeSubscriptions(
         ) {
             itemsIndexed(entries, key = { _, e -> e.key }) { i, entry ->
                 Column {
-                    if (i == azStart && !inVideos) Text(
+                    if (i == azStart && inList) Text(
                         stringResource(R.string.nutube_subs_az),
                         color = NuvioTheme.extendedColors.textSecondary,
                         style = MaterialTheme.typography.labelLarge,
@@ -203,23 +226,22 @@ internal fun NuTubeSubscriptions(
                     SubsLine(
                         entry,
                         picked = i == pickedIndex || (entry.channel != null && entry.channel.channelKey() == picked?.channelKey()),
-                        small = inVideos,
+                        small = !inList,
                         modifier = Modifier
                             .then(if (i == pickedIndex) Modifier.focusRequester(pickedFocus) else Modifier)
-                            .then(if (i == pickedIndex && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                             .then(if (i == 0 && upFocus != null) Modifier.focusProperties { up = upFocus } else Modifier),
+                        onFocus = { pickedKey = entry.key },
                         onPick = {
-                            pickedKey = entry.key
-                            entry.channel?.let { viewModel.previewChannel(it) }
-                            videosWhenReady = true
+                            if (entry.channel != null) viewModel.openSubscribedChannel(entry.channel, returnKey = entry.key)
+                            else scope.launch { focusFirstVideo() }
                         },
                         onHold = { entry.channel?.let { viewModel.openMenu(it) } }
                     )
                 }
             }
         }
-        Box(Modifier.weight(1f).fillMaxHeight().onFocusChanged { inVideos = it.hasFocus }) {
-            SubsVideos(state, subs, picked, preview, viewModel, onPlay, videosFocus, returnKey.takeIf { returning }, upFocus, onInitialFocus)
+        Box(Modifier.weight(1f).fillMaxHeight().onFocusChanged { inVideos = it.hasFocus }.stopHeldLeft(pane = true)) {
+            SubsVideos(state, subs, picked, preview, viewModel, onPlay, videosState, firstRowState, videosFocus, returnKey.takeIf { returning }, upFocus, onRowFocused, onInitialFocus)
         }
     }
 }
@@ -233,16 +255,18 @@ private fun SubsVideos(
     preview: YouTubeViewModel.ChannelPreview,
     viewModel: YouTubeViewModel,
     onPlay: (YtItem) -> Unit,
+    gridState: LazyGridState,
+    firstRowState: LazyListState,
     firstCard: FocusRequester,
     returnKey: String?,
     upFocus: FocusRequester?,
+    onRowFocused: (Int) -> Unit,
     onInitialFocus: () -> Unit
 ) {
     val items = if (channel == null) state.grid else preview.items.takeIf { preview.title == channel.title }.orEmpty()
     val shorts = remember(items, subs, channel) { if (channel == null) subs.shorts else items.filter { it.isShorts } }
     val videos = remember(items, channel) { if (channel == null) items else items.filterNot { it.isShorts } }
     val relevant = if (channel == null) subs.relevant else emptyList()
-    val gridState = remember(channel?.channelKey()) { LazyGridState() }
     val canLoadMore = if (channel == null) state.canLoadMore else preview.canLoadMore
     LaunchedEffect(gridState, canLoadMore, channel?.channelKey()) {
         snapshotFlow {
@@ -285,7 +309,10 @@ private fun SubsVideos(
                             externalFocusRequester = if (index == 0 && relevant.isEmpty() && (shorts.isEmpty() || channel != null)) firstCard else null,
                             onInitialFocus = onInitialFocus,
                             stopRight = index % columns == columns - 1 || index == videos.size - 1,
-                            onFocused = { viewModel.prefetch(v) },
+                            onFocused = {
+                                viewModel.prefetch(v)
+                                onRowFocused(if (relevant.isEmpty() && (shorts.isEmpty() || channel != null)) index / columns else 1 + index / columns)
+                            },
                             onLongClick = { viewModel.openMenu(v) }
                         ) { viewModel.openCard(v, videos, onPlay) }
                     }
@@ -293,7 +320,7 @@ private fun SubsVideos(
             }
             fun row(key: String, title: String, of: List<YtItem>, tall: Boolean, first: Boolean) {
                 item(key = key, span = whole) {
-                    SubsRow(title, of, viewModel, onPlay, if (tall) cardWidth * SHORT_CARD_SHARE else cardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, onInitialFocus)
+                    SubsRow(title, of, viewModel, onPlay, if (first) firstRowState else rememberLazyListState(), if (tall) cardWidth * SHORT_CARD_SHARE else cardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, { onRowFocused(if (first) 0 else 1) }, onInitialFocus)
                 }
             }
             if (relevant.isNotEmpty()) row("relevant", relevantTitle, relevant, tall = false, first = true)
@@ -322,14 +349,19 @@ private fun SubsRow(
     items: List<YtItem>,
     viewModel: YouTubeViewModel,
     onPlay: (YtItem) -> Unit,
+    rowState: LazyListState,
     cardWidth: Dp,
     tall: Boolean,
     firstCard: FocusRequester?,
     returnKey: String?,
     upFocus: FocusRequester?,
+    onFocused: () -> Unit,
     onInitialFocus: () -> Unit
 ) {
-    val rowState = rememberLazyListState(items.indexOfFirst { it.uniqueKey() == returnKey }.coerceAtLeast(0))
+    LaunchedEffect(returnKey) {
+        val at = items.indexOfFirst { it.uniqueKey() == returnKey }
+        if (at > 0) rowState.scrollToItem(at)
+    }
     Column {
         SubsHeading(title)
         LazyRow(
@@ -347,7 +379,7 @@ private fun SubsRow(
                     onInitialFocus = onInitialFocus,
                     stopRight = i == items.size - 1,
                     tall = tall,
-                    onFocused = { viewModel.prefetch(v) },
+                    onFocused = { viewModel.prefetch(v); onFocused() },
                     onLongClick = { viewModel.openMenu(v) }
                 ) { viewModel.openCard(v, items, onPlay) }
             }
@@ -365,9 +397,9 @@ private fun SubsHeading(text: String) = Text(
     modifier = Modifier.padding(start = CARD_PADDING)
 )
 
-/** One line of the channel list. OK picks it; holding OK opens a channel's menu. */
+/** One line of the channel list; holding OK opens a channel's menu. */
 @Composable
-private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier: Modifier, onPick: () -> Unit, onHold: () -> Unit) {
+private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier: Modifier, onFocus: () -> Unit, onPick: () -> Unit, onHold: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     var held by remember(entry.key) { mutableStateOf(false) }
     var longFired by remember(entry.key) { mutableStateOf(false) }
@@ -388,7 +420,9 @@ private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier
             .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
             .onFocusChanged {
                 focused = it.isFocused
-                if (!it.isFocused) {
+                if (it.isFocused) {
+                    onFocus()
+                } else {
                     held = false
                     longFired = false
                 }

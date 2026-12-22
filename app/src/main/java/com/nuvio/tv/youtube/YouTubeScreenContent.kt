@@ -64,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.stopHeldLeft
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -338,12 +339,15 @@ internal fun Content(
           }
         }
 
-        state.subs != null -> NuTubeSubscriptions(state, state.subs, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus) {
+        state.subs != null -> NuTubeSubscriptions(state, state.subs, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus, onFeedRowFocused) {
             needsInitialFocus = false
             viewModel.refocusDone()
         }
 
-        state.tab == YtTab.CHANNELS && state.subTitle == null -> ChannelsSplit(state, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus) { needsInitialFocus = false }
+        state.tab == YtTab.CHANNELS && state.subTitle == null -> ChannelsSplit(state, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus) {
+            needsInitialFocus = false
+            viewModel.refocusDone()
+        }
 
         else -> {
             val gridState = rememberLazyGridState()
@@ -407,11 +411,19 @@ private fun ChannelsSplit(
     onInitialFocus: () -> Unit
 ) {
     val preview by viewModel.preview.collectAsState()
-    // The channel the list is on. Coming back from a video, it is the one whose videos are still showing.
-    var currentChannel by remember { mutableStateOf(state.grid.firstOrNull { it.title == preview.title }) }
+    val refocusKey by viewModel.refocusKey.collectAsState()
+    // The channel the list is on. Coming back from its page or a video, it is the one that was open.
+    var currentChannel by remember { mutableStateOf(state.grid.firstOrNull { itemKey(it) == refocusKey } ?: state.grid.firstOrNull { it.title == preview.title }) }
     var videosHaveFocus by remember { mutableStateOf(false) }
     val currentChannelFocus = remember { FocusRequester() }
     val channelListState = rememberLazyListState()
+    LaunchedEffect(Unit) {
+        val at = state.grid.indexOfFirst { itemKey(it) == refocusKey }
+        if (at < 0) return@LaunchedEffect
+        channelListState.scrollToItem(at)
+        focusSoon(currentChannelFocus)
+        onInitialFocus()
+    }
     // Back from the videos goes back to the channel in the list.
     BackHandler(enabled = videosHaveFocus) { runCatching { currentChannelFocus.requestFocus() } }
     LaunchedEffect(scrollToTopTick) {
@@ -498,7 +510,7 @@ private fun ChannelsSplit(
                 }
             }
         }
-        Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { videosHaveFocus = it.hasFocus }) {
+        Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { videosHaveFocus = it.hasFocus }.stopHeldLeft(pane = true)) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
             val gridState = rememberLazyGridState()
             // Back from a video lands on it again; otherwise the remote stays on the channel list.

@@ -910,7 +910,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +16
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
-- `YouTubeVoiceSearch.kt`: rememberYouTubeVoiceSearch()
+- `YouTubeVoiceSearch.kt`: YouTubeVoiceSearch, rememberYouTubeVoiceSearch(), listeningGlow()
 
 ## playstore/tv/core/launcher
 
@@ -1503,6 +1503,7 @@ shared helpers: `docs/HELPERS.md`.
 - `Av1Hdr10PlusStripper.java`
 - `BackgroundTrailerController.kt`: BackgroundTrailerRequest, BackgroundTrailerTransfer, BackgroundTrailerController, LocalBackgroundTrailerController
 - `BitrateAwareLoadControl.kt`: BitrateAwareLoadControl
+- `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
 - `DisplayCapabilities.kt`: DisplayCapabilities
 - `DolbyVisionExtractorsFactory.kt`: DolbyVisionExtractorsFactory, NalFormat, DolbyVisionConversionStats, DolbyVisionConversionConfig
 - `DolbyVisionMatroskaTransformer.kt`: DolbyVisionMatroskaTransformer
@@ -3400,6 +3401,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DrawerFocusRequesters.kt`: syncRouteMap(), rememberDrawerItemFocusRequesters()
 - `GenreLabelFormatter.kt`: localizedGenreLabel()
 - `GridFocusRestorer.kt`: restoreGridFocus()
+- `HeldLeftModifier.kt`: stopHeldLeft()
 - `HeroMetadataFormatter.kt`: formatHeroRuntime()
 - `ImeTeardownKeyBypass.kt`: ImeTeardownKeyBypass, imeTeardownKeyBypass()
 - `LanguageUtils.kt`: localizeEpisodeTitle(), LANGUAGE_DISPLAY_OVERRIDES, LANGUAGE_OVERRIDES, LANGUAGE_NAME_ALIASES, resolveLanguageNameAlias(), languageCodeToName()
@@ -3424,6 +3426,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
+- `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentItemRow(), CommentsSortBar()
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `NuTubeSearch.java`
 - `PlaybackFormats.java`

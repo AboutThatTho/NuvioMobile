@@ -39,15 +39,20 @@ internal fun rememberMediaAccess(profile: Int, settings: LiveTvSettings, route: 
     DisposableEffect(music) { onDispose { music.close() } }
     // Leaving for the TV home screen pauses music unless Background play is on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!settings.musicBackgroundPlay) music.pause() }
-    // A nuTube video carried on as audio has its own rules (OneTubeBackground): only songs stop here.
+    // A nuTube video carried on has its own rules (OneTubeBackground), but Live TV stops that too.
     LaunchedEffect(route, settings.musicWhileBrowsing, music) {
+        val live = route == Screen.LiveTvPlayer.route || route == Screen.LiveTvMultiview.route ||
+            route == Screen.SportsMultiview.route
+        if (live) OneTubeBackground.stop()
         if (route != Screen.Music.route && !OneTubeBackground.isCarrying && (!settings.musicWhileBrowsing ||
-                route == Screen.Player.route || route == Screen.LiveTvPlayer.route ||
-                route == Screen.LiveTvMultiview.route || route == Screen.SportsMultiview.route)) music.pause()
+                route == Screen.Player.route || live)) music.pause()
     }
     LaunchedEffect(music) {
         context.livePlayback().state.map { it.isPlaying }.distinctUntilChanged().collect {
-            if (it && !OneTubeBackground.isCarrying) music.pause()
+            if (it) {
+                OneTubeBackground.stop()
+                music.pause()
+            }
         }
     }
     return remember(profile, music, nav) {

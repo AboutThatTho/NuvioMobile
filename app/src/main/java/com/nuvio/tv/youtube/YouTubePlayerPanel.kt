@@ -63,10 +63,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.modern.ModernPrefs
-import com.nuvio.tv.livetv.mui.Mui
-import com.nuvio.tv.livetv.mui.MuiSyncColors
-import com.nuvio.tv.livetv.ui.muiSheetColor
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
@@ -86,8 +82,8 @@ private class PanelEntry(
     val titleLines: Int = 2,
     val thumbnail: String? = null,
     val extraDetail: String? = null,
-    /** A comment or a reply ([CommentCard]). */
-    val comment: Boolean = false,
+    /** A comment or a reply ([CommentItemRow]). */
+    val comment: CommentRow? = null,
     /** Holding OK on the row, when it has something to do for that. */
     val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit = {}
@@ -153,9 +149,8 @@ fun BoxScope.YouTubePlayerPanel(
     }
     BackHandler { goBack() }
 
-    // Comments keep the look NuvioPlusIPTV gave them: its redesigned pages' colours, a touch see-through over the video.
+    // Comments look like YouTube's phone app, on black (NuTubeComments.kt).
     val inComments = mode == PanelMode.COMMENTS || mode == PanelMode.REPLIES
-    if (inComments) MuiSyncColors()
     val panelLayout = if (mode == PanelMode.HOME) {
         // Sized to its content at the bottom, so the video stays visible above it.
         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
@@ -170,7 +165,7 @@ fun BoxScope.YouTubePlayerPanel(
     }
     Box(
         panelLayout
-            .background(if (inComments) muiSheetColor(ModernPrefs.barGlass) else NuvioTheme.colors.BackgroundElevated)
+            .background(if (inComments) CommentsBackground else NuvioTheme.colors.BackgroundElevated)
             // Taking Back on the panel itself, before the activity's back dispatcher, is what makes
             // one press move one level while the panel has the remote.
             .onPreviewKeyEvent { e ->
@@ -251,15 +246,7 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain)
                 PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain)
                 PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain)
-                PanelMode.REPLIES -> {
-                    Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
-                    replyingTo?.let {
-                        Text(
-                            "${it.author}: ${it.text}",
-                            style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 2, overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
+                PanelMode.REPLIES -> Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
             }
 
             val busy = when (mode) {
@@ -301,13 +288,8 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.COMMENTS -> state.comments.map { c ->
                     PanelEntry(
                         title = c.text,
-                        comment = true,
-                        detail = listOfNotNull(
-                            "Liked  ✓".takeIf { c.liked },
-                            c.author, c.published, c.likes?.let { "$it likes" },
-                            c.replyCount?.let { if (c.replyKey == null) null else if (it.any { ch -> ch.isLetter() }) it else "$it replies" }
-                        ).joinToString("  ·  "),
-                        titleLines = 6,
+                        detail = null,
+                        comment = CommentRow(c, CommentRow.Place.COMMENT),
                         // Hold OK to like a comment (or take the like back), the way SmartTube does.
                         onLongClick = { viewModel.toggleCommentLike(c) },
                         onClick = {
@@ -321,20 +303,24 @@ fun BoxScope.YouTubePlayerPanel(
                         }
                     )
                 }
-                PanelMode.REPLIES -> state.replies.map { c ->
-                    PanelEntry(
-                        title = c.text,
-                        comment = true,
-                        detail = listOfNotNull(c.author, c.published, c.likes?.let { "$it likes" }).joinToString("  ·  "),
-                        titleLines = 6
-                    )
+                PanelMode.REPLIES -> buildList {
+                    // The comment itself on top, its replies hanging from it.
+                    replyingTo?.let { opened ->
+                        val c = state.comments.firstOrNull { it.replyKey == opened.replyKey } ?: opened
+                        val place = if (state.replies.isEmpty()) CommentRow.Place.COMMENT else CommentRow.Place.ABOVE_REPLIES
+                        add(PanelEntry(c.text, null, comment = CommentRow(c, place), onLongClick = { viewModel.toggleCommentLike(c) }))
+                    }
+                    state.replies.forEachIndexed { i, c ->
+                        val place = if (i == state.replies.lastIndex) CommentRow.Place.LAST_REPLY else CommentRow.Place.REPLY
+                        add(PanelEntry(c.text, null, comment = CommentRow(c, place)))
+                    }
                 }
             }
 
             // The list, with its spinner and empty message laid over it: in the column above the list they pushed the
             // sort bar down each time a page of comments started loading.
             Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (!busy && entries.isEmpty()) {
+            if (!busy && (entries.isEmpty() || (mode == PanelMode.REPLIES && state.replies.isEmpty()))) {
                 Text(
                     when (mode) {
                         PanelMode.HOME -> if (state.relatedLoading) stringResource(R.string.onetube_loading_recommendations) else stringResource(R.string.onetube_no_chapters)
@@ -342,7 +328,9 @@ fun BoxScope.YouTubePlayerPanel(
                         PanelMode.COMMENTS -> stringResource(R.string.onetube_no_comments)
                         PanelMode.REPLIES -> stringResource(R.string.onetube_no_replies)
                     },
-                    style = MaterialTheme.typography.bodyMedium, color = TextMuted
+                    style = MaterialTheme.typography.bodyMedium, color = TextMuted,
+                    // In the replies the comment itself has the top.
+                    modifier = Modifier.align(if (mode == PanelMode.REPLIES) Alignment.Center else Alignment.TopStart)
                 )
             }
 
@@ -354,7 +342,7 @@ fun BoxScope.YouTubePlayerPanel(
                     startAt = if (mode == PanelMode.COMMENTS) commentsIndex else 0,
                     onSelectedChange = { if (mode == PanelMode.COMMENTS) commentsIndex = it },
                     header = if (mode == PanelMode.COMMENTS) {
-                        { focused -> SortBar(sort = state.commentsSort, focused = focused) }
+                        { focused -> CommentsSortBar(sort = state.commentsSort, focused = focused) }
                     } else null,
                     onHeaderStep = { delta ->
                         val next = (state.commentsSort + delta).coerceIn(0, 1)
@@ -652,34 +640,6 @@ private fun formatChapterTime(timeMs: Long): String {
     else "%d:%02d".format(minutes, seconds)
 }
 
-/** The "Top / Newest" choice above the comments, like the one on the YouTube page. */
-@Composable
-private fun SortBar(sort: Int, focused: Boolean) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RowShape)
-            .border(focusBorder(focused), RowShape)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(stringResource(R.string.onetube_sort_by), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-        listOf(stringResource(R.string.onetube_top), stringResource(R.string.onetube_newest)).forEachIndexed { index, label ->
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                color = if (index == sort) NuvioTheme.colors.OnSecondary else TextMain,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                    .background(if (index == sort) NuvioTheme.colors.Secondary else RowBg)
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
-            )
-        }
-        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-    }
-}
-
 /**
  * A list that handles the remote itself. Up and Down move a highlight and scroll it into view, OK presses
  * the highlighted row, and Left and Right do nothing. Focus never leaves the list, so scrolling a long list
@@ -780,12 +740,13 @@ private fun NavigableList(
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            // Comments touch, so the line between a comment and its replies runs on.
+            verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.comment != null) 0.dp else 8.dp)
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
-                if (entry.comment) {
-                    CommentCard(entry, isSelected)
+                if (entry.comment != null) {
+                    CommentItemRow(entry.comment, isSelected)
                     return@itemsIndexed
                 }
                 Row(
@@ -825,28 +786,6 @@ private fun NavigableList(
                     }
                 }
             }
-        }
-    }
-}
-
-/**
- * A comment as NuvioPlusIPTV's nuTube shows it: a raised card for each, its text first, then one line with who wrote
- * it, when, and its likes and replies.
- */
-@Composable
-private fun CommentCard(entry: PanelEntry, selected: Boolean) {
-    val shape = RoundedCornerShape(NuvioTheme.radii.lg)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(if (selected) Mui.Focus else Mui.Raised.copy(alpha = 0.6f))
-            .border(NuvioTheme.spacing.xxs, if (selected) Mui.accent else Color.Transparent, shape)
-            .padding(horizontal = 14.dp, vertical = 11.dp)
-    ) {
-        Text(entry.title, style = MaterialTheme.typography.bodyLarge, color = Mui.Text, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
-        if (!entry.detail.isNullOrBlank()) {
-            Text(entry.detail, style = MaterialTheme.typography.bodySmall, color = Mui.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
