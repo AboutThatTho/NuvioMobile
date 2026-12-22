@@ -600,7 +600,7 @@ private fun VideoScrubBar(
         Box(
             Modifier.fillMaxWidth()
                 .height(if (focused) 36.dp else 28.dp)
-                .then(if (focused) Modifier.border(2.dp, Mui.accent, RoundedCornerShape(999.dp)) else Modifier)
+                .then(if (focused) Modifier.border(2.dp, Mui.Ring, RoundedCornerShape(999.dp)) else Modifier)
         ) {
             Box(
                 Modifier.fillMaxSize()

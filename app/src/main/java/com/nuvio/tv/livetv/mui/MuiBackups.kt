@@ -95,7 +95,7 @@ internal fun MuiBackupFlyout(
 private fun Modifier.muiCursor(on: Boolean, shape: androidx.compose.ui.graphics.Shape, idle: Color): Modifier =
     this.clip(shape)
         .background(if (on) Mui.Focus else idle)
-        .then(if (on) Modifier.border(2.5.dp, Mui.accent, shape) else Modifier)
+        .then(if (on) Modifier.border(2.dp, Mui.Ring, shape) else Modifier)
 
 /** Edit order: a round icon that shows its name only while highlighted, like the other round buttons. */
 @Composable

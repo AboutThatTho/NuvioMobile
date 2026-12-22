@@ -2202,11 +2202,12 @@ private fun GuidePlaylistHeading(
 @Composable
 private fun GuideDayHeading(labels: com.nuvio.tv.livetv.ui.GuideDayLabels, dayStartMs: Long, now: Long, modifier: Modifier) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val family = androidx.compose.material3.LocalTextStyle.current.fontFamily
     androidx.compose.foundation.layout.BoxWithConstraints(modifier, contentAlignment = Alignment.BottomStart) {
         val roomPx = constraints.maxWidth
         val roomHPx = constraints.maxHeight
         fun style(size: Int) = androidx.compose.ui.text.TextStyle(
-            fontSize = size.sp, fontWeight = FontWeight.Bold, fontFamily = com.nuvio.tv.ui.theme.MuiStrongFamily,
+            fontSize = size.sp, fontWeight = FontWeight.Bold, fontFamily = family,
         )
         fun fits(text: String, size: Int): Boolean {
             val r = measurer.measure(text, style(size), softWrap = false)

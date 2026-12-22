@@ -114,6 +114,7 @@ fun NuvioTheme(
         LocalNuvioFocusRingStyle provides focusRingStyle
     ) {
         ProvideSkinColors(launcherColors, typography) {
+            com.nuvio.tv.livetv.ui.syncModernLook()
             androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } // Finger taps reach TV buttons
         }
     }

@@ -117,10 +117,25 @@ import kotlinx.coroutines.withContext
  * one small layer instead of recomposing the list.
  */
 
+/** What the redesigned pages take from the app's theme ([MuiSyncColors] fills it in). */
+internal data class MuiThemeColors(
+    val background: Color = Color.Black,
+    val card: Color = Color.Black,
+    val raised: Color = Color.Black,
+    val focus: Color = Color.Black,
+    val line: Color = Color.Black,
+    val ring: Color = Color.White,
+    val text: Color = Color.White,
+    val dim: Color = Color.White,
+    val star: Color = Color.White,
+    val buttonFocus: Color = Color.White,
+    val onButtonFocus: Color = Color.Black,
+    val buttonRim: Color = Color.Transparent,
+)
+
 internal object Mui {
     // Values sampled from the design. They follow the app's AMOLED / Super AMOLED / accent
     // settings (MuiTheme sets them), so every colour is read through a getter.
-    private var amoled by mutableStateOf(false)
     private var deep by mutableStateOf(false)
     private var accentColor by mutableStateOf(Color.White)
     private var onAccentColor by mutableStateOf(Color.Black)
@@ -146,40 +161,45 @@ internal object Mui {
     /** The big screen panels and guide cells: solid cards with the background colour's slight tint. */
     val Sheer: Color get() = Card
 
-    /** The theme's own greys (Glass: see-through); null: the ones below. */
+    /** The theme's own greys (Glass: see-through); null: Nuvio's surfaces, [nuvio]. */
     private var skinned by mutableStateOf<SkinPageColors?>(null)
+    private var nuvio by mutableStateOf(MuiThemeColors())
     /** The theme's page paint, for Match theme with no colour of its own; null: the flat [Bg]. */
     internal var page by mutableStateOf<Brush?>(null)
         private set
 
-    fun sync(amoled: Boolean, deep: Boolean, accent: Color, onAccent: Color, skinned: SkinPageColors? = null, page: Brush? = null) {
+    fun sync(nuvio: MuiThemeColors, deep: Boolean, accent: Color, onAccent: Color, skinned: SkinPageColors? = null, page: Brush? = null) {
+        this.nuvio = nuvio
         this.skinned = skinned
         this.page = page
-        this.amoled = amoled
         this.deep = deep
         this.accentColor = accent
         this.onAccentColor = onAccent
     }
 
-    val Bg: Color get() = if (amoled) Color.Black else Color(0xFF0D0D0D)
+    val Bg: Color get() = nuvio.background
     /**
-     * With a background colour picked, the cards are darker and take a slight solid tint of that colour (no more plain
-     * grey boxes on a coloured page); otherwise the flat Modern greys.
+     * Nuvio's card. With a background colour picked, darker and with a slight solid tint of that colour (no plain
+     * grey boxes on a coloured page).
      */
-    val Card: Color get() = skinned?.card ?: tinted(if (deep) Color(0xFF0B0B0B) else Color(0xFF242424), Color(0xFF16161A), 0.13f)
+    val Card: Color get() = skinned?.card ?: tinted(nuvio.card, Color(0xFF16161A), 0.13f)
     val Panel: Color get() = Card
-    val Raised: Color get() = skinned?.raised ?: tinted(if (deep) Color(0xFF1A1A1A) else Color(0xFF2D2D2D), Color(0xFF1E1E23), 0.13f)
+    val Raised: Color get() = skinned?.raised ?: tinted(nuvio.raised, Color(0xFF1E1E23), 0.13f)
 
     private fun tinted(plain: Color, dark: Color, k: Float): Color {
         val t = tint ?: return plain
         return lerp(if (deep) plain else dark, t, if (deep) k * 0.6f else k)
     }
-    /**
-     * The highlight of the row the cursor is on: clearly lighter than the card (so it reads from the
-     * couch) but nowhere near white, and nudged towards the Appearance accent.
-     */
-    val Focus: Color get() = skinned?.focus ?: lerp(if (deep) Color(0xFF262626) else Color(0xFF3C3C3C), accentColor, 0.10f)
-    val Line: Color get() = skinned?.line ?: if (deep) Color(0xFF2B2B2B) else Color(0xFF2E2E2E)
+    /** The row the remote is on, and the selected tab: Nuvio's focus background. */
+    val Focus: Color get() = skinned?.focus ?: nuvio.focus
+    val Line: Color get() = skinned?.line ?: nuvio.line
+    /** The ring round a focused card or row. */
+    val Ring: Color get() = nuvio.ring
+    /** A focused button or tab, as Nuvio's own: white with dark text. */
+    val ButtonFocus: Color get() = nuvio.buttonFocus
+    val OnButtonFocus: Color get() = nuvio.onButtonFocus
+    /** A resting button's thin edge (Glass). */
+    val ButtonRim: Color get() = nuvio.buttonRim
     val Track: Color get() = skinned?.track ?: if (deep) Color(0xFF2F2F2F) else Color(0xFF444444)
     /** The grey tile behind a channel logo. */
     val LogoBg: Color get() = if (deep) Color(0xFF262626) else Color(0xFF3A3A3A)
@@ -187,11 +207,11 @@ internal object Mui {
     val deepMode: Boolean get() = deep
     /** Cards get a thin outline: Super AMOLED, and themes with their own greys. */
     val outlined: Boolean get() = deep || skinned != null
-    val Text = Color(0xFFFFFFFF)
-    val Dim = Color(0xFF808080)
+    val Text: Color get() = nuvio.text
+    val Dim: Color get() = nuvio.dim
     val Live = Color(0xFFFF5A5F)
     val LiveBg = Color(0xFF3F2427)
-    val Star = Color(0xFFF5B041)
+    val Star: Color get() = nuvio.star
     val Scrim = Color(0xCC000000)
     /** The satin veil over a page while a drawer is in front of it: dims it, never hides it. */
     val Veil = Color(0x8C000000)
@@ -628,7 +648,6 @@ internal fun MuiText(
             modifier = if (slide) modifier.basicMarquee(iterations = 1, initialDelayMillis = 1_200) else modifier,
             color = color,
             fontSize = size.sp,
-            fontFamily = if (strong) com.nuvio.tv.ui.theme.MuiStrongFamily else null,
             fontWeight = if (strong) FontWeight.Bold else FontWeight.Normal,
             maxLines = maxLines,
             textAlign = align,
@@ -703,24 +722,16 @@ internal fun MuiFocusBox(
     onLong: (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     fill: Color? = null,
-    /** A soft glow in the accent colour around the box while it is focused (cards). */
-    glow: Boolean = false,
-    /**
-     * A dark gap between the box's edge and its focus ring, so a ring in the same colour as the box (a team card in the
-     * accent colour, the selected pill) never blends into it. Cards: 1 dp. The selected pill passes 2 dp. Null: 1 dp on
-     * a glow card, none otherwise.
-     */
-    ringGap: Dp? = null,
+    /** A card that can be dragged: no ring while it is carried. */
+    card: Boolean = false,
     content: @Composable BoxScope.(focused: Boolean) -> Unit,
 ) {
-    val drag = if (glow) LocalSportsLanding.current?.dragging else null
-    val gap = ringGap ?: if (glow) 1.dp else 0.dp
+    val drag = if (card) LocalSportsLanding.current?.dragging else null
     var focused by remember { mutableStateOf(false) }
     val view = androidx.compose.ui.platform.LocalView.current
     // The fill and the cursor bar are drawn from the same state in the same frame, so they can never disagree.
     val fillAlpha = if (focused) 1f else 0f
-    // The focus ring, stroke and glow follow the accent colour of Settings > Appearance (read through Mui, like the pills).
-    val ringColor = Mui.accent
+    val ringColor = Mui.Ring
     // Guide cells opt out of scaling. They don't need an animation or a graphics layer per cell.
     val zoom = if (scale == 1f) Modifier else {
         val s by animateFloatAsState(if (focused && ModernPrefs.scaleOn) scale else 1f,
@@ -754,25 +765,14 @@ internal fun MuiFocusBox(
                 if (fill != null && fillAlpha > 0f) {
                     drawOutline(shape.createOutline(size, layoutDirection, this), fill, alpha = fillAlpha)
                 }
-                if (focused && glow && drag?.value != true) {
-                    // A soft white glow just outside the crisp stroke: concentric rings (same corner radius, growing),
-                    // fading outwards. Only on the focused card.
-                    val w = 3.dp.toPx() + gap.toPx()
-                    for (i in 1..6) {
-                        drawOutline(outsideOutline(shape, size, layoutDirection, this, w + i * 2.6.dp.toPx()), ringColor.copy(alpha = 0.115f * (1f - (i - 1) / 6f)), style = Stroke(2.8.dp.toPx()))
-                    }
-                }
             }
             .drawWithContent {
                 drawContent()
                 // The ring sits ON the outside edge of the box: its inner edge is the box edge and its corners are
                 // concentric with the box's own (never inset into the pill, never a different radius). In the accent colour. Raised above neighbours by the zIndex above.
                 if (focused && ring && drag?.value != true) {
-                    val w = if (glow) 2.5.dp.toPx() else 2.5.dp.toPx()
-                    val g = gap.toPx()
-                    // The dark gap first (#0D0D0D, the page colour), then the accent ring outside it.
-                    if (g > 0f) drawOutline(outsideOutline(shape, size, layoutDirection, this, g / 2f), Color(0xFF0D0D0D), style = Stroke(g))
-                    drawOutline(outsideOutline(shape, size, layoutDirection, this, g + w / 2f), ringColor, style = Stroke(w))
+                    val w = 2.dp.toPx()
+                    drawOutline(outsideOutline(shape, size, layoutDirection, this, w / 2f), ringColor, style = Stroke(w))
                 }
             }
             .onKeyEvent { e ->
@@ -819,7 +819,20 @@ internal fun MuiFocusBox(
     ) { content(focused) }
 }
 
-/** A rounded button / tab: white when selected (like the design), a dark pill otherwise, with an optional icon. */
+/** The colours of a button or tab, as Nuvio's own (NuvioTab): white under the remote, the focus background when selected. */
+internal fun muiButtonFill(focused: Boolean, selected: Boolean, off: Color): Color =
+    if (focused) Mui.ButtonFocus else if (selected) Mui.Focus else off
+
+internal fun muiButtonText(focused: Boolean): Color = if (focused) Mui.OnButtonFocus else Mui.Text
+
+internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color): Modifier =
+    clip(RoundedCornerShape(50)).background(muiButtonFill(focused, selected, off))
+        .then(if (focused || Mui.ButtonRim == Color.Transparent) Modifier else Modifier.border(1.dp, Mui.ButtonRim, RoundedCornerShape(50)))
+
+/** How much a focused button grows: the TV button's lift. */
+internal const val MUI_BUTTON_LIFT = 1.1f
+
+/** A rounded button or tab, drawn as Nuvio's, with an optional icon. */
 @Composable
 internal fun MuiPill(
     text: String,
@@ -835,8 +848,6 @@ internal fun MuiPill(
     off: Color = Mui.Card,
     /** The text and icon colour while the pill is off (not selected). Null: the normal text colour. */
     offFg: Color? = null,
-    /** The fill while the pill is focused (not selected). Null: the off fill, with only the focus ring. */
-    focusBg: Color? = null,
 ) {
     if (LocalInNuvioDialog.current) {
         NuvioDialogButton(text, selected, onClick, modifier, requester, onFocusChange, onLong)
@@ -845,34 +856,23 @@ internal fun MuiPill(
     MuiFocusBox(
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        scale = 1.04f,
+        scale = MUI_BUTTON_LIFT,
+        ring = false,
         requester = requester,
         onFocusChange = onFocusChange,
         onLong = onLong,
         onClick = onClick,
-        // On the selected (accent) pill a 2 dp dark gap keeps the accent focus ring from disappearing into the fill.
-        ringGap = if (selected) 2.dp else 0.dp,
     ) { focused ->
-        val bg = when {
-            selected -> Mui.accent
-            focused && focusBg != null -> focusBg
-            else -> off
-        }
-        val fg = when {
-            selected -> Mui.onAccent
-            focused && focusBg != null -> Mui.onAccent
-            offFg != null -> offFg
-            else -> Mui.Text
-        }
+        val fg = if (!focused && !selected && offFg != null) offFg else muiButtonText(focused)
         Row(
-            Modifier.height(height).clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 15.dp),
+            Modifier.height(height).muiButton(focused, selected, off).padding(horizontal = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (vector != null) {
                 Icon(vector, null, tint = fg, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.size(10.dp))
             } else if (icon != null) {
-                MuiText(icon, size = 15)
+                MuiText(icon, size = 15, color = fg)
                 Spacer(Modifier.size(10.dp))
             }
             MuiText(text, size = 17, strong = selected, color = fg)
@@ -889,9 +889,9 @@ internal fun MuiRoundButton(
     size: Dp = 50.dp,
     onClick: () -> Unit,
 ) {
-    MuiFocusBox(modifier = modifier, shape = CircleShape, scale = 1f, onClick = onClick) { _ ->
-        Box(Modifier.size(size).clip(CircleShape).background(Mui.Card), contentAlignment = Alignment.Center) {
-            Icon(vector, label, tint = Mui.Text, modifier = Modifier.size(size * 0.42f))
+    MuiFocusBox(modifier = modifier, shape = CircleShape, scale = MUI_BUTTON_LIFT, ring = false, onClick = onClick) { focused ->
+        Box(Modifier.size(size).muiButton(focused, false, Mui.Card), contentAlignment = Alignment.Center) {
+            Icon(vector, label, tint = muiButtonText(focused), modifier = Modifier.size(size * 0.42f))
         }
     }
 }
@@ -1226,14 +1226,14 @@ internal fun MuiTopRound(
     onClick: () -> Unit,
 ) {
     MuiFocusBox(
-        modifier, shape = RoundedCornerShape(50), scale = 1f, requester = requester, onFocusChange = onFocusChange,
-        onLong = onLong, onClick = onClick, ringGap = if (selected) 2.dp else 0.dp,
+        modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
+        onLong = onLong, onClick = onClick,
     ) { focused ->
-        val fg = if (selected) Mui.onAccent else Mui.Text
+        val fg = muiButtonText(focused)
         val named = focused || showName
         Box {
             Row(
-                Modifier.height(MuiTopBarHeight).widthIn(min = MuiTopBarHeight).clip(RoundedCornerShape(50)).background(if (selected) Mui.accent else Mui.Card)
+                Modifier.height(MuiTopBarHeight).widthIn(min = MuiTopBarHeight).muiButton(focused, selected, Mui.Card)
                     .padding(horizontal = if (named) 14.dp else 0.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
             ) {
@@ -1270,17 +1270,15 @@ internal fun MuiActionRound(
     onClick: () -> Unit,
 ) {
     MuiFocusBox(
-        modifier, shape = RoundedCornerShape(50), scale = 1f, requester = requester, onLong = onLong, onClick = onClick,
-        ringGap = if (selected) 2.dp else 0.dp,
+        modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onLong = onLong, onClick = onClick,
     ) { focused ->
-        val fg = if (selected) Mui.onAccent else Mui.Text
+        val fg = muiButtonText(focused)
         Row(
-            Modifier.height(size).widthIn(min = size).clip(RoundedCornerShape(50))
-                .background(if (selected) Mui.accent else if (focused) Mui.Raised else Mui.Card)
+            Modifier.height(size).widthIn(min = size).muiButton(focused, selected, Mui.Card)
                 .padding(horizontal = if (focused) 16.dp else 0.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
         ) {
-            Icon(vector, label.takeUnless { focused }, tint = if (selected) fg else tint ?: fg, modifier = Modifier.size(18.dp))
+            Icon(vector, label.takeUnless { focused }, tint = if (focused) fg else tint ?: fg, modifier = Modifier.size(18.dp))
             if (focused) { Spacer(Modifier.width(8.dp)); MuiText(label, size = 15, strong = true, color = fg) }
         }
     }

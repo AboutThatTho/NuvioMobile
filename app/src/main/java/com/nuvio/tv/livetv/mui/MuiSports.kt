@@ -183,10 +183,9 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-// The card in design dp (the 1200 dp design width), so the screen scale (MuiScale) carries it to any TV or monitor with the
-// same proportions. Sized so five cards sit across and two rows of games fit under My Sports' top section (was 248 x 137).
-internal val CARD_W = 200.dp
-internal val CARD_H = 110.dp
+// Home's wide card, so a card is the same size on every page (docs/THEME.md, section 8).
+internal val CARD_W: Dp @Composable get() = rememberMuiWideCardSize().width
+internal val CARD_H: Dp @Composable get() = rememberMuiWideCardSize().height
 private val CARD_R = 15.dp
 private val gameCardShape = RoundedCornerShape(CARD_R)
 private val CARD_GAP = 18.dp
@@ -1063,7 +1062,7 @@ private fun LeagueHeader(league: League, onTable: ((String) -> Unit)?) {
 private fun LeagueTile(l: League, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val base = officialLeagueColor(l)
     val logo = rememberLeagueLogo(l)
-    MuiFocusBox(modifier.size(width = 182.dp, height = 74.dp), shape = RoundedCornerShape(18.dp), scale = 1f, glow = true, onClick = onClick) { _ ->
+    MuiFocusBox(modifier.size(width = 182.dp, height = 74.dp), shape = RoundedCornerShape(18.dp), scale = 1f, card = true, onClick = onClick) { _ ->
         Box(
             Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))
                 .leagueCircleGradient(l),
@@ -1101,8 +1100,7 @@ private fun GameRowScroll(content: @Composable (PaddingValues) -> Unit) {
  */
 private fun Modifier.fadeOffLeft(state: androidx.compose.foundation.lazy.LazyListState, index: Int): Modifier = graphicsLayer {
     val info = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }
-    val span = (CARD_W + CARD_GAP).toPx()
-    alpha = if (info == null || info.offset >= 0) 1f else (1f + info.offset / span).coerceIn(0f, 1f)
+    alpha = if (info == null || info.offset >= 0) 1f else (1f + info.offset / (info.size + CARD_GAP.toPx())).coerceIn(0f, 1f)
 }
 
 /** Fading arrows in the space left of a row, one to three, for the games off to the left (Left goes back to them). */
@@ -1660,8 +1658,8 @@ private fun MyRows(
     onFullScreen: () -> Unit = {},
     onHold: ((SportsEvent) -> Unit)? = null,
 ) {
-    val page = d.rows
     val dates = rememberCardDates(now)
+    val page = remember(d.rows, now / 60_000L) { d.rows?.todayOnTop(now) }
     val window by vm.sportsWindow.collectAsStateWithLifecycle()
     // Followed leagues in the order of My Sports (move one with a long OK).
     val followed = remember(follows) {
@@ -1896,7 +1894,7 @@ internal fun MuiMatchCard(
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         // Measure the caption and badges first. Only the artwork gives up space.
         val artwork = if (fitPair) Modifier.weight(1f, fill = false) else Modifier
-        MuiFocusBox(artwork.fillMaxWidth().height(CARD_H), shape = gameCardShape, scale = 1f, glow = true, requester = requester, onLong = onLong, onClick = onClick) { focused ->
+        MuiFocusBox(artwork.fillMaxWidth().height(CARD_H), shape = gameCardShape, scale = 1f, card = true, requester = requester, onLong = onLong, onClick = onClick) { focused ->
             // The glow margin retains a completely faded previous game. Keep its
             // real focus target, dimensions and text so Left still works immediately.
             if (!focused && faded?.value == true) return@MuiFocusBox

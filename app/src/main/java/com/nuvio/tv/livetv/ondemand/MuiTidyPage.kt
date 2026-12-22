@@ -278,7 +278,7 @@ private fun MuiPosterCard(
 ) {
     Column(Modifier.width(132.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         MuiFocusBox(
-            shape = RoundedCornerShape(12.dp), requester = requester, glow = true,
+            shape = RoundedCornerShape(12.dp), requester = requester, card = true,
             onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick,
         ) { _ ->
             Box(Modifier.width(132.dp).height(198.dp).clip(RoundedCornerShape(12.dp)).background(Mui.Card)) {
