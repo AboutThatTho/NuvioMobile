@@ -107,7 +107,7 @@ to continue without the history of the conversation that got it here.
 
 ### Where we left off (Dec 22, latest)
 
-Read this first, then the Dec 21 notes under it (still true unless this says otherwise). Everything here is uncommitted.
+Read this first, then the Dec 21 notes under it (still true unless this says otherwise). All of it is committed (to `b10a719cb`).
 
 - **Only Step 6 is open.** Theme check counts left (text + sizes + colours): upstream `ui/` 1,344, everything else 57
   (`mobile` 36). The Live TV guide, Music and Calendar are at 0. Music keeps its own accent colours and font for now
@@ -121,8 +121,9 @@ Read this first, then the Dec 21 notes under it (still true unless this says oth
   `-P` flags for tests and test builds (different ones recompile the whole app each time).
 - **English saved or matched by its words** (a recording's problem, Music messages) is translated only when shown:
   `core/util/KnownText.kt`.
-- **Next, in order:** the rest of the phone checks, the D-pad pass on the changed screens, loading / empty / error
-  states, accessibility, the redraw checks, then upstream's own screens where something looks wrong.
+- **Next, in order:** the D-pad pass on the screens changed since Dec 13; the loading and error screens not yet seen;
+  TalkBack on a TV and a phone; dropped frames on the TiVo (Step 3); the guide's right margin (overscan).
+- **`1.2.6-newell`** (Scout, picture-in-picture, a new look) is merged after the clean-up, not before (owner, Dec 22).
 
 ### Dec 21
 
@@ -1015,7 +1016,7 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         (`GuideRowFocus.kt`), and re-measured the same way: 84 runs, one per changed row. The time saved is small,
         about 1.5 ms a press on the emulator: most of a press's cost is the rows that change and the header, which
         are real updates. Focus, Back and the side panel checked against a build without the change: the same.
-- [ ] One set of theme tokens: colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
+- [x] One set of theme tokens (Dec 22, our screens): colours, spacing, corner radius and type from `ui/theme`, not literals in screens.
   - [x] Sports (`2bda98bc3`): 79 repeated colour literals now use named colours in `SportsLook` (same values).
         Already named elsewhere: `GuideColors`, `TeamColors`, the guide backdrops in `LiveTvComponents`, Calendar's
         tag colours (one `when`). `LIVE_RED` (guide) and `SportsLook.Live` are the same red, kept apart.
@@ -1030,7 +1031,8 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         its own tests, and a CI step after the code map (`docs/THEME.md` section 7).
   - [x] Dec 15: Sports background: the highlighted game's team colours as a two-colour glow, the theme's colours
         with no game (`SportsBackdrop.kt`); replaces the guide's backdrop on Sports. No frames drawn while idle.
-  - [ ] The other screens, one at a time: the Live TV guide first (most left), then Music. Done Dec 20-21: Calendar,
+  - [x] Dec 22: the Live TV guide and Music done too, so every screen of ours is. What the check still counts is upstream's own
+        screens (left as they are, see the Dec 15 decision below) and 36 in `mobile`. Before that, one at a time: the Live TV guide first (most left), then Music. Done Dec 20-21: Calendar,
         Recordings, On Demand, Multiview, nuTube. Lower the baseline after each.
 - [x] Launcher app tiles (Dec 15, owner's reports): the carried tile's ring went under the next tile (drawn on top
       now, `zIndex`); a hidden app's ring on the Apps page was cut off (only its picture and name fade, `dimmed`);
@@ -1142,7 +1144,8 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
   - [x] Truncation (Dec 14, `52dde0fc0`): 11 one-line texts in our screens had no overflow, so long names were cut
         mid-letter; they end in "..." now. Left as they are: the recording title that shrinks to fit, the Sports
         score and one-letter thumbnails. Marquee stays where it is (focused titles in the guide header and rows).
-- [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens.
+- [ ] Accessibility: content descriptions on icon-only buttons; TalkBack reads the main screens. Dec 22: labels, roles, headings,
+      sliders and the lists that were silent are written (`b10a719cb`). To do: try it with TalkBack on a TV and a phone.
   - [x] Checked Dec 13 with a uiautomator dump (focusable nodes with no text and no label): the guide, its header
         buttons, the side menu and Sports have none.
   - [x] Live TV player (`d16db227a`): the full-screen view that holds the focus is named (channel, show), and
@@ -1177,13 +1180,16 @@ Each item is checked on the TV emulator against the Step 3 screenshots, and on a
         (`mobile/MobileTouchHints.kt`); arrow- and Back-only hints are left out there. Kept in TV words: TV-only
         screens (Multiview, the guide's move and edit modes, the Sports game strip), Settings descriptions, and On
         Demand's tidy panel (it has no press and hold on a phone yet).
-- [ ] Translations of our strings: the big batch is in (`dd0ad15f1`, Dec 18: Live TV and Sports strings from Nuvio +
+- [x] Translations of our strings: Dec 22, all 38 languages have every text (9,907), placeholders checked; not proofread by
+      native speakers, and some rarer errors are still English in the code. How it got there: the big batch is in (`dd0ad15f1`, Dec 18: Live TV and Sports strings from Nuvio +
       IPTV dev, about 55,000 lines). Counted Dec 21 against 9,777 English strings: French misses 1,301, Polish 1,234,
       Arabic 1,270, Dutch 1,306, Italian 1,388, Turkish 1,451, German 3,294; the others 1,800 to 5,800. 1,206 are in no
       language at all: launcher 427, nuTube 173, Button Mapper 92, Calendar 74, and what was moved out of the code on
       Dec 21 (170, Calendar and the four pages). Quote strings that start or end with a space (see the Sports note above).
       Some of the gaps are upstream's own (`strings.xml`): leave those to upstream.
-- [ ] Loading, empty and error states on every screen that loads data.
+- [ ] Loading, empty and error states on every screen that loads data. Dec 22: written for every screen (`b10a719cb`).
+      Seen working offline on a phone: Search and nuTube. To check: Home (all three layouts), See all, collection folders,
+      Library, On Demand, Calendar, Sports, Music.
   - [x] Checked in code (Dec 13): Sports, Calendar, the guide and On Demand have loading, empty and error states;
         Recordings has empty and error but no loading, which is fine: the recorder reads its list when the app
         starts, well before Recordings can be opened.
