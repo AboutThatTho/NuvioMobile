@@ -64,6 +64,8 @@ import com.nuvio.tv.ui.screens.scout.ask.AskButton
 import com.nuvio.tv.ui.screens.scout.ask.Panel
 import com.nuvio.tv.ui.screens.scout.ask.QuestionField
 import com.nuvio.tv.ui.screens.scout.ask.failureText
+import com.nuvio.tv.mobile.mobilePageScroll
+import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -170,7 +172,7 @@ fun ScoutQuickStartScreen(onDone: () -> Unit, viewModel: ScoutQuickStartViewMode
         modifier = Modifier
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
-            .padding(horizontal = NuvioTheme.spacing.screen.overscanHorizontal, vertical = NuvioTheme.spacing.screen.overscanVertical),
+            .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         ScoutPageTitle(stringResource(R.string.scout_picks_quick_title), inset = 0.dp) {
@@ -184,7 +186,7 @@ fun ScoutQuickStartScreen(onDone: () -> Unit, viewModel: ScoutQuickStartViewMode
         }
         Text(stringResource(R.string.scout_picks_quick_sub), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(150.dp),
+            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(150.dp, 100.dp)),
             modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(NuvioTheme.spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
@@ -268,7 +270,8 @@ fun ScoutWordsScreen(viewModel: ScoutWordsViewModel = hiltViewModel()) {
         modifier = Modifier
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
-            .padding(horizontal = NuvioTheme.spacing.screen.overscanHorizontal, vertical = NuvioTheme.spacing.screen.overscanVertical),
+            .mobilePageScroll()
+            .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         ScoutPageTitle(stringResource(R.string.scout_picks_words_title), inset = 0.dp)
@@ -292,7 +295,7 @@ fun ScoutWordsScreen(viewModel: ScoutWordsViewModel = hiltViewModel()) {
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.padding(vertical = NuvioTheme.spacing.md)
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            Row(Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                 if (editing != null) {
                     AskButton(stringResource(R.string.scout_picks_quick_done), {
                         editing?.let(viewModel::save)

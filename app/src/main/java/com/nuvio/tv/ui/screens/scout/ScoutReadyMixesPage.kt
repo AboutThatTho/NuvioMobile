@@ -234,7 +234,7 @@ internal fun ScoutReadyHero(
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth(.5f)
+            modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
         )
         Text(
             text = readyWhy(mix),
@@ -242,7 +242,7 @@ internal fun ScoutReadyHero(
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.layoutId(HERO_REASON).fillMaxWidth(.44f)
+            modifier = Modifier.layoutId(HERO_REASON).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
         )
         if (tile.names.isNotEmpty()) {
             Text(
@@ -251,7 +251,7 @@ internal fun ScoutReadyHero(
                 color = NuvioTheme.colors.TextSecondary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(.44f)
+                modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
             )
         }
         ScoutHeroActions {

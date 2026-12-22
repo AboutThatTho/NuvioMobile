@@ -92,6 +92,9 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.scout.ask.AskInputBar
 import com.nuvio.tv.ui.screens.scout.ask.failureText
 import com.nuvio.tv.ui.screens.settings.ScoutThumbsPage
+import com.nuvio.tv.mobile.MobileTwoLines
+import com.nuvio.tv.mobile.mobilePageScroll
+import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -128,6 +131,9 @@ private const val TASTE_TILES = 4
 private const val TASTE_ACROSS = 10
 /** The strip of tiles along the bottom, as a part of the page's height. */
 private const val STRIP_SHARE = .21f
+private val MOBILE_STRIP = 112.dp
+private val MOBILE_TASTE_TILE = 150.dp
+private val MOBILE_TASTE_SLOT = 92.dp
 private val TOP_CIRCLE = 36.dp
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
 private const val TASTE_BLOCK_BIAS = -.2f
@@ -233,7 +239,7 @@ fun ScoutScreen(
             Modifier
                 .fillMaxSize()
                 .background(NuvioTheme.colors.Background)
-                .padding(horizontal = NuvioTheme.spacing.screen.overscanHorizontal, vertical = NuvioTheme.spacing.screen.overscanVertical)
+                .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall())
         ) {
             ScoutThumbsPage(
                 entries = taste.profile.ratings.values.sortedByDescending { it.ratedAt },
@@ -263,15 +269,16 @@ fun ScoutScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    start = NuvioTheme.spacing.screen.overscanHorizontal - FOCUS_ROOM,
-                    end = NuvioTheme.spacing.screen.overscanHorizontal - FOCUS_ROOM,
+                    start = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
+                    end = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
                     top = NuvioTheme.spacing.md
                 )
         ) {
-        val stripHeight = this@page.maxHeight * STRIP_SHARE
+        val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+        val stripHeight = (this@page.maxHeight * STRIP_SHARE).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
         val tasteRowHeight = scoutTileHeight(maxWidth, PICK_TILES).coerceAtMost(tallest)
-        val tasteTileHeight = scoutTileHeight(maxWidth, TASTE_TILES).coerceAtMost(tallest)
-        val tasteSlot = (maxWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.lg * (TASTE_ACROSS - 1)) / TASTE_ACROSS
+        val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else scoutTileHeight(maxWidth, TASTE_TILES).coerceAtMost(tallest)
+        val tasteSlot = if (phone) MOBILE_TASTE_SLOT else (maxWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.lg * (TASTE_ACROSS - 1)) / TASTE_ACROSS
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
         val heroBox = Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM, vertical = NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
@@ -378,11 +385,9 @@ fun ScoutScreen(
                 )
                 key(countryState.country) { ScoutCountryFirstFocus(countryState, viewModel.focusKey, entry) }
             } else if (onTaste) {
-                Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = FOCUS_ROOM), contentAlignment = BiasAlignment(-1f, TASTE_BLOCK_BIAS)) {
-                    if (taste != null) ScoutTasteHero(taste, ::focus) { chosenGenre = it }
-                }
-                if (taste != null && tasteModel != null) Box(Modifier.height(tasteRowHeight + NuvioTheme.spacing.md)) {
-                    ScoutTasteBottom(
+                val hero: @Composable () -> Unit = { if (taste != null) ScoutTasteHero(taste, ::focus) { chosenGenre = it } }
+                val bottom: @Composable () -> Unit = {
+                    if (taste != null && tasteModel != null) ScoutTasteBottom(
                         state = taste,
                         viewModel = tasteModel,
                         height = tasteTileHeight,
@@ -393,6 +398,14 @@ fun ScoutScreen(
                         onThumbs = { showThumbs = true },
                         onStartFresh = { confirmFresh = true }
                     )
+                }
+                if (phone) Column(Modifier.weight(1f).mobilePageScroll()) {
+                    Box(Modifier.padding(horizontal = FOCUS_ROOM)) { hero() }
+                    Spacer(Modifier.height(NuvioTheme.spacing.xl))
+                    bottom()
+                } else {
+                    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = FOCUS_ROOM), contentAlignment = BiasAlignment(-1f, TASTE_BLOCK_BIAS)) { hero() }
+                    if (taste != null && tasteModel != null) Box(Modifier.height(tasteRowHeight + NuvioTheme.spacing.md)) { bottom() }
                 }
             } else {
                 if (state.asking) Box(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM)) {
@@ -583,7 +596,9 @@ internal fun ScoutTopRow(
     countryOn: Boolean,
     onCountry: () -> Unit
 ) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM - NuvioTheme.spacing.md).scoutRowExit(down = down)) {
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    MobileTwoLines(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM - NuvioTheme.spacing.md).scoutRowExit(down = down), NuvioTheme.spacing.sm, Alignment.Top, start = {
+        Row(Modifier.mobileScrollX()) {
         ScoutWatch.entries.forEach { watch ->
             ScoutWord(
                 label = stringResource(watch.labelRes),
@@ -595,8 +610,9 @@ internal fun ScoutTopRow(
         if (com.nuvio.tv.domain.model.ScoutMixes.available) {
             ScoutWord(stringResource(R.string.scout_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
         }
-        Spacer(Modifier.weight(1f))
-        Row(Modifier.padding(end = NuvioTheme.spacing.md), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+        }
+    }, end = {
+        Row(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.md), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, if (upright) Alignment.Start else Alignment.End)) {
             if (onAsk != null) {
                 ScoutCircle(stringResource(R.string.scout_or_just_ask), onAsk, focus("ask"), TOP_CIRCLE, on = asking, quiet = true) { ScoutCircleIcon(Icons.Default.Mic) }
             }
@@ -627,7 +643,7 @@ internal fun ScoutTopRow(
                 else ProfileAvatarCircle(active.name, active.avatarColorHex, size = TOP_CIRCLE - NuvioTheme.spacing.sm, avatarImageUrl = pictures[active.id])
             }
         }
-    }
+    })
 }
 
 /** What the page says in place of a title. */
@@ -703,6 +719,22 @@ internal fun ScoutPageTitle(
     subtitleLines: Int = 1,
     end: @Composable RowScope.() -> Unit = {}
 ) {
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Upright, the buttons go on a line of their own
+        Column(Modifier.fillMaxWidth().padding(horizontal = inset), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                Icon(Icons.Default.Explore, null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary)
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.titleLarge.copy(textDirection = subtitle.contentTextDirection()),
+                    color = NuvioTheme.colors.TextPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Row(Modifier.mobileScrollX(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), content = end)
+        }
+        return
+    }
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = inset),
         verticalAlignment = Alignment.CenterVertically,
