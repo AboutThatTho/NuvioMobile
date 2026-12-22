@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.PushPin
@@ -77,7 +78,7 @@ internal enum class PanelMode { LIVE, CATCHUP, SHIFT }
  * the timeline, back 30, play/pause, forward 30 and the gear; the rest are kept for the keys
  * that still name them, and live in the gear panel.
  */
-internal enum class PanelControl { TIMELINE, BACK, PLAY, FORWARD, LIVE, CC, AUDIO, SIZE, SLEEP, GAME, PIN, SOURCES, BELL, BACKUPS, SPORTS, MORE }
+internal enum class PanelControl { TIMELINE, BACK, PLAY, FORWARD, LIVE, CC, AUDIO, SIZE, SLEEP, GAME, PIN, SOURCES, BELL, BACKUPS, SPORTS, PIP, MORE }
 
 /** Timeline: everything in wall-clock milliseconds. */
 internal data class PanelTimeline(
@@ -144,7 +145,7 @@ internal object BarPart {
 }
 
 /** Which controls the bar offers: back 30 / forward 30 only where you can skip, and the gear. */
-internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, bell: Boolean = false, pin: Boolean = false, backups: Boolean = false, sports: Boolean = false, game: Boolean = false, sources: Boolean = false): List<PanelControl> = buildList {
+internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, bell: Boolean = false, pin: Boolean = false, backups: Boolean = false, sports: Boolean = false, game: Boolean = false, sources: Boolean = false, pip: Boolean = false): List<PanelControl> = buildList {
     val transport = mode != PanelMode.LIVE || paused
     // The timeline itself can be grabbed (Up from the buttons) and moved with ◀ / ▶.
     if (transport && canSkip) add(PanelControl.TIMELINE)
@@ -162,6 +163,8 @@ internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, b
     // Other copies of this channel (same name, any quality or playlist), right before the gear.
     if (backups) add(PanelControl.BACKUPS)
     if (sports) add(PanelControl.SPORTS)
+    // Shrinks the channel to the small window over the rest of Nuvio.
+    if (pip) add(PanelControl.PIP)
     add(PanelControl.MORE)
 }
 
@@ -445,6 +448,10 @@ internal fun LiveTvPlayerPanel(
                                 if (PanelControl.SPORTS in controls) {
                                     MultiviewButton(focused = focused == PanelControl.SPORTS && !inRow,
                                         onClick = onMultiview)
+                                    Spacer(Modifier.width(8.dp))
+                                }
+                                if (PanelControl.PIP in controls) {
+                                    RoundButton(Icons.Default.PictureInPictureAlt, focused = focused == PanelControl.PIP && !inRow, big = false, contentDescription = stringResource(R.string.pip_title), onTap = onControl?.let { f -> { f(PanelControl.PIP) } })
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_a11y_settings), onTap = onControl?.let { f -> { f(PanelControl.MORE) } })

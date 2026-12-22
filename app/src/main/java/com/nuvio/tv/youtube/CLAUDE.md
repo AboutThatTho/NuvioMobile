@@ -8,5 +8,7 @@ before touching it.
 - Browse: `YouTubeScreen` (parts in `YouTubeScreen<Part>.kt`: Content, Panels, Chips, Menu, Cards) + `YouTubeViewModel` (Home, tabs, channels, search; methods in `YouTubeViewModel<Part>.kt`: Browse, Rows, Menu, Items, Playback), account in `YouTubeAccountViewModel`.
 - Play: `YouTubePlayerViewModel`, the side panel `YouTubePlayerPanel`, entry from elsewhere `YouTubePlaybackEntryPoint`;
   DASH manifests are served locally by `YouTubeMpdServer`; start-up buffering `OneTubeStartupBufferPolicy`.
+- Carrying on after the player closes (audio, or the picture-in-picture window): `OneTubeBackground`, picture `NuTubeWindowPicture`;
+  the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
 - Captions: `YouTubeCaption*`, `YouTubeAutoCaptions`; live chat `YouTubeChatOverlay`; SponsorBlock, Up Next, thumbnails.
 - Colours: `OneTubeColors`. Settings: `YouTubeSettings`. Strings: `res/values/strings_youtube.xml`.

@@ -813,10 +813,10 @@ fun LiveTvPlayerScreen(
             PanelControl.SOURCES -> current?.let { openSources(it) }
             PanelControl.SPORTS -> openMultiview()
             PanelControl.MORE -> openGear()
+            PanelControl.PIP -> LiveTvPip.start()
             PanelControl.TIMELINE -> Unit
         }
     }
-
     CompositionLocalProvider {
     Box(
         modifier = Modifier
@@ -1010,7 +1010,7 @@ fun LiveTvPlayerScreen(
                         else if (shiftStartedAt != null || (ownTimeline && viewModel.playback.shiftIsBehind())) PanelMode.SHIFT
                         else PanelMode.LIVE
                     val paused = playback.userPaused
-                    val list = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying)
+                    val list = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying, pip = !archive && !playingRecording)
                     if (e.type == KeyEventType.KeyUp) return@onPreviewKeyEvent isOk || e.key == Key.Back
                     showBanner()
                     val buttons = list.filter { it != PanelControl.TIMELINE }
@@ -1065,7 +1065,7 @@ fun LiveTvPlayerScreen(
                         }
                         isOk -> {
                             if (e.nativeKeyEvent.repeatCount > 0) return@onPreviewKeyEvent true
-                            buttons.getOrNull(i)?.let { activateControl(it) }
+                            buttons.getOrNull(i)?.let { if (it == PanelControl.PIP) com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); activateControl(it) }
                             return@onPreviewKeyEvent true
                         }
                         else -> Unit
@@ -1549,7 +1549,7 @@ fun LiveTvPlayerScreen(
                     showPosters = settings.showPosters,
                     timeline = timeline,
                     paused = paused,
-                    controls = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying),
+                    controls = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying, pip = !archive && !playingRecording),
                     focused = controlFocus,
                     onControl = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) { c -> controlFocus = c; showBanner(); activateControl(c) } else null, // A tap on a bar button
                     captionsOn = captionsOn,

@@ -244,8 +244,6 @@
     <string name="onetube_repeat_next">Play the Next Video</string>
     <string name="onetube_repeat_one">Repeat This Video</string>
     <string name="onetube_repeat_stop">Stop After This Video</string>
-    <string name="onetube_mini_window_title">Show the Video in a Small Window</string>
-    <string name="onetube_mini_window_sub">With Keep playing in the background on, a video you leave stays in a corner while you move around Nuvio. OK on the Now Playing card opens it full screen again.</string>
     <!-- Player buttons: the label under the highlighted button (and its spoken description). -->
     <string name="onetube_label_previous">Previous Video</string>
     <string name="onetube_label_next">Next Video</string>
@@ -258,6 +256,7 @@
     <string name="onetube_label_related">Chapters and Related</string>
     <string name="onetube_label_subscribe">Subscribe</string>
     <string name="onetube_label_subscribed">Subscribed</string>
+    <string name="onetube_label_background_audio">Play Audio in Background</string>
     <string name="onetube_label_chat_show">Show Live Chat</string>
     <string name="onetube_label_chat_hide">Hide Live Chat</string>
     <string name="onetube_label_channel_hide">Hide This Channel</string>

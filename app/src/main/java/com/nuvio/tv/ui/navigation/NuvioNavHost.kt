@@ -80,7 +80,7 @@ import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
-import com.nuvio.tv.youtube.NuTubeMiniWindowHost
+import com.nuvio.tv.launcher.PipWindowHost
 import com.nuvio.tv.youtube.SponsorBlockUi
 import com.nuvio.tv.youtube.SponsorSkipCard
 import com.nuvio.tv.youtube.YouTubeChatOverlay
@@ -148,7 +148,7 @@ fun NuvioNavHost(
                 }
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
                 ScoutAskOverlay(navController)
-                NuTubeMiniWindowHost() // nuTube's small window over every page
+                PipWindowHost() // The picture-in-picture window (nuTube, Live TV) over every page
             }
         }
     }

@@ -585,7 +585,11 @@ class LiveTvPlaybackController @Inject constructor(
     internal var currentUrl: String? = null
     /** The link playing now (a backup or catch-up link when one is in use), or null. */
     val playingUrl: String? get() = currentUrl
-    internal var attachCount = 0
+    /** How many screens hold the player. A second one attaching tells the small window its picture is taken over. */
+    internal val attachments = MutableStateFlow(0)
+    internal var attachCount: Int
+        get() = attachments.value
+        set(value) { attachments.value = value }
     private var releaseJob: Job? = null
     internal var reconnectJob: Job? = null
     var autoReconnect: Boolean = true

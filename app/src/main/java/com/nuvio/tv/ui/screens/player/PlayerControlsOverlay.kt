@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.AspectRatio
@@ -41,6 +42,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.Speed
@@ -150,6 +152,8 @@ internal fun PlayerControlsOverlay(
     onYouTubeChat: (() -> Unit)?,
     youtubeChatOn: Boolean,
     onYouTubeLoop: (() -> Unit)?,
+    /** Leaves the player with the video carrying on: as sound alone, or in the small window. */
+    onYouTubeCarryOn: ((com.nuvio.tv.youtube.OneTubeBackground.CarryOn) -> Unit)?,
     youtubeRepeat: com.nuvio.tv.youtube.NuTubeRepeat,
     /** nuTube's quality menu (null while a live stream is on). */
     onYouTubeQuality: (() -> Unit)? = null,
@@ -442,6 +446,21 @@ internal fun PlayerControlsOverlay(
                                 icon = Icons.Default.Speed,
                                 contentDescription = stringResource(R.string.cd_playback_speed),
                                 onClick = onShowSpeedDialog, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
+                            )
+                        }
+                        // Background audio and picture-in-picture, chosen for this video as in SmartTube.
+                        if (!isLivePlayback) onYouTubeCarryOn?.let { carryOn ->
+                            ControlButton(
+                                icon = Icons.Default.Headphones,
+                                contentDescription = stringResource(R.string.onetube_label_background_audio),
+                                onClick = { carryOn(com.nuvio.tv.youtube.OneTubeBackground.CarryOn.AUDIO) },
+                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
+                            )
+                            ControlButton(
+                                icon = Icons.Default.PictureInPictureAlt,
+                                contentDescription = stringResource(R.string.pip_title),
+                                onClick = { carryOn(com.nuvio.tv.youtube.OneTubeBackground.CarryOn.WINDOW) },
+                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
                         onYouTubeLoop?.let { loop ->

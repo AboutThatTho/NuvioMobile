@@ -377,7 +377,7 @@ internal fun NavGraphBuilder.playerDestination(
                 ytPlayerVm.stopChat()
             }
         }
-        // OneTube keeps playing as audio when you leave a video (Settings → OneTube).
+        // OneTube carries on when you leave a video with Background Audio or Picture-in-Picture.
         com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
         PlayerScreen(
@@ -407,6 +407,13 @@ internal fun NavGraphBuilder.playerDestination(
                 // Play Next and Stop After are the Autoplay setting, kept for the next video as SmartTube keeps it.
                 if (repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.ONE) {
                     com.nuvio.tv.youtube.YouTubeSettings.setAutoplayNext(playerContext, repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.NEXT)
+                }
+            }) else null,
+            // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
+            onYouTubeCarryOn = if (upNextVideoId != null) ({ mode ->
+                if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
+                    com.nuvio.tv.youtube.OneTubeBackground.carryOnAs(mode)
+                    navController.popBackStack()
                 }
             }) else null,
             onYouTubePrevious = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({

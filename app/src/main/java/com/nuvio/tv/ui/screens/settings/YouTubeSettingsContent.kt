@@ -229,8 +229,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
-            com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
-            com.nuvio.tv.youtube.NuTubeMiniWindowSettingRow()
+            com.nuvio.tv.launcher.PipSizeSettingRow()
             SettingsActionRow(
                 title = stringResource(R.string.onetube_settings_device_compatibility),
                 subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),

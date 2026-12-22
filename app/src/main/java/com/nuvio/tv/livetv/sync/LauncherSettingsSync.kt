@@ -42,7 +42,7 @@ internal object LauncherSettingsSync {
         Store("launcher_profile_idle"),
         Store("launcher_menu_names"),
         Store("youtube_settings", local = setOf("last_tab")),
-        Store("onetube_background"),
+        Store("launcher_pip"),
         Store("nuvio_music_settings", local = setOf("download_folder_uri")),
         Store("nuvio_music_home_rows"),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),

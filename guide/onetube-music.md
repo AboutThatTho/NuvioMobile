@@ -16,6 +16,7 @@ YouTube has its own page in the side menu. **Nothing from YouTube shows up on Nu
 ### Accounts
 - **Sign in with a QR code:** scan it with your phone and approve. No typing on the TV.
 - **Several accounts and channel profiles:** the account button at the top of the page switches between them.
+- **Background audio and Picture-in-Picture:** two buttons in the player. The headphones keep the sound going while you use Nuvio; Picture-in-Picture keeps the video too, in a small window (hold **Back** to go to it). Live streams have neither yet.
 - **Separate from Music:** nuTube and Music each keep their own YouTube sign-in and profile, so changing one never changes the other.
 - **Watch progress goes back to YouTube,** so History and the "resume" bar match what you see on other devices.
 
