@@ -41,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import com.nuvio.tv.livetv.lists.isListChannelUrl
+import com.nuvio.tv.livetv.sports.swallowPressFromBefore
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
@@ -1986,7 +1987,9 @@ fun LiveTvPlayerScreen(
             val ch = current
             val close = { dialog = PlayerDialog.NONE; scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }; Unit }
             BackHandler(onBack = close)
-            Box(Modifier.fillMaxSize()) {
+            // Fork: the bar's Sources button opens this on OK going down; letting go of OK (or holding it) mustn't
+            // also pick the first source, which gets the highlight.
+            Box(Modifier.fillMaxSize().swallowPressFromBefore()) {
                 com.nuvio.tv.ui.screens.player.StreamSourcesSidePanel(
                     uiState = sourcesUi,
                     currentFilename = null,
