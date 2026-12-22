@@ -30,8 +30,7 @@ import com.nuvio.tv.livetv.ui.LiveTvPipPicture
 import com.nuvio.tv.livetv.ui.rememberLiveTvPip
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.mobile.mobileTap
-import com.nuvio.tv.music.MusicPlaybackService
-import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
@@ -78,7 +77,7 @@ fun BoxScope.PipWindowHost() {
         if (live != null) {
             LiveTvPipPicture(live)
         } else if (videoId != null) {
-            val sound by MusicPlayer.state.collectAsState()
+            val sound by InAppMusic.state.collectAsState()
             KeepScreenAwake(sound.isPlaying)
             NuTubeWindowPicture(videoId)
         }
@@ -109,7 +108,7 @@ fun BoxScope.PipWindowHost() {
 
     if (PipWindow.menuOpen) {
         NuvioMenuDialog(
-            title = live?.channelName ?: MusicPlayer.state.collectAsState().value.song?.title.orEmpty(),
+            title = live?.channelName ?: InAppMusic.state.collectAsState().value.song?.title.orEmpty(),
             onDismiss = PipWindow::closeMenu,
             suppressFirstKeyUp = false
         ) {
@@ -125,7 +124,7 @@ fun BoxScope.PipWindowHost() {
                 PipWindow.closeMenu()
                 if (live != null) live.close() else {
                     OneTubeBackground.stop()
-                    MusicPlaybackService.stopAndClear(context)
+                    InAppMusic.stopAndClear(context)
                 }
             })
         }

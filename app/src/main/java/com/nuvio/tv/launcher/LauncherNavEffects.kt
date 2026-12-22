@@ -12,7 +12,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavHostController
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
-import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.youtube.OneTubeBackground
 import com.nuvio.tv.youtube.YouTubeProgress
@@ -90,7 +90,7 @@ fun LauncherNavEffects(navController: NavHostController) {
                 Toast.makeText(context, R.string.youtube_continue_unavailable, Toast.LENGTH_SHORT).show()
                 return@collect
             }
-            val song = MusicPlayer.state.value.song?.takeIf { it.videoId == req.videoId }
+            val song = InAppMusic.state.value.song?.takeIf { it.videoId == req.videoId }
             navController.navigate(
                 Screen.Player.createRoute(
                     streamUrl = url,

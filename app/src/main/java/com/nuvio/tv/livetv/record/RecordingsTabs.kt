@@ -47,6 +47,8 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
+import com.nuvio.tv.livetv.mui.muiScreenBackground
+import com.nuvio.tv.livetv.mui.muiPageFrame
 
 /** The same title written a little differently ("The Chase", "the chase ") finds the same poster. */
 internal fun posterKey(title: String): String = title.trim().lowercase(Locale.ROOT).replace(Regex("\\s+"), " ")
@@ -184,6 +186,7 @@ internal fun RecordedCard(
 ) {
     var focused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
+    val context = androidx.compose.ui.platform.LocalContext.current
     val shape = RoundedCornerShape(liveCorner())
     val failed = rec.status == RecordingStatus.FAILED
     Column(

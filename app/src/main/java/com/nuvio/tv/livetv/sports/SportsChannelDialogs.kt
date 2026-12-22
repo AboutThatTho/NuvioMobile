@@ -57,6 +57,7 @@ import androidx.compose.ui.input.key.key
 
 @Composable
 internal fun FixChannelDialog(ev: SportsEvent, matches: List<ChannelMatch>, hideScores: Boolean, viewModel: SportsViewModel, onDismiss: () -> Unit) {
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     var picking by remember(ev.id) { mutableStateOf(false) }
     var chosen by remember { mutableStateOf<LiveChannel?>(null) }
     val pick = chosen
@@ -222,6 +223,7 @@ internal fun EndedGameChannelsDialog(
     onDismiss: () -> Unit,
     onTune: (LiveChannel) -> Unit,
 ) {
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     val access = hiltViewModel<SportsWatchViewModel>()
     val allowed by access.allowedChannels.collectAsStateWithLifecycle()
     var addons by remember(event.id) { mutableStateOf<List<LiveChannel>?>(null) }

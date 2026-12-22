@@ -12,6 +12,20 @@ import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.components.LaunchAnimation
 import com.nuvio.tv.ui.components.LaunchAnimationState
 import com.nuvio.tv.ui.components.StartupDestination
+import android.view.ViewTreeObserver
+import com.nuvio.tv.livetv.record.LiveTvRecordingService
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Movie
+import com.nuvio.tv.mediaextras.LocalMediaAccess
+import com.nuvio.tv.mediaextras.rememberMediaAccess
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.colorResource
+import com.nuvio.tv.ui.components.StartupSplashScreen
+import androidx.core.view.doOnAttach
+import androidx.lifecycle.Lifecycle
+import kotlin.math.roundToInt
 
 /**
  * The start-up splash over the app: the launch animation on a cold start, otherwise the profile's
@@ -46,6 +60,8 @@ internal fun StartupSplashOverlay(
         }
         val initialLaunch = remember { intro?.playing == true }
         if (initialLaunch && intro != null) {
+            // Live TV fork: the intro stays on its last frame (with the loading spinner) until the
+            // app is ready, then fades straight into it; no second "Nuvio + IPTV" splash after it.
             LaunchAnimation(intro, fadingOut = !showSplash, modifier = modifier)
             return
         }

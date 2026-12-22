@@ -5,7 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.music.bitchord.data.model.Song
-import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.music.InAppMusic
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -23,7 +23,7 @@ import androidx.compose.runtime.setValue
 /**
  * A OneTube video carries on when you leave it with one of the player's two buttons: Play Audio in Background (the
  * sound alone) or Picture-in-Picture (its picture too, in Nuvio's small window). Leaving any other way stops it. The
- * video player only lives while its screen is open, so the sound is handed to Music's background player (MusicPlayer),
+ * video player only lives while its screen is open, so the sound is handed to Music's background player (InAppMusic),
  * at the same moment. Opening the video again starts it where the audio got to, and the audio stops once the video is
  * playing.
  *
@@ -57,6 +57,7 @@ object OneTubeBackground {
 
     private val main = Handler(Looper.getMainLooper())
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var startJob: Job? = null
     private var syncJob: Job? = null
     private var idleJob: Job? = null
     private var appContext: Context? = null
@@ -129,7 +130,6 @@ object OneTubeBackground {
         current = s
         Log.i(TAG, "carrying on ${s.videoId} as $mode from ${s.positionMs / 1000}s")
         appContext = context
-        MusicPlayer.init(context)
         inWindow = mode == CarryOn.WINDOW
         _videoId.value = s.videoId
         val song = Song(
@@ -139,7 +139,8 @@ object OneTubeBackground {
             thumbnailUrl = s.poster?.takeIf { it.isNotBlank() } ?: "https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg",
             isVideo = true
         )
-        MusicPlayer.playFrom(song, s.positionMs)
+        startJob?.cancel()
+        startJob = scope.launch { InAppMusic.playFrom(context, song, s.positionMs) }
         followProgress(context, s)
     }
 
@@ -152,7 +153,7 @@ object OneTubeBackground {
         syncJob = scope.launch {
             var lastSaved = -1L
             var seen = false
-            MusicPlayer.state.collect { state ->
+            InAppMusic.state.collect { state ->
                 val ours = state.song?.videoId == s.videoId && _videoId.value == s.videoId
                 if (ours) seen = true
                 // Until Music has picked the track up, the state still shows what it had before.
@@ -218,9 +219,9 @@ object OneTubeBackground {
         val s = current
         val ctx = appContext
         if (s != null && ctx != null && s.videoId == id) {
-            save(ctx, s, MusicPlayer.currentPositionMs(), MusicPlayer.state.value.durationMs.takeIf { it > 0 } ?: s.durationMs)
+            save(ctx, s, InAppMusic.currentPositionMs(), InAppMusic.state.value.durationMs.takeIf { it > 0 } ?: s.durationMs)
         }
-        MusicPlayer.pause()
+        InAppMusic.pause()
         release()
     }
 
@@ -238,11 +239,13 @@ object OneTubeBackground {
      */
     fun stop() {
         if (_videoId.value == null) return
-        MusicPlayer.pause()
+        InAppMusic.pause()
         release()
     }
 
     private fun release() {
+        startJob?.cancel()
+        startJob = null
         syncJob?.cancel()
         syncJob = null
         idleJob?.cancel()
@@ -296,7 +299,7 @@ fun OneTubeBackgroundPlayerHooks(
             if (!ui.isPlaying) return@collect
             val carried = OneTubeBackground.videoId.value ?: return@collect
             if (carried == videoId) {
-                val audioAt = MusicPlayer.currentPositionMs()
+                val audioAt = InAppMusic.currentPositionMs()
                 if (audioAt > 0) player.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(audioAt))
             }
             OneTubeBackground.onVideoPlaying()

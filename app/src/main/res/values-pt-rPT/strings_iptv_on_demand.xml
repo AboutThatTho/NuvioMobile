@@ -203,4 +203,15 @@
     <string name="iptv_on_demand_kind_series">Série</string>
     <string name="iptv_on_demand_kind_movie">Filme</string>
     <string name="iptv_od_dl_folder_failed">Não foi possível abrir a pasta de transferências.</string>
+    <string name="iptv_ondemand_adding_genres">A adicionar géneros… faltam %1$,d</string>
+    <string name="iptv_ondemand_other_category">Outros</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Padrão</string>
+    <string name="iptv_ondemand_episode_number">Episódio %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">O seu fornecedor tem este título mais do que uma vez.</string>
+    <string name="iptv_od_on_demand">On Demand</string>
+    <string name="iptv_od_header">On Demand</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Não foi possível abrir a pasta de transferências.</string>
 </resources>

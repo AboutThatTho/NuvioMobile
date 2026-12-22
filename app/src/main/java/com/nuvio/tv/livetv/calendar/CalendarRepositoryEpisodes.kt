@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.idLike
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -14,6 +15,9 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.compare
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isAhead
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.nuvioRelease
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeKey
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 
 /** TVmaze's id from what's kept on the TV only (no network). */
 internal fun CalendarRepository.cachedTvmazeId(c: Candidate): Int? {
@@ -86,7 +90,7 @@ internal fun CalendarRepository.episodesOf(
             kind = CalendarKind.EPISODE,
             contentId = contentId,
             type = "series",
-            title = c.name.ifBlank { d.show.name },
+            title = c.name.takeUnless { idLike(it, c.id) } ?: d.show.name,
             poster = c.poster ?: d.show.image,
             background = c.background ?: d.show.backdrop ?: sources.knownBackdrop(contentId),
             addonBaseUrl = c.addonBaseUrl,
@@ -143,7 +147,7 @@ internal fun CalendarRepository.nuvioEpisodesOf(
             kind = CalendarKind.EPISODE,
             contentId = contentId,
             type = "series",
-            title = c.name.ifBlank { series.name },
+            title = c.name.takeUnless { idLike(it, c.id) } ?: series.name.takeUnless { idLike(it, series.contentId) } ?: c.name,
             poster = c.poster ?: series.poster,
             background = c.background ?: series.background ?: sources.knownBackdrop(contentId),
             addonBaseUrl = c.addonBaseUrl,
@@ -183,13 +187,13 @@ internal fun CalendarRepository.moviesOf(
     )
     val home = dates.digital
     dates.theater?.takeIf { !it.isBefore(from) && !it.isAfter(to) }?.let { t ->
-        out += entry(t, CalendarTag.IN_THEATERS, home?.let { "At home ${fmt(it)}" } ?: "Not out to watch at home yet")
+        out += entry(t, CalendarTag.IN_THEATERS, home?.let { text(R.string.iptv_calendar_at_home_date, fmt(it)) } ?: text(R.string.iptv_calendar_not_out_yet))
     }
     home?.takeIf { !it.isBefore(from) && !it.isAfter(to) }?.let { h ->
-        out += entry(h, CalendarTag.AT_HOME, dates.theater?.let { "In theaters ${fmt(it)}" })
+        out += entry(h, CalendarTag.AT_HOME, dates.theater?.let { text(R.string.iptv_calendar_in_theaters_date, fmt(it)) })
     }
     if (home == null) dates.disc?.takeIf { !it.isBefore(from) && !it.isAfter(to) }?.let { b ->
-        out += entry(b, CalendarTag.ON_DISC, dates.theater?.let { "In theaters ${fmt(it)}" })
+        out += entry(b, CalendarTag.ON_DISC, dates.theater?.let { text(R.string.iptv_calendar_in_theaters_date, fmt(it)) })
     }
     return out
 }
@@ -203,7 +207,7 @@ fun CalendarRepository.loadAiring(day: LocalDate = LocalDate.now(), force: Boole
         val s = settings.value
         val list = runCatching { sources.airingOn(day, s.calendarCountry.ifBlank { "US" }) }.getOrNull()
         if (list == null) {
-            _airing.value = AiringToday(day, emptyList(), false, "Couldn't get today's shows. Check your connection.")
+            _airing.value = AiringToday(day, emptyList(), false, text(R.string.iptv_calendar_today_failed))
             return@launch
         }
         val followed = follows.value.flatMap { listOfNotNull(it.id, it.imdbId) }.toSet()

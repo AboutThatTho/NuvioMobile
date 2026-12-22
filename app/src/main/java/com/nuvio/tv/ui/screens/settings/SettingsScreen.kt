@@ -111,6 +111,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.OndemandVideo
 
 internal enum class SettingsSectionDestination {
     Inline,
@@ -180,7 +183,9 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     // Live TV fork
     SettingsCategory.LIVE_TV -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_live_tv), Icons.Default.LiveTv, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ON_DEMAND -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_on_demand), Icons.Default.Movie, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.DOWNLOADS -> SettingsSectionSpec(category, stringResource(R.string.dls_title), Icons.Default.Download, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SPORTS -> SettingsSectionSpec(category, "Sports", Icons.Default.EmojiEvents, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.MUSIC -> SettingsSectionSpec(category, stringResource(R.string.media_music_enabled), Icons.Default.MusicNote, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, "Menu & Features", Icons.Default.Menu, destination = SettingsSectionDestination.Inline)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange, destination = SettingsSectionDestination.Inline)
     SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune, destination = SettingsSectionDestination.Inline)
@@ -273,7 +278,9 @@ fun SettingsScreen(
             SettingsCategory.TRACKING to FocusRequester(),
             SettingsCategory.LIVE_TV to FocusRequester(),
             SettingsCategory.ON_DEMAND to FocusRequester(),
+            SettingsCategory.DOWNLOADS to FocusRequester(),
             SettingsCategory.SPORTS to FocusRequester(),
+            SettingsCategory.MUSIC to FocusRequester(),
             SettingsCategory.VPN to FocusRequester(),
             SettingsCategory.SIDE_MENU to FocusRequester(),
             SettingsCategory.CALENDAR to FocusRequester(),
@@ -470,6 +477,21 @@ fun SettingsScreen(
             pendingContentFocusCategory = SettingsCategory.SHARING
             pendingContentFocusRequestId += 1L
         }
+    }
+
+    // Opened at a page from elsewhere (the Sports top bar's gear opens Sports).
+    val openAt by SettingsOpenAt.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(openAt) {
+        val at = openAt ?: return@LaunchedEffect
+        if (visibleSections.any { it.category == at }) {
+            searchJump = null
+            returnToSearch = false
+            allowDetailAutofocus = true
+            selectedCategory = at
+            pendingContentFocusCategory = at
+            pendingContentFocusRequestId += 1L
+        }
+        SettingsOpenAt.pending.value = null
     }
 
     // A page that sent the user here for one section (OneTube's gear): open on it.
@@ -1053,3 +1075,8 @@ private fun Key.isDirection(): Boolean =
         this == Key.DirectionDown ||
         this == Key.DirectionLeft ||
         this == Key.DirectionRight
+
+/** A Settings page to open on arrival (set just before navigating to Settings). */
+internal object SettingsOpenAt {
+    val pending = kotlinx.coroutines.flow.MutableStateFlow<SettingsCategory?>(null)
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Wszystko</string>
+    <string name="nutube_search_videos">Filmy</string>
+    <string name="nutube_subs_all">Wszystko</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Najnowsze</string>
+    <string name="nutube_subs_latest_videos">Najnowsze filmy</string>
+    <string name="nutube_subs_most_relevant">Najtrafniejsze</string>
+    <string name="nutube_like">Lubię to</string>
+    <string name="nutube_video_actions">Działania wideo, komentarze i playlisty</string>
+</resources>

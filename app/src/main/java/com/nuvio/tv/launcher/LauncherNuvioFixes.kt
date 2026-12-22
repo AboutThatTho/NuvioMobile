@@ -3,7 +3,7 @@ package com.nuvio.tv.launcher
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
-import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.music.InAppMusic
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.map
 @Composable
 fun rememberMusicActive(): Boolean {
     val active = remember {
-        MusicPlayer.state.map { it.isPlaying || it.isBuffering }.distinctUntilChanged()
+        InAppMusic.state.map { it.isPlaying || it.isBuffering }.distinctUntilChanged()
     }
-    return active.collectAsState(initial = MusicPlayer.state.value.let { it.isPlaying || it.isBuffering }).value
+    return active.collectAsState(initial = InAppMusic.state.value.let { it.isPlaying || it.isBuffering }).value
 }
 

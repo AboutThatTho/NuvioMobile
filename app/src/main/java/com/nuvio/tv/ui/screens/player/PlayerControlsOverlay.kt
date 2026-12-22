@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.ui.focus.focusProperties
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.AspectRatio
@@ -139,6 +141,7 @@ internal fun PlayerControlsOverlay(
     onYouTubeDislike: (() -> Unit)?,
     onYouTubeComments: (() -> Unit)?,
     onYouTubeSavePlaylist: (() -> Unit)?,
+    onYouTubeDownload: (() -> Unit)?,
     onYouTubeChannel: (() -> Unit)?,
     onYouTubeHideChannel: (() -> Unit)?,
     youtubeChannelHidden: Boolean = false,
@@ -433,6 +436,13 @@ internal fun PlayerControlsOverlay(
                                 onClick = subscribe, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
+                        if (!isLivePlayback) onYouTubeDownload?.let { download ->
+                            ControlButton(
+                                icon = Icons.Default.Download,
+                                contentDescription = stringResource(R.string.nutube_download),
+                                onClick = download, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
+                            )
+                        }
                         // Quality and speed sit with the YouTube actions, as SmartTube shows them.
                         onYouTubeQuality?.let { quality ->
                             ControlButton(
@@ -671,6 +681,7 @@ internal fun PlayerControlsOverlay(
                     val moreDialogRtl = isRtlLayout()
                     AnimatedVisibility(
                         visible = uiState.showMoreDialog,
+                        modifier = Modifier.focusProperties { if (!uiState.showMoreDialog) canFocus = false },
                         enter = slideInHorizontally(
                             animationSpec = tween(NuvioMotion.tokens.durations.fast),
                             initialOffsetX = { (it / 2).towardEnd(moreDialogRtl) }

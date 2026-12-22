@@ -120,4 +120,10 @@
     <string name="home_rows_options_saved_subtitle">"Rij met opgeslagen items"</string>
     <string name="iptv_home_row_live_tv">"Live tv"</string>
     <string name="iptv_home_row_next">"Hierna: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"Kies wat de rij toont."</string>
+    <string name="home_rows_pick_sports_all_detail">"Wedstrijden die nu bezig zijn en een zender hebben, daarna wedstrijden die zo beginnen. Dezelfde kaarten als op de Sport-pagina."</string>
+    <string name="home_rows_vod_continue_hint">"Films en afleveringen van je provider die je begon en niet afmaakte, laatst bekeken eerst. OK gaat verder waar je was"</string>
+    <string name="home_rows_limit_all">"Alle"</string>
+    <string name="home_rows_sports_live_title">Nu live in Sport</string>
+    <string name="home_rows_started_at">Begonnen %1$s</string>
 </resources>

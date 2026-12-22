@@ -1070,7 +1070,7 @@ class HomeStartupReviewFixesTest {
             simklSyncRepository = simklSyncRepository,
             simklRewatchWriter = mockk(relaxed = true),
             serverCatalog = serverCatalog,
-            homeLiveRows = mockk(relaxed = true),
+            homeLiveRows = emptyHomeLiveRows(),
             calendarRepository = calendarRepository,
             trailerPlayerPool = mockk(relaxed = true),
             backgroundTrailerController = mockk(relaxed = true),

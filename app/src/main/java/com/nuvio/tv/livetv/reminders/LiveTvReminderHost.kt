@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -94,13 +95,30 @@ fun LiveTvReminderHost(navController: NavController) {
         due = null
         scope.launch { entry.liveTvPreferences().removeReminder(r.channelKey, r.startMs) }
     }
-    val first = remember(r) { FocusRequester() }
     // Goes away by itself after a couple of minutes.
     LaunchedEffect(r) { delay(120_000); if (due == r) finish() }
+    fun watch() {
+        val channel = entry.liveTvRepository().channels.value.firstOrNull { it.key == r.channelKey }
+        finish()
+        if (channel != null) {
+            entry.liveTvPlayback().play(channel)
+            navController.navigate(Screen.LiveTv.route) {
+                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+            navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
+        }
+    }
+    val first = remember(r) { FocusRequester() }
     LiveDialog(onDismiss = { finish() }, width = 460.dp) {
-        val now = System.currentTimeMillis()
+        // Counts down to the start, a tick a second.
+        val left by produceState(r.startMs - System.currentTimeMillis(), r) {
+            while (true) { value = r.startMs - System.currentTimeMillis(); delay(1_000) }
+        }
         LiveText(
-            if (now < r.startMs) stringResource(R.string.iptv_reminder_starting_in_a_minute) else stringResource(R.string.iptv_reminder_starting_now),
+            if (left > 0) stringResource(R.string.mui7_reminder_soon, android.text.format.DateUtils.formatElapsedTime(left / 1_000 + 1))
+            else stringResource(R.string.mui7_reminder_now),
             color = NuvioTheme.colors.Secondary, size = 13.sp, weight = FontWeight.SemiBold
         )
         LiveText(r.title, size = 22.sp, weight = FontWeight.Bold, maxLines = 2)
@@ -110,20 +128,8 @@ fun LiveTvReminderHost(navController: NavController) {
         )
         Spacer(Modifier.height(14.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            MenuItem(stringResource(R.string.iptv_menu_watch), Modifier.focusRequester(first)) {
-                val channel = entry.liveTvRepository().channels.value.firstOrNull { it.key == r.channelKey }
-                finish()
-                if (channel != null) {
-                    entry.liveTvPlayback().play(channel)
-                    navController.navigate(Screen.LiveTv.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                    navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
-                }
-            }
-            MenuItem(stringResource(R.string.iptv_menu_dismiss)) { finish() }
+            MenuItem(stringResource(R.string.iptv_rec_watch), Modifier.focusRequester(first)) { watch() }
+            MenuItem(stringResource(R.string.web_btn_dismiss)) { finish() }
         }
     }
     LaunchedEffect(r) { delay(80); runCatching { first.requestFocus() } }

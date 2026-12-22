@@ -19,6 +19,12 @@ import org.json.JSONObject
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Keys
 import com.nuvio.tv.livetv.data.LiveTvPreferences.MatchGroups
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Companion.EPG_SEP
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.model.ChannelGroup
+import com.nuvio.tv.livetv.model.GuideChannelFilters
+import com.nuvio.tv.livetv.model.GuideListings
+import kotlinx.coroutines.flow.onEach
 
 /**
  * Where profile [id] keeps [key]. A matched profile keeps its matched choices in its group's one
@@ -132,6 +138,8 @@ internal fun LiveTvPreferences.writeChoices(p: MutablePreferences, before: Prefe
     p[own(Keys.onDemandInSidebar, to)] = menuSrc.onDemandInSidebar
     p[own(Keys.recordingsInSidebar, to)] = menuSrc.recordingsInSidebar
     p[own(Keys.calendarInMenu, to)] = menuSrc.calendarInMenu
+    p[own(Keys.musicWhileBrowsing, to)] = menuSrc.musicWhileBrowsing
+    p[own(Keys.musicBackgroundPlay, to)] = menuSrc.musicBackgroundPlay
     p[own(Keys.sideMenuLine, to)] = menuSrc.sideMenuLine
     p[own(Keys.sideMenuFit, to)] = menuSrc.sideMenuFit
     p[own(Keys.sideMenuOrder, to)] = menuSrc.sideMenuOrder
@@ -220,7 +228,10 @@ internal fun LiveTvPreferences.withMyMenu(original: Preferences, id: Int): Prefe
     val g = groupsOf(p)
     var m: MutablePreferences? = null
     fun mut(): MutablePreferences = m ?: p.toMutablePreferences().also { m = it }
-    menuBoolKeys.forEach { k -> p[my(k, id, g)]?.let { mut()[k] = it } }
+    menuBoolKeys.forEach { k ->
+        val value = p[my(k, id, g)]
+        if (value != null) mut()[k] = value
+    }
     menuStringKeys.forEach { k -> p[my(k, id, g)]?.let { mut()[k] = it } }
     return m ?: p
 }
@@ -230,10 +241,15 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         showInSidebar = p[Keys.showInSidebar] ?: d.showInSidebar,
         showChannelNames = p[Keys.showNames] ?: d.showChannelNames,
         twoLineChannelNames = p[Keys.twoLineNames] ?: d.twoLineChannelNames,
+        detailedGuideRows = p[Keys.detailedRows] ?: d.detailedGuideRows,
         showChannelNumbers = p[Keys.showNumbers] ?: d.showChannelNumbers,
         markPlayingChannel = p[Keys.markPlaying] ?: d.markPlayingChannel,
         showChannelLogos = p[Keys.showLogos] ?: d.showChannelLogos,
         showPreview = p[Keys.showPreview] ?: d.showPreview,
+        keepLiveOnHome = p[Keys.keepLiveOnHome] ?: d.keepLiveOnHome,
+        previewHomeChannels = p[Keys.previewHomeChannels] ?: d.previewHomeChannels,
+        muteHomePreview = p[Keys.muteHomePreview] ?: d.muteHomePreview,
+        homePreviewMinutes = p[Keys.homePreviewMinutes] ?: d.homePreviewMinutes,
         showProgramDetails = p[Keys.showDetails] ?: d.showProgramDetails,
         showFavoritesGroup = p[Keys.showFavGroup] ?: d.showFavoritesGroup,
         showRecentGroup = p[Keys.showRecentGroup] ?: d.showRecentGroup,
@@ -274,6 +290,8 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         showAllChannelsGroup = p[Keys.showAllGroup] ?: d.showAllChannelsGroup,
         resumeLastInPreview = p[Keys.resumeInPreview] ?: d.resumeLastInPreview,
         showGroupCounts = p[Keys.showGroupCounts] ?: d.showGroupCounts,
+        groupIcons = p[Keys.groupIcons] ?: d.groupIcons,
+        openLiveTvTab = p[Keys.openLiveTvTab] ?: d.openLiveTvTab,
         groupsOnHoldLeft = p[Keys.groupsOnHoldLeft] ?: d.groupsOnHoldLeft,
         smallHeader = p[Keys.smallHeader] ?: d.smallHeader,
         aspectMode = p[Keys.aspectMode] ?: d.aspectMode,
@@ -307,6 +325,8 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         sideMenuOrder = p[Keys.sideMenuOrder] ?: d.sideMenuOrder,
         sideMenuHidden = p[Keys.sideMenuHidden] ?: d.sideMenuHidden,
         calendarInMenu = p[Keys.calendarInMenu] ?: d.calendarInMenu,
+        musicWhileBrowsing = p[Keys.musicWhileBrowsing] ?: d.musicWhileBrowsing,
+        musicBackgroundPlay = p[Keys.musicBackgroundPlay] ?: d.musicBackgroundPlay,
         sideMenuLine = p[Keys.sideMenuLine] ?: d.sideMenuLine,
         sideMenuFit = p[Keys.sideMenuFit] ?: d.sideMenuFit,
         calendarUpcomingRow = p[Keys.calendarUpcomingRow] ?: d.calendarUpcomingRow,
@@ -325,15 +345,32 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         searchOrder = p[Keys.searchOrder] ?: d.searchOrder,
         searchPreview = p[Keys.searchPreview] ?: d.searchPreview,
         searchResultsView = p[Keys.searchResultsView] ?: d.searchResultsView,
+        searchStartGuide = p[Keys.searchStartGuide] ?: d.searchStartGuide,
+        searchStartOnDemand = p[Keys.searchStartOnDemand] ?: d.searchStartOnDemand,
+        searchEverythingCatalog = p[Keys.searchEverythingCatalog] ?: d.searchEverythingCatalog,
         onDemandAddonPosters = p[Keys.onDemandAddonPosters] ?: d.onDemandAddonPosters,
         groupPlaylistHeadings = p[Keys.groupPlaylistHeadings] ?: d.groupPlaylistHeadings,
         nameRemovals = p[Keys.nameRemovals] ?: d.nameRemovals,
         cleanGroupNames = p[Keys.cleanGroupNames] ?: d.cleanGroupNames,
+        cleanChannelNames = p[Keys.cleanChannelNames] ?: d.cleanChannelNames,
         cleanVodGroupNames = p[Keys.cleanVodGroupNames] ?: d.cleanVodGroupNames,
         developerTools = p[Keys.developerTools] ?: d.developerTools,
         browseByChannelName = p[Keys.browseByChannelName] ?: d.browseByChannelName,
         showPlaylistInInfo = p[Keys.showPlaylistInInfo] ?: d.showPlaylistInInfo,
         showNowLine = p[Keys.showNowLine] ?: d.showNowLine,
+        modernInterface = p[Keys.modernInterface] ?: d.modernInterface,
+        modernMotion = p[Keys.modernMotion] ?: d.modernMotion,
+        modernCardGradient = p[Keys.modernCardGradient] ?: d.modernCardGradient,
+        modernFullBar = p[Keys.modernFullBar] ?: d.modernFullBar,
+        modernFlags = p[Keys.modernFlags] ?: d.modernFlags,
+        // Guide Size was replaced by Interface size: a TV that never picked an Interface size
+        // keeps the size it had picked for the guide.
+        modernSize = p[Keys.modernSize] ?: when (p[Keys.guideSize]?.ifBlank { null } ?: if (p[Keys.compactRows] == true) "COMPACT" else "") {
+            "COMPACT" -> "compact"
+            "LARGE" -> "large"
+            "XLARGE" -> "xlarge"
+            else -> d.modernSize
+        },
         audioPassthrough = p[Keys.audioPassthrough] ?: d.audioPassthrough,
         showPosters = p[Keys.showPosters] ?: d.showPosters,
         vodMergeDuplicates = p[Keys.vodMergeDuplicates] ?: d.vodMergeDuplicates,
@@ -411,7 +448,8 @@ internal fun LiveTvPreferences.buildUserState(p: Preferences, d: Preferences): L
         recentGroups = decodeStringMap(p[Keys.recentGroups]),
         lastChannelKey = p[Keys.lastChannel],
         previousChannelKey = p[Keys.previousChannel],
-        lastGroupId = p[Keys.lastGroup],
+        // Older versions could remember Search without its query. Use the normal opening group instead.
+        lastGroupId = p[Keys.lastGroup]?.takeUnless { it == ChannelGroup.SEARCH },
         channelNames = decodeStringMap(p[Keys.channelNames]),
         channelLogos = decodeStringMap(p[Keys.channelLogos]),
         channelNumbers = decodeStringMap(p[Keys.channelNumbers]).mapNotNull { (k, v) -> v.toIntOrNull()?.let { k to it } }.toMap(),

@@ -39,6 +39,8 @@ import com.nuvio.tv.ui.theme.brandWordmarkResource
 import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
+import androidx.compose.material.icons.filled.Download
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /** A spinner and what's happening, while playlists, guides or On Demand are downloading. */
 @Composable
@@ -359,6 +361,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
             R.string.iptv_settings_playlist_1_s,
             R.string.iptv_settings_tv_guide_1_s,
             R.string.iptv_settings_xtream_login_1_s,
+            R.string.iptv_settings_stalker_portal,
             R.string.iptv_settings_stalker_portal_1_s,
             R.string.iptv_settings_1_s_and_its_guide
         ).associateWith { context.getString(it) }
@@ -381,7 +384,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
                     }
                 }
                 "stalker" -> {
-                    val name = e.name.ifBlank { "Stalker portal" }
+                    val name = e.name.ifBlank { receipt(R.string.iptv_settings_stalker_portal) }
                     val config = e.stalker ?: error("no portal")
                     viewModel.addStalker(name, config, importVod = e.includeVod, importLive = e.includeLive, epgUrl = e.epgUrl)
                     receipt(R.string.iptv_settings_stalker_portal_1_s, name).let {

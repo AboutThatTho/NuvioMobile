@@ -119,4 +119,10 @@
     <string name="home_rows_options_saved_subtitle">"Hàng đã lưu"</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">"Tiếp theo: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"Chọn nội dung hàng sẽ hiện."</string>
+    <string name="home_rows_pick_sports_all_detail">"Các trận đang diễn ra có kênh phát, rồi các trận sắp bắt đầu. Cùng kiểu thẻ như trang Thể thao."</string>
+    <string name="home_rows_vod_continue_hint">"Phim và tập phim từ nhà cung cấp mà bạn đã bắt đầu nhưng chưa xem xong, xem gần nhất trước. OK tiếp tục từ chỗ bạn dừng"</string>
+    <string name="home_rows_limit_all">"Tất cả"</string>
+    <string name="home_rows_sports_live_title">Trực tiếp ngay trong Thể thao</string>
+    <string name="home_rows_started_at">Đã bắt đầu %1$s</string>
 </resources>

@@ -49,6 +49,7 @@ internal fun parseEpisodeReleaseInstant(
     synchronized(releaseInstantCache) {
         releaseInstantCache[key]?.let { return it.instant }
     }
+    // Date-only values start at the viewer's local midnight.
     val instant = parseExplicitReleaseInstant(value)
         ?: runCatching { LocalDateTime.parse(value).atZone(zoneId).toInstant() }.getOrNull()
         ?: runCatching { LocalDate.parse(value).atStartOfDay(zoneId).toInstant() }.getOrNull()

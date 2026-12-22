@@ -122,4 +122,10 @@
     <string name="home_rows_options_saved_subtitle">"Рядок збереженого"</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">"Далі: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"Виберіть, що показує рядок."</string>
+    <string name="home_rows_pick_sports_all_detail">"Матчі, що йдуть зараз і мають канал, потім матчі, які ось-ось почнуться. Ті самі картки, що на сторінці Спорту."</string>
+    <string name="home_rows_vod_continue_hint">"Фільми й серії від провайдера, які ви почали й не додивилися, спершу останні. OK продовжує з того місця, де ви зупинилися"</string>
+    <string name="home_rows_limit_all">"Усі"</string>
+    <string name="home_rows_sports_live_title">Зараз наживо в «Спорт»</string>
+    <string name="home_rows_started_at">Почалося %1$s</string>
 </resources>

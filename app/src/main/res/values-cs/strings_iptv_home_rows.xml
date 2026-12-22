@@ -122,4 +122,10 @@
     <string name="home_rows_options_saved_subtitle">"Řádek uložených"</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">"Další: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"Vyberte, co má řada ukazovat."</string>
+    <string name="home_rows_pick_sports_all_detail">"Zápasy, které právě běží a mají kanál, a pak zápasy těsně před začátkem. Když nic neběží, nejbližší nadcházející zápasy. Stejné karty jako na stránce Sport."</string>
+    <string name="home_rows_vod_continue_hint">"Filmy a díly od vašeho poskytovatele, které jste začali a nedokončili, naposledy sledované první. OK pokračuje tam, kde jste skončili"</string>
+    <string name="home_rows_limit_all">"Vše"</string>
+    <string name="home_rows_sports_live_title">Právě živě ve Sportu</string>
+    <string name="home_rows_started_at">Začalo %1$s</string>
 </resources>

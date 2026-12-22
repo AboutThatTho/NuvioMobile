@@ -117,13 +117,24 @@ fun LiveTvHomeRow(
     val actions = LocalLiveTvHomeActions.current
     val entries by viewModel.homeRow.collectAsStateWithLifecycle()
     val now by viewModel.now.collectAsStateWithLifecycle()
+    val preview = LocalHomePreview.current
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
+    HomeGuideWindow(listState, entries, now, viewModel::requestCards)
     val scope = rememberCoroutineScope()
     // Each card's focus handle, and the one you were last on (to come back to it).
     val cardFocus = remember { mutableMapOf<String, FocusRequester>() }
     var lastFocusedKey by remember { mutableStateOf<String?>(null) }
 
+    var rowHasFocus by remember { mutableStateOf(false) }
+    if (preview?.active == true && rowHasFocus) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val focused = entries.firstOrNull { it.channel.key == lastFocusedKey }
+        androidx.compose.runtime.DisposableEffect(preview, focused, now, settings.use24HourClock) {
+            preview.rowHero = focused?.let { channelHero(context, "home-channel", it, settings.use24HourClock, now) }
+            onDispose { preview.rowHero = null }
+        }
+    }
     val hasChannels = entries.isNotEmpty()
     DisposableEffect(hasChannels) {
         val focusRow = { fromStart: Boolean ->
@@ -198,6 +209,13 @@ fun LiveTvHomeRow(
                         showNext = settings.homeRowShowNext,
                         use24h = settings.use24HourClock,
                         onClick = {
+                            if (preview?.settings?.previewHomeChannels == true) {
+                                if (preview.select(e.channel) { viewModel.playFromHome(e.channel) }) {
+                                    viewModel.markFullscreenOpened()
+                                    actions.openFullscreen()
+                                }
+                                return@HomeCard
+                            }
                             viewModel.playFromHome(e.channel)
                             if (settings.homeRowOpensGuide) actions.openGuide() else {
                                 viewModel.markFullscreenOpened()
@@ -296,7 +314,7 @@ private fun HomeCard(
                 val sub = if (showNext && entry.next != null) {
                     stringResource(R.string.iptv_home_row_next, formatClock(entry.next.startMs, use24h), entry.next.title)
                 } else {
-                    listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(it.stopMs, now) })
+                    listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(androidx.compose.ui.platform.LocalContext.current, it.stopMs, now) })
                         .joinToString(" · ")
                 }
                 LiveText(sub, color = if (focused) colors.text else NuvioTheme.colors.TextSecondary, size = 10.sp, marquee = focused)

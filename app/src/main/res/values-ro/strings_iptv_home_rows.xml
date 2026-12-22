@@ -121,4 +121,10 @@
     <string name="home_rows_options_saved_subtitle">Rând salvat</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">Urmează: %1$s %2$s</string>
+    <string name="home_rows_add_hint">Alege ce arată rândul.</string>
+    <string name="home_rows_pick_sports_all_detail">Meciurile de acum care au un canal, apoi meciurile care urmează să înceapă. Când nu e nimic, următoarele meciuri. Aceleași carduri ca pe pagina Sport.</string>
+    <string name="home_rows_vod_continue_hint">Filmele și episoadele de la furnizorul tău pe care le-ai început și nu le-ai terminat, ultimele vizionate primele. OK continuă de unde ai rămas</string>
+    <string name="home_rows_limit_all">\"Toate\"</string>
+    <string name="home_rows_sports_live_title">Acum în direct în Sport</string>
+    <string name="home_rows_started_at">A început %1$s</string>
 </resources>

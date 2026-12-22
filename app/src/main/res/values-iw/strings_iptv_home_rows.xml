@@ -121,4 +121,10 @@
     <string name="home_rows_options_saved_subtitle">"שורת שמורים"</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">"הבא: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"בחרו מה השורה מציגה."</string>
+    <string name="home_rows_pick_sports_all_detail">"משחקים שמשודרים עכשיו ויש להם ערוץ, ואחר כך משחקים שעומדים להתחיל. אותם כרטיסים כמו בדף הספורט."</string>
+    <string name="home_rows_vod_continue_hint">"סרטים ופרקים מהספק שהתחלתם ולא סיימתם, האחרון שנצפה קודם. OK ממשיך מהמקום שבו עצרתם"</string>
+    <string name="home_rows_limit_all">"הכול"</string>
+    <string name="home_rows_sports_live_title">חי עכשיו בספורט</string>
+    <string name="home_rows_started_at">התחיל %1$s</string>
 </resources>

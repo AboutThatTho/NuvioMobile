@@ -121,4 +121,10 @@
     <string name="home_rows_options_saved_subtitle">"Riga dei salvati"</string>
     <string name="iptv_home_row_live_tv">"TV in diretta"</string>
     <string name="iptv_home_row_next">"Dopo: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"Scegli cosa mostra la riga."</string>
+    <string name="home_rows_pick_sports_all_detail">"Le partite in corso che hanno un canale, poi quelle che stanno per iniziare. Le stesse schede della pagina Sport."</string>
+    <string name="home_rows_vod_continue_hint">"I film e gli episodi del tuo provider che hai iniziato e non finito, dal più recente. OK riprende da dove eri rimasto"</string>
+    <string name="home_rows_limit_all">"Tutti"</string>
+    <string name="home_rows_sports_live_title">In diretta ora in Sport</string>
+    <string name="home_rows_started_at">Iniziata %1$s</string>
 </resources>

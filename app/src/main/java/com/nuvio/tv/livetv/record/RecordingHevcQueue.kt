@@ -8,6 +8,7 @@ import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.livetv.player.LiveWatching
 import com.nuvio.tv.livetv.record.optimize.AndroidHevcOptimizer
 import com.nuvio.tv.livetv.record.optimize.HevcConversionResult
+import com.nuvio.tv.livetv.record.optimize.HevcSkipReason
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
@@ -134,7 +135,9 @@ internal class RecordingHevcQueue(
             }
             // A transition between screens/episodes must not briefly start an encoder.
             delay(settleMs)
-            if (blocked(rec)) return
+            // A reader can arrive after the first check. Re-enter the waiting path
+            // so the expiry of its grace period doesn't need another flow event.
+            if (blocked(rec)) continue
             val dir = File(rec.dir)
             val work = File(dir, WORK)
             try {
@@ -146,7 +149,7 @@ internal class RecordingHevcQueue(
                 val source = withContext(Dispatchers.IO) {
                     RecordingHevcBundle.prepare(dir, rec.id, rec.startedAtMs, work) { jobContext.ensureActive() }
                 }
-                if (blocked(rec)) return
+                if (blocked(rec)) continue
                 val output = File(work, "output.mp4")
                 val result = engine.convert(source.input, output) { progress ->
                     if (rec.id !in skipped) _state.value = State(rec.id, rec.title, text(R.string.iptv_rec_hevc_converting), progress.coerceIn(0, 100), true)
@@ -155,12 +158,14 @@ internal class RecordingHevcQueue(
                 when (result) {
                     is HevcConversionResult.Skipped -> finish(rec, text(R.string.iptv_rec_hevc_kept_original, result.reason))
                     is HevcConversionResult.Ready -> {
-                        if (blocked(rec)) return
-                        withContext(Dispatchers.IO) {
+                        if (blocked(rec)) continue
+                        val committed = withContext(Dispatchers.IO) {
                             currentCoroutineContext().ensureActive()
-                            if (blocked(rec)) throw CancellationException("Playback or recording started")
+                            if (blocked(rec)) return@withContext false
                             commit(rec, source, output, result.durationMs)
+                            true
                         }
+                        if (!committed) continue
                         finish(rec, text(R.string.iptv_rec_hevc_saved, RecordingStorage.sizeLabel((source.bytes - result.bytes).coerceAtLeast(0))))
                     }
                 }
@@ -168,7 +173,7 @@ internal class RecordingHevcQueue(
                 // Leave the durable request: no output is published until the final guarded commit.
                 throw e
             } catch (e: Exception) {
-                finish(rec, text(R.string.iptv_rec_hevc_couldnt_finish, e.message ?: text(R.string.iptv_rec_hevc_conversion_failed)))
+                finish(rec, text(R.string.iptv_rec_hevc_couldnt_finish, failureDetail(e)))
             } finally {
                 BackgroundWork.recordingConversionActive.value = false
                 withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
@@ -184,6 +189,14 @@ internal class RecordingHevcQueue(
     /** Panel text in the app's language (the plain overload with no arguments, so tests can stub it). */
     private fun text(id: Int, vararg args: Any): String = context.withAppLocale().let { c ->
         if (args.isEmpty()) c.getString(id) else c.getString(id, *args)
+    }
+
+    /** Resolve a stored failure code to display text; unknown failures show their raw detail. */
+    private fun failureDetail(e: Throwable): String {
+        val code = e.message
+        val messageRes = code?.let { HevcSkipReason.fromCode(it)?.messageRes ?: HevcBundleReason.fromCode(it)?.messageRes }
+        return messageRes?.let { context.getString(it) }
+            ?: code ?: context.getString(R.string.iptv_rec_hevc_failed_unknown)
     }
 
     private fun finish(rec: LiveTvRecording, message: String) {

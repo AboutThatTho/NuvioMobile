@@ -119,4 +119,10 @@
     <string name="home_rows_options_saved_subtitle">"已儲存列"</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">"下一個：%1$s %2$s"</string>
+    <string name="home_rows_add_hint">"選擇這一列顯示的內容。"</string>
+    <string name="home_rows_pick_sports_all_detail">"正在進行且有頻道的比賽，然後是即將開始的比賽。與體育頁面相同的卡片。"</string>
+    <string name="home_rows_vod_continue_hint">"你開始看但還沒看完的供應商電影和劇集，最近觀看的在前。按 OK 從上次停下的地方繼續"</string>
+    <string name="home_rows_limit_all">"全部"</string>
+    <string name="home_rows_sports_live_title">體育中的直播</string>
+    <string name="home_rows_started_at">已於 %1$s 開始</string>
 </resources>

@@ -367,6 +367,7 @@ internal fun NavGraphBuilder.playerDestination(
         val chatAppearance = androidx.compose.runtime.remember {
             androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.loadChatAppearance(playerContext))
         }
+        val downloadOpen = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val chatSettingsOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         // nuTube's "Are you still watching?": what OK on it does (plays the next video), while it's up.
         val stillWatching = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<(() -> Unit)?>(null) }
@@ -480,6 +481,7 @@ internal fun NavGraphBuilder.playerDestination(
             onYouTubeSavePlaylist = if (upNextVideoId != null) ({
                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists)
             }) else null,
+            onYouTubeDownload = if (upNextVideoId != null && youtubeVm != null && ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
             onYouTubeChannel = ytState.info?.channelId?.let { channel ->
                 {
                     youtubeVm?.openChannel(channel, ytState.info?.author.orEmpty())
@@ -533,6 +535,17 @@ internal fun NavGraphBuilder.playerDestination(
                             onClose = { chatSettingsOn.value = false }
                         )
                     }
+                    if (downloadOpen.value) com.nuvio.tv.youtube.NuTubeDownloadSheet(
+                        com.nuvio.tv.youtube.YtDownloadTarget(
+                            videoId = upNextVideoId,
+                            title = ytState.info?.title?.takeIf { it.isNotBlank() } ?: backStackEntry.arguments?.getString("title").orEmpty(),
+                            channel = ytState.info?.author,
+                            channelId = ytState.info?.channelId,
+                            thumbnail = null,
+                            durationSec = (timeline.duration / 1000L).toInt()
+                        ),
+                        youtubeVm
+                    ) { downloadOpen.value = false }
                     if (playerUi.showYouTubePanel) {
                         YouTubePlayerPanel(
                             videoId = upNextVideoId,
@@ -725,7 +738,7 @@ internal fun NavGraphBuilder.playerDestination(
                         )
                     }
                     // Nobody has touched the remote for a long while: ask before carrying on.
-                    if (com.nuvio.tv.youtube.NuTubeStillWatching.shouldAsk(playerContext)) stillWatching.value = playNext
+                    if (com.nuvio.tv.youtube.NuTubeStillWatching.shouldAsk(playerContext)) stillWatching.value = { playNext() }
                     else playNext()
                     return@PlayerScreen
                 }

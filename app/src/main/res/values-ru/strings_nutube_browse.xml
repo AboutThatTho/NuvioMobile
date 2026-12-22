@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Все</string>
+    <string name="nutube_search_videos">Видео</string>
+    <string name="nutube_subs_all">Все</string>
+    <string name="nutube_subs_az">А–Я</string>
+    <string name="nutube_subs_latest">Новые</string>
+    <string name="nutube_subs_latest_videos">Новые видео</string>
+    <string name="nutube_subs_most_relevant">Самые актуальные</string>
+    <string name="nutube_like">Нравится</string>
+    <string name="nutube_video_actions">Действия с видео, комментарии и плейлисты</string>
+</resources>

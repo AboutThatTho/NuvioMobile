@@ -24,6 +24,9 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.OndemandVideo
 
 @Composable
 internal fun SettingsDetailPane(
@@ -248,6 +251,13 @@ internal fun SettingsDetailPane(
                 null
             }
         )
+        SettingsCategory.DOWNLOADS -> DownloadsSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) {
+                contentFocusRequesters[SettingsCategory.DOWNLOADS]
+            } else {
+                null
+            }
+        )
         SettingsCategory.SIDE_MENU -> SideMenuSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.SIDE_MENU]
@@ -258,6 +268,13 @@ internal fun SettingsDetailPane(
         SettingsCategory.CALENDAR -> CalendarSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.CALENDAR]
+            } else {
+                null
+            }
+        )
+        SettingsCategory.MUSIC -> com.nuvio.tv.mediaextras.MusicSettingsCategoryContent(
+            initialFocusRequester = if (allowDetailAutofocus) {
+                contentFocusRequesters[SettingsCategory.MUSIC]
             } else {
                 null
             }

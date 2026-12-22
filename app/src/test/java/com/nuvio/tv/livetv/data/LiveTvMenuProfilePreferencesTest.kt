@@ -55,6 +55,22 @@ class LiveTvMenuProfilePreferencesTest {
         every { VpnBackup.restoreSetup(any<Context>(), any<String>()) } just Runs
     }
 
+    @Test
+    fun sportsOnlySyncAndHistory() = runTest {
+        val source = com.nuvio.tv.livetv.model.PlaylistSource("evt", "Events", "https://example.invalid/events", sportsOnly = true)
+        preferences.updatePlaylists { listOf(source) }
+        assertTrue(preferences.currentPlaylists().single().sportsOnly)
+        preferences.recordWatched("main|abc|ABC")
+        preferences.recordWatched("evt|espn|ESPN")
+        assertEquals("main|abc|ABC", preferences.userState.first().lastChannelKey)
+        val saved = preferences.exportForSync()
+        assertTrue(org.json.JSONArray(saved.getJSONObject("playlists").getString("v")).getJSONObject(0).getBoolean("sportsOnly"))
+        preferences.updatePlaylists { listOf(source.copy(sportsOnly = false)) }
+        assertFalse(preferences.currentPlaylists().single().sportsOnly)
+        preferences.importFromSync(saved)
+        assertTrue(preferences.currentPlaylists().single().sportsOnly)
+    }
+
     @After
     fun tearDown() {
         // Stop its stores and background jobs first: left running, they kept its files open (Windows can't delete
@@ -62,6 +78,18 @@ class LiveTvMenuProfilePreferencesTest {
         kotlinx.coroutines.runBlocking { preferences.close() }
         unmockkStatic(VpnBackup::class)
         tempDir.deleteRecursively()
+    }
+
+    @Test
+    fun `a profile's Music choice is its own unless copied`() = runTest {
+        assertTrue(preferences.currentSettings().musicWhileBrowsing)
+        preferences.updateSettings { it.copy(musicWhileBrowsing = false) }
+        activeProfile.value = 2
+        assertTrue(preferences.currentSettings().musicWhileBrowsing)
+        preferences.copyProfileChoices(sourceId = 1, targetId = 2)
+        assertFalse(preferences.currentSettings().musicWhileBrowsing)
+        activeProfile.value = 3
+        assertTrue(preferences.currentSettings().musicWhileBrowsing)
     }
 
     @Test

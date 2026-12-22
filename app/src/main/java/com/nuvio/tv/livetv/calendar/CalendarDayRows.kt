@@ -56,6 +56,16 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import java.time.LocalDate
+import android.content.Context
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Sports
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.livetv.ui.ModernLook
 
 /** One day of the agenda: its date on the left, everything that day in one row. */
 private data class DayRow(val day: LocalDate, val list: List<CalendarEntry>)
@@ -172,7 +182,7 @@ private fun DateBadge(day: LocalDate, today: LocalDate, modifier: Modifier = Mod
     val locale = java.util.Locale.getDefault()
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         LiveText(
-            if (isToday) "TODAY" else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
+            if (isToday) stringResource(R.string.calendar_today).uppercase(locale) else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
             size = CalendarType.Small, weight = FontWeight.SemiBold,
             color = if (isToday) accent else NuvioTheme.colors.TextSecondary
         )
@@ -296,10 +306,13 @@ private fun WideCard(
 }
 
 /** "8 episodes" for a season (or part of one) that comes out at once. */
+@Composable
 internal fun seasonDrop(e: CalendarEntry): String? {
     val first = e.episode ?: return null
     val last = e.lastEpisode?.takeIf { it > first } ?: return null
-    return "${last - first + 1} episodes" + if (first == 1) " (whole season)" else ""
+    val count = last - first + 1
+    return if (first == 1) stringResource(R.string.iptv_calendar_episodes_whole_season, count)
+    else stringResource(R.string.iptv_calendar_episodes_count, count)
 }
 
 // -------------------------------------------------------------------- games

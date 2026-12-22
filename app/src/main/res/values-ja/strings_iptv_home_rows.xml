@@ -119,4 +119,10 @@
     <string name="home_rows_options_saved_subtitle">"保存済みの列"</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">"次: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"行に表示する内容を選んでください。"</string>
+    <string name="home_rows_pick_sports_all_detail">"チャンネルのある放送中の試合、続いてまもなく始まる試合。スポーツページと同じカードです。"</string>
+    <string name="home_rows_vod_continue_hint">"見始めて最後まで見ていないプロバイダーの映画とエピソード（最近見た順）。OKで続きから再生します"</string>
+    <string name="home_rows_limit_all">"すべて"</string>
+    <string name="home_rows_sports_live_title">スポーツでライブ中</string>
+    <string name="home_rows_started_at">%1$sに開始</string>
 </resources>

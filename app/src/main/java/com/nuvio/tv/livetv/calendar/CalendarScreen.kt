@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import androidx.compose.material.icons.Icons
+import java.time.format.DateTimeFormatter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
@@ -60,6 +62,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
+import android.content.Context
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Sports
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.livetv.ui.ModernLook
 
 /** Band and badge colour for a team the feed gives no colour. */
 internal val NoTeamColor = CalendarLook.NoTeam
@@ -153,6 +165,7 @@ fun CalendarScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val use24h by viewModel.use24h.collectAsStateWithLifecycle()
     val now by viewModel.now.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     // Anything Live TV changes (recordings, plans, reminders, picks) redraws the badges and menus.
     viewModel.schedules.collectAsStateWithLifecycle().value
     viewModel.channelPicks.collectAsStateWithLifecycle().value
@@ -238,7 +251,7 @@ fun CalendarScreen(
         mine.firstOrNull { whenOf(it) > now }?.let { return it }
         if (!f.isAiring) mine.lastOrNull { whenOf(it) <= now }?.let { return it }
         val note = when {
-            f.isAiring -> menuContext.getString(R.string.iptv_calendar_follow_on_at, f.channelName ?: menuContext.getString(R.string.iptv_calendar_tv), dayWord(java.time.Instant.ofEpochMilli(f.startMs).atZone(ZoneId.systemDefault()).toLocalDate(), today, menuContext), formatClock(f.startMs, use24h))
+            f.isAiring -> menuContext.getString(R.string.iptv_calendar_follow_on_at, f.channelName ?: menuContext.getString(R.string.iptv_calendar_tv), dayWord(menuContext, java.time.Instant.ofEpochMilli(f.startMs).atZone(ZoneId.systemDefault()).toLocalDate(), today), formatClock(f.startMs, use24h))
             f.type == "movie" -> ct(R.string.iptv_calendar_waiting_to_come_out)
             else -> ct(R.string.iptv_calendar_nothing_announced)
         }
@@ -345,11 +358,181 @@ fun CalendarScreen(
         )
     }
     fun liveList(e: CalendarEntry, close: () -> Unit): List<MenuAction> = liveActions(
-        e, viewModel.status(e), channels(e), viewModel.repo.bestHit(e), now, use24h,
-        viewModel.repo.canWaitForGuide(e), handlers(e, close), menuContext
+        context, e, viewModel.status(e), channels(e), viewModel.repo.bestHit(e), now, use24h,
+        viewModel.repo.canWaitForGuide(e), handlers(e, close)
     )
 
     Box(Modifier.fillMaxSize().guideBackdrop(settings.guideBackdrop).onFocusChanged { screenFocused = it.hasFocus }) {
+        if (ModernLook.on) {
+            var gear by remember { mutableStateOf(false) }
+            var dayDrawer by remember { mutableStateOf<Pair<LocalDate, List<CalendarEntry>>?>(null) }
+            val statusOf: (CalendarEntry) -> CalendarLiveStatus = { viewModel.status(it) }
+            val openIt: (CalendarEntry) -> Unit = ::open
+            @Composable fun rowFor(e: CalendarEntry): MuiCalRow = muiRow(e, statusOf(e), use24h, onOpen = { openIt(e) }, onLong = { options = e })
+            val mine = tab == CalTab.UPCOMING || tab == CalTab.RECENT
+            // Same as Live TV's top-bar clock: the day and date, then the time.
+            val clock = remember(now / 60_000L, use24h) {
+                java.text.SimpleDateFormat(if (use24h) "EEE d MMM · HH:mm" else "EEE d MMM · h:mm a", java.util.Locale.getDefault()).format(java.util.Date(now))
+            }
+            val note = when {
+                state.loading -> state.progress?.let { (a, b) -> stringResource(R.string.iptv_calendar_looking_up_progress, a, b) } ?: stringResource(R.string.iptv_calendar_looking_up)
+                tab == CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_followed_count, following.size, following.count { it.bell })
+                else -> null
+            }
+            fun toggleKind(k: CalKind) { kind = if (kind == k) CalKind.ALL else k }
+            val filters = when (tab) {
+                CalTab.UPCOMING, CalTab.RECENT -> buildList {
+                    add(MuiCalFilter(stringResource(R.string.trakt_stat_shows), kind == CalKind.SHOWS, Icons.Filled.VideoLibrary) { toggleKind(CalKind.SHOWS) })
+                    add(MuiCalFilter(stringResource(R.string.type_movies), kind == CalKind.MOVIES, Icons.Filled.Movie) { toggleKind(CalKind.MOVIES) })
+                    add(MuiCalFilter(stringResource(R.string.mui_live_tv), kind == CalKind.ON_TV, Icons.Filled.LiveTv) { toggleKind(CalKind.ON_TV) })
+                    if (kind == CalKind.SPORTS || all.any { it.kind == CalendarKind.GAME }) add(MuiCalFilter(stringResource(R.string.iptv_player_games), kind == CalKind.SPORTS, Icons.Filled.Sports) { toggleKind(CalKind.SPORTS) })
+                }
+                CalTab.AIRING -> listOf(
+                    MuiCalFilter(stringResource(R.string.iptv_calendar_prime_time), airFilter == AirFilter.PRIME, Icons.Filled.NightsStay) { airFilter = if (airFilter == AirFilter.PRIME) AirFilter.ALL else AirFilter.PRIME },
+                    MuiCalFilter(stringResource(R.string.collections_editor_emoji_category_streaming), airFilter == AirFilter.STREAMING, Icons.Filled.PlayCircle) { airFilter = if (airFilter == AirFilter.STREAMING) AirFilter.ALL else AirFilter.STREAMING },
+                    MuiCalFilter(stringResource(R.string.iptv_calendar_following), airFilter == AirFilter.FOLLOWING, Icons.Filled.Star) { airFilter = if (airFilter == AirFilter.FOLLOWING) AirFilter.ALL else AirFilter.FOLLOWING },
+                )
+                else -> emptyList()
+            }
+            val tabItems = listOfNotNull(
+                MuiCalTabItem(stringResource(R.string.calendar_upcoming), tab == CalTab.UPCOMING, if (tab == CalTab.UPCOMING) tabFocus else null) { tab = CalTab.UPCOMING; heroKey = null },
+                MuiCalTabItem(stringResource(R.string.iptv_calendar_recently_aired), tab == CalTab.RECENT, if (tab == CalTab.RECENT) tabFocus else null) { tab = CalTab.RECENT; heroKey = null }
+                    .takeIf { !grid },
+                MuiCalTabItem(stringResource(R.string.iptv_calendar_airing_today), tab == CalTab.AIRING, if (tab == CalTab.AIRING) tabFocus else null) { tab = CalTab.AIRING; heroKey = null },
+                MuiCalTabItem(stringResource(R.string.iptv_calendar_following), tab == CalTab.FOLLOWING, if (tab == CalTab.FOLLOWING) tabFocus else null) { tab = CalTab.FOLLOWING },
+                MuiCalTabItem(stringResource(R.string.trakt_unaired_hidden), tab == CalTab.HIDDEN, if (tab == CalTab.HIDDEN) tabFocus else null) { tab = CalTab.HIDDEN }
+                    .takeIf { hidden.isNotEmpty() || tab == CalTab.HIDDEN },
+            )
+            com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale(1280f) {
+                MuiCalendarChrome(
+                    viewsShown = mine, view = view,
+                    onView = { v -> viewModel.setView(v); heroKey = null; if (v != "LIST") tab = CalTab.UPCOMING },
+                    filters = filters, tabs = tabItems, clock = clock, note = note,
+                    onSettings = { gear = true }, viewFocus = viewFocus,
+                ) {
+                    Box(
+                        Modifier.fillMaxSize().onFocusChanged { inContent = it.hasFocus }
+                            .onPreviewKeyEvent { k ->
+                                if (k.type == KeyEventType.KeyDown) {
+                                    when (k.nativeKeyEvent.keyCode) {
+                                        android.view.KeyEvent.KEYCODE_DPAD_DOWN, android.view.KeyEvent.KEYCODE_DPAD_UP,
+                                        android.view.KeyEvent.KEYCODE_DPAD_LEFT, android.view.KeyEvent.KEYCODE_DPAD_RIGHT -> atHome = false
+                                    }
+                                }
+                                false
+                            }
+                    ) { CompositionLocalProvider(LocalAtHome provides { atHome = true }, LocalCardFocus provides cardFocuses) {
+                        when (tab) {
+                            CalTab.UPCOMING, CalTab.RECENT -> when {
+                                view == "MONTH" -> MuiMonth(filtered, use24h, firstItem, resetKey, restoreKey, statusOf) { d, l -> dayDrawer = d to l }
+                                view == "WEEK" -> MuiWeek(filtered, use24h, firstItem, resetKey, restoreKey, statusOf, ::open) { options = it }
+                                pool.isEmpty() && state.problem != null && state.entries.isEmpty() -> MuiCalEmpty(
+                                    stringResource(R.string.iptv_calendar_check_connection), stringResource(R.string.iptv_calendar_load_failed),
+                                    stringResource(R.string.action_retry), firstItem
+                                ) { viewModel.refresh() }
+                                pool.isEmpty() -> {
+                                    val text = when {
+                                        state.loading && state.entries.isEmpty() -> stringResource(R.string.iptv_calendar_looking_up)
+                                        state.showCount == 0 -> stringResource(R.string.iptv_calendar_empty_nothing_yet)
+                                        kind == CalKind.ON_TV -> stringResource(R.string.iptv_calendar_empty_none_in_guide)
+                                        tab == CalTab.UPCOMING -> stringResource(R.string.iptv_calendar_empty_nothing_coming)
+                                        settings.calendarHideWatched -> stringResource(R.string.iptv_calendar_all_caught_up)
+                                        else -> stringResource(R.string.iptv_calendar_empty_nothing_aired)
+                                    }
+                                    if ((state.loading && state.entries.isEmpty()) || tab == CalTab.RECENT) MuiCalEmpty(text)
+                                    else MuiCalEmpty(text, null, stringResource(R.string.iptv_calendar_see_airing_today), firstItem) { tab = CalTab.AIRING; heroKey = null }
+                                }
+                                else -> MuiAgenda(pool, recent, tab == CalTab.RECENT, use24h, firstItem, resetKey, restoreKey, statusOf, ::open) { options = it }
+                            }
+                            CalTab.AIRING -> when {
+                                airing.problem != null && airing.entries.isEmpty() -> MuiCalEmpty(
+                                    airing.problem!!, stringResource(R.string.iptv_calendar_load_today_failed),
+                                    stringResource(R.string.action_retry), firstItem
+                                ) { viewModel.loadAiring(force = true) }
+                                airing.entries.isEmpty() ->
+                                    if (airing.loading) MuiCalEmpty(stringResource(R.string.iptv_calendar_getting_today))
+                                    else MuiCalEmpty(stringResource(R.string.iptv_calendar_no_new_today), null, stringResource(R.string.cd_refresh), firstItem) { viewModel.loadAiring(force = true) }
+                                airingShown.isEmpty() -> MuiCalEmpty(stringResource(R.string.iptv_calendar_nothing_with_filter))
+                                else -> MuiCalList(
+                                    listOf(MuiCalSection(null, airingShown.distinctBy { it.key }.map { rowFor(it) })),
+                                    firstItem, resetKey, restoreKey
+                                )
+                            }
+                            CalTab.FOLLOWING -> {
+                                if (following.isEmpty()) MuiCalEmpty(
+                                    stringResource(R.string.iptv_calendar_following_empty_note),
+                                    if (state.loading) stringResource(R.string.iptv_calendar_looking_up) else stringResource(R.string.iptv_calendar_nothing_followed),
+                                    stringResource(R.string.iptv_calendar_see_airing_today), firstItem
+                                ) { tab = CalTab.AIRING; heroKey = null }
+                                else MuiCalList(
+                                    listOf(MuiCalSection(null, following.map { fw ->
+                                        val f = fw.follow
+                                        val fe = followEntry(f)
+                                        val plain = isPlainFollow(fe)
+                                        val base = if (plain) null else statusOf(fe)
+                                        MuiCalRow(
+                                            key = "follow|" + f.id, time = null, poster = f.poster, title = f.name,
+                                            subtitle = if (plain) fe.note else entryLine(fe, use24h, context),
+                                            tag = if (f.type == "movie") stringResource(R.string.type_movie).uppercase() else stringResource(R.string.iptv_fix_match_show).uppercase(),
+                                            badge = when {
+                                                base != null && (base.recording || base.series) -> stringResource(R.string.iptv_gear_recording)
+                                                fw.bell -> stringResource(R.string.iptv_guide_reminder_set)
+                                                else -> null
+                                            },
+                                            badgeRed = base != null && (base.recording || base.series),
+                                            onOpen = {
+                                                if (f.id.startsWith("tvmaze:")) followOptions = fw
+                                                else if (!f.isAiring) onOpenDetail(f.id, f.type, f.addonBaseUrl, null, null)
+                                                else f.imdbId?.let { onOpenDetail(it, "movie", null, null, null) }
+                                            },
+                                            onLong = { followOptions = fw },
+                                        )
+                                    })),
+                                    firstItem, resetKey, restoreKey
+                                )
+                            }
+                            CalTab.HIDDEN -> {
+                                if (hidden.isEmpty()) MuiCalEmpty(stringResource(R.string.iptv_calendar_no_hidden_shows))
+                                else MuiCalList(
+                                    listOf(MuiCalSection(null, hidden.distinctBy { it.id }.map { h ->
+                                        MuiCalRow(
+                                            key = "hidden|" + h.id, time = null, poster = null, title = h.name.ifBlank { h.id },
+                                            subtitle = stringResource(R.string.iptv_calendar_show_again_hint), tag = null,
+                                            onOpen = { viewModel.unhide(h); focusAfterRemoving(null) }, onLong = {},
+                                        )
+                                    })),
+                                    firstItem, resetKey, restoreKey
+                                )
+                            }
+                        }
+                    } }
+                }
+                if (gear) {
+                    val closeGear = { gear = false }
+                    com.nuvio.tv.livetv.mui.MuiMenu(
+                        title = stringResource(R.string.mui_cal_settings),
+                        items = listOf(
+                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_settings_opens_in), header = true),
+                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_settings_live_tv_options), selected = settings.calendarOkAction != "PAGE") { viewModel.setOkAction("LIVE") },
+                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_show_page), selected = settings.calendarOkAction == "PAGE") { viewModel.setOkAction("PAGE") },
+                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_unwatched_only), selected = settings.calendarHideWatched) { viewModel.setHideWatched(!settings.calendarHideWatched); heroKey = null },
+                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_news_talk_shows), selected = !settings.calendarSkipNewsTalk) { viewModel.setSkipNewsTalk(!settings.calendarSkipNewsTalk) },
+                        ),
+                        onClose = closeGear,
+                    )
+                }
+                dayDrawer?.let { (d, list) ->
+                    com.nuvio.tv.livetv.mui.MuiMenu(
+                        title = dayWord(context, d, today),
+                        subtitle = d.format(DateTimeFormatter.ofPattern("EEEE d MMMM")),
+                        items = list.map { e ->
+                            com.nuvio.tv.livetv.mui.MuiItem(e.title, hint = entryLine(e, use24h, context)) { dayDrawer = null; openIt(e) }
+                        },
+                        onClose = { dayDrawer = null },
+                    )
+                }
+            } }
+        } else {
         val showHero = when (tab) {
             CalTab.UPCOMING, CalTab.RECENT -> !grid
             CalTab.AIRING -> true
@@ -582,6 +765,7 @@ fun CalendarScreen(
                     }
                 }
             } }
+        }
         }
 
         // Opening the Calendar: back on the card you were on (coming back from a game, a show page

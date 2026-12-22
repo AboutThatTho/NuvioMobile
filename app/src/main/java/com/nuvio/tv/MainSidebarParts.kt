@@ -26,6 +26,20 @@ import androidx.navigation.NavHostController
 import androidx.tv.material3.Icon
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import android.view.ViewTreeObserver
+import com.nuvio.tv.livetv.record.LiveTvRecordingService
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Movie
+import com.nuvio.tv.mediaextras.LocalMediaAccess
+import com.nuvio.tv.mediaextras.rememberMediaAccess
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.colorResource
+import com.nuvio.tv.ui.components.StartupSplashScreen
+import androidx.core.view.doOnAttach
+import androidx.lifecycle.Lifecycle
+import kotlin.math.roundToInt
 
 @Composable
 internal fun SidebarFocusRecoveryEffect(
@@ -77,6 +91,21 @@ internal fun navigateToDrawerRoute(
             homeViewModel.requestScrollToTop()
         }
         return
+    }
+    // Live TV fork: leaving from a search that was opened on top of a page (On Demand, the guide) puts the search
+    // away first. The menu saves the page's whole stack, so the search would otherwise come back with the page
+    // instead of the page itself.
+    if (currentRoute == Screen.Search.route) {
+        navController.popBackStack(Screen.Search.route, inclusive = true)
+    }
+    // The same for NuTube and Music opened on top of another page (a saved video or song from Downloads, Integrations
+    // from Settings): otherwise that page would come back showing NuTube or Music the next time it's picked. Opened
+    // from the menu (straight above the start page) they keep their saved state as before.
+    if (currentRoute == Screen.YouTube.route || currentRoute == Screen.Music.route) {
+        val below = navController.previousBackStackEntry?.destination?.id
+        if (below != null && below != navController.graph.startDestinationId) {
+            navController.popBackStack(currentRoute, inclusive = true)
+        }
     }
     com.nuvio.tv.launcher.SettingsCategoryLaunch.leaveSettingsOpenedOverPage(navController)
     try {

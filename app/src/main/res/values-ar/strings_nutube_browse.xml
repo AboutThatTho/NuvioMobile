@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">الكل</string>
+    <string name="nutube_search_videos">الفيديوهات</string>
+    <string name="nutube_subs_all">الكل</string>
+    <string name="nutube_subs_az">أ–ي</string>
+    <string name="nutube_subs_latest">الأحدث</string>
+    <string name="nutube_subs_latest_videos">أحدث الفيديوهات</string>
+    <string name="nutube_subs_most_relevant">الأكثر صلة</string>
+    <string name="nutube_like">أعجبني</string>
+    <string name="nutube_video_actions">إجراءات الفيديو والتعليقات وقوائم التشغيل</string>
+</resources>

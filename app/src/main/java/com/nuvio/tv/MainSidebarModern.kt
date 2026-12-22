@@ -85,6 +85,20 @@ import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.delay
+import android.view.ViewTreeObserver
+import com.nuvio.tv.livetv.record.LiveTvRecordingService
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Movie
+import com.nuvio.tv.mediaextras.LocalMediaAccess
+import com.nuvio.tv.mediaextras.rememberMediaAccess
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.colorResource
+import com.nuvio.tv.ui.components.StartupSplashScreen
+import androidx.core.view.doOnAttach
+import androidx.lifecycle.Lifecycle
+import kotlin.math.roundToInt
 
 @Composable
 internal fun ModernSidebarScaffold(
@@ -676,9 +690,31 @@ private fun CollapsedSidebarPill(
         ))
     }
 
+    // Live TV fork: the redesigned Live TV / Sports top bars start after the pill, so they need its real edge.
+    val pillRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose {
+            // Hidden for full screen: keep the measurements, so the screen under it doesn't shift when it returns.
+            if (!com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.value && !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending) {
+                com.nuvio.tv.livetv.mui.NavChrome.pillEndPx.intValue = 0
+                com.nuvio.tv.livetv.mui.NavChrome.pillBottomPx.intValue = 0
+                com.nuvio.tv.livetv.mui.NavChrome.pillCenterYPx.intValue = 0
+            }
+        }
+    }
+
     Row(
         modifier = modifier
             .focusProperties { canFocus = false }
+            .onGloballyPositioned { c ->
+                val b = c.boundsInRoot()
+                val rootW = c.findRootCoordinates().size.width
+                // Measured from the start edge (the left in LTR, the right in RTL).
+                com.nuvio.tv.livetv.mui.NavChrome.pillEndPx.intValue =
+                    (if (pillRtl) rootW - b.left else b.right).roundToInt()
+                com.nuvio.tv.livetv.mui.NavChrome.pillBottomPx.intValue = b.bottom.roundToInt()
+                com.nuvio.tv.livetv.mui.NavChrome.pillCenterYPx.intValue = ((b.top + b.bottom) / 2f).roundToInt()
+            }
             .clickable(onClick = onExpand)
             .semantics {
                 role = Role.Button

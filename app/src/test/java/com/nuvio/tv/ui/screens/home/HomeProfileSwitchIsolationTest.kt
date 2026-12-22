@@ -493,12 +493,14 @@ class HomeProfileSwitchIsolationTest {
             mockk<SimklSyncRepository>(relaxed = true) { every { state } returns MutableStateFlow(SimklSyncState()) },
             mockk(relaxed = true),
             mockk<ServerCatalog>(relaxed = true) { every { addons } returns MutableStateFlow(emptyList()) },
-            mockk(relaxed = true),
-            mockk<CalendarRepository>(relaxed = true) {
+            homeLiveRows = emptyHomeLiveRows(),
+            calendarRepository = mockk<CalendarRepository>(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereRefreshIds } returns flowOf(emptySet())
             },
-            null, mockk(relaxed = true), mockk(relaxed = true)
+            trailerPlayerPool = mockk(relaxed = true),
+            backgroundTrailerController = mockk(relaxed = true),
+            metaPreviewEnricher = mockk(relaxed = true)
         ).also {
             it.startupGracePeriodActive = false
             it.currentTmdbSettings = TmdbSettings(enabled = false)

@@ -174,7 +174,8 @@ private fun rememberLiveTvSearchResultsEnabled(
         value = q
     }
     val searchLive = true
-    val hits by produceState(initialValue = emptyList<LiveSearchHit>(), settled, ui.allVisibleChannels, programs, now, searchLive, preferredRegion) {
+    val generation by viewModel.guideGeneration.collectAsStateWithLifecycle()
+    val hits by produceState(initialValue = emptyList<LiveSearchHit>(), generation, settled, ui.allVisibleChannels, programs, now, searchLive, preferredRegion) {
         val q = settled
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             if (!searchLive || q.length < 2) return@withContext emptyList()
@@ -196,6 +197,7 @@ private fun rememberLiveTvSearchResultsEnabled(
                     compareBy<LiveChannel>({ tiers[it.key] ?: 3 }, { cleanChannelName(it.name) }, { qualityRank(it.name) })
                 )
             }
+            viewModel.requestSearchChannels(ranked.take(MAX_HITS).map { it.key })
             for (c in ranked) {
                 if (out.size >= MAX_HITS) break
                 val current = programs[c.key]?.firstOrNull { now >= it.startMs && now < it.stopMs }
@@ -280,7 +282,11 @@ fun LiveTvSearchRow(
     val count = minOf(shown, results.hits.size)
     val chipFocus = remember { FocusRequester() }
     val nextView = when (view) { "posters" -> "cards"; "cards" -> "list"; else -> "posters" }
-    val viewName = when (view) { "posters" -> stringResource(R.string.iptv_mx_view_posters); "list" -> stringResource(R.string.iptv_mx_view_list); else -> stringResource(R.string.iptv_mx_view_cards) }
+    val viewName = when (view) {
+        "posters" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_view_posters)
+        "list" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_view_list)
+        else -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_view_cards)
+    }
     fun cardFor(index: Int, style: String, upToChip: Boolean, modifier: Modifier = Modifier): @Composable () -> Unit = {
         val hit = results.hits[index]
         LiveSearchCard(
@@ -463,9 +469,9 @@ private fun LiveSearchCard(
     val channelLine = if (title != hit.channel.name) stringResource(R.string.iptv_mx_ch_line, hit.channel.name) else null
     val tagBadge: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {
         val tag = when {
-            playing -> stringResource(R.string.iptv_mx_tag_playing)
-            live -> stringResource(R.string.iptv_gx_tag_live)
-            upcoming -> stringResource(R.string.iptv_mx_tag_upcoming)
+            playing -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_tag_playing)
+            live -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.home_hero_live)
+            upcoming -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.calendar_upcoming).uppercase()
             else -> null
         }
         tag?.let {
@@ -523,6 +529,15 @@ private fun LiveSearchCard(
             onLongClick = onLongClick,
             badge = tagBadge
         )
+    }
+}
+
+private fun startsInLabel(context: android.content.Context, ms: Long): String {
+    val min = (ms / 60_000L).coerceAtLeast(1)
+    return when {
+        min < 60 -> context.getString(com.nuvio.tv.R.string.iptv_search_starts_in_min, min)
+        min < 24 * 60 -> context.getString(com.nuvio.tv.R.string.iptv_search_starts_in_hours, min / 60, min % 60)
+        else -> context.getString(com.nuvio.tv.R.string.iptv_search_starts_in_days, min / (24 * 60))
     }
 }
 
@@ -600,6 +615,7 @@ object LiveTvSearchBridge {
         return t.replace(Regex("""\s+"""), " ").trim().trimEnd(':', '-', '–').trim()
     }
 }
+
 
 /**
  * Long-press menu for a Live TV search result: favorites, groups, rename, renumber, hide.

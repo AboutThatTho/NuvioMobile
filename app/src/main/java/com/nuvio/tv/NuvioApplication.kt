@@ -1,8 +1,8 @@
 package com.nuvio.tv
 
+import kotlinx.coroutines.launch
 import android.app.Activity
 import android.app.ActivityManager
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
 import android.app.Application
 import android.content.Context
@@ -52,6 +52,8 @@ import com.nuvio.tv.ui.screens.home.HomeCatalogPrefetcher
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
+import dagger.hilt.android.migration.CustomInject
+import dagger.hilt.android.migration.CustomInjection
 import okhttp3.Cookie
 import okhttp3.CookieJar
 import okhttp3.HttpUrl
@@ -61,6 +63,7 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltAndroidApp
+@CustomInject
 class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
     // Lazy: these are only needed by the deferred start-up below (or when the image loader is first built), so Hilt does not build them (and everything
@@ -130,7 +133,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             manager?.runningAppProcesses?.firstOrNull { it.pid == android.os.Process.myPid() }?.processName
         }
         if (process == "$packageName:wireguard_sdk") {
-            // Only the WireGuard service belongs in this process.
+            // Skip app dependency injection in the WireGuard-only process.
             super.onCreate()
             return
         }
@@ -145,16 +148,19 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.sports.SportsStrings.init(this)
         com.nuvio.tv.data.local.BadStreamLinks.init(this)
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)
+        com.nuvio.tv.livetv.sports.SportsLeagueLogos.install(this)
         com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)
         // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
         Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
+        CustomInjection.inject(this)
         com.nuvio.tv.settings.sharing.SharingPolicy.bindAccount(
             { sharingAuth.get().currentUserId.orEmpty() },
             { account -> sharingPrefs.getString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY+"_"+account,null) },
             { account,value -> sharingPrefs.edit().putString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY+"_"+account,value).commit() })
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob()+kotlinx.coroutines.Dispatchers.IO).launch {
+            com.nuvio.tv.core.webhook.PlaybackHooks.load(this@NuvioApplication)
             sharingAuth.get().authState.collect { com.nuvio.tv.settings.sharing.SharingPolicy.ensureAccount() }
         }
         registerActivityLifecycleCallbacks(com.nuvio.tv.core.usenet.UsenetAppLifecycle())
@@ -209,10 +215,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     override fun newImageLoader(context: android.content.Context): ImageLoader {
+        val lowRam = MemoryBudget.isLowRamTier
         val imageOkHttpClient by lazy {
             val imageDispatcher = okhttp3.Dispatcher().apply {
-                maxRequests = 32
-                maxRequestsPerHost = 16
+                maxRequests = if (lowRam) 2 else 32
+                maxRequestsPerHost = if (lowRam) 2 else 16
             }
             OkHttpClient.Builder()
                 .dispatcher(imageDispatcher)
@@ -248,8 +255,13 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         val imageLoaderRef: () -> ImageLoader = { SingletonImageLoader.get(this) }
 
         return ImageLoader.Builder(this)
+            .apply {
+                // Cache hits still bypass the decoder. Keep only two decodes active on small TVs.
+                if (lowRam) decoderCoroutineContext(kotlinx.coroutines.Dispatchers.Default.limitedParallelism(2))
+            }
             .components {
                 add(HardwareBitmapSettingInterceptor { imagePerformancePreferences.get().hardwareBitmapsEnabled })
+                add(com.nuvio.tv.core.image.PlaybackDecodeGate())
                 add(CustomPosterFallbackInterceptor())
                 if (Build.VERSION.SDK_INT >= 28) {
                     add(AnimatedImageDecoder.Factory())
@@ -265,6 +277,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                             StaleWhileRevalidateCacheStrategy(
                                 revalidationClient = { imageOkHttpClient },
                                 imageLoaderProvider = imageLoaderRef,
+                                lowRam = lowRam,
                             )
                         },
                         connectivityChecker = ::imageConnectivityChecker,
@@ -272,6 +285,10 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                 )
             }
             .memoryCache {
+                if (lowRam) {
+                    val bytes = (MemoryBudget.heapMb * 1024L * 1024L / 16).coerceAtMost(18L * 1024 * 1024)
+                    return@memoryCache MemoryCache.Builder().maxSizeBytes(bytes).build().also(PlaybackImageCache::attach)
+                }
                 val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
                 val memoryInfo = ActivityManager.MemoryInfo()
                 activityManager.getMemoryInfo(memoryInfo)

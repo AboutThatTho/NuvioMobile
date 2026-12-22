@@ -120,4 +120,10 @@
     <string name="home_rows_options_saved_subtitle">Mentett sor</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">Következő: %1$s %2$s</string>
+    <string name="home_rows_add_hint">Válaszd ki, mit mutat a sor.</string>
+    <string name="home_rows_pick_sports_all_detail">A most zajló, csatornával rendelkező meccsek, majd a hamarosan kezdődők. Ha semmi nem megy, a következő meccsek. Ugyanazok a kártyák, mint a Sport oldalon.</string>
+    <string name="home_rows_vod_continue_hint">A szolgáltatódtól származó filmek és epizódok, amelyeket elkezdtél, de nem fejeztél be, legutóbb nézett elöl. Az OK ott folytatja, ahol abbahagytad</string>
+    <string name="home_rows_limit_all">\"Mind\"</string>
+    <string name="home_rows_sports_live_title">Élő most a Sportban</string>
+    <string name="home_rows_started_at">%1$s-kor kezdődött</string>
 </resources>

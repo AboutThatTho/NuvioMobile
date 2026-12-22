@@ -28,7 +28,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.collectLatest
+
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -40,6 +40,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -78,6 +79,9 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.collectLatest
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 
@@ -89,6 +93,7 @@ import kotlinx.coroutines.withContext
 )
 @Composable
 internal fun ModernHomeRowsList(
+    homePreview: com.nuvio.tv.livetv.home.HomePreview?,
     isVerticalRowsScrollingState: State<Boolean>,
     carouselRows: StableList<HeroCarouselRow>,
     verticalRowListState: LazyListState,
@@ -163,6 +168,7 @@ internal fun ModernHomeRowsList(
     onFocusedHeroMediaNonceChange: (Int) -> Unit,
     onExpansionInteractionNonceChange: (Int) -> Unit,
     blockLeftOnFirstExpandedItem: Boolean = false,
+    onTopRowUp: (() -> Boolean)? = null,
     modifier: Modifier = Modifier
 ) {
     // The Live TV row is a drawer over the row it belongs to: Continue Watching, or the first row without it.
@@ -204,7 +210,8 @@ internal fun ModernHomeRowsList(
         }
             .distinctUntilChanged()
             .debounce(240L) // VERTICAL_PREFETCH_DEBOUNCE_MS
-            .collect { lastVisibleRowIndex ->
+            .collectLatest { lastVisibleRowIndex ->
+                val constrained = MemoryBudget.isLowRamTier
                 withContext(Dispatchers.IO) {
                     for (rowOffset in 1..prefetchAheadRows) {
                         val row = latestCarouselRowsForImagePrefetch.value.list
@@ -226,14 +233,17 @@ internal fun ModernHomeRowsList(
                                 !item.metaPreview?.landscapePoster.isNullOrBlank()
                             val cacheKey = cardImageMemoryCacheKey(url, wPx, hPx, item.cardImageFallbackUrl(landscapeCustomPoster))
                             if (verticalPrefetchImageLoader.memoryCache?.get(cacheKey) != null) continue
-                            verticalPrefetchImageLoader.enqueue(
-                                ImageRequest.Builder(context)
+                            val request = ImageRequest.Builder(context)
                                     .data(url)
                                     .memoryCacheKey(cacheKey)
                                     .size(width = wPx, height = hPx)
                                     .scale(coil3.size.Scale.FILL)
                                     .build()
-                            )
+                            if (constrained) {
+                                BackgroundWork.prefetchArtworkWhenIdle { verticalPrefetchImageLoader.execute(request) }
+                            } else {
+                                verticalPrefetchImageLoader.enqueue(request)
+                            }
                         }
                     }
                 }
@@ -301,6 +311,7 @@ internal fun ModernHomeRowsList(
     val rowFadeDistancePx = with(LocalDensity.current) { 160.dp.toPx() }
 
     CompositionLocalProvider(
+        com.nuvio.tv.livetv.home.LocalHomePreview provides homePreview,
         LocalBringIntoViewSpec provides verticalRowBringIntoViewSpec,
         LocalFastScrollActive provides isFastScrolling,
         LocalVerticalRowsScrolling provides isVerticalRowsScrollingState
@@ -348,6 +359,7 @@ internal fun ModernHomeRowsList(
                             return@onPreviewKeyEvent true
                         }
                         if (activeRowKey.value == firstRowKey) {
+                            if (onTopRowUp?.invoke() == true) return@onPreviewKeyEvent true
                             if (HeroLanding.focusHero()) return@onPreviewKeyEvent true
                             // An open card (its trailer playing) would swallow Up, leaving the top bar out of reach.
                             if (effectiveExpandEnabled && expandedCatalogFocusKey.value != null) {

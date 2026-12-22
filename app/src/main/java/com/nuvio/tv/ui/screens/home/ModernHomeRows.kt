@@ -84,6 +84,9 @@ import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.contentTextDirection
 import kotlinx.coroutines.flow.distinctUntilChanged
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
+import kotlinx.coroutines.flow.collectLatest
 
 internal const val MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS = 140L
 private const val POSTER_PREFETCH_DISTANCE = 1
@@ -234,6 +237,7 @@ internal fun ModernRowSection(
             val rowTitleStyleWithDir = remember(rowTitle, rowTitleStyle) {
                 rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection())
             }
+            Row(modifier = textModifier, verticalAlignment = Alignment.CenterVertically) {
             NuvioFastText(
                 text = rowTitle,
                 style = rowTitleStyleWithDir,
@@ -244,6 +248,9 @@ internal fun ModernRowSection(
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
 
+            // Live TV fork: "Live TV ▲" hint when this is the top row.
+            com.nuvio.tv.livetv.home.LiveTvHomeHint()
+        }
         val rowListState = rowListStates.getOrPut(row.key) {
             // Resolved when the row is built, so a refresh that already moved the card is seen.
             val restoredIndex = focusStateCatalogRowScrollAnchor
@@ -422,7 +429,8 @@ internal fun ModernRowSection(
                     }
                 }
             }
-            fun enqueueIfNeeded(item: ModernCarouselItem, widthPx: Int, heightPx: Int) {
+            val constrained = MemoryBudget.isLowRamTier
+            suspend fun prefetchIfNeeded(item: ModernCarouselItem, widthPx: Int, heightPx: Int) {
                 if (widthPx <= 0 || heightPx <= 0) return
                 val (url, cacheKey) = imageUrlAndKey(item) ?: return
                 if (imageLoader.memoryCache?.get(cacheKey) != null) return
@@ -432,8 +440,7 @@ internal fun ModernRowSection(
                         payload.item, blurUnwatchedEpisodes, continueWatchingUsesEpisodeThumbnails(continueWatchingCardStyle, useEpisodeThumbnails),
                             continueWatchingCardStyle != ContinueWatchingCardStyle.CARD
                     )
-                imageLoader.enqueue(
-                    ImageRequest.Builder(context)
+                val request = ImageRequest.Builder(context)
                         .data(url)
                         .memoryCacheKey(cacheKey)
                         .size(width = widthPx, height = heightPx)
@@ -443,19 +450,24 @@ internal fun ModernRowSection(
                             if (payload is ModernPayload.CollectionFolder) collectionCover()
                         }
                         .build()
-                )
+                if (constrained) {
+                    BackgroundWork.prefetchArtworkWhenIdle { imageLoader.execute(request) }
+                } else {
+                    imageLoader.enqueue(request)
             }
+            }
+            val ahead = if (constrained) minOf(POSTER_PREFETCH_DISTANCE, 2) else POSTER_PREFETCH_DISTANCE
             // Prefetch just beyond the currently visible cards (avoids duplicating decodes
             // for index 0..lastVisible that are already loading on screen).
             snapshotFlow {
                 rowListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
             }
                 .distinctUntilChanged()
-                .collect { lastVisibleIndex ->
-                    if (lastVisibleIndex < 0) return@collect
+                .collectLatest { lastVisibleIndex ->
+                    if (lastVisibleIndex < 0) return@collectLatest
                     val currentItems = currentRowState.value.items.list
                     withContext(Dispatchers.IO) {
-                        for (i in (lastVisibleIndex + 1)..(lastVisibleIndex + POSTER_PREFETCH_DISTANCE)) {
+                        for (i in (lastVisibleIndex + 1)..(lastVisibleIndex + ahead)) {
                             val item = currentItems.getOrNull(i) ?: continue
                             val (wPx, hPx) = when (item.payload) {
                                 is ModernPayload.InstalledApp -> 0 to 0
@@ -481,7 +493,7 @@ internal fun ModernRowSection(
                                 }
                                 is ModernPayload.ContinueWatching -> cwWidthPx to cwHeightPx
                             }
-                            enqueueIfNeeded(item, wPx, hPx)
+                            prefetchIfNeeded(item, wPx, hPx)
                         }
                     }
                 }

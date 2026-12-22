@@ -185,7 +185,7 @@ object NowPlaying {
         val app = context.applicationContext
         val musicLabel = runCatching { app.getString(com.nuvio.tv.R.string.music_nav_label) }.getOrDefault("Music")
         inAppJob = mainScope.launch {
-            com.nuvio.tv.music.MusicPlayer.state.collect { s ->
+            com.nuvio.tv.music.InAppMusic.state.collect { s ->
                 val song = s.song
                 if (s.isPlaying || s.isBuffering) inAppHeard = true
                 _inApp.value = if (song == null || !inAppHeard) null else {
@@ -261,7 +261,7 @@ object NowPlaying {
     }
 
     fun playPause() {
-        if (inAppShown) { com.nuvio.tv.music.MusicPlayer.toggle(); return }
+        if (inAppShown) { com.nuvio.tv.music.InAppMusic.toggle(); return }
         val c = shown ?: return
         if (c.playbackState?.state.isPlayingState()) c.transportControls.pause() else c.transportControls.play()
     }
@@ -280,17 +280,17 @@ object NowPlaying {
             if (actions and PlaybackState.ACTION_STOP != 0L) c?.transportControls?.stop() else c?.transportControls?.pause()
         } else {
             com.nuvio.tv.youtube.OneTubeBackground.stop()
-            com.nuvio.tv.music.MusicPlaybackService.stopAndClear(context)
+            com.nuvio.tv.music.InAppMusic.stopAndClear(context)
         }
         updateCard()
     }
 
     fun skipNext() {
-        if (inAppShown) com.nuvio.tv.music.MusicPlayer.next() else shown?.transportControls?.skipToNext()
+        if (inAppShown) com.nuvio.tv.music.InAppMusic.next() else shown?.transportControls?.skipToNext()
     }
 
     fun skipPrevious() {
-        if (inAppShown) com.nuvio.tv.music.MusicPlayer.previous() else shown?.transportControls?.skipToPrevious()
+        if (inAppShown) com.nuvio.tv.music.InAppMusic.previous() else shown?.transportControls?.skipToPrevious()
     }
 
     /**

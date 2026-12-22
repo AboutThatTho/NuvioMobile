@@ -168,6 +168,16 @@ android {
         // Music: Spotify Authorization Code + PKCE. The client ID is public; no secret on the TV.
         buildConfigField("String", "SPOTIFY_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_CLIENT_ID")))
         buildConfigField("String", "TMDB_API_KEY", "\"${localProperties.getProperty("TMDB_API_KEY", "")}\"")
+        // TheSportsDB (Sports event posters and fanart). A build secret (CI writes it to local.properties) or the
+        // THESPORTSDB_API_KEY environment variable; blank means the public demo key "123". Never put the key in the source.
+        buildConfigField(
+            "String", "THESPORTSDB_API_KEY",
+            buildConfigString(
+                resolveProperty(devProperties, localProperties, "THESPORTSDB_API_KEY")
+                    .ifBlank { System.getenv("THESPORTSDB_API_KEY")?.trim().orEmpty() }
+                    .ifBlank { "123" }
+            )
+        )
         buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")}\"")
         buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
         buildConfigField("boolean", "DOVI_NATIVE_ENABLED", enableDoviNative.toString())
@@ -416,8 +426,11 @@ android.defaultConfig.buildConfigField(
     "String", "NUVIO_BASE_VERSION", "\"${android.defaultConfig.versionName ?: ""}\""
 )
 
+// Stable and opt-in Beta share a strictly increasing public version code.
+// Local builds and the separate release check keep their upstream-based default.
 val livetvBuildNumber = (findProperty("livetvBuildNumber") as String?)?.toIntOrNull() ?: 0
-android.defaultConfig.versionCode = (android.defaultConfig.versionCode ?: 1) * 100 + livetvBuildNumber
+android.defaultConfig.versionCode = (findProperty("livetvVersionCode") as String?)?.toInt()
+    ?: ((android.defaultConfig.versionCode ?: 1) * 100 + livetvBuildNumber)
 (findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() }?.let {
     android.defaultConfig.versionName = it
 }
@@ -575,7 +588,22 @@ val downloadAudioSyncRuntime by tasks.registering {
     }
 }
 
+val musicSources = rootProject.file("music-tv")
+android {
+    sourceSets.getByName("main") {
+        java.srcDir(musicSources.resolve("kotlin"))
+        res.srcDir(musicSources.resolve("res"))
+        assets.srcDir(musicSources.resolve("assets"))
+    }
+    sourceSets.getByName("test").java.srcDir(musicSources.resolve("test"))
+    buildTypes.forEach { type ->
+        sourceSets.getByName(type.name).manifest.srcFile(musicSources.resolve("AndroidManifest.xml"))
+    }
+}
+
 dependencies {
+    implementation("io.ktor:ktor-client-content-negotiation:" + libs.versions.ktor.get())
+    implementation("io.ktor:ktor-serialization-kotlinx-json:" + libs.versions.ktor.get())
     implementation(project(":vpn-android"))
     implementation(project(":vpn-core"))
     // OneTube (SmartTube engine) and Music

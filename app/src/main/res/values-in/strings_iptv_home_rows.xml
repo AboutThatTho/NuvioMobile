@@ -119,4 +119,10 @@
     <string name="home_rows_options_saved_subtitle">"Baris tersimpan"</string>
     <string name="iptv_home_row_live_tv">\"Live TV\"</string>
     <string name="iptv_home_row_next">"Berikutnya: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"Pilih isi baris."</string>
+    <string name="home_rows_pick_sports_all_detail">"Pertandingan yang sedang berlangsung dan punya saluran, lalu yang akan segera dimulai. Kartu yang sama seperti di halaman Olahraga."</string>
+    <string name="home_rows_vod_continue_hint">"Film dan episode dari penyedia Anda yang sudah dimulai dan belum selesai, terakhir ditonton dulu. OK melanjutkan dari tempat terakhir"</string>
+    <string name="home_rows_limit_all">"Semua"</string>
+    <string name="home_rows_sports_live_title">Live Sekarang di Olahraga</string>
+    <string name="home_rows_started_at">Mulai %1$s</string>
 </resources>

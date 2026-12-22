@@ -99,6 +99,9 @@ import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.LaunchedEffect
 import com.nuvio.tv.ui.components.LightweightBoxCard
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
+import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -480,6 +483,8 @@ internal fun ModernCarouselCard(
                         }
                     }
                 )
+            } else if (payload?.textCardTint != null) {
+                com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
             } else if (payload?.textCardTint != null) {
                 com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
             } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {

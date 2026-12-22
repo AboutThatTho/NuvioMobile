@@ -109,7 +109,7 @@ internal fun FixMatchDialog(
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf<Pair<String, Boolean?>>("All" to null, "Shows" to true, "Movies" to false).forEach { (label, value) ->
+            listOf<Pair<String, Boolean?>>(stringResource(R.string.iptv_fix_match_filter_all) to null, stringResource(R.string.iptv_fix_match_filter_shows) to true, stringResource(R.string.iptv_fix_match_filter_movies) to false).forEach { (label, value) ->
                 LiveFocusRow(selected = series == value, onClick = { series = value }, verticalPadding = 8.dp) { f ->
                     LiveText((if (series == value) "✓ " else "") + label, color = if (series == value && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f), size = 15.sp)
                 }
@@ -185,7 +185,7 @@ private fun MatchCard(c: TitleMatchFixes.Candidate, current: Boolean, modifier: 
         Spacer(Modifier.height(6.dp))
         LiveText(c.name, size = 13.sp, weight = FontWeight.SemiBold, maxLines = 2, color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f))
         LiveText(
-            listOfNotNull(if (c.series) "Show" else "Movie", c.year?.toString(), c.countries.take(2).joinToString("/").ifBlank { null }).joinToString(" · "),
+            listOfNotNull(if (c.series) stringResource(R.string.iptv_fix_match_show) else stringResource(R.string.iptv_fix_match_movie), c.year?.toString(), c.countries.take(2).joinToString("/").ifBlank { null }).joinToString(" · "),
             size = 12.sp, color = colors.TextSecondary
         )
     }

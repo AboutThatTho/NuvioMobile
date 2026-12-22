@@ -258,7 +258,7 @@ internal fun NuTubeChannelHeader(
             Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                 if (newest != null) {
                     ChannelPill(Icons.Default.PlayArrow, stringResource(R.string.nutube_channel_play_newest), primary = true, focus = firstButton) {
-                        viewModel.start(newest, state.rows.first { newest in it.items }.items, onPlay)
+                        viewModel.openCard(newest, state.rows.first { newest in it.items }.items, onPlay)
                     }
                 }
                 channel.subscribed?.let { subscribed ->

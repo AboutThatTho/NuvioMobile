@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.runtime.remember
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +26,9 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.OndemandVideo
 
 internal enum class IntegrationSettingsSection {
     Hub,
@@ -31,7 +36,8 @@ internal enum class IntegrationSettingsSection {
     Usenet,
     Tmdb,
     MdbList,
-    AnimeSkip
+    AnimeSkip,
+    Webhooks
 }
 
 @Composable
@@ -51,6 +57,7 @@ internal fun IntegrationSettingsContent(
     BackHandler(enabled = selectedSection != IntegrationSettingsSection.Hub) {
         onSelectSection(IntegrationSettingsSection.Hub)
     }
+    val webhookFocus = remember { FocusRequester() }
     val hubEntryFocusRequester = when (hubReturnSection) {
         IntegrationSettingsSection.Hub ->
             initialFocusRequester ?: hubFocusRequester
@@ -59,6 +66,7 @@ internal fun IntegrationSettingsContent(
         IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
         IntegrationSettingsSection.MdbList -> mdbListFocusRequester
         IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
+        IntegrationSettingsSection.Webhooks -> webhookFocus
     }
     val hubEntryTargetSection = hubReturnSection.takeIf {
         it != IntegrationSettingsSection.Hub
@@ -73,6 +81,7 @@ internal fun IntegrationSettingsContent(
             IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
             IntegrationSettingsSection.MdbList -> mdbListFocusRequester
             IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
+            IntegrationSettingsSection.Webhooks -> webhookFocus
         }
         runCatching { requester.requestFocus() }
     }
@@ -93,7 +102,9 @@ internal fun IntegrationSettingsContent(
                         .fillMaxWidth()
                         .weight(1f)
                 ) {
-                    val integrationHubState = rememberLazyListState()
+                    val integrationHubState = rememberLazyListState(
+                        initialFirstVisibleItemIndex = if (hubEntryTargetSection == IntegrationSettingsSection.Webhooks) 5 else 0
+                    )
                     Box(modifier = Modifier.fillMaxSize()) {
                         LazyColumn(
                             state = integrationHubState,
@@ -164,6 +175,16 @@ internal fun IntegrationSettingsContent(
                                     }
                                 )
                             }
+                            item(key = "integration_hub_webhook") {
+                                SettingsActionRow(
+                                    title = stringResource(R.string.webhook_title),
+                                    subtitle = stringResource(R.string.webhook_summary),
+                                    leadingIcon = Icons.Default.Link,
+                                    onClick = { onSelectSection(IntegrationSettingsSection.Webhooks) },
+                                    modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Webhooks)
+                                        Modifier.focusRequester(hubEntryFocusRequester) else Modifier
+                                )
+                            }
                         }
                         SettingsVerticalScrollIndicators(state = integrationHubState)
                     }
@@ -192,6 +213,8 @@ internal fun IntegrationSettingsContent(
                 initialFocusRequester = mdbListFocusRequester
             )
         }
+
+        IntegrationSettingsSection.Webhooks -> PlaybackWebhookSettings(webhookFocus)
 
         IntegrationSettingsSection.AnimeSkip -> {
             AnimeSkipSettingsContent(

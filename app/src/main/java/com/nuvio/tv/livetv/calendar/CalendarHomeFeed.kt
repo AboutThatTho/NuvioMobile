@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
 import android.content.Context
+import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.NextUpInfo
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -90,7 +91,7 @@ object CalendarHomeFeed {
         return airTimes[key(contentId, season, episode)] ?: addonReleased
     }
 
-    fun publish(releasedEntries: List<CalendarEntry>, upcomingEntries: List<CalendarEntry>, movieEntries: List<CalendarEntry> = emptyList()) {
+    fun publish(context: Context, releasedEntries: List<CalendarEntry>, upcomingEntries: List<CalendarEntry>, movieEntries: List<CalendarEntry> = emptyList()) {
         // One entry can stand for several episodes out at once (a streaming season): each of them gets its time.
         airTimes = (releasedEntries + upcomingEntries)
             .filter { it.season != null && it.episode != null }
@@ -100,8 +101,8 @@ object CalendarHomeFeed {
             }
             .toMap()
         prefs?.edit()?.putString("air_times", org.json.JSONObject(airTimes).toString())?.apply()
-        released = releasedEntries.mapNotNull { toNextUp(it, aired = true) }
-        upcoming = upcomingEntries.mapNotNull { toNextUp(it, aired = false) }
+        released = releasedEntries.mapNotNull { toNextUp(context, it, aired = true) }
+        upcoming = upcomingEntries.mapNotNull { toNextUp(context, it, aired = false) }
         movies = movieEntries.filter { it.contentId.startsWith("tt") }.map { e ->
             val at = e.day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
             ContinueWatchingItem.InProgress(
@@ -115,7 +116,7 @@ object CalendarHomeFeed {
                     videoId = e.contentId,
                     season = null,
                     episode = null,
-                    episodeTitle = "Now out to watch at home",
+                    episodeTitle = context.getString(R.string.iptv_calendar_out_now_home),
                     position = 0L,
                     duration = 0L,
                     lastWatched = at,
@@ -130,7 +131,7 @@ object CalendarHomeFeed {
 
     private fun key(contentId: String, season: Int?, episode: Int?) = "$contentId|$season|$episode"
 
-    private fun toNextUp(e: CalendarEntry, aired: Boolean): ContinueWatchingItem.NextUp? {
+    private fun toNextUp(context: Context, e: CalendarEntry, aired: Boolean): ContinueWatchingItem.NextUp? {
         val videoId = e.videoId ?: return null
         val season = e.season ?: return null
         val episode = e.episode ?: return null
@@ -150,7 +151,7 @@ object CalendarHomeFeed {
                 season = season,
                 episode = episode,
                 // Where to watch it on your TV first ("On FX HD now", "On FX HD · 10:00 PM").
-                episodeTitle = listOfNotNull(liveNote(e, aired), if (e.spoiler) null else e.episodeTitle)
+                episodeTitle = listOfNotNull(liveNote(context, e, aired), if (e.spoiler) null else e.episodeTitle)
                     .joinToString(" · ").ifBlank { null },
                 thumbnail = if (e.spoiler) null else e.episodeImage,
                 released = Instant.ofEpochMilli(at).toString(),
@@ -166,14 +167,16 @@ object CalendarHomeFeed {
         )
     }
 
-    private fun liveNote(e: CalendarEntry, aired: Boolean): String? {
+    private fun liveNote(context: Context, e: CalendarEntry, aired: Boolean): String? {
         val g = e.guide ?: return null
         val now = System.currentTimeMillis()
         return when {
-            now in g.startMs until g.stopMs -> "On ${g.channelName} now"
+            now in g.startMs until g.stopMs -> context.getString(R.string.iptv_calendar_on_channel_now, g.channelName)
             aired -> null
-            g.startMs > now -> "On ${g.channelName} " +
+            g.startMs > now -> context.getString(
+                R.string.iptv_calendar_on_channel_at, g.channelName,
                 DateTimeFormatter.ofPattern(com.nuvio.tv.livetv.ui.LiveClock.timePattern()).format(Instant.ofEpochMilli(g.startMs).atZone(ZoneId.systemDefault()))
+            )
             else -> null
         }
     }

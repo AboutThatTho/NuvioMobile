@@ -123,6 +123,15 @@ fun YouTubeScreen(
     val state by viewModel.state.collectAsState()
     val error by viewModel.error.collectAsState()
     val cardMenu by viewModel.menu.collectAsState()
+    var downloading by remember { mutableStateOf<YtDownloadTarget?>(null) }
+    val searchFilterFocus = remember { FocusRequester() }
+    // Open Channel on a saved video in Downloads comes here.
+    val mediaAccess = com.nuvio.tv.mediaextras.LocalMediaAccess.current
+    LaunchedEffect(mediaAccess) {
+        val channel = mediaAccess?.openChannel ?: return@LaunchedEffect
+        mediaAccess.openChannel = null
+        viewModel.openChannel(channel.first, channel.second)
+    }
 
     // YouTube changes its recommendations over time. A TV app can stay in memory for days, so
     // reload a stale feed when the app comes back instead of showing the same rows forever.
@@ -723,6 +732,25 @@ fun YouTubeScreen(
             )
         }
 
+        // A search's filter chips, as YouTube has them. Picking one swaps the results in place.
+        state.search?.let { search ->
+            val downToResults = if (state.isEmpty) null else firstCardFocus
+            Row(
+                Modifier.fillMaxWidth().focusGroup().padding(bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.sm, start = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM),
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
+            ) {
+                YtSearchFilter.entries.forEach { filter ->
+                    TabChip(
+                        stringResource(filter.labelRes),
+                        selected = search.filter == filter,
+                        focusRequester = if (search.filter == filter) searchFilterFocus else null,
+                        upFocusRequester = searchIconFocus.takeIf { !headerHidden },
+                        downFocusRequester = downToResults
+                    ) { viewModel.setSearchFilter(filter) }
+                }
+            }
+        }
+
         error?.let {
             Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(bottom = 8.dp).clickable { viewModel.clearError() })
         }
@@ -754,6 +782,7 @@ fun YouTubeScreen(
             // whichever tab happens to sit under the card by geometry. A channel or playlist
             // has no selected tab, so there is nothing to point at then.
             tabsFocus = if (!headerHidden && state.subTitle == null) (if (pinnedShown) pinnedFocus else selectedTabFocus)
+                else if (state.search != null) searchFilterFocus
                 else if (!headerHidden && state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
             firstCardFocus = firstCardFocus,
             feedScrollToTopTick = feedScrollToTopTick,
@@ -784,8 +813,36 @@ fun YouTubeScreen(
             onNotInterested = { viewModel.menuNotInterested() },
             onBlockChannel = { viewModel.menuBlockChannel() },
             onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() },
+            onDownload = {
+                viewModel.closeMenu()
+                downloading = open.item.videoId?.let { id ->
+                    YtDownloadTarget(id, open.item.title, open.item.author, open.item.channelId, open.item.thumbnail, (open.item.source.durationMs / 1000L).toInt())
+                }
+            },
             rowTitle = viewModel.menuRowTitle,
             onHideRow = { viewModel.menuHideRow() }
+        )
+    }
+    downloading?.let { target -> NuTubeDownloadSheet(target, viewModel) { downloading = null } }
+
+    val short by viewModel.short.collectAsState()
+    short?.let { playing ->
+        val details: YouTubePlayerViewModel = hiltViewModel()
+        // A Short has its own sound: music and a nuTube video carried on in the background stop for it.
+        LaunchedEffect(Unit) {
+            com.nuvio.tv.music.InAppMusic.pauseForVideo()
+            OneTubeBackground.stop()
+        }
+        ShortsPlayer(
+            video = playing,
+            feed = viewModel,
+            details = details,
+            onPlay = { viewModel.switchShort(it) },
+            onOpenVideo = { item, related ->
+                if (!item.isShorts) viewModel.closeShorts()
+                viewModel.openCard(item, related, onPlay)
+            },
+            onClose = { viewModel.closeShorts() }
         )
     }
 }

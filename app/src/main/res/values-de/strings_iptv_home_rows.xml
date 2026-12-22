@@ -120,4 +120,10 @@
     <string name="home_rows_options_saved_subtitle">"Zeile mit Gespeichertem"</string>
     <string name="iptv_home_row_live_tv">"Live-TV"</string>
     <string name="iptv_home_row_next">"Danach: %1$s %2$s"</string>
+    <string name="home_rows_add_hint">"Wähle, was die Reihe zeigt."</string>
+    <string name="home_rows_pick_sports_all_detail">"Spiele, die gerade laufen und einen Sender haben, dann Spiele, die gleich beginnen. Dieselben Karten wie auf der Sportseite."</string>
+    <string name="home_rows_vod_continue_hint">"Filme und Folgen deines Anbieters, die du angefangen und nicht beendet hast, zuletzt gesehene zuerst. OK macht dort weiter, wo du aufgehört hast"</string>
+    <string name="home_rows_limit_all">"Alle"</string>
+    <string name="home_rows_sports_live_title">Jetzt live in Sports</string>
+    <string name="home_rows_started_at">Begonnen %1$s</string>
 </resources>

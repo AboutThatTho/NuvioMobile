@@ -68,7 +68,7 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
     // Music already playing (Nuvio Music or another app) keeps playing while you browse: the preview stays silent
     // and leaves the audio alone. Opening a video is what stops it.
     val sound = remember {
-        YouTubeSettings.previewSound(context) && !com.nuvio.tv.music.MusicPlayer.isPlayingNow &&
+        YouTubeSettings.previewSound(context) && !com.nuvio.tv.music.InAppMusic.isPlayingNow &&
             !(PreviewSound.live == 0 && (context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true))
     }
     val player = remember(video.url) {

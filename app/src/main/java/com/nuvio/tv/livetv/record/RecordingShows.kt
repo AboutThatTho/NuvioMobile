@@ -2,8 +2,8 @@
 
 package com.nuvio.tv.livetv.record
 
-import androidx.compose.foundation.focusGroup
 import com.nuvio.tv.R
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -33,8 +33,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import android.content.Context
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.livetv.ui.okTapOrHold
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -209,13 +211,13 @@ internal fun RecordedFolderCard(
                     Box(
                         Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50))
                             .background(colors.Secondary).padding(horizontal = 9.dp, vertical = 2.dp)
-                    ) { LiveText("$fresh new", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+                    ) { LiveText(stringResource(R.string.iptv_rec_new_count, fresh), size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
                 }
                 Box(
                     Modifier.align(Alignment.BottomStart).padding(8.dp).clip(RoundedCornerShape(6.dp))
                         .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 3.dp)
                 ) {
-                    LiveText("${show.episodes.size} episodes", size = 12.sp, weight = FontWeight.SemiBold, color = androidx.compose.ui.graphics.Color.White)
+                    LiveText(stringResource(R.string.iptv_rec_episodes_count, show.episodes.size), size = 12.sp, weight = FontWeight.SemiBold, color = androidx.compose.ui.graphics.Color.White)
                 }
             }
         }
@@ -396,7 +398,7 @@ private fun EpisodesHeader(parts: List<String>) {
     var size by remember(parts) { mutableStateOf(13f) }
     var ready by remember(parts) { mutableStateOf(false) }
     val text = androidx.compose.ui.text.buildAnnotatedString {
-        withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold)) { append("EPISODES") }
+        withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold)) { append(stringResource(R.string.iptv_rec_episodes_heading)) }
         parts.forEach { append("  ·  $it") }
     }
     Box(Modifier.fillMaxWidth().height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {

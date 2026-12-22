@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import android.content.Context
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.background
@@ -75,7 +76,7 @@ internal fun guideColor(kind: GuideKind, accent: Color): Color = when (kind) {
  * now, from the guide (null: nothing listed). [m]'s own programme is the listing the game was
  * matched to, when there is one.
  */
-internal fun guideLine(ev: SportsEvent, m: ChannelMatch, onNow: EpgProgram?, now: Long, use24h: Boolean): GuideLine {
+internal fun guideLine(context: Context, ev: SportsEvent, m: ChannelMatch, onNow: EpgProgram?, now: Long, use24h: Boolean): GuideLine {
     val p = m.program
     val nowTitle = onNow?.title?.takeIf { it.isNotBlank() }
     fun differs(a: EpgProgram?, b: EpgProgram?) = a == null || b == null || a.startMs != b.startMs || a.title != b.title
@@ -160,6 +161,7 @@ internal fun GamesStrip(
 @Composable
 private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24h: Boolean, modifier: Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val accent = NuvioTheme.colors.Secondary
     val league = SportsCatalog.league(ev.leagueId)
     val sport = league?.sport ?: Sport.OTHER
@@ -188,7 +190,7 @@ private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24
         Row(verticalAlignment = Alignment.CenterVertically) {
             LiveText(league?.name ?: "", color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
             val live = ev.state == GameState.LIVE
-            val status = cornerStatus(ev, use24h, hideScores)
+            val status = cornerStatus(context, ev, use24h, hideScores)
             LiveText(
                 if (live) "● $status" else status,
                 color = if (live) SportsLook.Live else SportsLook.Soft, size = SportsType.Tiny, weight = FontWeight.Black
@@ -245,10 +247,12 @@ internal fun GameChannelsDialog(
     onDismiss: () -> Unit,
     /** Headings and their order (Channel Order); null: one list as before. */
     settings: com.nuvio.tv.livetv.model.LiveTvSettings? = null,
-    playlistNames: Map<String, String> = emptyMap()
+    playlistNames: Map<String, String> = emptyMap(),
+    visibleChannels: @Composable (List<com.nuvio.tv.livetv.model.LiveChannel>, Int) -> Unit = { _, _ -> }
 ) {
     val ev = game.event
     val league = SportsCatalog.league(ev.leagueId)
+    val context = androidx.compose.ui.platform.LocalContext.current
     val sides = ev.ordered(league?.sport ?: Sport.OTHER)
     val first = remember { FocusRequester() }
     // One row per channel: its other copies (HD, SD) folded in, as on the game page.
@@ -276,16 +280,20 @@ internal fun GameChannelsDialog(
             size = SportsType.Large, weight = FontWeight.Bold
         )
         LiveText(
-            listOfNotNull(league?.name, cornerStatus(ev, use24h, hideScores = true), sportsText(R.string.sportsui_choose_channel)).joinToString("  ·  "),
-            color = SportsLook.Dim, size = SportsType.Small
+            listOfNotNull(league?.name, cornerStatus(context, ev, use24h, hideScores = true), androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_sports_choose_channel)).joinToString("  ·  "),
+            color = SportsLook.Dim, size = 12.sp
         )
         Spacer(Modifier.height(10.dp))
         if (rows.isEmpty()) {
             LiveText(sportsText(R.string.sportsui_none_show_game), color = SportsLook.Dim, size = SportsType.Body)
             return@SportsDialog
         }
+        val guideList = androidx.compose.foundation.lazy.rememberLazyListState()
+        val guideBlock = remember(guideList) { androidx.compose.runtime.derivedStateOf { guideList.firstVisibleItemIndex / 8 } }
+        visibleChannels(remember(rows) { rows.map { it.first().channel } }, guideBlock.value * 8)
         androidx.compose.foundation.lazy.LazyColumn(
             Modifier.heightIn(max = 360.dp).keepFocusWhileHeld(horizontal = false),
+            state = guideList,
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             itemsIndexed(rows, key = { _, g -> g[0].channel.key }) { i, g ->
@@ -305,7 +313,7 @@ internal fun GameChannelsDialog(
                         LiveText("${sec.channels.size}", color = SportsLook.Dim, size = SportsType.Tiny)
                     }
                 }
-                val guide = if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) null else guideLine(ev, m, onNow(m.channel.key), now, use24h)
+                val guide = if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) null else guideLine(context, ev, m, onNow(m.channel.key), now, use24h)
                 Row(
                     Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary, radius = 12.dp)
                         .padding(horizontal = 12.dp, vertical = 8.dp),

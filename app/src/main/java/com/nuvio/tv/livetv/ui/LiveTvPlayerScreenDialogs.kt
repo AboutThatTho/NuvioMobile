@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import androidx.compose.ui.res.stringResource
@@ -35,6 +36,9 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.player.LiveTrackOption
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import android.content.Context
+import androidx.compose.runtime.SideEffect
+import androidx.lifecycle.repeatOnLifecycle
 
 @Composable
 internal fun TrackDialog(
@@ -137,6 +141,10 @@ internal fun BackupChannelsDialog(
     val copies = channels
     val sections = rememberBackupSections(copies, gameChannels, settings, playlistNames)
     val all = remember(sections) { sections.flatMap { it.channels } }
+    val guideList = androidx.compose.foundation.lazy.rememberLazyListState()
+    val guideBlock by remember(guideList) { androidx.compose.runtime.derivedStateOf { guideList.firstVisibleItemIndex / 8 } }
+    val time by viewModel.now.collectAsStateWithLifecycle()
+    ChannelGuideWindow(viewModel, all, guideBlock * 8, time, settings.epgOffsetMinutes)
     val headed = sections.any { it.title.isNotBlank() }
     val gameKeys = remember(gameChannels) { gameChannels.mapTo(HashSet()) { it.key } }
     val sameKeys = remember(copies, gameChannels, playingKey) { sameChannelKeys(copies, gameChannels, playingKey) }
@@ -156,6 +164,7 @@ internal fun BackupChannelsDialog(
         Spacer(Modifier.height(6.dp))
         androidx.compose.foundation.lazy.LazyColumn(
             Modifier.fillMaxWidth().heightIn(max = 190.dp),
+            state = guideList,
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             items(all.size, key = { all[it].key }) { i ->
@@ -357,7 +366,7 @@ internal fun SleepTimerDialog(onPick: (Int?) -> Unit, onDismiss: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MenuItem(stringResource(R.string.iptv_menu_off), Modifier.focusRequester(first)) { onPick(null) }
             listOf(15, 30, 45, 60, 90, 120).forEach { m ->
-                MenuItem(if (m < 60) "$m minutes" else if (m == 60) "1 hour" else "${m / 60.0} hours".replace(".0 ", " ")) { onPick(m) }
+                MenuItem(if (m < 60) stringResource(R.string.iptv_gear_sleep_minutes, m) else if (m == 60) stringResource(R.string.iptv_gear_sleep_one_hour) else stringResource(R.string.iptv_gear_sleep_hours, (m / 60.0).toString().replace(".0", ""))) { onPick(m) }
             }
         }
     }

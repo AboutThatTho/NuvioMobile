@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
@@ -47,6 +48,81 @@ private data class CatalogUpdateResult(
     val gridItems: List<GridItem>,
     val fullRows: List<CatalogRow>
 )
+
+internal class OpeningCatalogLoad(val keys: List<String>) {
+    val completed = mutableSetOf<String>()
+    val fresh = mutableMapOf<String, CatalogRow>()
+    val provisional = mutableSetOf<String>()
+    var cacheKey: HomeOpeningCatalogCache.Key? = null
+}
+
+private fun HomeViewModel.startOpeningCatalogLoad(
+    eager: List<Pair<Addon, CatalogDescriptor>>,
+    generation: Long,
+    signature: String,
+    showSnapshot: Boolean
+) {
+    val cache = openingCatalogCache ?: return
+    if (!cache.isEnabled()) return
+    val keys = eager.asSequence()
+        .filterNot { (addon, _) -> ServerCatalog.isServerAddon(addon.baseUrl) }
+        .map { (addon, catalog) -> catalogKey(addon.id, catalog.apiType, catalog.id) }
+        .distinct().take(HomeOpeningCatalogCache.MAX_ROWS).toList()
+    if (keys.isEmpty()) return
+    val load = OpeningCatalogLoad(keys)
+    openingCatalogLoad = load
+    val profile = profileManager.activeProfileId.value
+    val locale = com.nuvio.tv.LocaleCache.localeTag
+    openingCatalogJob = viewModelScope.launch {
+        val posterPattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
+        val posterScreens = layoutPreferenceDataStore.customPosterEnabledScreens.first()
+        val cacheKey = cache.key(profile, listOf(
+            signature, locale, keys, currentHeroCatalogKeys, _uiState.value.homeLayout,
+            posterPattern, posterScreens.map { it.name }.sorted()
+        ).joinToString("\n")) ?: return@launch
+        if (generation != catalogLoadGeneration || profileManager.activeProfileId.value != profile) return@launch
+        load.cacheKey = cacheKey
+        saveOpeningCatalogLoad(load)
+        if (showSnapshot) {
+            // Let a fast catalog win without also parsing and publishing a provisional row.
+            delay(400)
+            if (openingCatalogLoad !== load || keys.all { it in load.completed }) return@launch
+            val rows = cache.read(cacheKey)
+            if (openingCatalogLoad !== load || generation != catalogLoadGeneration ||
+                profileManager.activeProfileId.value != profile ||
+                !cache.belongsToCurrentAccount(cacheKey)) return@launch
+            for (row in rows) {
+                val key = row.legacyKey()
+                if (key !in keys || key in load.completed || readCatalogRow(key) != null) continue
+                load.provisional.add(key)
+                replaceCatalogRow(key, row)
+            }
+            if (load.provisional.isNotEmpty()) {
+                Log.i(HomeViewModel.TAG, "Home opening snapshot used for ${load.provisional.size} rows")
+                // The saved rows are ready to show: don't keep holding Home back for the network.
+                if (startupFlushHold) releaseStartupFlushHoldAndFlush(reason = "opening snapshot")
+                else scheduleUpdateCatalogRows()
+            }
+        }
+    }
+}
+
+private fun HomeViewModel.saveOpeningCatalogLoad(load: OpeningCatalogLoad) {
+    val cache = openingCatalogCache ?: return
+    val key = load.cacheKey ?: return
+    if (openingCatalogLoad !== load || load.keys.any { it !in load.completed } ||
+        load.provisional.isNotEmpty() || profileManager.activeProfileId.value != key.profileId) return
+    val rows = load.keys.mapNotNull(load.fresh::get)
+    openingCatalogLoad = null
+    // On a network failure leave the last successful disk copy for the next attempt.
+    if (rows.isNotEmpty()) {
+        openingCatalogWriteJob = viewModelScope.launch {
+            // Keep persistence away from first draw and the first set of poster requests.
+            delay(2_500)
+            if (profileManager.activeProfileId.value == key.profileId) cache.write(key, rows)
+        }
+    }
+}
 
 @OptIn(FlowPreview::class)
 internal fun HomeViewModel.observeCollectionsPipeline() {
@@ -244,6 +320,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
     catalogLoadGeneration += 1
     val generation = catalogLoadGeneration
     cancelInFlightCatalogLoads()
+    discardOpeningCatalogLoad()
     pendingCatalogLoads = 0
 
     // On reload (not first load), keep existing UI data visible while new
@@ -414,6 +491,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
         val shouldHoldStartupFlush = !isReload && !forceReload && !isGridLayout && eagerCatalogs.isNotEmpty()
         startupFlushHold = shouldHoldStartupFlush
         pendingCatalogLoads += eagerCatalogs.size
+        startOpeningCatalogLoad(eagerCatalogs, generation, signature, showSnapshot = !isReload)
         eagerCatalogs.forEach { (addon, catalog) ->
             val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
             loadCatalogPipeline(
@@ -585,6 +663,16 @@ internal fun HomeViewModel.loadCatalogPipeline(
                                 replaceCatalogRow(key, result.data)
                             }
                             val rowChanged = !isRefresh || readCatalogRow(key) !== previousRow
+                            openingCatalogLoad?.let { load ->
+                                if (key in load.keys) {
+                                    load.completed.add(key)
+                                    load.provisional.remove(key)
+                                    if (result.data.items.isNotEmpty()) openingCatalogCache?.let {
+                                        load.fresh[key] = it.boundedRow(result.data)
+                                    }
+                                    saveOpeningCatalogLoad(load)
+                                }
+                            }
                             if (rowChanged) {
                                 // Trigger MDBList batch for newly loaded catalog data.
                                 onCatalogRowItemsChanged(key)
@@ -635,6 +723,13 @@ internal fun HomeViewModel.loadCatalogPipeline(
                             }
                         }
                         is NetworkResult.Error -> {
+                            openingCatalogLoad?.let { load ->
+                                if (key in load.keys) {
+                                    load.completed.add(key)
+                                    if (load.provisional.remove(key)) removeCatalogRow(key)
+                                    saveOpeningCatalogLoad(load)
+                                }
+                            }
                             // Remove placeholder on error so it doesn't show forever
                             synchronized(catalogStateLock) {
                                 placeholderDescriptors.removeAll { it.catalogKey == key }

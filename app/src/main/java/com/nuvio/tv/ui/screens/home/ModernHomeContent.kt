@@ -6,6 +6,9 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -15,6 +18,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -110,7 +114,8 @@ fun ModernHomeContent(
     scrollToTopTrigger: Int = 0,
     onRequestLazyCatalogLoad: (String) -> Unit = {},
     onRowItemFocusedCallback: (String, Int, Boolean) -> Unit = { _, _, _ -> },
-    blockLeftOnFirstExpandedItem: Boolean = false
+    blockLeftOnFirstExpandedItem: Boolean = false,
+    onTopRowUp: (() -> Boolean)? = null,
 ) {
     val onRowItemFocusedPassedDown = rememberUpdatedState(onRowItemFocusedCallback)
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
@@ -119,22 +124,6 @@ fun ModernHomeContent(
     val lifecycleOwner = LocalLifecycleOwner.current
     val useLandscapePosters = uiState.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.rememberIsMobileView() // Vertical posters on a phone
     val alwaysShowLandscapeClearlogo = uiState.alwaysShowLandscapeClearlogo
-    val fullScreenBackdrop = uiState.modernHeroFullScreenBackdropEnabled || com.nuvio.tv.mobile.rememberIsMobileView() // The hero picture fills the phone's width
-    val trailerPlaybackTarget = uiState.focusedPosterBackdropTrailerPlaybackTarget
-    val effectiveAutoplayEnabled =
-        uiState.focusedPosterBackdropTrailerEnabled &&
-            (useLandscapePosters || uiState.focusedPosterBackdropExpandEnabled)
-    val landscapeExpandedCardMode =
-        useLandscapePosters &&
-            effectiveAutoplayEnabled &&
-            trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD
-    val effectiveExpandEnabled =
-        (uiState.focusedPosterBackdropExpandEnabled && !useLandscapePosters && !com.nuvio.tv.mobile.rememberIsMobileView()) || // A touched card does not grow on a phone
-            landscapeExpandedCardMode
-    val shouldActivateFocusedPosterFlow =
-        effectiveExpandEnabled ||
-            (effectiveAutoplayEnabled &&
-                trailerPlaybackTarget != FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD)
     val presentation = modernPresentation
     val carouselRows = presentation.rows
 
@@ -165,6 +154,26 @@ fun ModernHomeContent(
         }
         return
     }
+
+    val livePreview = com.nuvio.tv.livetv.home.rememberHomePreview()
+    val showingLive = livePreview?.active == true
+    val fullScreenBackdrop = !showingLive &&
+        (uiState.modernHeroFullScreenBackdropEnabled || com.nuvio.tv.mobile.rememberIsMobileView()) // The hero picture fills the phone's width
+    val trailerPlaybackTarget = uiState.focusedPosterBackdropTrailerPlaybackTarget
+    val effectiveAutoplayEnabled =
+        !showingLive && uiState.focusedPosterBackdropTrailerEnabled &&
+            (useLandscapePosters || uiState.focusedPosterBackdropExpandEnabled)
+    val landscapeExpandedCardMode =
+        useLandscapePosters &&
+            effectiveAutoplayEnabled &&
+            trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD
+    val effectiveExpandEnabled =
+        (uiState.focusedPosterBackdropExpandEnabled && !useLandscapePosters && !com.nuvio.tv.mobile.rememberIsMobileView()) || // A touched card does not grow on a phone
+            landscapeExpandedCardMode
+    val shouldActivateFocusedPosterFlow =
+        effectiveExpandEnabled ||
+            (effectiveAutoplayEnabled &&
+                trailerPlaybackTarget != FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD)
 
     val carouselLookups = presentation.lookups
     val rowIndexByKey = carouselLookups.rowIndexByKey
@@ -785,6 +794,12 @@ fun ModernHomeContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .onPreviewKeyEvent { event ->
+                if (showingLive && event.key == Key.MediaStop) {
+                    if (event.type == KeyEventType.KeyDown) livePreview?.stop()
+                    true
+                } else false
+            }
             .then(if (phoneHeroSwipe) Modifier.pointerInput(heroTouchHeightPx) {
                 // Watches the touches without taking them, so the list still scrolls
                 awaitEachGesture {
@@ -974,6 +989,7 @@ fun ModernHomeContent(
                 }
             }
             val shouldPlayCollectionHeroVideoState = remember(
+                showingLive,
                 isScrollStoppedState,
                 collectionHeroVideoUrlState,
                 collectionHeroVideoPlaybackKeyState,
@@ -985,7 +1001,7 @@ fun ModernHomeContent(
                     val collectionPlaybackKey = collectionHeroVideoPlaybackKeyState.value
                     isScrollStoppedState.value &&
                         !isSidebarExpanded.value &&
-                        !collectionUrl.isNullOrBlank() &&
+                        !showingLive && !collectionUrl.isNullOrBlank() &&
                         collectionPlaybackKey != null &&
                         endedCollectionHeroVideoPlaybackKey != collectionPlaybackKey
                 }
@@ -1152,7 +1168,15 @@ fun ModernHomeContent(
 
             val phoneNoHero = com.nuvio.tv.mobile.LocalMobileNoHero.current // Fork
             if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) translationY = (verticalRowListState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }?.offset?.toFloat() ?: -100000f) }.hiddenUnderHeroLanding()) { // The phone's hero scrolls up and away with the rows
-            ModernHeroSection(
+            if (livePreview?.active == true) {
+                com.nuvio.tv.livetv.home.HomePreviewSurface(
+                    livePreview,
+                    Modifier.align(Alignment.TopEnd)
+                        .padding(top = 16.dp, end = 28.dp)
+                        .height(screenHeight - rowsViewportHeight - 32.dp)
+                        .aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
+                )
+            } else ModernHeroSection(
                 heroSceneState = heroSceneStateLambda,
                 isFullScreen = isFullScreenLambda,
                 heroMediaWidthPx = heroMediaWidthPx,
@@ -1175,14 +1199,33 @@ fun ModernHomeContent(
             }
 
             // A highlighted Live TV or Sports card gets its own text block (LiveHeroTitle).
-            val liveHeroShownState = remember {
+            val liveHeroShownState = remember(livePreview) {
                 derivedStateOf {
                     val liveKey = activeRowKey.value?.takeIf { com.nuvio.tv.livetv.home.isLiveHomeRowKey(it) }
-                    liveRowHeroState.value?.takeIf { liveKey != null && it.rowKey == liveKey }
+                    livePreview?.rowHero ?: liveRowHeroState.value?.takeIf { liveKey != null && it.rowKey == liveKey }
                 }
             }
             IsolatedReadScope {
-                liveHeroShownState.value?.let { com.nuvio.tv.livetv.home.LiveHeroTitle(it, heroMetadataModifier) }
+                // Only one title block owns this space. The movie block keeps its last
+                // title during rapid navigation and must leave composition on a live row.
+                val liveHero = liveHeroShownState.value
+                if (liveHero != null) {
+                    com.nuvio.tv.livetv.home.LiveHeroTitle(liveHero, heroMetadataModifier)
+                } else {
+                    HeroTitleBlock(
+                        previewProvider = {
+                            val state = heroSceneStateLambda()
+                            if (isRapidHorizontalNav.value || state.enrichmentActive) null else state.preview
+                        },
+                        enrichmentActive = { !isRapidHorizontalNav.value && heroSceneStateLambda().enrichmentActive },
+                        portraitMode = !useLandscapePosters,
+                        showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
+                        mdbListShowOnHero = uiState.mdbListShowOnHero,
+                        mdbListRatingOrder = uiState.mdbListRatingOrder,
+                        descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
+                        modifier = heroMetadataModifier
+                    )
+                }
             }
             if (!appsRowShowing) HeroTitleBlock( // The Apps row shows no title
                 previewProvider = {
@@ -1256,6 +1299,7 @@ fun ModernHomeContent(
             val stableOnPreloadAdjacentItem = remember(onPreloadAdjacentItem) { { item: MetaPreview -> onPreloadAdjacentItem(item) } }
 
             ModernHomeRowsList(
+                homePreview = livePreview,
                 carouselRows = carouselRows,
                 verticalRowListState = verticalRowListState,
                 focusedItemByRow = stableFocusedItemByRow,
@@ -1328,6 +1372,7 @@ fun ModernHomeContent(
                 onFocusedHeroMediaNonceChange = onFocusedHeroMediaNonceChangeLambda,
                 onExpansionInteractionNonceChange = onExpansionInteractionNonceChangeLambda,
                 blockLeftOnFirstExpandedItem = blockLeftOnFirstExpandedItem,
+                onTopRowUp = onTopRowUp,
                 isVerticalRowsScrollingState = isVerticalRowsScrollingState,
                 modifier = Modifier
                     .align(Alignment.BottomStart)

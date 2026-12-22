@@ -43,7 +43,7 @@ import java.time.LocalDate
 internal fun entryLine(e: CalendarEntry, use24h: Boolean, c: android.content.Context): String = listOfNotNull(
     e.episodeCode,
     e.league,
-    dayWord(e.day, LocalDate.now(), c) + (e.airMs?.takeIf { !e.streaming }?.let { " " + formatClock(it, use24h) } ?: ""),
+    dayWord(c, e.day, LocalDate.now()) + (e.airMs?.takeIf { !e.streaming }?.let { " " + formatClock(it, use24h) } ?: ""),
     e.guide?.channelName ?: e.network
 ).joinToString(" · ")
 
@@ -149,7 +149,7 @@ internal fun Hero(
             ).joinToString(" · ")
         }
         if (line.isNotBlank()) LiveText(line, size = CalendarType.Title, weight = FontWeight.SemiBold, shadow = true, modifier = phWide, align = phText)
-        val whenText = dayWord(e.day, today, androidx.compose.ui.platform.LocalContext.current) + when {
+        val whenText = dayWord(androidx.compose.ui.platform.LocalContext.current, e.day, today) + when {
             airMs != null && !e.streaming -> " " + formatClock(airMs, use24h)
             e.streaming && e.kind == CalendarKind.EPISODE -> " · " + stringResource(R.string.iptv_calendar_streaming)
             else -> ""

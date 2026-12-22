@@ -29,6 +29,16 @@ val LocalNuvioColors = staticCompositionLocalOf {
     NuvioColorScheme(ThemeColors.Ocean)
 }
 
+/** The app's own colours while a screen shows its own through [LocalNuvioColors]; null: none does. */
+val LocalAppColors = staticCompositionLocalOf<NuvioColorScheme?> { null }
+
+/** Pop-ups keep the app's colours, also over a screen that has its own (docs/THEME.md). */
+@Composable
+fun AppColors(content: @Composable () -> Unit) {
+    val app = LocalAppColors.current
+    if (app == null) content() else androidx.compose.runtime.CompositionLocalProvider(LocalNuvioColors provides app, content = content)
+}
+
 val LocalNuvioExtendedColors = staticCompositionLocalOf {
     NuvioExtendedColors(
         backgroundElevated = Color(0xFF1A1A1A),
