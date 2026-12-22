@@ -69,6 +69,7 @@ class StalkerBodyCancellationTest {
             }).build()
         val factory = mockk<VpnHttpClient>()
         every { VpnHttpClient.wrap(any()) } returns factory
+        every { VpnHttpClient.wrapIptv(any()) } returns factory
         every { factory.newCall(any()) } answers {
             client.newCall(firstArg<Request>()).also { calls += it }
         }

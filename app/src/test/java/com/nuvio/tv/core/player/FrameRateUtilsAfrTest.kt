@@ -25,14 +25,20 @@ import kotlin.math.abs
  */
 class FrameRateUtilsAfrTest {
 
+    /** Left behind by a Robolectric test in the same JVM; Java's own TLS can't start with it first in line. */
+    private var conscrypt: java.security.Provider? = null
+
     @Before
     fun setUp() {
+        conscrypt = java.security.Security.getProvider("Conscrypt")
+        conscrypt?.let { java.security.Security.removeProvider(it.name) }
         FrameRateUtils.clearFrameRateCache()
         FrameRateUtils.clearOriginalDisplayMode()
     }
 
     @After
     fun tearDown() {
+        conscrypt?.let { java.security.Security.insertProviderAt(it, 1) }
         FrameRateUtils.clearFrameRateCache()
         FrameRateUtils.clearOriginalDisplayMode()
     }

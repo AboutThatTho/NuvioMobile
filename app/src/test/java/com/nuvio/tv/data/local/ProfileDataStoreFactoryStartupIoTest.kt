@@ -114,16 +114,22 @@ class ProfileDataStoreFactoryStartupIoTest {
     private val source get() = File(folder.root, "settings.preferences_pb")
     private val backup get() = File(folder.root, "settings.preferences_pb.bak")
 
+    /** renameTo replaces an existing file on Android but not on Windows, so replace it explicitly here. */
+    private fun sync(skipIfUpToDate: Boolean) = syncShadowCopy(source, backup, skipIfUpToDate) { from, to ->
+        java.nio.file.Files.move(from.toPath(), to.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        true
+    }
+
     @Test
     fun `startup creates missing backups, skips identical ones and refreshes changed files`() {
         source.writeText("initial-content")
-        assertTrue(syncShadowCopy(source, backup, skipIfUpToDate = true))
+        assertTrue(sync(skipIfUpToDate = true))
         assertEquals("initial-content", backup.readText())
         assertFalse(File(folder.root, "${backup.name}.tmp").exists())
-        assertFalse(syncShadowCopy(source, backup, skipIfUpToDate = true))
+        assertFalse(sync(skipIfUpToDate = true))
 
         source.writeText("updated-content-longer")
-        assertTrue(syncShadowCopy(source, backup, skipIfUpToDate = true))
+        assertTrue(sync(skipIfUpToDate = true))
         assertEquals("updated-content-longer", backup.readText())
     }
 
@@ -141,13 +147,13 @@ class ProfileDataStoreFactoryStartupIoTest {
         val timestamp = 1_700_000_000_000L
         source.writeText("flag=0")
         assertTrue(source.setLastModified(timestamp))
-        assertTrue(syncShadowCopy(source, backup, skipIfUpToDate))
-        assertEquals(!skipIfUpToDate, syncShadowCopy(source, backup, skipIfUpToDate))
+        assertTrue(sync(skipIfUpToDate))
+        assertEquals(!skipIfUpToDate, sync(skipIfUpToDate))
 
         source.writeText("flag=1")
         assertTrue(source.setLastModified(timestamp))
         assertEquals(backup.lastModified(), source.lastModified())
-        assertTrue(syncShadowCopy(source, backup, skipIfUpToDate))
+        assertTrue(sync(skipIfUpToDate))
         assertEquals("flag=1", backup.readText())
     }
 }
