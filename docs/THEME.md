@@ -12,8 +12,7 @@ find the nearest upstream screen and match it.
 - Colours, spacing, corner radii, shapes, text styles, sizes and the focus ring come from `NuvioTheme`
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
 - No colour, size or font literals in a screen. A value the theme doesn't have goes into `ui/theme` with a name,
-  or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `OneTubeColors`)
-  until Step 6 of `docs/CLEANUP_PLAN.md` folds those into the theme.
+  or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `OneTubeColors`).
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus
@@ -59,7 +58,7 @@ Menu rules:
 ## 3. Other dialogs use `NuvioDialog`
 
 Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/components/NuvioDialog.kt`).
-`LiveDialog` (Live TV) and `SportsDialog` (Sports) are being replaced in Step 6: don't add new uses.
+`LiveDialog` (Live TV) and `SportsDialog` (Sports) draw the same frame: don't add new uses.
 
 ## 4. Focus (TV remote)
 
@@ -90,7 +89,7 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Phone-only changes are gated with `MobileMode.scaffoldShown`; taps use `Modifier.mobileTap`. The TV must not
   change (`mobile/README.md`).
 
-## 6. Menus moved (Step 6)
+## 6. Menus moved
 
 Every menu of actions is a `NuvioMenuDialog`: apps (Home, Apps page, side menu), posters, Home posters,
 Continue Watching, seasons, Play manual override, profile options, the Live TV guide's channel menu and action

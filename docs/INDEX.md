@@ -1,7 +1,7 @@
 # Index: start here to find code
 
 `tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), OneTube and Music from Nuvio One (hard fork: all of it is ours now).
-Every launcher file with its declarations: `docs/MAP.md` (generated). Clean-up in progress: `docs/CLEANUP_PLAN.md`.
+Every launcher file with its declarations: `docs/MAP.md` (generated). Gotchas and open notes: `LAUNCHER_RULES.md`.
 Read these before grepping; grep only inside the package they point to.
 
 ## Common tasks
