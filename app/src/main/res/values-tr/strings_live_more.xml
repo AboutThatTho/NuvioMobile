@@ -28,16 +28,7 @@
     <string name="live_showing_it">YAYINLIYOR</string>
     <string name="live_maybe_showing">BELKİ</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Ses erişimi reddedildi. Bunun yerine tek tek dosya seçebilirsiniz.</string>
-    <string name="music_source_loading">Yükleniyor…</string>
-    <string name="music_source_empty">Burada müzik bulunamadı.</string>
-    <string name="music_source_failed">Müzik yüklenemedi. Kaynağı kontrol edip tekrar deneyin.</string>
     <string name="music_source_no_picker">Bu TV\'de sistem dosya seçicisi yok. Bu TV\'de seçeneğini deneyin.</string>
-    <string name="music_source_new_name">Yeni bir liste adı seçin.</string>
-    <string name="music_source_checking">Sunucu kontrol ediliyor…</string>
-    <string name="music_source_disconnected">Bağlantı kesildi.</string>
-    <string name="music_source_connected">Bağlandı.</string>
-    <string name="music_source_connection_failed">Bağlantı başarısız. HTTPS adresini ve giriş bilgilerini kontrol edin.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanal</item>
         <item quantity="other">%1$d kanal</item>

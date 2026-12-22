@@ -28,16 +28,7 @@
     <string name="live_showing_it">ZENDT HET UIT</string>
     <string name="live_maybe_showing">MISSCHIEN</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Toegang tot audio geweigerd. Je kunt wel losse bestanden kiezen.</string>
-    <string name="music_source_loading">Laden…</string>
-    <string name="music_source_empty">Hier geen muziek gevonden.</string>
-    <string name="music_source_failed">Kan deze muziek niet laden. Controleer de bron en probeer het opnieuw.</string>
     <string name="music_source_no_picker">Deze tv heeft geen bestandskiezer. Probeer Op deze tv.</string>
-    <string name="music_source_new_name">Kies een nieuwe naam voor de afspeellijst.</string>
-    <string name="music_source_checking">Server controleren…</string>
-    <string name="music_source_disconnected">Verbinding verbroken.</string>
-    <string name="music_source_connected">Verbonden.</string>
-    <string name="music_source_connection_failed">Verbinding mislukt. Controleer het HTTPS-adres en de inloggegevens.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d zender</item>
         <item quantity="other">%1$d zenders</item>

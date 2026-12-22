@@ -28,16 +28,7 @@
     <string name="live_showing_it">PREDVAJA</string>
     <string name="live_maybe_showing">MORDA</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Dostop do zvoka je bil zavrnjen. Namesto tega lahko izberete posamezne datoteke.</string>
-    <string name="music_source_loading">Nalaganje…</string>
-    <string name="music_source_empty">Tu ni najdene glasbe.</string>
-    <string name="music_source_failed">Glasbe ni bilo mogoče naložiti. Preverite vir in poskusite znova.</string>
     <string name="music_source_no_picker">Ta televizor nima sistemskega izbirnika datotek. Poskusite Na tem televizorju.</string>
-    <string name="music_source_new_name">Izberite novo ime seznama.</string>
-    <string name="music_source_checking">Preverjanje strežnika…</string>
-    <string name="music_source_disconnected">Povezava prekinjena.</string>
-    <string name="music_source_connected">Povezano.</string>
-    <string name="music_source_connection_failed">Povezava ni uspela. Preverite naslov HTTPS in podatke za prijavo.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanal</item>
         <item quantity="two">%1$d kanala</item>

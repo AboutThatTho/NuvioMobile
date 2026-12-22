@@ -10,6 +10,5 @@
     <string name="media_sponsorblock_credit">Bölüm verileri: Ajay Ramachandran ve topluluk katkıcılarının SponsorBlock\'u (CC BY-NC-SA 4.0).</string>
     <string name="media_dearrow_credit">Alternatif başlıklar ve küçük resimler: Ajay Ramachandran ve topluluk katkıcılarının DeArrow\'u (CC BY-NC-SA 4.0).</string>
     <string name="media_music_font_credit">Müzik, SIL Open Font License 1.1 kapsamında Schibsted-Grotesk Project Authors\'ın Schibsted Grotesk yazı tipini kullanır.</string>
-    <string name="media_personal_library">Dosyalar</string>
     <string name="media_music_loading">Müzik açılıyor…</string>
 </resources>

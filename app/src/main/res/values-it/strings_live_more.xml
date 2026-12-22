@@ -28,16 +28,7 @@
     <string name="live_showing_it">LO TRASMETTE</string>
     <string name="live_maybe_showing">FORSE</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Accesso all\'audio negato. Puoi invece selezionare singoli file.</string>
-    <string name="music_source_loading">Caricamento…</string>
-    <string name="music_source_empty">Nessuna musica trovata qui.</string>
-    <string name="music_source_failed">Impossibile caricare questa musica. Controlla la fonte e riprova.</string>
     <string name="music_source_no_picker">Questa TV non ha il selettore file di sistema. Prova Su questa TV.</string>
-    <string name="music_source_new_name">Scegli un nuovo nome per la playlist.</string>
-    <string name="music_source_checking">Controllo del server…</string>
-    <string name="music_source_disconnected">Disconnesso.</string>
-    <string name="music_source_connected">Connesso.</string>
-    <string name="music_source_connection_failed">Connessione non riuscita. Controlla l\'indirizzo HTTPS e i dati di accesso.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d canale</item>
         <item quantity="other">%1$d canali</item>

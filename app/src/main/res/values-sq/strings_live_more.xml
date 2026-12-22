@@ -28,16 +28,7 @@
     <string name="live_showing_it">PO SHFAQET</string>
     <string name="live_maybe_showing">NDOSHTA</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Qasja në audio u refuzua. Mund të zgjedhësh skedarë veç e veç.</string>
-    <string name="music_source_loading">Po ngarkohet…</string>
-    <string name="music_source_empty">Këtu nuk u gjet muzikë.</string>
-    <string name="music_source_failed">Muzika nuk u ngarkua dot. Kontrollo burimin dhe provo sërish.</string>
     <string name="music_source_no_picker">Ky TV nuk ka përzgjedhës skedarësh. Provo “Në këtë TV”.</string>
-    <string name="music_source_new_name">Zgjidh një emër të ri për listën.</string>
-    <string name="music_source_checking">Po kontrollohet serveri…</string>
-    <string name="music_source_disconnected">U shkëput.</string>
-    <string name="music_source_connected">U lidh.</string>
-    <string name="music_source_connection_failed">Lidhja dështoi. Kontrollo adresën HTTPS dhe të dhënat e hyrjes.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanal</item>
         <item quantity="other">%1$d kanale</item>

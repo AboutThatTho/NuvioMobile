@@ -28,16 +28,7 @@
     <string name="live_showing_it">MENAYANGKAN</string>
     <string name="live_maybe_showing">MUNGKIN</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Akses audio ditolak. Anda bisa memilih file satu per satu.</string>
-    <string name="music_source_loading">Memuat…</string>
-    <string name="music_source_empty">Tidak ada musik di sini.</string>
-    <string name="music_source_failed">Musik tidak dapat dimuat. Periksa sumber dan coba lagi.</string>
     <string name="music_source_no_picker">TV ini tidak punya pemilih file. Coba Di TV ini.</string>
-    <string name="music_source_new_name">Pilih nama playlist baru.</string>
-    <string name="music_source_checking">Memeriksa server…</string>
-    <string name="music_source_disconnected">Terputus.</string>
-    <string name="music_source_connected">Tersambung.</string>
-    <string name="music_source_connection_failed">Gagal tersambung. Periksa alamat HTTPS dan detail masuk.</string>
     <plurals name="live_channel_count">
         <item quantity="other">%1$d channel</item>
     </plurals>

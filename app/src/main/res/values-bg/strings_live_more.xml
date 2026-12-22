@@ -28,16 +28,7 @@
     <string name="live_showing_it">ИЗЛЪЧВА ГО</string>
     <string name="live_maybe_showing">МОЖЕ БИ</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Достъпът до аудио беше отказан. Можете да изберете отделни файлове.</string>
-    <string name="music_source_loading">Зареждане…</string>
-    <string name="music_source_empty">Тук няма намерена музика.</string>
-    <string name="music_source_failed">Музиката не може да се зареди. Проверете източника и опитайте пак.</string>
     <string name="music_source_no_picker">Този телевизор няма системен избор на файлове. Опитайте „На този телевизор“.</string>
-    <string name="music_source_new_name">Изберете ново име на плейлиста.</string>
-    <string name="music_source_checking">Проверка на сървъра…</string>
-    <string name="music_source_disconnected">Прекъсната връзка.</string>
-    <string name="music_source_connected">Свързано.</string>
-    <string name="music_source_connection_failed">Неуспешна връзка. Проверете HTTPS адреса и данните за вход.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d канал</item>
         <item quantity="other">%1$d канала</item>

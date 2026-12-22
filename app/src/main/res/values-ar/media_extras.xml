@@ -10,6 +10,5 @@
     <string name="media_sponsorblock_credit">بيانات المقاطع من SponsorBlock لـ Ajay Ramachandran ومساهمي المجتمع (CC BY-NC-SA 4.0).</string>
     <string name="media_dearrow_credit">العناوين والصور المصغرة البديلة من DeArrow لـ Ajay Ramachandran ومساهمي المجتمع (CC BY-NC-SA 4.0).</string>
     <string name="media_music_font_credit">تستخدم الموسيقى خط Schibsted Grotesk من Schibsted-Grotesk Project Authors بموجب ترخيص SIL Open Font License 1.1.</string>
-    <string name="media_personal_library">الملفات</string>
     <string name="media_music_loading">جارٍ فتح الموسيقى…</string>
 </resources>

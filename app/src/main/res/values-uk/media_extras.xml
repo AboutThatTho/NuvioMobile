@@ -10,6 +10,5 @@
     <string name="media_sponsorblock_credit">Дані про фрагменти — SponsorBlock, автори Ajay Ramachandran та спільнота (CC BY-NC-SA 4.0).</string>
     <string name="media_dearrow_credit">Альтернативні назви й мініатюри — DeArrow, автори Ajay Ramachandran та спільнота (CC BY-NC-SA 4.0).</string>
     <string name="media_music_font_credit">Музика використовує шрифт Schibsted Grotesk авторів проєкту Schibsted-Grotesk за ліцензією SIL Open Font License 1.1.</string>
-    <string name="media_personal_library">Файли</string>
     <string name="media_music_loading">Відкривається Музика…</string>
 </resources>

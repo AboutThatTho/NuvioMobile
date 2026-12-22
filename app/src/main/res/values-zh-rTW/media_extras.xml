@@ -10,6 +10,5 @@
     <string name="media_sponsorblock_credit">片段資料來自 Ajay Ramachandran 及社群貢獻者的 SponsorBlock（CC BY-NC-SA 4.0）。</string>
     <string name="media_dearrow_credit">替代標題和縮圖來自 Ajay Ramachandran 及社群貢獻者的 DeArrow（CC BY-NC-SA 4.0）。</string>
     <string name="media_music_font_credit">音樂使用 Schibsted-Grotesk Project Authors 的 Schibsted Grotesk 字型，採用 SIL Open Font License 1.1。</string>
-    <string name="media_personal_library">檔案</string>
     <string name="media_music_loading">正在開啟音樂…</string>
 </resources>

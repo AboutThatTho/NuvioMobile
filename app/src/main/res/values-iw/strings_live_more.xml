@@ -28,16 +28,7 @@
     <string name="live_showing_it">משדר</string>
     <string name="live_maybe_showing">אולי</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">הגישה לשמע נדחתה. אפשר לבחור קבצים בודדים.</string>
-    <string name="music_source_loading">טוען…</string>
-    <string name="music_source_empty">לא נמצאה כאן מוזיקה.</string>
-    <string name="music_source_failed">לא ניתן לטעון את המוזיקה. בדקו את המקור ונסו שוב.</string>
     <string name="music_source_no_picker">לטלוויזיה הזו אין בורר קבצים. נסו ״בטלוויזיה הזו״.</string>
-    <string name="music_source_new_name">בחרו שם חדש לרשימת ההשמעה.</string>
-    <string name="music_source_checking">בודק את השרת…</string>
-    <string name="music_source_disconnected">נותק.</string>
-    <string name="music_source_connected">מחובר.</string>
-    <string name="music_source_connection_failed">החיבור נכשל. בדקו את כתובת ה-HTTPS ופרטי ההתחברות.</string>
     <plurals name="live_channel_count">
         <item quantity="one">ערוץ אחד</item>
         <item quantity="two">%1$d ערוצים</item>

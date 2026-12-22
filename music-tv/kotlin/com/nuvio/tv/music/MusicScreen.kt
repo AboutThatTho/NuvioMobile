@@ -117,8 +117,7 @@ internal fun selectMusicQueueItem(queue: List<Song>, index: Int, select: (Song, 
 @Composable
 fun MusicScreen(
     viewModel: MusicViewModel,
-    accountViewModel: YouTubeAccountViewModel,
-    onPersonalLibrary: () -> Unit
+    accountViewModel: YouTubeAccountViewModel
 ) {
     val state by viewModel.state.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
@@ -126,8 +125,8 @@ fun MusicScreen(
     val recents by MusicLibrary.recents.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val party by MusicPartyManager.state.collectAsState()
-    val homeRows by MusicHomeRows.config.collectAsState()
     val account by accountViewModel.state.collectAsState()
+    val homeRows by MusicHomeRows.config.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val videoLookup = remember(scope) { MusicVideoLookup(scope) }
@@ -526,8 +525,8 @@ fun MusicScreen(
                         localPlaylists = playlists,
                         accountPlaylists = state.accountLibrary.playlists,
                         geminiPicks = if (geminiOn.enabled) gemini.picks else GeminiMusicPicks(),
-                        homeRows = homeRows,
                         geminiGenerating = gemini.generating,
+                        homeRows = homeRows,
                         onPlayCurated = { songs, index -> play(songs, index) },
                         onPlayMix = { mix -> play(mix.tracks, 0) },
                         onOpenLocalPlaylist = { playlist ->
@@ -619,7 +618,6 @@ fun MusicScreen(
                         onPlay = { songs, index -> play(songs, index) },
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
-                        onPersonalLibrary = onPersonalLibrary,
                         onPlay = { songs, index -> play(songs, index) }
                     )
                     else -> MusicSearchScreen(

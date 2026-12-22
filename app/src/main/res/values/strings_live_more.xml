@@ -28,16 +28,7 @@
     <string name="live_showing_it">SHOWING IT</string>
     <string name="live_maybe_showing">MAYBE</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Audio access was declined. You can select individual files instead.</string>
-    <string name="music_source_loading">Loading…</string>
-    <string name="music_source_empty">No music found here.</string>
-    <string name="music_source_failed">Could not load this music. Check the source and try again.</string>
     <string name="music_source_no_picker">This TV has no system file picker. Try On this TV.</string>
-    <string name="music_source_new_name">Choose a new playlist name.</string>
-    <string name="music_source_checking">Checking server…</string>
-    <string name="music_source_disconnected">Disconnected.</string>
-    <string name="music_source_connected">Connected.</string>
-    <string name="music_source_connection_failed">Connection failed. Check the HTTPS address and sign-in details.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d channel</item>
         <item quantity="other">%1$d channels</item>

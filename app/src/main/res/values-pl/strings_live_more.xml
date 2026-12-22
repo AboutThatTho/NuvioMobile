@@ -28,16 +28,7 @@
     <string name="live_showing_it">NADAJE</string>
     <string name="live_maybe_showing">MOŻE</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Odmówiono dostępu do dźwięku. Możesz wybrać pojedyncze pliki.</string>
-    <string name="music_source_loading">Wczytywanie…</string>
-    <string name="music_source_empty">Nie znaleziono tu muzyki.</string>
-    <string name="music_source_failed">Nie udało się wczytać muzyki. Sprawdź źródło i spróbuj ponownie.</string>
     <string name="music_source_no_picker">Ten telewizor nie ma systemowego wyboru plików. Spróbuj Na tym telewizorze.</string>
-    <string name="music_source_new_name">Wybierz nową nazwę playlisty.</string>
-    <string name="music_source_checking">Sprawdzanie serwera…</string>
-    <string name="music_source_disconnected">Rozłączono.</string>
-    <string name="music_source_connected">Połączono.</string>
-    <string name="music_source_connection_failed">Nie udało się połączyć. Sprawdź adres HTTPS i dane logowania.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanał</item>
         <item quantity="few">%1$d kanały</item>

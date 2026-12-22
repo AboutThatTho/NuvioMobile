@@ -28,16 +28,7 @@
     <string name="live_showing_it">RODO</string>
     <string name="live_maybe_showing">GALBŪT</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Prieiga prie garso atmesta. Galite pasirinkti atskirus failus.</string>
-    <string name="music_source_loading">Įkeliama…</string>
-    <string name="music_source_empty">Muzikos čia nerasta.</string>
-    <string name="music_source_failed">Muzikos įkelti nepavyko. Patikrinkite šaltinį ir bandykite dar kartą.</string>
     <string name="music_source_no_picker">Šiame televizoriuje nėra failų parinkiklio. Išbandykite „Šiame televizoriuje“.</string>
-    <string name="music_source_new_name">Pasirinkite naują grojaraščio pavadinimą.</string>
-    <string name="music_source_checking">Tikrinamas serveris…</string>
-    <string name="music_source_disconnected">Atsijungta.</string>
-    <string name="music_source_connected">Prisijungta.</string>
-    <string name="music_source_connection_failed">Prisijungti nepavyko. Patikrinkite HTTPS adresą ir prisijungimo duomenis.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanalas</item>
         <item quantity="few">%1$d kanalai</item>

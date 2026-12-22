@@ -28,16 +28,7 @@
     <string name="live_showing_it">दिखा रहा है</string>
     <string name="live_maybe_showing">शायद</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">ऑडियो एक्सेस अस्वीकृत। आप इसके बजाय अलग-अलग फ़ाइलें चुन सकते हैं।</string>
-    <string name="music_source_loading">लोड हो रहा है…</string>
-    <string name="music_source_empty">यहाँ कोई संगीत नहीं मिला।</string>
-    <string name="music_source_failed">यह संगीत लोड नहीं हो सका। स्रोत जाँचें और फिर कोशिश करें।</string>
     <string name="music_source_no_picker">इस टीवी में सिस्टम फ़ाइल पिकर नहीं है। \'इस टीवी पर\' आज़माएँ।</string>
-    <string name="music_source_new_name">नया प्लेलिस्ट नाम चुनें।</string>
-    <string name="music_source_checking">सर्वर जाँचा जा रहा है…</string>
-    <string name="music_source_disconnected">डिस्कनेक्ट हो गया।</string>
-    <string name="music_source_connected">कनेक्ट हो गया।</string>
-    <string name="music_source_connection_failed">कनेक्शन विफल। HTTPS पता और साइन-इन जानकारी जाँचें।</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d चैनल</item>
         <item quantity="other">%1$d चैनल</item>

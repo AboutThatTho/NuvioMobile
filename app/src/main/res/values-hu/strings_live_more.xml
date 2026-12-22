@@ -28,16 +28,7 @@
     <string name="live_showing_it">KÖZVETÍTI</string>
     <string name="live_maybe_showing">TALÁN</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">A hanghoz való hozzáférést elutasították. Helyette egyes fájlokat választhatsz.</string>
-    <string name="music_source_loading">Betöltés…</string>
-    <string name="music_source_empty">Itt nincs zene.</string>
-    <string name="music_source_failed">A zene nem tölthető be. Ellenőrizd a forrást, és próbáld újra.</string>
     <string name="music_source_no_picker">Ezen a tévén nincs rendszerszintű fájlválasztó. Próbáld az Ezen a tévén lehetőséget.</string>
-    <string name="music_source_new_name">Válassz új nevet a lejátszási listának.</string>
-    <string name="music_source_checking">Szerver ellenőrzése…</string>
-    <string name="music_source_disconnected">Leválasztva.</string>
-    <string name="music_source_connected">Csatlakoztatva.</string>
-    <string name="music_source_connection_failed">Sikertelen csatlakozás. Ellenőrizd a HTTPS-címet és a bejelentkezési adatokat.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d csatorna</item>
         <item quantity="other">%1$d csatorna</item>

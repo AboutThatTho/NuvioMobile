@@ -28,16 +28,7 @@
     <string name="live_showing_it">ПОКАЗЫВАЕТ</string>
     <string name="live_maybe_showing">ВОЗМОЖНО</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Доступ к аудио отклонён. Можно выбрать отдельные файлы.</string>
-    <string name="music_source_loading">Загрузка…</string>
-    <string name="music_source_empty">Музыка здесь не найдена.</string>
-    <string name="music_source_failed">Не удалось загрузить музыку. Проверьте источник и повторите.</string>
     <string name="music_source_no_picker">На этом телевизоре нет системного выбора файлов. Попробуйте «На этом телевизоре».</string>
-    <string name="music_source_new_name">Выберите новое название плейлиста.</string>
-    <string name="music_source_checking">Проверка сервера…</string>
-    <string name="music_source_disconnected">Отключено.</string>
-    <string name="music_source_connected">Подключено.</string>
-    <string name="music_source_connection_failed">Не удалось подключиться. Проверьте адрес HTTPS и данные входа.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d канал</item>
         <item quantity="few">%1$d канала</item>

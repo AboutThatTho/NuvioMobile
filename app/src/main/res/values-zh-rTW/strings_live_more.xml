@@ -28,16 +28,7 @@
     <string name="live_showing_it">正在轉播</string>
     <string name="live_maybe_showing">可能</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">音訊存取遭拒。你可以改為逐一選取檔案。</string>
-    <string name="music_source_loading">載入中…</string>
-    <string name="music_source_empty">這裡找不到音樂。</string>
-    <string name="music_source_failed">無法載入此音樂。請檢查來源後再試。</string>
     <string name="music_source_no_picker">這台電視沒有系統檔案選擇器。請試試「在這台電視上」。</string>
-    <string name="music_source_new_name">請選擇新的播放清單名稱。</string>
-    <string name="music_source_checking">正在檢查伺服器…</string>
-    <string name="music_source_disconnected">已中斷連線。</string>
-    <string name="music_source_connected">已連線。</string>
-    <string name="music_source_connection_failed">連線失敗。請檢查 HTTPS 位址和登入資訊。</string>
     <plurals name="live_channel_count">
         <item quantity="other">%1$d 個頻道</item>
     </plurals>

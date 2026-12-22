@@ -28,16 +28,7 @@
     <string name="live_showing_it">VYSÍLÁ</string>
     <string name="live_maybe_showing">MOŽNÁ</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Přístup ke zvuku byl odepřen. Můžete místo toho vybrat jednotlivé soubory.</string>
-    <string name="music_source_loading">Načítání…</string>
-    <string name="music_source_empty">Žádná hudba tu není.</string>
-    <string name="music_source_failed">Hudbu se nepodařilo načíst. Zkontrolujte zdroj a zkuste to znovu.</string>
     <string name="music_source_no_picker">Tato TV nemá systémový výběr souborů. Zkuste Na této TV.</string>
-    <string name="music_source_new_name">Vyberte nový název playlistu.</string>
-    <string name="music_source_checking">Kontrola serveru…</string>
-    <string name="music_source_disconnected">Odpojeno.</string>
-    <string name="music_source_connected">Připojeno.</string>
-    <string name="music_source_connection_failed">Připojení selhalo. Zkontrolujte adresu HTTPS a přihlašovací údaje.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanál</item>
         <item quantity="few">%1$d kanály</item>

@@ -28,16 +28,7 @@
     <string name="live_showing_it">দেখাচ্ছে</string>
     <string name="live_maybe_showing">হয়তো</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">অডিও অ্যাক্সেস প্রত্যাখ্যাত। বদলে আলাদা ফাইল বেছে নিতে পারেন।</string>
-    <string name="music_source_loading">লোড হচ্ছে…</string>
-    <string name="music_source_empty">এখানে কোনো মিউজিক পাওয়া যায়নি।</string>
-    <string name="music_source_failed">মিউজিক লোড করা যায়নি। উৎস দেখে আবার চেষ্টা করুন।</string>
     <string name="music_source_no_picker">এই টিভিতে সিস্টেম ফাইল পিকার নেই। \'এই টিভিতে\' চেষ্টা করুন।</string>
-    <string name="music_source_new_name">প্লেলিস্টের নতুন নাম বেছে নিন।</string>
-    <string name="music_source_checking">সার্ভার পরীক্ষা করা হচ্ছে…</string>
-    <string name="music_source_disconnected">সংযোগ বিচ্ছিন্ন।</string>
-    <string name="music_source_connected">সংযুক্ত।</string>
-    <string name="music_source_connection_failed">সংযোগ ব্যর্থ। HTTPS ঠিকানা ও সাইন-ইন তথ্য দেখুন।</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$dটি চ্যানেল</item>
         <item quantity="other">%1$dটি চ্যানেল</item>

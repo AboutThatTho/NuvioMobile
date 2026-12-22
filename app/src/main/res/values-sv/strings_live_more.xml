@@ -28,16 +28,7 @@
     <string name="live_showing_it">VISAR DET</string>
     <string name="live_maybe_showing">KANSKE</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Ljudåtkomst nekades. Du kan välja enskilda filer i stället.</string>
-    <string name="music_source_loading">Läser in…</string>
-    <string name="music_source_empty">Ingen musik hittades här.</string>
-    <string name="music_source_failed">Kunde inte läsa in musiken. Kontrollera källan och försök igen.</string>
     <string name="music_source_no_picker">Den här tv:n saknar filväljare. Prova På den här tv:n.</string>
-    <string name="music_source_new_name">Välj ett nytt namn på spellistan.</string>
-    <string name="music_source_checking">Kontrollerar servern…</string>
-    <string name="music_source_disconnected">Frånkopplad.</string>
-    <string name="music_source_connected">Ansluten.</string>
-    <string name="music_source_connection_failed">Anslutningen misslyckades. Kontrollera HTTPS-adressen och inloggningsuppgifterna.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanal</item>
         <item quantity="other">%1$d kanaler</item>

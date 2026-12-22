@@ -28,16 +28,7 @@
     <string name="live_showing_it">ஒளிபரப்புகிறது</string>
     <string name="live_maybe_showing">ஒருவேளை</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">ஆடியோ அணுகல் மறுக்கப்பட்டது. அதற்குப் பதிலாகத் தனித்தனிக் கோப்புகளைத் தேர்ந்தெடுக்கலாம்.</string>
-    <string name="music_source_loading">ஏற்றப்படுகிறது…</string>
-    <string name="music_source_empty">இங்கே இசை எதுவும் இல்லை.</string>
-    <string name="music_source_failed">இசையை ஏற்ற முடியவில்லை. மூலத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="music_source_no_picker">இந்த டிவியில் கோப்புத் தேர்வி இல்லை. \'இந்த டிவியில்\' என்பதை முயலவும்.</string>
-    <string name="music_source_new_name">புதிய பிளேலிஸ்ட் பெயரைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="music_source_checking">சர்வர் சரிபார்க்கப்படுகிறது…</string>
-    <string name="music_source_disconnected">துண்டிக்கப்பட்டது.</string>
-    <string name="music_source_connected">இணைக்கப்பட்டது.</string>
-    <string name="music_source_connection_failed">இணைப்பு தோல்வி. HTTPS முகவரியையும் உள்நுழைவு விவரங்களையும் சரிபார்க்கவும்.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d சேனல்</item>
         <item quantity="other">%1$d சேனல்கள்</item>

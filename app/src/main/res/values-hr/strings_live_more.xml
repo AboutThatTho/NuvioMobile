@@ -28,16 +28,7 @@
     <string name="live_showing_it">PRIKAZUJE</string>
     <string name="live_maybe_showing">MOŽDA</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Pristup zvuku je odbijen. Umjesto toga možeš odabrati pojedine datoteke.</string>
-    <string name="music_source_loading">Učitavanje…</string>
-    <string name="music_source_empty">Ovdje nije pronađena glazba.</string>
-    <string name="music_source_failed">Glazbu nije moguće učitati. Provjeri izvor i pokušaj ponovno.</string>
     <string name="music_source_no_picker">Ovaj TV nema sustavski birač datoteka. Pokušaj Na ovom TV-u.</string>
-    <string name="music_source_new_name">Odaberi novi naziv popisa.</string>
-    <string name="music_source_checking">Provjera poslužitelja…</string>
-    <string name="music_source_disconnected">Odspojeno.</string>
-    <string name="music_source_connected">Povezano.</string>
-    <string name="music_source_connection_failed">Povezivanje nije uspjelo. Provjeri HTTPS adresu i podatke za prijavu.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanal</item>
         <item quantity="few">%1$d kanala</item>

@@ -28,16 +28,7 @@
     <string name="live_showing_it">VISER DET</string>
     <string name="live_maybe_showing">MÅSKE</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Adgang til lyd blev afvist. Du kan i stedet vælge enkelte filer.</string>
-    <string name="music_source_loading">Indlæser…</string>
-    <string name="music_source_empty">Ingen musik fundet her.</string>
-    <string name="music_source_failed">Kunne ikke indlæse musikken. Tjek kilden, og prøv igen.</string>
     <string name="music_source_no_picker">Dette tv har ingen filvælger. Prøv På dette tv.</string>
-    <string name="music_source_new_name">Vælg et nyt navn til playlisten.</string>
-    <string name="music_source_checking">Tjekker serveren…</string>
-    <string name="music_source_disconnected">Forbindelsen er afbrudt.</string>
-    <string name="music_source_connected">Forbundet.</string>
-    <string name="music_source_connection_failed">Forbindelsen mislykkedes. Tjek HTTPS-adressen og loginoplysningerne.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d kanal</item>
         <item quantity="other">%1$d kanaler</item>

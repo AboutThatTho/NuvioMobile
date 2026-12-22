@@ -28,16 +28,7 @@
     <string name="live_showing_it">ÜBERTRÄGT</string>
     <string name="live_maybe_showing">VIELLEICHT</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Audiozugriff wurde abgelehnt. Du kannst stattdessen einzelne Dateien auswählen.</string>
-    <string name="music_source_loading">Wird geladen…</string>
-    <string name="music_source_empty">Hier wurde keine Musik gefunden.</string>
-    <string name="music_source_failed">Die Musik konnte nicht geladen werden. Prüfe die Quelle und versuche es erneut.</string>
     <string name="music_source_no_picker">Dieser TV hat keine Dateiauswahl des Systems. Versuche „Auf diesem TV“.</string>
-    <string name="music_source_new_name">Wähle einen neuen Playlist-Namen.</string>
-    <string name="music_source_checking">Server wird geprüft…</string>
-    <string name="music_source_disconnected">Getrennt.</string>
-    <string name="music_source_connected">Verbunden.</string>
-    <string name="music_source_connection_failed">Verbindung fehlgeschlagen. Prüfe die HTTPS-Adresse und die Anmeldedaten.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d Sender</item>
         <item quantity="other">%1$d Sender</item>

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
@@ -57,7 +58,6 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun MusicLocalScreen(
-    onPersonalLibrary: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -90,6 +90,7 @@ internal fun MusicLocalScreen(
         }
     }
 
+    val chooseFiles = rememberMusicFilePicker { songs -> onPlay(songs, 0) }
     val scanFocus = remember { FocusRequester() }
 
     LazyColumn(
@@ -121,9 +122,9 @@ internal fun MusicLocalScreen(
                 },
                 actions = {
                     MusicButton(
-                        icon = Icons.Default.Usb,
-                        label = stringResource(R.string.media_personal_library),
-                        onClick = onPersonalLibrary
+                        icon = Icons.Default.FolderOpen,
+                        label = stringResource(R.string.iptv_backup_phone_choose_file),
+                        onClick = chooseFiles
                     )
                     MusicButton(
                         icon = Icons.Default.Refresh,

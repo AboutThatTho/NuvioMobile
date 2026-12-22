@@ -28,16 +28,7 @@
     <string name="live_showing_it">ÎL DIFUZEAZĂ</string>
     <string name="live_maybe_showing">POATE</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Accesul audio a fost refuzat. Poți selecta în schimb fișiere individuale.</string>
-    <string name="music_source_loading">Se încarcă…</string>
-    <string name="music_source_empty">Nu s-a găsit muzică aici.</string>
-    <string name="music_source_failed">Muzica nu a putut fi încărcată. Verifică sursa și încearcă din nou.</string>
     <string name="music_source_no_picker">Acest TV nu are selector de fișiere al sistemului. Încearcă Pe acest TV.</string>
-    <string name="music_source_new_name">Alege un nume nou pentru playlist.</string>
-    <string name="music_source_checking">Se verifică serverul…</string>
-    <string name="music_source_disconnected">Deconectat.</string>
-    <string name="music_source_connected">Conectat.</string>
-    <string name="music_source_connection_failed">Conectare eșuată. Verifică adresa HTTPS și datele de conectare.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d canal</item>
         <item quantity="few">%1$d canale</item>

@@ -28,16 +28,7 @@
     <string name="live_showing_it">تعرضه</string>
     <string name="live_maybe_showing">ربما</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">تم رفض الوصول إلى الصوت. يمكنك اختيار ملفات منفردة بدلًا من ذلك.</string>
-    <string name="music_source_loading">جارٍ التحميل…</string>
-    <string name="music_source_empty">لا توجد موسيقى هنا.</string>
-    <string name="music_source_failed">تعذر تحميل هذه الموسيقى. تحقق من المصدر وحاول مجددًا.</string>
     <string name="music_source_no_picker">لا يحتوي هذا التلفزيون على منتقي ملفات. جرّب «على هذا التلفزيون».</string>
-    <string name="music_source_new_name">اختر اسمًا جديدًا لقائمة التشغيل.</string>
-    <string name="music_source_checking">جارٍ فحص الخادم…</string>
-    <string name="music_source_disconnected">تم قطع الاتصال.</string>
-    <string name="music_source_connected">متصل.</string>
-    <string name="music_source_connection_failed">فشل الاتصال. تحقق من عنوان HTTPS وبيانات الدخول.</string>
     <plurals name="live_channel_count">
         <item quantity="zero">لا قنوات (%1$d)</item>
         <item quantity="one">قناة واحدة (%1$d)</item>

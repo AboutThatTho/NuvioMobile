@@ -10,6 +10,5 @@
     <string name="media_sponsorblock_credit">区間データはAjay Ramachandranとコミュニティ貢献者によるSponsorBlockのものです（CC BY-NC-SA 4.0）。</string>
     <string name="media_dearrow_credit">代替タイトルとサムネイルはAjay Ramachandranとコミュニティ貢献者によるDeArrowのものです（CC BY-NC-SA 4.0）。</string>
     <string name="media_music_font_credit">ミュージックはSchibsted-Grotesk Project AuthorsのSchibsted Groteskを使用しています（SIL Open Font License 1.1）。</string>
-    <string name="media_personal_library">ファイル</string>
     <string name="media_music_loading">ミュージックを開いています…</string>
 </resources>

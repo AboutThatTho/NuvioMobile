@@ -28,16 +28,7 @@
     <string name="live_showing_it">ΤΟ ΜΕΤΑΔΙΔΕΙ</string>
     <string name="live_maybe_showing">ΙΣΩΣ</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Η πρόσβαση στον ήχο απορρίφθηκε. Μπορείτε να επιλέξετε μεμονωμένα αρχεία.</string>
-    <string name="music_source_loading">Φόρτωση…</string>
-    <string name="music_source_empty">Δεν βρέθηκε μουσική εδώ.</string>
-    <string name="music_source_failed">Δεν ήταν δυνατή η φόρτωση της μουσικής. Ελέγξτε την πηγή και δοκιμάστε ξανά.</string>
     <string name="music_source_no_picker">Αυτή η τηλεόραση δεν έχει επιλογέα αρχείων. Δοκιμάστε Σε αυτή την τηλεόραση.</string>
-    <string name="music_source_new_name">Επιλέξτε νέο όνομα λίστας.</string>
-    <string name="music_source_checking">Έλεγχος διακομιστή…</string>
-    <string name="music_source_disconnected">Αποσυνδέθηκε.</string>
-    <string name="music_source_connected">Συνδέθηκε.</string>
-    <string name="music_source_connection_failed">Η σύνδεση απέτυχε. Ελέγξτε τη διεύθυνση HTTPS και τα στοιχεία σύνδεσης.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d κανάλι</item>
         <item quantity="other">%1$d κανάλια</item>

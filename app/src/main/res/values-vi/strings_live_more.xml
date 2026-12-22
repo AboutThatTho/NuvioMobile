@@ -28,16 +28,7 @@
     <string name="live_showing_it">ĐANG PHÁT</string>
     <string name="live_maybe_showing">CÓ THỂ</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">Quyền truy cập âm thanh bị từ chối. Bạn có thể chọn từng tệp.</string>
-    <string name="music_source_loading">Đang tải…</string>
-    <string name="music_source_empty">Không tìm thấy nhạc ở đây.</string>
-    <string name="music_source_failed">Không tải được nhạc này. Kiểm tra nguồn rồi thử lại.</string>
     <string name="music_source_no_picker">TV này không có trình chọn tệp hệ thống. Hãy thử Trên TV này.</string>
-    <string name="music_source_new_name">Chọn tên danh sách phát mới.</string>
-    <string name="music_source_checking">Đang kiểm tra máy chủ…</string>
-    <string name="music_source_disconnected">Đã ngắt kết nối.</string>
-    <string name="music_source_connected">Đã kết nối.</string>
-    <string name="music_source_connection_failed">Kết nối không thành công. Kiểm tra địa chỉ HTTPS và thông tin đăng nhập.</string>
     <plurals name="live_channel_count">
         <item quantity="other">%1$d kênh</item>
     </plurals>

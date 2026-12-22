@@ -28,16 +28,7 @@
     <string name="live_showing_it">A TRANSMITIR</string>
     <string name="live_maybe_showing">TALVEZ</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_declined">O acesso ao áudio foi recusado. Pode selecionar ficheiros individualmente.</string>
-    <string name="music_source_loading">A carregar…</string>
-    <string name="music_source_empty">Nenhuma música encontrada aqui.</string>
-    <string name="music_source_failed">Não foi possível carregar esta música. Verifique a fonte e tente novamente.</string>
     <string name="music_source_no_picker">Esta TV não tem seletor de ficheiros do sistema. Experimente Nesta TV.</string>
-    <string name="music_source_new_name">Escolha um novo nome para a playlist.</string>
-    <string name="music_source_checking">A verificar o servidor…</string>
-    <string name="music_source_disconnected">Desligado.</string>
-    <string name="music_source_connected">Ligado.</string>
-    <string name="music_source_connection_failed">A ligação falhou. Verifique o endereço HTTPS e os dados de acesso.</string>
     <plurals name="live_channel_count">
         <item quantity="one">%1$d canal</item>
         <item quantity="other">%1$d canais</item>
