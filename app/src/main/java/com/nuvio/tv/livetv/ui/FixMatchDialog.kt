@@ -35,6 +35,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -42,6 +43,8 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.data.TitleMatchFixes
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
 /**
@@ -74,20 +77,39 @@ internal fun FixMatchDialog(
     var results by remember { mutableStateOf<List<TitleMatchFixes.Candidate>>(emptyList()) }
     var searching by remember { mutableStateOf(false) }
     var searched by remember { mutableStateOf(false) }
+    // Why the last search failed, in the app's language. Null when it worked.
+    var problem by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val unavailable = stringResource(R.string.account_error_service_unavailable)
     val fieldFocus = remember { FocusRequester() }
+    val searchFocus = remember { FocusRequester() }
+    val retryFocus = remember { FocusRequester() }
     val firstResult = remember { FocusRequester() }
     val listState = rememberLazyListState()
 
     LaunchedEffect(searchTick, series) {
         val q = query.trim()
-        if (q.isEmpty()) { results = emptyList(); searched = false; return@LaunchedEffect }
+        if (q.isEmpty()) { results = emptyList(); searched = false; searching = false; problem = null; return@LaunchedEffect }
         searching = true
-        val found = runCatching { search(q, series, yearText.trim().toIntOrNull()) }.getOrDefault(emptyList())
+        val hadProblem = problem != null
+        var why: String? = null
+        val found = try {
+            search(q, series, yearText.trim().toIntOrNull())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            why = plainError(context, e, unavailable)
+            emptyList()
+        }
         results = found
+        problem = why
         searching = false
         searched = true
-        listState.scrollToItem(0)
-        if (found.isNotEmpty()) { delay(60); runCatching { firstResult.requestFocus() } }
+        // Only with results: scrolling waits for the row to be on screen.
+        if (found.isNotEmpty()) { listState.scrollToItem(0); delay(60); runCatching { firstResult.requestFocus() } }
+        else if (why != null) { delay(60); retryFocus.tryRequestFocus() }
+        // Retry is gone now, and took the focus with it.
+        else if (hadProblem) searchFocus.tryRequestFocus()
     }
 
     LiveDialog(onDismiss = onDismiss, width = 960.dp) {
@@ -120,12 +142,24 @@ internal fun FixMatchDialog(
                 }
             }
             Spacer(Modifier.width(8.dp))
-            LiveFocusRow(onClick = { searchTick++ }, verticalPadding = 8.dp) { f ->
+            LiveFocusRow(modifier = Modifier.focusRequester(searchFocus), onClick = { searchTick++ }, verticalPadding = 8.dp) { f ->
                 LiveText(stringResource(R.string.iptv_guide_search), color = focusedTextColor(f), size = LiveType.Title, weight = FontWeight.SemiBold)
             }
         }
         Spacer(Modifier.height(14.dp))
+        val failed = problem
         when {
+            // Stays up while it searches again, so Retry keeps the focus.
+            failed != null -> Column(Modifier.height(250.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                LiveText(
+                    if (searching) stringResource(R.string.iptv_fix_match_searching)
+                    else stringResource(R.string.search_error_failed) + " · " + failed,
+                    color = colors.TextSecondary, maxLines = 3
+                )
+                LiveFocusRow(modifier = Modifier.focusRequester(retryFocus), onClick = { searchTick++ }) { f ->
+                    LiveText(stringResource(R.string.action_retry), color = focusedTextColor(f))
+                }
+            }
             searching && results.isEmpty() -> LiveText(stringResource(R.string.iptv_fix_match_searching), color = colors.TextSecondary, modifier = Modifier.height(250.dp))
             results.isEmpty() && searched -> LiveText(
                 stringResource(R.string.iptv_fix_match_nothing_found_try_a_shorter_name_change_all),

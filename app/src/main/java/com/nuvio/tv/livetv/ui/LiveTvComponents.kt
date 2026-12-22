@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
 
@@ -959,7 +960,7 @@ internal fun PlayerStatusMessage(
         )
         if (!detail.isNullOrBlank()) {
             LiveText(
-                detail,
+                knownText(detail),
                 color = LiveLook.OnImage.copy(alpha = 0.8f),
                 size = if (compact) LiveType.Small else LiveType.Title,
                 maxLines = if (compact) 4 else 6,
