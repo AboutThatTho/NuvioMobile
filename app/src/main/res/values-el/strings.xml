@@ -443,7 +443,7 @@
   <string name="settings_account">Λογαριασμός</string>
   <string name="settings_profiles">Προφίλ</string>
   <string name="settings_layout">Διάταξη</string>
-  <string name="settings_integration">Ενσωματώσεις</string>
+  <string name="settings_integration">Ενσωματώσεις &amp; Παρακολούθηση</string>
   <string name="settings_playback">Αναπαραγωγή</string>
   <string name="settings_advanced">Για προχωρημένους</string>
   <string name="settings_advanced_subtitle">Εκτέλεση διαγνωστικών ταχύτητας δικτύου</string>
@@ -544,14 +544,12 @@
   <string name="advanced_remember_last_profile_subtitle">Απομνημόνευση του τελευταίου επιλεγμένου προφίλ κατά την εκκίνηση</string>
   <string name="confirm_exit_toast">Πατήστε ξανά πίσω για έξοδο</string>
   <string name="settings_debug">Αποσφαλμάτωση</string>
-  <string name="settings_account_section_subtitle">Κατάσταση λογαριασμού και συγχρονισμού</string>
   <string name="account_stat_addons">πρόσθετα</string>
   <string name="account_stat_plugins">πρόσθετα</string>
   <string name="account_stat_library">βιβλιοθήκη</string>
   <string name="account_stat_progress">πρόοδος</string>
   <string name="account_stat_watched">προβληθέντα</string>
   <string name="settings_integrations_section">Ενσωματώσεις</string>
-  <string name="settings_integrations_section_subtitle">Διαχειριστείτε τις διαθέσιμες ενσωματώσεις</string>
   <string name="settings_tmdb_subtitle">Έλεγχοι εμπλουτισμού μεταδεδομένων</string>
   <string name="settings_mdblist_subtitle">Εξωτερικοί πάροχοι βαθμολογιών</string>
   <string name="settings_animeskip_subtitle">Χρονοσημάνσεις παράλειψης εισαγωγής/επιλόγου anime</string>
@@ -906,7 +904,6 @@
   <string name="layout_section_content">Περιεχόμενο αρχικής οθόνης</string>
   <string name="layout_section_content_desc">Έλεγχος τι εμφανίζεται στην αρχική οθόνη και στην αναζήτηση.</string>
   <string name="layout_section_sidebar">Πλευρική μπάρα &amp; πλοήγηση</string>
-  <string name="layout_section_sidebar_desc">Στυλ πλευρικής μπάρας και πού εμφανίζεται η Ανακάλυψη.</string>
   <string name="layout_section_card_depth_desc">Φωτισμός άκρων και λάμψη στις κάρτες εικόνων.</string>
   <string name="layout_section_custom_poster_desc">Χρήση εικόνων από εξωτερική υπηρεσία αφισών.</string>
   <string name="layout_collapse_sidebar">Σύμπτυξη πλευρικής μπάρας</string>
@@ -1441,8 +1438,6 @@
   <string name="debug_generate_library_button">Δημιουργία</string>
   <string name="debug_generating_library">Δημιουργία…</string>
   <!-- ProfileSettingsContent -->
-  <string name="profile_title">Προφίλ</string>
-  <string name="profile_subtitle">Διαχείριση προφίλ χρηστών για αυτόν τον λογαριασμό</string>
   <string name="profile_manage_button">Διαχείριση προφίλ</string>
   <string name="profile_manage_title">Διαχείριση προφίλ</string>
   <string name="profile_manage_subtitle">Επιλέξτε προφίλ για επεξεργασία, εναλλαγή ή δημιουργία νέου</string>
@@ -2147,18 +2142,6 @@
   <string name="ratings_load_error">Δεν ήταν δυνατή η φόρτωση βαθμολογιών επεισοδίου.</string>
   <string name="ratings_season_summary">Σεζόν %1$d - %2$d επεισόδια</string>
   <!-- SearchDiscoverSection -->
-  <string name="discover_title">Ανακάλυψη</string>
-  <string name="discover_load_more">Φόρτωση περισσότερων</string>
-  <string name="discover_loading">Φόρτωση…</string>
-  <string name="discover_filter_type">Τύπος</string>
-  <string name="discover_filter_catalog">Κατάλογος</string>
-  <string name="discover_filter_genre">Είδος</string>
-  <string name="discover_select_catalog">Επιλογή</string>
-  <string name="discover_genre_default">Προεπιλογή</string>
-  <string name="discover_empty_no_catalog_title">Επιλέξτε κατάλογο</string>
-  <string name="discover_empty_no_catalog_subtitle">Επιλέξτε κατάλογο Ανακάλυψης για περιήγηση</string>
-  <string name="discover_empty_no_content_title">Δεν βρέθηκε περιεχόμενο</string>
-  <string name="discover_empty_no_content_subtitle">Δοκιμάστε διαφορετικό είδος ή κατάλογο</string>
   <!-- AddonManagerScreen -->
   <string name="addon_confirm_total_addons">Σύνολο πρόσθετων: %1$d</string>
   <string name="addon_confirm_total_catalogs">Σύνολο καταλόγων: %1$d</string>
@@ -2217,8 +2200,6 @@
   <!-- Search -->
   <string name="search_no_results_title">Δεν υπάρχουν αποτελέσματα</string>
   <string name="search_no_results_subtitle">Δοκιμάστε αναζήτηση με διαφορετικές λέξεις-κλειδιά</string>
-  <string name="discover_disabled_title">Η Ανακάλυψη είναι απενεργοποιημένη</string>
-  <string name="discover_disabled_subtitle">Ενεργοποιήστε την Ανακάλυψη στις ρυθμίσεις διάταξης</string>
   <!-- Library -->
   <string name="library_list_create_dialog_title">Δημιουργία λίστας</string>
   <string name="library_list_edit_dialog_title">Επεξεργασία λίστας</string>
@@ -3072,7 +3053,7 @@
   <string name="diag_section_outcome">Έκβαση</string>
   <string name="web_debrid_intro_title">Προσαρμογή ροών Debrid</string>
   <string name="action_switch">Εναλλαγή</string>
-  <string name="settings_content_discovery">Περιεχόμενο &amp; Ανακάλυψη</string>
+  <string name="settings_content_discovery">Περιεχόμενο &amp; Πρόσθετα</string>
   <string name="web_debrid_max_size_gb">Μέγιστο μέγεθος (GB)</string>
   <string name="stream_test_error_prefix">Σφάλμα: %1$s</string>
   <string name="web_debrid_status_load_error">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Debrid</string>
@@ -3100,7 +3081,6 @@
   <string name="web_debrid_description_template">Πρότυπο περιγραφής</string>
   <string name="settings_content_discovery_addons_list_subtitle">Εγκατάσταση, αφαίρεση και αναδιάταξη των πρόσθετων σας</string>
   <string name="settings_content_discovery_section_sources">Πηγές</string>
-  <string name="settings_content_discovery_section_home">Αρχική</string>
   <string name="settings_content_discovery_plugins_subtitle">Διαχείριση αποθετηρίων και παρόχων ροών</string>
   <string name="diag_section_source_hardware">Πηγή &amp; Υλικό</string>
   <string name="stream_test_label_baseline">Τυπική μονή σύνδεση (βάση αναφοράς)</string>

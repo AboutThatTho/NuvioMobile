@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Προφίλ &amp; Συγχρονισμός</string>
+    <string name="settings_sharing_title">Λογαριασμός &amp; Προφίλ</string>
     <string name="sharing_subtitle">Επιλέξτε ποια προφίλ χρησιμοποιούν κάθε ρύθμιση και ποιες ρυθμίσεις μεταφέρονται στις άλλες συσκευές σας.</string>
     <string name="sharing_copy_subtitle">Αντιγράψτε τις επιλεγμένες ρυθμίσεις σε άλλα προφίλ μία φορά. Τις ελέγχετε πριν αλλάξει οτιδήποτε.</string>
     <string name="sharing_back">Πίσω</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Επιλέξτε μεμονωμένες ρυθμίσεις</string>
     <string name="sharing_part_whole">Συγχρονισμός όλων αυτών</string>
     <string name="sharing_choose_what_syncs">Επιλέξτε τι συγχρονίζεται</string>
-    <string name="sharing_choose_what_syncs_summary">Ανοίγει τα Προφίλ &amp; Συγχρονισμός, όπου μπορείτε επίσης να επιλέξετε μεμονωμένες ρυθμίσεις.</string>
+    <string name="sharing_choose_what_syncs_summary">Ανοίγει τα Λογαριασμός &amp; Προφίλ, όπου μπορείτε επίσης να επιλέξετε μεμονωμένες ρυθμίσεις.</string>
     <string name="sharing_choose_settings">Επιλέξτε ρυθμίσεις…</string>
-    <string name="sharing_choose_settings_summary">Αντιγράψτε μόνο μερικές ρυθμίσεις, στις Ρυθμίσεις › Προφίλ &amp; Συγχρονισμός.</string>
+    <string name="sharing_choose_settings_summary">Αντιγράψτε μόνο μερικές ρυθμίσεις, στις Ρυθμίσεις › Λογαριασμός &amp; Προφίλ.</string>
     <string name="sharing_err_main_profile_change">Ανοίξτε το κύριο προφίλ για να αλλάξετε άλλα προφίλ.</string>
     <string name="sharing_err_profile_removed">Αυτό το προφίλ αφαιρέθηκε.</string>
     <string name="sharing_err_not_saved">Οι ρυθμίσεις δεν μπόρεσαν να αποθηκευτούν.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Επόμενο από το πιο μακρινό επεισόδιο (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Πηγή βαθμολογίας</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Κατάλογος ανακάλυψης</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Εμφάνιση σχολίων στις σελίδες λεπτομερειών</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Εμφάνιση μη προβληθέντων επεισοδίων στο Επόμενο (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Προτίμηση ID anime Simkl</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Εμφάνιση υποτίτλων</string>
     <string name="live_sync_shortcut_off">Ο συγχρονισμός είναι ανενεργός</string>
     <string name="live_sync_shortcut_on">Ο συγχρονισμός είναι ενεργός</string>
-    <string name="live_sync_shortcut_opens">Ανοίγει Ρυθμίσεις › Προφίλ &amp; Συγχρονισμός</string>
+    <string name="live_sync_shortcut_opens">Ανοίγει Ρυθμίσεις › Λογαριασμός &amp; Προφίλ</string>
     <string name="live_sync_shortcut_title">Συγχρονισμός και αντίγραφα ασφαλείας</string>
     <string name="sharing_copy_choose_label">Ρυθμίσεις για αντιγραφή</string>
     <string name="sharing_drive_disconnect">Διακοπή χρήσης του Google Drive</string>

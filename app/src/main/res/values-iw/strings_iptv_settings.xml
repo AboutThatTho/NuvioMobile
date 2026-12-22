@@ -900,7 +900,6 @@
     <string name="iptv_panel_no_channels">עדיין אין כאן ערוצים</string>
     <string name="iptv_panel_watching">צופים ב</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"תפריט ותכונות\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"מה יש באפליקציה, הסדר שלה בתפריט הצד, והדף שהיא פותחת בו. דף שכבוי כבוי בכל מקום.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"המשך צפייה, כרטיסי פרקים חדשים והשורות שלכם. כדי להסיר את דף הבית מהתפריט, פתחו קודם את האפליקציה בדף אחר (למעלה).\"</string>
     <string name="iptv_settings_home_subtitle">\"המשך צפייה, כרטיסי פרקים חדשים והשורות שלכם. כבוי: דף הבית יוצא מהתפריט, וכל דבר שהיה חוזר לדף הבית עובר לדף שהאפליקציה נפתחת בו.\"</string>

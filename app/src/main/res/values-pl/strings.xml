@@ -143,17 +143,15 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Układ</string>
-    <string name="settings_integration">Integracje</string>
+    <string name="settings_integration">Integracje &amp; Śledzenie</string>
     <string name="settings_playback">Odtwarzanie</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Status konta i synchronizacji</string>
     <string name="account_stat_addons">dodatki</string>
     <string name="account_stat_plugins">wtyczki</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">postęp</string>
     <string name="account_stat_watched">obejrzane</string>
     <string name="settings_integrations_section">Integracje</string>
-    <string name="settings_integrations_section_subtitle">Zarządzaj dostępnymi integracjami</string>
     <string name="settings_tmdb_subtitle">Kontrolki wzbogacania metadanych</string>
     <string name="settings_mdblist_subtitle">Zewnętrzni dostawcy ocen</string>
     <string name="settings_debrid_subtitle">Eksperymentalne źródła z kont chmurowych</string>
@@ -486,7 +484,6 @@
     <string name="layout_trailer_continue_in_details">Kontynuuj zwiastun w szczegółach</string>
     <string name="layout_trailer_continue_in_details_sub">Zwiastun gra dalej po otwarciu strony szczegółów.</string>
     <string name="layout_section_sidebar">Pasek boczny i nawigacja</string>
-    <string name="layout_section_sidebar_desc">Styl paska bocznego i lokalizacja sekcji Odkrywaj.</string>
     <string name="layout_section_card_depth_desc">Efekt krawędzi światła i połysku na kartach obrazów.</string>
     <string name="layout_section_custom_poster_desc">Używaj grafik z zewnętrznej usługi plakatów.</string>
     <string name="layout_section_card_style">Karta plakatu</string>
@@ -691,8 +688,6 @@
     <string name="debug_dismiss">Zamknij</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profile</string>
-    <string name="profile_subtitle">Zarządzaj profilami użytkowników dla tego konta</string>
     <string name="profile_edit_label">Edytuj</string>
     <string name="profile_create_title">Utwórz profil</string>
     <string name="profile_name_placeholder">Nazwa profilu</string>
@@ -1089,18 +1084,6 @@
     <string name="ratings_season_summary">Sezon %1$d - %2$d odcinkow</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Odkrywaj</string>
-    <string name="discover_load_more">Zaladuj wiecej</string>
-    <string name="discover_loading">Ladowanie...</string>
-    <string name="discover_filter_type">Typ</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Gatunek</string>
-    <string name="discover_select_catalog">Wybierz</string>
-    <string name="discover_genre_default">Domyślny</string>
-    <string name="discover_empty_no_catalog_title">Wybierz katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Wybierz katalog odkrywania, aby przeglądać</string>
-    <string name="discover_empty_no_content_title">Brak treści</string>
-    <string name="discover_empty_no_content_subtitle">Spróbuj innego gatunku lub katalogu</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Lacznie dodatkow: %1$d</string>
@@ -1422,8 +1405,6 @@
     <string name="debug_generate_description">Element wygenerowany przez debug %1$s nr %2$d</string>
     <string name="debug_generate_result_failed">Błąd: %1$s</string>
 
-    <string name="discover_disabled_title">Odkrywaj jest wyłączone</string>
-    <string name="discover_disabled_subtitle">Włącz Odkrywaj w wyszukiwarce w ustawieniach</string>
 
     <string name="error_network_required">Połącz się z Wi-Fi lub Ethernet, aby użyć tej funkcji</string>
     <string name="error_server_ports_unavailable">Nie można uruchomić serwera. Wszystkie porty są zajęte.</string>
@@ -2813,11 +2794,10 @@
     <string name="collections_editor_tmdb_collection_fallback">Kolekcja TMDB %1$d</string>
 
     <!-- Content & Discovery -->
-    <string name="settings_content_discovery">Treści i odkrywanie</string>
+    <string name="settings_content_discovery">Treści &amp; Dodatki</string>
     <string name="settings_content_discovery_subtitle">Dodatki, wtyczki, katalogi i źródła odkrywania</string>
     <string name="settings_content_discovery_addons_list_subtitle">Instaluj, usuwaj i ustawiaj kolejność dodatków</string>
     <string name="settings_content_discovery_section_sources">Źródła</string>
-    <string name="settings_content_discovery_section_home">Ekran główny</string>
     <string name="settings_content_discovery_plugins_subtitle">Zarządzaj repozytoriami i dostawcami strumieni</string>
 
     <!-- DV7 Diagnostics -->

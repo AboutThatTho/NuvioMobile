@@ -1,0 +1,218 @@
+package com.nuvio.tv.ui.screens.home
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.ScoutFeature
+import com.nuvio.tv.domain.model.ScoutRating
+import com.nuvio.tv.domain.model.ScoutTitle
+import com.nuvio.tv.ui.scout.ScoutRatingIcon
+import com.nuvio.tv.ui.scout.ScoutRatingViewModel
+import com.nuvio.tv.ui.scout.labelRes
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.rememberRawSvgPainter
+
+private val BUTTON_HEIGHT = 32.dp
+
+/** The hero's buttons, left to right. */
+internal enum class HeroButton { PLAY, LIBRARY, RATE }
+
+/** What the round buttons beside Play do for a title. */
+internal class HeroTitleActions(
+    val inLibrary: (MetaPreview) -> Boolean,
+    val onToggleLibrary: (MetaPreview) -> Unit,
+    /** Null while rating is turned off: no Rate button. */
+    val rating: ((MetaPreview) -> ScoutRating?)?,
+    val onRate: (MetaPreview, ScoutRating?) -> Unit,
+    /** The title came on show: look up its library state and the id its rating is kept under. */
+    val onShown: suspend (MetaPreview) -> Unit
+)
+
+/** Library and rating for the hero's titles, the same ones a poster's long-press menu uses. */
+@Composable
+internal fun rememberHeroTitleActions(
+    viewModel: HomeViewModel,
+    uiState: HomeUiState,
+    ratings: ScoutRatingViewModel = hiltViewModel()
+): HeroTitleActions {
+    val profile by ratings.profile.collectAsStateWithLifecycle()
+    // The id a title's rating is kept under, which can differ from the catalog's.
+    val saved = remember { mutableStateMapOf<String, ScoutTitle>() }
+    val membership = uiState.posterLibraryMembership
+    return remember(viewModel, ratings, profile, membership) {
+        HeroTitleActions(
+            inLibrary = { membership[homeItemStatusKey(it.id, it.apiType)] == true },
+            onToggleLibrary = { viewModel.togglePosterLibrary(it, it.sourceAddonBaseUrl) },
+            rating = if (!ScoutFeature.available || !profile.settings.ratingsEnabled) null
+            else ({ item -> saved[item.id]?.let { profile.rating(it.id) } ?: profile.rating(item.id) }),
+            onRate = { item, rating ->
+                val title = saved[item.id] ?: item.toScoutTitle()
+                ratings.setRatingMerging(title, setOf(item.id) - title.id, rating)
+            },
+            onShown = { item ->
+                viewModel.refreshPosterLibraryStatus(item)
+                if (item.id !in saved) saved[item.id] = ratings.savedTitle(item.toScoutTitle(), item.sourceAddonBaseUrl)
+            }
+        )
+    }
+}
+
+private fun MetaPreview.toScoutTitle() = ScoutTitle(id, apiType, name, poster)
+
+/**
+ * Which hero button is highlighted. The hero itself holds the focus, so this is what Left and Right move: along the
+ * buttons, then (Right) on to the next title or (Left) out to the side menu.
+ */
+internal class HeroButtons {
+    var selected by mutableStateOf(HeroButton.PLAY)
+        private set
+
+    /** The rating highlighted while the three choices are open; null while they are closed. */
+    var choice by mutableStateOf<ScoutRating?>(null)
+        private set
+
+    fun reset() {
+        selected = HeroButton.PLAY
+        choice = null
+    }
+
+    fun openChoices(current: ScoutRating?) { choice = current ?: ScoutRating.LIKE }
+
+    fun closeChoices() { choice = null }
+
+    /** Moves the highlight one step along [shown] (or the open choices). False at the end of the buttons. */
+    fun move(forward: Boolean, shown: List<HeroButton>): Boolean {
+        val step = if (forward) 1 else -1
+        choice?.let {
+            choice = ScoutRating.entries.getOrNull(it.ordinal + step) ?: it
+            return true
+        }
+        selected = shown.getOrNull(shown.indexOf(selected) + step) ?: return false
+        return true
+    }
+}
+
+/** Play, then a round Add to Library and a round Rate, which opens its three choices in place. */
+@Composable
+internal fun HeroLandingButtons(
+    buttons: HeroButtons,
+    shown: List<HeroButton>,
+    focused: Boolean,
+    inLibrary: Boolean,
+    rating: ScoutRating?
+) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        shown.forEach { button ->
+            val highlighted = focused && buttons.selected == button && buttons.choice == null
+            when (button) {
+                HeroButton.PLAY -> HeroPill(highlighted) {
+                    Image(
+                        painter = rememberRawSvgPainter(rawIconRes = R.raw.ic_player_play),
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(LocalContentColor.current),
+                        modifier = Modifier.size(14.dp)
+                    )
+                    HeroPillLabel(stringResource(R.string.hero_play))
+                }
+                HeroButton.LIBRARY -> HeroCircle(
+                    highlighted,
+                    stringResource(if (inLibrary) R.string.hero_remove_from_library else R.string.hero_add_to_library)
+                ) { Icon(if (inLibrary) Icons.Default.Check else Icons.Default.Add, null, Modifier.size(18.dp)) }
+                HeroButton.RATE -> if (buttons.choice == null) {
+                    HeroCircle(highlighted, stringResource(rating?.labelRes() ?: R.string.scout_rate), marked = rating != null) {
+                        ScoutRatingIcon(rating, 15.dp)
+                    }
+                } else ScoutRating.entries.forEach { choice ->
+                    HeroPill(focused && buttons.choice == choice, marked = rating == choice) {
+                        ScoutRatingIcon(choice, 14.dp)
+                        HeroPillLabel(stringResource(choice.labelRes()))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroPillLabel(text: String) =
+    Text(text = text, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
+
+@Composable
+private fun HeroCircle(highlighted: Boolean, description: String, marked: Boolean = false, content: @Composable RowScope.() -> Unit) =
+    HeroPill(highlighted, Modifier.semantics { contentDescription = description }, marked, PaddingValues(), content)
+
+/**
+ * Looks like a button; the hero itself takes the focus and the OK press, so this only shows it: solid and ringed while
+ * highlighted, glass otherwise. [marked]: the rating already given, in the accent colour.
+ */
+@Composable
+private fun HeroPill(
+    highlighted: Boolean,
+    modifier: Modifier = Modifier,
+    marked: Boolean = false,
+    padding: PaddingValues = PaddingValues(start = 14.dp, end = 18.dp),
+    content: @Composable RowScope.() -> Unit
+) {
+    val fill by animateColorAsState(
+        NuvioTheme.colors.TextPrimary.copy(alpha = if (highlighted) 1f else 0.16f),
+        label = "heroLandingButton" // theme-check: ok: animation debug label, not shown
+    )
+    Row(
+        modifier = modifier
+            .height(BUTTON_HEIGHT)
+            .widthIn(min = BUTTON_HEIGHT)
+            .clip(CircleShape)
+            .background(fill)
+            .border(if (highlighted) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
+            .padding(padding),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally)
+    ) {
+        CompositionLocalProvider(
+            LocalContentColor provides when {
+                highlighted -> NuvioTheme.colors.Background
+                marked -> NuvioTheme.colors.Secondary
+                else -> NuvioTheme.colors.TextPrimary
+            }
+        ) { content() }
+    }
+}

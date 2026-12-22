@@ -4,7 +4,7 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 
 /**
- * "Leave Remote Buttons to the TV" (Settings → Launcher → Troubleshooting), off unless turned on.
+ * "Leave Remote Buttons to the TV" (Settings → Launcher → Advanced Launcher Options), off unless turned on.
  *
  * To see remote buttons the Home button override has Android route every key through it (it can't ask for Home
  * alone). Some TVs (Hisense Google TV) then lose the held-down repeats of their volume buttons, and the app can't put

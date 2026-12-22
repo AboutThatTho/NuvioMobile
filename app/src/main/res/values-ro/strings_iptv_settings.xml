@@ -895,7 +895,6 @@
     <string name="iptv_panel_no_channels">Niciun canal aici încă</string>
     <string name="iptv_panel_watching">VIZIONARE</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">„Meniu și funcții”</string>
     <string name="iptv_settings_menu_and_features_subtitle">„Ce este în aplicație, ordinea în meniul lateral și pagina pe care se deschide. O pagină dezactivată este dezactivată peste tot.”</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">„Continuă vizionarea, carduri cu episoade noi și rândurile tale. Pentru a scoate Acasă din meniu, deschide mai întâi aplicația pe altă pagină (mai sus).”</string>
     <string name="iptv_settings_home_subtitle">„Continuă vizionarea, carduri cu episoade noi și rândurile tale. Dezactivat: Acasă iese din meniu, iar orice ar duce înapoi la Acasă duce la pagina pe care se deschide aplicația.”</string>

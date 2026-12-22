@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profilet &amp; Sinkronizimi</string>
+    <string name="settings_sharing_title">Llogaria &amp; Profilet</string>
     <string name="sharing_subtitle">Zgjidh cilët profile përdorin çdo cilësim dhe cilat cilësime shkojnë te pajisjet e tua të tjera.</string>
     <string name="sharing_copy_subtitle">Kopjo cilësimet e zgjedhura te profilet e tjerë një herë. I kontrollon para se të ndryshojë diçka.</string>
     <string name="sharing_back">Kthehu</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Zgjidh cilësime të veçanta</string>
     <string name="sharing_part_whole">Sinkronizo të gjitha këto</string>
     <string name="sharing_choose_what_syncs">Zgjidh çfarë sinkronizohet</string>
-    <string name="sharing_choose_what_syncs_summary">Hap Profilet &amp; Sinkronizimi, ku mund të zgjedhësh edhe cilësime të veçanta.</string>
+    <string name="sharing_choose_what_syncs_summary">Hap Llogaria &amp; Profilet, ku mund të zgjedhësh edhe cilësime të veçanta.</string>
     <string name="sharing_choose_settings">Zgjidh cilësimet…</string>
-    <string name="sharing_choose_settings_summary">Kopjo vetëm disa cilësime, te Cilësimet › Profilet &amp; Sinkronizimi.</string>
+    <string name="sharing_choose_settings_summary">Kopjo vetëm disa cilësime, te Cilësimet › Llogaria &amp; Profilet.</string>
     <string name="sharing_err_main_profile_change">Hap profilin kryesor për të ndryshuar profilet e tjerë.</string>
     <string name="sharing_err_profile_removed">Ky profil u hoq.</string>
     <string name="sharing_err_not_saved">Cilësimet nuk mundën të ruhen.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Më tej nga episodi më i largët (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Burimi i vlerësimit</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalogu Zbulo</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Shfaq komentet në faqet e detajeve</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Shfaq episodet e patransmetuara te Më tej (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferenca e ID-së së animeve në Simkl</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Pamja e titrave</string>
     <string name="live_sync_shortcut_off">Sinkronizimi është joaktiv</string>
     <string name="live_sync_shortcut_on">Sinkronizimi është aktiv</string>
-    <string name="live_sync_shortcut_opens">Hap Cilësimet › Profilet &amp; Sinkronizimi</string>
+    <string name="live_sync_shortcut_opens">Hap Cilësimet › Llogaria &amp; Profilet</string>
     <string name="live_sync_shortcut_title">Sinkronizimi dhe kopjet rezervë</string>
     <string name="sharing_copy_choose_label">Cilësimet për t\'u kopjuar</string>
     <string name="sharing_drive_disconnect">Ndalo përdorimin e Google Drive</string>

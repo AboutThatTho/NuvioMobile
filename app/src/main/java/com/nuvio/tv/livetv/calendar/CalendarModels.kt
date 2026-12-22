@@ -319,7 +319,7 @@ data class CalendarShowInfo(
     val upcoming: Map<Pair<Int, Int>, Long> = emptyMap()
 )
 
-/** The side menu's pages that can be moved or taken off (Settings → Menu & Features). */
+/** The side menu's pages that can be moved or taken off (Settings → Menu Bar). */
 object SideMenuPages {
     const val HOME = "home"
     const val SEARCH = "search"
@@ -335,18 +335,17 @@ object SideMenuPages {
     const val MUSIC = "music"
     /** Every installed app (and the Apps row on Home). */
     const val APPS = "apps"
-    const val SCOUT = "scout"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
 
     val DEFAULT_ORDER = listOf(
-        HOME, SCOUT, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC
+        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", APPS to "Apps", SCOUT to "Scout"
+        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", APPS to "Apps"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */

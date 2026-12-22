@@ -105,7 +105,7 @@ class SportsRepository @Inject constructor(
         }
     }
 
-    // Sports on/off is chosen per profile (Settings → Menu & Features): the shared settings
+    // Sports on/off is chosen per profile (Settings → Menu Bar): the shared settings
     // carry the first profile's choice, and each other profile's own choice sits on top.
     val settings: StateFlow<SportsSettings> = combine(prefs.sportsSettingsJson, prefs.sportsShowInSidebar) { json, flag ->
         SportsSettings.fromJson(json).let { if (flag == null) it else it.copy(showInSidebar = flag) }

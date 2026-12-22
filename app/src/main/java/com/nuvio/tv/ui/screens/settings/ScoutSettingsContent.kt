@@ -138,7 +138,7 @@ internal fun ScoutSettingsContent(
     ) {
         item(key = "header") {
             SettingsDetailHeader(
-                title = stringResource(R.string.scout_title),
+                title = stringResource(R.string.nav_discover),
                 subtitle = stringResource(R.string.scout_settings_subtitle)
             )
         }
@@ -168,12 +168,6 @@ internal fun ScoutSettingsContent(
                         onClick = { onOpenRoute(com.nuvio.tv.ui.navigation.Screen.ScoutWords.route) }
                     )
                 }
-                SettingsToggleRow(
-                    title = stringResource(R.string.scout_menu_visible),
-                    subtitle = stringResource(R.string.scout_menu_visible_sub),
-                    checked = settings.menuVisible,
-                    onToggle = { viewModel.updateSettings { it.copy(menuVisible = !it.menuVisible) } }
-                )
                 SettingsToggleRow(
                     title = stringResource(R.string.scout_country_setting),
                     subtitle = stringResource(R.string.scout_country_setting_sub),

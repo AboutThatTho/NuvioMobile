@@ -22,7 +22,8 @@ import androidx.compose.runtime.setValue
 
 /**
  * A OneTube video carries on when you leave it with one of the player's two buttons: Play Audio in Background (the
- * sound alone) or Picture-in-Picture (its picture too, in Nuvio's small window). Leaving any other way stops it. The
+ * sound alone) or Picture-in-Picture (its picture too, in Nuvio's small window). Leaving any other way stops it, unless
+ * Settings › Music keeps videos playing ([YouTubeSettings.keepPlayingOnBack]): a playing one then goes on as audio. The
  * video player only lives while its screen is open, so the sound is handed to Music's background player (InAppMusic),
  * at the same moment. Opening the video again starts it where the audio got to, and the audio stops once the video is
  * playing.
@@ -98,11 +99,12 @@ object OneTubeBackground {
     /** True while [song] is a OneTube video carried on as audio (Music leaves it alone then). */
     fun owns(song: Song?): Boolean = song != null && song.videoId == _videoId.value
 
-    /** The OneTube player screen has gone. Carries the video on when one of its two buttons closed it. */
+    /** The OneTube player screen has gone. Carries the video on when one of its two buttons closed it, or the setting says to. */
     fun onPlayerLeft(context: Context, last: Snapshot?) {
-        val mode = leavingAs ?: return
+        val pressed = leavingAs
         leavingAs = null
         last ?: return
+        val mode = pressed ?: if (last.playing && YouTubeSettings.keepPlayingOnBack(context)) CarryOn.AUDIO else return
         // Where the video actually stopped: its last reported position plus the time since (it was playing until
         // now), so the sound neither repeats nor skips what was just heard.
         val since = (android.os.SystemClock.elapsedRealtime() - last.atMs).coerceIn(0L, 2_000L)

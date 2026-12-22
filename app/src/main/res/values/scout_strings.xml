@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="scout_title" translatable="false">Scout</string>
     <string name="scout_rate">Rate</string>
     <string name="scout_rate_not_for_me">Not for me</string>
     <string name="scout_rate_like">I like this</string>
@@ -19,7 +18,7 @@
     <string name="scout_row_because_sub">Follows the last things you finished</string>
     <string name="scout_row_gems">Hidden Gems</string>
     <string name="scout_row_gems_sub">Well rated titles few people have seen</string>
-    <string name="scout_row_tiles">Scout Tiles</string>
+    <string name="scout_row_tiles">Discover Tiles</string>
     <string name="scout_row_tiles_sub">Surprise me, moods, decades</string>
     <string name="scout_row_mixes">Mixes</string>
     <string name="scout_row_mixes_sub">Your saved mixes and the holiday mix in season</string>
@@ -91,6 +90,4 @@
     <string name="scout_leave_out">Leave Out</string>
     <string name="scout_leave_out_sub">Genres you never want to see</string>
     <string name="scout_leave_out_none">None</string>
-    <string name="scout_menu_visible">Show Scout in the Menu</string>
-    <string name="scout_menu_visible_sub">Scout\'s Home rows keep their own switches</string>
 </resources>

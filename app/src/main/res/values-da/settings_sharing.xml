@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiler og synkronisering</string>
+    <string name="settings_sharing_title">Konto &amp; Profiler</string>
     <string name="sharing_subtitle">Vælg, hvilke profiler der bruger hver indstilling, og hvilke indstillinger der sendes til dine andre enheder.</string>
     <string name="sharing_copy_subtitle">Kopier valgte indstillinger til andre profiler én gang. Du tjekker dem, før noget ændres.</string>
     <string name="sharing_back">Tilbage</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Vælg enkelte indstillinger</string>
     <string name="sharing_part_whole">Synkroniser alle disse</string>
     <string name="sharing_choose_what_syncs">Vælg, hvad der synkroniseres</string>
-    <string name="sharing_choose_what_syncs_summary">Åbner Profiler og synkronisering, hvor du også kan vælge enkelte indstillinger.</string>
+    <string name="sharing_choose_what_syncs_summary">Åbner Konto &amp; Profiler, hvor du også kan vælge enkelte indstillinger.</string>
     <string name="sharing_choose_settings">Vælg indstillinger…</string>
-    <string name="sharing_choose_settings_summary">Kopier kun nogle indstillinger, i Indstillinger › Profiler og synkronisering.</string>
+    <string name="sharing_choose_settings_summary">Kopier kun nogle indstillinger, i Indstillinger › Konto &amp; Profiler.</string>
     <string name="sharing_err_main_profile_change">Åbn hovedprofilen for at ændre andre profiler.</string>
     <string name="sharing_err_profile_removed">Denne profil blev fjernet.</string>
     <string name="sharing_err_not_saved">Indstillingerne kunne ikke gemmes.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Næste fra længst sete afsnit (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Bedømmelseskilde</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Opdag-katalog</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Vis kommentarer på detaljesider</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Vis ikke-udgivne afsnit i Næste (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl-anime-ID-præference</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Undertekstudseende</string>
     <string name="live_sync_shortcut_off">Synkronisering er slået fra</string>
     <string name="live_sync_shortcut_on">Synkronisering er slået til</string>
-    <string name="live_sync_shortcut_opens">Åbner Indstillinger › Profiler og synkronisering</string>
+    <string name="live_sync_shortcut_opens">Åbner Indstillinger › Konto &amp; Profiler</string>
     <string name="live_sync_shortcut_title">Synkronisering &amp; sikkerhedskopier</string>
     <string name="sharing_copy_choose_label">Indstillinger, der skal kopieres</string>
     <string name="sharing_drive_disconnect">Stop med at bruge Google Drev</string>

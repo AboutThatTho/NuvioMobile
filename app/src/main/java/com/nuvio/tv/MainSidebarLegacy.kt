@@ -425,7 +425,7 @@ internal fun LegacySidebarScaffold(
                             .fillMaxSize()
                             .padding(top = 92.dp, bottom = 8.dp)
                     ) {
-                        // Shrinks a little to fit when the pages don't (Settings → Menu & Features).
+                        // Shrinks a little to fit when the pages don't (Settings → Menu Bar).
                         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
                         androidx.compose.foundation.layout.BoxWithConstraints(
                             Modifier

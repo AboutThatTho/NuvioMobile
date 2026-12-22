@@ -55,6 +55,6 @@
     <string name="library_server_title_unsupported">Turinio iš medijos serverio negalima pridėti į šią biblioteką. Norėdami jį čia išsaugoti, įjunkite serverio parinktį „Naudoti priedų metaduomenis“.</string>
     <string name="library_source_servers">Serveriai</string>
     <string name="library_servers_empty_title">Nepasirinkta bibliotekų</string>
-    <string name="library_servers_empty_message">Nustatymų skiltyje „Turinys ir atradimas“, tada „Medijos serveriai“ pasirinkite, kurias bibliotekas rodyti.</string>
+    <string name="library_servers_empty_message">Nustatymų skiltyje „Turinys &amp; Priedai“, tada „Medijos serveriai“ pasirinkite, kurias bibliotekas rodyti.</string>
     <string name="library_server_load_failed">Nepavyko įkelti: %1$s</string>
 </resources>

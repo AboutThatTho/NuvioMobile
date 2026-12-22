@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Профили и синхронизация</string>
+    <string name="settings_sharing_title">Аккаунт &amp; Профили</string>
     <string name="sharing_subtitle">Выберите, какие профили используют каждую настройку и какие настройки отправляются на ваши другие устройства.</string>
     <string name="sharing_copy_subtitle">Один раз скопируйте выбранные настройки в другие профили. Вы проверяете их, прежде чем что-то изменится.</string>
     <string name="sharing_back">Назад</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Выбрать отдельные настройки</string>
     <string name="sharing_part_whole">Синхронизировать всё это</string>
     <string name="sharing_choose_what_syncs">Выбрать, что синхронизируется</string>
-    <string name="sharing_choose_what_syncs_summary">Открывает «Профили и синхронизация», где можно выбрать и отдельные настройки.</string>
+    <string name="sharing_choose_what_syncs_summary">Открывает «Аккаунт &amp; Профили», где можно выбрать и отдельные настройки.</string>
     <string name="sharing_choose_settings">Выбрать настройки…</string>
-    <string name="sharing_choose_settings_summary">Копировать только некоторые настройки — в «Настройки › Профили и синхронизация».</string>
+    <string name="sharing_choose_settings_summary">Копировать только некоторые настройки — в «Настройки › Аккаунт &amp; Профили».</string>
     <string name="sharing_err_main_profile_change">Откройте основной профиль, чтобы изменить другие профили.</string>
     <string name="sharing_err_profile_removed">Этот профиль был удалён.</string>
     <string name="sharing_err_not_saved">Не удалось сохранить настройки.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">«Далее» от самой дальней серии (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Источник рейтингов</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Каталог «Обзор»</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Показывать комментарии на страницах сведений</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Показывать ещё не вышедшие серии в «Далее» (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Предпочтение ID аниме в Simkl</string>
@@ -701,7 +700,7 @@
     <string name="sharing_sec_subtitle_look">Вид субтитров</string>
     <string name="live_sync_shortcut_off">Синхронизация выключена</string>
     <string name="live_sync_shortcut_on">Синхронизация включена</string>
-    <string name="live_sync_shortcut_opens">Открывает Настройки › Профили и синхронизация</string>
+    <string name="live_sync_shortcut_opens">Открывает Настройки › Аккаунт &amp; Профили</string>
     <string name="live_sync_shortcut_title">Синхронизация и резервные копии</string>
     <string name="sharing_copy_choose_label">Настройки для копирования</string>
     <string name="sharing_drive_disconnect">Перестать использовать Google Диск</string>

@@ -149,7 +149,7 @@ internal fun CopyProfileSettingsDialog(
     errorMessage: String?,
     onDismiss: () -> Unit,
     onCopy: (sourceProfileId: Int, copyProviderCredentials: Boolean, copyLiveTv: Boolean, keepMatched: Boolean) -> Unit,
-    /** Opens Settings › Profiles & Sync to copy only some settings to this profile. */
+    /** Opens Settings › Account & Profiles to copy only some settings to this profile. */
     onChooseSettings: (() -> Unit)? = null
 ) {
     val sourceProfiles = remember(profiles, targetProfile.id) {

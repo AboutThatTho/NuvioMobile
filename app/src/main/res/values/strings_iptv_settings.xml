@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Not downloaded yet"</string>
     <string name="iptv_settings_updating">"Updating…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV Is Turned Off"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"The guide, its row on Home and everything else of Live TV\'s is off. It\'s switched on and off in Settings → Menu &amp; Features."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"The guide, its row on Home and everything else of Live TV\'s is off. It\'s switched on and off in Settings → Menu Bar."</string>
     <string name="iptv_settings_turn_on">"Turn On"</string>
     <string name="iptv_settings_import_from_google_drive">"Import from Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Your Google Drive backup is combined with this TV\'s setup and saved. Nothing is deleted from your Google Drive."</string>
@@ -565,7 +565,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stop syncing on this TV (your backup stays in Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Sign in to Nuvio to use it"</string>
     <string name="iptv_settings_setup_sync">"Setup Sync"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Sign in to your Nuvio account (Settings → Account) and your Live TV setup follows you to every TV you sign in on. Nothing else to set up."</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Sign in to your Nuvio account (Settings → Account &amp; Profiles) and your Live TV setup follows you to every TV you sign in on. Nothing else to set up."</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Your playlists (including their logins), guides, favorites, Sports and Calendar choices and Live TV settings are saved and kept the same on every device you sign in on. Once it\'s on, you choose what\'s included."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Save this TV\'s setup and keep every device the same"</string>
     <string name="iptv_settings_import_from_google_drive_2">"Import from Google Drive"</string>
@@ -784,7 +784,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">"Any group from any playlist, your own too"</string>
     <string name="iptv_gear_info_bar_stays_for">"Info bar stays for"</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"After changing channel or pressing OK"</string>
-    <string name="iptv_side_menu_menu_features">"Menu &amp; Features"</string>
+    <string name="iptv_side_menu_menu_features">"Menu Bar"</string>
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."</string>
     <string name="iptv_side_menu_when_the_app_starts">"When the App Starts"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts."</string>
@@ -934,14 +934,13 @@
     <string name="iptv_panel_no_channels">No channels here yet</string>
     <string name="iptv_panel_watching">WATCHING</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">"Menu &amp; Features"</string>
     <string name="iptv_settings_menu_and_features_subtitle">"What\'s in the app, its order in the side menu, and the page it opens on. A page that\'s off is off everywhere."</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">"Continue Watching, new-episode cards and your rows. To take Home off the menu, open the app on another page first (above)."</string>
     <string name="iptv_settings_home_subtitle">"Continue Watching, new-episode cards and your rows. Off: Home leaves the menu, and anything that would go back to Home goes to the page the app opens on."</string>
     <string name="iptv_settings_pick_another_page_first">"Pick another page in Open the App On first"</string>
     <string name="iptv_settings_search_subtitle">"Search movies, shows, channels and On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Your saved movies and shows"</string>
-    <string name="iptv_settings_discover_subtitle">"Browse by genre, network and more"</string>
+    <string name="iptv_settings_discover_subtitle">"Picks from your taste, Mixes, and browsing by genre. Its Home rows are switched in Settings → Discover"</string>
     <string name="iptv_settings_in_the_menu">"In the menu"</string>
     <string name="iptv_settings_inside_search">"Inside Search"</string>
     <string name="iptv_settings_off">"Off"</string>
@@ -973,7 +972,7 @@
     <string name="iptv_settings_usual_order">"Home, Discover, Search, Library, Calendar, Live TV, Sports, On Demand, Recordings"</string>
     <string name="iptv_settings_menu_order_put_back">"Menu order put back"</string>
     <string name="iptv_settings_discover_own_page">"Its own page in the side menu"</string>
-    <string name="iptv_settings_discover_search_tab">"A tab on the Search page"</string>
+    <string name="iptv_settings_discover_search_tab">"A button on the Search page"</string>
     <string name="iptv_settings_on_demand_on_description">"In the menu, in Search and in the stream list"</string>
     <string name="iptv_settings_on_demand_no_menu_description">"No page in the menu; still in Search and in the stream list"</string>
     <string name="iptv_settings_on_demand_off_description">"Nowhere: no page, no Search results, not in the stream list"</string>

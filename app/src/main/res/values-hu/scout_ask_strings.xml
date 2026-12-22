@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Opcionális. A saját AI-kulcsodat használja: Claude, OpenAI, Gemini vagy Groq</string>
     <string name="scout_question_settings_none">Nincs beállítva</string>
     <string name="scout_question_settings_on">Be</string>
-    <string name="scout_question_search_line">Kérdezd a Scoutot</string>
+    <string name="scout_question_search_line">Kérdezd a „Felfedezés”-t</string>
     <string name="scout_question_type_prompt">Írd be a kérdésed</string>
     <string name="scout_question_example_1">\"Olyan filmek, mint az Inception, de álmok nélkül\"</string>
     <string name="scout_question_example_2">\"2000 utáni sorozat nagy fordulattal\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">Az OpenRouter minden MI-funkciót futtat</string>
     <string name="scout_ai_openrouter_runs_none">Most semmit. A többi kulcsod minden MI-funkciót lefed.</string>
     <string name="scout_ai_openrouter_replace">Másik OpenRouter-kulcs használatához olvasd be ezt a telefonoddal, és illeszd be az újat.</string>
-    <string name="scout_ai_openrouter_job_scout">A Scout ajánlatai és kérdései</string>
+    <string name="scout_ai_openrouter_job_scout">A „Felfedezés” ajánlatai és kérdései</string>
     <string name="scout_ai_openrouter_job_scout_sub">Ajánlások, hangulatok és Kérdezés</string>
     <string name="scout_ai_openrouter_choice">Az Nuvio minden feladathoz kipróbált MI-t választ, és naprakészen tartja. Az OpenRouternek csak azért fizetsz, amit használsz.</string>
     <string name="scout_question_error_no_key">Előbb adj hozzá egy kulcsot.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">A választ nem sikerült beolvasni. Próbáld újra.</string>
     <string name="scout_question_error_nothing">Nem érkezett egyező cím. Próbáld meg másképp megfogalmazni.</string>
     <string name="scout_question_error_rejected">A szolgáltatás elutasította a kérést. Ellenőrizd a beállításokat a telefonos oldalon.</string>
-    <string name="scout_question_error_daily_limit">Ez a profil elérte a napi MI-korlátot. A Scout MI holnap újra működik, vagy módosítsd a korlátot: Beállítások, Scout, MI napi korlát.</string>
-    <string name="scout_web_title">Scout: kérdezés és AI-kulcs</string>
+    <string name="scout_question_error_daily_limit">Ez a profil elérte a napi MI-korlátot. A „Felfedezés” MI holnap újra működik, vagy módosítsd a korlátot: Beállítások, „Felfedezés”, MI napi korlát.</string>
+    <string name="scout_web_title">„Felfedezés”: kérdezés és AI-kulcs</string>
     <string name="scout_web_question_title">Kérdezés</string>
     <string name="scout_web_question_placeholder">Mit néznél meg szívesen?</string>
     <string name="scout_web_question_send">Kérdezés a TV-n</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Nagyon gyors, kezdetben ingyenes, pontatlanabb ajánlások</string>
     <string name="scout_ai_chatgpt_line">GPT. Használat szerint fizetős, nagyon olcsó, a legjobb ajánlások</string>
     <string name="scout_ai_claude_line">Anthropic. Használat szerint fizetős</string>
-    <string name="scout_ai_stored_lead">A Scout a saját kulcsodat használja. Titkosítva marad ezen a dobozon, és nem szinkronizálódik a fiókoddal.</string>
+    <string name="scout_ai_stored_lead">A „Felfedezés” a saját kulcsodat használja. Titkosítva marad ezen a dobozon, és nem szinkronizálódik a fiókoddal.</string>
     <string name="scout_ai_add_title">%1$s-kulcs hozzáadása vagy módosítása</string>
     <string name="scout_ai_step_1">Olvasd be a telefonoddal</string>
     <string name="scout_ai_step_2">Kövesd a linket a kulcs megszerzéséhez</string>

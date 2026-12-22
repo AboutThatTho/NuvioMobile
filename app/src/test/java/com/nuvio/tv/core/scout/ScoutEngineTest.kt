@@ -93,7 +93,8 @@ class ScoutEngineTest {
             coEvery { ageCeiling(any(), any(), any()) } returns ceiling
             every { knownAgeLevels(any()) } returns levels
         }
-        return ScoutEngine(context, tmdb, service, settings, dagger.Lazy { progress }, mockk(relaxed = true), dagger.Lazy { mockk(relaxed = true) }, store, profiles, support, picks, dagger.Lazy { mockk<ScoutMoodCheck>(relaxed = true) }, dagger.Lazy { gate }, dagger.Lazy { mockk<ScoutAiTags>(relaxed = true) })
+        return ScoutEngine(context, tmdb, service, settings, dagger.Lazy { progress }, mockk(relaxed = true), dagger.Lazy { mockk(relaxed = true) }, store, profiles, support, picks, dagger.Lazy { mockk<ScoutMoodCheck>(relaxed = true) }, dagger.Lazy { gate }, dagger.Lazy { mockk<ScoutAiTags>(relaxed = true) },
+            dagger.Lazy { mockk { every { discoverLocation } returns flowOf(discoverAt) } })
     }
 
     private fun watched(id: String, name: String, at: Long, year: String? = "2019") =
@@ -276,23 +277,25 @@ class ScoutEngineTest {
         while (pool.value?.picked?.firstOrNull()?.name != title) delay(10)
     }
 
+    private var discoverAt = com.nuvio.tv.domain.model.DiscoverLocation.IN_SEARCH
+
     private val hiddenEverywhere = ScoutSettings(
-        menuVisible = false, pickedRow = false, genreRows = false, becauseRow = false,
+        pickedRow = false, genreRows = false, becauseRow = false,
         gemsRow = false, tilesRow = false, mixesRow = false
     )
 
     @Test
-    fun `picks count as shown while the menu entry or any Scout row is on`() {
-        assertFalse(scoutPicksShown(hiddenEverywhere))
+    fun `picks count as shown while the Discover page or any Scout row is on`() {
+        assertFalse(scoutPicksShown(hiddenEverywhere, discoverOn = false))
+        assertTrue(scoutPicksShown(hiddenEverywhere, discoverOn = true))
         listOf(
-            hiddenEverywhere.copy(menuVisible = true),
             hiddenEverywhere.copy(pickedRow = true),
             hiddenEverywhere.copy(genreRows = true),
             hiddenEverywhere.copy(becauseRow = true),
             hiddenEverywhere.copy(gemsRow = true),
             hiddenEverywhere.copy(tilesRow = true),
             hiddenEverywhere.copy(mixesRow = true)
-        ).forEach { assertTrue(scoutPicksShown(it)) }
+        ).forEach { assertTrue(scoutPicksShown(it, discoverOn = false)) }
     }
 
     @Test
@@ -315,6 +318,7 @@ class ScoutEngineTest {
 
     @Test
     fun `picks are not rebuilt in the background while Scout is hidden everywhere`() = runBlocking {
+        discoverAt = com.nuvio.tv.domain.model.DiscoverLocation.OFF
         stubDiscover((1..30).map { disc(it) })
         val e = engine(emptyList(), profile = ScoutProfile(settings = hiddenEverywhere))
         val job = launch(Dispatchers.Default) { e.followProfiles(checkEveryMs = 60_000) }

@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Podąża za tym, co ostatnio ukończono</string>
     <string name="scout_row_gems">Ukryte perełki</string>
     <string name="scout_row_gems_sub">Dobrze oceniane tytuły, które widziało niewielu</string>
-    <string name="scout_row_tiles">Kafelki Scout</string>
+    <string name="scout_row_tiles">Kafelki „Odkrywaj”</string>
     <string name="scout_row_tiles_sub">Zaskocz mnie, nastroje, dekady</string>
     <string name="scout_row_mixes">Miksy</string>
     <string name="scout_row_mixes_sub">Twoje zapisane miksy i świąteczny miks w sezonie</string>
@@ -92,6 +92,4 @@
     <string name="scout_leave_out">Pomijaj</string>
     <string name="scout_leave_out_sub">Gatunki, których nigdy nie chcesz widzieć</string>
     <string name="scout_leave_out_none">Brak</string>
-    <string name="scout_menu_visible">Pokazuj Scout w menu</string>
-    <string name="scout_menu_visible_sub">Rzędy Scout na ekranie głównym mają własne przełączniki</string>
 </resources>

@@ -56,7 +56,7 @@
     <string name="library_server_title_unsupported">Não é possível adicionar títulos do seu servidor de mídia a esta biblioteca. Ative a opção Usar informações dos addons nas configurações do servidor para salvá-los aqui.</string>
     <string name="library_source_servers">Servidores</string>
     <string name="library_servers_empty_title">Nenhuma biblioteca selecionada</string>
-    <string name="library_servers_empty_message">Escolha as bibliotecas que deseja exibir em Configurações, na seção Conteúdo e Descoberta, em Servidores de mídia.</string>
+    <string name="library_servers_empty_message">Escolha as bibliotecas que deseja exibir em Configurações, na seção Conteúdo &amp; Addons, em Servidores de mídia.</string>
     <string name="library_server_load_failed">Não foi possível carregar %1$s</string>
     <string name="plex_add_description">Entre com um código em plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Vincule esta TV à sua conta Plex. Sua senha do Plex nunca é digitada aqui.</string>

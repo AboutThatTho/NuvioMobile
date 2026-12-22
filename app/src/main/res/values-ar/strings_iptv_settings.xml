@@ -903,7 +903,6 @@
     <string name="iptv_panel_no_channels">لا توجد قنوات هنا بعد</string>
     <string name="iptv_panel_watching">تشاهد</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"القائمة والميزات\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"ما في التطبيق، وترتيبه في القائمة الجانبية، والصفحة التي يفتح عليها. الصفحة المتوقفة متوقفة في كل مكان.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"متابعة المشاهدة، وبطاقات الحلقات الجديدة، وصفوفك. لإزالة الرئيسية من القائمة، افتح التطبيق على صفحة أخرى أولًا (أعلاه).\"</string>
     <string name="iptv_settings_home_subtitle">\"متابعة المشاهدة، وبطاقات الحلقات الجديدة، وصفوفك. عند الإيقاف: تغادر الرئيسية القائمة، وأي شيء كان سيعود إلى الرئيسية يذهب إلى الصفحة التي يفتح عليها التطبيق.\"</string>

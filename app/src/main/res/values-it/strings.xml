@@ -423,13 +423,12 @@
 <string name="settings_account">Account</string>
 <string name="settings_profiles">Profili</string>
 <string name="settings_layout">Aspetto</string>
-<string name="settings_content_discovery">Contenuti e scoperta</string>
+<string name="settings_content_discovery">Contenuti &amp; Addon</string>
 <string name="settings_content_discovery_subtitle">Add-on, plugin, cataloghi e sorgenti di scoperta</string>
 <string name="settings_content_discovery_addons_list_subtitle">Installa, rimuovi e ordina i tuoi addon</string>
 <string name="settings_content_discovery_section_sources">Sorgenti</string>
-<string name="settings_content_discovery_section_home">Home</string>
 <string name="settings_content_discovery_plugins_subtitle">Gestisci repository e provider di stream</string>
-<string name="settings_integration">Integrazioni</string>
+<string name="settings_integration">Integrazioni &amp; Tracciamento</string>
 <string name="settings_playback">Riproduzione</string>
 <string name="settings_tracking_title">Tracciamento</string>
 <string name="settings_tracking_description">Collega i provider di tracciamento e scegli quale gestisce la tua Libreria e Continua a guardare.</string>
@@ -575,14 +574,12 @@
 <string name="advanced_remember_last_profile_subtitle">Ricorda l\'ultimo profilo selezionato all\'avvio</string>
 <string name="confirm_exit_toast">Premi di nuovo indietro per uscire</string>
 <string name="settings_debug">Debug</string>
-<string name="settings_account_section_subtitle">Stato dell\'account e della sincronizzazione</string>
 <string name="account_stat_addons">addon</string>
 <string name="account_stat_plugins">plugin</string>
 <string name="account_stat_library">libreria</string>
 <string name="account_stat_progress">progresso</string>
 <string name="account_stat_watched">guardato</string>
 <string name="settings_integrations_section">Integrazioni</string>
-<string name="settings_integrations_section_subtitle">Gestisci le integrazioni disponibili</string>
 <string name="settings_tmdb_subtitle">Controlli per l\'arricchimento dei metadati</string>
 <string name="settings_mdblist_subtitle">Provider esterni per le valutazioni</string>
 <string name="settings_animeskip_subtitle">Salta inizio/fine Anime</string>
@@ -1299,8 +1296,6 @@
 <string name="debug_generate_library_button">Genera</string>
 <string name="debug_generating_library">Generazione in corso\u2026</string>
 
-<string name="profile_title">Profili</string>
-<string name="profile_subtitle">Gestisci i profili utente per questo account</string>
 <string name="profile_manage_button">Gestisci Profili</string>
 <string name="profile_manage_title">Gestisci Profili</string>
 <string name="profile_manage_subtitle">Seleziona un profilo da modificare o utilizzare oppure creane uno nuovo</string>
@@ -1991,18 +1986,6 @@
 <string name="ratings_season_summary">Stagione %1$d - %2$d episodi</string>
 
     <!-- SearchDiscoverSection -->
-<string name="discover_title">Scopri</string>
-<string name="discover_load_more">Carica altri</string>
-<string name="discover_loading">Caricamento\u2026</string>
-<string name="discover_filter_type">Tipo</string>
-<string name="discover_filter_catalog">Catalogo</string>
-<string name="discover_filter_genre">Genere</string>
-<string name="discover_select_catalog">Seleziona</string>
-<string name="discover_genre_default">Predefinito</string>
-<string name="discover_empty_no_catalog_title">Seleziona un catalogo</string>
-<string name="discover_empty_no_catalog_subtitle">Scegli un catalogo da sfogliare</string>
-<string name="discover_empty_no_content_title">Nessun contenuto trovato</string>
-<string name="discover_empty_no_content_subtitle">Prova un genere o un catalogo differente</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2067,8 +2050,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-<string name="discover_disabled_title">Scopri è disattivato</string>
-<string name="discover_disabled_subtitle">Abilita Scopri nelle impostazioni</string>
 
     <!-- Library -->
 
@@ -2993,7 +2974,6 @@
     <string name="autoplay_preload_next_episode">Precarica le sorgenti del prossimo episodio</string>
     <string name="autoplay_preload_next_episode_sub">Avvia la ricerca delle sorgenti in background prima che compaia il pulsante per l\'episodio successivo.</string>
     <string name="layout_section_sidebar">Barra laterale e navigazione</string>
-    <string name="layout_section_sidebar_desc">Stile della barra laterale e posizione della sezione Scopri.</string>
     <string name="layout_section_card_depth_desc">Effetti di luce sul bordo e brillantezza delle schede.</string>
     <string name="layout_section_custom_poster_desc">Usa le immagini di un servizio esterno di locandine.</string>
     <string name="layout_hide_floating_pill">Nascondi l\'indicatore di navigazione</string>

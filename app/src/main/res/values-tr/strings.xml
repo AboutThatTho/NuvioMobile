@@ -465,10 +465,10 @@
     <string name="settings_account">Hesap</string>
     <string name="settings_profiles">Profiller</string>
     <string name="settings_layout">Düzen</string>
-    <string name="settings_content_discovery">İçerik ve Keşif</string>
+    <string name="settings_content_discovery">İçerik &amp; Eklentiler</string>
     <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
     <string name="settings_content_discovery_plugins_subtitle">Depoları ve yayın sağlayıcılarını yönetin</string>
-    <string name="settings_integration">Entegrasyonlar</string>
+    <string name="settings_integration">Entegrasyonlar &amp; Takip</string>
     <string name="settings_playback">Oynatma</string>
     <string name="settings_tracking_title">Takip</string>
     <string name="settings_tracking_description">Takip servislerini bağla ve Kütüphane ile İzlemeye Devam Et için hangisinin kullanılacağını seç.</string>
@@ -619,14 +619,12 @@
     <string name="advanced_remember_last_profile_subtitle">Uygulama açılışında profil seçme ekranını atlar</string>
     <string name="confirm_exit_toast">Çıkmak için tekrar geri tuşuna basın</string>
     <string name="settings_debug">Hata Ayıklama</string>
-    <string name="settings_account_section_subtitle">Hesap ve senkronizasyon durumu</string>
     <string name="account_stat_addons">eklentiler</string>
     <string name="account_stat_plugins">uzantılar</string>
     <string name="account_stat_library">kütüphane</string>
     <string name="account_stat_progress">ilerleme</string>
     <string name="account_stat_watched">izlenen</string>
     <string name="settings_integrations_section">Entegrasyonlar</string>
-    <string name="settings_integrations_section_subtitle">Mevcut entegrasyonları yönetin</string>
     <string name="settings_tmdb_subtitle">Meta veri zenginleştirme kontrolleri</string>
     <string name="settings_mdblist_subtitle">Harici değerlendirme sağlayıcıları</string>
     <string name="settings_animeskip_subtitle">Anime jeneriklerini (intro/outro) otomatik atlama ayarları</string>
@@ -1027,7 +1025,6 @@
     <string name="layout_section_content">Ana Sayfa İçeriği</string>
     <string name="layout_section_content_desc">Ana sayfada ve aramada nelerin görüneceğini kontrol edin.</string>
     <string name="layout_section_sidebar">Kenar Çubuğu ve Gezinme</string>
-    <string name="layout_section_sidebar_desc">Kenar çubuğu stili ve Keşfet\'in nerede görüneceği.</string>
     <string name="layout_section_card_depth_desc">Görsel kartlarda kenar ışığı ve parlaklık.</string>
     <string name="layout_section_custom_poster_desc">Harici bir poster servisinden görseller kullanın.</string>
     <string name="layout_collapse_sidebar">Yan Menüyü Daralt</string>
@@ -1538,8 +1535,6 @@
     <string name="debug_generating_library">Oluşturuluyor\u2026</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profiller</string>
-    <string name="profile_subtitle">Bu hesaptaki kullanıcı profillerini yönetin</string>
     <string name="profile_manage_button">Profilleri Yönet</string>
     <string name="profile_manage_title">Profil Yönetimi</string>
     <string name="profile_manage_subtitle">Düzenlemek, değiştirmek veya yeni bir hesap oluşturmak için profillerden birini seçin</string>
@@ -2269,18 +2264,6 @@
     <string name="ratings_season_summary">Sezon %1$d | %2$d Bölüm</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Keşfet</string>
-    <string name="discover_load_more">Daha Fazla</string>
-    <string name="discover_loading">Yükleniyor...</string>
-    <string name="discover_filter_type">Tür</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Kategori</string>
-    <string name="discover_select_catalog">Seç</string>
-    <string name="discover_genre_default">Varsayılan</string>
-    <string name="discover_empty_no_catalog_title">Katalog seçin</string>
-    <string name="discover_empty_no_catalog_subtitle">Keşfetmek için bir katalog seçin</string>
-    <string name="discover_empty_no_content_title">İçerik bulunamadı</string>
-    <string name="discover_empty_no_content_subtitle">Farklı bir kategori veya katalog deneyin</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Toplam eklenti: %1$d</string>
@@ -2558,8 +2541,6 @@
     <!-- Search -->
     <string name="search_no_results_title">Sonuç yok</string>
     <string name="search_no_results_subtitle">Farklı kelimelerle aramayı deneyin</string>
-    <string name="discover_disabled_title">Keşfet kapalı</string>
-    <string name="discover_disabled_subtitle">Ayarlardan Arama Keşfet\'i açın</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Liste Oluştur</string>

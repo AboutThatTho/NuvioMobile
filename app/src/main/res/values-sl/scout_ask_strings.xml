@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Neobvezno. Uporablja vaš lasten ključ UI: Claude, OpenAI, Gemini ali Groq</string>
     <string name="scout_question_settings_none">Ni nastavljeno</string>
     <string name="scout_question_settings_on">Vklopljeno</string>
-    <string name="scout_question_search_line">Vprašaj Scout</string>
+    <string name="scout_question_search_line">Vprašaj „Odkrij“</string>
     <string name="scout_question_type_prompt">Vnesite vprašanje</string>
     <string name="scout_question_example_1">\"Filmi, kot je Inception, a brez sanjanja\"</string>
     <string name="scout_question_example_2">\"Nadaljevanka po letu 2000 z velikim preobratom\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter poganja vse funkcije AI</string>
     <string name="scout_ai_openrouter_runs_none">Trenutno nič. Vaši drugi ključi pokrivajo vse funkcije AI.</string>
     <string name="scout_ai_openrouter_replace">Če želite uporabiti drug ključ OpenRouter, to skenirajte s telefonom in prilepite novega.</string>
-    <string name="scout_ai_openrouter_job_scout">Predlogi in vprašanja Scouta</string>
+    <string name="scout_ai_openrouter_job_scout">Predlogi in vprašanja „Odkrij“</string>
     <string name="scout_ai_openrouter_job_scout_sub">Priporočila, razpoloženja in Vprašaj</string>
     <string name="scout_ai_openrouter_choice">Nuvio za vsako nalogo izbere preizkušen AI in ga posodablja. OpenRouter plačate le za to, kar uporabite.</string>
     <string name="scout_question_error_no_key">Najprej dodajte ključ.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Odgovora ni bilo mogoče prebrati. Poskusite znova.</string>
     <string name="scout_question_error_nothing">Ni bilo ustreznih naslovov. Poskusite vprašati drugače.</string>
     <string name="scout_question_error_rejected">Storitev je zahtevo zavrnila. Preverite nastavitve na strani v telefonu.</string>
-    <string name="scout_question_error_daily_limit">Ta profil je dosegel dnevno omejitev AI. AI v Scoutu spet deluje jutri, ali pa spremenite omejitev v Nastavitve, Scout, Dnevna omejitev AI.</string>
-    <string name="scout_web_title">Scout: vprašanja in ključ UI</string>
+    <string name="scout_question_error_daily_limit">Ta profil je dosegel dnevno omejitev AI. AI v „Odkrij“ spet deluje jutri, ali pa spremenite omejitev v Nastavitve, „Odkrij“, Dnevna omejitev AI.</string>
+    <string name="scout_web_title">„Odkrij“: vprašanja in ključ UI</string>
     <string name="scout_web_question_title">Vprašaj</string>
     <string name="scout_web_question_placeholder">Kaj bi radi gledali?</string>
     <string name="scout_web_question_send">Vprašaj na TV</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Zelo hiter, za začetek brezplačno, slabši predlogi</string>
     <string name="scout_ai_chatgpt_line">GPT. Plačilo po porabi, zelo poceni, najboljši predlogi</string>
     <string name="scout_ai_claude_line">Anthropic. Plačilo po porabi</string>
-    <string name="scout_ai_stored_lead">Scout uporablja vaš lasten ključ. V tej napravi ostane šifriran in se ne sinhronizira z vašim računom.</string>
+    <string name="scout_ai_stored_lead">„Odkrij“ uporablja vaš lasten ključ. V tej napravi ostane šifriran in se ne sinhronizira z vašim računom.</string>
     <string name="scout_ai_add_title">Dodajte ali spremenite ključ za %1$s</string>
     <string name="scout_ai_step_1">Skenirajte s telefonom</string>
     <string name="scout_ai_step_2">Odprite povezavo, da dobite ključ</string>

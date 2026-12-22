@@ -74,9 +74,9 @@ import kotlinx.coroutines.launch
 
 /**
  * Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
- * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it),
- * the app tiles' look, Now Playing, and, folded away,
- * the Home-button troubleshooting tools (with the launcher tools from the phone page, LauncherDeviceTools). Settings → Appearance and Menu & Features no longer carry launcher cards.
+ * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it), then
+ * folding sections: the app tiles' look, Now Playing, the Quick Settings Bar, and Advanced Launcher Options (navigation
+ * sounds, going back to the profile picker and the Home-button tools, with the phone page's, LauncherDeviceTools). Settings → Appearance and Menu Bar no longer carry launcher cards.
  */
 @Composable
 internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequester? = null) {
@@ -138,19 +138,17 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
         @Composable
-        fun Section(key: String, title: Int, description: Int, icon: ImageVector, first: Boolean = false, content: @Composable () -> Unit) {
+        fun Section(key: String, title: Int, description: Int, icon: ImageVector, content: @Composable () -> Unit) {
             val expanded = key in openSections
             SettingsCollapsibleSection(
                 title = stringResource(title),
                 description = stringResource(description),
                 icon = icon,
                 expanded = expanded,
-                onToggle = { openSections = if (expanded) openSections - key else openSections + key },
-                focusRequester = if (first) initialFocusRequester else null
+                onToggle = { openSections = if (expanded) openSections - key else openSections + key }
             ) { content() }
         }
 
-        Section("home", R.string.launcher_settings_section_home_sounds, R.string.launcher_settings_section_home_sounds_desc, Icons.Default.Home, first = true) {
         // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
         PageRow(
             label = stringResource(R.string.launcher_settings_home_button),
@@ -164,23 +162,12 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             ),
             chevron = true,
             // The whole first-run setup again, from its first screen.
-            onClick = { LauncherSetupWizardPrefs.openFromStart(context) }
+            onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
+            modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
-        PageToggle(
-            label = stringResource(R.string.launcher_settings_navigation_sounds),
-            icon = Icons.Default.VolumeUp,
-            description = stringResource(R.string.launcher_settings_navigation_sounds_desc),
-            checked = navigationSounds,
-            onToggle = { com.nuvio.tv.core.launcher.NavigationSounds.setEnabled(context, !navigationSounds) }
-        )
-        }
-
-        Section("profiles", R.string.launcher_settings_section_profiles, R.string.launcher_settings_section_profiles_desc, Icons.Default.SwitchAccount) {
-            ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
-        }
 
         Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
-        // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).
+        // Per profile, unlike hiding the row in Layout → Home Content (shared by profiles that use the main add-ons).
         PageToggle(
             label = stringResource(R.string.launcher_settings_apps_row_shown),
             icon = Icons.Default.Apps,
@@ -219,72 +206,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 onSelect = { AppNameModeStore.set(context, it) }
             )
         }
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_row_size),
-            icon = Icons.Default.PhotoSizeSelectLarge,
-            description = stringResource(R.string.launcher_settings_row_size_desc),
-            options = AppsRowSize.values().toList(),
-            selected = rowSize,
-            optionLabel = { it.label() },
-            onSelect = { AppsRowSize.set(context, it) }
-        )
-        // Landscape or portrait tiles, apart from the posters' landscape mode.
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_row_orientation),
-            icon = Icons.Default.ViewModule,
-            description = stringResource(R.string.launcher_settings_row_orientation_desc),
-            options = com.nuvio.tv.core.apps.AppsRowOrientation.values().toList(),
-            selected = rowOrientation,
-            optionLabel = {
-                stringResource(
-                    if (it.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
-                )
-            },
-            onSelect = { com.nuvio.tv.core.apps.AppsRowOrientation.set(context, it) }
-        )
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_app_background),
-            icon = Icons.Default.Wallpaper,
-            description = stringResource(
-                when (background) {
-                    AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
-                    AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
-                    AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
-                }
-            ),
-            options = AppsBackdropMode.values().toList(),
-            selected = background,
-            optionLabel = { it.label() },
-            // Only the choice changes here; the picture is picked from its own row below, when asked.
-            onSelect = { AppsRowBackdropStore.setMode(context, it) }
-        )
-        if (background == AppsBackdropMode.CUSTOM) {
-            PageRow(
-                label = stringResource(R.string.launcher_settings_wallpaper),
-                icon = Icons.Default.Image,
-                description = stringResource(R.string.launcher_settings_wallpaper_desc),
-                value = stringResource(if (wallpaper != null) R.string.launcher_settings_change else R.string.launcher_settings_choose),
-                chevron = true,
-                onClick = { showWallpaperPicker = true }
-            )
-        }
-        PageRow(
-            label = stringResource(R.string.appearance_icon_pack_row_title),
-            icon = Icons.Default.Palette,
-            description = stringResource(R.string.launcher_settings_icon_pack_desc),
-            value = packName ?: stringResource(R.string.launcher_settings_none),
-            chevron = true,
-            onClick = {
-                iconPacks.refresh()
-                showIconPackDialog = true
-            }
-        )
-
-        }
-
-        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Schedule) {
-            LauncherClockWeatherSettings()
-        }
 
         Section("playing", R.string.launcher_settings_section_now_playing, R.string.launcher_settings_section_now_playing_desc, Icons.Default.MusicNote) {
         PageToggle(
@@ -317,7 +238,19 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         )
         }
 
+        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Schedule) {
+            LauncherClockWeatherSettings()
+        }
+
         Section("troubleshooting", R.string.launcher_settings_troubleshooting, R.string.launcher_settings_troubleshooting_desc, Icons.Default.Build) {
+            PageToggle(
+                label = stringResource(R.string.launcher_settings_navigation_sounds),
+                icon = Icons.Default.VolumeUp,
+                description = stringResource(R.string.launcher_settings_navigation_sounds_desc),
+                checked = navigationSounds,
+                onToggle = { com.nuvio.tv.core.launcher.NavigationSounds.setEnabled(context, !navigationSounds) }
+            )
+            ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
             if (!roleIgnored) PageRow(
                 label = stringResource(R.string.launcher_settings_home_choice),
                 icon = Icons.Default.Home,
@@ -398,6 +331,69 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 )
             }
         }
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_row_size),
+            icon = Icons.Default.PhotoSizeSelectLarge,
+            description = stringResource(R.string.launcher_settings_row_size_desc),
+            options = AppsRowSize.values().toList(),
+            selected = rowSize,
+            optionLabel = { it.label() },
+            onSelect = { AppsRowSize.set(context, it) }
+        )
+        // Landscape or portrait tiles, apart from the posters' landscape mode.
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_row_orientation),
+            icon = Icons.Default.ViewModule,
+            description = stringResource(R.string.launcher_settings_row_orientation_desc),
+            options = com.nuvio.tv.core.apps.AppsRowOrientation.values().toList(),
+            selected = rowOrientation,
+            optionLabel = {
+                stringResource(
+                    if (it.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
+                )
+            },
+            onSelect = { com.nuvio.tv.core.apps.AppsRowOrientation.set(context, it) }
+        )
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_app_background),
+            icon = Icons.Default.Wallpaper,
+            description = stringResource(
+                when (background) {
+                    AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
+                    AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
+                    AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
+                }
+            ),
+            options = AppsBackdropMode.values().toList(),
+            selected = background,
+            optionLabel = { it.label() },
+            // Only the choice changes here; the picture is picked from its own row below, when asked.
+            onSelect = { AppsRowBackdropStore.setMode(context, it) }
+        )
+        if (background == AppsBackdropMode.CUSTOM) {
+            PageRow(
+                label = stringResource(R.string.launcher_settings_wallpaper),
+                icon = Icons.Default.Image,
+                description = stringResource(R.string.launcher_settings_wallpaper_desc),
+                value = stringResource(if (wallpaper != null) R.string.launcher_settings_change else R.string.launcher_settings_choose),
+                chevron = true,
+                onClick = { showWallpaperPicker = true }
+            )
+        }
+        PageRow(
+            label = stringResource(R.string.appearance_icon_pack_row_title),
+            icon = Icons.Default.Palette,
+            description = stringResource(R.string.launcher_settings_icon_pack_desc),
+            value = packName ?: stringResource(R.string.launcher_settings_none),
+            chevron = true,
+            onClick = {
+                iconPacks.refresh()
+                showIconPackDialog = true
+            }
+        )
+
+        }
+
         }
         }
     }

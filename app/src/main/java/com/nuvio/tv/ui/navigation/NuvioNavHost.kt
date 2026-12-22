@@ -53,7 +53,6 @@ import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.library.LibraryScreen
 import com.nuvio.tv.ui.screens.party.PartyScreen
 import com.nuvio.tv.ui.screens.plugin.PluginScreen
-import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
 import com.nuvio.tv.ui.screens.settings.AboutScreen
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsScreen
@@ -642,7 +641,6 @@ private fun PlaybackNavHost(
 
         playerDestination(navController, scoutMixNav, ::openPartyMedia)
 
-        rootComposable(Screen.Scout.route) { ScoutMenuPage(navController) }
         scoutPages(navController)
 
         rootComposable(Screen.Search.route) { backStackEntry ->
@@ -706,22 +704,7 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route, withInset = discoverIsRoot) {
-            DiscoverScreen(
-                showBuiltInHeader = !hideBuiltInHeaders,
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    val heroBackdrop = HeroBackdropState.consumeAndClear()
-                    navController.navigate(
-                        Screen.Detail.createRoute(
-                            itemId = itemId,
-                            itemType = itemType,
-                            addonBaseUrl = addonBaseUrl,
-                            heroBackdropUrl = heroBackdrop
-                        )
-                    )
-                }
-            )
-        }
+        rootComposable(Screen.Discover.route, withInset = discoverIsRoot) { ScoutMenuPage(navController) }
 
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(

@@ -8,6 +8,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.annotation.RawRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -380,6 +382,25 @@ internal fun SettingsRailButton(
         modifier
     }
     val showSelected = isSelected && !suppressSelectedVisual
+    // The highlight fades from one item to the next, as in the side menu, rather than jumping.
+    val containerColor by animateColorAsState(
+        targetValue = when {
+            isFocused -> if (zen) settingsFocusFillColor() else NuvioTheme.colors.BackgroundCard
+            zen -> Color.Transparent
+            showSelected -> NuvioTheme.colors.BackgroundCard
+            else -> NuvioTheme.colors.Background
+        },
+        label = "settingsRailContainer" // theme-check: ok
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+        label = "settingsRailContent" // theme-check: ok
+    )
+    val focusBorderAlpha by animateFloatAsState(if (isFocused && !zen) 1f else 0f, label = "settingsRailFocusBorder") // theme-check: ok
+    val selectedBorderAlpha by animateFloatAsState(
+        if (showSelected && !isFocused && !zen) 1f else 0f,
+        label = "settingsRailSelectedBorder" // theme-check: ok
+    )
 
     Card(
         onClick = onClick,
@@ -400,27 +421,10 @@ internal fun SettingsRailButton(
                 this.selected = isSelected
             },
         colors = CardDefaults.colors(
-            containerColor = when {
-                zen -> Color.Transparent
-                showSelected -> NuvioTheme.colors.BackgroundCard
-                else -> NuvioTheme.colors.Background
-            },
-            focusedContainerColor = if (zen) settingsFocusFillColor() else NuvioTheme.colors.BackgroundCard
+            containerColor = containerColor,
+            focusedContainerColor = containerColor
         ),
-        border = if (zen) {
-            CardDefaults.border(border = Border.None, focusedBorder = Border.None)
-        } else {
-            CardDefaults.border(
-                border = if (showSelected) Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
-                    shape = RoundedCornerShape(SettingsPillRadius)
-                ) else Border.None,
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(SettingsPillRadius)
-                )
-            )
-        },
+        border = CardDefaults.border(border = Border.None, focusedBorder = Border.None),
         shape = CardDefaults.shape(railShape),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
@@ -430,6 +434,18 @@ internal fun SettingsRailButton(
                 .heightIn(min = SettingsRailItemHeight),
             contentAlignment = Alignment.CenterStart
         ) {
+            if (!zen) {
+                Box(
+                    Modifier.matchParentSize()
+                        .graphicsLayer { alpha = selectedBorderAlpha }
+                        .border(NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline), railShape)
+                )
+                Box(
+                    Modifier.matchParentSize()
+                        .graphicsLayer { alpha = focusBorderAlpha }
+                        .border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), railShape)
+                )
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -460,14 +476,14 @@ internal fun SettingsRailButton(
                             modifier = Modifier.size(18.dp),
                             contentScale = ContentScale.Fit,
                             colorFilter = ColorFilter.tint(
-                                if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
+                                contentColor
                             )
                         )
                     } else if (icon != null) {
                         Icon(
                             imageVector = icon,
                             contentDescription = null,
-                            tint = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+                            tint = contentColor,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -483,7 +499,7 @@ internal fun SettingsRailButton(
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = if (isSelected || isFocused) FontWeight.SemiBold else FontWeight.Medium
                         ),
-                        color = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+                        color = contentColor,
                     )
                 }
 

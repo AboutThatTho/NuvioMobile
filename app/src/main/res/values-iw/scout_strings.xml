@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">עוקב אחרי מה שסיימת לאחרונה</string>
     <string name="scout_row_gems">פנינים נסתרות</string>
     <string name="scout_row_gems_sub">כותרים בדירוג טוב שמעטים ראו</string>
-    <string name="scout_row_tiles">משבצות Scout</string>
+    <string name="scout_row_tiles">משבצות ״גילוי״</string>
     <string name="scout_row_tiles_sub">תפתיעו אותי, מצבי רוח, עשורים</string>
     <string name="scout_row_mixes">מיקסים</string>
     <string name="scout_row_mixes_sub">המיקסים השמורים שלך ומיקס החג בעונתו</string>
@@ -91,6 +91,4 @@
     <string name="scout_leave_out">החרגה</string>
     <string name="scout_leave_out_sub">ז\'אנרים שאף פעם לא רוצים לראות</string>
     <string name="scout_leave_out_none">ללא</string>
-    <string name="scout_menu_visible">הצגת Scout בתפריט</string>
-    <string name="scout_menu_visible_sub">לשורות של Scout במסך הבית יש מתגים משלהן</string>
 </resources>

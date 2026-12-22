@@ -119,7 +119,7 @@ class CalendarRepository @Inject constructor(
     }.stateIn(scope, SharingStarted.Eagerly, BackgroundWork.onDemandPlaying.value && plans.value.isEmpty())
     internal val buildWork: CalendarBuildWork = CalendarBuildWork(scope, buildHeld) { fetch, force -> build(fetch, force) }
 
-    /** The Calendar is switched off (Settings → Menu & Features): no look-ups, nothing on Home. */
+    /** The Calendar is switched off (Settings → Menu Bar): no look-ups, nothing on Home. */
     val isOff: Boolean get() = SideMenuPages.CALENDAR in SideMenuPages.hidden(settings.value.sideMenuHidden)
 
     /** A show or movie on the Calendar, and why. */

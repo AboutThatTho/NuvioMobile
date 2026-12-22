@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">你想看点什么?</string>
     <string name="scout_your_taste">你的口味</string>
-    <string name="scout_your_taste_sub">查看 Scout 学到了什么，并进行调整</string>
+    <string name="scout_your_taste_sub">查看 “发现” 学到了什么，并进行调整</string>
     <string name="scout_q_who">谁在看</string>
     <string name="scout_watch_anything">都可以</string>
     <string name="scout_watch_movie">电影</string>
@@ -141,7 +141,7 @@
     <string name="scout_taste_stat_no">不适合你</string>
     <string name="scout_taste_directors">导演与主创</string>
     <string name="scout_taste_actors">演员</string>
-    <string name="scout_taste_learn">帮助 Scout 学习</string>
+    <string name="scout_taste_learn">帮助 “发现” 学习</string>
     <string name="scout_taste_seen">你看过 %1$s 吗?</string>
     <string name="scout_taste_learn_sub">偶尔评价一部作品，推荐会更快变好。</string>
     <string name="scout_taste_not_seen">没看过</string>
@@ -166,7 +166,7 @@
     <string name="scout_genre_thriller">惊悚</string>
     <string name="scout_genre_war">战争</string>
     <string name="scout_genre_western">西部片</string>
-    <string name="scout_licence_icon_title">Scout 图标</string>
+    <string name="scout_licence_icon_title">“发现” 图标</string>
     <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">奥斯卡得主</string>
     <string name="scout_award_oscar_nominees">奥斯卡提名</string>
@@ -184,7 +184,7 @@
     <string name="scout_country_why_made_series">%1$s出品的剧集，当前最受欢迎之一。</string>
     <string name="scout_country_why_made_film">%1$s出品的电影，当前最受欢迎之一。</string>
     <string name="scout_country_since">%1$s起</string>
-    <string name="scout_country_setting">在 Scout 中显示我的国家</string>
+    <string name="scout_country_setting">在 “发现” 中显示我的国家</string>
     <string name="scout_country_setting_sub">流媒体 Top 10、院线热映，以及你的 Android TV 所设国家出品的作品</string>
     <string name="licenses_attributions_justwatch_body">流媒体播放渠道数据来自 JustWatch。</string>
 </resources>

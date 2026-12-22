@@ -176,17 +176,15 @@
     <string name="settings_account">Paskyra</string>
     <string name="settings_profiles">Profiliai</string>
     <string name="settings_layout">Išdėstymas</string>
-    <string name="settings_integration">Integracijos</string>
+    <string name="settings_integration">Integracijos &amp; Stebėjimas</string>
     <string name="settings_playback">Atkūrimas</string>
     <string name="settings_debug">Derinimas (Debug)</string>
-    <string name="settings_account_section_subtitle">Paskyros ir sinchronizavimo būsena</string>
     <string name="account_stat_addons">priedai</string>
     <string name="account_stat_plugins">įskiepiai</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">pažanga</string>
     <string name="account_stat_watched">žiūrėta</string>
     <string name="settings_integrations_section">Integracijos</string>
-    <string name="settings_integrations_section_subtitle">Tvarkykite galimas integracijas</string>
     <string name="settings_tmdb_subtitle">Metaduomenų praturtinimo valdikliai</string>
     <string name="settings_mdblist_subtitle">Išoriniai įvertinimų teikėjai</string>
     <string name="settings_animeskip_subtitle">„Anime Skip“ intro/outro praleidimo laiko žymos</string>
@@ -517,8 +515,6 @@
     <string name="debug_dismiss">Atmesti</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profiliai</string>
-    <string name="profile_subtitle">Valdyti šios paskyros naudotojų profilius</string>
     <string name="profile_manage_button">Valdyti profilius</string>
     <string name="profile_manage_title">Valdyti profilius</string>
     <string name="profile_manage_subtitle">Pasirinkite profilį redaguoti ar perjungti arba sukurkite naują</string>
@@ -829,18 +825,6 @@
     <string name="ratings_season_summary">Sezonas %1$d - epizodų: %2$d</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Atrasti</string>
-    <string name="discover_load_more">Įkelti daugiau</string>
-    <string name="discover_loading">Įkeliama…</string>
-    <string name="discover_filter_type">Tipas</string>
-    <string name="discover_filter_catalog">Katalogas</string>
-    <string name="discover_filter_genre">Žanras</string>
-    <string name="discover_select_catalog">Pasirinkti katalogą</string>
-    <string name="discover_genre_default">Visi žanrai</string>
-    <string name="discover_empty_no_catalog_title">Pasirinkite katalogą</string>
-    <string name="discover_empty_no_catalog_subtitle">Pasirinkite atradimų katalogą, kurį norite naršyti</string>
-    <string name="discover_empty_no_content_title">Turinio nerasta</string>
-    <string name="discover_empty_no_content_subtitle">Išbandykite kitą žanrą arba katalogą</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Iš viso priedų: %1$d</string>
@@ -1158,7 +1142,7 @@
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Naudojamas kaip „Android“ atkūrimo variklis. „libmpv-android“ sąsaja licencijuota pagal MIT licenciją; mpv/libmpv ir kartu pateikti savieji komponentai išlaiko originalias licencijos sąlygas.</string>
     <string name="settings_experience">Naudojimo režimas</string>
-    <string name="settings_content_discovery">Turinys ir atradimas</string>
+    <string name="settings_content_discovery">Turinys &amp; Priedai</string>
     <string name="settings_content_discovery_subtitle">Priedai, įskiepiai, katalogai ir atradimo šaltiniai</string>
     <string name="settings_content_discovery_plugins_subtitle">Tvarkyti repozitorijas ir srautų teikėjus</string>
     <string name="settings_tracking_title">Stebėjimas</string>
@@ -1498,7 +1482,6 @@
     <string name="autoplay_reuse_binge_group">Pakartotinai naudoti peržiūros grupę</string>
     <string name="autoplay_reuse_binge_group_sub">Prisiminti paskutinę peržiūros grupę ir naudoti ją vėlesniuose seansuose („Tęsti žiūrėjimą“, informacijoje ir kt.).</string>
     <string name="layout_section_sidebar">Šoninė juosta ir navigacija</string>
-    <string name="layout_section_sidebar_desc">Šoninės juostos stilius ir „Atrasti“ vieta.</string>
     <string name="layout_section_card_depth_desc">Vaizdo kortelių kraštų šviesa ir blizgesys.</string>
     <string name="layout_section_custom_poster_desc">Naudoti vaizdus iš išorinės plakatų paslaugos.</string>
     <string name="layout_hide_floating_pill">Slėpti slankųjį indikatorių</string>
@@ -2270,8 +2253,6 @@
     <string name="profile_pin_verify_error">Nepavyko patikrinti PIN kodo. Bandykite dar kartą.</string>
     <string name="profile_pin_incorrect">Dabartinis PIN kodas neteisingas.</string>
     <string name="profile_pin_current_required">Šis profilis jau turi PIN kodą. Norėdami jį pakeisti, įveskite dabartinį PIN kodą.</string>
-    <string name="discover_disabled_title">Skiltis „Atrasti“ išjungta</string>
-    <string name="discover_disabled_subtitle">Įjunkite skiltį „Atrasti“ išdėstymo nustatymuose</string>
     <string name="error_network_required">Norėdami naudoti šią funkciją, prisijunkite prie „Wi-Fi“ arba eterneto tinklo</string>
     <string name="error_server_ports_unavailable">Nepavyko paleisti serverio. Visi prievadai užimti.</string>
     <string name="plugin_repo_added_with_providers">Pridėta %1$s, teikėjų: %2$d</string>

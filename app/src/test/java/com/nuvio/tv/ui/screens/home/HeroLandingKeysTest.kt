@@ -1,21 +1,27 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.domain.model.ScoutRating
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.screens.ambient.AmbientSlide
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.every
@@ -81,5 +87,105 @@ class HeroLandingKeysTest {
             assertEquals(listOf(expected, step + 2), listOf(index, menuOpened))
         }
         assertEquals(false, cardFocused)
+    }
+
+    @Test
+    fun `right walks along the round buttons, which save and rate the title`() {
+        val item = com.nuvio.tv.domain.model.MetaPreview(
+            id = "0", type = com.nuvio.tv.domain.model.ContentType.MOVIE, name = "Title 0", poster = null,
+            posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER, background = null, logo = null,
+            description = null, releaseInfo = null, imdbRating = null, genres = emptyList()
+        )
+        val slides = List(2) { AmbientSlide("$it", "Title $it", "", null, emptyList(), itemId = "$it", apiType = "movie", item = item.copy(id = "$it")) }
+        val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
+        every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.slides } returns MutableStateFlow(slides)
+        every { viewModel.landing } returns true
+        every { viewModel.slideIndex } returns 0
+        every { viewModel.peek } returns HeroPeek()
+        every { viewModel.slideIndex = any() } answers { index = firstArg() }
+        val opened = mutableListOf<String>()
+        val saved = mutableListOf<String>()
+        val rated = mutableListOf<Pair<String, ScoutRating?>>()
+        val actions = HeroTitleActions(
+            inLibrary = { false },
+            onToggleLibrary = { saved += it.id },
+            rating = { null },
+            onRate = { title, rating -> rated += title.id to rating },
+            onShown = {}
+        )
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme {
+                CompositionLocalProvider(LocalOpenSidebar provides { menuOpened++ }) {
+                    HeroLandingHost(onOpen = { id, _ -> opened += id }, scrollToTopTrigger = 0, viewModel = viewModel, actions = actions) {}
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(500)
+
+        press(Key.DirectionCenter)
+        assertEquals(listOf("0"), opened)
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
+        assertEquals(listOf("0"), saved)
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter) // the three choices, on Like
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
+        assertEquals(listOf("0" to ScoutRating.LOVE), rated)
+        assertEquals(0, index)
+        press(Key.DirectionRight)
+        assertEquals(1, index)
+        repeat(2) { press(Key.DirectionLeft) }
+        assertEquals(0, menuOpened)
+        press(Key.DirectionLeft)
+        assertEquals(1, menuOpened)
+        assertEquals(1, opened.size)
+    }
+
+    @Test
+    fun `the Live TV row opens under the hero's lower part`() {
+        val slides = List(2) { AmbientSlide("$it", "Title $it", "", null, emptyList(), itemId = "$it", apiType = "movie") }
+        val peek = HeroPeek().apply { heroOverDrawer = true }
+        val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
+        every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.slides } returns MutableStateFlow(slides)
+        every { viewModel.landing } returns true
+        every { viewModel.slideIndex } returns 0
+        every { viewModel.peek } returns peek
+        val rows = FocusRequester()
+        LiveTvHomeDrawer.available = true
+        LiveTvHomeDrawer.heightPx = 100
+        LiveTvHomeDrawer.focusRow = { true }
+        try {
+            compose.mainClock.autoAdvance = false
+            compose.setContent {
+                NuvioTheme {
+                    CompositionLocalProvider(LocalContentFocusRequester provides rows) {
+                        HeroLandingHost(onOpen = { _, _ -> }, scrollToTopTrigger = 0, viewModel = viewModel) {
+                            Box(Modifier.size(50.dp).focusRequester(rows).focusable())
+                        }
+                    }
+                }
+            }
+            compose.mainClock.advanceTimeBy(500)
+            fun top() = compose.onAllNodesWithText("Title 0", useUnmergedTree = true)[0].fetchSemanticsNode().positionInRoot.y
+            val landed = top()
+            press(Key.DirectionDown)
+            compose.mainClock.advanceTimeBy(1000)
+            assertEquals("all the way past the hero", true, peek.pastHero())
+            compose.runOnIdle { LiveTvHomeDrawer.openFromBelow() }
+            compose.waitForIdle()
+            compose.mainClock.advanceTimeBy(1000)
+            assertEquals("up by the row's height only", landed - 100f, top(), 1f)
+            assertEquals(false, peek.pastHero())
+            assertEquals("the rows' own hero is gone", 0f, peek.rowsHeroAlpha(), 0.01f)
+        } finally {
+            LiveTvHomeDrawer.close()
+            LiveTvHomeDrawer.available = false
+            LiveTvHomeDrawer.heightPx = 0
+            LiveTvHomeDrawer.focusRow = null
+        }
     }
 }

@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Prati ono što si zadnje dovršio/la</string>
     <string name="scout_row_gems">Skriveni dragulji</string>
     <string name="scout_row_gems_sub">Dobro ocijenjeni naslovi koje je vidjelo malo ljudi</string>
-    <string name="scout_row_tiles">Scout pločice</string>
+    <string name="scout_row_tiles">„Otkrij” pločice</string>
     <string name="scout_row_tiles_sub">Iznenadi me, raspoloženja, desetljeća</string>
     <string name="scout_row_mixes">Miksevi</string>
     <string name="scout_row_mixes_sub">Tvoji spremljeni miksovi i blagdanski miks u sezoni</string>
@@ -91,6 +91,4 @@
     <string name="scout_leave_out">Izostavi</string>
     <string name="scout_leave_out_sub">Žanrovi koje nikad ne želiš vidjeti</string>
     <string name="scout_leave_out_none">Ništa</string>
-    <string name="scout_menu_visible">Prikaži Scout u izborniku</string>
-    <string name="scout_menu_visible_sub">Scout redovi na početnoj imaju vlastite prekidače</string>
 </resources>

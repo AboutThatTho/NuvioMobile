@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Neprivaloma. Naudoja jūsų pačių DI raktą: Claude, OpenAI, Gemini arba Groq</string>
     <string name="scout_question_settings_none">Nenustatyta</string>
     <string name="scout_question_settings_on">Įjungta</string>
-    <string name="scout_question_search_line">Klauskite Scout</string>
+    <string name="scout_question_search_line">Klauskite „Atrasti“</string>
     <string name="scout_question_type_prompt">Įveskite savo klausimą</string>
     <string name="scout_question_example_1">\"Filmai kaip Inception, bet be sapnų\"</string>
     <string name="scout_question_example_2">\"Serialas po 2000 m. su dideliu posūkiu\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter vykdo visas DI funkcijas</string>
     <string name="scout_ai_openrouter_runs_none">Šiuo metu nieko. Kiti jūsų raktai apima visas DI funkcijas.</string>
     <string name="scout_ai_openrouter_replace">Norėdami naudoti kitą OpenRouter raktą, nuskaitykite tai telefonu ir įklijuokite naująjį.</string>
-    <string name="scout_ai_openrouter_job_scout">Scout pasiūlymai ir klausimai</string>
+    <string name="scout_ai_openrouter_job_scout">„Atrasti“ pasiūlymai ir klausimai</string>
     <string name="scout_ai_openrouter_job_scout_sub">Rekomendacijos, nuotaikos ir Klausti</string>
     <string name="scout_ai_openrouter_choice">Nuvio kiekvienai užduočiai parenka patikrintą DI ir jį atnaujina. OpenRouter mokate tik už tai, ką naudojate.</string>
     <string name="scout_question_error_no_key">Pirmiausia pridėkite raktą.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Nepavyko perskaityti atsakymo. Bandykite dar kartą.</string>
     <string name="scout_question_error_nothing">Tinkamų pavadinimų negauta. Pabandykite paklausti kitaip.</string>
     <string name="scout_question_error_rejected">Paslauga atmetė užklausą. Patikrinkite nustatymus telefono puslapyje.</string>
-    <string name="scout_question_error_daily_limit">Šis profilis pasiekė DI dienos limitą. Scout DI vėl veiks rytoj, arba pakeiskite limitą: Nustatymai, Scout, DI dienos limitas.</string>
-    <string name="scout_web_title">Scout: klausimai ir DI raktas</string>
+    <string name="scout_question_error_daily_limit">Šis profilis pasiekė DI dienos limitą. „Atrasti“ DI vėl veiks rytoj, arba pakeiskite limitą: Nustatymai, „Atrasti“, DI dienos limitas.</string>
+    <string name="scout_web_title">„Atrasti“: klausimai ir DI raktas</string>
     <string name="scout_web_question_title">Klausti</string>
     <string name="scout_web_question_placeholder">Ką norėtumėte žiūrėti?</string>
     <string name="scout_web_question_send">Klausti per TV</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Labai spartus, pradžioje nemokamai, prastesnės rekomendacijos</string>
     <string name="scout_ai_chatgpt_line">GPT. Mokama pagal naudojimą, labai pigu, geriausios rekomendacijos</string>
     <string name="scout_ai_claude_line">Anthropic. Mokama pagal naudojimą</string>
-    <string name="scout_ai_stored_lead">Scout naudoja jūsų pačių raktą. Jis lieka užšifruotas šiame įrenginyje ir nesinchronizuojamas su jūsų paskyra.</string>
+    <string name="scout_ai_stored_lead">„Atrasti“ naudoja jūsų pačių raktą. Jis lieka užšifruotas šiame įrenginyje ir nesinchronizuojamas su jūsų paskyra.</string>
     <string name="scout_ai_add_title">Pridėkite arba pakeiskite %1$s raktą</string>
     <string name="scout_ai_step_1">Nuskaitykite telefonu</string>
     <string name="scout_ai_step_2">Atidarykite nuorodą ir gaukite raktą</string>

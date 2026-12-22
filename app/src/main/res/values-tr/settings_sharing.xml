@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiller ve Senkronizasyon</string>
+    <string name="settings_sharing_title">Hesap &amp; Profiller</string>
     <string name="sharing_subtitle">Hangi profillerin her ayarı kullanacağını ve hangi ayarların diğer cihazlarına gideceğini seç.</string>
     <string name="sharing_copy_subtitle">Seçilen ayarları bir kez diğer profillere kopyala. Bir şey değişmeden önce kontrol edersin.</string>
     <string name="sharing_back">Geri</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Tek tek ayarları seç</string>
     <string name="sharing_part_whole">Bunların hepsini senkronize et</string>
     <string name="sharing_choose_what_syncs">Neyin senkronize olacağını seç</string>
-    <string name="sharing_choose_what_syncs_summary">Profiller ve Senkronizasyon\'u açar; orada tek tek ayarları da seçebilirsin.</string>
+    <string name="sharing_choose_what_syncs_summary">Hesap &amp; Profiller\'u açar; orada tek tek ayarları da seçebilirsin.</string>
     <string name="sharing_choose_settings">Ayarları seç…</string>
-    <string name="sharing_choose_settings_summary">Yalnızca bazı ayarları kopyala: Ayarlar › Profiller ve Senkronizasyon.</string>
+    <string name="sharing_choose_settings_summary">Yalnızca bazı ayarları kopyala: Ayarlar › Hesap &amp; Profiller.</string>
     <string name="sharing_err_main_profile_change">Diğer profilleri değiştirmek için ana profili aç.</string>
     <string name="sharing_err_profile_removed">Bu profil kaldırıldı.</string>
     <string name="sharing_err_not_saved">Ayarlar kaydedilemedi.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Sıradaki, en ileri bölümden (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Puan kaynağı</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Keşfet kataloğu</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Detay sayfalarında yorumları göster</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Yayınlanmamış bölümleri Sıradaki\'nde göster (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl anime ID tercihi</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Altyazı görünümü</string>
     <string name="live_sync_shortcut_off">Senkronizasyon kapalı</string>
     <string name="live_sync_shortcut_on">Senkronizasyon açık</string>
-    <string name="live_sync_shortcut_opens">Ayarlar › Profiller ve Senkronizasyon açılır</string>
+    <string name="live_sync_shortcut_opens">Ayarlar › Hesap &amp; Profiller açılır</string>
     <string name="live_sync_shortcut_title">Senkronizasyon ve yedekler</string>
     <string name="sharing_copy_choose_label">Kopyalanacak ayarlar</string>
     <string name="sharing_drive_disconnect">Google Drive kullanmayı bırak</string>

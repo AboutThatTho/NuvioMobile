@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Følger det du sist så ferdig</string>
     <string name="scout_row_gems">Skjulte perler</string>
     <string name="scout_row_gems_sub">Godt vurderte titler som få har sett</string>
-    <string name="scout_row_tiles">Scout-ruter</string>
+    <string name="scout_row_tiles">«Oppdagelse»-ruter</string>
     <string name="scout_row_tiles_sub">Overrask meg, stemninger, tiår</string>
     <string name="scout_row_mixes">Mikser</string>
     <string name="scout_row_mixes_sub">Dine lagrede mikser og høytidsmiksen i sesongen</string>
@@ -90,6 +90,4 @@
     <string name="scout_leave_out">Utelat</string>
     <string name="scout_leave_out_sub">Sjangre du aldri vil se</string>
     <string name="scout_leave_out_none">Ingen</string>
-    <string name="scout_menu_visible">Vis Scout i menyen</string>
-    <string name="scout_menu_visible_sub">Scout-radene på Hjem har egne brytere</string>
 </resources>

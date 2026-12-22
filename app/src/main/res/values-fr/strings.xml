@@ -479,13 +479,12 @@
     <string name="settings_account">Compte</string>
     <string name="settings_profiles">Profils</string>
     <string name="settings_layout">Disposition</string>
-    <string name="settings_content_discovery">Contenu et découverte</string>
+    <string name="settings_content_discovery">Contenu &amp; Addons</string>
     <string name="settings_content_discovery_subtitle">Addons, plugins, catalogues et sources de découverte</string>
     <string name="settings_content_discovery_addons_list_subtitle">Installer, supprimer et ordonner vos addons.</string>
     <string name="settings_content_discovery_section_sources">Sources</string>
-    <string name="settings_content_discovery_section_home">Accueil</string>
     <string name="settings_content_discovery_plugins_subtitle">Gérer les dépôts et les fournisseurs de flux.</string>
-    <string name="settings_integration">Intégrations</string>
+    <string name="settings_integration">Intégrations &amp; Suivi</string>
     <string name="settings_playback">Lecture</string>
     <string name="settings_tracking_title">Suivi</string>
     <string name="settings_tracking_description">Connectez des services de suivi et choisissez celui qui alimente votre bibliothèque et la section Continuer à regarder.</string>
@@ -657,14 +656,12 @@
     <string name="advanced_remember_last_profile_subtitle">Mémoriser le dernier profil sélectionné au démarrage.</string>
     <string name="confirm_exit_toast">Appuyez de nouveau sur «&#160;Retour&#160;» pour quitter.</string>
     <string name="settings_debug">Débogage</string>
-    <string name="settings_account_section_subtitle">Compte et état de la synchronisation</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">bibliothèque</string>
     <string name="account_stat_progress">progression</string>
     <string name="account_stat_watched">vus</string>
     <string name="settings_integrations_section">Intégrations</string>
-    <string name="settings_integrations_section_subtitle">Gérer les intégrations disponibles.</string>
     <string name="settings_tmdb_subtitle">Contrôles d’enrichissement des métadonnées</string>
     <string name="settings_mdblist_subtitle">Fournisseurs de notes externes</string>
     <string name="settings_animeskip_subtitle">Repères temporels pour passer les intros et les outros d’animés</string>
@@ -1061,7 +1058,6 @@
     <string name="layout_section_content">Contenu de l’accueil</string>
     <string name="layout_section_content_desc">Contrôler ce qui apparaît dans l’accueil et la recherche.</string>
     <string name="layout_section_sidebar">Barre latérale et navigation</string>
-    <string name="layout_section_sidebar_desc">Style de la barre latérale et emplacement de Découvrir</string>
     <string name="layout_section_card_depth_desc">Reflet de bordure et brillance sur les cartes d’image</string>
     <string name="layout_section_custom_poster_desc">Utiliser les visuels d’un service d’affiches externe.</string>
     <string name="layout_collapse_sidebar">Réduire la barre latérale</string>
@@ -1603,8 +1599,6 @@
     <string name="debug_generate_library_button">Générer</string>
     <string name="debug_generating_library">Génération en cours…</string>
 
-    <string name="profile_title">Profils</string>
-    <string name="profile_subtitle">Gérer les profils utilisateur de ce compte.</string>
     <string name="profile_manage_button">Gérer les profils</string>
     <string name="profile_manage_title">Gérer les profils</string>
     <string name="profile_manage_subtitle">Sélectionnez un profil pour le modifier ou l’utiliser, ou créez-en un nouveau.</string>
@@ -2374,18 +2368,6 @@
     <string name="ratings_season_summary">Saison %1$d – %2$d épisodes</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Découvrir</string>
-    <string name="discover_load_more">Charger plus</string>
-    <string name="discover_loading">Chargement…</string>
-    <string name="discover_filter_type">Type</string>
-    <string name="discover_filter_catalog">Catalogue</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Sélectionner</string>
-    <string name="discover_genre_default">Par défaut</string>
-    <string name="discover_empty_no_catalog_title">Sélectionnez un catalogue</string>
-    <string name="discover_empty_no_catalog_subtitle">Choisissez un catalogue Découvrir à parcourir.</string>
-    <string name="discover_empty_no_content_title">Aucun contenu trouvé</string>
-    <string name="discover_empty_no_content_subtitle">Essayez un autre genre ou un autre catalogue.</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2441,8 +2423,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">La fonction Découvrir est désactivée</string>
-    <string name="discover_disabled_subtitle">Activez Découvrir dans les paramètres de disposition.</string>
 
     <!-- Library -->
 

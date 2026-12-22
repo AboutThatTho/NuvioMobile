@@ -58,6 +58,7 @@ import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.screens.home.HERO_SLIDE_MS
 import com.nuvio.tv.ui.screens.home.HeroLanding
 import com.nuvio.tv.ui.screens.home.HomeTopBarFocus
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -87,6 +88,10 @@ object LiveTvHomeDrawer {
 
     /** There is a row to open (it is turned on and has channels): the hint pill shows. */
     var available by mutableStateOf(false)
+        internal set
+
+    /** The row's height: Home's full-screen hero moves up by it. */
+    var heightPx by mutableIntStateOf(0)
         internal set
 
     /** Nuvio's update banner is showing above the page (set by MainActivity): Up from the row goes to it. */
@@ -183,10 +188,10 @@ fun LiveTvHomeDrawerHost(
     val open = enabled && drawer.open
     val progress = animateFloatAsState(
         targetValue = if (open) 1f else 0f,
-        animationSpec = tween(if (open) OPEN_MS else CLOSE_MS),
+        // With the full-screen hero the whole page slides: one movement.
+        animationSpec = tween(if (HeroLanding.attached) HERO_SLIDE_MS else if (open) OPEN_MS else CLOSE_MS),
         label = "liveTvDrawer" // theme-check: ok: animation debug label, not shown
     )
-    var height by remember { mutableIntStateOf(0) }
     val latestAnchorTop by rememberUpdatedState(anchorTop)
     val latestFocusRows by rememberUpdatedState(focusRows)
     val focusManager = LocalFocusManager.current
@@ -196,12 +201,12 @@ fun LiveTvHomeDrawerHost(
         rows(
             Modifier
                 .onFocusChanged { if (it.hasFocus) drawer.close() }
-                .slidDownFrom({ latestAnchorTop() ?: 0 }) { progress.value * drawerPush(height, latestAnchorTop()) }
+                .slidDownFrom({ latestAnchorTop() ?: 0 }) { progress.value * drawerPush(drawer.heightPx, latestAnchorTop()) }
         )
         if (enabled) {
             Box(
                 modifier = Modifier
-                    .onSizeChanged { height = it.height }
+                    .onSizeChanged { drawer.heightPx = it.height }
                     .offset { IntOffset(0, if (open || moving) (latestAnchorTop() ?: 0).coerceAtLeast(0) else PARKED_Y) }
                     .graphicsLayer { alpha = progress.value }
                     .onPreviewKeyEvent { event ->

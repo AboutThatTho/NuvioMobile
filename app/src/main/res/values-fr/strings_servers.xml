@@ -56,7 +56,7 @@
     <string name="library_server_title_unsupported">Les titres de votre serveur multimédia ne peuvent pas être ajoutés à cette bibliothèque. Activez «&#160;Utiliser les métadonnées des addons&#160;» pour le serveur afin de les enregistrer ici.</string>
     <string name="library_source_servers">Serveurs</string>
     <string name="library_servers_empty_title">Aucune bibliothèque sélectionnée</string>
-    <string name="library_servers_empty_message">Choisissez les bibliothèques à afficher dans Paramètres, sous Contenu et découverte, puis Serveurs multimédias.</string>
+    <string name="library_servers_empty_message">Choisissez les bibliothèques à afficher dans Paramètres, sous Contenu &amp; Addons, puis Serveurs multimédias.</string>
     <string name="library_server_load_failed">Impossible de charger %1$s</string>
     <string name="plex_add_description">Connectez-vous avec un code sur plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Associez cette TV à votre compte Plex. Votre mot de passe Plex n’est jamais saisi ici.</string>

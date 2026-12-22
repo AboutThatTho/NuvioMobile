@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profily a synchronizace</string>
+    <string name="settings_sharing_title">Účet &amp; Profily</string>
     <string name="sharing_subtitle">Zvolte, které profily používají jednotlivá nastavení a která nastavení se odešlou do vašich dalších zařízení.</string>
     <string name="sharing_copy_subtitle">Jednorázově zkopíruje vybraná nastavení do jiných profilů. Než se cokoli změní, zkontrolujete je.</string>
     <string name="sharing_back">Zpět</string>
@@ -46,7 +46,7 @@
     <string name="sharing_choose_what_syncs">Vybrat, co se synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otevře Profily a synchronizaci, kde můžete vybrat i jednotlivá nastavení.</string>
     <string name="sharing_choose_settings">Vybrat nastavení…</string>
-    <string name="sharing_choose_settings_summary">Kopírovat jen některá nastavení, v Nastavení › Profily a synchronizace.</string>
+    <string name="sharing_choose_settings_summary">Kopírovat jen některá nastavení, v Nastavení › Účet &amp; Profily.</string>
     <string name="sharing_err_main_profile_change">Otevřete hlavní profil, abyste mohli měnit jiné profily.</string>
     <string name="sharing_err_profile_removed">Tento profil byl odebrán.</string>
     <string name="sharing_err_not_saved">Nastavení se nepodařilo uložit.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Další od nejvzdálenější epizody (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Zdroj hodnocení</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog Objevovat</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Zobrazit komentáře na stránkách detailů</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Zobrazit nevysílané epizody v Další (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Předvolba ID anime Simkl</string>
@@ -701,7 +700,7 @@
     <string name="sharing_sec_subtitle_look">Vzhled titulků</string>
     <string name="live_sync_shortcut_off">Synchronizace je vypnutá</string>
     <string name="live_sync_shortcut_on">Synchronizace je zapnutá</string>
-    <string name="live_sync_shortcut_opens">Otevře Nastavení › Profily a synchronizace</string>
+    <string name="live_sync_shortcut_opens">Otevře Nastavení › Účet &amp; Profily</string>
     <string name="live_sync_shortcut_title">Synchronizace a zálohy</string>
     <string name="sharing_copy_choose_label">Nastavení ke zkopírování</string>
     <string name="sharing_drive_disconnect">Přestat používat Disk Google</string>

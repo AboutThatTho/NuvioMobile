@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Optioneel. Gebruikt je eigen AI-sleutel: Claude, OpenAI, Gemini of Groq</string>
     <string name="scout_question_settings_none">Niet ingesteld</string>
     <string name="scout_question_settings_on">Aan</string>
-    <string name="scout_question_search_line">Vraag het aan Scout</string>
+    <string name="scout_question_search_line">Vraag het aan “Ontdekken”</string>
     <string name="scout_question_type_prompt">Typ je vraag</string>
     <string name="scout_question_example_1">\"Films zoals Inception, maar zonder het dromen\"</string>
     <string name="scout_question_example_2">\"Een serie van na 2000 met een grote twist\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter draait alle AI-functies</string>
     <string name="scout_ai_openrouter_runs_none">Op dit moment niets. Je andere sleutels dekken alle AI-functies.</string>
     <string name="scout_ai_openrouter_replace">Wil je een andere OpenRouter-sleutel gebruiken, scan dit dan met je telefoon en plak de nieuwe.</string>
-    <string name="scout_ai_openrouter_job_scout">Scout-tips en vragen</string>
+    <string name="scout_ai_openrouter_job_scout">“Ontdekken”-tips en vragen</string>
     <string name="scout_ai_openrouter_job_scout_sub">Aanbevelingen, stemmingen en Vraag</string>
     <string name="scout_ai_openrouter_choice">Nuvio kiest voor elke taak een geteste AI en houdt die up-to-date. Je betaalt OpenRouter alleen voor wat je gebruikt.</string>
     <string name="scout_question_error_no_key">Voeg eerst een sleutel toe.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Het antwoord kon niet worden gelezen. Probeer het opnieuw.</string>
     <string name="scout_question_error_nothing">Er kwamen geen passende titels terug. Probeer het anders te vragen.</string>
     <string name="scout_question_error_rejected">De dienst weigerde het verzoek. Controleer de instellingen op de telefoonpagina.</string>
-    <string name="scout_question_error_daily_limit">Dit profiel heeft de AI-daglimiet bereikt. De AI van Scout werkt morgen weer, of wijzig de limiet in Instellingen, Scout, AI-daglimiet.</string>
-    <string name="scout_web_title">Scout: vraag en AI-sleutel</string>
+    <string name="scout_question_error_daily_limit">Dit profiel heeft de AI-daglimiet bereikt. De AI van “Ontdekken” werkt morgen weer, of wijzig de limiet in Instellingen, “Ontdekken”, AI-daglimiet.</string>
+    <string name="scout_web_title">“Ontdekken”: vraag en AI-sleutel</string>
     <string name="scout_web_question_title">Vraag</string>
     <string name="scout_web_question_placeholder">Waar heb je zin in om te kijken?</string>
     <string name="scout_web_question_send">Vraag op de tv</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Heel snel, gratis om te beginnen, minder precieze tips</string>
     <string name="scout_ai_chatgpt_line">GPT. Betalen per gebruik, heel goedkoop, de beste tips</string>
     <string name="scout_ai_claude_line">Anthropic. Betalen per gebruik</string>
-    <string name="scout_ai_stored_lead">Scout gebruikt je eigen sleutel. Die blijft versleuteld op deze box en wordt niet gesynchroniseerd met je account.</string>
+    <string name="scout_ai_stored_lead">“Ontdekken” gebruikt je eigen sleutel. Die blijft versleuteld op deze box en wordt niet gesynchroniseerd met je account.</string>
     <string name="scout_ai_add_title">Je %1$s-sleutel toevoegen of wijzigen</string>
     <string name="scout_ai_step_1">Scan dit met je telefoon</string>
     <string name="scout_ai_step_2">Volg de link om een sleutel te krijgen</string>

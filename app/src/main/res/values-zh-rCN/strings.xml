@@ -441,10 +441,10 @@
     <string name="settings_account">账户</string>
     <string name="settings_profiles">个人资料</string>
     <string name="settings_layout">布局</string>
-    <string name="settings_content_discovery">内容与发现</string>
+    <string name="settings_content_discovery">内容 &amp; 扩展</string>
     <string name="settings_content_discovery_subtitle">扩展、插件、目录与发现来源</string>
     <string name="settings_content_discovery_plugins_subtitle">管理仓库和流提供者</string>
-    <string name="settings_integration">集成</string>
+    <string name="settings_integration">集成 &amp; 追踪</string>
     <string name="settings_playback">播放</string>
     <string name="settings_tracking_title">追踪</string>
     <string name="settings_tracking_description">连接追踪提供者，并选择由哪一个为您提供媒体库和继续观看数据。</string>
@@ -591,14 +591,12 @@
     <string name="advanced_remember_last_profile_subtitle">在启动时记住上次选择的个人资料</string>
     <string name="confirm_exit_toast">再按一次返回键退出</string>
     <string name="settings_debug">调试</string>
-    <string name="settings_account_section_subtitle">账户与同步状态</string>
     <string name="account_stat_addons">扩展</string>
     <string name="account_stat_plugins">插件</string>
     <string name="account_stat_library">媒体库</string>
     <string name="account_stat_progress">进度</string>
     <string name="account_stat_watched">已观看</string>
     <string name="settings_integrations_section">集成</string>
-    <string name="settings_integrations_section_subtitle">管理可用的集成服务</string>
     <string name="settings_tmdb_subtitle">元数据增强控制</string>
     <string name="settings_mdblist_subtitle">外部评分提供者</string>
     <string name="settings_animeskip_subtitle">动画片头/片尾跳过时间戳</string>
@@ -1359,8 +1357,6 @@
     <string name="debug_generate_library_button">生成</string>
     <string name="debug_generating_library">生成中…</string>
 
-    <string name="profile_title">个人资料</string>
-    <string name="profile_subtitle">管理此账户的用户个人资料</string>
     <string name="profile_manage_button">管理个人资料</string>
     <string name="profile_manage_title">管理个人资料</string>
     <string name="profile_manage_subtitle">选择要编辑、切换或创建新个人资料</string>
@@ -2052,18 +2048,6 @@
     <string name="ratings_season_summary">第 %1$d 季 - %2$d 集</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">发现</string>
-    <string name="discover_load_more">加载更多</string>
-    <string name="discover_loading">加载中…</string>
-    <string name="discover_filter_type">类型</string>
-    <string name="discover_filter_catalog">目录</string>
-    <string name="discover_filter_genre">类型</string>
-    <string name="discover_select_catalog">选择</string>
-    <string name="discover_genre_default">默认</string>
-    <string name="discover_empty_no_catalog_title">选择目录</string>
-    <string name="discover_empty_no_catalog_subtitle">选择一个发现目录以浏览</string>
-    <string name="discover_empty_no_content_title">找不到内容</string>
-    <string name="discover_empty_no_content_subtitle">请尝试其他类型或目录</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2107,8 +2091,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">发现已禁用</string>
-    <string name="discover_disabled_subtitle">请在布局设置中启用发现</string>
 
     <!-- Library -->
 

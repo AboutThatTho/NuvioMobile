@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Vous avez envie de quoi ?</string>
     <string name="scout_your_taste">Vos goûts</string>
-    <string name="scout_your_taste_sub">Voyez ce que Scout a appris et ajustez-le</string>
+    <string name="scout_your_taste_sub">Voyez ce que « Découvrir » a appris et ajustez-le</string>
     <string name="scout_q_who">Qui regarde</string>
     <string name="scout_watch_anything">Peu importe</string>
     <string name="scout_watch_movie">Film</string>
@@ -144,7 +144,7 @@
     <string name="scout_taste_stat_no">Pas pour vous</string>
     <string name="scout_taste_directors">Réalisateurs et créateurs</string>
     <string name="scout_taste_actors">Acteurs</string>
-    <string name="scout_taste_learn">Aider Scout à apprendre</string>
+    <string name="scout_taste_learn">Aider « Découvrir » à apprendre</string>
     <string name="scout_taste_seen">Avez-vous vu %1$s ?</string>
     <string name="scout_taste_learn_sub">Notez un titre de temps en temps et vos suggestions s\'amélioreront plus vite.</string>
     <string name="scout_taste_not_seen">Pas vu</string>
@@ -169,7 +169,7 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Guerre</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Icône de Scout</string>
+    <string name="scout_licence_icon_title">Icône de « Découvrir »</string>
     <string name="scout_licence_icon_body">Tiré de Material Design Icons, licence Apache 2.0.</string>
     <string name="scout_award_oscar_winners">Oscars : lauréats</string>
     <string name="scout_award_oscar_nominees">Oscars : nommés</string>
@@ -187,7 +187,7 @@
     <string name="scout_country_why_made_series">Une série produite dans ce pays (%1$s), parmi les plus populaires en ce moment.</string>
     <string name="scout_country_why_made_film">Un film produit dans ce pays (%1$s), parmi les plus populaires en ce moment.</string>
     <string name="scout_country_since">Depuis le %1$s</string>
-    <string name="scout_country_setting">Afficher mon pays dans Scout</string>
+    <string name="scout_country_setting">Afficher mon pays dans « Découvrir »</string>
     <string name="scout_country_setting_sub">Un Top 10 en streaming, les films à l\'affiche et les productions du pays réglé sur votre Android TV</string>
     <string name="licenses_attributions_justwatch_body">Données de disponibilité en streaming fournies par JustWatch.</string>
 </resources>

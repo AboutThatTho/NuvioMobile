@@ -56,7 +56,7 @@
     <string name="library_server_title_unsupported">メディアサーバーのタイトルはこのライブラリに追加できません。ここに保存するには、サーバーの「アドオンのメタデータを使用」をオンにしてください。</string>
     <string name="library_source_servers">サーバー</string>
     <string name="library_servers_empty_title">ライブラリが選択されていません</string>
-    <string name="library_servers_empty_message">表示するライブラリは、設定の「コンテンツ &amp; ディスカバー」→「メディアサーバー」で選択してください。</string>
+    <string name="library_servers_empty_message">表示するライブラリは、設定の「コンテンツ &amp; アドオン」→「メディアサーバー」で選択してください。</string>
     <string name="library_server_load_failed">%1$s を読み込めませんでした</string>
     <string name="plex_add_description">plex.tv/link でコードを使ってサインインします。</string>
     <string name="plex_sign_in_subtitle">この TV を Plex アカウントにリンクします。Plex のパスワードをここで入力することはありません。</string>

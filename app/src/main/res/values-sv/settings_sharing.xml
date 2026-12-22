@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiler &amp; synk</string>
+    <string name="settings_sharing_title">Konto &amp; Profiler</string>
     <string name="sharing_subtitle">Välj vilka profiler som använder varje inställning och vilka inställningar som går till dina andra enheter.</string>
     <string name="sharing_copy_subtitle">Kopiera valda inställningar till andra profiler en gång. Du kontrollerar dem innan något ändras.</string>
     <string name="sharing_back">Tillbaka</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Välj enskilda inställningar</string>
     <string name="sharing_part_whole">Synka alla dessa</string>
     <string name="sharing_choose_what_syncs">Välj vad som synkas</string>
-    <string name="sharing_choose_what_syncs_summary">Öppnar Profiler &amp; synk, där du även kan välja enskilda inställningar.</string>
+    <string name="sharing_choose_what_syncs_summary">Öppnar Konto &amp; Profiler, där du även kan välja enskilda inställningar.</string>
     <string name="sharing_choose_settings">Välj inställningar…</string>
-    <string name="sharing_choose_settings_summary">Kopiera endast vissa inställningar, i Inställningar › Profiler &amp; synk.</string>
+    <string name="sharing_choose_settings_summary">Kopiera endast vissa inställningar, i Inställningar › Konto &amp; Profiler.</string>
     <string name="sharing_err_main_profile_change">Öppna huvudprofilen för att ändra andra profiler.</string>
     <string name="sharing_err_profile_removed">Denna profil togs bort.</string>
     <string name="sharing_err_not_saved">Inställningarna kunde inte sparas.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Nästa från längst sedda avsnittet (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Källa för betyg</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Upptäck katalog</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Visa kommentarer på detaljsidor</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Visa ej sända avsnitt i Nästa (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl-preferens för anime-ID</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Undertexternas utseende</string>
     <string name="live_sync_shortcut_off">Synk är av</string>
     <string name="live_sync_shortcut_on">Synk är på</string>
-    <string name="live_sync_shortcut_opens">Öppnar Inställningar › Profiler &amp; synk</string>
+    <string name="live_sync_shortcut_opens">Öppnar Inställningar › Konto &amp; Profiler</string>
     <string name="live_sync_shortcut_title">Synk &amp; säkerhetskopior</string>
     <string name="sharing_copy_choose_label">Inställningar att kopiera</string>
     <string name="sharing_drive_disconnect">Sluta använda Google Drive</string>

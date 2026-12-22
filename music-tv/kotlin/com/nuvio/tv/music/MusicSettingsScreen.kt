@@ -14,9 +14,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
@@ -26,7 +23,6 @@ import com.nuvio.tv.livetv.mui.MuiActionRow
 import com.nuvio.tv.livetv.mui.MuiChoiceRow
 import com.nuvio.tv.livetv.mui.MuiSettingsGroup
 import com.nuvio.tv.livetv.mui.MuiSidePanel
-import com.nuvio.tv.livetv.mui.MuiSwitchRow
 
 /**
  * Playback, sound and timer preferences for the Music section, in the Modern drawer from the right (like the other
@@ -55,8 +51,6 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
             group = { title, content -> MuiSettingsGroup(title = title, content = content) },
         )
         // Where downloaded songs are saved and their quality: Settings › Downloads, with every other download.
-        // The same two switches Settings › Music has (synced Live TV settings), so both places match.
-        MusicBrowseSwitches()
         // Last.fm, music sources and your own server (Navidrome, WebDAV): they used to sit in the tab row.
         MuiSettingsGroup(title = stringResource(R.string.music_integrations_title)) {
             MuiActionRow(
@@ -85,33 +79,6 @@ internal object MusicLaunch {
     @Volatile private var local = false
     fun openLocal() { local = true }
     fun takeLocal(): Boolean = local.also { local = false }
-}
-
-/** "Keep playing while browsing" and "Background play", the same saved values as Settings › Music. */
-@Composable
-private fun MusicBrowseSwitches() {
-    val context = LocalContext.current
-    val prefs = remember {
-        dagger.hilt.android.EntryPointAccessors.fromApplication(
-            context.applicationContext, com.nuvio.tv.livetv.calendar.CalendarEntryPoint::class.java
-        ).liveTvPreferences()
-    }
-    val s by prefs.settings.collectAsStateWithLifecycle(initialValue = com.nuvio.tv.livetv.model.LiveTvSettings())
-    val scope = rememberCoroutineScope()
-    MuiSettingsGroup {
-        MuiSwitchRow(
-            title = stringResource(R.string.media_music_while_browsing),
-            subtitle = stringResource(R.string.media_browse_hint),
-            checked = s.musicWhileBrowsing,
-            onToggle = { scope.launch { prefs.updateSettings { it.copy(musicWhileBrowsing = !it.musicWhileBrowsing) } } },
-        )
-        MuiSwitchRow(
-            title = stringResource(R.string.media_music_background_play),
-            subtitle = stringResource(R.string.media_music_background_play_hint),
-            checked = s.musicBackgroundPlay,
-            onToggle = { scope.launch { prefs.updateSettings { it.copy(musicBackgroundPlay = !it.musicBackgroundPlay) } } },
-        )
-    }
 }
 
 /**

@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">最近見終えた作品に連動</string>
     <string name="scout_row_gems">隠れた名作</string>
     <string name="scout_row_gems_sub">高評価だがあまり知られていない作品</string>
-    <string name="scout_row_tiles">Scoutタイル</string>
+    <string name="scout_row_tiles">「ディスカバー」タイル</string>
     <string name="scout_row_tiles_sub">おまかせ、気分、年代</string>
     <string name="scout_row_mixes">ミックス</string>
     <string name="scout_row_mixes_sub">保存したミックスと、季節の行事ミックス</string>
@@ -89,6 +89,4 @@
     <string name="scout_leave_out">除外</string>
     <string name="scout_leave_out_sub">見たくないジャンル</string>
     <string name="scout_leave_out_none">なし</string>
-    <string name="scout_menu_visible">メニューにScoutを表示</string>
-    <string name="scout_menu_visible_sub">ホームのScout行にはそれぞれ専用のスイッチがあります</string>
 </resources>

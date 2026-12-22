@@ -23,7 +23,7 @@ import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 
-/** Menu & Features choices are kept per profile: one profile's menu never changes another's. */
+/** Menu Bar choices are kept per profile: one profile's menu never changes another's. */
 class LiveTvMenuProfilePreferencesTest {
     private lateinit var tempDir: File
     private lateinit var preferences: LiveTvPreferences
@@ -81,18 +81,18 @@ class LiveTvMenuProfilePreferencesTest {
     }
 
     @Test
-    fun `a profile follows the first profile's Music choice until it has its own`() = runTest {
-        assertTrue(preferences.currentSettings().musicWhileBrowsing)
-        preferences.updateSettings { it.copy(musicWhileBrowsing = false) }
+    fun `a profile follows the first profile's menu choice until it has its own`() = runTest {
+        assertTrue(preferences.currentSettings().sideMenuFit)
+        preferences.updateSettings { it.copy(sideMenuFit = false) }
         activeProfile.value = 2
-        assertFalse(preferences.currentSettings().musicWhileBrowsing)
-        preferences.updateSettings { it.copy(musicWhileBrowsing = true) }
-        assertTrue(preferences.currentSettings().musicWhileBrowsing)
+        assertFalse(preferences.currentSettings().sideMenuFit)
+        preferences.updateSettings { it.copy(sideMenuFit = true) }
+        assertTrue(preferences.currentSettings().sideMenuFit)
         activeProfile.value = 1
-        assertFalse(preferences.currentSettings().musicWhileBrowsing)
+        assertFalse(preferences.currentSettings().sideMenuFit)
         preferences.copyProfileChoices(sourceId = 1, targetId = 2)
         activeProfile.value = 2
-        assertFalse(preferences.currentSettings().musicWhileBrowsing)
+        assertFalse(preferences.currentSettings().sideMenuFit)
     }
 
     @Test

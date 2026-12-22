@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Anda ingin menonton apa?</string>
     <string name="scout_your_taste">Selera Anda</string>
-    <string name="scout_your_taste_sub">Lihat apa yang dipelajari Scout dan sesuaikan</string>
+    <string name="scout_your_taste_sub">Lihat apa yang dipelajari “Penemuan” dan sesuaikan</string>
     <string name="scout_q_who">Siapa yang menonton</string>
     <string name="scout_watch_anything">Apa saja</string>
     <string name="scout_watch_movie">Film</string>
@@ -141,7 +141,7 @@
     <string name="scout_taste_stat_no">Bukan untuk Anda</string>
     <string name="scout_taste_directors">Sutradara dan kreator</string>
     <string name="scout_taste_actors">Pemeran</string>
-    <string name="scout_taste_learn">Bantu Scout belajar</string>
+    <string name="scout_taste_learn">Bantu “Penemuan” belajar</string>
     <string name="scout_taste_seen">Sudahkah Anda menonton %1$s?</string>
     <string name="scout_taste_learn_sub">Sesekali beri nilai pada judul, dan pilihan Anda lebih cepat membaik.</string>
     <string name="scout_taste_not_seen">Belum menonton</string>
@@ -166,7 +166,7 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Perang</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Ikon Scout</string>
+    <string name="scout_licence_icon_title">Ikon “Penemuan”</string>
     <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar: pemenang</string>
     <string name="scout_award_oscar_nominees">Oscar: nominasi</string>
@@ -184,7 +184,7 @@
     <string name="scout_country_why_made_series">Serial buatan %1$s, salah satu yang terpopuler saat ini.</string>
     <string name="scout_country_why_made_film">Film buatan %1$s, salah satu yang terpopuler saat ini.</string>
     <string name="scout_country_since">Sejak %1$s</string>
-    <string name="scout_country_setting">Tampilkan negara saya di Scout</string>
+    <string name="scout_country_setting">Tampilkan negara saya di “Penemuan”</string>
     <string name="scout_country_setting_sub">Top 10 untuk streaming, yang tayang di bioskop, dan yang dibuat di negara yang disetel di Android TV Anda</string>
     <string name="licenses_attributions_justwatch_body">Data ketersediaan streaming dari JustWatch.</string>
 </resources>

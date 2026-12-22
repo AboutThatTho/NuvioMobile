@@ -31,7 +31,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.DateFormat
 import java.util.Date
 
-/** Sections of Settings › Profiles & Sync; the names are also the search catalogue's section keys. */
+/** Sections of Settings › Account & Profiles; the names are also the search catalogue's section keys. */
 internal object SharingSections {
     const val PROFILES = "profiles"
     const val SYNC = "sync"
@@ -52,7 +52,7 @@ private sealed interface SyncDialog {
 }
 
 /**
- * Settings › Profiles & Sync: everything about profiles, sync to other devices and backups in one
+ * Settings › Account & Profiles: everything about profiles, sync to other devices and backups in one
  * place. Sections open in place like Nuvio's other settings pages, and the remote's Back leaves the
  * page (only the copy steps use Back to go back a step). One setting's choices open in a pop-up.
  */
@@ -60,6 +60,8 @@ private sealed interface SyncDialog {
 internal fun SharingSettingsContent(
     onBack: () -> Unit,
     onManageProfiles: () -> Unit = {},
+    /** The Nuvio account's rows under the four folders; null leaves them out. */
+    accountItems: (LazyListScope.() -> Unit)? = null,
     initialFocusRequester: FocusRequester? = null,
     allowDetailAutofocus: Boolean = true,
     vm: SharingViewModel = hiltViewModel(),
@@ -382,6 +384,11 @@ internal fun SharingSettingsContent(
                                 }
                             }
                         }
+                    }
+                    // ------------------------------------------------ The Nuvio account
+                    if (accountItems != null) {
+                        item(key = "account_label") { SettingsSectionLabel(context.getString(R.string.settings_account)) }
+                        accountItems()
                     }
                 }
             }

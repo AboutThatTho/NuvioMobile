@@ -894,7 +894,6 @@
     <string name="iptv_panel_no_channels">Inga kanaler här än</string>
     <string name="iptv_panel_watching">TITTAR</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Meny &amp; funktioner\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Vad som finns i appen, ordningen i sidomenyn och sidan den öppnas på. En sida som är av är av överallt.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Fortsätt titta, kort för nya avsnitt och dina rader. För att ta bort Hem från menyn, öppna appen på en annan sida först (ovan).\"</string>
     <string name="iptv_settings_home_subtitle">\"Fortsätt titta, kort för nya avsnitt och dina rader. Av: Hem lämnar menyn, och allt som skulle gå tillbaka till Hem går till sidan appen öppnas på.\"</string>

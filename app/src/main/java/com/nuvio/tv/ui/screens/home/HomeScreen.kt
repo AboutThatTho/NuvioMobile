@@ -460,7 +460,8 @@ fun HomeScreen(
                                 // Hero Landing (HeroLanding.kt): a full-screen hero over the rows, when the setting is on.
                                 HomeLayout.MODERN -> HeroLandingHost(
                                     onOpen = { itemId, apiType -> onNavigateToDetailStable(itemId, apiType, "") },
-                                    scrollToTopTrigger = scrollToTopTrigger
+                                    scrollToTopTrigger = scrollToTopTrigger,
+                                    actions = rememberHeroTitleActions(viewModel, uiState)
                                 ) {
                                     ModernHomeRoute(
                                         viewModel = viewModel,

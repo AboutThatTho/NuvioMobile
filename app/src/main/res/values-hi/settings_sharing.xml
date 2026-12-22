@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">प्रोफ़ाइल और सिंक</string>
+    <string name="settings_sharing_title">अकाउंट &amp; प्रोफाइल</string>
     <string name="sharing_subtitle">चुनें कि कौन सी प्रोफ़ाइल हर सेटिंग उपयोग करती है और कौन सी सेटिंग्स आपके अन्य डिवाइस पर जाती हैं।</string>
     <string name="sharing_copy_subtitle">चुनी गई सेटिंग्स को एक बार दूसरे प्रोफ़ाइल में कॉपी करें। कुछ भी बदलने से पहले आप उन्हें जाँचते हैं।</string>
     <string name="sharing_back">वापस</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">सबसे आगे देखे गए एपिसोड से अगला (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">रेटिंग स्रोत</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">कैटलॉग खोजें</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">विवरण पेजों पर टिप्पणियाँ दिखाएँ</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">अगला में बिना प्रसारित एपिसोड दिखाएँ (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl एनीमे ID पसंद</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">सबटाइटल का रूप</string>
     <string name="live_sync_shortcut_off">सिंक बंद है</string>
     <string name="live_sync_shortcut_on">सिंक चालू है</string>
-    <string name="live_sync_shortcut_opens">सेटिंग्स › प्रोफ़ाइल और सिंक खोलता है</string>
+    <string name="live_sync_shortcut_opens">सेटिंग्स › अकाउंट &amp; प्रोफाइल खोलता है</string>
     <string name="live_sync_shortcut_title">सिंक और बैकअप</string>
     <string name="sharing_copy_choose_label">कॉपी करने के लिए सेटिंग्स</string>
     <string name="sharing_drive_disconnect">Google Drive का इस्तेमाल बंद करें</string>

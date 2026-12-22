@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Hồ sơ &amp; Đồng bộ</string>
+    <string name="settings_sharing_title">Tài khoản &amp; Hồ sơ</string>
     <string name="sharing_subtitle">Chọn hồ sơ nào dùng từng cài đặt và cài đặt nào được gửi sang các thiết bị khác của bạn.</string>
     <string name="sharing_copy_subtitle">Sao chép cài đặt đã chọn sang các hồ sơ khác một lần. Bạn kiểm tra trước khi có thay đổi.</string>
     <string name="sharing_back">Quay lại</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Chọn từng cài đặt</string>
     <string name="sharing_part_whole">Đồng bộ tất cả các mục này</string>
     <string name="sharing_choose_what_syncs">Chọn nội dung đồng bộ</string>
-    <string name="sharing_choose_what_syncs_summary">Mở Hồ sơ &amp; Đồng bộ, nơi bạn cũng có thể chọn từng cài đặt.</string>
+    <string name="sharing_choose_what_syncs_summary">Mở Tài khoản &amp; Hồ sơ, nơi bạn cũng có thể chọn từng cài đặt.</string>
     <string name="sharing_choose_settings">Chọn cài đặt…</string>
-    <string name="sharing_choose_settings_summary">Chỉ sao chép một số cài đặt, trong Cài đặt › Hồ sơ &amp; Đồng bộ.</string>
+    <string name="sharing_choose_settings_summary">Chỉ sao chép một số cài đặt, trong Cài đặt › Tài khoản &amp; Hồ sơ.</string>
     <string name="sharing_err_main_profile_change">Mở hồ sơ chính để thay đổi các hồ sơ khác.</string>
     <string name="sharing_err_profile_removed">Hồ sơ này đã bị xóa.</string>
     <string name="sharing_err_not_saved">Không thể lưu cài đặt.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Tiếp theo từ tập xa nhất (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Nguồn đánh giá</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Danh mục khám phá</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Hiện bình luận trên trang chi tiết</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Hiện tập chưa phát trong Tiếp theo (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Tùy chọn ID anime Simkl</string>
@@ -698,7 +697,7 @@
     <string name="sharing_sec_subtitle_look">Giao diện phụ đề</string>
     <string name="live_sync_shortcut_off">Đồng bộ đang tắt</string>
     <string name="live_sync_shortcut_on">Đồng bộ đang bật</string>
-    <string name="live_sync_shortcut_opens">Mở Cài đặt › Hồ sơ &amp; Đồng bộ</string>
+    <string name="live_sync_shortcut_opens">Mở Cài đặt › Tài khoản &amp; Hồ sơ</string>
     <string name="live_sync_shortcut_title">Đồng bộ và bản sao lưu</string>
     <string name="sharing_copy_choose_label">Cài đặt cần sao chép</string>
     <string name="sharing_drive_disconnect">Ngừng dùng Google Drive</string>

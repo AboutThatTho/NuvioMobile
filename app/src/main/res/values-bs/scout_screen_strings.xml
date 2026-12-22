@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Šta ti se gleda?</string>
     <string name="scout_your_taste">Tvoj ukus</string>
-    <string name="scout_your_taste_sub">Pogledaj šta je Scout naučio i prilagodi to</string>
+    <string name="scout_your_taste_sub">Pogledaj šta je „Otkrij” naučio i prilagodi to</string>
     <string name="scout_q_who">Ko gleda</string>
     <string name="scout_watch_anything">Bilo šta</string>
     <string name="scout_watch_movie">Film</string>
@@ -147,7 +147,7 @@
     <string name="scout_taste_stat_no">Nije za tebe</string>
     <string name="scout_taste_directors">Režiseri i kreatori</string>
     <string name="scout_taste_actors">Glumci</string>
-    <string name="scout_taste_learn">Pomozi Scoutu da uči</string>
+    <string name="scout_taste_learn">Pomozi „Otkrij” da uči</string>
     <string name="scout_taste_seen">Jesi li gledao/la %1$s?</string>
     <string name="scout_taste_learn_sub">Povremeno ocijeni naslov i prijedlozi će se brže poboljšati.</string>
     <string name="scout_taste_not_seen">Nisam gledao/la</string>
@@ -172,7 +172,7 @@
     <string name="scout_genre_thriller">Triler</string>
     <string name="scout_genre_war">Ratni</string>
     <string name="scout_genre_western">Vestern</string>
-    <string name="scout_licence_icon_title">Ikona Scout</string>
+    <string name="scout_licence_icon_title">Ikona „Otkrij”</string>
     <string name="scout_licence_icon_body">Iz Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscari: pobjednici</string>
     <string name="scout_award_oscar_nominees">Oscari: nominovani</string>
@@ -190,7 +190,7 @@
     <string name="scout_country_why_made_series">Serija iz ove zemlje (%1$s), sada među najpopularnijim.</string>
     <string name="scout_country_why_made_film">Film iz ove zemlje (%1$s), sada među najpopularnijim.</string>
     <string name="scout_country_since">Od %1$s</string>
-    <string name="scout_country_setting">Prikaži moju zemlju u Scoutu</string>
+    <string name="scout_country_setting">Prikaži moju zemlju u „Otkrij”</string>
     <string name="scout_country_setting_sub">Top 10 za streaming, šta je u kinima i šta nastaje u zemlji postavljenoj na vašem Android TV-u</string>
     <string name="licenses_attributions_justwatch_body">Podaci o dostupnosti streaminga: JustWatch.</string>
 </resources>

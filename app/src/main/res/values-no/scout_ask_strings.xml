@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Valgfritt. Bruker din egen KI-nøkkel: Claude, OpenAI, Gemini eller Groq</string>
     <string name="scout_question_settings_none">Ikke satt opp</string>
     <string name="scout_question_settings_on">På</string>
-    <string name="scout_question_search_line">Spør Scout</string>
+    <string name="scout_question_search_line">Spør «Oppdagelse»</string>
     <string name="scout_question_type_prompt">Skriv spørsmålet ditt</string>
     <string name="scout_question_example_1">\"Filmer som Inception, men uten drømmingen\"</string>
     <string name="scout_question_example_2">\"En serie fra etter 2000 med en stor vri\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter kjører alle KI-funksjoner</string>
     <string name="scout_ai_openrouter_runs_none">Ingenting akkurat nå. De andre nøklene dine dekker alle KI-funksjoner.</string>
     <string name="scout_ai_openrouter_replace">Vil du bruke en annen OpenRouter-nøkkel, skann dette med telefonen og lim inn den nye.</string>
-    <string name="scout_ai_openrouter_job_scout">Scouts forslag og spørsmål</string>
+    <string name="scout_ai_openrouter_job_scout">«Oppdagelse»s forslag og spørsmål</string>
     <string name="scout_ai_openrouter_job_scout_sub">Anbefalinger, stemninger og Spør</string>
     <string name="scout_ai_openrouter_choice">Nuvio velger en utprøvd KI for hver oppgave og holder den oppdatert. Du betaler bare OpenRouter for det du bruker.</string>
     <string name="scout_question_error_no_key">Legg til en nøkkel først.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Svaret kunne ikke leses. Prøv igjen.</string>
     <string name="scout_question_error_nothing">Ingen passende titler kom tilbake. Prøv å spørre på en annen måte.</string>
     <string name="scout_question_error_rejected">Tjenesten avviste forespørselen. Sjekk innstillingene på telefonsiden.</string>
-    <string name="scout_question_error_daily_limit">Denne profilen nådde sin daglige KI-grense. Scouts KI starter igjen i morgen, eller endre grensen i Innstillinger, Scout, Daglig KI-grense.</string>
-    <string name="scout_web_title">Scout: spør og KI-nøkkel</string>
+    <string name="scout_question_error_daily_limit">Denne profilen nådde sin daglige KI-grense. «Oppdagelse»s KI starter igjen i morgen, eller endre grensen i Innstillinger, «Oppdagelse», Daglig KI-grense.</string>
+    <string name="scout_web_title">«Oppdagelse»: spør og KI-nøkkel</string>
     <string name="scout_web_question_title">Spør</string>
     <string name="scout_web_question_placeholder">Hva har du lyst til å se?</string>
     <string name="scout_web_question_send">Spør på TV-en</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Veldig rask, gratis i starten, mindre presise forslag</string>
     <string name="scout_ai_chatgpt_line">GPT. Betaling etter bruk, veldig billig, de beste forslagene</string>
     <string name="scout_ai_claude_line">Anthropic. Betaling etter bruk</string>
-    <string name="scout_ai_stored_lead">Scout bruker din egen nøkkel. Den lagres kryptert på denne boksen og synkroniseres ikke til kontoen din.</string>
+    <string name="scout_ai_stored_lead">«Oppdagelse» bruker din egen nøkkel. Den lagres kryptert på denne boksen og synkroniseres ikke til kontoen din.</string>
     <string name="scout_ai_add_title">Legg til eller endre %1$s-nøkkelen din</string>
     <string name="scout_ai_step_1">Skann dette med telefonen</string>
     <string name="scout_ai_step_2">Følg lenken for å få en nøkkel</string>

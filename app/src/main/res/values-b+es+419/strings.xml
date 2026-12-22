@@ -468,10 +468,10 @@
     <string name="settings_account">Cuenta</string>
     <string name="settings_profiles">Perfiles</string>
     <string name="settings_layout">Diseño</string>
-    <string name="settings_content_discovery">Contenido y descubrimiento</string>
+    <string name="settings_content_discovery">Contenido &amp; Addons</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, catálogos y fuentes de descubrimiento</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrar repositorios y proveedores de streaming</string>
-    <string name="settings_integration">Integraciones</string>
+    <string name="settings_integration">Integraciones &amp; Seguimiento</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="settings_tracking_description">Conecta servicios de seguimiento y elige cuál usará Nuvio para tu Biblioteca y Continuar viendo.</string>
@@ -643,14 +643,12 @@
     <string name="advanced_remember_last_profile_subtitle">Recordar el último perfil seleccionado al iniciar</string>
     <string name="confirm_exit_toast">Presiona Atrás nuevamente para salir</string>
     <string name="settings_debug">Depuración</string>
-    <string name="settings_account_section_subtitle">Estado de cuenta y sincronización</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">biblioteca</string>
     <string name="account_stat_progress">progreso</string>
     <string name="account_stat_watched">visto</string>
     <string name="settings_integrations_section">Integraciones</string>
-    <string name="settings_integrations_section_subtitle">Administrar integraciones disponibles</string>
     <string name="settings_tmdb_subtitle">Controles de enriquecimiento de metadatos</string>
     <string name="settings_mdblist_subtitle">Proveedores externos de calificaciones</string>
     <string name="settings_animeskip_subtitle">Marcas de tiempo para omitir intros/outros de anime</string>
@@ -1045,7 +1043,6 @@
     <string name="layout_section_content">Contenido de Inicio</string>
     <string name="layout_section_content_desc">Controla lo que aparece en inicio y búsqueda.</string>
     <string name="layout_section_sidebar">Barra lateral y navegación</string>
-    <string name="layout_section_sidebar_desc">Estilo de la barra lateral y dónde aparece Descubrir.</string>
     <string name="layout_section_card_depth_desc">Iluminación de los bordes y brillo en las tarjetas de imágenes.</string>
     <string name="layout_section_custom_poster_desc">Usar imágenes de un servicio externo de pósters.</string>
     <string name="layout_collapse_sidebar">Contraer Barra Lateral</string>
@@ -1572,8 +1569,6 @@
     <string name="debug_generate_library_button">Generar</string>
     <string name="debug_generating_library">Generando\u2026</string>
 
-    <string name="profile_title">Perfiles</string>
-    <string name="profile_subtitle">Administra los perfiles de usuario para esta cuenta</string>
     <string name="profile_manage_button">Administrar perfiles</string>
     <string name="profile_manage_title">Administrar perfiles</string>
     <string name="profile_manage_subtitle">Selecciona un perfil para editarlo, cambiarlo o crear uno nuevo</string>
@@ -2315,18 +2310,6 @@
     <string name="ratings_season_summary">Temporada %1$d - %2$d episodios</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Descubrir</string>
-    <string name="discover_load_more">Cargar más</string>
-    <string name="discover_loading">Cargando...</string>
-    <string name="discover_filter_type">Tipo</string>
-    <string name="discover_filter_catalog">Catálogo</string>
-    <string name="discover_filter_genre">Género</string>
-    <string name="discover_select_catalog">Seleccionar</string>
-    <string name="discover_genre_default">Predeterminado</string>
-    <string name="discover_empty_no_catalog_title">Selecciona un catálogo</string>
-    <string name="discover_empty_no_catalog_subtitle">Elige un catálogo para explorar</string>
-    <string name="discover_empty_no_content_title">No se encontró contenido</string>
-    <string name="discover_empty_no_content_subtitle">Prueba con un género o catálogo diferente</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2373,8 +2356,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Discover está desactivado</string>
-    <string name="discover_disabled_subtitle">Activa Discover en la configuración de búsqueda</string>
 
     <!-- Library -->
 
@@ -3365,7 +3346,6 @@
     <string name="library_added_to_status">Agregado a %1$s</string>
     <string name="settings_content_discovery_addons_list_subtitle">Instala, elimina y ordena tus addons</string>
     <string name="settings_content_discovery_section_sources">Fuentes</string>
-    <string name="settings_content_discovery_section_home">Inicio</string>
     <string name="audio_autoplay_trailers_sub_direct_only">Reproduce automáticamente los tráileres en las pantallas de detalles y al terminar la reproducción. Requiere un addon de metadatos que proporcione transmisiones directas de tráileres. En esta versión no se admiten tráileres de YouTube.</string>
     <string name="layout_hide_calendar">Ocultar calendario</string>
     <string name="layout_hide_calendar_sub">Quita Calendario de la barra lateral.</string>

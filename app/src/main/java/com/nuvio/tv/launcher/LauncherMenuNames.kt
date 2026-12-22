@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * A pinned app's name in the side menu only (Menu & Features → Pages → the pencil), so a long name such as
+ * A pinned app's name in the side menu only (Menu Bar → Pages → the pencil), so a long name such as
  * "Send files to TV" can be shortened there without renaming the app everywhere. Kept on this device.
  */
 object LauncherMenuNames {
@@ -80,7 +80,7 @@ object LauncherMenuNames {
     }
 }
 
-/** Menu & Features → Pages: the pencil beside a pinned app, which renames it in the side menu. */
+/** Menu Bar → Pages: the pencil beside a pinned app, which renames it in the side menu. */
 @Composable
 fun MenuNameButton(id: String, pages: PinnedPages) {
     var editing by remember { mutableStateOf(false) }

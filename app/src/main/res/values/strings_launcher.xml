@@ -188,6 +188,8 @@
 <string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
 <string name="setup_compile_title">Getting things set up for you…</string>
 <string name="setup_compile_body">This should only take a minute.</string>
+<string name="setup_compile_why">Why Am I Seeing This?</string>
+<string name="setup_compile_why_body">After a new installation or update, apps that are not installed through the Google Play Store need an “optimization” step. Nuvio Launcher postpones this step until the first time you put your streaming device into standby mode, so that you can jump right in after installing.\n\nOptimization lets the app run more efficiently and gives you a smoother, more reliable experience. This only happens once after every update.</string>
 <string name="preflight_button">Pre-Flight Checklist</string>
 <string name="preflight_button_hint">New to this? A couple of Android developer settings need turning on before you start.</string>
 <string name="preflight_title">Pre-Flight Checklist</string>
@@ -269,10 +271,10 @@
 <string name="launcher_tool_restore_desc">Home opens the launcher your TV came with again. Do this before uninstalling Nuvio.</string>
 <string name="launcher_tool_disable_stock">Turn Off the TV\'s Own Launcher</string>
 <string name="launcher_tool_disable_stock_desc">Home then has only Nuvio to open. If Home ever shows a black screen, turn it back on here.</string>
-<string name="launcher_tool_disable_stock_confirm">Turn off the TV\'s own launcher? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_disable_stock_confirm">Turn off the TV\'s own launcher? If Home ever shows a black screen, turn it back on from Settings → Launcher → Advanced Launcher Options.</string>
 <string name="launcher_tool_uninstall_stock">Remove the TV\'s Own Launcher</string>
 <string name="launcher_tool_uninstall_stock_desc">Like turning it off, but it stays off after a restart (a Chromecast turns it back on). Riskier for the same reason.</string>
-<string name="launcher_tool_uninstall_stock_confirm">Remove the TV\'s own launcher for this user? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_uninstall_stock_confirm">Remove the TV\'s own launcher for this user? If Home ever shows a black screen, turn it back on from Settings → Launcher → Advanced Launcher Options.</string>
 <string name="launcher_tool_enable_stock">Turn the TV\'s Own Launcher Back On</string>
 <string name="launcher_tool_enable_stock_desc">Undoes both of the above. Use this if Home shows a black screen.</string>
 <string name="launcher_tool_working">Working…</string>
@@ -321,7 +323,7 @@
     <string name="quick_settings_audio_output">Audio Output</string>
     <string name="quick_settings_accessibility">Accessibility</string>
     <string name="quick_settings_google_home">Google Home</string>
-    <string name="launcher_settings_section_clock_weather">Clock &amp; Weather</string>
+    <string name="launcher_settings_section_clock_weather">Quick Settings Bar</string>
     <string name="launcher_settings_clock_format">Clock</string>
     <string name="launcher_settings_clock_format_desc">On Home, in the gear panel and on the screensaver. Automatic follows the TV\'s Date &amp; Time setting.</string>
     <string name="launcher_settings_clock_auto">Automatic</string>
@@ -418,7 +420,7 @@
 <string name="launcher_settings_now_playing_card_desc">What\'s playing, with play/pause and next, in Home\'s top bar beside Notifications.</string>
 <string name="launcher_settings_playing_dots_desc">A small dot in the side menu on whatever is playing: an app, Music or nuTube.</string>
 <string name="launcher_settings_playing_in_menu_desc">If an app is playing audio in the background, it appears in the side menu and disappears when it isn\'t active.</string>
-<string name="launcher_settings_troubleshooting_desc">For when Home stops opening Nuvio.</string>
+<string name="launcher_settings_troubleshooting_desc">Navigation sounds, the profile picker, and tools for when Home stops opening Nuvio.</string>
 <string name="launcher_settings_home_choice_desc">The app Android calls when Home is pressed.</string>
 <string name="launcher_settings_open_home_settings_desc">Android\'s own page for choosing the Home app.</string>
 <string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV).</string>
@@ -447,7 +449,7 @@
 <string name="launcher_safe_mode_crash_report">Show Crash Report</string>
 <string name="launcher_safe_mode_tv_settings">Open TV Settings</string>
 <string name="launcher_settings_section_troubleshooting">Troubleshooting</string>
-<string name="launcher_settings_troubleshooting">Home Button Tools</string>
+<string name="launcher_settings_troubleshooting">Advanced Launcher Options</string>
 <string name="launcher_settings_show">Show</string>
 <string name="launcher_settings_hide">Hide</string>
 <string name="launcher_settings_home_choice">Android\'s Home App</string>
@@ -549,12 +551,8 @@
     <string name="layout_hero_landing">Full Hero Carousel</string>
     <string name="layout_hero_landing_sub">Home opens on a full-screen hero carousel with your rows peeking in below. Up from your rows returns to it.</string>
     <string name="hero_landing_page_indicator">%1$d of %2$d</string>
-    <string name="launcher_settings_notifications_in_gear">Notifications in Gear Panel</string>
+    <string name="launcher_settings_notifications_in_gear">Combine Settings &amp; Notifications</string>
     <string name="launcher_settings_notifications_in_gear_desc">Hides the Notifications button on Home and lists your notifications in the gear panel instead.</string>
-    <string name="launcher_settings_section_home_sounds">Home Button &amp; Sounds</string>
-    <string name="launcher_settings_section_home_sounds_desc">What Home on the remote opens, and the click as the highlight moves.</string>
-    <string name="launcher_settings_section_profiles">Profiles</string>
-    <string name="launcher_settings_section_profiles_desc">When Nuvio goes back to the profile picker.</string>
     <string name="launcher_settings_section_apps_desc">The apps row on Home and the Apps page: tile style, size, background and icon pack.</string>
     <string name="launcher_settings_section_clock_weather_desc">The clock, weather and badges at the top of Home and in Ambient Mode.</string>
     <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>

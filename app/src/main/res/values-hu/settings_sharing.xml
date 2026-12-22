@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profilok és szinkronizálás</string>
+    <string name="settings_sharing_title">Fiók &amp; Profilok</string>
     <string name="sharing_subtitle">Válaszd ki, mely profilok használják az egyes beállításokat, és mely beállítások kerüljenek át a többi eszközödre.</string>
     <string name="sharing_copy_subtitle">Másold át a kiválasztott beállításokat egyszer más profilokba. Mielőtt bármi megváltozna, átnézed őket.</string>
     <string name="sharing_back">Vissza</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Egyedi beállítások kiválasztása</string>
     <string name="sharing_part_whole">Mindezek szinkronizálása</string>
     <string name="sharing_choose_what_syncs">Válaszd ki, mi szinkronizálódjon</string>
-    <string name="sharing_choose_what_syncs_summary">Megnyitja a Profilok és szinkronizálás részt, ahol egyedi beállításokat is kiválaszthatsz.</string>
+    <string name="sharing_choose_what_syncs_summary">Megnyitja a Fiók &amp; Profilok részt, ahol egyedi beállításokat is kiválaszthatsz.</string>
     <string name="sharing_choose_settings">Beállítások kiválasztása…</string>
-    <string name="sharing_choose_settings_summary">Csak egyes beállításokat másolj, a Beállítások › Profilok és szinkronizálás részben.</string>
+    <string name="sharing_choose_settings_summary">Csak egyes beállításokat másolj, a Beállítások › Fiók &amp; Profilok részben.</string>
     <string name="sharing_err_main_profile_change">Nyisd meg a főprofilt a többi profil módosításához.</string>
     <string name="sharing_err_profile_removed">Ez a profil el lett távolítva.</string>
     <string name="sharing_err_not_saved">A beállításokat nem sikerült menteni.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Következő a legtávolabbi epizódtól (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Értékelés forrása</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Felfedezés katalógus</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Hozzászólások megjelenítése a részletező oldalakon</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Még nem sugárzott epizódok megjelenítése a Következő részben (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl anime azonosító beállítása</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Feliratok megjelenése</string>
     <string name="live_sync_shortcut_off">A szinkronizálás ki van kapcsolva</string>
     <string name="live_sync_shortcut_on">A szinkronizálás be van kapcsolva</string>
-    <string name="live_sync_shortcut_opens">Megnyitja: Beállítások › Profilok és szinkronizálás</string>
+    <string name="live_sync_shortcut_opens">Megnyitja: Beállítások › Fiók &amp; Profilok</string>
     <string name="live_sync_shortcut_title">Szinkronizálás és biztonsági mentések</string>
     <string name="sharing_copy_choose_label">Másolandó beállítások</string>
     <string name="sharing_drive_disconnect">Google Drive használatának befejezése</string>

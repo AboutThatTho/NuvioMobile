@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Следует за тем, что вы досмотрели последним</string>
     <string name="scout_row_gems">Скрытые жемчужины</string>
     <string name="scout_row_gems_sub">Высоко оценённые тайтлы, которые видели немногие</string>
-    <string name="scout_row_tiles">Плитки Scout</string>
+    <string name="scout_row_tiles">Плитки «Навигатор»</string>
     <string name="scout_row_tiles_sub">Удиви меня, настроения, десятилетия</string>
     <string name="scout_row_mixes">Миксы</string>
     <string name="scout_row_mixes_sub">Твои сохранённые миксы и праздничный микс сезона</string>
@@ -92,6 +92,4 @@
     <string name="scout_leave_out">Исключить</string>
     <string name="scout_leave_out_sub">Жанры, которые вы никогда не хотите видеть</string>
     <string name="scout_leave_out_none">Нет</string>
-    <string name="scout_menu_visible">Показывать Scout в меню</string>
-    <string name="scout_menu_visible_sub">У строк Scout на главной свои переключатели</string>
 </resources>

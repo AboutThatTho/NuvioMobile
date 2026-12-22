@@ -40,7 +40,7 @@ import com.nuvio.tv.ui.theme.brandWordmarkResource
 import kotlinx.coroutines.delay
 
 /**
- * Settings › VPN profiles › Add From Your Phone: a QR code opens [VpnPhoneServer]'s page, where the
+ * Settings › VPN › Add From Your Phone: a QR code opens [VpnPhoneServer]'s page, where the
  * phone sends a WireGuard or OpenVPN profile. Laid out like the other phone dialogs (backup, add
  * playlist). [onProfile] gets the file on the main thread; the dialog closes shortly after so the
  * import result shows under the VPN import buttons.

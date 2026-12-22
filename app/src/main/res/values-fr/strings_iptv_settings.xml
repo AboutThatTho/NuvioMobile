@@ -899,7 +899,6 @@
     <string name="iptv_panel_no_channels">Aucune chaîne ici pour le moment</string>
     <string name="iptv_panel_watching">EN COURS DE VISIONNAGE</string>
     <string name="iptv_panel_versus">c</string>
-    <string name="iptv_settings_menu_and_features">\"Menu et fonctionnalités\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Ce qu\'il y a dans l\'appli, son ordre dans le menu latéral, et la page qu\'elle ouvre. Une page désactivée est désactivée partout.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Continue Watching, les fiches de nouveaux épisodes et vos rangées. Pour retirer Accueil du menu, ouvrez d\'abord l\'appli sur une autre page (ci-dessus).\"</string>
     <string name="iptv_settings_home_subtitle">\"Continue Watching, les fiches de nouveaux épisodes et vos rangées. Désactivé : Accueil quitte le menu, et tout ce qui reviendrait à Accueil va vers la page sur laquelle l\'appli s\'ouvre.\"</string>

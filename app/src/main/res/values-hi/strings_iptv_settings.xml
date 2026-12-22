@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">यहाँ अभी कोई चैनल नहीं है</string>
     <string name="iptv_panel_watching">देख रहे हैं</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"मेनू और सुविधाएँ\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"ऐप में क्या है, साइड मेनू में उसका क्रम, और वह किस पेज पर खुलता है। जो पेज बंद है वह हर जगह बंद है।\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"देखना जारी रखें, नए-एपिसोड कार्ड और आपकी पंक्तियाँ। होम को मेनू से हटाने के लिए, पहले ऐप को दूसरे पेज पर खोलें (ऊपर)।\"</string>
     <string name="iptv_settings_home_subtitle">\"देखना जारी रखें, नए-एपिसोड कार्ड और आपकी पंक्तियाँ। बंद: होम मेनू से चला जाता है, और जो कुछ भी होम पर वापस जाता वह उस पेज पर जाता है जिस पर ऐप खुलता है।\"</string>

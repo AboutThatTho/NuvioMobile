@@ -459,10 +459,10 @@
     <string name="settings_account">Акаънт</string>
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Оформление</string>
-    <string name="settings_content_discovery">Съдържание и откриване</string>
+    <string name="settings_content_discovery">Съдържание &amp; Добавки</string>
     <string name="settings_content_discovery_subtitle">Добавки, плъгини, каталози и източници за откриване</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление на хранилища и доставчици на стрийминг</string>
-    <string name="settings_integration">Интеграции</string>
+    <string name="settings_integration">Интеграции &amp; Проследяване</string>
     <string name="settings_playback">Възпроизвеждане</string>
     <string name="settings_tracking_title">Проследяване</string>
     <string name="settings_tracking_description">Свържете доставчици на проследяване и изберете кой от тях захранва вашата библиотека и „Продължете да гледате“.</string>
@@ -611,14 +611,12 @@
     <string name="advanced_remember_last_profile_subtitle">Запомняне на последния избран профил при стартиране</string>
     <string name="confirm_exit_toast">Натиснете отново бутона за изход</string>
     <string name="settings_debug">Отстраняване на грешки</string>
-    <string name="settings_account_section_subtitle">Състояние на акаунта и синхронизацията</string>
     <string name="account_stat_addons">добавки</string>
     <string name="account_stat_plugins">плъгини</string>
     <string name="account_stat_library">библиотека</string>
     <string name="account_stat_progress">напредък</string>
     <string name="account_stat_watched">гледано</string>
     <string name="settings_integrations_section">Интеграции</string>
-    <string name="settings_integrations_section_subtitle">Управление на наличните интеграции</string>
     <string name="settings_tmdb_subtitle">Контроли за обогатяване на метаданни</string>
     <string name="settings_mdblist_subtitle">Доставчици на външни оценки</string>
     <string name="settings_animeskip_subtitle">Времеви маркери за пропускане на интро/аутро на аниме</string>
@@ -953,7 +951,6 @@
     <string name="layout_section_content">Начално съдържание</string>
     <string name="layout_section_content_desc">Контролирайте какво се показва на началната страница и в търсенето.</string>
     <string name="layout_section_sidebar">Странична лента и навигация</string>
-    <string name="layout_section_sidebar_desc">Стил на страничната лента и къде се показва Discover.</string>
     <string name="layout_section_card_depth_desc">Осветление и блясък по ръбовете на картите с изображения.</string>
     <string name="layout_section_custom_poster_desc">Използвайте илюстрации от външна услуга за плакати.</string>
     <string name="layout_collapse_sidebar">Свиване на страничната лента</string>
@@ -1451,8 +1448,6 @@
     <string name="debug_generate_library_button">Генериране</string>
     <string name="debug_generating_library">Генериране\u2026</string>
     
-    <string name="profile_title">Профили</string>
-    <string name="profile_subtitle">Управление на потребителски профили за този акаунт</string>
     <string name="profile_manage_button">Управление на профили</string>
     <string name="profile_manage_title">Управление на профили</string>
     <string name="profile_manage_subtitle">Изберете профил за редактиране, превключване или създаване на нов</string>
@@ -2174,18 +2169,6 @@
     <string name="ratings_season_summary">Сезон %1$d - %2$d епизода</string>
 
 <!-- SearchDiscoverSection --> 
-    <string name="discover_title">Открийте</string>
-    <string name="discover_load_more">Зареди още</string>
-    <string name="discover_loading">Зареждане...</string>
-    <string name="discover_filter_type">Тип</string>
-    <string name="discover_filter_catalog">Каталог</string>
-    <string name="discover_filter_genre">Жанр</string>
-    <string name="discover_select_catalog">Избери</string>
-    <string name="discover_genre_default">По подразбиране</string>
-    <string name="discover_empty_no_catalog_title">Изберете каталог</string>
-    <string name="discover_empty_no_catalog_subtitle">Изберете каталог на Discover, който да разглеждате</string>
-    <string name="discover_empty_no_content_title">Не е намерено съдържание</string>
-    <string name="discover_empty_no_content_subtitle">Опитайте друг жанр или каталог</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2230,8 +2213,6 @@
     <!-- Sync screens -->
 
     <!-- Search --> 
-    <string name="discover_disabled_title">Discover е деактивиран</string>
-    <string name="discover_disabled_subtitle">Активиране на Discover в настройките на оформлението</string>
 
     <!-- Library -->
 

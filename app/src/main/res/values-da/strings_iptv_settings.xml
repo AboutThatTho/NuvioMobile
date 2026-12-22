@@ -894,7 +894,6 @@
     <string name="iptv_panel_no_channels">Ingen kanaler her endnu</string>
     <string name="iptv_panel_watching">SER</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu og funktioner\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Hvad der er i appen, dets rækkefølge i sidemenuen, og den side, den åbner på. En side, der er slået fra, er slået fra overalt.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Fortsæt med at se, kort med nye afsnit og dine rækker. For at fjerne Hjem fra menuen skal du først åbne appen på en anden side (ovenfor).\"</string>
     <string name="iptv_settings_home_subtitle">\"Fortsæt med at se, kort med nye afsnit og dine rækker. Fra: Hjem forlader menuen, og alt, der ville gå tilbage til Hjem, går til den side, appen åbner på.\"</string>

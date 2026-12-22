@@ -6,7 +6,7 @@ package com.nuvio.tv.core.launcher
  * on by itself as the user flips the switch on the TV; once debugging is on, the whole setup runs at once (Home button,
  * notifications; the background settings and the speed-up compile follow quietly). A phone can't run ADB, so the TV runs
  * the commands on itself (see [LocalAdbSetup]). "More options" has Run setup again and the commands for a computer; the
- * other launcher tools are on the TV, in Settings → Launcher → Troubleshooting.
+ * other launcher tools are on the TV, in Settings → Launcher → Advanced Launcher Options.
  */
 internal object LauncherSetupPage {
 
@@ -133,7 +133,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 
 <details id="more"><summary>More options</summary>
 <h4>Something not right?</h4>
-<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio. More launcher tools are on the TV, in Settings → Launcher → Troubleshooting.</span></button>
+<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio. More launcher tools are on the TV, in Settings → Launcher → Advanced Launcher Options.</span></button>
 <details><summary>Use a computer instead</summary>%%REFERENCE%%</details>
 </details>
 </div>

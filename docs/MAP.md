@@ -149,6 +149,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/player
 
+- `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
 - `DeviceMatchScore.kt`: DeviceMatchScore
 - `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
 - `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
@@ -291,7 +292,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/domain/model
 
 - `ListedTitles.kt`: ListedTitles, listedTitles()
-- `Scout.kt`: ScoutFeature, scoutMenuShown(), ScoutRating, ScoutTitle, ScoutRatingEntry, limitImported(), SCOUT_IMPORTED_SEEDS, SCOUT_IMPORTED_TASTE_TITLES, SCOUT_IMPORTED_WEIGHT, ScoutSettings, +7
+- `Scout.kt`: ScoutFeature, ScoutRating, ScoutTitle, ScoutRatingEntry, limitImported(), SCOUT_IMPORTED_SEEDS, SCOUT_IMPORTED_TASTE_TITLES, SCOUT_IMPORTED_WEIGHT, ScoutSettings, ScoutProfile, +6
 - `ScoutMix.kt`: ScoutMixes, ScoutMixShow, ScoutMix, ScoutMixEpisodes, keptTo(), ScoutMixPick, pickScoutMixEpisode(), ScoutMixNameWords, suggestScoutMixName(), needsLogoLookup(), +8
 - `ScoutPicks.kt`: SCOUT_POOL_SIZE, SCOUT_MAX_SEEDS, SCOUT_MAX_NEGATIVE_SEEDS, SCOUT_MIN_SEEDS, SCOUT_REFRESH_MS, SCOUT_MIN_REBUILD_GAP_MS, SCOUT_POOL_VERSION, ScoutPick, ScoutBecause, ScoutPool, +11
 
@@ -489,7 +490,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/mobile
 
 - `MobileButton.kt`: MobileButton()
-- `MobileDiscoverInline.kt`: MobileDiscoverInline()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
 - `MobileFullscreen.kt`: MobileFullscreenLandscape(), MobileFullscreenFollowRotation(), mobileSwipeVertical(), MobileRotationCover()
 - `MobileHomeHero.kt`: MobileHomeHeroActions(), LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
@@ -539,7 +539,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/scout
 
 - `ScoutAskHost.kt`: ScoutAskHost()
-- `ScoutMenu.kt`: rememberScoutInMenu()
 - `ScoutRateControls.kt`: labelRes(), ScoutRatingIcon(), ScoutRateChip(), ScoutRateRow(), scoutRatingLabelRes(), ScoutPosterRateLine(), ScoutPageButton()
 - `ScoutRatingViewModel.kt`: ScoutRatingViewModel
 
@@ -591,7 +590,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
-- `HeroLanding.kt`: HeroPeek, LocalHeroPeek, HeroLanding, HeroLandingHost(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
+- `HeroLanding.kt`: HeroPeek, LocalHeroPeek, HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
 - `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
 - `HeroLandingSlides.kt`: HeroLandingSlides(), heroMetaLine()
@@ -860,12 +859,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/util
 
+- `HeldLeftModifier.kt`: stopHeldLeft()
 - `TryRequestFocus.kt`: tryRequestFocus()
 
 ## tv/youtube
 
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
 - `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader()
+- `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentItemRow(), CommentsSortBar()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubePinnedLine.kt`: NuTubePinnedLine()
 - `NuTubePins.kt`: NuTubePinnedChannels, NuTubeHiddenRows, menuHideRow()
@@ -1110,6 +1111,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/youtube
 
 - `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
+- `NuTubeCommentsTest.kt`: NuTubeCommentsTest
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `OneTubeStartupBufferPolicyTest.kt`: OneTubeStartupBufferPolicyTest
@@ -1214,6 +1216,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CommonHelper.kt`: getText(), getAccessibilityLabel(), getOptimalResThumbnailUrl(), getHighResThumbnailUrl(), getUrl(), getBrowseId(), getParams(), getOverlayToggleButton(), getOverlaySubscribeButton(), isSubscribed(), +57
 - `CommonItems.kt`: NavigationEndpointItem, PopupActionItem, OverlayPanelRenderer, BrowseEndpoint, WatchEndpointItem, ChannelsEndpoint, CommentEndpoint, DefaultServiceEndpoint, ToggledServiceEndpoint, ShowEngagementPanelEndpoint, +42
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/models/impl/mediaitem
+
+- `MediaItemImpl.kt`: WrapperMediaItem, NextMediaItem, ShuffleMediaItem, GuideMediaItem, TabMediaItem, ShortsMediaItem, NotificationMediaItem
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/models/items
 
@@ -1503,7 +1509,6 @@ shared helpers: `docs/HELPERS.md`.
 - `Av1Hdr10PlusStripper.java`
 - `BackgroundTrailerController.kt`: BackgroundTrailerRequest, BackgroundTrailerTransfer, BackgroundTrailerController, LocalBackgroundTrailerController
 - `BitrateAwareLoadControl.kt`: BitrateAwareLoadControl
-- `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
 - `DisplayCapabilities.kt`: DisplayCapabilities
 - `DolbyVisionExtractorsFactory.kt`: DolbyVisionExtractorsFactory, NalFormat, DolbyVisionConversionStats, DolbyVisionConversionConfig
 - `DolbyVisionMatroskaTransformer.kt`: DolbyVisionMatroskaTransformer
@@ -1784,7 +1789,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsDataStore.kt`: DebridSettingsDataStore
 - `DebugSettingsDataStore.kt`: debugDataStore, DebugSettingsDataStore
 - `DeviceLocalPlayerPreferences.kt`: DeviceLocalPlayerPreferences
-- `DiscoverSelectionDataStore.kt`: DiscoverSelectionDataStore
 - `EpisodeShuffleStore.kt`: EpisodeShuffleProfile, EpisodeShuffleStore, mixPlayKey(), readShuffleSettings()
 - `ExperienceModeDataStore.kt`: ExperienceModeDataStore
 - `ImagePerformancePreferences.kt`: ImagePerformancePreferences
@@ -2830,7 +2834,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/account
 
 - `AccountScreen.kt`: AccountScreen()
-- `AccountSettingsContent.kt`: AccountSettingsContent(), SettingsActionButton()
+- `AccountSettingsContent.kt`: rememberAccountSettingsItems(), SettingsActionButton()
 - `AccountSignOutConfirmationDialog.kt`: AccountSignOutConfirmationDialog()
 - `AccountUiState.kt`: AccountConnectedStats, ProfileSyncStats, SyncOverview, AccountUiState
 - `AccountViewModel.kt`: AccountViewModel
@@ -3237,12 +3241,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/search
 
-- `DiscoverScreen.kt`: DiscoverScreen()
-- `SearchDiscoverSection.kt`: DiscoverSection(), DiscoverGrid()
 - `SearchEvent.kt`: SearchEvent
 - `SearchScreen.kt`: SearchScreen()
-- `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), shouldShowDiscoverInSearch(), SearchUiState, DiscoverCatalog
-- `SearchViewModel.kt`: SearchViewModel, resolveDiscoverCatalog()
+- `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), SearchUiState
+- `SearchViewModel.kt`: SearchViewModel
 
 ## tv/ui/screens/settings
 
@@ -3307,7 +3309,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackWebhookSettings.kt`: PlaybackWebhookSettings()
 - `PlexSignInDialog.kt`: PlexSignInDialog()
 - `PlexSignInFlow.kt`: PlexSignInStep, PlexCodePhase, PlexSignInState, PlexSignInFlow
-- `ProfileSettingsContent.kt`: ProfileSettingsContent()
 - `ProfileSettingsViewModel.kt`: ProfileSettingsViewModel
 - `QualityRulesSettings.kt`: QualityRulesRows()
 - `RecordingPlaceDialogs.kt`: SaveRecordingsToDialog(), DrivePlaceDialog(), NetworkPlaceDialog()
@@ -3317,7 +3318,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
-- `SettingsScreen.kt`: SettingsSectionDestination, SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
+- `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
 - `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
@@ -3401,7 +3402,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DrawerFocusRequesters.kt`: syncRouteMap(), rememberDrawerItemFocusRequesters()
 - `GenreLabelFormatter.kt`: localizedGenreLabel()
 - `GridFocusRestorer.kt`: restoreGridFocus()
-- `HeldLeftModifier.kt`: stopHeldLeft()
 - `HeroMetadataFormatter.kt`: formatHeroRuntime()
 - `ImeTeardownKeyBypass.kt`: ImeTeardownKeyBypass, imeTeardownKeyBypass()
 - `LanguageUtils.kt`: localizeEpisodeTitle(), LANGUAGE_DISPLAY_OVERRIDES, LANGUAGE_OVERRIDES, LANGUAGE_NAME_ALIASES, resolveLanguageNameAlias(), languageCodeToName()
@@ -3426,7 +3426,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
-- `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentItemRow(), CommentsSortBar()
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `NuTubeSearch.java`
 - `PlaybackFormats.java`

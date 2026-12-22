@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profile &amp; Sync</string>
+    <string name="settings_sharing_title">Konto &amp; Profile</string>
     <string name="sharing_subtitle">Wähle, welche Profile jede Einstellung nutzen und welche Einstellungen an deine anderen Geräte gehen.</string>
     <string name="sharing_copy_subtitle">Kopiere ausgewählte Einstellungen einmalig in andere Profile. Du prüfst sie, bevor sich etwas ändert.</string>
     <string name="sharing_back">Zurück</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Einzelne Einstellungen wählen</string>
     <string name="sharing_part_whole">Alle diese synchronisieren</string>
     <string name="sharing_choose_what_syncs">Wähle, was synchronisiert wird</string>
-    <string name="sharing_choose_what_syncs_summary">Öffnet Profile &amp; Sync, wo du auch einzelne Einstellungen auswählen kannst.</string>
+    <string name="sharing_choose_what_syncs_summary">Öffnet Konto &amp; Profile, wo du auch einzelne Einstellungen auswählen kannst.</string>
     <string name="sharing_choose_settings">Einstellungen wählen…</string>
-    <string name="sharing_choose_settings_summary">Kopiere nur einige Einstellungen, unter Einstellungen › Profile &amp; Sync.</string>
+    <string name="sharing_choose_settings_summary">Kopiere nur einige Einstellungen, unter Einstellungen › Konto &amp; Profile.</string>
     <string name="sharing_err_main_profile_change">Öffne das Hauptprofil, um andere Profile zu ändern.</string>
     <string name="sharing_err_profile_removed">Dieses Profil wurde entfernt.</string>
     <string name="sharing_err_not_saved">Einstellungen konnten nicht gespeichert werden.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">„Als Nächstes“ ab der am weitesten gesehenen Folge (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Bewertungsquelle</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Entdecken-Katalog</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Kommentare auf Detailseiten anzeigen</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Noch nicht ausgestrahlte Folgen in „Als Nächstes“ anzeigen (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl-Anime-ID-Einstellung</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Untertitel-Aussehen</string>
     <string name="live_sync_shortcut_off">Sync ist aus</string>
     <string name="live_sync_shortcut_on">Sync ist an</string>
-    <string name="live_sync_shortcut_opens">Öffnet Einstellungen › Profile &amp; Sync</string>
+    <string name="live_sync_shortcut_opens">Öffnet Einstellungen › Konto &amp; Profile</string>
     <string name="live_sync_shortcut_title">Sync &amp; Sicherungen</string>
     <string name="sharing_copy_choose_label">Zu kopierende Einstellungen</string>
     <string name="sharing_drive_disconnect">Google Drive nicht mehr verwenden</string>

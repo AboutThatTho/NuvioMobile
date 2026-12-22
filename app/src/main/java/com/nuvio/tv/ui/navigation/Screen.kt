@@ -258,7 +258,6 @@ sealed class Screen(val route: String) {
             "scout_ask_question/" + URLEncoder.encode(question, "UTF-8").replace("+", "%20")
     }
     data object ScoutPicker : Screen("scout_picker")
-    data object Scout : Screen("scout")
     data object ScoutTaste : Screen("scout_taste")
     data object ScoutQuickStart : Screen("scout_quick_start")
     data object ScoutWords : Screen("scout_words")

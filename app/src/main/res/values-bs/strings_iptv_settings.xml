@@ -895,7 +895,6 @@
     <string name="iptv_panel_no_channels">Još nema kanala ovdje</string>
     <string name="iptv_panel_watching">GLEDANJE</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">Meni i funkcije</string>
     <string name="iptv_settings_menu_and_features_subtitle">Šta je u aplikaciji, njegov redoslijed u bočnom meniju i stranica na kojoj se otvara. Stranica koja je isključena je isključena svuda.</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">Nastavi gledanje, kartice novih epizoda i vaši redovi. Da uklonite Početnu iz menija, prvo otvorite aplikaciju na drugoj stranici (iznad).</string>
     <string name="iptv_settings_home_subtitle">Nastavi gledanje, kartice novih epizoda i vaši redovi. Isključeno: Početna napušta meni, a sve što bi se vratilo na Početnu ide na stranicu na kojoj se aplikacija otvara.</string>

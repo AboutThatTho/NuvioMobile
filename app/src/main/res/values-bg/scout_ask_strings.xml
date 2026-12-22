@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">По избор. Използва вашия собствен AI ключ: Claude, OpenAI, Gemini или Groq</string>
     <string name="scout_question_settings_none">Не е настроено</string>
     <string name="scout_question_settings_on">Включено</string>
-    <string name="scout_question_search_line">Питай Scout</string>
+    <string name="scout_question_search_line">Питай „Открийте“</string>
     <string name="scout_question_type_prompt">Напишете въпроса си</string>
     <string name="scout_question_example_1">\"Филми като Inception, но без сънищата\"</string>
     <string name="scout_question_example_2">\"Сериал след 2000 г. с голям обрат\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter изпълнява всички функции с ИИ</string>
     <string name="scout_ai_openrouter_runs_none">Засега нищо. Другите ви ключове покриват всички функции с ИИ.</string>
     <string name="scout_ai_openrouter_replace">За друг ключ на OpenRouter сканирайте това с телефона си и поставете новия.</string>
-    <string name="scout_ai_openrouter_job_scout">Предложения и въпроси на Scout</string>
+    <string name="scout_ai_openrouter_job_scout">Предложения и въпроси на „Открийте“</string>
     <string name="scout_ai_openrouter_job_scout_sub">Препоръки, настроения и Питай</string>
     <string name="scout_ai_openrouter_choice">Nuvio избира изпитан ИИ за всяка задача и го поддържа актуален. Плащате на OpenRouter само за това, което използвате.</string>
     <string name="scout_question_error_no_key">Първо добавете ключ.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Отговорът не можа да бъде прочетен. Опитайте отново.</string>
     <string name="scout_question_error_nothing">Не се върнаха подходящи заглавия. Опитайте да попитате по друг начин.</string>
     <string name="scout_question_error_rejected">Услугата отказа заявката. Проверете настройките на страницата в телефона.</string>
-    <string name="scout_question_error_daily_limit">Този профил достигна дневния си лимит за ИИ. ИИ на Scout продължава утре или променете лимита в Настройки, Scout, Дневен лимит за ИИ.</string>
-    <string name="scout_web_title">Scout: въпроси и AI ключ</string>
+    <string name="scout_question_error_daily_limit">Този профил достигна дневния си лимит за ИИ. ИИ на „Открийте“ продължава утре или променете лимита в Настройки, „Открийте“, Дневен лимит за ИИ.</string>
+    <string name="scout_web_title">„Открийте“: въпроси и AI ключ</string>
     <string name="scout_web_question_title">Питай</string>
     <string name="scout_web_question_placeholder">Какво ви се гледа?</string>
     <string name="scout_web_question_send">Питай на телевизора</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Много бърз, безплатно в началото, по-слаби препоръки</string>
     <string name="scout_ai_chatgpt_line">GPT. Плащане при ползване, много евтин, най-добри препоръки</string>
     <string name="scout_ai_claude_line">Anthropic. Плащане при ползване</string>
-    <string name="scout_ai_stored_lead">Scout използва вашия собствен ключ. Той остава криптиран на това устройство и не се синхронизира с акаунта ви.</string>
+    <string name="scout_ai_stored_lead">„Открийте“ използва вашия собствен ключ. Той остава криптиран на това устройство и не се синхронизира с акаунта ви.</string>
     <string name="scout_ai_add_title">Добавяне или смяна на ключа за %1$s</string>
     <string name="scout_ai_step_1">Сканирайте това с телефона си</string>
     <string name="scout_ai_step_2">Отворете връзката, за да вземете ключ</string>

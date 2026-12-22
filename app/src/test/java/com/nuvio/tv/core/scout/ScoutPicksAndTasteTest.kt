@@ -1,13 +1,11 @@
 package com.nuvio.tv.core.scout
 
 import com.nuvio.tv.domain.model.ScoutExclusions
-import com.nuvio.tv.domain.model.ScoutFeature
 import com.nuvio.tv.domain.model.ScoutPick
 import com.nuvio.tv.domain.model.ScoutPool
 import com.nuvio.tv.domain.model.ScoutProfile
 import com.nuvio.tv.domain.model.ScoutRating
 import com.nuvio.tv.domain.model.ScoutRatingEntry
-import com.nuvio.tv.domain.model.ScoutSettings
 import com.nuvio.tv.domain.model.ScoutTitle
 import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.ui.screens.scout.scoutEpisodeFits
@@ -284,18 +282,5 @@ class ScoutPicksAndTasteTest {
         val list = scoutShapingTitles(listOf(watched("b", 1, poster = "q")), profile, mapOf("a" to "wide"))
         assertEquals("wide", list.single { it.id == "a" }.backdrop)
         assertNull(list.single { it.id == "b" }.backdrop)
-    }
-
-    @Test
-    fun `the menu entry follows the switch`() {
-        assertEquals(ScoutFeature.available, com.nuvio.tv.domain.model.scoutMenuShown(ScoutFeature.available, ScoutSettings()))
-    }
-
-    @Test
-    fun `Scout can be taken out of the menu`() {
-        assertTrue(com.nuvio.tv.domain.model.scoutMenuShown(true, null))
-        assertTrue(com.nuvio.tv.domain.model.scoutMenuShown(true, ScoutSettings()))
-        assertFalse(com.nuvio.tv.domain.model.scoutMenuShown(true, ScoutSettings(menuVisible = false)))
-        assertFalse(com.nuvio.tv.domain.model.scoutMenuShown(false, ScoutSettings()))
     }
 }

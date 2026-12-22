@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">Още няма канали тук</string>
     <string name="iptv_panel_watching">ГЛЕДА СЕ</string>
     <string name="iptv_panel_versus">–</string>
-    <string name="iptv_settings_menu_and_features">Меню и функции</string>
     <string name="iptv_settings_menu_and_features_subtitle">Какво има в приложението, редът му в страничното меню и страницата, която отваря. Изключена страница е изключена навсякъде.</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">Продължи да гледаш, карти за нови епизоди и вашите редове. За да махнете Начало от менюто, първо отворете приложението на друга страница (по-горе).</string>
     <string name="iptv_settings_home_subtitle">Продължи да гледаш, карти за нови епизоди и вашите редове. Изключено: Начало напуска менюто и всичко, което би се върнало към Начало, отива на страницата, на която се отваря приложението.</string>

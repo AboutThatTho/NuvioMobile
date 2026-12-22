@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">Hier noch keine Sender</string>
     <string name="iptv_panel_watching">WIRD GESEHEN</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menü &amp; Funktionen\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Was in der App ist, ihre Reihenfolge im Seitenmenü und die Seite, die sie öffnet. Eine Seite, die aus ist, ist überall aus.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Weiter ansehen, Karten zu neuen Folgen und deine Zeilen. Um Home aus dem Menü zu nehmen, öffne die App zuerst auf einer anderen Seite (oben).\"</string>
     <string name="iptv_settings_home_subtitle">\"Weiter ansehen, Karten zu neuen Folgen und deine Zeilen. Aus: Home verlässt das Menü, und alles, was zu Home zurückgehen würde, geht zu der Seite, auf der die App sich öffnet.\"</string>

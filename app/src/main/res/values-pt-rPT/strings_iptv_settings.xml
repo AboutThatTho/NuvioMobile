@@ -897,7 +897,6 @@
     <string name="iptv_panel_no_channels">Ainda não há canais aqui</string>
     <string name="iptv_panel_watching">A VER</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu e funcionalidades\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"O que está na app, a ordem no menu lateral e a página onde abre. Uma página desligada está desligada em todo o lado.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Continuar a ver, cartões de episódios novos e as suas filas. Para tirar o Início do menu, abra primeiro a app noutra página (acima).\"</string>
     <string name="iptv_settings_home_subtitle">\"Continuar a ver, cartões de episódios novos e as suas filas. Desligado: o Início sai do menu e tudo o que voltaria ao Início vai para a página onde a app abre.\"</string>

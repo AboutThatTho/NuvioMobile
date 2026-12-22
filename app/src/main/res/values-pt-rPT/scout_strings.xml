@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Segue o que terminaste recentemente</string>
     <string name="scout_row_gems">Pérolas escondidas</string>
     <string name="scout_row_gems_sub">Títulos bem classificados que pouca gente viu</string>
-    <string name="scout_row_tiles">Mosaicos Scout</string>
+    <string name="scout_row_tiles">Mosaicos “Descobrir”</string>
     <string name="scout_row_tiles_sub">Surpreende-me, estados de espírito, décadas</string>
     <string name="scout_row_mixes">Misturas</string>
     <string name="scout_row_mixes_sub">Os teus mixes guardados e o mix da época festiva</string>
@@ -91,6 +91,4 @@
     <string name="scout_leave_out">Excluir</string>
     <string name="scout_leave_out_sub">Géneros que nunca queres ver</string>
     <string name="scout_leave_out_none">Nenhum</string>
-    <string name="scout_menu_visible">Mostrar o Scout no menu</string>
-    <string name="scout_menu_visible_sub">As linhas do Scout no Início têm os seus próprios interruptores</string>
 </resources>

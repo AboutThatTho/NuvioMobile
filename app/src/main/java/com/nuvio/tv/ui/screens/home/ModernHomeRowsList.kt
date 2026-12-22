@@ -310,6 +310,9 @@ internal fun ModernHomeRowsList(
     )
     val lastRapidNavRowKeyRef = remember { arrayOfNulls<String>(1) }
     val heroPeek = LocalHeroPeek.current
+    if (heroPeek != null) androidx.compose.runtime.SideEffect {
+        heroPeek.heroOverDrawer = liveTvAnchorIndex == 0 && homePreview?.active != true
+    }
     val rowsViewportPx = with(density) { rowsViewportHeight.roundToPx() }
     val rowFadeDistancePx = with(LocalDensity.current) { 160.dp.toPx() }
 

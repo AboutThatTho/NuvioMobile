@@ -368,10 +368,10 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_content_discovery">Indhold &amp; Opdagelse</string>
+    <string name="settings_content_discovery">Indhold &amp; Addons</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, kataloger og opdagelseskilder</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrer repositories og stream-udbydere</string>
-    <string name="settings_integration">Integrationer</string>
+    <string name="settings_integration">Integrationer &amp; Tracking</string>
     <string name="settings_playback">Afspilning</string>
     <string name="settings_advanced">Avanceret</string>
     <string name="settings_advanced_subtitle">Ydeevne, navigation, cache og diagnostik</string>
@@ -469,14 +469,12 @@
     <string name="advanced_remember_last_profile">Husk seneste profil</string>
     <string name="advanced_remember_last_profile_subtitle">Husk senest valgte profil ved opstart</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Konto- og synkroniseringsstatus</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">fremskridt</string>
     <string name="account_stat_watched">set</string>
     <string name="settings_integrations_section">Integrationer</string>
-    <string name="settings_integrations_section_subtitle">Administrer tilgængelige integrationer</string>
     <string name="settings_tmdb_subtitle">Kontrol af metadataberigelse</string>
     <string name="settings_mdblist_subtitle">Eksterne vurderingsudbydere</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro spring-over-tidsstempler</string>
@@ -1081,8 +1079,6 @@
     <string name="debug_generate_library_button">Generér</string>
     <string name="debug_generating_library">Genererer\u2026</string>
 
-    <string name="profile_title">Profiler</string>
-    <string name="profile_subtitle">Administrer brugerprofiler for denne konto</string>
     <string name="profile_manage_button">Administrer profiler</string>
     <string name="profile_manage_title">Administrer profiler</string>
     <string name="profile_manage_subtitle">Vælg en profil for at redigere, skifte eller oprette en ny</string>
@@ -1625,18 +1621,6 @@
     <string name="ratings_season_summary">Sæson %1$d - %2$d episoder</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Opdag</string>
-    <string name="discover_load_more">Indlæs mere</string>
-    <string name="discover_loading">Indlæser...</string>
-    <string name="discover_filter_type">Type</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Vælg</string>
-    <string name="discover_genre_default">Standard</string>
-    <string name="discover_empty_no_catalog_title">Vælg et katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Vælg et opdagelseskatalog at gennemse</string>
-    <string name="discover_empty_no_content_title">Intet indhold fundet</string>
-    <string name="discover_empty_no_content_subtitle">Prøv en anden genre eller et andet katalog</string>
 
     <!-- AddonManagerScreen -->
 
@@ -1679,8 +1663,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Opdag er deaktiveret</string>
-    <string name="discover_disabled_subtitle">Aktivér Opdag i layout-indstillinger</string>
 
     <!-- Library -->
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">個人資料與同步</string>
+    <string name="settings_sharing_title">帳戶 &amp; 個人資料</string>
     <string name="sharing_subtitle">選擇每個設定適用於哪些個人資料，以及哪些設定同步到你的其他裝置。</string>
     <string name="sharing_copy_subtitle">將選定的設定一次性複製到其他個人資料。任何更改前都會先讓你確認。</string>
     <string name="sharing_back">返回</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">選擇單個設定</string>
     <string name="sharing_part_whole">同步全部</string>
     <string name="sharing_choose_what_syncs">選擇同步內容</string>
-    <string name="sharing_choose_what_syncs_summary">開啟“個人資料與同步”，在那裡也可以選擇單個設定。</string>
+    <string name="sharing_choose_what_syncs_summary">開啟“帳戶 &amp; 個人資料”，在那裡也可以選擇單個設定。</string>
     <string name="sharing_choose_settings">選擇設定…</string>
-    <string name="sharing_choose_settings_summary">在“設定 › 個人資料與同步”中只複製部分設定。</string>
+    <string name="sharing_choose_settings_summary">在“設定 › 帳戶 &amp; 個人資料”中只複製部分設定。</string>
     <string name="sharing_err_main_profile_change">開啟主個人資料以更改其他個人資料。</string>
     <string name="sharing_err_profile_removed">此個人資料已被移除。</string>
     <string name="sharing_err_not_saved">無法儲存設定。</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">從觀看進度最遠的劇集生成下一集（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">評分來源</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">發現目錄</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">在詳情頁面顯示評論</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">在下一集中顯示未播出劇集（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl 動漫 ID 偏好</string>
@@ -698,7 +697,7 @@
     <string name="sharing_sec_subtitle_look">字幕外觀</string>
     <string name="live_sync_shortcut_off">同步已關閉</string>
     <string name="live_sync_shortcut_on">同步已開啟</string>
-    <string name="live_sync_shortcut_opens">開啟 設定 › 個人資料與同步</string>
+    <string name="live_sync_shortcut_opens">開啟 設定 › 帳戶 &amp; 個人資料</string>
     <string name="live_sync_shortcut_title">同步和備份</string>
     <string name="sharing_copy_choose_label">要複製的設定</string>
     <string name="sharing_drive_disconnect">停止使用 Google 雲端硬碟</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Τι έχετε όρεξη να δείτε;</string>
     <string name="scout_your_taste">Το γούστο σας</string>
-    <string name="scout_your_taste_sub">Δείτε τι έμαθε το Scout και προσαρμόστε το</string>
+    <string name="scout_your_taste_sub">Δείτε τι έμαθε το «Ανακάλυψη» και προσαρμόστε το</string>
     <string name="scout_q_who">Ποιος βλέπει</string>
     <string name="scout_watch_anything">Οτιδήποτε</string>
     <string name="scout_watch_movie">Ταινία</string>
@@ -144,7 +144,7 @@
     <string name="scout_taste_stat_no">Όχι για εσάς</string>
     <string name="scout_taste_directors">Σκηνοθέτες και δημιουργοί</string>
     <string name="scout_taste_actors">Ηθοποιοί</string>
-    <string name="scout_taste_learn">Βοηθήστε το Scout να μάθει</string>
+    <string name="scout_taste_learn">Βοηθήστε το «Ανακάλυψη» να μάθει</string>
     <string name="scout_taste_seen">Έχετε δει το %1$s;</string>
     <string name="scout_taste_learn_sub">Με μια βαθμολογία πού και πού, οι προτάσεις βελτιώνονται πιο γρήγορα.</string>
     <string name="scout_taste_not_seen">Δεν το έχω δει</string>
@@ -169,7 +169,7 @@
     <string name="scout_genre_thriller">Θρίλερ</string>
     <string name="scout_genre_war">Πόλεμος</string>
     <string name="scout_genre_western">Γουέστερν</string>
-    <string name="scout_licence_icon_title">Εικονίδιο Scout</string>
+    <string name="scout_licence_icon_title">Εικονίδιο «Ανακάλυψη»</string>
     <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Όσκαρ: νικητές</string>
     <string name="scout_award_oscar_nominees">Όσκαρ: υποψήφιοι</string>
@@ -187,7 +187,7 @@
     <string name="scout_country_why_made_series">Σειρά από αυτή τη χώρα (%1$s), από τις πιο δημοφιλείς τώρα.</string>
     <string name="scout_country_why_made_film">Ταινία από αυτή τη χώρα (%1$s), από τις πιο δημοφιλείς τώρα.</string>
     <string name="scout_country_since">Από %1$s</string>
-    <string name="scout_country_setting">Εμφάνιση της χώρας μου στο Scout</string>
+    <string name="scout_country_setting">Εμφάνιση της χώρας μου στο «Ανακάλυψη»</string>
     <string name="scout_country_setting_sub">Ένα Top 10 για streaming, τι παίζεται στους κινηματογράφους και τι γυρίζεται στη χώρα του Android TV σας</string>
     <string name="licenses_attributions_justwatch_body">Δεδομένα διαθεσιμότητας streaming από το JustWatch.</string>
 </resources>

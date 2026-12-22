@@ -8,8 +8,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -17,16 +18,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.music.MusicRuntime
-import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
-import dagger.hilt.android.EntryPointAccessors
-import kotlinx.coroutines.launch
+import com.nuvio.tv.youtube.YouTubeSettings
 
 /**
  * Settings › Music: every option the Music page's own gear button shows (same saved values), in Nuvio's settings look.
@@ -34,10 +32,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) {
     val context = LocalContext.current
-    val prefs = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java).liveTvPreferences() }
-    val s by prefs.settings.collectAsStateWithLifecycle(initialValue = LiveTvSettings())
-    val scope = rememberCoroutineScope()
-    fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
+    var keepVideo by remember { mutableStateOf(YouTubeSettings.keepPlayingOnBack(context)) }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
@@ -49,17 +44,14 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
         )
         SettingsGroupCard {
             SettingsToggleRow(
-                title = stringResource(R.string.media_music_while_browsing),
-                subtitle = stringResource(R.string.media_browse_hint),
-                checked = s.musicWhileBrowsing,
-                onToggle = { update { it.copy(musicWhileBrowsing = !it.musicWhileBrowsing) } },
+                title = stringResource(R.string.media_keep_video_playing),
+                subtitle = stringResource(R.string.media_keep_video_playing_hint),
+                checked = keepVideo,
+                onToggle = {
+                    keepVideo = !keepVideo
+                    YouTubeSettings.setKeepPlayingOnBack(context, keepVideo)
+                },
                 modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
-            )
-            SettingsToggleRow(
-                title = stringResource(R.string.media_music_background_play),
-                subtitle = stringResource(R.string.media_music_background_play_hint),
-                checked = s.musicBackgroundPlay,
-                onToggle = { update { it.copy(musicBackgroundPlay = !it.musicBackgroundPlay) } }
             )
         }
         // The switch can update before the profile session arrives. Opening Settings

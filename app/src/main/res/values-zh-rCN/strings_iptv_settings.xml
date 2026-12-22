@@ -898,7 +898,6 @@
     <string name="iptv_panel_no_channels">这里还没有频道</string>
     <string name="iptv_panel_watching">正在观看</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">菜单与功能</string>
     <string name="iptv_settings_menu_and_features_subtitle">应用中包含哪些内容、它们在侧边菜单中的顺序，以及打开时显示的页面。关闭的页面在所有位置都关闭。</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">继续观看、新剧集卡片和你的各行。要将“首页”从菜单中移除，请先在其他页面打开应用（见上方）。</string>
     <string name="iptv_settings_home_subtitle">继续观看、新剧集卡片和你的各行。关闭后：首页会离开菜单，任何原本会回到首页的操作都会转到应用打开时显示的页面。</string>

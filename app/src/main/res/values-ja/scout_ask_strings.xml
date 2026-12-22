@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">任意。お持ちのAIキーを使用します: Claude、OpenAI、Gemini、Groq</string>
     <string name="scout_question_settings_none">未設定</string>
     <string name="scout_question_settings_on">オン</string>
-    <string name="scout_question_search_line">Scoutに質問</string>
+    <string name="scout_question_search_line">「ディスカバー」に質問</string>
     <string name="scout_question_type_prompt">質問を入力</string>
     <string name="scout_question_example_1">\"Inceptionのような映画、ただし夢の話は抜きで\"</string>
     <string name="scout_question_example_2">\"2000年以降のシリーズで大きなどんでん返しがあるもの\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouterがすべてのAI機能を実行</string>
     <string name="scout_ai_openrouter_runs_none">今はありません。ほかのキーがすべてのAI機能をまかなっています。</string>
     <string name="scout_ai_openrouter_replace">別のOpenRouterキーを使うには、スマホでこれをスキャンして新しいキーを貼り付けてください。</string>
-    <string name="scout_ai_openrouter_job_scout">Scoutのおすすめと質問</string>
+    <string name="scout_ai_openrouter_job_scout">「ディスカバー」のおすすめと質問</string>
     <string name="scout_ai_openrouter_job_scout_sub">おすすめ、気分、質問</string>
     <string name="scout_ai_openrouter_choice">Nuvioはタスクごとに検証済みのAIを選び、最新に保ちます。支払うのは使った分のOpenRouter利用料だけです。</string>
     <string name="scout_question_error_no_key">先にキーを追加してください。</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">回答を読み取れませんでした。もう一度お試しください。</string>
     <string name="scout_question_error_nothing">一致する作品が返ってきませんでした。別の聞き方をお試しください。</string>
     <string name="scout_question_error_rejected">サービスがリクエストを拒否しました。スマホのページで設定を確認してください。</string>
-    <string name="scout_question_error_daily_limit">このプロフィールはAIの1日の上限に達しました。ScoutのAIは明日また使えます。上限は設定、Scout、AIの1日の上限で変更できます。</string>
-    <string name="scout_web_title">Scout: 質問とAIキー</string>
+    <string name="scout_question_error_daily_limit">このプロフィールはAIの1日の上限に達しました。「ディスカバー」のAIは明日また使えます。上限は設定、「ディスカバー」、AIの1日の上限で変更できます。</string>
+    <string name="scout_web_title">「ディスカバー」: 質問とAIキー</string>
     <string name="scout_web_question_title">質問</string>
     <string name="scout_web_question_placeholder">何を観たい気分ですか?</string>
     <string name="scout_web_question_send">テレビで質問</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">とても高速、無料枠あり、おすすめはやや大まか</string>
     <string name="scout_ai_chatgpt_line">GPT。従量課金、とても安い、おすすめが最も的確</string>
     <string name="scout_ai_claude_line">Anthropic。従量課金</string>
-    <string name="scout_ai_stored_lead">Scoutはお持ちのキーを使います。キーはこのボックスに暗号化して保存され、アカウントとは同期されません。</string>
+    <string name="scout_ai_stored_lead">「ディスカバー」はお持ちのキーを使います。キーはこのボックスに暗号化して保存され、アカウントとは同期されません。</string>
     <string name="scout_ai_add_title">%1$sのキーを追加または変更</string>
     <string name="scout_ai_step_1">スマホでこのコードをスキャン</string>
     <string name="scout_ai_step_2">リンクを開いてキーを取得</string>

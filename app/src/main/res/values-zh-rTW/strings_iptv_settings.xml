@@ -898,7 +898,6 @@
     <string name="iptv_panel_no_channels">這裡還沒有頻道</string>
     <string name="iptv_panel_watching">正在觀看</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">選單與功能</string>
     <string name="iptv_settings_menu_and_features_subtitle">應用程式中包含哪些內容、它們在側邊選單中的順序，以及開啟時顯示的頁面。關閉的頁面在所有位置都關閉。</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">繼續觀看、新劇集卡片和你的各行。要將“首頁”從選單中移除，請先在其他頁面開啟應用程式（見上方）。</string>
     <string name="iptv_settings_home_subtitle">繼續觀看、新劇集卡片和你的各行。關閉後：首頁會離開選單，任何原本會回到首頁的操作都會轉到應用程式開啟時顯示的頁面。</string>

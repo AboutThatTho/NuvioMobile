@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">يتبع آخر ما أنهيته</string>
     <string name="scout_row_gems">جواهر خفية</string>
     <string name="scout_row_gems_sub">عناوين جيدة التقييم شاهدها قلة</string>
-    <string name="scout_row_tiles">مربعات Scout</string>
+    <string name="scout_row_tiles">مربعات “استكشاف”</string>
     <string name="scout_row_tiles_sub">فاجئني، الأمزجة، العقود</string>
     <string name="scout_row_mixes">المزيج</string>
     <string name="scout_row_mixes_sub">مزيجاتك المحفوظة ومزيج العطلة في موسمه</string>
@@ -94,6 +94,4 @@
     <string name="scout_leave_out">استبعاد</string>
     <string name="scout_leave_out_sub">أنواع لا تريد رؤيتها أبدًا</string>
     <string name="scout_leave_out_none">لا شيء</string>
-    <string name="scout_menu_visible">إظهار Scout في القائمة</string>
-    <string name="scout_menu_visible_sub">صفوف Scout في الرئيسية لها مفاتيحها الخاصة</string>
 </resources>

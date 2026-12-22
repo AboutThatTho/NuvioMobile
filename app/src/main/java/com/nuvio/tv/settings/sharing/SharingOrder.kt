@@ -1,7 +1,7 @@
 package com.nuvio.tv.settings.sharing
 
 /**
- * How Profiles & Sync lists the settings: groups in the same order as the Settings menu, the big
+ * How Account & Profiles lists the settings: groups in the same order as the Settings menu, the big
  * mixed headings split into clearer ones, and rows that aren't real choices left out of the list
  * (they still follow their group's "All settings in this group" choice). Rows are sorted A–Z by
  * the screen, using the translated names.

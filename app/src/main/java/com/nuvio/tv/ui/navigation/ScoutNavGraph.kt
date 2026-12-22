@@ -167,7 +167,7 @@ internal fun openHomeFolder(
         surprise != null ->
             Screen.Detail.createRoute("tmdb:${surprise.tmdbId}", if (surprise.tv) "series" else "movie", null)
         scoutTile && (folderId == ScoutCatalogProvider.FOLDER_SURPRISE || folderId == ScoutCatalogProvider.FOLDER_MORE) ->
-            Screen.Scout.route
+            Screen.Discover.route
         else -> Screen.FolderDetail.createRoute(collectionId, folderId)
     }
     navController.navigate(route)

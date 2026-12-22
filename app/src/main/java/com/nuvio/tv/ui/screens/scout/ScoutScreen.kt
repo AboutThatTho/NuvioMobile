@@ -372,7 +372,7 @@ fun ScoutScreen(
             ) {
                 when {
                     onTaste && taste != null -> ScoutTasteHero(taste, ::focus) { chosenGenre = it }
-                    state.askBusy -> Text(stringResource(R.string.scout_question_thinking, stringResource(R.string.scout_title)), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
+                    state.askBusy -> Text(stringResource(R.string.scout_question_thinking, stringResource(R.string.nav_discover)), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
                     state.askFailure != null -> Text(stringResource(failureText(state.askFailure!!)), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
                     state.nothing -> Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {
                         Text(stringResource(R.string.scout_nothing_fits), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
@@ -715,7 +715,7 @@ internal fun ScoutPageTitle(
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Icon(rememberRawSvgPainter(R.raw.sidebar_scout), null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary)
-        Text(stringResource(R.string.scout_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, modifier = Modifier.alignByBaseline())
+        Text(stringResource(R.string.nav_discover), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, modifier = Modifier.alignByBaseline())
         Text(
             text = subtitle,
             style = MaterialTheme.typography.titleMedium.copy(textDirection = subtitle.contentTextDirection()),

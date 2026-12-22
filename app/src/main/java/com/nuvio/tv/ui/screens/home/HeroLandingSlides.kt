@@ -8,10 +8,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -38,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -67,7 +63,6 @@ import com.nuvio.tv.ui.screens.ambient.AmbientSlide
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizedContentType
-import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -89,7 +84,7 @@ private val LOGO_MAX_HEIGHT = 86.dp
 
 /**
  * The full-screen hero: the moving artwork (HeroLandingArt.kt) and, low on the left, the title's logo, one line about
- * it, and a Play pill with the catalog's name over the page dots beside it. The layout follows Vesper Home. Focus lives
+ * it, and the buttons (HeroLandingActions.kt) with the catalog's name over the page dots beside them. The layout follows Vesper Home. Focus lives
  * on the Box around it (HeroLanding.kt), which also opens the title on OK.
  */
 @Composable
@@ -102,6 +97,9 @@ internal fun HeroLandingSlides(
     pagedByHand: Boolean,
     visible: Boolean,
     focused: Boolean,
+    buttons: HeroButtons,
+    shownButtons: List<HeroButton>,
+    actions: HeroTitleActions?,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -120,8 +118,9 @@ internal fun HeroLandingSlides(
         context.imageLoader.enqueue(heroPictureRequest(context, next, light))
         next.logoUrl?.let { context.imageLoader.enqueue(ImageRequest.Builder(context).data(it).build()) }
     }
-    LaunchedEffect(index, slides.size, running, focused) {
-        if (!running || !focused || slides.size < 2) return@LaunchedEffect
+    // Moving along the buttons starts the wait over, and choosing a rating holds the title.
+    LaunchedEffect(index, slides.size, running, focused, buttons.selected, buttons.choice) {
+        if (!running || !focused || slides.size < 2 || buttons.choice != null) return@LaunchedEffect
         delay(if (pagedByHand) AFTER_PAGING_MS else AUTO_ADVANCE_MS)
         onAdvance()
     }
@@ -153,7 +152,13 @@ internal fun HeroLandingSlides(
             ) { HeroLandingText(it) }
             Spacer(Modifier.height(NuvioTheme.spacing.md))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                HeroLandingPlayPill(focused)
+                HeroLandingButtons(
+                    buttons = buttons,
+                    shown = shownButtons,
+                    focused = focused,
+                    inLibrary = slide.item?.let { actions?.inLibrary?.invoke(it) } == true,
+                    rating = slide.item?.let { actions?.rating?.invoke(it) }
+                )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     HeroLandingCatalog(slide.catalogName, accent = { accent })
                     HeroLandingDots(count = slides.size, selected = index, accent = { accent })
@@ -235,37 +240,6 @@ internal fun heroMetaLine(type: String, slide: AmbientSlide): String = (listOfNo
 @Composable
 private fun TextStyle.onArt(): TextStyle =
     copy(shadow = Shadow(NuvioTheme.colors.Background.copy(alpha = 0.6f), offset = Offset(0f, 2f), blurRadius = 8f))
-
-/** Looks like a button; the hero itself takes the focus and the OK press, so this only shows it: solid and ringed with the focus, glass without. */
-@Composable
-private fun HeroLandingPlayPill(focused: Boolean) {
-    val fill by animateColorAsState(
-        NuvioTheme.colors.TextPrimary.copy(alpha = if (focused) 1f else 0.16f),
-        label = "heroLandingPlay" // theme-check: ok: animation debug label, not shown
-    )
-    val content = if (focused) NuvioTheme.colors.Background else NuvioTheme.colors.TextPrimary
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(fill)
-            .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
-            .padding(start = 14.dp, end = 18.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-    ) {
-        Image(
-            painter = rememberRawSvgPainter(rawIconRes = R.raw.ic_player_play),
-            contentDescription = null,
-            colorFilter = ColorFilter.tint(content),
-            modifier = Modifier.size(14.dp)
-        )
-        Text(
-            text = stringResource(R.string.hero_play),
-            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-            color = content
-        )
-    }
-}
 
 /** The page dots; the current one is wider and in the picture's colour. */
 @Composable

@@ -900,7 +900,6 @@
     <string name="iptv_panel_no_channels">Brak jeszcze kanałów tutaj</string>
     <string name="iptv_panel_watching">OGLĄDANE</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu i funkcje\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Co jest w aplikacji, kolejność w menu bocznym i strona, na której się otwiera. Wyłączona strona jest wyłączona wszędzie.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Kontynuuj oglądanie, karty nowych odcinków i Twoje wiersze. Aby zdjąć Stronę główną z menu, najpierw otwórz aplikację na innej stronie (powyżej).\"</string>
     <string name="iptv_settings_home_subtitle">\"Kontynuuj oglądanie, karty nowych odcinków i Twoje wiersze. Wyłączone: Strona główna znika z menu, a wszystko, co wracałoby do Strony głównej, trafia na stronę, na której otwiera się aplikacja.\"</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profile i synchronizacja</string>
+    <string name="settings_sharing_title">Konto &amp; Profile</string>
     <string name="sharing_subtitle">Wybierz, które profile używają każdego ustawienia i które ustawienia trafiają na inne urządzenia.</string>
     <string name="sharing_copy_subtitle">Jednorazowo skopiuj wybrane ustawienia do innych profili. Sprawdzasz je, zanim cokolwiek się zmieni.</string>
     <string name="sharing_back">Wstecz</string>
@@ -46,7 +46,7 @@
     <string name="sharing_choose_what_syncs">Wybierz, co się synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otwiera Profile i synchronizację, gdzie możesz też wybrać pojedyncze ustawienia.</string>
     <string name="sharing_choose_settings">Wybierz ustawienia…</string>
-    <string name="sharing_choose_settings_summary">Kopiuj tylko niektóre ustawienia, w Ustawienia › Profile i synchronizacja.</string>
+    <string name="sharing_choose_settings_summary">Kopiuj tylko niektóre ustawienia, w Ustawienia › Konto &amp; Profile.</string>
     <string name="sharing_err_main_profile_change">Otwórz profil główny, aby zmieniać inne profile.</string>
     <string name="sharing_err_profile_removed">Ten profil został usunięty.</string>
     <string name="sharing_err_not_saved">Nie udało się zapisać ustawień.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Next Up od najdalszego odcinka (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Źródło ocen</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog Odkrywaj</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Pokaż komentarze na stronach szczegółów</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Pokaż niewyemitowane odcinki w Next Up (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferencja ID anime Simkl</string>
@@ -701,7 +700,7 @@
     <string name="sharing_sec_subtitle_look">Wygląd napisów</string>
     <string name="live_sync_shortcut_off">Synchronizacja jest wyłączona</string>
     <string name="live_sync_shortcut_on">Synchronizacja jest włączona</string>
-    <string name="live_sync_shortcut_opens">Otwiera Ustawienia › Profile i synchronizacja</string>
+    <string name="live_sync_shortcut_opens">Otwiera Ustawienia › Konto &amp; Profile</string>
     <string name="live_sync_shortcut_title">Synchronizacja i kopie zapasowe</string>
     <string name="sharing_copy_choose_label">Ustawienia do skopiowania</string>
     <string name="sharing_drive_disconnect">Przestań używać Dysku Google</string>

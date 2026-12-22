@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_profiles_title">VPN profiles</string>
+    <string name="vpn_profiles_title">VPN</string>
     <string name="vpn_connection_unavailable">Not connected</string>
     <string name="vpn_connected_app">Connected · Full app</string>
     <string name="vpn_connecting">Connecting…</string>

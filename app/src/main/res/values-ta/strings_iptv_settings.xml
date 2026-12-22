@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">இங்கே இன்னும் சேனல்கள் எதுவும் இல்லை</string>
     <string name="iptv_panel_watching">பார்க்கிறது</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"மெனு &amp; அம்சங்கள்\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"செயலியில் என்ன இருக்கிறது, பக்க மெனுவில் அதன் வரிசை, அது திறக்கும் பக்கம். முடக்கப்பட்ட பக்கம் எங்கும் முடக்கப்படும்.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"தொடர்ந்து பார்ப்பது, புதிய அத்தியாய அட்டைகள் மற்றும் உங்கள் வரிசைகள். முகப்பை மெனுவிலிருந்து எடுக்க, முதலில் செயலியை வேறு பக்கத்தில் திறக்கவும் (மேலே).\"</string>
     <string name="iptv_settings_home_subtitle">\"தொடர்ந்து பார்ப்பது, புதிய அத்தியாய அட்டைகள் மற்றும் உங்கள் வரிசைகள். முடக்கம்: முகப்பு மெனுவை விட்டுச் செல்லும், முகப்பிற்குத் திரும்பும் எதுவும் செயலி திறக்கும் பக்கத்திற்குச் செல்லும்.\"</string>

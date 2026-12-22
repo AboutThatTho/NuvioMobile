@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">Δεν υπάρχουν ακόμα κανάλια εδώ</string>
     <string name="iptv_panel_watching">ΠΑΡΑΚΟΛΟΥΘΗΣΗ</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Μενού &amp; Λειτουργίες\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Τι υπάρχει στην εφαρμογή, η σειρά του στο πλαϊνό μενού και η σελίδα στην οποία ανοίγει. Μια σελίδα που είναι απενεργοποιημένη είναι απενεργοποιημένη παντού.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Συνέχεια παρακολούθησης, κάρτες νέων επεισοδίων και οι σειρές σας. Για να βγάλετε την Αρχική από το μενού, ανοίξτε πρώτα την εφαρμογή σε άλλη σελίδα (παραπάνω).\"</string>
     <string name="iptv_settings_home_subtitle">\"Συνέχεια παρακολούθησης, κάρτες νέων επεισοδίων και οι σειρές σας. Απενεργοποιημένο: η Αρχική φεύγει από το μενού και οτιδήποτε θα επέστρεφε στην Αρχική πηγαίνει στη σελίδα στην οποία ανοίγει η εφαρμογή.\"</string>

@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">Még nincsenek itt csatornák</string>
     <string name="iptv_panel_watching">NÉZÉS</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menü és funkciók\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Mi van az appban, milyen sorrendben az oldalsó menüben, és melyik oldalra nyílik meg. Egy kikapcsolt oldal mindenhol ki van kapcsolva.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Folytatás, újrészes kártyák és a soraid. A Kezdőlap menüből való levételéhez először nyisd meg az appot egy másik oldalon (fent).\"</string>
     <string name="iptv_settings_home_subtitle">\"Folytatás, újrészes kártyák és a soraid. Ki: a Kezdőlap kikerül a menüből, és minden, ami visszamenne a Kezdőlapra, arra az oldalra megy, amelyre az app megnyílik.\"</string>

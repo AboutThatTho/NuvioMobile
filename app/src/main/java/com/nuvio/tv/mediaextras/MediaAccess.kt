@@ -14,7 +14,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavHostController
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
-import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.youtube.OneTubeBackground
 import dagger.hilt.android.EntryPointAccessors
@@ -33,19 +32,19 @@ internal class MediaAccess(
 }
 
 @Composable
-internal fun rememberMediaAccess(profile: Int, settings: LiveTvSettings, route: String?, nav: NavHostController): MediaAccess {
+internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostController): MediaAccess {
     val context = LocalContext.current.applicationContext
     val music = remember(profile) { MusicSession(context, profile) }
     DisposableEffect(music) { onDispose { music.close() } }
-    // Leaving for the TV home screen pauses music unless Background play is on.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!settings.musicBackgroundPlay) music.pause() }
+    // Music plays on while you browse Nuvio, and pauses when you leave it for another app or standby.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { music.pause() }
     // A nuTube video carried on has its own rules (OneTubeBackground), but Live TV stops that too.
-    LaunchedEffect(route, settings.musicWhileBrowsing, music) {
+    LaunchedEffect(route, music) {
         val live = route == Screen.LiveTvPlayer.route || route == Screen.LiveTvMultiview.route ||
             route == Screen.SportsMultiview.route
         if (live) OneTubeBackground.stop()
-        if (route != Screen.Music.route && !OneTubeBackground.isCarrying && (!settings.musicWhileBrowsing ||
-                route == Screen.Player.route || live)) music.pause()
+        if (route != Screen.Music.route && !OneTubeBackground.isCarrying &&
+            (route == Screen.Player.route || live)) music.pause()
     }
     LaunchedEffect(music) {
         context.livePlayback().state.map { it.isPlaying }.distinctUntilChanged().collect {

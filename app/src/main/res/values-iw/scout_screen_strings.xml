@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">מה מתחשק לך לראות?</string>
     <string name="scout_your_taste">הטעם שלך</string>
-    <string name="scout_your_taste_sub">אפשר לראות מה Scout למד ולכוונן אותו</string>
+    <string name="scout_your_taste_sub">אפשר לראות מה ״גילוי״ למד ולכוונן אותו</string>
     <string name="scout_q_who">מי צופה</string>
     <string name="scout_watch_anything">כל דבר</string>
     <string name="scout_watch_movie">סרט</string>
@@ -150,7 +150,7 @@
     <string name="scout_taste_stat_no">לא בשבילך</string>
     <string name="scout_taste_directors">במאים ויוצרים</string>
     <string name="scout_taste_actors">שחקנים</string>
-    <string name="scout_taste_learn">עזרה ל-Scout ללמוד</string>
+    <string name="scout_taste_learn">עזרה ל-״גילוי״ ללמוד</string>
     <string name="scout_taste_seen">ראית את %1$s?</string>
     <string name="scout_taste_learn_sub">דירוג כותר מדי פעם ישפר את ההמלצות מהר יותר.</string>
     <string name="scout_taste_not_seen">לא ראיתי</string>
@@ -175,7 +175,7 @@
     <string name="scout_genre_thriller">מותחן</string>
     <string name="scout_genre_war">מלחמה</string>
     <string name="scout_genre_western">מערבון</string>
-    <string name="scout_licence_icon_title">סמל Scout</string>
+    <string name="scout_licence_icon_title">סמל ״גילוי״</string>
     <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">אוסקר: זוכים</string>
     <string name="scout_award_oscar_nominees">אוסקר: מועמדים</string>
@@ -193,7 +193,7 @@
     <string name="scout_country_why_made_series">סדרה מהמדינה הזו (%1$s), מהפופולריות ביותר עכשיו.</string>
     <string name="scout_country_why_made_film">סרט מהמדינה הזו (%1$s), מהפופולריים ביותר עכשיו.</string>
     <string name="scout_country_since">מאז %1$s</string>
-    <string name="scout_country_setting">הצגת המדינה שלי ב-Scout</string>
+    <string name="scout_country_setting">הצגת המדינה שלי ב-״גילוי״</string>
     <string name="scout_country_setting_sub">10 המובילים בסטרימינג, מה בבתי הקולנוע ומה נוצר במדינה שמוגדרת ב-Android TV שלך</string>
     <string name="licenses_attributions_justwatch_body">נתוני זמינות סטרימינג מ-JustWatch.</string>
 </resources>

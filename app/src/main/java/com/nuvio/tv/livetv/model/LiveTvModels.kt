@@ -675,7 +675,7 @@ data class LiveTvSettings(
     /** Recordings in the side menu (once anything is recorded or set to record). */
     val recordingsInSidebar: Boolean = true,
     /**
-     * The side menu's order (Settings → Menu & Features): page ids, comma separated ("search,library,
+     * The side menu's order (Settings → Menu Bar): page ids, comma separated ("search,library,
      * calendar,livetv,sports,ondemand,discover"). Home stays first and Settings last. Empty = the usual order.
      */
     val sideMenuOrder: String = "",
@@ -683,10 +683,6 @@ data class LiveTvSettings(
     val sideMenuHidden: String = "",
     /** Calendar in the side menu even before any show's bell is rung. */
     val calendarInMenu: Boolean = false,
-    /** Songs keep playing on other pages. */
-    val musicWhileBrowsing: Boolean = true,
-    /** Music keeps playing after you leave the app for the TV home screen. */
-    val musicBackgroundPlay: Boolean = false,
     /** Side menu: the thin line above the first Live TV page. */
     val sideMenuLine: Boolean = true,
     /** Side menu: draw everything a little smaller when the pages don't fit, instead of scrolling. */

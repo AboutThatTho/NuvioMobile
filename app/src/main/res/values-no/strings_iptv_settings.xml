@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">Ingen kanaler her ennå</string>
     <string name="iptv_panel_watching">SER PÅ</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">«Meny og funksjoner»</string>
     <string name="iptv_settings_menu_and_features_subtitle">«Hva som er i appen, rekkefølgen i sidemenyen, og siden den åpner på. En side som er av, er av overalt.»</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">«Fortsett å se, kort med nye episoder og radene dine. For å ta Hjem av menyen, åpne appen på en annen side først (over).»</string>
     <string name="iptv_settings_home_subtitle">«Fortsett å se, kort med nye episoder og radene dine. Av: Hjem forlater menyen, og alt som ville gått tilbake til Hjem, går til siden appen åpner på.»</string>

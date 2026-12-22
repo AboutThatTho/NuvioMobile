@@ -74,7 +74,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusRequester? = null) {
     val context = LocalContext.current
-    // Can be switched off in Settings → Menu & Features → Now Playing.
+    // Can be switched off in Settings → Menu Bar → Now Playing.
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     val info by NowPlaying.card.collectAsStateWithLifecycle()
     var releasing by remember { mutableStateOf(false) }

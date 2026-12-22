@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Opțional. Folosește propria ta cheie AI: Claude, OpenAI, Gemini sau Groq</string>
     <string name="scout_question_settings_none">Neconfigurat</string>
     <string name="scout_question_settings_on">Activat</string>
-    <string name="scout_question_search_line">Întreabă Scout</string>
+    <string name="scout_question_search_line">Întreabă „Descoperă”</string>
     <string name="scout_question_type_prompt">Scrie întrebarea</string>
     <string name="scout_question_example_1">\"Filme ca Inception, dar fără visat\"</string>
     <string name="scout_question_example_2">\"Un serial de după 2000 cu o mare răsturnare de situație\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter rulează toate funcțiile IA</string>
     <string name="scout_ai_openrouter_runs_none">Nimic momentan. Celelalte chei ale tale acoperă toate funcțiile IA.</string>
     <string name="scout_ai_openrouter_replace">Ca să folosești altă cheie OpenRouter, scanează asta cu telefonul și lipește cheia nouă.</string>
-    <string name="scout_ai_openrouter_job_scout">Sugestiile și întrebările Scout</string>
+    <string name="scout_ai_openrouter_job_scout">Sugestiile și întrebările „Descoperă”</string>
     <string name="scout_ai_openrouter_job_scout_sub">Recomandări, stări și Întreabă</string>
     <string name="scout_ai_openrouter_choice">Nuvio alege o IA testată pentru fiecare sarcină și o ține la zi. Plătești OpenRouter doar ce folosești.</string>
     <string name="scout_question_error_no_key">Adaugă mai întâi o cheie.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Răspunsul nu a putut fi citit. Încearcă din nou.</string>
     <string name="scout_question_error_nothing">Nu au revenit titluri potrivite. Încearcă să întrebi altfel.</string>
     <string name="scout_question_error_rejected">Serviciul a refuzat cererea. Verifică setările pe pagina din telefon.</string>
-    <string name="scout_question_error_daily_limit">Acest profil a atins limita zilnică de IA. IA din Scout pornește din nou mâine sau schimbă limita în Setări, Scout, Limită zilnică IA.</string>
-    <string name="scout_web_title">Scout: întrebări și cheie AI</string>
+    <string name="scout_question_error_daily_limit">Acest profil a atins limita zilnică de IA. IA din „Descoperă” pornește din nou mâine sau schimbă limita în Setări, „Descoperă”, Limită zilnică IA.</string>
+    <string name="scout_web_title">„Descoperă”: întrebări și cheie AI</string>
     <string name="scout_web_question_title">Întreabă</string>
     <string name="scout_web_question_placeholder">Ce ai chef să vezi?</string>
     <string name="scout_web_question_send">Întreabă pe TV</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Foarte rapid, gratuit la început, recomandări mai puțin precise</string>
     <string name="scout_ai_chatgpt_line">GPT. Plătești cât folosești, foarte ieftin, cele mai bune recomandări</string>
     <string name="scout_ai_claude_line">Anthropic. Plătești cât folosești</string>
-    <string name="scout_ai_stored_lead">Scout folosește propria ta cheie. Rămâne criptată pe acest dispozitiv și nu este sincronizată cu contul tău.</string>
+    <string name="scout_ai_stored_lead">„Descoperă” folosește propria ta cheie. Rămâne criptată pe acest dispozitiv și nu este sincronizată cu contul tău.</string>
     <string name="scout_ai_add_title">Adaugă sau schimbă cheia %1$s</string>
     <string name="scout_ai_step_1">Scanează cu telefonul</string>
     <string name="scout_ai_step_2">Urmează linkul ca să obții o cheie</string>

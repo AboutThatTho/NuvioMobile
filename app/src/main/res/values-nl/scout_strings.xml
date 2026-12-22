@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Volgt wat je als laatste hebt uitgekeken</string>
     <string name="scout_row_gems">Verborgen pareltjes</string>
     <string name="scout_row_gems_sub">Goed beoordeelde titels die weinig mensen hebben gezien</string>
-    <string name="scout_row_tiles">Scout-tegels</string>
+    <string name="scout_row_tiles">“Ontdekken”-tegels</string>
     <string name="scout_row_tiles_sub">Verras me, stemmingen, decennia</string>
     <string name="scout_row_mixes">Mixen</string>
     <string name="scout_row_mixes_sub">Je opgeslagen mixen en de feestdagenmix van het seizoen</string>
@@ -90,6 +90,4 @@
     <string name="scout_leave_out">Weglaten</string>
     <string name="scout_leave_out_sub">Genres die je nooit wilt zien</string>
     <string name="scout_leave_out_none">Geen</string>
-    <string name="scout_menu_visible">Scout in het menu tonen</string>
-    <string name="scout_menu_visible_sub">De Scout-rijen op Home hebben hun eigen schakelaars</string>
 </resources>

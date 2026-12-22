@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Ką norėtumėte žiūrėti?</string>
     <string name="scout_your_taste">Jūsų skonis</string>
-    <string name="scout_your_taste_sub">Pažiūrėkite, ką sužinojo Scout, ir pakoreguokite</string>
+    <string name="scout_your_taste_sub">Pažiūrėkite, ką sužinojo „Atrasti“, ir pakoreguokite</string>
     <string name="scout_q_who">Kas žiūri</string>
     <string name="scout_watch_anything">Bet ką</string>
     <string name="scout_watch_movie">Filmas</string>
@@ -150,7 +150,7 @@
     <string name="scout_taste_stat_no">Ne jums</string>
     <string name="scout_taste_directors">Režisieriai ir kūrėjai</string>
     <string name="scout_taste_actors">Aktoriai</string>
-    <string name="scout_taste_learn">Padėkite Scout mokytis</string>
+    <string name="scout_taste_learn">Padėkite „Atrasti“ mokytis</string>
     <string name="scout_taste_seen">Ar matėte %1$s?</string>
     <string name="scout_taste_learn_sub">Kartais įvertinkite pavadinimą, ir jūsų pasiūlymai gerės greičiau.</string>
     <string name="scout_taste_not_seen">Nemačiau</string>
@@ -175,7 +175,7 @@
     <string name="scout_genre_thriller">Trileris</string>
     <string name="scout_genre_war">Karo</string>
     <string name="scout_genre_western">Vesternas</string>
-    <string name="scout_licence_icon_title">Scout piktograma</string>
+    <string name="scout_licence_icon_title">„Atrasti“ piktograma</string>
     <string name="scout_licence_icon_body">Iš Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oskarai: laimėtojai</string>
     <string name="scout_award_oscar_nominees">Oskarai: nominantai</string>
@@ -193,7 +193,7 @@
     <string name="scout_country_why_made_series">Serialas iš šios šalies (%1$s), dabar tarp populiariausių.</string>
     <string name="scout_country_why_made_film">Filmas iš šios šalies (%1$s), dabar tarp populiariausių.</string>
     <string name="scout_country_since">Nuo %1$s</string>
-    <string name="scout_country_setting">Rodyti mano šalį Scout</string>
+    <string name="scout_country_setting">Rodyti mano šalį „Atrasti“</string>
     <string name="scout_country_setting_sub">Top 10 transliacijoms, kas rodoma kino teatruose ir kas kuriama šalyje, nustatytoje jūsų Android TV</string>
     <string name="licenses_attributions_justwatch_body">Transliacijų prieinamumo duomenys iš JustWatch.</string>
 </resources>

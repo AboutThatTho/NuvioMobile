@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profils et synchronisation</string>
+    <string name="settings_sharing_title">Compte &amp; Profils</string>
     <string name="sharing_subtitle">Choisissez quels profils utilisent chaque paramètre et quels paramètres vont sur vos autres appareils.</string>
     <string name="sharing_copy_subtitle">Copiez les paramètres choisis vers d’autres profils, une fois. Vous les vérifiez avant tout changement.</string>
     <string name="sharing_back">Retour</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Choisir des paramètres individuels</string>
     <string name="sharing_part_whole">Tout synchroniser</string>
     <string name="sharing_choose_what_syncs">Choisir ce qui se synchronise</string>
-    <string name="sharing_choose_what_syncs_summary">Ouvre Profils et synchronisation, où vous pouvez aussi choisir des paramètres individuels.</string>
+    <string name="sharing_choose_what_syncs_summary">Ouvre Compte &amp; Profils, où vous pouvez aussi choisir des paramètres individuels.</string>
     <string name="sharing_choose_settings">Choisir des paramètres…</string>
-    <string name="sharing_choose_settings_summary">Copiez seulement certains paramètres, dans Paramètres › Profils et synchronisation.</string>
+    <string name="sharing_choose_settings_summary">Copiez seulement certains paramètres, dans Paramètres › Compte &amp; Profils.</string>
     <string name="sharing_err_main_profile_change">Ouvrez le profil principal pour modifier d’autres profils.</string>
     <string name="sharing_err_profile_removed">Ce profil a été supprimé.</string>
     <string name="sharing_err_not_saved">Les paramètres n’ont pas pu être enregistrés.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">« À suivre » depuis l’épisode le plus avancé (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Source des notes</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Catalogue Découvrir</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Afficher les commentaires sur les pages de détails</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Afficher les épisodes non diffusés dans « À suivre » (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Préférence d’ID d’anime Simkl</string>
@@ -700,7 +699,7 @@
     <string name="sharing_sec_subtitle_look">Apparence des sous-titres</string>
     <string name="live_sync_shortcut_off">La synchronisation est désactivée</string>
     <string name="live_sync_shortcut_on">La synchronisation est activée</string>
-    <string name="live_sync_shortcut_opens">Ouvre Paramètres › Profils et synchronisation</string>
+    <string name="live_sync_shortcut_opens">Ouvre Paramètres › Compte &amp; Profils</string>
     <string name="live_sync_shortcut_title">Synchronisation et sauvegardes</string>
     <string name="sharing_copy_choose_label">Réglages à copier</string>
     <string name="sharing_drive_disconnect">Ne plus utiliser Google Drive</string>

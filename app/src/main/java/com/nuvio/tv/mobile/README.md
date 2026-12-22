@@ -45,7 +45,6 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `MainActivity.kt` (third hook) | `LocalLandscapePosterMode` is forced off on the phone, so posters are always vertical |
 | `MainActivity.kt` (second hook) | passes the active profile to `MobileScaffold` for the bar avatar |
 | `ui/screens/settings/SettingsDesignSystem.kt` (`SettingsWorkspaceSurface`) | no rounded frame on the phone; `SettingsScreen` outer padding is zero there |
-| `ui/screens/search/SearchScreen.kt`, `SearchDiscoverSection.kt` | on the phone Discover shows under the search field (`MobileDiscoverInline.kt`), the compass button is hidden, the grid is 3 across, and the filter dropdowns take taps |
 | `ui/screens/home/ModernHomeContent.kt` (hero) | phone: full-width hero picture, rows pushed down, `MobileHomeHeroActions` (View Details, page dots) from `mobile/MobileHomeHero.kt` |
 | `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
@@ -74,7 +73,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `livetv/ui/LiveTvGuideScreen.kt` | Phone: tap a channel or show to play; swipe the list; no "now" chip |
 | `livetv/sports/*` | Phone: tap opens details, hold plays in the window on All Events; Sports starts with nothing playing; hero swipe; Tables, League Networks and game page stack |
 | `ui/screens/profile/ProfileSelectionScreen.kt`, `ProfileSelectionGrid.kt`, `ProfileSelectionEditor.kt`, `ProfileSelectionPin.kt` | Phone: touch buttons (`MobileButton`), finger long-press manages a profile, Edit Profile stacks and scrolls |
-| `ui/screens/settings/ProfileSettingsContent.kt`, `MainActivity.kt` | Phone: no "Return to profile picker after" row and no idle return; `MobileMode.switchProfile` feeds the Settings "Switch profile" row |
+| `MainActivity.kt` | Phone: no idle return to the profile picker; `MobileMode.switchProfile` feeds the Settings "Switch profile" row |
 | `ui/screens/player/PlayerScreen.kt` | Phone: back button top-left exits the player; Skip button lifted clear of the control bar |
 | `ui/screens/settings/SettingsDesignSystem.kt`, `ui/components/GridContentCard.kt` | Phone: no focus ring; long Settings row titles wrap |
 | `ui/theme/Theme.kt`, `ui/components/NuvioDialog.kt` | Phone touch bridge (`mobileSemanticTap`): a tap nothing else handled triggers the TV widget's click action under the finger |

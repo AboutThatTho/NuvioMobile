@@ -382,10 +382,10 @@
     <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozvržení</string>
-    <string name="settings_content_discovery">Obsah a objevování</string>
+    <string name="settings_content_discovery">Obsah &amp; Doplňky</string>
     <string name="settings_content_discovery_subtitle">Doplňky, pluginy, katalogy a zdroje objevování</string>
     <string name="settings_content_discovery_plugins_subtitle">Spravovat repozitáře a poskytovatele streamů</string>
-    <string name="settings_integration">Integrace</string>
+    <string name="settings_integration">Integrace &amp; Tracking</string>
     <string name="settings_playback">Přehrávání</string>
     <string name="settings_advanced">Pokročilé</string>
     <string name="settings_advanced_subtitle">Výkon, navigace, mezipaměť a diagnostika</string>
@@ -500,14 +500,12 @@
     <string name="advanced_remember_last_profile">Pamatovat si poslední profil</string>
     <string name="advanced_remember_last_profile_subtitle">Pamatovat si poslední vybraný profil při spuštění</string>
     <string name="settings_debug">Ladění</string>
-    <string name="settings_account_section_subtitle">Stav účtu a synchronizace</string>
     <string name="account_stat_addons">doplňky</string>
     <string name="account_stat_plugins">pluginy</string>
     <string name="account_stat_library">knihovna</string>
     <string name="account_stat_progress">postup</string>
     <string name="account_stat_watched">zhlédnuto</string>
     <string name="settings_integrations_section">Integrace</string>
-    <string name="settings_integrations_section_subtitle">Spravovat dostupné integrace</string>
     <string name="settings_tmdb_subtitle">Ovládací prvky obohacení metadat</string>
     <string name="settings_mdblist_subtitle">Externí poskytovatelé hodnocení</string>
     <string name="settings_animeskip_subtitle">Časové značky přeskočení intra/outra anime</string>
@@ -1148,8 +1146,6 @@
     <string name="debug_generate_library_button">Generovat</string>
     <string name="debug_generating_library">Generování…</string>
 
-    <string name="profile_title">Profily</string>
-    <string name="profile_subtitle">Spravovat uživatelské profily pro tento účet</string>
     <string name="profile_manage_button">Spravovat profily</string>
     <string name="profile_manage_title">Spravovat profily</string>
     <string name="profile_manage_subtitle">Vyberte profil k úpravě, přepnutí nebo vytvoření nového</string>
@@ -1719,18 +1715,6 @@
     <string name="ratings_season_summary">Sezóna %1$d - %2$d epizod</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Objevovat</string>
-    <string name="discover_load_more">Načíst další</string>
-    <string name="discover_loading">Načítání...</string>
-    <string name="discover_filter_type">Typ</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Žánr</string>
-    <string name="discover_select_catalog">Vybrat</string>
-    <string name="discover_genre_default">Výchozí</string>
-    <string name="discover_empty_no_catalog_title">Vyberte katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Vyberte katalog objevování k procházení</string>
-    <string name="discover_empty_no_content_title">Nebyl nalezen žádný obsah</string>
-    <string name="discover_empty_no_content_subtitle">Zkuste jiný žánr nebo katalog</string>
 
     <!-- AddonManagerScreen -->
 
@@ -1773,8 +1757,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Objevování je zakázáno</string>
-    <string name="discover_disabled_subtitle">Povolte Objevování ve vyhledávání v nastavení</string>
 
     <!-- Library -->
 

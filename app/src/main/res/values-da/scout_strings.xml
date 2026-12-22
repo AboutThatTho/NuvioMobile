@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Følger det, du sidst så færdigt</string>
     <string name="scout_row_gems">Skjulte perler</string>
     <string name="scout_row_gems_sub">Godt bedømte titler, som få har set</string>
-    <string name="scout_row_tiles">Scout-felter</string>
+    <string name="scout_row_tiles">”Opdag”-felter</string>
     <string name="scout_row_tiles_sub">Overrask mig, stemninger, årtier</string>
     <string name="scout_row_mixes">Mix</string>
     <string name="scout_row_mixes_sub">Dine gemte mix og årets højtidsmix</string>
@@ -90,6 +90,4 @@
     <string name="scout_leave_out">Udelad</string>
     <string name="scout_leave_out_sub">Genrer, du aldrig vil se</string>
     <string name="scout_leave_out_none">Ingen</string>
-    <string name="scout_menu_visible">Vis Scout i menuen</string>
-    <string name="scout_menu_visible_sub">Scouts rækker på Hjem har deres egne kontakter</string>
 </resources>

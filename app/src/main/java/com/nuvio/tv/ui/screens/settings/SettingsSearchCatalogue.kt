@@ -36,7 +36,7 @@ internal fun settingsSearchCatalogue(
     fun layout(section: LayoutSection, items: SettingsSearchGroup.() -> Unit) =
         group(SettingsCategory.LAYOUT, section.name, string(section.title), items = items)
 
-    // Profiles & Sync: each section opens when a result in it is picked.
+    // Account & Profiles: each section opens when a result in it is picked.
     group(SettingsCategory.SHARING, SharingSections.PROFILES, string(R.string.sharing_section_profiles)) {
         row(R.string.profile_manage_button, R.string.sharing_manage_profiles_summary)
         row(R.string.sharing_copy_title, R.string.sharing_copy_row_summary)
@@ -209,7 +209,6 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.SCOUT) {
         row(R.string.scout_your_taste, R.string.scout_your_taste_sub)
         row(R.string.scout_picks_quick_title, R.string.scout_picks_quick_row_sub)
-        row(R.string.scout_menu_visible, R.string.scout_menu_visible_sub)
         row(R.string.scout_country_setting, R.string.scout_country_setting_sub)
         row(R.string.scout_row_picked, R.string.scout_row_picked_sub)
         row(R.string.scout_row_genre, R.string.scout_row_genre_sub)
@@ -260,8 +259,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.dls_drive, R.string.dls_drive_hint)
     }
     group(SettingsCategory.MUSIC) {
-        row(R.string.media_music_while_browsing, R.string.media_browse_hint)
-        row(R.string.media_music_background_play, R.string.media_music_background_play_hint)
+        row(R.string.media_keep_video_playing, R.string.media_keep_video_playing_hint)
         row("Audio quality", "Playback quality for streamed music")
         row("Sleep timer", "Pauses music after a set time")
         row("Equalizer", "Sound preset for music")
@@ -390,6 +388,8 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
     }
     if (!essentialMode) layout(LayoutSection.HOME_CONTENT) {
+            row(R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle)
+            row(R.string.collections_card_title, R.string.collections_card_subtitle)
             row(R.string.layout_poster_labels, R.string.layout_modern_poster_labels_sub)
             row(R.string.layout_addon_name, R.string.layout_addon_name_sub)
             row(R.string.layout_catalog_type, R.string.layout_catalog_type_sub)
@@ -397,7 +397,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_overall_ratings)
             row(R.string.layout_hero_description_auto_scroll, R.string.layout_hero_description_auto_scroll_sub)
     }
-    if (!essentialMode) layout(LayoutSection.SIDEBAR) {
+    if (!essentialMode) group(SettingsCategory.SIDE_MENU, label = string(R.string.layout_section_sidebar)) {
             row(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
             row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
             row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)

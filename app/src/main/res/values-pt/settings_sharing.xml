@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">A seguir a partir do episódio mais avançado (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Fonte de notas</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Catálogo Descobrir</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Mostrar comentários nas páginas de detalhes</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Mostrar episódios não exibidos em A seguir (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferência de ID de anime do Simkl</string>

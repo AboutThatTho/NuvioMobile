@@ -898,7 +898,6 @@
     <string name="iptv_panel_no_channels">Čia kanalų dar nėra</string>
     <string name="iptv_panel_watching">ŽIŪRIMA</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">„Meniu ir funkcijos“</string>
     <string name="iptv_settings_menu_and_features_subtitle">„Kas yra programoje, jo tvarka šoniniame meniu ir puslapis, kuriuo atsidaro. Išjungtas puslapis išjungtas visur.“</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">„Tęsti žiūrėjimą, naujų serijų kortelės ir jūsų eilutės. Norėdami pašalinti Pradžią iš meniu, pirmiausia atidarykite programą kitame puslapyje (aukščiau).“</string>
     <string name="iptv_settings_home_subtitle">„Tęsti žiūrėjimą, naujų serijų kortelės ir jūsų eilutės. Išjungta: Pradžia palieka meniu, o viskas, kas grįžtų į Pradžią, eina į puslapį, kuriuo atsidaro programa.“</string>

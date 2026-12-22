@@ -139,7 +139,7 @@ class LauncherSetupCommandsTest {
         assertTrue("T &lt;x&gt;" in html)
         assertTrue("echo &quot;&lt;b&gt;&quot; &amp; ok" in html)
         assertFalse("<b>\"" in html)
-        // The launcher tools are in the TV's Settings → Launcher → Troubleshooting, not on the page.
+        // The launcher tools are in the TV's Settings → Launcher → Advanced Launcher Options, not on the page.
         assertFalse("data-action=" in html)
         assertFalse("%%" in html)
     }

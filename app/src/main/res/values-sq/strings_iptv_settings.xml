@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">Ende nuk ka kanale këtu</string>
     <string name="iptv_panel_watching">PO SHIKON</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menuja dhe Veçoritë\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Çfarë ka në aplikacion, rendi i tij në menynë anësore, dhe faqja ku hapet. Një faqe që është fikur është fikur kudo.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Vazhdo shikimin, kartat e episodeve të reja dhe rreshtat tuaj. Për ta hequr Ballinën nga menuja, hapni fillimisht aplikacionin në një faqe tjetër (sipër).\"</string>
     <string name="iptv_settings_home_subtitle">\"Vazhdo shikimin, kartat e episodeve të reja dhe rreshtat tuaj. Fikur: Ballina del nga menuja, dhe çdo gjë që do të kthehej te Ballina shkon te faqja ku hapet aplikacioni.\"</string>

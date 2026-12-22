@@ -57,7 +57,6 @@ class ScoutStore @Inject constructor(
     private val tasteRow = stringPreferencesKey("taste_row")
     private val sendToTrackers = booleanPreferencesKey("send_to_trackers")
     private val useTrackerRatings = booleanPreferencesKey("use_tracker_ratings")
-    private val menuVisible = booleanPreferencesKey("menu_visible")
     private val countryShelf = booleanPreferencesKey("country_shelf")
     private val dismissed = stringSetPreferencesKey("import_dismissed")
 
@@ -232,7 +231,6 @@ class ScoutStore @Inject constructor(
             it[tasteRow] = next.tasteRow
             it[sendToTrackers] = next.sendToTrackers
             it[useTrackerRatings] = next.useTrackerRatings
-            it[menuVisible] = next.menuVisible
             it[countryShelf] = next.countryShelf
         }
     }
@@ -256,7 +254,6 @@ class ScoutStore @Inject constructor(
         tasteRow = p[tasteRow] ?: "titles",
         sendToTrackers = p[sendToTrackers] ?: false,
         useTrackerRatings = p[useTrackerRatings] ?: true,
-        menuVisible = p[menuVisible] ?: true,
         countryShelf = p[countryShelf] ?: true
     )
 

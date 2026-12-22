@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Son bitirdiklerinizi takip eder</string>
     <string name="scout_row_gems">Gizli hazineler</string>
     <string name="scout_row_gems_sub">Az kişinin izlediği, yüksek puanlı içerikler</string>
-    <string name="scout_row_tiles">Scout kutuları</string>
+    <string name="scout_row_tiles">“Keşfet” kutuları</string>
     <string name="scout_row_tiles_sub">Şaşırt beni, ruh halleri, on yıllar</string>
     <string name="scout_row_mixes">Karışımlar</string>
     <string name="scout_row_mixes_sub">Kaydettiğin karışımlar ve mevsimin bayram karışımı</string>
@@ -89,6 +89,4 @@
     <string name="scout_leave_out">Hariç tut</string>
     <string name="scout_leave_out_sub">Hiç görmek istemediğiniz türler</string>
     <string name="scout_leave_out_none">Yok</string>
-    <string name="scout_menu_visible">Scout\'u menüde göster</string>
-    <string name="scout_menu_visible_sub">Ana sayfadaki Scout satırlarının kendi anahtarları var</string>
 </resources>

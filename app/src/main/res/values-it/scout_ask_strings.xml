@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Facoltativo. Usa la tua chiave AI personale: Claude, OpenAI, Gemini o Groq</string>
     <string name="scout_question_settings_none">Non configurato</string>
     <string name="scout_question_settings_on">Attivo</string>
-    <string name="scout_question_search_line">Chiedi a Scout</string>
+    <string name="scout_question_search_line">Chiedi a “Scopri”</string>
     <string name="scout_question_type_prompt">Scrivi la tua domanda</string>
     <string name="scout_question_example_1">\"Film come Inception, ma senza i sogni\"</string>
     <string name="scout_question_example_2">\"Una serie dopo il 2000 con un grande colpo di scena\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter gestisce tutte le funzioni AI</string>
     <string name="scout_ai_openrouter_runs_none">Per ora niente. Le tue altre chiavi coprono tutte le funzioni AI.</string>
     <string name="scout_ai_openrouter_replace">Per usare un\'altra chiave OpenRouter, inquadra questo codice con il telefono e incolla la nuova.</string>
-    <string name="scout_ai_openrouter_job_scout">Consigli e domande di Scout</string>
+    <string name="scout_ai_openrouter_job_scout">Consigli e domande di “Scopri”</string>
     <string name="scout_ai_openrouter_job_scout_sub">Consigli, stati d\'animo e Chiedi</string>
     <string name="scout_ai_openrouter_choice">Nuvio sceglie un\'AI collaudata per ogni compito e la tiene aggiornata. Paghi a OpenRouter solo ciò che usi.</string>
     <string name="scout_question_error_no_key">Aggiungi prima una chiave.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Non è stato possibile leggere la risposta. Riprova.</string>
     <string name="scout_question_error_nothing">Non sono tornati titoli corrispondenti. Prova a chiedere in un altro modo.</string>
     <string name="scout_question_error_rejected">Il servizio ha rifiutato la richiesta. Controlla le impostazioni nella pagina sul telefono.</string>
-    <string name="scout_question_error_daily_limit">Questo profilo ha raggiunto il limite giornaliero AI. L\'AI di Scout riparte domani, oppure cambia il limite in Impostazioni, Scout, Limite giornaliero AI.</string>
-    <string name="scout_web_title">Scout: domande e chiave AI</string>
+    <string name="scout_question_error_daily_limit">Questo profilo ha raggiunto il limite giornaliero AI. L\'AI di “Scopri” riparte domani, oppure cambia il limite in Impostazioni, “Scopri”, Limite giornaliero AI.</string>
+    <string name="scout_web_title">“Scopri”: domande e chiave AI</string>
     <string name="scout_web_question_title">Chiedi</string>
     <string name="scout_web_question_placeholder">Cosa ti va di guardare?</string>
     <string name="scout_web_question_send">Chiedi sulla TV</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Velocissima, gratis per iniziare, consigli meno precisi</string>
     <string name="scout_ai_chatgpt_line">GPT. Pagamento a consumo, molto economica, i consigli migliori</string>
     <string name="scout_ai_claude_line">Anthropic. Pagamento a consumo</string>
-    <string name="scout_ai_stored_lead">Scout usa la tua chiave personale. Resta cifrata su questo dispositivo e non viene sincronizzata con il tuo account.</string>
+    <string name="scout_ai_stored_lead">“Scopri” usa la tua chiave personale. Resta cifrata su questo dispositivo e non viene sincronizzata con il tuo account.</string>
     <string name="scout_ai_add_title">Aggiungi o cambia la tua chiave %1$s</string>
     <string name="scout_ai_step_1">Inquadra con il telefono</string>
     <string name="scout_ai_step_2">Segui il link per ottenere una chiave</string>

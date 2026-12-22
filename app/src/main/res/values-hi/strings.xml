@@ -185,17 +185,15 @@
     <string name="settings_account">अकाउंट</string>
     <string name="settings_profiles">प्रोफाइल</string>
     <string name="settings_layout">लेआउट</string>
-    <string name="settings_integration">इंटीग्रेशन</string>
+    <string name="settings_integration">इंटीग्रेशन &amp; Tracking</string>
     <string name="settings_playback">प्लेबैक</string>
     <string name="settings_debug">डीबग</string>
-    <string name="settings_account_section_subtitle">अकाउंट और सिंक स्थिति।</string>
     <string name="account_stat_addons">ऐडऑन</string>
     <string name="account_stat_plugins">प्लगइन्स</string>
     <string name="account_stat_library">लाइब्रेरी</string>
     <string name="account_stat_progress">प्रोग्रेस</string>
     <string name="account_stat_watched">देखा गया</string>
     <string name="settings_integrations_section">इंटीग्रेशन</string>
-    <string name="settings_integrations_section_subtitle">उपलब्ध एकीकरण प्रबंधित करें</string>
     <string name="settings_tmdb_subtitle">मेटाडेटा एनरिचमेंट कंट्रोल</string>
     <string name="settings_mdblist_subtitle">बाहरी रेटिंग प्रोवाइडर्स</string>
     <string name="settings_animeskip_subtitle">एनीमे इंट्रो/आउट्रो स्किप टाइमस्टैम्प</string>
@@ -522,8 +520,6 @@
     <string name="debug_dismiss">बंद करें</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">प्रोफाइल</string>
-    <string name="profile_subtitle">इस अकाउंट के लिए यूज़र प्रोफाइल मैनेज करें</string>
     <string name="profile_manage_button">प्रोफाइल मैनेज करें</string>
     <string name="profile_manage_title">प्रोफाइल मैनेज करें</string>
     <string name="profile_manage_subtitle">संपादित करने, बदलने या नया बनाने के लिए प्रोफाइल चुनें</string>
@@ -834,18 +830,6 @@
     <string name="ratings_season_summary">सीज़न %1$d - %2$d एपिसोड</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">डिस्कवर</string>
-    <string name="discover_load_more">और लोड करें</string>
-    <string name="discover_loading">लोड हो रहा है...</string>
-    <string name="discover_filter_type">प्रकार</string>
-    <string name="discover_filter_catalog">कैटलॉग</string>
-    <string name="discover_filter_genre">जॉनर</string>
-    <string name="discover_select_catalog">चुनें</string>
-    <string name="discover_genre_default">डिफ़ॉल्ट</string>
-    <string name="discover_empty_no_catalog_title">एक कैटलॉग चुनें</string>
-    <string name="discover_empty_no_catalog_subtitle">ब्राउज़ करने के लिए एक डिस्कवर कैटलॉग चुनें</string>
-    <string name="discover_empty_no_content_title">कोई कंटेंट नहीं मिला</string>
-    <string name="discover_empty_no_content_subtitle">कोई दूसरा जॉनर या कैटलॉग आज़माएँ</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">कुल ऐडऑन: %1$d</string>

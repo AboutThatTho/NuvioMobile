@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Volitelné. Používá váš vlastní klíč AI: Claude, OpenAI, Gemini nebo Groq</string>
     <string name="scout_question_settings_none">Nenastaveno</string>
     <string name="scout_question_settings_on">Zapnuto</string>
-    <string name="scout_question_search_line">Zeptat se Scoutu</string>
+    <string name="scout_question_search_line">Zeptat se „Objevovat“</string>
     <string name="scout_question_type_prompt">Napište svůj dotaz</string>
     <string name="scout_question_example_1">\"Filmy jako Inception, ale bez snění\"</string>
     <string name="scout_question_example_2">\"Seriál po roce 2000 s velkým zvratem\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter obsluhuje všechny funkce AI</string>
     <string name="scout_ai_openrouter_runs_none">Teď nic. Všechny funkce AI pokrývají vaše další klíče.</string>
     <string name="scout_ai_openrouter_replace">Chcete-li použít jiný klíč OpenRouter, naskenujte tento kód telefonem a vložte nový.</string>
-    <string name="scout_ai_openrouter_job_scout">Tipy a dotazy Scoutu</string>
+    <string name="scout_ai_openrouter_job_scout">Tipy a dotazy „Objevovat“</string>
     <string name="scout_ai_openrouter_job_scout_sub">Doporučení, nálady a Zeptat se</string>
     <string name="scout_ai_openrouter_choice">Nuvio pro každou úlohu vybere ověřenou AI a udržuje ji aktuální. OpenRouter platíte jen za to, co využijete.</string>
     <string name="scout_question_error_no_key">Nejdřív přidejte klíč.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Odpověď se nepodařilo přečíst. Zkuste to znovu.</string>
     <string name="scout_question_error_nothing">Nevrátily se žádné odpovídající tituly. Zkuste se zeptat jinak.</string>
     <string name="scout_question_error_rejected">Služba požadavek odmítla. Zkontrolujte nastavení na stránce v telefonu.</string>
-    <string name="scout_question_error_daily_limit">Tento profil dosáhl denního limitu AI. AI ve Scoutu poběží znovu zítra, nebo limit změníte v Nastavení, Scout, Denní limit AI.</string>
-    <string name="scout_web_title">Scout: dotazy a klíč AI</string>
+    <string name="scout_question_error_daily_limit">Tento profil dosáhl denního limitu AI. AI ve „Objevovat“ poběží znovu zítra, nebo limit změníte v Nastavení, „Objevovat“, Denní limit AI.</string>
+    <string name="scout_web_title">„Objevovat“: dotazy a klíč AI</string>
     <string name="scout_web_question_title">Zeptat se</string>
     <string name="scout_web_question_placeholder">Na co máte chuť?</string>
     <string name="scout_web_question_send">Zeptat se na TV</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Velmi rychlý, zpočátku zdarma, slabší tipy</string>
     <string name="scout_ai_chatgpt_line">GPT. Platba za použití, velmi levný, nejlepší tipy</string>
     <string name="scout_ai_claude_line">Anthropic. Platba za použití</string>
-    <string name="scout_ai_stored_lead">Scout používá váš vlastní klíč. Zůstává zašifrovaný v tomto zařízení a nesynchronizuje se s vaším účtem.</string>
+    <string name="scout_ai_stored_lead">„Objevovat“ používá váš vlastní klíč. Zůstává zašifrovaný v tomto zařízení a nesynchronizuje se s vaším účtem.</string>
     <string name="scout_ai_add_title">Přidat nebo změnit klíč %1$s</string>
     <string name="scout_ai_step_1">Naskenujte telefonem</string>
     <string name="scout_ai_step_2">Otevřete odkaz a získejte klíč</string>

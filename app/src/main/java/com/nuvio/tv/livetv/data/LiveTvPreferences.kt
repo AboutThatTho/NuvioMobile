@@ -199,8 +199,6 @@ class LiveTvPreferences @Inject internal constructor(
         val sideMenuOrder = stringPreferencesKey("side_menu_order")
         val sideMenuHidden = stringPreferencesKey("side_menu_hidden")
         val calendarInMenu = booleanPreferencesKey("calendar_in_menu")
-        val musicWhileBrowsing = booleanPreferencesKey("music_while_browsing")
-        val musicBackgroundPlay = booleanPreferencesKey("music_background_play")
         val sideMenuLine = booleanPreferencesKey("side_menu_line")
         val sideMenuFit = booleanPreferencesKey("side_menu_fit")
         val calendarUpcomingRow = booleanPreferencesKey("calendar_upcoming_row")
@@ -362,7 +360,7 @@ class LiveTvPreferences @Inject internal constructor(
         /** Sports: settings and channel fixes (shared by every profile), as JSON. */
         val sports = stringPreferencesKey("sports")
         /**
-         * Sports on or off (Settings → Menu & Features), kept per profile like the other menu
+         * Sports on or off (Settings → Menu Bar), kept per profile like the other menu
          * choices. The shared Sports settings above still carry the first profile's choice, so
          * older versions and sync keep working; a profile with no copy here follows that one.
          */
@@ -395,14 +393,13 @@ class LiveTvPreferences @Inject internal constructor(
     )
 
     /**
-     * The Menu & Features choices (Settings → Menu & Features), kept per profile: which pages are
+     * The Menu Bar choices (Settings → Menu Bar), kept per profile: which pages are
      * on, their order, the page the app opens on, and how the menu looks. The first profile keeps
      * the original keys; the others use "<key>_p<id>". Sports on/off is [Keys.sportsInSidebar].
      */
     internal val menuBoolKeys: List<Preferences.Key<Boolean>> = listOf(
         Keys.showInSidebar, Keys.onDemandEnabled, Keys.onDemandInSidebar, Keys.recordingsInSidebar,
-        Keys.calendarInMenu, Keys.sideMenuLine, Keys.sideMenuFit,
-        Keys.musicWhileBrowsing, Keys.musicBackgroundPlay
+        Keys.calendarInMenu, Keys.sideMenuLine, Keys.sideMenuFit
     )
     internal val menuStringKeys: List<Preferences.Key<String>> = listOf(
         Keys.sideMenuOrder, Keys.openOn, Keys.sideMenuHidden
@@ -760,7 +757,7 @@ class LiveTvPreferences @Inject internal constructor(
     val sportsSettingsJson: Flow<String?> = store.data.map { it[Keys.sports] }.distinctUntilChanged()
 
     /**
-     * Sports on/off for the profile in use (Settings → Menu & Features): its own copy when it has
+     * Sports on/off for the profile in use (Settings → Menu Bar): its own copy when it has
      * one, null when it hasn't chosen yet (then the shared Sports settings' choice stands).
      */
     val sportsShowInSidebar: Flow<Boolean?> =

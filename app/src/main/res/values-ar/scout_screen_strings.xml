@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">ماذا ترغب في مشاهدته؟</string>
     <string name="scout_your_taste">ذوقك</string>
-    <string name="scout_your_taste_sub">اطلع على ما تعلمه Scout وعدّله</string>
+    <string name="scout_your_taste_sub">اطلع على ما تعلمه “استكشاف” وعدّله</string>
     <string name="scout_q_who">من يشاهد</string>
     <string name="scout_watch_anything">أي شيء</string>
     <string name="scout_watch_movie">فيلم</string>
@@ -156,7 +156,7 @@
     <string name="scout_taste_stat_no">ليست لك</string>
     <string name="scout_taste_directors">المخرجون والمبتكرون</string>
     <string name="scout_taste_actors">الممثلون</string>
-    <string name="scout_taste_learn">ساعد Scout على التعلم</string>
+    <string name="scout_taste_learn">ساعد “استكشاف” على التعلم</string>
     <string name="scout_taste_seen">هل شاهدت %1$s؟</string>
     <string name="scout_taste_learn_sub">قيّم عنوانًا من حين لآخر لتتحسن اختياراتك أسرع.</string>
     <string name="scout_taste_not_seen">لم أشاهده</string>
@@ -181,7 +181,7 @@
     <string name="scout_genre_thriller">إثارة</string>
     <string name="scout_genre_war">حرب</string>
     <string name="scout_genre_western">غرب أمريكي</string>
-    <string name="scout_licence_icon_title">أيقونة Scout</string>
+    <string name="scout_licence_icon_title">أيقونة “استكشاف”</string>
     <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">الأوسكار: الفائزون</string>
     <string name="scout_award_oscar_nominees">الأوسكار: المرشحون</string>
@@ -199,7 +199,7 @@
     <string name="scout_country_why_made_series">مسلسل من هذا البلد (%1$s)، من الأكثر شعبية الآن.</string>
     <string name="scout_country_why_made_film">فيلم من هذا البلد (%1$s)، من الأكثر شعبية الآن.</string>
     <string name="scout_country_since">منذ %1$s</string>
-    <string name="scout_country_setting">إظهار بلدي في Scout</string>
+    <string name="scout_country_setting">إظهار بلدي في “استكشاف”</string>
     <string name="scout_country_setting_sub">أفضل 10 للبث، وما يُعرض في دور السينما، وما يُنتج في البلد المضبوط على جهاز Android TV</string>
     <string name="licenses_attributions_justwatch_body">بيانات توفر البث من JustWatch.</string>
 </resources>

@@ -220,7 +220,7 @@ class ScoutCatalogProvider @Inject constructor(
         return listOf(
             Addon(
                 id = ADDON_ID,
-                name = context.getString(R.string.scout_title),
+                name = context.getString(R.string.nav_discover),
                 version = "1",
                 description = null,
                 logo = null,
@@ -269,7 +269,7 @@ class ScoutCatalogProvider @Inject constructor(
 
     private fun collection(folders: List<CollectionFolder>) = Collection(
         id = TILES_COLLECTION_ID,
-        title = context.getString(R.string.scout_title),
+        title = context.getString(R.string.nav_discover),
         showAllTab = true,
         folders = folders
     )

@@ -12,7 +12,7 @@ import android.view.KeyEvent
  * To catch Home, the accessibility service has Android route every remote button through it (Android can't filter
  * one key), and keys re-delivered that way lose their "held down" repeats: volume moved one step per press. So the
  * service takes the volume keys and changes the volume itself, repeating while the button is held, through the same
- * system call the volume keys use. Off unless turned on in Settings → Launcher → Troubleshooting: that call changes
+ * system call the volume keys use. Off unless turned on in Settings → Launcher → Advanced Launcher Options: that call changes
  * the box's own volume and shows Android's volume bar, so with a soundbar or receiver on HDMI-CEC both moved.
  */
 object LauncherVolumeKeys {

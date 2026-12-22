@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Valgfrit. Bruger din egen AI-nøgle: Claude, OpenAI, Gemini eller Groq</string>
     <string name="scout_question_settings_none">Ikke konfigureret</string>
     <string name="scout_question_settings_on">Til</string>
-    <string name="scout_question_search_line">Spørg Scout</string>
+    <string name="scout_question_search_line">Spørg ”Opdag”</string>
     <string name="scout_question_type_prompt">Skriv dit spørgsmål</string>
     <string name="scout_question_example_1">\"Film som Inception, men uden drømmene\"</string>
     <string name="scout_question_example_2">\"En serie fra efter 2000 med et stort twist\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter kører alle AI-funktioner</string>
     <string name="scout_ai_openrouter_runs_none">Ikke noget lige nu. Dine andre nøgler dækker alle AI-funktioner.</string>
     <string name="scout_ai_openrouter_replace">Vil du bruge en anden OpenRouter-nøgle, så scan dette med din telefon og indsæt den nye.</string>
-    <string name="scout_ai_openrouter_job_scout">Scouts forslag og spørgsmål</string>
+    <string name="scout_ai_openrouter_job_scout">”Opdag”s forslag og spørgsmål</string>
     <string name="scout_ai_openrouter_job_scout_sub">Anbefalinger, stemninger og Spørg</string>
     <string name="scout_ai_openrouter_choice">Nuvio vælger en afprøvet AI til hver opgave og holder den opdateret. Du betaler kun OpenRouter for det, du bruger.</string>
     <string name="scout_question_error_no_key">Tilføj en nøgle først.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Svaret kunne ikke læses. Prøv igen.</string>
     <string name="scout_question_error_nothing">Ingen matchende titler kom tilbage. Prøv at spørge på en anden måde.</string>
     <string name="scout_question_error_rejected">Tjenesten afviste anmodningen. Tjek indstillingerne på telefonsiden.</string>
-    <string name="scout_question_error_daily_limit">Denne profil har nået sin daglige AI-grænse. Scouts AI starter igen i morgen, eller ændr grænsen i Indstillinger, Scout, Daglig AI-grænse.</string>
-    <string name="scout_web_title">Scout: spørg og AI-nøgle</string>
+    <string name="scout_question_error_daily_limit">Denne profil har nået sin daglige AI-grænse. ”Opdag”s AI starter igen i morgen, eller ændr grænsen i Indstillinger, ”Opdag”, Daglig AI-grænse.</string>
+    <string name="scout_web_title">”Opdag”: spørg og AI-nøgle</string>
     <string name="scout_web_question_title">Spørg</string>
     <string name="scout_web_question_placeholder">Hvad har du lyst til at se?</string>
     <string name="scout_web_question_send">Spørg på tv\'et</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Meget hurtig, gratis at starte med, mindre præcise forslag</string>
     <string name="scout_ai_chatgpt_line">GPT. Betaling efter forbrug, meget billig, de bedste forslag</string>
     <string name="scout_ai_claude_line">Anthropic. Betaling efter forbrug</string>
-    <string name="scout_ai_stored_lead">Scout bruger din egen nøgle. Den forbliver krypteret på denne boks og synkroniseres ikke til din konto.</string>
+    <string name="scout_ai_stored_lead">”Opdag” bruger din egen nøgle. Den forbliver krypteret på denne boks og synkroniseres ikke til din konto.</string>
     <string name="scout_ai_add_title">Tilføj eller skift din %1$s-nøgle</string>
     <string name="scout_ai_step_1">Scan med din telefon</string>
     <string name="scout_ai_step_2">Følg linket for at få en nøgle</string>

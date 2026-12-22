@@ -377,10 +377,10 @@
     <string name="settings_account">Llogaria</string>
     <string name="settings_profiles">Profilet</string>
     <string name="settings_layout">Paraqitja</string>
-    <string name="settings_content_discovery">Përmbajtja dhe zbulimi</string>
+    <string name="settings_content_discovery">Përmbajtja &amp; Shtesa</string>
     <string name="settings_content_discovery_subtitle">Shtesa, shtojca, katalogë dhe burime zbulimi</string>
     <string name="settings_content_discovery_plugins_subtitle">Menaxho depot dhe ofruesit e transmetimeve</string>
-    <string name="settings_integration">Integrimet</string>
+    <string name="settings_integration">Integrimet &amp; Gjurmimi</string>
     <string name="settings_playback">Riprodhimi</string>
     <string name="settings_tracking_title">Gjurmimi</string>
     <string name="settings_tracking_description">Lidh ofruesit e gjurmimit dhe zgjidh cili prej tyre furnizon Bibliotekën dhe Vazhdo shikimin.</string>
@@ -521,14 +521,12 @@
     <string name="advanced_remember_last_profile">Mbaj mend profilin e fundit</string>
     <string name="advanced_remember_last_profile_subtitle">Mbaj mend profilin e fundit të zgjedhur gjatë nisjes</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Llogaria dhe statusi i sinkronizimit</string>
     <string name="account_stat_addons">shtesa</string>
     <string name="account_stat_plugins">shtojca</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">progresi</string>
     <string name="account_stat_watched">shikuar</string>
     <string name="settings_integrations_section">Integrimet</string>
-    <string name="settings_integrations_section_subtitle">Menaxho integrimet e disponueshme</string>
     <string name="settings_tmdb_subtitle">Kontrollet e pasurimit të metadata-ve</string>
     <string name="settings_mdblist_subtitle">Ofrues të jashtëm vlerësimesh</string>
     <string name="settings_animeskip_subtitle">Kohëshënues për kapërcimin e hyrjes/daljes së animeve</string>
@@ -1182,8 +1180,6 @@
     <string name="debug_generate_library_placeholder">Numri i artikujve</string>
     <string name="debug_generate_library_button">Gjenero</string>
     <string name="debug_generating_library">Duke gjeneruar\u2026</string>
-    <string name="profile_title">Profilet</string>
-    <string name="profile_subtitle">Menaxho profilet e përdoruesve për këtë llogari</string>
     <string name="profile_manage_button">Menaxho profilet</string>
     <string name="profile_manage_title">Menaxho profilet</string>
     <string name="profile_manage_subtitle">Zgjidh një profil për ta redaktuar, ndërruar ose krijuar një të ri</string>
@@ -1791,18 +1787,6 @@
     <string name="ratings_load_error">Nuk mund të ngarkohen vlerësimet e episodeve.</string>
     <string name="ratings_season_summary">Sezoni %1$d - %2$d episode</string>
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Zbulo</string>
-    <string name="discover_load_more">Ngarko më shumë</string>
-    <string name="discover_loading">Duke ngarkuar...</string>
-    <string name="discover_filter_type">Lloji</string>
-    <string name="discover_filter_catalog">Katalogu</string>
-    <string name="discover_filter_genre">Zhanri</string>
-    <string name="discover_select_catalog">Zgjidh</string>
-    <string name="discover_genre_default">Parazgjedhur</string>
-    <string name="discover_empty_no_catalog_title">Zgjidh një katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Zgjidh një katalog Zbulo për të shfletuar</string>
-    <string name="discover_empty_no_content_title">Nuk u gjet përmbajtje</string>
-    <string name="discover_empty_no_content_subtitle">Provo një zhanër ose katalog tjetër</string>
     <!-- AddonManagerScreen -->
     <!-- PluginScreen -->
     <!-- ProfileSettingsContent -->
@@ -1834,8 +1818,6 @@
     <!-- Account Screen -->
     <!-- Sync screens -->
     <!-- Search -->
-    <string name="discover_disabled_title">Zbulo është çaktivizuar</string>
-    <string name="discover_disabled_subtitle">Aktivizo Zbulo te cilësimet e Paraqitjes</string>
     <!-- Library -->
     <!-- Error messages (shared) -->
     <string name="error_network_required">Lidhu me Wi-Fi ose Ethernet për ta përdorur këtë veçori</string>

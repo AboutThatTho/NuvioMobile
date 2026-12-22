@@ -262,8 +262,6 @@ internal fun LayoutSidebarSection(
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
     }
-    // Where Discover goes, and whether the Calendar is in the menu, are set in
-    // Settings → Menu & Features (with the rest of the menu).
 }
 
 @Composable

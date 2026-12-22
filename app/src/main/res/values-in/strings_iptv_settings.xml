@@ -896,7 +896,6 @@
     <string name="iptv_panel_no_channels">Belum ada channel di sini</string>
     <string name="iptv_panel_watching">MENONTON</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu &amp; Fitur\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Isi aplikasi, urutannya di menu samping, dan halaman yang dibukanya. Halaman yang mati, mati di mana-mana.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Lanjutkan Menonton, kartu episode baru, dan baris-baris kamu. Untuk menghapus Beranda dari menu, buka dulu aplikasi di halaman lain (di atas).\"</string>
     <string name="iptv_settings_home_subtitle">\"Lanjutkan Menonton, kartu episode baru, dan baris-baris kamu. Mati: Beranda keluar dari menu, dan apa pun yang kembali ke Beranda akan menuju halaman tempat aplikasi dibuka.\"</string>

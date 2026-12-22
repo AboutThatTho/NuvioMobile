@@ -898,7 +898,6 @@
     <string name="iptv_panel_no_channels">Tukaj še ni kanalov</string>
     <string name="iptv_panel_watching">GLEDANJE</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Meni in funkcije\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Kaj je v aplikaciji, vrstni red v stranskem meniju in stran, ki se odpre. Stran, ki je izklopljena, je izklopljena povsod.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Nadaljuj z gledanjem, kartice novih epizod in vaše vrstice. Če želite odstraniti Domačo stran iz menija, najprej odprite aplikacijo na drugi strani (zgoraj).\"</string>
     <string name="iptv_settings_home_subtitle">\"Nadaljuj z gledanjem, kartice novih epizod in vaše vrstice. Izklopljeno: Domača stran zapusti meni, vse, kar bi se vrnilo na Domačo stran, pa gre na stran, na kateri se aplikacija odpre.\"</string>

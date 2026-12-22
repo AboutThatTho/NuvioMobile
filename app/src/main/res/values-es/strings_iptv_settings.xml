@@ -908,7 +908,6 @@
     <string name="iptv_panel_no_channels">Aún no hay canales aquí</string>
     <string name="iptv_panel_watching">VIENDO</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menú y funciones\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Qué hay en la app, su orden en el menú lateral y la página en la que se abre. Una página desactivada lo está en todas partes.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Seguir viendo, tarjetas de episodios nuevos y tus filas. Para quitar Inicio del menú, abre primero la app en otra página (arriba).\"</string>
     <string name="iptv_settings_home_subtitle">\"Seguir viendo, tarjetas de episodios nuevos y tus filas. Desactivado: Inicio sale del menú, y todo lo que volvería a Inicio va a la página en la que se abre la app.\"</string>

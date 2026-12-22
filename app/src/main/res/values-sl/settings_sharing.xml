@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profili in sinhronizacija</string>
+    <string name="settings_sharing_title">Račun &amp; Profili</string>
     <string name="sharing_subtitle">Izberite, kateri profili uporabljajo posamezno nastavitev in katere nastavitve se pošljejo v vaše druge naprave.</string>
     <string name="sharing_copy_subtitle">Enkrat kopirajte izbrane nastavitve v druge profile. Pred kakršno koli spremembo jih preverite.</string>
     <string name="sharing_back">Nazaj</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Izberite posamezne nastavitve</string>
     <string name="sharing_part_whole">Sinhroniziraj vse te</string>
     <string name="sharing_choose_what_syncs">Izberite, kaj se sinhronizira</string>
-    <string name="sharing_choose_what_syncs_summary">Odpre Profili in sinhronizacija, kjer lahko izberete tudi posamezne nastavitve.</string>
+    <string name="sharing_choose_what_syncs_summary">Odpre Račun &amp; Profili, kjer lahko izberete tudi posamezne nastavitve.</string>
     <string name="sharing_choose_settings">Izberite nastavitve…</string>
-    <string name="sharing_choose_settings_summary">Kopirajte le nekatere nastavitve v Nastavitve › Profili in sinhronizacija.</string>
+    <string name="sharing_choose_settings_summary">Kopirajte le nekatere nastavitve v Nastavitve › Račun &amp; Profili.</string>
     <string name="sharing_err_main_profile_change">Odprite glavni profil, da spremenite druge profile.</string>
     <string name="sharing_err_profile_removed">Ta profil je bil odstranjen.</string>
     <string name="sharing_err_not_saved">Nastavitev ni bilo mogoče shraniti.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Naslednje od najdlje ogledane epizode (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Vir ocen</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog Odkrij</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Prikaži komentarje na straneh s podrobnostmi</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Prikaži nepredvajane epizode v razdelku Naslednje (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Želeni ID animeja Simkl</string>
@@ -701,7 +700,7 @@
     <string name="sharing_sec_subtitle_look">Videz podnapisov</string>
     <string name="live_sync_shortcut_off">Sinhronizacija je izklopljena</string>
     <string name="live_sync_shortcut_on">Sinhronizacija je vklopljena</string>
-    <string name="live_sync_shortcut_opens">Odpre Nastavitve › Profili in sinhronizacija</string>
+    <string name="live_sync_shortcut_opens">Odpre Nastavitve › Račun &amp; Profili</string>
     <string name="live_sync_shortcut_title">Sinhronizacija in varnostne kopije</string>
     <string name="sharing_copy_choose_label">Nastavitve za kopiranje</string>
     <string name="sharing_drive_disconnect">Prenehaj uporabljati Google Drive</string>

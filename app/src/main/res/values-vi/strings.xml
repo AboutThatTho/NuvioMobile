@@ -479,13 +479,12 @@
     <string name="settings_account">Tài khoản</string>
     <string name="settings_profiles">Hồ sơ</string>
     <string name="settings_layout">Bố cục</string>
-    <string name="settings_content_discovery">Nội dung &amp; Khám phá</string>
+    <string name="settings_content_discovery">Nội dung &amp; Tiện ích</string>
     <string name="settings_content_discovery_subtitle">Tiện ích, trình mở rộng, danh mục và nguồn khám phá</string>
     <string name="settings_content_discovery_addons_list_subtitle">Cài đặt, xóa và sắp xếp các tiện ích</string>
     <string name="settings_content_discovery_section_sources">Nguồn</string>
-    <string name="settings_content_discovery_section_home">Trang chủ</string>
     <string name="settings_content_discovery_plugins_subtitle">Quản lý kho lưu trữ và nhà cung cấp luồng phát</string>
-    <string name="settings_integration">Tích hợp</string>
+    <string name="settings_integration">Tích hợp &amp; Theo dõi</string>
     <string name="settings_playback">Phát lại</string>
     <string name="settings_tracking_title">Theo dõi</string>
     <string name="settings_tracking_description">Kết nối các dịch vụ theo dõi và chọn dịch vụ cung cấp dữ liệu cho Thư viện và Tiếp tục xem.</string>
@@ -657,14 +656,12 @@
     <string name="advanced_remember_last_profile_subtitle">Nhớ hồ sơ được chọn lần cuối khi khởi động</string>
     <string name="confirm_exit_toast">Nhấn quay lại lần nữa để thoát</string>
     <string name="settings_debug">Gỡ lỗi</string>
-    <string name="settings_account_section_subtitle">Tài khoản và trạng thái đồng bộ</string>
     <string name="account_stat_addons">tiện ích</string>
     <string name="account_stat_plugins">trình mở rộng</string>
     <string name="account_stat_library">thư viện</string>
     <string name="account_stat_progress">tiến độ</string>
     <string name="account_stat_watched">đã xem</string>
     <string name="settings_integrations_section">Tích hợp</string>
-    <string name="settings_integrations_section_subtitle">Quản lý tích hợp có sẵn</string>
     <string name="settings_tmdb_subtitle">Kiểm soát việc bổ sung siêu dữ liệu</string>
     <string name="settings_mdblist_subtitle">Nhà cung cấp điểm đánh giá bên ngoài</string>
     <string name="settings_animeskip_subtitle">Mốc thời gian bỏ qua phần mở đầu/kết thúc anime</string>
@@ -1061,7 +1058,6 @@
     <string name="layout_section_content">Nội dung Trang chủ</string>
     <string name="layout_section_content_desc">Kiểm soát nội dung hiển thị trên Trang chủ và tìm kiếm.</string>
     <string name="layout_section_sidebar">Thanh bên &amp; Điều hướng</string>
-    <string name="layout_section_sidebar_desc">Kiểu thanh bên và vị trí hiển thị của mục Khám phá.</string>
     <string name="layout_section_card_depth_desc">Ánh sáng viền và độ bóng trên các thẻ hình ảnh.</string>
     <string name="layout_section_custom_poster_desc">Sử dụng ảnh hiển thị từ dịch vụ poster bên ngoài.</string>
     <string name="layout_collapse_sidebar">Thu gọn thanh bên</string>
@@ -1602,8 +1598,6 @@
     <string name="debug_generate_library_button">Tạo</string>
     <string name="debug_generating_library">Đang tạo\u2026</string>
 
-    <string name="profile_title">Hồ sơ</string>
-    <string name="profile_subtitle">Quản lý hồ sơ người dùng cho tài khoản này</string>
     <string name="profile_manage_button">Quản lý hồ sơ</string>
     <string name="profile_manage_title">Quản lý hồ sơ</string>
     <string name="profile_manage_subtitle">Chọn hồ sơ để chỉnh sửa, chuyển đổi hoặc tạo mới</string>
@@ -2373,18 +2367,6 @@
     <string name="ratings_season_summary">Mùa %1$d - %2$d tập</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Khám phá</string>
-    <string name="discover_load_more">Tải thêm</string>
-    <string name="discover_loading">Đang tải...</string>
-    <string name="discover_filter_type">Loại</string>
-    <string name="discover_filter_catalog">Danh mục</string>
-    <string name="discover_filter_genre">Thể loại</string>
-    <string name="discover_select_catalog">Chọn</string>
-    <string name="discover_genre_default">Mặc định</string>
-    <string name="discover_empty_no_catalog_title">Chọn một danh mục</string>
-    <string name="discover_empty_no_catalog_subtitle">Chọn danh mục khám phá để duyệt</string>
-    <string name="discover_empty_no_content_title">Không tìm thấy nội dung</string>
-    <string name="discover_empty_no_content_subtitle">Thử thể loại hoặc danh mục khác</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2440,8 +2422,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Khám phá đã bị tắt</string>
-    <string name="discover_disabled_subtitle">Bật Khám phá trong phần cài đặt Bố cục</string>
 
     <!-- Library -->
 

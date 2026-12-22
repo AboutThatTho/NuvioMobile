@@ -210,7 +210,7 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Oppsett</string>
-    <string name="settings_integration">Integrasjoner</string>
+    <string name="settings_integration">Integrasjoner &amp; Tracking</string>
     <string name="settings_playback">Avspilling</string>
     <string name="settings_advanced">Avansert</string>
     <string name="settings_advanced_subtitle">Kjør nettverkshastighetsdiagnostikk</string>
@@ -228,14 +228,12 @@
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Frakoblet</string>
     <string name="settings_debug">Feilsøking</string>
-    <string name="settings_account_section_subtitle">Kontostatus og synkroniseringsstatus</string>
     <string name="account_stat_addons">tillegg</string>
     <string name="account_stat_plugins">programtillegg</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">progresjon</string>
     <string name="account_stat_watched">sett</string>
     <string name="settings_integrations_section">Integrasjoner</string>
-    <string name="settings_integrations_section_subtitle">Administrer tilgjengelige integrasjoner</string>
     <string name="settings_tmdb_subtitle">Kontroller for metadataberikelse</string>
     <string name="settings_mdblist_subtitle">Eksterne vurderingsleverandører</string>
     <string name="settings_animeskip_subtitle">Tidsmerker for anime intro/outro</string>
@@ -585,8 +583,6 @@
     <string name="debug_generating_library">Genererer\u2026</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profiler</string>
-    <string name="profile_subtitle">Administrer brukerprofiler for denne kontoen</string>
     <string name="profile_manage_button">Administrer profiler</string>
     <string name="profile_manage_title">Administrer profiler</string>
     <string name="profile_manage_subtitle">Velg en profil for å redigere, bytte eller opprette en ny</string>
@@ -929,18 +925,6 @@
     <string name="ratings_season_summary">Sesong %1$d - %2$d episoder</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Oppdagelse</string>
-    <string name="discover_load_more">Last mer</string>
-    <string name="discover_loading">Laster...</string>
-    <string name="discover_filter_type">Type</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Sjanger</string>
-    <string name="discover_select_catalog">Velg</string>
-    <string name="discover_genre_default">Standard</string>
-    <string name="discover_empty_no_catalog_title">Velg en katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Velg en oppdagelseskatalog for å bla gjennom</string>
-    <string name="discover_empty_no_content_title">Ingen innhold funnet</string>
-    <string name="discover_empty_no_content_subtitle">Prøv en annen sjanger eller katalog</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Totalt tillegg: %1$d</string>

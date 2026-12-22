@@ -50,7 +50,6 @@ class SettingsStructureTest {
             listOf(
                 LayoutSection.HOME_LAYOUT,
                 LayoutSection.HOME_CONTENT,
-                LayoutSection.SIDEBAR,
                 LayoutSection.CONTINUE_WATCHING,
                 LayoutSection.FOCUSED_POSTER,
                 LayoutSection.POSTER_CARD,

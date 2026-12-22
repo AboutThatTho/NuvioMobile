@@ -900,7 +900,6 @@
     <string name="iptv_panel_no_channels">Ancora nessun canale qui</string>
     <string name="iptv_panel_watching">GUARDANDO</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu e funzioni\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Cosa c\'è nell\'app, il suo ordine nel menu laterale e la pagina su cui si apre. Una pagina disattivata è disattivata ovunque.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Continua a guardare, schede dei nuovi episodi e le tue righe. Per togliere Home dal menu, apri prima l\'app su un\'altra pagina (sopra).\"</string>
     <string name="iptv_settings_home_subtitle">\"Continua a guardare, schede dei nuovi episodi e le tue righe. Disattivato: Home esce dal menu, e tutto ciò che tornerebbe a Home va alla pagina su cui si apre l\'app.\"</string>

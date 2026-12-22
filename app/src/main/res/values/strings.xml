@@ -336,9 +336,9 @@
     <string name="appearance_font_subtitle">Choose your preferred font</string>
     <string name="appearance_font_dialog_title">Choose Font</string>
 
-    <string name="appearance_title">Appearance</string>
+    <string name="appearance_title">Appearance &amp; Themes</string>
     <string name="appearance_subtitle">Choose your color theme, font and language</string>
-    <string name="appearance_color_theme">Color Theme</string>
+    <string name="appearance_color_theme">Accent Color</string>
     <string name="appearance_color_theme_subtitle">Pick the accent color used across the app</string>
     <string name="theme_color_gold">Gold</string>
     <string name="theme_color_jade">Jade</string>
@@ -486,15 +486,14 @@
     <string name="settings_account">Account</string>
     <string name="settings_profiles">Profiles</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_content_discovery">Content &amp; Discovery</string>
-    <string name="settings_content_discovery_subtitle">Add-ons, plugins, catalogs, and discovery sources</string>
+    <string name="settings_content_discovery">Content &amp; Addons</string>
+    <string name="settings_content_discovery_subtitle">Add-ons, media servers and plugins</string>
     <string name="settings_home_screen_rows">Home Screen Rows</string>
     <string name="settings_home_screen_rows_subtitle">Choose the order of rows on your home screen</string>
     <string name="settings_content_discovery_addons_list_subtitle">Install, remove, and order your add-ons</string>
     <string name="settings_content_discovery_section_sources">Sources</string>
-    <string name="settings_content_discovery_section_home">Home</string>
     <string name="settings_content_discovery_plugins_subtitle">Manage repositories and stream providers</string>
-    <string name="settings_integration">Integrations</string>
+    <string name="settings_integration">Integrations &amp; Tracking</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Connect tracking providers and choose which one powers your Library and Continue Watching.</string>
@@ -666,14 +665,12 @@
     <string name="advanced_remember_last_profile_subtitle">Remember last selected profile at startup</string>
     <string name="confirm_exit_toast">Press back again to exit</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Account and sync status</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">library</string>
     <string name="account_stat_progress">progress</string>
     <string name="account_stat_watched">watched</string>
     <string name="settings_integrations_section">Integrations</string>
-    <string name="settings_integrations_section_subtitle">Manage available integrations</string>
     <string name="settings_tmdb_subtitle">Metadata enrichment controls</string>
     <string name="settings_mdblist_subtitle">External ratings providers</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro skip timestamps</string>
@@ -1070,7 +1067,6 @@
     <string name="layout_section_content">Home Content</string>
     <string name="layout_section_content_desc">Control what appears on home and search.</string>
     <string name="layout_section_sidebar">Sidebar &amp; Navigation</string>
-    <string name="layout_section_sidebar_desc">Sidebar style and where Discover appears.</string>
     <string name="layout_section_card_depth_desc">Edge light and sheen on image cards.</string>
     <string name="layout_section_custom_poster_desc">Use artwork from an external poster service.</string>
     <string name="layout_collapse_sidebar">Collapse Sidebar</string>
@@ -1611,8 +1607,6 @@
     <string name="debug_generate_library_button">Generate</string>
     <string name="debug_generating_library">Generating\u2026</string>
 
-    <string name="profile_title">Profiles</string>
-    <string name="profile_subtitle">Manage user profiles for this account</string>
     <string name="profile_manage_button">Manage Profiles</string>
     <string name="profile_manage_title">Manage Profiles</string>
     <string name="profile_manage_subtitle">Select a profile to edit, switch, or create a new one</string>
@@ -2390,18 +2384,6 @@
     <string name="ratings_season_summary">Season %1$d - %2$d episodes</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Discover</string>
-    <string name="discover_load_more">Load more</string>
-    <string name="discover_loading">Loading...</string>
-    <string name="discover_filter_type">Type</string>
-    <string name="discover_filter_catalog">Catalog</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Select</string>
-    <string name="discover_genre_default">Default</string>
-    <string name="discover_empty_no_catalog_title">Select a catalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Choose a discover catalog to browse</string>
-    <string name="discover_empty_no_content_title">No content found</string>
-    <string name="discover_empty_no_content_subtitle">Try a different genre or catalog</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2457,8 +2439,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Discover is disabled</string>
-    <string name="discover_disabled_subtitle">Enable Discover in Layout settings</string>
 
     <!-- Library -->
 

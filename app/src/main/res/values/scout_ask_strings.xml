@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Optional. Uses your own AI key: Claude, OpenAI, Gemini or Groq</string>
     <string name="scout_question_settings_none">Not set up</string>
     <string name="scout_question_settings_on">On</string>
-    <string name="scout_question_search_line">Ask Scout</string>
+    <string name="scout_question_search_line">Ask Discover</string>
     <string name="scout_question_type_prompt">Type your question</string>
     <string name="scout_question_example_1">\"Films like Inception, but without the dreaming\"</string>
     <string name="scout_question_example_2">\"A series from after 2000 with a big twist\"</string>
@@ -48,7 +48,7 @@
     <string name="scout_ai_groq_line">Very fast, free to start, rougher picks</string>
     <string name="scout_ai_chatgpt_line">GPT. Paid by use, very cheap, best picks</string>
     <string name="scout_ai_claude_line">Anthropic. Paid by use</string>
-    <string name="scout_ai_stored_lead">Scout uses your own key. It stays encrypted on this box and is not synced to your account.</string>
+    <string name="scout_ai_stored_lead">Discover uses your own key. It stays encrypted on this box and is not synced to your account.</string>
     <string name="scout_ai_add_title">Add or change your %1$s key</string>
     <string name="scout_ai_step_1">Scan this with your phone</string>
     <string name="scout_ai_step_2">Follow the link to get a key</string>
@@ -66,7 +66,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter runs every AI feature</string>
     <string name="scout_ai_openrouter_runs_none">Nothing right now. Your other keys cover every AI feature.</string>
     <string name="scout_ai_openrouter_replace">To use a different OpenRouter key, scan this with your phone and paste the new one.</string>
-    <string name="scout_ai_openrouter_job_scout">Scout picks and questions</string>
+    <string name="scout_ai_openrouter_job_scout">Discover picks and questions</string>
     <string name="scout_ai_openrouter_job_scout_sub">Recommendations, moods and Ask</string>
     <string name="scout_ai_openrouter_choice">Nuvio chooses a tested AI for each job and keeps it up to date. You pay OpenRouter only for what you use.</string>
 
@@ -83,9 +83,9 @@
     <string name="scout_question_error_answer">The answer could not be read. Try again.</string>
     <string name="scout_question_error_nothing">No matching titles came back. Try asking another way.</string>
     <string name="scout_question_error_rejected">The service refused the request. Check the settings on the phone page.</string>
-    <string name="scout_question_error_daily_limit">This profile reached its AI daily limit. Scout\'s AI starts again tomorrow, or change the limit in Settings, Scout, AI Daily Limit.</string>
+    <string name="scout_question_error_daily_limit">This profile reached its AI daily limit. Discover\'s AI starts again tomorrow, or change the limit in Settings, Discover, AI Daily Limit.</string>
 
-    <string name="scout_web_title">Scout: ask and AI key</string>
+    <string name="scout_web_title">Discover: ask and AI key</string>
     <string name="scout_web_question_title">Ask</string>
     <string name="scout_web_question_placeholder">What do you feel like watching?</string>
     <string name="scout_web_question_send">Ask on the TV</string>

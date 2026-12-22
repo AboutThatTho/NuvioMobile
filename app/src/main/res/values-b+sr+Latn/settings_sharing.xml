@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profili i sinhronizacija</string>
+    <string name="settings_sharing_title">Nalog &amp; Profili</string>
     <string name="sharing_subtitle">Izaberite koji profili koriste svako podešavanje i koja podešavanja idu na vaše druge uređaje.</string>
     <string name="sharing_copy_subtitle">Kopirajte izabrana podešavanja u druge profile jednom. Proveravate ih pre nego što se bilo šta promeni.</string>
     <string name="sharing_back">Nazad</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Izaberite pojedinačna podešavanja</string>
     <string name="sharing_part_whole">Sinhronizujte sve ovo</string>
     <string name="sharing_choose_what_syncs">Izaberite šta se sinhronizuje</string>
-    <string name="sharing_choose_what_syncs_summary">Otvara Profili i sinhronizacija, gde možete izabrati i pojedinačna podešavanja.</string>
+    <string name="sharing_choose_what_syncs_summary">Otvara Nalog &amp; Profili, gde možete izabrati i pojedinačna podešavanja.</string>
     <string name="sharing_choose_settings">Izaberite podešavanja…</string>
-    <string name="sharing_choose_settings_summary">Kopirajte samo neka podešavanja, u Podešavanja › Profili i sinhronizacija.</string>
+    <string name="sharing_choose_settings_summary">Kopirajte samo neka podešavanja, u Podešavanja › Nalog &amp; Profili.</string>
     <string name="sharing_err_main_profile_change">Otvorite glavni profil da biste menjali druge profile.</string>
     <string name="sharing_err_profile_removed">Ovaj profil je uklonjen.</string>
     <string name="sharing_err_not_saved">Podešavanja nisu mogla da se sačuvaju.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Sledeće od najdalje epizode (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Izvor ocene</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog za otkrivanje</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Prikažite komentare na stranicama sa detaljima</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Prikažite neemitovane epizode u odeljku Sledeće (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Željeni ID animea za Simkl</string>
@@ -700,7 +699,7 @@
     <string name="sharing_sec_subtitle_look">Izgled titlova</string>
     <string name="live_sync_shortcut_off">Sinhronizacija je isključena</string>
     <string name="live_sync_shortcut_on">Sinhronizacija je uključena</string>
-    <string name="live_sync_shortcut_opens">Otvara Podešavanja › Profili i sinhronizacija</string>
+    <string name="live_sync_shortcut_opens">Otvara Podešavanja › Nalog &amp; Profili</string>
     <string name="live_sync_shortcut_title">Sinhronizacija i rezervne kopije</string>
     <string name="sharing_copy_choose_label">Podešavanja za kopiranje</string>
     <string name="sharing_drive_disconnect">Prestani da koristiš Google Drive</string>

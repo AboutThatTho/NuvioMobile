@@ -47,7 +47,7 @@ interface LauncherEntryPoint {
 internal fun launcherApps(context: Context): InstalledAppsRepository =
     EntryPointAccessors.fromApplication(context.applicationContext, LauncherEntryPoint::class.java).installedAppsRepository()
 
-/** Settings → Menu & Features → Now Playing. Kept on this device. */
+/** Settings → Menu Bar → Now Playing. Kept on this device. */
 object LauncherNowPlayingSettings {
     private const val PREFS = "launcher_now_playing"
     private const val KEY_IN_MENU = "playing_app_in_menu"
@@ -98,7 +98,7 @@ object LauncherNowPlayingSettings {
     }
 }
 
-/** Pinned apps in the side menu's page order (Menu & Features → Pages), kept in it as "app:<package>". */
+/** Pinned apps in the side menu's page order (Menu Bar → Pages), kept in it as "app:<package>". */
 object LauncherMenuOrder {
     const val APP_PREFIX = "app:"
 
@@ -227,7 +227,7 @@ object LauncherMenuActions {
     }
 }
 
-/** Menu & Features → Pages: pinned apps, by name, and unpinning. */
+/** Menu Bar → Pages: pinned apps, by name, and unpinning. */
 class PinnedPages(
     val pinned: List<String>,
     private val names: Map<String, String>,

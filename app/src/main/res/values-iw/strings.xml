@@ -481,10 +481,10 @@
     <string name="settings_account">חשבון</string>
     <string name="settings_profiles">פרופילים</string>
     <string name="settings_layout">תצוגה</string>
-    <string name="settings_content_discovery">תוכן וגילוי</string>
+    <string name="settings_content_discovery">תוכן &amp; תוספים</string>
     <string name="settings_content_discovery_subtitle">תוספים, פלאגינים, קטלוגים ומקורות גילוי</string>
     <string name="settings_content_discovery_plugins_subtitle">ניהול מאגרים וספקי מקורות</string>
-    <string name="settings_integration">אינטגרציות</string>
+    <string name="settings_integration">אינטגרציות &amp; מעקב</string>
     <string name="settings_playback">הפעלה</string>
     <string name="settings_tracking_title">מעקב</string>
     <string name="settings_tracking_description">יש לחבר ספקי מעקב ולבחור איזה מהם מפעיל את הספרייה והמשך הצפייה שלך.</string>
@@ -656,14 +656,12 @@
     <string name="advanced_remember_last_profile_subtitle">זכירת הפרופיל האחרון שנבחר</string>
     <string name="confirm_exit_toast">יש ללחוץ שוב על חזרה כדי לצאת</string>
     <string name="settings_debug">ניפוי שגיאות</string>
-    <string name="settings_account_section_subtitle">חשבון וסטטוס סנכרון</string>
     <string name="account_stat_addons">תוספים</string>
     <string name="account_stat_plugins">פלאגינים</string>
     <string name="account_stat_library">נשמרו בספרייה</string>
     <string name="account_stat_progress">התקדמות צפייה</string>
     <string name="account_stat_watched">נצפה</string>
     <string name="settings_integrations_section">אינטגרציות</string>
-    <string name="settings_integrations_section_subtitle">ניהול אינטגרציות זמינות</string>
     <string name="settings_tmdb_subtitle">בקרות העשרת מטא-דאטה</string>
     <string name="settings_mdblist_subtitle">ספקי דירוג חיצוניים</string>
     <string name="settings_animeskip_subtitle">חותמות זמן לדילוג על פתיחים וסיומים באנימה</string>
@@ -1059,7 +1057,6 @@
     <string name="layout_section_content">תוכן הבית</string>
     <string name="layout_section_content_desc">שליטה במה שמופיע בבית ובחיפוש.</string>
     <string name="layout_section_sidebar">סרגל צד וניווט</string>
-    <string name="layout_section_sidebar_desc">סגנון סרגל הצד והמיקום שבו מופיע גילוי.</string>
     <string name="layout_section_card_depth_desc">אור קצה וברק על כרטיסי תמונה.</string>
     <string name="layout_section_custom_poster_desc">שימוש בעיצוב גרפי משירות פוסטרים חיצוני.</string>
     <string name="layout_collapse_sidebar">כיווץ סרגל צד</string>
@@ -1591,8 +1588,6 @@
     <string name="debug_generate_library_button">יצירה</string>
     <string name="debug_generating_library">יוצר…</string>
 
-    <string name="profile_title">פרופילים</string>
-    <string name="profile_subtitle">ניהול פרופילי המשתמש שבחשבון זה</string>
     <string name="profile_manage_button">ניהול פרופילים</string>
     <string name="profile_manage_title">ניהול פרופילים</string>
     <string name="profile_manage_subtitle">בחירת פרופיל לעריכה או להחלפה, או יצירת פרופיל חדש</string>
@@ -2357,18 +2352,6 @@
     <string name="ratings_season_summary">עונה %1$d - %2$d פרקים</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">גילוי</string>
-    <string name="discover_load_more">טעינת עוד פריטים</string>
-    <string name="discover_loading">טוען…</string>
-    <string name="discover_filter_type">סוג</string>
-    <string name="discover_filter_catalog">קטלוג</string>
-    <string name="discover_filter_genre">ז׳אנר</string>
-    <string name="discover_select_catalog">בחירה</string>
-    <string name="discover_genre_default">ברירת מחדל</string>
-    <string name="discover_empty_no_catalog_title">בחירת קטלוג</string>
-    <string name="discover_empty_no_catalog_subtitle">בחירת קטלוג לגלישה</string>
-    <string name="discover_empty_no_content_title">לא נמצא תוכן</string>
-    <string name="discover_empty_no_content_subtitle">אפשר לנסות ז׳אנר או קטלוג אחר</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2424,8 +2407,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">גילוי מושבת</string>
-    <string name="discover_disabled_subtitle">הפעלת גילוי בהגדרות התצוגה</string>
 
     <!-- Library -->
 

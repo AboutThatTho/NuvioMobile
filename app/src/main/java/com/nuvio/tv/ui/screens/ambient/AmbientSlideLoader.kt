@@ -103,7 +103,8 @@ class AmbientSlideLoader @Inject constructor(
             apiType = apiType,
             rating = imdbRating?.let { String.format("%.1f", it) },
             year = extractYear(releaseInfo),
-            catalogName = catalogName?.takeIf { it.isNotBlank() }
+            catalogName = catalogName?.takeIf { it.isNotBlank() },
+            item = this
         )
     }
 }

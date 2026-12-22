@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">פרופילים וסנכרון</string>
+    <string name="settings_sharing_title">חשבון &amp; פרופילים</string>
     <string name="sharing_subtitle">בחירת הפרופילים שישתמשו בכל הגדרה וההגדרות שיעברו למכשירים האחרים.</string>
     <string name="sharing_copy_subtitle">העתקה חד־פעמית של הגדרות נבחרות לפרופילים אחרים. בודקים אותן לפני שמשהו משתנה.</string>
     <string name="sharing_back">חזרה</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">בחירת הגדרות בודדות</string>
     <string name="sharing_part_whole">סנכרון כל אלה</string>
     <string name="sharing_choose_what_syncs">בחירת מה שמסונכרן</string>
-    <string name="sharing_choose_what_syncs_summary">פותח את פרופילים וסנכרון, שם אפשר גם לבחור הגדרות בודדות.</string>
+    <string name="sharing_choose_what_syncs_summary">פותח את חשבון &amp; פרופילים, שם אפשר גם לבחור הגדרות בודדות.</string>
     <string name="sharing_choose_settings">בחירת הגדרות…</string>
-    <string name="sharing_choose_settings_summary">העתקת חלק מההגדרות בלבד, בהגדרות › פרופילים וסנכרון.</string>
+    <string name="sharing_choose_settings_summary">העתקת חלק מההגדרות בלבד, בהגדרות › חשבון &amp; פרופילים.</string>
     <string name="sharing_err_main_profile_change">יש לפתוח את הפרופיל הראשי כדי לשנות פרופילים אחרים.</string>
     <string name="sharing_err_profile_removed">פרופיל זה הוסר.</string>
     <string name="sharing_err_not_saved">לא ניתן לשמור את ההגדרות.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">הפרק הבא מהפרק הרחוק ביותר (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">מקור הדירוג</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">קטלוג גילוי</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">הצגת תגובות בדפי פרטים</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">הצגת פרקים שלא שודרו בפרק הבא (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">העדפת מזהה אנימה ב־Simkl</string>
@@ -700,7 +699,7 @@
     <string name="sharing_sec_subtitle_look">מראה הכתוביות</string>
     <string name="live_sync_shortcut_off">הסנכרון כבוי</string>
     <string name="live_sync_shortcut_on">הסנכרון פועל</string>
-    <string name="live_sync_shortcut_opens">פותח את הגדרות › פרופילים וסנכרון</string>
+    <string name="live_sync_shortcut_opens">פותח את הגדרות › חשבון &amp; פרופילים</string>
     <string name="live_sync_shortcut_title">סנכרון וגיבויים</string>
     <string name="sharing_copy_choose_label">הגדרות להעתקה</string>
     <string name="sharing_drive_disconnect">הפסקת השימוש ב-Google Drive</string>

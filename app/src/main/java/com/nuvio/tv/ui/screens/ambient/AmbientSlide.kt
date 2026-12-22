@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.ambient
 
+import com.nuvio.tv.domain.model.MetaPreview
+
 data class AmbientSlide(
     val id: String,
     val title: String,
@@ -12,5 +14,7 @@ data class AmbientSlide(
     val rating: String? = null,
     val year: String? = null,
     /** The catalog it came from ("Trending this week"): the hero's small line over the title. */
-    val catalogName: String? = null
+    val catalogName: String? = null,
+    /** The title itself, for the hero's Add to Library and Rate buttons. */
+    val item: MetaPreview? = null
 )

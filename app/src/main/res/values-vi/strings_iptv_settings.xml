@@ -898,7 +898,6 @@
     <string name="iptv_panel_no_channels">Chưa có kênh nào ở đây</string>
     <string name="iptv_panel_watching">ĐANG XEM</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu &amp; Tính năng\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Nội dung trong ứng dụng, thứ tự trong menu bên, và trang mở khi khởi động. Trang nào tắt sẽ tắt ở mọi nơi.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Tiếp tục xem, thẻ tập mới và các hàng của bạn. Để bỏ Trang chính khỏi menu, hãy mở ứng dụng trên một trang khác trước (ở trên).\"</string>
     <string name="iptv_settings_home_subtitle">\"Tiếp tục xem, thẻ tập mới và các hàng của bạn. Tắt: Trang chính rời khỏi menu, và mọi thứ quay về Trang chính sẽ tới trang mà ứng dụng mở khi khởi động.\"</string>

@@ -898,7 +898,6 @@
     <string name="iptv_panel_no_channels">まだチャンネルがありません</string>
     <string name="iptv_panel_watching">視聴中</string>
     <string name="iptv_panel_versus">対</string>
-    <string name="iptv_settings_menu_and_features">\"メニューと機能\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"アプリ内の項目、サイドメニューでの順序、開くページ。オフにしたページはどこでもオフになります。\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"「視聴を続ける」、新エピソードのカード、あなたの行。ホームをメニューから外すには、まず別のページでアプリを開いてください（上記）。\"</string>
     <string name="iptv_settings_home_subtitle">\"「視聴を続ける」、新エピソードのカード、あなたの行。オフ：ホームがメニューから外れ、ホームへ戻るはずの場所はアプリの開始ページへ移動します。\"</string>

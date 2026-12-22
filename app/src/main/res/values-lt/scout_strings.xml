@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Seka tai, ką paskutinį kartą baigėte</string>
     <string name="scout_row_gems">Paslėpti perlai</string>
     <string name="scout_row_gems_sub">Gerai įvertinti pavadinimai, kuriuos matė nedaug žmonių</string>
-    <string name="scout_row_tiles">Scout langeliai</string>
+    <string name="scout_row_tiles">„Atrasti“ langeliai</string>
     <string name="scout_row_tiles_sub">Nustebink mane, nuotaikos, dešimtmečiai</string>
     <string name="scout_row_mixes">Miksai</string>
     <string name="scout_row_mixes_sub">Tavo išsaugoti miksai ir sezono šventinis miksas</string>
@@ -92,6 +92,4 @@
     <string name="scout_leave_out">Praleisti</string>
     <string name="scout_leave_out_sub">Žanrai, kurių niekada nenorite matyti</string>
     <string name="scout_leave_out_none">Nėra</string>
-    <string name="scout_menu_visible">Rodyti Scout meniu</string>
-    <string name="scout_menu_visible_sub">Scout eilutės pradžios ekrane turi savo jungiklius</string>
 </resources>

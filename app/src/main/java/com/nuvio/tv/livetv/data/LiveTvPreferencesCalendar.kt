@@ -49,7 +49,7 @@ suspend fun LiveTvPreferences.saveListChannelDefs(profileId: Int, json: String) 
 
 // ---------- settings ----------
 internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSettings) {
-    // Menu & Features choices belong to the profile in use (matched profiles: their group's
+    // Menu Bar choices belong to the profile in use (matched profiles: their group's
     // one copy). Every other setting stays shared, exactly as before. A menu choice is only
     // written to a profile's own copy when it changed, so saving some other setting never
     // freezes today's menu into that profile or touches another profile's menu.
@@ -143,8 +143,6 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     putMenuString(Keys.sideMenuOrder, s.sideMenuOrder, seenMenu.sideMenuOrder)
     putMenuString(Keys.sideMenuHidden, s.sideMenuHidden, seenMenu.sideMenuHidden)
     putMenuBool(Keys.calendarInMenu, s.calendarInMenu, seenMenu.calendarInMenu)
-    putMenuBool(Keys.musicWhileBrowsing, s.musicWhileBrowsing, seenMenu.musicWhileBrowsing)
-    putMenuBool(Keys.musicBackgroundPlay, s.musicBackgroundPlay, seenMenu.musicBackgroundPlay)
     putMenuBool(Keys.sideMenuLine, s.sideMenuLine, seenMenu.sideMenuLine)
     putMenuBool(Keys.sideMenuFit, s.sideMenuFit, seenMenu.sideMenuFit)
     p[Keys.calendarUpcomingRow] = s.calendarUpcomingRow

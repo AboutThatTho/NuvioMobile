@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Что хотите посмотреть?</string>
     <string name="scout_your_taste">Ваш вкус</string>
-    <string name="scout_your_taste_sub">Посмотрите, что узнал Scout, и поправьте</string>
+    <string name="scout_your_taste_sub">Посмотрите, что узнал «Навигатор», и поправьте</string>
     <string name="scout_q_who">Кто смотрит</string>
     <string name="scout_watch_anything">Что угодно</string>
     <string name="scout_watch_movie">Фильм</string>
@@ -150,7 +150,7 @@
     <string name="scout_taste_stat_no">Не для вас</string>
     <string name="scout_taste_directors">Режиссёры и создатели</string>
     <string name="scout_taste_actors">Актёры</string>
-    <string name="scout_taste_learn">Помогите Scout учиться</string>
+    <string name="scout_taste_learn">Помогите «Навигатор» учиться</string>
     <string name="scout_taste_seen">Вы смотрели %1$s?</string>
     <string name="scout_taste_learn_sub">Иногда оценивайте названия, и подборки будут улучшаться быстрее.</string>
     <string name="scout_taste_not_seen">Не смотрел(а)</string>
@@ -175,7 +175,7 @@
     <string name="scout_genre_thriller">Триллер</string>
     <string name="scout_genre_war">Военный</string>
     <string name="scout_genre_western">Вестерн</string>
-    <string name="scout_licence_icon_title">Значок Scout</string>
+    <string name="scout_licence_icon_title">Значок «Навигатор»</string>
     <string name="scout_licence_icon_body">Из Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Оскар: победители</string>
     <string name="scout_award_oscar_nominees">Оскар: номинанты</string>
@@ -193,7 +193,7 @@
     <string name="scout_country_why_made_series">Сериал из этой страны (%1$s), сейчас среди самых популярных.</string>
     <string name="scout_country_why_made_film">Фильм из этой страны (%1$s), сейчас среди самых популярных.</string>
     <string name="scout_country_since">С %1$s</string>
-    <string name="scout_country_setting">Показывать мою страну в Scout</string>
+    <string name="scout_country_setting">Показывать мою страну в «Навигатор»</string>
     <string name="scout_country_setting_sub">Топ-10 для стриминга, что идёт в кино и что снимают в стране, выбранной на вашем Android TV</string>
     <string name="licenses_attributions_justwatch_body">Данные о доступности в стриминге: JustWatch.</string>
 </resources>

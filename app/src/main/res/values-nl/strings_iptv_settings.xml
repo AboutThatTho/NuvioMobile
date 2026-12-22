@@ -897,7 +897,6 @@
     <string name="iptv_panel_no_channels">Nog geen zenders hier</string>
     <string name="iptv_panel_watching">AAN HET KIJKEN</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Menu &amp; functies\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Wat er in de app zit, de volgorde ervan in het zijmenu en de pagina waarop hij opent. Een pagina die uit staat, staat overal uit.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Verder kijken, kaarten met nieuwe afleveringen en je rijen. Om Home uit het menu te halen, open je de app eerst op een andere pagina (hierboven).\"</string>
     <string name="iptv_settings_home_subtitle">\"Verder kijken, kaarten met nieuwe afleveringen en je rijen. Uit: Home verdwijnt uit het menu en alles wat terug zou gaan naar Home gaat naar de pagina waarop de app opent.\"</string>

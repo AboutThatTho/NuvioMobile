@@ -18,7 +18,7 @@
     <string name="scout_row_because_sub">Követi, amit legutóbb befejeztél</string>
     <string name="scout_row_gems">Rejtett gyöngyszemek</string>
     <string name="scout_row_gems_sub">Jól értékelt címek, amelyeket kevesen láttak</string>
-    <string name="scout_row_tiles">Scout-csempék</string>
+    <string name="scout_row_tiles">„Felfedezés”-csempék</string>
     <string name="scout_row_tiles_sub">Lepj meg, hangulatok, évtizedek</string>
     <string name="scout_row_mixes">Mixek</string>
     <string name="scout_row_mixes_sub">A mentett mixeid és az aktuális ünnepi mix</string>
@@ -90,6 +90,4 @@
     <string name="scout_leave_out">Kihagyás</string>
     <string name="scout_leave_out_sub">Műfajok, amelyeket sosem akarsz látni</string>
     <string name="scout_leave_out_none">Nincs</string>
-    <string name="scout_menu_visible">Scout megjelenítése a menüben</string>
-    <string name="scout_menu_visible_sub">A Scout kezdőlapi sorainak saját kapcsolóik vannak</string>
 </resources>

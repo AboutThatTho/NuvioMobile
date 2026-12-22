@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profily a synchronizácia</string>
+    <string name="settings_sharing_title">Účet &amp; Profily</string>
     <string name="sharing_subtitle">Vyberte, ktoré profily používajú jednotlivé nastavenia a ktoré nastavenia sa odošlú do vašich ďalších zariadení.</string>
     <string name="sharing_copy_subtitle">Jednorazovo skopírujte vybrané nastavenia do ďalších profilov. Pred zmenou si ich skontrolujete.</string>
     <string name="sharing_back">Späť</string>
@@ -46,7 +46,7 @@
     <string name="sharing_choose_what_syncs">Vybrať, čo sa synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otvorí Profily a synchronizáciu, kde môžete vybrať aj jednotlivé nastavenia.</string>
     <string name="sharing_choose_settings">Vybrať nastavenia…</string>
-    <string name="sharing_choose_settings_summary">Skopírujte len niektoré nastavenia v časti Nastavenia › Profily a synchronizácia.</string>
+    <string name="sharing_choose_settings_summary">Skopírujte len niektoré nastavenia v časti Nastavenia › Účet &amp; Profily.</string>
     <string name="sharing_err_main_profile_change">Otvorte hlavný profil, aby ste mohli meniť ďalšie profily.</string>
     <string name="sharing_err_profile_removed">Tento profil bol odstránený.</string>
     <string name="sharing_err_not_saved">Nastavenia sa nepodarilo uložiť.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Ďalšie z najďalej pozretého dielu (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Zdroj hodnotenia</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalóg Objavovať</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Zobraziť komentáre na stránkach s podrobnosťami</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Zobraziť neodvysielané diely v Ďalších (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Predvoľba ID anime v Simkl</string>
@@ -701,7 +700,7 @@
     <string name="sharing_sec_subtitle_look">Vzhľad titulkov</string>
     <string name="live_sync_shortcut_off">Synchronizácia je vypnutá</string>
     <string name="live_sync_shortcut_on">Synchronizácia je zapnutá</string>
-    <string name="live_sync_shortcut_opens">Otvorí Nastavenia › Profily a synchronizácia</string>
+    <string name="live_sync_shortcut_opens">Otvorí Nastavenia › Účet &amp; Profily</string>
     <string name="live_sync_shortcut_title">Synchronizácia a zálohy</string>
     <string name="sharing_copy_choose_label">Nastavenia na skopírovanie</string>
     <string name="sharing_drive_disconnect">Prestať používať Disk Google</string>

@@ -5,12 +5,14 @@ import android.util.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ScoutStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import com.nuvio.tv.data.remote.api.TmdbRecommendationResult
+import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.SCOUT_MIN_SEEDS
 import com.nuvio.tv.domain.model.SCOUT_POOL_VERSION
 import com.nuvio.tv.domain.model.ScoutBecause
@@ -82,9 +84,9 @@ internal fun scoutLimitSignature(history: String, limitCode: String): String =
 internal fun scoutLimitChanged(pool: ScoutPool?, limitCode: String): Boolean =
     pool != null && pool.historySignature.substringAfterLast(LIMIT_MARK, "") != limitCode
 
-/** Background rebuilds are skipped while nothing on Home or in the menu shows Scout picks. */
-internal fun scoutPicksShown(settings: ScoutSettings): Boolean = with(settings) {
-    menuVisible || pickedRow || genreRows || becauseRow || gemsRow || tilesRow || mixesRow
+/** Background rebuilds are skipped while neither Home nor the Discover page ([discoverOn]) shows Scout picks. */
+internal fun scoutPicksShown(settings: ScoutSettings, discoverOn: Boolean): Boolean = with(settings) {
+    discoverOn || pickedRow || genreRows || becauseRow || gemsRow || tilesRow || mixesRow
 }
 
 /** One lane for every Scout rebuild, so its many TMDB calls cannot fill the shared IO threads. */
@@ -106,7 +108,8 @@ class ScoutEngine @Inject constructor(
     private val picksBuilder: ScoutPicksBuilder,
     private val moodCheck: dagger.Lazy<ScoutMoodCheck>,
     private val ratingLimits: dagger.Lazy<com.nuvio.tv.core.ratinglimit.RatingLimitGate>,
-    private val aiTags: dagger.Lazy<ScoutAiTags>
+    private val aiTags: dagger.Lazy<ScoutAiTags>,
+    private val layout: dagger.Lazy<LayoutPreferenceDataStore>
 ) {
     private val adapter = Moshi.Builder().build().adapter(ScoutPool::class.java)
     private val recapList = ScoutAnimeRecapList(context, tmdbApi)
@@ -176,7 +179,7 @@ class ScoutEngine @Inject constructor(
 
     private suspend fun refreshInBackground() {
         com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-        if (scoutPicksShown(store.current().settings)) refreshIfDue()
+        if (scoutPicksShown(store.current().settings, layout.get().discoverLocation.first() != DiscoverLocation.OFF)) refreshIfDue()
     }
 
     /** Drops what is held for a removed profile, or for every profile when [profileId] is null. */

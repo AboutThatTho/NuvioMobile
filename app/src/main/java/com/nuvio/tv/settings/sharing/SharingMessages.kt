@@ -4,7 +4,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.sync.SyncPart
 import com.nuvio.tv.livetv.sync.SyncParts
 
-/** Messages on the Profiles & Sync page are shown translated; unknown errors get the general one. */
+/** Messages on the Account & Profiles page are shown translated; unknown errors get the general one. */
 internal object SharingMessages {
     private val known: Map<String, Int> = mapOf(
         "Open the main profile to change other profiles." to R.string.sharing_err_main_profile_change,
@@ -36,7 +36,7 @@ internal object SharingMessages {
     fun partOf(field: SharingField): SyncPart? = SharingTransfer.legacyWire(field)?.let { SyncParts.partOf(it) }
 }
 
-/** Asks the Settings screen to open Profiles & Sync (from the profile screen or Live TV settings). */
+/** Asks the Settings screen to open Account & Profiles (from the profile screen or Live TV settings). */
 internal object SharingLaunch {
     enum class Mode { SYNC, COPY }
     /** Profile to copy to, when Copy settings is opened from a profile. */

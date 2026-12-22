@@ -901,7 +901,6 @@
     <string name="iptv_panel_no_channels">Тут поки немає каналів</string>
     <string name="iptv_panel_watching">ДИВИТЕСЯ</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Меню та функції\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Що є в застосунку, порядок у бічному меню та сторінка, на якій він відкривається. Вимкнена сторінка вимкнена скрізь.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"«Продовжити перегляд», картки нових серій і ваші рядки. Щоб прибрати «Головну» з меню, спочатку відкрийте застосунок на іншій сторінці (вище).\"</string>
     <string name="iptv_settings_home_subtitle">\"«Продовжити перегляд», картки нових серій і ваші рядки. Вимкнено: «Головна» залишає меню, а все, що поверталося б на «Головну», переходить на сторінку, на якій відкривається застосунок.\"</string>

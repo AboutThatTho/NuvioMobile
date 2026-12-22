@@ -114,20 +114,6 @@ class SearchViewModelPaginationTest {
         )
     }
 
-    @Test
-    fun `Discover uses the cursor returned by the catalog to load its next page`() = runTest {
-        val repository = RecordingCatalogRepository(returnedPageSize = 50)
-        val viewModel = newViewModel(repository, discoverLocation = DiscoverLocation.IN_SEARCH)
-        runCurrent()
-        viewModel.ensureDiscoverLoaded()
-        advanceUntilIdle()
-
-        viewModel.onEvent(SearchEvent.LoadNextDiscoverResults)
-        advanceUntilIdle()
-
-        assertEquals(listOf(0, 50), repository.skips)
-    }
-
     /** Answers every query, recording what it was asked for and paging indefinitely. */
     private class RecordingCatalogRepository(
         private val pageDelayMs: Long = 0L,
@@ -242,7 +228,6 @@ class SearchViewModelPaginationTest {
             addonRepository = SingleAddonRepository(addon),
             catalogRepository = repository,
             metaRepository = mockk(relaxed = true),
-            discoverSelectionDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferences,
             searchHistoryDataStore = history,
             watchProgressRepository = watchProgress,

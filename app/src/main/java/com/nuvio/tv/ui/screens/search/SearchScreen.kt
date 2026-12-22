@@ -126,7 +126,6 @@ fun SearchScreen(
     val strVoiceUnavailable = stringResource(R.string.search_voice_unavailable)
     val voiceFocusRequester = remember { FocusRequester() }
     val searchFocusRequester = remember { FocusRequester() }
-    val discoverFirstItemFocusRequester = remember { FocusRequester() }
     val recentClearHistoryFocusRequester = remember { FocusRequester() }
     val discoverButtonFocusRequester = remember { FocusRequester() }
     var isSearchFieldFocused by remember { mutableStateOf(false) }
@@ -139,7 +138,6 @@ fun SearchScreen(
     var pendingFocusMoveHadExistingSearchRows by remember { mutableStateOf(false) }
     var isVoiceListening by remember { mutableStateOf(false) }
     var voiceRmsLevel by remember { mutableStateOf(0f) }
-    var discoverFocusedItemIndex by rememberSaveable { mutableStateOf(0) }
     var restoreDiscoverFocus by rememberSaveable { mutableStateOf(false) }
     var pendingDiscoverRestoreOnResume by rememberSaveable { mutableStateOf(false) }
     val restoringSearchFocus = remember { mutableStateOf(viewModel.hasSavedSearchFocus) }
@@ -430,20 +428,8 @@ fun SearchScreen(
         searchRowFocusedItemIndex.keys.retainAll(visibleRowKeys)
     }
 
-    val mobileView = com.nuvio.tv.mobile.rememberIsMobileView() // Discover sits under the search field on the phone
-    val isDiscoverMode = remember(uiState.discoverLocation, trimmedQuery, trimmedSubmittedQuery, searchScope.catalog) {
-        searchScope.catalog && shouldShowDiscoverInSearch(
-            discoverLocation = uiState.discoverLocation,
-            query = trimmedQuery,
-            submittedQuery = trimmedSubmittedQuery
-        )
-    }
-    LaunchedEffect(isDiscoverMode) {
-        if (isDiscoverMode) viewModel.ensureDiscoverLoaded()
-    }
-    val hasPendingUnsubmittedQuery = remember(isDiscoverMode, trimmedQuery, trimmedSubmittedQuery) {
-        !isDiscoverMode &&
-            trimmedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
+    val hasPendingUnsubmittedQuery = remember(trimmedQuery, trimmedSubmittedQuery) {
+        trimmedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
             trimmedQuery != trimmedSubmittedQuery
     }
     val showRecentSearches = remember(
@@ -456,19 +442,13 @@ fun SearchScreen(
             uiState.recentSearches.isNotEmpty()
     }
     val canMoveToResults = remember(
-        isDiscoverMode,
-        uiState.discoverResults,
         trimmedSubmittedQuery,
         uiState.catalogRows
     ) {
-        if (isDiscoverMode) {
-            false
-        } else {
-            trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
-                uiState.catalogRows.any { it.items.isNotEmpty() }
-        }
+        trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
+            uiState.catalogRows.any { it.items.isNotEmpty() }
     }
-    val showAskLine = askHasKey && !isDiscoverMode && askLineWanted(
+    val showAskLine = askHasKey && askLineWanted(
         query = trimmedQuery,
         noResults = trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
             !uiState.isSearching &&
@@ -533,25 +513,13 @@ fun SearchScreen(
         }
     }
 
-    LaunchedEffect(focusResults, isDiscoverMode, uiState.discoverResults.size) {
-        if (focusResults && isDiscoverMode && uiState.discoverResults.isNotEmpty()) {
-            delay(100)
-            runCatching { discoverFirstItemFocusRequester.requestFocus() }
-            focusResults = false
-            pendingFocusMoveToResultsQuery = null
-            pendingFocusMoveSawSearching = false
-            pendingFocusMoveHadExistingSearchRows = false
-        }
-    }
-
     LaunchedEffect(
         pendingFocusMoveToResultsQuery,
         pendingFocusMoveSawSearching,
         pendingFocusMoveHadExistingSearchRows,
         uiState.isSearching,
         uiState.submittedQuery,
-        canMoveToResults,
-        isDiscoverMode
+        canMoveToResults
     ) {
         val pendingQuery = pendingFocusMoveToResultsQuery ?: return@LaunchedEffect
         val currentSubmittedQuery = uiState.submittedQuery.trim()
@@ -567,13 +535,9 @@ fun SearchScreen(
             return@LaunchedEffect
         }
 
-        if (isDiscoverMode) {
-            focusResults = true
-        } else {
-            // Use explicit first-item focus for deterministic landing on row 1 / column 1.
-            delay(80)
-            focusResults = true
-        }
+        // Use explicit first-item focus for deterministic landing on row 1 / column 1.
+        delay(80)
+        focusResults = true
         pendingFocusMoveToResultsQuery = null
         pendingFocusMoveSawSearching = false
         pendingFocusMoveHadExistingSearchRows = false
@@ -669,7 +633,7 @@ fun SearchScreen(
         val focusedItemIndex = focusedResultItemIndex.intValue
         BackHandler(
             enabled = !inputRowHasFocus && !backToFieldLatched &&
-                (isRecentSearchSectionFocused || (!isDiscoverMode && focusedRowKey != null))
+                (isRecentSearchSectionFocused || focusedRowKey != null)
         ) {
             if (!isRecentSearchSectionFocused && focusedItemIndex > 0 && focusedRowKey != null) {
                 searchRowFocusedItemIndex[focusedRowKey] = 0
@@ -716,7 +680,7 @@ fun SearchScreen(
                 .dpadRepeatThrottle(),
             state = listState,
             contentPadding = PaddingValues(
-                top = if (isDiscoverMode) 10.dp else NuvioTheme.spacing.lg,
+                top = NuvioTheme.spacing.lg,
                 bottom = NuvioTheme.spacing.lg
             ),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
@@ -764,7 +728,7 @@ fun SearchScreen(
                         onOpenDiscover()
                     },
                     discoverFocusRequester = discoverButtonFocusRequester,
-                    showDiscoverButton = searchScope.catalog && uiState.discoverLocation == DiscoverLocation.IN_SEARCH && !mobileView, // No separate Discover page on the phone
+                    showDiscoverButton = searchScope.catalog && uiState.discoverLocation == DiscoverLocation.IN_SEARCH,
                     placeholder = searchPlaceholder,
                     keyboardController = keyboardController,
                     clearHistoryFocusRequester = if (showRecentSearches) recentClearHistoryFocusRequester else null,
@@ -780,7 +744,7 @@ fun SearchScreen(
                             model = muiSearch,
                             entry = muiTabsFocus,
                             upTo = lastInputFocusRequester,
-                            downTo = if (!isDiscoverMode) presentSections.firstOrNull()?.let { sectionEntry(it) } else null,
+                            downTo = presentSections.firstOrNull()?.let { sectionEntry(it) },
                             gearFocus = muiSearchGearFocus,
                             onGear = { muiSearchSettingsOpen = true },
                         )
@@ -798,128 +762,270 @@ fun SearchScreen(
                 }
             }
 
-            if (isDiscoverMode) {
-                if (showRecentSearches) {
-                    item(key = "recent_searches") {
-                        RecentSearchesSection(
-                            recentSearches = uiState.recentSearches,
-                            onSearchSelected = submitRecentSearch,
-                            onClearHistory = {
-                                viewModel.onEvent(SearchEvent.ClearRecentSearches)
-                            },
-                            onRemoveSearch = { query ->
-                                viewModel.onEvent(SearchEvent.RemoveRecentSearch(query))
-                            },
-                            onSectionFocusChanged = { focused -> isRecentSearchSectionFocused = focused },
-                            clearHistoryFocusRequester = recentClearHistoryFocusRequester,
-                            emptyHistoryFocusRequester = searchFocusRequester,
-                            modifier = Modifier.padding(horizontal = 52.dp)
-                        )
-                    }
-                } else if (mobileView) { // Discover inline on the phone (mobile/MobileDiscoverInline.kt)
-                    item(key = "mobile_discover") {
-                        androidx.compose.foundation.layout.Box(Modifier.fillParentMaxHeight()) {
-                            com.nuvio.tv.mobile.MobileDiscoverInline(viewModel = viewModel, onNavigateToDetail = onNavigateToDetail)
+            // The "press Done to search" hint is gone: search now runs as you type, so the
+            // instruction is wrong, and it was re-appearing on every keystroke. Neither the
+            // mobile nor the desktop client shows an equivalent message.
+
+            // The Live TV and On Demand rows, above or below the addon rows as
+            // set in Live TV settings (Search & Streams).
+            fun androidx.compose.foundation.lazy.LazyListScope.forkSection(kind: String) {
+                when (kind) {
+                    "live" -> if (hasLiveTvResults) {
+                        item(key = "live_tv_results") {
+                            com.nuvio.tv.livetv.ui.LiveTvSearchRow(
+                                results = liveTvResults,
+                                entryFocusRequester = liveTvRowFocusRequester,
+                                upFocusRequester = sectionUp("live"),
+                                posterCardStyle = posterCardStyle
+                            )
                         }
                     }
-                } else {
-                    item(key = "search_start") {
+                    "ondemand" -> if (hasOnDemandResults) {
+                        item(key = "on_demand_results") {
+                            com.nuvio.tv.livetv.ondemand.OnDemandSearchRow(
+                                results = onDemandResults,
+                                entryFocusRequester = onDemandRowFocusRequester,
+                                upFocusRequester = sectionUp("ondemand"),
+                                onOpenDetail = onOpenOnDemand,
+                                onPlay = onPlayOnDemand,
+                                posterCardStyle = posterCardStyle
+                            )
+                        }
+                    }
+                }
+            }
+            forkBeforeCatalog.forEach { forkSection(it) }
+
+            when {
+                trimmedSubmittedQuery.length < MIN_SEARCH_QUERY_LENGTH && !hasPendingUnsubmittedQuery -> {
+                    item {
+                        if (showRecentSearches) {
+                            RecentSearchesSection(
+                                recentSearches = uiState.recentSearches,
+                                onSearchSelected = submitRecentSearch,
+                                onClearHistory = {
+                                    viewModel.onEvent(SearchEvent.ClearRecentSearches)
+                                },
+                                onRemoveSearch = { query ->
+                                    viewModel.onEvent(SearchEvent.RemoveRecentSearch(query))
+                                },
+                                onSectionFocusChanged = { focused ->
+                                    isRecentSearchSectionFocused = focused
+                                },
+                                clearHistoryFocusRequester = recentClearHistoryFocusRequester,
+                                emptyHistoryFocusRequester = searchFocusRequester,
+                                modifier = Modifier.padding(horizontal = 52.dp)
+                            )
+                        } else {
+                            EmptyScreenState(
+                                title = stringResource(R.string.search_start_title),
+                                subtitle = if (searchStartSubtitle != null) {
+                                    searchStartSubtitle
+                                } else if (uiState.discoverLocation == DiscoverLocation.OFF) {
+                                    stringResource(R.string.search_start_subtitle_no_discover)
+                                } else {
+                                    stringResource(R.string.search_start_subtitle)
+                                },
+                                icon = Icons.Default.Search
+                            )
+                        }
+                    }
+                }
+
+                // Nothing to show yet, either still waiting on the debounce or on the first
+                // responses. Mobile renders skeleton rows for both, so this does too. Unlike
+                // mobile it only applies with an empty screen: mobile swaps results out for
+                // skeletons on every keystroke, which on a remote reads as flicker because each
+                // letter outlasts the debounce, so existing results are kept instead.
+                searchScope.catalog && (hasPendingUnsubmittedQuery || uiState.isSearching) && visibleCatalogRows.isEmpty() -> {
+                    items(SEARCH_SKELETON_ROW_COUNT, key = { "search_skeleton_$it" }) { index ->
+                        val skeletonRow = remember(index) {
+                            com.nuvio.tv.domain.model.CatalogRow(
+                                addonId = "__skeleton",
+                                addonName = "",
+                                addonBaseUrl = "",
+                                catalogId = "skeleton_$index",
+                                catalogName = "",
+                                type = com.nuvio.tv.domain.model.ContentType.MOVIE,
+                                items = (0 until 8).map { i ->
+                                    com.nuvio.tv.domain.model.MetaPreview(
+                                        id = "__placeholder_skeleton_${index}_$i",
+                                        type = com.nuvio.tv.domain.model.ContentType.MOVIE,
+                                        name = " ",
+                                        poster = com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL,
+                                        posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
+                                        background = null,
+                                        logo = null,
+                                        description = null,
+                                        releaseInfo = " ",
+                                        imdbRating = null,
+                                        genres = emptyList()
+                                    )
+                                },
+                                isLoading = true
+                            )
+                        }
+                        CatalogRowSection(
+                            catalogRow = skeletonRow,
+                            onItemClick = { _, _, _ -> },
+                            posterCardStyle = posterCardStyle,
+                            showAddonName = uiState.catalogAddonNameEnabled,
+                            modifier = Modifier.padding(bottom = 24.dp)
+                        )
+                    }
+                }
+
+                searchScope.catalog && uiState.error != null && uiState.catalogRows.isEmpty() -> {
+                    item {
+                        ErrorState(
+                            message = uiState.error ?: stringResource(R.string.search_error_failed),
+                            onRetry = { viewModel.onEvent(SearchEvent.Retry) }
+                        )
+                    }
+                }
+
+                // On Demand is still looking (big providers take a few seconds):
+                // say so, instead of "no results" until its row turns up.
+                (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
+                    visibleCatalogRows.isEmpty() &&
+                    liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() && onDemandResults.searching -> {
+                    item {
                         EmptyScreenState(
-                            title = stringResource(R.string.search_start_title),
-                            subtitle = stringResource(R.string.search_start_subtitle),
+                            title = "Still searching…",
+                            subtitle = "Looking through your On Demand movies and series",
                             icon = Icons.Default.Search
                         )
                     }
                 }
-            } else {
-                // The "press Done to search" hint is gone: search now runs as you type, so the
-                // instruction is wrong, and it was re-appearing on every keystroke. Neither the
-                // mobile nor the desktop client shows an equivalent message.
 
-                // The Live TV and On Demand rows, above or below the addon rows as
-                // set in Live TV settings (Search & Streams).
-                fun androidx.compose.foundation.lazy.LazyListScope.forkSection(kind: String) {
-                    when (kind) {
-                        "live" -> if (hasLiveTvResults) {
-                            item(key = "live_tv_results") {
-                                com.nuvio.tv.livetv.ui.LiveTvSearchRow(
-                                    results = liveTvResults,
-                                    entryFocusRequester = liveTvRowFocusRequester,
-                                    upFocusRequester = sectionUp("live"),
-                                    posterCardStyle = posterCardStyle
-                                )
-                            }
-                        }
-                        "ondemand" -> if (hasOnDemandResults) {
-                            item(key = "on_demand_results") {
-                                com.nuvio.tv.livetv.ondemand.OnDemandSearchRow(
-                                    results = onDemandResults,
-                                    entryFocusRequester = onDemandRowFocusRequester,
-                                    upFocusRequester = sectionUp("ondemand"),
-                                    onOpenDetail = onOpenOnDemand,
-                                    onPlay = onPlayOnDemand,
-                                    posterCardStyle = posterCardStyle
-                                )
-                            }
-                        }
+                (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
+                    visibleCatalogRows.isEmpty() &&
+                    liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() -> {
+                    item {
+                        EmptyScreenState(
+                            title = noResultsTitle,
+                            subtitle = stringResource(R.string.search_no_results_subtitle),
+                            icon = Icons.Default.Search
+                        )
                     }
                 }
-                forkBeforeCatalog.forEach { forkSection(it) }
 
-                when {
-                    trimmedSubmittedQuery.length < MIN_SEARCH_QUERY_LENGTH && !hasPendingUnsubmittedQuery -> {
-                        item {
-                            if (showRecentSearches) {
-                                RecentSearchesSection(
-                                    recentSearches = uiState.recentSearches,
-                                    onSearchSelected = submitRecentSearch,
-                                    onClearHistory = {
-                                        viewModel.onEvent(SearchEvent.ClearRecentSearches)
-                                    },
-                                    onRemoveSearch = { query ->
-                                        viewModel.onEvent(SearchEvent.RemoveRecentSearch(query))
-                                    },
-                                    onSectionFocusChanged = { focused ->
-                                        isRecentSearchSectionFocused = focused
-                                    },
-                                    clearHistoryFocusRequester = recentClearHistoryFocusRequester,
-                                    emptyHistoryFocusRequester = searchFocusRequester,
-                                    modifier = Modifier.padding(horizontal = 52.dp)
-                                )
+                else -> {
+                    itemsIndexed(
+                        items = visibleCatalogRows,
+                        key = { index, item ->
+                            "${item.stableKey()}_$index"
+                        },
+                        contentType = { _, _ -> "catalog_row" }
+                    ) { index, catalogRow ->
+                        val catalogKey = catalogRow.stableKey()
+                        val isPlaceholder = catalogRow.isLoading &&
+                            catalogRow.items.firstOrNull()?.id?.startsWith("__placeholder_") == true
+                        val hasEnoughForSeeAll = !isPlaceholder && catalogRow.items.size >= 15
+
+                        val listState = searchRowStates.getOrPut(catalogKey) {
+                            val saved = viewModel.savedRowScrollPositions[catalogKey]
+                            LazyListState(
+                                firstVisibleItemIndex = saved?.first ?: 0,
+                                firstVisibleItemScrollOffset = saved?.second ?: 0
+                            )
+                        }
+                        val rowFocusRequester = searchRowFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
+                        val entryFocusRequester = searchRowEntryFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
+
+                        CatalogRowSection(
+                            catalogRow = catalogRow,
+                            posterCardStyle = posterCardStyle,
+                            showSeeAll = hasEnoughForSeeAll,
+                            showPosterLabels = uiState.posterLabelsEnabled,
+                            showAddonName = uiState.catalogAddonNameEnabled,
+                            showCatalogTypeSuffix = uiState.catalogTypeSuffixEnabled,
+                            enableRowFocusRestorer = true,
+                            rowFocusRequester = rowFocusRequester,
+                            entryFocusRequester = entryFocusRequester,
+                            // Anchor Up to the field; geometric focus varies with the card.
+                            upFocusRequester = if (index == 0) sectionUp("catalog") else null,
+                            listState = listState,
+                            restorerFocusedIndex = if (restoringSearchFocus.value && catalogKey == viewModel.savedFocusRowKey) {
+                                viewModel.savedFocusItemIndex
                             } else {
-                                EmptyScreenState(
-                                    title = stringResource(R.string.search_start_title),
-                                    subtitle = if (searchStartSubtitle != null) {
-                                        searchStartSubtitle
-                                    } else if (uiState.discoverLocation == DiscoverLocation.OFF) {
-                                        stringResource(R.string.search_start_subtitle_no_discover)
-                                    } else {
-                                        stringResource(R.string.search_start_subtitle)
-                                    },
-                                    icon = Icons.Default.Search
+                                searchRowFocusedItemIndex[catalogKey] ?: -1
+                            },
+                            focusResetToken = if (catalogKey == focusResetRowKey) {
+                                "${uiState.query}#$focusResetCounter"
+                            } else {
+                                uiState.query
+                            },
+                            isItemWatched = { item ->
+                                val isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
+                                if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds
+                            },
+                            focusedItemIndex = when {
+                                restoringSearchFocus.value && catalogKey == viewModel.savedFocusRowKey ->
+                                    viewModel.savedFocusItemIndex
+                                // The remembered card, not item 0. A query change clears
+                                // the map, so a new search still lands on the first item.
+                                focusResults && index == 0 ->
+                                    searchRowFocusedItemIndex[catalogKey] ?: 0
+                                else -> -1
+                            },
+                            onItemFocused = { itemIndex ->
+                                if (focusResults) {
+                                    focusResults = false
+                                }
+                                if (restoringSearchFocus.value) {
+                                    restoringSearchFocus.value = false
+                                    didRestoreSearchFocus.value = true
+                                    viewModel.hasSavedSearchFocus = false
+                                }
+                                // User manually navigated to a row — cancel any
+                                // pending auto-focus so it doesn't steal focus later.
+                                pendingFocusMoveToResultsQuery = null
+                                searchRowFocusedItemIndex[catalogKey] = itemIndex
+                                focusedResultItemIndex.intValue = itemIndex
+                                // Prefetch meta for the focused item to warm cache for detail screen.
+                                catalogRow.items.getOrNull(itemIndex)?.let { item ->
+                                    viewModel.prefetchMetaOnFocus(item.id, item.rawType)
+                                }
+                                lastFocusedRowKey = catalogKey
+                            },
+                            onItemClick = { id, type, addonBaseUrl ->
+                                lastFocusedRowKey = catalogKey
+                                saveSearchFocusForDetail(catalogKey)
+                                val clickedItem = catalogRow.items.firstOrNull { it.id == id }
+                                val backdrop = viewModel.getCachedBackdrop(id, type)
+                                    ?: clickedItem?.backdropUrl
+                                HeroBackdropState.update(backdrop)
+                                onNavigateToDetail(id, type, addonBaseUrl)
+                            },
+                            onItemLongPress = { item, addonBaseUrl ->
+                                posterOptionsRowKey = catalogKey
+                                viewModel.posterOptions.show(item, addonBaseUrl)
+                            },
+                            onSeeAll = {
+                                onNavigateToSeeAll(
+                                    catalogRow.catalogId,
+                                    catalogRow.addonId,
+                                    catalogRow.apiType
                                 )
                             }
-                        }
+                        )
                     }
 
-                    // Nothing to show yet, either still waiting on the debounce or on the first
-                    // responses. Mobile renders skeleton rows for both, so this does too. Unlike
-                    // mobile it only applies with an empty screen: mobile swaps results out for
-                    // skeletons on every keystroke, which on a remote reads as flicker because each
-                    // letter outlasts the debounce, so existing results are kept instead.
-                    searchScope.catalog && (hasPendingUnsubmittedQuery || uiState.isSearching) && visibleCatalogRows.isEmpty() -> {
-                        items(SEARCH_SKELETON_ROW_COUNT, key = { "search_skeleton_$it" }) { index ->
-                            val skeletonRow = remember(index) {
+                    // Results are up but more catalogs are still answering, as on mobile.
+                    if (uiState.isSearching || hasPendingUnsubmittedQuery) {
+                        item(key = "search_loading_more") {
+                            val skeletonRow = remember {
                                 com.nuvio.tv.domain.model.CatalogRow(
                                     addonId = "__skeleton",
                                     addonName = "",
                                     addonBaseUrl = "",
-                                    catalogId = "skeleton_$index",
+                                    catalogId = "skeleton_more",
                                     catalogName = "",
                                     type = com.nuvio.tv.domain.model.ContentType.MOVIE,
                                     items = (0 until 8).map { i ->
                                         com.nuvio.tv.domain.model.MetaPreview(
-                                            id = "__placeholder_skeleton_${index}_$i",
+                                            id = "__placeholder_skeleton_more_$i",
                                             type = com.nuvio.tv.domain.model.ContentType.MOVIE,
                                             name = " ",
                                             poster = com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL,
@@ -944,187 +1050,10 @@ fun SearchScreen(
                             )
                         }
                     }
-
-                    searchScope.catalog && uiState.error != null && uiState.catalogRows.isEmpty() -> {
-                        item {
-                            ErrorState(
-                                message = uiState.error ?: stringResource(R.string.search_error_failed),
-                                onRetry = { viewModel.onEvent(SearchEvent.Retry) }
-                            )
-                        }
-                    }
-
-                    // On Demand is still looking (big providers take a few seconds):
-                    // say so, instead of "no results" until its row turns up.
-                    (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
-                        visibleCatalogRows.isEmpty() &&
-                        liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() && onDemandResults.searching -> {
-                        item {
-                            EmptyScreenState(
-                                title = "Still searching…",
-                                subtitle = "Looking through your On Demand movies and series",
-                                icon = Icons.Default.Search
-                            )
-                        }
-                    }
-
-                    (!searchScope.catalog || (!uiState.isSearching && !hasPendingUnsubmittedQuery)) &&
-                        visibleCatalogRows.isEmpty() &&
-                        liveTvResults.hits.isEmpty() && onDemandResults.items.isEmpty() -> {
-                        item {
-                            EmptyScreenState(
-                                title = noResultsTitle,
-                                subtitle = stringResource(R.string.search_no_results_subtitle),
-                                icon = Icons.Default.Search
-                            )
-                        }
-                    }
-
-                    else -> {
-                        itemsIndexed(
-                            items = visibleCatalogRows,
-                            key = { index, item ->
-                                "${item.stableKey()}_$index"
-                            },
-                            contentType = { _, _ -> "catalog_row" }
-                        ) { index, catalogRow ->
-                            val catalogKey = catalogRow.stableKey()
-                            val isPlaceholder = catalogRow.isLoading &&
-                                catalogRow.items.firstOrNull()?.id?.startsWith("__placeholder_") == true
-                            val hasEnoughForSeeAll = !isPlaceholder && catalogRow.items.size >= 15
-
-                            val listState = searchRowStates.getOrPut(catalogKey) {
-                                val saved = viewModel.savedRowScrollPositions[catalogKey]
-                                LazyListState(
-                                    firstVisibleItemIndex = saved?.first ?: 0,
-                                    firstVisibleItemScrollOffset = saved?.second ?: 0
-                                )
-                            }
-                            val rowFocusRequester = searchRowFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
-                            val entryFocusRequester = searchRowEntryFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
-
-                            CatalogRowSection(
-                                catalogRow = catalogRow,
-                                posterCardStyle = posterCardStyle,
-                                showSeeAll = hasEnoughForSeeAll,
-                                showPosterLabels = uiState.posterLabelsEnabled,
-                                showAddonName = uiState.catalogAddonNameEnabled,
-                                showCatalogTypeSuffix = uiState.catalogTypeSuffixEnabled,
-                                enableRowFocusRestorer = true,
-                                rowFocusRequester = rowFocusRequester,
-                                entryFocusRequester = entryFocusRequester,
-                                // Anchor Up to the field; geometric focus varies with the card.
-                                upFocusRequester = if (index == 0) sectionUp("catalog") else null,
-                                listState = listState,
-                                restorerFocusedIndex = if (restoringSearchFocus.value && catalogKey == viewModel.savedFocusRowKey) {
-                                    viewModel.savedFocusItemIndex
-                                } else {
-                                    searchRowFocusedItemIndex[catalogKey] ?: -1
-                                },
-                                focusResetToken = if (catalogKey == focusResetRowKey) {
-                                    "${uiState.query}#$focusResetCounter"
-                                } else {
-                                    uiState.query
-                                },
-                                isItemWatched = { item ->
-                                    val isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
-                                    if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds
-                                },
-                                focusedItemIndex = when {
-                                    restoringSearchFocus.value && catalogKey == viewModel.savedFocusRowKey ->
-                                        viewModel.savedFocusItemIndex
-                                    // The remembered card, not item 0. A query change clears
-                                    // the map, so a new search still lands on the first item.
-                                    focusResults && index == 0 ->
-                                        searchRowFocusedItemIndex[catalogKey] ?: 0
-                                    else -> -1
-                                },
-                                onItemFocused = { itemIndex ->
-                                    if (focusResults) {
-                                        focusResults = false
-                                    }
-                                    if (restoringSearchFocus.value) {
-                                        restoringSearchFocus.value = false
-                                        didRestoreSearchFocus.value = true
-                                        viewModel.hasSavedSearchFocus = false
-                                    }
-                                    // User manually navigated to a row — cancel any
-                                    // pending auto-focus so it doesn't steal focus later.
-                                    pendingFocusMoveToResultsQuery = null
-                                    searchRowFocusedItemIndex[catalogKey] = itemIndex
-                                    focusedResultItemIndex.intValue = itemIndex
-                                    // Prefetch meta for the focused item to warm cache for detail screen.
-                                    catalogRow.items.getOrNull(itemIndex)?.let { item ->
-                                        viewModel.prefetchMetaOnFocus(item.id, item.rawType)
-                                    }
-                                    lastFocusedRowKey = catalogKey
-                                },
-                                onItemClick = { id, type, addonBaseUrl ->
-                                    lastFocusedRowKey = catalogKey
-                                    saveSearchFocusForDetail(catalogKey)
-                                    val clickedItem = catalogRow.items.firstOrNull { it.id == id }
-                                    val backdrop = viewModel.getCachedBackdrop(id, type)
-                                        ?: clickedItem?.backdropUrl
-                                    HeroBackdropState.update(backdrop)
-                                    onNavigateToDetail(id, type, addonBaseUrl)
-                                },
-                                onItemLongPress = { item, addonBaseUrl ->
-                                    posterOptionsRowKey = catalogKey
-                                    viewModel.posterOptions.show(item, addonBaseUrl)
-                                },
-                                onSeeAll = {
-                                    onNavigateToSeeAll(
-                                        catalogRow.catalogId,
-                                        catalogRow.addonId,
-                                        catalogRow.apiType
-                                    )
-                                }
-                            )
-                        }
-
-                        // Results are up but more catalogs are still answering, as on mobile.
-                        if (uiState.isSearching || hasPendingUnsubmittedQuery) {
-                            item(key = "search_loading_more") {
-                                val skeletonRow = remember {
-                                    com.nuvio.tv.domain.model.CatalogRow(
-                                        addonId = "__skeleton",
-                                        addonName = "",
-                                        addonBaseUrl = "",
-                                        catalogId = "skeleton_more",
-                                        catalogName = "",
-                                        type = com.nuvio.tv.domain.model.ContentType.MOVIE,
-                                        items = (0 until 8).map { i ->
-                                            com.nuvio.tv.domain.model.MetaPreview(
-                                                id = "__placeholder_skeleton_more_$i",
-                                                type = com.nuvio.tv.domain.model.ContentType.MOVIE,
-                                                name = " ",
-                                                poster = com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL,
-                                                posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
-                                                background = null,
-                                                logo = null,
-                                                description = null,
-                                                releaseInfo = " ",
-                                                imdbRating = null,
-                                                genres = emptyList()
-                                            )
-                                        },
-                                        isLoading = true
-                                    )
-                                }
-                                CatalogRowSection(
-                                    catalogRow = skeletonRow,
-                                    onItemClick = { _, _, _ -> },
-                                    posterCardStyle = posterCardStyle,
-                                    showAddonName = uiState.catalogAddonNameEnabled,
-                                    modifier = Modifier.padding(bottom = 24.dp)
-                                )
-                            }
-                        }
-                    }
                 }
-                // Sections set to come after the addon rows.
-                forkAfterCatalog.forEach { forkSection(it) }
             }
+            // Sections set to come after the addon rows.
+            forkAfterCatalog.forEach { forkSection(it) }
         }
         if (muiSearch != null && muiSearchSettingsOpen) {
             com.nuvio.tv.livetv.mui.MuiTheme {
@@ -1151,7 +1080,6 @@ fun SearchScreen(
             val clickedItem = uiState.catalogRows
                 .flatMap { it.items }
                 .firstOrNull { it.id == id }
-                ?: uiState.discoverResults.firstOrNull { it.id == id }
             HeroBackdropState.update(clickedItem?.backdropUrl)
             onNavigateToDetail(id, type, addonBaseUrl)
         }

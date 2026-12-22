@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profil &amp; Sinkronisasi</string>
+    <string name="settings_sharing_title">Akun &amp; Profil</string>
     <string name="sharing_subtitle">Pilih profil mana yang memakai tiap pengaturan dan pengaturan mana yang dikirim ke perangkat lain Anda.</string>
     <string name="sharing_copy_subtitle">Salin pengaturan terpilih ke profil lain satu kali. Anda memeriksanya sebelum ada yang berubah.</string>
     <string name="sharing_back">Kembali</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Pilih pengaturan satu per satu</string>
     <string name="sharing_part_whole">Sinkronkan semua ini</string>
     <string name="sharing_choose_what_syncs">Pilih yang disinkronkan</string>
-    <string name="sharing_choose_what_syncs_summary">Membuka Profil &amp; Sinkronisasi, tempat Anda juga dapat memilih pengaturan satu per satu.</string>
+    <string name="sharing_choose_what_syncs_summary">Membuka Akun &amp; Profil, tempat Anda juga dapat memilih pengaturan satu per satu.</string>
     <string name="sharing_choose_settings">Pilih pengaturan…</string>
-    <string name="sharing_choose_settings_summary">Salin hanya sebagian pengaturan, di Pengaturan › Profil &amp; Sinkronisasi.</string>
+    <string name="sharing_choose_settings_summary">Salin hanya sebagian pengaturan, di Pengaturan › Akun &amp; Profil.</string>
     <string name="sharing_err_main_profile_change">Buka profil utama untuk mengubah profil lain.</string>
     <string name="sharing_err_profile_removed">Profil ini telah dihapus.</string>
     <string name="sharing_err_not_saved">Pengaturan tidak dapat disimpan.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Berikutnya dari episode terjauh (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Sumber rating</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog Penemuan</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Tampilkan komentar di halaman detail</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Tampilkan episode yang belum tayang di Berikutnya (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferensi ID anime Simkl</string>
@@ -698,7 +697,7 @@
     <string name="sharing_sec_subtitle_look">Tampilan subtitel</string>
     <string name="live_sync_shortcut_off">Sinkronisasi nonaktif</string>
     <string name="live_sync_shortcut_on">Sinkronisasi aktif</string>
-    <string name="live_sync_shortcut_opens">Membuka Setelan › Profil &amp; Sinkronisasi</string>
+    <string name="live_sync_shortcut_opens">Membuka Setelan › Akun &amp; Profil</string>
     <string name="live_sync_shortcut_title">Sinkronisasi &amp; cadangan</string>
     <string name="sharing_copy_choose_label">Setelan yang disalin</string>
     <string name="sharing_drive_disconnect">Berhenti menggunakan Google Drive</string>

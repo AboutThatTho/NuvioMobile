@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Cosa ti va di guardare?</string>
     <string name="scout_your_taste">I tuoi gusti</string>
-    <string name="scout_your_taste_sub">Guarda cosa ha imparato Scout e modificalo</string>
+    <string name="scout_your_taste_sub">Guarda cosa ha imparato “Scopri” e modificalo</string>
     <string name="scout_q_who">Chi sta guardando</string>
     <string name="scout_watch_anything">Qualsiasi cosa</string>
     <string name="scout_watch_movie">Film</string>
@@ -144,7 +144,7 @@
     <string name="scout_taste_stat_no">Non fanno per te</string>
     <string name="scout_taste_directors">Registi e creatori</string>
     <string name="scout_taste_actors">Attori</string>
-    <string name="scout_taste_learn">Aiuta Scout a imparare</string>
+    <string name="scout_taste_learn">Aiuta “Scopri” a imparare</string>
     <string name="scout_taste_seen">Hai visto %1$s?</string>
     <string name="scout_taste_learn_sub">Valuta un titolo ogni tanto e i tuoi suggerimenti miglioreranno prima.</string>
     <string name="scout_taste_not_seen">Non l\'ho visto</string>
@@ -169,7 +169,7 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Guerra</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Icona di Scout</string>
+    <string name="scout_licence_icon_title">Icona di “Scopri”</string>
     <string name="scout_licence_icon_body">Da Material Design Icons, licenza Apache 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar: vincitori</string>
     <string name="scout_award_oscar_nominees">Oscar: candidati</string>
@@ -187,7 +187,7 @@
     <string name="scout_country_why_made_series">Una serie di questo paese (%1$s), tra le più popolari ora.</string>
     <string name="scout_country_why_made_film">Un film di questo paese (%1$s), tra i più popolari ora.</string>
     <string name="scout_country_since">Dal %1$s</string>
-    <string name="scout_country_setting">Mostra il mio paese in Scout</string>
+    <string name="scout_country_setting">Mostra il mio paese in “Scopri”</string>
     <string name="scout_country_setting_sub">Una Top 10 in streaming, i film al cinema e le produzioni del paese impostato sulla tua Android TV</string>
     <string name="licenses_attributions_justwatch_body">Dati sulla disponibilità in streaming forniti da JustWatch.</string>
 </resources>

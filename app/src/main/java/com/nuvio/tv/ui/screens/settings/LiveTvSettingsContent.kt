@@ -172,7 +172,7 @@ internal fun LiveTvSettingsContent(
     viewModel: LiveTvSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
     page: LiveTvPage,
-    /** Opens Settings › Profiles & Sync, where Setup Sync and backups live. */
+    /** Opens Settings › Account & Profiles, where Setup Sync and backups live. */
     onOpenSharing: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -228,7 +228,7 @@ internal fun LiveTvSettingsContent(
             title = context.getString(page.title),
             subtitle = if (status.loading && !flat) (status.message ?: context.getString(R.string.iptv_settings_updating)) else context.getString(page.subtitle)
         )
-        // Live TV switched off (Settings → Menu & Features): say so, with a way to turn it back on.
+        // Live TV switched off (Settings → Menu Bar): say so, with a way to turn it back on.
         if (!s.showInSidebar) {
             SettingsGroupCard {
                 SettingsActionRow(
@@ -266,7 +266,7 @@ internal fun LiveTvSettingsContent(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             // ------------------------------------------------------------ Sync & backups
-            // Setup Sync, Google Drive and backup files live in Settings › Profiles & Sync; this
+            // Setup Sync, Google Drive and backup files live in Settings › Account & Profiles; this
             // row takes you there.
             if (show(LiveTvPage.MAIN) && onOpenSharing != null) item(key = "sync_shortcut") {
                 val syncStatus = when {

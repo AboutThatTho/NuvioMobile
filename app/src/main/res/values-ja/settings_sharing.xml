@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">プロフィールと同期</string>
+    <string name="settings_sharing_title">アカウント &amp; プロフィール</string>
     <string name="sharing_subtitle">各設定を使うプロフィールと、他のデバイスへ送る設定を選べます。</string>
     <string name="sharing_copy_subtitle">選んだ設定を他のプロフィールへ一度だけコピーします。変更前に内容を確認できます。</string>
     <string name="sharing_back">戻る</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">個別の設定を選ぶ</string>
     <string name="sharing_part_whole">これらをすべて同期</string>
     <string name="sharing_choose_what_syncs">同期するものを選ぶ</string>
-    <string name="sharing_choose_what_syncs_summary">プロフィールと同期を開きます。個別の設定も選べます。</string>
+    <string name="sharing_choose_what_syncs_summary">アカウント &amp; プロフィールを開きます。個別の設定も選べます。</string>
     <string name="sharing_choose_settings">設定を選ぶ…</string>
-    <string name="sharing_choose_settings_summary">一部の設定だけをコピーするには、設定 › プロフィールと同期 から行えます。</string>
+    <string name="sharing_choose_settings_summary">一部の設定だけをコピーするには、設定 › アカウント &amp; プロフィール から行えます。</string>
     <string name="sharing_err_main_profile_change">他のプロフィールを変更するにはメインプロフィールを開いてください。</string>
     <string name="sharing_err_profile_removed">このプロフィールは削除されました。</string>
     <string name="sharing_err_not_saved">設定を保存できませんでした。</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">最も進んだエピソードから「次のエピソード」（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">評価ソース</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">ディスカバーカタログ</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">詳細ページにコメントを表示</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">「次のエピソード」に未放送エピソードを表示（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl アニメ ID の設定</string>
@@ -698,7 +697,7 @@
     <string name="sharing_sec_subtitle_look">字幕の表示</string>
     <string name="live_sync_shortcut_off">同期はオフです</string>
     <string name="live_sync_shortcut_on">同期はオンです</string>
-    <string name="live_sync_shortcut_opens">設定 › プロフィールと同期 を開きます</string>
+    <string name="live_sync_shortcut_opens">設定 › アカウント &amp; プロフィール を開きます</string>
     <string name="live_sync_shortcut_title">同期とバックアップ</string>
     <string name="sharing_copy_choose_label">コピーする設定</string>
     <string name="sharing_drive_disconnect">Google ドライブの使用をやめる</string>

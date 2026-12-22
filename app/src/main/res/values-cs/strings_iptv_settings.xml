@@ -900,7 +900,6 @@
     <string name="iptv_panel_no_channels">Zatím tu žádné kanály</string>
     <string name="iptv_panel_watching">SLEDUJI</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">\"Nabídka a funkce\"</string>
     <string name="iptv_settings_menu_and_features_subtitle">\"Co je v aplikaci, jeho pořadí v boční nabídce a stránka, na které se otevírá. Stránka, která je vypnutá, je vypnutá všude.\"</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">\"Pokračovat ve sledování, karty nových epizod a vaše řádky. Pro odebrání Domovské obrazovky z nabídky nejprve otevřete aplikaci na jiné stránce (výše).\"</string>
     <string name="iptv_settings_home_subtitle">\"Pokračovat ve sledování, karty nových epizod a vaše řádky. Vypnuto: Domovská obrazovka opustí nabídku a cokoli, co by se vrátilo na Domovskou obrazovku, jde na stránku, na které se aplikace otevírá.\"</string>

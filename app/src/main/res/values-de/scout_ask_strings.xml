@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">Optional. Nutzt deinen eigenen KI-Schlüssel: Claude, OpenAI, Gemini oder Groq</string>
     <string name="scout_question_settings_none">Nicht eingerichtet</string>
     <string name="scout_question_settings_on">An</string>
-    <string name="scout_question_search_line">Scout fragen</string>
+    <string name="scout_question_search_line">„Entdecken“ fragen</string>
     <string name="scout_question_type_prompt">Frage eintippen</string>
     <string name="scout_question_example_1">\"Filme wie Inception, aber ohne das Träumen\"</string>
     <string name="scout_question_example_2">\"Eine Serie nach 2000 mit großem Twist\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">OpenRouter übernimmt alle KI-Funktionen</string>
     <string name="scout_ai_openrouter_runs_none">Im Moment nichts. Deine anderen Schlüssel decken alle KI-Funktionen ab.</string>
     <string name="scout_ai_openrouter_replace">Um einen anderen OpenRouter-Schlüssel zu verwenden, scanne dies mit dem Smartphone und füge den neuen ein.</string>
-    <string name="scout_ai_openrouter_job_scout">Scout-Tipps und Fragen</string>
+    <string name="scout_ai_openrouter_job_scout">„Entdecken“-Tipps und Fragen</string>
     <string name="scout_ai_openrouter_job_scout_sub">Empfehlungen, Stimmungen und Fragen</string>
     <string name="scout_ai_openrouter_choice">Nuvio wählt für jede Aufgabe eine getestete KI und hält sie aktuell. Du zahlst OpenRouter nur für das, was du nutzt.</string>
     <string name="scout_question_error_no_key">Füge zuerst einen Schlüssel hinzu.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">Die Antwort konnte nicht gelesen werden. Versuche es erneut.</string>
     <string name="scout_question_error_nothing">Es kamen keine passenden Titel zurück. Formuliere die Frage anders.</string>
     <string name="scout_question_error_rejected">Der Dienst hat die Anfrage abgelehnt. Prüfe die Einstellungen auf der Smartphone-Seite.</string>
-    <string name="scout_question_error_daily_limit">Dieses Profil hat sein KI-Tageslimit erreicht. Scouts KI läuft morgen wieder, oder ändere das Limit unter Einstellungen, Scout, KI-Tageslimit.</string>
-    <string name="scout_web_title">Scout: Fragen und KI-Schlüssel</string>
+    <string name="scout_question_error_daily_limit">Dieses Profil hat sein KI-Tageslimit erreicht. Die KI von „Entdecken“ läuft morgen wieder, oder ändere das Limit unter Einstellungen, „Entdecken“, KI-Tageslimit.</string>
+    <string name="scout_web_title">„Entdecken“: Fragen und KI-Schlüssel</string>
     <string name="scout_web_question_title">Fragen</string>
     <string name="scout_web_question_placeholder">Worauf hast du Lust?</string>
     <string name="scout_web_question_send">Auf dem Fernseher fragen</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">Sehr schnell, anfangs kostenlos, ungenauere Tipps</string>
     <string name="scout_ai_chatgpt_line">GPT. Bezahlung nach Nutzung, sehr günstig, die besten Tipps</string>
     <string name="scout_ai_claude_line">Anthropic. Bezahlung nach Nutzung</string>
-    <string name="scout_ai_stored_lead">Scout nutzt deinen eigenen Schlüssel. Er bleibt verschlüsselt auf diesem Gerät und wird nicht mit deinem Konto synchronisiert.</string>
+    <string name="scout_ai_stored_lead">„Entdecken“ nutzt deinen eigenen Schlüssel. Er bleibt verschlüsselt auf diesem Gerät und wird nicht mit deinem Konto synchronisiert.</string>
     <string name="scout_ai_add_title">%1$s-Schlüssel hinzufügen oder ändern</string>
     <string name="scout_ai_step_1">Mit dem Smartphone scannen</string>
     <string name="scout_ai_step_2">Dem Link folgen, um einen Schlüssel zu holen</string>

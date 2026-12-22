@@ -901,7 +901,6 @@
     <string name="iptv_panel_no_channels">Каналов здесь пока нет</string>
     <string name="iptv_panel_watching">СМОТРИТЕ</string>
     <string name="iptv_panel_versus">v</string>
-    <string name="iptv_settings_menu_and_features">«Меню и функции»</string>
     <string name="iptv_settings_menu_and_features_subtitle">«Что есть в приложении, порядок в боковом меню и страница, на которой оно открывается. Выключенная страница выключена везде.»</string>
     <string name="iptv_settings_home_subtitle_open_elsewhere">«Продолжить просмотр, карточки новых серий и ваши строки. Чтобы убрать «Главную» из меню, сначала откройте приложение на другой странице (выше).»</string>
     <string name="iptv_settings_home_subtitle">«Продолжить просмотр, карточки новых серий и ваши строки. Выкл.: «Главная» уходит из меню, а всё, что возвращалось бы на «Главную», ведёт на страницу, на которой открывается приложение.»</string>

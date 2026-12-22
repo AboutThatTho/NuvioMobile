@@ -2,7 +2,7 @@
 <resources>
     <string name="scout_mood_question">Vad är du sugen på?</string>
     <string name="scout_your_taste">Din smak</string>
-    <string name="scout_your_taste_sub">Se vad Scout har lärt sig och justera det</string>
+    <string name="scout_your_taste_sub">Se vad ”Utforska” har lärt sig och justera det</string>
     <string name="scout_q_who">Vem tittar</string>
     <string name="scout_watch_anything">Vad som helst</string>
     <string name="scout_watch_movie">Film</string>
@@ -57,8 +57,8 @@
     <string name="scout_taste_new_sub">Se klart några titlar eller betygsätt några nedan så fylls sidan på. Tills dess bygger dina förslag på det som är populärt.</string>
     <string name="scout_fresh_title">Börja om?</string>
     <plurals name="scout_fresh_body">
-        <item quantity="one">Scout glömmer din %1$d tumme på den här profilen och räknar om dina förslag. Din historik och bortvalda genrer finns kvar. Det går inte att ångra.</item>
-        <item quantity="other">Scout glömmer dina %1$d tummar på den här profilen och räknar om dina förslag. Din historik och bortvalda genrer finns kvar. Det går inte att ångra.</item>
+        <item quantity="one">”Utforska” glömmer din %1$d tumme på den här profilen och räknar om dina förslag. Din historik och bortvalda genrer finns kvar. Det går inte att ångra.</item>
+        <item quantity="other">”Utforska” glömmer dina %1$d tummar på den här profilen och räknar om dina förslag. Din historik och bortvalda genrer finns kvar. Det går inte att ångra.</item>
     </plurals>
     <string name="scout_cancel">Avbryt</string>
     <string name="scout_group_region">Region</string>
@@ -144,7 +144,7 @@
     <string name="scout_taste_stat_no">Inget för dig</string>
     <string name="scout_taste_directors">Regissörer och skapare</string>
     <string name="scout_taste_actors">Skådespelare</string>
-    <string name="scout_taste_learn">Hjälp Scout att lära sig</string>
+    <string name="scout_taste_learn">Hjälp ”Utforska” att lära sig</string>
     <string name="scout_taste_seen">Har du sett %1$s?</string>
     <string name="scout_taste_learn_sub">Betygsätt en titel då och då så blir dina förslag bättre snabbare.</string>
     <string name="scout_taste_not_seen">Har inte sett den</string>
@@ -169,7 +169,7 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Krig</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Scout-ikon</string>
+    <string name="scout_licence_icon_title">”Utforska”-ikon</string>
     <string name="scout_licence_icon_body">Från Material Design Icons, Apache-licens 2.0.</string>
     <string name="scout_award_oscar_winners">Oscars: vinnare</string>
     <string name="scout_award_oscar_nominees">Oscars: nominerade</string>
@@ -187,7 +187,7 @@
     <string name="scout_country_why_made_series">En serie från det här landet (%1$s), bland de populäraste just nu.</string>
     <string name="scout_country_why_made_film">En film från det här landet (%1$s), bland de populäraste just nu.</string>
     <string name="scout_country_since">Sedan %1$s</string>
-    <string name="scout_country_setting">Visa mitt land i Scout</string>
+    <string name="scout_country_setting">Visa mitt land i ”Utforska”</string>
     <string name="scout_country_setting_sub">En topp 10 att streama, vad som går på bio och vad som görs i landet din Android TV är inställd på</string>
     <string name="licenses_attributions_justwatch_body">Data om streamingtillgänglighet från JustWatch.</string>
 </resources>

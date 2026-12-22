@@ -30,7 +30,7 @@ internal data class SharingField(
     val defaultSync: Boolean get() = !performance && deviceOnly == null && !ownerManaged
     val canCopy: Boolean get() = profiled && !ownerManaged
     // These owners have no legacy sync path. Their individual switches are authoritative.
-    val directBridge: Boolean get() = MediaSharing.owns(owner) || owner == "profile:library_preferences" || owner == "profile:discover_selection"
+    val directBridge: Boolean get() = MediaSharing.owns(owner) || owner == "profile:library_preferences"
     val canBridge: Boolean get() = !ownerManaged && deviceOnly == null && !(owner == "live" && !profiled && key!="remote_buttons_v1")
 }
 

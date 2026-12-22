@@ -2,7 +2,7 @@ package com.nuvio.tv.settings.sharing
 
 import com.nuvio.tv.R
 
-/** Translatable names for the Profiles & Sync page. Generated from SharingCatalog: keep in step when adding settings. */
+/** Translatable names for the Account & Profiles page. Generated from SharingCatalog: keep in step when adding settings. */
 internal object SharingStrings {
     fun label(field: SharingField): Int = labels[field.id] ?: R.string.sharing_unknown_setting
     fun section(section: String): Int = sections[section] ?: R.string.sharing_unknown_setting
@@ -297,7 +297,6 @@ internal object SharingStrings {
         "profile:trakt_settings/more_like_this_source" to R.string.sharing_f_profile_trakt_settings_more_like_this_source,
         "profile:trakt_settings/next_up_from_furthest_episode" to R.string.sharing_f_profile_trakt_settings_next_up_from_furthest_episode,
         "profile:trakt_settings/rating_source" to R.string.sharing_f_profile_trakt_settings_rating_source,
-        "profile:discover_selection/selected_catalog_key" to R.string.sharing_f_profile_discover_selection_selected_catalog_key,
         "profile:trakt_settings/show_meta_comments" to R.string.sharing_f_profile_trakt_settings_show_meta_comments,
         "profile:trakt_settings/show_unaired_next_up" to R.string.sharing_f_profile_trakt_settings_show_unaired_next_up,
         "profile:trakt_settings/simkl_anime_id_preference" to R.string.sharing_f_profile_trakt_settings_simkl_anime_id_preference,
@@ -347,8 +346,6 @@ internal object SharingStrings {
         "media:music/prefer_addon_sources" to R.string.sharing_music_prefer_addon_sources,
         "media:music/download_quality" to R.string.sharing_music_download_quality,
         "media:music/wifi_only_downloads" to R.string.sharing_music_wifi_only_downloads,
-        "live/music_while_browsing" to R.string.media_music_while_browsing,
-        "live/music_background_play" to R.string.media_music_background_play,
         "live/side_menu_line" to R.string.sharing_f_live_side_menu_line,
         "live/side_menu_order" to R.string.sharing_f_live_side_menu_order,
         "global:torrent/cache_size" to R.string.sharing_f_global_torrent_cache_size,

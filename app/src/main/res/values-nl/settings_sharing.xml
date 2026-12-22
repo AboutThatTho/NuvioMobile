@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profielen &amp; synchronisatie</string>
+    <string name="settings_sharing_title">Account &amp; Profielen</string>
     <string name="sharing_subtitle">Kies welke profielen elke instelling gebruiken en welke instellingen naar je andere apparaten gaan.</string>
     <string name="sharing_copy_subtitle">Kopieer gekozen instellingen één keer naar andere profielen. Je controleert ze voordat er iets verandert.</string>
     <string name="sharing_back">Terug</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Losse instellingen kiezen</string>
     <string name="sharing_part_whole">Dit alles synchroniseren</string>
     <string name="sharing_choose_what_syncs">Kiezen wat synchroniseert</string>
-    <string name="sharing_choose_what_syncs_summary">Opent Profielen &amp; synchronisatie, waar je ook losse instellingen kunt kiezen.</string>
+    <string name="sharing_choose_what_syncs_summary">Opent Account &amp; Profielen, waar je ook losse instellingen kunt kiezen.</string>
     <string name="sharing_choose_settings">Instellingen kiezen…</string>
-    <string name="sharing_choose_settings_summary">Kopieer alleen sommige instellingen, in Instellingen › Profielen &amp; synchronisatie.</string>
+    <string name="sharing_choose_settings_summary">Kopieer alleen sommige instellingen, in Instellingen › Account &amp; Profielen.</string>
     <string name="sharing_err_main_profile_change">Open het hoofdprofiel om andere profielen te wijzigen.</string>
     <string name="sharing_err_profile_removed">Dit profiel is verwijderd.</string>
     <string name="sharing_err_not_saved">Instellingen konden niet worden opgeslagen.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Volgende vanaf verst bekeken aflevering (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Beoordelingsbron</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Ontdekcatalogus</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Reacties op detailpagina\'s tonen</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Niet-uitgezonden afleveringen in Volgende tonen (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl anime-ID-voorkeur</string>
@@ -699,7 +698,7 @@
     <string name="sharing_sec_subtitle_look">Uiterlijk van ondertitels</string>
     <string name="live_sync_shortcut_off">Synchronisatie is uit</string>
     <string name="live_sync_shortcut_on">Synchronisatie is aan</string>
-    <string name="live_sync_shortcut_opens">Opent Instellingen › Profielen &amp; synchronisatie</string>
+    <string name="live_sync_shortcut_opens">Opent Instellingen › Account &amp; Profielen</string>
     <string name="live_sync_shortcut_title">Synchronisatie &amp; back-ups</string>
     <string name="sharing_copy_choose_label">Te kopiëren instellingen</string>
     <string name="sharing_drive_disconnect">Stoppen met Google Drive</string>

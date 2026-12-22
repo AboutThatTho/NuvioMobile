@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiluri și sincronizare</string>
+    <string name="settings_sharing_title">Cont &amp; Profiluri</string>
     <string name="sharing_subtitle">Alege ce profiluri folosesc fiecare setare și ce setări ajung pe celelalte dispozitive ale tale.</string>
     <string name="sharing_copy_subtitle">Copiază o singură dată setările alese în alte profiluri. Le verifici înainte să se schimbe ceva.</string>
     <string name="sharing_back">Înapoi</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Alege setări individuale</string>
     <string name="sharing_part_whole">Sincronizează-le pe toate</string>
     <string name="sharing_choose_what_syncs">Alege ce se sincronizează</string>
-    <string name="sharing_choose_what_syncs_summary">Deschide Profiluri și sincronizare, unde poți alege și setări individuale.</string>
+    <string name="sharing_choose_what_syncs_summary">Deschide Cont &amp; Profiluri, unde poți alege și setări individuale.</string>
     <string name="sharing_choose_settings">Alege setările…</string>
-    <string name="sharing_choose_settings_summary">Copiază doar unele setări, din Setări › Profiluri și sincronizare.</string>
+    <string name="sharing_choose_settings_summary">Copiază doar unele setări, din Setări › Cont &amp; Profiluri.</string>
     <string name="sharing_err_main_profile_change">Deschide profilul principal ca să schimbi alte profiluri.</string>
     <string name="sharing_err_profile_removed">Acest profil a fost eliminat.</string>
     <string name="sharing_err_not_saved">Setările nu au putut fi salvate.</string>
@@ -319,7 +319,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Urmează de la cel mai avansat episod (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Sursă evaluări</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Catalog Descoperă</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Afișează comentariile pe paginile de detalii</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Afișează episoadele nedifuzate în Urmează (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferință ID anime Simkl</string>
@@ -700,7 +699,7 @@
     <string name="sharing_sec_subtitle_look">Aspectul subtitrărilor</string>
     <string name="live_sync_shortcut_off">Sincronizarea este oprită</string>
     <string name="live_sync_shortcut_on">Sincronizarea este pornită</string>
-    <string name="live_sync_shortcut_opens">Deschide Setări › Profiluri și sincronizare</string>
+    <string name="live_sync_shortcut_opens">Deschide Setări › Cont &amp; Profiluri</string>
     <string name="live_sync_shortcut_title">Sincronizare și copii de rezervă</string>
     <string name="sharing_copy_choose_label">Setări de copiat</string>
     <string name="sharing_drive_disconnect">Nu mai folosi Google Drive</string>

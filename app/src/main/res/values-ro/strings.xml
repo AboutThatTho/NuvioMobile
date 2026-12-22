@@ -473,10 +473,10 @@
     <string name="settings_account">Cont</string>
     <string name="settings_profiles">Profiluri</string>
     <string name="settings_layout">Aranjament</string>
-    <string name="settings_content_discovery">Conținut &amp; Descoperire</string>
+    <string name="settings_content_discovery">Conținut &amp; Addon-uri</string>
     <string name="settings_content_discovery_subtitle">Addon-uri, plugin-uri, cataloage și surse de descoperire</string>
     <string name="settings_content_discovery_plugins_subtitle">Gestionează repository-uri și furnizori de stream-uri</string>
-    <string name="settings_integration">Integrări</string>
+    <string name="settings_integration">Integrări &amp; Urmărire</string>
     <string name="settings_playback">Redare</string>
     <string name="settings_tracking_title">Urmărire</string>
     <string name="settings_tracking_description">Conectează servicii de urmărire și alege care dintre ele alimentează Biblioteca și Continuă vizionarea.</string>
@@ -647,14 +647,12 @@
     <string name="advanced_remember_last_profile_subtitle">Selectează automat ultimul profil folosit la pornire</string>
     <string name="confirm_exit_toast">Apasă din nou Înapoi pentru a ieși</string>
     <string name="settings_debug">Depanare</string>
-    <string name="settings_account_section_subtitle">Starea contului și a sincronizării</string>
     <string name="account_stat_addons">addon-uri</string>
     <string name="account_stat_plugins">plugin-uri</string>
     <string name="account_stat_library">bibliotecă</string>
     <string name="account_stat_progress">progres</string>
     <string name="account_stat_watched">vizionate</string>
     <string name="settings_integrations_section">Integrări</string>
-    <string name="settings_integrations_section_subtitle">Administrează integrările disponibile</string>
     <string name="settings_tmdb_subtitle">Detalii și imagini în plus de pe TMDB</string>
     <string name="settings_mdblist_subtitle">Furnizori externi de note</string>
     <string name="settings_animeskip_subtitle">Marcaje pentru omiterea intro-ului și outro-ului la anime</string>
@@ -1036,7 +1034,6 @@
     <string name="layout_section_content">Conținut Acasă</string>
     <string name="layout_section_content_desc">Controlează ce apare pe Acasă și în Căutare.</string>
     <string name="layout_section_sidebar">Bară laterală și navigare</string>
-    <string name="layout_section_sidebar_desc">Stilul barei laterale și unde apare Descoperă.</string>
     <string name="layout_section_card_depth_desc">Lumină de contur și luciu pe cardurile cu imagini.</string>
     <string name="layout_section_custom_poster_desc">Folosește grafică de la un serviciu extern de postere.</string>
     <string name="layout_collapse_sidebar">Restrânge bara laterală</string>
@@ -1565,8 +1562,6 @@
     <string name="debug_generate_library_button">Generează</string>
     <string name="debug_generating_library">Se generează\u2026</string>
 
-    <string name="profile_title">Profiluri</string>
-    <string name="profile_subtitle">Gestionează profilurile de utilizator ale acestui cont</string>
     <string name="profile_manage_button">Gestionează profiluri</string>
     <string name="profile_manage_title">Gestionează profiluri</string>
     <string name="profile_manage_subtitle">Selectează un profil pentru a-l edita, schimba sau creează unul nou</string>
@@ -2312,18 +2307,6 @@
     <string name="ratings_season_summary">Sezonul %1$d - %2$d episoade</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Descoperă</string>
-    <string name="discover_load_more">Încarcă mai multe</string>
-    <string name="discover_loading">Se încarcă...</string>
-    <string name="discover_filter_type">Tip</string>
-    <string name="discover_filter_catalog">Catalog</string>
-    <string name="discover_filter_genre">Gen</string>
-    <string name="discover_select_catalog">Selectează</string>
-    <string name="discover_genre_default">Implicit</string>
-    <string name="discover_empty_no_catalog_title">Selectează un catalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Alege un catalog din Descoperă pentru a răsfoi</string>
-    <string name="discover_empty_no_content_title">Nu s-a găsit conținut</string>
-    <string name="discover_empty_no_content_subtitle">Încearcă un alt gen sau catalog</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2376,8 +2359,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Descoperă este dezactivat</string>
-    <string name="discover_disabled_subtitle">Activează Descoperă din setările de Aranjament</string>
 
     <!-- Library -->
 

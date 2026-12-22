@@ -34,13 +34,12 @@ class MediaSharingTest {
         SharingPolicy.install(rules.encode()) { true }
     }
 
-    @Test fun musicIncludesOnlySettingsAndTheOriginalSwitches() {
+    @Test fun musicIncludesOnlyItsOwnSettings() {
         val groups = listOf(SharingCategory.MUSIC)
         assertTrue(SharingOrder.categories.containsAll(groups))
         val shown = groups.flatMap(SharingOrder::fields).filter(SharingOrder::shown)
         assertEquals(8, shown.count { it.owner == music })
-        assertEquals(setOf("music_background_play", "music_while_browsing"),
-            shown.filter { it.owner == "live" }.map { it.key }.toSet())
+        assertTrue(shown.none { it.owner == "live" })
         assertTrue(MediaSharing.fields.all { it.canCopy && it.canBridge && it.directBridge })
         for (field in shown) {
             assertNotEquals(com.nuvio.tv.R.string.sharing_unknown_setting, SharingStrings.label(field))

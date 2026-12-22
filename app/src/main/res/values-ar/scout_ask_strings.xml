@@ -6,7 +6,7 @@
     <string name="scout_question_settings_sub">اختياري. يستخدم مفتاح الذكاء الاصطناعي الخاص بك: Claude أو OpenAI أو Gemini أو Groq</string>
     <string name="scout_question_settings_none">غير مُعدّ</string>
     <string name="scout_question_settings_on">مفعّل</string>
-    <string name="scout_question_search_line">اسأل Scout</string>
+    <string name="scout_question_search_line">اسأل “استكشاف”</string>
     <string name="scout_question_type_prompt">اكتب سؤالك</string>
     <string name="scout_question_example_1">\"أفلام مثل Inception، لكن بدون الأحلام\"</string>
     <string name="scout_question_example_2">\"مسلسل بعد عام 2000 بنهاية مفاجئة\"</string>
@@ -40,7 +40,7 @@
     <string name="scout_ai_openrouter_runs_title">يشغّل OpenRouter كل ميزات الذكاء الاصطناعي</string>
     <string name="scout_ai_openrouter_runs_none">لا شيء حاليًا. مفاتيحك الأخرى تغطي كل ميزات الذكاء الاصطناعي.</string>
     <string name="scout_ai_openrouter_replace">لاستخدام مفتاح OpenRouter آخر، امسح هذا الرمز بهاتفك والصق المفتاح الجديد.</string>
-    <string name="scout_ai_openrouter_job_scout">اختيارات Scout وأسئلته</string>
+    <string name="scout_ai_openrouter_job_scout">اختيارات “استكشاف” وأسئلته</string>
     <string name="scout_ai_openrouter_job_scout_sub">التوصيات والمزاجات واسأل</string>
     <string name="scout_ai_openrouter_choice">يختار Nuvio ذكاءً اصطناعيًا مجرَّبًا لكل مهمة ويبقيه محدّثًا. تدفع لـ OpenRouter مقابل ما تستخدمه فقط.</string>
     <string name="scout_question_error_no_key">أضف مفتاحًا أولًا.</string>
@@ -56,8 +56,8 @@
     <string name="scout_question_error_answer">تعذّرت قراءة الإجابة. حاول مجددًا.</string>
     <string name="scout_question_error_nothing">لم تظهر عناوين مطابقة. جرّب صياغة أخرى.</string>
     <string name="scout_question_error_rejected">رفضت الخدمة الطلب. تحقق من الإعدادات في صفحة الهاتف.</string>
-    <string name="scout_question_error_daily_limit">بلغ هذا الملف الشخصي حده اليومي للذكاء الاصطناعي. يعود الذكاء الاصطناعي في Scout غدًا، أو غيّر الحد من الإعدادات، Scout، الحد اليومي للذكاء الاصطناعي.</string>
-    <string name="scout_web_title">Scout: اسأل ومفتاح الذكاء الاصطناعي</string>
+    <string name="scout_question_error_daily_limit">بلغ هذا الملف الشخصي حده اليومي للذكاء الاصطناعي. يعود الذكاء الاصطناعي في “استكشاف” غدًا، أو غيّر الحد من الإعدادات، “استكشاف”، الحد اليومي للذكاء الاصطناعي.</string>
+    <string name="scout_web_title">“استكشاف”: اسأل ومفتاح الذكاء الاصطناعي</string>
     <string name="scout_web_question_title">اسأل</string>
     <string name="scout_web_question_placeholder">ماذا تحب أن تشاهد؟</string>
     <string name="scout_web_question_send">اسأل على التلفزيون</string>
@@ -96,7 +96,7 @@
     <string name="scout_ai_groq_line">سريع جدًا، ومجاني في البداية، اختيارات أقل دقة</string>
     <string name="scout_ai_chatgpt_line">GPT. الدفع حسب الاستخدام، رخيص جدًا، أفضل الاختيارات</string>
     <string name="scout_ai_claude_line">Anthropic. الدفع حسب الاستخدام</string>
-    <string name="scout_ai_stored_lead">يستخدم Scout مفتاحك الخاص. يبقى مشفرًا على هذا الجهاز ولا تتم مزامنته مع حسابك.</string>
+    <string name="scout_ai_stored_lead">يستخدم “استكشاف” مفتاحك الخاص. يبقى مشفرًا على هذا الجهاز ولا تتم مزامنته مع حسابك.</string>
     <string name="scout_ai_add_title">أضف مفتاح %1$s أو غيّره</string>
     <string name="scout_ai_step_1">امسح هذا الرمز بهاتفك</string>
     <string name="scout_ai_step_2">افتح الرابط للحصول على مفتاح</string>

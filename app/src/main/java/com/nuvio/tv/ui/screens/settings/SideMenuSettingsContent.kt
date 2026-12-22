@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.livetv.calendar.SideMenuPages
@@ -48,16 +49,16 @@ import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.calendar.refresh
 
-/** One page's row in Menu & Features: a switch, or a choice when [value] is set. */
+/** One page's row in Menu Bar: a switch, or a choice when [value] is set. */
 private data class PageRow(val title: String, val subtitle: String, val on: Boolean, val value: String? = null, val onClick: () -> Unit)
 
 /**
- * Settings → Menu & Features: the one place that decides which pages are in the app (each
+ * Settings → Menu Bar: the one place that decides which pages are in the app (each
  * switch turns its whole feature on or off, not just its menu entry), their order in the side
  * menu, and the page the app opens on. Settings is always there, at the bottom.
  */
 @Composable
-fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
+fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essentialMode: Boolean = false) {
     val context = LocalContext.current
     val musicLabel = stringResource(R.string.music_nav_label)
     val entry = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }
@@ -71,8 +72,6 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val follows by calendar.follows.collectAsStateWithLifecycle()
     val discover by layout.discoverLocation.collectAsStateWithLifecycle(initialValue = DiscoverLocation.IN_SEARCH)
     val onDemandHas by onDemand.hasContent.collectAsStateWithLifecycle()
-    val scoutStore = remember { entry.scoutStore() }
-    val scoutOn = com.nuvio.tv.ui.scout.rememberScoutInMenu(scoutStore)
     val scope = rememberCoroutineScope()
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
     var dialog by remember { mutableStateOf<String?>(null) }
@@ -115,10 +114,6 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
         }
         SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
-        SideMenuPages.SCOUT -> PageRow(
-            "Scout",
-            "Picks from your taste, Mixes and Ask Scout. Its Home rows are switched in Settings → Scout", scoutOn
-        ) { scope.launch { scoutStore.update { it.copy(menuVisible = !it.menuVisible) } } }
         SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DISCOVER -> PageRow(
             stringResource(R.string.nav_discover), stringResource(R.string.iptv_settings_discover_subtitle), discover != DiscoverLocation.OFF,
@@ -218,6 +213,13 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     )
                 }
             }
+            if (!essentialMode) item(key = "sidebar") {
+                val layoutSettings: LayoutSettingsViewModel = hiltViewModel()
+                val layoutState by layoutSettings.uiState.collectAsStateWithLifecycle()
+                SettingsGroupCard(title = stringResource(R.string.layout_section_sidebar)) {
+                    LayoutSidebarSection(layoutState, layoutSettings::onEvent)
+                }
+            }
             item(key = "pages") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the)) {
                     order.forEachIndexed { index, id ->
@@ -250,22 +252,6 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         subtitle = stringResource(R.string.iptv_side_menu_off_settings_leaves_the_side_menu_the_gear),
                         checked = SideMenuPages.SETTINGS !in hidden,
                         onToggle = { setHidden(SideMenuPages.SETTINGS, SideMenuPages.SETTINGS !in hidden) }
-                    )
-                }
-            }
-            if (SideMenuPages.MUSIC !in hidden) item(key = "music_browsing") {
-                SettingsGroupCard(title = stringResource(R.string.media_music_enabled)) {
-                    SettingsToggleRow(
-                        title = stringResource(R.string.media_music_while_browsing),
-                        subtitle = stringResource(R.string.media_browse_hint),
-                        checked = s.musicWhileBrowsing,
-                        onToggle = { update { it.copy(musicWhileBrowsing = !it.musicWhileBrowsing) } }
-                    )
-                    SettingsToggleRow(
-                        title = stringResource(R.string.media_music_background_play),
-                        subtitle = stringResource(R.string.media_music_background_play_hint),
-                        checked = s.musicBackgroundPlay,
-                        onToggle = { update { it.copy(musicBackgroundPlay = !it.musicBackgroundPlay) } }
                     )
                 }
             }
