@@ -55,6 +55,9 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicSecurePreferences by lazy { MusicSecurePreferencesStore(this) }
     val musicSettings by lazy { MusicSettingsStore(profile, job) }
     val musicShareServerManager by lazy { MusicShareServerManagerStore(this) }
+    val musicSpotifyImport by lazy { MusicSpotifyImportStore(this) }
+    val musicSpotifyWebSession by lazy { MusicSpotifyWebSessionStore(this) }
+    val musicSpotifyWebSync by lazy { MusicSpotifyWebSyncStore(this) }
     val musicStreamResolver by lazy { MusicStreamResolverStore(this) }
     val musicWebDav by lazy { MusicWebDavStore(this) }
 
@@ -64,7 +67,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
         MusicImport.run(app, this)
         for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
                 "nuvio_music_lastfm_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
-                "nuvio_music_drive", "nuvio_music_emby")) {
+                "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {
             musicSecurePreferences.open(app, store)
         }
     }
@@ -130,5 +133,8 @@ val MusicScrobbler get() = library.musicScrobbler
 internal val MusicSecurePreferences get() = library.musicSecurePreferences
 val MusicSettings get() = library.musicSettings
 val MusicShareServerManager get() = library.musicShareServerManager
+val MusicSpotifyImport get() = library.musicSpotifyImport
+val MusicSpotifyWebSession get() = library.musicSpotifyWebSession
+val MusicSpotifyWebSync get() = library.musicSpotifyWebSync
 val MusicStreamResolver get() = library.musicStreamResolver
 val MusicWebDav get() = library.musicWebDav

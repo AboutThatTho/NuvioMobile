@@ -87,7 +87,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 175 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 305 in 176 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -292,6 +292,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LauncherUpdateBanner.kt`
   - `UpdateDialogs.kt` ×3
 - `music/`
+  - `MusicEmbyScreen.kt`
   - `MusicNowPlayingScreen.kt`
   - `MusicPhoneLinkPanel.kt`
   - `MusicSettingsScreen.kt`
@@ -383,7 +384,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 213 in 91 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 214 in 92 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -496,6 +497,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `MusicComponents.kt`
   - `MusicControls.kt` ×3
   - `MusicSearchScreen.kt`
+  - `MusicSpotifyCard.kt`
 
 ## Control edges
 
@@ -529,7 +531,7 @@ Rows, rail and chips of the settings screens. 19 in 6 files.
 
 ## Page paint
 
-What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 30 in 27 files.
+What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 31 in 28 files.
 
 - `livetv/calendar/`
   - `MuiCalendar.kt`
@@ -566,6 +568,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
   - `ShortsPlayer.kt`
 - `music/`
   - `MusicAccountScreen.kt`
+  - `MusicEmbyScreen.kt`
   - `MusicIntegrationsScreen.kt`
   - `MusicNavidromeScreen.kt`
   - `MusicNowPlayingScreen.kt`
@@ -576,7 +579,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 25 in 17 files.
+Other values of the theme (`NuvioTheme.skin`). 26 in 18 files.
 
 - `./`
   - `MainActivity.kt`
@@ -601,6 +604,7 @@ Other values of the theme (`NuvioTheme.skin`). 25 in 17 files.
   - `ThemePickerSettings.kt`
 - `music/`
   - `MusicControls.kt`
+  - `MusicSpotifyCard.kt`
 
 ## Not themed, on purpose
 

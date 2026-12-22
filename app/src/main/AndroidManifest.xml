@@ -246,6 +246,13 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".music.SpotifyLoginActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboard|keyboardHidden|navigation|layoutDirection|fontScale|locale"
+            android:theme="@style/Theme.MyApplication"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity-alias
             android:name=".launcher.AppIconDefault"
             android:banner="@mipmap/banner"

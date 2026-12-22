@@ -26,9 +26,11 @@ internal object MusicImport {
         "nuvio_music_library", "nuvio_music_queue", "nuvio_music_webdav", "nuvio_music_navidrome", "nuvio_music_drive",
         "nuvio_music_emby"
     )
-    private val STILL_PLAIN = listOf("nuvio_music_settings", "nuvio_music_listening", "nuvio_music_mood_covers")
+    private val STILL_PLAIN = listOf(
+        "nuvio_music_settings", "nuvio_music_listening", "nuvio_music_mood_covers", "nuvio_music_spotify_web_sync"
+    )
     /** Encrypted before and after; read with the key this device already has. */
-    private val ALREADY_SECURE = listOf("nuvio_music_lastfm_secure", "nuvio_music_addons_secure")
+    private val ALREADY_SECURE = listOf("nuvio_music_lastfm_secure", "nuvio_music_addons_secure", "music_spotify_web_secure")
 
     /** Blocking; runs before the profile's Music opens. */
     fun run(app: Context, runtime: MusicRuntime) {

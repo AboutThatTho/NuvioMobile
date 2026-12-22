@@ -115,6 +115,7 @@ internal fun MusicPhoneLinkPanel(
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
             )
+            if (target == MusicPhoneTarget.SPOTIFY) MusicSpotifyImportText()
             state.message?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(text = knownText(it), color = MusicPalette.accent, fontSize = MusicType.Small)

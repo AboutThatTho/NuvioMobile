@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Spotify प्लेलिस्ट"</string>
+    <string name="music_integrations_spotify_account">"आपका Spotify अकाउंट"</string>
+    <string name="music_integrations_spotify_subtitle">"इस टीवी पर साइन इन करें, या कोई सार्वजनिक प्लेलिस्ट इंपोर्ट करें।"</string>
+    <string name="music_integrations_spotify_sign_in_tv">"इस टीवी पर Spotify में साइन इन करें"</string>
+    <string name="music_integrations_or_import">"या कोई सार्वजनिक प्लेलिस्ट इंपोर्ट करें"</string>
+    <string name="music_integrations_playlist_link">"प्लेलिस्ट लिंक"</string>
+    <string name="music_integrations_spotify_sign_in_help">"टीवी Spotify का असली साइन-इन पेज खोलता है। सत्र कुकी इस टीवी पर एन्क्रिप्टेड रहती है।"</string>
+    <string name="music_integrations_relink">"फिर लिंक करें"</string>
+    <string name="music_integrations_import_playlist">"प्लेलिस्ट इंपोर्ट करें"</string>
+    <string name="music_integrations_paste_spotify_link">"पहले Spotify प्लेलिस्ट लिंक पेस्ट करें।"</string>
+    <string name="music_integrations_importing">"इंपोर्ट हो रहा है…"</string>
+    <string name="music_integrations_syncing">"सिंक हो रहा है…"</string>
+    <string name="music_integrations_sync_spotify">"प्लेलिस्ट और लाइक किए गाने सिंक करें"</string>
+    <string name="music_spotify_timeout">"Spotify साइन-इन का समय समाप्त। रद्द करें दबाकर फिर कोशिश करें।"</string>
+    <string name="music_spotify_sign_in">"Spotify में साइन इन करें"</string>
+    <string name="music_spotify_cursor_on">"कर्सर: चालू"</string>
+    <string name="music_spotify_cursor_off">"कर्सर: बंद"</string>
+    <string name="music_spotify_loading">"Spotify लोड हो रहा है।"</string>
+    <string name="music_spotify_cursor_off_hint">"कर्सर बंद। बैक या रद्द करें दबाएँ।"</string>
+    <string name="music_spotify_checking">"Spotify सत्र जाँचा जा रहा है।"</string>
+    <string name="music_spotify_dpad_hint">"D-pad से कर्सर चलाएँ · OK से क्लिक · बैक से छिपाएँ"</string>
+    <string name="music_spotify_waiting">"Spotify साइन-इन का इंतज़ार।"</string>
+    <string name="music_spotify_check_failed">"Spotify जाँच विफल: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify जुड़ गया।"</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify डिस्कनेक्ट हुआ।"</string>
+    <string name="music_integrations_reading_playlist">"प्लेलिस्ट पढ़ी जा रही है…"</string>
+    <string name="music_integrations_matched_tracks">"%2$d में से %1$d ट्रैक मिले…"</string>
+    <string name="music_integrations_imported_tracks">"%2$d में से %1$d ट्रैक “%3$s” में इंपोर्ट हुए।"</string>
+    <string name="music_spotify_reading_library">"आपकी Spotify लाइब्रेरी पढ़ी जा रही है…"</string>
+    <string name="music_spotify_link_first">"पहले Spotify लिंक करें।"</string>
+    <string name="music_spotify_library_sync_failed">"Spotify लाइब्रेरी सिंक नहीं हो सकी।"</string>
+    <string name="music_youtube_music_busy">"YouTube Music व्यस्त है; 20 सेकंड रुक रहे हैं।"</string>
+    <string name="music_youtube_music_limited">"YouTube Music अभी अनुरोध सीमित कर रहा है। कुछ मिनट रुकें, फिर दोबारा सिंक करें। पहले जोड़े ट्रैक सुरक्षित हैं।"</string>
+    <string name="music_spotify_syncing">"Spotify सिंक हो रहा है…"</string>
+</resources>

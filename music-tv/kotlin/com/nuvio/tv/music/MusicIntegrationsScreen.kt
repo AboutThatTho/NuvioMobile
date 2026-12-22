@@ -74,7 +74,7 @@ internal fun MusicIntegrationsScreen(
     var lastFmMessage by remember { mutableStateOf<String?>(null) }
     var lastFmError by remember { mutableStateOf<String?>(null) }
 
-    var showLastFmLink by remember { mutableStateOf(false) }
+    var phoneTarget by remember { mutableStateOf<MusicPhoneTarget?>(null) }
 
     LaunchedEffect(Unit) {
         MusicWebDav.init(context)
@@ -248,7 +248,7 @@ internal fun MusicIntegrationsScreen(
                             MusicButton(
                                 icon = Icons.Default.QrCode2,
                                 label = stringResource(R.string.music_link_with_phone),
-                                onClick = { showLastFmLink = true }
+                                onClick = { phoneTarget = MusicPhoneTarget.LASTFM }
                             )
                         }
                     }
@@ -280,6 +280,8 @@ internal fun MusicIntegrationsScreen(
                     )
                 }
 
+                MusicSpotifyCard(onLinkWithPhone = { phoneTarget = MusicPhoneTarget.SPOTIFY })
+
                 MusicServiceCard(
                     icon = Icons.Default.Cloud,
                     tint = MusicPalette.accent,
@@ -299,9 +301,7 @@ internal fun MusicIntegrationsScreen(
                 }
             }
         }
-        if (showLastFmLink) {
-            MusicPhoneLinkPanel(target = MusicPhoneTarget.LASTFM, onClose = { showLastFmLink = false })
-        }
+        phoneTarget?.let { MusicPhoneLinkPanel(target = it, onClose = { phoneTarget = null }) }
     }
 }
 

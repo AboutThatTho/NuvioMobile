@@ -182,12 +182,14 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
     private fun EmbyMusicConfig.streamUrl(id: String) =
         "$server${apiRoot(isJellyfin)}/Audio/$id/stream?static=true&api_key=${encode(token)}&DeviceId=${encode(DEVICE_ID)}"
 
-    fun imageUrl(album: EmbyAlbum, size: Int = 480): String? {
+    fun imageUrl(album: EmbyAlbum): String? {
         val config = _config.value
         if (!config.configured || album.imageTag.isNullOrBlank()) return null
-        return "${config.server}${apiRoot(config.isJellyfin)}/Items/${album.id}/Images/Primary" +
-            "?maxHeight=$size&tag=${encode(album.imageTag)}&api_key=${encode(config.token)}"
+        return config.imageUrl(album.id, album.imageTag)
     }
+
+    private fun EmbyMusicConfig.imageUrl(id: String, tag: String) =
+        "$server${apiRoot(isJellyfin)}/Items/$id/Images/Primary?maxHeight=480&tag=${encode(tag)}&api_key=${encode(token)}"
 
     private fun save(context: Context, config: EmbyMusicConfig) {
         init(context)
@@ -247,9 +249,10 @@ class MusicEmbyStore internal constructor(private val library: MusicRuntime) {
             title = optString("Name").ifBlank { "Unknown track" },
             artist = optString("AlbumArtist")
                 .ifBlank { optJSONArray("Artists")?.optString(0).orEmpty() },
-            thumbnailUrl = optJSONObject("ImageTags")?.optString("Primary")
-                ?.takeIf { it.isNotBlank() }
-                ?.let { "${config.server}${apiRoot(config.isJellyfin)}/Items/$id/Images/Primary?tag=$it&api_key=${encode(config.token)}" },
+            thumbnailUrl = optJSONObject("ImageTags")?.optString("Primary")?.takeIf { it.isNotBlank() }?.let { config.imageUrl(id, it) }
+                // Most songs have no picture of their own: the album's.
+                ?: optString("AlbumPrimaryImageTag").takeIf { it.isNotBlank() && optString("AlbumId").isNotBlank() }
+                    ?.let { config.imageUrl(optString("AlbumId"), it) },
             durationText = if (seconds > 0) "%d:%02d".format(Locale.US, seconds / 60, seconds % 60) else null,
             albumName = optString("Album").takeIf { it.isNotBlank() },
             // Played straight from the server, the same way Navidrome tracks are.

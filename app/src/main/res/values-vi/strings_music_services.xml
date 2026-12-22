@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Danh sách phát Spotify"</string>
+    <string name="music_integrations_spotify_account">"tài khoản Spotify của bạn"</string>
+    <string name="music_integrations_spotify_subtitle">"Đăng nhập trên TV này hoặc nhập một danh sách phát công khai."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Đăng nhập Spotify trên TV này"</string>
+    <string name="music_integrations_or_import">"Hoặc nhập danh sách phát công khai"</string>
+    <string name="music_integrations_playlist_link">"Liên kết danh sách phát"</string>
+    <string name="music_integrations_spotify_sign_in_help">"TV sẽ mở trang đăng nhập chính thức của Spotify. Cookie phiên được lưu mã hóa trên TV này."</string>
+    <string name="music_integrations_relink">"Liên kết lại"</string>
+    <string name="music_integrations_import_playlist">"Nhập danh sách phát"</string>
+    <string name="music_integrations_paste_spotify_link">"Hãy dán liên kết danh sách phát Spotify trước."</string>
+    <string name="music_integrations_importing">"Đang nhập…"</string>
+    <string name="music_integrations_syncing">"Đang đồng bộ…"</string>
+    <string name="music_integrations_sync_spotify">"Đồng bộ danh sách phát và Bài hát đã thích"</string>
+    <string name="music_spotify_timeout">"Đăng nhập Spotify đã hết thời gian. Nhấn Hủy rồi thử lại."</string>
+    <string name="music_spotify_sign_in">"Đăng nhập Spotify"</string>
+    <string name="music_spotify_cursor_on">"Con trỏ: bật"</string>
+    <string name="music_spotify_cursor_off">"Con trỏ: tắt"</string>
+    <string name="music_spotify_loading">"Đang tải Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Con trỏ đã tắt. Nhấn Quay lại hoặc Hủy."</string>
+    <string name="music_spotify_checking">"Đang kiểm tra phiên Spotify."</string>
+    <string name="music_spotify_dpad_hint">"Phím mũi tên di chuyển con trỏ · OK để nhấp · Quay lại để ẩn"</string>
+    <string name="music_spotify_waiting">"Đang chờ đăng nhập Spotify."</string>
+    <string name="music_spotify_check_failed">"Kiểm tra Spotify thất bại: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Đã kết nối Spotify."</string>
+    <string name="music_integrations_spotify_disconnected">"Đã ngắt kết nối Spotify."</string>
+    <string name="music_integrations_reading_playlist">"Đang đọc danh sách phát…"</string>
+    <string name="music_integrations_matched_tracks">"Đã khớp %1$d/%2$d bài…"</string>
+    <string name="music_integrations_imported_tracks">"Đã nhập %1$d/%2$d bài vào “%3$s”."</string>
+    <string name="music_spotify_reading_library">"Đang đọc thư viện Spotify của bạn…"</string>
+    <string name="music_spotify_link_first">"Hãy liên kết Spotify trước."</string>
+    <string name="music_spotify_library_sync_failed">"Không đồng bộ được thư viện Spotify."</string>
+    <string name="music_youtube_music_busy">"YouTube Music đang bận; chờ 20 giây."</string>
+    <string name="music_youtube_music_limited">"YouTube Music đang tạm giới hạn yêu cầu. Hãy đợi vài phút rồi đồng bộ lại. Các bài đã thêm vẫn an toàn."</string>
+    <string name="music_spotify_syncing">"Đang đồng bộ Spotify…"</string>
+</resources>

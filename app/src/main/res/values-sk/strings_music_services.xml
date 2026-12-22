@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Spotify playlisty"</string>
+    <string name="music_integrations_spotify_account">"váš účet Spotify"</string>
+    <string name="music_integrations_spotify_subtitle">"Prihláste sa na tomto televízore alebo importujte verejný playlist."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Prihlásiť sa do Spotify na tomto TV"</string>
+    <string name="music_integrations_or_import">"Alebo importujte verejný playlist"</string>
+    <string name="music_integrations_playlist_link">"Odkaz na playlist"</string>
+    <string name="music_integrations_spotify_sign_in_help">"TV otvorí skutočnú prihlasovaciu stránku Spotify. Cookie relácie zostáva na tomto televízore zašifrovaný."</string>
+    <string name="music_integrations_relink">"Prepojiť znova"</string>
+    <string name="music_integrations_import_playlist">"Importovať playlist"</string>
+    <string name="music_integrations_paste_spotify_link">"Najprv vložte odkaz na Spotify playlist."</string>
+    <string name="music_integrations_importing">"Importuje sa…"</string>
+    <string name="music_integrations_syncing">"Synchronizácia…"</string>
+    <string name="music_integrations_sync_spotify">"Synchronizovať playlisty a obľúbené"</string>
+    <string name="music_spotify_timeout">"Časový limit prihlásenia do Spotify vypršal. Stlačte Zrušiť a skúste to znova."</string>
+    <string name="music_spotify_sign_in">"Prihlásiť sa do Spotify"</string>
+    <string name="music_spotify_cursor_on">"Kurzor: zapnutý"</string>
+    <string name="music_spotify_cursor_off">"Kurzor: vypnutý"</string>
+    <string name="music_spotify_loading">"Načítava sa Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Kurzor vypnutý. Stlačte Späť alebo Zrušiť."</string>
+    <string name="music_spotify_checking">"Kontroluje sa relácia Spotify."</string>
+    <string name="music_spotify_dpad_hint">"Šípky posúvajú kurzor · OK klikne · Späť ho skryje"</string>
+    <string name="music_spotify_waiting">"Čaká sa na prihlásenie do Spotify."</string>
+    <string name="music_spotify_check_failed">"Kontrola Spotify zlyhala: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify pripojené."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify odpojené."</string>
+    <string name="music_integrations_reading_playlist">"Číta sa playlist…"</string>
+    <string name="music_integrations_matched_tracks">"Spárované skladby: %1$d z %2$d…"</string>
+    <string name="music_integrations_imported_tracks">"Importované skladby: %1$d z %2$d do „%3$s“."</string>
+    <string name="music_spotify_reading_library">"Číta sa vaša knižnica Spotify…"</string>
+    <string name="music_spotify_link_first">"Najprv prepojte Spotify."</string>
+    <string name="music_spotify_library_sync_failed">"Knižnicu Spotify sa nepodarilo synchronizovať."</string>
+    <string name="music_youtube_music_busy">"YouTube Music je zaneprázdnený; čaká sa 20 sekúnd."</string>
+    <string name="music_youtube_music_limited">"YouTube Music dočasne obmedzuje požiadavky. Počkajte niekoľko minút a synchronizujte znova. Už pridané skladby sú v bezpečí."</string>
+    <string name="music_spotify_syncing">"Synchronizuje sa Spotify…"</string>
+</resources>

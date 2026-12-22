@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Seznami Spotify"</string>
+    <string name="music_integrations_spotify_account">"vaš račun Spotify"</string>
+    <string name="music_integrations_spotify_subtitle">"Prijavite se na tem televizorju ali uvozite javni seznam."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Prijavite se v Spotify na tem televizorju"</string>
+    <string name="music_integrations_or_import">"Ali uvozite javni seznam"</string>
+    <string name="music_integrations_playlist_link">"Povezava seznama predvajanja"</string>
+    <string name="music_integrations_spotify_sign_in_help">"Televizor odpre pravo stran za prijavo v Spotify. Piškotek seje ostane šifriran na tem televizorju."</string>
+    <string name="music_integrations_relink">"Znova poveži"</string>
+    <string name="music_integrations_import_playlist">"Uvozi seznam"</string>
+    <string name="music_integrations_paste_spotify_link">"Najprej prilepite povezavo seznama Spotify."</string>
+    <string name="music_integrations_importing">"Uvažanje …"</string>
+    <string name="music_integrations_syncing">"Sinhronizacija…"</string>
+    <string name="music_integrations_sync_spotify">"Sinhroniziraj sezname in všečke"</string>
+    <string name="music_spotify_timeout">"Prijava v Spotify je potekla. Pritisnite Prekliči in poskusite znova."</string>
+    <string name="music_spotify_sign_in">"Prijava v Spotify"</string>
+    <string name="music_spotify_cursor_on">"Kazalec: vklopljen"</string>
+    <string name="music_spotify_cursor_off">"Kazalec: izklopljen"</string>
+    <string name="music_spotify_loading">"Nalaganje Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Kazalec izklopljen. Pritisnite Nazaj ali Prekliči."</string>
+    <string name="music_spotify_checking">"Preverjanje seje Spotify."</string>
+    <string name="music_spotify_dpad_hint">"Smerne tipke premikajo kazalec · OK klikne · Nazaj ga skrije"</string>
+    <string name="music_spotify_waiting">"Čakanje na prijavo v Spotify."</string>
+    <string name="music_spotify_check_failed">"Preverjanje Spotify ni uspelo: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify je povezan."</string>
+    <string name="music_integrations_spotify_disconnected">"Povezava s Spotify je prekinjena."</string>
+    <string name="music_integrations_reading_playlist">"Branje seznama …"</string>
+    <string name="music_integrations_matched_tracks">"Ujemanje %1$d od %2$d skladb …"</string>
+    <string name="music_integrations_imported_tracks">"Uvoženih %1$d od %2$d skladb v »%3$s«."</string>
+    <string name="music_spotify_reading_library">"Branje vaše knjižnice Spotify …"</string>
+    <string name="music_spotify_link_first">"Najprej povežite Spotify."</string>
+    <string name="music_spotify_library_sync_failed">"Knjižnice Spotify ni bilo mogoče sinhronizirati."</string>
+    <string name="music_youtube_music_busy">"YouTube Music je zaseden; čakamo 20 sekund."</string>
+    <string name="music_youtube_music_limited">"YouTube Music začasno omejuje zahteve. Počakajte nekaj minut in znova sinhronizirajte. Že dodane skladbe so varne."</string>
+    <string name="music_spotify_syncing">"Sinhroniziranje Spotify …"</string>
+</resources>

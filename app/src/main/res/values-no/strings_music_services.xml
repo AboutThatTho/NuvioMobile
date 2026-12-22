@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Spotify-spillelister"</string>
+    <string name="music_integrations_spotify_account">"Spotify-kontoen din"</string>
+    <string name="music_integrations_spotify_subtitle">"Logg inn på denne TV-en, eller importer en offentlig spilleliste."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Logg inn på Spotify på denne TV-en"</string>
+    <string name="music_integrations_or_import">"Eller importer en offentlig spilleliste"</string>
+    <string name="music_integrations_playlist_link">"Spillelistelenke"</string>
+    <string name="music_integrations_spotify_sign_in_help">"TV-en åpner Spotifys ekte innloggingsside. Øktkapselen lagres kryptert på denne TV-en."</string>
+    <string name="music_integrations_relink">"Koble på nytt"</string>
+    <string name="music_integrations_import_playlist">"Importer spilleliste"</string>
+    <string name="music_integrations_paste_spotify_link">"Lim inn en lenke til en Spotify-spilleliste først."</string>
+    <string name="music_integrations_importing">"Importerer…"</string>
+    <string name="music_integrations_syncing">"Synkroniserer…"</string>
+    <string name="music_integrations_sync_spotify">"Synk spillelister og Likte sanger"</string>
+    <string name="music_spotify_timeout">"Spotify-innloggingen fikk tidsavbrudd. Trykk Avbryt og prøv igjen."</string>
+    <string name="music_spotify_sign_in">"Logg inn på Spotify"</string>
+    <string name="music_spotify_cursor_on">"Peker: på"</string>
+    <string name="music_spotify_cursor_off">"Peker: av"</string>
+    <string name="music_spotify_loading">"Laster inn Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Pekeren er av. Trykk Tilbake eller Avbryt."</string>
+    <string name="music_spotify_checking">"Sjekker Spotify-økten."</string>
+    <string name="music_spotify_dpad_hint">"Styrekrysset flytter pekeren · OK klikker · Tilbake skjuler den"</string>
+    <string name="music_spotify_waiting">"Venter på Spotify-innlogging."</string>
+    <string name="music_spotify_check_failed">"Spotify-sjekken mislyktes: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify er tilkoblet."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify er koblet fra."</string>
+    <string name="music_integrations_reading_playlist">"Leser spillelisten…"</string>
+    <string name="music_integrations_matched_tracks">"Fant %1$d av %2$d spor…"</string>
+    <string name="music_integrations_imported_tracks">"Importerte %1$d av %2$d spor til «%3$s»."</string>
+    <string name="music_spotify_reading_library">"Leser Spotify-biblioteket ditt…"</string>
+    <string name="music_spotify_link_first">"Koble til Spotify først."</string>
+    <string name="music_spotify_library_sync_failed">"Kunne ikke synkronisere Spotify-biblioteket."</string>
+    <string name="music_youtube_music_busy">"YouTube Music er opptatt; venter 20 sekunder."</string>
+    <string name="music_youtube_music_limited">"YouTube Music begrenser forespørsler midlertidig. Vent noen minutter og synkroniser igjen. Sporene som allerede er lagt til, er trygge."</string>
+    <string name="music_spotify_syncing">"Synkroniserer Spotify…"</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Spotify பிளேலிஸ்ட்கள்"</string>
+    <string name="music_integrations_spotify_account">"உங்கள் Spotify கணக்கு"</string>
+    <string name="music_integrations_spotify_subtitle">"இந்த TV இல் உள்நுழையவும், அல்லது பொது பிளேலிஸ்ட்டை இறக்குமதி செய்யவும்."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"இந்த TV இல் Spotify இல் உள்நுழை"</string>
+    <string name="music_integrations_or_import">"அல்லது பொது பிளேலிஸ்ட்டை இறக்குமதி செய்"</string>
+    <string name="music_integrations_playlist_link">"பிளேலிஸ்ட் இணைப்பு"</string>
+    <string name="music_integrations_spotify_sign_in_help">"TV Spotify இன் உண்மையான உள்நுழைவுப் பக்கத்தைத் திறக்கும். அமர்வு cookie இந்த TV இல் மறைகுறியாக்கப்பட்டே இருக்கும்."</string>
+    <string name="music_integrations_relink">"மீண்டும் இணை"</string>
+    <string name="music_integrations_import_playlist">"பிளேலிஸ்ட் இறக்குமதி"</string>
+    <string name="music_integrations_paste_spotify_link">"முதலில் Spotify பிளேலிஸ்ட் இணைப்பை ஒட்டவும்."</string>
+    <string name="music_integrations_importing">"இறக்குமதி செய்கிறது…"</string>
+    <string name="music_integrations_syncing">"ஒத்திசைக்கிறது…"</string>
+    <string name="music_integrations_sync_spotify">"பிளேலிஸ்ட்கள் &amp; விரும்பிய பாடல்கள் ஒத்திசை"</string>
+    <string name="music_spotify_timeout">"Spotify உள்நுழைவு நேரம் முடிந்தது. ரத்து செய் அழுத்தி மீண்டும் முயலவும்."</string>
+    <string name="music_spotify_sign_in">"Spotify இல் உள்நுழை"</string>
+    <string name="music_spotify_cursor_on">"சுட்டி: ஆன்"</string>
+    <string name="music_spotify_cursor_off">"சுட்டி: ஆஃப்"</string>
+    <string name="music_spotify_loading">"Spotify ஏற்றுகிறது."</string>
+    <string name="music_spotify_cursor_off_hint">"சுட்டி ஆஃப். பின் அல்லது ரத்து அழுத்தவும்."</string>
+    <string name="music_spotify_checking">"Spotify அமர்வைச் சோதிக்கிறது."</string>
+    <string name="music_spotify_dpad_hint">"D-pad சுட்டியை நகர்த்தும் · OK சொடுக்கும் · பின் மறைக்கும்"</string>
+    <string name="music_spotify_waiting">"Spotify உள்நுழைவுக்குக் காத்திருக்கிறது."</string>
+    <string name="music_spotify_check_failed">"Spotify சோதனை தோல்வி: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify இணைந்தது."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify துண்டிக்கப்பட்டது."</string>
+    <string name="music_integrations_reading_playlist">"பிளேலிஸ்ட்டைப் படிக்கிறது…"</string>
+    <string name="music_integrations_matched_tracks">"%2$d பாடல்களில் %1$d பொருந்தின…"</string>
+    <string name="music_integrations_imported_tracks">"%2$d பாடல்களில் %1$d “%3$s” இல் இறக்குமதியாகின."</string>
+    <string name="music_spotify_reading_library">"உங்கள் Spotify நூலகத்தைப் படிக்கிறது…"</string>
+    <string name="music_spotify_link_first">"முதலில் Spotify ஐ இணைக்கவும்."</string>
+    <string name="music_spotify_library_sync_failed">"Spotify நூலகத்தை ஒத்திசைக்க முடியவில்லை."</string>
+    <string name="music_youtube_music_busy">"YouTube Music பரபரப்பாக உள்ளது; 20 வினாடி காத்திருக்கிறது."</string>
+    <string name="music_youtube_music_limited">"YouTube Music கோரிக்கைகளைத் தற்காலிகமாக வரம்பிடுகிறது. சில நிமிடங்கள் கழித்து மீண்டும் ஒத்திசைக்கவும். ஏற்கனவே சேர்த்த பாடல்கள் பாதுகாப்பாக உள்ளன."</string>
+    <string name="music_spotify_syncing">"Spotify ஒத்திசைக்கிறது…"</string>
+</resources>

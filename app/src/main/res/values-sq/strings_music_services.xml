@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Listat e Spotify"</string>
+    <string name="music_integrations_spotify_account">"llogaria jote Spotify"</string>
+    <string name="music_integrations_spotify_subtitle">"Hyr në këtë televizor, ose importo një listë publike."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Hyr në Spotify në këtë televizor"</string>
+    <string name="music_integrations_or_import">"Ose importo një listë publike"</string>
+    <string name="music_integrations_playlist_link">"Lidhja e listës së kanaleve"</string>
+    <string name="music_integrations_spotify_sign_in_help">"Televizori hap faqen e vërtetë të hyrjes së Spotify. Cookie-ja e sesionit mbetet e enkriptuar në këtë televizor."</string>
+    <string name="music_integrations_relink">"Rilidh"</string>
+    <string name="music_integrations_import_playlist">"Importo listë"</string>
+    <string name="music_integrations_paste_spotify_link">"Ngjit më parë një lidhje liste nga Spotify."</string>
+    <string name="music_integrations_importing">"Duke importuar…"</string>
+    <string name="music_integrations_syncing">"Po sinkronizohet…"</string>
+    <string name="music_integrations_sync_spotify">"Sinkronizo listat dhe këngët e pëlqyera"</string>
+    <string name="music_spotify_timeout">"Hyrja në Spotify mbaroi kohën. Shtyp Anulo dhe provo përsëri."</string>
+    <string name="music_spotify_sign_in">"Hyr në Spotify"</string>
+    <string name="music_spotify_cursor_on">"Kursori: aktiv"</string>
+    <string name="music_spotify_cursor_off">"Kursori: joaktiv"</string>
+    <string name="music_spotify_loading">"Po ngarkohet Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Kursori joaktiv. Shtyp Kthehu ose Anulo."</string>
+    <string name="music_spotify_checking">"Po kontrollohet seanca e Spotify."</string>
+    <string name="music_spotify_dpad_hint">"Shigjetat lëvizin kursorin · OK klikon · Kthehu e fsheh"</string>
+    <string name="music_spotify_waiting">"Po pritet hyrja në Spotify."</string>
+    <string name="music_spotify_check_failed">"Kontrolli i Spotify dështoi: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify u lidh."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify u shkëput."</string>
+    <string name="music_integrations_reading_playlist">"Po lexohet lista…"</string>
+    <string name="music_integrations_matched_tracks">"U përputhën %1$d nga %2$d këngë…"</string>
+    <string name="music_integrations_imported_tracks">"U importuan %1$d nga %2$d këngë te \"%3$s\"."</string>
+    <string name="music_spotify_reading_library">"Po lexohet biblioteka jote Spotify…"</string>
+    <string name="music_spotify_link_first">"Lidh më parë Spotify."</string>
+    <string name="music_spotify_library_sync_failed">"Biblioteka e Spotify nuk u sinkronizua dot."</string>
+    <string name="music_youtube_music_busy">"YouTube Music është i zënë; po pritet 20 sekonda."</string>
+    <string name="music_youtube_music_limited">"YouTube Music po kufizon përkohësisht kërkesat. Prit disa minuta, pastaj sinkronizo përsëri. Këngët e shtuara tashmë janë të sigurta."</string>
+    <string name="music_spotify_syncing">"Po sinkronizohet Spotify…"</string>
+</resources>

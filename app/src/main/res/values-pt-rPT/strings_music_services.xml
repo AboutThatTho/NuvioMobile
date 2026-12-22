@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Playlists do Spotify"</string>
+    <string name="music_integrations_spotify_account">"a sua conta Spotify"</string>
+    <string name="music_integrations_spotify_subtitle">"Inicie sessão nesta TV ou importe uma playlist pública."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Iniciar sessão no Spotify nesta TV"</string>
+    <string name="music_integrations_or_import">"Ou importe uma playlist pública"</string>
+    <string name="music_integrations_playlist_link">"Link da playlist"</string>
+    <string name="music_integrations_spotify_sign_in_help">"A TV abre a página de início de sessão real do Spotify. O cookie de sessão fica encriptado nesta TV."</string>
+    <string name="music_integrations_relink">"Voltar a ligar"</string>
+    <string name="music_integrations_import_playlist">"Importar playlist"</string>
+    <string name="music_integrations_paste_spotify_link">"Cole primeiro um link de playlist do Spotify."</string>
+    <string name="music_integrations_importing">"A importar…"</string>
+    <string name="music_integrations_syncing">"A sincronizar…"</string>
+    <string name="music_integrations_sync_spotify">"Sincronizar playlists e Músicas com gosto"</string>
+    <string name="music_spotify_timeout">"O início de sessão no Spotify expirou. Prima Cancelar e tente novamente."</string>
+    <string name="music_spotify_sign_in">"Iniciar sessão no Spotify"</string>
+    <string name="music_spotify_cursor_on">"Cursor: ligado"</string>
+    <string name="music_spotify_cursor_off">"Cursor: desligado"</string>
+    <string name="music_spotify_loading">"A carregar o Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Cursor desligado. Prima Voltar ou Cancelar."</string>
+    <string name="music_spotify_checking">"A verificar a sessão do Spotify."</string>
+    <string name="music_spotify_dpad_hint">"O D-pad move o cursor · OK clica · Voltar oculta-o"</string>
+    <string name="music_spotify_waiting">"A aguardar o início de sessão no Spotify."</string>
+    <string name="music_spotify_check_failed">"Falha na verificação do Spotify: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify ligado."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify desligado."</string>
+    <string name="music_integrations_reading_playlist">"A ler a playlist…"</string>
+    <string name="music_integrations_matched_tracks">"%1$d de %2$d faixas correspondidas…"</string>
+    <string name="music_integrations_imported_tracks">"%1$d de %2$d faixas importadas para “%3$s”."</string>
+    <string name="music_spotify_reading_library">"A ler a sua biblioteca do Spotify…"</string>
+    <string name="music_spotify_link_first">"Ligue primeiro o Spotify."</string>
+    <string name="music_spotify_library_sync_failed">"Não foi possível sincronizar a biblioteca do Spotify."</string>
+    <string name="music_youtube_music_busy">"O YouTube Music está ocupado; a aguardar 20 segundos."</string>
+    <string name="music_youtube_music_limited">"O YouTube Music está a limitar temporariamente os pedidos. Aguarde alguns minutos e sincronize novamente. As faixas já adicionadas estão seguras."</string>
+    <string name="music_spotify_syncing">"A sincronizar o Spotify…"</string>
+</resources>

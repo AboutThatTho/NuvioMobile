@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Playlisturi Spotify"</string>
+    <string name="music_integrations_spotify_account">"contul tău Spotify"</string>
+    <string name="music_integrations_spotify_subtitle">"Conectează-te pe acest TV sau importă un playlist public."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Conectează-te la Spotify pe acest TV"</string>
+    <string name="music_integrations_or_import">"Sau importă un playlist public"</string>
+    <string name="music_integrations_playlist_link">"Link playlist"</string>
+    <string name="music_integrations_spotify_sign_in_help">"Televizorul deschide pagina reală de conectare Spotify. Cookie-ul de sesiune rămâne criptat pe acest TV."</string>
+    <string name="music_integrations_relink">"Asociază din nou"</string>
+    <string name="music_integrations_import_playlist">"Importă playlistul"</string>
+    <string name="music_integrations_paste_spotify_link">"Lipește mai întâi un link de playlist Spotify."</string>
+    <string name="music_integrations_importing">"Se importă…"</string>
+    <string name="music_integrations_syncing">"Se sincronizează…"</string>
+    <string name="music_integrations_sync_spotify">"Sincronizează listele și Melodiile apreciate"</string>
+    <string name="music_spotify_timeout">"Conectarea la Spotify a expirat. Apasă Anulare și încearcă din nou."</string>
+    <string name="music_spotify_sign_in">"Conectare la Spotify"</string>
+    <string name="music_spotify_cursor_on">"Cursor: pornit"</string>
+    <string name="music_spotify_cursor_off">"Cursor: oprit"</string>
+    <string name="music_spotify_loading">"Se încarcă Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Cursor oprit. Apasă Înapoi sau Anulare."</string>
+    <string name="music_spotify_checking">"Se verifică sesiunea Spotify."</string>
+    <string name="music_spotify_dpad_hint">"Săgețile mută cursorul · OK face clic · Înapoi îl ascunde"</string>
+    <string name="music_spotify_waiting">"Se așteaptă conectarea la Spotify."</string>
+    <string name="music_spotify_check_failed">"Verificarea Spotify a eșuat: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify conectat."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify deconectat."</string>
+    <string name="music_integrations_reading_playlist">"Se citește playlistul…"</string>
+    <string name="music_integrations_matched_tracks">"Potrivite %1$d din %2$d piese…"</string>
+    <string name="music_integrations_imported_tracks">"Importate %1$d din %2$d piese în „%3$s”."</string>
+    <string name="music_spotify_reading_library">"Se citește biblioteca ta Spotify…"</string>
+    <string name="music_spotify_link_first">"Asociază mai întâi Spotify."</string>
+    <string name="music_spotify_library_sync_failed">"Biblioteca Spotify nu a putut fi sincronizată."</string>
+    <string name="music_youtube_music_busy">"YouTube Music e ocupat; se așteaptă 20 de secunde."</string>
+    <string name="music_youtube_music_limited">"YouTube Music limitează temporar cererile. Așteaptă câteva minute, apoi sincronizează din nou. Piesele deja adăugate sunt în siguranță."</string>
+    <string name="music_spotify_syncing">"Se sincronizează Spotify…"</string>
+</resources>

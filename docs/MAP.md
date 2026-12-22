@@ -1371,11 +1371,17 @@ shared helpers: `docs/HELPERS.md`.
 
 - `InAppMusic.kt`: InAppMusic
 - `MusicControls.kt`: LocalNuvioDensity, MusicNuvioSize(), rememberMusicCoverSize(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
+- `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
+- `MusicEmbyScreen.kt`: MusicEmbyScreen()
 - `MusicImport.kt`: MusicImport
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicType.kt`: MusicType
+
+## music-tv/test/com/nuvio/tv/music
+
+- `MusicEmbyTest.kt`: MusicEmbyTest
 
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 

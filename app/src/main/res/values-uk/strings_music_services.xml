@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Плейлисти Spotify"</string>
+    <string name="music_integrations_spotify_account">"ваш обліковий запис Spotify"</string>
+    <string name="music_integrations_spotify_subtitle">"Увійдіть на цьому телевізорі або імпортуйте публічний плейлист."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Увійти в Spotify на цьому TV"</string>
+    <string name="music_integrations_or_import">"Або імпортуйте публічний плейлист"</string>
+    <string name="music_integrations_playlist_link">"Посилання на плейлист"</string>
+    <string name="music_integrations_spotify_sign_in_help">"Телевізор відкриє справжню сторінку входу Spotify. Cookie сеансу зберігається на телевізорі зашифрованим."</string>
+    <string name="music_integrations_relink">"Під’єднати знову"</string>
+    <string name="music_integrations_import_playlist">"Імпортувати плейлист"</string>
+    <string name="music_integrations_paste_spotify_link">"Спершу вставте посилання на плейлист Spotify."</string>
+    <string name="music_integrations_importing">"Імпортування…"</string>
+    <string name="music_integrations_syncing">"Синхронізація…"</string>
+    <string name="music_integrations_sync_spotify">"Синхронізувати плейлисти й вподобане"</string>
+    <string name="music_spotify_timeout">"Час входу в Spotify вийшов. Натисніть «Скасувати» та спробуйте знову."</string>
+    <string name="music_spotify_sign_in">"Увійти в Spotify"</string>
+    <string name="music_spotify_cursor_on">"Курсор: увімк."</string>
+    <string name="music_spotify_cursor_off">"Курсор: вимк."</string>
+    <string name="music_spotify_loading">"Завантаження Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Курсор вимкнено. Натисніть «Назад» або «Скасувати»."</string>
+    <string name="music_spotify_checking">"Перевірка сеансу Spotify."</string>
+    <string name="music_spotify_dpad_hint">"Хрестовина рухає курсор · OK натискає · «Назад» ховає"</string>
+    <string name="music_spotify_waiting">"Очікування входу в Spotify."</string>
+    <string name="music_spotify_check_failed">"Перевірка Spotify не вдалася: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify підключено."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify відключено."</string>
+    <string name="music_integrations_reading_playlist">"Читання плейлиста…"</string>
+    <string name="music_integrations_matched_tracks">"Знайдено %1$d з %2$d треків…"</string>
+    <string name="music_integrations_imported_tracks">"Імпортовано %1$d з %2$d треків у «%3$s»."</string>
+    <string name="music_spotify_reading_library">"Читання бібліотеки Spotify…"</string>
+    <string name="music_spotify_link_first">"Спершу під’єднайте Spotify."</string>
+    <string name="music_spotify_library_sync_failed">"Не вдалося синхронізувати бібліотеку Spotify."</string>
+    <string name="music_youtube_music_busy">"YouTube Music зайнятий; чекаємо 20 секунд."</string>
+    <string name="music_youtube_music_limited">"YouTube Music тимчасово обмежує запити. Зачекайте кілька хвилин і синхронізуйте знову. Додані треки збережені."</string>
+    <string name="music_spotify_syncing">"Синхронізація Spotify…"</string>
+</resources>

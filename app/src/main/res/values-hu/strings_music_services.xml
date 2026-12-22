@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Spotify lejátszási listák"</string>
+    <string name="music_integrations_spotify_account">"a Spotify-fiókod"</string>
+    <string name="music_integrations_spotify_subtitle">"Jelentkezz be ezen a TV-n, vagy importálj egy nyilvános listát."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Bejelentkezés a Spotifyba ezen a TV-n"</string>
+    <string name="music_integrations_or_import">"Vagy importálj nyilvános listát"</string>
+    <string name="music_integrations_playlist_link">"Lejátszási lista hivatkozása"</string>
+    <string name="music_integrations_spotify_sign_in_help">"A TV a Spotify valódi bejelentkezési oldalát nyitja meg. A munkamenet-süti titkosítva marad ezen a TV-n."</string>
+    <string name="music_integrations_relink">"Újrakapcsolás"</string>
+    <string name="music_integrations_import_playlist">"Lista importálása"</string>
+    <string name="music_integrations_paste_spotify_link">"Előbb illessz be egy Spotify-listalinket."</string>
+    <string name="music_integrations_importing">"Importálás..."</string>
+    <string name="music_integrations_syncing">"Szinkronizálás…"</string>
+    <string name="music_integrations_sync_spotify">"Listák és Kedvelt számok szinkronizálása"</string>
+    <string name="music_spotify_timeout">"A Spotify-bejelentkezés túllépte az időkorlátot. Nyomd meg a Mégse gombot, és próbáld újra."</string>
+    <string name="music_spotify_sign_in">"Bejelentkezés a Spotifyba"</string>
+    <string name="music_spotify_cursor_on">"Kurzor: be"</string>
+    <string name="music_spotify_cursor_off">"Kurzor: ki"</string>
+    <string name="music_spotify_loading">"Spotify betöltése."</string>
+    <string name="music_spotify_cursor_off_hint">"A kurzor ki. Nyomd meg a Vissza vagy a Mégse gombot."</string>
+    <string name="music_spotify_checking">"Spotify-munkamenet ellenőrzése."</string>
+    <string name="music_spotify_dpad_hint">"A nyilak mozgatják a kurzort · OK kattint · Vissza elrejti"</string>
+    <string name="music_spotify_waiting">"Spotify-bejelentkezésre vár."</string>
+    <string name="music_spotify_check_failed">"A Spotify ellenőrzése nem sikerült: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify csatlakoztatva."</string>
+    <string name="music_integrations_spotify_disconnected">"Spotify leválasztva."</string>
+    <string name="music_integrations_reading_playlist">"Lista beolvasása…"</string>
+    <string name="music_integrations_matched_tracks">"%1$d / %2$d szám egyeztetve…"</string>
+    <string name="music_integrations_imported_tracks">"%1$d / %2$d szám importálva ide: „%3$s”."</string>
+    <string name="music_spotify_reading_library">"A Spotify-könyvtárad beolvasása…"</string>
+    <string name="music_spotify_link_first">"Előbb kapcsold össze a Spotifyt."</string>
+    <string name="music_spotify_library_sync_failed">"A Spotify-könyvtárat nem sikerült szinkronizálni."</string>
+    <string name="music_youtube_music_busy">"A YouTube Music foglalt; 20 másodperc várakozás."</string>
+    <string name="music_youtube_music_limited">"A YouTube Music átmenetileg korlátozza a kéréseket. Várj pár percet, majd szinkronizálj újra. A már hozzáadott számok megmaradnak."</string>
+    <string name="music_spotify_syncing">"Spotify szinkronizálása…"</string>
+</resources>

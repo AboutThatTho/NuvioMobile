@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">"Spotify plejliste"</string>
+    <string name="music_integrations_spotify_account">"tvoj Spotify račun"</string>
+    <string name="music_integrations_spotify_subtitle">"Prijavi se na ovom TV-u ili uvezi javnu plejlistu."</string>
+    <string name="music_integrations_spotify_sign_in_tv">"Prijavi se u Spotify na ovom TV-u"</string>
+    <string name="music_integrations_or_import">"Ili uvezi javnu plejlistu"</string>
+    <string name="music_integrations_playlist_link">"Link plejliste"</string>
+    <string name="music_integrations_spotify_sign_in_help">"TV otvara pravu Spotify stranicu za prijavu. Kolačić sesije ostaje šifriran na ovom televizoru."</string>
+    <string name="music_integrations_relink">"Ponovo poveži"</string>
+    <string name="music_integrations_import_playlist">"Uvezi plejlistu"</string>
+    <string name="music_integrations_paste_spotify_link">"Prvo zalijepi link Spotify plejliste."</string>
+    <string name="music_integrations_importing">"Uvoz…"</string>
+    <string name="music_integrations_syncing">"Sinhronizacija…"</string>
+    <string name="music_integrations_sync_spotify">"Sinhronizuj plejliste i omiljene pjesme"</string>
+    <string name="music_spotify_timeout">"Isteklo je vrijeme za Spotify prijavu. Pritisni Otkaži i pokušaj ponovo."</string>
+    <string name="music_spotify_sign_in">"Prijavi se u Spotify"</string>
+    <string name="music_spotify_cursor_on">"Kursor: uključen"</string>
+    <string name="music_spotify_cursor_off">"Kursor: isključen"</string>
+    <string name="music_spotify_loading">"Učitavanje Spotifyja."</string>
+    <string name="music_spotify_cursor_off_hint">"Kursor isključen. Pritisni Nazad ili Otkaži."</string>
+    <string name="music_spotify_checking">"Provjerava se Spotify sesija."</string>
+    <string name="music_spotify_dpad_hint">"Strelice pomjeraju kursor · OK klikće · Nazad ga skriva"</string>
+    <string name="music_spotify_waiting">"Čeka se Spotify prijava."</string>
+    <string name="music_spotify_check_failed">"Provjera Spotifyja nije uspjela: %1$s"</string>
+    <string name="music_integrations_spotify_connected">"Spotify je povezan."</string>
+    <string name="music_integrations_spotify_disconnected">"Veza sa Spotifyjem je prekinuta."</string>
+    <string name="music_integrations_reading_playlist">"Čita se plejlista…"</string>
+    <string name="music_integrations_matched_tracks">"Upareno pjesama: %1$d od %2$d…"</string>
+    <string name="music_integrations_imported_tracks">"Uvezeno pjesama: %1$d od %2$d u „%3$s“."</string>
+    <string name="music_spotify_reading_library">"Čita se tvoja Spotify biblioteka…"</string>
+    <string name="music_spotify_link_first">"Prvo poveži Spotify."</string>
+    <string name="music_spotify_library_sync_failed">"Spotify biblioteku nije bilo moguće sinhronizovati."</string>
+    <string name="music_youtube_music_busy">"YouTube Music je zauzet; čeka se 20 sekundi."</string>
+    <string name="music_youtube_music_limited">"YouTube Music privremeno ograničava zahtjeve. Sačekaj nekoliko minuta pa ponovo sinhronizuj. Već dodane pjesme su sigurne."</string>
+    <string name="music_spotify_syncing">"Sinhronizuje se Spotify…"</string>
+</resources>
