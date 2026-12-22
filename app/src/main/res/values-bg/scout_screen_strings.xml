@@ -186,4 +186,9 @@
     <string name="scout_country_setting">Показвай моята държава в „Открийте“</string>
     <string name="scout_country_setting_sub">Топ 10 за стрийминг, какво върви в кината и какво се снима в държавата, зададена на вашия Android TV</string>
     <string name="licenses_attributions_justwatch_body">Данни за наличност в стрийминг от JustWatch.</string>
+    <string name="scout_country_change">Смяна на държавата</string>
+    <string name="scout_country_choose">Изберете държава</string>
+    <string name="scout_country_this_tv">Този телевизор</string>
+    <string name="scout_country_empty">В момента няма какво да се покаже за %1$s</string>
+    <string name="scout_country_empty_sub">Опитайте по-късно или сменете държавата.</string>
 </resources>

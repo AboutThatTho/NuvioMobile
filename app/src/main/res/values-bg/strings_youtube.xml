@@ -293,4 +293,5 @@
     <string name="onetube_quality_auto">"Авто"</string>
     <string name="onetube_label_like">"Харесване"</string>
     <string name="onetube_label_subscribe">"Абониране"</string>
+    <string name="onetube_label_background_audio">Пускане на звука на заден план</string>
 </resources>

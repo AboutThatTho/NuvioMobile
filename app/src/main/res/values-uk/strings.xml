@@ -3454,4 +3454,9 @@
     <string name="setup_adb_network">Налагодження по мережі (старі телевізори, багато Fire TV)</string>
     <string name="live_tv_list_channels_desc">Канали з рядів головної сторінки, папок колекцій і списків бібліотеки: показують фільми та серії поспіль, як прямий ефір</string>
     <string name="discover_loading">Завантаження...</string>
+    <string name="home_poster_dialog_subtitle">Дії з назвою</string>
+    <string name="trakt_unaired_hidden">Приховано</string>
+    <string name="profile_pin_unlock_action">Розблокувати</string>
+    <string name="subtitle_on">Увімк.</string>
+    <string name="livetv_guide_filter_unknown_help">Увімкніть «Показувати невідомі мови» у фільтрах каналів, щоб бачити потоки без позначки мови.</string>
 </resources>

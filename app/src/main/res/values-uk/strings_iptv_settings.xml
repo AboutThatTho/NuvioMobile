@@ -1036,4 +1036,17 @@
     <string name="iptv_multiview_make_primary">Зробити основним</string>
     <string name="iptv_settings_detailed_guide_rows">Детальні рядки</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Показує матчі над назвами трансляцій і номерами каналів. Виділіть довгу назву, щоб вона прокручувалася.</string>
+    <string name="iptv_settings_modern_motion_smooth">Плавно</string>
+    <string name="iptv_settings_modern_motion_light">Легко</string>
+    <string name="iptv_settings_modern_motion_off">Вимк.</string>
+    <string name="iptv_settings_modern_full_bar">Інфопанель на весь екран</string>
+    <string name="iptv_settings_modern_full_bar_summary">Плавно: з\'являється та зникає поверх зображення. Панель: заокруглений блок. На всю ширину: смуга на весь екран.</string>
+    <string name="iptv_settings_modern_bar_fade">Плавно</string>
+    <string name="iptv_settings_modern_bar_panel">Панель</string>
+    <string name="iptv_settings_modern_bar_full">На всю ширину</string>
+    <string name="iptv_settings_modern_flags">Прапори країн у категоріях</string>
+    <string name="iptv_settings_modern_flags_summary">Показувати прапор перед кожною категорією каналів, де названо країну.</string>
+    <string name="iptv_settings_sports_only">Лише в Спортхабі</string>
+    <string name="iptv_settings_sports_only_value">Лише в Спортхабі: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Сховати ці канали з прямого ТБ. Спортхаб усе одно зможе їх знайти й увімкнути.</string>
 </resources>
