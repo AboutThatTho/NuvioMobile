@@ -98,13 +98,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.painter.Painter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.nuvio.tv.domain.model.ScoutTitle
 import com.nuvio.tv.ui.util.localizedGenreLabel
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
+/** Room for the first button's focus ring and growth inside the scrolling row. */
+private val ACTION_ROW_FOCUS_ROOM = 12.dp
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -125,6 +131,8 @@ fun HeroContentSection(
     onToggleMovieWatched: () -> Unit,
     ratingState: TrackingRatingState = TrackingRatingState(),
     onRateClick: () -> Unit = {},
+    /** The id the page was opened with, which Scout may have kept the rating under. */
+    openedWithId: String? = null,
     trailerAvailable: Boolean = false,
     onTrailerClick: () -> Unit = {},
     showRandomEpisodeButton: Boolean = false,
@@ -309,7 +317,12 @@ fun HeroContentSection(
                     }
                     com.nuvio.tv.mobile.MobileActionRow( // Play takes a whole line on a phone
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        // Scout's rating choices open in the row and can run past the screen's edge.
+                        tvModifier = Modifier
+                            .offset(x = -ACTION_ROW_FOCUS_ROOM)
+                            .horizontalScroll(rememberScrollState())
+                            .padding(horizontal = ACTION_ROW_FOCUS_ROOM)
                     ) {
                         PlayButton(
                             modifier = if (mobileHero) Modifier.fillMaxWidth() else Modifier,
@@ -390,6 +403,12 @@ fun HeroContentSection(
                                 onFocused = onHeroActionFocused
                             )
                         }
+
+                        ScoutDetailRating(
+                            title = ScoutTitle(meta.id, meta.apiType, meta.name, meta.poster),
+                            aliasId = openedWithId,
+                            onFocused = onHeroActionFocused
+                        )
 
                         if (trailerAvailable) {
                             ActionIconButtonPainter(

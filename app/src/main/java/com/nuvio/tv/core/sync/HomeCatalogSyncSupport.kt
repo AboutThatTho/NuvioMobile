@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.sync
 
 import com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+import com.nuvio.tv.core.catalog.BuiltInCatalogs
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.catalogTypeKey
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
@@ -46,13 +47,13 @@ internal fun List<String>.withLocalServerKeys(local: List<String>): List<String>
 /**
  * Home rows the Nuvio account never hears about, so they keep their place when the account's
  * row order comes in: media-server catalogs, (Live TV fork) Live TV and Sports rows, the launcher's
- * Apps row, and Continue Watching, nuTube's and Upcoming. A pull rebuilds the order, the off list
+ * Apps row, Scout's rows, and Continue Watching, nuTube's and Upcoming. A pull rebuilds the order, the off list
  * and the custom titles from what the server has, so these are carried over from the local copy (an
  * Apps row you turned off came back after every restart's pull).
  */
 internal fun isLocalOnlyHomeKey(key: String): Boolean =
     ServerCatalog.isServerKey(key) || com.nuvio.tv.livetv.home.isLiveHomeRowKey(key) ||
-        key == INSTALLED_APPS_CATALOG_KEY ||
+        key == INSTALLED_APPS_CATALOG_KEY || BuiltInCatalogs.isBuiltInKey(key) ||
         // Continue Watching, nuTube's and Upcoming, once placed in Home Screen Rows.
         com.nuvio.tv.ui.screens.home.isHomePlacedRowKey(key)
 

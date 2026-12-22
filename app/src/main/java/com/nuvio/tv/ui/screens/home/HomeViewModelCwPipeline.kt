@@ -111,7 +111,15 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 debug.markPhase("filter-snapshot")
                 val cycleStartMs = SystemClock.elapsedRealtime()
                 val useTrackingProvider = watchProgressRepository.hasActiveTrackingProgressProvider()
-                val items = snapshot.items
+                // Episodes last played in a Mix resume from the Mix page, not here.
+                val mixPlayed = runCatching { episodeShuffleStore.mixPlayed(pipelineProfileId) }.getOrDefault(emptySet())
+                val items = withoutMixPlays(snapshot.items, mixPlayed)
+                val seedsOutsideMixes = if (mixPlayed.isEmpty()) snapshot.nextUpSeeds else withoutMixPlaySeeds(
+                    snapshot.nextUpSeeds,
+                    mixPlayed,
+                    watchProgressRepository.watchedItems.first(),
+                    snapshot.nextUpFromFurthestEpisode
+                )
                 // A rewatch run the user is following decides where its series sits in Next Up, so
                 // a seed a run is newer than carries the run position instead of the old watch
                 // position. Everything downstream reads this list, which is why the runs are
@@ -119,7 +127,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 // the seed it is given, and with the run as the seed that is the next step of the
                 // run. A run whose series has no local seed at all is added as a seed, because with
                 // a provider owning the completed history there is nothing else to carry it.
-                val nextUpSeeds = applyRewatchRunPositions(snapshot.nextUpSeeds, snapshot.rewatchRuns)
+                val nextUpSeeds = applyRewatchRunPositions(seedsOutsideMixes, snapshot.rewatchRuns)
                 val daysCap = snapshot.daysCap
                 // Closing a run used to leave a dismissal under the card's content id. A new run of
                 // the same title opened on Simkl is a running run, so it outranks that dismissal.

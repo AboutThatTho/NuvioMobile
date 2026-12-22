@@ -24,6 +24,7 @@ class SettingsCatalogTest {
                 SettingsCategory.LAYOUT,
                 SettingsCategory.SIDE_MENU,
                 SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.SCOUT,
                 SettingsCategory.PLAYBACK,
                 SettingsCategory.CALENDAR,
                 SettingsCategory.LIVE_TV,

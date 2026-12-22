@@ -13,5 +13,6 @@ interface CalendarEntryPoint {
     fun sportsRepository(): com.nuvio.tv.livetv.sports.SportsRepository
     fun layoutPreferences(): com.nuvio.tv.data.local.LayoutPreferenceDataStore
     fun onDemandRepository(): com.nuvio.tv.livetv.ondemand.OnDemandRepository
+    fun scoutStore(): com.nuvio.tv.data.local.ScoutStore
     fun liveTvPlayback(): com.nuvio.tv.livetv.player.LiveTvPlaybackController
 }

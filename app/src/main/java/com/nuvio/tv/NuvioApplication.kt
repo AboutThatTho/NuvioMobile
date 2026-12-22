@@ -257,6 +257,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                     add(GifDecoder.Factory())
                 }
                 add(SvgDecoder.Factory())
+                add(com.nuvio.tv.core.image.ScoutMixArt.Factory())
                 add(
                     NetworkFetcher.Factory(
                         networkClient = { CollectionCoverNetworkClient(imageOkHttpClient.asNetworkClient()) },
