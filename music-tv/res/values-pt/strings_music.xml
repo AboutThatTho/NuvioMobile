@@ -601,4 +601,6 @@
     <string name="music_p2_playing_from_this_device">JOGANDO COM ESTE DISPOSITIVO</string>
     <string name="music_settings_applied">"Aplicado ao leitor de música."</string>
     <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
+    <string name="music_spotify_playlist_progress">"%1$s (%2$d de %3$d)…"</string>
+    <string name="music_spotify_track_progress">"%1$s: %2$d de %3$d…"</string>
 </resources>
