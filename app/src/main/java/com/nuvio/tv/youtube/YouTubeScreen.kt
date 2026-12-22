@@ -105,6 +105,8 @@ private val HEADER_LINE = 52.dp
 
 /** Space above the header. Kept small now that Search and the profile sit on the far right. */
 private val HEADER_TOP = 20.dp
+/** How far down a channel's picture reaches: past its header, fading out behind the first row's name. */
+private val CHANNEL_BACKDROP_HEIGHT = 340.dp
 
 /**
  * The YouTube page: its own section in the side menu, laid out like the YouTube app: feeds along
@@ -366,7 +368,12 @@ fun YouTubeScreen(
         }
     }
 
+    // Fork: a channel's page opens with its header showing, wherever the row it was opened from was.
+    LaunchedEffect(state.channel?.id) { if (state.channel != null) headerHidden = false }
     CompositionLocalProvider(LocalDensity provides contentDensity) {
+    Box(Modifier.fillMaxSize()) {
+    // Fork: a channel's picture, behind the whole top of its page (NuTubeChannelPage.kt).
+    if (state.channel != null) NuTubeChannelBackdrop(state, shown = !headerHidden, height = CHANNEL_BACKDROP_HEIGHT)
     Column(Modifier.fillMaxSize().padding(start = pageStartInset, end = pageEndInset, top = HEADER_TOP)) {
         // The header and tab strip share one collapsing band, so the cards get the full screen height while browsing.
         // It follows the row you're on (shown on the first), so going back up is one movement, not two.
@@ -702,10 +709,6 @@ fun YouTubeScreen(
                         }
                     )
                 }
-                // Fork: a channel's page has its header under the top line (NuTubeChannelPage.kt).
-                state.channel?.let { channel ->
-                    NuTubeChannelHeader(channel, state, viewModel, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) }
-                }
             }
         }
 
@@ -717,7 +720,11 @@ fun YouTubeScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 item {
-                    Text(stringResource(R.string.onetube_pinned), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.labelLarge)
+                    // Level with the pinned names, which sit above their tab's accent line.
+                    Text(
+                        stringResource(R.string.onetube_pinned), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(bottom = com.nuvio.tv.ui.components.NUVIO_SUB_TAB_TEXT_LIFT * 2)
+                    )
                 }
                 items(pinnedChannels, key = { "c:" + it.id }) { pin ->
                     TabChip(
@@ -727,7 +734,8 @@ fun YouTubeScreen(
                         upFocusRequester = if (!headerHidden) selectedTabFocus else null,
                         downFocusRequester = tabsDownFocus,
                         onDownKey = focusFeedFromTabs,
-                        onLongClick = { unpinChannel = pin }
+                        onLongClick = { unpinChannel = pin },
+                        sub = true
                     ) {
                         query = ""
                         collapseSearch()
@@ -741,7 +749,8 @@ fun YouTubeScreen(
                         focusRequester = if (pinnedChannels.isEmpty() && id == pinnedPlaylists.first().first) pinnedFocus else null,
                         upFocusRequester = if (!headerHidden) selectedTabFocus else null,
                         downFocusRequester = tabsDownFocus,
-                        onDownKey = focusFeedFromTabs
+                        onDownKey = focusFeedFromTabs,
+                        sub = true
                     ) {
                         query = ""
                         collapseSearch()
@@ -782,12 +791,17 @@ fun YouTubeScreen(
             // whichever tab happens to sit under the card by geometry. A channel or playlist
             // has no selected tab, so there is nothing to point at then.
             tabsFocus = if (!headerHidden && state.subTitle == null) (if (pinnedShown) pinnedFocus else selectedTabFocus)
-                else if (!headerHidden && state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
+                else if (state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
             firstCardFocus = firstCardFocus,
             feedScrollToTopTick = feedScrollToTopTick,
-            onFeedRowFocused = { row -> headerHidden = row > 0 }
+            onFeedRowFocused = { row -> headerHidden = row > 0 },
+            // Fork: a channel's header is the first thing in its list, so it scrolls with the rows.
+            header = state.channel?.let { channel ->
+                { NuTubeChannelHeader(channel, state, viewModel, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) } }
+            }
         )
     }
+    } // Box (channel backdrop)
     }
 
     cardMenu?.let { open ->

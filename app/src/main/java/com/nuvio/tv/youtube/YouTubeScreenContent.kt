@@ -49,6 +49,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -109,7 +110,13 @@ internal fun Content(
     firstCardFocus: FocusRequester? = null,
     feedScrollToTopTick: Int = 0,
     /** The row of cards the remote just moved to (in a grid, the line), so the header can hide below the first. */
-    onFeedRowFocused: (Int) -> Unit = {}
+    onFeedRowFocused: (Int) -> Unit = {},
+    /**
+     * Fork: a page header in the list, above the first row (a channel's, NuTubeChannelPage.kt): it scrolls with the
+     * rows, the page opens on [tabsFocus] (its first button), and while it or the first row has the focus the list
+     * stays at its top, so the whole header shows.
+     */
+    header: (@Composable () -> Unit)? = null
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     // Cards are the size of Home's wide cards (Settings > Layout poster size), rows and grids alike; a phone fits two.
@@ -125,6 +132,9 @@ internal fun Content(
     val firstRowWithVideo = state.rows.indexOfFirst { row -> row.items.any { it.kind == YtKind.VIDEO } }
     val restoredRow = state.rows.indexOfFirst { row -> row.items.any { it.kind == YtKind.VIDEO && it.videoId == restoreId } }
     val targetRow = if (restoredRow >= 0) restoredRow else firstRowWithVideo
+    // Fork: a page with a header opens on the header, unless coming back from one of its videos.
+    val headerFirst = header != null && restoredRow < 0
+    val headerRowFocused = remember { mutableStateOf(false) }
     val targetRowVideo = state.rows.getOrNull(targetRow)?.items?.let { items ->
         items.indexOfFirst { it.kind == YtKind.VIDEO && it.videoId == restoreId }.takeIf { it >= 0 }
             ?: items.indexOfFirst { it.kind == YtKind.VIDEO }
@@ -202,6 +212,8 @@ internal fun Content(
               object : BringIntoViewSpec {
                   override val scrollAnimationSpec = defaultBringIntoViewSpec.scrollAnimationSpec
                   override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                      // Fork: the header and first row show together; the effect below takes the list to its top.
+                      if (headerRowFocused.value) return 0f
                       val distance = offset - rowTopInsetPx
                       if (kotlin.math.abs(distance) < 1f) return 0f
                       if (distance < 0f && !rowsState.canScrollBackward) return 0f
@@ -214,6 +226,25 @@ internal fun Content(
           }
           LaunchedEffect(needsInitialFocus, targetRow) {
               if (needsInitialFocus && targetRow >= 0) rowsState.scrollToItem(targetRow)
+          }
+          // Fork: the page header's first button takes the focus when the page opens (see [header]).
+          // Once per page (a channel opened from Home finds Home's first focus already spent), and not over the
+          // focus the sidebar has.
+          val sidebarOpen = com.nuvio.tv.LocalSidebarExpanded.current
+          var headerFocusedFor by remember { mutableStateOf<String?>(null) }
+          val pageId = state.channel?.id
+          LaunchedEffect(headerFirst, pageId, state.rows.isNotEmpty(), sidebarOpen) {
+              if (!headerFirst || sidebarOpen || state.rows.isEmpty() || refocusKey != null || headerFocusedFor == pageId) return@LaunchedEffect
+              headerFocusedFor = pageId
+              rowsState.scrollToItem(0)
+              for (attempt in 0 until 20) {
+                  androidx.compose.runtime.withFrameNanos { }
+                  if (tabsFocus?.tryRequestFocus() == true) break
+              }
+              needsInitialFocus = false
+          }
+          LaunchedEffect(headerRowFocused.value) {
+              if (header != null && headerRowFocused.value && rowsState.canScrollBackward) rowsState.animateScrollToItem(0)
           }
           LaunchedEffect(feedScrollToTopTick) {
               if (feedScrollToTopTick > 0) {
@@ -268,7 +299,8 @@ internal fun Content(
                 LaunchedEffect(needsInitialFocus, targetRow, targetRowVideo) {
                     if (needsInitialFocus && rowIndex == targetRow && targetRowVideo >= 0) rowState.scrollToItem(targetRowVideo)
                 }
-                Column {
+                Column(if (header != null && rowIndex == 0) Modifier.onFocusChanged { headerRowFocused.value = it.hasFocus } else Modifier) {
+                    if (rowIndex == 0) header?.invoke()
                     if (row.title.isNotBlank()) {
                         Text(
                             nuTubeTitleCase(row.title),
@@ -287,7 +319,7 @@ internal fun Content(
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on

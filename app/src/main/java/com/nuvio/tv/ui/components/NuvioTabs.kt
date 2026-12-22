@@ -211,6 +211,9 @@ fun NuvioSubTab(text: String, selected: Boolean, onClick: () -> Unit, modifier: 
 private val SUB_TAB_LINE = 3.dp
 private val SUB_TAB_LINE_GAP = 3.dp
 
+/** How far a [NuvioSubTab]'s name sits above the tab's middle (the line under it): a label beside the tabs lines up. */
+val NUVIO_SUB_TAB_TEXT_LIFT = (SUB_TAB_LINE + SUB_TAB_LINE_GAP) / 2
+
 @OptIn(ExperimentalTvMaterial3Api::class)
 object NuvioTabDefaults {
     /**
