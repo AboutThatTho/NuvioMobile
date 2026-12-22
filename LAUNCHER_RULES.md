@@ -55,5 +55,12 @@ These are left out of every APK on purpose. The trims are in `app/launcher.gradl
 | Audio sync speech engine (sherpa-onnx, ONNX Runtime) | The AAR is dropped in `launcher.gradle`; `SherpaRuntime` downloads the libraries with the speech model | **If `sherpaOnnxVersion` changes:** update `SherpaRuntime` (version, offsets, sizes, SHA-256) and the vendored API in `com/k2fsa/sherpa/onnx` to match |
 | Usenet engine (`libnuvio_usenet.so`, about 9 MB) | Excluded in `launcher.gradle`, and its download/build tasks skipped, while `app/src/main/java/com/nuvio/tv/core/usenet` doesn't exist: nothing in the app starts it | Turns itself off when that package exists: check the feature works, then remove the exclude |
 | Library translations for languages the app has none of | `launcher.gradle` keeps `resourceConfigurations` to the app's own `values-xx` folders and English (worked out from the folders) | Nothing to do |
+| Translations inside `resources.arsc` (Android stores that file uncompressed) | `app/language-packs.gradle` moves every language but English into compressed files in `assets/lang`; `LanguagePacks` adds the chosen one at run time. Release APKs only | If the build step fails after an Android Gradle plugin update, fix its task name or output there. New code that sets a language uses `localizedContext`, not `createConfigurationContext` |
+| Unused strings | `android.r8.optimizedResourceShrinking` in `gradle.properties` | Nothing to do |
+| Cronet (`libcronet`), a second network stack nothing called | Removed from `mediaservicecore`; its engine file is marked removed in `engine-files.txt` | Remove the dependency again |
+| `libmediainfo.so`, a second copy of FFmpeg | Frame rates are read by `NativeThumbs.videoFacts`, with the FFmpeg that comes with mpv | Use `videoFacts` |
+| BouncyCastle's Picnic tables | Excluded in `launcher.gradle` | Nothing to do |
+
+Images are lossless WebP, not PNG, wherever that is smaller.
 
 Add new size trims to `launcher.gradle` and to the guard's pattern.
