@@ -5,7 +5,6 @@ package com.nuvio.tv.livetv.mui
 import com.nuvio.tv.livetv.ui.posterFor
 import com.nuvio.tv.livetv.ui.toggleReminder
 import com.nuvio.tv.livetv.ui.toggleSeries
-import com.nuvio.tv.livetv.ui.guideIsPartial
 import com.nuvio.tv.livetv.ui.isSeries
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isSeries
 import com.nuvio.tv.livetv.ui.canFixMatch
@@ -73,7 +72,6 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.FiberNew
 import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Tv
 import java.time.Instant
 import java.time.LocalDate
@@ -1013,8 +1011,7 @@ internal fun MuiGuide(
                         // Maybe a tap: go round once the key comes back up (see endTap).
                         val other = if (up) channels.lastIndex else 0
                         endTap = other.takeIf { it != from }
-                        // One channel has no other end: Up goes to the tabs.
-                        if (up && other == from) onUpToTabs()
+                        if (up && other == from) onUpToTabs()  // one channel has no other end
                     } else if (up) {
                         endTap = null
                         // Holding Up: stop on the first channel; held on there a moment more, up to the tabs.
