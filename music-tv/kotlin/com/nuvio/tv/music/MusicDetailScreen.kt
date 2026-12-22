@@ -6,21 +6,16 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,9 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.PlayArrow
@@ -41,16 +34,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -59,14 +48,14 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import kotlin.math.roundToInt
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 
@@ -122,7 +111,7 @@ internal fun MusicDetailScreen(
     val backFocus = remember { FocusRequester() }
     LaunchedEffect(state.browseId, state.loading) {
         if (!state.loading && state.songs.isNotEmpty()) {
-            runCatching { playFocus.requestFocus() }
+            playFocus.tryRequestFocus()
         } else {
             // The card that opened this page is gone: hold the remote on Back while it loads, or if it can't.
             backFocus.tryRequestFocus()
@@ -272,9 +261,6 @@ private fun MusicDetailHeader(
     onPlay: () -> Unit,
     onDownload: () -> Unit
 ) {
-    var backFocused by remember { mutableStateOf(false) }
-    var playFocused by remember { mutableStateOf(false) }
-    var downloadFocused by remember { mutableStateOf(false) }
     val animatedDownloadProgress by animateFloatAsState(
         targetValue = downloadProgress.coerceIn(0f, 1f),
         animationSpec = tween(360),
@@ -283,28 +269,7 @@ private fun MusicDetailHeader(
 
     Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(if (backFocused) Mui.Focus else MusicPalette.surfaceRaised)
-                    .border(
-                        2.dp,
-                        if (backFocused) Mui.accent else MusicPalette.border,
-                        RoundedCornerShape(50)
-                    )
-                    .focusRequester(backFocus)
-                    .onFocusChanged { backFocused = it.isFocused }
-                    .clickable(role = Role.Button, onClick = onBack),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.music_p2_back),
-                    tint = if (backFocused) Mui.Text else MusicPalette.text,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
+            MusicBackButton(onBack, Modifier.focusRequester(backFocus))
             Spacer(Modifier.size(14.dp))
             Text(
                 text = when (state.type) {
@@ -319,18 +284,18 @@ private fun MusicDetailHeader(
             )
         }
         Spacer(Modifier.height(18.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(30.dp)
-        ) {
+        val art = if (rememberIsPhoneDevice()) 150.dp else 236.dp
+        val cover: @Composable () -> Unit = {
             MusicArtwork(
                 url = state.thumbnailUrl,
-                modifier = Modifier.size(236.dp),
-                cornerRadius = if (state.type == BrowseType.ARTIST) 118.dp else 16.dp,
+                modifier = Modifier.size(art),
+                cornerRadius = if (state.type == BrowseType.ARTIST) art / 2 else 16.dp,
                 iconSize = 54.dp,
                 artworkPx = 1080
             )
-            Column(Modifier.weight(1f)) {
+        }
+        val words: @Composable (Modifier) -> Unit = { width ->
+            Column(width) {
                 Text(
                     text = state.title,
                     color = MusicPalette.text,
@@ -375,135 +340,49 @@ private fun MusicDetailHeader(
                     )
                 }
                 Spacer(Modifier.height(22.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(
-                        Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(
-                                if (playFocused) Mui.Focus else Mui.accent
-                            )
-                            .border(
-                                2.dp,
-                                if (playFocused) Mui.accent else Color.Transparent,
-                                RoundedCornerShape(50)
-                            )
-                            .focusRequester(playFocus)
-                            .onFocusChanged { playFocused = it.isFocused }
-                            .onPreviewKeyEvent { event ->
-                                if (event.type == KeyEventType.KeyDown &&
-                                    event.key == Key.DirectionDown
-                                ) {
-                                    runCatching { firstTrackFocus.requestFocus() }.isSuccess
-                                } else false
-                            }
-                            .clickable(role = Role.Button, onClick = onPlay)
-                            .padding(horizontal = 24.dp, vertical = 11.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            Icons.Default.PlayArrow,
-                            contentDescription = null,
-                            tint = if (playFocused) Mui.Text else Mui.onAccent,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.music_action_play),
-                            color = if (playFocused) Mui.Text else Mui.onAccent,
-                            fontSize = MusicType.Title,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Box(
-                        Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(
-                                when {
-                                    downloadFocused -> MusicPalette.surfaceFocused
-                                    allDownloaded -> MusicPalette.accentSoft
-                                    else -> MusicPalette.surfaceRaised
+                // Down goes to the first song, whichever button you are on.
+                val toSongs = Modifier.onPreviewKeyEvent { event ->
+                    event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && firstTrackFocus.tryRequestFocus()
+                }
+                MusicActions {
+                    MusicButton(
+                        icon = Icons.Default.PlayArrow,
+                        label = stringResource(R.string.music_action_play),
+                        modifier = Modifier.focusRequester(playFocus).then(toSongs),
+                        onClick = onPlay
+                    )
+                    MusicButton(
+                        icon = if (allDownloaded) Icons.Default.DownloadDone else Icons.Default.Download,
+                        label = when {
+                            allDownloaded -> stringResource(R.string.music_p2_downloaded)
+                            downloadActive -> {
+                                val percent = (downloadProgress * 100).roundToInt()
+                                if (percent > 0) {
+                                    stringResource(R.string.music_dl_downloading_pct, percent)
+                                } else {
+                                    stringResource(R.string.music_p2_preparing)
                                 }
-                            )
-                            .border(
-                                2.dp,
-                                when {
-                                    downloadFocused -> Mui.accent
-                                    allDownloaded -> MusicPalette.accent.copy(alpha = 0.55f)
-                                    else -> MusicPalette.border
-                                },
-                                RoundedCornerShape(50)
-                            )
-                            .onFocusChanged { downloadFocused = it.isFocused }
-                            .onPreviewKeyEvent { event ->
-                                if (event.type == KeyEventType.KeyDown &&
-                                    event.key == Key.DirectionDown
-                                ) {
-                                    runCatching { firstTrackFocus.requestFocus() }.isSuccess
-                                } else false
                             }
-                            .clickable(role = Role.Button, onClick = onDownload)
-                    ) {
-                        if (downloadActive || allDownloaded) {
-                            Box(Modifier.matchParentSize().clip(RoundedCornerShape(50))) {
-                                Box(
-                                    Modifier
-                                        .fillMaxHeight()
-                                        .fillMaxWidth(animatedDownloadProgress)
-                                        .background(
-                                            when {
-                                                allDownloaded ->
-                                                    MusicPalette.accent.copy(alpha = 0.30f)
-                                                downloadFocused ->
-                                                    MusicPalette.accent.copy(alpha = 0.55f)
-                                                else ->
-                                                    MusicPalette.accent.copy(alpha = 0.35f)
-                                            }
-                                        )
-                                )
-                            }
-                        }
-                        Row(
-                            Modifier.padding(horizontal = 22.dp, vertical = 11.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                if (allDownloaded) Icons.Default.DownloadDone
-                                else Icons.Default.Download,
-                                contentDescription = null,
-                                tint = when {
-                                    downloadFocused -> Mui.Text
-                                    allDownloaded -> MusicPalette.accent
-                                    else -> MusicPalette.text
-                                },
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Text(
-                                text = when {
-                                    allDownloaded -> stringResource(R.string.music_p2_downloaded)
-                                    downloadActive -> {
-                                        val percent = (downloadProgress * 100).roundToInt()
-                                        if (percent > 0) {
-                                            stringResource(R.string.music_dl_downloading_pct, percent)
-                                        } else {
-                                            stringResource(R.string.music_p2_preparing)
-                                        }
-                                    }
-                                    downloadedCount > 0 -> stringResource(R.string.music_p2_download_rest)
-                                    else -> stringResource(R.string.music_p2_download_all)
-                                },
-                                color = when {
-                                    downloadFocused -> Mui.Text
-                                    allDownloaded -> MusicPalette.accent
-                                    else -> MusicPalette.text
-                                },
-                                fontSize = MusicType.Title,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
+                            downloadedCount > 0 -> stringResource(R.string.music_p2_download_rest)
+                            else -> stringResource(R.string.music_p2_download_all)
+                        },
+                        modifier = toSongs,
+                        active = allDownloaded,
+                        progress = if (downloadActive) animatedDownloadProgress else null,
+                        onClick = onDownload
+                    )
                 }
             }
+        }
+        if (rememberIsMobileView()) Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            cover()
+            words(Modifier.fillMaxWidth())
+        } else Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(30.dp)
+        ) {
+            cover()
+            words(Modifier.weight(1f))
         }
         Spacer(Modifier.height(16.dp))
     }

@@ -7,4 +7,8 @@ music source, Spotify playlist import and Gemini picks are gone. It is a port of
 - Code: `music-tv/` (its own source folder, built into the app). Keep it close to upstream's, so later releases port easily.
 - The app's side: `app/src/main/java/com/nuvio/tv/mediaextras/` (one session per profile, own files, WebDAV, Navidrome,
   songs on the shared Downloads page).
-- Its long-press menus and confirmations are Nuvio's (`docs/THEME.md`), not upstream's: keep that when porting.
+- Its look is Nuvio's (`docs/THEME.md`), not upstream's: keep that when porting. Buttons, filters, player buttons,
+  highlights, page headers and panels all come from `MusicControls.kt`; colours from `MusicPalette` (`MusicLook.kt`),
+  text sizes from `MusicType`. Menus and pop-ups are `MuiMenu` / `NuvioDialog`. No page draws its own button.
+- Phones: every page works by touch, upright and sideways (`MusicPageHeader`, `MusicPair`, `MusicTextAndActions` and
+  `NowPlayingHalves` stack there). A new hold-OK menu needs `mobileHold` beside its key handler.

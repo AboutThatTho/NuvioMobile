@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 55 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 57 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -36,6 +36,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvGuideEpgPanel.kt`
   - `LiveTvGuideGrid.kt` ×2
   - `LiveTvGuideLogoPanel.kt`
+  - `LiveTvGuidePhoneList.kt`
   - `LiveTvGuideScreen.kt` ×7
   - `LiveTvLoadingHost.kt` ×3
   - `LiveTvOverlayMode.kt` ×5
@@ -81,10 +82,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubePlayerPanel.kt`
   - `YouTubeSponsorBlock.kt`
   - `YouTubeUpNext.kt`
+- `music/`
+  - `MusicControls.kt`
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 299 in 170 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 175 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -123,6 +126,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlaylistDownloadActions.kt`
   - `PlaylistDownloadFolderPicker.kt`
   - `PlaylistDownloadsScreen.kt` ×5
+  - `VodFindCopy.kt`
   - `VodSortPicker.kt`
 - `livetv/record/`
   - `ManualRecordingDialog.kt` ×4
@@ -287,6 +291,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `updater/ui/`
   - `LauncherUpdateBanner.kt`
   - `UpdateDialogs.kt` ×3
+- `music/`
+  - `MusicNowPlayingScreen.kt`
+  - `MusicPhoneLinkPanel.kt`
+  - `MusicSettingsScreen.kt`
+  - `MusicVideoPlayerScreen.kt`
 
 ## Menu rows
 
@@ -351,7 +360,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 12 in 9 files.
+`NuvioTab`, `NuvioTabSurface`. 13 in 10 files.
 
 - `livetv/calendar/`
   - `CalendarParts.kt` ×3
@@ -369,12 +378,15 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvSettingsParts.kt`
 - `youtube/`
   - `YouTubeScreenChips.kt`
+- `music/`
+  - `MusicScreen.kt`
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 207 in 87 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 213 in 91 files.
 
 - `livetv/ondemand/`
+  - `ManageVodGroupsPanel.kt`
   - `OnDemandHomeScreen.kt` ×4
   - `OnDemandSeeAll.kt`
 - `livetv/sports/`
@@ -480,13 +492,19 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `StreamScreenList.kt`
 - `youtube/`
   - `YouTubePlayerPanel.kt`
+- `music/`
+  - `MusicComponents.kt`
+  - `MusicControls.kt` ×3
+  - `MusicSearchScreen.kt`
 
 ## Control edges
 
-Light edge of a small control at rest (`skinControlBorder`). 1 in 1 files.
+Light edge of a small control at rest (`skinControlBorder`). 4 in 2 files.
 
 - `ui/components/`
   - `NuvioTabs.kt`
+- `music/`
+  - `MusicControls.kt` ×3
 
 ## Side menu
 
@@ -511,7 +529,7 @@ Rows, rail and chips of the settings screens. 19 in 6 files.
 
 ## Page paint
 
-What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 22 in 19 files.
+What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackground`). 30 in 27 files.
 
 - `livetv/calendar/`
   - `MuiCalendar.kt`
@@ -546,10 +564,19 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
   - `Color.kt`
 - `youtube/`
   - `ShortsPlayer.kt`
+- `music/`
+  - `MusicAccountScreen.kt`
+  - `MusicIntegrationsScreen.kt`
+  - `MusicNavidromeScreen.kt`
+  - `MusicNowPlayingScreen.kt`
+  - `MusicPartyScreen.kt`
+  - `MusicScreen.kt`
+  - `MusicSourcesScreen.kt`
+  - `MusicWebDavScreen.kt`
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 24 in 16 files.
+Other values of the theme (`NuvioTheme.skin`). 25 in 17 files.
 
 - `./`
   - `MainActivity.kt`
@@ -572,6 +599,8 @@ Other values of the theme (`NuvioTheme.skin`). 24 in 16 files.
 - `ui/screens/settings/`
   - `SettingsDesignSystem.kt` ×3
   - `ThemePickerSettings.kt`
+- `music/`
+  - `MusicControls.kt`
 
 ## Not themed, on purpose
 
@@ -581,6 +610,8 @@ Windows that keep one look in every theme.
 |---|---|
 | `cameras/CameraView.kt` | A full-screen video. |
 | `livetv/ui/RemoteButtonTester.kt` | A full black page to read key codes on. |
+| `mobile/MobileTouchDialog.kt` | The window itself; what it holds is drawn where it is called. |
+| `music/MusicScreen.kt` | Whole pages of Music (Now Playing, Party, a video), painted like the page itself. |
 | `ui/components/Synopsis.kt` | A full page of text over the title's own artwork. |
 | `ui/screens/detail/EpisodeOptionsOverlay.kt` | A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme. |
 | `ui/screens/detail/SharedTrailerOverlay.kt` | A full-screen video. |

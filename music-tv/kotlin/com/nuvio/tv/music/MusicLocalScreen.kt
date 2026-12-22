@@ -6,18 +6,11 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
 
-import android.Manifest
-import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -43,30 +36,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.MultiFormatWriter
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
@@ -112,37 +98,34 @@ internal fun MusicLocalScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item(key = "local-header") {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 26.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.music_p2_local_music),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
-                        fontSize = MusicType.Display,
-                        lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.spokenHeading()
-                    )
-                    Spacer(Modifier.height(5.dp))
-                    Text(
-                        text = stringResource(R.string.music_dl_local_subtitle),
-                        color = MusicPalette.textSecondary,
-                        fontSize = MusicType.Body
-                    )
-                }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    LocalActionButton(
+            MusicTextAndActions(
+                modifier = Modifier.padding(horizontal = 26.dp),
+                text = { width ->
+                    Column(width) {
+                        Text(
+                            text = stringResource(R.string.music_p2_local_music),
+                            color = MusicPalette.text,
+                            fontFamily = MusicDisplay,
+                            fontSize = MusicType.Display,
+                            lineHeight = MusicType.HeadingLine,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.spokenHeading()
+                        )
+                        Spacer(Modifier.height(5.dp))
+                        Text(
+                            text = stringResource(R.string.music_dl_local_subtitle),
+                            color = MusicPalette.textSecondary,
+                            fontSize = MusicType.Body
+                        )
+                    }
+                },
+                actions = {
+                    MusicButton(
                         icon = Icons.Default.Usb,
                         label = stringResource(R.string.media_personal_library),
                         onClick = onPersonalLibrary
                     )
-                    LocalActionButton(
+                    MusicButton(
                         icon = Icons.Default.Refresh,
                         label = if (scanning) stringResource(R.string.music_p2_scanning) else stringResource(R.string.music_p2_scan),
                         enabled = !scanning,
@@ -155,7 +138,7 @@ internal fun MusicLocalScreen(
                             }
                         }
                     )
-                    LocalActionButton(
+                    MusicButton(
                         icon = if (share.running) Icons.Default.Close else Icons.Default.Share,
                         label = if (share.running) stringResource(R.string.music_p2_stop) else stringResource(R.string.music_p2_share),
                         enabled = share.running || (hasPermission && tracks.isNotEmpty()),
@@ -169,7 +152,7 @@ internal fun MusicLocalScreen(
                             }
                         }
                     )
-                    LocalActionButton(
+                    MusicButton(
                         icon = Icons.Default.CloudUpload,
                         label = when {
                             drive.busy -> stringResource(R.string.music_p2_working)
@@ -189,7 +172,7 @@ internal fun MusicLocalScreen(
                         }
                     )
                 }
-            }
+            )
         }
 
         if (share.running || share.error != null) {
@@ -325,50 +308,50 @@ private fun LocalSharePanel(
     onStart: () -> Unit,
     onStop: () -> Unit
 ) {
-    val qrBitmap = rememberQrBitmap(share.url)
+    val qrBitmap = rememberMusicQr(share.url)
 
     Column(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 26.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(MusicPalette.surface)
+            .musicPanel(14.dp)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.music_p2_transfer_to_a_computer),
-                    color = MusicPalette.text,
-                    fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                Text(
-                    text = stringResource(R.string.music_p2_open_the_address_in_a),
-                    color = MusicPalette.textSecondary,
-                    fontSize = MusicType.Body
-                )
+        MusicTextAndActions(
+            text = { width ->
+                Column(width) {
+                    Text(
+                        text = stringResource(R.string.music_p2_transfer_to_a_computer),
+                        color = MusicPalette.text,
+                        fontSize = MusicType.Large,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
+                    )
+                    Text(
+                        text = stringResource(R.string.music_p2_open_the_address_in_a),
+                        color = MusicPalette.textSecondary,
+                        fontSize = MusicType.Body
+                    )
+                }
+            },
+            actions = {
+                if (share.running) {
+                    MusicButton(
+                        icon = Icons.Default.Close,
+                        label = stringResource(R.string.music_p2_stop_sharing),
+                        onClick = onStop
+                    )
+                } else {
+                    MusicButton(
+                        icon = Icons.Default.Share,
+                        label = stringResource(R.string.music_p2_share_over_network),
+                        enabled = hasPermission && trackCount > 0,
+                        onClick = onStart
+                    )
+                }
             }
-            if (share.running) {
-                LocalActionButton(
-                    icon = Icons.Default.Close,
-                    label = stringResource(R.string.music_p2_stop_sharing),
-                    onClick = onStop
-                )
-            } else {
-                LocalActionButton(
-                    icon = Icons.Default.Share,
-                    label = stringResource(R.string.music_p2_share_over_network),
-                    enabled = hasPermission && trackCount > 0,
-                    onClick = onStart
-                )
-            }
-        }
+        )
 
         if (share.running) {
             Row(
@@ -378,7 +361,7 @@ private fun LocalSharePanel(
             ) {
                 if (qrBitmap != null) {
                     Image(
-                        bitmap = qrBitmap.asImageBitmap(),
+                        bitmap = qrBitmap,
                         contentDescription = stringResource(R.string.music_p2_share_page_qr_code),
                         modifier = Modifier
                             .size(160.dp)
@@ -436,59 +419,59 @@ private fun LocalDrivePanel(
     onUpload: () -> Unit,
     onDisconnect: () -> Unit
 ) {
-    val signInQr = rememberQrBitmap(state.signIn?.qrUrl)
+    val signInQr = rememberMusicQr(state.signIn?.qrUrl)
     Column(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 26.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(MusicPalette.surface)
+            .musicPanel(14.dp)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.music_p2_copy_to_google_drive),
-                    color = MusicPalette.text,
-                    fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                Text(
-                    text = stringResource(R.string.music_p2_uploads_local_tracks_to_a),
-                    color = MusicPalette.textSecondary,
-                    fontSize = MusicType.Body
-                )
+        MusicTextAndActions(
+            text = { width ->
+                Column(width) {
+                    Text(
+                        text = stringResource(R.string.music_p2_copy_to_google_drive),
+                        color = MusicPalette.text,
+                        fontSize = MusicType.Large,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.spokenHeading()
+                    )
+                    Text(
+                        text = stringResource(R.string.music_p2_uploads_local_tracks_to_a),
+                        color = MusicPalette.textSecondary,
+                        fontSize = MusicType.Body
+                    )
+                }
+            },
+            actions = {
+                when {
+                    state.busy -> {
+                        CircularProgressIndicator(
+                            color = MusicPalette.accent,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    state.connected -> {
+                        MusicButton(
+                            icon = Icons.Default.CloudUpload,
+                            label = stringResource(R.string.music_p2_upload_local_music),
+                            enabled = trackCount > 0,
+                            onClick = onUpload
+                        )
+                    }
+                    else -> {
+                        MusicButton(
+                            icon = Icons.Default.CloudUpload,
+                            label = stringResource(R.string.music_p2_connect_google_drive),
+                            onClick = onConnect
+                        )
+                    }
+                }
             }
-            when {
-                state.busy -> {
-                    CircularProgressIndicator(
-                        color = MusicPalette.accent,
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-                state.connected -> {
-                    LocalActionButton(
-                        icon = Icons.Default.CloudUpload,
-                        label = stringResource(R.string.music_p2_upload_local_music),
-                        enabled = trackCount > 0,
-                        onClick = onUpload
-                    )
-                }
-                else -> {
-                    LocalActionButton(
-                        icon = Icons.Default.CloudUpload,
-                        label = stringResource(R.string.music_p2_connect_google_drive),
-                        onClick = onConnect
-                    )
-                }
-            }
-        }
+        )
 
         state.signIn?.let { prompt ->
             Row(
@@ -496,9 +479,9 @@ private fun LocalDrivePanel(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(18.dp)
             ) {
-                if (signInQr != null) {
+                if (signInQr != null && !rememberIsMobileView()) {
                     Image(
-                        bitmap = signInQr.asImageBitmap(),
+                        bitmap = signInQr,
                         contentDescription = stringResource(R.string.music_p2_google_sign_in_qr_code),
                         modifier = Modifier
                             .size(140.dp)
@@ -523,7 +506,7 @@ private fun LocalDrivePanel(
                         fontSize = MusicType.Small
                     )
                 }
-                LocalActionButton(
+                MusicButton(
                     icon = Icons.Default.Close,
                     label = stringResource(R.string.music_p2_cancel),
                     onClick = onCancel
@@ -532,38 +515,39 @@ private fun LocalDrivePanel(
         }
 
         if (state.connected) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = state.email?.let { stringResource(R.string.music_p2_connected_as, it) }
-                            ?: stringResource(R.string.music_p2_google_drive_connected),
-                        color = MusicPalette.textSecondary,
-                        fontSize = MusicType.Body
-                    )
-                    if (state.busy) {
+            MusicTextAndActions(
+                text = { width ->
+                    Column(width) {
                         Text(
-                            text = stringResource(R.string.music_local_uploading, state.uploaded, state.total),
-                            color = MusicPalette.text,
+                            text = state.email?.let { stringResource(R.string.music_p2_connected_as, it) }
+                                ?: stringResource(R.string.music_p2_google_drive_connected),
+                            color = MusicPalette.textSecondary,
                             fontSize = MusicType.Body
                         )
+                        if (state.busy) {
+                            Text(
+                                text = stringResource(R.string.music_local_uploading, state.uploaded, state.total),
+                                color = MusicPalette.text,
+                                fontSize = MusicType.Body
+                            )
+                        }
+                        state.folderUrl?.let { url ->
+                            Text(
+                                text = stringResource(R.string.music_local_drive_folder, url),
+                                color = MusicPalette.textMuted,
+                                fontSize = MusicType.Small
+                            )
+                        }
                     }
-                    state.folderUrl?.let { url ->
-                        Text(
-                            text = stringResource(R.string.music_local_drive_folder, url),
-                            color = MusicPalette.textMuted,
-                            fontSize = MusicType.Small
-                        )
-                    }
+                },
+                actions = {
+                    MusicButton(
+                        icon = Icons.Default.Logout,
+                        label = stringResource(R.string.music_p2_disconnect),
+                        onClick = onDisconnect
+                    )
                 }
-                LocalActionButton(
-                    icon = Icons.Default.Logout,
-                    label = stringResource(R.string.music_p2_disconnect),
-                    onClick = onDisconnect
-                )
-            }
+            )
         }
 
         state.message?.let { message ->
@@ -576,68 +560,7 @@ private fun LocalDrivePanel(
     }
 }
 
-@Composable
-private fun rememberQrBitmap(content: String?): Bitmap? = remember(content) {
-    content?.let { value ->
-        runCatching {
-            val matrix = MultiFormatWriter().encode(value, BarcodeFormat.QR_CODE, 320, 320)
-            val width = matrix.width
-            val height = matrix.height
-            val pixels = IntArray(width * height) { index ->
-                if (matrix.get(index % width, index / width)) {
-                    0xFF000000.toInt()
-                } else {
-                    0xFFFFFFFF.toInt()
-                }
-            }
-            Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
-        }.getOrNull()
-    }
-}
 
-@Composable
-private fun LocalActionButton(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    label: String,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    onClick: () -> Unit
-) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier
-            .clip(RoundedCornerShape(50))
-            .background(
-                when {
-                    focused && enabled -> MusicPalette.surfaceFocused
-                    else -> MusicPalette.surfaceRaised
-                }
-            )
-            .border(
-                2.dp,
-                if (focused && enabled) Mui.accent else MusicPalette.border,
-                RoundedCornerShape(50)
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = if (focused && enabled) Mui.Text else MusicPalette.text,
-            modifier = Modifier.size(18.dp)
-        )
-        Text(
-            text = label,
-            color = if (focused && enabled) Mui.Text else MusicPalette.text,
-            fontSize = MusicType.Body,
-            fontWeight = FontWeight.SemiBold
-        )
-    }
-}
 
 @Composable
 private fun LocalNotice(
@@ -648,12 +571,10 @@ private fun LocalNotice(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var focused by remember { mutableStateOf(false) }
     Column(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(MusicPalette.surface)
+            .musicPanel(14.dp)
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -679,25 +600,6 @@ private fun LocalNotice(
             color = MusicPalette.textSecondary,
             fontSize = MusicType.Body
         )
-        Row(
-            Modifier
-                .clip(RoundedCornerShape(50))
-                .background(if (focused) Mui.Focus else MusicPalette.accent)
-                .border(
-                    2.dp,
-                    if (focused) Mui.accent else Color.Transparent,
-                    RoundedCornerShape(50)
-                )
-                .onFocusChanged { focused = it.isFocused }
-                .clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = 18.dp, vertical = 9.dp)
-        ) {
-            Text(
-                text = actionLabel,
-                color = if (focused) Mui.Text else Mui.onAccent,
-                fontSize = MusicType.Body,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
+        MusicButton(label = actionLabel, onClick = onClick)
     }
 }
