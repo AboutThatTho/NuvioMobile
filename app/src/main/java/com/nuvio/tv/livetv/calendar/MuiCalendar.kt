@@ -64,6 +64,7 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiFocusBox
+import com.nuvio.tv.livetv.mui.MuiGlowRoom
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
@@ -164,7 +165,7 @@ internal fun MuiCalendarChrome(
             tabs.forEach { t ->
                 MuiPill(
                     text = t.label, selected = t.selected, height = 32.dp, requester = t.requester,
-                    off = Mui.Raised, onClick = t.onClick,
+                    onClick = t.onClick,
                 )
             }
             Spacer(Modifier.weight(1f))
@@ -459,7 +460,7 @@ private fun MuiCalCard(
 ) {
     val shape = RoundedCornerShape(12.dp)
     MuiFocusBox(
-        modifier, shape = shape, scale = 1f, glow = true,
+        modifier, shape = shape, scale = 1f, card = true,
         onFocusChange = { if (it) onFocused() }, onClick = onOpen, onLong = onLong,
     ) { focused ->
         Column(
@@ -609,7 +610,9 @@ internal fun MuiAgenda(
                 MuiCalRail(earlier, all.filter { it.day.isBefore(today.minusDays(6)) }),
             )
         } else {
-            val all = entries.distinctBy { it.key }.sortedBy { whenOf(it) }
+            // A game that is over is under Recently aired only, never "Up next".
+            val over = recent.filter { it.kind == CalendarKind.GAME && !it.live }.mapTo(HashSet()) { it.key }
+            val all = entries.distinctBy { it.key }.filter { it.key !in over }.sortedBy { whenOf(it) }
             listOf(
                 MuiCalRail(comingUp, all.filter { !it.day.isAfter(today.plusDays(6)) }),
                 MuiCalRail(later, all.filter { it.day.isAfter(today.plusDays(6)) }),
@@ -652,7 +655,7 @@ internal fun MuiAgenda(
                 item(key = "rail|" + rail.label) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         MuiText(rail.label, size = 16, strong = true, modifier = Modifier.padding(start = 2.dp))
-                        MuiRowScroll(0.dp) {
+                        MuiRowScroll(MuiGlowRoom) {
                             LazyRow(
                                 Modifier.fillMaxWidth().muiGlowRoom().keepFocusIn(right = true),
                                 state = rowStates[r],
@@ -666,7 +669,7 @@ internal fun MuiAgenda(
                                         pill = listOfNotNull(muiDayShort(context, e.day, today), muiAirTime(e, use24h)).joinToString(" · ").uppercase(),
                                         pillOn = !newestFirst && r == 0 && i == 0,
                                         now = now,
-                                        modifier = (if (home) Modifier.focusRequester(firstFocus).homeMark() else Modifier).cardFocus(e.key).width(226.dp),
+                                        modifier = (if (home) Modifier.focusRequester(firstFocus).homeMark() else Modifier).cardFocus(e.key).width(com.nuvio.tv.livetv.mui.CARD_W),
                                         logoWidth = 140.dp, titleSize = 14,
                                         onFocused = { shownKey = e.key },
                                         onOpen = { onOpen(e) }, onLong = { onOptions(e) },
