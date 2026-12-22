@@ -43,6 +43,7 @@ ON_PURPOSE = {
     "ui/components/Synopsis.kt": "A full page of text over the title's own artwork.",
     "ui/screens/detail/EpisodeOptionsOverlay.kt": "A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme.",
     "ui/screens/detail/SharedTrailerOverlay.kt": "A full-screen video.",
+    "ui/screens/profile/ProfileSelectionPin.kt": "A full page in the profile's own colours.",
     "ui/screens/settings/SettingsLockGate.kt": "The PIN page, full screen.",
     "youtube/ShortsPlayer.kt": "A full-screen video.",
 }
