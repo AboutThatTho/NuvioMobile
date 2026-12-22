@@ -201,7 +201,6 @@ internal object SharingCatalog {
         SharingField("profile:layout_settings","modern_hero_full_screen_backdrop","Full-screen hero background (Modern layout)",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","next_up_from_furthest_episode","Next Up from furthest episode watched",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","prefer_external_meta_addon_detail","Prefer addon details over built-in",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
-        SharingField("profile:layout_settings","random_episode_enabled","Random episode button",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","search_discover_enabled","Discover in Search",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","show_full_release_date","Show full release date",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","show_unaired_next_up","Show unaired episodes in Next Up",SharingCategory.HOME,"Home & detail pages",true,false,null,emptyList(),false,"layout_settings","b",false),

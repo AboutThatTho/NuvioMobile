@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Phông nền Khu vực Nổi bật toàn màn hình (bố cục Hiện đại)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Tiếp theo từ tập xa nhất đã xem</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Ưu tiên chi tiết tiện ích hơn tích hợp sẵn</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Nút tập ngẫu nhiên</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Khám phá trong Tìm kiếm</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Hiển thị tập chưa phát trong Tiếp theo</string>

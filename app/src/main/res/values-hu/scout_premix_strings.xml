@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Mixek</string>
     <string name="scout_premix_kind">Kész mix</string>
-    <string name="scout_premix_pick">Válassz egy kész mixet</string>
     <string name="scout_premix_own">Saját mix készítése</string>
     <string name="scout_premix_save">Mentés a mixeimbe</string>
     <string name="scout_premix_saved">Elmentve a mixeimbe</string>
     <string name="scout_premix_adjust">Mix finomhangolása</string>
     <string name="scout_premix_and_more">%1$s és még sok más</string>
-    <string name="scout_premix_desc">%1$s és még sok más, neked válogatva. Egy véletlenszerű epizód indul, utána egy másik.</string>
     <string name="scout_premix_desc_occasion">%1$s és más sorozatok epizódjai, véletlen sorrendben.</string>
-    <string name="scout_premix_meta_weekly">Minden hétfőn friss • Kihagyja a már végignézett sorozatokat</string>
-    <string name="scout_premix_meta_in_season">Most aktuális • Egy sorozatból legfeljebb 4 epizód</string>
-    <string name="scout_premix_meta_any_time">Az év bármely szakában • Egy sorozatból legfeljebb 4 epizód</string>
+    <string name="scout_premix_meta_weekly">Minden hétfőn friss</string>
     <string name="scout_premix_in_season">Most aktuális</string>
     <string name="scout_premix_best_in">Legjobb ekkor: %1$s</string>
     <string name="scout_premix_more">További mixek</string>

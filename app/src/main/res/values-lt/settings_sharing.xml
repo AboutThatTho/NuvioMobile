@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Viso ekrano pagrindinis fonas (modernus išdėstymas)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">„Toliau“ nuo tolimiausios žiūrėtos serijos</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Teikti pirmenybę priedų informacijai, o ne įtaisytajai</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Atsitiktinės serijos mygtukas</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">„Atrasti“ paieškoje</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Rodyti dar nerodytas serijas skiltyje „Toliau“</string>

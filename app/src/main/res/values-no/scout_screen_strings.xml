@@ -110,7 +110,6 @@
     <string name="scout_who_you">Du</string>
     <string name="scout_family_suitable">Passer for alle</string>
     <string name="scout_for_you">For deg</string>
-    <string name="scout_details">Detaljer</string>
     <string name="scout_taste_titles">Titler</string>
     <string name="scout_taste_shaping_short">Dette former forslagene dine</string>
     <string name="scout_mixes_coming_up">Kommer nå</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Krig</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">«Oppdagelse»-ikon</string>
-    <string name="scout_licence_icon_body">Fra Material Design Icons, Apache-lisens 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar: vinnere</string>
     <string name="scout_award_oscar_nominees">Oscar: nominerte</string>
     <string name="scout_award_lion">Gullløven</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s: på kino siden %2$s.</string>
     <string name="scout_country_why_made_series">En serie fra dette landet (%1$s), blant de mest populære akkurat nå.</string>
     <string name="scout_country_why_made_film">En film fra dette landet (%1$s), blant de mest populære akkurat nå.</string>
-    <string name="scout_country_since">Siden %1$s</string>
     <string name="scout_country_setting">Vis landet mitt i «Oppdagelse»</string>
     <string name="scout_country_setting_sub">En topp 10 å strømme, hva som går på kino og hva som lages i landet Android TV-en din er satt til</string>
     <string name="licenses_attributions_justwatch_body">Data om strømmetilgjengelighet fra JustWatch.</string>

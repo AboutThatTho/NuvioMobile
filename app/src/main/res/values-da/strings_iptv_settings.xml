@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"Slet den gemte opsætning?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"Den gemte kopi slettes, og dette TV stopper med at synkronisere. Dette TV beholder sin egen opsætning.\"</string>
     <string name="iptv_settings_back_up_now">\"Sikkerhedskopier nu?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopien i dit Google Drev erstattes med Live TV-opsætningen på dette TV.\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopien i dit Google Drev erstattes med Nuvio-opsætningen på dette TV.\"</string>
     <string name="iptv_settings_back_up">\"Sikkerhedskopier\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Afbryd forbindelsen til Google Drev?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"Dette TV stopper med at synkronisere. Din sikkerhedskopi bliver i dit Google Drev.\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive-synkronisering skal sættes op af den, der bygger denne app.\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"Dine playlister, guider, favoritter, skjulte kanaler og Live TV-indstillinger gemmes i din egen Google Drive i en privat appmappe, kun denne app kan se. Intet gemmes andre steder.\"</string>
     <string name="iptv_settings_connect_google_drive">\"Forbind Google Drive\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Holder din Live TV-opsætning ens på hvert tv med din egen Google Drive. Log ind med en kode på din telefon.\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Holder din Nuvio-opsætning ens på hvert tv med din egen Google Drive. Log ind med en kode på din telefon.\"</string>
     <string name="iptv_settings_account_2">\"Konto\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google-kontoen, din Live TV-opsætning gemmes på\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google-kontoen, din Nuvio-opsætning gemmes på\"</string>
     <string name="iptv_settings_connected">\"Forbundet\"</string>
     <string name="iptv_settings_sync_automatically">\"Synkronisér automatisk\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"Sikkerhedskopiér ændringer, og hent ændringer foretaget på dine andre tv-enheder\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Stop synkronisering på dette tv (din sikkerhedskopi bliver i Drive)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Log ind på Nuvio for at bruge den\"</string>
     <string name="iptv_settings_setup_sync">\"Opsætningssynkronisering\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Log ind på din Nuvio-konto (Indstillinger → Konto), og din Live TV-opsætning følger dig til hvert tv, du logger ind på. Intet andet at sætte op.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Log ind på din Nuvio-konto (Indstillinger → Konto), og din Nuvio-opsætning følger dig til hvert tv, du logger ind på. Intet andet at sætte op.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Dine playlister (inklusive deres logins), guider, favoritter, Sports- og Calendar-valg og Live TV-indstillinger gemmes og holdes ens på hver enhed, du logger ind på. Når den er til, vælger du, hvad der inkluderes.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Gem dette tvs opsætning og hold hver enhed ens\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Importér fra Google Drive\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Indtast kun værdier fra din udbyder\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Tilføjer udbyderens livekanaler til tv-guiden\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Tilføjer udbyderens film og serier til On Demand og til Nuvios streamliste\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Dette tvs Live TV-opsætning (playlister, guider, favoritter og indstillinger) erstattes med kopien i din Google Drive.\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Dette tvs Nuvio-opsætning (playlister, guider, favoritter og indstillinger) erstattes med kopien i din Google Drive.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nTjekker, hvornår den blev gemt…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"for mindre end en time siden\"</string>
     <string name="iptv_settings_this_tv">\"dette tv\"</string>

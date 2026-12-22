@@ -283,7 +283,6 @@ internal object SharingStrings {
         "profile:layout_settings/modern_hero_full_screen_backdrop" to R.string.sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop,
         "profile:layout_settings/next_up_from_furthest_episode" to R.string.sharing_f_profile_layout_settings_next_up_from_furthest_episode,
         "profile:layout_settings/prefer_external_meta_addon_detail" to R.string.sharing_f_profile_layout_settings_prefer_external_meta_addon_detail,
-        "profile:layout_settings/random_episode_enabled" to R.string.sharing_f_profile_layout_settings_random_episode_enabled,
         "profile:layout_settings/search_discover_enabled" to R.string.sharing_f_profile_layout_settings_search_discover_enabled,
         "profile:layout_settings/show_full_release_date" to R.string.sharing_f_profile_layout_settings_show_full_release_date,
         "profile:layout_settings/show_unaired_next_up" to R.string.sharing_f_profile_layout_settings_show_unaired_next_up,

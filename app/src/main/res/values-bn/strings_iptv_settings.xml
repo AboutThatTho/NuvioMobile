@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"সেভ করা সেটআপ মুছে ফেলবেন?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"সেভ করা কপিটি মুছে ফেলা হয় এবং এই টিভি সিঙ্ক করা বন্ধ করে দেয়। এই টিভি নিজের সেটআপ রেখে দেয়।\"</string>
     <string name="iptv_settings_back_up_now">\"এখনই ব্যাকআপ করবেন?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"আপনার Google Drive-এর কপিটি এই টিভির Live TV সেটআপ দিয়ে বদলে দেওয়া হয়।\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"আপনার Google Drive-এর কপিটি এই টিভির Nuvio সেটআপ দিয়ে বদলে দেওয়া হয়।\"</string>
     <string name="iptv_settings_back_up">\"ব্যাকআপ করুন\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Google Drive বিচ্ছিন্ন করবেন?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"এই টিভি সিঙ্ক করা বন্ধ করে দেয়। আপনার ব্যাকআপ আপনার Google Drive-এই থেকে যায়।\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive সিঙ্ক এই অ্যাপটি যিনি বিল্ড করেন তাঁকে সেট আপ করতে হবে।\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"আপনার প্লেলিস্ট, গাইড, প্রিয়, লুকানো চ্যানেল এবং Live TV সেটিংস আপনার নিজের Google Drive-এ সেভ হয়, একটি প্রাইভেট অ্যাপ ফোল্ডারে যা শুধু এই অ্যাপই দেখতে পারে। অন্য কোথাও কিছু স্টোর হয় না।\"</string>
     <string name="iptv_settings_connect_google_drive">\"Google Drive কানেক্ট করুন\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"আপনার নিজের Google Drive ব্যবহার করে প্রতিটি টিভিতে আপনার Live TV সেটআপ একই রাখে। আপনার ফোনে একটি কোড দিয়ে সাইন ইন করুন।\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"আপনার নিজের Google Drive ব্যবহার করে প্রতিটি টিভিতে আপনার Nuvio সেটআপ একই রাখে। আপনার ফোনে একটি কোড দিয়ে সাইন ইন করুন।\"</string>
     <string name="iptv_settings_account_2">\"অ্যাকাউন্ট\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"যে Google অ্যাকাউন্টে আপনার Live TV সেটআপ সেভ হয়\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"যে Google অ্যাকাউন্টে আপনার Nuvio সেটআপ সেভ হয়\"</string>
     <string name="iptv_settings_connected">\"সংযুক্ত\"</string>
     <string name="iptv_settings_sync_automatically">\"অটোমেটিকভাবে সিঙ্ক করুন\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"পরিবর্তন ব্যাক আপ করুন, এবং আপনার অন্য টিভিতে করা পরিবর্তন নিন\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"এই টিভিতে সিঙ্ক বন্ধ করুন (আপনার ব্যাকআপ Drive-এ থাকে)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"এটি ব্যবহার করতে Nuvio-তে সাইন ইন করুন\"</string>
     <string name="iptv_settings_setup_sync">\"সেটআপ সিঙ্ক\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"আপনার Nuvio অ্যাকাউন্টে সাইন ইন করুন (সেটিংস → অ্যাকাউন্ট) এবং আপনার Live TV সেটআপ আপনি যে প্রতিটি টিভিতে সাইন ইন করেন সেখানে আপনার সঙ্গে যায়। আর কিছু সেট আপ করতে হবে না।\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"আপনার Nuvio অ্যাকাউন্টে সাইন ইন করুন (সেটিংস → অ্যাকাউন্ট) এবং আপনার Nuvio সেটআপ আপনি যে প্রতিটি টিভিতে সাইন ইন করেন সেখানে আপনার সঙ্গে যায়। আর কিছু সেট আপ করতে হবে না।\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"আপনার প্লেলিস্ট (সেগুলোর লগিনসহ), গাইড, প্রিয়, স্পোর্টস ও ক্যালেন্ডারের পছন্দ এবং Live TV সেটিংস সেভ হয় এবং আপনি যে প্রতিটি ডিভাইসে সাইন ইন করেন সেখানে একই রাখা হয়। একবার চালু হলে, কী অন্তর্ভুক্ত হবে তা আপনি বেছে নেন।\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"এই টিভির সেটআপ সেভ করুন এবং প্রতিটি ডিভাইস একই রাখুন\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Google Drive থেকে ইমপোর্ট করুন\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"শুধু আপনার প্রোভাইডারের দেওয়া মান লিখুন\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"প্রোভাইডারের লাইভ চ্যানেল টিভি গাইডে যোগ করে\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"প্রোভাইডারের মুভি ও সিরিজ On Demand-এ এবং Nuvio-র স্ট্রিম তালিকায় যোগ করে\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"এই টিভির Live TV সেটআপ (প্লেলিস্ট, গাইড, প্রিয় এবং সেটিংস) আপনার Google Drive-এর কপি দিয়ে বদলানো হয়।\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"এই টিভির Nuvio সেটআপ (প্লেলিস্ট, গাইড, প্রিয় এবং সেটিংস) আপনার Google Drive-এর কপি দিয়ে বদলানো হয়।\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nকখন সেভ হয়েছে তা চেক করা হচ্ছে…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"এক ঘণ্টার কম আগে\"</string>
     <string name="iptv_settings_this_tv">\"এই টিভি\"</string>

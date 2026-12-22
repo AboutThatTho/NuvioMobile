@@ -324,7 +324,7 @@ internal fun PlaylistDownloadsScreen(
                         { entry: VodDownload ->
                             val id = entry.channelId
                             if (id != null) {
-                                m.openChannel = id to entry.channel
+                                com.nuvio.tv.youtube.NuTubeLinks.pending.value = com.nuvio.tv.youtube.NuTubeLinks.Link.Channel(id, entry.channel)
                                 m.openVideos()
                             }
                         }

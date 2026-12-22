@@ -3300,25 +3300,10 @@
     <string name="usenet_fallback_description">אם זרם Usenet נכשל, ינוסו מקורות Usenet הבאים עד מגבלת הניסיונות שהוגדרה. זרמי טורנט וזרמים אחרים אינם מתחלפים אוטומטית.</string>
 
     <string name="random_episode_title">ערבוב</string>
-    <string name="layout_random_episode_sub">ערבוב פרקים מכל סדרה. כיבוי האפשרות לא מאפשר ערבוב.</string>
-    <string name="random_episode_unwatched">פרקים שלא נצפו</string>
-    <string name="random_episode_include_watched">כל הפרקים</string>
-    <string name="random_episode_empty_subtitle">אין פרקים זמינים לערבוב.</string>
-    <string name="random_episode_caught_up">כל הפרקים כבר נצפו. ניתן לבחור באפשרות \"כל הפרקים\" כדי לצפות שוב.</string>
-    <string name="random_episode_loading">טוען פרקים…</string>
-    <string name="shuffle_starting">מתחיל ערבוב…</string>
-    <string name="shuffle_choose_episodes">בחירת הפרקים לערבוב.</string>
-    <string name="shuffle_preview_title">הפרק שלך</string>
-    <string name="shuffle_play_episode">הפעלת פרק</string>
-    <string name="shuffle_again">ערבוב מחדש</string>
-    <string name="shuffle_only_episode">זהו הפרק היחיד שתואם את הבחירה שלך.</string>
-    <string name="shuffle_artwork_hidden">התמונה הוסתרה כדי למנוע ספוילרים</string>
     <string name="shuffle_stop">עצירת ערבוב</string>
     <string name="shuffle_enabled_all">ערבוב פעיל · כל הפרקים</string>
     <string name="shuffle_enabled_unwatched">ערבוב פעיל · פרקים שלא נצפו</string>
     <string name="shuffle_disabled">ערבוב כבוי</string>
-    <string name="shuffle_save_failed">לא ניתן היה לעדכן את הערבוב. כדאי לנסות שוב.</string>
-    <string name="shuffle_change_selection">בחירת פרקים</string>
     <string name="shuffle_badge">ערבוב פרקים פעיל</string>
 
     <!-- Subtitle AutoSync -->

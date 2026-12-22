@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">全画面ヒーロー背景（モダンビュー）</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">最も進んだエピソードから「次のエピソード」を表示</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">内蔵よりもアドオンの詳細を優先</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">ランダムエピソードボタン</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">検索にディスカバーを表示</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">「次のエピソード」に未放送エピソードを表示</string>

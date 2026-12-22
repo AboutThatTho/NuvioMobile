@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"Ištrinti išsaugotą sąranką?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"Išsaugota kopija ištrinama ir šis televizorius nustoja sinchronizuotis. Šis televizorius išlaiko savo sąranką.\"</string>
     <string name="iptv_settings_back_up_now">\"Sukurti atsarginę kopiją dabar?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopija jūsų „Google“ diske pakeičiama šio televizoriaus Live TV sąranka.\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopija jūsų „Google“ diske pakeičiama šio televizoriaus Nuvio sąranka.\"</string>
     <string name="iptv_settings_back_up">\"Sukurti atsarginę kopiją\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Atjungti „Google“ diską?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"Šis televizorius nustoja sinchronizuotis. Jūsų atsarginė kopija lieka „Google“ diske.\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive sinchronizavimą turi nustatyti programos kūrėjas.\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"Jūsų grojaraščiai, gidai, mėgstami, paslėpti kanalai ir Live TV nustatymai saugomi jūsų Google Drive, privačiame programos aplanke, kurį mato tik ši programa. Niekas nesaugoma kitur.\"</string>
     <string name="iptv_settings_connect_google_drive">\"Prijungti Google Drive\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Išlaiko jūsų Live TV nustatymus tuos pačius kiekviename TV, naudojant jūsų Google Drive. Prisijunkite kodu telefone.\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Išlaiko jūsų Nuvio nustatymus tuos pačius kiekviename TV, naudojant jūsų Google Drive. Prisijunkite kodu telefone.\"</string>
     <string name="iptv_settings_account_2">\"Paskyra\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google paskyra, kurioje saugomi jūsų Live TV nustatymai\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google paskyra, kurioje saugomi jūsų Nuvio nustatymai\"</string>
     <string name="iptv_settings_connected">\"Prijungta\"</string>
     <string name="iptv_settings_sync_automatically">\"Sinchronizuoti automatiškai\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"Išsaugoti pakeitimus ir gauti pakeitimus, atliktus kituose jūsų TV\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Sustabdyti sinchronizavimą šiame TV (atsarginė kopija lieka Drive)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Prisijunkite prie Nuvio, kad naudotumėte\"</string>
     <string name="iptv_settings_setup_sync">\"Nustatymų sinchronizavimas\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prisijunkite prie savo Nuvio paskyros (Nustatymai → Paskyra) ir jūsų Live TV nustatymai keliaus į kiekvieną TV, kuriame prisijungsite. Daugiau nieko nustatyti nereikia.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prisijunkite prie savo Nuvio paskyros (Nustatymai → Paskyra) ir jūsų Nuvio nustatymai keliaus į kiekvieną TV, kuriame prisijungsite. Daugiau nieko nustatyti nereikia.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Jūsų grojaraščiai (įskaitant prisijungimus), gidai, mėgstami, Sports ir Calendar pasirinkimai bei Live TV nustatymai saugomi ir išlaikomi tie patys kiekviename įrenginyje, kuriame prisijungiate. Įjungę pasirinksite, kas įtraukta.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Išsaugokite šio TV nustatymus ir išlaikykite visus įrenginius vienodus\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Importuoti iš Google Drive\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Įveskite tik tiekėjo pateiktas reikšmes\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Prideda tiekėjo tiesioginius kanalus į TV gidą\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Prideda tiekėjo filmus ir serialus į On Demand ir Nuvio srautų sąrašą\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Šio TV Live TV nustatymai (grojaraščiai, gidai, mėgstami ir nustatymai) pakeičiami kopija jūsų Google Drive.\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Šio TV Nuvio nustatymai (grojaraščiai, gidai, mėgstami ir nustatymai) pakeičiami kopija jūsų Google Drive.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nTikrinama, kada išsaugota…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"mažiau nei prieš valandą\"</string>
     <string name="iptv_settings_this_tv">\"šis TV\"</string>

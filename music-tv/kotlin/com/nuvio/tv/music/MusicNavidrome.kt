@@ -218,6 +218,14 @@ class MusicNavidromeStore internal constructor(private val library: MusicRuntime
         }
     }
 
+    fun song(id: String): Result<Song> {
+        val config = _config.value
+        if (!config.configured) return Result.failure(IllegalStateException("Navidrome isn't connected."))
+        return request(config, "getSong", mapOf("id" to id)).mapCatching { root ->
+            org.json.JSONArray(listOfNotNull(root.optJSONObject("song"))).toSongs(config).first()
+        }
+    }
+
     fun scrobble(song: Song, submission: Boolean = true): Result<Unit> {
         val config = _config.value
         if (!config.configured) return Result.success(Unit)

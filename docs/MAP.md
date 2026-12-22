@@ -119,7 +119,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
 - `LauncherSetupCommands.kt`: SetupCommand, SetupSection, LauncherSetupCommands
-- `LauncherSetupPage.kt`: LauncherSetupPage, started, done
+- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, timer, done
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
@@ -210,7 +210,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ScoutProfileFiles.kt`: ScoutProfileFiles, scoutDeleteProfileFiles(), ScoutProfileFilesModule
 - `ScoutReadyMixBuilder.kt`: SCOUT_READY_SHOWS, SCOUT_READY_FEWEST, SCOUT_READY_TOO_FEW, SCOUT_READY_RULES, SCOUT_OCCASION_FEWEST, ScoutWidened, ScoutMixPreview, ScoutOccasionEpisode, suitsFamily(), scoutOccasionChoice(), +5
 - `ScoutReadyMixes.kt`: ScoutReadyTab, ScoutOccasion, scoutEaster(), ScoutReadyMix, ScoutReadyMixes, scoutReadyFresh(), scoutReadyWeekSeed()
-- `ScoutRegion.kt`: scoutBoxRegion(), scoutRegion(), scoutRegionName(), scoutCertification()
+- `ScoutRegion.kt`: scoutBoxRegion(), scoutRegion(), scoutRegionName(), scoutCertification(), scoutCountryChoices()
 - `ScoutSlices.kt`: ScoutSliceGroup, ScoutAwardTab, ScoutAwardChoice, ScoutAwardTabTitles, ScoutAwardLists, ScoutAwardTitles, SCOUT_PINNED_ART, SCOUT_AWARD_MIN_TITLES, SCOUT_LUNAR_NEW_YEAR, scoutLunarNewYear(), +11
 - `ScoutTaste.kt`: SCOUT_TASTE_TITLES, SCOUT_FACTS_VERSION, SCOUT_TASTE_MIN_TITLES, SCOUT_FAILED_RETRY_MS, SCOUT_FACTS_MAX_AGE_MS, ScoutTastePerson, ScoutTasteTitle, ScoutKeyword, ScoutTasteBar, ScoutTasteSummary, +11
 
@@ -291,9 +291,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/domain/model
 
+- `AppSkin.kt`: AppSkin
 - `ListedTitles.kt`: ListedTitles, listedTitles()
 - `Scout.kt`: ScoutFeature, ScoutRating, ScoutTitle, ScoutRatingEntry, limitImported(), SCOUT_IMPORTED_SEEDS, SCOUT_IMPORTED_TASTE_TITLES, SCOUT_IMPORTED_WEIGHT, ScoutSettings, ScoutProfile, +6
-- `ScoutMix.kt`: ScoutMixes, ScoutMixShow, ScoutMix, ScoutMixEpisodes, keptTo(), ScoutMixPick, pickScoutMixEpisode(), ScoutMixNameWords, suggestScoutMixName(), needsLogoLookup(), +8
+- `ScoutMix.kt`: ScoutMixes, ScoutMixShow, ScoutMix, ScoutMixEpisodes, movieMixEpisodes(), keptTo(), ScoutMixPick, pickScoutMixEpisode(), ScoutMixNameWords, suggestScoutMixName(), +9
 - `ScoutPicks.kt`: SCOUT_POOL_SIZE, SCOUT_MAX_SEEDS, SCOUT_MAX_NEGATIVE_SEEDS, SCOUT_MIN_SEEDS, SCOUT_REFRESH_MS, SCOUT_MIN_REBUILD_GAP_MS, SCOUT_POOL_VERSION, ScoutPick, ScoutBecause, ScoutPool, +11
 
 ## tv/launcher
@@ -301,7 +302,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppIconSplash.kt`: AppIconSplash
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
-- `LauncherNavEffects.kt`: LauncherNavEffects()
+- `LauncherNavEffects.kt`: LauncherNavEffects(), openMenuPage()
 - `LauncherNuvioFixes.kt`: rememberMusicActive()
 - `LauncherSectionBack.kt`: LauncherSectionBack()
 - `LauncherSidebarAppMenu.kt`: LauncherSidebarAppMenuRequest, LauncherSidebarAppMenu()
@@ -511,14 +512,16 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
-- `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo()
+- `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
-- `LauncherSidebarProfile.kt`: LauncherRailProfileAvatar(), LauncherPillProfileAvatar()
+- `LauncherSidebarProfile.kt`: LauncherPillProfileAvatar()
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NuvioTabDefaults
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
+- `SkinFrost.kt`: Frost, rememberFrost()
+- `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), skinControlBorder(), skinFocusFill(), skinControlRing(), skinNavFill(), skinNavContent()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
 
 ## tv/ui/components/posteroptions
@@ -588,7 +591,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
-- `HeroLanding.kt`: HeroPeek, LocalHeroPeek, HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
+- `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
 - `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons()
 - `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
@@ -755,20 +758,20 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/scout
 
-- `ScoutAddToMix.kt`: ScoutAddToMixViewModel, scoutMixPreview(), HideDialogWindowWhile(), ScoutAddToMixLine(), ScoutMixNameDialog()
-- `ScoutCountryPage.kt`: COUNTRY_PREFIX, ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutHeroKind(), ScoutCountryRows(), ScoutCountryFirstFocus()
-- `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroLogo(), scoutMetaLine(), scoutReasonLine()
+- `ScoutAddToMix.kt`: ScoutAddToMixViewModel, scoutMixPreview(), HideDialogWindowWhile(), ScoutAddToMixLine(), ScoutAddToMixDialog(), ScoutMixNameDialog()
+- `ScoutCountryPage.kt`: COUNTRY_PREFIX, ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutCountryTabs(), scoutCountryTabKey(), ScoutCountryTiles(), ScoutCountryDialog(), +1
+- `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroActions(), ScoutCircleIcon(), ScoutHeroKind(), SCOUT_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +4
 - `ScoutMixNavViewModel.kt`: ScoutMixNavViewModel
 - `ScoutMixOwnScreen.kt`: ScoutMixOwnState, ScoutMixOwnViewModel, scoutFamilyRecipe(), ScoutMixOwnScreen()
 - `ScoutMixScreen.kt`: ScoutMixScreen()
 - `ScoutMixViewModel.kt`: comingWithout(), mixQueueTiles(), ScoutMixUiState, ScoutMixViewModel
 - `ScoutNavViewModel.kt`: ScoutNavViewModel
-- `ScoutPageParts.kt`: SCOUT_BACKDROP_WIDTH, SCOUT_TILE_IMAGE_WIDTH, ScoutBackdrop(), ScoutWord(), ScoutTabItem, ScoutTabs(), showWhole(), ScoutWideTile(), ScoutOptionRow()
+- `ScoutPageParts.kt`: SCOUT_BACKDROP_WIDTH, SCOUT_TILE_IMAGE_WIDTH, ScoutBackdrop(), ScoutWord(), scoutCentredStyle(), scoutCardColors(), scoutCardBorder(), ScoutCircle(), ScoutTabItem, ScoutTabs(), +5
 - `ScoutPickerScreen.kt`: ScoutPickerScreen()
 - `ScoutPickerViewModel.kt`: ScoutPickerTile, ScoutPickerState, ScoutPickerViewModel
 - `ScoutPicksScreens.kt`: SCOUT_QUICK_START_COUNT, ScoutQuickState, ScoutQuickStartViewModel, ScoutQuickStartGate(), ScoutQuickStartScreen(), ScoutWordsState, ScoutWordsViewModel, ScoutWordsScreen()
-- `ScoutReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, ScoutReadyTileState, ScoutReadyState, ScoutReadyMixesViewModel, scoutDistinctArt(), scoutDistinctNames(), readyMixName(), ScoutReadyHero(), ScoutReadyRows(), +1
-- `ScoutScreen.kt`: ScoutLineHeight, ScoutFocusRoom, scoutReadingStyle(), scoutPanel(), ScoutScreen(), toPreview(), ScoutPageTitle(), scoutRowBounds(), ScoutQuestion(), ScoutChip()
+- `ScoutReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, ScoutReadyTileState, ScoutReadyState, ScoutReadyMixesViewModel, scoutDistinctArt(), scoutDistinctNames(), readyMixName(), ScoutReadyHero(), scoutReadyTabKey(), +3
+- `ScoutScreen.kt`: ScoutFocusRoom, scoutReadingStyle(), scoutPanel(), ScoutScreen(), ScoutTopRow(), toPreview(), ScoutPageTitle(), scoutRowBounds(), scoutRowExit(), ScoutQuestion(), +1
 - `ScoutScreenDialogs.kt`: ScoutWhoLabel, scoutWhoLabel(), ScoutLengthDialog(), ScoutWhoDialog()
 - `ScoutTasteScreen.kt`: SCOUT_ROW_TITLES, SCOUT_ROW_DIRECTORS, SCOUT_ROW_ACTORS, ScoutTasteHero(), ScoutTasteBottom(), ScoutTasteDialogs()
 - `ScoutTasteViewModel.kt`: TasteRowChoice, TasteRowSaver, saveTasteRow(), ScoutShapingTitle, scoutShapingTitles(), ScoutTasteState, ScoutTasteViewModel
@@ -814,24 +817,24 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
-- `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
+- `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `ScoutSettingsContent.kt`: ScoutSettingsContent(), ScoutThumbsPage()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
+- `ThemePickerSettings.kt`: SkinPickerGroup(), SettingsOptionCard()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
-- `YouTubeTabOrderEditor.kt`: TabOrderEditor()
 
 ## tv/ui/screens/setup
 
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
-- `PreflightChecklist.kt`: PreflightChecklist()
+- `PreflightChecklist.kt`: PreflightChecklist(), DrawnCheck()
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
@@ -855,6 +858,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/theme
 
 - `NuvioButtonColors.kt`: NuvioButtonColors
+- `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, NuvioSkin, NuvioSkins
 
 ## tv/ui/util
 
@@ -905,7 +909,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeTabHide.kt`: hideTabFromStrip()
 - `YouTubeTabMenu.kt`: YouTubeTabMenu(), youTubeTabCarried()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
-- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), open(), openChannel(), openSubscribedChannel(), +7
+- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), openChannel(), +8
 - `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), resolveBlocking(), downloadChoices(), lookup(), lookupById()
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
 - `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +16
@@ -1061,10 +1065,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NavSessionViewModelStoreTest.kt`: NavSessionViewModelStoreTest
 
-## app/src/test/java/com/nuvio/tv/ui/scout
-
-- `ScoutMenuIconTest.kt`: ScoutMenuIconTest
-
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
@@ -1102,6 +1102,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/scout/ask
 
 - `AskFocusTest.kt`: AskFocusTest
+
+## app/src/test/java/com/nuvio/tv/ui/theme
+
+- `NuvioSkinTest.kt`: NuvioSkinTest
 
 ## app/src/test/java/com/nuvio/tv/updater
 
@@ -1379,8 +1383,20 @@ shared helpers: `docs/HELPERS.md`.
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +3
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
+
+## tv/cameras
+
+- `CameraPhoneServer.kt`: CameraPhoneServer, checkHomeAssistant()
+- `CameraPlayer.kt`: CameraPlayer
+- `CameraView.kt`: CameraView, rememberCameraPlayer(), CameraPicture(), CameraFullScreen()
+- `Cameras.kt`: Camera, HomeAssistantLogin, Cameras, cameraFrom(), lightLink()
+- `CamerasPanel.kt`: CamerasPanel()
+- `HomeAssistantCameras.kt`: HomeAssistantCameras
+- `OnvifCameras.kt`: OnvifCameras
 
 ## tv/core/auth
 
@@ -1440,6 +1456,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/deeplink
 
+- `AreaLink.kt`: AreaLink
 - `DeepLinkHandler.kt`: DeepLinkHandler, DeepLinkInstallResult
 - `DeepLinkParser.kt`: DeepLinkParser
 
@@ -1788,7 +1805,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsDataStore.kt`: DebridSettingsDataStore
 - `DebugSettingsDataStore.kt`: debugDataStore, DebugSettingsDataStore
 - `DeviceLocalPlayerPreferences.kt`: DeviceLocalPlayerPreferences
-- `EpisodeShuffleStore.kt`: EpisodeShuffleProfile, EpisodeShuffleStore, mixPlayKey(), readShuffleSettings()
+- `EpisodeShuffleStore.kt`: EpisodeShuffleProfile, EpisodeShuffleStore, mixPlayKey()
 - `ExperienceModeDataStore.kt`: ExperienceModeDataStore
 - `ImagePerformancePreferences.kt`: ImagePerformancePreferences
 - `LayoutPreferenceDataStore.kt`: LayoutPreferenceDataStore, legacySearchDiscoverEnabledKey, discoverLocationKey, lastNonOffDiscoverLocationKey
@@ -2176,6 +2193,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
+- `AreaLinks.kt`: AreaLinks
 
 ## tv/livetv/branding
 
@@ -2620,7 +2638,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CloudPreferencePatch.kt`: CloudPreferencePatch
 - `CloudSpotTags.kt`: CloudSpotTags
-- `CloudSyncHost.kt`: CloudSyncEntryPoint, CloudSyncHost()
+- `CloudSyncHost.kt`: CloudSyncEntryPoint, CloudSyncHost(), rememberCloudSync(), CloudSyncQuestion()
 - `DeviceSettingsBackup.kt`: DeviceSettingsBackup
 - `DriveBackupRead.kt`: DriveBackupRead
 - `GuideBadgeSync.kt`: GuideBadgeSync
@@ -2687,7 +2705,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlayerPanel.kt`: PanelMode, PanelControl, PanelTimeline, BarPart, panelControls(), glassColor(), guideInfoGlass(), GLASS_SHAPE, glass(), LiveTvPlayerPanel(), +7
 - `LiveTvPlayerScreen.kt`: aspectModeOf(), LiveTvPlayerScreen()
 - `LiveTvPlayerView.kt`: LiveTvPlayerView
-- `LiveTvSearch.kt`: LiveSearchHit, LiveTvSearchResults, rememberLiveTvSearchResults(), LiveTvSearchRow(), LiveTvSearchPreview(), LiveTvSearchBridge, SearchScope, SEARCH_SECTIONS, parseSearchOrder(), rememberSearchScope()
+- `LiveTvSearch.kt`: LiveSearchHit, LiveTvSearchResults, channelNamed(), rememberLiveTvSearchResults(), LiveTvSearchRow(), LiveTvSearchPreview(), LiveTvSearchBridge, SearchScope, only(), onMenu(), +3
 - `LiveTvSettingsViewModel.kt`: LiveTvSettingsViewModel, RowGroupOption, buildRowGroupOptions()
 - `LiveTvViewModel.kt`: LiveMenuStyle, LiveTvAppOpens, LiveTvSession, LiveTvUiState, LiveTvViewModel, ROW_LIST_MAX, CONTINUE_MS, ZONE_WAIT_MS, zoneWarned, toMeta(), +1
 - `LoadReportDialog.kt`: LoadReportDialog()
@@ -2790,7 +2808,6 @@ shared helpers: `docs/HELPERS.md`.
 - `Shimmer.kt`: shimmer()
 - `SidebarNavigation.kt`: SidebarItem, SidebarNavigation()
 - `Skeletons.kt`: StreamsSkeletonList(), StreamCardSkeleton(), MetaDetailsSkeleton(), SkeletonBar(), SkeletonPill(), SkeletonShimmer, rememberSkeletonShimmer(), shimmerBackground(), rememberShimmerBrush()
-- `SkinFrost.kt`: Frost, rememberFrost()
 - `SourceStatusFilterChip.kt`: SourceChipStatus, SourceChipItem, SourceStatusFilterChip()
 - `StartupLoadingPolicy.kt`: StartupDestination, startupDestinationForRoute(), shouldShowStartupSplash(), shouldShowHomeStartupLoader()
 - `StartupLoadingState.kt`: StartupLoadingState, LocalStartupLoadingState, LocalStartupSplashEnabled
@@ -2915,8 +2932,6 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeDownloadChooser.kt`: EpisodeDownloadChooser()
 - `EpisodeOptionsOverlay.kt`: EpisodeOptionsOverlay(), episodeStepForKey(), adjacentEpisode(), shouldShowEpisodeOverlayBackdrop(), shouldBlurEpisodeOverlayBackdrop(), episodeOverlayBackdropUrl(), episodeOverlayBackdropDecodeSize(), episodeOverlayBackdropMemoryCacheKey(), episodeOverlayBackdropRequest(), upgradeTmdbImageUrl()
 - `EpisodeRatingsSection.kt`: EpisodeRatingsSection()
-- `EpisodeShuffleDialog.kt`: EpisodeShuffleDialog()
-- `EpisodeShufflePreview.kt`: EpisodeShufflePreview()
 - `EpisodeWatchedProjection.kt`: resolveEpisodeWatchedState()
 - `EpisodesSection.kt`: EPISODE_SCROLL_REPEAT_THROTTLE_MS, EPISODE_OVERLAY_PREFETCH_DELAY_MS, SEASON_POSTER_ASPECT, EpisodesRow()
 - `FocusRestoreUtils.kt`: requestFocusAfterFrames()
@@ -2952,8 +2967,10 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeEpisodeShuffle.kt`: HomeShuffleRefresh, createShuffleHomeState(), applyHomeShuffle()
 - `HomeLibraryPremieres.kt`: libraryPremiereCards(), withPremiereEnrichment(), LibraryPremiereOverlay, nextLibraryPremiereChangeMs(), applyLibraryPremieres(), normalizePremiereName(), libraryPremiereCardsFlow(), observeLibraryPremiereRefresh(), refreshLibraryPremieresIfStale()
 - `HomeOpeningCatalogCache.kt`: HomeOpeningCatalogCache
+- `HomeQuickTiles.kt`: HomeQuickTile, HomeQuickTiles, rememberHomeQuickTiles()
 - `HomeScreen.kt`: LocalHomeContinueWatchingDownload, HomeScreen()
 - `HomeScreenFocusState.kt`: HomeScreenFocusState
+- `HomeTopBarOrder.kt`: HomeProfile, LocalHomeProfile, HomeTopBarItem, HomeTopBarOrder, rememberHomeTopBarOrder()
 - `HomeUiState.kt`: HomeUiState, ContinueWatchingItem, shuffleFocusKey, opensDetails(), NextUpInfo, HomeRow, GridItem, HomeEvent, canMarkWatched(), toCompletedProgress(), +1
 - `HomeViewModel.kt`: HomeViewModel
 - `HomeViewModelCatalogPipeline.kt`: OpeningCatalogLoad, observeCollectionsPipeline(), observeLiveRowsPipeline(), loadHomeCatalogOrderPreferencePipeline(), loadFollowAddonsOrderPipeline(), loadDisabledHomeCatalogPreferencePipeline(), loadCustomCatalogTitlesPipeline(), observeTmdbSettingsPipeline(), observeInstalledAddonsPipeline(), loadAllCatalogsPipeline(), +8
@@ -3241,6 +3258,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/search
 
+- `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
 - `SearchEvent.kt`: SearchEvent
 - `SearchScreen.kt`: SearchScreen()
 - `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), SearchUiState
@@ -3294,6 +3312,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `OrderEditor.kt`
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
@@ -3358,6 +3377,10 @@ shared helpers: `docs/HELPERS.md`.
 - `VpnOpenedFile.kt`: VpnOpenedFile
 - `VpnSettingsContent.kt`: VpnSettingsContent()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
+
+## tv/ui/screens/setup
+
+- `SetupSyncPage.kt`: SetupSyncPage()
 
 ## tv/ui/screens/stream
 
@@ -3427,6 +3450,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
+- `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeSearch.java`
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()

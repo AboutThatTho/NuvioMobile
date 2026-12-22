@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">全屏焦点区块背景（现代布局）</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">从观看进度最远的剧集生成下一集</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">优先使用扩展详情而非内置详情</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">随机剧集按钮</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">在搜索中显示发现</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">在下一集中显示未播出剧集</string>

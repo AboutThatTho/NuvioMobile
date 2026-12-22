@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">फ़ुलस्क्रीन हीरो बैकग्राउंड (Modern लेआउट)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">सबसे आगे देखे गए एपिसोड से अगला</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">बिल्ट-इन के बजाय ऐड-ऑन विवरण पसंद करें</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">रैंडम एपिसोड बटन</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">खोज में डिस्कवर करें</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">अगला में बिना प्रसारित एपिसोड दिखाएँ</string>

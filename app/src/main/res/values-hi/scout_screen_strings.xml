@@ -110,7 +110,6 @@
     <string name="scout_who_you">आप</string>
     <string name="scout_family_suitable">सभी के लिए उपयुक्त</string>
     <string name="scout_for_you">आपके लिए</string>
-    <string name="scout_details">विवरण</string>
     <string name="scout_taste_titles">शीर्षक</string>
     <string name="scout_taste_shaping_short">आपके सुझावों को क्या आकार देता है</string>
     <string name="scout_mixes_coming_up">आगे</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">थ्रिलर</string>
     <string name="scout_genre_war">युद्ध</string>
     <string name="scout_genre_western">वेस्टर्न</string>
-    <string name="scout_licence_icon_title">“डिस्कवर” आइकन</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">ऑस्कर: विजेता</string>
     <string name="scout_award_oscar_nominees">ऑस्कर: नामांकित</string>
     <string name="scout_award_lion">गोल्डन लायन</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s के सिनेमाघरों में %2$s से.</string>
     <string name="scout_country_why_made_series">%1$s में बनी एक सीरीज़, अभी सबसे लोकप्रिय में से एक.</string>
     <string name="scout_country_why_made_film">%1$s में बनी एक फ़िल्म, अभी सबसे लोकप्रिय में से एक.</string>
-    <string name="scout_country_since">%1$s से</string>
     <string name="scout_country_setting">“डिस्कवर” में मेरा देश दिखाएं</string>
     <string name="scout_country_setting_sub">स्ट्रीम करने के लिए टॉप 10, सिनेमाघरों में क्या है और आपके Android TV पर सेट देश में क्या बनता है</string>
     <string name="licenses_attributions_justwatch_body">स्ट्रीमिंग उपलब्धता डेटा JustWatch से.</string>

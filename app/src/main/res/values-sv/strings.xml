@@ -1981,25 +1981,10 @@
     <string name="usenet_fallback">Byt Usenet-källa automatiskt</string>
     <string name="usenet_fallback_description">Om en Usenet-ström inte fungerar provas andra Usenet-källor i tur och ordning upp till det valda antalet försök. Detta gäller bara Usenet.</string>
     <string name="random_episode_title">Slumpa avsnitt</string>
-    <string name="layout_random_episode_sub">Spela upp avsnitt från valfri serie i slumpmässig ordning. Slumpningen pausas om du stänger av funktionen.</string>
-    <string name="random_episode_unwatched">Osedda avsnitt</string>
-    <string name="random_episode_include_watched">Alla avsnitt</string>
-    <string name="random_episode_empty_subtitle">Det finns inga avsnitt att slumpa.</string>
-    <string name="random_episode_caught_up">Du har sett alla avsnitt. Välj Alla avsnitt för att se dem igen.</string>
-    <string name="random_episode_loading">Läser in avsnitt…</string>
-    <string name="shuffle_starting">Startar slumpningen…</string>
-    <string name="shuffle_choose_episodes">Välj vilka avsnitt som ska spelas upp i slumpmässig ordning.</string>
-    <string name="shuffle_preview_title">Ditt avsnitt</string>
-    <string name="shuffle_play_episode">Spela upp avsnittet</string>
-    <string name="shuffle_again">Slumpa igen</string>
-    <string name="shuffle_only_episode">Det här är det enda avsnittet i ditt urval.</string>
-    <string name="shuffle_artwork_hidden">Bilden är dold för att undvika att avslöja handlingen</string>
     <string name="shuffle_stop">Stoppa slumpningen</string>
     <string name="shuffle_enabled_all">Slumpning på · Alla avsnitt</string>
     <string name="shuffle_enabled_unwatched">Slumpning på · Osedda avsnitt</string>
     <string name="shuffle_disabled">Slumpning av</string>
-    <string name="shuffle_save_failed">Det gick inte att ändra inställningen för slumpning. Försök igen.</string>
-    <string name="shuffle_change_selection">Välj avsnitt</string>
     <string name="shuffle_badge">Slumpning av avsnitt är aktiverad</string>
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">Synkronisera undertexter automatiskt</string>

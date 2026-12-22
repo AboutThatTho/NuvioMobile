@@ -23,6 +23,8 @@ import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SmartDisplay
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +47,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.livetv.ui.SearchScope
+import com.nuvio.tv.livetv.ui.onMenu
 import com.nuvio.tv.livetv.ui.parseSearchOrder
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -55,22 +58,27 @@ internal object MuiSearchTab {
     const val LIVE = "live"
     const val ON_DEMAND = "ondemand"
     const val CATALOG = "catalog"
-    val ALL = listOf(EVERYTHING, LIVE, ON_DEMAND, CATALOG)
+    const val NUTUBE = "nutube"
+    const val MUSIC = "music"
 }
 
 /** What the old per-place switches search from [origin] (live, on demand, movies & shows). Home and the side menu: everything. */
 private fun oldSwitches(origin: String, s: LiveTvSettings): Triple<Boolean, Boolean, Boolean> = when (origin) {
     LiveTvSearchBridge.GUIDE -> Triple(s.guideSearchLive, s.guideSearchOnDemand, s.guideSearchCatalog)
     LiveTvSearchBridge.ON_DEMAND -> Triple(s.onDemandSearchLive, s.onDemandSearchOnDemand, s.onDemandSearchCatalog)
+    LiveTvSearchBridge.LIVE_TV -> Triple(true, false, false)
     else -> Triple(true, true, true)
 }
 
-/** The tabs this search offers: Live TV and On Demand only when they are switched on in the menu settings. */
-private fun tabsFor(s: LiveTvSettings): List<String> =
-    listOf(MuiSearchTab.EVERYTHING) +
+/** The tabs this search offers: Live TV, On Demand, nuTube and Music only when they are on in the menu settings. */
+private fun tabsFor(s: LiveTvSettings): List<String> {
+    val apps = SearchScope(live = false, catalog = false, onDemand = false, nuTube = true, music = true).onMenu(s)
+    return listOf(MuiSearchTab.EVERYTHING) +
         (if (s.showInSidebar) listOf(MuiSearchTab.LIVE) else emptyList()) +
         (if (s.onDemandEnabled) listOf(MuiSearchTab.ON_DEMAND) else emptyList()) +
-        MuiSearchTab.CATALOG
+        MuiSearchTab.CATALOG +
+        listOfNotNull(MuiSearchTab.NUTUBE.takeIf { apps.nuTube }, MuiSearchTab.MUSIC.takeIf { apps.music })
+}
 
 /**
  * The tab a search opened from [origin] starts on: the one picked in the search settings, or (for anyone who never
@@ -129,8 +137,11 @@ internal fun rememberMuiSearch(): MuiSearchModel? {
         MuiSearchTab.LIVE -> SearchScope(live = true, catalog = false, onDemand = false)
         MuiSearchTab.ON_DEMAND -> SearchScope(live = false, catalog = false, onDemand = true)
         MuiSearchTab.CATALOG -> SearchScope(live = false, catalog = true, onDemand = false)
-        // Everything is everything, wherever search was opened: Live TV, On Demand and your add-ons' movies & series.
-        else -> SearchScope(live = live, catalog = true, onDemand = onDemand)
+        MuiSearchTab.NUTUBE -> SearchScope(live = false, catalog = false, onDemand = false, nuTube = true)
+        MuiSearchTab.MUSIC -> SearchScope(live = false, catalog = false, onDemand = false, music = true)
+        // Everything is everything, wherever search was opened: Live TV, On Demand, your add-ons' movies & series,
+        // nuTube and Music.
+        else -> SearchScope(live = live, catalog = true, onDemand = onDemand, nuTube = true, music = true).onMenu(s)
     }.copy(order = parseSearchOrder(s.searchOrder))
     return MuiSearchModel(
         origin = origin, settings = s, tab = tab, tabs = tabs, scope = search,
@@ -144,6 +155,8 @@ private fun tabIcon(tab: String): androidx.compose.ui.graphics.vector.ImageVecto
     MuiSearchTab.LIVE -> Icons.Filled.LiveTv
     MuiSearchTab.ON_DEMAND -> Icons.Filled.OndemandVideo
     MuiSearchTab.CATALOG -> Icons.Filled.Explore
+    MuiSearchTab.NUTUBE -> Icons.Filled.SmartDisplay
+    MuiSearchTab.MUSIC -> Icons.Filled.MusicNote
     else -> Icons.Filled.Apps
 }
 
@@ -152,6 +165,8 @@ private fun tabName(tab: String): String = when (tab) {
     MuiSearchTab.LIVE -> stringResource(R.string.iptv_settings_live_tv)
     MuiSearchTab.ON_DEMAND -> stringResource(R.string.iptv_settings_on_demand)
     MuiSearchTab.CATALOG -> stringResource(R.string.iptv_settings_movies_series_2)
+    MuiSearchTab.NUTUBE -> com.nuvio.tv.NUTUBE_LABEL
+    MuiSearchTab.MUSIC -> stringResource(R.string.music_nav_label)
     else -> stringResource(R.string.muisearch_everything)
 }
 

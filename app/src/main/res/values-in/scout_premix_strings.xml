@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Campuran</string>
     <string name="scout_premix_kind">Campuran siap pakai</string>
-    <string name="scout_premix_pick">Pilih campuran siap pakai</string>
     <string name="scout_premix_own">Buat campuran sendiri</string>
     <string name="scout_premix_save">Simpan ke campuran saya</string>
     <string name="scout_premix_saved">Tersimpan di campuran saya</string>
     <string name="scout_premix_adjust">Sesuaikan campuran ini</string>
     <string name="scout_premix_and_more">%1$s dan lainnya</string>
-    <string name="scout_premix_desc">%1$s dan lainnya, dipilih untuk Anda. Satu episode acak diputar, lalu episode berikutnya.</string>
     <string name="scout_premix_desc_occasion">Episode %1$s dan lainnya, dalam urutan acak.</string>
-    <string name="scout_premix_meta_weekly">Baru setiap Senin • Tanpa serial yang sudah Anda tamatkan</string>
-    <string name="scout_premix_meta_in_season">Sedang musimnya • Maksimal 4 episode dari satu serial</string>
-    <string name="scout_premix_meta_any_time">Cocok sepanjang tahun • Maksimal 4 episode dari satu serial</string>
+    <string name="scout_premix_meta_weekly">Baru setiap Senin</string>
     <string name="scout_premix_in_season">Sedang musimnya</string>
     <string name="scout_premix_best_in">Terbaik di %1$s</string>
     <string name="scout_premix_more">Campuran lainnya</string>

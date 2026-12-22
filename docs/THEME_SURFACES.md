@@ -84,8 +84,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 293 in 166 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 299 in 170 files.
 
+- `cameras/`
+  - `CamerasPanel.kt` ×3
 - `launcher/`
   - `LauncherMenuNames.kt`
   - `SidebarPageMenu.kt`
@@ -181,12 +183,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/detail/`
   - `CommentsSection.kt`
   - `EpisodeDownloadChooser.kt`
-  - `EpisodeShuffleDialog.kt`
   - `RatingPanel.kt`
   - `SeasonOptionsDialog.kt`
 - `ui/screens/home/`
   - `HomeMixMenu.kt` ×2
   - `HomePosterOptionsDialog.kt`
+  - `HomeQuickSettings.kt`
   - `HomeScreen.kt`
   - `SetupCompileCover.kt`
 - `ui/screens/library/`
@@ -204,6 +206,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ProfileSettingsCopyDialogs.kt` ×2
 - `ui/screens/scout/`
   - `ScoutAddToMix.kt` ×2
+  - `ScoutCountryPage.kt`
   - `ScoutMixScreen.kt` ×2
   - `ScoutScreen.kt`
   - `ScoutScreenDialogs.kt` ×2
@@ -228,6 +231,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HexColorDialog.kt`
   - `HiddenAppsSettings.kt` ×2
   - `IconPackPickerDialog.kt`
+  - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
   - `LayoutCardSettings.kt`
   - `ListChannelsDialog.kt`
@@ -240,6 +244,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MdbListLibraryListsDialog.kt`
   - `MediaServerSettingsScreen.kt`
   - `NetworkFolderDialog.kt`
+  - `OrderEditor.kt`
   - `PerformanceModeRow.kt`
   - `PictureBrowserDialog.kt`
   - `PlaybackAutoPlaySettings.kt` ×2
@@ -268,8 +273,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `VpnPhoneDialog.kt`
   - `VpnSettingsContent.kt` ×2
   - `YouTubeSettingsContent.kt`
-  - `YouTubeTabOrderEditor.kt`
 - `ui/screens/setup/`
+  - `PreflightChecklist.kt`
   - `SetupComputerSteps.kt`
 - `youtube/`
   - `NuTubeSheet.kt`
@@ -285,8 +290,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 130 in 33 files.
+`NuvioMenuRow`. 152 in 37 files.
 
+- `cameras/`
+  - `CameraView.kt` ×2
+  - `CamerasPanel.kt` ×16
 - `launcher/`
   - `SidebarPageMenu.kt` ×2
 - `livetv/calendar/`
@@ -318,6 +326,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/home/`
   - `HomeMixMenu.kt` ×5
   - `HomePosterOptionsDialog.kt` ×6
+  - `HomeQuickSettings.kt` ×3
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
@@ -327,6 +336,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ScoutMixScreen.kt` ×5
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
+  - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
   - `PerformanceModeRow.kt` ×3
   - `RecordingPlaceDialogs.kt` ×3
@@ -362,7 +372,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 208 in 87 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 207 in 87 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt` ×4
@@ -442,7 +452,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `PluginDialogs.kt` ×5
   - `PluginRepos.kt` ×3
 - `ui/screens/scout/`
-  - `ScoutPageParts.kt` ×3
+  - `ScoutPageParts.kt` ×2
   - `ScoutPickerScreen.kt`
   - `ScoutScreen.kt`
   - `ScoutTasteScreen.kt`
@@ -480,11 +490,11 @@ Light edge of a small control at rest (`skinControlBorder`). 1 in 1 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 10 in 2 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 6 in 2 files.
 
 - `./`
-  - `MainSidebarLegacy.kt` ×5
-  - `ModernSidebarBlurPanel.kt` ×5
+  - `MainSidebarLegacy.kt` ×3
+  - `ModernSidebarBlurPanel.kt` ×3
 
 ## Settings rows
 
@@ -569,10 +579,10 @@ Windows that keep one look in every theme.
 
 | File | Why |
 |---|---|
+| `cameras/CameraView.kt` | A full-screen video. |
 | `livetv/ui/RemoteButtonTester.kt` | A full black page to read key codes on. |
 | `ui/components/Synopsis.kt` | A full page of text over the title's own artwork. |
 | `ui/screens/detail/EpisodeOptionsOverlay.kt` | A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme. |
-| `ui/screens/detail/EpisodeShufflePreview.kt` | A full page; its cards and buttons follow the theme. |
 | `ui/screens/detail/SharedTrailerOverlay.kt` | A full-screen video. |
 | `ui/screens/profile/ProfileSelectionPin.kt` | A full page in the profile's own colours. |
 | `ui/screens/settings/SettingsLockGate.kt` | The same PIN page. |

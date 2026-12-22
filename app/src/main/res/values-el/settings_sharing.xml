@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Φόντο hero σε πλήρη οθόνη (διάταξη Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Επόμενο από το πιο προχωρημένο προβληθέν επεισόδιο</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Προτίμηση λεπτομερειών πρόσθετου έναντι ενσωματωμένων</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Κουμπί τυχαίου επεισοδίου</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Ανακάλυψη στην Αναζήτηση</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Εμφάνιση μη προβληθέντων επεισοδίων στο «Επόμενο»</string>

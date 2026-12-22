@@ -57,7 +57,7 @@
     <string name="iptv_settings_delete_the_saved_setup">"למחוק את ההגדרה השמורה?"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"העותק השמור יימחק והטלוויזיה הזו תפסיק לסנכרן. הטלוויזיה שומרת על ההגדרה שלה."</string>
     <string name="iptv_settings_back_up_now">"לגבות עכשיו?"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"העותק ב-Google Drive יוחלף בהגדרת Live TV של הטלוויזיה הזו."</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"העותק ב-Google Drive יוחלף בהגדרת Nuvio של הטלוויזיה הזו."</string>
     <string name="iptv_settings_back_up">"גיבוי"</string>
     <string name="iptv_settings_disconnect_google_drive">"לנתק את Google Drive?"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"הטלוויזיה הזו מפסיקה לסנכרן. הגיבוי נשאר ב-Google Drive."</string>
@@ -553,9 +553,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"את סנכרון Google Drive צריך להגדיר מי שבונה את האפליקציה."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"רשימות ההשמעה, המדריכים, המועדפים, הערוצים המוסתרים והגדרות Live TV נשמרים ב-Google Drive שלך, בתיקיית אפליקציה פרטית שרק האפליקציה הזו רואה. שום דבר לא נשמר במקום אחר."</string>
     <string name="iptv_settings_connect_google_drive">"חיבור Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"שומר את הגדרת Live TV זהה בכל טלוויזיה, בעזרת Google Drive שלך. נכנסים עם קוד בטלפון."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"שומר את הגדרת Nuvio זהה בכל טלוויזיה, בעזרת Google Drive שלך. נכנסים עם קוד בטלפון."</string>
     <string name="iptv_settings_account_2">"חשבון"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"חשבון Google שאליו נשמרת הגדרת Live TV"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"חשבון Google שאליו נשמרת הגדרת Nuvio"</string>
     <string name="iptv_settings_connected">"מחובר"</string>
     <string name="iptv_settings_sync_automatically">"סנכרון אוטומטי"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">"גיבוי שינויים, וקבלת שינויים שנעשו בטלוויזיות האחרות"</string>
@@ -566,7 +566,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"הפסקת סנכרון בטלוויזיה הזו (הגיבוי נשאר ב-Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"היכנסו ל-Nuvio כדי להשתמש בזה"</string>
     <string name="iptv_settings_setup_sync">"סנכרון ההגדרה"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"היכנסו לחשבון Nuvio (הגדרות ← חשבון) והגדרת Live TV תלך איתכם לכל טלוויזיה שתיכנסו בה. אין עוד מה להגדיר."</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"היכנסו לחשבון Nuvio (הגדרות ← חשבון) והגדרת Nuvio תלך איתכם לכל טלוויזיה שתיכנסו בה. אין עוד מה להגדיר."</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"רשימות ההשמעה (כולל פרטי ההתחברות), המדריכים, המועדפים, בחירות הספורט ולוח השנה והגדרות Live TV נשמרים ונשארים זהים בכל מכשיר שתיכנסו בו. אחרי ההפעלה בוחרים מה נכלל."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"שמירת ההגדרה של הטלוויזיה הזו ושמירה על כל המכשירים זהים"</string>
     <string name="iptv_settings_import_from_google_drive_2">"ייבוא מ-Google Drive"</string>
@@ -615,7 +615,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"הזינו רק ערכים שהספק סיפק"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"מוסיף את הערוצים החיים של הספק למדריך השידורים"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"מוסיף את הסרטים והסדרות של הספק ל-On Demand ולרשימת המקורות של Nuvio"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"הגדרת Live TV של הטלוויזיה הזו (רשימות השמעה, מדריכים, מועדפים והגדרות) מוחלפת בעותק שב-Google Drive."</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"הגדרת Nuvio של הטלוויזיה הזו (רשימות השמעה, מדריכים, מועדפים והגדרות) מוחלפת בעותק שב-Google Drive."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nבודק מתי נשמר…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"לפני פחות משעה"</string>
     <string name="iptv_settings_this_tv">"הטלוויזיה הזו"</string>

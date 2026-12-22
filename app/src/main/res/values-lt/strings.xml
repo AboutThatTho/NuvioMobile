@@ -3027,25 +3027,10 @@
     <string name="stream_test_error_connection">Nepavyko prisijungti. Paskutinio srauto nuoroda gali būti nebegaliojanti arba nepasiekiama. Paleiskite vaizdo įrašą iš naujo ir bandykite dar kartą.</string>
 
     <string name="random_episode_title">Atsitiktinės serijos</string>
-    <string name="layout_random_episode_sub">Atsitiktinai parinkti bet kurio serialo serijas. Išjungus parinkimas pristabdomas.</string>
-    <string name="random_episode_unwatched">Nežiūrėtos serijos</string>
-    <string name="random_episode_include_watched">Visos serijos</string>
-    <string name="random_episode_empty_subtitle">Nėra serijų atsitiktiniam parinkimui.</string>
-    <string name="random_episode_caught_up">Peržiūrėjote visas serijas. Pasirinkite „Visos serijos“, kad žiūrėtumėte dar kartą.</string>
-    <string name="random_episode_loading">Įkeliamos serijos…</string>
-    <string name="shuffle_starting">Pradedamas atsitiktinis parinkimas…</string>
-    <string name="shuffle_choose_episodes">Pasirinkite, kurias serijas parinkti atsitiktinai.</string>
-    <string name="shuffle_preview_title">Jūsų serija</string>
-    <string name="shuffle_play_episode">Paleisti seriją</string>
-    <string name="shuffle_again">Parinkti kitą</string>
-    <string name="shuffle_only_episode">Tai vienintelė serija jūsų pasirinkime.</string>
-    <string name="shuffle_artwork_hidden">Vaizdas paslėptas, kad neatskleistų siužeto</string>
     <string name="shuffle_stop">Sustabdyti atsitiktinį parinkimą</string>
     <string name="shuffle_enabled_all">Atsitiktinis parinkimas įjungtas · Visos serijos</string>
     <string name="shuffle_enabled_unwatched">Atsitiktinis parinkimas įjungtas · Nežiūrėtos serijos</string>
     <string name="shuffle_disabled">Atsitiktinis parinkimas išjungtas</string>
-    <string name="shuffle_save_failed">Nepavyko pakeisti atsitiktinio parinkimo. Bandykite dar kartą.</string>
-    <string name="shuffle_change_selection">Pasirinkti serijas</string>
     <string name="shuffle_badge">Atsitiktinis serijų parinkimas įjungtas</string>
 
     <!-- Subtitle AutoSync -->

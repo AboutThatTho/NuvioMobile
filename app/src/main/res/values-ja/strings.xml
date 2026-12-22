@@ -3315,25 +3315,10 @@
     <string name="usenet_fallback_description">Usenet のストリームが失敗した場合、設定した試行回数の上限まで次の Usenet ソースを試します。トレントやその他のストリームには自動で切り替わりません。</string>
 
     <string name="random_episode_title">シャッフル</string>
-    <string name="layout_random_episode_sub">任意のシリーズからエピソードをシャッフルします。オフにするとシャッフルが一時停止します。</string>
-    <string name="random_episode_unwatched">未視聴エピソード</string>
-    <string name="random_episode_include_watched">すべてのエピソード</string>
-    <string name="random_episode_empty_subtitle">シャッフルできるエピソードがありません。</string>
-    <string name="random_episode_caught_up">すべてのエピソードを視聴済みです。もう一度見るにはすべてのエピソードを選択してください。</string>
-    <string name="random_episode_loading">エピソードを読み込み中…</string>
-    <string name="shuffle_starting">シャッフルを開始中…</string>
-    <string name="shuffle_choose_episodes">シャッフルするエピソードを選択してください。</string>
-    <string name="shuffle_preview_title">あなたのエピソード</string>
-    <string name="shuffle_play_episode">エピソードを再生</string>
-    <string name="shuffle_again">もう一度シャッフル</string>
-    <string name="shuffle_only_episode">これは選択範囲の唯一のエピソードです。</string>
-    <string name="shuffle_artwork_hidden">ネタバレを避けるためアートワークを非表示</string>
     <string name="shuffle_stop">シャッフルを停止</string>
     <string name="shuffle_enabled_all">シャッフルオン · すべてのエピソード</string>
     <string name="shuffle_enabled_unwatched">シャッフルオン · 未視聴エピソード</string>
     <string name="shuffle_disabled">シャッフルオフ</string>
-    <string name="shuffle_save_failed">シャッフルを更新できませんでした。もう一度お試しください。</string>
-    <string name="shuffle_change_selection">エピソードを選択</string>
     <string name="shuffle_badge">エピソードシャッフル有効</string>
 
     <!-- Subtitle AutoSync -->

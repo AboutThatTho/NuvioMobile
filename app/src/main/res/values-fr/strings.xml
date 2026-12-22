@@ -3317,25 +3317,10 @@
     <string name="usenet_fallback_description">Si un flux Usenet échoue, essaie les sources Usenet suivantes jusqu’à la limite de tentatives configurée. Les flux torrent et les autres flux ne basculent jamais automatiquement.</string>
 
     <string name="random_episode_title">Lecture aléatoire</string>
-    <string name="layout_random_episode_sub">Lire des épisodes aléatoires de n’importe quelle série. Désactiver cette option met la lecture aléatoire en pause.</string>
-    <string name="random_episode_unwatched">Épisodes non vus</string>
-    <string name="random_episode_include_watched">Tous les épisodes</string>
-    <string name="random_episode_empty_subtitle">Aucun épisode n’est disponible pour la lecture aléatoire.</string>
-    <string name="random_episode_caught_up">Vous avez regardé tous les épisodes. Choisissez «&#160;Tous les épisodes&#160;» pour les revoir.</string>
-    <string name="random_episode_loading">Chargement des épisodes…</string>
-    <string name="shuffle_starting">Démarrage de la lecture aléatoire…</string>
-    <string name="shuffle_choose_episodes">Choisissez les épisodes à lire de façon aléatoire.</string>
-    <string name="shuffle_preview_title">Votre épisode</string>
-    <string name="shuffle_play_episode">Regarder l’épisode</string>
-    <string name="shuffle_again">Tirer un autre épisode</string>
-    <string name="shuffle_only_episode">Il n’y a qu’un seul épisode dans votre sélection.</string>
-    <string name="shuffle_artwork_hidden">Visuel masqué pour éviter les spoilers</string>
     <string name="shuffle_stop">Arrêter la lecture aléatoire</string>
     <string name="shuffle_enabled_all">Lecture aléatoire activée · Tous les épisodes.</string>
     <string name="shuffle_enabled_unwatched">Lecture aléatoire activée · Épisodes non vus.</string>
     <string name="shuffle_disabled">Lecture aléatoire désactivée.</string>
-    <string name="shuffle_save_failed">Impossible de mettre à jour la lecture aléatoire. Veuillez réessayer.</string>
-    <string name="shuffle_change_selection">Choisir les épisodes</string>
     <string name="shuffle_badge">Lecture aléatoire des épisodes activée</string>
 
     <!-- Subtitle AutoSync -->

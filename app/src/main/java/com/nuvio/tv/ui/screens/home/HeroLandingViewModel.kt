@@ -51,6 +51,9 @@ class HeroLandingViewModel @Inject constructor(
         viewModelScope.launch {
             enabled.filter { it }.collectLatest { load() }
         }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.heroLandingCentredRowEnabled.collect { peek.centresShortRow = it }
+        }
     }
 
     /** Home came on screen again: look for new titles once the list is half an hour old. */

@@ -61,10 +61,10 @@
     <string name="iptv_status_sync_limit">"Сегодня слишком много сохранений. Синхронизация продолжится завтра."</string>
     <string name="iptv_status_sync_unreachable">"Не удалось связаться с синхронизацией. Будет повторная попытка."</string>
     <string name="iptv_setup_sync_heading">"Синхронизация настроек"</string>
-    <string name="iptv_setup_sync_keep_question">«Сохранить настройки Live TV на всех ваших устройствах?»</string>
+    <string name="iptv_setup_sync_keep_question">«Сохранить настройки Nuvio на всех ваших устройствах?»</string>
     <string name="iptv_setup_sync_save">«Сохранить мои настройки»</string>
     <string name="iptv_setup_sync_not_now">«Не сейчас»</string>
-    <string name="iptv_setup_sync_saved_title">«У вас есть сохранённая настройка Live TV»</string>
+    <string name="iptv_setup_sync_saved_title">«У вас есть сохранённая настройка Nuvio»</string>
     <string name="iptv_setup_sync_saved_body">«У этого ТВ тоже есть своя настройка. «Объединить» сохраняет плейлисты и гиды из обеих. «Использовать сохранённую» заменяет то, что на этом ТВ.»</string>
     <string name="iptv_setup_sync_combine">«Объединить обе»</string>
     <string name="iptv_setup_sync_use_saved">«Использовать сохранённую настройку»</string>

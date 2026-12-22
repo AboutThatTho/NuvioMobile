@@ -57,7 +57,7 @@
     <string name="iptv_settings_delete_the_saved_setup">"Xóa thiết lập đã lưu?"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Bản đã lưu bị xóa và TV này ngừng đồng bộ. TV này vẫn giữ thiết lập của mình."</string>
     <string name="iptv_settings_back_up_now">"Sao lưu ngay?"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Bản trong Google Drive được thay bằng thiết lập Live TV của TV này."</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Bản trong Google Drive được thay bằng thiết lập Nuvio của TV này."</string>
     <string name="iptv_settings_back_up">"Sao lưu"</string>
     <string name="iptv_settings_disconnect_google_drive">"Ngắt kết nối Google Drive?"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"TV này ngừng đồng bộ. Bản sao lưu vẫn ở trong Google Drive."</string>
@@ -553,9 +553,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Đồng bộ Google Drive cần được người dựng ứng dụng này thiết lập."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Danh sách phát, lịch, yêu thích, kênh bị ẩn và cài đặt Live TV được lưu trong Google Drive của bạn, trong thư mục ứng dụng riêng mà chỉ ứng dụng này thấy. Không lưu ở đâu khác."</string>
     <string name="iptv_settings_connect_google_drive">"Kết nối Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Giữ thiết lập Live TV giống nhau trên mọi TV, dùng Google Drive của bạn. Đăng nhập bằng mã trên điện thoại."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Giữ thiết lập Nuvio giống nhau trên mọi TV, dùng Google Drive của bạn. Đăng nhập bằng mã trên điện thoại."</string>
     <string name="iptv_settings_account_2">"Tài khoản"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Tài khoản Google lưu thiết lập Live TV"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Tài khoản Google lưu thiết lập Nuvio"</string>
     <string name="iptv_settings_connected">"Đã kết nối"</string>
     <string name="iptv_settings_sync_automatically">"Tự động đồng bộ"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">"Sao lưu thay đổi, và nhận thay đổi từ các TV khác"</string>
@@ -566,7 +566,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Ngừng đồng bộ trên TV này (bản sao lưu vẫn ở Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Đăng nhập Nuvio để dùng"</string>
     <string name="iptv_settings_setup_sync">"Đồng bộ thiết lập"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Đăng nhập tài khoản Nuvio (Cài đặt → Tài khoản) và thiết lập Live TV sẽ theo bạn tới mọi TV bạn đăng nhập. Không cần thiết lập gì khác."</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Đăng nhập tài khoản Nuvio (Cài đặt → Tài khoản) và thiết lập Nuvio sẽ theo bạn tới mọi TV bạn đăng nhập. Không cần thiết lập gì khác."</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Danh sách phát (kể cả thông tin đăng nhập), lịch, yêu thích, lựa chọn Thể thao và Lịch biểu, cùng cài đặt Live TV được lưu và giữ giống nhau trên mọi thiết bị bạn đăng nhập. Khi đã bật, bạn chọn những gì được bao gồm."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Lưu thiết lập của TV này và giữ mọi thiết bị giống nhau"</string>
     <string name="iptv_settings_import_from_google_drive_2">"Nhập từ Google Drive"</string>
@@ -615,7 +615,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Chỉ nhập giá trị do nhà cung cấp đưa"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Thêm kênh trực tiếp của nhà cung cấp vào lịch TV"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Thêm phim và phim bộ của nhà cung cấp vào On Demand và danh sách luồng của Nuvio"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Thiết lập Live TV của TV này (danh sách phát, lịch, yêu thích và cài đặt) sẽ được thay bằng bản trong Google Drive."</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Thiết lập Nuvio của TV này (danh sách phát, lịch, yêu thích và cài đặt) sẽ được thay bằng bản trong Google Drive."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nĐang kiểm tra thời điểm lưu…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"chưa đến một giờ trước"</string>
     <string name="iptv_settings_this_tv">"TV này"</string>

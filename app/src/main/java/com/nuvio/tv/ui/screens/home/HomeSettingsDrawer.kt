@@ -43,6 +43,7 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.cameras.CamerasPanel
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.InstalledAppActionsDialog
@@ -53,7 +54,7 @@ import com.nuvio.tv.ui.components.rememberAppMoveState
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-private enum class DrawerMode { MENU, APPS }
+private enum class DrawerMode { MENU, APPS, CAMERAS }
 
 /**
  * The gear at the top right of Home: a side panel with Apps (the installed apps, opened right in the
@@ -78,7 +79,7 @@ fun HomeSettingsDrawer(
     val move = rememberAppMoveState()
     val first = remember { FocusRequester() }
 
-    val handleBack = { if (mode == DrawerMode.APPS) mode = DrawerMode.MENU else onDismiss() }
+    val handleBack = { if (mode != DrawerMode.MENU) mode = DrawerMode.MENU else onDismiss() }
 
     Dialog(
         onDismissRequest = handleBack,
@@ -94,7 +95,7 @@ fun HomeSettingsDrawer(
                 .background(Color.Black.copy(alpha = NuvioTheme.skin.drawerScrim))
                 // Home always means "go to the launcher's home page": close the panel, let the press through.
                 .onPreviewKeyEvent { event ->
-                    // An app is being carried: the app list takes the keys (Back and OK drop it).
+                    // An app or a tile is being carried: its list takes the keys (Back and OK drop it).
                     if (move.carrying != null) return@onPreviewKeyEvent false
                     val native = event.nativeKeyEvent
                     // Back steps back one level (the app list goes back to the menu, the menu closes).
@@ -125,11 +126,14 @@ fun HomeSettingsDrawer(
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
                         firstFocus = first,
+                        move = move,
                         onOpenApps = { mode = DrawerMode.APPS },
+                        onOpenCameras = { mode = DrawerMode.CAMERAS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
                         onDismiss = onDismiss
                     )
+                    DrawerMode.CAMERAS -> CamerasPanel(firstFocus = first, onDismiss = onDismiss)
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             stringResource(R.string.apps_title),

@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">ミックス</string>
     <string name="scout_premix_kind">おまかせミックス</string>
-    <string name="scout_premix_pick">おまかせミックスを選ぶ</string>
     <string name="scout_premix_own">自分でミックスを作る</string>
     <string name="scout_premix_save">マイミックスに保存</string>
     <string name="scout_premix_saved">マイミックスに保存しました</string>
     <string name="scout_premix_adjust">このミックスを調整</string>
     <string name="scout_premix_and_more">%1$s ほか</string>
-    <string name="scout_premix_desc">%1$s ほか、あなたに合わせて選びました。ランダムなエピソードを再生し、続けて次のエピソードへ。</string>
     <string name="scout_premix_desc_occasion">%1$s ほかのエピソードをランダムな順に再生します。</string>
-    <string name="scout_premix_meta_weekly">毎週月曜に更新 • 見終えた番組は除外</string>
-    <string name="scout_premix_meta_in_season">今が旬 • 1番組につき最大4エピソード</string>
-    <string name="scout_premix_meta_any_time">一年中楽しめます • 1番組につき最大4エピソード</string>
+    <string name="scout_premix_meta_weekly">毎週月曜に更新</string>
     <string name="scout_premix_in_season">今が旬</string>
     <string name="scout_premix_best_in">%1$sにおすすめ</string>
     <string name="scout_premix_more">ほかのミックス</string>

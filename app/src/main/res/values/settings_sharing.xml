@@ -65,7 +65,7 @@
     <!-- One Profiles & Sync page -->
     <string name="sharing_page_subtitle">Profiles on this TV, sync to your other devices and backups, all in one place.</string>
     <string name="sharing_section_profiles">Profiles</string>
-    <string name="sharing_section_profiles_summary">Manage profiles and copy settings between them</string>
+    <string name="sharing_section_profiles_summary">Manage profiles, copy settings between them, and when the profile picker comes back</string>
     <string name="sharing_manage_profiles_summary">Add, edit, delete and lock profiles.</string>
     <string name="sharing_section_backups">Backups</string>
     <string name="sharing_section_choices">Choices for each setting</string>
@@ -326,7 +326,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Full-screen hero background (Modern layout)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Next Up from furthest episode watched</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Prefer addon details over built-in</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Random episode button</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Discover in Search</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Show unaired episodes in Next Up</string>

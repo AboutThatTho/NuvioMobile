@@ -85,6 +85,9 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
+- Scout's pages have their own tabs, words and round icon buttons (`ScoutTabs`, `ScoutWord`, `ScoutCircle` in
+  `ui/screens/scout/ScoutPageParts.kt`), at the owner's request: focused is white with dark text inside the focus
+  ring, without the lift. Resting colours are the ones above; round buttons are see-through, never glass.
 - Upstream's own tab strips (Settings top bar, season tabs, profile editor) and Music's are theirs:
   leave them as they are.
 

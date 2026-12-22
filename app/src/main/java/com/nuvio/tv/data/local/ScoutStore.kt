@@ -58,6 +58,7 @@ class ScoutStore @Inject constructor(
     private val sendToTrackers = booleanPreferencesKey("send_to_trackers")
     private val useTrackerRatings = booleanPreferencesKey("use_tracker_ratings")
     private val countryShelf = booleanPreferencesKey("country_shelf")
+    private val shelfCountry = stringPreferencesKey("shelf_country")
     private val dismissed = stringSetPreferencesKey("import_dismissed")
 
     private val _pendingAsk = MutableStateFlow<ScoutAskTarget?>(null)
@@ -232,6 +233,7 @@ class ScoutStore @Inject constructor(
             it[sendToTrackers] = next.sendToTrackers
             it[useTrackerRatings] = next.useTrackerRatings
             it[countryShelf] = next.countryShelf
+            it[shelfCountry] = next.shelfCountry
         }
     }
 
@@ -254,7 +256,8 @@ class ScoutStore @Inject constructor(
         tasteRow = p[tasteRow] ?: "titles",
         sendToTrackers = p[sendToTrackers] ?: false,
         useTrackerRatings = p[useTrackerRatings] ?: true,
-        countryShelf = p[countryShelf] ?: true
+        countryShelf = p[countryShelf] ?: true,
+        shelfCountry = p[shelfCountry].orEmpty()
     )
 
     private fun readProfile(profileId: Int, p: Preferences): ScoutProfile {

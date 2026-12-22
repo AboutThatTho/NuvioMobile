@@ -110,7 +110,6 @@
     <string name="scout_who_you">Tu</string>
     <string name="scout_family_suitable">Adatto a tutti</string>
     <string name="scout_for_you">Per te</string>
-    <string name="scout_details">Dettagli</string>
     <string name="scout_taste_titles">Titoli</string>
     <string name="scout_taste_shaping_short">Cosa plasma i tuoi consigli</string>
     <string name="scout_mixes_coming_up">A seguire</string>
@@ -169,8 +168,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Guerra</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Icona di “Scopri”</string>
-    <string name="scout_licence_icon_body">Da Material Design Icons, licenza Apache 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar: vincitori</string>
     <string name="scout_award_oscar_nominees">Oscar: candidati</string>
     <string name="scout_award_lion">Leone d\'oro</string>
@@ -186,7 +183,6 @@
     <string name="scout_country_why_cinema">%1$s: al cinema dal %2$s.</string>
     <string name="scout_country_why_made_series">Una serie di questo paese (%1$s), tra le più popolari ora.</string>
     <string name="scout_country_why_made_film">Un film di questo paese (%1$s), tra i più popolari ora.</string>
-    <string name="scout_country_since">Dal %1$s</string>
     <string name="scout_country_setting">Mostra il mio paese in “Scopri”</string>
     <string name="scout_country_setting_sub">Una Top 10 in streaming, i film al cinema e le produzioni del paese impostato sulla tua Android TV</string>
     <string name="licenses_attributions_justwatch_body">Dati sulla disponibilità in streaming forniti da JustWatch.</string>

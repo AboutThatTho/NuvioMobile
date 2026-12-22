@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Karışımlar</string>
     <string name="scout_premix_kind">Hazır karışım</string>
-    <string name="scout_premix_pick">Hazır bir karışım seçin</string>
     <string name="scout_premix_own">Kendi karışımınızı yapın</string>
     <string name="scout_premix_save">Karışımlarıma kaydet</string>
     <string name="scout_premix_saved">Karışımlarıma kaydedildi</string>
     <string name="scout_premix_adjust">Bu karışımı ayarla</string>
     <string name="scout_premix_and_more">%1$s ve daha fazlası</string>
-    <string name="scout_premix_desc">%1$s ve daha fazlası, sizin için seçildi. Rastgele bir bölüm oynatılır, sonra bir başkası.</string>
     <string name="scout_premix_desc_occasion">%1$s ve daha fazlasından bölümler, rastgele sırayla.</string>
-    <string name="scout_premix_meta_weekly">Her pazartesi yenilenir • Bitirdiğiniz diziler dışarıda kalır</string>
-    <string name="scout_premix_meta_in_season">Şimdi tam sırası • Aynı diziden en fazla 4 bölüm</string>
-    <string name="scout_premix_meta_any_time">Yılın her zamanına uygun • Aynı diziden en fazla 4 bölüm</string>
+    <string name="scout_premix_meta_weekly">Her pazartesi yenilenir</string>
     <string name="scout_premix_in_season">Şimdi tam sırası</string>
     <string name="scout_premix_best_in">%1$s için ideal</string>
     <string name="scout_premix_more">Daha fazla karışım</string>

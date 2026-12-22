@@ -185,9 +185,9 @@ class ScoutMixTest {
     }
 
     @Test
-    fun `only shows can go in a mix`() {
-        listOf("series", "TV", "anime").forEach { assertTrue(ScoutMixes.canHold(it)) }
-        listOf("movie", "other", null).forEach { assertFalse(ScoutMixes.canHold(it)) }
+    fun `shows and movies can go in a mix`() {
+        listOf("series", "TV", "anime", "movie").forEach { assertTrue(ScoutMixes.canHold(it)) }
+        listOf("other", null).forEach { assertFalse(ScoutMixes.canHold(it)) }
     }
 
     @Test
@@ -271,5 +271,25 @@ class ScoutMixTest {
             }
         }
         assertTrue(scoutMixHeroPanels(0).isEmpty())
+    }
+
+    private val film = ScoutMixShow("film", "Film", type = "movie")
+
+    @Test
+    fun `a movie in a mix plays once and then counts as seen`() = runTest {
+        val offer = { watched: Boolean -> movieMixEpisodes(meta("film", 0).copy(type = ContentType.MOVIE), watched) }
+        val pick = pickScoutMixEpisode(listOf(film), unwatchedOnly = true) { offer(false) } as ScoutMixPick.Episode
+        assertEquals("film", pick.video.id)
+        assertEquals(null, pick.video.season)
+        assertEquals(ScoutMixPick.AllSeen, pickScoutMixEpisode(listOf(film), unwatchedOnly = true) { offer(true) })
+        assertEquals(ScoutMixPick.AllSeen, pickScoutMixEpisode(listOf(film), unwatchedOnly = true, played = setOf(pick.key)) { offer(false) })
+        assertTrue(pickScoutMixEpisode(listOf(film), unwatchedOnly = false) { offer(true) } is ScoutMixPick.Episode)
+    }
+
+    @Test
+    fun `a movie and a show with the same number are two titles`() {
+        val mix = ScoutMix("m", "m", listOf(ScoutMixShow("tmdb:5", "Film", type = "movie")))
+        assertTrue(mix.holds(ScoutMixShow("tmdb:5", "Film", type = "movie")))
+        assertFalse(mix.holds(ScoutMixShow("tmdb:5", "Show")))
     }
 }

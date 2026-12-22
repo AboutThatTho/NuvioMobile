@@ -83,10 +83,10 @@ fun ScoutRateChip(
         shape = ButtonDefaults.shape(shape),
         scale = ButtonDefaults.scale(focusedScale = 1f),
         colors = ButtonDefaults.colors(
-            containerColor = if (selected) secondary.copy(alpha = .34f) else NuvioTheme.colors.TextPrimary.copy(alpha = .08f),
-            focusedContainerColor = secondary,
+            containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.TextPrimary,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            focusedContentColor = NuvioTheme.colors.Background
         ),
         border = ButtonDefaults.border(
             border = if (selected) Border(androidx.compose.foundation.BorderStroke(1.dp, secondary), shape = shape) else Border.None,

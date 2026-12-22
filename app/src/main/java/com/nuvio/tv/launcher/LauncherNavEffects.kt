@@ -110,7 +110,7 @@ fun LauncherNavEffects(navController: NavHostController) {
 }
 
 /** Opens a side-menu page the way the menu does. */
-private fun NavHostController.openMenuPage(route: String) {
+internal fun NavHostController.openMenuPage(route: String) {
     navigate(route) {
         popUpTo(graph.startDestinationId) { saveState = true }
         launchSingleTop = true

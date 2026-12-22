@@ -2,17 +2,13 @@
 <resources>
     <string name="scout_premix_word">Miksy</string>
     <string name="scout_premix_kind">Gotowy miks</string>
-    <string name="scout_premix_pick">Wybierz gotowy miks</string>
     <string name="scout_premix_own">Stwórz własny miks</string>
     <string name="scout_premix_save">Zapisz w moich miksach</string>
     <string name="scout_premix_saved">Zapisano w moich miksach</string>
     <string name="scout_premix_adjust">Dostosuj ten miks</string>
     <string name="scout_premix_and_more">%1$s i inne</string>
-    <string name="scout_premix_desc">%1$s i inne, wybrane dla Ciebie. Gra losowy odcinek, potem kolejny.</string>
     <string name="scout_premix_desc_occasion">Odcinki z %1$s i innych, w losowej kolejności.</string>
-    <string name="scout_premix_meta_weekly">Nowości w każdy poniedziałek • Pomija seriale obejrzane do końca</string>
-    <string name="scout_premix_meta_in_season">Na czasie • Maksymalnie 4 odcinki z jednego serialu</string>
-    <string name="scout_premix_meta_any_time">Pasuje o każdej porze roku • Maksymalnie 4 odcinki z jednego serialu</string>
+    <string name="scout_premix_meta_weekly">Nowości w każdy poniedziałek</string>
     <string name="scout_premix_in_season">Na czasie</string>
     <string name="scout_premix_best_in">Idealne na %1$s</string>
     <string name="scout_premix_more">Więcej miksów</string>

@@ -1,6 +1,9 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyListLayoutInfo
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -79,6 +82,9 @@ internal class HeroPeek {
     /** How much of the rows' own hero shows. */
     fun rowsHeroAlpha(): Float = rowsHeroAlphaAt(scrolled()) * (1f - drawerShown())
 
+    /** Settings › Layout › Center a Short First Row. */
+    var centresShortRow by mutableStateOf(false)
+
     fun measured(rowPx: Int, viewportPx: Int) {
         this.rowPx = rowPx
         this.viewportPx = viewportPx
@@ -98,6 +104,28 @@ internal class HeroPeek {
 
 /** Set on the Home page under the full-screen hero only (collections reuse its rows). */
 internal val LocalHeroPeek = staticCompositionLocalOf<HeroPeek?> { null }
+
+/** Set around Home's first row only, while [HeroPeek.centresShortRow] is on: the row reads it in [centredUnderHero]. */
+internal val LocalCentredRowPeek = compositionLocalOf<HeroPeek?> { null }
+
+/**
+ * A first row whose cards don't fill the screen sits in the middle of it under the hero, and slides back to its own
+ * place as the page scrolls down to the rows. Only drawn elsewhere: the row's layout and scrolling don't change.
+ */
+@Composable
+internal fun Modifier.centredUnderHero(list: LazyListState): Modifier {
+    val peek = LocalCentredRowPeek.current ?: return this
+    val away = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+    return graphicsLayer { translationX = away * (1f - peek.scrolled()) * list.layoutInfo.shiftToCentre() }
+}
+
+/** How far the cards are from the middle of the row; 0 when they don't all fit. */
+private fun LazyListLayoutInfo.shiftToCentre(): Float {
+    val first = visibleItemsInfo.firstOrNull() ?: return 0f
+    if (visibleItemsInfo.size < totalItemsCount) return 0f
+    val cards = visibleItemsInfo.last().let { it.offset + it.size } - first.offset
+    return ((viewportSize.width - cards) / 2f - (first.offset - viewportStartOffset)).coerceAtLeast(0f)
+}
 
 internal const val HERO_SLIDE_MS = 450
 

@@ -34,7 +34,7 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> {
         if (profile.profileId == activeProfileId) profile else EpisodeShuffleProfile(activeProfileId)
     }.distinctUntilChanged()
     val shuffleEnabled = activeShuffleProfile
-        .map { it.available && it.shows.values.any { show -> show.enabled } }
+        .map { it.shows.values.any { show -> show.enabled } }
         .distinctUntilChanged()
     val finished = shuffleEnabled
         .flatMapLatest { enabled ->
@@ -46,7 +46,7 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> {
     }
     val profileAndWatched = activeShuffleProfile
         .flatMapLatest { profile ->
-        if (!profile.available || profile.shows.values.none { show -> show.enabled }) {
+        if (profile.shows.values.none { show -> show.enabled }) {
             flowOf(profile to emptyMap())
         } else {
             combine(watchProgressRepository.watchedItems, watchProgressRepository.allProgress) { watched, progress ->
@@ -120,7 +120,7 @@ internal fun applyHomeShuffle(
     finished: List<ContinueWatchingItem.NextUp> = emptyList(),
     videos: (String, String) -> List<Video>?
 ): HomeUiState {
-    if (!profile.available || profile.shows.values.none { it.enabled }) return state
+    if (profile.shows.values.none { it.enabled }) return state
     val native = state.continueWatchingItems + state.upcomingItems
     val items = native + finished.filter { card ->
         profile.settings(card.info.contentId, card.info.contentType).enabled &&

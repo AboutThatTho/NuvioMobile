@@ -53,6 +53,8 @@ data class CloudSyncState(
     val busy: Boolean = false,
     val message: String? = null,
     val lastSyncMs: Long = 0L,
+    /** The account signed in here has been looked at once: synced, asked about, or couldn't be reached. */
+    val checked: Boolean = false,
     /** A question waiting for the person (shown by [CloudSyncHost]). */
     val prompt: CloudPrompt? = null
 )
@@ -130,11 +132,15 @@ class LiveTvCloudSync @Inject constructor(
 
     // ------------------------------------------------------------------ start
 
-    /** Starts watching the Nuvio sign-in. Called once when the app opens. */
+    /**
+     * Starts watching the Nuvio sign-in. Called once when the app opens, or by the first-run setup, which can't wait
+     * for Home to be drawn ([duringSetup]).
+     */
     @Synchronized
-    fun start() {
+    fun start(duringSetup: Boolean = false) {
         if (started || !available) return
         started = true
+        if (duringSetup) signedInSinceStart = true
         scope.launch { SharingPolicy.state.collect { _enabledParts.value = parts.enabled() } }
         drive.importListener = { scope.launch { runImport() } }
         // A QR sign-in, or a TV that was already signed in when the app opened: both arrive here.
@@ -170,7 +176,7 @@ class LiveTvCloudSync @Inject constructor(
                 val switched = userId != authState.userId
                 userId = authState.userId
                 val on = isEnabled(authState.userId)
-                if (switched) _state.value = _state.value.copy(busy = false, prompt = null, message = null)
+                if (switched) _state.value = _state.value.copy(busy = false, prompt = null, message = null, checked = false)
                 _state.value = _state.value.copy(signedIn = true, email = authState.email, enabled = on)
                 mutex.withLock {
                     // Signed in, Setup Sync switches itself on (it asks only when this TV and the saved copy both
@@ -178,16 +184,20 @@ class LiveTvCloudSync @Inject constructor(
                     val declined = store.getBoolean(KEY_DECLINED + authState.userId, false)
                     if (on) reconcileAndReport(authState.userId) else decideFirstTime(authState.userId, explicit = !declined)
                 }
+                if (tokenFor(authState.userId) != null) _state.value = _state.value.copy(checked = true)
             }
             AuthState.SignedOut -> {
                 signedInSinceStart = true
                 userId = null
                 // This TV keeps its setup; it just stops syncing until someone signs in again.
-                _state.value = _state.value.copy(signedIn = false, email = null, enabled = false, prompt = null, busy = false, message = null)
+                _state.value = _state.value.copy(signedIn = false, email = null, enabled = false, prompt = null, busy = false, message = null, checked = false)
             }
             AuthState.Loading -> Unit
         }
     }
+
+    /** Whether a Nuvio account is signed in on this TV that Setup Sync can use. */
+    fun accountSignedIn(): Boolean = available && authManager.authState.value is AuthState.FullAccount
 
     // ------------------------------------------------------------------ what the settings screen does
 

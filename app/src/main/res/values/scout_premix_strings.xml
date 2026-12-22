@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="scout_premix_word">Mixes</string>
-    <string name="scout_premix_kind">Ready-made mix</string>
-    <string name="scout_premix_pick">Pick a ready-made mix</string>
-    <string name="scout_premix_own">Mix your own</string>
-    <string name="scout_premix_save">Save to my mixes</string>
-    <string name="scout_premix_saved">Saved to my mixes</string>
-    <string name="scout_premix_adjust">Adjust this mix</string>
+    <string name="scout_premix_word">Channels</string>
+    <string name="scout_premix_kind">Premade Channel</string>
+    <string name="scout_premix_own">Create Your Own Channel</string>
+    <string name="scout_premix_save">Save to My Channels</string>
+    <string name="scout_premix_saved">Saved</string>
+    <string name="scout_premix_adjust">Adjust</string>
     <string name="scout_premix_and_more">%1$s and more</string>
-    <string name="scout_premix_desc">%1$s and more, chosen for you. A random episode plays, then another.</string>
     <string name="scout_premix_desc_occasion">Episodes of %1$s and more, in a random order.</string>
-    <string name="scout_premix_meta_weekly">Fresh every Monday • Leaves out shows you have finished</string>
-    <string name="scout_premix_meta_in_season">In season now • At most 4 episodes from any one show</string>
-    <string name="scout_premix_meta_any_time">Plays any time of year • At most 4 episodes from any one show</string>
+    <string name="scout_premix_meta_weekly">Fresh every Monday</string>
     <string name="scout_premix_in_season">In season now</string>
     <string name="scout_premix_best_in">Best in %1$s</string>
-    <string name="scout_premix_more">More mixes</string>
-    <string name="scout_premix_more_about">Decades, classic TV, moods, or mix your own</string>
+    <string name="scout_premix_more">More Channels</string>
+    <string name="scout_premix_more_about">Decades, classic TV, moods, or create your own channel</string>
 
     <string name="scout_premix_tab_decades">Decades</string>
     <string name="scout_premix_tab_classic">Classic TV</string>
     <string name="scout_premix_tab_moods">Moods</string>
-    <string name="scout_premix_tab_world">Around the world</string>
-    <string name="scout_premix_tab_year">Through the year</string>
+    <string name="scout_premix_tab_world">Around the World</string>
+    <string name="scout_premix_tab_year">Through the Year</string>
 
     <string name="scout_premix_any">Any</string>
     <string name="scout_premix_70s">70s</string>
@@ -89,7 +85,7 @@
     <string name="scout_premix_own_mood">Mood</string>
     <string name="scout_premix_own_from">From</string>
     <string name="scout_premix_own_blend">Blend</string>
-    <string name="scout_premix_mix_it">Mix it</string>
+    <string name="scout_premix_mix_it">Create Channel</string>
     <string name="scout_premix_start_over">Start over</string>
     <string name="scout_premix_finding">Finding shows…</string>
     <plurals name="scout_premix_goes_in">
@@ -101,6 +97,6 @@
     <string name="scout_premix_widened_mood">Only a few shows fit, so Discover left the mood out.</string>
     <string name="scout_premix_too_few">Only a few shows fit. Try another decade.</string>
     <string name="scout_premix_no_link_skipped">No links for %1$s, so Discover picked another episode.</string>
-    <string name="scout_premix_no_link_stopped">No links for the last 3 episodes. Press Play to try this one, or Remix.</string>
+    <string name="scout_premix_no_link_stopped">No links for the last 3 episodes. Press Play to try this one, or Reshuffle.</string>
     <string name="scout_premix_none">Nothing fits these choices. Try another decade or kind.</string>
 </resources>

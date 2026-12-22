@@ -1,12 +1,21 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -14,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -23,8 +31,9 @@ import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
- * The loading screen between the profile picker and Home: the picker's own background and logo, in the same
- * places, so picking a profile reads as the profiles fading away under the logo while Home loads behind it.
+ * The loading screen between the profile picker and Home, a fade-through as in NuvioTV: over the picker's own
+ * background the profiles fade away, the logo comes up in the middle, and it all fades into Home. The spinner
+ * joins only when Home takes a moment, so a quick load is just the logo passing through.
  */
 @Composable
 fun StartupSplashScreen(
@@ -69,15 +78,41 @@ fun StartupSplashScreen(
             ProfileGlowBackground(avatarColor, Modifier.fillMaxSize())
         }
 
-        // Where the profile picker puts its logo (ProfileSelectionMainContent).
-        val phoneLook = com.nuvio.tv.mobile.rememberIsMobileView()
-        LauncherLogo(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .then(if (phoneLook) Modifier.statusBarsPadding() else Modifier)
-                .padding(top = if (phoneLook) 40.dp else ProfileSelectionSpacing.ScreenPaddingVertical)
-                .height(ProfileSelectionSpacing.LogoHeight)
+        var shown by remember { mutableStateOf(false) }
+        var slow by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            shown = true
+            delay(SPINNER_AFTER_MS)
+            slow = true
+        }
+        // After the profiles have faded (StartupSplashOverlay), not on top of them.
+        val logo by animateFloatAsState(
+            targetValue = if (shown) 1f else 0f,
+            animationSpec = tween(durationMillis = 420, delayMillis = 140, easing = LinearOutSlowInEasing),
+            label = "splashLogo" // theme-check: ok: animation debug label
         )
-        LoadingIndicator(modifier = Modifier.align(Alignment.Center).size(NuvioTheme.spacing.xxxl))
+        val spinner by animateFloatAsState(
+            targetValue = if (slow) 1f else 0f,
+            animationSpec = tween(300),
+            label = "splashSpinner" // theme-check: ok: animation debug label
+        )
+        Column(
+            modifier = Modifier.align(Alignment.Center),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxl)
+        ) {
+            LauncherLogo(
+                modifier = Modifier
+                    .height(ProfileSelectionSpacing.LogoHeight)
+                    .graphicsLayer {
+                        alpha = logo
+                        scaleX = 0.94f + 0.06f * logo
+                        scaleY = scaleX
+                    }
+            )
+            LoadingIndicator(modifier = Modifier.size(NuvioTheme.spacing.xxxl).graphicsLayer { alpha = spinner })
+        }
     }
 }
+
+private const val SPINNER_AFTER_MS = 900L

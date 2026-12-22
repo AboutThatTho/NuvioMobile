@@ -3,7 +3,7 @@
     <string name="iptv_crash_no_details">Ingen nedbrudsdetaljer blev gemt.</string>
     <string name="iptv_crash_freeze_recovered">Filmstartfrysning gendannet</string>
     <string name="iptv_crash_slow_start">Langsom filmstart</string>
-    <string name="iptv_crash_stopped">Nuvio + IPTV stoppede</string>
+    <string name="iptv_crash_stopped">Nuvio TV Launcher stoppede</string>
     <string name="iptv_crash_restart">Genstart app</string>
     <string name="iptv_crash_close">Luk</string>
 </resources>

@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Hero-baggrund i fuld skærm (moderne layout)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Næste fra længst sete afsnit</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Foretræk addon-detaljer frem for indbyggede</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Knap til tilfældigt afsnit</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Opdag i Søg</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Vis ikke-udgivne afsnit i Næste</string>

@@ -6,6 +6,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Apps
 import android.content.Context
 import android.content.Intent
@@ -1116,10 +1117,9 @@ open class MainActivity : ComponentActivity() {
                     LaunchedEffect(navController, layoutChosen, pendingDeepLink) {
                         val url = pendingDeepLink ?: return@LaunchedEffect
                         if (!layoutChosen) return@LaunchedEffect
-                        // A launcher row's channel or game.
-                        if (url.startsWith("nuvio://livetv")) {
-                            pendingDeepLinkUrl.value = null
-                            runCatching { com.nuvio.tv.livetv.home.LiveTvLauncherRows.open(context, navController, url) }
+                        com.nuvio.tv.core.deeplink.AreaLink.parse(url)?.let { link ->
+                            pendingDeepLinkUrl.value = null // restarts this effect, so the link opens outside it
+                            lifecycleScope.launch { runCatching { com.nuvio.tv.launcher.AreaLinks.open(context, navController, link) } }
                             return@LaunchedEffect
                         }
                         when (val deepLink = DeepLinkParser.parse(url)) {
@@ -1319,7 +1319,7 @@ open class MainActivity : ComponentActivity() {
                         fun page(id: String): DrawerItem? = when (id) {
                             pages.HOME -> if (!homeHidden) DrawerItem(route = Screen.Home.route, label = strNavHome, icon = Icons.Default.Home) else null
                             pages.DISCOVER -> if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
-                                DrawerItem(route = Screen.Discover.route, label = strNavDiscover, iconRes = R.raw.sidebar_scout)
+                                DrawerItem(route = Screen.Discover.route, label = strNavDiscover, icon = Icons.Default.Explore)
                             } else null
                             pages.SEARCH -> if (id !in hiddenPages) DrawerItem(route = Screen.Search.route, label = strNavSearch, iconRes = R.raw.sidebar_search) else null
                             pages.LIBRARY -> if (id !in hiddenPages) DrawerItem(route = Screen.Library.route, label = strNavLibrary, iconRes = R.raw.sidebar_library) else null
@@ -1442,7 +1442,11 @@ open class MainActivity : ComponentActivity() {
                             CompositionLocalProvider(
                                 LocalMediaAccess provides rememberMediaAccess(activeProfileId, actualRoute, navController),
                                 LocalNavViewModelStoreOwner provides navViewModelStoreOwner,
-                                com.nuvio.tv.livetv.ui.LocalSideMenuFit provides liveTvSettingsNow.sideMenuFit
+                                com.nuvio.tv.livetv.ui.LocalSideMenuFit provides liveTvSettingsNow.sideMenuFit,
+                                // Home's settings button and its panel show the profile and switch it.
+                                com.nuvio.tv.ui.screens.home.LocalHomeProfile provides activeProfile?.takeIf { profiles.size > 1 && it.name.isNotEmpty() }?.let {
+                                    com.nuvio.tv.ui.screens.home.HomeProfile(it.name, it.avatarColorHex, activeProfileAvatarImageUrl, handleSwitchProfile)
+                                }
                             ) {
                                 val floatingPillShowsProfile by remember(activeProfileId) {
                                     layoutPreferenceDataStore.floatingPillShowsProfile
@@ -1478,7 +1482,6 @@ open class MainActivity : ComponentActivity() {
                                         activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
                                         activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
                                         showProfileSelector = profiles.size > 1,
-                                        onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
                                         launcherMode = { launcher.suppressAppExit() }, // Back never exits, so it works as the launcher even before Home is confirmed
@@ -1500,11 +1503,6 @@ open class MainActivity : ComponentActivity() {
                                         selectedDrawerRoute = selectedDrawerRoute,
                                         sidebarCollapsed = sidebarCollapsed,
                                         hideBuiltInHeaders = false,
-                                        activeProfileName = activeProfile?.name ?: "",
-                                        activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
-                                        activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
-                                        showProfileSelector = profiles.size > 1,
-                                        onSwitchProfile = handleSwitchProfile,
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
                                         launcherMode = { launcher.suppressAppExit() }, // Back never exits, so it works as the launcher even before Home is confirmed
@@ -1560,7 +1558,7 @@ open class MainActivity : ComponentActivity() {
                                     currentRoute != Screen.SportsMultiview.route &&
                                     autoNextOverlay == null &&
                                     !isTrailerPlaying &&
-                                    liveTvPlaying == null && mediaWatching == 0 && !com.nuvio.tv.launcher.PipWindow.showing,
+                                    liveTvPlaying == null && mediaWatching == 0 && !com.nuvio.tv.launcher.PipWindow.showing && com.nuvio.tv.cameras.CameraView.camera == null,
                                 musicActive = musicActive,
                                 onShown = { trailerPlayerPool.stop() }
                             )
@@ -1770,7 +1768,7 @@ open class MainActivity : ComponentActivity() {
     private fun captureDeepLinkIntent(intent: Intent?) {
         // A VPN profile file opened from a file manager: Settings › VPN imports it.
         if (com.nuvio.tv.ui.screens.settings.VpnOpenedFile.offer(this, intent)) return
-        val url = intent?.dataString?.trim()?.takeIf(String::isNotBlank) ?: return
+        val url = (com.nuvio.tv.core.deeplink.AreaLink.of(intent) ?: intent?.dataString)?.trim()?.takeIf(String::isNotBlank) ?: return
         pendingDeepLinkUrl.value = url
     }
 

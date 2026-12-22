@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"Radera den sparade installationen?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"Den sparade kopian raderas och den här TV:n slutar synkronisera. Den här TV:n behåller sin egen installation.\"</string>
     <string name="iptv_settings_back_up_now">\"Säkerhetskopiera nu?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopian i din Google Drive ersätts med den här TV:ns Live TV-installation.\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopian i din Google Drive ersätts med den här TV:ns Nuvio-installation.\"</string>
     <string name="iptv_settings_back_up">\"Säkerhetskopiera\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Koppla från Google Drive?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"Den här TV:n slutar synkronisera. Din säkerhetskopia stannar kvar i din Google Drive.\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Synkronisering med Google Drive måste ställas in av den som bygger den här appen.\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"Dina spellistor, guider, favoriter, dolda kanaler och Live TV-inställningar sparas i din egen Google Drive, i en privat appmapp som bara den här appen kan se. Ingenting lagras någon annanstans.\"</string>
     <string name="iptv_settings_connect_google_drive">\"Anslut Google Drive\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Håller din Live TV-installation densamma på varje TV, med din egen Google Drive. Logga in med en kod på din telefon.\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"Håller din Nuvio-installation densamma på varje TV, med din egen Google Drive. Logga in med en kod på din telefon.\"</string>
     <string name="iptv_settings_account_2">\"Konto\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google-kontot som din Live TV-installation sparas till\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Google-kontot som din Nuvio-installation sparas till\"</string>
     <string name="iptv_settings_connected">\"Ansluten\"</string>
     <string name="iptv_settings_sync_automatically">\"Synkronisera automatiskt\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"Säkerhetskopiera ändringar, och hämta ändringar som gjorts på dina andra TV-apparater\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Sluta synkronisera på den här TV:n (din säkerhetskopia stannar kvar i Drive)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Logga in på Nuvio för att använda det\"</string>
     <string name="iptv_settings_setup_sync">\"Setup Sync\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Logga in på ditt Nuvio-konto (Inställningar → Konto) och din Live TV-installation följer med dig till varje TV du loggar in på. Inget annat att ställa in.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Logga in på ditt Nuvio-konto (Inställningar → Konto) och din Nuvio-installation följer med dig till varje TV du loggar in på. Inget annat att ställa in.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Dina spellistor (inklusive deras inloggningar), guider, favoriter, Sport- och kalenderval och Live TV-inställningar sparas och hålls desamma på varje enhet du loggar in på. När det är på väljer du vad som ingår.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Spara den här TV:ns installation och håll varje enhet densamma\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Importera från Google Drive\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Ange endast värden som din leverantör tillhandahåller\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Lägger till leverantörens livekanaler i TV-guiden\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Lägger till leverantörens filmer och serier i On Demand och i Nuvios strömlista\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Den här TV:ns Live TV-installation (spellistor, guider, favoriter och inställningar) ersätts med kopian i din Google Drive.\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Den här TV:ns Nuvio-installation (spellistor, guider, favoriter och inställningar) ersätts med kopian i din Google Drive.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nKontrollerar när den sparades…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"för mindre än en timme sedan\"</string>
     <string name="iptv_settings_this_tv">\"den här TV:n\"</string>

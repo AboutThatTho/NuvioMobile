@@ -124,6 +124,7 @@ private val CHANNEL_BACKDROP_HEIGHT = 340.dp
 @Composable
 fun YouTubeScreen(
     onPlay: (YtItem) -> Unit,
+    onPlayId: (videoId: String, title: String, picture: String?) -> Unit,
     onOpenSettings: () -> Unit,
     viewModel: YouTubeViewModel = hiltViewModel()
 ) {
@@ -132,12 +133,13 @@ fun YouTubeScreen(
     val cardMenu by viewModel.menu.collectAsState()
     var downloading by remember { mutableStateOf<YtDownloadTarget?>(null) }
     val searchFilterFocus = remember { FocusRequester() }
-    // Open Channel on a saved video in Downloads comes here.
-    val mediaAccess = com.nuvio.tv.mediaextras.LocalMediaAccess.current
-    LaunchedEffect(mediaAccess) {
-        val channel = mediaAccess?.openChannel ?: return@LaunchedEffect
-        mediaAccess.openChannel = null
-        viewModel.openChannel(channel.first, channel.second)
+    // Links, search results and Open Channel on a saved video in Downloads come here.
+    LaunchedEffect(viewModel) {
+        NuTubeLinks.pending.collect { link ->
+            if (link == null) return@collect
+            NuTubeLinks.pending.value = null
+            viewModel.openLink(link, onPlay, onPlayId)
+        }
     }
 
     // YouTube changes its recommendations over time. A TV app can stay in memory for days, so
@@ -287,7 +289,7 @@ fun YouTubeScreen(
     ) { signInStarted = true; accountViewModel.startSignIn() }
     // The page can open before the account is known; once it turns out you're signed in, load your feed.
     LaunchedEffect(account.checked, account.signedIn) {
-        if (account.checked && account.signedIn && !state.signedIn) viewModel.selectTab(state.tab)
+        if (account.checked && account.signedIn && !state.signedIn && state.subTitle == null) viewModel.selectTab(state.tab)
     }
     // A sign-in that YouTube's account list didn't answer keeps the token but not the name yet.
     var nameRefreshTried by remember { mutableStateOf(false) }

@@ -10,8 +10,10 @@ object ScoutMixes {
     const val NAME_LIMIT = 60
     const val READY_PREFIX = "ready_"
 
+    fun isMovie(type: String?): Boolean = type.equals("movie", ignoreCase = true)
+
     fun canHold(type: String?): Boolean =
-        type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true) ||
+        isMovie(type) || type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true) ||
             type.equals("anime", ignoreCase = true)
 }
 
@@ -28,9 +30,12 @@ data class ScoutMixShow(
     val logo: String? = null,
     val logoChecked: Boolean = false
 ) {
-    fun sameShow(other: ScoutMixShow): Boolean = id == other.id ||
+    val movie: Boolean get() = ScoutMixes.isMovie(type)
+
+    /** A TMDB number can be both a movie and a show, so the two never match. */
+    fun sameShow(other: ScoutMixShow): Boolean = movie == other.movie && (id == other.id ||
         (!imdbId.isNullOrBlank() && (imdbId == other.imdbId || imdbId == other.id)) ||
-        (!other.imdbId.isNullOrBlank() && id == other.imdbId)
+        (!other.imdbId.isNullOrBlank() && id == other.imdbId))
 }
 
 @Immutable
@@ -65,8 +70,24 @@ typealias ScoutMixEpisodeKey = Pair<String, String>
 class ScoutMixEpisodes(
     val meta: Meta,
     val watched: Set<Pair<Int, Int>> = emptySet(),
-    val progress: Map<Pair<Int, Int>, WatchProgress> = emptyMap()
+    val progress: Map<Pair<Int, Int>, WatchProgress> = emptyMap(),
+    /** For a movie, which has no episodes to tell apart. */
+    val movieWatched: Boolean = false
 )
+
+/** A movie in a mix offers one thing to play: itself, as a video without a season or an episode. */
+internal fun movieMixEpisodes(meta: Meta, watched: Boolean): ScoutMixEpisodes {
+    val itself = Video(
+        id = meta.id,
+        title = meta.name,
+        released = meta.releaseInfo,
+        thumbnail = null,
+        season = null,
+        episode = null,
+        overview = meta.description
+    )
+    return ScoutMixEpisodes(meta.copy(videos = listOf(itself)), movieWatched = watched)
+}
 
 /** A show in a mix of chosen episodes offers only those episodes. Null keeps them all. */
 internal fun ScoutMixEpisodes.keptTo(allowed: Set<Pair<Int, Int>>?): ScoutMixEpisodes {
@@ -127,13 +148,12 @@ internal suspend fun pickScoutMixEpisode(
         for (show in order) {
             val offer = if (show.id in loaded) loaded[show.id] else episodes(show).also { loaded[show.id] = it }
             val meta = offer?.meta ?: continue
-            val video = RandomEpisodePicker(
-                meta.id,
-                meta.videos.filterNot { (meta.id to it.id) in excluded },
-                offer.watched,
-                offer.progress,
-                random
-            ).pick(includeWatched = !unwatchedOnly)
+            val left = meta.videos.filterNot { (meta.id to it.id) in excluded }
+            val video = if (show.movie) {
+                left.firstOrNull().takeUnless { unwatchedOnly && offer.movieWatched }
+            } else {
+                RandomEpisodePicker(meta.id, left, offer.watched, offer.progress, random).pick(includeWatched = !unwatchedOnly)
+            }
             if (video != null) return ScoutMixPick.Episode(show, meta, video)
         }
     }

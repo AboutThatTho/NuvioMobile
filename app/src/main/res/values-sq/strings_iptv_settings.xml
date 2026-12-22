@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"Të fshihet konfigurimi i ruajtur?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"Kopja e ruajtur fshihet dhe ky televizor ndalon sinkronizimin. Ky televizor mban konfigurimin e vet.\"</string>
     <string name="iptv_settings_back_up_now">\"Të krijohet rezervë tani?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopja në Google Drive yt zëvendësohet me konfigurimin Live TV të këtij televizori.\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"Kopja në Google Drive yt zëvendësohet me konfigurimin Nuvio të këtij televizori.\"</string>
     <string name="iptv_settings_back_up">\"Krijo rezervë\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Të shkëputet Google Drive?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"Ky televizor ndalon sinkronizimin. Rezerva jote mbetet në Google Drive yt.\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Sinkronizimi me Google Drive duhet të konfigurohet nga ai që e ndërton këtë aplikacion.\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"Listat e tua të kanaleve, udhëzuesit, të preferuarat, kanalet e fshehura dhe cilësimet e Live TV ruhen në Google Drive-in tënd, në një dosje private aplikacioni që vetëm ky aplikacion mund ta shohë. Asgjë nuk ruhet askund tjetër.\"</string>
     <string name="iptv_settings_connect_google_drive">\"Lidhu me Google Drive\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"E mban konfigurimin tënd Live TV njësoj në çdo televizor, duke përdorur Google Drive-in tënd. Hyr me një kod në telefonin tënd.\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"E mban konfigurimin tënd Nuvio njësoj në çdo televizor, duke përdorur Google Drive-in tënd. Hyr me një kod në telefonin tënd.\"</string>
     <string name="iptv_settings_account_2">\"Llogaria\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Llogaria Google ku ruhet konfigurimi yt Live TV\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"Llogaria Google ku ruhet konfigurimi yt Nuvio\"</string>
     <string name="iptv_settings_connected">\"I lidhur\"</string>
     <string name="iptv_settings_sync_automatically">\"Sinkronizo automatikisht\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"Ruaj ndryshimet në rezervë, dhe merr ndryshimet e bëra në televizorët e tu të tjerë\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Ndalo sinkronizimin në këtë televizor (rezerva jote mbetet në Drive)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Hyr në Nuvio për ta përdorur\"</string>
     <string name="iptv_settings_setup_sync">\"Sinkronizimi i konfigurimit\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Hyr në llogarinë tënde Nuvio (Cilësimet → Llogaria) dhe konfigurimi yt Live TV të ndjek në çdo televizor ku hyn. Asgjë tjetër për të konfiguruar.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Hyr në llogarinë tënde Nuvio (Cilësimet → Llogaria) dhe konfigurimi yt Nuvio të ndjek në çdo televizor ku hyn. Asgjë tjetër për të konfiguruar.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Listat e tua të kanaleve (përfshirë hyrjet e tyre), udhëzuesit, të preferuarat, zgjedhjet e Sports dhe Kalendarit dhe cilësimet e Live TV ruhen dhe mbahen njësoj në çdo pajisje ku hyn. Pasi të aktivizohet, ti zgjedh çfarë përfshihet.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Ruaj konfigurimin e këtij televizori dhe mbaji të gjitha pajisjet njësoj\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Importo nga Google Drive\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Fut vetëm vlerat e dhëna nga ofruesi yt\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Shton kanalet live të ofruesit te udhëzuesi i programeve\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Shton filmat dhe serialet e ofruesit te On Demand dhe te lista e transmetimeve e Nuvio-s\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Konfigurimi Live TV i këtij televizori (listat e kanaleve, udhëzuesit, të preferuarat dhe cilësimet) zëvendësohet me kopjen në Google Drive-in tënd.\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Konfigurimi Nuvio i këtij televizori (listat e kanaleve, udhëzuesit, të preferuarat dhe cilësimet) zëvendësohet me kopjen në Google Drive-in tënd.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nPo kontrollohet kur u ruajt…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"më pak se një orë më parë\"</string>
     <string name="iptv_settings_this_tv">\"ky televizor\"</string>

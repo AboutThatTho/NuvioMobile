@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.SportsScore
-import androidx.compose.material.icons.filled.SwitchAccount
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Schedule
@@ -250,7 +249,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 checked = navigationSounds,
                 onToggle = { com.nuvio.tv.core.launcher.NavigationSounds.setEnabled(context, !navigationSounds) }
             )
-            ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
             if (!roleIgnored) PageRow(
                 label = stringResource(R.string.launcher_settings_home_choice),
                 icon = Icons.Default.Home,

@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Latar hero layar penuh (Tata letak Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Berikutnya dari episode terjauh yang ditonton</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Utamakan detail addon daripada bawaan</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Tombol episode acak</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Penemuan di Pencarian</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Tampilkan episode yang belum tayang di Berikutnya</string>

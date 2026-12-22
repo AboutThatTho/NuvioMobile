@@ -23,6 +23,7 @@ import com.nuvio.tv.livetv.mui.MuiActionRow
 import com.nuvio.tv.livetv.mui.MuiChoiceRow
 import com.nuvio.tv.livetv.mui.MuiSettingsGroup
 import com.nuvio.tv.livetv.mui.MuiSidePanel
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
  * Playback, sound and timer preferences for the Music section, in the Modern drawer from the right (like the other
@@ -67,10 +68,12 @@ internal object MusicLaunch {
     @Volatile private var integrations = false
     fun openIntegrations() { integrations = true }
     fun takeIntegrations(): Boolean = integrations.also { integrations = false }
-    /** Show Now Playing when the Music page opens (the pill on Home). */
-    @Volatile private var nowPlaying = false
-    fun openNowPlaying() { nowPlaying = true }
-    fun takeNowPlaying(): Boolean = nowPlaying.also { nowPlaying = false }
+    /** Show Now Playing: the pill on Home, a song a link started. The Music page takes it back to false. */
+    val nowPlaying = MutableStateFlow(false)
+    fun openNowPlaying() { nowPlaying.value = true }
+    /** Words to search for, and an album, artist or playlist to open, on the Music page. It takes them back to null. */
+    val search = MutableStateFlow<String?>(null)
+    val page = MutableStateFlow<com.music.bitchord.data.model.BrowseItem?>(null)
     /** Songs to play (and Now playing to show) when the Music page opens, e.g. from the Downloads page's Music tab. */
     @Volatile private var play: Pair<List<com.music.bitchord.data.model.Song>, Int>? = null
     fun playOnOpen(songs: List<com.music.bitchord.data.model.Song>, index: Int) { play = songs to index }

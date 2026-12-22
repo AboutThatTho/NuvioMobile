@@ -112,11 +112,15 @@ to change a line, change the KDoc.
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
   - `LauncherLogo()`: The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
+  - `launcherLogoPng()`: [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
   - `rememberLauncherSetupState()`: Shared by Apps and Settings so canceled/suppressed role dialogs never become silent dead ends.
 - `LauncherSidebarProfile.kt`
-  - `LauncherRailProfileAvatar()`: Collapsed rail: the profile's picture above Home, so you can see whose Home it is without opening the sidebar.
+  - `LauncherPillProfileAvatar()`: The floating pill shows this profile (its picture, or colour and initial) in place of the page's icon.
+- `LauncherSidebarProfile.kt`
+  - `LauncherPillProfileAvatar()`: The floating pill shows this profile (its picture, or colour and initial) in place of the page's icon.
+- `LauncherSidebarProfile.kt`
   - `LauncherPillProfileAvatar()`: The floating pill shows this profile (its picture, or colour and initial) in place of the page's icon.
 - `LayoutPreviewAnimation.kt`
   - `ClassicLayoutPreview()`: Preview of the classic horizontal row layout: 3 rows, the middle one scrolling when animated.
@@ -222,6 +226,14 @@ to change a line, change the KDoc.
 - `SkinFrost.kt`
   - `Frost`: A blurred copy of the page: [image] stands for the area [size] at [origin] on the screen.
   - `rememberFrost()`: A frosted copy of the page behind a floating panel, made once when the panel opens.
+- `SkinSurfaces.kt`
+  - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
+  - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `skinControlBorder()`: The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic].
+  - `skinFocusFill()`: Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic].
+  - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's light rim, or the accent ring.
+  - `skinNavFill()`: Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
+  - `skinNavContent()`: Text and icon of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
 - `SourceStatusFilterChip.kt`
   - `SourceChipStatus`
   - `SourceChipItem`
@@ -236,7 +248,7 @@ to change a line, change the KDoc.
   - `LocalStartupLoadingState`
   - `LocalStartupSplashEnabled`
 - `StartupSplashScreen.kt`
-  - `StartupSplashScreen()`: The loading screen between the profile picker and Home: the picker's own background and logo, in the same places, so picking a profile reads as the profiles...
+  - `StartupSplashScreen()`: The loading screen between the profile picker and Home, a fade-through as in NuvioTV: over the picker's own background the profiles fade away, the logo comes...
 - `StreamBadgeChips.kt`
   - `StreamBadgeChips()`
   - `StreamImportedBadgeChip()`
@@ -391,6 +403,12 @@ to change a line, change the KDoc.
   - `NuvioFocus`
 - `NuvioButtonColors.kt`
   - `NuvioButtonColors`: Fork: the colours of a Nuvio button (docs/THEME.md section 2): the card colour at rest, white with dark text when focused.
+- `NuvioSkin.kt`
+  - `SkinPanel`: What a floating panel (dialog, menu, drawer, side menu) is made of; null in a [NuvioSkin] = the plain card.
+  - `SkinNavEntry`: Fill and ink of an entry in the side menu.
+  - `SkinPageColors`: The redesigned Live TV pages' greys ([com.nuvio.tv.livetv.mui.Mui]).
+  - `NuvioSkin`: One theme.
+  - `NuvioSkins`
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
 - `ShapeTokens.kt`

@@ -107,7 +107,6 @@
     <string name="scout_who_you">あなた</string>
     <string name="scout_family_suitable">全員向け</string>
     <string name="scout_for_you">あなたへ</string>
-    <string name="scout_details">詳細</string>
     <string name="scout_taste_titles">作品</string>
     <string name="scout_taste_shaping_short">おすすめに影響するもの</string>
     <string name="scout_mixes_coming_up">次の予定</string>
@@ -166,8 +165,6 @@
     <string name="scout_genre_thriller">スリラー</string>
     <string name="scout_genre_war">戦争</string>
     <string name="scout_genre_western">西部劇</string>
-    <string name="scout_licence_icon_title">「ディスカバー」アイコン</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">アカデミー賞 受賞作</string>
     <string name="scout_award_oscar_nominees">アカデミー賞 ノミネート作</string>
     <string name="scout_award_lion">金獅子賞</string>
@@ -183,7 +180,6 @@
     <string name="scout_country_why_cinema">%1$sで%2$sから劇場公開中。</string>
     <string name="scout_country_why_made_series">%1$s制作のシリーズ。いま特に人気の作品です。</string>
     <string name="scout_country_why_made_film">%1$s制作の映画。いま特に人気の作品です。</string>
-    <string name="scout_country_since">%1$sから</string>
     <string name="scout_country_setting">「ディスカバー」に自分の国を表示</string>
     <string name="scout_country_setting_sub">配信中のトップ10、劇場公開中の作品、Android TVで設定した国で制作された作品</string>
     <string name="licenses_attributions_justwatch_body">配信状況のデータ提供: JustWatch</string>

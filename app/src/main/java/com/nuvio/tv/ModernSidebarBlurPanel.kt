@@ -51,14 +51,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
-import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.BrandWordmark
-import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
@@ -68,7 +65,6 @@ import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.accentBrush
-import com.nuvio.tv.ui.util.contentTextDirection
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.draw.drawWithCache
@@ -79,7 +75,6 @@ import dev.chrisbanes.haze.hazeEffect
 
 private val SidebarLeadingVisualSize = NuvioComponents.tokens.sidebar.leadingVisual
 private val SidebarContentGap = NuvioComponents.tokens.sidebar.contentGap
-private val SidebarProfileContentGap = NuvioComponents.tokens.sidebar.contentGap + NuvioTheme.spacing.xs
 
 @Composable
 internal fun ModernSidebarBlurPanel(
@@ -94,12 +89,7 @@ internal fun ModernSidebarBlurPanel(
     panelShape: RoundedCornerShape,
     drawerItemFocusRequesters: Map<String, FocusRequester>,
     onDrawerItemFocused: (Int) -> Unit,
-    onDrawerItemClick: (String) -> Unit,
-    activeProfileName: String,
-    activeProfileColorHex: String,
-    activeProfileAvatarImageUrl: String?,
-    showProfileSelector: Boolean,
-    onSwitchProfile: () -> Unit
+    onDrawerItemClick: (String) -> Unit
 ) {
     val showPanelBlur by remember(blurEnabled, sidebarExpandProgressState) {
         derivedStateOf { blurEnabled && sidebarExpandProgressState.value > 0.34f }
@@ -164,41 +154,19 @@ internal fun ModernSidebarBlurPanel(
             )
             .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs)
     ) {
-        if (showProfileSelector && activeProfileName.isNotEmpty()) {
-            Box(
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .offset(y = NuvioTheme.spacing.md),
+            contentAlignment = Alignment.Center
+        ) {
+            BrandWordmark(
+                contentDescription = stringResource(R.string.app_name),
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .offset(y = NuvioTheme.spacing.md),
-                contentAlignment = Alignment.Center
-            ) {
-                SidebarProfileItem(
-                    profileName = activeProfileName,
-                    profileColorHex = activeProfileColorHex,
-                    profileAvatarImageUrl = activeProfileAvatarImageUrl,
-                    focusEnabled = keepSidebarFocusDuringCollapse,
-                    labelAlpha = sidebarLabelAlpha,
-                    onFocusChanged = { focused ->
-                        if (focused) onDrawerItemFocused(drawerItems.size)
-                    },
-                    onClick = onSwitchProfile,
-                    modifier = Modifier.fillMaxWidth(0.92f)
-                )
-            }
-        } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .offset(y = NuvioTheme.spacing.md),
-                contentAlignment = Alignment.Center
-            ) {
-                BrandWordmark(
-                    contentDescription = stringResource(R.string.app_name),
-                    modifier = Modifier
-                        .fillMaxWidth(0.72f)
-                        .height(36.dp),
-                    alpha = sidebarLabelAlpha
-                )
-            }
+                    .fillMaxWidth(0.72f)
+                    .height(36.dp),
+                alpha = sidebarLabelAlpha
+            )
         }
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
@@ -479,81 +447,6 @@ private fun SidebarNavigationItem(
                     .graphicsLayer { alpha = labelAlpha }
             )
         }
-        }
-    }
-}
-
-@Composable
-private fun SidebarProfileItem(
-    profileName: String,
-    profileColorHex: String,
-    profileAvatarImageUrl: String?,
-    focusEnabled: Boolean,
-    labelAlpha: Float,
-    onFocusChanged: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
-    var isFocused by remember { mutableStateOf(false) }
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(NuvioRadii.tokens.full)
-    val backgroundColor = skinNavFill(isFocused, if (isFocused) Color.White.copy(alpha = 0.12f) else Color.Transparent)
-    Card(
-        onClick = onClick,
-        modifier = modifier
-            .onFocusChanged {
-                isFocused = it.hasFocus
-                onFocusChanged(it.hasFocus)
-            }
-            .focusProperties { canFocus = focusEnabled },
-        colors = CardDefaults.colors(
-            containerColor = backgroundColor,
-            focusedContainerColor = backgroundColor,
-        ),
-        border = CardDefaults.border(
-            border = androidx.tv.material3.Border.None,
-            focusedBorder = androidx.tv.material3.Border(
-                border = androidx.compose.foundation.BorderStroke(NuvioStrokes.tokens.thin, Color.Transparent),
-                shape = shape
-            )
-        ),
-        shape = CardDefaults.shape(shape = shape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
-    ) {
-        Row(
-            modifier = Modifier
-                .semantics {
-                    contentDescription = profileName
-                    role = Role.Button
-                }
-                .fillMaxWidth()
-                .padding(horizontal = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, vertical = NuvioTheme.spacing.sm + NuvioTheme.spacing.xxs),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-        Box(
-            modifier = Modifier.size(SidebarLeadingVisualSize),
-            contentAlignment = Alignment.Center
-        ) {
-            ProfileAvatarCircle(
-                name = profileName,
-                colorHex = profileColorHex,
-                size = SidebarLeadingVisualSize,
-                avatarImageUrl = profileAvatarImageUrl,
-                imageCrossfade = false
-            )
-        }
-        Spacer(modifier = Modifier.width(SidebarProfileContentGap))
-        AutoResizeText(
-            text = profileName,
-            color = skinNavContent(isFocused, colors.text.onOverlay),
-            modifier = Modifier
-                .weight(1f)
-                .graphicsLayer { alpha = labelAlpha },
-            style = androidx.tv.material3.MaterialTheme.typography.titleLarge.copy(
-                fontWeight = FontWeight.SemiBold,
-                textDirection = profileName.contentTextDirection()
-            )
-        )
         }
     }
 }

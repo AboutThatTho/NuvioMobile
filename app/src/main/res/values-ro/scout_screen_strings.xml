@@ -113,7 +113,6 @@
     <string name="scout_who_you">Tu</string>
     <string name="scout_family_suitable">Potrivit pentru toți</string>
     <string name="scout_for_you">Pentru tine</string>
-    <string name="scout_details">Detalii</string>
     <string name="scout_taste_titles">Titluri</string>
     <string name="scout_taste_shaping_short">Ce îți modelează sugestiile</string>
     <string name="scout_mixes_coming_up">Urmează</string>
@@ -172,8 +171,6 @@
     <string name="scout_genre_thriller">Thriller</string>
     <string name="scout_genre_war">Război</string>
     <string name="scout_genre_western">Western</string>
-    <string name="scout_licence_icon_title">Pictograma „Descoperă”</string>
-    <string name="scout_licence_icon_body">Din Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscar: câștigători</string>
     <string name="scout_award_oscar_nominees">Oscar: nominalizați</string>
     <string name="scout_award_lion">Leul de Aur</string>
@@ -189,7 +186,6 @@
     <string name="scout_country_why_cinema">%1$s: la cinema din %2$s.</string>
     <string name="scout_country_why_made_series">Un serial din această țară (%1$s), printre cele mai populare acum.</string>
     <string name="scout_country_why_made_film">Un film din această țară (%1$s), printre cele mai populare acum.</string>
-    <string name="scout_country_since">Din %1$s</string>
     <string name="scout_country_setting">Arată țara mea în „Descoperă”</string>
     <string name="scout_country_setting_sub">Un Top 10 de urmărit online, ce rulează la cinema și ce se produce în țara setată pe Android TV</string>
     <string name="licenses_attributions_justwatch_body">Date despre disponibilitatea pe streaming de la JustWatch.</string>

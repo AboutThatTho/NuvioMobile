@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">ফুলস্ক্রিন হিরো ব্যাকগ্রাউন্ড (মডার্ন লেআউট)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">সর্বশেষ দেখা পর্ব থেকে Next Up</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">বিল্ট-ইনের চেয়ে অ্যাডন বিবরণ পছন্দ করুন</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">র‍্যান্ডম পর্ব বোতাম</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">সার্চে Discover</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Next Up-এ আনএয়ার্ড পর্ব দেখান</string>

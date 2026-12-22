@@ -85,7 +85,7 @@
     <string name="iptv_settings_delete_the_saved_setup">\"சேமிக்கப்பட்ட அமைப்பை நீக்கவா?\"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">\"சேமிக்கப்பட்ட நகல் நீக்கப்படுகிறது மற்றும் இந்த TV ஒத்திசைப்பதை நிறுத்துகிறது. இந்த TV அதன் சொந்த அமைப்பை வைத்திருக்கிறது.\"</string>
     <string name="iptv_settings_back_up_now">\"இப்போது காப்பு எடுக்கவா?\"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"உங்கள் Google Drive இல் உள்ள நகல் இந்த TV இன் Live TV அமைப்பால் மாற்றப்படுகிறது.\"</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">\"உங்கள் Google Drive இல் உள்ள நகல் இந்த TV இன் Nuvio அமைப்பால் மாற்றப்படுகிறது.\"</string>
     <string name="iptv_settings_back_up">\"காப்பு எடு\"</string>
     <string name="iptv_settings_disconnect_google_drive">\"Google Drive ஐ துண்டிக்கவா?\"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">\"இந்த TV ஒத்திசைப்பதை நிறுத்துகிறது. உங்கள் காப்பு உங்கள் Google Drive இல் இருக்கும்.\"</string>
@@ -578,9 +578,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive ஒத்திசைவை இந்தச் செயலியை உருவாக்குபவர் அமைக்க வேண்டும்.\"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">\"உங்கள் பிளேலிஸ்ட்கள், வழிகாட்டிகள், பிடித்தவை, மறைக்கப்பட்ட சேனல்கள் மற்றும் Live TV அமைப்புகள் உங்கள் சொந்த Google Drive-இல், இந்தச் செயலி மட்டுமே பார்க்கக்கூடிய தனியார் செயலி கோப்புறையில் சேமிக்கப்படுகின்றன. வேறு எங்கும் எதுவும் சேமிக்கப்படவில்லை.\"</string>
     <string name="iptv_settings_connect_google_drive">\"Google Drive-ஐ இணைக்கவும்\"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"உங்கள் சொந்த Google Drive-ஐப் பயன்படுத்தி, உங்கள் Live TV அமைப்பை ஒவ்வொரு TV-இலும் ஒரே மாதிரியாக வைத்திருக்கிறது. உங்கள் தொலைபேசியில் குறியீட்டுடன் உள்நுழையவும்.\"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">\"உங்கள் சொந்த Google Drive-ஐப் பயன்படுத்தி, உங்கள் Nuvio அமைப்பை ஒவ்வொரு TV-இலும் ஒரே மாதிரியாக வைத்திருக்கிறது. உங்கள் தொலைபேசியில் குறியீட்டுடன் உள்நுழையவும்.\"</string>
     <string name="iptv_settings_account_2">\"கணக்கு\"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"உங்கள் Live TV அமைப்பு சேமிக்கப்படும் Google கணக்கு\"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">\"உங்கள் Nuvio அமைப்பு சேமிக்கப்படும் Google கணக்கு\"</string>
     <string name="iptv_settings_connected">\"இணைக்கப்பட்டது\"</string>
     <string name="iptv_settings_sync_automatically">\"தானாகவே ஒத்திசைக்கவும்\"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">\"மாற்றங்களைக் காப்புப்பிரதி எடுக்கவும், மற்றும் உங்கள் பிற TV-களில் செய்யப்பட்ட மாற்றங்களை எடுக்கவும்\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"இந்த TV-இல் ஒத்திசைவதை நிறுத்தவும் (உங்கள் காப்புப்பிரதி Drive-இல் இருக்கும்)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"அதைப் பயன்படுத்த Nuvio-இல் உள்நுழையவும்\"</string>
     <string name="iptv_settings_setup_sync">\"அமைப்பு ஒத்திசைவு\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"உங்கள் Nuvio கணக்கில் உள்நுழையவும் (அமைப்புகள் → கணக்கு) மற்றும் உங்கள் Live TV அமைப்பு நீங்கள் உள்நுழையும் ஒவ்வொரு TV-க்கும் உங்களைப் பின்தொடரும். வேறு எதையும் அமைக்க வேண்டாம்.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"உங்கள் Nuvio கணக்கில் உள்நுழையவும் (அமைப்புகள் → கணக்கு) மற்றும் உங்கள் Nuvio அமைப்பு நீங்கள் உள்நுழையும் ஒவ்வொரு TV-க்கும் உங்களைப் பின்தொடரும். வேறு எதையும் அமைக்க வேண்டாம்.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"உங்கள் பிளேலிஸ்ட்கள் (அவற்றின் உள்நுழைவுகள் உட்பட), வழிகாட்டிகள், பிடித்தவை, விளையாட்டு மற்றும் காலண்டர் தேர்வுகள் மற்றும் Live TV அமைப்புகள் சேமிக்கப்பட்டு, நீங்கள் உள்நுழையும் ஒவ்வொரு சாதனத்திலும் ஒரே மாதிரியாக வைக்கப்படும். அது இயக்கப்பட்டவுடன், என்ன சேர்க்கப்படும் என்பதை நீங்கள் தேர்ந்தெடுக்கிறீர்கள்.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"இந்த TV-இன் அமைப்பைச் சேமித்து ஒவ்வொரு சாதனத்தையும் ஒரே மாதிரியாக வைக்கவும்\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Google Drive-இலிருந்து இறக்குமதி செய்யவும்\"</string>
@@ -640,7 +640,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"உங்கள் வழங்குநர் வழங்கிய மதிப்புகளை மட்டும் உள்ளிடவும்\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"வழங்குநரின் நேரலை சேனல்களை TV வழிகாட்டியில் சேர்க்கிறது\"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"வழங்குநரின் திரைப்படங்களையும் தொடர்களையும் On Demand-இலும் Nuvio-இன் ஸ்ட்ரீம் பட்டியலிலும் சேர்க்கிறது\"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"இந்த TV-இன் Live TV அமைப்பு (பிளேலிஸ்ட்கள், வழிகாட்டிகள், பிடித்தவை மற்றும் அமைப்புகள்) உங்கள் Google Drive-இல் உள்ள நகலால் மாற்றப்படுகிறது.\"</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"இந்த TV-இன் Nuvio அமைப்பு (பிளேலிஸ்ட்கள், வழிகாட்டிகள், பிடித்தவை மற்றும் அமைப்புகள்) உங்கள் Google Drive-இல் உள்ள நகலால் மாற்றப்படுகிறது.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nஅது எப்போது சேமிக்கப்பட்டது எனச் சரிபார்க்கிறது…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"ஒரு மணி நேரத்திற்கும் குறைவாக முன்பு\"</string>
     <string name="iptv_settings_this_tv">\"இந்த TV\"</string>

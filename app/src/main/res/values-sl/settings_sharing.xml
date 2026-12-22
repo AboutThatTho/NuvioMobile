@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Ozadje glavnega elementa čez cel zaslon (Sodobna postavitev)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Naslednje od najdlje ogledane epizode</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Raje podrobnosti iz dodatkov kot vgrajene</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Gumb za naključno epizodo</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Odkrivanje v Iskanju</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Prikaži nepredvajane epizode v razdelku Naslednje</string>

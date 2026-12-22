@@ -3220,25 +3220,10 @@
     <string name="stream_test_video_bitrate">Ortalama Video Bitrate: %1$s</string>
     <string name="stream_test_error_connection">Bağlantı başarısız. Son oynatılan video linkinin süresi dolmuş veya sunucuya erişilemiyor olabilir. Lütfen videoyu tekrar oynatıp testi yeniden deneyin.</string>
     <string name="random_episode_title">Karıştır</string>
-    <string name="layout_random_episode_sub">Herhangi bir diziden bölümleri karıştırır. Kapatıldığında karıştırma duraklatılır.</string>
-    <string name="random_episode_unwatched">İzlenmemiş Bölümler</string>
-    <string name="random_episode_include_watched">Tüm Bölümler</string>
-    <string name="random_episode_empty_subtitle">Karıştırılacak bölüm bulunamadı.</string>
-    <string name="random_episode_caught_up">Tüm bölümleri izlediniz. Tekrar izlemek için \"Tüm Bölümler\" seçeneğini kullanın.</string>
-    <string name="random_episode_loading">Bölümler yükleniyor…</string>
-    <string name="shuffle_starting">Karıştırma başlatılıyor…</string>
-    <string name="shuffle_choose_episodes">Hangi bölümlerin karıştırılacağını seçin.</string>
-    <string name="shuffle_preview_title">Seçilen Bölüm</string>
-    <string name="shuffle_play_episode">Bölümü Oynat</string>
-    <string name="shuffle_again">Yeniden Karıştır</string>
-    <string name="shuffle_only_episode">Seçiminizdeki tek bölüm bu.</string>
-    <string name="shuffle_artwork_hidden">Spoiler olmaması için görsel gizlendi</string>
     <string name="shuffle_stop">Karıştırmayı Durdur</string>
     <string name="shuffle_enabled_all">Karıştırma açık · Tüm bölümler</string>
     <string name="shuffle_enabled_unwatched">Karıştırma açık · İzlenmemiş bölümler</string>
     <string name="shuffle_disabled">Karıştırma kapalı</string>
-    <string name="shuffle_save_failed">Karıştırma güncellenemedi. Tekrar deneyin.</string>
-    <string name="shuffle_change_selection">Bölümleri Seç</string>
     <string name="shuffle_badge">Bölüm karıştırma etkin</string>
 
 

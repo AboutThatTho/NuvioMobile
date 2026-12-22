@@ -200,6 +200,13 @@
 
                 <data android:scheme="nuvio" />
             </intent-filter>
+            <!-- A search, or "play …" for Music, sent by an assistant or an automation (AreaLink). -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 

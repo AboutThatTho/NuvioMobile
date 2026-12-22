@@ -57,7 +57,7 @@
     <string name="iptv_settings_delete_the_saved_setup">"Smazat uložené nastavení?"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"Uložená kopie se smaže a tato TV přestane synchronizovat. Tato TV si ponechá své nastavení."</string>
     <string name="iptv_settings_back_up_now">"Zálohovat teď?"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Kopie na vašem Disku Google se nahradí nastavením Live TV této televize."</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"Kopie na vašem Disku Google se nahradí nastavením Nuvio této televize."</string>
     <string name="iptv_settings_back_up">"Zálohovat"</string>
     <string name="iptv_settings_disconnect_google_drive">"Odpojit Disk Google?"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"Tato TV přestane synchronizovat. Záloha zůstane na vašem Disku Google."</string>
@@ -553,9 +553,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Synchronizaci s Diskem Google musí nastavit ten, kdo tuto aplikaci sestavuje."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Vaše playlisty, průvodci, oblíbené, skryté kanály a nastavení Live TV se ukládají na váš vlastní Disk Google, do soukromé složky aplikace, kterou vidí jen tato aplikace. Nic se neukládá nikde jinde."</string>
     <string name="iptv_settings_connect_google_drive">"Připojit Disk Google"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Udržuje nastavení Live TV stejné na každé TV pomocí vašeho vlastního Disku Google. Přihlaste se kódem v telefonu."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Udržuje nastavení Nuvio stejné na každé TV pomocí vašeho vlastního Disku Google. Přihlaste se kódem v telefonu."</string>
     <string name="iptv_settings_account_2">"Účet"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Účet Google, kam se ukládá nastavení Live TV"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Účet Google, kam se ukládá nastavení Nuvio"</string>
     <string name="iptv_settings_connected">"Připojeno"</string>
     <string name="iptv_settings_sync_automatically">"Synchronizovat automaticky"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">"Zálohuje změny a přebírá změny provedené na vašich dalších TV"</string>
@@ -566,7 +566,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Přestat synchronizovat na této TV (záloha zůstane na Disku)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Pro použití se přihlaste do Nuvio"</string>
     <string name="iptv_settings_setup_sync">"Synchronizace nastavení"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Přihlaste se ke svému účtu Nuvio (Nastavení → Účet) a nastavení Live TV vás bude následovat na každou TV, kde se přihlásíte. Nic dalšího nastavovat nemusíte."</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Přihlaste se ke svému účtu Nuvio (Nastavení → Účet) a nastavení Nuvio vás bude následovat na každou TV, kde se přihlásíte. Nic dalšího nastavovat nemusíte."</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Vaše playlisty (včetně přihlášení), průvodci, oblíbené, volby Sportu a Kalendáře a nastavení Live TV se ukládají a udržují stejné na každém zařízení, kde se přihlásíte. Po zapnutí si vyberete, co se zahrne."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Uložit nastavení této TV a udržovat všechna zařízení stejná"</string>
     <string name="iptv_settings_import_from_google_drive_2">"Importovat z Disku Google"</string>
@@ -615,7 +615,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Zadávejte jen hodnoty od vašeho poskytovatele"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Přidá živé kanály poskytovatele do TV průvodce"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Přidá filmy a seriály poskytovatele do On Demand a do seznamu streamů Nuvio"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Nastavení Live TV této TV (playlisty, průvodci, oblíbené a nastavení) se nahradí kopií z vašeho Disku Google."</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Nastavení Nuvio této TV (playlisty, průvodci, oblíbené a nastavení) se nahradí kopií z vašeho Disku Google."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nZjišťuje se, kdy byla uložena…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"před méně než hodinou"</string>
     <string name="iptv_settings_this_tv">"tato TV"</string>

@@ -69,7 +69,7 @@ import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
 private const val NuvioPlusIptvRepositoryUrl = "https://github.com/homelessbrian/NuvioPlusIPTV"
-private const val NuvioOneRepositoryUrl = "https://github.com/zoga2o3-ops/Nuvio-One"
+private const val GlassioUrl = "https://github.com/mohammadmrh12/glassio"
 private const val TmdbUrl = "https://www.themoviedb.org"
 private const val TraktUrl = "https://trakt.tv"
 private const val SimklUrl = "https://simkl.com"
@@ -180,11 +180,11 @@ private fun LicensesAttributionsDetailsPanel(
                     title = stringResource(R.string.licenses_attributions_section_app)
                 ) {
                     AttributionDetailRow(
-                        item = appLicenseItem(),
+                        item = nuvioPlusIptvLicenseItem(),
                         modifier = Modifier.focusRequester(firstFocusRequester)
                     )
-                    AttributionDetailRow(item = nuvioPlusIptvLicenseItem())
                     AttributionDetailRow(item = nuvioLicenseItem())
+                    AttributionDetailRow(item = glassioLicenseItem())
                 }
 
                 AttributionSection(
@@ -356,17 +356,17 @@ private fun rememberUrlSvgPainter(url: String): Painter {
 }
 
 @Composable
-private fun appLicenseItem() = LicenseAttributionItem(
-    title = stringResource(R.string.licenses_attributions_nuvio_one_title),
-    body = stringResource(R.string.licenses_attributions_nuvio_one_body),
-    url = NuvioOneRepositoryUrl
-)
-
-@Composable
 private fun nuvioPlusIptvLicenseItem() = LicenseAttributionItem(
     title = stringResource(R.string.licenses_attributions_nuvio_plus_iptv_title),
     body = stringResource(R.string.licenses_attributions_nuvio_plus_iptv_body),
     url = NuvioPlusIptvRepositoryUrl
+)
+
+@Composable
+private fun glassioLicenseItem() = LicenseAttributionItem(
+    title = stringResource(R.string.licenses_attributions_glassio_title),
+    body = stringResource(R.string.licenses_attributions_glassio_body),
+    url = GlassioUrl
 )
 
 @Composable
@@ -473,10 +473,5 @@ private fun playbackLicenseItems() = listOf(
         title = stringResource(R.string.licenses_attributions_audio_sync_title),
         body = stringResource(R.string.licenses_attributions_audio_sync_body),
         url = SherpaOnnxUrl
-    ),
-    LicenseAttributionItem(
-        title = stringResource(R.string.scout_licence_icon_title),
-        body = stringResource(R.string.scout_licence_icon_body),
-        url = ApacheLicenseUrl
     )
 )

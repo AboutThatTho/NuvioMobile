@@ -122,7 +122,6 @@
     <string name="scout_who_you">أنت</string>
     <string name="scout_family_suitable">مناسب للجميع</string>
     <string name="scout_for_you">لك</string>
-    <string name="scout_details">التفاصيل</string>
     <string name="scout_taste_titles">العناوين</string>
     <string name="scout_taste_shaping_short">ما يشكّل اختياراتك</string>
     <string name="scout_mixes_coming_up">قادم</string>
@@ -181,8 +180,6 @@
     <string name="scout_genre_thriller">إثارة</string>
     <string name="scout_genre_war">حرب</string>
     <string name="scout_genre_western">غرب أمريكي</string>
-    <string name="scout_licence_icon_title">أيقونة “استكشاف”</string>
-    <string name="scout_licence_icon_body">From Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">الأوسكار: الفائزون</string>
     <string name="scout_award_oscar_nominees">الأوسكار: المرشحون</string>
     <string name="scout_award_lion">الأسد الذهبي</string>
@@ -198,7 +195,6 @@
     <string name="scout_country_why_cinema">%1$s: في دور السينما منذ %2$s.</string>
     <string name="scout_country_why_made_series">مسلسل من هذا البلد (%1$s)، من الأكثر شعبية الآن.</string>
     <string name="scout_country_why_made_film">فيلم من هذا البلد (%1$s)، من الأكثر شعبية الآن.</string>
-    <string name="scout_country_since">منذ %1$s</string>
     <string name="scout_country_setting">إظهار بلدي في “استكشاف”</string>
     <string name="scout_country_setting_sub">أفضل 10 للبث، وما يُعرض في دور السينما، وما يُنتج في البلد المضبوط على جهاز Android TV</string>
     <string name="licenses_attributions_justwatch_body">بيانات توفر البث من JustWatch.</string>

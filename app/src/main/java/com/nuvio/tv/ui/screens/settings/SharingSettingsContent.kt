@@ -92,6 +92,7 @@ internal fun SharingSettingsContent(
     val copyRow = remember { FocusRequester() }
     val viewFirst = remember { FocusRequester() }
     val sectionRows = remember { mutableMapOf<String, FocusRequester>() }
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView()
     fun sectionRequester(key: String) = sectionRows.getOrPut(key) { FocusRequester() }
 
     fun startCopy(target: Int?) {
@@ -241,6 +242,11 @@ internal fun SharingSettingsContent(
                         item(key = "copy") {
                             SettingsActionRow(context.getString(R.string.sharing_copy_title), context.getString(if (primary) R.string.sharing_copy_row_summary else R.string.sharing_copy_main_only),
                                 onClick = { startCopy(null) }, enabled = primary && !busy, modifier = indent.focusRequester(copyRow))
+                        }
+                        // The phone has no picker to go back to.
+                        if (!phone) {
+                            item(key = "picker_after") { ProfilePickerAfterRow(indent) }
+                            item(key = "picker_standby") { ProfilePickerStandbyRow(indent) }
                         }
                     }
                     // ------------------------------------------------ Sync to your other devices

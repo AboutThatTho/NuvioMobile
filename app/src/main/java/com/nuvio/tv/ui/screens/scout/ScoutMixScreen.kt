@@ -74,6 +74,7 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.ScoutMix
+import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.ScoutMixPick
 import com.nuvio.tv.domain.model.ScoutMixShow
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -248,8 +249,7 @@ fun ScoutMixScreen(
                 }
                 if (episode != null) MixEpisodeText(episode, state.loading, state.countdown, compact)
                 state.noLink?.let { missed ->
-                    val name = missed.meta.name.ifBlank { missed.show.name } + " " +
-                        stringResource(R.string.scout_mixes_episode_short, missed.video.season ?: 0, missed.video.episode ?: 0)
+                    val name = listOfNotNull(missed.meta.name.ifBlank { missed.show.name }, missed.video.code()).joinToString(" ")
                     Text(
                         text = if (state.noLinkStopped) stringResource(R.string.scout_premix_no_link_stopped)
                         else stringResource(R.string.scout_premix_no_link_skipped, name),
@@ -314,7 +314,7 @@ fun ScoutMixScreen(
                         ScoutWideTile(
                             picture = item.video.thumbnail ?: item.meta.backdropUrl ?: item.show.backdrop,
                             title = item.video.title.ifBlank { item.meta.name },
-                            line = item.meta.name.ifBlank { item.show.name } + " • " + stringResource(R.string.scout_mixes_episode_short, item.video.season ?: 0, item.video.episode ?: 0),
+                            line = if (item.show.movie) item.meta.releaseInfo.orEmpty() else listOfNotNull(item.meta.name.ifBlank { item.show.name }, item.video.code()).joinToString(" • "),
                             height = tileHeight,
                             onClick = { viewModel.playFrom(item)?.let { onPlay(it, pickSources) } },
                             badge = if (index == 0 && state.tabShow == null) stringResource(R.string.scout_mixes_up_next) else null,
@@ -569,12 +569,16 @@ private fun MixBadge(text: String, active: Boolean, modifier: Modifier = Modifie
 
 @Composable
 private fun episodeLine(episode: ScoutMixPick.Episode): String {
-    val season = episode.video.season ?: 0
-    val number = episode.video.episode ?: 0
     val title = episode.video.title
-    return if (title.isBlank()) stringResource(R.string.scout_mixes_episode_short, season, number)
-    else stringResource(R.string.scout_mixes_episode, season, number, title)
+    val code = episode.video.code() ?: return title.ifBlank { episode.show.name }
+    return if (title.isBlank()) code
+    else stringResource(R.string.scout_mixes_episode, episode.video.season ?: 0, episode.video.episode ?: 0, title)
 }
+
+/** "S1 E2", or null for a movie. */
+@Composable
+private fun Video.code(): String? =
+    if (season == null && episode == null) null else stringResource(R.string.scout_mixes_episode_short, season ?: 0, episode ?: 0)
 
 @Composable
 private fun MixButton(

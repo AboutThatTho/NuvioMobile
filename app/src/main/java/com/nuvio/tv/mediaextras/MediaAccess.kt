@@ -26,10 +26,7 @@ internal class MediaAccess(
     val profile: Int, val music: MusicSession, val openVideos: () -> Unit,
     /** Opens the Music page; Settings › Music uses it for Integrations, which live on the page. */
     val openMusic: () -> Unit = {},
-) {
-    /** A channel (id to name) to open when the nuTube page opens, from a saved video on the Downloads page. */
-    var openChannel: Pair<String, String>? = null
-}
+)
 
 @Composable
 internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostController): MediaAccess {

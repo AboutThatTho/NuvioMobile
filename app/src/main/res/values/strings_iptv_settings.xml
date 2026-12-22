@@ -57,7 +57,7 @@
     <string name="iptv_settings_delete_the_saved_setup">"Delete the saved setup?"</string>
     <string name="iptv_settings_the_saved_copy_is_deleted_and_this_tv">"The saved copy is deleted and this TV stops syncing. This TV keeps its own setup."</string>
     <string name="iptv_settings_back_up_now">"Back up now?"</string>
-    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"The copy in your Google Drive is replaced with this TV\'s Live TV setup."</string>
+    <string name="iptv_settings_the_copy_in_your_google_drive_is_replaced">"The copy in your Google Drive is replaced with this TV\'s Nuvio setup."</string>
     <string name="iptv_settings_back_up">"Back Up"</string>
     <string name="iptv_settings_disconnect_google_drive">"Disconnect Google Drive?"</string>
     <string name="iptv_settings_this_tv_stops_syncing_your_backup_stays_in">"This TV stops syncing. Your backup stays in your Google Drive."</string>
@@ -552,9 +552,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Google Drive sync needs to be set up by whoever builds this app."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Your playlists, guides, favorites, hidden channels and Live TV settings are saved in your own Google Drive, in a private app folder only this app can see. Nothing is stored anywhere else."</string>
     <string name="iptv_settings_connect_google_drive">"Connect Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Keeps your Live TV setup the same on every TV, using your own Google Drive. Sign in with a code on your phone."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Keeps your Nuvio setup the same on every TV, using your own Google Drive. Sign in with a code on your phone."</string>
     <string name="iptv_settings_account_2">"Account"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"The Google account your Live TV setup is saved to"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"The Google account your Nuvio setup is saved to"</string>
     <string name="iptv_settings_connected">"Connected"</string>
     <string name="iptv_settings_sync_automatically">"Sync Automatically"</string>
     <string name="iptv_settings_back_up_changes_and_pick_up_changes_made">"Back up changes, and pick up changes made on your other TVs"</string>
@@ -565,7 +565,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stop syncing on this TV (your backup stays in Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Sign in to Nuvio to use it"</string>
     <string name="iptv_settings_setup_sync">"Setup Sync"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Sign in to your Nuvio account (Settings → Account &amp; Profiles) and your Live TV setup follows you to every TV you sign in on. Nothing else to set up."</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Sign in to your Nuvio account (Settings → Account &amp; Profiles) and your Nuvio setup follows you to every TV you sign in on. Nothing else to set up."</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Your playlists (including their logins), guides, favorites, Sports and Calendar choices and Live TV settings are saved and kept the same on every device you sign in on. Once it\'s on, you choose what\'s included."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Save this TV\'s setup and keep every device the same"</string>
     <string name="iptv_settings_import_from_google_drive_2">"Import from Google Drive"</string>
@@ -614,7 +614,7 @@
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Only enter values supplied by your provider"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Adds the provider\'s live channels to the TV guide"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Adds the provider\'s movies and series to On Demand and to Nuvio\'s stream list"</string>
-    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"This TV\'s Live TV setup (playlists, guides, favorites and settings) is replaced with the copy in your Google Drive."</string>
+    <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"This TV\'s Nuvio setup (playlists, guides, favorites and settings) is replaced with the copy in your Google Drive."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nChecking when it was saved…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"less than an hour ago"</string>
     <string name="iptv_settings_this_tv">"this TV"</string>
@@ -1031,7 +1031,7 @@
     <string name="iptv_settings_country_za">"South Africa"</string>
     <string name="iptv_settings_stalker_portal">"Stalker portal"</string>
     <string name="iptv_settings_setup_sync_prompt_title">"Keep your Live TV setup on all your devices?"</string>
-    <string name="iptv_settings_setup_sync_prompt_body">"Your playlists (including their logins), guides, favorites, Sports and Calendar choices and Live TV settings are saved, so every TV you sign in on has the same setup. A phone keeps its own look and layout. You can change what\'s included, or turn it off, any time in Settings → Live TV → Setup Sync."</string>
+    <string name="iptv_settings_setup_sync_prompt_body">"Your playlists (including their logins), guides, favorites, Sports and Calendar choices and Live TV settings are saved, so every TV you sign in on has the same setup. A phone keeps its own look and layout. You can change what\'s included, or turn it off, any time in Settings → Account &amp; Profiles."</string>
     <string name="iptv_settings_setup_sync_save_my_setup">"Save My Setup"</string>
     <string name="iptv_settings_setup_sync_not_now">"Not Now"</string>
     <string name="iptv_settings_setup_sync_saved_title">"You have a saved Live TV setup"</string>

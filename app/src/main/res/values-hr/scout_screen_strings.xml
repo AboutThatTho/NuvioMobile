@@ -113,7 +113,6 @@
     <string name="scout_who_you">Ti</string>
     <string name="scout_family_suitable">Prikladno za sve</string>
     <string name="scout_for_you">Za tebe</string>
-    <string name="scout_details">Detalji</string>
     <string name="scout_taste_titles">Naslovi</string>
     <string name="scout_taste_shaping_short">Što oblikuje tvoje prijedloge</string>
     <string name="scout_mixes_coming_up">Slijedi</string>
@@ -172,8 +171,6 @@
     <string name="scout_genre_thriller">Triler</string>
     <string name="scout_genre_war">Ratni</string>
     <string name="scout_genre_western">Vestern</string>
-    <string name="scout_licence_icon_title">Ikona „Otkrij”</string>
-    <string name="scout_licence_icon_body">Iz Material Design Icons, Apache License 2.0.</string>
     <string name="scout_award_oscar_winners">Oscari: pobjednici</string>
     <string name="scout_award_oscar_nominees">Oscari: nominirani</string>
     <string name="scout_award_lion">Zlatni lav</string>
@@ -189,7 +186,6 @@
     <string name="scout_country_why_cinema">%1$s: u kinima od %2$s.</string>
     <string name="scout_country_why_made_series">Serija iz ove zemlje (%1$s), sada među najpopularnijima.</string>
     <string name="scout_country_why_made_film">Film iz ove zemlje (%1$s), sada među najpopularnijima.</string>
-    <string name="scout_country_since">Od %1$s</string>
     <string name="scout_country_setting">Prikaži moju zemlju u „Otkrij”</string>
     <string name="scout_country_setting_sub">Top 10 za streaming, što je u kinima i što nastaje u zemlji postavljenoj na vašem Android TV-u</string>
     <string name="licenses_attributions_justwatch_body">Podaci o dostupnosti streaminga: JustWatch.</string>

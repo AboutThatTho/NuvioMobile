@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Pozadie hero na celú obrazovku (Moderné rozloženie)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Ďalšie z najďalej pozretého dielu</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Uprednostniť podrobnosti doplnku pred vstavanými</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Tlačidlo náhodného dielu</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Objavovať vo vyhľadávaní</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Zobraziť neodvysielané diely v Ďalších</string>
