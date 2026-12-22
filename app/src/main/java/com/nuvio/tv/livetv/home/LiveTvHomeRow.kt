@@ -583,6 +583,31 @@ internal object LiveTvRowSlide {
     val progress = androidx.compose.animation.core.Animatable(1f)
     /** Read while drawing (graphicsLayer), so the glide only redraws the page. */
     fun offset() = fromPx * progress.value
+
+    // The glide runs here, not in the row: Grid's list drops the closed row (no height) at once, which cancelled
+    // the row's own animation part-way, leaving the page drawn lower (a gap) and the row showing over the hero.
+    // The UI dispatcher carries the frame clock the animation needs.
+    private val scope = kotlinx.coroutines.CoroutineScope(androidx.compose.ui.platform.AndroidUiDispatcher.Main)
+    private var job: kotlinx.coroutines.Job? = null
+    /** The row's height while it was last open (its layout keeps this). */
+    var openHeightPx = 0
+
+    // The row opening and closing is followed here too, not only in the row: going Down from it, Grid's list can
+    // drop the row in the same frame, before it is drawn closed, so the row itself never starts the glide.
+    init {
+        scope.launch {
+            LiveTvHomeReveal.open.collect { open ->
+                job?.cancel()
+                if (open) {
+                    fromPx = 0f
+                    job = scope.launch { progress.snapTo(1f) }
+                } else {
+                    fromPx = openHeightPx.toFloat()
+                    job = scope.launch { progress.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS)) }
+                }
+            }
+        }
+    }
 }
 
 /**
@@ -605,17 +630,11 @@ private fun LiveTvRowVisibility(
         ) { content() }
         return
     }
-    // The row's height while open, kept without recomposing (read in layout, used when it closes).
-    val openHeight = remember { IntArray(1) }
-    androidx.compose.runtime.SideEffect { LiveTvRowSlide.fromPx = if (open) 0f else openHeight[0].toFloat() }
-    androidx.compose.runtime.LaunchedEffect(open) {
-        if (open) LiveTvRowSlide.progress.snapTo(1f)
-        else LiveTvRowSlide.progress.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS))
-    }
+    // The glide itself is LiveTvRowSlide's (it follows the row's open state); the row only gives its height.
     Box(
         modifier = Modifier.layout { measurable, constraints ->
             val placeable = measurable.measure(constraints)
-            if (open) openHeight[0] = placeable.height
+            if (open) LiveTvRowSlide.openHeightPx = placeable.height
             // Closed: no height, drawn just above where it was (the page is drawn lower while it glides).
             layout(placeable.width, if (open) placeable.height else 0) { placeable.place(0, if (open) 0 else -placeable.height) }
         }
