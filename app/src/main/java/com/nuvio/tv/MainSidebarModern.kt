@@ -599,7 +599,9 @@ internal fun ModernSidebarScaffold(
             }
 
             // Profile mode needs more than one profile; otherwise the page pill stays.
-            val pillShowsProfile = floatingPillShowsProfile && showProfileSelector && activeProfileName.isNotEmpty()
+            // Home has the picture on its settings button already.
+            val pillShowsProfile = floatingPillShowsProfile && showProfileSelector && activeProfileName.isNotEmpty() &&
+                selectedDrawerItem.route != com.nuvio.tv.ui.navigation.Screen.Home.route
             if (
                 !sidebarCollapsed &&
                 sidebarShowCollapsedPill &&
