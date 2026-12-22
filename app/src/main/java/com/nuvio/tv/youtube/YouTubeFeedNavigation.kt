@@ -19,17 +19,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /*
  * Fork: moving about nuTube's pages as Home does.
- * - Each row keeps its place and the card it was on (focusRestorer), so Up and Down return to that card instead of
- *   whichever card sits nearest, which made fast presses jump about between rows.
+ * - Up and Down always land on the new row's first card, never on whichever card sits nearest or the one the row was
+ *   left on, which made fast presses jump about. Coming back from the side menu returns to the card you were on.
  * - Holding Up or Down scrolls the page smoothly and lands on the row at the top when let go (Home's fast scroll),
  *   instead of moving focus row by row while the page is still animating.
  * - Back: to the start of the row, then to the top of the page, then the side menu. A grid goes to its top first.
@@ -55,6 +56,12 @@ internal class FeedNavigation {
     /** On the row's first card. */
     fun rowStart(key: String): FocusRequester = rowStarts.getOrPut(key) { FocusRequester() }
 
+    /** Takes the highlight to the first card of a row, however far along the row was left. */
+    suspend fun focusRowStart(key: String) {
+        rowState(key).scrollToItem(0)
+        focusSoon(rowStart(key))
+    }
+
     fun focused(row: Int, card: Int) {
         this.row = row
         this.card = card
@@ -71,13 +78,11 @@ internal fun pageNeedsSignIn(state: YtUiState): Boolean =
     state.subTitle == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty))
 
 /** Asks for focus over a few frames: the row may only just have been scrolled into place. */
-internal suspend fun focusSoon(requester: FocusRequester?, enter: Boolean = false) {
+internal suspend fun focusSoon(requester: FocusRequester?) {
     requester ?: return
     repeat(6) {
         withFrameNanos { }
-        val ok = if (enter) runCatching { requester.requestFocus(FocusDirection.Enter) }.getOrDefault(false)
-        else requester.tryRequestFocus()
-        if (ok) return
+        if (requester.tryRequestFocus()) return
     }
 }
 
@@ -106,10 +111,7 @@ internal fun FeedRowsBack(
     }
     BackHandler(enabled = toRowStart) {
         val key = keys.getOrNull(nav.row) ?: return@BackHandler
-        scope.launch {
-            nav.rowState(key).scrollToItem(0)
-            focusSoon(nav.rowStart(key))
-        }
+        scope.launch { nav.focusRowStart(key) }
     }
 }
 
@@ -157,12 +159,28 @@ internal fun Modifier.feedRowsKeys(nav: FeedNavigation, rowsState: LazyListState
                     else -> visible.firstOrNull { it.offset >= 0 }
                 } ?: visible.firstOrNull()
                 val key = (target?.key as? String) ?: target?.index?.let { latestKeys.value.getOrNull(it) }
-                if (key != null) scope.launch { focusSoon(nav.rowFocus(key), enter = true) }
+                if (key != null) scope.launch { nav.focusRowStart(key) }
                 null
             }
         )
 }
 
-/** On a row: it keeps the card it was on, and can be entered as a whole (fast scroll's landing). */
-internal fun Modifier.feedRow(nav: FeedNavigation, key: String): Modifier =
-    this.focusRequester(nav.rowFocus(key)).focusRestorer().focusGroup()
+/** On a row: Up and Down enter it at its first card; from the side (the side menu), at the card it was on. */
+internal fun Modifier.feedRow(nav: FeedNavigation, key: String, scope: CoroutineScope): Modifier =
+    this.focusRequester(nav.rowFocus(key))
+        .focusProperties {
+            onExit = { nav.rowFocus(key).saveFocusedChild() }
+            onEnter = {
+                when (requestedFocusDirection) {
+                    FocusDirection.Up, FocusDirection.Down ->
+                        // A row left part-way along has to go back to its start before its first card can take focus.
+                        if (nav.rowState(key).firstVisibleItemIndex > 0 || !nav.rowStart(key).tryRequestFocus()) {
+                            cancelFocusChange()
+                            scope.launch { nav.focusRowStart(key) }
+                        }
+                    FocusDirection.Left, FocusDirection.Right -> nav.rowFocus(key).restoreFocusedChild()
+                    else -> Unit // a card asked for by name (back from a video, the top of the page)
+                }
+            }
+        }
+        .focusGroup()

@@ -61,8 +61,6 @@ private fun Modifier.chipFocusRing(focused: Boolean, shape: androidx.compose.ui.
 
 /**
  * A header tab, drawn as Nuvio's tab (ui/components/NuvioTabs.kt) with nuTube's focus wiring on top.
- * With [stopHeldLeft], Left held down stops here (the first tab) instead of carrying on into the side menu; a fresh
- * press still goes on.
  */
 @Composable
 internal fun TabChip(
@@ -72,7 +70,6 @@ internal fun TabChip(
     upFocusRequester: FocusRequester? = null,
     downFocusRequester: FocusRequester? = null,
     onDownKey: (() -> Unit)? = null,
-    stopHeldLeft: Boolean = false,
     /** Holding OK; a plain press still runs [onClick]. */
     onLongClick: (() -> Unit)? = null,
     /** Goes first, so a tab being moved (YouTubeTabMenu.kt) gets the keys before the hold-to-open handling. */
@@ -117,8 +114,7 @@ internal fun TabChip(
                     onDownKey()
                     true
                 } else {
-                    stopHeldLeft && event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft &&
-                        event.nativeKeyEvent.repeatCount > 0
+                    false
                 }
             }
     )
@@ -133,6 +129,8 @@ internal fun IconChip(
     downFocusRequester: FocusRequester? = null,
     onFocusChange: ((Boolean) -> Unit)? = null,
     pictureUrl: String? = null,
+    /** Left held down stops here instead of carrying on into the side menu; a fresh press still goes on. */
+    stopHeldLeft: Boolean = false,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -141,6 +139,9 @@ internal fun IconChip(
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
             .onFocusChanged { focused = it.isFocused; onFocusChange?.invoke(it.isFocused) }
+            .onPreviewKeyEvent {
+                stopHeldLeft && it.type == KeyEventType.KeyDown && it.key == Key.DirectionLeft && it.nativeKeyEvent.repeatCount > 0
+            }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .chipFocusRing(focused, CircleShape)
             .size(44.dp)

@@ -62,7 +62,7 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                                     grid = emptyList(),
                                     canLoadMore = false,
                                     rows = if (label == YtTab.HOME.title) orderedHomeRows(rows)
-                                        else if (s.channel != null) dedupeChannelRows(rows) else rows
+                                        else s.channel?.let { channelRows(rows, it.id) } ?: rows
                                 )
                             }
                             if (firstEver) {
@@ -132,7 +132,7 @@ internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
                     Feed.Nothing -> _state.update { it.copy(loading = false) }
                     is Feed.Rows -> {
                         _state.update {
-                            val rows = if (it.channel != null) dedupeChannelRows(feed.rows) else feed.rows // Fork
+                            val rows = it.channel?.let { c -> channelRows(feed.rows, c.id) } ?: feed.rows // Fork
                             it.copy(loading = false, rows = rows, grid = emptyList(), canLoadMore = false)
                         }
                         // The first lookup after the app starts is slow (YouTube's player scripts

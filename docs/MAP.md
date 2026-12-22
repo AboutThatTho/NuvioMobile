@@ -873,11 +873,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
-- `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), dedupeChannelRows(), NuTubeChannelHeader()
+- `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelStill(), NuTubeChannelHeader()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
+- `NuTubePinnedLine.kt`: NuTubePinnedLine()
 - `NuTubePins.kt`: NuTubePinnedChannels, NuTubeHiddenRows, menuHideRow()
 - `NuTubeRepeat.kt`: NuTubeRepeat
-- `NuTubeRowScroll.kt`: rememberNuTubeRowScroll()
+- `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSponsorChoices.kt`: NuTubeSponsorChoices, subscriberCountOnly()
 - `NuTubeStart.kt`: NuTubeStart
 - `NuTubeStillWatching.kt`: NuTubeStillWatching, NuTubeStillWatchingDialog()
@@ -912,7 +913,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
-- `YouTubeScreen.kt`: YtRed, CardBg, YouTubeScreen()
+- `YouTubeScreen.kt`: YtRed, CardBg, HEADER_LINE, HEADER_TOP, HEADER_GAP, YouTubeScreen()
 - `YouTubeScreenCards.kt`: ItemCard()
 - `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip(), tabStripEdgeFade()
 - `YouTubeScreenContent.kt`: Content()
@@ -1146,6 +1147,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
+- `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
+- `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `OneTubeStartupBufferPolicyTest.kt`: OneTubeStartupBufferPolicyTest
 - `OneTubeStreamRefreshTest.kt`: OneTubeStreamRefreshTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest

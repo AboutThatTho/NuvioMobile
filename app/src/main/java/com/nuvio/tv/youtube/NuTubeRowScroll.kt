@@ -1,15 +1,24 @@
 package com.nuvio.tv.youtube
 
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import com.nuvio.tv.ui.screens.home.rememberRowEndEase
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.abs
 
 /**
@@ -40,4 +49,28 @@ internal fun rememberNuTubeRowScroll(default: BringIntoViewSpec, state: LazyList
         }
     }
     return rememberRowEndEase(pinned, state)
+}
+
+/**
+ * A row's right edge fades into the page while there are more cards that way, like the tab strip's. Painted in the
+ * page's colour, not masked as the strip is: a layer for every row on screen is too much for the slower boxes.
+ */
+@Composable
+internal fun Modifier.nuTubeRowEndFade(state: LazyListState): Modifier {
+    val page = NuvioTheme.colors.Background
+    val fade by animateFloatAsState(if (state.canScrollForward) 1f else 0f, tween(220), label = "rowFadeEnd") // theme-check: ok (animation label)
+    return drawWithContent {
+        drawContent()
+        if (fade <= 0f) return@drawWithContent
+        val width = TAB_FADE_WIDTH.toPx().coerceAtMost(size.width)
+        val clear = page.copy(alpha = 0f)
+        val edge = page.copy(alpha = page.alpha * fade)
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        val left = if (rtl) 0f else size.width - width
+        drawRect(
+            Brush.horizontalGradient(if (rtl) listOf(edge, clear) else listOf(clear, edge), startX = left, endX = left + width),
+            topLeft = Offset(left, 0f),
+            size = Size(width, size.height)
+        )
+    }
 }
