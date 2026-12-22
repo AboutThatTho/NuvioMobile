@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d hari</string>
     <string name="mui_past_loading">Memuat acara sebelumnya…</string>
     <string name="mui_past_hint">OK: putar dari awal · Tahan OK: rekam atau cari · ▲ / ▼ antar hari</string>
+    <string name="mui_disp_artwork">Gambar panel info</string>
+    <string name="mui_disp_artwork_note">Matikan untuk pratinjau lebih besar</string>
 </resources>
