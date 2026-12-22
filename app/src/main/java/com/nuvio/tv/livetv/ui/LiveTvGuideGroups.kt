@@ -62,6 +62,8 @@ import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.livetv.model.ChannelPlacement
 
 @Composable
 internal fun GroupColumn(
@@ -480,20 +482,27 @@ private fun GroupItem(
 ) {
     var focused by remember { mutableStateOf(false) }
     val movingLabel = stringResource(R.string.iptv_gx_a11y_moving)
-    val shape = RoundedCornerShape(liveCorner())
+    val modern = ModernLook.on
+    // Modern Interface: a pill; the group on screen is a plain grey (no outline), the focused one
+    // uses the theme's focus look.
+    val shape = if (modern) RoundedCornerShape(50) else RoundedCornerShape(liveCorner())
     // Tiles like the channel rows; the group on screen is tinted, with a thin accent outline.
-    val colors = liveCellColors(
+    val colors = if (modern) com.nuvio.tv.livetv.modern.modernRowColors(focused, selected) else liveCellColors(
         focused = focused,
         idle = if (selected) NuvioTheme.colors.FocusBackground else guideSurface(),
         idleText = if (selected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
     )
+    val flagCode = com.nuvio.tv.livetv.modern.modernGroupFlag(group.title, group.special)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(tileHeight)
             .clip(shape)
             .background(colors.background)
-            .border(
+            .then(
+                if (modern) {
+                    if (focused) Modifier.border(2.dp, colors.border, shape) else Modifier
+                } else Modifier.border(
                 if (focused) 2.dp else 1.dp,
                 when {
                     focused -> colors.border
@@ -501,6 +510,7 @@ private fun GroupItem(
                     else -> GuideGlassEdge
                 },
                 shape
+                )
             )
             .onFocusChanged {
                 focused = it.isFocused
@@ -514,22 +524,26 @@ private fun GroupItem(
                 onClick = onClick,
                 onLongClick = onLongClick
             )
-            .padding(end = 10.dp),
+            .padding(end = if (modern) 12.dp else 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(if (modern) 10.dp else 12.dp))
+        if (flagCode != null) {
+            com.nuvio.tv.livetv.modern.ModernFlag(flagCode, gdp(18f))
+            Spacer(Modifier.width(8.dp))
+        }
         LiveText(
             group.title,
             modifier = Modifier.weight(1f),
             color = colors.text,
-            size = gsp(14f),
+            size = gsp(if (modern) 13f else 14f),
             weight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             marquee = focused
         )
         if (visible != null) {
             Icon(
                 imageVector = if (visible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                contentDescription = if (visible) stringResource(R.string.iptv_gx_a11y_shown) else stringResource(R.string.iptv_gx_a11y_hidden),
+                contentDescription = androidx.compose.ui.res.stringResource(if (visible) com.nuvio.tv.R.string.iptv_guide_shown else com.nuvio.tv.R.string.iptv_guide_hidden),
                 tint = when {
                     focused -> colors.text.copy(alpha = if (visible) 1f else 0.6f)
                     visible -> NuvioTheme.colors.Secondary

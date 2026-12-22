@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.unit.IntSize
 import com.nuvio.tv.ui.theme.NuvioMotion
 
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -32,10 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
@@ -56,6 +54,7 @@ import coil3.request.crossfade
 import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.recompositionHighlighter
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.first
@@ -544,83 +543,13 @@ internal fun ModernHeroGradientLayer(
     modifier: Modifier
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val fullScreen = isFullScreen()
+    // Painted once and stretched, not worked out again for every frame drawn over it.
+    val shade = remember(bgColor, fullScreen, isRtl) { bakeModernHeroShade(bgColor, fullScreen, isRtl) }
     Box(
-        modifier = modifier
-            .graphicsLayer {
-                compositingStrategy = CompositingStrategy.Offscreen
-            }
-            .drawWithCache {
-                val fullScreen = isFullScreen()
-                val horizontalFadeEndX = size.width * if (fullScreen) 0.65f else 0.45f
-                val colorStops = if (fullScreen) {
-                    arrayOf(
-                        0.0f to bgColor,
-                        0.22f to bgColor.copy(alpha = 0.90f),
-                        0.46f to bgColor.copy(alpha = 0.80f),
-                        0.76f to bgColor.copy(alpha = 0.42f),
-                        1.0f to Color.Transparent
-                    )
-                } else {
-                    arrayOf(
-                        0.0f to bgColor,
-                        0.22f to bgColor.copy(alpha = 0.86f),
-                        0.46f to bgColor.copy(alpha = 0.56f),
-                        0.76f to bgColor.copy(alpha = 0.16f),
-                        1.0f to Color.Transparent
-                    )
-                }
-                val horizontalGradient = if (isRtl) {
-                    Brush.horizontalGradient(
-                        colorStops = colorStops,
-                        startX = size.width,
-                        endX = size.width - horizontalFadeEndX
-                    )
-                } else {
-                    Brush.horizontalGradient(
-                        colorStops = colorStops,
-                        startX = 0f,
-                        endX = horizontalFadeEndX
-                    )
-                }
-
-                val bottomStripStartY = size.height * if (fullScreen) 0.64f else 0.82f
-                val verticalGradient = Brush.verticalGradient(
-                    colorStops = if (fullScreen) {
-                        arrayOf(
-                            0.0f to Color.Transparent,
-                            0.30f to bgColor.copy(alpha = 0.35f),
-                            0.60f to bgColor.copy(alpha = 0.75f),
-                            1.0f to bgColor
-                        )
-                    } else {
-                        arrayOf(
-                            0.0f to Color.Transparent,
-                            0.40f to bgColor.copy(alpha = 0.25f),
-                            0.75f to bgColor.copy(alpha = 0.65f),
-                            1.0f to bgColor
-                        )
-                    },
-                    startY = bottomStripStartY,
-                    endY = size.height
-                )
-
-                onDrawBehind {
-                    // 1. Horizontal fade (reversed in RTL)
-                    val rectLeft = if (isRtl) size.width - horizontalFadeEndX else 0f
-                    drawRect(
-                        brush = horizontalGradient,
-                        topLeft = Offset(rectLeft, 0f),
-                        size = Size(horizontalFadeEndX, size.height)
-                    )
-                    
-                    // 2. Bottom vertical strip
-                    drawRect(
-                        brush = verticalGradient,
-                        topLeft = Offset(0f, bottomStripStartY),
-                        size = Size(size.width, size.height - bottomStripStartY)
-                    )
-                }
-            }
+        modifier = modifier.drawBehind {
+            drawImage(shade, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()))
+        }
     )
 }
 
@@ -875,6 +804,10 @@ private fun HeroTitleContent(
             }
         }
 
+        preview.scoutReason?.takeIf { it.isNotBlank() }?.let {
+            HeroScoutLine(it, labelMedium, Modifier.graphicsLayer { alpha = metaAlpha })
+        }
+
         if (secondaryHighlightText != null || ageRatingBadge != null || reserveImdbInSecondary || statusBadge != null || secondaryDetails.isNotEmpty() || hasMdbListRatings) {
             Row(
                 modifier = Modifier
@@ -956,6 +889,10 @@ private fun HeroTitleContent(
             }
         }
 
+        if (preview.logos.isNotEmpty()) {
+            HeroLogoRow(preview.logos, metaScale, Modifier.graphicsLayer { alpha = metaAlpha })
+        }
+
         preview.description?.takeIf { it.isNotBlank() && !com.nuvio.tv.mobile.MobileMode.scaffoldShown }?.let { description -> // No description on the phone hero
             val descriptionStyle = remember(description, scaledDescriptionStyle) {
                 scaledDescriptionStyle.copy(textDirection = description.contentTextDirection())
@@ -964,7 +901,7 @@ private fun HeroTitleContent(
                 text = description,
                 style = descriptionStyle,
                 color = NuvioTheme.colors.TextPrimary,
-                maxLines = descriptionMaxLines,
+                maxLines = heroDescriptionLines(descriptionMaxLines, !preview.scoutReason.isNullOrBlank()),
                 autoScrollEnabled = descriptionAutoScrollEnabled,
                 paused = trailerPlaying,
                 modifier = Modifier.graphicsLayer { alpha = metaAlpha }

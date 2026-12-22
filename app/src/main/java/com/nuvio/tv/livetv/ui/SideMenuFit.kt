@@ -7,7 +7,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import kotlin.math.ceil
 
-/** Settings → Menu & Features → Shrink the Menu to Fit (provided around the side menus). */
+/** Settings → Menu Bar → Shrink the Menu to Fit (provided around the side menus). */
 val LocalSideMenuFit = compositionLocalOf { true }
 
 /** Smallest size the menu shrinks to; below this it scrolls as before so items stay readable. */

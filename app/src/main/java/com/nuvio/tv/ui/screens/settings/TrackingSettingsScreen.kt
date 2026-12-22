@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -69,7 +70,9 @@ fun TrackingSettingsContent(
     simklViewModel: SimklSettingsViewModel = hiltViewModel(),
     mdbListViewModel: MdbListTrackerViewModel = hiltViewModel(),
     trackingViewModel: TrackingSettingsViewModel = hiltViewModel(),
-    initialFocusRequester: FocusRequester? = null
+    initialFocusRequester: FocusRequester? = null,
+    /** Cards above the tracking ones, making this the Integrations & Tracking page. */
+    integrationItems: (LazyListScope.() -> Unit)? = null
 ) {
     val traktState by traktViewModel.uiState.collectAsStateWithLifecycle()
     val simklState by simklViewModel.uiState.collectAsStateWithLifecycle()
@@ -240,7 +243,8 @@ fun TrackingSettingsContent(
         onRatingsClick = {
             restoreFocusTarget = TrackingFocusTarget.RATINGS
             showRatingSourceDialog = true
-        }
+        },
+        integrationItems = integrationItems
     )
 
     when (activeProvider) {
@@ -564,7 +568,8 @@ internal fun TrackingSettingsOverview(
     mdbListLibraryLists: MdbListLibraryListsUiState = MdbListLibraryListsUiState(),
     onMdbListLibraryListsClick: () -> Unit = {},
     ratingsFocusRequester: FocusRequester? = null,
-    onRatingsClick: () -> Unit = {}
+    onRatingsClick: () -> Unit = {},
+    integrationItems: (LazyListScope.() -> Unit)? = null
 ) {
     val listState = rememberLazyListState()
     val traktPresentation = traktConnectionPresentation(traktState)
@@ -578,7 +583,7 @@ internal fun TrackingSettingsOverview(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.settings_tracking_title),
+            title = stringResource(if (integrationItems != null) R.string.settings_integration else R.string.settings_tracking_title),
             subtitle = stringResource(R.string.settings_tracking_description)
         )
         Box(modifier = Modifier.weight(1f)) {
@@ -590,6 +595,7 @@ internal fun TrackingSettingsOverview(
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.md),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
+                integrationItems?.invoke(this)
                 item(key = "tracking_accounts") {
                     SettingsGroupCard(
                         title = stringResource(R.string.tracking_accounts_title),

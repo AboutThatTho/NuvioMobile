@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_phone_title">"Aggiungi a Nuvio + IPTV"</string>
+    <string name="iptv_phone_title">"Aggiungi a Nuvio TV Launcher"</string>
     <string name="iptv_phone_connected_to">"Connesso a %1$s"</string>
     <string name="iptv_phone_heading">"Aggiungi alla tua TV"</string>
     <string name="iptv_phone_instructions">"Compila e tocca Invia alla TV. Compare subito sulla tua TV."</string>
@@ -37,4 +37,5 @@
     <string name="iptv_phone_inclusion_missing">"Attiva i canali TV o i film e le serie."</string>
     <string name="iptv_phone_epg_missing">"Incolla il link EPG."</string>
     <string name="iptv_phone_kind_missing">"Scegli cosa aggiungere."</string>
+    <string name="iptv_phone_sent">Inviato. Guarda la TV.</string>
 </resources>

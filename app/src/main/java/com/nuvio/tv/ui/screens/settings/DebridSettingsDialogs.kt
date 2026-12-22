@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
 import androidx.compose.foundation.layout.Box
@@ -224,7 +225,7 @@ internal fun DebridTextListDialog(
             modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }).fillMaxWidth(),
             colors = CardDefaults.colors(
                 containerColor = NuvioTheme.colors.BackgroundElevated,
-                focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+                focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
             ),
             shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
             scale = CardDefaults.scale(focusedScale = 1f)

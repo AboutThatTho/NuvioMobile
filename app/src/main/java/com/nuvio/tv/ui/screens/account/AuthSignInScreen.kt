@@ -3,10 +3,11 @@
 package com.nuvio.tv.ui.screens.account
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -45,10 +46,7 @@ fun AuthSignInScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth(0.5f)
-                .background(
-                    color = NuvioTheme.colors.BackgroundElevated,
-                    shape = RoundedCornerShape(20.dp)
-                )
+                .skinPanel(RoundedCornerShape(20.dp), border = null, kind = SkinPanelKind.IN_PAGE)
                 .padding(NuvioTheme.spacing.xxl),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

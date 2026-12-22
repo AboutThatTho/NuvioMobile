@@ -161,4 +161,10 @@
     <string name="home_rows_pick_nutube_news_hint">"סרטוני החדשות האחרונים וסיקור חי. OK מנגן"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: ספורט"</string>
     <string name="home_rows_pick_nutube_sports_hint">"תקצירי ספורט ומשחקים חיים. OK מנגן"</string>
+    <string name="home_rows_add_hint">"בחרו מה השורה מציגה."</string>
+    <string name="home_rows_pick_sports_all_detail">"משחקים שמשודרים עכשיו ויש להם ערוץ, ואחר כך משחקים שעומדים להתחיל. אותם כרטיסים כמו בדף הספורט."</string>
+    <string name="home_rows_vod_continue_hint">"סרטים ופרקים מהספק שהתחלתם ולא סיימתם, האחרון שנצפה קודם. OK ממשיך מהמקום שבו עצרתם"</string>
+    <string name="home_rows_limit_all">"הכול"</string>
+    <string name="home_rows_sports_live_title">חי עכשיו בספורט</string>
+    <string name="home_rows_started_at">התחיל %1$s</string>
 </resources>

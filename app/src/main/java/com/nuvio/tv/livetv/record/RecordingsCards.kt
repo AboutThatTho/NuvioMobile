@@ -56,6 +56,8 @@ import com.nuvio.tv.ui.util.spokenHeading
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.livetv.mui.muiScreenBackground
+import com.nuvio.tv.livetv.mui.muiPageFrame
 
 @Composable
 internal fun SectionTitle(text: String, color: Color = NuvioTheme.colors.TextSecondary) {
@@ -200,6 +202,7 @@ internal fun RecordingNowCard(
     onMenu: () -> Unit
 ) {
     val colors = NuvioTheme.colors
+    val context = androidx.compose.ui.platform.LocalContext.current
     val shape = RoundedCornerShape(liveCorner())
     var watchFocused by remember { mutableStateOf(false) }
     var stopFocused by remember { mutableStateOf(false) }
@@ -207,14 +210,7 @@ internal fun RecordingNowCard(
     val time = SimpleDateFormat(com.nuvio.tv.livetv.ui.LiveClock.timePattern(), Locale.getDefault())
     val from = rec.programStartMs.takeIf { it > 0 } ?: rec.startedAtMs
     val to = rec.programStopMs.takeIf { it > 0 } ?: rec.stopAtMs
-    // Catch-up downloads come faster than the show and have a long time limit: go by how much
-    // is saved against the show's length (show plus extra time when known), not the time limit.
-    val catchupLenSec = if (rec.fromCatchup) rec.expectedSec.takeIf { it > 0 } ?: (rec.programStopMs - rec.programStartMs).takeIf { it > 0 }?.div(1000.0) else null
-    val fraction = when {
-        catchupLenSec != null -> (rec.durationSec / catchupLenSec).toFloat().coerceIn(0f, 1f)
-        rec.stopAtMs > rec.startedAtMs -> ((nowMs - rec.startedAtMs).toFloat() / (rec.stopAtMs - rec.startedAtMs))
-        else -> 0f
-    }
+    val fraction = recordingProgress(rec, nowMs)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -297,6 +293,7 @@ internal fun RecordingsGearButton(onClick: () -> Unit) {
     val gearLabel = stringResource(R.string.iptv_recui_gear_a11y)
     var focused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
+    val settingsDescription = androidx.compose.ui.res.stringResource(R.string.iptv_rec_settings_cd)
     Box(
         modifier = Modifier
             .size(44.dp)

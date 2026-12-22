@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">个人资料与同步</string>
+    <string name="settings_sharing_title">账户 &amp; 个人资料</string>
     <string name="sharing_subtitle">选择每个设置适用于哪些个人资料，以及哪些设置同步到你的其他设备。</string>
     <string name="sharing_copy_subtitle">将选定的设置一次性复制到其他个人资料。任何更改前都会先让你确认。</string>
     <string name="sharing_back">返回</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">选择单个设置</string>
     <string name="sharing_part_whole">同步全部</string>
     <string name="sharing_choose_what_syncs">选择同步内容</string>
-    <string name="sharing_choose_what_syncs_summary">打开“个人资料与同步”，在那里也可以选择单个设置。</string>
+    <string name="sharing_choose_what_syncs_summary">打开“账户 &amp; 个人资料”，在那里也可以选择单个设置。</string>
     <string name="sharing_choose_settings">选择设置…</string>
-    <string name="sharing_choose_settings_summary">在“设置 › 个人资料与同步”中只复制部分设置。</string>
+    <string name="sharing_choose_settings_summary">在“设置 › 账户 &amp; 个人资料”中只复制部分设置。</string>
     <string name="sharing_err_main_profile_change">打开主个人资料以更改其他个人资料。</string>
     <string name="sharing_err_profile_removed">此个人资料已被移除。</string>
     <string name="sharing_err_not_saved">无法保存设置。</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">全屏焦点区块背景（现代布局）</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">从观看进度最远的剧集生成下一集</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">优先使用扩展详情而非内置详情</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">随机剧集按钮</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">在搜索中显示发现</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">在下一集中显示未播出剧集</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">从观看进度最远的剧集生成下一集（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">评分来源</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">发现目录</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">在详情页面显示评论</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">在下一集中显示未播出剧集（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl 动漫 ID 偏好</string>
@@ -693,4 +691,26 @@
     <string name="live_sync_shortcut_off">同步已关闭</string>
     <string name="live_sync_shortcut_opens">打开 设置 › 个人资料与同步</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER 跟随图标颜色"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">包含隐藏的分组</string>
+    <string name="sharing_err_dest_removed">目标资料已被删除。请重新选择目标。</string>
+    <string name="sharing_err_profile_changed_review">资料已更改。请重新检查副本。</string>
+    <string name="sharing_err_dest_profile_removed">目标资料已被删除。</string>
+    <string name="sharing_err_playback_backup_restore">播放设置备份无法恢复。请检查相关设置。</string>
+    <string name="sharing_group_all">此组中的所有设置</string>
+    <string name="sharing_group_all_note">一次更改此组中的所有设置。只保存在这台电视上的设置不会更改。</string>
+    <string name="sharing_value_mixed">不一致</string>
+    <string name="sharing_sec_playlists">播放列表</string>
+    <string name="sharing_sec_backup_channels">备用频道</string>
+    <string name="sharing_sec_channel_list_look">频道列表外观</string>
+    <string name="sharing_sec_play_bar">播放栏和快捷频道</string>
+    <string name="sharing_sec_search">搜索</string>
+    <string name="sharing_sec_start_up">启动和换台</string>
+    <string name="sharing_sec_tv_home_screen">电视主屏幕</string>
+    <string name="sharing_sec_audio_output">音频输出</string>
+    <string name="sharing_sec_video_hdr">视频和 HDR</string>
+    <string name="sharing_sec_sources_autoplay">来源、自动播放和下一集</string>
+    <string name="sharing_sec_subtitle_look">字幕外观</string>
+    <string name="sharing_f_live_search_start_guide">从节目指南搜索的标签页</string>
+    <string name="sharing_f_live_search_start_ondemand">从点播搜索的标签页</string>
+    <string name="sharing_f_live_search_everything_catalog">“全部”包含电影和剧集</string>
 </resources>

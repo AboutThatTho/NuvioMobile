@@ -4,6 +4,7 @@ package com.nuvio.tv.livetv.ondemand
 
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -206,7 +207,7 @@ private fun SortButton(label: String, onClick: () -> Unit) {
             .height(40.dp)
             .clip(shape)
             .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 16.dp),

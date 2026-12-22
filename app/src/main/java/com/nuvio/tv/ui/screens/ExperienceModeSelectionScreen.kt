@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -153,7 +154,7 @@ private fun ExperienceModeCard(
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             ),
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             )
         ),

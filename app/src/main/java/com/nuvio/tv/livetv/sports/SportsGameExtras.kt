@@ -39,17 +39,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 
 /*
@@ -288,7 +289,20 @@ private fun TablePanel(x: GameExtras, opens: Boolean) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
         Spacer(Modifier.width(22.dp))
         Spacer(Modifier.weight(1f))
-        x.tableHead.forEach { LiveText(it, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.width(34.dp)) }
+        val heads = when (x.tableHeadCode) {
+            "soccer" -> listOf(
+                stringResource(R.string.iptv_sports_table_p),
+                stringResource(R.string.iptv_sports_table_gd),
+                stringResource(R.string.iptv_sports_table_pts)
+            )
+            "us" -> listOf(
+                stringResource(R.string.iptv_sports_table_w),
+                stringResource(R.string.iptv_sports_table_l),
+                stringResource(R.string.iptv_sports_table_pct)
+            )
+            else -> x.tableHead
+        }
+        heads.forEach { LiveText(it, color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.width(34.dp)) }
     }
     x.table.forEach { r ->
         r.group?.let { g ->
@@ -388,6 +402,6 @@ private fun ChancePanel(ev: SportsEvent, x: GameExtras, awayColor: Color, homeCo
     }
     x.attendance?.let {
         Spacer(Modifier.height(6.dp))
-        LiveText(listOfNotNull(x.venue, sportsText(R.string.sportsui_attendance_lc, it)).joinToString(" · "), color = SportsLook.Soft, size = SportsType.Small, maxLines = 1)
+        LiveText(listOfNotNull(x.venue, stringResource(R.string.iptv_sports_attendance_inline, it)).joinToString(" · "), color = Color(0xFFC9CCD6), size = 11.sp, maxLines = 1)
     }
 }

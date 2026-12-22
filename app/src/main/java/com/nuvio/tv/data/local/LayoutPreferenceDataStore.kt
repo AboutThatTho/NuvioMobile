@@ -110,7 +110,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val cardDepthTrailersEnabledKey = booleanPreferencesKey("card_depth_trailers_enabled")
     private val blurUnwatchedEpisodesKey = booleanPreferencesKey("blur_unwatched_episodes")
     private val detailSeasonPostersEnabledKey = booleanPreferencesKey("detail_season_posters_enabled")
-    private val randomEpisodeEnabledKey = booleanPreferencesKey("random_episode_enabled")
     private val startupSplashEnabledKey = booleanPreferencesKey("startup_splash_enabled")
     private val alwaysShowLandscapeClearlogoKey = booleanPreferencesKey("always_show_landscape_clearlogo")
     private val heroDescriptionAutoScrollEnabledKey = booleanPreferencesKey("hero_description_auto_scroll_enabled")
@@ -133,6 +132,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val preferExternalMetaAddonDetailKey = booleanPreferencesKey("prefer_external_meta_addon_detail")
     private val modernHeroFullScreenBackdropKey = booleanPreferencesKey("modern_hero_full_screen_backdrop")
     private val modernHeroLandingKey = booleanPreferencesKey("modern_hero_landing")
+    private val heroLandingCentredRowKey = booleanPreferencesKey("hero_landing_centred_row")
     private val hideUnreleasedContentKey = booleanPreferencesKey("hide_unreleased_content")
     private val showFullReleaseDateKey = booleanPreferencesKey("show_full_release_date")
     private val memoryOnlyVerticalScrollKey = booleanPreferencesKey("memory_only_vertical_scroll")
@@ -269,9 +269,14 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[modernHeroFullScreenBackdropKey] ?: false
     }
 
-    /** Modern Home opens on a full-screen hero carousel (HeroLanding.kt). */
+    /** Modern Home opens on a full-screen hero carousel (HeroLanding.kt): on unless it was switched off. */
     val modernHeroLandingEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[modernHeroLandingKey] ?: false
+        prefs[modernHeroLandingKey] ?: true
+    }
+
+    /** Under the full-screen hero, a first row that doesn't fill the screen sits in the middle of it. */
+    val heroLandingCentredRowEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[heroLandingCentredRowKey] ?: false
     }
 
     val heroSectionEnabled: Flow<Boolean> = profileFlow { prefs ->
@@ -380,13 +385,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     val detailSeasonPostersEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[detailSeasonPostersEnabledKey] ?: false
     }
-
-    val randomEpisodeEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[randomEpisodeEnabledKey] ?: false
-    }
-
-    fun randomEpisodeEnabledForProfile(profileId: Int): Flow<Boolean> =
-        factory.get(profileId, FEATURE).data.map { it[randomEpisodeEnabledKey] ?: false }
 
     val startupSplashEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[startupSplashEnabledKey] ?: true
@@ -658,6 +656,12 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
+    suspend fun setHeroLandingCentredRowEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[heroLandingCentredRowKey] = enabled
+        }
+    }
+
     suspend fun setHeroSectionEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[heroSectionEnabledKey] = enabled
@@ -828,12 +832,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setDetailSeasonPostersEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[detailSeasonPostersEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setRandomEpisodeEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[randomEpisodeEnabledKey] = enabled
         }
     }
 

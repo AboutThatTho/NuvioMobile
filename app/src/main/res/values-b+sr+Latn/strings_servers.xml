@@ -56,7 +56,7 @@
     <string name="library_server_title_unsupported">Naslovi sa vašeg medijskog servera ne mogu se dodati u ovu biblioteku. Uključite Koristi metapodatke dodataka za server da biste ih sačuvali ovde.</string>
     <string name="library_source_servers">Serveri</string>
     <string name="library_servers_empty_title">Nijedna biblioteka nije izabrana</string>
-    <string name="library_servers_empty_message">Izaberite koje biblioteke se prikazuju u Podešavanjima, pod Sadržaj i otkrivanje, zatim Medijski serveri.</string>
+    <string name="library_servers_empty_message">Izaberite koje biblioteke se prikazuju u Podešavanjima, pod Sadržaj &amp; Dodaci, zatim Medijski serveri.</string>
     <string name="library_server_load_failed">Učitavanje %1$s nije uspelo</string>
     <string name="plex_add_description">Prijavite se kodom na plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Povežite ovaj TV sa svojim Plex nalogom. Plex lozinka se ovde nikada ne unosi.</string>

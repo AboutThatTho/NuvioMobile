@@ -441,10 +441,10 @@
     <string name="settings_account">帳戶</string>
     <string name="settings_profiles">個人資料</string>
     <string name="settings_layout">佈局</string>
-    <string name="settings_content_discovery">內容與探索</string>
+    <string name="settings_content_discovery">內容 &amp; 擴充套件</string>
     <string name="settings_content_discovery_subtitle">擴充套件、外掛、目錄與探索來源</string>
     <string name="settings_content_discovery_plugins_subtitle">管理倉庫和串流提供者</string>
-    <string name="settings_integration">整合</string>
+    <string name="settings_integration">整合 &amp; 追蹤</string>
     <string name="settings_playback">播放</string>
     <string name="settings_tracking_title">追蹤</string>
     <string name="settings_tracking_description">連接追蹤提供者，並選擇由哪一個為您提供媒體庫和繼續觀看資料。</string>
@@ -591,14 +591,12 @@
     <string name="advanced_remember_last_profile_subtitle">在啟動時記住上次選擇的個人資料</string>
     <string name="confirm_exit_toast">再按一次返回鍵退出</string>
     <string name="settings_debug">除錯</string>
-    <string name="settings_account_section_subtitle">帳戶與同步狀態</string>
     <string name="account_stat_addons">擴充套件</string>
     <string name="account_stat_plugins">外掛</string>
     <string name="account_stat_library">媒體庫</string>
     <string name="account_stat_progress">進度</string>
     <string name="account_stat_watched">已觀看</string>
     <string name="settings_integrations_section">整合</string>
-    <string name="settings_integrations_section_subtitle">管理可用的整合服務</string>
     <string name="settings_tmdb_subtitle">中繼資料增強控制</string>
     <string name="settings_mdblist_subtitle">外部評分提供者</string>
     <string name="settings_animeskip_subtitle">動畫片頭/片尾跳過時間戳</string>
@@ -1359,8 +1357,6 @@
     <string name="debug_generate_library_button">產生</string>
     <string name="debug_generating_library">產生中…</string>
 
-    <string name="profile_title">個人資料</string>
-    <string name="profile_subtitle">管理此帳戶的使用者個人資料</string>
     <string name="profile_manage_button">管理個人資料</string>
     <string name="profile_manage_title">管理個人資料</string>
     <string name="profile_manage_subtitle">選擇要編輯、切換或建立新個人資料</string>
@@ -2052,18 +2048,6 @@
     <string name="ratings_season_summary">第 %1$d 季 - %2$d 集</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">探索</string>
-    <string name="discover_load_more">載入更多</string>
-    <string name="discover_loading">載入中…</string>
-    <string name="discover_filter_type">類型</string>
-    <string name="discover_filter_catalog">目錄</string>
-    <string name="discover_filter_genre">類型</string>
-    <string name="discover_select_catalog">選擇</string>
-    <string name="discover_genre_default">預設</string>
-    <string name="discover_empty_no_catalog_title">選擇目錄</string>
-    <string name="discover_empty_no_catalog_subtitle">選擇一個探索目錄以瀏覽</string>
-    <string name="discover_empty_no_content_title">找不到內容</string>
-    <string name="discover_empty_no_content_subtitle">請嘗試其他類型或目錄</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2107,8 +2091,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">探索已停用</string>
-    <string name="discover_disabled_subtitle">請在佈局設定中啟用探索</string>
 
     <!-- Library -->
 
@@ -3464,4 +3446,5 @@
     <string name="setup_adb_wireless">無線偵錯（Android 11 以上）</string>
     <string name="setup_adb_network">網路偵錯（較舊的電視、許多 Fire TV）</string>
     <string name="live_tv_list_channels_desc">由首頁各列、合輯資料夾和片庫清單組成的頻道：像電視直播一樣一部接一部播放</string>
+    <string name="discover_loading">載入中…</string>
 </resources>

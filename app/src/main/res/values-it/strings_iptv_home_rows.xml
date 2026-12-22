@@ -161,4 +161,10 @@
     <string name="home_rows_pick_nutube_news_hint">"Le ultime notizie in video e in diretta. OK ne riproduce uno"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: Sport"</string>
     <string name="home_rows_pick_nutube_sports_hint">"Highlights sportivi e partite in diretta. OK ne riproduce uno"</string>
+    <string name="home_rows_add_hint">"Scegli cosa mostra la riga."</string>
+    <string name="home_rows_pick_sports_all_detail">"Le partite in corso che hanno un canale, poi quelle che stanno per iniziare. Le stesse schede della pagina Sport."</string>
+    <string name="home_rows_vod_continue_hint">"I film e gli episodi del tuo provider che hai iniziato e non finito, dal più recente. OK riprende da dove eri rimasto"</string>
+    <string name="home_rows_limit_all">"Tutti"</string>
+    <string name="home_rows_sports_live_title">In diretta ora in Sport</string>
+    <string name="home_rows_started_at">Iniziata %1$s</string>
 </resources>

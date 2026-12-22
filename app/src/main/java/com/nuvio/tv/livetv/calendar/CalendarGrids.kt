@@ -177,8 +177,8 @@ internal fun FollowingGrid(
             val next = entries.firstOrNull { (it.contentId == (f.imdbId ?: f.id) || it.contentId == f.id || it.key == f.id) && whenOf(it) > now }
             val gridContext = androidx.compose.ui.platform.LocalContext.current
             val caption = when {
-                f.isAiring -> gridContext.getString(R.string.iptv_calendar_follow_on_at, f.channelName ?: gridContext.getString(R.string.iptv_calendar_tv), dayWord(java.time.Instant.ofEpochMilli(f.startMs).atZone(ZoneId.systemDefault()).toLocalDate(), today, gridContext), formatClock(f.startMs, use24h))
-                next != null -> gridContext.getString(R.string.iptv_calendar_next, dayWord(next.day, today, gridContext)) + (next.episodeCode?.let { " · $it" } ?: "")
+                f.isAiring -> gridContext.getString(R.string.iptv_calendar_follow_on_at, f.channelName ?: gridContext.getString(R.string.iptv_calendar_tv), dayWord(gridContext, java.time.Instant.ofEpochMilli(f.startMs).atZone(ZoneId.systemDefault()).toLocalDate(), today), formatClock(f.startMs, use24h))
+                next != null -> gridContext.getString(R.string.iptv_calendar_next, dayWord(gridContext, next.day, today)) + (next.episodeCode?.let { " · $it" } ?: "")
                 f.type == "movie" -> gridContext.getString(R.string.iptv_calendar_waiting_to_come_out)
                 else -> gridContext.getString(R.string.iptv_calendar_nothing_announced)
             }

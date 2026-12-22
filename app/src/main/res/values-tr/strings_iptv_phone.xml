@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_phone_title">"Nuvio + IPTV’ye ekle"</string>
+    <string name="iptv_phone_title">"Nuvio TV Launcher’ye ekle"</string>
     <string name="iptv_phone_connected_to">"%1$s cihazına bağlı"</string>
     <string name="iptv_phone_heading">"TV’ne ekle"</string>
     <string name="iptv_phone_instructions">"Bunu doldur ve TV’ye gönder’e dokun. Hemen TV’nde görünür."</string>
@@ -37,4 +37,5 @@
     <string name="iptv_phone_inclusion_missing">"TV kanallarını ya da filmleri ve dizileri aç."</string>
     <string name="iptv_phone_epg_missing">"EPG bağlantısını yapıştır."</string>
     <string name="iptv_phone_kind_missing">"Ne ekleneceğini seç."</string>
+    <string name="iptv_phone_sent">Gönderildi. TV\'ne bak.</string>
 </resources>

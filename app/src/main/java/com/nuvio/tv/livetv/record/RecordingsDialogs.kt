@@ -29,6 +29,8 @@ import com.nuvio.tv.ui.util.spokenHeading
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.livetv.mui.muiScreenBackground
+import com.nuvio.tv.livetv.mui.muiPageFrame
 
 @Composable
 internal fun RecordingActionDialog(

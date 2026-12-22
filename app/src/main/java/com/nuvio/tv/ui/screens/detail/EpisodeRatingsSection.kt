@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.focusGroup
@@ -206,7 +207,7 @@ fun EpisodeRatingsSection(
                             ),
                             border = CardDefaults.border(
                                 focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                    border = skinControlRing(NuvioTheme.spacing.xxs),
                                     shape = RoundedCornerShape(14.dp)
                                 )
                             ),

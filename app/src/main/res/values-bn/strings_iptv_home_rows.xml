@@ -160,4 +160,10 @@
     <string name="home_rows_pick_nutube_news_hint">"সর্বশেষ খবরের ভিডিও ও লাইভ সম্প্রচার। OK চাপলে চলে"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: স্পোর্টস"</string>
     <string name="home_rows_pick_nutube_sports_hint">"খেলার হাইলাইট ও লাইভ ম্যাচ। OK চাপলে চলে"</string>
+    <string name="home_rows_add_hint">সারিটি কী দেখাবে বেছে নিন।</string>
+    <string name="home_rows_pick_sports_all_detail">এখন চলমান যেসব গেমের চ্যানেল আছে, তারপর শুরু হতে যাওয়া গেমগুলো। কিছুই না চললে, আসন্ন পরবর্তী গেমগুলো। স্পোর্টস পেজের মতোই কার্ডগুলো।</string>
+    <string name="home_rows_vod_continue_hint">আপনার প্রোভাইডারের যেসব মুভি ও পর্ব আপনি শুরু করেছেন কিন্তু শেষ করেননি, শেষ দেখা আগে। OK চাপলে যেখানে ছেড়েছিলেন সেখান থেকে শুরু হয়</string>
+    <string name="home_rows_limit_all">\"সব\"</string>
+    <string name="home_rows_sports_live_title">স্পোর্টসে এখন লাইভ</string>
+    <string name="home_rows_started_at">শুরু হয়েছে %1$s</string>
 </resources>

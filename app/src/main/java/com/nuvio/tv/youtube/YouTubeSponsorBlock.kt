@@ -5,7 +5,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -18,13 +17,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.liskovsoft.mediaserviceinterfaces.data.SponsorSegment
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -174,8 +174,7 @@ fun BoxScope.SponsorSkipCard() {
         Modifier
             .align(Alignment.BottomStart)
             .padding(start = 32.dp, bottom = 110.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundElevated)
+            .skinPanel(RoundedCornerShape(10.dp), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         Text(if (prompt.highlight) stringResource(R.string.nutube_sb_jump_prompt) else stringResource(R.string.onetube_skip_prompt, prompt.label), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, style = androidx.tv.material3.MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)

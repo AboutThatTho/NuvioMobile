@@ -4,6 +4,7 @@ package com.nuvio.tv.livetv.home
 
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
+import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -58,12 +60,14 @@ import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsWatchGame
 import com.nuvio.tv.livetv.sports.SportsWatchViewModel
 import com.nuvio.tv.livetv.sports.cornerStatus
+import com.nuvio.tv.livetv.sports.displayStatus
 import com.nuvio.tv.livetv.ui.DeadLogos
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
 import com.nuvio.tv.livetv.ui.spokenPlaying
+import com.nuvio.tv.ui.screens.home.centredUnderHero
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -199,6 +203,7 @@ private fun ChannelsRow(
     val entries = all[row.id].orEmpty()
     if (entries.isEmpty()) return
     val now by viewModel.now.collectAsStateWithLifecycle()
+    val preview = LocalHomePreview.current
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
     val use24h by viewModel.use24h.collectAsStateWithLifecycle()
     val actions = LocalLiveTvHomeActions.current
@@ -206,9 +211,11 @@ private fun ChannelsRow(
     Column(modifier = modifier.focusRestorer().focusGroup().fillMaxWidth()) {
         RowTitle(title, style)
         val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+        HomeGuideWindow(listState, entries, now, viewModel::requestCards)
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         HomeRowScroll(style.startPadding) {
         LazyRow(
+            modifier = Modifier.centredUnderHero(listState).keepFocusIn(right = true),
             state = listState,
             contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)
@@ -234,6 +241,13 @@ private fun ChannelsRow(
                     showNext = row.showNext,
                     use24h = use24h,
                     onClick = {
+                        if (preview?.settings?.previewHomeChannels == true) {
+                            if (preview.select(e.channel) { viewModel.play(e.channel, row.source) }) {
+                                viewModel.markFullscreenOpened()
+                                actions.openFullscreen()
+                            }
+                            return@ChannelCard
+                        }
                         viewModel.play(e.channel, row.source)
                         if (row.opensGuide) actions.openGuide() else {
                             viewModel.markFullscreenOpened()
@@ -371,7 +385,7 @@ private fun ChannelCard(
                     showNext && entry.next != null -> stringResource(
                         R.string.home_rows_next, formatClock(entry.next.startMs, use24h), entry.next.title
                     )
-                    p != null -> minutesLeftLabel(p.stopMs, now)
+                    p != null -> minutesLeftLabel(androidx.compose.ui.platform.LocalContext.current, p.stopMs, now)
                     else -> entry.channel.name
                 }
                 LiveText(sub, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, marquee = focused)
@@ -444,11 +458,12 @@ private fun SportsRow(
     val use24h by viewModel.use24h.collectAsStateWithLifecycle()
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
     val actions = LocalLiveTvHomeActions.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     fun playBest(game: SportsWatchGame) {
         val m = sports.resolve(game.event.id)
         if (m == null) {
             com.nuvio.tv.livetv.record.LiveTvNotice.show(
-                "No channel found for ${game.event.title}. Open it on the Sports page and use Fix Channel to pick one."
+                context.getString(R.string.iptv_sports_no_channel_found, game.event.title)
             )
             return
         }
@@ -464,6 +479,7 @@ private fun SportsRow(
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         HomeRowScroll(style.startPadding) {
         LazyRow(
+            modifier = Modifier.centredUnderHero(listState).keepFocusIn(right = true),
             state = listState,
             contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)
@@ -525,7 +541,7 @@ private fun DrawnGameCard(
     val channel = game.channels.firstOrNull()?.channel
     val status = listOfNotNull(
         league?.short?.takeIf { it.isNotBlank() } ?: league?.name,
-        upcoming ?: cornerStatus(ev, use24h, hideScores)
+        upcoming ?: cornerStatus(context, ev, use24h, hideScores)
     ).joinToString("  ·  ").ifBlank { null }
     val tags = when (ev.state) {
         GameState.LIVE -> listOf(Tags.LIVE)

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -59,10 +60,31 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.livetv.model.ChannelPlacement
 
-internal fun channelColumnWidth(s: LiveTvSettings): Dp {
+// Only split numbered feeds. Keep ordinary channel names, times and punctuation intact.
+private val numberedFeed = Regex("""^(.{1,48}?\s#?\d{1,5})\s*(?::(?!\d{2}\b)|[-–]\s+)\s*(.+)$""")
+private val feedSuffix = Regex("""^(.+?)\s+\(([^()]{1,40})\)$""")
+
+internal fun guideFeedLabel(name: String): Pair<String, String?> {
+    val feed = numberedFeed.matchEntire(name.trim()) ?: return name to null
+    val (label, title) = feed.destructured
+    val suffix = feedSuffix.matchEntire(title) ?: return title to label
+    val (game, station) = suffix.destructured
+    return game to "$station  ·  $label"
+}
+
+internal val LiveTvSettings.detailedNames get() = showChannelNames && detailedGuideRows
+
+internal fun channelColumnWidth(s: LiveTvSettings, gridWidth: Dp): Dp {
     // Wider with a bigger Guide Size, so longer names still fit at the bigger text.
     val k = guideScale(s).coerceAtLeast(1f)
+    if (s.detailedNames) {
+        // The channel number shares the feed line. Reserve room for the program grid.
+        val target = (if (s.showChannelLogos) 370.dp else 318.dp) * k
+        return if (gridWidth > 0.dp) minOf(target, gridWidth * 0.56f) else target
+    }
     var w = 16.dp
     if (s.showChannelNumbers) w += 52.dp * k
     if (s.showChannelLogos) w += 72.dp * k
@@ -204,7 +226,7 @@ internal fun GuideHeader(
                             append(channelName)
                             playlistName?.let { append("  ·  $it") }
                         }
-                        LiveText(label, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, weight = FontWeight.Medium)
+                        LiveText(label, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, weight = FontWeight.Medium, marquee = settings.detailedNames)
                         }
                         // On now (red LIVE tag) and catch-up, as tags beside the channel.
                         if (GuideInfoPart.TAGS !in hid && block != null && block.program?.channelNameSchedule == null &&
@@ -236,14 +258,16 @@ internal fun GuideHeader(
                 if (block != null) {
                     val dayLabels = rememberGuideDayLabels()
                     val sourceLabel = schedule?.let { channelNameScheduleLabel(it) }
+                    val catchUpText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_catch_up)
+                    val headerContext = androidx.compose.ui.platform.LocalContext.current
                     val meta = buildList {
                         if (GuideInfoPart.TIME !in hid) add(dayLabels.dayClock(block.startMs, now, settings.use24HourClock) + " – " + formatClock(block.stopMs, settings.use24HourClock))
-                        if (schedule == null && GuideInfoPart.LEFT !in hid && now in block.startMs until block.stopMs) add(minutesLeftLabel(block.stopMs, now))
+                        if (schedule == null && GuideInfoPart.LEFT !in hid && now in block.startMs until block.stopMs) add(minutesLeftLabel(headerContext, block.stopMs, now))
                         sourceLabel?.let { add(it) }
                         p?.episode?.takeIf { settings.showEpisodeNumbers }?.let { add(it) }
                         if (GuideInfoPart.CATEGORY !in hid) p?.category?.let { add(it) }
                         // The standard panel shows catch-up as a tag; the small one has no room for it.
-                        if (small && channel.catchup != null && schedule == null) add(stringResource(R.string.iptv_bar_catchup))
+                        if (small && channel.catchup != null && schedule == null) add(catchUpText)
                         // The small info panel has no channel line, so the playlist goes here.
                         if (small) playlistName?.let { add(it) }
                     }.joinToString("  ·  ")
@@ -361,6 +385,7 @@ internal fun GuideRow(
     channelName: String,
     englishEvent: Boolean,
     programs: List<EpgProgram>,
+    programTextMeasurer: androidx.compose.ui.text.TextMeasurer,
     settings: LiveTvSettings,
     rowHeight: Dp,
     channelColWidth: Dp,
@@ -396,6 +421,7 @@ internal fun GuideRow(
 ) {
     val windowEnd = windowStart + guideWindowMs(settings)
     val cellShape = RoundedCornerShape(liveCorner())
+    val modern = ModernLook.on
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -413,6 +439,7 @@ internal fun GuideRow(
         val playingMark = isPlaying && settings.markPlayingChannel && !reorderMode && !moving && !nameFocused
         // The channel picked up to move: its own color (gold), apart from the highlight.
         val cell = if (moving) LiveCellColors(NuvioTheme.colors.Rating, NuvioTheme.colors.Rating, LiveLook.HighlightInk)
+            else if (modern) com.nuvio.tv.livetv.modern.modernRowColors(nameFocused, isPlaying)
             else liveCellColors(focused = nameFocused, idle = guideSurface())
         Row(
             modifier = Modifier
@@ -421,15 +448,36 @@ internal fun GuideRow(
                 .padding(end = 6.dp)
                 .glassTile(
                     cell.background,
-                    if (playingMark) NuvioTheme.colors.Error else if (cell.border == Color.Transparent) GuideGlassEdge else cell.border,
+                    // Modern: the playing channel is the grey row with a LIVE tag, not a red outline.
+                    if (playingMark && !modern) NuvioTheme.colors.Error
+                    else if (cell.border == Color.Transparent) (if (modern) Color.Transparent else GuideGlassEdge) else cell.border,
                     cellShape,
                     // Same as the group tiles: thin, and thicker only when highlighted (the red
                     // playing outline stays thick so it can still be seen).
-                    edgeWidth = if (channelFocused || playingMark) 2.dp else 1.dp
+                    edgeWidth = if (channelFocused || (playingMark && !modern)) 2.dp else 1.dp
                 )
                 .padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (settings.detailedNames) {
+                if (settings.showChannelLogos) {
+                    ChannelLogo(channel.logo, backup = channel.logoBackup, size = gdp(26f))
+                    Spacer(Modifier.width(10.dp))
+                }
+                val label = remember(channelName) { guideFeedLabel(channelName) }
+                val subtitle = remember(label, settings.showChannelNumbers, channel.number) {
+                    listOfNotNull(label.second, channel.number.takeIf { settings.showChannelNumbers }?.toString())
+                        .joinToString("  ·  ")
+                }
+                Column(Modifier.weight(1f)) {
+                    LiveText(label.first, color = cell.text, size = gsp(14f), weight = FontWeight.SemiBold,
+                        lineHeight = gsp(17f), marquee = focusColumn != null || nameFocused || moving)
+                    if (subtitle.isNotBlank()) {
+                        LiveText(subtitle, color = cell.text.copy(alpha = 0.78f), size = gsp(12f),
+                            lineHeight = gsp(15f))
+                    }
+                }
+            } else {
             if (settings.showChannelNumbers) {
                 LiveText(
                     channel.number.toString(),
@@ -450,22 +498,24 @@ internal fun GuideRow(
                 Spacer(Modifier.width(8.dp))
             }
             if (settings.showChannelNames) {
-                val twoLines = settings.twoLineChannelNames
+                    val lines = if (settings.twoLineChannelNames) 2 else 1
                 LiveText(
                     channelName,
                     modifier = Modifier.weight(1f),
                     color = cell.text,
                     size = gsp(14f),
                     weight = if (isPlaying) FontWeight.Bold else FontWeight.Normal,
-                    // "Two-line channel names": a long name wraps onto a second line instead of
-                    // being cut off (no scrolling then, both lines already show).
-                    maxLines = if (twoLines) 2 else 1,
-                    lineHeight = if (twoLines) gsp(16f) else androidx.compose.ui.unit.TextUnit.Unspecified,
-                    // The row you're on scrolls a long name (also when the name itself has the highlight).
-                    marquee = !twoLines && (focusColumn != null || nameFocused || moving)
+                        maxLines = lines,
+                        lineHeight = if (lines > 1) gsp(16f) else androidx.compose.ui.unit.TextUnit.Unspecified,
+                        marquee = lines == 1 && (focusColumn != null || nameFocused || moving)
                 )
             } else {
                 Spacer(Modifier.weight(1f))
+                }
+            }
+            if (modern && playingMark) {
+                com.nuvio.tv.livetv.modern.ModernLiveTag()
+                Spacer(Modifier.width(6.dp))
             }
             // Quality badge, from the last time this channel played. (Not while managing
             // visibility, so the eye at the end always has room.)
@@ -504,7 +554,7 @@ internal fun GuideRow(
                 Spacer(Modifier.width(6.dp))
                 Icon(
                     imageVector = Icons.Default.SwapVert,
-                    contentDescription = if (moving) stringResource(R.string.iptv_gx_a11y_moving) else stringResource(R.string.iptv_gx_a11y_can_move),
+                    contentDescription = androidx.compose.ui.res.stringResource(if (moving) com.nuvio.tv.R.string.iptv_settings_moving else com.nuvio.tv.R.string.iptv_guide_can_be_moved),
                     tint = if (moving || nameFocused) cell.text else NuvioTheme.colors.TextSecondary,
                     modifier = Modifier.size(gdp(18f))
                 )
@@ -524,7 +574,7 @@ internal fun GuideRow(
                 Spacer(Modifier.width(6.dp))
                 Icon(
                     imageVector = if (visible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                    contentDescription = if (visible) stringResource(R.string.iptv_gx_a11y_shown) else stringResource(R.string.iptv_gx_a11y_hidden),
+                    contentDescription = androidx.compose.ui.res.stringResource(if (visible) com.nuvio.tv.R.string.iptv_guide_shown else com.nuvio.tv.R.string.iptv_guide_hidden),
                     // On the highlight, the highlight's text color (the accent color vanished on it).
                     tint = when {
                         channelFocused || nameFocused -> cell.text.copy(alpha = if (visible) 1f else 0.6f)
@@ -580,6 +630,7 @@ internal fun GuideRow(
             val gapFill = guideSurface().copy(alpha = 0.55f)
             val idleFill = guideSurface()
             val strip = ArrayList<StripItem>()
+            val noInfoText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_no_information)
             if (visible.isNotEmpty()) {
                 // Gaps in a channel's listings (nothing listed for a while, then shows again).
                 laid.gaps.forEach { (from, to) ->
@@ -588,7 +639,7 @@ internal fun GuideRow(
                     if (gw > 4.dp) strip += StripItem(
                         x = gx, width = gw,
                         // Something is on; the guide just doesn't say what.
-                        title = if (gw > 90.dp) stringResource(R.string.iptv_gx_no_information) else "",
+                        title = if (gw > 90.dp) noInfoText else "",
                         subtitle = null,
                         fill = gapFill, edge = LiveLook.Tint.copy(alpha = 0.09f),
                         text = NuvioTheme.colors.TextTertiary, italic = true
@@ -604,6 +655,10 @@ internal fun GuideRow(
                 val past = p.stopMs <= now
                 val isFocused = focusColumn != null && focusedBlock?.program == p
                 val marks = titleMarks(p.titleForGuide(englishEvent))
+                // A listing with no real show ("No information", "Programming", …) shows the
+                // translated placeholder; the stored title stays English so the
+                // placeholder checks keep matching it.
+                val shownTitle = if (LiveTvRepository.isPlaceholderTitle(marks.title)) noInfoText else marks.title
                 val subtitle = when {
                     schedule != null -> channelNameScheduleLabel(schedule)
                     settings.showProgramTimes && w > 64.dp -> formatRange(p.startMs, p.stopMs, settings.use24HourClock)
@@ -656,14 +711,17 @@ internal fun GuideRow(
                     )
                 }
             }
-            if (strip.isNotEmpty()) GuideRowStrip(strip, titleSize = gsp(14f), smallSize = gsp(12f), dotSize = gdp(9f), iconSize = gdp(13f))
+            if (strip.isNotEmpty()) GuideRowStrip(
+                strip, programTextMeasurer, titleSize = gsp(14f), smallSize = gsp(12f),
+                dotSize = gdp(9f), iconSize = gdp(13f)
+            )
             focusedShow?.invoke()
             // Highlight for an empty slot under the cursor.
             if (focusColumn != null && focusedBlock != null && focusedBlock.program == null && !emptyRowFocused) {
                 val x = xOf(focusedBlock.startMs)
                 val w = (xOf(focusedBlock.stopMs) - x).coerceAtLeast(2.dp)
                 ProgramBlock(
-                    title = stringResource(R.string.iptv_guide_no_information), subtitle = null, x = x, width = w,
+                    title = noInfoText, subtitle = null, x = x, width = w,
                     colors = liveCellColors(focused = true, idle = guideSurface()),
                     focused = true, progress = null, continuesLeft = false
                 )

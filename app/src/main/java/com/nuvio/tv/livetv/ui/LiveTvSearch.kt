@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.ui.focus.onFocusChanged
 import com.nuvio.tv.R
 import androidx.compose.ui.res.pluralStringResource
@@ -113,6 +114,19 @@ private fun nameMatchTier(name: String, q: String): Int {
     }
 }
 
+/** The channel a link names by number or name, best copy first; [nameOf] and [numberOf] give what you see in the guide. */
+internal fun channelNamed(
+    text: String,
+    channels: List<LiveChannel>,
+    nameOf: (LiveChannel) -> String,
+    numberOf: (LiveChannel) -> Int
+): LiveChannel? {
+    text.trim().toIntOrNull()?.let { number -> channels.firstOrNull { numberOf(it) == number }?.let { return it } }
+    val wanted = cleanChannelName(text).ifEmpty { return null }
+    return channels.filter { wanted in cleanChannelName(nameOf(it)) }
+        .minWithOrNull(compareBy({ nameMatchTier(nameOf(it), text) }, { qualityRank(nameOf(it)) }))
+}
+
 /**
  * Live TV matches for Nuvio's search screen: channels whose name matches, then channels
  * showing (now or in the next few hours) a program whose title matches.
@@ -174,7 +188,8 @@ private fun rememberLiveTvSearchResultsEnabled(
         value = q
     }
     val searchLive = true
-    val hits by produceState(initialValue = emptyList<LiveSearchHit>(), settled, ui.allVisibleChannels, programs, now, searchLive, preferredRegion) {
+    val generation by viewModel.guideGeneration.collectAsStateWithLifecycle()
+    val hits by produceState(initialValue = emptyList<LiveSearchHit>(), generation, settled, ui.allVisibleChannels, programs, now, searchLive, preferredRegion) {
         val q = settled
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             if (!searchLive || q.length < 2) return@withContext emptyList()
@@ -196,6 +211,7 @@ private fun rememberLiveTvSearchResultsEnabled(
                     compareBy<LiveChannel>({ tiers[it.key] ?: 3 }, { cleanChannelName(it.name) }, { qualityRank(it.name) })
                 )
             }
+            viewModel.requestSearchChannels(ranked.take(MAX_HITS).map { it.key })
             for (c in ranked) {
                 if (out.size >= MAX_HITS) break
                 val current = programs[c.key]?.firstOrNull { now >= it.startMs && now < it.stopMs }
@@ -280,7 +296,11 @@ fun LiveTvSearchRow(
     val count = minOf(shown, results.hits.size)
     val chipFocus = remember { FocusRequester() }
     val nextView = when (view) { "posters" -> "cards"; "cards" -> "list"; else -> "posters" }
-    val viewName = when (view) { "posters" -> stringResource(R.string.iptv_mx_view_posters); "list" -> stringResource(R.string.iptv_mx_view_list); else -> stringResource(R.string.iptv_mx_view_cards) }
+    val viewName = when (view) {
+        "posters" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_view_posters)
+        "list" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_view_list)
+        else -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_view_cards)
+    }
     fun cardFor(index: Int, style: String, upToChip: Boolean, modifier: Modifier = Modifier): @Composable () -> Unit = {
         val hit = results.hits[index]
         LiveSearchCard(
@@ -372,7 +392,7 @@ private fun ViewChip(label: String, modifier: Modifier, onClick: () -> Unit) {
             .clip(shape)
             .background(if (focused) LiveLook.Tint.copy(alpha = 0.16f) else LiveLook.Tint.copy(alpha = 0.06f))
             .border(
-                if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.15f)),
+                if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.15f)),
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
@@ -464,9 +484,9 @@ private fun LiveSearchCard(
     val channelLine = if (title != hit.channel.name) stringResource(R.string.iptv_mx_ch_line, hit.channel.name) else null
     val tagBadge: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {
         val tag = when {
-            playing -> stringResource(R.string.iptv_mx_tag_playing)
-            live -> stringResource(R.string.iptv_gx_tag_live)
-            upcoming -> stringResource(R.string.iptv_mx_tag_upcoming)
+            playing -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_search_tag_playing)
+            live -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.home_hero_live)
+            upcoming -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.calendar_upcoming).uppercase()
             else -> null
         }
         tag?.let {
@@ -527,6 +547,15 @@ private fun LiveSearchCard(
     }
 }
 
+private fun startsInLabel(context: android.content.Context, ms: Long): String {
+    val min = (ms / 60_000L).coerceAtLeast(1)
+    return when {
+        min < 60 -> context.getString(com.nuvio.tv.R.string.iptv_search_starts_in_min, min)
+        min < 24 * 60 -> context.getString(com.nuvio.tv.R.string.iptv_search_starts_in_hours, min / 60, min % 60)
+        else -> context.getString(com.nuvio.tv.R.string.iptv_search_starts_in_days, min / (24 * 60))
+    }
+}
+
 /**
  * Hands a program title from Live TV to Nuvio's search screen, which picks it up once and
  * runs the search. From there the normal detail page streams it through your addons / debrid.
@@ -542,6 +571,8 @@ object LiveTvSearchBridge {
     const val HOME = "home"
     const val GUIDE = "guide"
     const val ON_DEMAND = "ondemand"
+    /** A nuvio://livetv/search link: channels and programmes only. */
+    const val LIVE_TV = "livetv"
 
     /** The title waiting to be searched, or null. The search screen collects this. */
     val pending = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
@@ -601,6 +632,7 @@ object LiveTvSearchBridge {
         return t.replace(Regex("""\s+"""), " ").trim().trimEnd(':', '-', '–').trim()
     }
 }
+
 
 /**
  * Long-press menu for a Live TV search result: favorites, groups, rename, renumber, hide.
@@ -674,14 +706,28 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
 }
 
 
-/** What a search shows: Live TV, Nuvio's movies and series, your provider's On Demand. */
+/** What a search shows: Live TV, Nuvio's movies and series, your provider's On Demand, nuTube, Music. */
 data class SearchScope(
     val live: Boolean,
     val catalog: Boolean,
     val onDemand: Boolean,
     /** The order the result sections appear in: "live", "ondemand" and "catalog". */
-    val order: List<String> = SEARCH_SECTIONS
+    val order: List<String> = SEARCH_SECTIONS,
+    /** nuTube and Music, whose rows come after those. */
+    val nuTube: Boolean = false,
+    val music: Boolean = false
 )
+
+/** This search shows [section] ("nutube" or "music") and nothing else. */
+internal fun SearchScope.only(section: String): Boolean =
+    !live && !catalog && !onDemand && nuTube == (section == "nutube") && music == (section == "music")
+
+/** Without nuTube or Music when they are taken off the side menu. */
+internal fun SearchScope.onMenu(s: com.nuvio.tv.livetv.model.LiveTvSettings): SearchScope {
+    val pages = com.nuvio.tv.livetv.calendar.SideMenuPages
+    val hidden = pages.hidden(s.sideMenuHidden)
+    return copy(nuTube = nuTube && pages.YOUTUBE !in hidden, music = music && pages.MUSIC !in hidden)
+}
 
 /** Nuvio's search sections, in their default order. */
 val SEARCH_SECTIONS = listOf("live", "ondemand", "catalog")
@@ -711,9 +757,10 @@ fun rememberSearchScope(): SearchScope {
     return when (origin) {
         LiveTvSearchBridge.GUIDE -> SearchScope(s.guideSearchLive, s.guideSearchCatalog, s.guideSearchOnDemand)
         LiveTvSearchBridge.ON_DEMAND -> SearchScope(s.onDemandSearchLive, s.onDemandSearchCatalog, s.onDemandSearchOnDemand)
-        else -> SearchScope(live = true, catalog = true, onDemand = true)
+        LiveTvSearchBridge.LIVE_TV -> SearchScope(live = true, catalog = false, onDemand = false)
+        else -> SearchScope(live = true, catalog = true, onDemand = true, nuTube = true, music = true).onMenu(s)
     }.let { if (!it.live && !it.catalog && !it.onDemand) SearchScope(true, true, true) else it }
-        // Live TV or On Demand switched off (Settings → Menu & Features): none of their results.
+        // Live TV or On Demand switched off (Settings → Menu Bar): none of their results.
         .let { it.copy(live = it.live && s.showInSidebar, onDemand = it.onDemand && s.onDemandEnabled) }
         .let { if (!it.live && !it.catalog && !it.onDemand) it.copy(catalog = true) else it }
         .copy(order = parseSearchOrder(s.searchOrder))

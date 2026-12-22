@@ -2,6 +2,7 @@ package com.nuvio.tv.youtube
 
 import com.nuvio.tv.R
 import android.content.Context
+import com.nuvio.tv.core.performance.PerformanceMode
 import java.util.Locale
 
 /** Country codes are identifiers; don't let the device's language rules rewrite them. */
@@ -15,6 +16,7 @@ object YouTubeSettings {
     private const val KEY_QUALITY = "preferred_height"
     private const val KEY_HIDDEN_TABS = "hidden_tabs"
     private const val KEY_AUTOPLAY = "autoplay_next"
+    private const val KEY_KEEP_ON_BACK = "keep_playing_on_back"
     private const val KEY_HIDE_SHORTS = "hide_shorts"
     private const val KEY_HIDDEN_WORDS = "hidden_keywords"
     private const val KEY_HIDDEN_CHANNELS = "hidden_channels"
@@ -62,7 +64,7 @@ object YouTubeSettings {
 
     /** Off by default on low-memory TVs: a preview player per highlighted card slows browsing there. */
     fun videoPreviews(context: Context) =
-        prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier)
+        prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !(PerformanceMode.smallBox || com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier))
     fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
 
     /** The poster width (dp) nuTube's cards are sized from, or 0 to follow Home's Continue Watching row. */
@@ -284,6 +286,11 @@ object YouTubeSettings {
     fun setAutoplayNext(context: Context, on: Boolean) {
         prefs(context).edit().putBoolean(KEY_AUTOPLAY, on).apply()
     }
+
+    /** Settings › Music: backing out of a video keeps its sound playing (OneTubeBackground). Off by default. */
+    fun keepPlayingOnBack(context: Context) = prefs(context).getBoolean(KEY_KEEP_ON_BACK, false)
+
+    fun setKeepPlayingOnBack(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_KEEP_ON_BACK, on).apply()
 
     /** Which video format to prefer when YouTube offers the same size in several. */
     val codecChoices = listOf("auto", "avc", "vp9", "av1")

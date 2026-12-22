@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.SolidColor
 import com.nuvio.tv.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -37,6 +38,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.PushPin
@@ -56,6 +58,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -68,7 +71,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
+import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.livetv.modern.modernBar
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -80,7 +85,11 @@ internal enum class PanelMode { LIVE, CATCHUP, SHIFT }
  * the timeline, back 30, play/pause, forward 30 and the gear; the rest are kept for the keys
  * that still name them, and live in the gear panel.
  */
-internal enum class PanelControl { TIMELINE, BACK, PLAY, FORWARD, LIVE, CC, AUDIO, SIZE, SLEEP, GAME, PIN, SOURCES, BELL, BACKUPS, SPORTS, MORE }
+internal enum class PanelControl { TIMELINE, BACK, PLAY, FORWARD, LIVE, CC, AUDIO, SIZE, SLEEP, GAME, PIN, SOURCES, BELL, BACKUPS, SPORTS, PIP, MORE,
+    /** Modern bar only: the channel list over the video, the TV guide, favorite, record. */
+    CHANNELS, GUIDE, FAVORITE, RECORD,
+    /** Modern bar, videos (highlights, trailers): the picture quality. */
+    QUALITY }
 
 /** Timeline: everything in wall-clock milliseconds. */
 internal data class PanelTimeline(
@@ -150,7 +159,40 @@ internal object BarPart {
 }
 
 /** Which controls the bar offers: back 30 / forward 30 only where you can skip, and the gear. */
-internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, bell: Boolean = false, pin: Boolean = false, backups: Boolean = false, sports: Boolean = false, game: Boolean = false, sources: Boolean = false): List<PanelControl> = buildList {
+internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, bell: Boolean = false, pin: Boolean = false, backups: Boolean = false, sports: Boolean = false, game: Boolean = false, recording: Boolean = false, video: Boolean = false, quality: Boolean = false, sources: Boolean = false, pip: Boolean = false): List<PanelControl> = buildList {
+    // Modern Interface: Up to seek whenever the buffer can be moved through, a Go live button while behind
+    // live, and no 30-second skip buttons; the rest of the bar is the same as the classic one.
+    if (ModernLook.on && video) {
+        // A highlight or trailer: no channel buttons; its language and picture quality.
+        if (canSkip) add(PanelControl.TIMELINE)
+        add(PanelControl.PLAY)
+        add(PanelControl.AUDIO)
+        if (quality) add(PanelControl.QUALITY)
+        if (pip) add(PanelControl.PIP)
+        add(PanelControl.MORE)
+        return@buildList
+    }
+    if (ModernLook.on) {
+        // Go live, TV Guide, Channels, Game, Backups, Favorite, language, Record,
+        // Multiview, More; plus play/pause (remotes without a play key) and the pin and bell when they apply.
+        if (canSkip) add(PanelControl.TIMELINE)
+        if (mode != PanelMode.LIVE && !recording) add(PanelControl.LIVE)
+        add(PanelControl.PLAY)
+        add(PanelControl.GUIDE)
+        if (!recording) add(PanelControl.CHANNELS)
+        if (game) add(PanelControl.GAME)
+        if (sources) add(PanelControl.SOURCES)
+        if (backups) add(PanelControl.BACKUPS)
+        if (!recording) add(PanelControl.FAVORITE)
+        add(PanelControl.AUDIO)
+        if (mode != PanelMode.CATCHUP) add(PanelControl.RECORD)
+        if (sports) add(PanelControl.SPORTS)
+        if (pin) add(PanelControl.PIN)
+        if (bell) add(PanelControl.BELL)
+        if (pip) add(PanelControl.PIP)
+        add(PanelControl.MORE)
+        return@buildList
+    }
     val transport = mode != PanelMode.LIVE || paused
     // The timeline itself can be grabbed (Up from the buttons) and moved with ◀ / ▶.
     if (transport && canSkip) add(PanelControl.TIMELINE)
@@ -168,6 +210,8 @@ internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, b
     // Other copies of this channel (same name, any quality or playlist), right before the gear.
     if (backups) add(PanelControl.BACKUPS)
     if (sports) add(PanelControl.SPORTS)
+    // Shrinks the channel to the small window over the rest of Nuvio.
+    if (pip) add(PanelControl.PIP)
     add(PanelControl.MORE)
 }
 
@@ -187,6 +231,7 @@ internal fun guideInfoGlass(level: String): Color {
 internal val GLASS_SHAPE = RoundedCornerShape(22.dp)
 
 /** A glass panel: rounded, see-through, with a faint edge (the bar, the gear panel). */
+@Composable
 internal fun Modifier.glass(
     color: Color,
     shape: androidx.compose.ui.graphics.Shape = GLASS_SHAPE,
@@ -195,7 +240,7 @@ internal fun Modifier.glass(
 ): Modifier =
     (if (clipContent) this.clip(shape) else this)
         .background(Brush.verticalGradient(listOf(color.copy(alpha = (color.alpha - 0.06f).coerceAtLeast(0f)), color)), shape)
-        .border(1.dp, LiveLook.Tint.copy(alpha = 0.12f), shape)
+        .border(1.dp, NuvioTheme.skin.panel?.rim ?: SolidColor(LiveLook.Tint.copy(alpha = 0.12f)), shape)
 
 /**
  * The full-screen player's bar: a floating glass card at the bottom. Poster (or the channel's
@@ -268,7 +313,28 @@ internal fun LiveTvPlayerPanel(
     onBackupsBounds: (androidx.compose.ui.geometry.Rect) -> Unit = {},
     /** Opens the Sports games, streams and layout controls from the Now Playing bar. */
     onMultiview: () -> Unit = {},
+    /** What was on at a moment of the timeline (the Modern bar's seek preview card). */
+    programAt: (Long) -> String? = { null },
+    /** Modern bar: the channel is a favorite / being recorded (its buttons show filled). */
+    favoriteOn: Boolean = false,
+    recordingOn: Boolean = false,
+    playingRecording: Boolean = false,
 ) {
+    if (ModernLook.on) {
+        ModernPlayBar(
+            channel = channel, mode = mode, full = full, title = title, meta = meta, description = description,
+            poster = poster, showPosters = showPosters, timeline = timeline, paused = paused, controls = controls,
+            focused = focused, clock = clock, resolution = resolution, showNumber = showNumber,
+            nextTitle = nextTitle, nextTime = nextTime, catchupAvailable = catchupAvailable,
+            recent = recent, recentFocus = recentFocus, games = games, hideScores = hideScores, use24h = use24h,
+            recentClear = recentClear, rowLists = rowLists, rowSelected = rowSelected, rowPillsFocused = rowPillsFocused,
+            playingKey = playingKey, browsing = browsing, modifier = modifier, audioBadge = audioBadge,
+            background = background, hidden = hidden, bellOn = bellOn, pinOn = pinOn,
+            onBackupsBounds = onBackupsBounds, programAt = programAt,
+            audioLabel = audioLabel, favoriteOn = favoriteOn, recordingOn = recordingOn, playingRecording = playingRecording,
+        )
+        return
+    }
     val colors = NuvioTheme.colors
     val accent = colors.Secondary
     fun on(part: String) = part !in hidden
@@ -287,20 +353,36 @@ internal fun LiveTvPlayerPanel(
     val rowOpen = withRow && inRow
     val selectedTab = rowLists.firstOrNull { it.id == rowSelected } ?: rowLists.firstOrNull()
 
+    // Modern Interface: the bar's own style ("fade", "panel", "full"); null = the bar as it always was.
+    val modernStyle = if (ModernLook.on) com.nuvio.tv.livetv.modern.ModernPrefs.fullBar else null
+    val edgeToEdge = modernStyle == "full" || modernStyle == "fade"
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 36.dp, end = 36.dp, bottom = 14.dp, top = 8.dp)
+            .padding(
+                start = if (edgeToEdge) 0.dp else 36.dp,
+                end = if (edgeToEdge) 0.dp else 36.dp,
+                bottom = if (edgeToEdge) 0.dp else 14.dp,
+                top = 8.dp
+            )
     ) {
       Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
             Modifier
                 .fillMaxWidth()
                 // Not trimmed at the edge, so the seek picture can rise above the card.
-                .glass(glassColor(background), clipContent = false)
+                .then(
+                    if (modernStyle != null) Modifier.modernBar(modernStyle)
+                    else Modifier.glass(glassColor(background), clipContent = false)
+                )
                 // Equal on every side, so the poster (and everything else) sits in an evenly
                 // framed card instead of a wider gap on one axis than the other.
-                .padding(14.dp)
+                .padding(
+                    start = if (edgeToEdge) 36.dp else 14.dp,
+                    end = if (edgeToEdge) 36.dp else 14.dp,
+                    top = if (modernStyle == "fade") 44.dp else 14.dp,
+                    bottom = 14.dp
+                )
         ) {
             val density = LocalDensity.current
             var middleHeight by remember { mutableStateOf(0.dp) }
@@ -375,7 +457,7 @@ internal fun LiveTvPlayerPanel(
                         }
                         Spacer(Modifier.height(4.dp))
                     }
-                    LiveText(marks.title, size = LiveType.Large, weight = FontWeight.ExtraBold, maxLines = 1, marquee = true, color = colors.TextPrimary)
+                    LiveText(guideTitle(marks.title), size = LiveType.Large, weight = FontWeight.ExtraBold, maxLines = 1, marquee = true, color = colors.TextPrimary)
                     val line = listOfNotNull(meta.takeIf { it.isNotBlank() }, desc).joinToString("  ·  ")
                     if (on(BarPart.DESCRIPTION) && (line.isNotEmpty() || browsing)) {
                         Spacer(Modifier.height(2.dp))
@@ -452,6 +534,10 @@ internal fun LiveTvPlayerPanel(
                                 if (PanelControl.SPORTS in controls) {
                                     MultiviewButton(focused = focused == PanelControl.SPORTS && !inRow,
                                         onClick = onMultiview)
+                                    Spacer(Modifier.width(8.dp))
+                                }
+                                if (PanelControl.PIP in controls) {
+                                    RoundButton(Icons.Default.PictureInPictureAlt, focused = focused == PanelControl.PIP && !inRow, big = false, contentDescription = stringResource(R.string.pip_title), onTap = onControl?.let { f -> { f(PanelControl.PIP) } })
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_a11y_settings), onTap = onControl?.let { f -> { f(PanelControl.MORE) } })
@@ -691,7 +777,7 @@ private fun RowTab(tab: PanelRowTab, count: Int, lists: Int, index: Int, backgro
  * list's name when there's only one; what the buttons do on the right.
  */
 @Composable
-private fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFocused: Boolean) {
+internal fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFocused: Boolean) {
     val colors = NuvioTheme.colors
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     val sel = lists.indexOf(selected).coerceAtLeast(0)
@@ -772,7 +858,7 @@ private fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFocu
 
 /** TV Guide · the channels · Clear, scrolling to keep the highlight on screen. */
 @Composable
-private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean, playingKey: String?, showNumber: Boolean) {
+internal fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean, playingKey: String?, showNumber: Boolean) {
     val colors = NuvioTheme.colors
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     LaunchedEffect(focus, recent.size) {
@@ -850,7 +936,8 @@ private val TILE_H = 60.dp
  * both teams, the score (unless scores are hidden) and the clock or start time.
  */
 @Composable
-private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, use24h: Boolean) {
+internal fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, use24h: Boolean) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val colors = NuvioTheme.colors
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     LaunchedEffect(focus, games.size) {
@@ -894,7 +981,7 @@ private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, u
                     focused = f, width = 150.dp,
                     corner = {
                         LiveText(
-                            (if (live) "● " else "") + com.nuvio.tv.livetv.sports.cornerStatus(ev, use24h, hideScores),
+                            (if (live) "● " else "") + com.nuvio.tv.livetv.sports.cornerStatus(context, ev, use24h, hideScores),
                             size = LiveType.Tiny, weight = FontWeight.Bold, color = if (f) fg else if (live) LIVE_RED else fgDim
                         )
                         Spacer(Modifier.weight(1f))
@@ -908,7 +995,7 @@ private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, u
                             Spacer(Modifier.width(4.dp))
                             LiveText(sides[0].team.abbr.ifBlank { sides[0].team.name }, size = LiveType.Small, weight = FontWeight.Bold, color = fg)
                             LiveText(
-                                if (showScore) "  ${sides[0].score.orEmpty()}–${sides[1].score.orEmpty()}  " else "  v  ",
+                                if (showScore) "  ${sides[0].score.orEmpty()}–${sides[1].score.orEmpty()}  " else "  ${stringResource(R.string.iptv_panel_versus)}  ",
                                 size = LiveType.Small, weight = if (showScore) FontWeight.Black else FontWeight.Normal, color = if (showScore) fg else fgDim
                             )
                             LiveText(sides[1].team.abbr.ifBlank { sides[1].team.name }, size = LiveType.Small, weight = FontWeight.Bold, color = fg)

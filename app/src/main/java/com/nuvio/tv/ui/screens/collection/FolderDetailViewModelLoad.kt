@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.collection
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.FolderViewMode
@@ -53,6 +54,7 @@ internal fun FolderDetailViewModel.loadFolder() {
     viewModelScope.launch {
         val collections = collectionsDataStore.collections.first()
         val collection = collections.find { it.id == collectionId }
+            ?: builtInCatalogs.collectionForFolders(collectionId)
         val folder = collection?.folders?.find { it.id == folderId }
 
         if (folder == null || folder.sources.isEmpty()) {
@@ -80,9 +82,9 @@ internal fun FolderDetailViewModel.loadFolder() {
         val modernFullScreenBackdrop = layoutPreferenceDataStore.modernHeroFullScreenBackdropEnabled.first()
         val alwaysShowLandscapeClearlogo = layoutPreferenceDataStore.alwaysShowLandscapeClearlogo.first()
         val heroDescriptionAutoScrollEnabled = layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled.first()
-        val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.first()
+        val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode().first()
         val focusedPosterBackdropExpandDelaySeconds = layoutPreferenceDataStore.focusedPosterBackdropExpandDelaySeconds.first()
-        val focusedPosterBackdropTrailerEnabled = layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.first()
+        val focusedPosterBackdropTrailerEnabled = layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.unlessPerformanceMode().first()
         val focusedPosterBackdropTrailerMuted = layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted.first()
         val focusedPosterBackdropTrailerPlaybackTarget =
             layoutPreferenceDataStore.focusedPosterBackdropTrailerPlaybackTarget.first()

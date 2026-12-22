@@ -207,4 +207,15 @@
     <string name="iptv_od_adding_genres">"ジャンルを追加中…残り%1$s"</string>
     <string name="iptv_od_find_in">On Demandで探す</string>
     <string name="iptv_od_find_none">見つかりませんでした。短い名前か、プロバイダーが使っている名前で試してください。</string>
+    <string name="iptv_ondemand_adding_genres">ジャンルを追加しています…あと%1$,d件</string>
+    <string name="iptv_ondemand_other_category">その他</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">標準</string>
+    <string name="iptv_ondemand_episode_number">エピソード%1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d分</string>
+    <string name="iptv_od_provider_more_than_once">プロバイダーにはこのタイトルが複数あります。</string>
+    <string name="iptv_od_on_demand">\"On Demand\"</string>
+    <string name="iptv_od_header">\"On Demand\"</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">ダウンロードフォルダーを開けませんでした。</string>
 </resources>

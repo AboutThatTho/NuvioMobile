@@ -8,6 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
 import com.nuvio.tv.livetv.thumbs.SeekThumbs
+import com.nuvio.tv.youtube.NuTubeSeekPictures
+import com.nuvio.tv.youtube.YouTubeProgress
 import kotlinx.coroutines.delay
 
 /**
@@ -40,22 +42,31 @@ private fun update(context: android.content.Context, viewModel: PlayerViewModel)
     if (timeline.isLive) { SeekThumbs.close(owner); return }
     if (c.isTorrentStream) { SeekThumbs.unsupported(owner, SeekThumbs.MSG_TORRENT); return }
     if (url.isBlank() || timeline.duration <= 0L) return
-    if (!url.startsWith("http://", true) && !url.startsWith("https://", true)) {
-        SeekThumbs.unsupported(owner, "No thumbnails for this kind of link")
+    c.contentId?.takeIf { it.startsWith(YouTubeProgress.ID_PREFIX) }?.removePrefix(YouTubeProgress.ID_PREFIX)?.let { videoId ->
+        NuTubeSeekPictures.show(context, owner, videoId)
         return
     }
-    val hls = isHls(url, c.currentStreamMimeType)
-    if (!hls && isSegmented(url, c.currentStreamMimeType)) { SeekThumbs.unsupported(owner, SeekThumbs.MSG_STREAMED); return }
     val file = url.substringBefore('?').substringBefore('#').trimEnd('/').substringAfterLast('/')
     val identity = c.currentVideoId ?: c.contentId ?: ""
     val key = "$identity|$file|${timeline.duration / 1000}"
+    // A downloaded movie or episode: read straight from the file on this box or its USB drive.
+    val local = url.startsWith("file:", true) || url.startsWith("content:", true) || url.startsWith("/")
+    if (!local && !url.startsWith("http://", true) && !url.startsWith("https://", true)) {
+        SeekThumbs.unsupported(owner, "No thumbnails for this kind of link")
+        return
+    }
+    val hls = !local && isHls(url, c.currentStreamMimeType)
+    if (!local && !hls && isSegmented(url, c.currentStreamMimeType)) { SeekThumbs.unsupported(owner, SeekThumbs.MSG_STREAMED); return }
     val headers = viewModel.getCurrentHeaders()
     SeekThumbs.open(
         context = context,
         owner = owner,
         // Streamed (HLS) links are read piece by piece, from their smallest version.
-        source = if (hls) SeekThumbs.Source.Hls(url, headers, "hls|$key|${url.hashCode()}")
-            else SeekThumbs.Source.Remote(url, headers, key),
+        source = when {
+            local -> SeekThumbs.Source.Local(url, "local|$key|${url.hashCode()}")
+            hls -> SeekThumbs.Source.Hls(url, headers, "hls|$key|${url.hashCode()}")
+            else -> SeekThumbs.Source.Remote(url, headers, key)
+        },
         durationMs = timeline.duration,
         videoHeight = c.currentVideoHeight ?: 0,
         hdr = state.isHdrVideo,

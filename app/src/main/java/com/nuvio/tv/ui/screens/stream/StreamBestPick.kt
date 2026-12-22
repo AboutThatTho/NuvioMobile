@@ -35,6 +35,8 @@ import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.domain.model.Stream
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.screens.detail.describeSource
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -80,11 +82,11 @@ internal fun StreamBestPickCard(
         colors = CardDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundElevated,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = NuvioTheme.colors.BackgroundElevated,
+            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated),
             focusedContentColor = NuvioTheme.colors.TextPrimary
         ),
         border = CardDefaults.border(
-            focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = RoundedCornerShape(14.dp))
+            focusedBorder = Border(border = skinControlRing(NuvioTheme.spacing.xxs), shape = RoundedCornerShape(14.dp))
         ),
         scale = CardDefaults.scale(focusedScale = 1.02f)
     ) {

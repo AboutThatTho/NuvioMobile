@@ -56,7 +56,7 @@
     <string name="library_server_title_unsupported">Titels van je mediaserver kunnen niet aan deze bibliotheek worden toegevoegd. Schakel Metadata van add-ons gebruiken in voor de server om ze hier op te slaan.</string>
     <string name="library_source_servers">Servers</string>
     <string name="library_servers_empty_title">Geen bibliotheken geselecteerd</string>
-    <string name="library_servers_empty_message">Kies welke bibliotheken je wilt tonen in Instellingen, onder Inhoud &amp; ontdekken, en dan Mediaservers.</string>
+    <string name="library_servers_empty_message">Kies welke bibliotheken je wilt tonen in Instellingen, onder Inhoud &amp; Add-ons, en dan Mediaservers.</string>
     <string name="library_server_load_failed">Kon %1$s niet laden</string>
     <string name="plex_add_description">Meld je aan met een code op plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Koppel deze tv aan je Plex-account. Je Plex-wachtwoord wordt hier nooit ingevoerd.</string>

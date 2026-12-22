@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_phone_title">"Nuvio + IPTV に追加"</string>
+    <string name="iptv_phone_title">"Nuvio TV Launcher に追加"</string>
     <string name="iptv_phone_connected_to">"%1$s に接続済み"</string>
     <string name="iptv_phone_heading">"テレビに追加"</string>
     <string name="iptv_phone_instructions">"入力して「テレビに送信」をタップすると、すぐにテレビに表示されます。"</string>
@@ -37,4 +37,5 @@
     <string name="iptv_phone_inclusion_missing">"テレビチャンネルか映画とシリーズをオンにしてください。"</string>
     <string name="iptv_phone_epg_missing">"EPG リンクを貼り付けてください。"</string>
     <string name="iptv_phone_kind_missing">"追加するものを選んでください。"</string>
+    <string name="iptv_phone_sent">送信しました。テレビを見てください。</string>
 </resources>

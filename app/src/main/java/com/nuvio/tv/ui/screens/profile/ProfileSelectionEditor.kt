@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -151,9 +152,7 @@ internal fun CreateProfileOverlay(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
-                .clip(RoundedCornerShape(20.dp))
-                .background(NuvioTheme.colors.BackgroundElevated)
-                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(20.dp))
+                .skinPanel(RoundedCornerShape(20.dp))
                 .pointerInput(Unit) { detectTapGestures { } }
                 .padding(NuvioTheme.spacing.xxl),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -482,9 +481,7 @@ internal fun EditProfileOverlay(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
-                .clip(RoundedCornerShape(20.dp))
-                .background(NuvioTheme.colors.BackgroundElevated)
-                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(20.dp))
+                .skinPanel(RoundedCornerShape(20.dp))
                 .pointerInput(Unit) { detectTapGestures { } }
                 .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.statusBarsPadding().padding(vertical = 16.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier) // Scrolls on a phone
                 .padding(com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 16.dp)),

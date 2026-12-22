@@ -78,13 +78,6 @@ to change a line, change the KDoc.
   - `focusScrollDurationMillis()`
   - `focusScrollOverflowPx()`
   - `FocusScrollingText()`
-- `GlassBackdrop.kt`
-  - `rememberGlassBackdrop()`: A frosted copy of whatever is behind a panel, made once when the panel opens.
-  - `GlassBackdropLayer()`: Draws the frosted copy and a glass tint over it, filling the panel.
-- `GlassSurface.kt`
-  - `GlassFill`: The shared "liquid glass" look for floating panels and pickers: a translucent gradient fill with a thin light rim.
-  - `GlassTintOverBlur`: Tint laid over the frosted copy (see [GlassBackdropLayer]).
-  - `GlassRimColor`: Rim colour for [NuvioDialog]'s border, matching the glass fill.
 - `GridContentCard.kt`
   - `GridContentCard()`
 - `GridContinueWatchingSection.kt`
@@ -119,11 +112,11 @@ to change a line, change the KDoc.
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
   - `LauncherLogo()`: The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
+  - `launcherLogoPng()`: [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
   - `rememberLauncherSetupState()`: Shared by Apps and Settings so canceled/suppressed role dialogs never become silent dead ends.
 - `LauncherSidebarProfile.kt`
-  - `LauncherRailProfileAvatar()`: Collapsed rail: the profile's picture above Home, so you can see whose Home it is without opening the sidebar.
   - `LauncherPillProfileAvatar()`: The floating pill shows this profile (its picture, or colour and initial) in place of the page's icon.
 - `LayoutPreviewAnimation.kt`
   - `ClassicLayoutPreview()`: Preview of the classic horizontal row layout: 3 rows, the middle one scrolling when animated.
@@ -171,7 +164,6 @@ to change a line, change the KDoc.
   - `NUVIO_TAB_ROUND`: An icon-only tab ([NuvioTabSurface] at this size, no padding): round, the TV button's own height.
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's.
   - `NuvioSubTab()`: A second-row tab, under a strip of [NuvioTab]s (Calendar's All / Shows / Movies…, Sports' days): the name, with an accent line under the one you're on; the r...
-  - `NUVIO_SUB_TAB_TEXT_LIFT`: How far a [NuvioSubTab]'s name sits above the tab's middle (the line under it): a label beside the tabs lines up.
   - `NuvioTabDefaults`
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
@@ -227,6 +219,17 @@ to change a line, change the KDoc.
   - `rememberSkeletonShimmer()`
   - `shimmerBackground()`
   - `rememberShimmerBrush()`
+- `SkinFrost.kt`
+  - `Frost`: A blurred copy of the page: [image] stands for the area [size] at [origin] on the screen.
+  - `rememberFrost()`: A frosted copy of the page behind a floating panel, made once when the panel opens.
+- `SkinSurfaces.kt`
+  - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
+  - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `skinControlBorder()`: The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic].
+  - `skinFocusFill()`: Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic].
+  - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's light rim, or the accent ring.
+  - `skinNavFill()`: Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
+  - `skinNavContent()`: Text and icon of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
 - `SourceStatusFilterChip.kt`
   - `SourceChipStatus`
   - `SourceChipItem`
@@ -241,7 +244,7 @@ to change a line, change the KDoc.
   - `LocalStartupLoadingState`
   - `LocalStartupSplashEnabled`
 - `StartupSplashScreen.kt`
-  - `StartupSplashScreen()`: The loading screen between the profile picker and Home: the picker's own background and logo, in the same places, so picking a profile reads as the profiles...
+  - `StartupSplashScreen()`: The loading screen between the profile picker and Home, a fade-through as in NuvioTV: over the picker's own background the profiles fade away, the logo comes...
 - `StreamBadgeChips.kt`
   - `StreamBadgeChips()`
   - `StreamImportedBadgeChip()`
@@ -278,6 +281,8 @@ to change a line, change the KDoc.
   - `PosterOptionsState`
 - `PosterOptionsViewModel.kt`
   - `PosterOptionsViewModel`: Standalone ViewModel that owns a [PosterOptionsController] for screens that don't have a dedicated ViewModel of their own (e.g.
+- `PosterTitleIdentity.kt`
+  - `PosterTitleIdentity`: The id and type a poster's title is saved under: the same ones the details page saves it under.
 
 ## ui/util
 
@@ -313,6 +318,8 @@ to change a line, change the KDoc.
   - `localizedGenreLabel()`
 - `GridFocusRestorer.kt`
   - `restoreGridFocus()`
+- `HeldLeftModifier.kt`
+  - `stopHeldLeft()`: Left held down stops at the first item in here instead of running on into the side menu; a fresh press goes on.
 - `HeroMetadataFormatter.kt`
   - `formatHeroRuntime()`
 - `ImeTeardownKeyBypass.kt`
@@ -403,6 +410,12 @@ to change a line, change the KDoc.
   - `NuvioFocus`
 - `NuvioButtonColors.kt`
   - `NuvioButtonColors`: Fork: the colours of a Nuvio button (docs/THEME.md section 2): the card colour at rest, white with dark text when focused.
+- `NuvioSkin.kt`
+  - `SkinPanel`: What a floating panel (dialog, menu, drawer, side menu) is made of; null in a [NuvioSkin] = the plain card.
+  - `SkinNavEntry`: Fill and ink of an entry in the side menu.
+  - `SkinPageColors`: The redesigned Live TV pages' greys ([com.nuvio.tv.livetv.mui.Mui]).
+  - `NuvioSkin`: One theme.
+  - `NuvioSkins`
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
 - `ShapeTokens.kt`
@@ -438,6 +451,8 @@ to change a line, change the KDoc.
 - `Theme.kt`
   - `NuvioExtendedColors`
   - `LocalNuvioColors`
+  - `LocalAppColors`: The app's own colours while a screen shows its own through [LocalNuvioColors]; null: none does.
+  - `AppColors()`: Pop-ups keep the app's colours, also over a screen that has its own (docs/THEME.md).
   - `LocalNuvioExtendedColors`
   - `LocalNuvioTextStyles`
   - `LocalAppTheme`
@@ -445,6 +460,7 @@ to change a line, change the KDoc.
   - `LocalSettingsUiStyle`
   - `LocalNuvioFocusRingStyle`
   - `NuvioTheme()`
+  - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
   - `NuvioTheme`
 - `ThemeColors.kt`
   - `ThemeColorPalette`
@@ -453,6 +469,7 @@ to change a line, change the KDoc.
   - `DMSansFamily`
   - `InterFamily`
   - `OpenSansFamily`
+  - `MuiStrongFamily`: The ONE place that draws a real bold.
   - `getFontFamily()`
   - `NuvioTextStyleTokens`
   - `buildNuvioTypography()`

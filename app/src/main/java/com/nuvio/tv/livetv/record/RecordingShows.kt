@@ -6,6 +6,7 @@ import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.focusGroup
 import com.nuvio.tv.R
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -35,8 +36,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import android.content.Context
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.livetv.ui.okTapOrHold
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -403,7 +406,7 @@ private fun EpisodesHeader(parts: List<String>) {
     var size by remember(parts) { mutableStateOf(13f) }
     var ready by remember(parts) { mutableStateOf(false) }
     val text = androidx.compose.ui.text.buildAnnotatedString {
-        withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold)) { append("EPISODES") }
+        withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold)) { append(stringResource(R.string.iptv_rec_episodes_heading)) }
         parts.forEach { append("  ·  $it") }
     }
     Box(Modifier.fillMaxWidth().height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {

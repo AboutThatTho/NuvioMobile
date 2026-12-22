@@ -44,7 +44,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
@@ -92,6 +91,7 @@ import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.RandomEpisodePicker
 import com.nuvio.tv.domain.model.MetaCastMember
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.MetaTrailer
@@ -116,6 +116,7 @@ internal fun MetaDetailsContent(
     drawBackground: Boolean = false,
     heroBackdropUrl: String? = null,
     meta: Meta,
+    openedWithId: String,
     entryEpisodeFocus: DetailEntryEpisodeFocus? = null,
     detailReturnEpisodeFocusRequest: DetailReturnEpisodeFocusRequest? = null,
     onDetailReturnEpisodeFocusConsumed: () -> Unit,
@@ -133,10 +134,8 @@ internal fun MetaDetailsContent(
     episodeWatchedPendingKeys: Set<String>,
     blurUnwatchedEpisodes: Boolean,
     seasonPostersEnabled: Boolean,
-    randomEpisodeEnabled: Boolean,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings,
-    shufflePoolEmpty: Boolean,
-    onEpisodeShuffleChange: suspend (com.nuvio.tv.domain.model.EpisodeShuffleSettings) -> Boolean,
+    onEpisodeShuffleChange: (com.nuvio.tv.domain.model.EpisodeShuffleSettings) -> Unit,
     episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle,
     showFullReleaseDate: Boolean,
     overallRatingsVisibility: HomeImdbRatingsVisibility,
@@ -291,8 +290,7 @@ internal fun MetaDetailsContent(
     val selectedSeasonFocusRequester = remember { FocusRequester() }
     val heroPlayButtonFocusRequester = remember { FocusRequester() }
     var synopsisTruncated by remember(meta.id, meta.description) { mutableStateOf(false) }
-    val heroPlayFocusRequester = if (synopsisTruncated || !(shufflePoolEmpty || isPlayEnabled)) null else heroPlayButtonFocusRequester
-    val randomEpisodeFocusRequester = remember { FocusRequester() }
+    val heroPlayFocusRequester = if (synopsisTruncated || !isPlayEnabled) null else heroPlayButtonFocusRequester
     val castTabFocusRequester = remember { FocusRequester() }
     val moreLikeTabFocusRequester = remember { FocusRequester() }
     val trailerTabFocusRequester = remember { FocusRequester() }
@@ -339,16 +337,11 @@ internal fun MetaDetailsContent(
     val titleRatingMedia = remember(meta) { meta.ratingReference() }
     val titleRatingState by rememberRatingState(titleRatingMedia)
     var showSynopsisOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
-    var showRandomEpisodeOverlay by rememberSaveable(meta.id) { mutableStateOf(false) }
     var randomEpisodePlaybackPending by rememberSaveable(meta.id) { mutableStateOf(false) }
-    var stoppingShuffle by remember(meta.id) { mutableStateOf(false) }
-    val showRandomEpisodeButton = remember(randomEpisodeEnabled, isSeries, meta.videos, episodeShuffle.enabled) {
-        randomEpisodeEnabled && isSeries && (episodeShuffle.enabled || meta.videos.any {
+    val showRandomEpisodeButton = remember(isSeries, meta.videos, episodeShuffle.enabled) {
+        isSeries && (episodeShuffle.enabled || meta.videos.any {
             (it.season ?: 0) > 0 && (it.episode ?: 0) > 0
         })
-    }
-    LaunchedEffect(showRandomEpisodeButton) {
-        if (!showRandomEpisodeButton) showRandomEpisodeOverlay = false
     }
     var lastReturnFocusRestoreId by rememberSaveable(
         meta.id,
@@ -1594,9 +1587,9 @@ internal fun MetaDetailsContent(
                         nextEpisode = nextEpisode,
                         nextToWatch = nextToWatch,
                         onDownloadMovie = if (isSeries) null else onDownload?.let { { it(null) } },
-                        onPlayClick = { if (shufflePoolEmpty) showRandomEpisodeOverlay = true else heroPlayClick() },
-                        isPlayEnabled = shufflePoolEmpty || isPlayEnabled,
-                        onPlayLongPress = if (!shufflePoolEmpty && isPlayEnabled && (showManualPlayOption || nextToWatch?.isResume == true)) {
+                        onPlayClick = { heroPlayClick() },
+                        isPlayEnabled = isPlayEnabled,
+                        onPlayLongPress = if (isPlayEnabled && (showManualPlayOption || nextToWatch?.isResume == true)) {
                             { showHeroPlayOptionsDialog = true }
                         } else {
                             null
@@ -1608,7 +1601,7 @@ internal fun MetaDetailsContent(
                         isMovieWatchedPending = isMovieWatchedPending,
                         onToggleMovieWatched = onToggleMovieWatched,
                         ratingState = titleRatingState,
-                        onRateClick = { showRatingDialog = true },
+                        onRateClick = { showRatingDialog = true }, openedWithId = openedWithId,
                         mdbListRatings = visibleMdbListRatings,
                         mdbListRatingOrder = mdbListRatingOrder,
                         hideMetaInfoImdb = !showStandardOverallRatings,
@@ -1618,22 +1611,22 @@ internal fun MetaDetailsContent(
                         onTrailerClick = onTrailerButtonClick,
                         showRandomEpisodeButton = showRandomEpisodeButton,
                         onRandomEpisodeClick = {
-                            if (!episodeShuffle.enabled) {
-                                showRandomEpisodeOverlay = true
-                            } else if (!stoppingShuffle) {
-                                stoppingShuffle = true
-                                coroutineScope.launch {
-                                    try {
-                                        onEpisodeShuffleChange(episodeShuffle.copy(enabled = false))
-                                    } finally {
-                                        stoppingShuffle = false
+                            if (episodeShuffle.enabled) {
+                                onEpisodeShuffleChange(episodeShuffle.copy(enabled = false))
+                            } else {
+                                val picker = RandomEpisodePicker(meta, watchedEpisodes, episodeProgressMap)
+                                val includeWatched = picker.count(includeWatched = false) == 0
+                                picker.pick(includeWatched)?.let { video ->
+                                    if (canPlayEpisode(video)) {
+                                        onEpisodeShuffleChange(episodeShuffle.copy(enabled = true, includeWatched = includeWatched))
+                                        randomEpisodePlaybackPending = true
+                                        video.season?.let(onSeasonSelected)
                                     }
+                                    episodeClick(video)
                                 }
                             }
                         },
                         episodeShuffle = episodeShuffle,
-                        shuffleActionPending = stoppingShuffle,
-                        randomEpisodeFocusRequester = randomEpisodeFocusRequester,
                         hideLogoDuringTrailer = hideLogoDuringTrailer,
                         isTrailerPlaying = isTrailerPlaying,
                         playButtonFocusRequester = heroPlayButtonFocusRequester,
@@ -2309,47 +2302,6 @@ internal fun MetaDetailsContent(
                 onStartFromBeginning = {
                     showHeroPlayOptionsDialog = false
                     heroPlayStartFromBeginningClick()
-                }
-            )
-        }
-
-        if (showRandomEpisodeOverlay && showRandomEpisodeButton) {
-            EpisodeShuffleDialog(
-                meta = meta,
-                shuffleSettings = episodeShuffle,
-                onSaveSettings = onEpisodeShuffleChange,
-                watchedEpisodes = watchedEpisodes,
-                episodeProgress = episodeProgressMap,
-                blurUnwatchedEpisodes = blurUnwatchedEpisodes,
-                showManualPlayOption = showManualPlayOption,
-                onDismiss = {
-                    showRandomEpisodeOverlay = false
-                    coroutineScope.launch { randomEpisodeFocusRequester.requestFocusAfterFrames() }
-                },
-                onPlay = { video ->
-                    if (canPlayEpisode(video)) {
-                        randomEpisodePlaybackPending = true
-                        showRandomEpisodeOverlay = false
-                        video.season?.let(onSeasonSelected)
-                    }
-                    episodeClick(video)
-                },
-                onPlayManually = { video ->
-                    if (canPlayEpisode(video)) {
-                        randomEpisodePlaybackPending = true
-                        showRandomEpisodeOverlay = false
-                        video.season?.let(onSeasonSelected)
-                    }
-                    episodeManualClick(video)
-                },
-                onStartFromBeginning = { video ->
-                    if (canPlayEpisode(video)) {
-                        randomEpisodePlaybackPending = true
-                        showRandomEpisodeOverlay = false
-                        video.season?.let(onSeasonSelected)
-                        markEpisodeRestore(video.id)
-                    }
-                    onEpisodeStartFromBeginningClick(video)
                 }
             )
         }

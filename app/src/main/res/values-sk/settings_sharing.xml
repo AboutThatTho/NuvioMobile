@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profily a synchronizácia</string>
+    <string name="settings_sharing_title">Účet &amp; Profily</string>
     <string name="sharing_subtitle">Vyberte, ktoré profily používajú jednotlivé nastavenia a ktoré nastavenia sa odošlú do vašich ďalších zariadení.</string>
     <string name="sharing_copy_subtitle">Jednorazovo skopírujte vybrané nastavenia do ďalších profilov. Pred zmenou si ich skontrolujete.</string>
     <string name="sharing_back">Späť</string>
@@ -46,7 +46,7 @@
     <string name="sharing_choose_what_syncs">Vybrať, čo sa synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otvorí Profily a synchronizáciu, kde môžete vybrať aj jednotlivé nastavenia.</string>
     <string name="sharing_choose_settings">Vybrať nastavenia…</string>
-    <string name="sharing_choose_settings_summary">Skopírujte len niektoré nastavenia v časti Nastavenia › Profily a synchronizácia.</string>
+    <string name="sharing_choose_settings_summary">Skopírujte len niektoré nastavenia v časti Nastavenia › Účet &amp; Profily.</string>
     <string name="sharing_err_main_profile_change">Otvorte hlavný profil, aby ste mohli meniť ďalšie profily.</string>
     <string name="sharing_err_profile_removed">Tento profil bol odstránený.</string>
     <string name="sharing_err_not_saved">Nastavenia sa nepodarilo uložiť.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Pozadie hero na celú obrazovku (Moderné rozloženie)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Ďalšie z najďalej pozretého dielu</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Uprednostniť podrobnosti doplnku pred vstavanými</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Tlačidlo náhodného dielu</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Objavovať vo vyhľadávaní</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Zobraziť neodvysielané diely v Ďalších</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Ďalšie z najďalej pozretého dielu (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Zdroj hodnotenia</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalóg Objavovať</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Zobraziť komentáre na stránkach s podrobnosťami</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Zobraziť neodvysielané diely v Ďalších (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Predvoľba ID anime v Simkl</string>
@@ -696,4 +694,26 @@
     <string name="live_sync_shortcut_off">Synchronizácia je vypnutá</string>
     <string name="live_sync_shortcut_opens">Otvorí Nastavenia › Profily a synchronizácia</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER má farbu ikony"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Zahrnúť skryté skupiny</string>
+    <string name="sharing_err_dest_removed">Odstránil sa cieľový profil. Znova vyberte cieľové profily.</string>
+    <string name="sharing_err_profile_changed_review">Profil sa zmenil. Znova skontrolujte kópiu.</string>
+    <string name="sharing_err_dest_profile_removed">Odstránil sa cieľový profil.</string>
+    <string name="sharing_err_playback_backup_restore">Zálohu nastavení prehrávania sa nepodarilo obnoviť. Skontrolujte jej nastavenia.</string>
+    <string name="sharing_group_all">Všetky nastavenia v tejto skupine</string>
+    <string name="sharing_group_all_note">Zmení naraz všetky nastavenia v tejto skupine. Nastavenia, ktoré zostávajú v tomto televízore, sa nezmenia.</string>
+    <string name="sharing_value_mixed">Rôzne</string>
+    <string name="sharing_sec_playlists">Playlisty</string>
+    <string name="sharing_sec_backup_channels">Záložné kanály</string>
+    <string name="sharing_sec_channel_list_look">Vzhľad zoznamu kanálov</string>
+    <string name="sharing_sec_play_bar">Lišta prehrávania a \"Rýchle kanály\</string>
+    <string name="sharing_sec_search">Hľadanie</string>
+    <string name="sharing_sec_start_up">Spustenie a prepínanie kanálov</string>
+    <string name="sharing_sec_tv_home_screen">Domovská obrazovka TV</string>
+    <string name="sharing_sec_audio_output">Zvukový výstup</string>
+    <string name="sharing_sec_video_hdr">Video a HDR</string>
+    <string name="sharing_sec_sources_autoplay">Zdroje, automatické prehrávanie a ďalšia časť</string>
+    <string name="sharing_sec_subtitle_look">Vzhľad titulkov</string>
+    <string name="sharing_f_live_search_start_guide">Karta vyhľadávania z programu</string>
+    <string name="sharing_f_live_search_start_ondemand">Karta vyhľadávania z Na požiadanie</string>
+    <string name="sharing_f_live_search_everything_catalog">Všetko zahŕňa filmy a seriály</string>
 </resources>

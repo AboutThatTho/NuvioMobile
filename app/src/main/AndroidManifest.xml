@@ -61,6 +61,10 @@
     <!-- The Apps row wallpaper picture browser. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
+    <!-- Brought in by the YouTube library; nothing here needs them. -->
+    <uses-feature android:name="android.hardware.usb.host" tools:node="remove" />
+    <uses-permission android:name="android.permission.BLUETOOTH" tools:node="remove" />
+
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
@@ -196,6 +200,13 @@
 
                 <data android:scheme="nuvio" />
             </intent-filter>
+            <!-- A search, or "play …" for Music, sent by an assistant or an automation (AreaLink). -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -234,13 +245,6 @@
                 <data android:pathPattern=".*\\..*\\..*\\.zip" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name=".music.SpotifyLoginActivity"
-            android:exported="false"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboard|keyboardHidden|navigation|layoutDirection|fontScale|locale"
-            android:screenOrientation="landscape"
-            android:theme="@style/Theme.MyApplication" />
 
         <activity-alias
             android:name=".launcher.AppIconDefault"

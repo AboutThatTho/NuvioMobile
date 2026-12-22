@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -91,6 +92,8 @@ class LiveTvDriveSync @Inject constructor(
 
     private var started = false
     private var signInJob: Job? = null
+    // A late Drive response belongs only to the sign-in that started the operation.
+    @kotlin.concurrent.Volatile private var connection = Any()
     private var accessToken: String? = null
     private var accessTokenExpiresAt = 0L
     /** True while a restored setup is being written, so it isn't backed up straight back. */
@@ -249,6 +252,9 @@ class LiveTvDriveSync @Inject constructor(
             _state.value = _state.value.copy(signIn = null, message = text(R.string.iptv_status_google_drive_not_granted))
             return
         }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        resetConnection()
+        val current = connection
         accessToken = token.optString("access_token")
         accessTokenExpiresAt = System.currentTimeMillis() + token.optLong("expires_in", 3600) * 1000
         val email = emailFromIdToken(token.optString("id_token"))
@@ -261,7 +267,7 @@ class LiveTvDriveSync @Inject constructor(
             .remove(KEY_FILE_ID)
             .remove(KEY_LAST_HASH)
             .apply()
-        _state.value = _state.value.copy(connected = true, email = email, signIn = null, message = null)
+        _state.value = _state.value.copy(connected = true, email = email, signIn = null, busy = false, lastSyncMs = 0L, message = null)
         if (importOnly) {
             // Only here to hand the backup over: don't restore it onto this TV or back anything up.
             importOnly = false
@@ -269,15 +275,30 @@ class LiveTvDriveSync @Inject constructor(
             return
         }
         // First connection: use the Drive copy if there is one, otherwise back this TV up.
-        if (!pull(force = true, onlyIfExists = true)) push(force = true)
+        if (pull(force = true, onlyIfExists = true) == null && current === connection) push(force = true)
+    }
+
+    // Do not carry a file ID, comparison baseline or sync timestamps to another account.
+    private fun resetConnection() {
+        connection = Any()
+        accessToken = null
+        accessTokenExpiresAt = 0L
+        store.edit().remove(KEY_REFRESH).remove(KEY_EMAIL).remove(KEY_FILE_ID).remove(KEY_LAST_HASH)
+            .remove(KEY_LAST_SYNC).remove(KEY_APPLIED_AT).putBoolean(KEY_BASE_VALID, false).apply()
+        runCatching { baseFile().delete() }
+    }
+
+    private suspend fun <T> withConnection(stale: T, action: suspend (Any) -> T): T {
+        val current = connection
+        return mutex.withLock { if (current === connection) action(current) else stale }
     }
 
     fun disconnect() {
         val refresh = store.getString(KEY_REFRESH, null)
-        store.edit().remove(KEY_REFRESH).remove(KEY_EMAIL).remove(KEY_FILE_ID).remove(KEY_LAST_HASH).remove(KEY_MODE).apply()
-        runCatching { baseFile().delete() }
-        accessToken = null
-        _state.value = _state.value.copy(connected = false, email = null, message = text(R.string.iptv_status_drive_disconnected))
+        cancelSignIn()
+        resetConnection()
+        store.edit().remove(KEY_MODE).apply()
+        _state.value = _state.value.copy(connected = false, email = null, busy = false, lastSyncMs = 0L, message = text(R.string.iptv_status_drive_disconnected))
         if (refresh != null) scope.launch {
             runCatching { postForm("https://oauth2.googleapis.com/revoke", mapOf("token" to refresh)) }
         }
@@ -295,12 +316,13 @@ class LiveTvDriveSync @Inject constructor(
     // ------------------------------------------------------------------ backup / restore
 
     /** Uploads this TV's setup. Skips the upload when nothing changed since the last one. */
-    private suspend fun push(force: Boolean, explicitBackup: Boolean = false) = mutex.withLock {
-        val token = token() ?: return@withLock
+    private suspend fun push(force: Boolean, explicitBackup: Boolean = false) = withConnection(Unit) { current ->
+        val token = token() ?: return@withConnection
+        if (current !== connection) return@withConnection
         emptyRefused = false
         _state.value = _state.value.copy(busy = true, message = if (force) text(R.string.iptv_status_backing_up) else null)
         val result = runCatching {
-            var data = if (force) prefs.exportForBackup(includeNetworkFolder = explicitBackup) else prefs.exportForSync()
+            var data = projectXtreamBackupHosts(if (force) prefs.exportForBackup(includeNetworkFolder = explicitBackup) else prefs.exportForSync())
             if (!explicitBackup) data = DeviceSettingsBackup.withoutRecordingOptimization(data, stripDeviceSnapshot = true)
             val removedHere = prefs.removedSourceIds()
             val hash0 = sha(data.toString())
@@ -310,23 +332,25 @@ class LiveTvDriveSync @Inject constructor(
             // Decided by what's in the copy, not by the TVs' clocks: a TV whose clock ran ahead
             // took the other TVs' newer copy for an older one, skipped it, and then saved over it
             // without the playlists they had added (which then vanished from every TV).
-            remoteCopy(token)?.let { remote ->
-                val remoteData = remote.optJSONObject("data")
-                if (remoteData != null) {
-                    if (!force || (!explicitBackup && remoteData.has(DeviceSettingsBackup.KEY))) {
-                        DeviceSettingsBackup.keepSaved(data, remoteData)
-                    }
-                    remoteData.keys().forEach { key ->
-                        if (TvSharedSettingsSync.isFamily(key) && !data.has(key)) data.put(key, remoteData.get(key))
-                    }
+            // Resolve once. A failed read must abort the upload, never authorize a blind replacement.
+            if (current !== connection) return@runCatching false
+            val fileId = fileId(token)
+            remoteCopy(token, fileId)?.let { remote ->
+                val remoteData = projectXtreamBackupHosts(checkNotNull(remote.optJSONObject("data")))
+                if (!force || (!explicitBackup && remoteData.has(DeviceSettingsBackup.KEY))) {
+                    DeviceSettingsBackup.keepSaved(data, remoteData)
+                }
+                remoteData.keys().forEach { key ->
+                    if (TvSharedSettingsSync.isFamily(key) && !data.has(key)) data.put(key, remoteData.get(key))
                 }
                 // An unreadable comparison cache uses the same merge as a first sync.
                 val base = readBase()
-                if (remoteData != null && remoteData.toString() != base?.toString()) {
+                if (remoteData.toString() != base?.toString()) {
                     val merged = merge(base, local = data, remote = remoteData, localWinsWithoutBase = true, removedHere = removedHere)
                     // Back up now means this TV's device choices, even when another TV saved
                     // different choices since our last agreed copy.
                     if (force) DeviceSettingsBackup.keepSaved(merged, data)
+                    if (current !== connection) return@runCatching false
                     if (merged.toString() != data.toString()) applyLocally(merged)
                     data = merged
                 }
@@ -338,6 +362,8 @@ class LiveTvDriveSync @Inject constructor(
                 return@runCatching false
             }
             data = DeviceSettingsBackup.withoutRecordingOptimization(data)
+            // Automatic Drive sync carries the phone's layout alongside the shared choices.
+            if (!explicitBackup) data = GuideBadgeSync.forMobile(data, data)
             val hash = sha(data.toString())
             val now = System.currentTimeMillis()
             val body = JSONObject()
@@ -347,7 +373,7 @@ class LiveTvDriveSync @Inject constructor(
                 .put("device", Build.MODEL ?: "TV")
                 .put("data", data)
                 .toString()
-            val fileId = fileId(token)
+            if (current !== connection) return@runCatching false
             if (fileId == null) {
                 val meta = JSONObject().put("name", FILE_NAME)
                 if (isAppDataMode) meta.put("parents", org.json.JSONArray().put("appDataFolder"))
@@ -372,12 +398,14 @@ class LiveTvDriveSync @Inject constructor(
                         .build()
                 )
             }
+            if (current !== connection) return@runCatching false
             store.edit().putString(KEY_LAST_HASH, hash).putLong(KEY_LAST_SYNC, now).putLong(KEY_APPLIED_AT, now).apply()
             writeBase(data)
             // Those removals are in the saved copy now.
             prefs.forgetRemovedSources(removedHere)
             true
         }
+        if (current !== connection) return@withConnection
         _state.value = _state.value.copy(
             busy = false,
             lastSyncMs = store.getLong(KEY_LAST_SYNC, 0L),
@@ -393,30 +421,34 @@ class LiveTvDriveSync @Inject constructor(
 
     /**
      * Applies the Drive copy if it's newer than what this TV has (or always, when [force]).
-     * Returns true if a copy was found and applied.
+     * True means applied. Only a successful listing with no file returns null.
+     * A failed or skipped restore must never trigger the initial upload.
      */
-    private suspend fun pull(force: Boolean, onlyIfExists: Boolean = false): Boolean = mutex.withLock {
-        val token = token() ?: return@withLock false
+    private suspend fun pull(force: Boolean, onlyIfExists: Boolean = false): Boolean? = withConnection<Boolean?>(false) { current ->
+        val token = token() ?: return@withConnection false
+        if (current !== connection) return@withConnection false
         _state.value = _state.value.copy(busy = true, message = if (force && !onlyIfExists) text(R.string.iptv_status_restoring) else null)
         val result = runCatching {
-            val text = readFile(token) ?: return@runCatching null
-            val json = JSONObject(text)
+            val json = remoteCopy(token, fileId(token)) ?: return@runCatching null
+            if (current !== connection) return@runCatching false
             val savedAt = json.optLong("savedAt")
             val fromThisTv = json.optString("deviceId") == deviceId
-            val remoteData = json.optJSONObject("data") ?: return@runCatching false
+            val remoteData = json.optJSONObject("data")?.let { projectXtreamBackupHosts(it) } ?: return@runCatching false
             // Nothing new: saved by this TV, or the same as what this TV last synced. (Not judged
             // by the time it was saved: TVs' clocks differ, and a newer copy was skipped.)
             // An explicit restore replaces the setup and does not depend on an old local cache.
             val base = if (force) null else readBase()
             if (!force && (fromThisTv || remoteData.toString() == base?.toString())) return@runCatching false
             // A saved copy with no playlists or guides (made by an older version after signing
-            // out): never let it empty this TV. Treated as no backup at all.
-            if (!(if (force && !onlyIfExists) prefs.canRestoreBackup(remoteData) else prefs.syncHasSources(remoteData))) return@runCatching null
+            // out): never let it empty this TV or overwrite a settings-only backup.
+            if (!(if (force && !onlyIfExists) prefs.canRestoreBackup(remoteData) else prefs.syncHasSources(remoteData))) return@runCatching if (onlyIfExists) false else null
             // "Restore" replaces this TV's setup; automatic sync keeps changes made on this TV
             // since the last sync and takes everything else from the other TV.
             val data = if (force) remoteData
-            else merge(base, local = prefs.exportForSync(), remote = remoteData, localWinsWithoutBase = false, removedHere = prefs.removedSourceIds())
+            else merge(base, local = projectXtreamBackupHosts(prefs.exportForSync()), remote = remoteData, localWinsWithoutBase = false, removedHere = prefs.removedSourceIds())
+            if (current !== connection) return@runCatching false
             applyLocally(data, includeDeviceSettings = force && !onlyIfExists)
+            if (current !== connection) return@runCatching false
             store.edit()
                 .putLong(KEY_APPLIED_AT, savedAt)
                 .putLong(KEY_LAST_SYNC, System.currentTimeMillis())
@@ -424,9 +456,10 @@ class LiveTvDriveSync @Inject constructor(
                 .apply()
             writeBase(remoteData)
             // Our own changes were kept on top: send the combined setup back up.
-            if (data.toString() != remoteData.toString()) scope.launch { delay(2_000); push(force = false) }
+            if (data.toString() != remoteData.toString()) scope.launch { delay(2_000); if (current === connection) push(force = false) }
             true
         }
+        if (current !== connection) return@withConnection false
         val applied = result.getOrNull() == true
         _state.value = _state.value.copy(
             busy = false,
@@ -440,7 +473,7 @@ class LiveTvDriveSync @Inject constructor(
                 else -> _state.value.message
             }
         )
-        applied
+        if (result.isFailure) false else result.getOrNull()
     }
 
     // ------------------------------------------------------------------ merging
@@ -451,7 +484,8 @@ class LiveTvDriveSync @Inject constructor(
         try {
             val before = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             val playlistsBefore = prefs.currentPlaylists()
-            val changed = if (includeDeviceSettings) prefs.importFromBackup(data) else prefs.importFromSync(data)
+            val changed = if (includeDeviceSettings) prefs.importFromBackup(data)
+                else prefs.importFromSync(projectXtreamBackupHosts(data, playlistsBefore))
             val after = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             com.nuvio.tv.livetv.model.PlaylistServerChanges.lines(playlistsBefore, prefs.currentPlaylists())
                 .forEach { com.nuvio.tv.livetv.model.LiveTvLoadReport.add(it) }
@@ -477,14 +511,19 @@ class LiveTvDriveSync @Inject constructor(
     /** The Live TV setup saved in Google Drive, or null if there isn't one or it can't be read. Changes nothing. */
     suspend fun backupData(): JSONObject? = withContext(Dispatchers.IO) {
         val token = token() ?: return@withContext null
-        remoteCopy(token)?.optJSONObject("data")
+        runCatching { remoteCopy(token, fileId(token))?.optJSONObject("data") }.getOrNull()
     }
 
-    /** The Drive copy, or null if there isn't one or it can't be read. */
-    private suspend fun remoteCopy(token: String): JSONObject? = runCatching {
-        val text = readFile(token) ?: return null
-        JSONObject(text)
-    }.getOrNull()
+    private suspend fun remoteCopy(token: String, fileId: String?): JSONObject? =
+        DriveBackupRead.read(fileId) { id ->
+            execute(
+                Request.Builder()
+                    .url("https://www.googleapis.com/drive/v3/files/$id?alt=media")
+                    .header("Authorization", "Bearer $token")
+                    .get()
+                    .build()
+            )
+        }
 
     /**
      * Combines two setups setting by setting: whatever this TV changed since the last sync
@@ -553,7 +592,9 @@ class LiveTvDriveSync @Inject constructor(
             }
             val l = local.opt(k)?.toString()
             val b = base.opt(k)?.toString()
-            if (l != b) {
+            // A legacy peer can omit the lineup even when this device made no edits.
+            val reconcileLineup = k == "playlists" && local.has(k) && remote.has(k) && l != remote.opt(k)?.toString()
+            if (l != b || reconcileLineup) {
                 // Playlists and guides are lists: combine them source by source, setting by
                 // setting. Taking this TV's whole list whenever anything in it had changed (a
                 // playlist switched off, the server's time zone learned) threw away the other
@@ -586,6 +627,16 @@ class LiveTvDriveSync @Inject constructor(
         return DeviceSettingsBackup.withoutRecordingOptimization(out)
     }
 
+    /** An older client omits the setting. An explicit empty string still clears it. */
+    private fun keepLegacyLineup(incoming: JSONObject, local: JSONObject): JSONObject {
+        if (incoming.has("lineupM3uUrl") || !local.has("lineupM3uUrl")) return incoming
+        if (local.optString("xtreamServer").isBlank() || local.optString("xtreamServer") != incoming.optString("xtreamServer") ||
+            local.optString("xtreamUsername") != incoming.optString("xtreamUsername") ||
+            local.optString("xtreamPassword") != incoming.optString("xtreamPassword")
+        ) return incoming
+        return JSONObject(incoming.toString()).put("lineupM3uUrl", local.get("lineupM3uUrl"))
+    }
+
     /**
      * Three-way merge of two source lists (JSON arrays of objects with an "id"): sources added
      * or removed on either TV are added or removed, and within a source each setting changed on
@@ -607,7 +658,7 @@ class LiveTvDriveSync @Inject constructor(
                 // Missing here but never removed here (this TV didn't get it yet, or lost it):
                 // kept. Only a removal someone actually made takes a source off the other TVs.
                 l == null -> merged[id] = r
-                b == null -> merged[id] = r // On both TVs but new to the last sync: the other TV's.
+                b == null -> merged[id] = keepLegacyLineup(r, l)
                 else -> {
                     val m = JSONObject(r.toString())
                     l.keys().forEach { f ->
@@ -616,8 +667,8 @@ class LiveTvDriveSync @Inject constructor(
                     // A setting cleared on this TV since the last sync. Some are only saved while
                     // they're set (a playlist's switched-off guides: turning the last one back on
                     // leaves nothing saved), so the other TV's old value kept coming back.
-                    b.keys().forEach { f -> if (!l.has(f)) m.remove(f) }
-                    merged[id] = m
+                    b.keys().forEach { f -> if (!l.has(f) && f != "lineupM3uUrl") m.remove(f) }
+                    merged[id] = keepLegacyLineup(m, l)
                 }
             }
         }
@@ -690,6 +741,9 @@ class LiveTvDriveSync @Inject constructor(
                 }
                 shell.put("v", out.toString())
             }
+            // What you follow in Sports: teams, leagues, names and reminders combined one by one (SportsFollowsSync).
+            SportsFollowsSync.KEY -> SportsFollowsSync.merge(b?.optString("v"), l?.optString("v"), r.optString("v"))
+                ?.let { shell.put("v", it) }
             "recording_watched" -> {
                 // Where you'd got to in each recording: per recording, whichever side changed it last
                 // wins (each entry ends with the time it changed; see RecordingResume).
@@ -753,12 +807,17 @@ class LiveTvDriveSync @Inject constructor(
      */
     private fun unionSources(firstRaw: String, secondRaw: String, removedHere: Set<String>, localRaw: String?): String {
         val first = readSources(firstRaw)
+        val second = readSources(secondRaw)
         val presentHere = readSources(localRaw).keys
         val result = org.json.JSONArray()
         // A missing baseline must not resurrect an explicit removal when the remote side
         // wins settings. A source already re-added locally still wins its stale tombstone.
-        first.forEach { (id, o) -> if (id !in removedHere || id in presentHere) result.put(o) }
-        for ((id, o) in readSources(secondRaw)) {
+        first.forEach { (id, source) ->
+            if (id !in removedHere || id in presentHere) {
+                result.put(second[id]?.let { keepLegacyLineup(source, it) } ?: source)
+            }
+        }
+        for ((id, o) in second) {
             if (id !in first && (id !in removedHere || id in presentHere)) result.put(o)
         }
         return result.toString()
@@ -804,6 +863,7 @@ class LiveTvDriveSync @Inject constructor(
 
     /** A valid access token, refreshed when needed. Null (and disconnected) if sign-in was revoked. */
     private suspend fun token(): String? {
+        val current = connection
         val refresh = store.getString(KEY_REFRESH, null) ?: return null
         accessToken?.let { if (System.currentTimeMillis() < accessTokenExpiresAt - 60_000) return it }
         val res = runCatching {
@@ -817,6 +877,7 @@ class LiveTvDriveSync @Inject constructor(
                 )
             )
         }.getOrElse { e ->
+            if (current !== connection) return null
             // The reason too (timeout, blocked, no route…), so a VPN or network problem shows.
             val why = when (e) {
                 is java.net.SocketTimeoutException -> text(R.string.iptv_status_timed_out)
@@ -828,13 +889,10 @@ class LiveTvDriveSync @Inject constructor(
             _state.value = _state.value.copy(message = text(R.string.iptv_status_drive_unreachable, why))
             return null
         }
+        if (current !== connection) return null
         if (res.optString("error") == "invalid_grant") {
-            store.edit()
-                .remove(KEY_REFRESH)
-                .remove(KEY_FILE_ID)
-                .remove(KEY_LAST_HASH)
-                .apply()
-            _state.value = _state.value.copy(connected = false, message = text(R.string.iptv_status_drive_access_removed))
+            resetConnection()
+            _state.value = _state.value.copy(connected = false, email = null, busy = false, lastSyncMs = 0L, message = text(R.string.iptv_status_drive_access_removed))
             return null
         }
         // A connection saved before the sign-in scope check (or one where the Drive box was left
@@ -874,7 +932,7 @@ class LiveTvDriveSync @Inject constructor(
 
     /** The backup file's id in the app data folder, or null if there isn't one yet. */
     private suspend fun fileId(token: String): String? {
-        store.getString(KEY_FILE_ID, null)?.let { return it }
+        store.getString(KEY_FILE_ID, null)?.takeIf { it.isNotBlank() }?.let { return it }
         val text = execute(
             Request.Builder()
                 .url(
@@ -886,8 +944,7 @@ class LiveTvDriveSync @Inject constructor(
                 .get()
                 .build()
         )
-        val files = JSONObject(text).optJSONArray("files")
-        val id = files?.optJSONObject(0)?.optString("id")?.takeIf { it.isNotBlank() } ?: return null
+        val id = DriveBackupRead.fileId(text) ?: return null
         store.edit().putString(KEY_FILE_ID, id).apply()
         return id
     }
@@ -901,8 +958,10 @@ class LiveTvDriveSync @Inject constructor(
     }
 
     private suspend fun execute(request: Request): String = withContext(Dispatchers.IO) {
+        val current = connection
         http.newCall(request).execute().use { r ->
             val text = r.body?.string().orEmpty()
+            check(current === connection) { "Drive account changed" }
             // 403 too: a cached file id from another account or an older app can no longer be
             // read. Keep it and every restore would fail the same way; drop it so the next
             // attempt searches for the file under the account that's connected now.
@@ -958,7 +1017,7 @@ class LiveTvDriveSync @Inject constructor(
         /** Settings that are lists of sources, merged source by source. */
         val SOURCE_LISTS = setOf("playlists", "epg_sources")
         val SET_ITEM_KEYS = setOf("hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
-        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "recording_watched")
+        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "recording_watched", SportsFollowsSync.KEY)
         val PROFILE_SUFFIX = Regex("""_p\d+$""")
         const val MODE_APPDATA = "appdata"
         const val MODE_FILE = "file"

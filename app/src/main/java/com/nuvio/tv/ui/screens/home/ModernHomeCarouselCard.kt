@@ -60,9 +60,11 @@ import androidx.compose.ui.unit.constrain
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.painter.ColorPainter
@@ -100,6 +102,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import com.nuvio.tv.ui.components.LightweightBoxCard
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
+import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -233,7 +238,9 @@ internal fun ModernCarouselCard(
     } else {
         item.imageUrl ?: item.heroPreview.poster ?: item.heroPreview.backdrop
     }
+    val mixRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val imageUrl = when {
+        payload?.scoutMix != null -> (if (mixRtl) payload.scoutMix.deckMirrored else payload.scoutMix.deck) ?: baseImageUrl
         payload == null -> baseImageUrl
         !payload.focusGifEnabled -> baseImageUrl
         else -> baseImageUrl
@@ -361,7 +368,9 @@ internal fun ModernCarouselCard(
     val titleSmall = MaterialTheme.typography.titleSmall
     val labelTitleStyle = remember(titleSmall) { titleSmall.posterTitleStyle() }
 
-    val cardBaseModifier = (if (showLabels) {
+    // A Mix card has its name on the card itself.
+    val labelled = showLabels && payload?.scoutMix == null
+    val cardBaseModifier = (if (labelled) {
         Modifier.fillMaxWidth()
     } else {
         modifier
@@ -479,6 +488,8 @@ internal fun ModernCarouselCard(
                 )
             } else if (payload?.textCardTint != null) {
                 com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
+            } else if (payload?.textCardTint != null) {
+                com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
             } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
                 Box(
                     modifier = mediaLayerModifier.clearAndSetSemantics { contentDescription = item.title },
@@ -543,6 +554,8 @@ internal fun ModernCarouselCard(
                 )
             }
 
+            payload?.scoutMix?.let { mix -> ScoutMixCardWords(name = item.title, shows = mix.shows, rtl = mixRtl) }
+
             if (hasLandscapeLogo) {
                 AsyncImage(
                     model = logoModel,
@@ -591,7 +604,7 @@ internal fun ModernCarouselCard(
         }
     }
 
-    if (showLabels) {
+    if (labelled) {
         Column(
             modifier = modifier
                 .animatedWidth(animatedCardWidthState)

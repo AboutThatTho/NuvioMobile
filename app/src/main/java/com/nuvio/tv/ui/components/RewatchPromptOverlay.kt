@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -113,8 +111,7 @@ private fun RewatchQuestion(
         AmbientDialogEffect(onLeave)
         Box(
             modifier = modifier
-                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), fill = NuvioTheme.colors.BackgroundCard, border = null)
         ) {
             Column(
                 modifier = Modifier
@@ -152,11 +149,11 @@ private fun RewatchQuestion(
                             .focusProperties { canFocus = allowDeclineFocus },
                         colors = CardDefaults.colors(
                             containerColor = NuvioTheme.colors.BackgroundElevated,
-                            focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+                            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
                         ),
                         border = CardDefaults.border(
                             focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                border = skinControlRing(NuvioTheme.spacing.xxs),
                                 shape = RoundedCornerShape(NuvioTheme.radii.md)
                             )
                         ),

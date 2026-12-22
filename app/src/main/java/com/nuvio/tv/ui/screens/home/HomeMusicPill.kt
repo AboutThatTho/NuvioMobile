@@ -20,9 +20,9 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nuvio.tv.music.MusicLaunchRequest
-import com.nuvio.tv.music.MusicPlaybackService
-import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.music.MusicLaunch
+import com.nuvio.tv.music.InAppMusic
+import com.nuvio.tv.music.MusicPlayerStore
 import com.nuvio.tv.music.NowPlayingChip
 import kotlinx.coroutines.delay
 
@@ -36,9 +36,9 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun BoxScope.HomeMusicPill(onOpenMusic: () -> Unit) {
-    val playback by MusicPlayer.state.collectAsStateWithLifecycle()
+    val playback by InAppMusic.state.collectAsStateWithLifecycle()
     val context: Context = LocalContext.current
-    var lastShown by remember { mutableStateOf<MusicPlayer.State?>(null) }
+    var lastShown by remember { mutableStateOf<MusicPlayerStore.State?>(null) }
     var releasing by remember { mutableStateOf(false) }
     if (playback.song != null) lastShown = playback
     LaunchedEffect(releasing) {
@@ -66,12 +66,12 @@ fun BoxScope.HomeMusicPill(onOpenMusic: () -> Unit) {
         NowPlayingChip(
             playback = shown,
             onClick = {
-                MusicLaunchRequest.requestNowPlaying()
+                MusicLaunch.openNowPlaying()
                 onOpenMusic()
             },
             onLongClick = {
                 releasing = true
-                MusicPlaybackService.stopAndClear(context)
+                InAppMusic.stopAndClear(context)
             }
         )
     }

@@ -42,10 +42,7 @@ internal object LauncherSettingsSync {
         Store("launcher_profile_idle"),
         Store("launcher_menu_names"),
         Store("youtube_settings", local = setOf("last_tab")),
-        Store("onetube_background"),
-        Store("nuvio_music_settings", local = setOf("download_folder_uri")),
-        Store("nuvio_music_home_rows"),
-        Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
+        Store("launcher_pip"),
     )
     private val byName = stores.associateBy { it.name }
 
@@ -182,13 +179,12 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.core.apps.InstalledAppsRepository.settingsRestored.value++
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
         com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeTopBarOrder.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeQuickTiles.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)
         com.nuvio.tv.ui.screens.profile.ProfileIdleStore.reload(context)
         com.nuvio.tv.youtube.YouTubeSettings.reload()
-        com.nuvio.tv.music.MusicSettings.reload(context)
-        com.nuvio.tv.music.MusicHomeRows.reload()
-        com.nuvio.tv.music.MusicGeminiSettings.reload()
     }
 }

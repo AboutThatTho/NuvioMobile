@@ -60,6 +60,7 @@ import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
+import com.nuvio.tv.livetv.sync.rememberCloudSync
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -124,8 +125,8 @@ object LauncherSetupWizardPrefs {
 
 private enum class SetupStepId { HOME, OVERRIDE, NOTIFICATIONS }
 
-/** Where first run is: the first screen, Nuvio sign-in (TV route), the TV's steps, then the playback suggestions. */
-private enum class Stage { WELCOME, SIGN_IN, STEPS, SUGGESTIONS, FINISH }
+/** Where first run is: the first screen, Nuvio sign-in (TV route), Setup Sync, the TV's steps, then the playback suggestions. */
+private enum class Stage { WELCOME, SIGN_IN, SYNC, STEPS, SUGGESTIONS, FINISH }
 
 private val PaneBackground = Color.White.copy(alpha = 0.022f)
 private val PaneBorder = Color.White.copy(alpha = 0.07f)
@@ -154,6 +155,20 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
     }
     // Back from the suggestions (or the finish screen) goes to the screen before them (the phone's QR code, or the TV's steps).
     var beforeSuggestions by remember { mutableStateOf(Stage.STEPS) }
+    // Setup Sync starts with the setup, not with Home after it: signing in here brings the saved setup over right away.
+    val sync = rememberCloudSync()
+    LaunchedEffect(Unit) { runCatching { sync?.start(duringSetup = true) } }
+    var syncShown by remember { mutableStateOf(fromSettings) }
+    var beforeSync by remember { mutableStateOf(Stage.WELCOME) }
+    var afterSync by remember { mutableStateOf<() -> Unit>({}) }
+    /** Shows Setup Sync's page once, when an account is signed in, then goes on. */
+    fun throughSync(then: () -> Unit) {
+        if (syncShown || sync?.accountSignedIn() != true) return then()
+        syncShown = true
+        beforeSync = if (stage == Stage.SIGN_IN) Stage.WELCOME else stage
+        afterSync = then
+        stage = Stage.SYNC
+    }
     fun begin() {
         LauncherSetupWizardPrefs.markStarted(context)
         stage = if (needsSignIn) Stage.SIGN_IN else Stage.STEPS
@@ -163,7 +178,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
         if (canOptimizeNow(context)) stage = Stage.FINISH else onFinished()
     }
     fun finishSteps() {
-        beforeSuggestions = stage
+        beforeSuggestions = if (stage == Stage.SYNC) beforeSync else stage
         if (LauncherSetupWizardPrefs.suggestionsOffered(context)) goToFinish() else stage = Stage.SUGGESTIONS
     }
     BackHandler(enabled = fromSettings && stage == Stage.WELCOME) { onFinished() }
@@ -185,7 +200,10 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
                         onSignInFinished = onSignInFinished,
                         onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
                         onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
-                        onDone = { LauncherSetupWizardPrefs.markStarted(context); finishSteps() }
+                        onDone = { incomplete ->
+                            LauncherSetupWizardPrefs.markStarted(context)
+                            throughSync { if (incomplete) stage = Stage.STEPS else finishSteps() }
+                        }
                     )
                 } else {
                     WelcomeScreen(onStart = { begin() }, onSkip = onFinished)
@@ -193,9 +211,10 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
             }
             Stage.SIGN_IN -> com.nuvio.tv.ui.screens.account.AuthQrSignInScreen(
                 onBackPress = { stage = Stage.WELCOME },
-                onContinue = { onSignInFinished(); stage = Stage.STEPS }
+                onContinue = { onSignInFinished(); throughSync { stage = Stage.STEPS } }
             )
-            Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { finishSteps() })
+            Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { afterSync() }) }
+            Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { throughSync { finishSteps() } })
             Stage.SUGGESTIONS -> SetupSuggestions(
                 onBack = { stage = beforeSuggestions },
                 onDone = {

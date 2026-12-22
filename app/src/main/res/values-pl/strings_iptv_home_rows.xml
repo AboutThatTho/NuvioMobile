@@ -162,4 +162,10 @@
     <string name="home_rows_pick_nutube_news_hint">"Najnowsze wiadomości i relacje na żywo. OK odtwarza jedną"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: Sport"</string>
     <string name="home_rows_pick_nutube_sports_hint">"Skróty sportowe i mecze na żywo. OK odtwarza jeden"</string>
+    <string name="home_rows_add_hint">"Wybierz, co pokazuje rząd."</string>
+    <string name="home_rows_pick_sports_all_detail">"Mecze trwające teraz, które mają kanał, a potem mecze, które zaraz się zaczną. Te same karty co na stronie Sport."</string>
+    <string name="home_rows_vod_continue_hint">"Filmy i odcinki od dostawcy, które zacząłeś i nie skończyłeś, od ostatnio oglądanych. OK wznawia tam, gdzie przerwałeś"</string>
+    <string name="home_rows_limit_all">"Wszystkie"</string>
+    <string name="home_rows_sports_live_title">Teraz na żywo w Sport</string>
+    <string name="home_rows_started_at">Rozpoczęto %1$s</string>
 </resources>

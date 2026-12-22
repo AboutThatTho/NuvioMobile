@@ -389,7 +389,7 @@
     <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozloženie</string>
-    <string name="settings_integration">Integrácie</string>
+    <string name="settings_integration">Integrácie &amp; Sledovanie obsahu</string>
     <string name="settings_playback">Prehrávanie</string>
     <string name="settings_advanced">Pokročilé</string>
     <string name="settings_advanced_subtitle">Výkon, navigácia, cache a diagnostika</string>
@@ -485,14 +485,12 @@
     <string name="advanced_remember_last_profile">Zapamätať posledný profil</string>
     <string name="advanced_remember_last_profile_subtitle">Zapamätať posledný vybraný profil pri spustení</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Účet a stav synchronizácie</string>
     <string name="account_stat_addons">doplnky</string>
     <string name="account_stat_plugins">pluginy</string>
     <string name="account_stat_library">knižnica</string>
     <string name="account_stat_progress">postup</string>
     <string name="account_stat_watched">videné</string>
     <string name="settings_integrations_section">Integrácie</string>
-    <string name="settings_integrations_section_subtitle">Spravujte dostupné integrácie</string>
     <string name="settings_tmdb_subtitle">Ovládanie obohatenia metadát</string>
     <string name="settings_mdblist_subtitle">Externí poskytovatelia hodnotení</string>
     <string name="settings_animeskip_subtitle">Časové značky preskočenia intra/outra anime</string>
@@ -1031,8 +1029,6 @@
     <string name="debug_generating_library">Generuje sa…</string>
 
         
-    <string name="profile_title">Profily</string>
-    <string name="profile_subtitle">Spravovať používateľské profily pre tento účet</string>
     <string name="profile_manage_button">Spravovať profily</string>
     <string name="profile_manage_title">Spravovať profily</string>
     <string name="profile_manage_subtitle">Vyberte profil na úpravu, prepnutie alebo vytvorenie nového</string>
@@ -1559,18 +1555,6 @@
     <string name="ratings_season_summary">Séria %1$d - %2$d epizód</string>
 
     
-    <string name="discover_title">Objavovať</string>
-    <string name="discover_load_more">Načítať viac</string>
-    <string name="discover_loading">Načítava sa...</string>
-    <string name="discover_filter_type">Typ</string>
-    <string name="discover_filter_catalog">Katalóg</string>
-    <string name="discover_filter_genre">Žáner</string>
-    <string name="discover_select_catalog">Vybrať</string>
-    <string name="discover_genre_default">Predvolené</string>
-    <string name="discover_empty_no_catalog_title">Vyberte katalóg</string>
-    <string name="discover_empty_no_catalog_subtitle">Vyberte katalóg Objavovania na prehliadanie</string>
-    <string name="discover_empty_no_content_title">Nenašiel sa žiadny obsah</string>
-    <string name="discover_empty_no_content_subtitle">Skúste iný žáner alebo katalóg</string>
 
     
     <string name="addon_confirm_total_addons">Celkový počet doplnkov: %1$d</string>
@@ -1626,8 +1610,6 @@
     
     <string name="search_no_results_title">Žiadne výsledky</string>
     <string name="search_no_results_subtitle">Skúste vyhľadávať pomocou iných kľúčových slov</string>
-    <string name="discover_disabled_title">Objavovanie je vypnuté</string>
-    <string name="discover_disabled_subtitle">Povoľte Objavovanie v nastaveniach Rozloženia</string>
 
     
     <string name="library_list_create_dialog_title">Vytvoriť zoznam</string>
@@ -2232,7 +2214,7 @@
 <string name="licenses_attributions_premiumize_body">Nuvio sa pripája k Premiumize na overenie účtu, prístup do cloudovej knižnice, kontrolu vyrovnávacej pamäte a funkcie cloudového prehrávania. Nuvio nie je spojený s Premiumize a nie je ním podporovaný.</string>
 <string name="licenses_attributions_torbox_title">TorBox</string>
 <string name="licenses_attributions_torbox_body">Nuvio sa pripája k TorBox na overenie účtu, prístup do cloudovej knižnice, kontrolu vyrovnávacej pamäte a funkcie cloudového prehrávania. Nuvio nie je spojený s TorBox a nie je ním podporovaný.</string>
-<string name="settings_content_discovery">Obsah a objavovanie</string>
+<string name="settings_content_discovery">Obsah &amp; Doplnky</string>
 <string name="settings_content_discovery_subtitle">Doplnky, pluginy, katalógy a zdroje objavovania</string>
 <string name="settings_content_discovery_plugins_subtitle">Spravovať repozitáre a poskytovateľov streamov</string>
 <string name="external_auto_next_loading">Načítavanie ďalšej epizódy…</string>
@@ -3047,7 +3029,6 @@
     <string name="autoplay_preload_next_episode">Prednačítať zdroje ďalšej epizódy</string>
     <string name="autoplay_preload_next_episode_sub">Spustiť vyhľadávanie zdrojov na pozadí predtým, ako sa zobrazí tlačidlo ďalšej epizódy.</string>
     <string name="layout_section_sidebar">Bočný panel a navigácia</string>
-    <string name="layout_section_sidebar_desc">Štýl bočného panela a umiestnenie záložky Objaviť.</string>
     <string name="layout_section_card_depth_desc">Svetlo okrajov a odlesk na kartách obrázkov.</string>
     <string name="layout_section_custom_poster_desc">Použiť plagáty z externej služby.</string>
     <string name="layout_trailer_play_in_background">Prehrať na pozadí</string>
@@ -3098,25 +3079,10 @@
     <string name="player_torrent_loading_status">Stiahnuté %1$s · %2$s · %3$s</string>
     <string name="torrent_error_start_timeout">Stream torrentu sa nespustil do %1$d s</string>
     <string name="random_episode_title">Náhodný výber</string>
-    <string name="layout_random_episode_sub">Náhodne prehrávať epizódy z akéhokoľvek seriálu. Vypnutím tejto možnosti pozastavíte náhodný výber.</string>
-    <string name="random_episode_unwatched">Nevidené epizódy</string>
-    <string name="random_episode_include_watched">Všetky epizódy</string>
-    <string name="random_episode_empty_subtitle">Nie sú k dispozícii žiadne epizódy na náhodné prehrávanie.</string>
-    <string name="random_episode_caught_up">Pozreli ste si každú epizódu. Ak chcete pozerať znova, zvoľte Všetky epizódy.</string>
-    <string name="random_episode_loading">Načítavajú sa epizódy…</string>
-    <string name="shuffle_starting">Spúšťa sa náhodný výber…</string>
-    <string name="shuffle_choose_episodes">Vyberte, ktoré epizódy sa majú náhodne prehrávať.</string>
-    <string name="shuffle_preview_title">Vaša epizóda</string>
-    <string name="shuffle_play_episode">Prehrať epizódu</string>
-    <string name="shuffle_again">Vybrať znova náhodne</string>
-    <string name="shuffle_only_episode">Toto je jediná epizóda vo vašom výbere.</string>
-    <string name="shuffle_artwork_hidden">Obrázok bol skrytý, aby nedošlo k spoilerom</string>
     <string name="shuffle_stop">Zastaviť náhodný výber</string>
     <string name="shuffle_enabled_all">Náhodný výber zapnutý · Všetky epizódy</string>
     <string name="shuffle_enabled_unwatched">Náhodný výber zapnutý · Nevidené epizódy</string>
     <string name="shuffle_disabled">Náhodný výber vypnutý</string>
-    <string name="shuffle_save_failed">Nepodarilo sa aktualizovať náhodný výber. Skúste to znova.</string>
-    <string name="shuffle_change_selection">Vybrať epizódy</string>
     <string name="shuffle_badge">Náhodný výber epizód zapnutý</string>
     <string name="autosync_setting_title">Automatická synchronizácia titulkov</string>
     <string name="autosync_setting_description">Prispôsobiť časovanie vybraných titulkov z doplnku podľa titulkov vložených vo videu.</string>
@@ -3397,7 +3363,6 @@
     <string name="cd_in_library">V knižnici</string>
     <string name="settings_content_discovery_addons_list_subtitle">Inštalovať, odstraňovať a zoraďovať doplnky</string>
     <string name="settings_content_discovery_section_sources">Zdroje</string>
-    <string name="settings_content_discovery_section_home">Domov</string>
     <string name="layout_show_library_badge">Zobrazovať odznak „V knižnici“</string>
     <string name="layout_show_library_badge_sub">Označiť plagáty titulov vo vašej knižnici odznakom záložky.</string>
     <string name="player_play_without_audio">Napriek tomu prehrať bez zvuku</string>
@@ -3516,4 +3481,5 @@
     <string name="setup_adb_wireless">Bezdrôtové ladenie (Android 11 a novší)</string>
     <string name="setup_adb_network">Ladenie po sieti (staršie televízory, mnohé zariadenia Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanály vytvorené z radov domovskej obrazovky, priečinkov zbierok a zoznamov v knižnici: prehrávajú jeden titul za druhým ako živá televízia</string>
+    <string name="discover_loading">Načítava sa...</string>
 </resources>

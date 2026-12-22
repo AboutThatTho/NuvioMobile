@@ -377,7 +377,7 @@
     <string name="settings_account">Akun</string>
     <string name="settings_profiles">Profil</string>
     <string name="settings_layout">Tata Letak</string>
-    <string name="settings_integration">Integrasi</string>
+    <string name="settings_integration">Integrasi &amp; Pelacakan</string>
     <string name="settings_playback">Pemutaran</string>
     <string name="settings_advanced">Lanjutan</string>
     <string name="settings_advanced_subtitle">Performa, navigasi, cache, dan diagnostik</string>
@@ -473,14 +473,12 @@
     <string name="advanced_remember_last_profile">Ingat Profil Terakhir</string>
     <string name="advanced_remember_last_profile_subtitle">Ingat profil terakhir yang dipilih saat startup</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Status akun dan sinkronisasi</string>
     <string name="account_stat_addons">addon</string>
     <string name="account_stat_plugins">plugin</string>
     <string name="account_stat_library">pustaka</string>
     <string name="account_stat_progress">progres</string>
     <string name="account_stat_watched">ditonton</string>
     <string name="settings_integrations_section">Integrasi</string>
-    <string name="settings_integrations_section_subtitle">Kelola integrasi yang tersedia</string>
     <string name="settings_tmdb_subtitle">Kontrol pengayaan metadata</string>
     <string name="settings_mdblist_subtitle">Penyedia rating eksternal</string>
     <string name="settings_animeskip_subtitle">Cap waktu lewati intro/outro anime</string>
@@ -1019,8 +1017,6 @@
     <string name="debug_generating_library">Membuat\u2026</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profil</string>
-    <string name="profile_subtitle">Kelola profil pengguna untuk akun ini</string>
     <string name="profile_manage_button">Kelola Profil</string>
     <string name="profile_manage_title">Kelola Profil</string>
     <string name="profile_manage_subtitle">Pilih profil untuk diedit, diganti, atau buat yang baru</string>
@@ -1547,18 +1543,6 @@
     <string name="ratings_season_summary">Musim %1$d - %2$d episode</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Temukan</string>
-    <string name="discover_load_more">Muat lebih banyak</string>
-    <string name="discover_loading">Memuat...</string>
-    <string name="discover_filter_type">Tipe</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Pilih</string>
-    <string name="discover_genre_default">Setelan Bawaan</string>
-    <string name="discover_empty_no_catalog_title">Pilih katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Pilih katalog penemuan untuk dijelajahi</string>
-    <string name="discover_empty_no_content_title">Tidak ada konten ditemukan</string>
-    <string name="discover_empty_no_content_subtitle">Coba genre atau katalog yang berbeda</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Total addon: %1$d</string>
@@ -1614,8 +1598,6 @@
     <!-- Search -->
     <string name="search_no_results_title">Tidak Ada Hasil</string>
     <string name="search_no_results_subtitle">Coba cari dengan kata kunci yang berbeda</string>
-    <string name="discover_disabled_title">Penemuan dinonaktifkan</string>
-    <string name="discover_disabled_subtitle">Aktifkan Penemuan di pengaturan Tata Letak</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Buat Daftar</string>
@@ -2298,7 +2280,7 @@
     <string name="licenses_attributions_premiumize_body">Nuvio terhubung ke Premiumize untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh Premiumize.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
     <string name="licenses_attributions_torbox_body">Nuvio terhubung ke TorBox untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh TorBox.</string>
-    <string name="settings_content_discovery">Konten &amp; Penemuan</string>
+    <string name="settings_content_discovery">Konten &amp; Addon</string>
     <string name="settings_content_discovery_subtitle">Add-on, plugin, katalog, dan sumber penemuan</string>
     <string name="settings_content_discovery_plugins_subtitle">Kelola repositori dan penyedia stream</string>
     <string name="settings_tracking_title">Pelacakan</string>
@@ -2514,7 +2496,6 @@
     <string name="autoplay_next_episode_fallback">Fallback saat binge group gagal</string>
     <string name="autoplay_next_episode_fallback_sub">Pilih otomatis stream pertama yang tersedia jika binge group tidak ditemukan. Jika nonaktif, pemilih stream akan ditampilkan.</string>
     <string name="layout_section_sidebar">Bilah Samping &amp; Navigasi</string>
-    <string name="layout_section_sidebar_desc">Gaya bilah samping dan lokasi Discover.</string>
     <string name="layout_section_card_depth_desc">Cahaya tepi dan kilau pada kartu gambar.</string>
     <string name="layout_section_custom_poster_desc">Gunakan gambar dari layanan poster eksternal.</string>
     <string name="layout_hide_floating_pill">Sembunyikan Pil Melayang</string>
@@ -3165,25 +3146,10 @@
     <string name="stream_test_video_bitrate">Bitrate Video Rata-rata: %1$s</string>
     <string name="stream_test_error_connection">Koneksi gagal. Tautan stream yang terakhir diputar mungkin sudah kedaluwarsa atau tidak dapat dijangkau. Silakan putar video lagi dan coba ulang.</string>
     <string name="random_episode_title">Acak</string>
-    <string name="layout_random_episode_sub">Acak episode dari serial mana pun. Menonaktifkan ini akan menjeda pengacakan.</string>
-    <string name="random_episode_unwatched">Episode belum ditonton</string>
-    <string name="random_episode_include_watched">Semua episode</string>
-    <string name="random_episode_empty_subtitle">Tidak ada episode yang tersedia untuk diacak.</string>
-    <string name="random_episode_caught_up">Anda sudah menonton semua episode. Pilih Semua episode untuk menonton lagi.</string>
-    <string name="random_episode_loading">Memuat episode…</string>
-    <string name="shuffle_starting">Memulai pengacakan…</string>
-    <string name="shuffle_choose_episodes">Pilih episode mana yang diacak.</string>
-    <string name="shuffle_preview_title">Episode Anda</string>
-    <string name="shuffle_play_episode">Putar episode</string>
-    <string name="shuffle_again">Acak lagi</string>
-    <string name="shuffle_only_episode">Ini satu-satunya episode dalam pilihan Anda.</string>
-    <string name="shuffle_artwork_hidden">Gambar disembunyikan untuk menghindari spoiler</string>
     <string name="shuffle_stop">Hentikan pengacakan</string>
     <string name="shuffle_enabled_all">Pengacakan aktif · Semua episode</string>
     <string name="shuffle_enabled_unwatched">Pengacakan aktif · Episode belum ditonton</string>
     <string name="shuffle_disabled">Pengacakan mati</string>
-    <string name="shuffle_save_failed">Tidak dapat memperbarui pengacakan. Coba lagi.</string>
-    <string name="shuffle_change_selection">Pilih episode</string>
     <string name="shuffle_badge">Pengacakan episode aktif</string>
     <string name="autosync_setting_title">Sinkronisasi Subtitle Otomatis</string>
     <string name="autosync_setting_description">Cocokkan subtitle add-on yang dipilih dengan waktu subtitle yang tertanam di video.</string>
@@ -3484,4 +3450,5 @@
     <string name="setup_adb_wireless">Proses debug nirkabel (Android 11 dan lebih baru)</string>
     <string name="setup_adb_network">Proses debug jaringan (TV lama, banyak Fire TV)</string>
     <string name="live_tv_list_channels_desc">Saluran dari baris Beranda, folder koleksi, dan daftar pustaka Anda: memutar judul satu demi satu, seperti TV langsung</string>
+    <string name="discover_loading">Memuat...</string>
 </resources>

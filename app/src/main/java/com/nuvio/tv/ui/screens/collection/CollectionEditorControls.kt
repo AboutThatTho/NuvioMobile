@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.collection
 
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -150,7 +152,7 @@ fun NuvioTextField(
         modifier = modifier.focusRequester(surfaceFocusRequester).mobileTap(onClick = { isEditing = true }), // A finger tap starts typing
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundElevated,
-            focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(
@@ -158,7 +160,7 @@ fun NuvioTextField(
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             ),
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             )
         ),
@@ -249,7 +251,7 @@ fun NuvioButton(
         ),
         border = ButtonDefaults.border(
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             ),
             focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))

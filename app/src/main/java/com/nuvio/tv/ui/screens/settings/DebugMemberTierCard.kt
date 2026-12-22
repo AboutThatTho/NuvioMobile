@@ -22,6 +22,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.MemberTier
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 @Composable
@@ -83,7 +84,7 @@ internal fun DebugMemberTierCard(
                             Border.None
                         },
                         focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                            border = skinControlRing(NuvioTheme.spacing.xxs),
                             shape = shape
                         )
                     ),

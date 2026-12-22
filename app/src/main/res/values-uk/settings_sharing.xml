@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Профілі та синхронізація</string>
+    <string name="settings_sharing_title">Акаунт &amp; Профілі</string>
     <string name="sharing_subtitle">Виберіть, які профілі використовують кожне налаштування і які налаштування надсилаються на ваші інші пристрої.</string>
     <string name="sharing_copy_subtitle">Одноразово скопіюйте вибрані налаштування до інших профілів. Ви перевірите їх, перш ніж щось зміниться.</string>
     <string name="sharing_back">Назад</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Виберіть окремі налаштування</string>
     <string name="sharing_part_whole">Синхронізувати все це</string>
     <string name="sharing_choose_what_syncs">Виберіть, що синхронізувати</string>
-    <string name="sharing_choose_what_syncs_summary">Відкриває «Профілі та синхронізація», де також можна вибрати окремі налаштування.</string>
+    <string name="sharing_choose_what_syncs_summary">Відкриває «Акаунт &amp; Профілі», де також можна вибрати окремі налаштування.</string>
     <string name="sharing_choose_settings">Виберіть налаштування…</string>
-    <string name="sharing_choose_settings_summary">Копіюйте лише деякі налаштування в «Налаштування › Профілі та синхронізація».</string>
+    <string name="sharing_choose_settings_summary">Копіюйте лише деякі налаштування в «Налаштування › Акаунт &amp; Профілі».</string>
     <string name="sharing_err_main_profile_change">Відкрийте головний профіль, щоб змінювати інші профілі.</string>
     <string name="sharing_err_profile_removed">Цей профіль було видалено.</string>
     <string name="sharing_err_not_saved">Не вдалося зберегти налаштування.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Фон головного блоку на весь екран (сучасне оформлення)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">«Далі» з найдальшого переглянутого епізоду</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Надавати перевагу деталям аддонів над вбудованими</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Кнопка випадкового епізоду</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Discover у пошуку</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Показувати непоказані епізоди в «Далі»</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">«Далі» з найдальшого епізоду (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Джерело рейтингів</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Каталог Discover</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Показувати коментарі на сторінках деталей</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Показувати непоказані епізоди в «Далі» (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Перевага ID аніме Simkl</string>
@@ -696,4 +694,26 @@
     <string name="live_sync_shortcut_off">Синхронізацію вимкнено</string>
     <string name="live_sync_shortcut_opens">Відкриває Налаштування › Профілі та синхронізація</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER за кольором значка"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Включати приховані групи</string>
+    <string name="sharing_err_dest_removed">Профіль призначення видалено. Виберіть призначення ще раз.</string>
+    <string name="sharing_err_profile_changed_review">Профіль змінено. Перегляньте копію ще раз.</string>
+    <string name="sharing_err_dest_profile_removed">Профіль призначення видалено.</string>
+    <string name="sharing_err_playback_backup_restore">Не вдалося відновити резервну копію налаштувань відтворення. Перевірте її налаштування.</string>
+    <string name="sharing_group_all">Усі налаштування цієї групи</string>
+    <string name="sharing_group_all_note">Змінює одразу всі налаштування цієї групи. Налаштування, що залишаються на цьому телевізорі, не змінюються.</string>
+    <string name="sharing_value_mixed">По-різному</string>
+    <string name="sharing_sec_playlists">Плейлисти</string>
+    <string name="sharing_sec_backup_channels">Резервні канали</string>
+    <string name="sharing_sec_channel_list_look">Вигляд списку каналів</string>
+    <string name="sharing_sec_play_bar">Панель відтворення і Швидкі канали</string>
+    <string name="sharing_sec_search">Пошук</string>
+    <string name="sharing_sec_start_up">Запуск і перемикання каналів</string>
+    <string name="sharing_sec_tv_home_screen">Головний екран телевізора</string>
+    <string name="sharing_sec_audio_output">Аудіовихід</string>
+    <string name="sharing_sec_video_hdr">Відео і HDR</string>
+    <string name="sharing_sec_sources_autoplay">Джерела, автовідтворення і наступна серія</string>
+    <string name="sharing_sec_subtitle_look">Вигляд субтитрів</string>
+    <string name="sharing_f_live_search_start_guide">Вкладка пошуку з телепрограми</string>
+    <string name="sharing_f_live_search_start_ondemand">Вкладка пошуку з «На замовлення»</string>
+    <string name="sharing_f_live_search_everything_catalog">«Усе» містить фільми та серіали</string>
 </resources>

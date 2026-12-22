@@ -269,10 +269,9 @@ class PlayerSettingsDiagnosticsIsolationTest {
         val profileManager = mockk<ProfileManager>(relaxed = true) {
             every { this@mockk.activeProfileId } returns activeProfileId
         }
-        // Reading the settings looks up the user's subtitle fonts in filesDir.
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
-            every { filesDir } returns File(System.getProperty("java.io.tmpdir"), "player-settings-test")
+            every { filesDir } returns Files.createTempDirectory("player_settings_test").toFile().apply { deleteOnExit() }
         }
         val dataStore = PlayerSettingsDataStore(factory, profileManager, context)
         return Harness(dataStore, activeProfileId, stores)

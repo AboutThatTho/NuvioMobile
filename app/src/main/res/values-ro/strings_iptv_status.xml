@@ -61,10 +61,10 @@
     <string name="iptv_status_sync_limit">"Prea multe salvări azi. Sincronizarea continuă mâine."</string>
     <string name="iptv_status_sync_unreachable">"Nu s-a putut ajunge la sincronizare. Va încerca din nou."</string>
     <string name="iptv_setup_sync_heading">"Sincronizarea configurării"</string>
-    <string name="iptv_setup_sync_keep_question">Păstrezi configurarea Live TV pe toate dispozitivele tale?</string>
+    <string name="iptv_setup_sync_keep_question">Păstrezi configurarea Nuvio pe toate dispozitivele tale?</string>
     <string name="iptv_setup_sync_save">Salvează configurarea mea</string>
     <string name="iptv_setup_sync_not_now">Nu acum</string>
-    <string name="iptv_setup_sync_saved_title">Ai o configurare Live TV salvată</string>
+    <string name="iptv_setup_sync_saved_title">Ai o configurare Nuvio salvată</string>
     <string name="iptv_setup_sync_saved_body">Acest televizor are și propria configurare. Combinarea păstrează listele de redare și ghidurile din ambele. Folosirea configurării salvate înlocuiește ce este pe acest televizor.</string>
     <string name="iptv_setup_sync_combine">Combină ambele</string>
     <string name="iptv_setup_sync_use_saved">Folosește configurarea salvată</string>

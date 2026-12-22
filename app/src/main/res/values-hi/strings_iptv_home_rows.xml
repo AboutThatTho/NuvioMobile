@@ -160,4 +160,10 @@
     <string name="home_rows_pick_nutube_news_hint">"ताज़ा समाचार वीडियो और लाइव कवरेज। OK से चलता है"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: स्पोर्ट्स"</string>
     <string name="home_rows_pick_nutube_sports_hint">"स्पोर्ट्स हाइलाइट और लाइव मैच। OK से चलता है"</string>
+    <string name="home_rows_add_hint">चुनें कि रो क्या दिखाती है।</string>
+    <string name="home_rows_pick_sports_all_detail">अभी चल रहे गेम जिनका चैनल है, फिर शुरू होने वाले गेम। जब कुछ नहीं चल रहा हो, तो आगे आने वाले गेम। स्पोर्ट्स पेज जैसे ही कार्ड।</string>
+    <string name="home_rows_vod_continue_hint">आपके प्रदाता की वे फ़िल्में और एपिसोड जो आपने शुरू किए और ख़त्म नहीं किए, आख़िरी देखी गई पहले। OK वहीं से शुरू करता है जहाँ आपने छोड़ा था</string>
+    <string name="home_rows_limit_all">\"सभी\"</string>
+    <string name="home_rows_sports_live_title">स्पोर्ट्स में अभी लाइव</string>
+    <string name="home_rows_started_at">%1$s पर शुरू हुआ</string>
 </resources>

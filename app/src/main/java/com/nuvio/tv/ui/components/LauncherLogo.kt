@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.components
 
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.Composable
@@ -20,6 +23,7 @@ import com.airbnb.lottie.LottieDrawable
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.launcher.AppIconSplash
+import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -73,3 +77,19 @@ fun LauncherLogo(
             }
     )
 }
+
+/** [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens. Null if it can't be drawn; call off the main thread. */
+fun launcherLogoPng(context: Context, widthPx: Int): ByteArray? = runCatching {
+    val app = context.applicationContext
+    val composition = LottieCompositionFactory.fromRawResSync(app, R.raw.splash).value ?: return null
+    val logo = LottieDrawable().apply {
+        setComposition(composition)
+        AppIconSplash.apply(app, this, AppIconSplash.selectedOption(app), AppIconSplash.launcherFollowsColour(app))
+        progress = 1f
+    }
+    val bitmap = Bitmap.createBitmap(widthPx, (widthPx * LOGO_H / LOGO_W).toInt(), Bitmap.Config.ARGB_8888)
+    val side = CANVAS * widthPx / LOGO_W
+    logo.setBounds(0, 0, side.toInt(), side.toInt())
+    Canvas(bitmap).apply { translate((bitmap.width - side) / 2f, (bitmap.height - side) / 2f) }.let(logo::draw)
+    ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+}.getOrNull()

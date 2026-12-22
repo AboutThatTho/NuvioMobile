@@ -50,7 +50,7 @@ object MobileMode {
     fun isPhoneDevice(c: Context): Boolean {
         val config = c.resources.configuration
         return (config.uiMode and Configuration.UI_MODE_TYPE_MASK) != Configuration.UI_MODE_TYPE_TELEVISION &&
-            config.smallestScreenWidthDp < 600
+            config.smallestScreenWidthDp in 1 until 600 // 0: the size is not known
     }
 
     /** The screen is taller than it is wide: show the mobile view. */

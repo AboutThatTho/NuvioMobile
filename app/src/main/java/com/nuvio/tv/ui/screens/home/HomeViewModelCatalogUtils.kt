@@ -168,6 +168,23 @@ internal fun HomeViewModel.clearCatalogData() {
     lazyLoadRequestedKeys.clear()
 }
 
+internal fun HomeViewModel.removeCatalogRow(key: String) {
+    synchronized(catalogStateLock) {
+        val previous = catalogsMap.remove(key)
+        reindexCatalogRow(key, previous, null)
+        truncatedRowCache.remove(key)
+    }
+}
+
+internal fun HomeViewModel.discardOpeningCatalogLoad() {
+    openingCatalogJob?.cancel()
+    openingCatalogJob = null
+    openingCatalogWriteJob?.cancel()
+    openingCatalogWriteJob = null
+    openingCatalogLoad?.provisional?.forEach(::removeCatalogRow)
+    openingCatalogLoad = null
+}
+
 internal fun HomeViewModel.snapshotCatalogKeys(): Set<String> = synchronized(catalogStateLock) {
     catalogsMap.keys.toSet()
 }
@@ -229,6 +246,7 @@ internal fun HomeViewModel.removeTruncatedRowCacheEntry(key: String) {
 }
 
 internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
+    val homeCatalogOrderKeys = builtInCatalogs.withDefaultFirst(homeCatalogOrderKeys)
     val defaultOrder = buildDefaultCatalogOrder(addons)
     // Live TV and Sports rows move between addons like collections.
     val collectionKeys = collectionsCache.map { "collection_${it.id}" } + liveRowsCache.map { it.first } +
@@ -442,7 +460,7 @@ internal fun splitEagerHomeCatalogs(
     catalogsToLoad: List<Pair<Addon, CatalogDescriptor>>,
     heroCatalogKeys: Set<String>,
     homeLayout: HomeLayout,
-    eagerCount: Int = HOME_EAGER_CATALOG_COUNT,
+    eagerCount: Int = homeEagerCatalogCount,
     gridEagerLimit: Int? = null
 ): Pair<List<Pair<Addon, CatalogDescriptor>>, List<Pair<Addon, CatalogDescriptor>>> {
     return if (homeLayout == HomeLayout.GRID) {

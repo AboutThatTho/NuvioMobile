@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profilok és szinkronizálás</string>
+    <string name="settings_sharing_title">Fiók &amp; Profilok</string>
     <string name="sharing_subtitle">Válaszd ki, mely profilok használják az egyes beállításokat, és mely beállítások kerüljenek át a többi eszközödre.</string>
     <string name="sharing_copy_subtitle">Másold át a kiválasztott beállításokat egyszer más profilokba. Mielőtt bármi megváltozna, átnézed őket.</string>
     <string name="sharing_back">Vissza</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Egyedi beállítások kiválasztása</string>
     <string name="sharing_part_whole">Mindezek szinkronizálása</string>
     <string name="sharing_choose_what_syncs">Válaszd ki, mi szinkronizálódjon</string>
-    <string name="sharing_choose_what_syncs_summary">Megnyitja a Profilok és szinkronizálás részt, ahol egyedi beállításokat is kiválaszthatsz.</string>
+    <string name="sharing_choose_what_syncs_summary">Megnyitja a Fiók &amp; Profilok részt, ahol egyedi beállításokat is kiválaszthatsz.</string>
     <string name="sharing_choose_settings">Beállítások kiválasztása…</string>
-    <string name="sharing_choose_settings_summary">Csak egyes beállításokat másolj, a Beállítások › Profilok és szinkronizálás részben.</string>
+    <string name="sharing_choose_settings_summary">Csak egyes beállításokat másolj, a Beállítások › Fiók &amp; Profilok részben.</string>
     <string name="sharing_err_main_profile_change">Nyisd meg a főprofilt a többi profil módosításához.</string>
     <string name="sharing_err_profile_removed">Ez a profil el lett távolítva.</string>
     <string name="sharing_err_not_saved">A beállításokat nem sikerült menteni.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Teljes képernyős hero háttér (Modern elrendezés)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Következő a legtávolabbi nézett epizódtól</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Kiegészítő részletek előnyben a beépítettel szemben</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Véletlen epizód gomb</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Felfedezés a keresésben</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Még nem sugárzott epizódok megjelenítése a Következő részben</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Következő a legtávolabbi epizódtól (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Értékelés forrása</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Felfedezés katalógus</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Hozzászólások megjelenítése a részletező oldalakon</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Még nem sugárzott epizódok megjelenítése a Következő részben (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl anime azonosító beállítása</string>
@@ -694,4 +692,26 @@
     <string name="live_sync_shortcut_opens">Megnyitja: Beállítások › Profilok és szinkronizálás</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"A LAUNCHER az ikon színét követi"</string>
     <string name="sharing_google_drive">"Google Drive"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Rejtett csoportok bevonása</string>
+    <string name="sharing_err_dest_removed">Egy célprofilt eltávolítottak. Válaszd ki újra a célokat.</string>
+    <string name="sharing_err_profile_changed_review">Egy profil megváltozott. Nézd át újra a másolatot.</string>
+    <string name="sharing_err_dest_profile_removed">Egy célprofilt eltávolítottak.</string>
+    <string name="sharing_err_playback_backup_restore">A lejátszási beállítások biztonsági másolatát nem sikerült visszaállítani. Ellenőrizd a beállításait.</string>
+    <string name="sharing_group_all">A csoport összes beállítása</string>
+    <string name="sharing_group_all_note">Egyszerre módosítja a csoport összes beállítását. Az ezen a tévén maradó beállítások nem változnak.</string>
+    <string name="sharing_value_mixed">Vegyes</string>
+    <string name="sharing_sec_playlists">Lejátszási listák</string>
+    <string name="sharing_sec_backup_channels">Tartalék csatornák</string>
+    <string name="sharing_sec_channel_list_look">Csatornalista megjelenése</string>
+    <string name="sharing_sec_play_bar">Lejátszósáv és \"Gyorscsatornák\</string>
+    <string name="sharing_sec_search">Keresés</string>
+    <string name="sharing_sec_start_up">Indítás és csatornaváltás</string>
+    <string name="sharing_sec_tv_home_screen">TV kezdőképernyő</string>
+    <string name="sharing_sec_audio_output">Hangkimenet</string>
+    <string name="sharing_sec_video_hdr">Videó és HDR</string>
+    <string name="sharing_sec_sources_autoplay">Források, automatikus lejátszás és következő rész</string>
+    <string name="sharing_sec_subtitle_look">Feliratok megjelenése</string>
+    <string name="sharing_f_live_search_start_guide">Keresési lap a műsorújságból</string>
+    <string name="sharing_f_live_search_start_ondemand">Keresési lap az Igény szerint részből</string>
+    <string name="sharing_f_live_search_everything_catalog">A Minden tartalmazza a filmeket és sorozatokat</string>
 </resources>

@@ -30,6 +30,7 @@ changed youtubeapi com/liskovsoft/youtubeapi/comments/impl/CommentItemImpl.kt 00
 changed youtubeapi com/liskovsoft/youtubeapi/common/helpers/AppClient.kt 484d83f02ee5281d99b4379e2c5e9dc19ee67714
 changed youtubeapi com/liskovsoft/youtubeapi/common/models/gen/CommonHelper.kt ca86134bd5d9297dcd087bcc8b94e97159afc65f
 changed youtubeapi com/liskovsoft/youtubeapi/common/models/gen/CommonItems.kt d4657fb9f05804508d81705cee56379dcc69c233
+changed youtubeapi com/liskovsoft/youtubeapi/common/models/impl/mediaitem/MediaItemImpl.kt fc9388976fe5b0ddb343d663e137fc416d39d22a
 changed youtubeapi com/liskovsoft/youtubeapi/common/models/items/ItemWrapper.java d55e96962f828cabf2112041c8e4dd3db0af0416
 changed youtubeapi com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder/YouTubeMPDBuilder.java 3f4d18a94aea0bc44c15307cea2e6ab0581b4eb7
 changed youtubeapi com/liskovsoft/youtubeapi/innertube/InnertubeService.kt b9deef21136e455d6dfe87113bb5a1758a3c3824

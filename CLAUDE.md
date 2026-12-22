@@ -1,6 +1,6 @@
 # Nuvio TV Launcher
 
-Android TV launcher built on a hard fork of NuvioPlusIPTV (itself a fork of NuvioTV), with OneTube and Music from Nuvio One. Kotlin, Compose for TV, Hilt.
+Android TV launcher built on a hard fork of NuvioPlusIPTV (itself a fork of NuvioTV), with OneTube from Nuvio One. Kotlin, Compose for TV, Hilt.
 These rules apply to everyone who changes the code, people and AI tools alike (`AGENTS.md` points here).
 
 ## Finding code (cheaply)
@@ -12,7 +12,7 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 
 ## Reuse before writing
 - Before writing a helper or component, grep `docs/HELPERS.md` (every shared helper, one line each). Use what's there; extend it with a parameter rather than copying it.
-- UI follows `docs/THEME.md`: Nuvio's stock theme for everything, no exceptions, Nuvio's menus (`NuvioMenuDialog` + `NuvioMenuRow`) for every menu of actions, `NuvioDialog` for other dialogs. No hard-coded UI text, text sizes or colours: `python scripts/check_hardcoded.py` checks it (CI runs it); never raise its baseline to let new ones in.
+- UI follows `docs/THEME.md`: Nuvio's stock theme (the redesigned Live TV, Sports, On Demand, Recordings, Downloads and Calendar pages keep their own look, never their pop-ups), Nuvio's menus (`NuvioMenuDialog` + `NuvioMenuRow`) for every menu of actions, `NuvioDialog` for other dialogs. No hard-coded UI text, text sizes or colours: `python scripts/check_hardcoded.py` checks it (CI runs it); never raise its baseline to let new ones in.
 - A new shared helper gets a one-line KDoc (that's what HELPERS.md shows).
 - Delete code your change made unused. Don't leave old and new side by side.
 
@@ -22,6 +22,7 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 - Files allowed over 1,500 lines, gotchas and open notes: `LAUNCHER_RULES.md` sections 4 to 6.
 - Changes must work from a plain APK install (no ADB) and need nothing hosted in this repo.
 - APK size trims live in `app/launcher.gradle`, and CI fails if they regress (`LAUNCHER_RULES.md` section 3).
+- Panels, menus and highlights follow the user's theme (Classic or Glass): draw them with the shared pieces in `docs/THEMES.md`, then run `scripts/gen_theme_surfaces.py` (CI checks it).
 - After adding or removing a file, or changing a shared helper, run `scripts/gen_map.py`. CI fails if `docs/MAP.md` or `docs/HELPERS.md` is stale, or any source file passes 1,500 lines (or grows past its size in `scripts/file_size_baseline.txt`; after a split, `scripts/gen_map.py --sizes-update`).
 - Don't trigger builds or push unless asked.
 

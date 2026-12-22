@@ -47,6 +47,16 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import android.content.Context
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Sports
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.livetv.ui.ModernLook
 
 /**
  * A filter (All, Shows, Movies…), the row under the tabs: Nuvio's second-row tab (NuvioSubTab in
@@ -197,6 +207,7 @@ internal fun cardTime(e: CalendarEntry, use24h: Boolean): String {
 }
 
 /** "In 3 h", "Tomorrow", "In 5 days", "2 days ago". */
+@Composable
 internal fun soonText(e: CalendarEntry, now: Long, today: LocalDate, c: android.content.Context): String {
     val at = whenOf(e)
     val days = ChronoUnit.DAYS.between(today, e.day)
@@ -210,7 +221,7 @@ internal fun soonText(e: CalendarEntry, now: Long, today: LocalDate, c: android.
     }
 }
 
-internal fun dayWord(day: LocalDate, today: LocalDate, c: android.content.Context): String = when (ChronoUnit.DAYS.between(today, day)) {
+internal fun dayWord(c: android.content.Context, day: LocalDate, today: LocalDate): String = when (ChronoUnit.DAYS.between(today, day)) {
     0L -> c.getString(R.string.iptv_calendar_day_today)
     1L -> c.getString(R.string.iptv_calendar_day_tomorrow)
     -1L -> c.getString(R.string.iptv_calendar_day_yesterday)

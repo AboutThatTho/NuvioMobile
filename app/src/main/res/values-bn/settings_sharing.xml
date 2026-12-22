@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">প্রোফাইল ও সিঙ্ক</string>
+    <string name="settings_sharing_title">অ্যাকাউন্ট &amp; প্রোফাইল</string>
     <string name="sharing_subtitle">কোন প্রোফাইল কোন সেটিংস ব্যবহার করবে এবং কোন সেটিংস আপনার অন্য ডিভাইসে যাবে তা বেছে নিন।</string>
     <string name="sharing_copy_subtitle">বেছে নেওয়া সেটিংস একবার অন্য প্রোফাইলে কপি করুন। কিছু বদলানোর আগে আপনি সেগুলো চেক করেন।</string>
     <string name="sharing_back">পিছনে</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">আলাদা সেটিংস বেছে নিন</string>
     <string name="sharing_part_whole">এগুলোর সব সিঙ্ক করুন</string>
     <string name="sharing_choose_what_syncs">কী সিঙ্ক হবে বেছে নিন</string>
-    <string name="sharing_choose_what_syncs_summary">প্রোফাইল ও সিঙ্ক খোলে, যেখানে আপনি আলাদা সেটিংসও বেছে নিতে পারেন।</string>
+    <string name="sharing_choose_what_syncs_summary">অ্যাকাউন্ট &amp; প্রোফাইল খোলে, যেখানে আপনি আলাদা সেটিংসও বেছে নিতে পারেন।</string>
     <string name="sharing_choose_settings">সেটিংস বেছে নিন…</string>
-    <string name="sharing_choose_settings_summary">শুধু কিছু সেটিংস কপি করুন, সেটিংস › প্রোফাইল ও সিঙ্ক-এ।</string>
+    <string name="sharing_choose_settings_summary">শুধু কিছু সেটিংস কপি করুন, সেটিংস › অ্যাকাউন্ট &amp; প্রোফাইল-এ।</string>
     <string name="sharing_err_main_profile_change">অন্য প্রোফাইল বদলাতে প্রধান প্রোফাইল খুলুন।</string>
     <string name="sharing_err_profile_removed">এই প্রোফাইল সরানো হয়েছে।</string>
     <string name="sharing_err_not_saved">সেটিংস সেভ করা যায়নি।</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">ফুলস্ক্রিন হিরো ব্যাকগ্রাউন্ড (মডার্ন লেআউট)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">সর্বশেষ দেখা পর্ব থেকে Next Up</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">বিল্ট-ইনের চেয়ে অ্যাডন বিবরণ পছন্দ করুন</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">র‍্যান্ডম পর্ব বোতাম</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">সার্চে Discover</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Next Up-এ আনএয়ার্ড পর্ব দেখান</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">সর্বশেষ পর্ব থেকে Next Up (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">রেটিং উৎস</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Discover ক্যাটালগ</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">ডিটেইল পেজে মন্তব্য দেখান</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Next Up-এ আনএয়ার্ড পর্ব দেখান (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl অ্যানিমে ID পছন্দ</string>
@@ -694,4 +692,26 @@
     <string name="live_sync_shortcut_opens">সেটিংস › প্রোফাইল ও সিঙ্ক খোলে</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER আইকনের রং অনুসরণ করে"</string>
     <string name="sharing_google_drive">"Google Drive"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">লুকানো গ্রুপ অন্তর্ভুক্ত করুন</string>
+    <string name="sharing_err_dest_removed">একটি গন্তব্য প্রোফাইল সরানো হয়েছে। আবার গন্তব্য বেছে নিন।</string>
+    <string name="sharing_err_profile_changed_review">একটি প্রোফাইল বদলেছে। কপিটি আবার দেখে নিন।</string>
+    <string name="sharing_err_dest_profile_removed">একটি গন্তব্য প্রোফাইল সরানো হয়েছে।</string>
+    <string name="sharing_err_playback_backup_restore">প্লেব্যাক সেটিংসের ব্যাকআপ ফেরানো যায়নি। এর সেটিংস দেখে নিন।</string>
+    <string name="sharing_group_all">এই গ্রুপের সব সেটিং</string>
+    <string name="sharing_group_all_note">এই গ্রুপের সব সেটিং একসাথে বদলায়। এই টিভিতে রাখা সেটিং বদলায় না।</string>
+    <string name="sharing_value_mixed">মিশ্র</string>
+    <string name="sharing_sec_playlists">প্লেলিস্ট</string>
+    <string name="sharing_sec_backup_channels">ব্যাকআপ চ্যানেল</string>
+    <string name="sharing_sec_channel_list_look">চ্যানেল তালিকার চেহারা</string>
+    <string name="sharing_sec_play_bar">প্লে বার ও \"কুইক চ্যানেল\</string>
+    <string name="sharing_sec_search">অনুসন্ধান</string>
+    <string name="sharing_sec_start_up">চালু হওয়া ও চ্যানেল বদল</string>
+    <string name="sharing_sec_tv_home_screen">টিভির হোম স্ক্রিন</string>
+    <string name="sharing_sec_audio_output">অডিও আউটপুট</string>
+    <string name="sharing_sec_video_hdr">ভিডিও ও HDR</string>
+    <string name="sharing_sec_sources_autoplay">সোর্স, অটোপ্লে ও পরের পর্ব</string>
+    <string name="sharing_sec_subtitle_look">সাবটাইটেলের চেহারা</string>
+    <string name="sharing_f_live_search_start_guide">গাইড থেকে অনুসন্ধানের ট্যাব</string>
+    <string name="sharing_f_live_search_start_ondemand">অন ডিমান্ড থেকে অনুসন্ধানের ট্যাব</string>
+    <string name="sharing_f_live_search_everything_catalog">সবকিছুতে সিনেমা ও শো অন্তর্ভুক্ত</string>
 </resources>

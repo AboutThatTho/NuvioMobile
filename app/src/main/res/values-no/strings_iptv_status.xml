@@ -61,10 +61,10 @@
     <string name="iptv_status_sync_limit">"For mange lagringer i dag. Synkroniseringen fortsetter i morgen."</string>
     <string name="iptv_status_sync_unreachable">"Kunne ikke nå synkroniseringen. Prøver igjen."</string>
     <string name="iptv_setup_sync_heading">"Synkronisering av oppsett"</string>
-    <string name="iptv_setup_sync_keep_question">«Beholde Live TV-oppsettet ditt på alle enhetene dine?»</string>
+    <string name="iptv_setup_sync_keep_question">«Beholde Nuvio-oppsettet ditt på alle enhetene dine?»</string>
     <string name="iptv_setup_sync_save">«Lagre oppsettet mitt»</string>
     <string name="iptv_setup_sync_not_now">«Ikke nå»</string>
-    <string name="iptv_setup_sync_saved_title">«Du har et lagret Live TV-oppsett»</string>
+    <string name="iptv_setup_sync_saved_title">«Du har et lagret Nuvio-oppsett»</string>
     <string name="iptv_setup_sync_saved_body">«Denne TV-en har sitt eget oppsett også. Kombiner beholder spillelistene og guidene fra begge. Bruk det lagrede oppsettet erstatter det som er på denne TV-en.»</string>
     <string name="iptv_setup_sync_combine">«Kombiner begge»</string>
     <string name="iptv_setup_sync_use_saved">«Bruk det lagrede oppsettet»</string>

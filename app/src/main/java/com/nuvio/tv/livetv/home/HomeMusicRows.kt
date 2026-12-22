@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.home
 
 import android.content.Context
+import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -23,15 +24,14 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.music.MusicAccountRepository
+import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.music.MusicCuratedMix
 import com.nuvio.tv.music.MusicCuration
 import com.nuvio.tv.music.MusicCurator
-import com.nuvio.tv.music.MusicDownloads
 import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
-import com.nuvio.tv.music.MusicLibrary
-import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.music.MusicRuntime
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -83,42 +83,27 @@ private val queues = ConcurrentHashMap<String, Pair<List<Song>, Int>>()
 internal fun musicRowCards(source: String): List<SavedCard> {
     val context = LocalContext.current.applicationContext
     val cards by produceState(emptyList<SavedCard>(), source) {
-        if (source == MusicHomeFeed.DOWNLOADED) {
-            // Downloads fill in as the store reads its index, so follow it instead of reading once.
-            withContext(Dispatchers.Main) { MusicDownloads.init(context) }
-            MusicDownloads.state.collect { state ->
-                value = songCards(source, state.completed.map { it.song })
+        // Music can fail to open (its files are encrypted with a key some devices lose): no row then, not a crash.
+        try {
+            if (source == MusicHomeFeed.DOWNLOADED) {
+                // Downloads fill in as the store reads its index, so follow it instead of reading once.
+                val downloads = InAppMusic.open(context).musicDownloads
+                withContext(Dispatchers.Main) { downloads.init(context) }
+                downloads.state.collect { state ->
+                    value = songCards(source, state.completed.map { it.song })
+                }
+            } else {
+                value = InAppMusic.open(context).let { music ->
+                    withContext(Dispatchers.IO) { MusicRowReader(context, music).cards(source) }
+                }
             }
-        } else {
-            value = withContext(Dispatchers.IO) { loadMusicCards(context, source) }
+        } catch (cancel: CancellationException) {
+            throw cancel
+        } catch (e: Exception) {
+            Log.w("HomeMusicRows", "couldn't load $source", e)
         }
     }
     return cards
-}
-
-private fun loadMusicCards(context: Context, source: String): List<SavedCard> {
-    MusicLibrary.init(context)
-    return when (source) {
-        MusicHomeFeed.PLAYLISTS -> playlistCards(context)
-        MusicHomeFeed.YT_MIXES -> ytMixCards(context)
-        MusicHomeFeed.DAILY_MIXES -> mixCards(context, MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
-        else -> songCards(source, songsFor(context, source))
-    }
-}
-
-/** The songs of a track row. Quick Picks to Discover Weekly come from the last picks Music worked out. */
-private fun songsFor(context: Context, source: String): List<Song> {
-    fun picks(read: (MusicCuration) -> List<Song>?): List<Song>? = MusicCurator.loadCached(context)?.let(read)
-    val songs: List<Song>? = when (source) {
-        MusicHomeFeed.RECENT -> MusicLibrary.recents.value.map { it.toSong() }
-        MusicHomeFeed.LIKED -> likedSongs(context)
-        MusicHomeFeed.QUICK_PICKS -> picks { it.quickPicks }
-        MusicHomeFeed.ON_REPEAT -> picks { it.onRepeat }
-        MusicHomeFeed.FORGOTTEN -> picks { it.forgotten }
-        MusicHomeFeed.DISCOVER -> picks { it.discoverWeekly?.tracks }
-        else -> null
-    }
-    return songs.orEmpty()
 }
 
 private fun art(song: Song): String? =
@@ -160,40 +145,69 @@ private fun mixCards(context: Context, mixes: List<MusicCuratedMix>): List<Saved
         )
     }
 
-/**
- * Liked Songs, as Music's Library shows them: the songs liked in the app, then the YouTube Music account's Liked Music
- * when signed in. Only the app's were read before, so an account full of likes showed an empty row.
- */
-private fun likedSongs(context: Context): List<Song> {
-    val local = MusicLibrary.liked.value.map { it.toSong() }
-    MusicAccountRepository.init(context)
-    if (!MusicAccountRepository.isSignedIn()) return local
-    val account = MusicAccountRepository.library().getOrNull()?.liked.orEmpty()
-    return (local + account).distinctBy { it.videoId }
-}
-
-/** Your YouTube Music playlists. Empty when Music isn't signed in. */
-private fun playlistCards(context: Context): List<SavedCard> {
-    MusicAccountRepository.init(context)
-    if (!MusicAccountRepository.isSignedIn()) return emptyList()
-    return MusicAccountRepository.library().getOrNull()?.playlists.orEmpty().map { p ->
-        squareCard(SavedHomeIds.musicPlaylist(p.id), p.title, p.thumbnailUrl, null)
-    }
-}
-
-/** The mixes and playlists YouTube Music made for the account (its Music home), each opened as a queue. */
-private fun ytMixCards(context: Context): List<SavedCard> {
-    MusicAccountRepository.init(context)
-    if (!MusicAccountRepository.isSignedIn()) return emptyList()
-    return MusicAccountRepository.home().getOrNull().orEmpty()
-        .flatMap { it.items }
-        .filter { !it.browseId.isNullOrBlank() }
-        .distinctBy { it.browseId }
-        .take(ROW_LIMIT)
-        .mapNotNull { item ->
-            val key = item.browseId ?: return@mapNotNull null
-            squareCard(SavedHomeIds.musicGroup(key), item.title, item.thumbnailUrl, item.subtitle.ifBlank { null })
+/** Reads the rows from [music]. Blocking: use it off the main thread. */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+private class MusicRowReader(private val context: Context, private val music: MusicRuntime) {
+    fun cards(source: String): List<SavedCard> {
+        music.musicLibrary.init(context)
+        return when (source) {
+            MusicHomeFeed.PLAYLISTS -> playlistCards()
+            MusicHomeFeed.YT_MIXES -> ytMixCards()
+            MusicHomeFeed.DAILY_MIXES -> mixCards(context, MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
+            else -> songCards(source, songsFor(source))
         }
+    }
+
+    /** The songs of a track row. Quick Picks to Discover Weekly come from the last picks Music worked out. */
+    private fun songsFor(source: String): List<Song> {
+        fun picks(read: (MusicCuration) -> List<Song>?): List<Song>? = MusicCurator.loadCached(context)?.let(read)
+        val songs: List<Song>? = when (source) {
+            MusicHomeFeed.RECENT -> music.musicLibrary.recents.value.map { it.toSong() }
+            MusicHomeFeed.LIKED -> likedSongs()
+            MusicHomeFeed.QUICK_PICKS -> picks { it.quickPicks }
+            MusicHomeFeed.ON_REPEAT -> picks { it.onRepeat }
+            MusicHomeFeed.FORGOTTEN -> picks { it.forgotten }
+            MusicHomeFeed.DISCOVER -> picks { it.discoverWeekly?.tracks }
+            else -> null
+        }
+        return songs.orEmpty()
+    }
+
+    /**
+     * Liked Songs, as Music's Library shows them: the songs liked in the app, then the YouTube Music account's Liked
+     * Music when signed in. Only the app's were read before, so an account full of likes showed an empty row.
+     */
+    private fun likedSongs(): List<Song> {
+        val local = music.musicLibrary.liked.value.map { it.toSong() }
+        music.musicAccountRepository.init(context)
+        if (!music.musicAccountRepository.isSignedIn()) return local
+        val account = music.musicAccountRepository.library().getOrNull()?.liked.orEmpty()
+        return (local + account).distinctBy { it.videoId }
+    }
+
+    /** Your YouTube Music playlists. Empty when Music isn't signed in. */
+    private fun playlistCards(): List<SavedCard> {
+        music.musicAccountRepository.init(context)
+        if (!music.musicAccountRepository.isSignedIn()) return emptyList()
+        return music.musicAccountRepository.library().getOrNull()?.playlists.orEmpty().map { p ->
+            squareCard(SavedHomeIds.musicPlaylist(p.id), p.title, p.thumbnailUrl, null)
+        }
+    }
+
+    /** The mixes and playlists YouTube Music made for the account (its Music home), each opened as a queue. */
+    private fun ytMixCards(): List<SavedCard> {
+        music.musicAccountRepository.init(context)
+        if (!music.musicAccountRepository.isSignedIn()) return emptyList()
+        return music.musicAccountRepository.home().getOrNull().orEmpty()
+            .flatMap { it.items }
+            .filter { !it.browseId.isNullOrBlank() }
+            .distinctBy { it.browseId }
+            .take(ROW_LIMIT)
+            .mapNotNull { item ->
+                val key = item.browseId ?: return@mapNotNull null
+                squareCard(SavedHomeIds.musicGroup(key), item.title, item.thumbnailUrl, item.subtitle.ifBlank { null })
+            }
+    }
 }
 
 /** OK on a Music card: starts what it stands for in the background, so the Now Playing card shows it. */
@@ -201,13 +215,14 @@ internal fun playMusicCard(context: Context, scope: CoroutineScope, id: String) 
     scope.launch {
         val app = context.applicationContext
         val queued = SavedHomeIds.musicQueueOf(id)?.let { queues[it] }
+        val account = InAppMusic.open(app).musicAccountRepository
         val (songs, start) = queued ?: withContext(Dispatchers.IO) {
-            MusicAccountRepository.init(app)
+            account.init(app)
             val playlist = SavedHomeIds.musicPlaylistOf(id)
             val group = SavedHomeIds.musicGroupOf(id)
             val loaded = when {
-                playlist != null -> MusicAccountRepository.playlistSongs(playlist)
-                group != null -> MusicAccountRepository.groupSongs(group)
+                playlist != null -> account.playlistSongs(playlist)
+                group != null -> account.groupSongs(group)
                 else -> null
             }
             loaded?.getOrNull().orEmpty() to 0
@@ -217,7 +232,6 @@ internal fun playMusicCard(context: Context, scope: CoroutineScope, id: String) 
             com.nuvio.tv.livetv.record.LiveTvNotice.show(app.withAppLocale().getString(R.string.music_err_track_play))
             return@launch
         }
-        MusicPlayer.init(app)
-        MusicPlayer.playQueue(songs, start)
+        InAppMusic.playQueue(app, songs, start)
     }
 }

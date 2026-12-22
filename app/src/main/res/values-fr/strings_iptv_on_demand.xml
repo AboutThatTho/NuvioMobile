@@ -207,4 +207,15 @@
     <string name="iptv_od_adding_genres">"Ajout des genres… %1$s restants"</string>
     <string name="iptv_od_find_in">Trouver dans À la demande</string>
     <string name="iptv_od_find_none">Aucun résultat. Essayez un nom plus court ou celui utilisé par votre fournisseur.</string>
+    <string name="iptv_ondemand_adding_genres">Ajout des genres… il en reste %1$,d</string>
+    <string name="iptv_ondemand_other_category">Autres</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standard</string>
+    <string name="iptv_ondemand_episode_number">Épisode %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Votre fournisseur propose ce titre plus d\'une fois.</string>
+    <string name="iptv_od_on_demand">\"À la demande\"</string>
+    <string name="iptv_od_header">\"À la demande\"</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Impossible d\'ouvrir le dossier de téléchargement.</string>
 </resources>

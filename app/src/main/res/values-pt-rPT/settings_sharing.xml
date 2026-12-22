@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Perfis e Sincronização</string>
+    <string name="settings_sharing_title">Conta &amp; Perfis</string>
     <string name="sharing_subtitle">Escolha quais os perfis que usam cada definição e quais as definições que vão para os seus outros dispositivos.</string>
     <string name="sharing_copy_subtitle">Copie as definições escolhidas para outros perfis uma única vez. Verifique-as antes de qualquer alteração.</string>
     <string name="sharing_back">Voltar</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Escolher definições individuais</string>
     <string name="sharing_part_whole">Sincronizar todas estas</string>
     <string name="sharing_choose_what_syncs">Escolher o que sincroniza</string>
-    <string name="sharing_choose_what_syncs_summary">Abre Perfis e Sincronização, onde também pode escolher definições individuais.</string>
+    <string name="sharing_choose_what_syncs_summary">Abre Conta &amp; Perfis, onde também pode escolher definições individuais.</string>
     <string name="sharing_choose_settings">Escolher definições…</string>
-    <string name="sharing_choose_settings_summary">Copie apenas algumas definições, em Definições › Perfis e Sincronização.</string>
+    <string name="sharing_choose_settings_summary">Copie apenas algumas definições, em Definições › Conta &amp; Perfis.</string>
     <string name="sharing_err_main_profile_change">Abra o perfil principal para alterar outros perfis.</string>
     <string name="sharing_err_profile_removed">Este perfil foi removido.</string>
     <string name="sharing_err_not_saved">Não foi possível guardar as definições.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Fundo em destaque em ecrã inteiro (Layout moderno)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Seguinte a partir do episódio mais avançado visto</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Preferir detalhes do add-on aos incorporados</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Botão de episódio aleatório</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Descobrir na Pesquisa</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Mostrar episódios por estrear em Seguinte</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Seguinte a partir do episódio mais avançado (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Fonte da classificação</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Catálogo Descobrir</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Mostrar comentários nas páginas de detalhes</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Mostrar episódios por estrear em Seguinte (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferência de ID de anime Simkl</string>
@@ -695,4 +693,26 @@
     <string name="live_sync_shortcut_opens">Abre Definições › Perfis e Sincronização</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER segue a cor do ícone"</string>
     <string name="sharing_google_drive">"Google Drive"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Incluir grupos ocultos</string>
+    <string name="sharing_err_dest_removed">Foi removido um perfil de destino. Escolha novamente os destinos.</string>
+    <string name="sharing_err_profile_changed_review">Um perfil foi alterado. Reveja a cópia novamente.</string>
+    <string name="sharing_err_dest_profile_removed">Foi removido um perfil de destino.</string>
+    <string name="sharing_err_playback_backup_restore">Não foi possível restaurar a cópia de segurança das definições de reprodução. Verifique as definições.</string>
+    <string name="sharing_group_all">Todas as definições deste grupo</string>
+    <string name="sharing_group_all_note">Altera todas as definições deste grupo de uma vez. As definições mantidas nesta TV não mudam.</string>
+    <string name="sharing_value_mixed">Misto</string>
+    <string name="sharing_sec_playlists">Listas</string>
+    <string name="sharing_sec_backup_channels">Canais de reserva</string>
+    <string name="sharing_sec_channel_list_look">Aspeto da lista de canais</string>
+    <string name="sharing_sec_play_bar">Barra de reprodução e \"Canais rápidos\</string>
+    <string name="sharing_sec_search">Pesquisa</string>
+    <string name="sharing_sec_start_up">Arranque e mudança de canal</string>
+    <string name="sharing_sec_tv_home_screen">Ecrã inicial da TV</string>
+    <string name="sharing_sec_audio_output">Saída de áudio</string>
+    <string name="sharing_sec_video_hdr">Vídeo e HDR</string>
+    <string name="sharing_sec_sources_autoplay">Fontes, reprodução automática e episódio seguinte</string>
+    <string name="sharing_sec_subtitle_look">Aspeto das legendas</string>
+    <string name="sharing_f_live_search_start_guide">Separador de pesquisa a partir do guia</string>
+    <string name="sharing_f_live_search_start_ondemand">Separador de pesquisa a partir de A pedido</string>
+    <string name="sharing_f_live_search_everything_catalog">Tudo inclui filmes e séries</string>
 </resources>

@@ -22,8 +22,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.sync.Mutex
@@ -39,8 +39,9 @@ class ProfileManager internal constructor(
     private val factory: ProfileDataStoreFactory,
     private val credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
     private val context: Context,
-    private val watchStats: WatchStatsRepository,
-    private val dispatcher: CoroutineDispatcher
+    private val dispatcher: CoroutineDispatcher,
+    /** Live TV fork: a removed profile's Watch Stats go with it (null in tests). */
+    private val watchStats: WatchStatsRepository? = null
 ) {
     @Inject
     constructor(
@@ -49,7 +50,7 @@ class ProfileManager internal constructor(
         credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
         @ApplicationContext context: Context,
         watchStats: WatchStatsRepository
-    ) : this(profileDataStore, factory, credentialStores, context, watchStats, Dispatchers.IO)
+    ) : this(profileDataStore, factory, credentialStores, context, Dispatchers.IO, watchStats)
 
     companion object {
         const val MAX_PROFILES = 6
@@ -240,7 +241,7 @@ class ProfileManager internal constructor(
     private suspend fun removeLocalProfileData(id: Int) = withContext(dispatcher) {
         if (id == 1) return@withContext
         try {
-            watchStats.clearProfile(id)
+            watchStats?.clearProfile(id)
         } catch (failure: IOException) {
             Log.w("ProfileManager", "Could not clear watch stats before removing profile data", failure)
         }

@@ -285,10 +285,10 @@
     <string name="settings_account">Аккаунт</string>
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Интерфейс</string>
-    <string name="settings_content_discovery">Контент и поиск</string>
+    <string name="settings_content_discovery">Контент &amp; Аддоны</string>
     <string name="settings_content_discovery_subtitle">Аддоны, плагины, каталоги и источники поиска контента</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление репозиториями и провайдерами потоков</string>
-    <string name="settings_integration">Интеграции</string>
+    <string name="settings_integration">Интеграции &amp; Отслеживание</string>
     <string name="settings_playback">Воспроизведение</string>
     <string name="settings_tracking_title">Отслеживание</string>
     <string name="settings_tracking_description">Подключите сервисы отслеживания и выберите, какой из них будет использоваться для Библиотеки и раздела «Продолжить просмотр».</string>
@@ -332,14 +332,12 @@
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Не в сети</string>
     <string name="settings_debug">Отладка</string>
-    <string name="settings_account_section_subtitle">Аккаунт и статус синхронизации</string>
     <string name="account_stat_addons">аддоны</string>
     <string name="account_stat_plugins">плагины</string>
     <string name="account_stat_library">библиотека</string>
     <string name="account_stat_progress">прогресс</string>
     <string name="account_stat_watched">просмотрено</string>
     <string name="settings_integrations_section">Интеграции</string>
-    <string name="settings_integrations_section_subtitle">Управление доступными интеграциями</string>
     <string name="settings_tmdb_subtitle">Настройки обогащения метаданными</string>
     <string name="settings_mdblist_subtitle">Провайдеры внешних рейтингов</string>
     <string name="settings_animeskip_subtitle">Таймкоды пропуска интро/аутро для аниме</string>
@@ -805,8 +803,6 @@
     <string name="debug_generating_library">Генерация\u2026</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Профили</string>
-    <string name="profile_subtitle">Управление профилями пользователей для этого аккаунта</string>
     <string name="profile_manage_button">Управление профилями</string>
     <string name="profile_manage_title">Управление профилями</string>
     <string name="profile_manage_subtitle">Выберите профиль для редактирования, переключения или создайте новый</string>
@@ -1349,18 +1345,6 @@
     <string name="ratings_season_summary">Сезон %1$d - %2$d эпизодов</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Навигатор</string>
-    <string name="discover_load_more">Загрузить еще</string>
-    <string name="discover_loading">Загрузка...</string>
-    <string name="discover_filter_type">Тип</string>
-    <string name="discover_filter_catalog">Каталог</string>
-    <string name="discover_filter_genre">Жанр</string>
-    <string name="discover_select_catalog">Выбрать</string>
-    <string name="discover_genre_default">По умолчанию</string>
-    <string name="discover_empty_no_catalog_title">Выберите каталог</string>
-    <string name="discover_empty_no_catalog_subtitle">Выберите каталог для просмотра</string>
-    <string name="discover_empty_no_content_title">Контент не найден</string>
-    <string name="discover_empty_no_content_subtitle">Попробуйте другой жанр или каталог</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Всего аддонов: %1$d</string>
@@ -1415,8 +1399,6 @@
     <!-- Search -->
     <string name="search_no_results_title">Нет результатов</string>
     <string name="search_no_results_subtitle">Попробуйте поискать с другими ключевыми словами</string>
-    <string name="discover_disabled_title">Навигатор отключен</string>
-    <string name="discover_disabled_subtitle">Включите Навигатор в настройках поиска</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Создать список</string>
@@ -3449,4 +3431,5 @@
     <string name="setup_adb_wireless">Отладка по Wi-Fi (Android 11 и новее)</string>
     <string name="setup_adb_network">Отладка по сети (старые телевизоры, многие Fire TV)</string>
     <string name="live_tv_list_channels_desc">Каналы из рядов главной страницы, папок коллекций и списков библиотеки: показывают фильмы и серии подряд, как прямой эфир</string>
+    <string name="discover_loading">Загрузка...</string>
 </resources>

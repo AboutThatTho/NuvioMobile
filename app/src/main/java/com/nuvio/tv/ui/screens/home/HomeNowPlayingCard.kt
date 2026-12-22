@@ -59,6 +59,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
@@ -74,7 +75,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusRequester? = null) {
     val context = LocalContext.current
-    // Can be switched off in Settings → Menu & Features → Now Playing.
+    // Can be switched off in Settings → Menu Bar → Now Playing.
     val cardOn by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     val info by NowPlaying.card.collectAsStateWithLifecycle()
     var releasing by remember { mutableStateOf(false) }
@@ -205,7 +206,7 @@ internal fun NowPlayingCardButton(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
         border = ClickableSurfaceDefaults.border(
-            focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+            focusedBorder = Border(skinControlRing(2.dp))
         )
     ) {
         // Buttons centre their icon in the whole square; the song part keeps its own width.

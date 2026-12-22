@@ -13,6 +13,13 @@ fun LiveTvPlaybackController.seekBy(ms: Long) {
     val p = _player ?: return
     p.seekTo((p.currentPosition + ms).coerceAtLeast(0))
 }
+
+/** Jump to an absolute spot in a video / own-timeline stream (the scrub bar). */
+internal fun LiveTvPlaybackController.seekToMs(positionMs: Long) {
+    val p = _player ?: return
+    val d = p.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: Long.MAX_VALUE
+    p.seekTo(positionMs.coerceIn(0L, d))
+}
 /** Captions are showing (a text track is selected and text isn't switched off). */
 fun LiveTvPlaybackController.captionsOn(): Boolean {
     val p = _player ?: return false
@@ -131,7 +138,7 @@ fun LiveTvPlaybackController.captionsNote(): String? = when {
 /** Stream Info: which captions the channel carries. */
 fun LiveTvPlaybackController.captionsInfo(): String {
     val found = LiveCaptions.found.value
-    if (found.isNotEmpty()) return LiveCaptions.summary(found)
+    if (found.isNotEmpty()) return LiveCaptions.summaryRes(found).joinToString(", ") { context.getString(it) }
     val subs = tracksOf(C.TRACK_TYPE_TEXT).filter { it.kind == null }
     if (subs.isNotEmpty()) return subs.joinToString(", ") { it.label }
     return when {
@@ -231,7 +238,7 @@ fun LiveTvPlaybackController.subtitleTracks(): List<LiveTrackOption> {
     val primary = primaryCaption(all)
     // Closed captions stay on offer even when none have been seen yet (some streams carry
     // them in ways the check misses): just labelled so.
-    val shown = primary?.let { if (LiveCaptions.noneFound() && !it.selected) it.copy(label = it.label + " (none seen yet)") else it }
+    val shown = primary?.let { if (LiveCaptions.noneFound() && !it.selected) it.copy(label = context.getString(com.nuvio.tv.R.string.iptv_player_captions_none_seen, it.label)) else it }
     val subs = all.filter { it.kind == null }
     return when {
         shown == null -> subs
@@ -262,7 +269,7 @@ internal fun LiveTvPlaybackController.tracksOf(type: Int): List<LiveTrackOption>
             if (!group.isTrackSupported(ti)) continue
             val f = group.getTrackFormat(ti)
             val kind = LiveCaptions.kindOf(f)
-            val captions = kind?.let { LiveCaptions.label(it) }
+            val captions = kind?.let { context.getString(LiveCaptions.labelRes(it)) }
             val parts = listOfNotNull(
                 captions ?: f.label,
                 f.language?.let { java.util.Locale.forLanguageTag(it).displayLanguage.ifBlank { it } },

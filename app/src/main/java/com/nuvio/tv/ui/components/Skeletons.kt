@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.runtime.mutableFloatStateOf
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.LinearEasing
@@ -458,6 +460,9 @@ private fun skeletonShimmerColors(backdropAware: Boolean): List<Color> =
         )
     }
 
+/** Where the sweep rests when Performance Mode keeps placeholders still. */
+private const val STILL_SHIMMER_AT = 750f
+
 @Stable
 class SkeletonShimmer internal constructor(
     private val colors: List<Color>,
@@ -476,6 +481,7 @@ class SkeletonShimmer internal constructor(
 @Composable
 fun rememberSkeletonShimmer(backdropAware: Boolean = false): SkeletonShimmer {
     val colors = skeletonShimmerColors(backdropAware)
+    if (PerformanceMode.active.value) return remember(colors) { SkeletonShimmer(colors, mutableFloatStateOf(STILL_SHIMMER_AT)) }
     val transition = rememberInfiniteTransition(label = "shimmer")
     val translate = transition.animateFloat(
         initialValue = 0f,
@@ -540,6 +546,7 @@ private fun ShimmerPill(
 
 @Composable
 fun rememberShimmerBrush(backdropAware: Boolean = false): Brush {
+    if (PerformanceMode.active.value) return rememberSkeletonShimmer(backdropAware).brush
     val shimmerColors = skeletonShimmerColors(backdropAware)
     val transition = rememberInfiniteTransition(label = "shimmer")
     val translate by transition.animateFloat(

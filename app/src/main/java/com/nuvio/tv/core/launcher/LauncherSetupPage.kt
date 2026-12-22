@@ -6,7 +6,7 @@ package com.nuvio.tv.core.launcher
  * on by itself as the user flips the switch on the TV; once debugging is on, the whole setup runs at once (Home button,
  * notifications; the background settings and the speed-up compile follow quietly). A phone can't run ADB, so the TV runs
  * the commands on itself (see [LocalAdbSetup]). "More options" has Run setup again and the commands for a computer; the
- * other launcher tools are on the TV, in Settings → Launcher → Troubleshooting.
+ * other launcher tools are on the TV, in Settings → Launcher → Advanced Launcher Options.
  */
 internal object LauncherSetupPage {
 
@@ -35,8 +35,7 @@ internal object LauncherSetupPage {
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:-apple-system,Roboto,Inter,sans-serif;color:#f2eefa;background:radial-gradient(130% 70% at 0% 0%,#2b1350 0%,#150c25 45%,#09080d 100%) fixed}
 .wrap{max-width:440px;margin:0 auto;padding:28px 22px 60px}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}
-.brand .w{font-weight:800;letter-spacing:.06em;font-size:19px;line-height:1}.brand .w small{display:block;font-size:10px;letter-spacing:.35em;color:#3fd1e8;margin-top:4px;font-weight:700}
+.brand{display:block;width:210px;height:auto;margin:0 0 34px;font-weight:800;font-size:19px}
 .small{font-size:13px;color:#a99fc0;margin:0 0 6px;letter-spacing:.02em}
 h1{font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:700}
 p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 18px}
@@ -66,12 +65,11 @@ h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a99fc0;ma
 .cmd{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin:8px 0}.cmd b{font-size:13px}
 pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d7d0e8}
 .copy{font-size:13px;padding:6px 14px;border-radius:8px;background:#fff;color:#111}
+.tips{margin:14px 0 18px;padding-left:20px;color:#c4bcd6;font-size:15px;line-height:1.5}.tips li{margin:0 0 10px}
+.step.no{opacity:1;border-color:rgba(243,197,121,.45);background:rgba(243,197,121,.10)}.step.no .ic{border:0;color:#f3c579;font-size:22px}.step.no .ic:after{content:'\26A0'}
 .hide{display:none}
 </style></head><body><div class="wrap">
-<div class="brand">
-<svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd1e8"/><stop offset="1" stop-color="#a03ff0"/></linearGradient></defs><rect x="2" y="2" width="40" height="26" rx="3" fill="none" stroke="url(#g)" stroke-width="2.5"/><path d="M18 9l10 6-10 6z" fill="url(#g)"/><rect x="16" y="31" width="12" height="2" rx="1" fill="#7a3ff0"/></svg>
-<div class="w">NUVIO TV<small>LAUNCHER</small></div>
-</div>
+<img class="brand" src="/logo.png" alt="%%TITLE%%">
 
 <div id="welcome">
 <h1>Make Nuvio your Home screen</h1>
@@ -114,7 +112,8 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div id="signin" class="hide">
 <p class="small">Optional</p><h1>Sign in to Nuvio</h1>
 <p>Brings your add-ons, library and watch progress to this TV, and gets them loading while you finish the setup. You can also do it later in the TV's Settings.</p>
-<a class="primary" id="signBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;opacity:.5;pointer-events:none">Sign in</a>
+<a class="primary" id="signBtn" style="display:block;text-align:center;text-decoration:none;opacity:.5;pointer-events:none">Sign in</a>
+<p class="small">Sign-in opens in a new tab. Once you're signed in, this page carries on by itself; if that tab stays open, close it to come back here.</p>
 <button class="tool" id="signSkip" style="text-align:center"><b>Skip sign-in</b></button>
 </div>
 
@@ -128,17 +127,29 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div id="fail" class="hide">
 <p class="small">Something went wrong</p><h1>Setup didn't finish</h1>
 <p id="failMsg"></p>
+<div class="steps" id="failChecks">
+<div class="step" id="failDev"><div class="ic"></div><div><b>Developer options</b><span></span></div></div>
+<div class="step" id="failDebug"><div class="ic"></div><div><b></b><span></span></div></div>
+</div>
+<h4>Try this</h4>
+<ul class="tips">
+<li>On the TV, open the <b>Pre-Flight Checklist</b> on the setup screen. When it says <b>Ready for Launch!</b>, you're good to go.</li>
+<li>Put your phone and the TV on the same Wi-Fi. Turn off any VPN on the phone, and don't use a guest network.</li>
+<li class="tWireless">Pairing codes change every time. Type the one on the TV right now, and leave its box open while you pair.</li>
+<li class="tNetwork">If the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b>, then choose <b>Allow</b> with the remote.</li>
+<li>Still stuck? Switch debugging off and on again on the TV, then try again.</li>
+</ul>
 <button class="primary" id="retry">Try again</button>
 </div>
 
 <details id="more"><summary>More options</summary>
 <h4>Something not right?</h4>
-<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio. More launcher tools are on the TV, in Settings → Launcher → Troubleshooting.</span></button>
+<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio. More launcher tools are on the TV, in Settings → Launcher → Advanced Launcher Options.</span></button>
 <details><summary>Use a computer instead</summary>%%REFERENCE%%</details>
 </details>
 </div>
 <script>
-var started=false,asked=false,setupDone=false,signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
+var signTab=null,lostSince=0,info=null,started=false,asked=false,setupDone=false,signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
 function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','signin','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
@@ -147,30 +158,46 @@ function ticks(step){var i=steps.indexOf(step==='allow'||step==='tunnel'?'connec
  document.querySelectorAll('.step').forEach(function(row,n){row.className='step'+(n<i?' ok':(n===i?' now':''))});
  el('allow').classList.toggle('hide',step!=='allow');el('tunnel').classList.toggle('hide',step!=='tunnel')}
 function render(d){
- last=d.state==='working'?(d.step||'connect'):d.state;
+ last=d.state==='working'?(d.step||'connect'):d.state;info=d;lostSince=0;
+ if(signTab&&!d.signInPending){try{signTab.close()}catch(e){}signTab=null;window.focus()}
  if(!started){el('start').textContent=d.setUpBefore?'Run setup again':'Start';return}
  // First run: Nuvio sign-in comes first (or Skip), so the account syncs on the TV while the rest runs.
  if(d.signInPending&&!signinDone&&d.state==='idle'){signIn(d);return}
  if(d.state==='working'){show('work');ticks(d.step||'connect');return}
  if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>. A code appears; type it here.';asked=false;return}
  if(d.state==='done'){setupDone=true;show('done');el('doneMsg').textContent=d.message||'';return}
- if(d.state==='failed'){show('fail');el('failMsg').textContent=d.message||'';return}
+ if(d.state==='failed'){fail(d.message||'',d);return}
  if(!d.devOptions){show('dev');el('devPath').textContent=d.devPath;return}
  if(!d.debugging){show('debug');el('debugTitle').textContent='Turn on '+d.debugName;el('debugPath').textContent=d.debugPath;return}
  if(!asked){show('work');ticks('connect');runSetup()}}
+// What to check, with the TV's own answer about each switch. Without an answer (d missing) only the tips show.
+function fail(msg,d){
+ show('fail');el('failMsg').textContent=msg;el('failChecks').classList.toggle('hide',!d);var w=(d||info||{}).wireless;
+ document.querySelectorAll('.tWireless').forEach(function(t){t.classList.toggle('hide',!w)});
+ document.querySelectorAll('.tNetwork').forEach(function(t){t.classList.toggle('hide',!!w)});
+ if(!d)return;row('failDev',d.devOptions,'Developer options',d.devPath);row('failDebug',d.debugging,d.debugName,d.debugPath)}
+function row(id,on,name,path){var e=el(id);e.className='step '+(on?'ok':'no');e.querySelector('b').textContent=name+(on?' is on':' is off');e.querySelector('span').textContent=on?'':path}
 function signIn(d){
  if(!signSince)signSince=Date.now();show('signin');var u=d.signInUrl;
  // The button stays where it is (greyed out until the sign-in link arrives), so nothing moves under your finger.
  var b=el('signBtn');b.style.opacity=u?'1':'.5';b.style.pointerEvents=u?'auto':'none';if(u)b.href=u;
  b.textContent=u?'Sign in':(Date.now()-signSince>25000?'Sign in later in the TV\'s Settings':'Sign in')}
-// The TV not answering means it finished only once the setup was past Home (that step can restart Nuvio). Before
-// that (waiting for a code while you're in the TV's Settings, or connecting) it's only out of reach: keep asking.
-function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
+// No answer from the TV. While you're in its Settings, or while it connects, it's only out of reach: keep asking. The
+// last steps can restart Nuvio, so give those a while too, then say plainly that the phone couldn't confirm them.
+function unreachable(){
  if(setupDone||!started)return;
- if(last==='notifications'||last==='checks'){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true;return}
- if(last==='needs_code')el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';
- else{show('fail');el('failMsg').textContent='Can\'t reach the TV right now. Keep this page open, with Nuvio open on the TV: it carries on when the TV answers.'}})
- .then(function(){setTimeout(poll,1000)})}
+ if(!lostSince)lostSince=Date.now();var gone=Date.now()-lostSince;
+ if(last==='needs_code'){el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';return}
+ if(gone<5000||((last==='home'||last==='notifications'||last==='checks')&&gone<40000))return;
+ if(last==='home'||last==='notifications'||last==='checks')fail('Nuvio restarted on the TV while finishing, so this page can\'t confirm the last steps. Look at the TV: its setup screen puts a check next to everything that is on.');
+ else fail('Can\'t reach the TV right now. Keep this page open, with Nuvio open on the TV: it carries on when the TV answers.')}
+var timer=0;
+function poll(){clearTimeout(timer);var stop=window.AbortController?new AbortController():null,limit=setTimeout(function(){if(stop)stop.abort()},6000);
+ fetch('/api/status',stop?{signal:stop.signal}:{}).then(function(r){return r.json()}).then(render).catch(unreachable)
+ .then(function(){clearTimeout(limit);clearTimeout(timer);timer=setTimeout(poll,1000)})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
+// Opened from here, the sign-in tab can be closed from here too, which brings this page back.
+el('signBtn').onclick=function(e){var t=window.open(this.href,'nuvioSignIn');if(t){e.preventDefault();signTab=t}};
 el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin')};
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};
 el('retry').onclick=function(){asked=false;show('work');ticks('connect');runSetup()};

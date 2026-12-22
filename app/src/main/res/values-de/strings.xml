@@ -377,7 +377,7 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_integration">Integrationen</string>
+    <string name="settings_integration">Integrationen &amp; Tracking</string>
     <string name="settings_playback">Wiedergabe</string>
 <string name="settings_advanced">Erweitert</string>
 <string name="settings_advanced_subtitle">Netzwerkgeschwindigkeit testen</string>
@@ -473,14 +473,12 @@
     <string name="advanced_remember_last_profile">Remember Last Profile</string>
     <string name="advanced_remember_last_profile_subtitle">Remember last selected profile at startup</string>
     <string name="settings_debug">Debugging</string>
-    <string name="settings_account_section_subtitle">Konto und Synchronisierungsstatus</string>
     <string name="account_stat_addons">Add-ons</string>
     <string name="account_stat_plugins">Plugins</string>
     <string name="account_stat_library">Bibliothek</string>
     <string name="account_stat_progress">Fortschritt</string>
     <string name="account_stat_watched">angesehen</string>
     <string name="settings_integrations_section">Integrationen</string>
-    <string name="settings_integrations_section_subtitle">Verwalten Sie verfügbare Integrationen</string>
     <string name="settings_tmdb_subtitle">Steuerelemente zur Anreicherung von Metadaten</string>
     <string name="settings_mdblist_subtitle">Externe Bewertungsanbieter</string>
     <string name="settings_animeskip_subtitle">Zeitstempel zum Überspringen von Anime-Intro/Outro</string>
@@ -932,8 +930,6 @@
     <string name="debug_generating_library">Generiert\u2026</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profile</string>
-    <string name="profile_subtitle">Benutzerprofile für dieses Konto verwalten</string>
     <string name="profile_manage_button">Profile verwalten</string>
     <string name="profile_manage_title">Profile verwalten</string>
     <string name="profile_manage_subtitle">Wählen Sie ein Profil aus, um es zu bearbeiten, zu wechseln oder ein neues zu erstellen</string>
@@ -1446,18 +1442,6 @@
     <string name="ratings_season_summary">Staffel %1$d – %2$d Episoden</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Entdecken</string>
-    <string name="discover_load_more">Mehr laden</string>
-    <string name="discover_loading">Wird geladen...</string>
-    <string name="discover_filter_type">Typ</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Auswählen</string>
-    <string name="discover_genre_default">Standard</string>
-    <string name="discover_empty_no_catalog_title">Katalog auswählen</string>
-    <string name="discover_empty_no_catalog_subtitle">Wählen Sie einen Entdeckungskatalog zum Durchsuchen aus</string>
-    <string name="discover_empty_no_content_title">Kein Inhalt gefunden</string>
-    <string name="discover_empty_no_content_subtitle">Versuchen Sie es mit einem anderen Genre oder Katalog</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Gesamtzahl der Add-ons: %1$d</string>
@@ -1517,8 +1501,6 @@
     <!-- Search -->
     <string name="search_no_results_title">keine Ergebnisse</string>
     <string name="search_no_results_subtitle">Versuche andere Suchwörter</string>
-    <string name="discover_disabled_title">Entdecken ist deaktiviert</string>
-    <string name="discover_disabled_subtitle">Schalte Entdecken in den Layout-Einstellungen ein</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Liste erstellen</string>
@@ -3469,4 +3451,5 @@
     <string name="setup_adb_wireless">Debugging über WLAN (ab Android 11)</string>
     <string name="setup_adb_network">Netzwerk-Debugging (ältere Fernseher, viele Fire TVs)</string>
     <string name="live_tv_list_channels_desc">Sender aus deinen Startseitenzeilen, Sammlungsordnern und Bibliothekslisten: Sie spielen einen Titel nach dem anderen, wie Live-TV</string>
+    <string name="discover_loading">Wird geladen...</string>
 </resources>

@@ -230,8 +230,7 @@ internal fun YouTubeSettingsContent(
             )
             com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
             com.nuvio.tv.youtube.NuTubeUprightSettingRow() // Phone only: play upright, like the YouTube app
-            com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
-            com.nuvio.tv.youtube.NuTubeMiniWindowSettingRow()
+            com.nuvio.tv.launcher.PipSizeSettingRow()
             SettingsActionRow(
                 title = stringResource(R.string.onetube_settings_device_compatibility),
                 subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),
@@ -382,9 +381,12 @@ internal fun YouTubeSettingsContent(
             )
             if (reordering) {
                 // A Nuvio dialog over the page, not rows in the middle of the scrolling settings.
-                TabOrderEditor(
+                OrderEditor(
+                    title = stringResource(R.string.onetube_settings_change_the_order),
+                    subtitle = stringResource(R.string.launcher_mx_tab_order_hint),
                     order = tabOrder,
-                    hidden = hiddenTabs,
+                    label = { stringResource(it.titleRes) },
+                    isHidden = { it.name in hiddenTabs },
                     onChange = {
                         tabOrder = it
                         YouTubeSettings.setTabOrder(context, it)

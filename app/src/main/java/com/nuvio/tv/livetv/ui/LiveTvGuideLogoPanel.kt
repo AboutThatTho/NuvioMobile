@@ -54,12 +54,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.livetv.model.ChannelPlacement
 
 /**
  * "Change Logo" (channel menu): a side panel like Assign EPG with logos for the channel, closest
@@ -208,18 +212,21 @@ internal fun LogoSidePanel(
             .fillMaxHeight()
             .width(if (classic) 460.dp else 500.dp)
             .then(if (classic) Modifier else Modifier.padding(top = 24.dp, bottom = 16.dp, end = 20.dp))
-            .clip(panelShape)
             .then(
-                if (style == LiveMenuStyle.MODERN_BLUR) {
-                    Modifier.hazeEffect(state = hazeState) {
-                        blurRadius = panelBlur
-                        noiseFactor = 0.04f
-                        inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
-                    }
-                } else Modifier
+                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO) else Modifier
+                    .clip(panelShape)
+                    .then(
+                        if (style == LiveMenuStyle.MODERN_BLUR) {
+                            Modifier.hazeEffect(state = hazeState) {
+                                blurRadius = panelBlur
+                                noiseFactor = 0.04f
+                                inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
+                            }
+                        } else Modifier
+                    )
+                    .background(panelBackground, panelShape)
+                    .then(if (!classic) Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape) else Modifier)
             )
-            .background(panelBackground, panelShape)
-            .then(if (!classic) Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape) else Modifier)
             .padding(horizontal = if (classic) NuvioTheme.spacing.card.outer else 16.dp, vertical = 20.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 12.dp)) {
@@ -227,7 +234,7 @@ internal fun LogoSidePanel(
                 LiveText(stringResource(R.string.iptv_guide_change_logo), size = LiveType.Headline, weight = FontWeight.ExtraBold, modifier = Modifier.spokenHeading())
                 val sub = listOfNotNull(
                     channel.name,
-                    if (picked) stringResource(R.string.iptv_gx_logo_using_pick) else stringResource(R.string.iptv_gx_logo_using_own),
+                    androidx.compose.ui.res.stringResource(if (picked) com.nuvio.tv.R.string.iptv_guide_using_your_pick else com.nuvio.tv.R.string.iptv_guide_using_own_logo),
                     query.takeIf { it.isNotBlank() }?.let { "\"$it\"" }
                 ).joinToString("  ·  ")
                 LiveText(sub, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, marquee = true)
@@ -286,6 +293,11 @@ internal fun LogoSidePanel(
                 modifier = Modifier.padding(12.dp), color = NuvioTheme.colors.TextSecondary, maxLines = 3
             )
         }
+        // Group headings, resolved here (the list's own scope below isn't composable).
+        val fromPlaylistsText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_from_playlists)
+        val fromGuidesText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_from_guides)
+        val tmdbLogosText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_tmdb_logos)
+        val logoLibrariesText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_logo_libraries)
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -371,7 +383,7 @@ internal fun LogoSidePanel(
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 /** Where Change Logo looks: each source on or off (saved, and synced like other settings). */
 @Composable
-private fun LogoSourcesDialog(off: Set<String>, onToggle: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun LogoSourcesDialog(off: Set<String>, onToggle: (String) -> Unit, onDismiss: () -> Unit) {
     val sources = listOf(
         "tv-logos" to stringResource(R.string.iptv_gx_logo_src_library, "tv-logos"),
         "iptv-org" to stringResource(R.string.iptv_gx_logo_src_library, "iptv-org"),
@@ -448,11 +460,13 @@ private fun LogoChoiceRow(choice: com.nuvio.tv.livetv.data.LogoChoice, inUse: Bo
 
 /** A logo's address typed on a phone: a QR code opens a small page on the home network. */
 @Composable
-private fun LogoFromPhoneDialog(channelName: String, onDismiss: () -> Unit, onUrl: (String) -> Unit) {
+internal fun LogoFromPhoneDialog(channelName: String, onDismiss: () -> Unit, onUrl: (String) -> Unit) {
     var received by remember { mutableStateOf<String?>(null) }
     var problem by remember { mutableStateOf<String?>(null) }
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.PhoneInputServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
+    // For the phone page's text and the problem message (set from effects below).
+    val context = androidx.compose.ui.platform.LocalContext.current
     val phoneTitle = stringResource(R.string.iptv_gx_logo_phone_title, channelName)
     val phonePrompt = stringResource(R.string.iptv_gx_logo_phone_prompt)
     val notAddress = stringResource(R.string.iptv_gx_logo_not_address)
@@ -460,7 +474,10 @@ private fun LogoFromPhoneDialog(channelName: String, onDismiss: () -> Unit, onUr
         val h = com.nuvio.tv.livetv.crash.PhoneInputServer.start(
             title = phoneTitle,
             prompt = phonePrompt,
-            placeholder = "https://…/logo.png" // theme-check: ok (an example address on the phone's web page)
+            placeholder = "https://…/logo.png", // theme-check: ok (an example address on the phone's web page)
+            sendLabel = context.getString(R.string.iptv_phone_send),
+            sentMessage = context.getString(R.string.iptv_phone_sent),
+            nothingMessage = context.getString(R.string.iptv_phone_nothing_to_send)
         ) { v -> received = v }
         handle = h
         noNetwork = h == null

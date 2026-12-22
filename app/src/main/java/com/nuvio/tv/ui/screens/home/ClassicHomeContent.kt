@@ -1,6 +1,11 @@
 package com.nuvio.tv.ui.screens.home
 
-import com.nuvio.tv.livetv.home.upOpensLiveTvRow
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
+import com.nuvio.tv.livetv.home.LiveTvHomeRow
+import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
+import com.nuvio.tv.livetv.home.rememberLiveTvHomeRowOn
+import com.nuvio.tv.livetv.home.upOpensLiveTvDrawer
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -116,8 +121,8 @@ fun ClassicHomeContent(
     scrollToTopTrigger: Int = 0,
     onRequestLazyCatalogLoad: (String) -> Unit = {}
 ) {
-    // Where the Live TV row goes (null = hidden).
-    val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
+    // The Live TV row is a drawer over the page's first row (LiveTvHomeDrawer.kt).
+    val liveTvRowOn = rememberLiveTvHomeRowOn()
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val density = LocalDensity.current
     val classicCatalogPosterCardStyle = remember(posterCardStyle) {
@@ -301,11 +306,11 @@ fun ClassicHomeContent(
     val cwPlaced = MODERN_CONTINUE_WATCHING_ROW_KEY in placedKeys
     val youTubePlaced = MODERN_YOUTUBE_ROW_KEY in placedKeys
     val upcomingPlaced = MODERN_UPCOMING_ROW_KEY in placedKeys
-    // Fork: the item right under the tucked-away Live TV row; Up there opens it (upOpensLiveTvRow, LiveTvHomeRow.kt).
-    val cwUnderLiveTv = liveTvRowAbove == true && showCw && !cwPlaced
-    val youTubeUnderLiveTv = liveTvRowAbove == true && !cwUnderLiveTv && showYouTubeCw && !youTubePlaced
-    val upcomingUnderLiveTv = liveTvRowAbove == true && !cwUnderLiveTv && !youTubeUnderLiveTv && showUpcoming && !upcomingPlaced
-    val firstRowUnderLiveTv = liveTvRowAbove == true && !cwUnderLiveTv && !youTubeUnderLiveTv && !upcomingUnderLiveTv
+    // Fork: the item right under the Live TV drawer; Up there opens it (LiveTvHomeDrawer.kt).
+    val cwUnderLiveTv = liveTvRowOn && showCw && !cwPlaced
+    val youTubeUnderLiveTv = liveTvRowOn && !cwUnderLiveTv && showYouTubeCw && !youTubePlaced
+    val upcomingUnderLiveTv = liveTvRowOn && !cwUnderLiveTv && !youTubeUnderLiveTv && showUpcoming && !upcomingPlaced
+    val firstRowUnderLiveTv = liveTvRowOn && !cwUnderLiveTv && !youTubeUnderLiveTv && !upcomingUnderLiveTv
     val visibleHomeRows = remember(uiState.homeRows, uiState.catalogRows, showCw, showYouTubeCw, showUpcoming) {
         if (uiState.homeRows.isNotEmpty()) {
             // A placed row stays only where it has something to show.
@@ -610,7 +615,7 @@ fun ClassicHomeContent(
     // Continue Watching, nuTube's and Upcoming: drawn at the top until placed in Home Screen Rows, then where
     // they were put (a HomeRow.Placed in the row list; HomePlacedRows.kt).
     val cwSection: @Composable () -> Unit = {
-            androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvRowAbove == true && !cwPlaced)) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && !cwPlaced)) {
                 LaunchedEffect(cwPendingScrollToStart.intValue) {
                     if (cwPendingScrollToStart.intValue > 0) {
                         cwListState.scrollToItem(0, 0)
@@ -782,13 +787,30 @@ fun ClassicHomeContent(
                     listState = upcomingListState
                 )
     }
+    val firstRowIndex = if (heroVisible) 1 else 0 // the list's item under the drawer
+    LiveTvHomeDrawerHost(
+        enabled = liveTvRowOn,
+        anchorTop = {
+            val info = columnListState.layoutInfo
+            info.visibleItemsInfo.firstOrNull { it.index == firstRowIndex }?.let { it.offset - info.viewportStartOffset }
+        },
+        rowAbove = { heroVisible },
+        focusRows = { contentFocusRequester.tryRequestFocus() },
+        modifier = Modifier.fillMaxSize().onFocusChanged { contentHasFocus.value = it.hasFocus },
+        row = {
+            LiveTvHomeRow(
+                startPadding = NuvioTheme.spacing.xxxl,
+                titleStyle = MaterialTheme.typography.headlineMedium,
+                topGap = 0.dp,
+                titleGap = NuvioTheme.spacing.lg,
+                bottomGap = NuvioTheme.spacing.xxl
+            )
+        }
+    ) { drawerModifier ->
     LazyColumn(
         state = columnListState,
-        modifier = Modifier
+        modifier = drawerModifier
             .fillMaxSize()
-            // Fork: the Live TV row above Continue Watching closing: the page glides up into its space (as Modern).
-            .graphicsLayer { translationY = com.nuvio.tv.livetv.home.LiveTvRowSlide.offset() }
-            .onFocusChanged { contentHasFocus.value = it.hasFocus }
             .focusRequester(contentFocusRequester)
             .focusRestorer()
             .dpadVerticalFastScroll(
@@ -881,30 +903,18 @@ fun ClassicHomeContent(
             }
         }
 
-        // The Live TV row, above Continue watching (when set so).
-        if (liveTvRowAbove == true) item(key = "live_tv_home_above", contentType = "live_tv_home") {
-            // Fork: the page's list, as Modern gives it: the row stays built while tucked away, and closing it glides
-            // the page up into its space instead of the rows jumping (the bounce going Down to Continue Watching).
-            androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvRowGlides provides true) {
-                com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
-            }
-        }
         if (showCw && !cwPlaced) item(key = "continue_watching", contentType = "continue_watching") {
-            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(cwUnderLiveTv)) { cwSection() }
+            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { liveTvRowOn }) { cwSection() }
         }
 
         // Videos started on the YouTube page, in their own row.
         if (showYouTubeCw && !youTubePlaced) {
             item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
-                androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(youTubeUnderLiveTv)) { youTubeSection() }
+                androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { youTubeUnderLiveTv }) { youTubeSection() }
             }
         }
-        // The Live TV row, below Continue watching (the default).
-        if (liveTvRowAbove == false) item(key = "live_tv_home_below", contentType = "live_tv_home") {
-            com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
-        }
         if (showUpcoming && !upcomingPlaced) item(key = "upcoming_section", contentType = "upcoming_section") {
-            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(upcomingUnderLiveTv)) { upcomingSection() }
+            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { upcomingUnderLiveTv }) { upcomingSection() }
         }
 
         itemsIndexed(
@@ -932,7 +942,7 @@ fun ClassicHomeContent(
                     is HomeRow.Placed -> "placed_row"
                 }
             }
-        ) { index, homeRow -> androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvRow(firstRowUnderLiveTv && index == 0)) {
+        ) { index, homeRow -> androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { firstRowUnderLiveTv && index == 0 }) {
             when (homeRow) {
                 is HomeRow.Catalog -> {
                     val catalogRow = homeRow.row
@@ -977,7 +987,7 @@ fun ClassicHomeContent(
                     }
                     val rowFocusRequester = rowFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
 
-                    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvRowAbove == true && index == 0 && !(uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()))) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && index == 0 && !(uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()))) {
                     CatalogRowSection(
                         catalogRow = catalogRow,
                         posterCardStyle = classicCatalogPosterCardStyle,
@@ -1105,8 +1115,9 @@ fun ClassicHomeContent(
                     )
                 }
             }
-        } } // Box (upOpensLiveTvRow)
+        } } // Box (upOpensLiveTvDrawer)
     }
+    } // LiveTvHomeDrawerHost
     }
     } // CompositionLocalProvider
 }

@@ -5,12 +5,14 @@ import com.nuvio.tv.mobile.mobileSemanticTap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.darkColorScheme
 import com.nuvio.tv.domain.model.AppFont
+import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
@@ -27,6 +29,16 @@ data class NuvioExtendedColors(
 
 val LocalNuvioColors = staticCompositionLocalOf {
     NuvioColorScheme(ThemeColors.Ocean)
+}
+
+/** The app's own colours while a screen shows its own through [LocalNuvioColors]; null: none does. */
+val LocalAppColors = staticCompositionLocalOf<NuvioColorScheme?> { null }
+
+/** Pop-ups keep the app's colours, also over a screen that has its own (docs/THEME.md). */
+@Composable
+fun AppColors(content: @Composable () -> Unit) {
+    val app = LocalAppColors.current
+    if (app == null) content() else androidx.compose.runtime.CompositionLocalProvider(LocalNuvioColors provides app, content = content)
 }
 
 val LocalNuvioExtendedColors = staticCompositionLocalOf {
@@ -53,7 +65,23 @@ val LocalNuvioFocusRingStyle = staticCompositionLocalOf {
     createFocusRingStyle(ThemeColors.Ocean)
 }
 
-@OptIn(ExperimentalTvMaterial3Api::class)
+/** The app's colours as one theme ([NuvioSkin]) draws them. */
+private class SkinColors(palette: ThemeColorPalette, amoledMode: Boolean, amoledSurfacesMode: Boolean, skin: NuvioSkin) {
+    val scheme = NuvioColorScheme(palette, amoledMode, amoledSurfacesMode, skin)
+    val extended = NuvioExtendedColors(
+        backgroundElevated = scheme.BackgroundElevated,
+        backgroundCard = scheme.BackgroundCard,
+        textSecondary = scheme.TextSecondary,
+        textTertiary = scheme.TextTertiary,
+        focusRing = scheme.FocusRing,
+        focusBackground = scheme.FocusBackground,
+        rating = scheme.Rating
+    )
+}
+
+/** What [SettingsTheme] switches to; null outside [NuvioTheme]. */
+private val LocalSettingsSkinColors = staticCompositionLocalOf<SkinColors?> { null }
+
 @Composable
 fun NuvioTheme(
     appTheme: AppTheme = AppTheme.WHITE,
@@ -62,57 +90,67 @@ fun NuvioTheme(
     amoledSurfacesMode: Boolean = false,
     settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
     customThemeColors: CustomThemeColors = CustomThemeColors.Default,
+    launcherSkin: AppSkin = AppSkin.CLASSIC,
+    settingsSkin: AppSkin = launcherSkin,
     content: @Composable () -> Unit
 ) {
-    val palette = androidx.compose.runtime.remember(appTheme, customThemeColors) {
-        ThemeColors.getColorPalette(appTheme, customThemeColors)
-    }
+    val palette = remember(appTheme, customThemeColors) { ThemeColors.getColorPalette(appTheme, customThemeColors) }
     val focusRingStyle = createFocusRingStyle(palette)
-    val colorScheme = NuvioColorScheme(
-        palette = palette,
-        amoledMode = amoledMode,
-        amoledSurfacesMode = amoledSurfacesMode
-    )
+    val launcherColors = remember(palette, amoledMode, amoledSurfacesMode, launcherSkin) {
+        SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(launcherSkin))
+    }
+    val settingsColors = remember(palette, amoledMode, amoledSurfacesMode, settingsSkin) {
+        SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(settingsSkin))
+    }
     val typography = buildNuvioTypography(getFontFamily(appFont))
     val textStyles = buildNuvioTextStyles(typography)
 
-    val materialColorScheme = darkColorScheme(
-        primary = colorScheme.Primary,
-        onPrimary = colorScheme.OnPrimary,
-        secondary = colorScheme.Secondary,
-        onSecondary = colorScheme.OnSecondary,
-        background = colorScheme.Background,
-        surface = colorScheme.Surface,
-        surfaceVariant = colorScheme.SurfaceVariant,
-        onBackground = colorScheme.TextPrimary,
-        onSurface = colorScheme.TextPrimary,
-        onSurfaceVariant = colorScheme.TextSecondary,
-        error = colorScheme.Error
-    )
-
-    val extendedColors = NuvioExtendedColors(
-        backgroundElevated = colorScheme.BackgroundElevated,
-        backgroundCard = colorScheme.BackgroundCard,
-        textSecondary = colorScheme.TextSecondary,
-        textTertiary = colorScheme.TextTertiary,
-        focusRing = colorScheme.FocusRing,
-        focusBackground = colorScheme.FocusBackground,
-        rating = colorScheme.Rating
-    )
-
     CompositionLocalProvider(
-        LocalNuvioColors provides colorScheme,
-        LocalNuvioExtendedColors provides extendedColors,
+        LocalSettingsSkinColors provides settingsColors,
         LocalNuvioTextStyles provides textStyles,
         LocalAppTheme provides appTheme,
         LocalThemePalette provides palette,
         LocalSettingsUiStyle provides settingsUiStyle,
         LocalNuvioFocusRingStyle provides focusRingStyle
     ) {
+        ProvideSkinColors(launcherColors, typography) {
+            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } // Finger taps reach TV buttons
+        }
+    }
+}
+
+/** Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md). */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+fun SettingsTheme(content: @Composable () -> Unit) {
+    val colors = LocalSettingsSkinColors.current
+    if (colors == null) content() else ProvideSkinColors(colors, MaterialTheme.typography, content)
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun ProvideSkinColors(colors: SkinColors, typography: androidx.tv.material3.Typography, content: @Composable () -> Unit) {
+    val scheme = colors.scheme
+    CompositionLocalProvider(
+        LocalNuvioColors provides scheme,
+        LocalNuvioExtendedColors provides colors.extended
+    ) {
         MaterialTheme(
-            colorScheme = materialColorScheme,
+            colorScheme = darkColorScheme(
+                primary = scheme.Primary,
+                onPrimary = scheme.OnPrimary,
+                secondary = scheme.Secondary,
+                onSecondary = scheme.OnSecondary,
+                background = scheme.Background,
+                surface = scheme.Surface,
+                surfaceVariant = scheme.SurfaceVariant,
+                onBackground = scheme.TextPrimary,
+                onSurface = scheme.TextPrimary,
+                onSurfaceVariant = scheme.TextSecondary,
+                error = scheme.Error
+            ),
             typography = typography,
-            content = { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } } // Finger taps reach TV buttons
+            content = content
         )
     }
 }
@@ -127,6 +165,12 @@ object NuvioTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalNuvioColors.current
+
+    /** The theme drawn here (Classic, Glass): for the shared pieces in SkinSurfaces.kt, not for screens. */
+    val skin: NuvioSkin
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalNuvioColors.current.skin
 
     val extendedColors: NuvioExtendedColors
         @Composable

@@ -1,11 +1,13 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.graphics.ColorSpace
@@ -493,12 +495,12 @@ internal fun HeroCarouselBackdrop(
     val context = LocalContext.current
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
-    val requestWidthPx = remember(configuration.screenWidthDp, density) {
-        with(density) { configuration.screenWidthDp.dp.roundToPx() }.coerceAtLeast(1)
-    }
-    val requestHeightPx = remember(configuration.screenHeightDp, density, fullPage) {
+    val lighterArt by PerformanceMode.active.collectAsState()
+    val screenWidthPx = with(density) { configuration.screenWidthDp.dp.roundToPx() }.coerceAtLeast(1)
+    val requestWidthPx = PerformanceMode.backdropPx(screenWidthPx, screenWidthPx, lighterArt)
+    val requestHeightPx = remember(configuration.screenHeightDp, density, fullPage, screenWidthPx, lighterArt) {
         val height = if (fullPage) configuration.screenHeightDp.dp else 400.dp
-        with(density) { height.roundToPx() }.coerceAtLeast(1)
+        PerformanceMode.backdropPx(with(density) { height.roundToPx() }, screenWidthPx, lighterArt).coerceAtLeast(1)
     }
     val backdropUrl = item.backdropUrl
     val backgroundModel = remember(context, backdropUrl, requestWidthPx, requestHeightPx, fullPage) {

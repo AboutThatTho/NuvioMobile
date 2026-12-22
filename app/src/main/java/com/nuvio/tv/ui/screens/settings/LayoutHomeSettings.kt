@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -75,7 +77,18 @@ internal fun LayoutHomeLayoutSection(
     }
 
     if (uiState.selectedLayout == HomeLayout.MODERN) {
-        // Full Hero Carousel switch hidden for the beta (HeroLandingViewModel.enabled is off): not ready yet.
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_hero_landing),
+            subtitle = stringResource(R.string.layout_hero_landing_sub),
+            checked = uiState.modernHeroLandingEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetModernHeroLandingEnabled(!uiState.modernHeroLandingEnabled)) }
+        )
+        if (uiState.modernHeroLandingEnabled) SettingsToggleRow(
+            title = stringResource(R.string.layout_hero_landing_centred_row),
+            subtitle = stringResource(R.string.layout_hero_landing_centred_row_sub),
+            checked = uiState.heroLandingCentredRowEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetHeroLandingCentredRowEnabled(!uiState.heroLandingCentredRowEnabled)) }
+        )
         SettingsToggleRow(
             title = stringResource(R.string.layout_fullscreen_hero_backdrop),
             subtitle = stringResource(R.string.layout_fullscreen_hero_backdrop_sub),
@@ -257,8 +270,6 @@ internal fun LayoutSidebarSection(
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
     }
-    // Where Discover goes, and whether the Calendar is in the menu, are set in
-    // Settings → Menu & Features (with the rest of the menu).
 }
 
 @Composable
@@ -285,8 +296,8 @@ private fun LayoutCard(
                 this.selected = isSelected
             },
         colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
+            containerColor = NuvioTheme.colors.Inset,
+            focusedContainerColor = skinFocusFill(NuvioTheme.colors.Inset)
         ),
         border = CardDefaults.border(
             border = if (isSelected) Border(
@@ -294,7 +305,7 @@ private fun LayoutCard(
                 shape = RoundedCornerShape(SettingsSecondaryCardRadius)
             ) else Border.None,
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(SettingsSecondaryCardRadius)
             )
         ),

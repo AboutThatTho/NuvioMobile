@@ -21,6 +21,8 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.sameShow
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.searchWord
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tmdbOf
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
 
 internal fun CalendarRepository.matchGuide() {
     guideWork.request()
@@ -98,10 +100,11 @@ fun CalendarRepository.savedChoice(e: CalendarEntry): Pair<String, String>? {
     val chans = liveRepo.channels.value
     fun name(key: String) = chans.firstOrNull { it.key == key }?.let { c -> c.name + (c.group.takeIf { g -> g.isNotBlank() }?.let { g -> " · $g" } ?: "") }
         ?: text(R.string.iptv_calendar_channel_gone)
-    showChannel(e.contentId)?.let { return text(R.string.iptv_calendar_saved_for_show, name(it), e.title) to showPickKey(e.contentId) }
-    val k = pickKey(e.network) ?: return null
+    showChannel(e.contentId)?.let { return text(R.string.iptv_calendar_using_channel_for, name(it), e.title) to showPickKey(e.contentId) }
+    val network = e.network ?: return null
+    val k = pickKey(network) ?: return null
     val v = channelPicks.value[k] ?: return null
-    return text(R.string.iptv_calendar_saved_for_network, name(v), e.network.orEmpty()) to k
+    return text(R.string.iptv_calendar_always_using_channel_for, name(v), network) to k
 }
 /** Every channel you've told the Calendar to use (Settings → Calendar → Saved Channels). */
 fun CalendarRepository.savedChannels(): List<SavedChannel> {

@@ -58,8 +58,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -72,7 +75,12 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.tryRequestFocus
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -100,6 +108,10 @@ object HomeTopBarFocus {
     internal var attached by mutableStateOf(false)
     /** Where Down from the bar goes when the layout's hero sits under it (set by [downFromHomeTopBar]). */
     internal var below by mutableStateOf<FocusRequester?>(null)
+
+    /** Down from the bar: the Live TV row if it was left open, the full-screen hero, or [below]. */
+    internal fun leaveDownward(): Boolean =
+        LiveTvHomeDrawer.focusIfOpen() || HeroLanding.focusHero() || below?.tryRequestFocus() == true
 }
 
 /**
@@ -157,8 +169,7 @@ fun HomeTopBarHeader(
         Dialog(onDismissRequest = { showInputPicker = false }) {
             Column(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xFF1E1E1E))
+                    .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl))
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -182,7 +193,7 @@ fun HomeTopBarHeader(
                             .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier),
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                         colors = ClickableSurfaceDefaults.colors(
-                            containerColor = Color.White.copy(alpha = 0.08f),
+                            containerColor = NuvioTheme.colors.BackgroundCard,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground
                         )
                     ) {
@@ -212,18 +223,11 @@ fun HomeTopBarHeader(
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
             .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)
-                val below = HomeTopBarFocus.below
-                if (below != null && event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
-                    runCatching { below.requestFocus() }.isSuccess
-                } else false
+                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward()
             }
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        // What Spotify (or any other app) is playing, like the stock home's Now playing card.
-        HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
-        if (LauncherClockVisibility.Spot.HOME_VPN_BADGE !in rememberHiddenClockSpots()) HomeVpnChip() // Settings › Clock & Weather
         // Downloads Button
         if (onDownloadsClick != null) {
             Surface(
@@ -233,14 +237,14 @@ fun HomeTopBarHeader(
                     .then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier),
                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                 colors = ClickableSurfaceDefaults.colors(
-                    containerColor = Color.Black.copy(alpha = 0.35f),
+                    containerColor = NuvioTheme.skin.overlayButton,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     pressedContainerColor = NuvioTheme.colors.FocusBackground
                 ),
                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                 border = ClickableSurfaceDefaults.border(
                     border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                    focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                    focusedBorder = Border(skinControlRing(2.dp))
                 )
             ) {
                 Box(
@@ -257,151 +261,196 @@ fun HomeTopBarHeader(
             }
         }
 
-        // TV Inputs Button
-        if (hasTvInputs) {
-            Surface(
-                onClick = {
-                    if (tvInputs.size == 1) {
-                        if (!launchPassthroughInput(context, tvInputs[0].id)) {
-                            Toast.makeText(context, R.string.profile_tv_inputs_unavailable, Toast.LENGTH_SHORT).show()
+        val hidden = rememberHiddenClockSpots()
+        val shown = rememberHomeTopBarOrder().filter { it.hiddenBy !in hidden }
+        // What ends the row: the clock, the weather, or the clock with the weather after it (ClockWithWeather below).
+        val ending = when {
+            shown.takeLast(2) == listOf(HomeTopBarItem.CLOCK, HomeTopBarItem.WEATHER) -> shown.takeLast(2)
+            shown.last() == HomeTopBarItem.CLOCK || shown.last() == HomeTopBarItem.WEATHER -> shown.takeLast(1)
+            else -> emptyList()
+        }
+        shown.dropLast(ending.size).forEach { item ->
+            androidx.compose.runtime.key(item) {
+                Box(Modifier.gapBeforeUnlessEmpty(BAR_GAP)) {
+                    when (item) {
+                        // What Spotify (or any other app) is playing, and your teams' score (HomeSportsCard).
+                        HomeTopBarItem.NOW_PLAYING -> HomeTopBarPlayingSlot()
+                        HomeTopBarItem.VPN -> HomeVpnChip()
+                        HomeTopBarItem.TV_INPUTS -> { // TV Inputs Button
+                            if (hasTvInputs) {
+                                Surface(
+                                    onClick = {
+                                        if (tvInputs.size == 1) {
+                                            if (!launchPassthroughInput(context, tvInputs[0].id)) {
+                                                Toast.makeText(context, R.string.profile_tv_inputs_unavailable, Toast.LENGTH_SHORT).show()
+                                            }
+                                        } else {
+                                            showInputPicker = true
+                                        }
+                                    },
+                                    modifier = Modifier.size(36.dp),
+                                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+                                    colors = ClickableSurfaceDefaults.colors(
+                                        containerColor = NuvioTheme.skin.overlayButton,
+                                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                                        pressedContainerColor = NuvioTheme.colors.FocusBackground
+                                    ),
+                                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                                    border = ClickableSurfaceDefaults.border(
+                                        border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
+                                        focusedBorder = Border(skinControlRing(2.dp))
+                                    )
+                                ) {
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Tv,
+                                            contentDescription = stringResource(R.string.profile_tv_inputs_label),
+                                            tint = Color.White,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+                            }
                         }
-                    } else {
-                        showInputPicker = true
+                        HomeTopBarItem.NOTIFICATIONS -> { // Notifications Button (switched off, the notifications live in the gear panel: Settings > Launcher)
+                            Surface(
+                                onClick = onNotificationsClick,
+                                modifier = Modifier
+                                    .height(36.dp)
+                                    .wrapContentWidth(),
+                                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+                                colors = ClickableSurfaceDefaults.colors(
+                                    containerColor = NuvioTheme.skin.overlayButton,
+                                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                                        pressedContainerColor = NuvioTheme.colors.FocusBackground
+                                ),
+                                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                                border = ClickableSurfaceDefaults.border(
+                                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
+                                    focusedBorder = Border(skinControlRing(2.dp))
+                                )
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .wrapContentWidth()
+                                        .fillMaxHeight()
+                                        .padding(horizontal = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Notifications,
+                                        contentDescription = stringResource(R.string.top_bar_notifications),
+                                        tint = Color.White,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    if (notificationCount > 0) {
+                                        Box(
+                                            modifier = Modifier
+                                                .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
+                                                .clip(CircleShape)
+                                                .background(NuvioTheme.colors.Secondary)
+                                                .padding(horizontal = 5.dp, vertical = 1.dp),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = if (notificationCount > 99) "99+" else notificationCount.toString(),
+                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = 11.sp,
+                                                    lineHeight = 11.sp
+                                                ),
+                                                color = NuvioTheme.colors.OnSecondary
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        HomeTopBarItem.SETTINGS -> { // Settings Button: the profile's picture, or a gear with only one profile. Opens the gear panel.
+                            val profile = LocalHomeProfile.current
+                            val settingsLabel = stringResource(R.string.top_bar_settings)
+                            val settingsShape = if (profile != null) CircleShape else RoundedCornerShape(10.dp)
+                            Surface(
+                                onClick = onSettingsClick,
+                                modifier = Modifier.size(36.dp).semantics { contentDescription = settingsLabel },
+                                shape = ClickableSurfaceDefaults.shape(settingsShape),
+                                colors = ClickableSurfaceDefaults.colors(
+                                    containerColor = NuvioTheme.skin.overlayButton,
+                                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                                        pressedContainerColor = NuvioTheme.colors.FocusBackground
+                                ),
+                                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                                border = ClickableSurfaceDefaults.border(
+                                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape = settingsShape),
+                                    focusedBorder = Border(skinControlRing(2.dp), shape = settingsShape)
+                                )
+                            ) {
+                                Box(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (profile != null) {
+                                        ProfileAvatarCircle(
+                                            name = profile.name,
+                                            colorHex = profile.colorHex,
+                                            size = 36.dp,
+                                            avatarImageUrl = profile.avatarImageUrl,
+                                            imageCrossfade = false
+                                        )
+                                    } else {
+                                        Icon(
+                                            imageVector = Icons.Default.Settings,
+                                            contentDescription = null,
+                                            tint = Color.White,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                    // With the bell hidden the notifications live in the gear panel: a dot says some are waiting there.
+                                    if (notificationCount > 0 && LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden) {
+                                        Box(
+                                            modifier = Modifier
+                                                .align(Alignment.TopEnd)
+                                                .padding(NuvioTheme.spacing.xs)
+                                                .size(NuvioTheme.spacing.sm)
+                                                .clip(CircleShape)
+                                                .background(NuvioTheme.colors.Secondary)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        HomeTopBarItem.CLOCK -> HomeTopBarClock()
+                        HomeTopBarItem.WEATHER -> HomeTopBarWeather()
                     }
-                },
-                modifier = Modifier.size(36.dp),
-                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                colors = ClickableSurfaceDefaults.colors(
-                    containerColor = Color.Black.copy(alpha = 0.35f),
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    pressedContainerColor = NuvioTheme.colors.FocusBackground
-                ),
-                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-                border = ClickableSurfaceDefaults.border(
-                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                    focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
-                )
-            ) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Tv,
-                        contentDescription = stringResource(R.string.profile_tv_inputs_label),
-                        tint = Color.White,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-        }
-
-        // Notifications Button (hidden when the notifications live in the gear panel: Settings > Launcher)
-        if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON !in rememberHiddenClockSpots()) Surface(
-            onClick = onNotificationsClick,
-            modifier = Modifier
-                .height(36.dp)
-                .wrapContentWidth(),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = Color.Black.copy(alpha = 0.35f),
-                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    pressedContainerColor = NuvioTheme.colors.FocusBackground
-            ),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-            border = ClickableSurfaceDefaults.border(
-                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
-            )
-        ) {
-            Row(
-                modifier = Modifier
-                    .wrapContentWidth()
-                    .fillMaxHeight()
-                    .padding(horizontal = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Notifications,
-                    contentDescription = stringResource(R.string.top_bar_notifications),
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp)
-                )
-                if (notificationCount > 0) {
-                    Box(
-                        modifier = Modifier
-                            .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
-                            .clip(CircleShape)
-                            .background(NuvioTheme.colors.Secondary)
-                            .padding(horizontal = 5.dp, vertical = 1.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = if (notificationCount > 99) "99+" else notificationCount.toString(),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp,
-                                lineHeight = 11.sp
-                            ),
-                            color = NuvioTheme.colors.OnSecondary
-                        )
-                    }
-                }
-            }
-        }
-
-        // Settings Button
-        Surface(
-            onClick = onSettingsClick,
-            modifier = Modifier.size(36.dp),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = Color.Black.copy(alpha = 0.35f),
-                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    pressedContainerColor = NuvioTheme.colors.FocusBackground
-            ),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-            border = ClickableSurfaceDefaults.border(
-                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
-            )
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Settings,
-                    contentDescription = stringResource(R.string.top_bar_settings),
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp)
-                )
-                // With the bell hidden the notifications live in the gear panel: a dot says some are waiting there.
-                if (notificationCount > 0 && LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(NuvioTheme.spacing.xs)
-                            .size(NuvioTheme.spacing.sm)
-                            .clip(CircleShape)
-                            .background(NuvioTheme.colors.Secondary)
-                    )
                 }
             }
         }
 
         // The time keeps its place as the row's last item; the weather hangs off its right into the bar's end padding
         // (up to WEATHER_OVERHANG), so it doesn't push the row left. Only a reading wider than that moves the row,
-        // and only by the extra. Both sit a little tighter to Settings (drawn shifted, so nothing else moves), which
-        // also keeps the weather further from the screen's edge.
-        val hidden = rememberHiddenClockSpots()
-        val showClock = LauncherClockVisibility.Spot.HOME_CLOCK !in hidden
-        val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in hidden
-        if (showClock || showWeather) ClockWithWeather(showClock, showWeather, Modifier.offset(x = -CLOCK_PULL))
+        // and only by the extra. Both sit a little tighter to what's before them (drawn shifted, so nothing else
+        // moves), which also keeps the weather further from the screen's edge.
+        if (ending.isNotEmpty()) ClockWithWeather(
+            showClock = HomeTopBarItem.CLOCK in ending,
+            showWeather = HomeTopBarItem.WEATHER in ending,
+            modifier = Modifier.padding(start = BAR_GAP).offset(x = -CLOCK_PULL)
+        )
         // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
-        if (showWeather || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
+        if (HomeTopBarItem.WEATHER in shown || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
     }
+}
+
+private val BAR_GAP = 14.dp
+
+/** The gap before an item in the bar; none for one that shows nothing now, so it leaves no hole wherever it is in the order. */
+private fun Modifier.gapBeforeUnlessEmpty(gap: androidx.compose.ui.unit.Dp): Modifier = layout { measurable, constraints ->
+    val item = measurable.measure(constraints)
+    val before = if (item.width == 0) 0 else gap.roundToPx()
+    layout(item.width + before, item.height) { item.placeRelative(before, 0) }
 }
 
 private val WEATHER_GAP = 8.dp

@@ -479,13 +479,12 @@
     <string name="settings_account">アカウント</string>
     <string name="settings_profiles">プロフィール</string>
     <string name="settings_layout">レイアウト</string>
-    <string name="settings_content_discovery">コンテンツ &amp; ディスカバー</string>
+    <string name="settings_content_discovery">コンテンツ &amp; アドオン</string>
     <string name="settings_content_discovery_subtitle">アドオン、プラグイン、カタログ、発見ソース</string>
     <string name="settings_content_discovery_addons_list_subtitle">アドオンのインストール、削除、並べ替え</string>
     <string name="settings_content_discovery_section_sources">ソース</string>
-    <string name="settings_content_discovery_section_home">ホーム</string>
     <string name="settings_content_discovery_plugins_subtitle">リポジトリとストリームプロバイダーを管理</string>
-    <string name="settings_integration">連携</string>
+    <string name="settings_integration">連携 &amp; トラッキング</string>
     <string name="settings_playback">再生</string>
     <string name="settings_tracking_title">トラッキング</string>
     <string name="settings_tracking_description">トラッキングプロバイダーを接続し、ライブラリと視聴を続けるに使用するプロバイダーを選択します。</string>
@@ -657,14 +656,12 @@
     <string name="advanced_remember_last_profile_subtitle">起動時に最後に選択したプロフィールを記憶</string>
     <string name="confirm_exit_toast">もう一度戻るを押して終了</string>
     <string name="settings_debug">デバッグ</string>
-    <string name="settings_account_section_subtitle">アカウントと同期の状態</string>
     <string name="account_stat_addons">アドオン</string>
     <string name="account_stat_plugins">プラグイン</string>
     <string name="account_stat_library">ライブラリ</string>
     <string name="account_stat_progress">進行状況</string>
     <string name="account_stat_watched">視聴済み</string>
     <string name="settings_integrations_section">連携</string>
-    <string name="settings_integrations_section_subtitle">利用可能な統合を管理する</string>
     <string name="settings_tmdb_subtitle">メタデータ補完の設定</string>
     <string name="settings_mdblist_subtitle">外部評価プロバイダー</string>
     <string name="settings_animeskip_subtitle">アニメのイントロ/アウトロスキップのタイムスタンプ</string>
@@ -1061,7 +1058,6 @@
     <string name="layout_section_content">ホームコンテンツ</string>
     <string name="layout_section_content_desc">ホームと検索に表示するものを制御</string>
     <string name="layout_section_sidebar">サイドバー &amp; ナビゲーション</string>
-    <string name="layout_section_sidebar_desc">サイドバーのスタイルとディスカバーの場所。</string>
     <string name="layout_section_card_depth_desc">画像カードのエッジライトと光沢。</string>
     <string name="layout_section_custom_poster_desc">外部ポスターサービスからアートワークを使用。</string>
     <string name="layout_collapse_sidebar">サイドバーを折りたたむ</string>
@@ -1602,8 +1598,6 @@
     <string name="debug_generate_library_button">生成</string>
     <string name="debug_generating_library">生成中\u2026</string>
 
-    <string name="profile_title">プロフィール</string>
-    <string name="profile_subtitle">このアカウントのユーザープロフィールを管理</string>
     <string name="profile_manage_button">プロフィールを管理</string>
     <string name="profile_manage_title">プロフィールを管理</string>
     <string name="profile_manage_subtitle">編集、切り替え、または新規作成するプロフィールを選択</string>
@@ -2373,18 +2367,6 @@
     <string name="ratings_season_summary">シーズン%1$d - %2$dエピソード</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">ディスカバー</string>
-    <string name="discover_load_more">さらに読み込む</string>
-    <string name="discover_loading">読み込み中...</string>
-    <string name="discover_filter_type">タイプ</string>
-    <string name="discover_filter_catalog">カタログ</string>
-    <string name="discover_filter_genre">ジャンル</string>
-    <string name="discover_select_catalog">選択</string>
-    <string name="discover_genre_default">デフォルト</string>
-    <string name="discover_empty_no_catalog_title">カタログを選択</string>
-    <string name="discover_empty_no_catalog_subtitle">ディスカバーカタログを選択して閲覧</string>
-    <string name="discover_empty_no_content_title">コンテンツが見つかりません</string>
-    <string name="discover_empty_no_content_subtitle">別のジャンルやカタログを試してください</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2440,8 +2422,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">ディスカバーは無効です</string>
-    <string name="discover_disabled_subtitle">レイアウト設定でディスカバーを有効にしてください</string>
 
     <!-- Library -->
 
@@ -3335,25 +3315,10 @@
     <string name="usenet_fallback_description">Usenet のストリームが失敗した場合、設定した試行回数の上限まで次の Usenet ソースを試します。トレントやその他のストリームには自動で切り替わりません。</string>
 
     <string name="random_episode_title">シャッフル</string>
-    <string name="layout_random_episode_sub">任意のシリーズからエピソードをシャッフルします。オフにするとシャッフルが一時停止します。</string>
-    <string name="random_episode_unwatched">未視聴エピソード</string>
-    <string name="random_episode_include_watched">すべてのエピソード</string>
-    <string name="random_episode_empty_subtitle">シャッフルできるエピソードがありません。</string>
-    <string name="random_episode_caught_up">すべてのエピソードを視聴済みです。もう一度見るにはすべてのエピソードを選択してください。</string>
-    <string name="random_episode_loading">エピソードを読み込み中…</string>
-    <string name="shuffle_starting">シャッフルを開始中…</string>
-    <string name="shuffle_choose_episodes">シャッフルするエピソードを選択してください。</string>
-    <string name="shuffle_preview_title">あなたのエピソード</string>
-    <string name="shuffle_play_episode">エピソードを再生</string>
-    <string name="shuffle_again">もう一度シャッフル</string>
-    <string name="shuffle_only_episode">これは選択範囲の唯一のエピソードです。</string>
-    <string name="shuffle_artwork_hidden">ネタバレを避けるためアートワークを非表示</string>
     <string name="shuffle_stop">シャッフルを停止</string>
     <string name="shuffle_enabled_all">シャッフルオン · すべてのエピソード</string>
     <string name="shuffle_enabled_unwatched">シャッフルオン · 未視聴エピソード</string>
     <string name="shuffle_disabled">シャッフルオフ</string>
-    <string name="shuffle_save_failed">シャッフルを更新できませんでした。もう一度お試しください。</string>
-    <string name="shuffle_change_selection">エピソードを選択</string>
     <string name="shuffle_badge">エピソードシャッフル有効</string>
 
     <!-- Subtitle AutoSync -->
@@ -3397,6 +3362,8 @@
     <string name="player_subtitles_turned_off">字幕オフ</string>
     <string name="stream_resume_from_time">%1$s から再開</string>
     <string name="stream_resume_from_percent">%1$d%% から再開</string>
+    <string name="settings_home_screen_rows">ホーム画面の行</string>
+    <string name="settings_home_screen_rows_subtitle">ホーム画面の行の並び順を選択します</string>
     <string name="player_disc_titles">ディスクのタイトル</string>
     <string name="player_disc_title_feature">本編 · %1$d分</string>
     <string name="player_disc_title_extra">特典 · %1$d分</string>
@@ -3409,8 +3376,6 @@
     <string name="appearance_app_icon_launcher_colour">"「LAUNCHER」をアイコンの色に合わせる"</string>
     <string name="appearance_app_icon_launcher_colour_on">"オン: 起動アニメーションの「LAUNCHER」の文字がアイコンの色になります"</string>
     <string name="appearance_app_icon_launcher_colour_off">"オフ: 起動アニメーションの「LAUNCHER」の文字は白です"</string>
-    <string name="settings_home_screen_rows">"ホーム画面の行"</string>
-    <string name="settings_home_screen_rows_subtitle">"ホーム画面の行の順番を選びます"</string>
     <string name="search_placeholder_live">"チャンネルや番組を検索"</string>
     <string name="search_placeholder_on_demand">"On Demand を検索"</string>
     <string name="search_placeholder_live_on_demand">"チャンネル、番組、On Demand を検索"</string>
@@ -3473,4 +3438,5 @@
     <string name="setup_adb_wireless">ワイヤレスデバッグ（Android 11以降）</string>
     <string name="setup_adb_network">ネットワークデバッグ（古いテレビ、多くのFire TV）</string>
     <string name="live_tv_list_channels_desc">ホームの列、コレクションのフォルダー、ライブラリのリストから作るチャンネル。ライブTVのように作品を次々と再生します</string>
+    <string name="discover_loading">読み込み中...</string>
 </resources>

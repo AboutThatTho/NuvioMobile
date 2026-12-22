@@ -1,9 +1,14 @@
 package com.nuvio.tv.ui.screens.collection
 
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.home.HomePreviewSurface
+import com.nuvio.tv.livetv.home.rememberHomePreview
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -105,6 +110,48 @@ fun FolderDetailScreen(
     onBack: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val preview = rememberHomePreview()?.takeIf { it.active }
+    val home = uiState.followLayoutHomeState
+    val followsHome = uiState.viewMode == FolderViewMode.FOLLOW_LAYOUT
+    val modernHero = followsHome && uiState.homeLayout == HomeLayout.MODERN &&
+        uiState.folder != null && !uiState.isLoading && home != null &&
+        !(home.isLoading && home.catalogRows.isEmpty()) && home.modernHomePresentation.rows.list.isNotEmpty()
+    // Modern folders use Home's existing hero. Other layouts reserve the end of
+    // the heading, including while the folder's catalogs are still loading.
+    val classic = followsHome && uiState.homeLayout == HomeLayout.CLASSIC
+    Box(Modifier.fillMaxSize().onPreviewKeyEvent { event ->
+        if (preview == null || event.key != Key.MediaStop) return@onPreviewKeyEvent false
+        if (event.type == KeyEventType.KeyDown) preview.stop()
+        true
+    }) {
+        Box(Modifier.fillMaxSize().padding(top = if (preview != null && classic) PreviewHeight else 0.dp)) {
+            FolderDetailContent(viewModel, uiState, onNavigateToDetail, onBack)
+        }
+        if (preview != null && !modernHero) {
+            HomePreviewSurface(
+                preview,
+                Modifier.align(Alignment.TopEnd)
+                    .padding(end = NuvioTheme.spacing.xxxl, top = if (followsHome) 0.dp else NuvioTheme.spacing.xl)
+                    .height(PreviewHeight).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
+            )
+        }
+    }
+}
+
+private val PreviewHeight = 90.dp
+
+@Composable
+private fun Modifier.reservePreview(): Modifier =
+    if (rememberHomePreview()?.active == true) padding(end = PreviewHeight * (16f / 9f) + 12.dp).heightIn(min = PreviewHeight) else this
+
+@OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
+@Composable
+private fun FolderDetailContent(
+    viewModel: FolderDetailViewModel,
+    uiState: FolderDetailUiState,
+    onNavigateToDetail: (String, String, String) -> Unit,
+    onBack: () -> Unit
+) {
     val rowsFocusState by viewModel.rowsFocusState.collectAsStateWithLifecycle()
     val followLayoutFocusState by viewModel.followLayoutFocusState.collectAsStateWithLifecycle()
     val tabFocusStates by viewModel.tabFocusStates.collectAsStateWithLifecycle()
@@ -199,6 +246,15 @@ fun FolderDetailScreen(
         ) {
             when (uiState.viewMode) {
                 FolderViewMode.TABBED_GRID -> TabbedGridContent(
+                    scoutAction = viewModel.scoutSliceSaved?.let { saved ->
+                        {
+                            val isSaved by saved.collectAsStateWithLifecycle(false)
+                            com.nuvio.tv.ui.scout.ScoutPageButton(
+                                label = stringResource(if (isSaved) R.string.scout_saved_row else R.string.scout_save_row),
+                                onClick = viewModel::toggleScoutSlice
+                            )
+                        }
+                    },
                     uiState = uiState,
                     folder = folder,
                     tabFocusState = tabFocusStates[uiState.selectedTabIndex] ?: FolderDetailGridFocusState(),
@@ -268,6 +324,7 @@ private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .reservePreview()
             .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
@@ -320,7 +377,8 @@ private fun TabbedGridContent(
     onSaveFocusState: (Int, Int, String?) -> Unit,
     onLoadMore: () -> Unit = {},
     isItemWatched: (MetaPreview) -> Boolean = { false },
-    onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> }
+    onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
+    scoutAction: (@Composable () -> Unit)? = null
 ) {
     val tabFocusRequesters = remember(uiState.tabs.size) { uiState.tabs.indices.map { FocusRequester() } }
     var gridHasFocus by remember { mutableStateOf(false) }
@@ -334,6 +392,7 @@ private fun TabbedGridContent(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .reservePreview()
             .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -371,6 +430,7 @@ private fun TabbedGridContent(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.spokenHeading().widthIn(max = 300.dp)
         )
+        scoutAction?.invoke()
 
         if (uiState.tabs.size > 1) {
             TabRow(
@@ -684,6 +744,8 @@ private fun RowsContent(
     val rowFocusedItemIndex = remember { mutableMapOf<String, Int>() }
     val focusedItemByRow = remember { mutableStateMapOf<String, Int>() }
     val currentFocusedRowKey = remember { mutableStateOf(focusState.focusedRowKey) }
+    // A lazy row can be recreated while scrolling. Only restore focus on entry to the collection.
+    var entryFocusPending by remember { mutableStateOf(true) }
     val folderScope = rememberCoroutineScope()
 
     // Improved Back: scroll to first item in row before exiting collection
@@ -775,6 +837,16 @@ private fun RowsContent(
         modifier = Modifier
             .fillMaxSize()
             .focusRestorer()
+            .onPreviewKeyEvent { event ->
+                // A slow source may still be loading when the user starts browsing.
+                if (entryFocusPending && event.type == KeyEventType.KeyDown) {
+                    when (event.key) {
+                        Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight ->
+                            entryFocusPending = false
+                    }
+                }
+                false
+            }
             .dpadVerticalFastScroll(
                 scrollableState = columnListState,
                 resolveVerticalLanding = { sign ->
@@ -897,6 +969,13 @@ private fun RowsContent(
                             )
                         }
                         val rowFocusRequester = rowFocusRequesters.getOrPut(rowKey) { FocusRequester() }
+                        val entryIndex = when {
+                            !entryFocusPending -> -1
+                            focusState.hasSavedFocus && focusState.focusedRowKey == rowKey ->
+                                focusState.focusedItemIndex
+                            !focusState.hasSavedFocus && index == 0 -> 0
+                            else -> -1
+                        }
                         CatalogRowSection(
                             catalogRow = catalogRow,
                             onItemClick = onNavigateToDetail,
@@ -926,15 +1005,12 @@ private fun RowsContent(
                             rowFocusRequester = rowFocusRequester,
                             entryFocusRequester = rowEntryFocusRequesters.getOrPut(rowKey) { FocusRequester() },
                             enableRowFocusRestorer = true,
-                            focusedItemIndex = when {
-                                focusState.hasSavedFocus && focusState.focusedRowKey == rowKey ->
-                                    focusState.focusedItemIndex
-                                !focusState.hasSavedFocus && index == 0 -> 0
-                                else -> -1
-                            },
+                            focusedItemIndex = entryIndex,
                             restorerFocusedIndex = rowFocusedItemIndex[rowKey]
                                 ?: if (focusState.hasSavedFocus && focusState.focusedRowKey == rowKey) focusState.focusedItemIndex else -1,
                             onItemFocused = { itemIndex ->
+                                // Android can briefly focus the first poster before the saved one.
+                                if (itemIndex == entryIndex) entryFocusPending = false
                                 currentFocusedRowKey.value = rowKey
                                 rowFocusedItemIndex[rowKey] = itemIndex
                             }
@@ -1041,7 +1117,7 @@ private fun FollowLayoutContent(
                     posterCardStyle = classicPosterCardStyle,
                     focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
                     focusedPosterBackdropExpandDelaySeconds = homeState.focusedPosterBackdropExpandDelaySeconds,
-                    focusedPosterBackdropTrailerEnabled = homeState.focusedPosterBackdropTrailerEnabled,
+                    focusedPosterBackdropTrailerEnabled = homeState.focusedPosterBackdropTrailerEnabled && rememberHomePreview()?.active != true,
                     focusedPosterBackdropTrailerMuted = homeState.focusedPosterBackdropTrailerMuted,
                     trailerPreviewUrls = trailerPreviewUrls,
                     trailerPreviewAudioUrls = trailerPreviewAudioUrls

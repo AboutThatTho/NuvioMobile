@@ -99,7 +99,7 @@ class GuideColorsTest {
         assertNotEquals(original, black)
         assertEquals(GuideColors.BLACK_BACKDROP, black)
         assertEquals(original, GuideColors.backdrop("onyx", off))
-        assertFalse(black in GuideBackdrops.all)
+        assertFalse(GuideBackdrops.all.any { it.first == black })
         assertEquals(GuideColors.BLACK_BACKDROP, GuideBackdrops.normalize(GuideColors.BLACK_BACKDROP))
     }
 
@@ -110,7 +110,7 @@ class GuideColorsTest {
             assertEquals(themed, GuideColors.backdrop(saved, backgroundOnly))
             assertEquals(themed, GuideColors.backdrop(saved, both))
             assertNotEquals(GuideColors.BLACK_BACKDROP, themed)
-            assertFalse(themed in GuideBackdrops.all)
+            assertFalse(GuideBackdrops.all.any { it.first == themed })
         }
     }
 

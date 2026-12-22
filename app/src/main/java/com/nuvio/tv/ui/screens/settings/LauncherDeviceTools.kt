@@ -50,7 +50,7 @@ private val STOCK_TOOLS = listOf(
 )
 
 /**
- * Settings → Launcher → Troubleshooting: the launcher tools that were on the phone page's More options (check Home,
+ * Settings → Launcher → Advanced Launcher Options: the launcher tools that were on the phone page's More options (check Home,
  * go back to the TV's own launcher, and on Google TV and the Shield turn that launcher off, remove it or turn it back
  * on), run on this TV through its own debugging connection ([setup]). They need the phone setup to have paired once.
  */

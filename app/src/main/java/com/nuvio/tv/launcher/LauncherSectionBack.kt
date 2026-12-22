@@ -10,7 +10,9 @@ import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.ui.navigation.Screen
 
 /** The menu pages that have no Back handling of their own, so Back used to fall through to Home. */
-private val MENU_ON_BACK = setOf(Screen.Search.route, Screen.Library.route, Screen.Discover.route, Screen.Apps.route)
+private val MENU_ON_BACK = setOf(
+    Screen.Search.route, Screen.Library.route, Screen.Discover.route, Screen.Apps.route
+)
 
 /**
  * Back on Search, Library, Discover and Apps opens the side menu, as it already does on Live TV, On Demand, Sports,

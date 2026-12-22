@@ -161,4 +161,10 @@
     <string name="home_rows_pick_nutube_news_hint">"Os últimos vídeos de notícias e coberturas em direto. OK reproduz um"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: Desporto"</string>
     <string name="home_rows_pick_nutube_sports_hint">"Resumos desportivos e jogos em direto. OK reproduz um"</string>
+    <string name="home_rows_add_hint">Escolha o que a linha mostra.</string>
+    <string name="home_rows_pick_sports_all_detail">Jogos a passar agora que têm um canal, depois jogos prestes a começar. Quando nada está a passar, os próximos jogos. Os mesmos cartões da página Sports.</string>
+    <string name="home_rows_vod_continue_hint">Os filmes e episódios do seu fornecedor que começou e ainda não terminou, vistos por último primeiro. OK retoma onde ficou</string>
+    <string name="home_rows_limit_all">\"Tudo\"</string>
+    <string name="home_rows_sports_live_title">Em direto agora em Desporto</string>
+    <string name="home_rows_started_at">Começou %1$s</string>
 </resources>

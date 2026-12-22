@@ -1,6 +1,6 @@
 # Index: start here to find code
 
-`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), OneTube and Music from Nuvio One (hard fork: all of it is ours now).
+`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), OneTube from Nuvio One (hard fork: all of it is ours now).
 Every launcher file with its declarations: `docs/MAP.md` (generated). Gotchas and open notes: `LAUNCHER_RULES.md`.
 Read these before grepping; grep only inside the package they point to.
 
@@ -14,25 +14,33 @@ Read these before grepping; grep only inside the package they point to.
 | Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` (stages; order set in `MainActivity` via `LauncherSetupGate`: sign-in first); QR first screen `PhoneSetupWelcome.kt` (phone signs in first: `SetupPhoneSignIn.kt`), its `PreflightChecklist.kt`; TV-step fallback `SetupComputerSteps.kt`; end `SetupSuggestions.kt`, then `SetupFinish.kt` (optimize now or at standby: `core/launcher/LauncherIdleCompile.kt`); launcher tools in Settings `settings/LauncherDeviceTools.kt` |
 | Apps row, tiles, icon packs, backdrop | `ui/screens/home/ModernAppsRow.kt`, `AppsRowBackdrop.kt`; `core/apps/*`; `ui/components/InstalledAppCard*` |
 | Apps page | `ui/screens/apps/AppsScreen.kt` |
-| Top bar clock, weather, gear panel and its notifications | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `HomeNotifications.kt` (the panel's Notifications section); clock and weather on/off `LauncherClockVisibility.kt`, in Settings `settings/LauncherClockWeatherSettings.kt`; wiring `LauncherHomeOverlays.kt` |
+| Top bar clock, weather, gear panel and its notifications | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `HomeNotifications.kt` (the panel's Notifications section); the order of its items and the profile picture on the settings button `HomeTopBarOrder.kt`; the panel's tiles, moved and hidden `HomeQuickTiles.kt`; clock and weather on/off `LauncherClockVisibility.kt`, in Settings `settings/LauncherClockWeatherSettings.kt`; wiring `LauncherHomeOverlays.kt` |
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
 | Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` |
 | Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainSidebarLegacy.kt` (`LegacySidebarButton`), `MainSidebarModern.kt`, `MainSidebarParts.kt`, `ModernSidebarBlurPanel.kt` |
 | Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
 | Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt`; Continue Watching and Next Up: `HomeViewModelContinueWatching.kt`, `HomeViewModelCw*.kt` (Pipeline, Enrichment, Meta), `HomeViewModelNextUp*.kt` |
-| Live TV on Home | `livetv/home/*` (`LiveTvHomeRow.kt`, `LiveTvHomeReveal`) |
+| Discover (named Scout in the code: picks, Channels (mixes in the code), Ask) | picks `core/scout/ScoutEngine.kt`, `ScoutPicksLogic.kt`, Home rows `ScoutCatalogProvider.kt` (via `core/catalog/BuiltInCatalogs.kt`); Ask `core/scout/ask/*`; stored choices `data/local/ScoutStore.kt`, `ScoutMixStore.kt`; pages `ui/screens/scout/*`, rating `ui/scout/*`, settings `ui/screens/settings/ScoutSettingsContent.kt`, routes `ui/navigation/ScoutNavGraph.kt` |
+| Live TV on Home | `livetv/home/*`; the row above Continue Watching: `LiveTvHomeDrawer.kt` (open/closed and every key in or out), `LiveTvHomeRow.kt` (its cards) |
 | Live TV guide / player | `livetv/ui/LiveTvGuideScreen.kt` (+ `LiveTvGuide*.kt` parts), `livetv/ui/LiveTvPlayerScreen.kt` (dialogs in `LiveTvPlayerScreenDialogs.kt`, frame-rate matching in `LiveTvPlayerFrameRate.kt`), `livetv/player/*`; playlists/EPG `livetv/data/*` |
 | Movie/series player | `ui/screens/player/PlayerScreen.kt` (+ `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs`), `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt` (+ `PlayerSettingsDataStore<Topic>`, `PlayerSettingsTypes`), `ui/screens/settings/Playback*Settings.kt` |
 | Subtitles | `ui/screens/player/Subtitle*.kt`, `PlayerLibassCompat.kt`; style `ui/screens/settings/SubtitleAppearanceEditor.kt` |
 | Audio sync (speech engine download) | `ui/screens/player/audiosync/`, `.../asr/AsrModel.kt`; `launcher/SherpaRuntime.kt` |
+| Picture-in-picture window (nuTube, Live TV, cameras) | `launcher/PipWindow.kt` (state, Hold Back, moving), `launcher/PipWindowHost.kt` (window, menu, size setting); sources `youtube/OneTubeBackground.kt`, `livetv/ui/LiveTvPip.kt` |
+| Cameras (quick settings) | `cameras/`: `CamerasPanel.kt` (the page and its dialogs), `CameraView.kt` (full screen and the window's picture), `CameraPlayer.kt`, `OnvifCameras.kt` (finding them), `HomeAssistantCameras.kt`, `CameraPhoneServer.kt` + `assets/cameras/phone.html` |
+| Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
+| Shuffle button on a show's page | `data/local/EpisodeShuffleStore.kt` (in memory: until the TV goes to sleep or the app closes), `ui/screens/detail/DetailEpisodeShuffle.kt`, `ui/screens/home/HomeEpisodeShuffle.kt` |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |
 | Phone layout (portrait phone only; the TV never sees it) | `mobile/` (`MobileMode.scaffoldShown`, its `README.md` lists the hooks); touch-worded hints `mobile/MobileTouchHints.kt`; phone guide `livetv/ui/LiveTvGuidePhone.kt` |
+| Redesigned pages (Live TV, Sports, On Demand, Recordings, Downloads, Calendar) | `livetv/mui/Mui*.kt`, `livetv/record/MuiRecordings.kt`, `livetv/ondemand/Mui*.kt`, `livetv/calendar/MuiCalendar.kt`; shared pieces `MuiKit.kt`, `MuiTheme.kt`; every menu and pop-up on them `MuiNuvioMenus.kt` |
+| Themes (Classic, Glass): what one changes, adding one | `docs/THEMES.md`; `ui/theme/NuvioSkin.kt`, `ui/components/SkinSurfaces.kt`; every themed place `docs/THEME_SURFACES.md` (generated) |
 | UI rules: theme, menus, dialogs, focus | `docs/THEME.md`; menus `ui/components/NuvioMenu.kt` (`NuvioMenuDialog`, `NuvioMenuRow`), dialogs `ui/components/NuvioDialog.kt` |
 | Colours of our screens | `ui/theme` (Nuvio's); named sets `livetv/sports/SportsDesign.kt` (`SportsLook`), `GuideColors` and backdrops in `livetv/ui/LiveTvComponents.kt`, `youtube/OneTubeColors.kt` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
 | Ship to Brock (Brock's newest version branch + his dev + your work branch, Claude only on conflict/failure, quick check, PR) | `.github/workflows/launcher-ship.yml`; `scripts/launcher_send_pr.sh`; quick check `scripts/launcher_quick_check.sh`, `launcher-quick-check.yml` |
+| Performance Mode, small boxes (2 GB or less), slow-frame check | `core/performance/PerformanceMode.kt` (`active`, `smallBox`, `unlessPerformanceMode`); setting `ui/screens/settings/PerformanceModeRow.kt`; short Home rows `ui/screens/home/HomeShortRows.kt`; picture decoding eased while scrolling `core/image/ScrollAwareDecodeLock.kt`; what it changes: `docs/PERFORMANCE.md` |
 | Startup speed of our code (install-time compile list) | `app/src/main/baselineProfiles/launcher-baseline-prof.txt` (the generated profiles leave the launcher out) |
 | Work paused while another app is in front | `core/launcher/LauncherInFront.kt` (hooked into Live TV's `BackgroundWork.awaitIdle`) |
 
@@ -50,7 +58,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `livetv/ui/LiveTvViewModel` | BackupNames, Backups, BuildUi, Catchup, Channels, Controls, Details, Editing, Guide, Recording, RecordingPlayback, Zap |
 | `livetv/ui/LiveTvGuideScreen` | `LiveTvGuide`: Dialogs, EpgPanel, Grid, Groups, LogoPanel, Scale |
 | `livetv/ui/LiveTvPlayerScreen` | `LiveTvPlayerScreenDialogs`, `LiveTvPlayerFrameRate` |
-| `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Listener (the player listener), Recording, Recovery, Shift, Stall, Tracks, Tune |
+| `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Listener (the player listener), Pane (from Multiview), Quality, Recording, Recovery, Shift, Stall, Tracks, Tune |
 | `livetv/ondemand/OnDemandViewModel` | Browse, HomeActions, HomeCache, HomePaging, HomeRows, Match, Tidy |
 | `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries, Links (title keys, remembered copies) |
 | `livetv/ondemand/OnDemandRepository` | Lookup (a title's provider copies); title matching `VodTitleKeys.kt`, Continue Watching `OnDemandResume.kt` |
@@ -81,7 +89,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/stream/StreamScreenViewModel` | `StreamScreen`: Badges, External, Filter, Playback, Resolve, SourceChips |
 | `ui/screens/collection/FolderDetailViewModel` | Load, Layout, Paging, FocusState, Sources, Preview |
 | `ui/screens/library/LibraryScreen` | `Library`: Cloud, Selectors |
-| `ui/screens/search/SearchScreen` | `Search`: Recent, InputField |
+| `ui/screens/search/SearchScreen` | `Search`: Recent, InputField, AppRows (nuTube and Music) |
 | `ui/screens/addon/AddonManagerScreen` | `AddonManager`: EntryCards, Dialogs, Cards |
 | `ui/screens/plugin/PluginScreen` | `Plugin`: Cards, Dialogs, Repos |
 | `ui/screens/profile/ProfileSelectionScreen` | `ProfileSelection`: Grid, Editor, Pin |
@@ -119,6 +127,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `core/server/` | Local web pages for phone config (addons, posters, debrid formatter) |
 | `core/auth/`, `core/profile/` | Supabase account, profiles |
 | `core/di/` | Hilt modules |
+| `core/scout/` **(L)** | Discover (Scout) from Nuvio Arc: taste, picks, Mixes, `ask/` (AI questions), `sync/` (ratings to and from trackers); `core/ratinglimit/` is its age limit for Family Night |
 | other `core/*` | network, image loading, diagnostics, deeplinks, party (watch together), tmdb, streams badges, VPN |
 | `data/local/` | DataStores (all settings: `PlayerSettingsDataStore`, `LayoutPreferenceDataStore`, `ThemeDataStore`, ...) |
 | `data/repository/`, `data/remote/`, `data/mapper/` | Addon/catalog/meta/stream repositories, APIs, DTO mapping |
@@ -126,7 +135,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `domain/` | Models and repository interfaces |
 | `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
-| `music/` | Music section (Spotify, Emby, local, downloads) |
+| `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's, as it came; `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
 | `youtube/` | OneTube: screen, player, captions, chat; colours `OneTubeColors` |
 | `updater/` + `src/full/.../updater/` | In-app updater; `ui/LauncherUpdateBanner.kt` **(L)** |
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |

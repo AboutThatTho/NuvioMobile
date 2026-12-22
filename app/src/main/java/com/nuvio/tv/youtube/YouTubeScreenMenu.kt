@@ -33,6 +33,7 @@ internal fun YouTubeItemMenuDialog(
     onNotInterested: () -> Unit,
     onBlockChannel: () -> Unit,
     onRemoveFromPlaylist: () -> Unit,
+    onDownload: () -> Unit,
     /** On Home: the card's row, which the menu can hide (NuTubePins.kt). */
     rowTitle: String? = null,
     onHideRow: () -> Unit = {}
@@ -155,6 +156,7 @@ internal fun YouTubeItemMenuDialog(
                         value = if (!hasChannel && menu.loadingChannel) waiting else null
                     )
                 }
+                if (isVideo && !menu.item.isLive) NuvioMenuRow(stringResource(R.string.nutube_download), onClick = onDownload)
                 if (isVideo && menu.playlistId != null && menu.signedIn) {
                     NuvioMenuRow(stringResource(R.string.onetube_remove_from_this_playlist), onClick = onRemoveFromPlaylist, enabled = !menu.busy)
                 }

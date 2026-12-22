@@ -482,10 +482,10 @@
     <string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Izgled</string>
-    <string name="settings_content_discovery">Sadržaj i otkrivanje</string>
+    <string name="settings_content_discovery">Sadržaj &amp; Dodaci</string>
     <string name="settings_content_discovery_subtitle">Dodaci, pluginovi, katalozi i izvori za otkrivanje</string>
     <string name="settings_content_discovery_plugins_subtitle">Upravljaj repozitorijima i pružateljima streamova</string>
-    <string name="settings_integration">Integracije</string>
+    <string name="settings_integration">Integracije &amp; Praćenje</string>
     <string name="settings_playback">Reprodukcija</string>
     <string name="settings_tracking_title">Praćenje</string>
     <string name="settings_tracking_description">Poveži usluge praćenja i odaberi koja pokreće tvoju biblioteku i Nastavi gledati.</string>
@@ -656,14 +656,12 @@
     <string name="advanced_remember_last_profile_subtitle">Zapamti zadnji odabrani profil pri pokretanju</string>
     <string name="confirm_exit_toast">Ponovno pritisni natrag za izlaz</string>
     <string name="settings_debug">Otklanjanje grešaka</string>
-    <string name="settings_account_section_subtitle">Račun i status sinkronizacije</string>
     <string name="account_stat_addons">dodaci</string>
     <string name="account_stat_plugins">pluginovi</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">napredak</string>
     <string name="account_stat_watched">pogledano</string>
     <string name="settings_integrations_section">Integracije</string>
-    <string name="settings_integrations_section_subtitle">Upravljaj dostupnim integracijama</string>
     <string name="settings_tmdb_subtitle">Kontrole obogaćivanja metapodataka</string>
     <string name="settings_mdblist_subtitle">Vanjski pružatelji ocjena</string>
     <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje uvoda/odjave animea</string>
@@ -1045,7 +1043,6 @@
     <string name="layout_section_content">Sadržaj početnog zaslona</string>
     <string name="layout_section_content_desc">Odredi što se prikazuje na početnom zaslonu i u pretraživanju.</string>
     <string name="layout_section_sidebar">Bočna traka i navigacija</string>
-    <string name="layout_section_sidebar_desc">Stil bočne trake i gdje se prikazuje Otkrij.</string>
     <string name="layout_section_card_depth_desc">Svjetlost ruba i sjaj na karticama sa slikama.</string>
     <string name="layout_section_custom_poster_desc">Koristi grafike iz vanjske usluge za postere.</string>
     <string name="layout_collapse_sidebar">Sažmi bočnu traku</string>
@@ -1578,8 +1575,6 @@
     <string name="debug_generate_library_button">Generiraj</string>
     <string name="debug_generating_library">Generiranje\u2026</string>
 
-    <string name="profile_title">Profili</string>
-    <string name="profile_subtitle">Upravljaj korisničkim profilima za ovaj račun</string>
     <string name="profile_manage_button">Upravljaj profilima</string>
     <string name="profile_manage_title">Upravljanje profilima</string>
     <string name="profile_manage_subtitle">Odaberi profil za uređivanje, promjenu ili stvori novi</string>
@@ -2348,18 +2343,6 @@
     <string name="ratings_season_summary">Sezona %1$d - epizoda: %2$d</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Otkrij</string>
-    <string name="discover_load_more">Učitaj više</string>
-    <string name="discover_loading">Učitavanje...</string>
-    <string name="discover_filter_type">Vrsta</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Žanr</string>
-    <string name="discover_select_catalog">Odaberi</string>
-    <string name="discover_genre_default">Zadano</string>
-    <string name="discover_empty_no_catalog_title">Odaberi katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Odaberi katalog za otkrivanje i pregledavanje</string>
-    <string name="discover_empty_no_content_title">Nije pronađen sadržaj</string>
-    <string name="discover_empty_no_content_subtitle">Isprobaj drugi žanr ili katalog</string>
 
     <!-- ProfileSettingsContent -->
 
@@ -2407,8 +2390,6 @@
     <string name="profile_pin_current_required">Ovaj profil već ima PIN. Za promjenu unesi trenutni PIN.</string>
 
     <!-- Pretraživanje -->
-    <string name="discover_disabled_title">Otkrij je onemogućen</string>
-    <string name="discover_disabled_subtitle">Omogući Otkrij u postavkama izgleda</string>
 
     <!-- Zajedničke poruke o pogreškama -->
     <string name="error_network_required">Poveži se na Wi-Fi ili Ethernet za korištenje ove značajke</string>
@@ -3296,25 +3277,10 @@
     <string name="usenet_fallback_description">Ako Usenet stream ne uspije, isprobaj sljedeće Usenet izvore do konfiguriranog ograničenja pokušaja. Torrent i ostali streamovi nikada se ne prebacuju automatski.</string>
 
     <string name="random_episode_title">Nasumično</string>
-    <string name="layout_random_episode_sub">Nasumično reproduciraj epizode bilo koje serije. Isključivanjem se pauzira nasumična reprodukcija.</string>
-    <string name="random_episode_unwatched">Nepogledane epizode</string>
-    <string name="random_episode_include_watched">Sve epizode</string>
-    <string name="random_episode_empty_subtitle">Nema dostupnih epizoda za nasumičnu reprodukciju.</string>
-    <string name="random_episode_caught_up">Sve epizode su pogledane. Odaberi Sve epizode za ponovno gledanje.</string>
-    <string name="random_episode_loading">Učitavanje epizoda…</string>
-    <string name="shuffle_starting">Pokretanje nasumične reprodukcije…</string>
-    <string name="shuffle_choose_episodes">Odaberi koje epizode nasumično reproducirati.</string>
-    <string name="shuffle_preview_title">Tvoja epizoda</string>
-    <string name="shuffle_play_episode">Reproduciraj epizodu</string>
-    <string name="shuffle_again">Ponovno nasumično</string>
-    <string name="shuffle_only_episode">Ovo je jedina epizoda u tvom odabiru.</string>
-    <string name="shuffle_artwork_hidden">Grafika skrivena kako bi se izbjegli spojleri</string>
     <string name="shuffle_stop">Zaustavi nasumično</string>
     <string name="shuffle_enabled_all">Nasumično uključeno · Sve epizode</string>
     <string name="shuffle_enabled_unwatched">Nasumično uključeno · Nepogledane epizode</string>
     <string name="shuffle_disabled">Nasumično isključeno</string>
-    <string name="shuffle_save_failed">Nije moguće ažurirati nasumičnu reprodukciju. Pokušaj ponovno.</string>
-    <string name="shuffle_change_selection">Odaberi epizode</string>
     <string name="shuffle_badge">Nasumična reprodukcija epizoda uključena</string>
     <string name="settings_home_screen_rows">Retci početnog zaslona</string>
     <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redaka na početnom zaslonu</string>
@@ -3449,4 +3415,5 @@
     <string name="setup_adb_wireless">Bežično otklanjanje pogrešaka (Android 11 i noviji)</string>
     <string name="setup_adb_network">Otklanjanje pogrešaka preko mreže (stariji televizori, mnogi Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanali od redaka na početnom zaslonu, mapa zbirki i popisa iz biblioteke: reproduciraju naslov za naslovom, kao TV uživo</string>
+    <string name="discover_loading">Učitavanje...</string>
 </resources>

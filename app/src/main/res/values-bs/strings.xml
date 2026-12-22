@@ -261,7 +261,7 @@
     <string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Raspored</string>
-    <string name="settings_integration">Integracije</string>
+    <string name="settings_integration">Integracije &amp; Tracking</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_advanced">Napredno</string>
     <string name="settings_advanced_subtitle">Pokreni dijagnostiku brzine mreže</string>
@@ -279,14 +279,12 @@
     <string name="network_connection_ethernet">LAN kabel (Ethernet)</string>
     <string name="network_connection_offline">Van mreže</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Račun i status sinhronizacije</string>
     <string name="account_stat_addons">addoni</string>
     <string name="account_stat_plugins">plugini</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">napredak</string>
     <string name="account_stat_watched">odgledano</string>
     <string name="settings_integrations_section">Integracije</string>
-    <string name="settings_integrations_section_subtitle">Upravljajte dostupnim integracijama</string>
     <string name="settings_tmdb_subtitle">Kontrole za obogaćivanje metapodataka</string>
     <string name="settings_mdblist_subtitle">Vanjski provajderi ocjena</string>
     <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje anime uvoda/odjave</string>
@@ -663,8 +661,6 @@
     <string name="debug_generating_library">Generisanje…</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profili</string>
-    <string name="profile_subtitle">Upravljaj korisničkim profilima za ovaj račun.</string>
     <string name="profile_manage_button">Upravljaj Profilima</string>
     <string name="profile_manage_title">Upravljaj Profilima</string>
     <string name="profile_manage_subtitle">Odaberi profil za uređivanje, promjenu ili kreiraj novi</string>
@@ -1091,18 +1087,6 @@
     <string name="ratings_season_summary">Sezona %1$d - %2$d epizoda</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Otkrij</string>
-    <string name="discover_load_more">Učitaj više</string>
-    <string name="discover_loading">Učitavanje...</string>
-    <string name="discover_filter_type">Tip</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Žanr</string>
-    <string name="discover_select_catalog">Odaberi</string>
-    <string name="discover_genre_default">Zadano</string>
-    <string name="discover_empty_no_catalog_title">Odaberi katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Odaberi katalog za pretragu kako bi pretraživao/la</string>
-    <string name="discover_empty_no_content_title">Sadržaj nije pronađen</string>
-    <string name="discover_empty_no_content_subtitle">Pokušaj sa drugim žanrom ili katalogom</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Ukupno addona: %1$d</string>
@@ -1156,8 +1140,6 @@
     <!-- Search -->
     <string name="search_no_results_title">Nema Rezultata</string>
     <string name="search_no_results_subtitle">Pokušaj pretragu sa drugačijim ključnim riječima</string>
-    <string name="discover_disabled_title">Otkrivanje je onemogućeno</string>
-    <string name="discover_disabled_subtitle">Omogući Otkrij u Pretrazi u postavkama</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Kreiraj Listu</string>
@@ -3410,4 +3392,5 @@
     <string name="setup_adb_wireless">Bežično otklanjanje grešaka (Android 11 i noviji)</string>
     <string name="setup_adb_network">Otklanjanje grešaka preko mreže (stariji televizori, mnogi Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanali od redova na početnom ekranu, mapa kolekcija i lista iz biblioteke: puštaju naslov za naslovom, kao TV uživo</string>
+    <string name="discover_loading">Učitavanje...</string>
 </resources>

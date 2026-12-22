@@ -65,6 +65,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.net.SocketTimeoutException
 import androidx.media3.common.Tracks
+import com.nuvio.tv.livetv.stalker.StalkerGateway
 
 private const val MPV_AFR_SETTLE_DELAY_MS = 2_000L
 private const val PLAYER_RELEASE_TIMEOUT_MS = 3000L
@@ -200,8 +201,8 @@ internal fun PlayerRuntimeController.initializePlayer(
             throw cancelled
         } catch (failure: Exception) {
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
-            _uiState.update { it.copy(error = if (failure is com.nuvio.stalker.StalkerException) failure.message else
-                "Stalker playback could not be prepared. Check the source and VPN settings.", showLoadingOverlay = false) }
+            _uiState.update { it.copy(error = if (failure is com.nuvio.stalker.StalkerException) StalkerGateway.failureMessageRes(failure).resolve(context) else
+                context.getString(R.string.iptv_stalker_err_prepare_failed), showLoadingOverlay = false) }
             return@launch
         }
         if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
@@ -1593,6 +1594,12 @@ internal fun PlayerRuntimeController.initializePlayer(
                         }
 
                         refreshStableProgressResetGate()
+                    }
+
+                    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                        if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST &&
+                            playbackState != Player.STATE_ENDED && playbackState != Player.STATE_IDLE
+                        ) webhookSession.events.pause()
                     }
 
                     override fun onIsPlayingChanged(isPlaying: Boolean) {

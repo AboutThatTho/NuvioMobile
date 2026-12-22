@@ -67,6 +67,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.stopHeldLeft
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -122,8 +123,8 @@ internal fun Content(
     header: (@Composable () -> Unit)? = null
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    // Cards are the size of Home's wide cards (Settings > Layout poster size), rows and grids alike; a phone fits two.
-    val cardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset)
+    // Cards follow Home's wide cards (Settings > Layout poster size); a phone fits two.
+    val cardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset, inRow = state.rows.isNotEmpty())
     var needsInitialFocus by remember { mutableStateOf(true) }
     // The row whose cards last held focus. Re-running the vertical animate-scroll for every
     // horizontal focus move made the whole feed bounce while browsing a row.
@@ -144,13 +145,8 @@ internal fun Content(
     } ?: -1
     val restoredGridIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO && it.videoId == restoreId }
     val targetGridIndex = if (restoredGridIndex >= 0) restoredGridIndex else state.grid.indexOfFirst { it.kind == YtKind.VIDEO }
-    // Down from the tabs always goes to the first row on the page, even when that row is not
-    // made of videos (Gaming's "Top live games", for example). Use its first video if it has
-    // one, otherwise its first card.
+    // Down from the tabs always goes to the first card of the first row on the page, whatever it is.
     val firstRowIndex = state.rows.indexOfFirst { it.items.isNotEmpty() }.takeIf { it >= 0 } ?: 0
-    val firstRowCardIndex = state.rows.getOrNull(firstRowIndex)?.items?.let { items ->
-        items.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 } ?: 0
-    } ?: -1
     val firstGridCardIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 }
         ?: if (state.grid.isNotEmpty()) 0 else -1
     when {
@@ -224,6 +220,10 @@ internal fun Content(
                   }
               }
           }
+          val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
+          // Fork (YouTubeFeedNavigation): Up and Down land on a row's first card; Back steps out as Home does.
+          val nav = rememberFeedNavigation(state.tab, state.subTitle)
+          val feedScope = rememberCoroutineScope()
           LaunchedEffect(state.subTitle) {
               if (state.subTitle != null && state.rows.isNotEmpty()) rowsState.scrollToItem(0)
           }
@@ -252,14 +252,11 @@ internal fun Content(
           LaunchedEffect(feedScrollToTopTick) {
               if (feedScrollToTopTick > 0) {
                   rowsState.scrollToItem(0)
+                  feedRowKeys.getOrNull(firstRowIndex)?.let { nav.rowState(it).scrollToItem(0) }
                   delay(80)
                   firstCardFocus?.let { runCatching { it.requestFocus() } }
               }
           }
-          val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
-          // Fork (YouTubeFeedNavigation): each row keeps its place and the card it was on, as Home's rows do, so
-          // Up and Down go back to that card instead of whichever sits nearest; Back steps out as Home does.
-          val nav = rememberFeedNavigation(state.tab, state.subTitle)
           FeedRowsBack(nav, state, feedRowKeys, rowsState, firstCardFocus)
           // Fork: back from a channel or playlist, its card's row and place come into view so the card can take focus.
           LaunchedEffect(refocusKey, state.rows) {
@@ -315,14 +312,14 @@ internal fun Content(
                     Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                         CompositionLocalProvider(LocalBringIntoViewSpec provides rememberNuTubeRowScroll(defaultBringIntoViewSpec, rowState, FOCUS_ROOM)) { // Home's: the card stays at the row's start
                         LazyRow(
-                            modifier = Modifier.feedRow(nav, rowKey),
+                            modifier = Modifier.nuTubeRowEndFade(rowState).feedRow(nav, rowKey, feedScope),
                             state = rowState,
                             // Room for the highlighted card to grow without being clipped by the row.
                             contentPadding = PaddingValues(horizontal = FOCUS_ROOM, vertical = FOCUS_ROOM),
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == firstRowCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on
@@ -333,7 +330,7 @@ internal fun Content(
                                     }
                                     if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(rowIndex)
                                 }, onLongClick = { viewModel.openMenu(v, rowTitle = row.title.takeIf { state.tab == YtTab.HOME && state.subTitle == null && it.isNotBlank() }) }) {
-                                    viewModel.start(v, row.items, onPlay)
+                                    viewModel.openCard(v, row.items, onPlay)
                                 }
                             }
                         }
@@ -345,7 +342,15 @@ internal fun Content(
           }
         }
 
-        state.tab == YtTab.CHANNELS && state.subTitle == null -> ChannelsSplit(state, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus) { needsInitialFocus = false }
+        state.subs != null -> NuTubeSubscriptions(state, state.subs, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus, onFeedRowFocused) {
+            needsInitialFocus = false
+            viewModel.refocusDone()
+        }
+
+        state.tab == YtTab.CHANNELS && state.subTitle == null -> ChannelsSplit(state, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus) {
+            needsInitialFocus = false
+            viewModel.refocusDone()
+        }
 
         else -> {
             val gridState = rememberLazyGridState()
@@ -385,7 +390,7 @@ internal fun Content(
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(state.grid, key = { i, _ -> gridKeys[i] }) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = (canRequestInitialFocus && index == targetGridIndex) || itemKey(v) == refocusKey, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, state.grid, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = (canRequestInitialFocus && index == targetGridIndex) || itemKey(v) == refocusKey, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.openCard(v, state.grid, onPlay) }
                 }
             }
             }
@@ -409,11 +414,19 @@ private fun ChannelsSplit(
     onInitialFocus: () -> Unit
 ) {
     val preview by viewModel.preview.collectAsState()
-    // The channel the list is on. Coming back from a video, it is the one whose videos are still showing.
-    var currentChannel by remember { mutableStateOf(state.grid.firstOrNull { it.title == preview.title }) }
+    val refocusKey by viewModel.refocusKey.collectAsState()
+    // The channel the list is on. Coming back from its page or a video, it is the one that was open.
+    var currentChannel by remember { mutableStateOf(state.grid.firstOrNull { itemKey(it) == refocusKey } ?: state.grid.firstOrNull { it.title == preview.title }) }
     var videosHaveFocus by remember { mutableStateOf(false) }
     val currentChannelFocus = remember { FocusRequester() }
     val channelListState = rememberLazyListState()
+    LaunchedEffect(Unit) {
+        val at = state.grid.indexOfFirst { itemKey(it) == refocusKey }
+        if (at < 0) return@LaunchedEffect
+        channelListState.scrollToItem(at)
+        focusSoon(currentChannelFocus)
+        onInitialFocus()
+    }
     // Back from the videos goes back to the channel in the list.
     BackHandler(enabled = videosHaveFocus) { runCatching { currentChannelFocus.requestFocus() } }
     LaunchedEffect(scrollToTopTick) {
@@ -501,7 +514,7 @@ private fun ChannelsSplit(
                 }
             }
         }
-        Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { videosHaveFocus = it.hasFocus }) {
+        Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { videosHaveFocus = it.hasFocus }.stopHeldLeft(pane = true)) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
             val gridState = rememberLazyGridState()
             // Back from a video lands on it again; otherwise the remote stays on the channel list.
@@ -531,7 +544,7 @@ private fun ChannelsSplit(
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP)
             ) {
                 gridItemsIndexed(preview.items) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == restoredIndex, upFocusRequester = if (index < previewColumns) upFocus else null, onInitialFocus = onInitialFocus, stopRight = index % previewColumns == previewColumns - 1 || index == preview.items.size - 1, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.start(v, preview.items, onPlay) }
+                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == restoredIndex, upFocusRequester = if (index < previewColumns) upFocus else null, onInitialFocus = onInitialFocus, stopRight = index % previewColumns == previewColumns - 1 || index == preview.items.size - 1, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.openCard(v, preview.items, onPlay) }
                 }
             }
             }

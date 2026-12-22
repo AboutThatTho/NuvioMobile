@@ -61,7 +61,6 @@ import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
 import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
 import com.nuvio.tv.ui.screens.party.PartyScreen
 import com.nuvio.tv.ui.screens.plugin.PluginScreen
-import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
 import com.nuvio.tv.ui.screens.settings.AboutScreen
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsScreen
@@ -194,6 +193,10 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                 defaultValue = null
             },
             navArgument("downloadMode") {
+                type = NavType.StringType
+                defaultValue = "false"
+            },
+            navArgument("pickForMe") {
                 type = NavType.StringType
                 defaultValue = "false"
             }

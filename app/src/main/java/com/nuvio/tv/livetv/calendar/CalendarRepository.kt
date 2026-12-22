@@ -28,6 +28,9 @@ import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 
 /**
  * The Calendar: when the next episodes of your shows come out (shows whose bell you rang, shows
@@ -52,6 +55,8 @@ class CalendarRepository @Inject constructor(
 ) {
     internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     internal val sources = CalendarSources(context)
+
+    private fun text(@StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
     internal val mutex = Mutex()
 
     val follows: StateFlow<List<CalendarFollow>> = prefs.calendarFollows
@@ -114,7 +119,7 @@ class CalendarRepository @Inject constructor(
     }.stateIn(scope, SharingStarted.Eagerly, BackgroundWork.onDemandPlaying.value && plans.value.isEmpty())
     internal val buildWork: CalendarBuildWork = CalendarBuildWork(scope, buildHeld) { fetch, force -> build(fetch, force) }
 
-    /** The Calendar is switched off (Settings → Menu & Features): no look-ups, nothing on Home. */
+    /** The Calendar is switched off (Settings → Menu Bar): no look-ups, nothing on Home. */
     val isOff: Boolean get() = SideMenuPages.CALENDAR in SideMenuPages.hidden(settings.value.sideMenuHidden)
 
     /** A show or movie on the Calendar, and why. */
@@ -130,8 +135,18 @@ class CalendarRepository @Inject constructor(
         val reasons: MutableSet<CalendarReason>,
         val year: Int?,
         /** When you last watched it (for which shows come first). */
-        val lastWatched: Long = 0L
+        val lastWatched: Long = 0L,
+        /** Every id this show came in under (e.g. "tt…" and "tmdb:…"), for what you've watched. */
+        val ids: MutableSet<String> = mutableSetOf(id)
     )
+
+    /** What you've watched of [c], under any of its ids. */
+    internal fun seenOf(c: Candidate, seen: Map<String, Seen>): Seen? {
+        val all = (c.ids + listOfNotNull(c.id, c.imdb)).mapNotNull { seen[it] }
+        if (all.size <= 1) return all.firstOrNull()
+        val furthest = all.mapNotNull { it.furthest }.maxWithOrNull { a, b -> compare(a, b) }
+        return Seen(furthest, all.flatMap { it.watched }.toSet())
+    }
 
     /** Episodes you've seen of each show: the furthest one, and every one marked watched. */
     internal data class Seen(val furthest: Pair<Int, Int>?, val watched: Set<Pair<Int, Int>>)
@@ -210,6 +225,12 @@ class CalendarRepository @Inject constructor(
         fun tvmazeKey(id: Int): String = "tvmaze:$id"
 
         fun tvmazeOf(id: String): Int? = if (id.startsWith("tvmaze:")) id.removePrefix("tvmaze:").toIntOrNull() else null
+
+        /** A "name" that is really an id ("tmdb:259909", "tt1234567") or blank: not something to show. */
+        fun idLike(name: String?, id: String? = null): Boolean {
+            val n = name?.trim().orEmpty()
+            return n.isEmpty() || n == id || n.startsWith("tmdb:") || n.startsWith("tvmaze:") || Regex("tt\\d+").matches(n)
+        }
 
         fun tmdbOf(id: String): Int? = if (id.startsWith("tmdb:")) id.removePrefix("tmdb:").substringBefore(':').toIntOrNull() else null
 

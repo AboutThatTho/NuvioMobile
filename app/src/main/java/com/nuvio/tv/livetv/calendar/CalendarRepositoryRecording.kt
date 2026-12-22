@@ -10,6 +10,8 @@ import com.nuvio.tv.livetv.data.addReminder
 import com.nuvio.tv.livetv.data.editCalendarPlans
 import com.nuvio.tv.livetv.data.removeReminder
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.guideName
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
 
 /** True when [entry] on that channel is set to record. */
 fun CalendarRepository.isRecording(entry: CalendarEntry): Boolean =
@@ -19,10 +21,10 @@ fun CalendarRepository.isRecording(hit: CalendarGuideHit): Boolean =
     scheduler.schedules.value.any { it.channel.key == hit.channelKey && it.startMs == hit.startMs }
 /** Sets the episode to record on [hit]'s channel (or cancels it). Returns a message to show. */
 fun CalendarRepository.record(entry: CalendarEntry, hit: CalendarGuideHit): String {
-    val ch = liveRepo.channels.value.firstOrNull { it.key == hit.channelKey } ?: return text(R.string.iptv_calendar_notice_channel_gone)
+    val ch = liveRepo.channels.value.firstOrNull { it.key == hit.channelKey } ?: return text(R.string.iptv_calendar_channel_no_longer)
     if (isRecording(hit)) {
         scheduler.cancel(hit.channelKey, hit.startMs)
-        return text(R.string.iptv_calendar_notice_recording_cancelled)
+        return text(R.string.iptv_sports_recording_cancelled)
     }
     // Moving it to another channel: the same episode isn't recorded twice.
     channelsOf(entry).filter { it.channelKey != hit.channelKey && isRecording(it) }
@@ -33,11 +35,11 @@ fun CalendarRepository.record(entry: CalendarEntry, hit: CalendarGuideHit): Stri
 fun CalendarRepository.channelOf(hit: CalendarGuideHit) = liveRepo.channels.value.firstOrNull { it.key == hit.channelKey }
 /** Sets the episode to record from your guide. Returns a message to show. */
 fun CalendarRepository.record(entry: CalendarEntry): String {
-    val g = entry.guide ?: return text(R.string.iptv_calendar_notice_not_in_guide)
-    val ch = liveRepo.channels.value.firstOrNull { it.key == g.channelKey } ?: return text(R.string.iptv_calendar_notice_channel_gone)
+    val g = entry.guide ?: return text(R.string.iptv_calendar_not_in_guide)
+    val ch = liveRepo.channels.value.firstOrNull { it.key == g.channelKey } ?: return text(R.string.iptv_calendar_channel_no_longer)
     if (isRecording(entry)) {
         scheduler.cancel(g.channelKey, g.startMs)
-        return text(R.string.iptv_calendar_notice_recording_cancelled)
+        return text(R.string.iptv_sports_recording_cancelled)
     }
     return scheduler.add(ch, EpgProgram(startMs = g.startMs, stopMs = g.stopMs, title = g.title))
 }
@@ -97,10 +99,10 @@ suspend fun CalendarRepository.toggleReminder(e: CalendarEntry, hit: CalendarGui
     val exists = reminders.value.any { it.channelKey == hit.channelKey && it.startMs == hit.startMs }
     return if (exists) {
         prefs.removeReminder(hit.channelKey, hit.startMs)
-        text(R.string.iptv_calendar_notice_reminder_cancelled)
+        text(R.string.iptv_sports_reminder_cancelled)
     } else {
         prefs.addReminder(com.nuvio.tv.livetv.model.Reminder(hit.channelKey, hit.channelName, hit.title.ifBlank { e.title }, hit.startMs))
-        text(R.string.iptv_calendar_notice_reminder_set, e.title, hit.channelName)
+        text(R.string.iptv_calendar_reminder_set, e.title, hit.channelName)
     }
 }
 /** Sets or cancels "record / remind me when it's in my guide" for [e]. Returns a message to show. */
@@ -117,8 +119,10 @@ suspend fun CalendarRepository.toggleWait(e: CalendarEntry, kind: String): Strin
         )
     }
     if (on) ensureOnCalendar(e)
-    if (!on) return text(R.string.iptv_calendar_notice_cancelled)
-    return text(if (kind == CalendarPlan.RECORD) R.string.iptv_calendar_notice_wait_record else R.string.iptv_calendar_notice_wait_remind, e.title)
+    return if (on) {
+        if (kind == CalendarPlan.RECORD) text(R.string.iptv_calendar_wait_record_set, e.title)
+        else text(R.string.iptv_calendar_wait_remind_set, e.title)
+    } else text(R.string.iptv_calendar_wait_cancelled)
 }
 /**
  * Records every new episode of [e]'s show as each one shows up in your guide (only new
@@ -142,11 +146,11 @@ suspend fun CalendarRepository.toggleSeries(e: CalendarEntry): String {
             val start = tag.substringAfterLast('|').toLongOrNull() ?: return@forEach
             if (start > now) scheduler.cancel(ch, start)
         }
-        return text(R.string.iptv_calendar_notice_series_off, e.title)
+        return text(R.string.iptv_calendar_series_stopped, e.title)
     }
     ensureOnCalendar(e)
     applyPlans()
-    return text(R.string.iptv_calendar_notice_series_on, e.title)
+    return text(R.string.iptv_calendar_series_recording, e.title)
 }
 /** A plan needs the show on the Calendar (to know its episodes): its bell is rung if it isn't. */
 internal suspend fun CalendarRepository.ensureOnCalendar(e: CalendarEntry) {

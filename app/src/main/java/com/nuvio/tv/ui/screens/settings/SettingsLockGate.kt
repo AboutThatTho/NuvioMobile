@@ -52,7 +52,7 @@ fun SettingsLockGate(onCancel: () -> Unit, content: @Composable () -> Unit) {
         !loaded -> Box(Modifier.fillMaxSize())
         !locked || unlocked -> content()
         else -> {
-            Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background))
+            Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page))
             Dialog(
                 onDismissRequest = onCancel,
                 properties = DialogProperties(usePlatformDefaultWidth = false)

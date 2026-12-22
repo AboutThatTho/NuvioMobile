@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import androidx.compose.ui.res.pluralStringResource
@@ -36,6 +37,9 @@ import com.nuvio.tv.livetv.player.LiveTrackOption
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
+import android.content.Context
+import androidx.compose.runtime.SideEffect
+import androidx.lifecycle.repeatOnLifecycle
 
 @Composable
 internal fun TrackDialog(
@@ -138,6 +142,10 @@ internal fun BackupChannelsDialog(
     val copies = channels
     val sections = rememberBackupSections(copies, gameChannels, settings, playlistNames)
     val all = remember(sections) { sections.flatMap { it.channels } }
+    val guideList = androidx.compose.foundation.lazy.rememberLazyListState()
+    val guideBlock by remember(guideList) { androidx.compose.runtime.derivedStateOf { guideList.firstVisibleItemIndex / 8 } }
+    val time by viewModel.now.collectAsStateWithLifecycle()
+    ChannelGuideWindow(viewModel, all, guideBlock * 8, time, settings.epgOffsetMinutes)
     val headed = sections.any { it.title.isNotBlank() }
     val gameKeys = remember(gameChannels) { gameChannels.mapTo(HashSet()) { it.key } }
     val sameKeys = remember(copies, gameChannels, playingKey) { sameChannelKeys(copies, gameChannels, playingKey) }
@@ -157,6 +165,7 @@ internal fun BackupChannelsDialog(
         Spacer(Modifier.height(6.dp))
         androidx.compose.foundation.lazy.LazyColumn(
             Modifier.fillMaxWidth().heightIn(max = 190.dp),
+            state = guideList,
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             items(all.size, key = { all[it].key }) { i ->

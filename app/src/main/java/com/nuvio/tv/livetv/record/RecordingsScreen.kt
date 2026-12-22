@@ -55,6 +55,8 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.mui.muiScreenBackground
+import com.nuvio.tv.livetv.mui.muiPageFrame
 import com.nuvio.tv.ui.util.spokenHeading
 
 /**
@@ -104,7 +106,8 @@ fun RecordingsScreen(
     var seriesPadMenu by remember { mutableStateOf<Pair<SeriesRule, String>?>(null) }
     val liveSettings by viewModel.look.collectAsStateWithLifecycle()
     val recContext = androidx.compose.ui.platform.LocalContext.current
-    fun minLabel(m: Int): String = if (m <= 0) recContext.getString(R.string.iptv_recui_off) else recContext.getString(R.string.iptv_recui_minutes, m)
+    fun minLabel(m: Int): String = if (m <= 0) recContext.getString(R.string.iptv_recording_optimization_off)
+        else recContext.getString(R.string.iptv_manual_recording_length_min, m)
     fun padLine(r: SeriesRule): String? = if (!r.hasOwnTimes) null else listOfNotNull(
         r.preMin.takeIf { it >= 0 }?.let { if (it == 0) recContext.getString(R.string.iptv_recui_no_early) else recContext.getString(R.string.iptv_recui_min_before, it) },
         r.postMin.takeIf { it >= 0 }?.let { if (it == 0) recContext.getString(R.string.iptv_recui_no_extra) else recContext.getString(R.string.iptv_recui_min_after, it) }
@@ -129,12 +132,16 @@ fun RecordingsScreen(
     var pickingChannel by remember { mutableStateOf(false) }
     var manualFor by remember { mutableStateOf<com.nuvio.tv.livetv.model.LiveChannel?>(null) }
     val pickerChannels by viewModel.pickerChannels.collectAsStateWithLifecycle()
+    val displayChannels by viewModel.displayChannels.collectAsStateWithLifecycle()
+    val logoByKey = remember(displayChannels) { displayChannels.associate { it.key to it.logo } }
     val use24h by viewModel.use24h.collectAsStateWithLifecycle()
     val newButton = remember { FocusRequester() }
     val first = remember { FocusRequester() }
     val colors = NuvioTheme.colors
     val look by viewModel.look.collectAsStateWithLifecycle()
     val storage by viewModel.storage.collectAsStateWithLifecycle()
+    // The Modern Interface (Settings > Live TV > Look): the approved Recordings board.
+    val modern = com.nuvio.tv.livetv.ui.ModernLook.on
 
     val now = recordings.filter { it.isRecording }
     val done = recordings.filter { !it.isRecording }
@@ -191,6 +198,8 @@ fun RecordingsScreen(
         else -> hasSeries
     }
     val tabReqs = remember { List(3) { FocusRequester() } }
+    // Watch on the Recording now strip (Up from the list lands there).
+    val nowWatchReq = remember { FocusRequester() }
     // Posters for the shows set to record (the recordings' own are looked up above).
     val titlePosters by viewModel.titlePosters.collectAsStateWithLifecycle()
     LaunchedEffect(schedules, seriesRules, repeatRules) {
@@ -201,18 +210,27 @@ fun RecordingsScreen(
         )
     }
     fun posterOf(rec: LiveTvRecording): String? = posters[rec.id] ?: titlePosters[posterKey(rec.title)]
+    // Backdrops and descriptions for the Modern Series rules tab's cards (board 49).
+    val titleArt by viewModel.titleArt.collectAsStateWithLifecycle()
+    if (modern) LaunchedEffect(seriesRules, repeatRules) {
+        viewModel.loadTitleArt(
+            seriesRules.filterNot { it.matchKeyword }.map { RecordingsViewModel.TitleAsk(it.title, it.channel.name, series = true) } +
+                repeatRules.map { RecordingsViewModel.TitleAsk(it.title, it.channel.name) }
+        )
+    }
 
     androidx.compose.runtime.CompositionLocalProvider(
         com.nuvio.tv.livetv.ui.LocalGuideDarkness provides look.guideInfoBackground
     ) {
+    ModernWrap(modern) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             // The same background as the guide and Sports (Settings → Live TV → Guide & Sports Background).
-            .guideBackdrop(look.guideBackdrop)
+            .then(if (modern) Modifier.muiScreenBackground() else Modifier.guideBackdrop(look.guideBackdrop))
     ) {
         // The guide's background: the theme's glow behind the top of the screen.
-        com.nuvio.tv.livetv.ui.ThemeGlow(look.guideBackdrop, Modifier.fillMaxWidth().height(260.dp))
+        if (!modern) com.nuvio.tv.livetv.ui.ThemeGlow(look.guideBackdrop, Modifier.fillMaxWidth().height(260.dp))
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -228,10 +246,21 @@ fun RecordingsScreen(
                         true
                     }
                 }
-                .padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 16.dp), end = com.nuvio.tv.mobile.mobileDp(48.dp, 16.dp), top = com.nuvio.tv.mobile.mobileDp(32.dp, 14.dp))
+                .then(if (modern) Modifier.muiPageFrame() else Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 16.dp), end = com.nuvio.tv.mobile.mobileDp(48.dp, 16.dp), top = com.nuvio.tv.mobile.mobileDp(32.dp, 14.dp)))
         ) {
             val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
-            Row(verticalAlignment = if (onPhone) Alignment.CenterVertically else Alignment.Bottom, modifier = Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(0.dp, 48.dp))) { // Beside the phone's back arrow
+            if (modern) com.nuvio.tv.livetv.record.MuiRecordingsHeader(
+                tab = tab,
+                doneCount = done.size,
+                scheduledCount = schedules.size,
+                seriesCount = seriesRules.size + repeatRules.size,
+                freeText = storage.freeBytes.takeIf { it != Long.MAX_VALUE }?.let { androidx.compose.ui.res.stringResource(R.string.iptv_place_free, sizeLabel(it)) },
+                tabReqs = tabReqs,
+                newRequester = newButton,
+                onTab = { pickedTab = it },
+                onSettings = onOpenSettings,
+                onNew = { pickingChannel = true },
+            ) else Row(verticalAlignment = if (onPhone) Alignment.CenterVertically else Alignment.Bottom, modifier = Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(0.dp, 48.dp))) { // Beside the phone's back arrow
                 // Recordings settings; Up or Left from the page reaches it, the page keeps the first highlight.
                 RecordingsGearButton(onClick = onOpenSettings)
                 Spacer(Modifier.width(14.dp))
@@ -253,8 +282,8 @@ fun RecordingsScreen(
                     onMenu = { pickingChannel = true }
                 )
             }
-            if (onPhone) RecordingsPhoneBar(storage.freeBytes) { pickingChannel = true }
-            Spacer(Modifier.height(20.dp))
+            if (onPhone && !modern) RecordingsPhoneBar(storage.freeBytes) { pickingChannel = true }
+            Spacer(Modifier.height(if (modern) 18.dp else 20.dp))
             if (recordings.isEmpty() && schedules.isEmpty() && seriesRules.isEmpty() && repeatRules.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -273,7 +302,16 @@ fun RecordingsScreen(
             if (now.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     now.take(2).forEach { rec ->
-                        RecordingNowCard(
+                        if (modern) MuiRecordingNow(
+                            rec = rec,
+                            nowMs = nowMs,
+                            onWatch = { playNow(rec) },
+                            onStop = { viewModel.stop(rec) },
+                            onMenu = { menuFor = rec },
+                            // The last strip takes Up from the list; Up from a strip goes to the tab you're on.
+                            watchRequester = if (rec === now.take(2).last()) nowWatchReq else null,
+                            upTo = if (rec === now.first()) tabReqs[tab] else null,
+                        ) else RecordingNowCard(
                             rec = rec,
                             nowMs = nowMs,
                             onWatch = { playNow(rec) },
@@ -289,7 +327,7 @@ fun RecordingsScreen(
             }
 
             // ---- Recorded · Scheduled · Series. Coming in from above or below lands on the tab you're on.
-            Row(
+            if (!modern) Row(
                 modifier = Modifier
                     .focusProperties { enter = { tabReqs[tab] } }
                     .focusGroup(),
@@ -300,12 +338,45 @@ fun RecordingsScreen(
                 RecordingsTab(stringResource(R.string.iptv_recui_tab_scheduled), schedules.size, tab == TAB_SCHEDULED, Modifier.focusRequester(tabReqs[TAB_SCHEDULED])) { pickedTab = TAB_SCHEDULED }
                 RecordingsTab(stringResource(R.string.iptv_recui_tab_series), seriesRules.size + repeatRules.size, tab == TAB_SERIES, Modifier.focusRequester(tabReqs[TAB_SERIES])) { pickedTab = TAB_SERIES }
             }
-            Spacer(Modifier.height(18.dp))
+            if (!modern) Spacer(Modifier.height(18.dp))
 
-            Box(Modifier.fillMaxWidth().weight(1f)) {
+            // Up out of the list: the Recording now strip right above it (the tabs and buttons are further up and
+            // nearer the list's left edge, so the highlight used to jump over the strip's Watch / Stop at the right).
+            val leaveUp = if (modern && now.isNotEmpty()) Modifier.focusProperties {
+                exit = { d -> if (d == androidx.compose.ui.focus.FocusDirection.Up) nowWatchReq else FocusRequester.Default }
+            }.focusGroup() else Modifier
+            Box(Modifier.fillMaxWidth().weight(1f).then(leaveUp)) {
                 when (tab) {
                     TAB_RECORDED -> {
-                        if (done.isEmpty()) EmptyNote(stringResource(R.string.iptv_recui_empty_recorded))
+                        if (done.isEmpty()) EmptyNote(androidx.compose.ui.res.stringResource(R.string.iptv_rec_empty_recorded))
+                        else if (modern) MuiRecordedTab(
+                            entries = entries,
+                            posters = posters,
+                            titlePosters = titlePosters,
+                            episodeNames = episodeNames,
+                            about = about,
+                            resumeTick = resumeTick,
+                            isWatched = { viewModel.isWatched(it) },
+                            resumeOf = { viewModel.resume(it) },
+                            seriesRuleFor = { title -> seriesRules.firstOrNull { !it.matchKeyword && posterKey(it.title) == posterKey(title) } },
+                            firstRequester = first,
+                            onPlay = { rec ->
+                                if (rec.status != RecordingStatus.FAILED) playNow(rec) else menuFor = rec
+                            },
+                            onMenu = { menuFor = it },
+                            onOpenFolder = { openShowKey = it },
+                            onSeriesOptions = { seriesMenu = it },
+                            art = art,
+                            onPlayFromStart = { rec -> onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, true) },
+                            onMove = if (storage.choices.size > 1) ({ recs -> movePick = recs }) else null,
+                            onDelete = { confirmDelete = it },
+                            onDeleteAll = { confirmDeleteShow = it },
+                            onSeriesBackups = { seriesBackupMenu = it.id },
+                            nextOf = { title ->
+                                val ruleId = seriesRules.firstOrNull { !it.matchKeyword && posterKey(it.title) == posterKey(title) }?.id
+                                if (ruleId == null) null else schedules.filter { it.seriesId == ruleId && it.startMs > System.currentTimeMillis() }.minOfOrNull { it.startMs }
+                            },
+                        )
                         else LazyVerticalGrid(
                             columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else POSTER_COLUMNS),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -378,7 +449,55 @@ fun RecordingsScreen(
                         )
                     }
                     else -> {
-                        if (!hasSeries) EmptyNote(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recui_empty_series, R.string.iptv_recui_empty_series_touch)))
+                        if (!hasSeries) EmptyNote(androidx.compose.ui.res.stringResource(R.string.iptv_rec_empty_series))
+                        else if (modern) MuiSeriesTab(
+                            entries = seriesRules.map { MuiRuleEntry.Series(it) } + repeatRules.map { MuiRuleEntry.Repeat(it) },
+                            titlePosters = titlePosters,
+                            titleArt = titleArt,
+                            schedules = schedules,
+                            logoOf = { c -> if (logoByKey.containsKey(c.key)) logoByKey[c.key] else c.logo },
+                            use24h = use24h,
+                            firstRequester = first,
+                            lineOf = { e ->
+                                when (e) {
+                                    is MuiRuleEntry.Series -> (when {
+                                        e.rule.matchKeyword -> recContext.getString(R.string.iptv_keyword_recording_rule)
+                                        e.rule.newOnly -> recContext.getString(R.string.iptv_rec_new_episodes)
+                                        else -> recContext.getString(R.string.iptv_rec_all_episodes)
+                                    }) + " · " + (if (e.rule.keepLast > 0) recContext.getString(R.string.iptv_rec_keep_last, e.rule.keepLast) else recContext.getString(R.string.iptv_rec_keep_all))
+                                    is MuiRuleEntry.Repeat -> RepeatRule.daysLabel(recContext, e.rule.days) + " " + repeatTime(e.rule.minuteOfDay, use24h)
+                                }
+                            },
+                            extraOf = { r ->
+                                val pre = if (r.preMin >= 0) r.preMin else liveSettings.recordPreMinutes
+                                val post = if (r.postMin >= 0) r.postMin else liveSettings.recordPostMinutes
+                                listOf(
+                                    if (pre == 0) recContext.getString(R.string.iptv_rec_pad_no_early) else recContext.getString(R.string.iptv_rec_pad_before, pre),
+                                    if (post == 0) recContext.getString(R.string.iptv_rec_pad_no_extra) else recContext.getString(R.string.iptv_rec_pad_after, post),
+                                ).joinToString(" · ")
+                            },
+                            recordedCount = { title -> done.count { posterKey(it.title) == posterKey(title) } },
+                            backupCount = { r -> viewModel.scheduler.backupCopies(r).count { it.usable && !it.skipped } },
+                            onRecorded = { title ->
+                                val show = entries.firstOrNull { it is RecordedShow && posterKey(it.title) == posterKey(title) }
+                                pickedTab = TAB_RECORDED
+                                if (show != null) openShowKey = show.key
+                            },
+                            onOptions = { e ->
+                                when (e) {
+                                    is MuiRuleEntry.Series -> seriesMenu = e.rule
+                                    is MuiRuleEntry.Repeat -> repeatMenu = e.rule
+                                }
+                            },
+                            onStop = { e ->
+                                when (e) {
+                                    is MuiRuleEntry.Series -> viewModel.scheduler.removeSeries(e.rule.id)
+                                    is MuiRuleEntry.Repeat -> viewModel.scheduler.removeRepeat(e.rule.id)
+                                }
+                            },
+                            onBackups = { seriesBackupMenu = it.id },
+                            onSchedule = { scheduleMenu = it },
+                        )
                         else LazyVerticalGrid(
                             columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else POSTER_COLUMNS),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -408,7 +527,7 @@ fun RecordingsScreen(
                                     title = r.title,
                                     poster = titlePosters[posterKey(r.title)],
                                     channelLogo = r.channel.logo,
-                                    line = KnownText.of(recContext, RepeatRule.daysLabel(r.days)) + " " + repeatTime(r.minuteOfDay, use24h),
+                                    line = RepeatRule.daysLabel(androidx.compose.ui.platform.LocalContext.current, r.days) + " " + repeatTime(r.minuteOfDay, use24h),
                                     channel = withPlaylist(r.channel.name, r.channel.sourceId),
                                     modifier = if (seriesRules.isEmpty() && r.id == repeatRules.first().id) Modifier.focusRequester(first) else Modifier,
                                     onClick = { repeatMenu = r }
@@ -484,6 +603,7 @@ fun RecordingsScreen(
                     else R.string.iptv_recui_to_stop),
                     size = LiveType.Small, color = colors.TextTertiary
                 )
+            }
             }
         }
     }
@@ -567,7 +687,7 @@ fun RecordingsScreen(
         RecordingActionDialog(
             title = r.title,
             detail = (playlistOf(r.channel.sourceId)?.let { recContext.getString(R.string.iptv_recui_from_playlist, it) + "\n" } ?: "") +
-                recContext.getString(R.string.iptv_recui_repeat_detail, r.channel.name, KnownText.of(recContext, RepeatRule.daysLabel(r.days)), repeatTime(r.minuteOfDay, use24h)),
+                recContext.getString(R.string.iptv_recui_repeat_detail, r.channel.name, RepeatRule.daysLabel(recContext, r.days), repeatTime(r.minuteOfDay, use24h)),
             actions = listOf(
                 recContext.getString(R.string.iptv_recui_stop_repeating) to { repeatMenu = null; viewModel.scheduler.removeRepeat(r.id) },
                 recContext.getString(R.string.iptv_menu_close) to { repeatMenu = null }

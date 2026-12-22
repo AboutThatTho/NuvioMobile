@@ -59,15 +59,18 @@ import androidx.media3.session.MediaSession
 import com.nuvio.tv.core.player.MovieStartupStep
 import com.nuvio.tv.core.player.MovieStartupTrace
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.data.watchstats.WatchActivity
 import com.nuvio.tv.data.watchstats.WatchStatsRepository
@@ -125,6 +128,7 @@ class PlayerRuntimeController(
 
     /** Resolved once so every `context.getString(...)` here follows the app language. */
     internal val context: Context = context.withAppLocale()
+    internal val webhookSession = PlayerWebhookSession(scope)
     internal val watchStatsSession = WatchStatsSession(watchStatsRepository, scope)
     internal var watchStatsActivity: WatchActivity? = null
     // MPV keeps reporting the previous file while a replacement is being resolved.
@@ -305,6 +309,7 @@ class PlayerRuntimeController(
     fun getCurrentHeaders(): Map<String, String> = currentHeaders
 
     fun stopAndRelease() {
+        webhookSession.stop()
         movieStartupAttempt?.mark(MovieStartupStep.STOP)
         releaseProcessWideReferences()
         leavePartyPlayback()
@@ -616,6 +621,7 @@ class PlayerRuntimeController(
     internal var metaCountry: String? = null
     internal var metaFetchJob: Job? = null
     internal var nextEpisodeVideo: Video? = null
+    internal var mixCardPositionMs: Long = 0L
     internal var nextEpisodePreloadJob: Job? = null
     internal var nextEpisodePreloadTriggered: Boolean = false
     internal var userPausedManually = false
@@ -964,17 +970,21 @@ class PlayerRuntimeController(
 
     private fun observeStreamBadgeSettings() {
         scope.launch {
-            streamBadgeSettingsDataStore.settings.collect { settings ->
+            streamBadgeSettingsDataStore.settings.collectLatest { settings ->
+                // Optional badge rules can be expensive to compile on older TVs.
+                val filters = if (settings.showInPlayer) {
+                    withContext(Dispatchers.Default) {
+                        StreamBadgeMatcher.compile(settings.rules.forPlayer(settings.playerBadgeSource))
+                    }
+                } else {
+                    emptyList()
+                }
                 _uiState.update {
                     it.copy(
                         showFileSizeBadges = settings.showFileSizeBadges,
                         showAddonLogo = settings.showAddonLogo,
                         streamBadgePlacement = settings.badgePlacement,
-                        playerBadgeFilters = if (settings.showInPlayer) {
-                            StreamBadgeMatcher.compile(settings.rules.forPlayer(settings.playerBadgeSource))
-                        } else {
-                            emptyList()
-                        }
+                        playerBadgeFilters = filters
                     )
                 }
             }
@@ -982,6 +992,7 @@ class PlayerRuntimeController(
     }
 
     fun onCleared() {
+        webhookSession.stop()
         releaseProcessWideReferences()
         playerSession.close()
         stopServerPlayback()

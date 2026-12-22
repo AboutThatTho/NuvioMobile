@@ -3,6 +3,9 @@ package com.nuvio.tv.youtube
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.tv.material3.MaterialTheme
 import androidx.compose.animation.core.animateFloatAsState
@@ -81,7 +84,7 @@ private val TextMain: Color @Composable get() = NuvioTheme.colors.TextPrimary
 private val TextMuted: Color @Composable get() = NuvioTheme.colors.TextSecondary
 private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(NuvioTheme.radii.xl)
 @Composable private fun focusBorder(focused: Boolean): BorderStroke =
-    if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
+    if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
 
 /** One row in the panel's lists. */
 private class PanelEntry(
@@ -90,8 +93,8 @@ private class PanelEntry(
     val titleLines: Int = 2,
     val thumbnail: String? = null,
     val extraDetail: String? = null,
-    /** A comment's author and time: shown small above [title], in the compact comment style. */
-    val author: String? = null,
+    /** A comment or a reply ([CommentItemRow]). */
+    val comment: CommentRow? = null,
     /** Holding OK on the row, when it has something to do for that. */
     val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit = {}
@@ -157,21 +160,29 @@ fun BoxScope.YouTubePlayerPanel(
     }
     BackHandler { goBack() }
 
+    // Comments look like YouTube's phone app, on black (NuTubeComments.kt).
+    val inComments = mode == PanelMode.COMMENTS || mode == PanelMode.REPLIES
+    val panelShape = if (mode == PanelMode.HOME) {
+        RoundedCornerShape(topStart = NuvioTheme.spacing.lg, topEnd = NuvioTheme.spacing.lg)
+    } else {
+        RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg)
+    }
     val panelLayout = if (mode == PanelMode.HOME) {
         // Sized to its content at the bottom, so the video stays visible above it.
         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, topEnd = NuvioTheme.spacing.lg))
     } else {
         // Nuvio's side panel on the right, so the video stays visible on the left.
         Modifier
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
-            .width(520.dp)
-            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
+            .width(if (inComments) 440.dp else 520.dp)
     }
     Box(
         panelLayout
-            .background(NuvioTheme.colors.BackgroundElevated)
+            .then(
+                if (inComments) Modifier.clip(panelShape).background(CommentsBackground)
+                else Modifier.skinPanel(panelShape, border = null, kind = SkinPanelKind.OVER_VIDEO)
+            )
             // Taking Back on the panel itself, before the activity's back dispatcher, is what makes
             // one press move one level while the panel has the remote.
             .onPreviewKeyEvent { e ->
@@ -252,15 +263,7 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
                 PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
                 PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.REPLIES -> {
-                    Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                    replyingTo?.let {
-                        Text(
-                            "${it.author}: ${it.text}",
-                            style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 2, overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
+                PanelMode.REPLIES -> Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
             }
 
             val busy = when (mode) {
@@ -303,13 +306,8 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.COMMENTS -> state.comments.map { c ->
                     PanelEntry(
                         title = c.text,
-                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
-                        detail = listOfNotNull(
-                            panelContext.getString(R.string.onetube_liked).takeIf { c.liked },
-                            c.likes?.let { panelContext.getString(R.string.onetube_n_likes, it) },
-                            c.replyCount?.let { if (c.replyKey == null) null else if (it.any { ch -> ch.isLetter() }) it else panelContext.getString(R.string.onetube_n_replies, it) }
-                        ).joinToString("  ·  "),
-                        titleLines = 5,
+                        detail = null,
+                        comment = CommentRow(c, CommentRow.Place.COMMENT),
                         // Hold OK to like a comment (or take the like back), the way SmartTube does.
                         onLongClick = { viewModel.toggleCommentLike(c) },
                         onClick = {
@@ -323,20 +321,24 @@ fun BoxScope.YouTubePlayerPanel(
                         }
                     )
                 }
-                PanelMode.REPLIES -> state.replies.map { c ->
-                    PanelEntry(
-                        title = c.text,
-                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
-                        detail = c.likes?.let { panelContext.getString(R.string.onetube_n_likes, it) },
-                        titleLines = 5
-                    )
+                PanelMode.REPLIES -> buildList {
+                    // The comment itself on top, its replies hanging from it.
+                    replyingTo?.let { opened ->
+                        val c = state.comments.firstOrNull { it.replyKey == opened.replyKey } ?: opened
+                        val place = if (state.replies.isEmpty()) CommentRow.Place.COMMENT else CommentRow.Place.ABOVE_REPLIES
+                        add(PanelEntry(c.text, null, comment = CommentRow(c, place), onLongClick = { viewModel.toggleCommentLike(c) }))
+                    }
+                    state.replies.forEachIndexed { i, c ->
+                        val place = if (i == state.replies.lastIndex) CommentRow.Place.LAST_REPLY else CommentRow.Place.REPLY
+                        add(PanelEntry(c.text, null, comment = CommentRow(c, place)))
+                    }
                 }
             }
 
             // The list, with its spinner and empty message laid over it: in the column above the list they pushed the
             // sort bar down each time a page of comments started loading.
             Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (!busy && entries.isEmpty() && state.message == null) {
+            if (!busy && (entries.isEmpty() || (mode == PanelMode.REPLIES && state.replies.isEmpty()))) {
                 Text(
                     when (mode) {
                         PanelMode.HOME -> if (state.relatedLoading) stringResource(R.string.onetube_loading_recommendations) else stringResource(R.string.onetube_no_chapters)
@@ -344,7 +346,9 @@ fun BoxScope.YouTubePlayerPanel(
                         PanelMode.COMMENTS -> stringResource(R.string.onetube_no_comments)
                         PanelMode.REPLIES -> stringResource(R.string.onetube_no_replies)
                     },
-                    style = MaterialTheme.typography.bodyMedium, color = TextMuted
+                    style = MaterialTheme.typography.bodyMedium, color = TextMuted,
+                    // In the replies the comment itself has the top.
+                    modifier = Modifier.align(if (mode == PanelMode.REPLIES) Alignment.Center else Alignment.TopStart)
                 )
             }
 
@@ -357,7 +361,7 @@ fun BoxScope.YouTubePlayerPanel(
                     onSelectedChange = { if (mode == PanelMode.COMMENTS) commentsIndex = it },
                     header = if (mode == PanelMode.COMMENTS) {
                         { focused ->
-                            SortBar(sort = state.commentsSort, focused = focused) { next ->
+                            CommentsSortBar(sort = state.commentsSort, focused = focused) { next ->
                                 if (next != state.commentsSort) {
                                     commentsIndex = 0
                                     viewModel.loadComments(newest = next == 1)
@@ -662,36 +666,6 @@ internal fun formatChapterTime(timeMs: Long): String {
     else "%d:%02d".format(minutes, seconds)
 }
 
-/** The "Top / Newest" choice above the comments, like the one on the YouTube page. */
-@Composable
-private fun SortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RowShape)
-            .border(focusBorder(focused), RowShape)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(stringResource(R.string.onetube_sort_by), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-        listOf(stringResource(R.string.onetube_top), stringResource(R.string.onetube_newest)).forEachIndexed { index, label ->
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                color = if (index == sort) NuvioTheme.colors.OnSecondary else TextMain,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                    .mobileTap(onClick = { onTap(index) })
-                    .spokenTap(Role.Tab, chosen = index == sort) { onTap(index) }
-                    .background(if (index == sort) NuvioTheme.colors.Secondary else RowBg)
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
-            )
-        }
-        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-    }
-}
-
 /**
  * A list that handles the remote itself. Up and Down move a highlight and scroll it into view, OK presses
  * the highlighted row, and Left and Right do nothing. Focus never leaves the list, so scrolling a long list
@@ -749,7 +723,7 @@ private fun NavigableList(
             .fillMaxWidth()
             .focusRequester(focus)
             .spokenCursor(
-                if (onHeader) headerSpoken else entries.getOrNull(selected)?.let { listOfNotNull(it.author, it.title, it.detail, it.extraDetail).joinToString(", ") }
+                if (onHeader) headerSpoken else entries.getOrNull(selected)?.let { listOfNotNull(it.comment?.comment?.author, it.title, it.detail, it.extraDetail).joinToString(", ") }
             )
             .focusable()
             .onPreviewKeyEvent { e ->
@@ -805,15 +779,16 @@ private fun NavigableList(
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.author != null) 2.dp else 8.dp)
+            // Comments touch, so the line between a comment and its replies runs on.
+            verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.comment != null) 0.dp else 8.dp)
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
                 // Phone: tap a row, or press and hold it (likes a comment)
                 val touch = Modifier.mobileTap(onClick = { selected = index; entry.onClick() }, onLongPress = { entry.onLongClick?.invoke() })
                     .spokenTap(Role.Button, onHold = entry.onLongClick) { selected = index; entry.onClick() }
-                if (entry.author != null) {
-                    CommentRow(entry, isSelected, touch)
+                if (entry.comment != null) {
+                    CommentItemRow(entry.comment, isSelected, touch)
                     return@itemsIndexed
                 }
                 Row(
@@ -839,7 +814,7 @@ private fun NavigableList(
                         )
                     }
                     Column(
-                        Modifier
+                        modifier
                             .weight(1f)
                             .padding(horizontal = if (entry.thumbnail.isNullOrBlank()) 6.dp else 0.dp, vertical = 3.dp)
                     ) {
@@ -853,26 +828,6 @@ private fun NavigableList(
                     }
                 }
             }
-        }
-    }
-}
-
-/** A comment as SmartTube lists it: no card, just the author and time, the text, then likes and replies. */
-@Composable
-private fun CommentRow(entry: PanelEntry, selected: Boolean, modifier: Modifier) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(RowShape)
-            .background(if (selected) RowFocusedBg else Color.Transparent)
-            .border(focusBorder(selected), RowShape)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        Text(entry.author.orEmpty(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(entry.title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
-        if (!entry.detail.isNullOrBlank()) {
-            Text(entry.detail, style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1)
         }
     }
 }

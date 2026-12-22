@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_phone_title">"הוספה ל-Nuvio + IPTV"</string>
+    <string name="iptv_phone_title">"הוספה ל-Nuvio TV Launcher"</string>
     <string name="iptv_phone_connected_to">"מחובר אל %1$s"</string>
     <string name="iptv_phone_heading">"הוספה לטלוויזיה"</string>
     <string name="iptv_phone_instructions">"ממלאים כאן ומקישים על שליחה לטלוויזיה. זה מופיע בטלוויזיה מיד."</string>
@@ -37,4 +37,5 @@
     <string name="iptv_phone_inclusion_missing">"הפעילו ערוצי טלוויזיה או סרטים וסדרות."</string>
     <string name="iptv_phone_epg_missing">"הדביקו את קישור ה-EPG."</string>
     <string name="iptv_phone_kind_missing">"בחרו מה להוסיף."</string>
+    <string name="iptv_phone_sent">נשלח. הביטו בטלוויזיה.</string>
 </resources>

@@ -5,6 +5,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -125,14 +127,40 @@ internal fun YouTubeViewModel.toggleChannelSubscribe() {
 }
 
 /**
- * A channel's feed often has the same videos twice ("Videos" and "New Uploads"); the second copy is dropped. Two rows
- * are the same when they start with the same videos.
+ * A channel's rows as shown. YouTube ends the page with a link to all the channel's videos ("Videos"), which arrives as
+ * a channel with no picture, or as this same channel ([channelId]): it's left out, and its row when nothing else is in it.
+ * The feed also often has the same videos twice ("Videos" and "New Uploads"); the second copy is dropped. Two rows are
+ * the same when they start with the same videos.
  */
-internal fun dedupeChannelRows(rows: List<YtRow>): List<YtRow> {
+internal fun channelRows(rows: List<YtRow>, channelId: String): List<YtRow> {
     val seen = HashSet<List<String>>()
-    return rows.filter { row ->
-        val head = row.items.take(6).map { it.videoId ?: it.title }
-        head.isEmpty() || seen.add(head)
+    return rows.mapNotNull { row ->
+        val items = row.items.filterNot { it.kind == YtKind.CHANNEL && (it.thumbnail.isNullOrBlank() || it.channelId == channelId) }
+        if (items.isEmpty() || !seen.add(items.take(6).map { it.videoId ?: it.title })) null
+        else if (items.size == row.items.size) row
+        else row.copy(items = items)
+    }
+}
+
+/** The header at its tallest (a phone held upright), and the least its name and buttons fit in. */
+private val CHANNEL_HEADER_MAX = 320.dp
+private val CHANNEL_HEADER_MIN = 120.dp
+
+/** Kept free under the first row of cards. */
+private val CHANNEL_ROW_BOTTOM_ROOM = 24.dp
+
+/** The channel header's height: what the page has left once the top line and the whole first row of cards are on it. */
+@Composable
+private fun rememberChannelHeaderHeight(pageInsets: Dp): Dp {
+    val thumb = (rememberNuTubeCardWidth(pageInsets, inRow = true) - CARD_PADDING * 2) * 9f / 16f
+    val type = MaterialTheme.typography
+    val pageHeight = LocalWindowInfo.current.containerSize.height
+    return with(LocalDensity.current) {
+        // The row's title, then a card as ItemCard lays it out: the thumbnail, the title and two info lines.
+        val row = type.titleMedium.lineHeight.toDp() + 2.dp + (FOCUS_ROOM + CARD_PADDING) * 2 + thumb + 12.dp +
+            type.titleSmall.lineHeight.toDp() + type.labelMedium.lineHeight.toDp() * 2
+        (pageHeight.toDp() - HEADER_TOP - HEADER_LINE - HEADER_GAP - row - CHANNEL_ROW_BOTTOM_ROOM)
+            .coerceIn(CHANNEL_HEADER_MIN, CHANNEL_HEADER_MAX)
     }
 }
 
@@ -169,19 +197,25 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
  * A channel's header, the first thing in its page's list (it scrolls away with the rows, as Home's hero does):
  * its round picture, name and subscribers, the newest video's title, and the details page's buttons: Play (the
  * newest video), then round Subscribe and Pin buttons. The picture behind it is [NuTubeChannelBackdrop]. The engine
- * gives no banner or channel description, so those are left out.
+ * gives no banner or channel description, so those are left out. With big cards the picture shrinks, then the
+ * newest title goes, so the first row still fits under it.
  */
 @Composable
 internal fun NuTubeChannelHeader(
     channel: NuTubeChannel,
     state: YtUiState,
     viewModel: YouTubeViewModel,
+    pageInsets: Dp,
     /** On the first button: the page opens on it, and Up from the rows comes here. */
     firstButton: FocusRequester,
     onPlay: (YtItem) -> Unit
 ) {
     val context = LocalContext.current
     val newest = channelNewestVideo(state)
+    val height = rememberChannelHeaderHeight(pageInsets)
+    val showNewest = height >= 180.dp
+    // What's left of the height beside the buttons, the newest title and the gaps.
+    val avatarSize = (height - if (showNewest) 116.dp else 80.dp).coerceIn(60.dp, 76.dp)
     val pinned = androidx.compose.runtime.remember(NuTubePinnedChannels.changes, channel.id) {
         NuTubePinnedChannels.isPinned(context, channel.id)
     }
@@ -190,7 +224,7 @@ internal fun NuTubeChannelHeader(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-            Box(Modifier.size(76.dp).clip(CircleShape).background(NuvioTheme.colors.BackgroundCard)) {
+            Box(Modifier.size(avatarSize).clip(CircleShape).background(NuvioTheme.colors.BackgroundCard)) {
                 if (channel.avatar != null) {
                     AsyncImage(
                         model = channel.avatar,
@@ -219,7 +253,7 @@ internal fun NuTubeChannelHeader(
                 }
             }
         }
-        if (newest != null) {
+        if (newest != null && showNewest) {
             Text(
                 stringResource(R.string.nutube_channel_newest, newest.title),
                 style = MaterialTheme.typography.bodyLarge,
@@ -233,7 +267,7 @@ internal fun NuTubeChannelHeader(
                 // The details page's own Play button.
                 com.nuvio.tv.ui.screens.detail.PlayButton(
                     text = stringResource(R.string.nutube_channel_play_newest),
-                    onClick = { viewModel.start(newest, state.rows.first { newest in it.items }.items, onPlay) },
+                    onClick = { viewModel.openCard(newest, state.rows.first { newest in it.items }.items, onPlay) },
                     focusRequester = firstButton
                 )
             }

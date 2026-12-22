@@ -56,6 +56,7 @@ import com.nuvio.tv.launcher.AppIconSettingsState
 import com.nuvio.tv.ui.components.LAUNCHER_LOGO_WIDTH_FRACTION
 import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -208,7 +209,7 @@ private fun AppIconOptionCard(
                 Border.None
             },
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = shape
             )
         ),

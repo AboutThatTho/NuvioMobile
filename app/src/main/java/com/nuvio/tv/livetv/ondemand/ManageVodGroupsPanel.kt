@@ -58,6 +58,7 @@ import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.spokenCursor
 import com.nuvio.tv.livetv.ui.spokenSwitch
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -180,9 +181,7 @@ internal fun ManageVodGroupsPanel(
                     .padding(24.dp)
                     .width(500.dp)
                     .fillMaxHeight()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(colors.BackgroundElevated)
-                    .border(1.dp, LiveLook.Tint.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+                    .skinPanel(RoundedCornerShape(22.dp), border = null)
                     .padding(20.dp)
                     .focusRequester(keys)
                     .spokenCursor(when (val s = spot) {
@@ -371,7 +370,7 @@ internal fun ManageVodGroupsPanel(
             kotlinx.coroutines.delay(80)
             runCatching { saveFocus.requestFocus() }
         }
-        com.nuvio.tv.ui.components.NuvioDialog(
+        com.nuvio.tv.livetv.ui.ModernGuideTheme { com.nuvio.tv.ui.components.NuvioDialog(
             onDismiss = { confirmLeave = false; runCatching { keys.requestFocus() } },
             title = stringResource(R.string.iptv_od_save_changes),
             subtitle = stringResource(R.string.iptv_od_save_changes_hint),
@@ -390,7 +389,7 @@ internal fun ManageVodGroupsPanel(
                     )
                 }
             }
-        }
+        } }
     }
 
     sorting?.let { i ->
@@ -462,7 +461,7 @@ private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, la
             .clip(RoundedCornerShape(8.dp))
             .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp)),
+            .border(if (focused) com.nuvio.tv.ui.components.skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -485,11 +484,11 @@ private fun PanelButton(label: String, primary: Boolean, focused: Boolean, onCli
             .background(
                 when {
                     primary -> colors.Secondary
-                    focused -> colors.FocusBackground
+                    focused -> com.nuvio.tv.livetv.mui.Mui.Focus
                     else -> LiveLook.Tint.copy(alpha = 0.06f)
                 }
             )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(if (primary) 0.dp else 1.dp, LiveLook.Tint.copy(alpha = 0.15f)), shape),
+            .border(if (focused) androidx.compose.foundation.BorderStroke(2.dp, com.nuvio.tv.livetv.mui.Mui.accent) else androidx.compose.foundation.BorderStroke(if (primary) 0.dp else 1.dp, LiveLook.Tint.copy(alpha = 0.15f)), shape),
         contentAlignment = Alignment.Center
     ) {
         LiveText(label, size = LiveType.Title, weight = FontWeight.SemiBold, color = if (primary) colors.OnSecondary else colors.TextPrimary)
@@ -508,11 +507,11 @@ private fun SortChip(label: String, custom: Boolean, focused: Boolean, onClick: 
             .background(
                 when {
                     custom -> colors.Secondary
-                    focused -> colors.FocusBackground
+                    focused -> com.nuvio.tv.livetv.mui.Mui.Focus
                     else -> LiveLook.Tint.copy(alpha = 0.08f)
                 }
             )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp))
+            .border(if (focused) androidx.compose.foundation.BorderStroke(2.dp, com.nuvio.tv.livetv.mui.Mui.accent) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp))
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center
     ) {

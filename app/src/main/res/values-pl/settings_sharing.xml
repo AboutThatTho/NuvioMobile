@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profile i synchronizacja</string>
+    <string name="settings_sharing_title">Konto &amp; Profile</string>
     <string name="sharing_subtitle">Wybierz, które profile używają każdego ustawienia i które ustawienia trafiają na inne urządzenia.</string>
     <string name="sharing_copy_subtitle">Jednorazowo skopiuj wybrane ustawienia do innych profili. Sprawdzasz je, zanim cokolwiek się zmieni.</string>
     <string name="sharing_back">Wstecz</string>
@@ -46,7 +46,7 @@
     <string name="sharing_choose_what_syncs">Wybierz, co się synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otwiera Profile i synchronizację, gdzie możesz też wybrać pojedyncze ustawienia.</string>
     <string name="sharing_choose_settings">Wybierz ustawienia…</string>
-    <string name="sharing_choose_settings_summary">Kopiuj tylko niektóre ustawienia, w Ustawienia › Profile i synchronizacja.</string>
+    <string name="sharing_choose_settings_summary">Kopiuj tylko niektóre ustawienia, w Ustawienia › Konto &amp; Profile.</string>
     <string name="sharing_err_main_profile_change">Otwórz profil główny, aby zmieniać inne profile.</string>
     <string name="sharing_err_profile_removed">Ten profil został usunięty.</string>
     <string name="sharing_err_not_saved">Nie udało się zapisać ustawień.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Tło hero na pełnym ekranie (układ Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Next Up od najdalszego obejrzanego odcinka</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Preferuj szczegóły z dodatku zamiast wbudowanych</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Przycisk losowego odcinka</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Odkrywaj w wyszukiwarce</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Pokaż niewyemitowane odcinki w Next Up</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Next Up od najdalszego odcinka (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Źródło ocen</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog Odkrywaj</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Pokaż komentarze na stronach szczegółów</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Pokaż niewyemitowane odcinki w Next Up (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferencja ID anime Simkl</string>
@@ -696,4 +694,26 @@
     <string name="live_sync_shortcut_off">Synchronizacja jest wyłączona</string>
     <string name="live_sync_shortcut_opens">Otwiera Ustawienia › Profile i synchronizacja</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER w kolorze ikony"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Uwzględnij ukryte grupy</string>
+    <string name="sharing_err_dest_removed">Usunięto profil docelowy. Wybierz miejsca docelowe jeszcze raz.</string>
+    <string name="sharing_err_profile_changed_review">Profil się zmienił. Przejrzyj kopię jeszcze raz.</string>
+    <string name="sharing_err_dest_profile_removed">Usunięto profil docelowy.</string>
+    <string name="sharing_err_playback_backup_restore">Nie udało się przywrócić kopii zapasowej ustawień odtwarzania. Sprawdź jej ustawienia.</string>
+    <string name="sharing_group_all">Wszystkie ustawienia w tej grupie</string>
+    <string name="sharing_group_all_note">Zmienia naraz wszystkie ustawienia w tej grupie. Ustawienia zostające na tym telewizorze się nie zmieniają.</string>
+    <string name="sharing_value_mixed">Różne</string>
+    <string name="sharing_sec_playlists">Playlisty</string>
+    <string name="sharing_sec_backup_channels">Kanały zapasowe</string>
+    <string name="sharing_sec_channel_list_look">Wygląd listy kanałów</string>
+    <string name="sharing_sec_play_bar">Pasek odtwarzania i Szybkie kanały</string>
+    <string name="sharing_sec_search">Wyszukiwanie</string>
+    <string name="sharing_sec_start_up">Uruchamianie i przełączanie kanałów</string>
+    <string name="sharing_sec_tv_home_screen">Ekran główny telewizora</string>
+    <string name="sharing_sec_audio_output">Wyjście audio</string>
+    <string name="sharing_sec_video_hdr">Wideo i HDR</string>
+    <string name="sharing_sec_sources_autoplay">Źródła, autoodtwarzanie i następny odcinek</string>
+    <string name="sharing_sec_subtitle_look">Wygląd napisów</string>
+    <string name="sharing_f_live_search_start_guide">Karta wyszukiwania z przewodnika</string>
+    <string name="sharing_f_live_search_start_ondemand">Karta wyszukiwania z Na żądanie</string>
+    <string name="sharing_f_live_search_everything_catalog">Wszystko obejmuje filmy i seriale</string>
 </resources>

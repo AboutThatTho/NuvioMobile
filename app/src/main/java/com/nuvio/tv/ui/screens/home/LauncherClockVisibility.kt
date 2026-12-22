@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Which of the launcher's clocks, weather readings and the notifications button show (Settings → Launcher → Clock & Weather): Home's top bar and
+ * Which of the launcher's clocks, weather readings and the notifications button show (Settings → Launcher → Quick Settings Bar): Home's top bar and
  * Ambient Mode, each with its own clock and weather switch. Everything shows by default; only what was switched off is
  * stored, in the same file as [LauncherClockFormat] so Settings Sync carries it to the other TVs.
  */

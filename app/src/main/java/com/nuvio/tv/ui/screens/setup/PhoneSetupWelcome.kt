@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
@@ -45,6 +46,7 @@ import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.core.player.ExternalPlaybackKeepAliveService
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 
 /**
@@ -60,7 +62,7 @@ internal fun PhoneSetupWelcome(
     onSignInFinished: () -> Unit,
     onTvInstead: () -> Unit,
     onSkip: () -> Unit,
-    onDone: () -> Unit
+    onDone: (incomplete: Boolean) -> Unit
 ) {
     val context = LocalContext.current
     // Kept running under the pre-flight checklist too.
@@ -76,19 +78,29 @@ internal fun PhoneSetupWelcome(
         val done = state as? PhonePairingSession.State.Done
         if (done != null) {
             delay(1_500)
-            onDone()
+            onDone(done.incomplete)
         }
     }
-    var preflight by remember { mutableStateOf(false) }
-    if (preflight) {
-        PreflightChecklist(onClose = { preflight = false })
-        return
+    // Opens by itself with the setup, checks the TV's switches and closes again once they are on.
+    var preflight by remember { mutableStateOf(true) }
+    if (preflight) PreflightChecklist(session, onClose = { preflight = false })
+    // Back from the TV's Settings with the phone still waiting for the pairing code: the checklist shows what's left.
+    LifecycleResumeEffect(session) {
+        if (session.state.value is PhonePairingSession.State.NeedsCode) preflight = true
+        onPauseOrDispose {}
     }
-    // A brand-new TV (Developer options still hidden) starts on the pre-flight checklist button.
+    // Long enough to have scanned the code: if no phone has asked for the page by then, say what usually stops it.
+    val phoneSeen by session.phoneSeen.collectAsStateWithLifecycle()
+    var phoneLate by remember { mutableStateOf(false) }
+    LaunchedEffect(phoneSeen, preflight) {
+        phoneLate = false
+        if (!phoneSeen && !preflight) { delay(PHONE_LATE_MS); phoneLate = true }
+    }
+    // A brand-new TV (Developer options still hidden) goes to the pre-flight checklist button once that closes.
     val needsPreflight = remember { !DebuggingStatus.developerOptionsOn(context) }
     val first = remember { FocusRequester() }
     val preflightFocus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { delay(150); runCatching { (if (needsPreflight) preflightFocus else first).requestFocus() } }
+    LaunchedEffect(preflight) { if (!preflight) { delay(150); (if (needsPreflight) preflightFocus else first).tryRequestFocus() } }
 
     val progress = when (val s = state) {
         is PhonePairingSession.State.Working -> stringResource(
@@ -186,6 +198,14 @@ internal fun PhoneSetupWelcome(
                 )
                 Text(progress ?: stringResource(R.string.self_setup_waiting), color = if (failed) Color(0xFFFF8A80) else Color.White, fontSize = 15.sp)
             }
+            if (state is PhonePairingSession.State.Failed || phoneLate) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    stringResource(if (phoneLate) R.string.self_setup_help_phone else R.string.self_setup_help_failed),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = NuvioTheme.colors.TextSecondary
+                )
+            }
             Spacer(Modifier.height(16.dp))
             OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.wizard_skip))
@@ -193,3 +213,5 @@ internal fun PhoneSetupWelcome(
         }
     )
 }
+
+private const val PHONE_LATE_MS = 45_000L

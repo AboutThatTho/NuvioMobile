@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_phone_title">"Thêm vào Nuvio + IPTV"</string>
+    <string name="iptv_phone_title">"Thêm vào Nuvio TV Launcher"</string>
     <string name="iptv_phone_connected_to">"Đã kết nối với %1$s"</string>
     <string name="iptv_phone_heading">"Thêm vào TV"</string>
     <string name="iptv_phone_instructions">"Điền thông tin rồi chạm Gửi tới TV. Nó sẽ xuất hiện trên TV ngay."</string>
@@ -37,4 +37,5 @@
     <string name="iptv_phone_inclusion_missing">"Bật kênh TV hoặc phim và phim bộ."</string>
     <string name="iptv_phone_epg_missing">"Dán liên kết EPG."</string>
     <string name="iptv_phone_kind_missing">"Chọn nội dung cần thêm."</string>
+    <string name="iptv_phone_sent">Đã gửi. Hãy nhìn lên TV của bạn.</string>
 </resources>

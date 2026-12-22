@@ -13,6 +13,8 @@ find the nearest upstream screen and match it.
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
 - No colour, size or font literals in a screen. A value the theme doesn't have goes into `ui/theme` with a name,
   or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `OneTubeColors`).
+- Dialogs, panels, menus and highlights are drawn by the shared pieces, so that they follow the theme the user picked
+  (Classic or Glass): `docs/THEMES.md`, checked by `scripts/gen_theme_surfaces.py`.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus
@@ -62,7 +64,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 
 ## 4. Focus (TV remote)
 
-- Everything that can take focus shows it, with the theme's focus ring (`NuvioTheme.focusRing`).
+- Everything that can take focus shows it: artwork with the theme's focus ring (`NuvioTheme.focusRing`), buttons and
+  rows with `skinControlRing` and `skinFocusFill` (the same ring in Classic, a lighter fill in Glass).
 - Request focus with `tryRequestFocus()` (`ui/util`), never `runCatching { requestFocus() }.isSuccess`.
 - No dead ends: every screen can be left with the D-pad and Back. Back returns focus to where it came from.
 
@@ -74,7 +77,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - An icon, logo or count goes in `leading` / `trailing`; an icon-only filter uses `NuvioTabSurface`. A strip whose
   focus the page moves itself (drawn, not focusable) uses `NuvioTabLook`.
 - A scrolling strip keeps `NUVIO_TAB_LIFT_ROOM` in its content padding and is at least the tab's lifted height, so a
-  focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`.
+  focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`. A strip of long names (nuTube's search
+  suggestions, its Pinned line) passes `lift = false`: 10% of a long name covers the tab beside it.
 - A second row under a strip of tabs (Calendar's All / Shows / Movies, Sports' days) uses `NuvioSubTab`: the name,
   an accent line under the selected one, `FocusBackground` and the focus ring when focused.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
@@ -102,6 +106,17 @@ Home row options is a settings sheet (values and switches), so it stays a `Nuvio
 Choice lists (audio track, screen size, sleep timer) and Sports' pop-ups use `LiveDialog` and `SportsDialog`,
 which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on top).
 
+### The redesigned pages (NuvioPlusIPTV 1.2.0)
+
+Live TV, Sports, On Demand, Recordings, Downloads and Calendar keep NuvioPlusIPTV's redesign (`Mui*.kt`, colours in
+`Mui`). Only the pages do: everything that opens over them is Nuvio's. `MuiMenu`, `MuiDialogFrame`, `MuiSidePanel`,
+`MuiConfirmDialog` and the rest in `livetv/mui/MuiNuvioMenus.kt` keep upstream's names, so its code ports easily, but
+draw `NuvioMenuDialog`, `NuvioDialog` and Nuvio's rows: text only, no icons. When taking a later release, keep this file
+and leave out upstream's versions of those functions. `AppColors` (`ui/theme/Theme.kt`) gives a pop-up the app's colours
+when the page under it has its own. A logo or picture in a menu row goes in `NuvioMenuRow`'s `leading`.
+
+nuTube's comments panel (`NuTubeComments`) is laid out like YouTube's phone app, on black (owner, Dec 22).
+
 ## 7. No new hard-coding (checked)
 
 `scripts/check_hardcoded.py` runs in the CI test build and fails when a Kotlin file gains any of:
@@ -111,7 +126,7 @@ which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on to
 - **sizes**: a text size written out (`14.sp`). Use `MaterialTheme.typography`.
 - **colours**: a colour written out (`Color(0xFF…)`, `Color.White`). Use `NuvioTheme.colors`.
 
-What's already there is the baseline (`scripts/hardcoded_baseline.txt`, counts per file); the theme pass removes
+What's already there (and what a NuvioPlusIPTV release brought in, taken in when it was ported) is the baseline (`scripts/hardcoded_baseline.txt`, counts per file); the theme pass removes
 it screen by screen, then `python scripts/check_hardcoded.py --update` lowers the baseline. Never raise it to
 let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): mark the line
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.

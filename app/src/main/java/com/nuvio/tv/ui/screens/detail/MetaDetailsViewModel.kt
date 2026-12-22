@@ -33,7 +33,6 @@ import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.core.util.withAppLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -108,7 +107,8 @@ class MetaDetailsViewModel @Inject constructor(
     internal val itemId: String = savedStateHandle["itemId"] ?: ""
     internal val isServerItem = ServerItemRef.isServerId(itemId)
     internal val itemType: String = savedStateHandle["itemType"] ?: ""
-    internal val preferredAddonBaseUrl: String? = savedStateHandle["addonBaseUrl"]
+    internal val preferredAddonBaseUrl: String? = savedStateHandle.get<String>("addonBaseUrl")
+        ?.takeUnless { it.startsWith(com.nuvio.tv.core.catalog.BuiltInCatalogs.BASE_PREFIX) }
 
     internal val _uiState = MutableStateFlow(MetaDetailsUiState())
     private val shuffleVisit = System.nanoTime()
@@ -172,6 +172,7 @@ class MetaDetailsViewModel @Inject constructor(
     internal val _optimisticUnmarks = mutableSetOf<Pair<Int, Int>>()
 
     init {
+        if (com.nuvio.tv.domain.model.ScoutFeature.available) com.nuvio.tv.core.scout.ScoutOpenedLog.mark(context, itemId, itemType)
         applyTrailerHandoff()
         posterOptions.bind(viewModelScope)
         observeMetaViewSettings()
@@ -241,28 +242,15 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    suspend fun setEpisodeShuffle(settings: com.nuvio.tv.domain.model.EpisodeShuffleSettings): Boolean {
-        val meta = uiState.value.meta ?: return false
-        val profileId = profileManager.activeProfileId.value
-        val previous = uiState.value.episodeShuffle
-        return try {
-            episodeShuffleStore.save(meta.id, settings, profileId)
-            if (profileManager.activeProfileId.value != profileId) return false
-            if (previous.enabled != settings.enabled || (settings.enabled && previous.includeWatched != settings.includeWatched)) {
-                val message = when {
-                    !settings.enabled -> R.string.shuffle_disabled
-                    settings.includeWatched -> R.string.shuffle_enabled_all
-                    else -> R.string.shuffle_enabled_unwatched
-                }
-                showMessage(localizedContext.getString(message))
-            }
-            true
-        } catch (error: CancellationException) {
-            throw error
-        } catch (_: Exception) {
-            showMessage(localizedContext.getString(R.string.shuffle_save_failed), isError = true)
-            false
-        }
+    /** Shuffles this show, or puts it back in order, for this session only. */
+    fun setEpisodeShuffle(settings: com.nuvio.tv.domain.model.EpisodeShuffleSettings) {
+        val meta = uiState.value.meta ?: return
+        episodeShuffleStore.set(meta.id, settings, profileManager.activeProfileId.value)
+        showMessage(localizedContext.getString(when {
+            !settings.enabled -> R.string.shuffle_disabled
+            settings.includeWatched -> R.string.shuffle_enabled_all
+            else -> R.string.shuffle_enabled_unwatched
+        }))
     }
 
     internal fun NextToWatch.resolveForMeta(meta: Meta): NextToWatch? {

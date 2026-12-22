@@ -61,7 +61,6 @@ import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
 import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
 import com.nuvio.tv.ui.screens.party.PartyScreen
 import com.nuvio.tv.ui.screens.plugin.PluginScreen
-import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
 import com.nuvio.tv.ui.screens.settings.AboutScreen
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsScreen
@@ -99,7 +98,11 @@ import com.nuvio.tv.youtube.playPrevious
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 
 /** The Player route, split out of NuvioNavHost.kt. */
-internal fun NavGraphBuilder.playerDestination(navController: NavHostController, openPartyMedia: (PartyMedia) -> Unit) {
+internal fun NavGraphBuilder.playerDestination(
+    navController: NavHostController,
+    scoutMixNav: com.nuvio.tv.ui.screens.scout.ScoutMixNavViewModel,
+    openPartyMedia: (PartyMedia) -> Unit
+) {
     composable(
         route = Screen.Player.route,
         arguments = listOf(
@@ -363,6 +366,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
         val chatAppearance = androidx.compose.runtime.remember {
             androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.loadChatAppearance(playerContext))
         }
+        val downloadOpen = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val chatSettingsOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         // nuTube's "Are you still watching?": what OK on it does (plays the next video), while it's up.
         val stillWatching = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<(() -> Unit)?>(null) }
@@ -373,7 +377,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                 ytPlayerVm.stopChat()
             }
         }
-        // OneTube keeps playing as audio when you leave a video (Settings → OneTube).
+        // OneTube carries on when you leave a video with Background Audio or Picture-in-Picture.
         com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
         PlayerScreen(
@@ -403,6 +407,13 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                 // Play Next and Stop After are the Autoplay setting, kept for the next video as SmartTube keeps it.
                 if (repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.ONE) {
                     com.nuvio.tv.youtube.YouTubeSettings.setAutoplayNext(playerContext, repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.NEXT)
+                }
+            }) else null,
+            // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
+            onYouTubeCarryOn = if (upNextVideoId != null) ({ mode ->
+                if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
+                    com.nuvio.tv.youtube.OneTubeBackground.carryOnAs(mode)
+                    navController.popBackStack()
                 }
             }) else null,
             onYouTubePrevious = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
@@ -469,6 +480,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
             onYouTubeSavePlaylist = if (upNextVideoId != null) ({
                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists)
             }) else null,
+            onYouTubeDownload = if (upNextVideoId != null && youtubeVm != null && ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
             onYouTubeChannel = ytState.info?.channelId?.let { channel ->
                 {
                     youtubeVm?.openChannel(channel, ytState.info?.author.orEmpty())
@@ -553,6 +565,17 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                             onClose = { chatSettingsOn.value = false }
                         )
                     }
+                    if (downloadOpen.value) com.nuvio.tv.youtube.NuTubeDownloadSheet(
+                        com.nuvio.tv.youtube.YtDownloadTarget(
+                            videoId = upNextVideoId,
+                            title = ytState.info?.title?.takeIf { it.isNotBlank() } ?: backStackEntry.arguments?.getString("title").orEmpty(),
+                            channel = ytState.info?.author,
+                            channelId = ytState.info?.channelId,
+                            thumbnail = null,
+                            durationSec = (timeline.duration / 1000L).toInt()
+                        ),
+                        youtubeVm
+                    ) { downloadOpen.value = false }
                     if (playerUi.showYouTubePanel) {
                         YouTubePlayerPanel(
                             videoId = upNextVideoId,
@@ -600,6 +623,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                     navController.popBackStack()
                     return@PlayerScreen
                 }
+                if (scoutMixNav.backToMix(navController, args?.getString("contentId"), playbackCompleted)) return@PlayerScreen
                 val initialSeason = args?.getString("season")?.toIntOrNull()
                 val initialEpisode = args?.getString("episode")?.toIntOrNull()
                 val episodeChangedInPlace = (currentSeason != null || currentEpisode != null) &&
@@ -716,6 +740,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
             },
             onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                 val args = backStackEntry.arguments
+                if (scoutMixNav.endToMix(navController, args?.getString("contentId"), nextVideoId, exitReason)) return@PlayerScreen
                 // A video that ends by itself carries on with the next one, if autoplay is on.
                 val endedYouTubeId = args?.getString("contentId")
                     ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
@@ -743,7 +768,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                         )
                     }
                     // Nobody has touched the remote for a long while: ask before carrying on.
-                    if (com.nuvio.tv.youtube.NuTubeStillWatching.shouldAsk(playerContext)) stillWatching.value = playNext
+                    if (com.nuvio.tv.youtube.NuTubeStillWatching.shouldAsk(playerContext)) stillWatching.value = { playNext() }
                     else playNext()
                     return@PlayerScreen
                 }

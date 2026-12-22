@@ -150,6 +150,7 @@ fun MobileWrapRow(
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
     verticalAlignment: androidx.compose.ui.Alignment.Vertical,
+    tvModifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) {
@@ -160,6 +161,7 @@ fun MobileActionRow(
         ) { content() }
     } else {
         androidx.compose.foundation.layout.Row(
+            modifier = tvModifier,
             horizontalArrangement = horizontalArrangement,
             verticalAlignment = verticalAlignment,
         ) { content() }

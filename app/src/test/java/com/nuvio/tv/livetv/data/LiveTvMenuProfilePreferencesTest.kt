@@ -23,7 +23,7 @@ import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 
-/** Menu & Features choices are kept per profile: one profile's menu never changes another's. */
+/** Menu Bar choices are kept per profile: one profile's menu never changes another's. */
 class LiveTvMenuProfilePreferencesTest {
     private lateinit var tempDir: File
     private lateinit var preferences: LiveTvPreferences
@@ -55,6 +55,22 @@ class LiveTvMenuProfilePreferencesTest {
         every { VpnBackup.restoreSetup(any<Context>(), any<String>()) } just Runs
     }
 
+    @Test
+    fun sportsOnlySyncAndHistory() = runTest {
+        val source = com.nuvio.tv.livetv.model.PlaylistSource("evt", "Events", "https://example.invalid/events", sportsOnly = true)
+        preferences.updatePlaylists { listOf(source) }
+        assertTrue(preferences.currentPlaylists().single().sportsOnly)
+        preferences.recordWatched("main|abc|ABC")
+        preferences.recordWatched("evt|espn|ESPN")
+        assertEquals("main|abc|ABC", preferences.userState.first().lastChannelKey)
+        val saved = preferences.exportForSync()
+        assertTrue(org.json.JSONArray(saved.getJSONObject("playlists").getString("v")).getJSONObject(0).getBoolean("sportsOnly"))
+        preferences.updatePlaylists { listOf(source.copy(sportsOnly = false)) }
+        assertFalse(preferences.currentPlaylists().single().sportsOnly)
+        preferences.importFromSync(saved)
+        assertTrue(preferences.currentPlaylists().single().sportsOnly)
+    }
+
     @After
     fun tearDown() {
         // Stop its stores and background jobs first: left running, they kept its files open (Windows can't delete
@@ -62,6 +78,21 @@ class LiveTvMenuProfilePreferencesTest {
         kotlinx.coroutines.runBlocking { preferences.close() }
         unmockkStatic(VpnBackup::class)
         tempDir.deleteRecursively()
+    }
+
+    @Test
+    fun `a profile follows the first profile's menu choice until it has its own`() = runTest {
+        assertTrue(preferences.currentSettings().sideMenuFit)
+        preferences.updateSettings { it.copy(sideMenuFit = false) }
+        activeProfile.value = 2
+        assertFalse(preferences.currentSettings().sideMenuFit)
+        preferences.updateSettings { it.copy(sideMenuFit = true) }
+        assertTrue(preferences.currentSettings().sideMenuFit)
+        activeProfile.value = 1
+        assertFalse(preferences.currentSettings().sideMenuFit)
+        preferences.copyProfileChoices(sourceId = 1, targetId = 2)
+        activeProfile.value = 2
+        assertFalse(preferences.currentSettings().sideMenuFit)
     }
 
     @Test

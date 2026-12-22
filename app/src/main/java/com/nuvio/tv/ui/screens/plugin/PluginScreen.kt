@@ -64,7 +64,7 @@ fun PluginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .background(NuvioTheme.colors.Page)
     ) {
         PluginScreenContent(
             uiState = uiState,
@@ -135,7 +135,7 @@ fun PluginScreenContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .background(NuvioTheme.colors.Page)
     ) {
         Box(
             modifier = Modifier

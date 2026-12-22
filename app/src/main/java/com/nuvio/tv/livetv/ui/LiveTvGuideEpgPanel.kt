@@ -57,12 +57,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.livetv.model.ChannelPlacement
 
 private data class EpgRow(
     val source: com.nuvio.tv.livetv.model.EpgSourceChannels,
@@ -234,21 +238,24 @@ internal fun EpgSidePanel(
                 scaleY = sc
                 transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f)
             }
-            .clip(panelShape)
             .then(
-                if (style == LiveMenuStyle.MODERN_BLUR) {
-                    Modifier.hazeEffect(state = hazeState) {
-                        blurRadius = panelBlur
-                        noiseFactor = 0.04f
-                        inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
-                    }
-                } else Modifier
-            )
-            .background(panelBackground, panelShape)
-            .then(
-                if (!classic) {
-                    Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape)
-                } else Modifier
+                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO) else Modifier
+                    .clip(panelShape)
+                    .then(
+                        if (style == LiveMenuStyle.MODERN_BLUR) {
+                            Modifier.hazeEffect(state = hazeState) {
+                                blurRadius = panelBlur
+                                noiseFactor = 0.04f
+                                inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
+                            }
+                        } else Modifier
+                    )
+                    .background(panelBackground, panelShape)
+                    .then(
+                        if (!classic) {
+                            Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape)
+                        } else Modifier
+                    )
             )
             .padding(
                 horizontal = if (classic) NuvioTheme.spacing.card.outer else 16.dp,
@@ -283,9 +290,9 @@ internal fun EpgSidePanel(
         val buttons = listOf<Triple<androidx.compose.ui.graphics.vector.ImageVector, String, () -> Unit>>(
             Triple(Icons.Default.Search, stringResource(R.string.iptv_guide_assign_search)) { searchOpen = true },
             // Toggles the guide's channel list and this list between everything and unassigned only.
-            Triple(Icons.Default.FilterAlt, if (unassignedOnly) stringResource(R.string.iptv_guide_assign_all_channels) else stringResource(R.string.iptv_guide_assign_unassigned)) { onToggleUnassigned() },
-            Triple(Icons.Default.Refresh, stringResource(R.string.iptv_guide_assign_full_scan)) { onFullScan() },
-            Triple(Icons.Default.LinkOff, if (current?.isNone == true) stringResource(R.string.iptv_gx_automatic) else stringResource(R.string.iptv_gx_unassign)) { onUnassign() }
+            Triple(Icons.Default.FilterAlt, androidx.compose.ui.res.stringResource(if (unassignedOnly) com.nuvio.tv.R.string.iptv_settings_all_channels else com.nuvio.tv.R.string.iptv_guide_unassigned)) { onToggleUnassigned() },
+            Triple(Icons.Default.Refresh, androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_full_scan)) { onFullScan() },
+            Triple(Icons.Default.LinkOff, androidx.compose.ui.res.stringResource(if (current?.isNone == true) com.nuvio.tv.R.string.iptv_settings_automatic else com.nuvio.tv.R.string.iptv_guide_unassign)) { onUnassign() }
         )
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
@@ -362,12 +369,12 @@ internal fun EpgSidePanel(
 
         if (rows.isEmpty()) {
             LiveText(
-                when {
-                    loading && sources.isEmpty() -> stringResource(R.string.iptv_gx_epg_still_loading)
-                    rowsReady == null && sources.isNotEmpty() -> stringResource(R.string.iptv_gx_epg_loading_channels)
-                    sources.isEmpty() -> stringResource(R.string.iptv_gx_epg_none)
-                    else -> stringResource(R.string.iptv_gx_epg_no_match)
-                },
+                androidx.compose.ui.res.stringResource(when {
+                    loading && sources.isEmpty() -> com.nuvio.tv.R.string.iptv_guide_guides_loading
+                    rowsReady == null && sources.isNotEmpty() -> com.nuvio.tv.R.string.iptv_guide_loading_guide_channels
+                    sources.isEmpty() -> com.nuvio.tv.R.string.iptv_guide_no_guides_loaded
+                    else -> com.nuvio.tv.R.string.iptv_guide_no_guide_channels_match
+                }),
                 modifier = Modifier.padding(12.dp),
                 color = NuvioTheme.colors.TextSecondary,
                 maxLines = 3
@@ -426,10 +433,11 @@ internal fun EpgSidePanel(
         )
     }
     if (filterOpen) {
+        val allGuidesText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_all_guides)
         ActionMenuDialog(
             title = stringResource(R.string.iptv_guide_show_channels_from),
             actions = buildList<Pair<String, () -> Unit>> {
-                add((stringResource(R.string.iptv_gx_all_guides) + if (sourceFilter == null) "  ✓" else "") to { sourceFilter = null; filterOpen = false })
+                add((allGuidesText + if (sourceFilter == null) "  ✓" else "") to { sourceFilter = null; filterOpen = false })
                 sources.forEach { src ->
                     add(("${src.name} · ${src.label} (${src.channels.size})" + if (sourceFilter == src.sourceId) "  ✓" else "") to {
                         sourceFilter = src.sourceId

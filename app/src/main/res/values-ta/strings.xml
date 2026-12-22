@@ -361,7 +361,7 @@
     <string name="settings_account">அக்கவுண்ட்</string>
     <string name="settings_profiles">புரொஃபைல்கள்</string>
     <string name="settings_layout">அமைப்பு வடிவம்</string>
-    <string name="settings_integration">ஒருங்கிணைப்புகள்</string>
+    <string name="settings_integration">ஒருங்கிணைப்புகள் &amp; Tracking</string>
     <string name="settings_playback">இயக்கம்</string>
     <string name="settings_advanced">மேம்பட்டது</string>
     <string name="settings_advanced_subtitle">செயல்திறன், வழிசெலுத்தல், கேச் மற்றும் ஆய்வு</string>
@@ -457,14 +457,12 @@
     <string name="advanced_remember_last_profile">கடைசி புரொஃபைலை நினைவில் வை</string>
     <string name="advanced_remember_last_profile_subtitle">தொடக்கத்தில் கடைசியாக தேர்ந்தெடுத்த புரொஃபைலை நினைவில் வைத்திரு</string>
     <string name="settings_debug">பிழைத்திருத்தம்</string>
-    <string name="settings_account_section_subtitle">அக்கவுண்ட் மற்றும் ஒத்திசைவு நிலை</string>
     <string name="account_stat_addons">ஆட்-ஆன்கள்</string>
     <string name="account_stat_plugins">பிளகின்கள்</string>
     <string name="account_stat_library">நூலகம்</string>
     <string name="account_stat_progress">முன்னேற்றம்</string>
     <string name="account_stat_watched">பார்த்தவை</string>
     <string name="settings_integrations_section">ஒருங்கிணைப்புகள்</string>
-    <string name="settings_integrations_section_subtitle">கிடைக்கும் ஒருங்கிணைப்புகளை நிர்வகி</string>
     <string name="settings_tmdb_subtitle">மெட்டாடேட்டா மேம்பாட்டு கட்டுப்பாடுகள்</string>
     <string name="settings_mdblist_subtitle">வெளிப்புற மதிப்பீட்டு வழங்குநர்கள்</string>
     <string name="settings_animeskip_subtitle">அனிமே தொடக்கம்/முடிவு தவிர்ப்பு நேரங்கள்</string>
@@ -913,8 +911,6 @@
     <string name="debug_generating_library">உருவாக்கப்படுகிறது…</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">சுயவிவரங்கள்</string>
-    <string name="profile_subtitle">இந்தக் கணக்கிற்கான பயனர் சுயவிவரங்களை நிர்வகிக்கவும்</string>
     <string name="profile_manage_button">சுயவிவரங்களை நிர்வகிக்கவும்</string>
     <string name="profile_manage_title">சுயவிவரங்களை நிர்வகிக்கவும்</string>
     <string name="profile_manage_subtitle">திருத்த, மாற்ற அல்லது புதியதை உருவாக்க ஒரு சுயவிவரத்தை தேர்ந்தெடுக்கவும்</string>
@@ -1404,18 +1400,6 @@
     <string name="ratings_season_summary">சீசன் %1$d - %2$d எபிசோட்கள்</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">கண்டறிதல்</string>
-    <string name="discover_load_more">மேலும் ஏற்று</string>
-    <string name="discover_loading">ஏற்றப்படுகிறது...</string>
-    <string name="discover_filter_type">வகை</string>
-    <string name="discover_filter_catalog">கேட்டலாக்</string>
-    <string name="discover_filter_genre">வகைப்பாடு</string>
-    <string name="discover_select_catalog">தேர்ந்தெடு</string>
-    <string name="discover_genre_default">இயல்புநிலை</string>
-    <string name="discover_empty_no_catalog_title">ஒரு கேட்டலாக் தேர்ந்தெடுக்கவும்</string>
-    <string name="discover_empty_no_catalog_subtitle">உலாவ ஒரு கண்டறிதல் கேட்டலாக் தேர்ந்தெடுக்கவும்</string>
-    <string name="discover_empty_no_content_title">உள்ளடக்கம் எதுவும் இல்லை</string>
-    <string name="discover_empty_no_content_subtitle">வேறு வகைப்பாடு அல்லது கேட்டலாக் முயற்சிக்கவும்</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">மொத்த அடான்கள்: %1$d</string>
@@ -1471,8 +1455,6 @@
     <!-- Search -->
     <string name="search_no_results_title">முடிவுகள் இல்லை</string>
     <string name="search_no_results_subtitle">வேறு முக்கிய சொற்களுடன் தேட முயற்சிக்கவும்</string>
-    <string name="discover_disabled_title">கண்டறிதல் முடக்கப்பட்டுள்ளது</string>
-    <string name="discover_disabled_subtitle">வடிவமைப்பு அமைப்புகளில் கண்டறிதலை இயக்கு</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">பட்டியல் உருவாக்கு</string>
@@ -3465,4 +3447,5 @@
     <string name="setup_adb_wireless">வயர்லெஸ் பிழைத்திருத்தம் (Android 11 மற்றும் புதியவை)</string>
     <string name="setup_adb_network">நெட்வொர்க் பிழைத்திருத்தம் (பழைய டிவிகள், பல Fire TV)</string>
     <string name="live_tv_list_channels_desc">உங்கள் முகப்பு வரிசைகள், தொகுப்புக் கோப்புறைகள், நூலகப் பட்டியல்களிலிருந்து உருவான சேனல்கள்: நேரலை டிவி போல ஒன்றன் பின் ஒன்றாக இயக்கும்</string>
+    <string name="discover_loading">ஏற்றப்படுகிறது...</string>
 </resources>

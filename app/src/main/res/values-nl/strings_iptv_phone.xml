@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_phone_title">"Toevoegen aan Nuvio + IPTV"</string>
+    <string name="iptv_phone_title">"Toevoegen aan Nuvio TV Launcher"</string>
     <string name="iptv_phone_connected_to">"Verbonden met %1$s"</string>
     <string name="iptv_phone_heading">"Toevoegen aan je tv"</string>
     <string name="iptv_phone_instructions">"Vul dit in en tik op Naar tv sturen. Het verschijnt meteen op je tv."</string>
@@ -37,4 +37,5 @@
     <string name="iptv_phone_inclusion_missing">"Zet tv-zenders of films en series aan."</string>
     <string name="iptv_phone_epg_missing">"Plak de EPG-link."</string>
     <string name="iptv_phone_kind_missing">"Kies wat je wilt toevoegen."</string>
+    <string name="iptv_phone_sent">Verzonden. Kijk naar je tv.</string>
 </resources>

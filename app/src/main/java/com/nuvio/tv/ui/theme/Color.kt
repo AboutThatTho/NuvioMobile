@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.theme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 @Immutable
@@ -100,12 +101,17 @@ data class NuvioContrastPair(
 )
 
 class NuvioColorScheme(
-    palette: ThemeColorPalette,
+    colorTheme: ThemeColorPalette,
     amoledMode: Boolean = false,
-    amoledSurfacesMode: Boolean = false
+    amoledSurfacesMode: Boolean = false,
+    val skin: NuvioSkin = NuvioSkins.Classic
 ) {
+    private val palette = skin.surfaces(colorTheme)
     private val pureBlack = NuvioPrimitives.black
     private val pureBlackSurfaces = amoledMode && amoledSurfacesMode
+
+    /** Pure Black Surfaces is on: panels stay black in every theme. */
+    val blackSurfaces: Boolean get() = pureBlackSurfaces
 
     val Background = if (amoledMode) pureBlack else palette.background
     val BackgroundElevated = if (pureBlackSurfaces) pureBlack else palette.backgroundElevated
@@ -150,9 +156,14 @@ class NuvioColorScheme(
     val Torrent = NuvioPrimitives.torrent
     val Premium = NuvioPrimitives.premium
 
-    val Border = NuvioPrimitives.neutral750
+    val Border = skin.border
+    /** Rows and tiles set into a card. */
+    val Inset = if (pureBlackSurfaces) pureBlack else skin.inset ?: Background
     val BorderFocused = FocusRing
-    val BorderMuted = NuvioPrimitives.neutral750.copy(alpha = 0.58f)
+    val BorderMuted = Border.copy(alpha = Border.alpha * 0.58f)
+
+    /** What a whole page is painted with: `Modifier.background(NuvioTheme.colors.Page)`. */
+    val Page: Brush = skin.page(Background, Secondary, SecondaryVariant)
 
     val Scrim = NuvioPrimitives.black.copy(alpha = 0.62f)
     val ImageScrim = NuvioPrimitives.black.copy(alpha = 0.58f)
@@ -292,7 +303,10 @@ object NuvioColors {
     val Success = NuvioPrimitives.success
     val Warning = NuvioPrimitives.warning
     val Info = NuvioPrimitives.info
-    val Border = NuvioPrimitives.neutral750
+    val Border: Color
+        @Composable
+        @ReadOnlyComposable
+        get() = NuvioTheme.colors.Border
 
     val Secondary: Color
         @Composable

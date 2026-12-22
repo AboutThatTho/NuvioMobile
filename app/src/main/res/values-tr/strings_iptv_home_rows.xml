@@ -160,4 +160,10 @@
     <string name="home_rows_pick_nutube_news_hint">"En yeni haber videoları ve canlı yayınlar. OK birini oynatır"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: Spor"</string>
     <string name="home_rows_pick_nutube_sports_hint">"Spor özetleri ve canlı maçlar. OK birini oynatır"</string>
+    <string name="home_rows_add_hint">"Satırın ne göstereceğini seç."</string>
+    <string name="home_rows_pick_sports_all_detail">"Şu an oynanan ve bir kanalı olan maçlar, ardından başlamak üzere olanlar. Spor sayfasındaki kartların aynısı."</string>
+    <string name="home_rows_vod_continue_hint">"Sağlayıcınızdan başlayıp bitirmediğiniz filmler ve bölümler, son izlenen önce. OK kaldığınız yerden devam eder"</string>
+    <string name="home_rows_limit_all">"Tümü"</string>
+    <string name="home_rows_sports_live_title">Spor\'da Şimdi Canlı</string>
+    <string name="home_rows_started_at">%1$s başladı</string>
 </resources>

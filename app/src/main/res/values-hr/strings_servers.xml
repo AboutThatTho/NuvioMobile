@@ -56,7 +56,7 @@
     <string name="library_server_title_unsupported">Naslove s tvog medijskog poslužitelja nije moguće dodati u ovu biblioteku. Uključi Koristi metapodatke dodataka za poslužitelj kako bi ih spremio ovdje.</string>
     <string name="library_source_servers">Poslužitelji</string>
     <string name="library_servers_empty_title">Nema odabranih biblioteka</string>
-    <string name="library_servers_empty_message">Odaberi koje se biblioteke prikazuju u Postavkama, pod Sadržaj i otkrivanje, zatim Medijski poslužitelji.</string>
+    <string name="library_servers_empty_message">Odaberi koje se biblioteke prikazuju u Postavkama, pod Sadržaj &amp; Dodaci, zatim Medijski poslužitelji.</string>
     <string name="library_server_load_failed">Nije moguće učitati %1$s</string>
     <string name="plex_add_description">Prijavi se kodom na plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Poveži ovaj TV sa svojim Plex računom. Plex lozinka se ovdje nikada ne unosi.</string>

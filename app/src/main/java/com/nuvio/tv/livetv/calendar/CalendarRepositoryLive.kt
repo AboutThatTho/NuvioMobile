@@ -12,6 +12,7 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.LiveTitle
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isSeries
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tmdbOf
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
+import androidx.annotation.StringRes
 
 internal fun CalendarRepository.liveKey(p: EpgProgram, ch: com.nuvio.tv.livetv.model.LiveChannel?): String =
     com.nuvio.tv.livetv.data.LiveTvPosterResolver.searchTitleFor(p, ch).lowercase() + "|" + (p.year ?: "")
@@ -53,20 +54,20 @@ fun CalendarRepository.isLiveBellOn(t: LiveTitle, p: EpgProgram, ch: com.nuvio.t
 /** Rings or un-rings the bell from Live TV. Returns a message to show. */
 suspend fun CalendarRepository.toggleLiveBell(t: LiveTitle, p: EpgProgram, ch: com.nuvio.tv.livetv.model.LiveChannel?): String {
     if (t.kind == "series") {
-        val id = t.followId ?: return text(R.string.iptv_calendar_notice_cant_follow, t.name)
+        val id = t.followId ?: return text(R.string.iptv_calendar_cant_find_to_follow, t.name)
         val existing = follows.value.firstOrNull { it.id == id || (t.imdb != null && (it.id == t.imdb || it.imdbId == t.imdb)) }
         val on = toggleFollow(existing ?: CalendarFollow(id = id, type = "series", name = t.name, poster = t.poster, imdbId = t.imdb))
-        return text(if (on) R.string.iptv_calendar_notice_bell_on else R.string.iptv_calendar_notice_bell_off, t.name)
+        return if (on) text(R.string.iptv_calendar_bell_on_notice, t.name) else text(R.string.iptv_calendar_bell_off_notice, t.name)
     }
-    if (ch == null) return text(R.string.iptv_calendar_notice_no_channel)
-    if (p.stopMs <= System.currentTimeMillis()) return text(R.string.iptv_calendar_notice_already_aired)
+    if (ch == null) return text(R.string.iptv_calendar_cant_tell_channel)
+    if (p.stopMs <= System.currentTimeMillis()) return text(R.string.iptv_calendar_movie_aired)
     val id = CalendarFollow.airingId(ch.key, p.startMs)
     val existing = follows.value.firstOrNull { it.id == id }
     val on = toggleFollow(existing ?: CalendarFollow(
         id = id, type = CalendarFollow.TYPE_AIRING, name = t.name, poster = t.poster, imdbId = t.imdb,
         channelKey = ch.key, channelName = ch.name, startMs = p.startMs, stopMs = p.stopMs
     ))
-    return if (on) text(R.string.iptv_calendar_notice_on_calendar_channel, t.name, ch.name) else text(R.string.iptv_calendar_notice_off_calendar, t.name)
+    return if (on) text(R.string.iptv_calendar_on_calendar, t.name, ch.name) else text(R.string.iptv_calendar_off_calendar, t.name)
 }
 
 // ------------------------------------------------------------------ show pages
@@ -100,7 +101,7 @@ suspend fun CalendarRepository.showInfo(id: String, imdbId: String?, type: Strin
             data.show.status.equals("Ended", true) -> text(R.string.iptv_calendar_status_ended)
             data.show.status.equals("To Be Determined", true) -> text(R.string.iptv_calendar_status_waiting)
             data.show.status.equals("Running", true) -> text(R.string.iptv_calendar_status_running)
-            data.show.status.equals("In Development", true) -> text(R.string.iptv_calendar_status_development)
+            data.show.status.equals("In Development", true) -> text(R.string.iptv_calendar_status_in_development)
             else -> null
         }
         CalendarShowInfo(nextEntry, status, upcoming.mapNotNull { e -> whenOf(e)?.let { (e.season to e.number) to it } }.toMap())

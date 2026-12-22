@@ -67,7 +67,7 @@ fun CalendarScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .background(NuvioTheme.colors.Page)
             .padding(top = NuvioTheme.spacing.xl)
     ) {
         CalendarHeader(

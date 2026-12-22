@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
 import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.foundation.border
@@ -104,6 +105,8 @@ internal fun ItemCard(
     onInitialFocus: () -> Unit = {},
     /** The card at the end of its line: Right goes nowhere instead of up to the header's profile picture. */
     stopRight: Boolean = false,
+    /** Upright, for a row of Shorts. */
+    tall: Boolean = false,
     onFocused: () -> Unit,
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
@@ -208,7 +211,7 @@ internal fun ItemCard(
         // A channel is its round picture, as on YouTube, centred in the same space so its row lines up with the others.
         val isChannel = item.kind == YtKind.CHANNEL
         val shape = if (isChannel) CircleShape else thumbShape
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().aspectRatio(if (tall) 9f / 16f else 16f / 9f), contentAlignment = Alignment.Center) {
         Box(
             (if (isChannel) Modifier.fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
                 .graphicsLayer { scaleX = scale; scaleY = scale }
@@ -218,7 +221,7 @@ internal fun ItemCard(
             AsyncImage(
                 model = item.thumbnail,
                 contentDescription = null,
-                contentScale = if (item.isShorts) ContentScale.Fit else ContentScale.Crop,
+                contentScale = if (item.isShorts && !tall) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
             // Read once per focus, not on every recomposition of the highlighted card.
@@ -266,29 +269,59 @@ internal fun ItemCard(
         }
         val textAlign = if (isChannel) androidx.compose.ui.text.style.TextAlign.Center else null
         Column(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp, top = 10.dp, bottom = 2.dp)) {
-            // Home's card text styles. Two lines kept for the title on every card, so the rows line up.
-            Text(
+            // Always three lines, so every card is as tall as the next: the title, the channel, then views and time.
+            // Only the title scrolls, while its card is highlighted.
+            CardLine(
                 item.title,
-                // A step under Home's 16: Nuvio's font is wider than the system one nuTube used before.
-                style = androidx.tv.material3.MaterialTheme.typography.titleSmall,
-                color = NuvioTheme.colors.TextPrimary,
-                textAlign = textAlign,
-                modifier = Modifier.fillMaxWidth(),
-                minLines = if (isChannel) 1 else 2,
-                maxLines = if (isChannel) 1 else 2,
-                overflow = TextOverflow.Ellipsis
+                androidx.tv.material3.MaterialTheme.typography.titleSmall,
+                NuvioTheme.colors.TextPrimary,
+                focused,
+                textAlign
             )
-            val (channelText, detailText) = remember(item) { cardInfoLines(item) }
-            val infoStyle = androidx.tv.material3.MaterialTheme.typography.labelMedium
-            // Both info lines keep their height when the feed leaves one out.
-            if (!isChannel || !channelText.isNullOrBlank()) Text(channelText.orEmpty(), style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, textAlign = textAlign, modifier = Modifier.fillMaxWidth(), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(detailText, style = infoStyle, textAlign = textAlign, modifier = Modifier.fillMaxWidth(), color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val info = remember(item) { cardInfoLines(item).toList().filterNot { it.isNullOrBlank() } }
+            repeat(2) { line ->
+                CardLine(info.getOrNull(line).orEmpty(), androidx.tv.material3.MaterialTheme.typography.labelMedium, NuvioTheme.extendedColors.textSecondary, false, textAlign)
+            }
         }
     }
 }
 
+/** Between the parts of a card's info line. */
+private const val INFO_DOT = " · "
+
+/** One line of a card's text, always one line tall. Too long for the card, it scrolls while [scrolling]. */
+@Composable
+private fun CardLine(text: String, style: androidx.compose.ui.text.TextStyle, color: Color, scrolling: Boolean, align: androidx.compose.ui.text.style.TextAlign?) {
+    Text(
+        text,
+        style = style,
+        color = color,
+        textAlign = align,
+        maxLines = 1,
+        softWrap = false,
+        overflow = if (scrolling) TextOverflow.Clip else TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth().then(if (scrolling) Modifier.basicMarquee(iterations = Int.MAX_VALUE) else Modifier)
+    )
+}
+
+/** "3 days ago" as "3d ago", so the whole info line fits. Only YouTube's English wording is shortened. */
+internal fun shortPostTime(text: String): String = POST_TIME.replace(text) { m ->
+    val unit = when (m.groupValues[2].lowercase()) {
+        "second" -> "s"
+        "minute" -> "m"
+        "hour" -> "h"
+        "day" -> "d"
+        "week" -> "w"
+        "month" -> "mo"
+        else -> "y"
+    }
+    m.groupValues[1] + unit + " ago"
+}
+
+private val POST_TIME = Regex("(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago", RegexOption.IGNORE_CASE)
+
 /**
- * A card's two info lines: the channel, then views and post time. Some feeds put the whole
+ * What a card's info lines say: the channel, then views and post time. Some feeds put the whole
  * "channel . @handle . channel . views" string in one field and add invisible bidi marks around
  * the parts, so both fields are cleaned and split together.
  */
@@ -312,6 +345,6 @@ private fun cardInfoLines(item: YtItem): Pair<String?, String> {
         .filter { channelKey == null || youtubeInfoKey(it) != channelKey }
     val detailText = (details + fallback)
         .distinctBy { youtubeInfoKey(it) }
-        .joinToString("  ·  ")
+        .joinToString(INFO_DOT, transform = ::shortPostTime)
     return channel to detailText
 }

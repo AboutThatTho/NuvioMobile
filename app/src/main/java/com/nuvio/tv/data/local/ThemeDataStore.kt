@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.AppFont
+import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
@@ -34,6 +35,8 @@ class ThemeDataStore @Inject constructor(
     private val amoledModeKey = booleanPreferencesKey("amoled_mode")
     private val amoledSurfacesModeKey = booleanPreferencesKey("amoled_surfaces_mode")
     private val settingsUiStyleKey = stringPreferencesKey("settings_ui_style")
+    private val launcherSkinKey = stringPreferencesKey("launcher_skin")
+    private val settingsSkinKey = stringPreferencesKey("settings_skin")
 
     val themeSelection: Flow<ThemeSelection> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
@@ -76,6 +79,21 @@ class ThemeDataStore @Inject constructor(
                 SettingsUiStyle.CLASSIC
             }
         }
+    }
+
+    /** The themes (Classic, Glass) of the launcher and of Settings. */
+    val skins: Flow<Pair<AppSkin, AppSkin>> = profileManager.activeProfileId.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { prefs ->
+            AppSkin.of(prefs[launcherSkinKey]) to AppSkin.of(prefs[settingsSkinKey])
+        }
+    }
+
+    suspend fun setLauncherSkin(skin: AppSkin) {
+        store().edit { prefs -> prefs[launcherSkinKey] = skin.name }
+    }
+
+    suspend fun setSettingsSkin(skin: AppSkin) {
+        store().edit { prefs -> prefs[settingsSkinKey] = skin.name }
     }
 
     suspend fun setTheme(theme: AppTheme) {

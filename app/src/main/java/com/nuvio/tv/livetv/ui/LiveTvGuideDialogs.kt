@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.data.LiveTvRepository
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.nuvio.tv.R
@@ -54,6 +55,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.livetv.model.ChannelPlacement
 
 @Composable
 internal fun ChannelContextMenu(
@@ -97,19 +100,21 @@ internal fun ChannelContextMenu(
     focusProgramInfo: Boolean = false,
     streamProgram: EpgProgram?,
     onFindInNuvio: (EpgProgram) -> Unit,
+    /** Fix match for the show (wrong poster or title); null when it isn't offered (sports). */
+    onFixMatch: ((EpgProgram) -> Unit)? = null,
     reminderSet: Boolean = false,
     onRemind: (EpgProgram) -> Unit = {},
     /** "Record" / "Cancel recording" / "Stop recording" / "Save to Recordings", or null. */
-    recordLabel: String? = null,
+    @androidx.annotation.StringRes recordLabel: Int? = null,
     onRecord: (EpgProgram) -> Unit = {},
     /** "Record series" / "Stop recording series", or null. */
-    seriesLabel: String? = null,
+    @androidx.annotation.StringRes seriesLabel: Int? = null,
     onSeries: (EpgProgram) -> Unit = {},
     /** "Record new episodes only" (offered next to "Record series"). */
     onSeriesNew: (EpgProgram) -> Unit = {},
     /** The show on now can be restarted (catch-up channel). */
     canRestart: Boolean = false,
-    restartLabel: String = stringResource(R.string.iptv_gx_watch_from_beginning),
+    restartLabel: String? = null,
     onRestart: () -> Unit = {},
     /** Record a time you pick (channels with no listings: PPV events…). */
     onScheduleRecording: () -> Unit = {},
@@ -120,6 +125,7 @@ internal fun ChannelContextMenu(
 ) {
     val first = remember { FocusRequester() }
     val infoItem = remember { FocusRequester() }
+    val menuContext = androidx.compose.ui.platform.LocalContext.current
     val ch = target.channel
     val program = target.block?.program
     val generated = program?.channelNameSchedule != null
@@ -127,7 +133,6 @@ internal fun ChannelContextMenu(
     // The Calendar's bell: follow this show, or put this movie's airing on the Calendar.
     val bell = if (generated) null else com.nuvio.tv.livetv.calendar.rememberLiveBell(program ?: streamProgram, ch)
     val recordSeriesText = stringResource(R.string.iptv_gx_rec_series)
-    val menuContext = androidx.compose.ui.platform.LocalContext.current
     com.nuvio.tv.ui.components.NuvioMenuDialog(title = "${ch.number}  $channelName", subtitle = ch.group.takeIf { it.isNotBlank() }, onDismiss = onDismiss) {
         MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true)
         MenuItem(stringResource(R.string.iptv_menu_watch_full_screen), Modifier.focusRequester(first), onClick = onWatch)
@@ -141,7 +146,7 @@ internal fun ChannelContextMenu(
         if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, ch.key); onDismiss() })
         // On now, with catch-up or a recording running: start it over (right under Watch).
         if (!generated && canRestart && (program == null || (now >= program.startMs && now < program.stopMs))) {
-            MenuItem(restartLabel, onClick = onRestart)
+            MenuItem(restartLabel ?: androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_watch_from_beginning), onClick = onRestart)
         }
         if (canCatchup) MenuItem(stringResource(R.string.iptv_menu_play_from_archive, titleMarks(program!!.titleForGuide(englishEvent)).title), onClick = { onCatchup(program!!) })
         if (program != null || streamProgram != null) {
@@ -150,16 +155,18 @@ internal fun ChannelContextMenu(
             if (bell != null) MenuItem(bell.label, onClick = { bell.toggle(); onDismiss() })
             if (streamProgram != null) {
                 MenuItem(stringResource(R.string.iptv_menu_find_and_stream_title_in_nuvio, titleMarks(streamProgram.titleForGuide(englishEvent)).title), onClick = { onFindInNuvio(streamProgram) })
+                // Wrong poster, or Find & stream opens a different title with the same name: pick the right one.
+                if (onFixMatch != null) MenuItem(stringResource(R.string.iptv_od_fix_match), onClick = { onFixMatch(streamProgram) })
             }
             // Upcoming show: Remind me (or Cancel reminder), right in the long-press menu.
             if (!generated && program != null && program.startMs > now) {
-                MenuItem(if (reminderSet) stringResource(R.string.iptv_gx_cancel_reminder) else stringResource(R.string.iptv_gx_remind_me), onClick = { onRemind(program) })
+                MenuItem(androidx.compose.ui.res.stringResource(if (reminderSet) com.nuvio.tv.R.string.iptv_guide_cancel_reminder else com.nuvio.tv.R.string.iptv_guide_remind_me), onClick = { onRemind(program) })
             }
         }
         MenuHeader(stringResource(R.string.iptv_gx_h_record))
-        if (program != null && recordLabel != null) MenuItem(recordLabel, onClick = { onRecord(program) })
-        if (program != null && seriesLabel != null) MenuItem(seriesLabel, onClick = { onSeries(program) })
-        if (program != null && seriesLabel == recordSeriesText) MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only), onClick = { onSeriesNew(program) })
+        if (program != null && recordLabel != null) MenuItem(stringResource(recordLabel), onClick = { onRecord(program) })
+        if (program != null && seriesLabel != null) MenuItem(stringResource(seriesLabel), onClick = { onSeries(program) })
+        if (program != null && seriesLabel == R.string.livetv_backups_record_series) MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only), onClick = { onSeriesNew(program) })
         MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), onClick = onScheduleRecording)
         MenuHeader(stringResource(R.string.iptv_gx_h_favorites_groups))
         if (inRecentGroup) MenuItem(stringResource(R.string.iptv_menu_remove_from_recently_watched), onClick = onRemoveRecent)
@@ -215,10 +222,10 @@ internal fun GroupPickerDialog(
     onDismiss: () -> Unit,
     onPick: (ChannelGroup) -> Unit,
     onNewGroup: () -> Unit,
-    title: String = stringResource(R.string.iptv_gx_add_to, channel?.name.orEmpty())
+    title: String? = null
 ) {
     val first = remember { FocusRequester() }
-    com.nuvio.tv.ui.components.NuvioMenuDialog(title = title, onDismiss = onDismiss) {
+    com.nuvio.tv.ui.components.NuvioMenuDialog(title = title ?: stringResource(R.string.iptv_guide_add_to_group_title, channel?.name.orEmpty()), onDismiss = onDismiss) {
         MenuItem(stringResource(R.string.iptv_menu_new_group), Modifier.focusRequester(first), onClick = onNewGroup)
         groups.forEach { g -> androidx.compose.runtime.key(g.id) { MenuItem(g.title, onClick = { onPick(g) }) } }
     }
@@ -274,7 +281,7 @@ internal fun ProgramInfoDialog(
     onCatchup: (EpgProgram) -> Unit,
     reminderSet: Boolean = false,
     onRemind: (EpgProgram) -> Unit = {},
-    recordLabel: String? = null,
+    @androidx.annotation.StringRes recordLabel: Int? = null,
     onRecord: (EpgProgram) -> Unit = {},
     canRestart: Boolean = false,
     onRestart: () -> Unit = {}
@@ -333,11 +340,11 @@ internal fun ProgramInfoDialog(
             // Reminders: a message a minute before it starts, wherever you are in Nuvio.
             if (p != null && upcoming) {
                 LiveFocusRow(onClick = { onRemind(p) }) { f ->
-                    LiveText(if (reminderSet) stringResource(R.string.iptv_gx_cancel_reminder) else stringResource(R.string.iptv_gx_remind_me), color = focusedTextColor(f))
+                    LiveText(androidx.compose.ui.res.stringResource(if (reminderSet) com.nuvio.tv.R.string.iptv_guide_cancel_reminder else com.nuvio.tv.R.string.iptv_guide_remind_me), color = focusedTextColor(f))
                 }
             }
             if (p != null && recordLabel != null) {
-                LiveFocusRow(onClick = { onRecord(p) }) { f -> LiveText(recordLabel, color = focusedTextColor(f)) }
+                LiveFocusRow(onClick = { onRecord(p) }) { f -> LiveText(androidx.compose.ui.res.stringResource(recordLabel), color = focusedTextColor(f)) }
             }
             // The Calendar's bell (follow this show / put this movie on the Calendar).
             infoBell?.let { b ->
@@ -346,7 +353,7 @@ internal fun ProgramInfoDialog(
                         if (b.on) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
                         contentDescription = null, tint = focusedTextColor(f), modifier = Modifier.size(16.dp)
                     )
-                    LiveText(if (b.on) (if (b.isMovie) stringResource(R.string.iptv_gx_on_your_calendar) else stringResource(R.string.iptv_gx_bell_on)) else stringResource(R.string.iptv_gx_bell), color = focusedTextColor(f))
+                    LiveText(androidx.compose.ui.res.stringResource(if (b.on) (if (b.isMovie) com.nuvio.tv.R.string.iptv_guide_on_calendar else com.nuvio.tv.R.string.iptv_guide_bell_on) else com.nuvio.tv.R.string.iptv_settings_bar_bell), color = focusedTextColor(f))
                 }
             }
             LiveFocusRow(onClick = onDismiss) { f -> LiveText(stringResource(R.string.iptv_guide_close), color = focusedTextColor(f)) }
@@ -428,7 +435,12 @@ internal fun GuideShowResults(
                         onClick = { onPick(ch, p) }
                     ) { f ->
                         Column(Modifier.weight(1f)) {
-                            LiveText(p.title, color = focusedTextColor(f), weight = FontWeight.SemiBold)
+                            // The NEW mark comes off the title (it shows as a tag elsewhere),
+                            // and a listing with no real show shows the translated placeholder.
+                            val shownTitle = titleMarks(p.title).title.let {
+                                if (LiveTvRepository.isPlaceholderTitle(it)) androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_no_information) else it
+                            }
+                            LiveText(shownTitle, color = focusedTextColor(f), weight = FontWeight.SemiBold)
                             LiveText(
                                 ch.name + " \u00B7 " + dayLabels.dayClock(p.startMs, now, use24h) + " \u2013 " + formatClock(p.stopMs, use24h),
                                 color = focusedSecondaryTextColor(f), size = LiveType.Body

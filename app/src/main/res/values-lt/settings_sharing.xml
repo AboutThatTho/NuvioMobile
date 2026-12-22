@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiliai ir sinchronizavimas</string>
+    <string name="settings_sharing_title">Paskyra &amp; Profiliai</string>
     <string name="sharing_subtitle">Pasirinkite, kurie profiliai naudoja kiekvieną nustatymą ir kurie nustatymai siunčiami į kitus jūsų įrenginius.</string>
     <string name="sharing_copy_subtitle">Vieną kartą nukopijuokite pasirinktus nustatymus į kitus profilius. Prieš keičiantis patikrinsite juos.</string>
     <string name="sharing_back">Atgal</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Pasirinkite atskirus nustatymus</string>
     <string name="sharing_part_whole">Sinchronizuoti visus šiuos</string>
     <string name="sharing_choose_what_syncs">Pasirinkite, kas sinchronizuojama</string>
-    <string name="sharing_choose_what_syncs_summary">Atidaro „Profiliai ir sinchronizavimas“, kur taip pat galite pasirinkti atskirus nustatymus.</string>
+    <string name="sharing_choose_what_syncs_summary">Atidaro „Paskyra &amp; Profiliai“, kur taip pat galite pasirinkti atskirus nustatymus.</string>
     <string name="sharing_choose_settings">Pasirinkite nustatymus…</string>
-    <string name="sharing_choose_settings_summary">Kopijuokite tik dalį nustatymų: Nustatymai › Profiliai ir sinchronizavimas.</string>
+    <string name="sharing_choose_settings_summary">Kopijuokite tik dalį nustatymų: Nustatymai › Paskyra &amp; Profiliai.</string>
     <string name="sharing_err_main_profile_change">Atidarykite pagrindinį profilį, kad keistumėte kitus profilius.</string>
     <string name="sharing_err_profile_removed">Šis profilis buvo pašalintas.</string>
     <string name="sharing_err_not_saved">Nustatymų nepavyko išsaugoti.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Viso ekrano pagrindinis fonas (modernus išdėstymas)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">„Toliau“ nuo tolimiausios žiūrėtos serijos</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Teikti pirmenybę priedų informacijai, o ne įtaisytajai</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Atsitiktinės serijos mygtukas</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">„Atrasti“ paieškoje</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Rodyti dar nerodytas serijas skiltyje „Toliau“</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">„Toliau“ nuo tolimiausios serijos (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Įvertinimo šaltinis</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Atradimų katalogas</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Rodyti komentarus informacijos puslapiuose</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Rodyti dar nerodytas serijas skiltyje „Toliau“ (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl anime ID pasirinkimas</string>
@@ -696,4 +694,26 @@
     <string name="live_sync_shortcut_off">Sinchronizavimas išjungtas</string>
     <string name="live_sync_shortcut_opens">Atidaro Nustatymai › Profiliai ir sinchronizavimas</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER pagal piktogramos spalvą"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Įtraukti paslėptas grupes</string>
+    <string name="sharing_err_dest_removed">Paskirties profilis buvo pašalintas. Pasirinkite paskirties vietas dar kartą.</string>
+    <string name="sharing_err_profile_changed_review">Profilis pasikeitė. Dar kartą peržiūrėkite kopiją.</string>
+    <string name="sharing_err_dest_profile_removed">Paskirties profilis buvo pašalintas.</string>
+    <string name="sharing_err_playback_backup_restore">Nepavyko atkurti atkūrimo nustatymų atsarginės kopijos. Patikrinkite nustatymus.</string>
+    <string name="sharing_group_all">Visi šios grupės nustatymai</string>
+    <string name="sharing_group_all_note">Pakeičia visus šios grupės nustatymus iš karto. Šiame televizoriuje liekantys nustatymai nekeičiami.</string>
+    <string name="sharing_value_mixed">Mišrūs</string>
+    <string name="sharing_sec_playlists">Grojaraščiai</string>
+    <string name="sharing_sec_backup_channels">Atsarginiai kanalai</string>
+    <string name="sharing_sec_channel_list_look">Kanalų sąrašo išvaizda</string>
+    <string name="sharing_sec_play_bar">Grojimo juosta ir \"Greitieji kanalai\</string>
+    <string name="sharing_sec_search">Paieška</string>
+    <string name="sharing_sec_start_up">Paleidimas ir kanalų perjungimas</string>
+    <string name="sharing_sec_tv_home_screen">Televizoriaus pradžios ekranas</string>
+    <string name="sharing_sec_audio_output">Garso išvestis</string>
+    <string name="sharing_sec_video_hdr">Vaizdas ir HDR</string>
+    <string name="sharing_sec_sources_autoplay">Šaltiniai, automatinis grojimas ir kita serija</string>
+    <string name="sharing_sec_subtitle_look">Subtitrų išvaizda</string>
+    <string name="sharing_f_live_search_start_guide">Paieškos skirtukas iš vadovo</string>
+    <string name="sharing_f_live_search_start_ondemand">Paieškos skirtukas iš pagal pageidavimą</string>
+    <string name="sharing_f_live_search_everything_catalog">Skirtuke Viskas yra filmai ir serialai</string>
 </resources>

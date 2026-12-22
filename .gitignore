@@ -52,6 +52,7 @@ scripts/*
 !scripts/tests/*.py
 !scripts/check_hardcoded.py
 !scripts/hardcoded_baseline.txt
+!scripts/gen_theme_surfaces.py
 /supabase
 /SUPPORTER_COSMETICS.md
 tv-samples

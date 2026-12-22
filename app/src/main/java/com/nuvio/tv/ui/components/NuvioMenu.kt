@@ -4,6 +4,7 @@ package com.nuvio.tv.ui.components
 
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -87,7 +89,10 @@ fun NuvioMenuHeading(text: String) {
     )
 }
 
-/** One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label. */
+/**
+ * One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label;
+ * [leading] is a channel's logo or a flag in front of it (never an icon).
+ */
 @Composable
 fun NuvioMenuRow(
     label: String,
@@ -96,7 +101,8 @@ fun NuvioMenuRow(
     value: String? = null,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
-    description: String? = null
+    description: String? = null,
+    leading: (@Composable () -> Unit)? = null
 ) {
     Button(
         onClick = onClick,
@@ -107,10 +113,15 @@ fun NuvioMenuRow(
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
-            contentColor = NuvioTheme.colors.TextPrimary
+            contentColor = NuvioTheme.colors.TextPrimary,
+            focusedContainerColor = skinFocusFill(NuvioButtonColors.focusedContainer),
+            focusedContentColor = if (NuvioTheme.skin.softRows) NuvioTheme.colors.TextPrimary else NuvioButtonColors.focusedContent
         )
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (leading != null) {
+                Box(Modifier.padding(end = NuvioTheme.spacing.md)) { leading() }
+            }
             Column(Modifier.weight(1f)) {
                 Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (description != null) {

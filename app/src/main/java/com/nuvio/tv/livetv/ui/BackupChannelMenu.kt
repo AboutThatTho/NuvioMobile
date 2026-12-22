@@ -120,7 +120,7 @@ internal fun BackupChannelMenu(
                 if (!playing || canRestart) MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true)
                 if (!playing) MenuItem(stringResource(R.string.iptv_menu_switch_to_this_copy), Modifier.focusRequester(first), onClick = onSwitch)
                 if (canRestart) {
-                    MenuItem(viewModel.restartLabel(channel), if (playing) Modifier.focusRequester(first) else Modifier) {
+                    MenuItem(stringResource(viewModel.restartLabel(channel)), if (playing) Modifier.focusRequester(first) else Modifier) {
                         if (viewModel.watchFromStart(channel)) onRestarted() else onDismiss()
                     }
                 }

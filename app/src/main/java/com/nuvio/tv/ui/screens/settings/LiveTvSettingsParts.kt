@@ -42,6 +42,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import java.text.DateFormat
 import java.util.Date
+import androidx.compose.material.icons.filled.Download
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * Live TV settings are one place in Settings with a row of tabs across the top of it (Setup,

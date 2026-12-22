@@ -164,4 +164,10 @@
     <string name="home_rows_pick_nutube_news_hint">"أحدث فيديوهات الأخبار والتغطية المباشرة. OK يشغّل الفيديو"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: رياضة"</string>
     <string name="home_rows_pick_nutube_sports_hint">"ملخصات رياضية ومباريات مباشرة. OK يشغّل الفيديو"</string>
+    <string name="home_rows_add_hint">"اختر ما يعرضه الصف."</string>
+    <string name="home_rows_pick_sports_all_detail">"المباريات الجارية الآن التي لها قناة، ثم المباريات التي توشك أن تبدأ. نفس بطاقات صفحة الرياضة."</string>
+    <string name="home_rows_vod_continue_hint">"الأفلام والحلقات من مزوّدك التي بدأتها ولم تكملها، الأحدث مشاهدة أولًا. زر OK يكمل من حيث توقفت"</string>
+    <string name="home_rows_limit_all">"الكل"</string>
+    <string name="home_rows_sports_live_title">مباشر الآن في الرياضة</string>
+    <string name="home_rows_started_at">بدأ %1$s</string>
 </resources>

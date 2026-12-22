@@ -66,7 +66,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
             YtTab.GAMING -> rows(content.gamingObserve.blockingFirst())
             YtTab.NEWS -> rows(content.newsObserve.blockingFirst())
             YtTab.SPORTS -> rows(content.sportsObserve.blockingFirst())
-            YtTab.SUBSCRIPTIONS -> grid(content.subscriptionsObserve.blockingFirst())
+            YtTab.SUBSCRIPTIONS -> subscriptionsFeed()
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
             YtTab.CHANNELS -> grid(content.subscribedChannelsObserve.blockingFirst())
             YtTab.HISTORY -> grid(content.historyObserve.blockingFirst())
@@ -115,26 +115,109 @@ fun YouTubeViewModel.search(query: String) {
     filtersOn = true
     channelBlockOn = true
     pushPage()
+    showSearch(YtSearch(query.trim()))
+}
+/** A filter chip over the results: swaps them in place, so Back still leaves the search. */
+fun YouTubeViewModel.setSearchFilter(filter: YtSearchFilter) {
+    val search = _state.value.search ?: return
+    if (search.filter != filter) showSearch(search.copy(filter = filter))
+}
+private fun YouTubeViewModel.showSearch(search: YtSearch) {
+    val query = search.query
+    _error.value = null
     _state.update {
         it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false,
-            subTitle = text(R.string.onetube_results_for, query.trim()))
+            subTitle = text(R.string.onetube_results_for, query), search = search)
     }
-    loadRows(query) {
-        // Both searches run at once. The channel-filtered answer is always wanted: YouTube's default
-        // search often returns video rows when a channel card is expected, and its channel section can be empty.
-        val mixed = io.reactivex.Observable.fromCallable {
-            content.getSearchObserve(query).blockingFirst()
-        }.subscribeOn(io.reactivex.schedulers.Schedulers.io())
-        val channels = io.reactivex.Observable.fromCallable {
-            runCatching {
-                content.getSearchObserve(query, SearchOptions.TYPE_CHANNEL).blockingFirst()
-            }.getOrDefault(emptyList())
-        }.subscribeOn(io.reactivex.schedulers.Schedulers.io())
-        io.reactivex.Observable.zip(mixed, channels) { mixedGroups, channelGroups ->
-            Log.i(TAG, "search channels query=$query groups=${channelGroups.size} items=${channelGroups.sumOf { it.mediaItems?.size ?: 0 }}")
-            if (channelGroups.isEmpty()) mixedGroups else channelGroups + mixedGroups
-        }
+    // Never just the query: "Home" would order the rows as the Home tab's.
+    val label = "search: $query"  // theme-check: ok: for the log only
+    fun only(options: Int) = content.getSearchObserve(query, options).blockingFirst()
+    when (search.filter) {
+        YtSearchFilter.ALL -> load(label) { searchAll(query) }
+        YtSearchFilter.VIDEOS -> load(label) { searchGrid(only(SearchOptions.TYPE_VIDEO)) }
+        YtSearchFilter.CHANNELS -> load(label) { searchGrid(only(SearchOptions.TYPE_CHANNEL)) }
+        YtSearchFilter.LIVE -> load(label) { searchGrid(only(SearchOptions.FEATURE_LIVE)) }
+        YtSearchFilter.SHORTS -> load(label) { searchGrid(NuTubeSearch.shorts(query)) }
     }
+}
+/** A filtered search is one long section, shown as a grid that keeps loading. */
+private fun YouTubeViewModel.searchGrid(groups: List<MediaGroup>?): Feed =
+    grid(groups.orEmpty().firstOrNull { !it.mediaItems.isNullOrEmpty() })
+/**
+ * Everything a search finds, a row for each kind: videos, channels, live, then Shorts. Each row is its own filtered
+ * search (all at once), under our own title: YouTube's unfiltered answer mixes in sections of its choosing
+ * ("Over 20 minutes", a second row of channels) ahead of the videos.
+ */
+private fun YouTubeViewModel.searchAll(query: String): Feed {
+    class Section(val title: Int, val shorts: Boolean = false, val find: () -> List<MediaGroup>?)
+    fun filtered(options: Int) = { content.getSearchObserve(query, options).blockingFirst() }
+    val sections = listOfNotNull(
+        Section(YtSearchFilter.VIDEOS.labelRes, find = filtered(SearchOptions.TYPE_VIDEO)),
+        Section(YtSearchFilter.CHANNELS.labelRes, find = filtered(SearchOptions.TYPE_CHANNEL)),
+        Section(YtSearchFilter.LIVE.labelRes, find = filtered(SearchOptions.FEATURE_LIVE)),
+        Section(YtSearchFilter.SHORTS.labelRes, shorts = true) { NuTubeSearch.shorts(query) }
+            .takeUnless { YouTubeSettings.hideShorts(context) }
+    )
+    val answers = sections.map { section ->
+        // Asked again when it fails, as the feeds are; a kind that still fails is left out, not the whole search.
+        io.reactivex.Observable.fromCallable { runCatching { section.find().orEmpty() }.recoverCatching { section.find().orEmpty() } }
+            .subscribeOn(io.reactivex.schedulers.Schedulers.io()).replay().apply { connect() }
+    }.map { it.blockingFirst() }
+    if (answers.all { it.isFailure }) answers.first().getOrThrow()
+    return Feed.Rows(sections.zip(answers).mapNotNull { (section, answer) ->
+        val group = answer.getOrNull()?.firstOrNull { !it.mediaItems.isNullOrEmpty() } ?: return@mapNotNull null
+        val items = toItems(group, section.shorts).ifEmpty { return@mapNotNull null }
+        YtRow(text(section.title), items, group, group.nextPageKey != null)
+    })
+}
+/** The app-wide search's nuTube part: a row of videos for [query], or a row for every kind. Empty when YouTube doesn't answer. */
+internal suspend fun YouTubeViewModel.searchRows(query: String, everyKind: Boolean): List<YtRow> = withContext(Dispatchers.IO) {
+    refreshHidden()
+    runCatching {
+        if (everyKind) (searchAll(query) as? Feed.Rows)?.rows.orEmpty()
+        else rowOf(YtSearchFilter.VIDEOS, content.getSearchObserve(query, SearchOptions.TYPE_VIDEO).blockingFirst())
+    }.onFailure { Log.w(TAG, "search failed", it) }.getOrDefault(emptyList())
+}
+private fun YouTubeViewModel.rowOf(kind: YtSearchFilter, groups: List<MediaGroup>?): List<YtRow> {
+    val group = groups.orEmpty().firstOrNull { !it.mediaItems.isNullOrEmpty() } ?: return emptyList()
+    val items = toItems(group).ifEmpty { return emptyList() }
+    return listOf(YtRow(text(kind.labelRes), items, group, group.nextPageKey != null))
+}
+/**
+ * Subscriptions, laid out like YouTube's: the newest-first list from the engine, plus the "Most relevant" row, your
+ * channels' Shorts and the channel list, which the engine leaves out ([SubscriptionsPage] reads them from the same
+ * YouTube page). If that read fails, the channel list and Shorts come from the engine instead.
+ */
+private fun YouTubeViewModel.subscriptionsFeed(): Feed {
+    val latest = content.subscriptionsObserve.blockingFirst()
+    val page = runCatching { SubscriptionsPage.load() }
+        .onFailure { Log.w(TAG, "subscriptions page read failed", it) }.getOrNull()
+    fun channel(c: SubscriptionsPage.Channel): YtItem? = toItem(c.item)?.copy(channelId = c.channelId, hasNew = c.item.hasNewContent())
+    fun key(item: YtItem) = item.channelId ?: item.title.lowercase()
+    // YouTube's page lists only the first handful of channels; the engine has them all. The page's own entries win
+    // where both have one: they carry the new-video dot.
+    val everyone = runCatching { content.subscribedChannelsByNameObserve.blockingFirst() }
+        .onFailure { Log.w(TAG, "subscribed channels read failed", it) }
+        .getOrNull()?.mediaItems.orEmpty().mapNotNull { i -> toItem(i)?.copy(hasNew = i.hasNewContent()) }
+    fun merged(fromPage: List<YtItem>): List<YtItem> {
+        val byKey = LinkedHashMap<String, YtItem>()
+        everyone.forEach { byKey.putIfAbsent(key(it), it) }
+        fromPage.forEach { byKey[key(it)] = it.copy(hasNew = it.hasNew || byKey[key(it)]?.hasNew == true) }
+        return byKey.values.sortedBy { it.title.lowercase() }
+    }
+    val withShorts = !YouTubeSettings.hideShorts(context)
+    val subs = if (page != null) YtSubsPage(
+        relevantTitle = page.relevantTitle?.takeIf { it.isNotBlank() },
+        relevant = itemsOf(page.relevant),
+        shorts = if (withShorts) itemsOf(page.shorts, forceShorts = true) else emptyList(),
+        topChannels = page.topChannels.mapNotNull(::channel).distinctBy { it.channelId },
+        channels = merged(page.allChannels.mapNotNull(::channel))
+    ) else YtSubsPage(channels = merged(emptyList()))
+    if (latest == null) {
+        _state.update { it.copy(subs = subs) }
+        return Feed.Nothing
+    }
+    return Feed.Grid(latest, subs)
 }
 /** Opens a channel or playlist on top of the current page. */
 fun YouTubeViewModel.open(item: YtItem) {
@@ -208,11 +291,12 @@ fun YouTubeViewModel.openChannel(channelId: String, name: String) {
     loadRows(name) { content.getChannelObserve(channelId) }
 }
 /**
- * Opens a subscribed channel's full page (its videos, playlists and so on). The Channels list knows a channel only by
- * the key to its uploads, so its id comes from the channel itself, else from a video of its that is already on screen,
- * else from a lookup of that video. Failing all of those, the uploads list opens instead.
+ * Opens a subscribed channel's full page (its videos, playlists and so on). Back returns to [returnKey]'s line. If
+ * YouTube's list came without the channel's id, it comes from a video of its that is already on screen, else from a
+ * lookup of that video. Failing all of those, the uploads list opens instead.
  */
-fun YouTubeViewModel.openSubscribedChannel(channel: YtItem) {
+fun YouTubeViewModel.openSubscribedChannel(channel: YtItem, returnKey: String = channel.uniqueKey()) {
+    pendingReturnKey = returnKey
     channel.channelId?.let { openChannel(it, channel.title); return }
     val shown = _preview.value.takeIf { it.title == channel.title }?.items.orEmpty()
     shown.firstNotNullOfOrNull { it.channelId?.takeIf(String::isNotBlank) }?.let { openChannel(it, channel.title); return }
@@ -243,7 +327,8 @@ internal fun YouTubeViewModel.pushPage() {
     // A page that's still loading has nothing to come back to.
     val returnKey = pendingReturnKey.also { pendingReturnKey = null }
     if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey))
-    _state.update { it.copy(channel = null) } // Fork: a channel's header is its page's alone
+    // A channel's header, the Subscriptions rows and the search chips are their page's alone.
+    _state.update { it.copy(channel = null, subs = null, search = null) }
 }
 /** Takes the top page off. Returns false when there's nothing to go back to. */
 fun YouTubeViewModel.back(): Boolean {
@@ -267,7 +352,7 @@ fun YouTubeViewModel.loadMoreRow(index: Int) {
         val next = withContext(Dispatchers.IO) {
             runCatching { content.continueGroupObserve(group).blockingFirst() }.getOrNull()
         }
-        val more = next?.let(::toItems).orEmpty()
+        val more = next?.let { toItems(it, forceShorts = row.items.all(YtItem::isShorts)) }.orEmpty()
         _state.update { s ->
             s.copy(rows = s.rows.map { r ->
                 if (r.group === group) r.copy(
@@ -293,7 +378,7 @@ fun YouTubeViewModel.previewChannel(channel: YtItem) {
         }
         val result = ChannelPreview(
             title = channel.title,
-            items = group?.let(::toItems).orEmpty(),
+            items = group?.let { toItems(it) }.orEmpty(),
             canLoadMore = group?.nextPageKey != null,
             failed = group == null,
             group = group
@@ -312,7 +397,7 @@ fun YouTubeViewModel.previewMore() {
         val next = withContext(Dispatchers.IO) {
             runCatching { content.continueGroupObserve(group).blockingFirst() }.getOrNull()
         }
-        val more = next?.let(::toItems).orEmpty()
+        val more = next?.let { toItems(it) }.orEmpty()
         val merged = cur.copy(
             items = (cur.items + more).distinctBy { item -> item.uniqueKey() },
             loading = false,
@@ -333,7 +418,7 @@ fun YouTubeViewModel.loadMore() {
         val next = withContext(Dispatchers.IO) {
             runCatching { content.continueGroupObserve(group).blockingFirst() }.getOrNull()
         }
-        val more = next?.let(::toItems).orEmpty()
+        val more = next?.let { toItems(it, s.shortsOnly) }.orEmpty()
         currentGroup = next ?: group
         _state.update {
             it.copy(

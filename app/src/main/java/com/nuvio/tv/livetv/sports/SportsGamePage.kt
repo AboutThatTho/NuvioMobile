@@ -108,8 +108,8 @@ internal fun GamePage(
     /** A game picked on a team's card. */
     onOpenGame: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
-    /** Where Back goes, shown at the top ("‹  Calendar"). */
-    backLabel: String = sportsText(R.string.sportsui_sports),
+    /** Where Back goes, shown at the top ("‹  Calendar"); null: the Sports page. */
+    backLabel: String? = null,
     onClose: () -> Unit,
     /** The day's other games, for the row across the top (the open one too). */
     others: List<SportsEvent> = emptyList(),
@@ -121,6 +121,9 @@ internal fun GamePage(
     onOpenFromStrip: (SportsEvent) -> Unit = {}
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
+    val sportsFallback = stringResource(R.string.remote_screen_sports)
+    val backText = backLabel ?: sportsFallback
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     val playScope = androidx.compose.runtime.rememberCoroutineScope()
     val latestEventId = androidx.compose.runtime.rememberUpdatedState(ev.id)
     val gameIsClosing = remember(ev.id) { mutableStateOf(false) }
@@ -192,8 +195,8 @@ internal fun GamePage(
     }
     val vodAddons = viewModel.repo.vodAddons.collectAsStateWithLifecycle().value[ev.id]
     val suggestNuvioSports by viewModel.repo.suggestNuvioSports.collectAsStateWithLifecycle()
-    val nuvioSportsTip = if (suggestNuvioSports)
-        sportsText(R.string.sportsui_nuvio_sports_tip, SportsAddonSource.NUVIO_SPORTS_NAME, SportsAddonSource.NUVIO_SPORTS_SITE) else ""
+    val nuvioSportsTipText = stringResource(R.string.iptv_sports_nuvio_sports_tip, SportsAddonSource.NUVIO_SPORTS_NAME, SportsAddonSource.NUVIO_SPORTS_SITE)
+    val nuvioSportsTip = if (suggestNuvioSports) nuvioSportsTipText else ""
     // A finished game: once replays turn up, put the highlight on the first one (once per visit).
     val firstReplay = remember(ev.id) { FocusRequester() }
     // Back from watching one of them (or it finished): the highlight goes back on that one.
@@ -260,7 +263,7 @@ internal fun GamePage(
     }
     // BEST: the working channel with the biggest, smoothest picture, when the list's channels differ.
     val bestKey = remember(displayRows, channelChecks, showChecks) {
-        bestChannelKey(displayRows.map { it[0] }, channelChecks.takeIf { showChecks })
+        bestChannelKey(displayRows.map { it[0] }, channelChecks, showChecks)
     }
     val probeChannels = remember(shownRows) { shownRows.flatten().map { it.channel }.distinctBy { it.key } }
     val latestProbeChannels = androidx.compose.runtime.rememberUpdatedState(probeChannels)
@@ -274,7 +277,7 @@ internal fun GamePage(
     // checks have moved it in the list (not on the top row).
     val playingRow = remember(ev.id) { FocusRequester() }
     LaunchedEffect(ev.id, settings.autoCheckChannels) {
-        delay(120)
+        if (fromStrip) return@LaunchedEffect
         if (matches.isNotEmpty() && ev.state != GameState.POST) {
             val playing = latestPlayingRow.value
             if (playing >= 0) {
@@ -282,8 +285,8 @@ internal fun GamePage(
                 androidx.compose.runtime.withFrameNanos { }
                 if (playingRow.tryRequestFocus()) return@LaunchedEffect
             }
-            runCatching { if (showWatch) watchFocus.requestFocus() else first.requestFocus() }
-        } else runCatching { if (showWatch) watchFocus.requestFocus() else firstAction.requestFocus() }
+            requestSportsFocus(if (showWatch) watchFocus else first)
+        } else requestSportsFocus(if (showWatch) watchFocus else firstAction)
     }
     DisposableEffect(lifecycleOwner, ev.id, settings.autoCheckChannels, ev.state, suspendChecks) {
         val observer = LifecycleEventObserver { _, event ->
@@ -373,7 +376,7 @@ internal fun GamePage(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 6.dp)) {
             LiveText("‹  $backLabel", color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.mobileTapBack(onClose))
             Spacer(Modifier.width(10.dp))
-            LiveText(listOfNotNull(league?.name, ev.subtitle?.takeIf { sides.size == 2 }).joinToString(" · "), color = SportsLook.Dim, size = SportsType.Small)
+            LiveText(listOfNotNull(league?.name, displaySubtitle(noticeContext, ev)?.takeIf { sides.size == 2 }).joinToString(" · "), color = SportsLook.Dim, size = 12.sp)
         }
     }
     val scoreboard: @Composable () -> Unit = {
@@ -401,7 +404,7 @@ internal fun GamePage(
                 contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
             ) {
                 itemsIndexed(replays, key = { _, m -> m.channel.key }) { i, m ->
-                    ChannelLine(m.channel, m.how, teams = sides.takeIf { it.size == 2 }?.map { bandColor(teamColor(it.team)) }, modifier = when {
+                    ChannelLine(m.channel, m.how.text(), teams = sides.takeIf { it.size == 2 }?.map { bandColor(teamColor(it.team)) }, modifier = when {
                         i == 0 -> Modifier.focusRequester(firstReplay)
                         m.channel.key == backReplayKey -> Modifier.focusRequester(backReplay)
                         else -> Modifier
@@ -517,7 +520,7 @@ internal fun GamePage(
                             probePosition = i.takeIf { showChecks },
                             best = m.channel.key == bestKey,
                             guide = if (ev.state == GameState.POST || m.channel.sourceId == SportsAddonSource.SOURCE_ID) null
-                                else guideLine(ev, m, guideNow[m.channel.key], now, use24h),
+                                else guideLine(noticeContext, ev, m, guideNow[m.channel.key], now, use24h),
                             modifier = (if (i == 0 && (regionButton || sortButton || canRecheck))
                                 Modifier.focusProperties {
                                     up = when {
@@ -648,7 +651,7 @@ internal fun GamePage(
         Column(Modifier.fillMaxWidth()) {
             if (sides.size == 2 && showScore && sides.any { it.periods.isNotEmpty() } && (sport != Sport.RUGBY || periodsAddUp(sides))) {
                 Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(horizontal = 12.dp, vertical = 9.dp)) {
-                    LiveText(periodHeading(sport), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
+                    LiveText(stringResource(periodHeading(sport)), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
                     Spacer(Modifier.height(4.dp))
                     PeriodTable(sides)
                 }
@@ -683,7 +686,7 @@ internal fun GamePage(
                     }
                     ev.state == GameState.PRE -> {
                         LiveText(
-                            SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(ev.startMs)) + " · " + startLabel(ev, use24h),
+                            SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(ev.startMs)) + " · " + startLabel(noticeContext, ev, use24h),
                             size = SportsType.Body, weight = FontWeight.Bold
                         )
                         if (ev.broadcasts.isNotEmpty()) LiveText(sportsText(R.string.sportsui_on_tv, ev.broadcasts.joinToString(", ")), color = SportsLook.Dim, size = SportsType.Small)
@@ -692,7 +695,7 @@ internal fun GamePage(
                         sportsText(R.string.sportsui_no_live_score),
                         color = SportsLook.Dim, size = SportsType.Small, maxLines = 2
                     )
-                    else -> LiveText(ev.note ?: ev.subtitle ?: league?.name.orEmpty(), color = SportsLook.Dim, size = SportsType.Small, maxLines = 3)
+                    else -> LiveText(displayNote(noticeContext, ev) ?: displaySubtitle(noticeContext, ev) ?: league?.name.orEmpty(), color = SportsLook.Dim, size = 12.sp, maxLines = 3)
                 }
                 // What the show or event is (wrestling: from TheSportsDB).
                 ev.about?.let {
@@ -745,8 +748,7 @@ internal fun GamePage(
     // Back on this page after OK on a game in the top row: the highlight stays on that row.
     LaunchedEffect(ev.id, fromStrip) {
         if (!fromStrip) return@LaunchedEffect
-        delay(160)
-        runCatching { stripReq.requestFocus() }
+        requestSportsFocus(stripReq)
         onStripFocused()
     }
     // Something playing: the two teams' colours wash across the top of the page and fade into it.

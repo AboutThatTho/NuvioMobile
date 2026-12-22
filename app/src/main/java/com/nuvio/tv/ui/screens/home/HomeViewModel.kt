@@ -105,11 +105,14 @@ class HomeViewModel @Inject constructor(
     internal val installedAppsRepository: com.nuvio.tv.core.apps.InstalledAppsRepository? = null,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
+    internal val openingCatalogCache: HomeOpeningCatalogCache? = null,
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
         tmdbMetadataService,
         mdbListRepository
-    )
+    ),
+    // Scout's rows.
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
@@ -266,6 +269,9 @@ class HomeViewModel @Inject constructor(
     internal var currentHeroCatalogKeys: List<String> = emptyList()
     internal var catalogUpdateJob: Job? = null
     internal var hasRenderedFirstCatalog = false
+    internal var openingCatalogLoad: OpeningCatalogLoad? = null
+    internal var openingCatalogJob: Job? = null
+    internal var openingCatalogWriteJob: Job? = null
     internal var firstCatalogRenderPending = false
     internal var catalogUpdateComputing = false
     internal var catalogUpdateDirty = false
@@ -292,6 +298,7 @@ class HomeViewModel @Inject constructor(
         val truncatedRow: CatalogRow
     )
     internal val truncatedRowCache = mutableMapOf<String, TruncatedRowCacheEntry>()
+    internal val shortRows = HomeShortRows(com.nuvio.tv.core.performance.PerformanceMode.active.value)
     internal val trailerPreviewLoadingIds = mutableSetOf<String>()
     internal val trailerPreviewNegativeCache = mutableSetOf<String>()
     internal val trailerPreviewUrlsState = mutableStateMapOf<String, String>()
@@ -401,7 +408,6 @@ class HomeViewModel @Inject constructor(
     internal var startupAuthNoticeJob: Job? = null
 
     // Lazy catalog loading
-    internal val eagerCatalogLoadCount: Int = HOME_EAGER_CATALOG_COUNT
     internal val lazyLoadRequestedKeys: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal val pendingLazyCatalogs = linkedMapOf<String, Pair<Addon, CatalogDescriptor>>()
     /** All placeholder descriptors for homeRow construction. */
@@ -422,6 +428,18 @@ class HomeViewModel @Inject constructor(
         get() = trailerPreviewAudioUrlsState
 
     init {
+        viewModelScope.launch {
+            com.nuvio.tv.livetv.data.PlaybackMemory.compact.collect { compact ->
+                if (compact) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    synchronized(catalogStateLock) { truncatedRowCache.clear() }
+                    modernCarouselRowBuildCache.apply {
+                        catalogItemCache.clear()
+                        catalogRows.clear()
+                        collectionRows.clear()
+                    }
+                }
+            }
+        }
         // Each Home session, including the one a profile switch starts, begins without the
         // previous session's hero backdrop (the nav session end resets it too). Home -> Details ->
         // Back keeps this ViewModel, and the seed.
@@ -479,6 +497,7 @@ class HomeViewModel @Inject constructor(
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
             observeInstalledAppsRowPipeline()
+            observeBuiltInRowChangesPipeline()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()
@@ -493,6 +512,8 @@ class HomeViewModel @Inject constructor(
             profileManager.activeProfileId.collect { newId ->
                 if (newId != previousProfileId) {
                     previousProfileId = newId
+                    discardOpeningCatalogLoad()
+                    scheduleUpdateCatalogRows()
                     // Backstop only: a profile switch ends the nav session, which resets the seed and
                     // tears this Home down. This covers a profile change while this ViewModel lives.
                     HeroBackdropState.reset()
@@ -968,7 +989,7 @@ class HomeViewModel @Inject constructor(
                 throw e
             } catch (_: Exception) {
                 emptyList()
-            }
+            }.map { it.withCurrentRelease() }
             if (cachedInProgress.isEmpty() && cachedNextUp.isEmpty()) return@launch
             if (profileManager.activeProfileId.value != targetProfileId) return@launch
             val dismissedNextUp = traktSettingsDataStore.dismissedNextUpKeys.first()
@@ -1001,7 +1022,9 @@ class HomeViewModel @Inject constructor(
                         releaseInfo = cached.releaseInfo
                     )
                 }
+            val showUnaired = layoutPreferenceDataStore.showUnairedNextUp.first()
             val nextUpItems = cachedNextUp
+                .filter { showUnaired || it.hasAired }
                 .filter { !watchProgressRepository.isDroppedShow(it.contentId) }
                 .filter { nextUpDismissKey(it.contentId, it.seedSeason, it.seedEpisode) !in dismissedNextUp }
                 .map { cached ->

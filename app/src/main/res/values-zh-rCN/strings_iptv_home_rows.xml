@@ -159,4 +159,10 @@
     <string name="home_rows_pick_nutube_news_hint">"最新新闻视频和现场报道。按 OK 播放"</string>
     <string name="home_rows_nutube_sports_title">"nuTube：体育"</string>
     <string name="home_rows_pick_nutube_sports_hint">"体育集锦和现场比赛。按 OK 播放"</string>
+    <string name="home_rows_add_hint">"选择这一行显示的内容。"</string>
+    <string name="home_rows_pick_sports_all_detail">"正在进行且有频道的比赛，然后是即将开始的比赛。与体育页面相同的卡片。"</string>
+    <string name="home_rows_vod_continue_hint">"你开始看但还没看完的提供商电影和剧集，最近观看的在前。按 OK 从上次停下的地方继续"</string>
+    <string name="home_rows_limit_all">"全部"</string>
+    <string name="home_rows_sports_live_title">体育中的直播</string>
+    <string name="home_rows_started_at">已于 %1$s 开始</string>
 </resources>

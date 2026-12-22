@@ -12,7 +12,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavHostController
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
-import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.youtube.OneTubeBackground
 import com.nuvio.tv.youtube.YouTubeProgress
@@ -58,6 +58,11 @@ fun LauncherNavEffects(navController: NavHostController) {
         com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collect { if (it) OneTubeBackground.stop() }
     }
 
+    // Live TV's Picture-in-Picture button: the channel shrinks to the small window, over Home.
+    LaunchedEffect(navController) {
+        com.nuvio.tv.livetv.ui.LiveTvPip.leaveRequests.collect { navController.openMenuPage(Screen.Home.route) }
+    }
+
     // OK on the card for Nuvio's own Music: its page.
     LaunchedEffect(navController) {
         NowPlaying.navRequests.collect { route -> navController.openMenuPage(route) }
@@ -85,7 +90,7 @@ fun LauncherNavEffects(navController: NavHostController) {
                 Toast.makeText(context, R.string.youtube_continue_unavailable, Toast.LENGTH_SHORT).show()
                 return@collect
             }
-            val song = MusicPlayer.state.value.song?.takeIf { it.videoId == req.videoId }
+            val song = InAppMusic.state.value.song?.takeIf { it.videoId == req.videoId }
             navController.navigate(
                 Screen.Player.createRoute(
                     streamUrl = url,
@@ -105,7 +110,7 @@ fun LauncherNavEffects(navController: NavHostController) {
 }
 
 /** Opens a side-menu page the way the menu does. */
-private fun NavHostController.openMenuPage(route: String) {
+internal fun NavHostController.openMenuPage(route: String) {
     navigate(route) {
         popUpTo(graph.startDestinationId) { saveState = true }
         launchSingleTop = true

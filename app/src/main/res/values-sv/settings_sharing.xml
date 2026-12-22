@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiler &amp; synk</string>
+    <string name="settings_sharing_title">Konto &amp; Profiler</string>
     <string name="sharing_subtitle">Välj vilka profiler som använder varje inställning och vilka inställningar som går till dina andra enheter.</string>
     <string name="sharing_copy_subtitle">Kopiera valda inställningar till andra profiler en gång. Du kontrollerar dem innan något ändras.</string>
     <string name="sharing_back">Tillbaka</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Välj enskilda inställningar</string>
     <string name="sharing_part_whole">Synka alla dessa</string>
     <string name="sharing_choose_what_syncs">Välj vad som synkas</string>
-    <string name="sharing_choose_what_syncs_summary">Öppnar Profiler &amp; synk, där du även kan välja enskilda inställningar.</string>
+    <string name="sharing_choose_what_syncs_summary">Öppnar Konto &amp; Profiler, där du även kan välja enskilda inställningar.</string>
     <string name="sharing_choose_settings">Välj inställningar…</string>
-    <string name="sharing_choose_settings_summary">Kopiera endast vissa inställningar, i Inställningar › Profiler &amp; synk.</string>
+    <string name="sharing_choose_settings_summary">Kopiera endast vissa inställningar, i Inställningar › Konto &amp; Profiler.</string>
     <string name="sharing_err_main_profile_change">Öppna huvudprofilen för att ändra andra profiler.</string>
     <string name="sharing_err_profile_removed">Denna profil togs bort.</string>
     <string name="sharing_err_not_saved">Inställningarna kunde inte sparas.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Hero-bakgrund i helskärm (Modern layout)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Nästa från längst sedda avsnittet</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Föredra detaljer från tillägg framför inbyggt</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Knapp för slumpmässigt avsnitt</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Upptäck i Sök</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Visa ej sända avsnitt i Nästa</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Nästa från längst sedda avsnittet (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Källa för betyg</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Upptäck katalog</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Visa kommentarer på detaljsidor</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Visa ej sända avsnitt i Nästa (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl-preferens för anime-ID</string>
@@ -694,4 +692,26 @@
     <string name="live_sync_shortcut_opens">Öppnar Inställningar › Profiler &amp; synk</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER följer ikonens färg"</string>
     <string name="sharing_google_drive">"Google Drive"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Ta med dolda grupper</string>
+    <string name="sharing_err_dest_removed">En målprofil togs bort. Välj målen igen.</string>
+    <string name="sharing_err_profile_changed_review">En profil ändrades. Granska kopian igen.</string>
+    <string name="sharing_err_dest_profile_removed">En målprofil togs bort.</string>
+    <string name="sharing_err_playback_backup_restore">Säkerhetskopian av uppspelningsinställningarna kunde inte återställas. Kontrollera inställningarna.</string>
+    <string name="sharing_group_all">Alla inställningar i den här gruppen</string>
+    <string name="sharing_group_all_note">Ändrar alla inställningar i gruppen på en gång. Inställningar som stannar på den här tv:n ändras inte.</string>
+    <string name="sharing_value_mixed">Blandat</string>
+    <string name="sharing_sec_playlists">Spellistor</string>
+    <string name="sharing_sec_backup_channels">Reservkanaler</string>
+    <string name="sharing_sec_channel_list_look">Kanallistans utseende</string>
+    <string name="sharing_sec_play_bar">Uppspelningsfält &amp; \"Snabbkanaler\</string>
+    <string name="sharing_sec_search">Sök</string>
+    <string name="sharing_sec_start_up">Start &amp; kanalbyte</string>
+    <string name="sharing_sec_tv_home_screen">Tv:ns startskärm</string>
+    <string name="sharing_sec_audio_output">Ljudutgång</string>
+    <string name="sharing_sec_video_hdr">Video &amp; HDR</string>
+    <string name="sharing_sec_sources_autoplay">Källor, autouppspelning &amp; nästa avsnitt</string>
+    <string name="sharing_sec_subtitle_look">Undertexternas utseende</string>
+    <string name="sharing_f_live_search_start_guide">Sökflik från guiden</string>
+    <string name="sharing_f_live_search_start_ondemand">Sökflik från On Demand</string>
+    <string name="sharing_f_live_search_everything_catalog">Allt omfattar filmer och serier</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">प्रोफ़ाइल और सिंक</string>
+    <string name="settings_sharing_title">अकाउंट &amp; प्रोफाइल</string>
     <string name="sharing_subtitle">चुनें कि कौन सी प्रोफ़ाइल हर सेटिंग उपयोग करती है और कौन सी सेटिंग्स आपके अन्य डिवाइस पर जाती हैं।</string>
     <string name="sharing_copy_subtitle">चुनी गई सेटिंग्स को एक बार दूसरे प्रोफ़ाइल में कॉपी करें। कुछ भी बदलने से पहले आप उन्हें जाँचते हैं।</string>
     <string name="sharing_back">वापस</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">फ़ुलस्क्रीन हीरो बैकग्राउंड (Modern लेआउट)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">सबसे आगे देखे गए एपिसोड से अगला</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">बिल्ट-इन के बजाय ऐड-ऑन विवरण पसंद करें</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">रैंडम एपिसोड बटन</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">खोज में डिस्कवर करें</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">अगला में बिना प्रसारित एपिसोड दिखाएँ</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">सबसे आगे देखे गए एपिसोड से अगला (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">रेटिंग स्रोत</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">कैटलॉग खोजें</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">विवरण पेजों पर टिप्पणियाँ दिखाएँ</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">अगला में बिना प्रसारित एपिसोड दिखाएँ (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl एनीमे ID पसंद</string>
@@ -694,4 +692,26 @@
     <string name="live_sync_shortcut_opens">सेटिंग्स › प्रोफ़ाइल और सिंक खोलता है</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER आइकन के रंग के अनुसार"</string>
     <string name="sharing_google_drive">"Google Drive"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">छिपे हुए समूह शामिल करें</string>
+    <string name="sharing_err_dest_removed">एक गंतव्य प्रोफ़ाइल हटा दी गई। गंतव्य फिर से चुनें।</string>
+    <string name="sharing_err_profile_changed_review">एक प्रोफ़ाइल बदल गई। कॉपी फिर से देखें।</string>
+    <string name="sharing_err_dest_profile_removed">एक गंतव्य प्रोफ़ाइल हटा दी गई।</string>
+    <string name="sharing_err_playback_backup_restore">प्लेबैक सेटिंग्स का बैकअप वापस नहीं लाया जा सका। उसकी सेटिंग्स देखें।</string>
+    <string name="sharing_group_all">इस समूह की सभी सेटिंग्स</string>
+    <string name="sharing_group_all_note">इस समूह की सभी सेटिंग्स एक साथ बदलता है। इस टीवी पर रहने वाली सेटिंग्स नहीं बदलतीं।</string>
+    <string name="sharing_value_mixed">मिश्रित</string>
+    <string name="sharing_sec_playlists">प्लेलिस्ट</string>
+    <string name="sharing_sec_backup_channels">बैकअप चैनल</string>
+    <string name="sharing_sec_channel_list_look">चैनल सूची का रूप</string>
+    <string name="sharing_sec_play_bar">प्ले बार और \"क्विक चैनल\</string>
+    <string name="sharing_sec_search">खोज</string>
+    <string name="sharing_sec_start_up">शुरुआत और चैनल बदलना</string>
+    <string name="sharing_sec_tv_home_screen">टीवी होम स्क्रीन</string>
+    <string name="sharing_sec_audio_output">ऑडियो आउटपुट</string>
+    <string name="sharing_sec_video_hdr">वीडियो और HDR</string>
+    <string name="sharing_sec_sources_autoplay">स्रोत, ऑटोप्ले और अगला एपिसोड</string>
+    <string name="sharing_sec_subtitle_look">सबटाइटल का रूप</string>
+    <string name="sharing_f_live_search_start_guide">गाइड से खोज का टैब</string>
+    <string name="sharing_f_live_search_start_ondemand">ऑन डिमांड से खोज का टैब</string>
+    <string name="sharing_f_live_search_everything_catalog">सब कुछ में फ़िल्में और शो शामिल</string>
 </resources>

@@ -42,12 +42,23 @@ interface CloudSyncEntryPoint {
  */
 @Composable
 fun CloudSyncHost() {
-    val context = LocalContext.current
-    val sync = remember {
-        runCatching { EntryPointAccessors.fromApplication(context.applicationContext, CloudSyncEntryPoint::class.java).cloudSync() }.getOrNull()
-    } ?: return
+    val sync = rememberCloudSync() ?: return
     LaunchedEffect(Unit) { runCatching { sync.start() } }
+    CloudSyncQuestion(sync)
+}
 
+/** Setup Sync, for screens outside a Hilt view model. */
+@Composable
+internal fun rememberCloudSync(): LiveTvCloudSync? {
+    val context = LocalContext.current
+    return remember {
+        runCatching { EntryPointAccessors.fromApplication(context.applicationContext, CloudSyncEntryPoint::class.java).cloudSync() }.getOrNull()
+    }
+}
+
+/** Setup Sync's one-time question, while one is waiting. */
+@Composable
+internal fun CloudSyncQuestion(sync: LiveTvCloudSync) {
     val state by sync.state.collectAsState()
     val prompt = state.prompt ?: return
     val first = remember(prompt) { FocusRequester() }

@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import kotlinx.coroutines.delay
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.background
@@ -229,8 +231,7 @@ internal fun PlayerEngineSwitchIndicator(
 ) {
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(Color.Black.copy(alpha = 0.86f))
+            .skinPanel(RoundedCornerShape(20.dp), fill = Color.Black.copy(alpha = 0.86f), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .padding(horizontal = 22.dp, vertical = NuvioTheme.spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -288,8 +289,7 @@ internal fun SubtitleDelayOverlay(
     Column(
         modifier = Modifier
             .fillMaxWidth(0.6f)
-            .clip(RoundedCornerShape(26.dp))
-            .background(Color(0xCC0F0F0F))
+            .skinPanel(RoundedCornerShape(26.dp), fill = Color(0xCC0F0F0F), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .padding(horizontal = 26.dp, vertical = 20.dp)
     ) {
         Row(

@@ -63,7 +63,7 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                                     grid = emptyList(),
                                     canLoadMore = false,
                                     rows = if (label == YtTab.HOME.title) orderedHomeRows(rows)
-                                        else if (s.channel != null) dedupeChannelRows(rows) else rows
+                                        else s.channel?.let { channelRows(rows, it.id) } ?: rows
                                 )
                             }
                             if (firstEver) {
@@ -142,7 +142,7 @@ internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
                     Feed.Nothing -> _state.update { it.copy(loading = false) }
                     is Feed.Rows -> {
                         _state.update {
-                            val rows = if (it.channel != null) dedupeChannelRows(feed.rows) else feed.rows // Fork
+                            val rows = it.channel?.let { c -> channelRows(feed.rows, c.id) } ?: feed.rows // Fork
                             it.copy(loading = false, rows = rows, grid = emptyList(), canLoadMore = false)
                         }
                         // The first lookup after the app starts is slow (YouTube's player scripts
@@ -155,8 +155,9 @@ internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
                             it.copy(
                                 loading = false,
                                 rows = emptyList(),
-                                grid = toItems(feed.group),
-                                canLoadMore = feed.group.nextPageKey != null
+                                grid = toItems(feed.group, it.shortsOnly),
+                                canLoadMore = feed.group.nextPageKey != null,
+                                subs = feed.subs
                             )
                         }
                     }
@@ -189,7 +190,7 @@ internal fun YouTubeViewModel.deArrowCached(item: YtItem): YtItem {
 internal fun YouTubeViewModel.fetchDeArrow() {
     if (!YouTubeSettings.deArrowTitles(context) && !YouTubeSettings.deArrowThumbnails(context)) return
     val s = _state.value
-    val ids = (s.rows.flatMap { it.items } + s.grid).mapNotNull { it.videoId }.filter { deArrowAsked.add(it) }.take(60)
+    val ids = (s.rows.flatMap { it.items } + s.subs?.relevant.orEmpty() + s.grid).mapNotNull { it.videoId }.filter { deArrowAsked.add(it) }.take(60)
     if (ids.isEmpty()) return
     viewModelScope.launch(Dispatchers.IO) {
         runCatching {
@@ -199,7 +200,8 @@ internal fun YouTubeViewModel.fetchDeArrow() {
                 _state.update { st ->
                     st.copy(
                         rows = st.rows.map { r -> r.copy(items = r.items.map { if (it.videoId == id) deArrowCached(it) else it }) },
-                        grid = st.grid.map { if (it.videoId == id) deArrowCached(it) else it }
+                        grid = st.grid.map { if (it.videoId == id) deArrowCached(it) else it },
+                        subs = st.subs?.let { p -> p.copy(relevant = p.relevant.map { if (it.videoId == id) deArrowCached(it) else it }) }
                     )
                 }
             }

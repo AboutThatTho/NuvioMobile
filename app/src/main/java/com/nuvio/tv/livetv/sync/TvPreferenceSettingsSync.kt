@@ -167,7 +167,6 @@ internal object TvSettingsFields {
             shouldExcludePreferenceFromProfileSettingsSync("plugin_settings", it)
         },
         "library_preferences" to fields(strings = "library_sort_option library_last_selected_list library_last_selected_type"),
-        "discover_selection" to fields(strings = "selected_catalog_key"),
     )
     private val global = mapOf(
         "device_player" to fields(

@@ -38,13 +38,19 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.sports.SportsCatalog.hasWord
 import com.nuvio.tv.livetv.ui.ChannelLogo
@@ -54,7 +60,6 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.nuvio.tv.R
 
 /**
  * A league's (or a sport's) own channel: NFL Network, NBA TV, Golf Channel… [words] are what its
@@ -94,6 +99,11 @@ internal object LeagueNetworks {
         LeagueNetwork("laliga", "SOCCER", "LaLiga TV", "LL", 0xFFB5372E, listOf("laliga tv", "la liga tv")),
         LeagueNetwork("ligue1", "SOCCER", "Ligue 1+", "L1", 0xFF2A3F8F, listOf("ligue 1 plus"))
     )
+
+    // A playlist refresh can replace a URL, headers or parental group without renaming
+    // the channel. Compare the actual tiles, so unrelated channel changes stay quiet.
+    fun updates(channels: Flow<List<LiveChannel>>): Flow<Map<String, List<LiveChannel>>> =
+        channels.map { find(it) }.distinctUntilChanged()
 
     /** Names that are a replay or an archive of the channel, not the channel. */
     private val NOT_THE_CHANNEL = listOf("replay", "replays", "24 7", "classic", "vault", "encore", "highlights")
@@ -148,6 +158,7 @@ internal object LeagueNetworks {
 }
 
 /** What a tile says under the name: the show on now (live = true), what's next, or that there's no guide. */
+@Composable
 private fun tileLine(p: Pair<EpgProgram?, EpgProgram?>?, now: Long, use24h: Boolean): Pair<String, Boolean> {
     val cur = p?.first
     val next = p?.second
@@ -188,6 +199,7 @@ internal fun LeagueNetworksPage(
         if (wanted.isEmpty()) emptyMap<String, LiveChannel>() else viewModel.repo.channelsForPicker().filter { it.key in wanted }.associateBy { it.key }
     }
     val tiles = remember(found, settings, byKey) { LeagueNetworks.tiles(found, settings, byKey) }
+    val context = LocalContext.current
 
     // What's on now / next, for the channel each tile plays (a few times an hour is plenty).
     val leadKeys = remember(tiles) { tiles.mapNotNull { it.lead?.key }.toSet() }
@@ -404,6 +416,7 @@ private fun NetworkMenu(
 ) {
     val net = tile.network
     val lead = tile.lead ?: return
+    val context = LocalContext.current
     var mode by remember { mutableStateOf("menu") }
     val first = remember { FocusRequester() }
     when (mode) {

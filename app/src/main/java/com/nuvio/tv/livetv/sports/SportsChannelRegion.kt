@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.border
@@ -22,15 +24,16 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
-import com.nuvio.tv.R
 
 /**
  * "Channels from": which region's (or language's) channels a game's list shows.
@@ -64,6 +67,32 @@ internal object ChannelRegions {
 
     fun name(code: String): String = all.firstOrNull { it.first == code }?.second ?: code
 
+    /** [name] as a resource; null for a code with no known name (the caller keeps the code). */
+    @androidx.annotation.StringRes
+    fun nameRes(code: String): Int? = when {
+        code.isBlank() -> R.string.iptv_sports_region_all
+        code == ENGLISH -> R.string.iptv_sports_region_english_long
+        code == "UK" -> R.string.iptv_sports_region_uk
+        code == "US" -> R.string.iptv_sports_region_us
+        code == "IE" -> R.string.iptv_sports_region_ie
+        code == "CA" -> R.string.iptv_sports_region_ca
+        code == "AU" -> R.string.iptv_sports_region_au
+        code.startsWith("lang:") -> when (code.removePrefix("lang:")) {
+            "es" -> R.string.iptv_sports_lang_es
+            "fr" -> R.string.iptv_sports_lang_fr
+            "de" -> R.string.iptv_sports_lang_de
+            "it" -> R.string.iptv_sports_lang_it
+            "pt" -> R.string.iptv_sports_lang_pt
+            "nl" -> R.string.iptv_sports_lang_nl
+            "pl" -> R.string.iptv_sports_lang_pl
+            "tr" -> R.string.iptv_sports_lang_tr
+            "ar" -> R.string.iptv_sports_lang_ar
+            "ru" -> R.string.iptv_sports_lang_ru
+            else -> null
+        }
+        else -> null
+    }
+
     /** The short form, for the button on the game page. */
     fun shortName(code: String): String = when (code) {
         "" -> sportsText(R.string.sportsui_all_regions)
@@ -72,6 +101,17 @@ internal object ChannelRegions {
         "US" -> sportsText(R.string.sportsui_region_usa_short)
         "AU" -> sportsText(R.string.sportsui_region_australia_short)
         else -> name(code)
+    }
+
+    /** [shortName] as a resource; null for a code with no known short name. */
+    @androidx.annotation.StringRes
+    fun shortNameRes(code: String): Int? = when (code) {
+        "" -> R.string.iptv_sports_region_all
+        ENGLISH -> R.string.iptv_sports_region_english_short
+        "UK" -> R.string.iptv_sports_region_uk_short
+        "US" -> R.string.iptv_sports_region_us_short
+        "AU" -> R.string.iptv_sports_region_au_short
+        else -> nameRes(code)
     }
 
     /** Does a channel from [channelCode] (see [SportsMatcher.channelRegionCode]) belong to [choice]? */
@@ -151,12 +191,12 @@ internal fun RegionButton(choice: String, modifier: Modifier = Modifier, onClick
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(50)
     LiveText(
-        ChannelRegions.shortName(choice) + "  ▾",
+        (ChannelRegions.shortNameRes(choice)?.let { stringResource(it) } ?: ChannelRegions.shortName(choice)) + "  ▾",
         modifier = modifier
             .clip(shape)
-            .background(if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.14f) else SportsLook.Card)
+            .background((if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.14f) else SportsLook.Card).let { if (focused) skinFocusFill(it) else it })
             .border(
-                if (focused) NuvioTheme.focusRing.border(2.dp)
+                if (focused) skinControlRing(2.dp)
                 else androidx.compose.foundation.BorderStroke(1.dp, if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.35f) else SportsLook.Border),
                 shape
             )
@@ -178,7 +218,7 @@ internal fun RegionDialog(
 ) {
     val choices = remember(codes, current) { ChannelRegions.choicesFor(codes, current) }
     val selected = remember { FocusRequester() }
-    fun count(n: Int) = sportsText(R.string.sportsui_channels_count, n)
+    @Composable fun count(n: Int) = pluralStringResource(R.plurals.iptv_quick_channels_count, n, n)
     SportsDialog(onDismiss = onDismiss, width = 520.dp) {
         LiveText(sportsText(R.string.sportsui_channels_from), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Bold)
         LiveText(
@@ -193,7 +233,7 @@ internal fun RegionDialog(
         ) { onPick("") }
         choices.forEach { (code, n) ->
             SportsMenuRow(
-                (if (code == current) "✓  " else "     ") + ChannelRegions.name(code),
+                (if (code == current) "✓  " else "     ") + (ChannelRegions.nameRes(code)?.let { stringResource(it) } ?: ChannelRegions.name(code)),
                 if (code == current) Modifier.focusRequester(selected) else Modifier,
                 detail = if (n == 0) sportsText(R.string.sportsui_none_for_game) else count(n)
             ) { onPick(code) }

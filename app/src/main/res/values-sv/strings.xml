@@ -262,10 +262,10 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_content_discovery">Innehåll och upptäckt</string>
+    <string name="settings_content_discovery">Innehåll &amp; Tillägg</string>
     <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
     <string name="settings_content_discovery_plugins_subtitle">Hantera kodförråd och uppspelningskällor</string>
-    <string name="settings_integration">Integrationer</string>
+    <string name="settings_integration">Integrationer &amp; Visningshistorik och synkronisering</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_tracking_title">Visningshistorik och synkronisering</string>
     <string name="settings_tracking_description">Anslut tjänster för visningshistorik och välj vilken som ska användas för Bibliotek och Fortsätt titta.</string>
@@ -316,14 +316,12 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_debug">Felsökning</string>
-    <string name="settings_account_section_subtitle">Konto och synkroniseringsstatus</string>
     <string name="account_stat_addons">tillägg</string>
     <string name="account_stat_plugins">insticksmoduler</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">pågående</string>
     <string name="account_stat_watched">sedd</string>
     <string name="settings_integrations_section">Integrationer</string>
-    <string name="settings_integrations_section_subtitle">Hantera tillgängliga integrationer</string>
     <string name="settings_tmdb_subtitle">Metadataberikning</string>
     <string name="settings_mdblist_subtitle">Externa betygskällor</string>
     <string name="settings_animeskip_subtitle">Tidsstämplar för att hoppa över anime-intro/outro</string>
@@ -658,7 +656,6 @@
     <string name="layout_section_content">Innehåll på startsidan</string>
     <string name="layout_section_content_desc">Välj vad som visas på startsidan och i Sök.</string>
     <string name="layout_section_sidebar">Sidopanel och navigering</string>
-    <string name="layout_section_sidebar_desc">Sidopanelens utseende och var Upptäck visas.</string>
     <string name="layout_section_card_depth_desc">Kantljus och glans på bildkort.</string>
     <string name="layout_section_custom_poster_desc">Använd bilder från en extern omslagstjänst.</string>
     <string name="layout_collapse_sidebar">Fäll ihop sidofält</string>
@@ -1125,8 +1122,6 @@
     <string name="debug_dismiss">Avfärda</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profiler</string>
-    <string name="profile_subtitle">Hantera användarprofiler för detta konto</string>
     <string name="profile_manage_button">Hantera profiler</string>
     <string name="profile_manage_title">Hantera profiler</string>
     <string name="profile_manage_subtitle">Välj en profil för att redigera eller byta till den, eller skapa en ny profil</string>
@@ -1710,18 +1705,6 @@
     <string name="ratings_season_summary">Säsong %1$d - %2$d avsnitt</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Utforska</string>
-    <string name="discover_load_more">Ladda fler</string>
-    <string name="discover_loading">Laddar...</string>
-    <string name="discover_filter_type">Typ</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Välj</string>
-    <string name="discover_genre_default">Standard</string>
-    <string name="discover_empty_no_catalog_title">Välj en katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Välj en katalog att utforska</string>
-    <string name="discover_empty_no_content_title">Inget innehåll hittades</string>
-    <string name="discover_empty_no_content_subtitle">Prova en annan genre eller katalog</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Totalt antal tillägg: %1$d</string>
@@ -1998,25 +1981,10 @@
     <string name="usenet_fallback">Byt Usenet-källa automatiskt</string>
     <string name="usenet_fallback_description">Om en Usenet-ström inte fungerar provas andra Usenet-källor i tur och ordning upp till det valda antalet försök. Detta gäller bara Usenet.</string>
     <string name="random_episode_title">Slumpa avsnitt</string>
-    <string name="layout_random_episode_sub">Spela upp avsnitt från valfri serie i slumpmässig ordning. Slumpningen pausas om du stänger av funktionen.</string>
-    <string name="random_episode_unwatched">Osedda avsnitt</string>
-    <string name="random_episode_include_watched">Alla avsnitt</string>
-    <string name="random_episode_empty_subtitle">Det finns inga avsnitt att slumpa.</string>
-    <string name="random_episode_caught_up">Du har sett alla avsnitt. Välj Alla avsnitt för att se dem igen.</string>
-    <string name="random_episode_loading">Läser in avsnitt…</string>
-    <string name="shuffle_starting">Startar slumpningen…</string>
-    <string name="shuffle_choose_episodes">Välj vilka avsnitt som ska spelas upp i slumpmässig ordning.</string>
-    <string name="shuffle_preview_title">Ditt avsnitt</string>
-    <string name="shuffle_play_episode">Spela upp avsnittet</string>
-    <string name="shuffle_again">Slumpa igen</string>
-    <string name="shuffle_only_episode">Det här är det enda avsnittet i ditt urval.</string>
-    <string name="shuffle_artwork_hidden">Bilden är dold för att undvika att avslöja handlingen</string>
     <string name="shuffle_stop">Stoppa slumpningen</string>
     <string name="shuffle_enabled_all">Slumpning på · Alla avsnitt</string>
     <string name="shuffle_enabled_unwatched">Slumpning på · Osedda avsnitt</string>
     <string name="shuffle_disabled">Slumpning av</string>
-    <string name="shuffle_save_failed">Det gick inte att ändra inställningen för slumpning. Försök igen.</string>
-    <string name="shuffle_change_selection">Välj avsnitt</string>
     <string name="shuffle_badge">Slumpning av avsnitt är aktiverad</string>
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">Synkronisera undertexter automatiskt</string>
@@ -2737,8 +2705,6 @@
     <!-- Search -->
     <string name="search_no_results_title">Inga resultat</string>
     <string name="search_no_results_subtitle">Försök söka med andra nyckelord</string>
-    <string name="discover_disabled_title">Utforska är inaktiverat</string>
-    <string name="discover_disabled_subtitle">Aktivera Utforska i layoutinställningarna.</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Skapa lista</string>
@@ -3553,7 +3519,7 @@
     <string name="library_server_title_unsupported">Titlar från medieservern kan inte läggas till i det här biblioteket. Aktivera Använd metadata från tillägg för servern om du vill spara dem här.</string>
     <string name="library_source_servers">Servrar</string>
     <string name="library_servers_empty_title">Inga bibliotek har valts</string>
-    <string name="library_servers_empty_message">Välj vilka bibliotek som ska visas under Inställningar → Innehåll och upptäckt → Medieservrar.</string>
+    <string name="library_servers_empty_message">Välj vilka bibliotek som ska visas under Inställningar → Innehåll &amp; Tillägg → Medieservrar.</string>
     <string name="library_server_load_failed">Det gick inte att läsa in %1$s</string>
     <string name="plex_add_description">Logga in med en kod på plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Länka den här tv:n till ditt Plex-konto. Ditt Plex-lösenord anges aldrig här.</string>
@@ -4182,4 +4148,5 @@
     <string name="setup_adb_wireless">Trådlös felsökning (Android 11 och senare)</string>
     <string name="setup_adb_network">Nätverksfelsökning (äldre tv-apparater, många Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanaler skapade av raderna på startsidan, samlingsmappar och bibliotekslistor: de spelar en titel efter en annan, som direktsänd tv</string>
+    <string name="discover_loading">Laddar...</string>
 </resources>

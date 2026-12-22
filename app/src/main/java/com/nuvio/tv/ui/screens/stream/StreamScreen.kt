@@ -23,6 +23,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalContext
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.streams.StreamBadgeSettings
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.livetv.ondemand.rememberCatalogDownloadAction
@@ -55,6 +56,8 @@ fun StreamScreen(
     onAutoPlayResolved: (StreamPlaybackInfo) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val mixHasNoSources by viewModel.mixHasNoSources.collectAsStateWithLifecycle()
+    LaunchedEffect(mixHasNoSources) { if (mixHasNoSources) onBackPress() }
     val downloadMode = viewModel.downloadMode
     val downloadAction = if (downloadMode) rememberCatalogDownloadAction() else null
     val onDemandDownloadAction = if (downloadMode) rememberPlaylistDownloadAction("stream-list") else null
@@ -109,7 +112,7 @@ fun StreamScreen(
     }
 
     val streamHazeState = remember {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) HazeState() else null
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !PerformanceMode.active.value) HazeState() else null
     }
 
     LaunchedEffect(restoreSourceSelection) {

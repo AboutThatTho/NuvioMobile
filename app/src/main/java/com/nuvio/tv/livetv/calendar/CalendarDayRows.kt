@@ -3,7 +3,6 @@ package com.nuvio.tv.livetv.calendar
 import com.nuvio.tv.livetv.sports.SportsLook
 import com.nuvio.tv.livetv.sports.sportsFrame
 import com.nuvio.tv.R
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -59,6 +58,16 @@ import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import java.time.LocalDate
+import android.content.Context
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Sports
+import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.livetv.ui.ModernLook
 
 /** One day of the agenda: its date on the left, everything that day in one row. */
 private data class DayRow(val day: LocalDate, val list: List<CalendarEntry>)
@@ -175,7 +184,7 @@ private fun DateBadge(day: LocalDate, today: LocalDate, modifier: Modifier = Mod
     val locale = java.util.Locale.getDefault()
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         LiveText(
-            if (isToday) stringResource(R.string.iptv_calendar_today) else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
+            if (isToday) stringResource(R.string.calendar_today).uppercase(locale) else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
             size = CalendarType.Small, weight = FontWeight.SemiBold,
             color = if (isToday) accent else NuvioTheme.colors.TextSecondary
         )
@@ -304,7 +313,8 @@ internal fun seasonDrop(e: CalendarEntry): String? {
     val first = e.episode ?: return null
     val last = e.lastEpisode?.takeIf { it > first } ?: return null
     val count = last - first + 1
-    return pluralStringResource(if (first == 1) R.plurals.iptv_calendar_season_whole else R.plurals.iptv_calendar_season_part, count, count)
+    return if (first == 1) stringResource(R.string.iptv_calendar_episodes_whole_season, count)
+    else stringResource(R.string.iptv_calendar_episodes_count, count)
 }
 
 // -------------------------------------------------------------------- games

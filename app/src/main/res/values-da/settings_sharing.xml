@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiler og synkronisering</string>
+    <string name="settings_sharing_title">Konto &amp; Profiler</string>
     <string name="sharing_subtitle">Vælg, hvilke profiler der bruger hver indstilling, og hvilke indstillinger der sendes til dine andre enheder.</string>
     <string name="sharing_copy_subtitle">Kopier valgte indstillinger til andre profiler én gang. Du tjekker dem, før noget ændres.</string>
     <string name="sharing_back">Tilbage</string>
@@ -44,9 +44,9 @@
     <string name="sharing_part_open">Vælg enkelte indstillinger</string>
     <string name="sharing_part_whole">Synkroniser alle disse</string>
     <string name="sharing_choose_what_syncs">Vælg, hvad der synkroniseres</string>
-    <string name="sharing_choose_what_syncs_summary">Åbner Profiler og synkronisering, hvor du også kan vælge enkelte indstillinger.</string>
+    <string name="sharing_choose_what_syncs_summary">Åbner Konto &amp; Profiler, hvor du også kan vælge enkelte indstillinger.</string>
     <string name="sharing_choose_settings">Vælg indstillinger…</string>
-    <string name="sharing_choose_settings_summary">Kopier kun nogle indstillinger, i Indstillinger › Profiler og synkronisering.</string>
+    <string name="sharing_choose_settings_summary">Kopier kun nogle indstillinger, i Indstillinger › Konto &amp; Profiler.</string>
     <string name="sharing_err_main_profile_change">Åbn hovedprofilen for at ændre andre profiler.</string>
     <string name="sharing_err_profile_removed">Denne profil blev fjernet.</string>
     <string name="sharing_err_not_saved">Indstillingerne kunne ikke gemmes.</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Hero-baggrund i fuld skærm (moderne layout)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Næste fra længst sete afsnit</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Foretræk addon-detaljer frem for indbyggede</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Knap til tilfældigt afsnit</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Opdag i Søg</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Vis ikke-udgivne afsnit i Næste</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Næste fra længst sete afsnit (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Bedømmelseskilde</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Opdag-katalog</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Vis kommentarer på detaljesider</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Vis ikke-udgivne afsnit i Næste (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl-anime-ID-præference</string>
@@ -694,4 +692,26 @@
     <string name="live_sync_shortcut_off">Synkronisering er slået fra</string>
     <string name="live_sync_shortcut_opens">Åbner Indstillinger › Profiler og synkronisering</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER følger ikonfarven"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Medtag skjulte grupper</string>
+    <string name="sharing_err_dest_removed">En destinationsprofil blev fjernet. Vælg destinationerne igen.</string>
+    <string name="sharing_err_profile_changed_review">En profil er ændret. Gennemgå kopien igen.</string>
+    <string name="sharing_err_dest_profile_removed">En destinationsprofil blev fjernet.</string>
+    <string name="sharing_err_playback_backup_restore">Sikkerhedskopien af afspilningsindstillingerne kunne ikke gendannes. Tjek indstillingerne.</string>
+    <string name="sharing_group_all">Alle indstillinger i denne gruppe</string>
+    <string name="sharing_group_all_note">Ændrer alle indstillinger i gruppen på én gang. Indstillinger, der bliver på dette tv, ændres ikke.</string>
+    <string name="sharing_value_mixed">Blandet</string>
+    <string name="sharing_sec_playlists">Afspilningslister</string>
+    <string name="sharing_sec_backup_channels">Reservekanaler</string>
+    <string name="sharing_sec_channel_list_look">Kanallistens udseende</string>
+    <string name="sharing_sec_play_bar">Afspilningslinje &amp; \"Hurtige kanaler\</string>
+    <string name="sharing_sec_search">Søg</string>
+    <string name="sharing_sec_start_up">Opstart &amp; kanalskift</string>
+    <string name="sharing_sec_tv_home_screen">Tv\'ets startskærm</string>
+    <string name="sharing_sec_audio_output">Lydudgang</string>
+    <string name="sharing_sec_video_hdr">Video &amp; HDR</string>
+    <string name="sharing_sec_sources_autoplay">Kilder, autoafspilning &amp; næste afsnit</string>
+    <string name="sharing_sec_subtitle_look">Undertekstudseende</string>
+    <string name="sharing_f_live_search_start_guide">Søgefane fra guiden</string>
+    <string name="sharing_f_live_search_start_ondemand">Søgefane fra On Demand</string>
+    <string name="sharing_f_live_search_everything_catalog">Alt omfatter film og serier</string>
 </resources>

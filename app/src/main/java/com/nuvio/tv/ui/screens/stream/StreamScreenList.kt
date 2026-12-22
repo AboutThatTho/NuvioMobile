@@ -5,6 +5,7 @@ package com.nuvio.tv.ui.screens.stream
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import com.nuvio.tv.core.util.plainMessage
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -103,7 +104,7 @@ internal fun ErrorState(
             ),
             border = CardDefaults.border(
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = skinControlRing(NuvioTheme.spacing.xxs),
                     shape = RoundedCornerShape(NuvioTheme.radii.sm)
                 )
             ),

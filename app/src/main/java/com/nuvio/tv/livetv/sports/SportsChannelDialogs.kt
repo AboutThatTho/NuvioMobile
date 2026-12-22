@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import com.nuvio.tv.R
@@ -58,6 +59,7 @@ import androidx.compose.ui.semantics.Role
 
 @Composable
 internal fun FixChannelDialog(ev: SportsEvent, matches: List<ChannelMatch>, hideScores: Boolean, viewModel: SportsViewModel, onDismiss: () -> Unit) {
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     var picking by remember(ev.id) { mutableStateOf(false) }
     var chosen by remember { mutableStateOf<LiveChannel?>(null) }
     val pick = chosen
@@ -189,7 +191,7 @@ internal fun ChannelLine(
             .fillMaxWidth()
             .clip(SportsLook.SmallShape)
             .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
@@ -223,6 +225,7 @@ internal fun EndedGameChannelsDialog(
     onDismiss: () -> Unit,
     onTune: (LiveChannel) -> Unit,
 ) {
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     val access = hiltViewModel<SportsWatchViewModel>()
     val allowed by access.allowedChannels.collectAsStateWithLifecycle()
     var addons by remember(event.id) { mutableStateOf<List<LiveChannel>?>(null) }

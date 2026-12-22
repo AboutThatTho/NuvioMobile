@@ -1,11 +1,16 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.theme.AppColors
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
 
+import android.content.Context
 import android.view.LayoutInflater
+import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -29,12 +34,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.focus.onFocusChanged
@@ -44,6 +51,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -66,15 +74,16 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /** "Guide darkness" setting ("standard" = Light, "darker" = Standard, "solid" = Dark): the guide bars follow it. */
 internal val LocalGuideDarkness = staticCompositionLocalOf { "darker" }
@@ -84,6 +93,9 @@ private val TEXT_OVER_PICTURE = androidx.compose.ui.graphics.Shadow(
     offset = androidx.compose.ui.geometry.Offset(0f, 1.5f),
     blurRadius = 4f
 )
+
+/** A guide title should go still once the viewer has had a chance to read it. */
+internal val LocalRepeatLiveTextMarquee = staticCompositionLocalOf { true }
 
 /**
  * @param marquee scrolls single-line text that doesn't fit, like TiviMate does for the
@@ -104,11 +116,17 @@ internal fun LiveText(
     shadow: Boolean = false,
     lineHeight: TextUnit = TextUnit.Unspecified
 ) {
+    val scroll = marquee && maxLines == 1
+    val repeat = scroll && LocalRepeatLiveTextMarquee.current
+    // A different title starts a fresh pass even if it measures to the same width.
+    key(if (scroll && !repeat) text else null) {
     Text(
         // Nuvio's text style, so Live TV, Sports and the Calendar use the font chosen in Settings (not the system's).
         style = androidx.tv.material3.MaterialTheme.typography.bodyMedium.copy(lineHeight = TextUnit.Unspecified).let { if (shadow) it.copy(shadow = TEXT_OVER_PICTURE) else it },
         text = text,
-        modifier = if (marquee && maxLines == 1) {
+            modifier = if (scroll && !repeat) {
+                modifier.revealGuideTitle()
+            } else if (scroll) {
             modifier.basicMarquee(
                 iterations = Int.MAX_VALUE,
                 initialDelayMillis = 1_200,
@@ -119,17 +137,19 @@ internal fun LiveText(
         fontSize = size,
         fontWeight = weight,
         maxLines = maxLines,
-        softWrap = !(marquee && maxLines == 1),
-        overflow = if (marquee && maxLines == 1) TextOverflow.Clip else TextOverflow.Ellipsis,
+            softWrap = !scroll,
+            overflow = if (scroll) TextOverflow.Clip else TextOverflow.Ellipsis,
         textAlign = align,
         lineHeight = lineHeight
     )
+    }
 }
 
 /**
  * A description that fits [maxLines] lines, or, when it's longer than that, scrolls up slowly
  * so the whole thing can be read: it waits on the first lines, scrolls at a slow reading pace,
- * waits on the last lines, then starts again from the top.
+ * waits on the last lines, then starts again from the top. With animations off, advance
+ * one rendered line at a time with the same reading delay.
  */
 @Composable
 internal fun ScrollingDescription(
@@ -143,20 +163,34 @@ internal fun ScrollingDescription(
     val density = androidx.compose.ui.platform.LocalDensity.current
     val lineHeight = size * 1.3f
     val boxHeight = with(density) { lineHeight.toDp() } * maxLines.coerceAtLeast(1)
-    val scroll = androidx.compose.foundation.rememberScrollState()
+    val scroll = remember(text) { ScrollState(0) }
+    var lineTops by remember(text) { mutableStateOf(emptyList<Int>()) }
     val max = scroll.maxValue
-    LaunchedEffect(text, max, maxLines) {
-        if (max <= 0) return@LaunchedEffect
+    LaunchedEffect(text, max, maxLines, lineTops) {
+        if (max <= 0 || max == Int.MAX_VALUE) return@LaunchedEffect
         // About one line every 2.5 seconds (a slow reading pace), whatever the text size. It sits
         // on the first lines for a while first, and on the last lines for a while at the end.
-        val pxPerSecond = with(density) { lineHeight.toPx() } / 2.5f
+        val lineReadMillis = 2_500L
+        val lineHeightPx = with(density) { lineHeight.toPx() }
         while (true) {
             scroll.scrollTo(0)
             kotlinx.coroutines.delay(6_000)
-            scroll.animateScrollTo(
-                max,
-                androidx.compose.animation.core.tween((max / pxPerSecond * 1000).toInt().coerceAtLeast(1_500), easing = androidx.compose.animation.core.LinearEasing)
-            )
+            if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) {
+                // Compose would finish the tween immediately, skipping every intermediate line.
+                for (line in 1 until lineTops.size) {
+                    val top = lineTops[line]
+                    if (top >= max) break
+                    scroll.scrollTo(top)
+                    kotlinx.coroutines.delay(lineReadMillis)
+                }
+                scroll.scrollTo(max)
+            } else {
+                val duration = (max / lineHeightPx * lineReadMillis).toInt().coerceAtLeast(1_500)
+                scroll.animateScrollTo(
+                    max,
+                    androidx.compose.animation.core.tween(duration, easing = androidx.compose.animation.core.LinearEasing)
+                )
+            }
             kotlinx.coroutines.delay(6_000)
         }
     }
@@ -167,6 +201,7 @@ internal fun ScrollingDescription(
             fontSize = size,
             fontWeight = weight,
             lineHeight = lineHeight,
+            onTextLayout = { layout -> lineTops = List(layout.lineCount) { layout.getLineTop(it).roundToInt() } },
             modifier = Modifier.verticalScroll(scroll, enabled = false)
         )
     }
@@ -247,7 +282,16 @@ private class Blob(val x: Float, val y: Float, val r: Float, val color: Color, v
 
 /** The choices for the guide / Sports / On Demand background: the app icon colors, plus Onyx (names: guideBackdropLabel). */
 internal object GuideBackdrops {
-    val all: List<String> = listOf("auto", "onyx", "original", "arctic", "emerald", "rose", "copper", "graphite")
+    val all: List<Pair<String, Int>> = listOf(
+        "auto" to R.string.iptv_settings_backdrop_match_theme,
+        "onyx" to R.string.iptv_settings_backdrop_onyx,
+        "original" to R.string.iptv_settings_backdrop_original,
+        "arctic" to R.string.iptv_settings_backdrop_arctic,
+        "emerald" to R.string.iptv_settings_backdrop_emerald,
+        "rose" to R.string.iptv_settings_backdrop_rose,
+        "copper" to R.string.iptv_settings_backdrop_copper,
+        "graphite" to R.string.iptv_settings_backdrop_graphite
+    )
 
     /** Settings saved by earlier versions: Midnight Blue is now Arctic Blue, Dark Red is Rose Gold. */
     fun normalize(key: String): String = when {
@@ -257,13 +301,16 @@ internal object GuideBackdrops {
         key == "oled" -> "auto"
         key == "midnight" -> "arctic"
         key == "red" -> "rose"
-        key in all -> key
+        all.any { it.first == key } -> key
         else -> "auto"
     }
 
+    @StringRes
+    fun label(key: String): Int = all.firstOrNull { it.first == normalize(key) }?.second ?: R.string.iptv_settings_backdrop_match_theme
+
     fun next(key: String): String {
-        val i = all.indexOf(normalize(key)).coerceAtLeast(0)
-        return all[(i + 1) % all.size]
+        val i = all.indexOfFirst { it.first == normalize(key) }.coerceAtLeast(0)
+        return all[(i + 1) % all.size].first
     }
 }
 
@@ -274,6 +321,15 @@ private fun accentOf(style: String): Pair<Color, Color> = when {
         Color(p[1].toLong().toInt()) to Color(p[2].toLong().toInt())
     }
     else -> GuideBackdropColors.glow(style)
+}
+
+/**
+ * The Modern Interface's colour for a picked background (Live TV display › Background): the two corner glows and the
+ * slight tint of the cards. Null for Match theme and Onyx, which stay neutral.
+ */
+internal fun modernBackdropTint(styleKey: String): Color? {
+    val s = GuideBackdrops.normalize(styleKey)
+    return if (s == "auto" || s == "onyx" || s == GuideColors.BLACK_BACKDROP) null else accentOf(s).first
 }
 
 private fun backdropBase(style: String): Color = if (style.startsWith("auto:")) {
@@ -304,7 +360,9 @@ internal fun resolveBackdrop(style: String): String {
 
 /** Paints the backdrop; scales with the screen (fixed-pixel sizes looked tiny on 4K, huge at 720p). */
 @Composable
-internal fun Modifier.guideBackdrop(styleKey: String): Modifier {
+internal fun Modifier.guideBackdrop(styleKey: String, modern: Boolean = ModernLook.on): Modifier {
+    // Modern Interface: one flat charcoal, no colored glow (unless a background colour is picked: see MuiLiveTvScreen).
+    if (modern) return this.background(ModernLook.Background)
     val style = resolveBackdrop(styleKey)
     if (style == GuideColors.BLACK_BACKDROP) return this.background(LiveLook.Shade)
     // One modifier per style, kept across redraws. Built fresh on every pass, its picture was
@@ -360,6 +418,7 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGuideBackdrop(
  */
 @Composable
 internal fun guideSurface(): Color {
+    if (ModernLook.on) return ModernLook.Card
     // The same dark, see-through glass as the info panel at the top (glassColor): the theme's
     // background, not its lighter "elevated" grey, which read as a different, flatter material
     // next to it. The tiles also get a soft white edge (see ProgramBlock/channel cell) — the
@@ -370,6 +429,7 @@ internal fun guideSurface(): Color {
 /** Shows on now, and the group on screen: raised glass unless pure-black surfaces are enabled. */
 @Composable
 internal fun guideSurfaceVariant(): Color {
+    if (ModernLook.on) return ModernLook.CardRaised
     return GuideColors.surfaceVariant(NuvioTheme.colors, LocalGuideDarkness.current)
 }
 
@@ -384,8 +444,9 @@ internal fun liveCellColors(focused: Boolean, idle: Color, idleText: Color = Nuv
     if (!focused) return LiveCellColors(idle, Color.Transparent, idleText)
     // Focus is always the ring (with the theme's soft focus tint behind it); a solid
     // accent fill means "selected" and is never used for focus.
-    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
+    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRim ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
 }
+
 
 /** A focusable row that highlights like TiviMate menus. Supports long press. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -448,6 +509,8 @@ internal fun ChannelLogo(url: String?, size: Dp, modifier: Modifier = Modifier, 
         !backup.isNullOrBlank() && backup != url && !DeadLogos.isDead(backup) -> backup
         else -> null
     }
+    // No box behind the logo, in either look: white and dark logos both read straight on the panel.
+    val tile = false
     Box(
         modifier = modifier.size(width = size * 1.6f, height = size),
         contentAlignment = Alignment.Center
@@ -457,7 +520,7 @@ internal fun ChannelLogo(url: String?, size: Dp, modifier: Modifier = Modifier, 
                 model = shown,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize().padding(2.dp),
+                modifier = Modifier.fillMaxSize().padding(if (tile) 4.dp else 2.dp),
                 onError = {
                     DeadLogos.failed(shown, it.result.throwable)
                     if (shown == url) failed = true
@@ -503,6 +566,7 @@ internal object DeadLogos {
  */
 @Composable
 internal fun ThemeGlow(backdrop: String, modifier: Modifier = Modifier) {
+    if (ModernLook.on) return // Modern Interface: flat background, no glow
     val style = resolveBackdrop(backdrop)
     if (style == GuideColors.BLACK_BACKDROP) return
     val accent = NuvioTheme.colors.Secondary
@@ -586,6 +650,25 @@ internal fun LiveTag(text: String, background: Color, color: Color, modifier: Mo
 }
 
 /**
+ * Nuvio's pop-up colour (its dialogs and panels), a touch see-through over video at the play bar's lighter
+ * darkness levels ("standard" = Lightest, "darker" = Standard, "solid" = Darkest).
+ */
+@Composable
+internal fun muiSheetColor(level: String): Color =
+    NuvioTheme.colors.BackgroundElevated.copy(alpha = when (level) { "solid" -> 1f; "darker" -> 0.96f; else -> 0.88f })
+
+/** Nuvio's highlight for a menu line or tile: its focus fill and ring; [idle] is drawn while the remote is elsewhere. */
+@Composable
+internal fun Modifier.muiRowFocus(focused: Boolean, shape: androidx.compose.ui.graphics.Shape, idle: Color = Color.Transparent): Modifier =
+    this.clip(shape)
+        .background(if (focused) NuvioTheme.colors.FocusBackground else idle, shape)
+        .border(
+            if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent),
+            shape
+        )
+
+
+/**
  * Live TV's pop-up: Nuvio's dialog ([NuvioDialog]'s colour, corners, border and padding; docs/THEME.md).
  * Content-sized up to [width].
  */
@@ -602,7 +685,7 @@ internal fun LiveDialog(
     corner: Dp = NuvioTheme.radii.xl,
     pad: Dp = NuvioTheme.spacing.xl,
     content: @Composable () -> Unit
-) {
+) = AppColors {
     // A dialog opened by a long press appears while OK is still held. Swallow the rest of that
     // press (its repeats and its release) so it can't click the first menu item and close the menu.
     var sawKeyDown by remember { mutableStateOf(false) }
@@ -633,9 +716,7 @@ internal fun LiveDialog(
                 }
                 .widthIn(min = minWidth, max = width)
                 .heightIn(max = 620.dp)
-                .clip(shape)
-                .background(NuvioTheme.colors.BackgroundElevated, shape)
-                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, shape)
+                .skinPanel(shape)
                 .mobileDialogScroll()
                 .padding(pad)
         ) {
@@ -643,14 +724,14 @@ internal fun LiveDialog(
         }
     }
     if (anchor == null) {
-        Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) { body() }
+        Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) { LiveInterfaceSize(body) }
     } else {
         val gap = with(androidx.compose.ui.platform.LocalDensity.current) { 8.dp.roundToPx() }
         androidx.compose.ui.window.Popup(
             popupPositionProvider = remember(anchor, gap) { AboveAnchor(anchor, gap) },
             onDismissRequest = onDismiss,
             properties = androidx.compose.ui.window.PopupProperties(focusable = true)
-        ) { com.nuvio.tv.mobile.MobileTouchArea(body) }
+        ) { com.nuvio.tv.mobile.MobileTouchArea { LiveInterfaceSize(body) } }
     }
 }
 
@@ -683,7 +764,9 @@ internal fun LivePlayerSurface(
     /** How to treat the stream's pixel-shape flag (fixes 24/7 movies that come out tall). */
     pictureShape: com.nuvio.tv.livetv.player.PictureShape = com.nuvio.tv.livetv.player.PictureShape.AUTO,
     /** The viewer's manual zoom for this channel (full screen only; ignored with no [aspectMode]). */
-    videoZoom: com.nuvio.tv.ui.screens.player.VideoZoom = com.nuvio.tv.ui.screens.player.VideoZoom.IDENTITY
+    videoZoom: com.nuvio.tv.ui.screens.player.VideoZoom = com.nuvio.tv.ui.screens.player.VideoZoom.IDENTITY,
+    /** Rounded corners for the picture (the redesigned mini player); 0 keeps square corners. */
+    cornerRadiusPx: Float = 0f
 ) {
     val layout = if (useSurfaceView) R.layout.live_tv_surface_player_view else R.layout.live_tv_texture_player_view
     var viewRef by remember { mutableStateOf<PlayerView?>(null) }
@@ -709,6 +792,22 @@ internal fun LivePlayerSurface(
             }
             view.resizeMode = if (aspectMode != null) AspectRatioFrameLayout.RESIZE_MODE_FIT else resizeMode
             view.setSubtitleAppearance(subtitleAppearance)
+            if (cornerRadiusPx > 0f) {
+                // Clips the video itself (a SurfaceView ignores Compose's clip).
+                if (view.tag != cornerRadiusPx) {
+                    view.tag = cornerRadiusPx
+                    view.outlineProvider = object : android.view.ViewOutlineProvider() {
+                        override fun getOutline(v: android.view.View, outline: android.graphics.Outline) {
+                            outline.setRoundRect(0, 0, v.width, v.height, cornerRadiusPx)
+                        }
+                    }
+                    view.clipToOutline = true
+                }
+            } else if (view.clipToOutline) {
+                view.clipToOutline = false
+                view.outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
+                view.tag = null
+            }
             reshape(view)
         }
     )
@@ -802,11 +901,10 @@ internal object LiveClock {
 internal fun formatRange(startMs: Long, stopMs: Long, use24h: Boolean): String =
     "${formatClock(startMs, use24h)} – ${formatClock(stopMs, use24h)}"
 
-/** "1h 20m left" or "20m left", until [stopMs]. */
-@Composable
-internal fun minutesLeftLabel(stopMs: Long, now: Long): String {
+internal fun minutesLeftLabel(context: Context, stopMs: Long, now: Long): String {
     val min = ((stopMs - now) / 60_000L).coerceAtLeast(0)
-    return if (min >= 60) stringResource(R.string.cw_hours_min_left, min / 60, min % 60) else stringResource(R.string.cw_min_left, min)
+    return if (min >= 60) context.getString(R.string.cw_hours_min_left, min / 60, min % 60)
+    else context.getString(R.string.cw_min_left, min)
 }
 
 /**
@@ -827,11 +925,15 @@ internal fun rememberDelayedTrue(value: Boolean, delayMs: Long): Boolean {
 /** Fetches a show's full details (description, cast…) when the guide only has its short form. */
 internal val LocalShowDetails = androidx.compose.runtime.staticCompositionLocalOf<suspend (String, EpgProgram) -> EpgProgram> { { _, p -> p } }
 
+// A refresh can change just the description, leaving the short listing equal.
+internal val LocalGuideDetailsVersion = androidx.compose.runtime.compositionLocalOf { GuideDetailsVersion(0, 0) }
+
 /** [program] with its details filled in (shown straight away, details a moment later if needed). */
 @Composable
 internal fun rememberShowDetails(channelKey: String?, program: EpgProgram?): EpgProgram? {
     val loader = LocalShowDetails.current
-    val state = androidx.compose.runtime.produceState(initialValue = program, channelKey, program) {
+    val version = LocalGuideDetailsVersion.current
+    val state = androidx.compose.runtime.produceState(initialValue = program, channelKey, program, version) {
         value = program
         if (channelKey != null && program != null) value = loader(channelKey, program)
     }
@@ -923,6 +1025,8 @@ internal object LiveCorners {
 /** The corner rounding for Live TV's cards and tiles (the same as Nuvio's posters). */
 @Composable
 internal fun liveCorner(): androidx.compose.ui.unit.Dp {
+    // Modern Interface: every guide tile gets the design's soft corners.
+    if (ModernLook.on) return 14.dp
     val context = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.remember { LiveCorners.start(context) }
     return LiveCorners.radius.collectAsState().value.dp
@@ -1120,4 +1224,19 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.paintOutline(
         }
         is androidx.compose.ui.graphics.Outline.Generic -> drawPath(outline.path, color, style = st)
     }
+}
+
+/**
+ * Settings › Live TV › Look › Interface size for the pop-ups and panels over the player: they grow and shrink
+ * with it like the Modern pages. Inside a Modern page (already sized by it) nothing changes.
+ */
+@Composable
+internal fun LiveInterfaceSize(content: @Composable () -> Unit) {
+    if (com.nuvio.tv.livetv.mui.LocalMuiScaled.current) { content(); return }
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    val k = com.nuvio.tv.livetv.modern.ModernPrefs.sizeFactor
+    if (k == 1f) { content(); return }
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * k, d.fontScale)
+    ) { content() }
 }

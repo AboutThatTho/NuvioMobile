@@ -160,4 +160,10 @@
     <string name="home_rows_pick_nutube_news_hint">"Последните новинарски видеоклипове и репортажи на живо. OK пуска избрания"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: Спорт"</string>
     <string name="home_rows_pick_nutube_sports_hint">"Най-доброто от спорта и мачове на живо. OK пуска избрания"</string>
+    <string name="home_rows_add_hint">Изберете какво показва редът.</string>
+    <string name="home_rows_pick_sports_all_detail">Мачове, които се излъчват в момента и имат канал, след това мачове, които предстои да започнат. Когато нищо не се излъчва, следващите предстоящи мачове. Същите карти като на страницата Спорт.</string>
+    <string name="home_rows_vod_continue_hint">Филмите и епизодите от Вашия доставчик, които сте започнали и не сте завършили, последно гледаните първо. OK продължава оттам, откъдето сте спрели</string>
+    <string name="home_rows_limit_all">\"Всички\"</string>
+    <string name="home_rows_sports_live_title">На живо сега в Спорт</string>
+    <string name="home_rows_started_at">Започна %1$s</string>
 </resources>

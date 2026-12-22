@@ -207,4 +207,15 @@
     <string name="iptv_od_adding_genres">"Legger til sjangre… %1$s igjen"</string>
     <string name="iptv_od_find_in">Finn i On Demand</string>
     <string name="iptv_od_find_none">Ingenting funnet. Prøv et kortere navn eller navnet leverandøren din bruker.</string>
+    <string name="iptv_ondemand_adding_genres">Legger til sjangere … %1$,d igjen</string>
+    <string name="iptv_ondemand_other_category">Annet</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standard</string>
+    <string name="iptv_ondemand_episode_number">Episode %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Leverandøren din har denne tittelen mer enn én gang.</string>
+    <string name="iptv_od_on_demand">On Demand</string>
+    <string name="iptv_od_header">On Demand</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Kunne ikke åpne nedlastingsmappen.</string>
 </resources>

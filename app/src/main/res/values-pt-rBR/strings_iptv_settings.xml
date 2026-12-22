@@ -847,4 +847,16 @@
     <string name="iptv_side_menu_home_discover_search_library_calendar_live_tv_sports">"Início, Descobrir, Busca, Biblioteca, Calendário, TV ao vivo, Esportes, On Demand, Gravações"</string>
     <string name="iptv_side_menu_the_list_by_day_a_week_or_a">"A lista por dia, uma semana ou um mês por vez"</string>
     <string name="iptv_side_menu_channels_you_told_the_calendar_to_use_for">"Canais que você mandou o Calendário usar, para uma emissora ou um programa: altere ou esqueça"</string>
+    <string name="iptv_dvr_status_checking">Procurando comerciais…</string>
+    <string name="iptv_xtream_backup_hosts">Servidores de backup (opcional, separados por vírgulas)</string>
+    <string name="iptv_xtream_backup_hosts_error">Digite até cinco endereços de servidor HTTP ou HTTPS sem login nem parâmetros de consulta.</string>
+    <string name="iptv_settings_xtream_lineup_title">Lista de canais</string>
+    <string name="iptv_settings_xtream_lineup_provider">Lista de canais · Xtream</string>
+    <string name="iptv_settings_xtream_lineup_m3u">Lista de canais · M3U</string>
+    <string name="iptv_settings_xtream_lineup_url">URL da playlist M3U (opcional)</string>
+    <string name="iptv_settings_xtream_lineup_description">Usa os nomes, grupos e ordem dos canais da M3U enquanto a reprodução passa por este login Xtream. Entradas sem correspondência são ignoradas. Deixe em branco para usar a lista do Xtream. Adicione o link XMLTV separadamente em Guias.</string>
+    <string name="iptv_settings_xtream_lineup_invalid_url">Digite uma URL de playlist HTTP ou HTTPS válida.</string>
+    <string name="iptv_repository_xtream_lineup_failed">%1$s: Não foi possível carregar a lista M3U. Usando a lista salva, se houver.</string>
+    <string name="iptv_repository_xtream_lineup_no_matches">%1$s: Nenhum canal M3U correspondeu. Mostrando a lista do Xtream.</string>
+    <string name="iptv_multiview_make_primary">Tornar principal</string>
 </resources>

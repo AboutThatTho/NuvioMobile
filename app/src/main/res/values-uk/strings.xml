@@ -373,7 +373,7 @@
     <string name="settings_account">Акаунт</string>
     <string name="settings_profiles">Профілі</string>
     <string name="settings_layout">Інтерфейс</string>
-    <string name="settings_integration">Інтеграції</string>
+    <string name="settings_integration">Інтеграції &amp; Tracking</string>
     <string name="settings_playback">Відтворення</string>
     <string name="settings_advanced">Додатково</string>
     <string name="settings_advanced_subtitle">Запуск діагностики швидкості мережі</string>
@@ -471,14 +471,12 @@
     <string name="advanced_remember_last_profile">Запам\'ятати останній профіль</string>
     <string name="advanced_remember_last_profile_subtitle">Запам\'ятовувати останній обраний профіль при запуску</string>
     <string name="settings_debug">Налагодження</string>
-    <string name="settings_account_section_subtitle">Акаунт та статус синхронізації</string>
     <string name="account_stat_addons">адони</string>
     <string name="account_stat_plugins">плагіни</string>
     <string name="account_stat_library">бібліотека</string>
     <string name="account_stat_progress">прогрес</string>
     <string name="account_stat_watched">переглянуто</string>
     <string name="settings_integrations_section">Інтеграції</string>
-    <string name="settings_integrations_section_subtitle">Керування доступними інтеграціями</string>
     <string name="settings_tmdb_subtitle">Налаштування збагачення метаданими</string>
     <string name="settings_mdblist_subtitle">Провайдери зовнішніх рейтингів</string>
     <string name="settings_animeskip_subtitle">Таймкоди пропуску інтро/аутро для аніме</string>
@@ -1076,8 +1074,6 @@
     <string name="debug_generate_library_button">Згенерувати</string>
     <string name="debug_generating_library">Генерація\u2026</string>
 
-    <string name="profile_title">Профілі</string>
-    <string name="profile_subtitle">Керування профілями користувачів для цього акаунту</string>
     <string name="profile_manage_button">Керування профілями</string>
     <string name="profile_manage_title">Керування профілями</string>
     <string name="profile_manage_subtitle">Оберіть профіль для редагування, перемикання або створіть новий</string>
@@ -1620,18 +1616,6 @@
     <string name="ratings_season_summary">Сезон %1$d - %2$d епізодів</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Навігатор</string>
-    <string name="discover_load_more">Завантажити ще</string>
-    <string name="discover_loading">Завантаження...</string>
-    <string name="discover_filter_type">Тип</string>
-    <string name="discover_filter_catalog">Каталог</string>
-    <string name="discover_filter_genre">Жанр</string>
-    <string name="discover_select_catalog">Обрати</string>
-    <string name="discover_genre_default">За замовчуванням</string>
-    <string name="discover_empty_no_catalog_title">Оберіть каталог</string>
-    <string name="discover_empty_no_catalog_subtitle">Оберіть каталог для перегляду</string>
-    <string name="discover_empty_no_content_title">Контент не знайдено</string>
-    <string name="discover_empty_no_content_subtitle">Спробуйте інший жанр або каталог</string>
 
     <!-- AddonManagerScreen -->
 
@@ -1674,8 +1658,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Навігатор вимкнено</string>
-    <string name="discover_disabled_subtitle">Увімкніть Навігатор у налаштуваннях пошуку</string>
 
     <!-- Library -->
 
@@ -2392,7 +2374,7 @@
     <string name="playback_net_chunk_size">Розмір чанку</string>
     <string name="playback_net_chunk_size_sub">Розмір кожного чанку завантаження на з\'єднання. Більші чанки зменшують накладні витрати, але використовують більше пам\'яті.</string>
 
-    <string name="settings_content_discovery">Контент і пошук</string>
+    <string name="settings_content_discovery">Контент &amp; Адони</string>
     <string name="settings_content_discovery_subtitle">Адони, плагіни, каталоги та джерела пошуку</string>
     <string name="settings_content_discovery_plugins_subtitle">Керуйте репозиторіями та постачальниками потоків</string>
     <string name="advanced_playback_issue_reports">Звіти про проблеми відтворення</string>
@@ -3471,4 +3453,5 @@
     <string name="setup_adb_wireless">Налагодження по Wi-Fi (Android 11 і новіші)</string>
     <string name="setup_adb_network">Налагодження по мережі (старі телевізори, багато Fire TV)</string>
     <string name="live_tv_list_channels_desc">Канали з рядів головної сторінки, папок колекцій і списків бібліотеки: показують фільми та серії поспіль, як прямий ефір</string>
+    <string name="discover_loading">Завантаження...</string>
 </resources>

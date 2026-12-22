@@ -46,6 +46,8 @@ object YouTubeAccountScopes {
     @Volatile
     private var profileId: Int = 1
 
+    val activeProfile: Int get() = profileId
+
     /** Called when the active Nuvio profile changes. The engine switches to that profile's sign-in on its next use. */
     fun setProfile(id: Int) {
         profileId = id

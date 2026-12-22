@@ -192,7 +192,7 @@ private fun ColumnScope.PackIcons(
                         ),
                         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                         border = ClickableSurfaceDefaults.border(
-                            focusedBorder = Border(NuvioTheme.focusRing.border(2.dp), shape = RoundedCornerShape(NuvioTheme.radii.md))
+                            focusedBorder = Border(skinControlRing(2.dp), shape = RoundedCornerShape(NuvioTheme.radii.md))
                         ),
                         modifier = Modifier.fillMaxWidth().height(72.dp)
                             .then(if (index == 0) Modifier.focusRequester(firstIcon) else Modifier)

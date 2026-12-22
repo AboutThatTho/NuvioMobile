@@ -2,10 +2,13 @@
 
 package com.nuvio.tv.livetv.record
 
+import androidx.compose.runtime.Composable
 import com.nuvio.tv.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.livetv.mui.muiScreenBackground
+import com.nuvio.tv.livetv.mui.muiPageFrame
 
 internal fun dateLabel(c: android.content.Context, ms: Long): String {
     val day = shortDayLabel(c, ms)
@@ -51,4 +54,10 @@ internal fun repeatTime(minuteOfDay: Int, use24h: Boolean): String {
         set(java.util.Calendar.HOUR_OF_DAY, minuteOfDay / 60); set(java.util.Calendar.MINUTE, minuteOfDay % 60)
     }
     return java.text.SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", java.util.Locale.getDefault()).format(c.time)
+}
+
+/** The Modern Interface draws this page at the design's size (like the guide and Sports); the classic look is left alone. */
+@Composable
+internal fun ModernWrap(on: Boolean, content: @Composable () -> Unit) {
+    if (on) com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale(1280f) { content() } } else content()
 }

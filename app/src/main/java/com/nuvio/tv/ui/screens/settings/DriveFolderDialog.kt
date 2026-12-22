@@ -76,7 +76,7 @@ internal fun DriveFolderDialog(
         if (startDrive != null && drive == null) drives.firstOrNull { it.id == startDrive }?.let { goTo(it, it.root) }
     }
 
-    val suggested = if (forDownloads) "Nuvio Downloads" else context.getString(R.string.iptv_drive_folder_default_name)
+    val suggested = if (forDownloads) context.getString(R.string.iptv_drive_folder_downloads_default_name) else context.getString(R.string.iptv_drive_folder_default_name)
     val actions: List<Pair<String, () -> Unit>> = if (drive == null || here == null) {
         drives.map { d ->
             val free = RecordingStorage.sizeLabel(runCatching { d.root.usableSpace }.getOrDefault(0L), locale)

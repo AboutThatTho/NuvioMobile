@@ -155,7 +155,7 @@ internal fun NetworkFolderDialog(
                 save(config)
             }.onFailure { e ->
                 failed = true
-                status = KnownText.of(context, SmbFolder.describe(e, config)) + (vpnTip?.let { "\n$it" } ?: "")
+                status = SmbFolder.describe(context, e, config) + (vpnTip?.let { "\n$it" } ?: "")
             }
         }
     }
@@ -183,7 +183,7 @@ internal fun NetworkFolderDialog(
                 step = FolderStep.SHARES
             }.onFailure { e ->
                 failed = true
-                status = KnownText.of(context, SmbFolder.describe(e, NetworkFolderConfig(host = c.host, share = "")))
+                status = SmbFolder.describe(context, e, NetworkFolderConfig(host = c.host, share = ""))
             }
         }
     }
@@ -215,7 +215,7 @@ internal fun NetworkFolderDialog(
         result.onSuccess { folders = it }.onFailure { e ->
             folders = emptyList()
             failed = true
-            status = KnownText.of(context, SmbFolder.describe(e, config))
+            status = SmbFolder.describe(context, e, config)
         }
     }
 
@@ -536,7 +536,7 @@ internal fun NetworkFolderDialog(
                                     openFolder(if (browsePath.isEmpty()) name else "$browsePath/$name")
                                 }.onFailure { e ->
                                     failed = true
-                                    status = KnownText.of(context, SmbFolder.describe(e, config))
+                                    status = SmbFolder.describe(context, e, config)
                                 }
                             }
                         }

@@ -162,4 +162,10 @@
     <string name="home_rows_pick_nutube_news_hint">"Свежие новости и прямые эфиры. OK включает видео"</string>
     <string name="home_rows_nutube_sports_title">"nuTube: Спорт"</string>
     <string name="home_rows_pick_nutube_sports_hint">"Лучшие моменты и матчи в прямом эфире. OK включает видео"</string>
+    <string name="home_rows_add_hint">"Выберите, что показывает ряд."</string>
+    <string name="home_rows_pick_sports_all_detail">"Матчи, которые идут сейчас и есть на каком-то канале, затем матчи, которые вот-вот начнутся. Те же карточки, что на странице Спорта."</string>
+    <string name="home_rows_vod_continue_hint">"Фильмы и серии от провайдера, которые вы начали и не досмотрели, сначала последние. OK продолжает с того места, где вы остановились"</string>
+    <string name="home_rows_limit_all">"Все"</string>
+    <string name="home_rows_sports_live_title">Сейчас в эфире в «Спорте»</string>
+    <string name="home_rows_started_at">Началось %1$s</string>
 </resources>
