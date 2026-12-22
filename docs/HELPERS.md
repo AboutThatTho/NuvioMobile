@@ -281,6 +281,15 @@ to change a line, change the KDoc.
 
 ## ui/util
 
+- `AccessibilitySemantics.kt`
+  - `spokenHeading()`: Marks a page or section title as a heading, so TalkBack can jump from one to the next.
+  - `spokenButton()`: A drawn button that only answers a finger (`mobileTap`): what TalkBack calls it, in place of what is drawn in it.
+  - `quietTap()`: A dialog's dim background, or the panel on it, taking a finger's tap.
+  - `spokenActions()`: Offers what otherwise takes a press and hold, a drag or a key as named actions in TalkBack's menu.
+  - `spokenMore()`: What a press and hold does, as TalkBack's "More actions".
+  - `spokenSlider()`: A slider or fader for TalkBack: its value in words, and moving it one [step] at a time.
+  - `spokenSliderTarget()`: Where a slider goes when TalkBack asks for [target]: at least one whole [step] away, or a small nudge would round back.
+  - `rememberSpokenPosition()`: A playing position for a seek bar to speak: it holds still while the video plays, so TalkBack doesn't read the time out every second, and moves at once on a...
 - `AirDateUtils.kt`
   - `parseEpisodeReleaseDate()`
   - `formatEpisodeAirDateLabel()`
@@ -513,6 +522,9 @@ to change a line, change the KDoc.
 - `JobSchedulerExt.kt`
   - `hasPendingJob()`
   - `scheduleSafely()`
+- `KnownText.kt`
+  - `KnownText`: English messages that are written where there is no Context, or are saved and matched by their words (a recording's problem), shown in the app's language.
+  - `knownText()`: [message] in the app's language (see [KnownText]).
 - `ReleaseInfoUtils.kt`
   - `isUnreleased()`
   - `filterReleasedItems()`
