@@ -153,7 +153,7 @@ private class MusicRowReader(private val context: Context, private val music: Mu
         fun picks(read: (MusicCuration) -> List<Song>?): List<Song>? = MusicCurator.loadCached(context)?.let(read)
         val songs: List<Song>? = when (source) {
             MusicHomeFeed.RECENT -> music.musicLibrary.recents.value.map { it.toSong() }
-            MusicHomeFeed.LIKED -> music.musicLibrary.liked.value.map { it.toSong() }
+            MusicHomeFeed.LIKED -> likedSongs()
             MusicHomeFeed.QUICK_PICKS -> picks { it.quickPicks }
             MusicHomeFeed.ON_REPEAT -> picks { it.onRepeat }
             MusicHomeFeed.FORGOTTEN -> picks { it.forgotten }
@@ -161,6 +161,18 @@ private class MusicRowReader(private val context: Context, private val music: Mu
             else -> null
         }
         return songs.orEmpty()
+    }
+
+    /**
+     * Liked Songs, as Music's Library shows them: the songs liked in the app, then the YouTube Music account's Liked
+     * Music when signed in. Only the app's were read before, so an account full of likes showed an empty row.
+     */
+    private fun likedSongs(): List<Song> {
+        val local = music.musicLibrary.liked.value.map { it.toSong() }
+        music.musicAccountRepository.init(context)
+        if (!music.musicAccountRepository.isSignedIn()) return local
+        val account = music.musicAccountRepository.library().getOrNull()?.liked.orEmpty()
+        return (local + account).distinctBy { it.videoId }
     }
 
     /** Your YouTube Music playlists. Empty when Music isn't signed in. */

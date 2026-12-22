@@ -446,8 +446,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
         val (eagerHomeCatalogs, lazyHomeCatalogs) = splitEagerHomeCatalogs(
             catalogsToLoad = catalogsToLoad,
             heroCatalogKeys = heroCatalogSet,
-            homeLayout = currentHomeLayout,
-            eagerCount = eagerCatalogLoadCount
+            homeLayout = currentHomeLayout
         )
 
         // Build placeholder descriptors for lazy catalogs
@@ -824,6 +823,12 @@ internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addon
     if (currentRow == null) {
         return
     }
+    // A short row (Performance Mode) shows what it already has before fetching more.
+    if (_uiState.value.homeLayout == HomeLayout.MODERN && getTruncatedRowCacheEntry(key) != null) {
+        shortRows.open(key)
+        scheduleUpdateCatalogRows()
+        return
+    }
 
     if (currentRow.isLoading || !currentRow.hasMore) {
         return
@@ -832,6 +837,7 @@ internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addon
         return
     }
 
+    shortRows.open(key)
     updateCatalogRow(key) { it.copy(isLoading = true) }
     _loadingCatalogs.update { it + key }
 
@@ -987,17 +993,18 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         }
 
         val computedDisplayRows = orderedRows.map { row ->
-            val shouldKeepFullRowInModern = currentLayout == HomeLayout.MODERN
-            val gridTruncateLimit = 24
-            if (row.items.size > gridTruncateLimit && !shouldKeepFullRowInModern) {
-                val key = row.legacyKey()
+            val key = row.legacyKey()
+            val limit = if (currentLayout == HomeLayout.MODERN) shortRows.limit(key) else 24
+            if (row.items.size > limit) {
                 val cachedEntry = getTruncatedRowCacheEntry(key)
-                if (cachedEntry != null && cachedEntry.sourceRow === row) {
+                if (cachedEntry != null && cachedEntry.sourceRow === row && cachedEntry.truncatedRow.items.size == limit) {
                     cachedEntry.truncatedRow
                 } else {
                     val truncatedRow = row.copy(
-                        items = row.items.take(gridTruncateLimit),
-                        hasMore = true
+                        items = row.items.take(limit),
+                        hasMore = true,
+                        // Modern Home only asks for more of a row that pages; a short one opens further either way.
+                        supportsSkip = row.supportsSkip || currentLayout == HomeLayout.MODERN
                     )
                     putTruncatedRowCacheEntry(
                         key,
@@ -1009,7 +1016,6 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                     truncatedRow
                 }
             } else {
-                val key = row.legacyKey()
                 removeTruncatedRowCacheEntry(key)
                 row
             }

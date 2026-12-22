@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.AmbientModeHost
 import com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController
@@ -634,7 +635,7 @@ open class MainActivity : ComponentActivity() {
                     layoutPreferenceDataStore.hasChosenLayout,
                     layoutPreferenceDataStore.sidebarCollapsedByDefault,
                     layoutPreferenceDataStore.modernSidebarEnabled,
-                    layoutPreferenceDataStore.modernSidebarBlurEnabled,
+                    layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(),
                     combine(
                         layoutPreferenceDataStore.discoverLocation,
                         layoutPreferenceDataStore.hideCalendar,
@@ -1624,13 +1625,13 @@ open class MainActivity : ComponentActivity() {
         }
 
         jankStats = JankStats.createAndTrack(window) { frameData ->
-            // Counted per screen for the start-up report (Live TV says guide or full screen).
-            // It used to write every slow frame to the system log, which cost a little on each
-            // one and nobody could see; that's kept for debug builds only.
+            // Counted per screen for the start-up report (Live TV says guide or full screen); only debug builds log each.
             val states = frameData.states
             val screen = states.firstOrNull { it.key == "LiveTv" }?.value
                 ?: states.firstOrNull { it.key == "Screen" }?.value
             com.nuvio.tv.livetv.model.LiveSmoothness.frame(screen, frameData.isJank)
+            if (screen == Screen.Home.route && com.nuvio.tv.livetv.startup.AppSettled.settledFor(30_000, 60_000)) // Not while Home is still loading
+                com.nuvio.tv.core.performance.PerformanceMode.onHomeFrame(frameData.isJank)
             if (frameData.isJank && BuildConfig.IS_DEBUG_BUILD) {
                 Log.w(
                     "JankStats",
@@ -1844,6 +1845,7 @@ open class MainActivity : ComponentActivity() {
             val now = android.os.SystemClock.uptimeMillis()
             com.nuvio.tv.livetv.home.LiveTvHomeFocus.lastKeyAt = now
             com.nuvio.tv.livetv.data.BackgroundWork.noteRemoteInput(now)
+            com.nuvio.tv.core.image.RemoteScroll.onKeyDown(event.keyCode)
         }
         if (ambientIdleController.consumeKeyEvent(event)) return true
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {

@@ -108,6 +108,9 @@ internal val HEADER_TOP = 20.dp
 /** Space between the header and the cards. */
 internal val HEADER_GAP = 14.dp
 
+/** How far down a channel's picture reaches: past its header, fading out behind the first row's name. */
+private val CHANNEL_BACKDROP_HEIGHT = 340.dp
+
 /**
  * The YouTube page: its own section in the side menu, laid out like the YouTube app: feeds along
  * the top, then rows or a grid. Videos play in Nuvio's own player via [onPlay]; nothing here feeds
@@ -377,7 +380,12 @@ fun YouTubeScreen(
         }
     }
 
+    // Fork: a channel's page opens with its header showing, wherever the row it was opened from was.
+    LaunchedEffect(state.channel?.id) { if (state.channel != null) headerHidden = false }
     CompositionLocalProvider(LocalDensity provides contentDensity) {
+    Box(Modifier.fillMaxSize()) {
+    // Fork: a channel's picture, behind the whole top of its page (NuTubeChannelPage.kt).
+    if (state.channel != null) NuTubeChannelBackdrop(state, shown = !headerHidden, height = CHANNEL_BACKDROP_HEIGHT)
     Column(Modifier.fillMaxSize().padding(start = pageStartInset, end = pageEndInset, top = HEADER_TOP)) {
         // The header and tab strip share one collapsing band, so the cards get the full screen height while browsing.
         // It follows the row you're on (shown on the first), so going back up is one movement, not two.
@@ -386,7 +394,6 @@ fun YouTubeScreen(
             enter = expandVertically(tween(220)) + fadeIn(tween(160)),
             exit = shrinkVertically(tween(200)) + fadeOut(tween(120))
         ) {
-            if (state.channel != null) NuTubeChannelStill(state, pageStartInset + pageEndInset) // behind the header
             Column(Modifier.padding(bottom = HEADER_GAP)) {
                 // One line: Search, the tabs (only they scroll), then your YouTube profile on the far right.
                 Row(
@@ -710,10 +717,6 @@ fun YouTubeScreen(
                         }
                     )
                 }
-                // Fork: a channel's page has its header under the top line (NuTubeChannelPage.kt).
-                state.channel?.let { channel ->
-                    NuTubeChannelHeader(channel, state, viewModel, pageStartInset + pageEndInset, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) }
-                }
             }
         }
 
@@ -783,12 +786,22 @@ fun YouTubeScreen(
             // has no selected tab, so there is nothing to point at then.
             tabsFocus = if (!headerHidden && state.subTitle == null) (if (pinnedShown) pinnedFocus else selectedTabFocus)
                 else if (state.search != null) searchFilterFocus
-                else if (!headerHidden && state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
+                else if (state.channel != null) channelHeaderFocus else null, // Fork: Up to the channel's buttons
             firstCardFocus = firstCardFocus,
             feedScrollToTopTick = feedScrollToTopTick,
-            onFeedRowFocused = { row -> headerHidden = row > 0 }
+            onFeedRowFocused = { row -> headerHidden = row > 0 },
+            // Fork: a channel's header is the first thing in its list, so it scrolls with the rows.
+            header = state.channel?.let { channel ->
+                {
+                    // Up from its buttons goes to Search, as from the tabs: the list keeps the focus otherwise.
+                    Box(Modifier.focusProperties { up = searchIconFocus }) {
+                        NuTubeChannelHeader(channel, state, viewModel, pageStartInset + pageEndInset, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) }
+                    }
+                }
+            }
         )
     }
+    } // Box (channel backdrop)
     }
 
     cardMenu?.let { open ->

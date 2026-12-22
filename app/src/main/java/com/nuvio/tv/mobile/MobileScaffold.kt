@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
@@ -81,6 +82,14 @@ fun MobileScaffold(
             com.nuvio.tv.core.apps.AppsRowVisibility.refresh()
         }
     }
+    // A phone shows its status bar, as phone apps do (the TV theme hides it; it came back anyway after a landscape
+    // video, or with a swipe, over the pages' top buttons). Full-screen players still hide it while they play.
+    val statusActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    androidx.compose.runtime.LaunchedEffect(statusActivity) {
+        val window = statusActivity?.window ?: return@LaunchedEffect
+        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+            .show(androidx.core.view.WindowInsetsCompat.Type.statusBars())
+    }
     // The phone has no gear on Home, so Settings stays reachable even if it was taken off the menu.
     val settingsLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nav_settings)
     val items = if (drawerItems.any { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }) drawerItems else
@@ -99,15 +108,20 @@ fun MobileScaffold(
             onDismiss = { showMore = false },
         )
     }
+    Box(Modifier.fillMaxSize()) { // Fork: the cover while a player hands back the phone upright (MobileRotationCover)
     Column(Modifier.fillMaxSize()) {
         // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
         val baseRoute = currentRoute?.substringBefore('?')
         val liveFullNow by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
-        val padTop = !liveFullNow && (currentRoute == com.nuvio.tv.ui.navigation.Screen.Search.route || (baseRoute != null && (baseRoute in routesNeedingBack || baseRoute in routesBelowStatusBar)))
+        // Every page sits below the status bar but the few drawn behind it on purpose (routesBehindStatusBar).
+        val padTop = !liveFullNow && baseRoute != null && baseRoute.substringBefore('/') !in routesBehindStatusBar
         // Eased, so switching tabs slides the page under/out of the status bar instead of jumping.
         val topInset = androidx.compose.foundation.layout.WindowInsets.Companion.statusBars.asPaddingValues().calculateTopPadding()
         val animTop by androidx.compose.animation.core.animateDpAsState(if (padTop) topInset else 0.dp, androidx.compose.animation.core.tween(300), label = "mobileTopInset")
-        val insets = Modifier.padding(top = animTop)
+        // The status bar's room is given here, so pages that add their own (statusBarsPadding) don't add it twice.
+        val insets = Modifier.padding(top = animTop).then(
+            if (padTop) Modifier.consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.Companion.statusBars) else Modifier
+        )
         Box(Modifier.weight(1f).fillMaxWidth().then(insets)) {
             NuvioNavHost(
                 navController = navController,
@@ -156,6 +170,13 @@ fun MobileScaffold(
                 }
             }
         }
+    }
+    // A full-screen player is still holding the phone sideways but is no longer the page shown (it is closing):
+    // the page behind would be seen sideways, so it is covered until the phone has turned back.
+    val shownRoute = currentRoute?.substringBefore('?')?.substringBefore('/')
+    val leavingFullScreen = MobileMode.hold && shownRoute !in routesHoldingLandscape &&
+        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState().value
+    MobileRotationCover(leavingFullScreen)
     }
 }
 
@@ -255,5 +276,13 @@ private val routesNeedingBack = setOf(
     "sync_code_claim", "collections", "collection_editor", "trakt", "watch_party", "on_demand",
 )
 
-/** Pages whose TV layout starts at the very top of the screen; the phone keeps them below the status bar. */
-private val routesBelowStatusBar = setOf("live_tv", "music", "youtube", "sports", "live_tv_settings", "calendar")
+/**
+ * Pages drawn behind the status bar on purpose: Home's hero, a title's backdrop, the players, the profile picker.
+ * Every other page sits below it; listing the pages that needed it missed Library, Apps, Settings and more.
+ */
+/** Pages that play full screen, sideways on a phone ([MobileMode.hold]). */
+private val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv_multiview", "sports_multiview")
+
+private val routesBehindStatusBar = setOf(
+    "home", "detail", "player", "live_tv_player", "live_tv_multiview", "sports_multiview", "profile_selection",
+)

@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_TEXT_LIFT
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The Pinned line, between the tabs and the cards: channels pinned from their page, playlists from their card's menu. */
@@ -35,7 +36,13 @@ internal fun NuTubePinnedLine(
         verticalAlignment = Alignment.CenterVertically
     ) {
         item {
-            Text(stringResource(R.string.onetube_pinned), color = NuvioTheme.colors.TextSecondary, style = MaterialTheme.typography.labelLarge)
+            // Level with the pinned names, which sit above their tab's accent line.
+            Text(
+                stringResource(R.string.onetube_pinned),
+                color = NuvioTheme.colors.TextSecondary,
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(bottom = NUVIO_SUB_TAB_TEXT_LIFT * 2)
+            )
         }
         items(channels, key = { "c:" + it.id }) { pin ->
             TabChip(
@@ -45,7 +52,8 @@ internal fun NuTubePinnedLine(
                 upFocusRequester = upFocus,
                 downFocusRequester = downFocus,
                 onDownKey = onDown,
-                onLongClick = { onUnpinChannel(pin) }
+                onLongClick = { onUnpinChannel(pin) },
+                sub = true
             ) { onOpenChannel(pin) }
         }
         items(playlists) { (id, title) ->
@@ -55,7 +63,8 @@ internal fun NuTubePinnedLine(
                 focusRequester = if (channels.isEmpty() && id == playlists.first().first) firstFocus else null,
                 upFocusRequester = upFocus,
                 downFocusRequester = downFocus,
-                onDownKey = onDown
+                onDownKey = onDown,
+                sub = true
             ) { onOpenPlaylist(id, title) }
         }
     }

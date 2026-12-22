@@ -40,6 +40,8 @@ internal suspend fun LiveTvRepository.refreshInternal(
 }
 internal suspend fun LiveTvRepository.waitForUpdateWindow(automatic: Boolean) {
     if (!automatic || manualQueued.value) return
+    BackgroundWork.awaitRemoteStill(urgent = { manualQueued.value })
+    if (manualQueued.value) return
     if (_channels.value.isNotEmpty()) {
         BackgroundWork.awaitLiveTune(manualQueued)
         BackgroundWork.awaitRemoteIdle(manualQueued)

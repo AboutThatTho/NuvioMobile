@@ -460,7 +460,7 @@ internal fun splitEagerHomeCatalogs(
     catalogsToLoad: List<Pair<Addon, CatalogDescriptor>>,
     heroCatalogKeys: Set<String>,
     homeLayout: HomeLayout,
-    eagerCount: Int = HOME_EAGER_CATALOG_COUNT,
+    eagerCount: Int = homeEagerCatalogCount,
     gridEagerLimit: Int? = null
 ): Pair<List<Pair<Addon, CatalogDescriptor>>, List<Pair<Addon, CatalogDescriptor>>> {
     return if (homeLayout == HomeLayout.GRID) {

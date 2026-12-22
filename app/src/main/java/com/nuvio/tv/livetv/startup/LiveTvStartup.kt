@@ -71,6 +71,7 @@ object LiveTvPreload {
         }
         AppSettled.awaitDrawn(maxWaitMs = 30_000)
         kotlinx.coroutines.delay(10_000)
+        com.nuvio.tv.livetv.data.BackgroundWork.awaitRemoteStill()
         val settings = prefs.settings.first()
         val playlists = prefs.playlists.first()
         if (!settings.showInSidebar || playlists.none { it.liveEnabled }) return

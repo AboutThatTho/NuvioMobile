@@ -3,6 +3,10 @@ package com.nuvio.tv
 import kotlinx.coroutines.launch
 import android.app.Activity
 import android.app.ActivityManager
+import coil3.decode.BitmapFactoryDecoder
+import coil3.decode.StaticImageDecoder
+import com.nuvio.tv.core.image.ScrollAwareDecodeLock
+import com.nuvio.tv.core.performance.PerformanceMode
 import kotlinx.coroutines.flow.collect
 import android.app.Application
 import android.content.Context
@@ -27,7 +31,6 @@ import coil3.svg.SvgDecoder
 import coil3.request.crossfade
 import coil3.request.allowHardware
 import coil3.request.allowRgb565
-import coil3.bitmapFactoryMaxParallelism
 
 import okio.Path.Companion.toOkioPath
 import com.nuvio.tv.core.diagnostics.SentryInitializer
@@ -145,6 +148,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             sharingPrefs.edit().putString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,it).commit()
         }
         MemoryBudget.init(this)
+        PerformanceMode.init(this)
         com.nuvio.tv.livetv.sports.SportsStrings.init(this)
         com.nuvio.tv.data.local.BadStreamLinks.init(this)
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)
@@ -270,6 +274,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                 }
                 add(SvgDecoder.Factory())
                 add(com.nuvio.tv.core.image.ScoutMixArt.Factory())
+                // Coil's own two decoders, sharing a lock that eases off while the page is moving. Four decodes at
+                // once spike the memory of a small box.
+                val decodes = ScrollAwareDecodeLock(if (PerformanceMode.smallBox || MemoryBudget.isLowRamTier) 2 else 4)
+                if (Build.VERSION.SDK_INT >= 29) add(StaticImageDecoder.Factory(decodes))
+                add(BitmapFactoryDecoder.Factory(decodes))
                 add(
                     NetworkFetcher.Factory(
                         networkClient = { CollectionCoverNetworkClient(imageOkHttpClient.asNetworkClient()) },
@@ -325,8 +334,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             .precision(coil3.size.Precision.INEXACT)
             .allowHardware(false)
             .allowRgb565(imagePerformancePreferences.get().rgb565Enabled)
-            // Four parallel decodes spike the bitmap working set on a 1 GB TV.
-            .bitmapFactoryMaxParallelism(if (MemoryBudget.isLowRamTier) 2 else 4)
             .build()
     }
 }

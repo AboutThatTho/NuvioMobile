@@ -1,21 +1,29 @@
 package com.nuvio.tv.youtube
 
 import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.tv.material3.IconButton
+import androidx.tv.material3.IconButtonDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,7 +33,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.ui.focus.FocusRequester
@@ -33,17 +40,12 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -161,36 +163,40 @@ private fun rememberChannelHeaderHeight(pageInsets: Dp): Dp {
     }
 }
 
-/** The newest video's still, behind the top line and the channel's header, fading into the page on every side but the right. */
+/**
+ * The newest video's still behind the top of a channel's page, from the very top of the screen (Search and your
+ * profile sit on it) down past the header, fading into the page to the left, where the text is, and at the bottom,
+ * where the rows start. It fades away once the rows are scrolled ([shown] false), as the header does.
+ */
 @Composable
-internal fun NuTubeChannelStill(state: YtUiState, pageInsets: Dp) {
+internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp) {
     val newest = channelNewestVideo(state) ?: return
+    val thumbnail = newest.thumbnail ?: return
+    val alpha by animateFloatAsState(if (shown) 1f else 0f, tween(220), label = "channelBackdrop") // theme-check: ok: an animation's debug name, never shown
     val page = NuvioTheme.colors.Background
-    Box(Modifier.fillMaxWidth().height(HEADER_LINE + rememberChannelHeaderHeight(pageInsets) + HEADER_GAP)) {
-        if (newest.thumbnail != null) {
-            AsyncImage(
-                // The biggest still YouTube keeps; older videos may not have it, then the card's own picture.
-                model = newest.videoId?.let { "https://i.ytimg.com/vi/$it/maxresdefault.jpg" } ?: newest.thumbnail,
-                error = coil3.compose.rememberAsyncImagePainter(newest.thumbnail),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(0.7f).fillMaxHeight()
-            )
-        }
-        // To the left, where the text is; at the top; and at the bottom, where the rows start.
+    Box(Modifier.fillMaxWidth().height(height).graphicsLayer { this.alpha = alpha }) {
+        AsyncImage(
+            // The biggest still YouTube keeps; older videos may not have it, then the card's own picture.
+            model = newest.videoId?.let { "https://i.ytimg.com/vi/$it/maxresdefault.jpg" } ?: thumbnail,
+            error = coil3.compose.rememberAsyncImagePainter(thumbnail),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(0.68f).fillMaxHeight()
+        )
         Box(
             Modifier.fillMaxSize().background(
-                Brush.horizontalGradient(0f to page, 0.3f to page, 0.55f to page.copy(alpha = 0.6f), 1f to Color.Transparent)
+                Brush.horizontalGradient(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
             )
         )
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to page, 0.15f to Color.Transparent, 0.55f to Color.Transparent, 1f to page)))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to page)))
     }
 }
 
 /**
- * Laid out like YouTube's TV channel page (not a copy): over the newest video's still ([NuTubeChannelStill]), the
- * channel's picture, name and subscribers, the newest video's title under them, and Play, Subscribe and Pin. The
- * engine gives no banner or channel description, so those are left out. With big cards the picture shrinks, then the
+ * A channel's header, the first thing in its page's list (it scrolls away with the rows, as Home's hero does):
+ * its round picture, name and subscribers, the newest video's title, and the details page's buttons: Play (the
+ * newest video), then round Subscribe and Pin buttons. The picture behind it is [NuTubeChannelBackdrop]. The engine
+ * gives no banner or channel description, so those are left out. With big cards the picture shrinks, then the
  * newest title goes, so the first row still fits under it.
  */
 @Composable
@@ -199,124 +205,124 @@ internal fun NuTubeChannelHeader(
     state: YtUiState,
     viewModel: YouTubeViewModel,
     pageInsets: Dp,
-    /** On the first button: Up from the rows comes here. */
+    /** On the first button: the page opens on it, and Up from the rows comes here. */
     firstButton: FocusRequester,
     onPlay: (YtItem) -> Unit
 ) {
     val context = LocalContext.current
     val newest = channelNewestVideo(state)
     val height = rememberChannelHeaderHeight(pageInsets)
-    val showNewest = newest != null && height >= 158.dp
-    // What's left of the height above the buttons, the newest title and the gaps.
-    val avatarSize = (height - if (showNewest) 98.dp else 60.dp).coerceIn(60.dp, 92.dp)
+    val showNewest = height >= 180.dp
+    // What's left of the height beside the buttons, the newest title and the gaps.
+    val avatarSize = (height - if (showNewest) 116.dp else 80.dp).coerceIn(60.dp, 76.dp)
     val pinned = androidx.compose.runtime.remember(NuTubePinnedChannels.changes, channel.id) {
         NuTubePinnedChannels.isPinned(context, channel.id)
     }
-    Box(Modifier.fillMaxWidth().height(height)) {
-        Column(
-            Modifier.align(Alignment.BottomStart).padding(start = CARD_EDGE, bottom = 6.dp).fillMaxWidth(0.62f),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                Box(Modifier.size(avatarSize).clip(CircleShape).background(NuvioTheme.colors.BackgroundCard)) {
-                    if (channel.avatar != null) {
-                        AsyncImage(
-                            model = channel.avatar,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        channel.name,
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = NuvioTheme.colors.TextPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+    Column(
+        Modifier.fillMaxWidth().padding(start = CARD_EDGE, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.lg).fillMaxWidth(0.6f),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+            Box(Modifier.size(avatarSize).clip(CircleShape).background(NuvioTheme.colors.BackgroundCard)) {
+                if (channel.avatar != null) {
+                    AsyncImage(
+                        model = channel.avatar,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
                     )
-                    channel.subscribers?.let {
-                        Text(
-                            stringResource(R.string.nutube_channel_subscriber_count, it),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = NuvioTheme.colors.TextSecondary
-                        )
-                    }
                 }
             }
-            if (newest != null && showNewest) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    stringResource(R.string.nutube_channel_newest, newest.title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = NuvioTheme.colors.TextSecondary,
+                    channel.name,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = NuvioTheme.colors.TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+                channel.subscribers?.let {
+                    Text(
+                        stringResource(R.string.nutube_channel_subscriber_count, it),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = NuvioTheme.colors.TextSecondary
+                    )
+                }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                if (newest != null) {
-                    ChannelPill(Icons.Default.PlayArrow, stringResource(R.string.nutube_channel_play_newest), primary = true, focus = firstButton) {
-                        viewModel.openCard(newest, state.rows.first { newest in it.items }.items, onPlay)
-                    }
-                }
-                channel.subscribed?.let { subscribed ->
-                    ChannelPill(
-                        if (subscribed) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-                        stringResource(if (subscribed) R.string.nutube_channel_subscribed else R.string.nutube_channel_subscribe),
-                        enabled = !channel.busy
-                    ) { viewModel.toggleChannelSubscribe() }
-                }
-                ChannelPill(
-                    if (pinned) Icons.Default.PushPin else Icons.Outlined.PushPin,
-                    stringResource(if (pinned) R.string.nutube_channel_pinned else R.string.nutube_channel_pin),
-                    focus = if (newest == null) firstButton else null // Pin is always there
-                ) {
-                    val now = NuTubePinnedChannels.toggle(context, channel.id, channel.name)
-                    android.widget.Toast.makeText(
-                        context,
-                        if (now) R.string.nutube_channel_pinned_toast else R.string.nutube_channel_unpinned_toast,
-                        android.widget.Toast.LENGTH_SHORT
-                    ).show()
-                }
+        }
+        if (newest != null && showNewest) {
+            Text(
+                stringResource(R.string.nutube_channel_newest, newest.title),
+                style = MaterialTheme.typography.bodyLarge,
+                color = NuvioTheme.colors.TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
+            if (newest != null) {
+                // The details page's own Play button.
+                com.nuvio.tv.ui.screens.detail.PlayButton(
+                    text = stringResource(R.string.nutube_channel_play_newest),
+                    onClick = { viewModel.openCard(newest, state.rows.first { newest in it.items }.items, onPlay) },
+                    focusRequester = firstButton
+                )
+            }
+            channel.subscribed?.let { subscribed ->
+                ChannelIconButton(
+                    if (subscribed) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
+                    stringResource(if (subscribed) R.string.nutube_channel_subscribed else R.string.nutube_channel_subscribe),
+                    selected = subscribed,
+                    enabled = !channel.busy
+                ) { viewModel.toggleChannelSubscribe() }
+            }
+            ChannelIconButton(
+                if (pinned) Icons.Default.PushPin else Icons.Outlined.PushPin,
+                stringResource(if (pinned) R.string.nutube_channel_pinned else R.string.nutube_channel_pin),
+                selected = pinned,
+                focus = if (newest == null) firstButton else null // Pin is always there
+            ) {
+                val now = NuTubePinnedChannels.toggle(context, channel.id, channel.name)
+                android.widget.Toast.makeText(
+                    context,
+                    if (now) R.string.nutube_channel_pinned_toast else R.string.nutube_channel_unpinned_toast,
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
 }
 
-/** The header's buttons: a pill with an icon, in the player dialogs' colours (DialogButton). */
+/** A round icon button, the details page's (Library, Watched): the card colour, the accent when focused, the ring. */
 @Composable
-private fun ChannelPill(
+private fun ChannelIconButton(
     icon: ImageVector,
-    text: String,
-    primary: Boolean = false,
+    description: String,
+    selected: Boolean,
     enabled: Boolean = true,
     focus: FocusRequester? = null,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(percent = 50)
-    Button(
+    IconButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier
+            .size(NuvioTheme.spacing.xxxl)
             .then(if (focus != null) Modifier.focusRequester(focus) else Modifier)
-            .mobileTap(onClick = { if (enabled) onClick() }),
-        colors = ButtonDefaults.colors(
-            containerColor = if (primary) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-            contentColor = if (primary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = if (primary) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-            focusedContentColor = if (primary) NuvioTheme.colors.OnSecondaryVariant else NuvioTheme.colors.Primary
+            .mobileTap(onClick = { if (enabled) onClick() })
+            .semantics { contentDescription = description; this.selected = selected },
+        colors = IconButtonDefaults.colors(
+            containerColor = NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.Secondary,
+            contentColor = NuvioTheme.colors.TextPrimary,
+            focusedContentColor = NuvioTheme.colors.OnSecondary
         ),
-        border = ButtonDefaults.border(
-            focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
+        border = IconButtonDefaults.border(
+            focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = CircleShape)
         ),
-        shape = ButtonDefaults.shape(shape),
-        scale = ButtonDefaults.scale(focusedScale = 1f),
-        contentPadding = PaddingValues(horizontal = 22.dp, vertical = 10.dp)
+        shape = IconButtonDefaults.shape(shape = CircleShape)
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(10.dp))
-        Text(text, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp))
     }
 }

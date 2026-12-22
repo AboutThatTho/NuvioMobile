@@ -95,6 +95,7 @@ internal suspend fun SportsRepository.updateLoop() {
     }
     var extrasJob: kotlinx.coroutines.Job? = null
     while (true) {
+        BackgroundWork.awaitRemoteStill(urgent = { viewers.value > 0 || followedGameOn() })
         val active = foreground.value && (settings.value.showInSidebar || viewers.value > 0)
         if (active) indexMaxAge = if (sportsCatching { scoresWatched(System.currentTimeMillis()) }.getOrDefault(true)) MINUTE else 5 * MINUTE
         // While video plays (Multiview, Live TV full screen, a movie) the scores are read on

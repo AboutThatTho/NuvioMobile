@@ -256,12 +256,16 @@ internal fun PlayerControlsOverlay(
                         controlsClearancePx = (rootHeight - top - clearanceOffsetPx).coerceAtLeast(0f)
                     }
                 }
-                .padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+                .then(
+                    if (com.nuvio.tv.youtube.LocalNuTubeUpright.current) Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm) // Fork: the small upright video
+                    else Modifier.padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+                )
         ) {
             val skipIntroVisible = uiState.activeSkipInterval != null
 
             AnimatedVisibility(
-                visible = !skipIntroVisible,
+                // Fork: the upright nuTube video shows its title under it (NuTubeUpright.kt), not over it
+                visible = !skipIntroVisible && !com.nuvio.tv.youtube.LocalNuTubeUpright.current,
                 enter = fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.fast)),
                 exit = fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.fast))
             ) {

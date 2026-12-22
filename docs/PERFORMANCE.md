@@ -2,6 +2,19 @@
 
 Nuvio One ships with a baseline profile, so Android precompiles the hot code paths when the app is installed or updated. This is the same mechanism the Play Store uses and it needs no setup from the user.
 
+## Performance Mode
+
+Settings › Advanced › Performance Mode: Automatic (default), On or Off. It belongs to the device and isn't synced. Automatic is on for boxes with 2 GB of RAM or less, and turns itself on when Home keeps stuttering: a quarter of the frames late in four windows of 240 in a row. That is remembered until the app is updated. The user's own settings are passed over while it is on, never changed.
+
+| What | While it is on |
+|---|---|
+| Effects | No side menu, stream list or Live TV panel blur, no expanding posters, no trailers on Home, no carousel motion, still loading placeholders |
+| Home rows | 2 catalog rows loaded first instead of 4, 1 row ahead instead of 2; Modern rows start with 30 titles and open 30 more at their end (settled when Home is created) |
+| Backdrops | Loaded as if the screen were 960 px wide |
+| Live TV and Sports updates | Wait until the remote has been still for 5 seconds, at most a minute each time; what you ask for yourself never waits |
+
+For every device: 2 GB boxes count as small whatever heap Android gives the app (2 picture decodes at once, a smaller guide in memory, a smaller trailer buffer, nuTube previews off unless chosen), only one picture is decoded at a time while an arrow is held or tapped quickly, and Modern Home's shade is painted once. Playback buffers still follow `MemoryBudget`.
+
 ## What ships with the app
 
 | Piece | What it does |

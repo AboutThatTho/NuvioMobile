@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /*
- * The shading and colour of the full-screen hero (HeroLandingArt.kt), ported from Vesper Home's Shade and ArtColor
+ * The shading of Modern Home's backdrop, and the shading and colour of the full-screen hero (HeroLandingArt.kt), ported from Vesper Home's Shade and ArtColor
  * (github.com/KC900/vesper-home, GPL-3.0; ArtColor by way of Veil, github.com/trbrnt/Veil, GPL-3.0).
  *
  * A full-screen gradient worked out again for every frame is slow on TV chips. These are painted once into small
@@ -60,6 +60,42 @@ internal fun heroFadePixels(width: Int, height: Int, background: Int): IntArray 
         shadePixel(left[x] + vertical - left[x] * vertical, x, y, background)
     }
 }
+
+private val modernSideStops = arrayOf(0f to 1f, 0.22f to 0.86f, 0.46f to 0.56f, 0.76f to 0.16f, 1f to 0f)
+private val modernSideStopsFull = arrayOf(0f to 1f, 0.22f to 0.90f, 0.46f to 0.80f, 0.76f to 0.42f, 1f to 0f)
+private val modernBottomStops = arrayOf(0f to 0f, 0.40f to 0.25f, 0.75f to 0.65f, 1f to 1f)
+private val modernBottomStopsFull = arrayOf(0f to 0f, 0.30f to 0.35f, 0.60f to 0.75f, 1f to 1f)
+
+private fun alphaAt(stops: Array<Pair<Float, Float>>, x: Float): Float {
+    if (x <= 0f) return stops.first().second
+    val i = stops.indexOfFirst { x < it.first }
+    if (i < 0) return stops.last().second
+    val (from, a) = stops[i - 1]
+    val (to, b) = stops[i]
+    return a + (b - a) * (x - from) / (to - from)
+}
+
+/** Modern Home's shade over its backdrop, in the page's [background]: from the side the text is on, and at the bottom. */
+internal fun modernHeroShadePixels(width: Int, height: Int, background: Int, fullScreen: Boolean, rtl: Boolean): IntArray {
+    val sideEnd = if (fullScreen) 0.65f else 0.45f
+    val bottomStart = if (fullScreen) 0.64f else 0.82f
+    val side = FloatArray(width) { x ->
+        val across = x / (width - 1f)
+        alphaAt(if (fullScreen) modernSideStopsFull else modernSideStops, (if (rtl) 1f - across else across) / sideEnd)
+    }
+    val bottom = FloatArray(height) { y ->
+        alphaAt(if (fullScreen) modernBottomStopsFull else modernBottomStops, (y / (height - 1f) - bottomStart) / (1f - bottomStart))
+    }
+    return IntArray(width * height) { i ->
+        val x = i % width
+        val y = i / width
+        shadePixel(side[x] + bottom[y] - side[x] * bottom[y], x, y, background)
+    }
+}
+
+internal fun bakeModernHeroShade(background: Color, fullScreen: Boolean, rtl: Boolean): ImageBitmap = bitmapOf(
+    modernHeroShadePixels(HERO_FADE_WIDTH, HERO_FADE_HEIGHT, background.toArgb(), fullScreen, rtl), HERO_FADE_WIDTH, HERO_FADE_HEIGHT
+)
 
 /** A soft oval of [color] rising from the bottom left corner: 16% strong at its centre, nothing at its rim. */
 internal fun heroGlowPixels(width: Int, height: Int, color: Int): IntArray = IntArray(width * height) { i ->

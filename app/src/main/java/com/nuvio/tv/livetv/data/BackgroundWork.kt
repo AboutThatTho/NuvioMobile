@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.data
 
 import android.os.SystemClock
+import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.livetv.home.LiveTvHomeFocus
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
@@ -209,6 +211,18 @@ object BackgroundWork {
         com.nuvio.tv.core.launcher.LauncherInFront.await() // Also waits while another app is in front
         if (nuvioPlaying.value || liveHold.value) {
             kotlinx.coroutines.flow.combine(nuvioPlaying, liveHold) { a, b -> !a && !b }.first { it }
+        }
+    }
+
+    /**
+     * Performance Mode only: waits until the remote has been still for a few seconds, so updates don't take the
+     * processor while someone moves around. Goes ahead after a minute whatever happens, or as soon as [urgent].
+     */
+    suspend fun awaitRemoteStill(urgent: () -> Boolean = { false }) {
+        if (!PerformanceMode.active.value) return
+        val giveUpAt = SystemClock.uptimeMillis() + 60_000
+        while (!urgent() && SystemClock.uptimeMillis() < giveUpAt && SystemClock.uptimeMillis() - LiveTvHomeFocus.lastKeyAt < 5_000) {
+            kotlinx.coroutines.delay(1_000)
         }
     }
 

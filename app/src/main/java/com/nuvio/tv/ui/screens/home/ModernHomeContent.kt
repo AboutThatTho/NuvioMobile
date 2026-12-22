@@ -9,6 +9,7 @@ package com.nuvio.tv.ui.screens.home
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -1114,17 +1115,19 @@ fun ModernHomeContent(
                 }
             }
             val contentFocusRequester = LocalContentFocusRequester.current
-            val heroMediaWidthPx = remember(screenWidth, localDensity, fullScreenBackdrop) {
+            val lighterArt by PerformanceMode.active.collectAsState()
+            val heroScreenWidthPx = with(localDensity) { screenWidth.roundToPx() }
+            val heroMediaWidthPx = remember(screenWidth, localDensity, fullScreenBackdrop, lighterArt) {
                 with(localDensity) {
                     if (fullScreenBackdrop) screenWidth.roundToPx()
                     else (screenWidth * MODERN_HERO_MEDIA_WIDTH_FRACTION).roundToPx()
-                }.coerceAtLeast(1)
+                }.let { PerformanceMode.backdropPx(it, heroScreenWidthPx, lighterArt) }.coerceAtLeast(1)
             }
-            val heroMediaHeightPx = remember(heroBackdropHeight, screenHeight, localDensity, fullScreenBackdrop) {
+            val heroMediaHeightPx = remember(heroBackdropHeight, screenHeight, localDensity, fullScreenBackdrop, heroScreenWidthPx, lighterArt) {
                 with(localDensity) {
                     if (fullScreenBackdrop) screenHeight.roundToPx()
                     else heroBackdropHeight.roundToPx()
-                }.coerceAtLeast(1)
+                }.let { PerformanceMode.backdropPx(it, heroScreenWidthPx, lighterArt) }.coerceAtLeast(1)
             }
 
             val heroMediaModifier = remember(heroBackdropHeight, screenHeight, fullScreenBackdrop) {

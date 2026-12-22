@@ -1,5 +1,7 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
 import androidx.annotation.RawRes
 import androidx.compose.foundation.background
@@ -109,12 +111,60 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
     }
 }
 
+/** The name in the phone's settings bar ([MobileSettingsHeader]), so the section doesn't show it again under it. */
+object MobileSettingsTitle {
+    /** The opened section's name, and how to go back from it. */
+    var shown by androidx.compose.runtime.mutableStateOf<String?>(null)
+    var back: (() -> Unit)? = null
+    /** The section drew its own title with the back arrow beside it ([MobileSettingsBackTitle]). */
+    var claimed by androidx.compose.runtime.mutableStateOf<String?>(null)
+}
+
+/**
+ * The section's own title; on a phone, with the back arrow beside it, so the name isn't shown twice.
+ * [title] is the section's name; the arrow shows only when it is the opened section's.
+ */
+@Composable
+fun MobileSettingsBackTitle(title: String, content: @Composable () -> Unit) {
+    val back = MobileSettingsTitle.back
+    if (MobileSettingsTitle.shown != title || back == null) {
+        content()
+        return
+    }
+    androidx.compose.runtime.DisposableEffect(title) {
+        MobileSettingsTitle.claimed = title
+        onDispose { if (MobileSettingsTitle.claimed == title) MobileSettingsTitle.claimed = null }
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.padding(end = NuvioTheme.spacing.sm).size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = back),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = NuvioTheme.colors.TextPrimary)
+        }
+        content()
+    }
+}
+
 /** The bar above an opened settings section: a back arrow and the section name. Back (button or gesture) returns to the list. */
 @Composable
 fun MobileSettingsHeader(title: String, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
+    MobileSettingsTitle.back = onBack
+    androidx.compose.runtime.DisposableEffect(title) {
+        MobileSettingsTitle.shown = title
+        onDispose { if (MobileSettingsTitle.shown == title) MobileSettingsTitle.shown = null }
+    }
+    // Most sections draw their own title with the arrow beside it; this bar is only for one that doesn't, after
+    // giving it two frames to say so (so the bar doesn't flash on the others).
+    var waited by androidx.compose.runtime.remember(title) { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(title) {
+        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+        waited = true
+    }
+    if (!waited || MobileSettingsTitle.claimed == title) return
     Row(
-        Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {

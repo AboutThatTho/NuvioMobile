@@ -788,6 +788,7 @@ private fun PlaybackNavHost(
         }
 
         forkPageComposable(Screen.LiveTv.route) { entry ->
+            com.nuvio.tv.livetv.lists.ListChannelSourcePage.Navigator(navController) // A list channel's Sources: the full source page
             val currentEntry by navController.currentBackStackEntryAsState()
             // Modern Interface on: the from-scratch Live TV screens (livetv/mui). "Classic" keeps the original.
             val modernLive = com.nuvio.tv.livetv.ui.ModernLook.on
@@ -795,7 +796,7 @@ private fun PlaybackNavHost(
                 com.nuvio.tv.livetv.mui.MuiLiveTvScreen(
                     leftLiveTv = {
                         navController.currentDestination?.route !in setOf(
-                            Screen.LiveTvPlayer.route, Screen.Recordings.route,
+                            Screen.LiveTvPlayer.route, Screen.Recordings.route, Screen.Stream.route,
                             Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route
                         )
                     },
@@ -842,7 +843,7 @@ private fun PlaybackNavHost(
                 // Only these sit on top of the guide and come back to it; anywhere else counts as leaving Live TV.
                 leftLiveTv = {
                     navController.currentDestination?.route !in setOf(
-                        Screen.LiveTvPlayer.route, Screen.Settings.route, Screen.Recordings.route,
+                        Screen.LiveTvPlayer.route, Screen.Settings.route, Screen.Recordings.route, Screen.Stream.route,
                         Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route
                     )
                 },

@@ -557,4 +557,12 @@
     <string name="launcher_settings_section_apps_desc">The apps row on Home and the Apps page: tile style, size, background and icon pack.</string>
     <string name="launcher_settings_section_clock_weather_desc">The clock, weather and badges at the top of Home and in Ambient Mode.</string>
     <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>
+    <string name="performance_mode">Performance Mode</string>
+    <string name="performance_mode_desc">Makes Nuvio lighter on slower boxes: no blur, expanding posters, trailers on Home or moving artwork, smaller backdrops, and updates wait while you browse. Your own settings come back when it is off.</string>
+    <string name="performance_mode_automatic">Automatic</string>
+    <string name="performance_mode_automatic_desc">On for boxes with 2 GB of memory or less, or when Home keeps stuttering.</string>
+    <string name="performance_mode_automatic_on">Automatic (On)</string>
+    <string name="performance_mode_automatic_off">Automatic (Off)</string>
+    <string name="performance_mode_on">On</string>
+    <string name="performance_mode_off">Off</string>
 </resources>
