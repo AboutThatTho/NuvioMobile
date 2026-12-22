@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.calendar
 import com.nuvio.tv.livetv.sports.SportsLook
 import com.nuvio.tv.livetv.sports.sportsFrame
 import com.nuvio.tv.R
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -172,7 +173,7 @@ private fun DateBadge(day: LocalDate, today: LocalDate, modifier: Modifier = Mod
     val locale = java.util.Locale.getDefault()
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         LiveText(
-            if (isToday) "TODAY" else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
+            if (isToday) stringResource(R.string.iptv_calendar_today) else day.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, locale).uppercase(locale),
             size = CalendarType.Small, weight = FontWeight.SemiBold,
             color = if (isToday) accent else NuvioTheme.colors.TextSecondary
         )
@@ -283,7 +284,7 @@ private fun WideCard(
             when (e.kind) {
                 CalendarKind.GAME ->
                     // A race session or a tournament day ("Qualifying", "Day 2 of 4") says which, in place of the league.
-                    if (compactCaption) listOfNotNull(e.teams.takeIf { it.size == 2 }?.joinToString(" vs ") { it.abbr ?: it.name }, e.note ?: e.league).joinToString(" · ")
+                    if (compactCaption) listOfNotNull(e.teams.takeIf { it.size == 2 }?.joinToString(" " + stringResource(R.string.iptv_calendar_vs) + " ") { it.abbr ?: it.name }, e.note ?: e.league).joinToString(" · ")
                     else listOfNotNull(e.note ?: e.league, e.guide?.channelName ?: e.network).joinToString(" · ")
                 CalendarKind.MOVIE -> e.note ?: stringResource(R.string.iptv_calendar_ui_movie)
                 else -> listOfNotNull(e.episodeCode, seasonDrop(e), if (e.spoiler) null else e.episodeTitle).joinToString(" · ")
@@ -296,10 +297,12 @@ private fun WideCard(
 }
 
 /** "8 episodes" for a season (or part of one) that comes out at once. */
+@Composable
 internal fun seasonDrop(e: CalendarEntry): String? {
     val first = e.episode ?: return null
     val last = e.lastEpisode?.takeIf { it > first } ?: return null
-    return "${last - first + 1} episodes" + if (first == 1) " (whole season)" else ""
+    val count = last - first + 1
+    return pluralStringResource(if (first == 1) R.plurals.iptv_calendar_season_whole else R.plurals.iptv_calendar_season_part, count, count)
 }
 
 // -------------------------------------------------------------------- games

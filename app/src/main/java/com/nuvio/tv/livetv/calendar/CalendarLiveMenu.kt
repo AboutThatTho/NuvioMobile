@@ -560,7 +560,7 @@ internal fun LiveMenuHost(state: LiveMenuState, kicker: String) {
                 scope.launch {
                     repo.setShowChannel(e.contentId, ch?.key)
                     state.entry = repo.rematch(e)
-                    LiveTvNotice.show(if (ch != null) "${e.title} uses ${ch.name} from now on" else "${e.title} uses the channels found in your guide again")
+                    LiveTvNotice.show(if (ch != null) repo.text(R.string.iptv_calendar_notice_uses_channel, e.title, ch.name) else repo.text(R.string.iptv_calendar_notice_uses_guide, e.title))
                 }
             },
             onDismiss = { state.search = false }
@@ -594,10 +594,10 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
                         onClick = { scope.launch { repo.forgetSaved(c.pickKey) } }
                     ) { focused ->
                         Column(Modifier.weight(1f)) {
-                            LiveText(if (c.forShow) c.label else "${c.label} (network)", size = CalendarType.Title, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
+                            LiveText(if (c.forShow) c.label else stringResource(R.string.iptv_calendar_saved_network, c.label), size = CalendarType.Title, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
                             LiveText(c.channel, size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
                         }
-                        LiveText(if (focused) "OK: forget" else "", size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
+                        LiveText(if (focused) stringResource(R.string.iptv_calendar_ok_forget) else "", size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
                     }
                 }
             }

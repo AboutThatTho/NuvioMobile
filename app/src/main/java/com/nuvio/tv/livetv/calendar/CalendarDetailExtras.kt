@@ -97,8 +97,7 @@ private fun rememberMovieBell(meta: Meta): CalendarBell? {
         scope.launch {
             val on = repo.toggleFollow(follow)
             LiveTvNotice.show(
-                if (on) "Bell on: you'll get a card on Home when ${meta.name} is out to watch at home"
-                else "Bell turned off for ${meta.name}"
+                repo.text(if (on) R.string.iptv_calendar_notice_bell_on_movie else R.string.iptv_calendar_notice_bell_off, meta.name)
             )
         }
     })
@@ -123,7 +122,7 @@ fun rememberShowBell(id: String, imdbId: String?, name: String, poster: String?,
         val follow = existing ?: CalendarFollow(id = imdb ?: id, type = "series", name = name, poster = poster, background = background, imdbId = imdb)
         scope.launch {
             val on = repo.toggleFollow(follow)
-            LiveTvNotice.show(if (on) "Bell on: new episodes of $name will show on Home and in your Calendar" else "Bell turned off for $name")
+            LiveTvNotice.show(repo.text(if (on) R.string.iptv_calendar_notice_bell_on else R.string.iptv_calendar_notice_bell_off, name))
         }
     })
 }
@@ -158,17 +157,17 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
             val info = repo.showInfo(meta.id, imdb, meta.apiType) ?: return@LaunchedEffect
             val next = info.next
             entry = next
-            line = next?.let { describe(it) } ?: info.status
+            line = next?.let { describe(it, context) } ?: info.status
         } else {
             val d = repo.movieDates(meta.id, imdb) ?: return@LaunchedEffect
             val today = LocalDate.now()
             fun fmt(x: LocalDate) = x.format(DateTimeFormatter.ofPattern(if (x.year == today.year) "MMM d" else "MMM d, yyyy"))
             val parts = buildList {
-                d.theater?.let { add((if (it.isAfter(today)) "In theaters " else "Was in theaters ") + fmt(it)) }
+                d.theater?.let { add(repo.text(if (it.isAfter(today)) R.string.iptv_calendar_theaters_on else R.string.iptv_calendar_theaters_was, fmt(it))) }
                 when {
-                    d.digital != null -> add((if (d.digital.isAfter(today)) "Out to watch at home " else "Out at home since ") + fmt(d.digital))
-                    d.disc != null -> add((if (d.disc.isAfter(today)) "On disc " else "On disc since ") + fmt(d.disc))
-                    d.theater != null && !d.theater.isBefore(today.minusDays(120)) -> add("No date yet to watch at home")
+                    d.digital != null -> add(repo.text(if (d.digital.isAfter(today)) R.string.iptv_calendar_home_from else R.string.iptv_calendar_home_since, fmt(d.digital)))
+                    d.disc != null -> add(repo.text(if (d.disc.isAfter(today)) R.string.iptv_calendar_disc_from else R.string.iptv_calendar_disc_since, fmt(d.disc)))
+                    d.theater != null && !d.theater.isBefore(today.minusDays(120)) -> add(repo.text(R.string.iptv_calendar_home_no_date))
                 }
             }
             // Only worth a line while it's new.
@@ -199,11 +198,11 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
         if (e != null && hasLiveTv && series) {
             GuideChip(
                 text = when {
-                    st.recording && g != null -> "Recording on ${repo.channelLabel(g)}"
-                    st.series -> "Recording new episodes"
-                    g != null && g.stopMs > now -> "Record on ${repo.channelLabel(g)}"
-                    st.waitRecord -> "Records when it's in your guide"
-                    else -> "Live TV options"
+                    st.recording && g != null -> stringResource(R.string.iptv_calendar_chip_recording_on, repo.channelLabel(g))
+                    st.series -> stringResource(R.string.iptv_calendar_chip_recording_series)
+                    g != null && g.stopMs > now -> stringResource(R.string.iptv_calendar_chip_record_on, repo.channelLabel(g))
+                    st.waitRecord -> stringResource(R.string.iptv_calendar_chip_waiting)
+                    else -> stringResource(R.string.iptv_calendar_chip_options)
                 },
                 onFocused = onFocused,
                 onClick = { live.entry = e; live.menu = true },
@@ -290,11 +289,11 @@ private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, 
     }
 }
 
-private fun describe(e: CalendarEntry): String {
+private fun describe(e: CalendarEntry, c: android.content.Context): String {
     val today = LocalDate.now()
     val day = when (ChronoUnit.DAYS.between(today, e.day)) {
-        0L -> "Today"
-        1L -> "Tomorrow"
+        0L -> c.getString(R.string.iptv_calendar_day_today)
+        1L -> c.getString(R.string.iptv_calendar_day_tomorrow)
         in 2L..6L -> e.day.format(DateTimeFormatter.ofPattern("EEEE"))
         else -> e.day.format(DateTimeFormatter.ofPattern(if (e.day.year == today.year) "EEE MMM d" else "EEE MMM d, yyyy"))
     }
@@ -302,10 +301,10 @@ private fun describe(e: CalendarEntry): String {
         DateTimeFormatter.ofPattern(com.nuvio.tv.livetv.ui.LiveClock.timePattern()).format(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()))
     }
     val lead = when {
-        CalendarTag.SERIES_PREMIERE in e.tags -> "Series premiere"
-        CalendarTag.SEASON_PREMIERE in e.tags -> "Season ${e.season} premieres"
-        CalendarTag.SEASON_FINALE in e.tags || CalendarTag.SERIES_FINALE in e.tags -> "Next episode (finale)"
-        else -> "Next episode"
+        CalendarTag.SERIES_PREMIERE in e.tags -> c.getString(CalendarTag.SERIES_PREMIERE.label)
+        CalendarTag.SEASON_PREMIERE in e.tags -> c.getString(R.string.iptv_calendar_next_season_premieres, e.season?.toString().orEmpty())
+        CalendarTag.SEASON_FINALE in e.tags || CalendarTag.SERIES_FINALE in e.tags -> c.getString(R.string.iptv_calendar_next_episode_finale)
+        else -> c.getString(R.string.iptv_calendar_next_episode)
     }
     return buildString {
         append(lead).append(": ")

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -96,11 +97,11 @@ internal suspend fun CalendarRepository.episodeEntryNow(videoId: String, season:
 fun CalendarRepository.savedChoice(e: CalendarEntry): Pair<String, String>? {
     val chans = liveRepo.channels.value
     fun name(key: String) = chans.firstOrNull { it.key == key }?.let { c -> c.name + (c.group.takeIf { g -> g.isNotBlank() }?.let { g -> " · $g" } ?: "") }
-        ?: "a channel no longer in your playlist"
-    showChannel(e.contentId)?.let { return "Using ${name(it)} for ${e.title} (you set it)" to showPickKey(e.contentId) }
+        ?: text(R.string.iptv_calendar_channel_gone)
+    showChannel(e.contentId)?.let { return text(R.string.iptv_calendar_saved_for_show, name(it), e.title) to showPickKey(e.contentId) }
     val k = pickKey(e.network) ?: return null
     val v = channelPicks.value[k] ?: return null
-    return "Always using ${name(v)} for ${e.network}" to k
+    return text(R.string.iptv_calendar_saved_for_network, name(v), e.network.orEmpty()) to k
 }
 /** Every channel you've told the Calendar to use (Settings → Calendar → Saved Channels). */
 fun CalendarRepository.savedChannels(): List<SavedChannel> {
@@ -109,7 +110,7 @@ fun CalendarRepository.savedChannels(): List<SavedChannel> {
         follows.value.associate { (it.imdbId ?: it.id) to it.name }
     return channelPicks.value.map { (k, v) ->
         val ch = chans[v]
-        val chText = ch?.let { c -> c.name + (c.group.takeIf { g -> g.isNotBlank() }?.let { g -> " ($g)" } ?: "") } ?: "a channel no longer in your playlist"
+        val chText = ch?.let { c -> c.name + (c.group.takeIf { g -> g.isNotBlank() }?.let { g -> " ($g)" } ?: "") } ?: text(R.string.iptv_calendar_channel_gone)
         if (k.startsWith("show|")) {
             val id = k.removePrefix("show|")
             SavedChannel(k, names[id] ?: id, true, chText)

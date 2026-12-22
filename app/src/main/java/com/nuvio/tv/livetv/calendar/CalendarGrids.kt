@@ -183,7 +183,7 @@ internal fun FollowingGrid(
             }
             PosterCard(
                 // A bell, or why it's followed for you ("WATCHING", "LIBRARY", "YOUR LISTS").
-                poster = f.poster, title = f.name, caption = caption, corner = fw.why, bell = fw.bell, tag = null,
+                poster = f.poster, title = f.name, caption = caption, corner = fw.why?.let { gridContext.getString(it) }, bell = fw.bell, tag = null,
                 st = (statusOf(f) ?: CalendarLiveStatus()).let { if (seriesOn(f)) it.copy(series = true) else it }.takeIf { it != CalendarLiveStatus() },
                 modifier = (if (i == 0) Modifier.focusRequester(firstFocus).homeMark() else Modifier).cardFocus("follow|" + f.id),
                 onFocus = { onFocus(f) }, onClick = { onOpen(fw) }, onLongClick = { onOptions(fw) }

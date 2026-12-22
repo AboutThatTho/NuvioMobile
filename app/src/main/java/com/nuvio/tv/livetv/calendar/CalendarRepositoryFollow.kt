@@ -62,7 +62,7 @@ fun CalendarRepository.start() {
                 autoShows.value = emptyList()
                 baseEntries = emptyList()
                 _state.value = CalendarState()
-                CalendarHomeFeed.publish(emptyList(), emptyList())
+                CalendarHomeFeed.publish(context.withAppLocale(), emptyList(), emptyList())
             }
             // Let this profile's bells and hidden shows load first.
             delay(500)

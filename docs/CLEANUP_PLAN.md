@@ -120,7 +120,10 @@ Read this first, then the Dec 20 and Dec 15 notes under it (still true unless th
   out-of-date test setups (Home's movable rows, the Live TV VPN path, Modern on phones, plugin repositories), a file
   replace that Windows refuses and Android allows, and TLS state left by Robolectric; no app bug behind them. Run:
   `./gradlew :app:testFullDebugUnitTest` (about 11 minutes; about 4 with `maxParallelForks = 2` from an init script).
-- **Next, in order:** Calendar's last 7, then the Live TV guide, Music, Recordings, On Demand, Multiview, nuTube,
+- **Calendar done (Dec 21):** its last fixed English (notices, badges, release dates, the details page's next-episode
+  line and Live TV button, its Home cards) is in `strings_iptv_calendar.xml`: 64 strings, 2 plurals. The 7 still counted
+  are in Nuvio's own calendar (`ui/screens/calendar`), which nothing opens here: left as upstream has them.
+- **Next, in order:** the Live TV guide, Music, Recordings, On Demand, Multiview, nuTube,
   then the D-pad pass, loading / empty / error states and accessibility (Step 6).
 
 ### Where we left off (Dec 20)
@@ -1596,6 +1599,7 @@ English wording, and Sports guide-title exclusions in Polish (they looked for th
 
 | Date | Step | What | Commit |
 |---|---|---|---|
+| 2026-12-21 | 6 | Text: Calendar's last fixed English (notices, badges, release dates, next-episode line, Home cards), 64 strings | this commit |
 | 2026-12-21 | - | The 25 failing unit tests fixed: 6,315 run, all pass, 3 skipped | this commit |
 | 2026-12-21 | 6 | Handoff: "Where we left off (Dec 21)"; unit tests compile again (`CatalogOrderViewModelTest`); 25 of 6,315 fail | this commit |
 | 2026-12-20 | 6 | Handoff: "Where we left off (Dec 20)"; unit tests found not compiling | this commit |

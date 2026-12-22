@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.R
 import androidx.compose.runtime.Immutable
 import org.json.JSONArray
 import org.json.JSONObject
@@ -72,12 +73,13 @@ data class CalendarFollowing(val follow: CalendarFollow, val reasons: Set<Calend
     val bell: Boolean get() = CalendarReason.BELL in reasons
 
     /** Why it's followed, for its card ("WATCHING"); null for a bell (the card shows the bell). */
-    val why: String?
+    @get:androidx.annotation.StringRes
+    val why: Int?
         get() = when {
             bell -> null
-            CalendarReason.WATCHING in reasons -> "WATCHING"
-            CalendarReason.LIBRARY in reasons -> "LIBRARY"
-            CalendarReason.LISTS in reasons -> "YOUR LISTS"
+            CalendarReason.WATCHING in reasons -> R.string.iptv_calendar_why_watching
+            CalendarReason.LIBRARY in reasons -> R.string.iptv_calendar_why_library
+            CalendarReason.LISTS in reasons -> R.string.iptv_calendar_why_lists
             else -> null
         }
 }
@@ -104,16 +106,16 @@ enum class CalendarKind { EPISODE, MOVIE,
     GAME }
 
 /** Tags beside an entry. */
-enum class CalendarTag(val label: String) {
-    NEW("New"),
-    SERIES_PREMIERE("Series premiere"),
-    SEASON_PREMIERE("Season premiere"),
-    SEASON_FINALE("Season finale"),
-    SERIES_FINALE("Series finale"),
-    IN_THEATERS("In theaters"),
-    AT_HOME("At home"),
-    ON_DISC("On disc"),
-    ON_TV("On TV")
+enum class CalendarTag(@androidx.annotation.StringRes val label: Int) {
+    NEW(R.string.iptv_calendar_tag_new),
+    SERIES_PREMIERE(R.string.iptv_calendar_tag_series_premiere),
+    SEASON_PREMIERE(R.string.iptv_calendar_tag_season_premiere),
+    SEASON_FINALE(R.string.iptv_calendar_tag_season_finale),
+    SERIES_FINALE(R.string.iptv_calendar_tag_series_finale),
+    IN_THEATERS(R.string.iptv_calendar_ui_in_theaters),
+    AT_HOME(R.string.iptv_calendar_ui_at_home),
+    ON_DISC(R.string.iptv_calendar_ui_on_disc),
+    ON_TV(R.string.iptv_calendar_tag_on_tv)
 }
 
 /** A channel in your Live TV guide showing this episode. */

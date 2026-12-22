@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import kotlinx.coroutines.CancellationException
@@ -46,7 +48,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         autoShows.value = emptyList()
         baseEntries = emptyList()
         _state.value = CalendarState()
-        CalendarHomeFeed.publish(emptyList(), emptyList())
+        CalendarHomeFeed.publish(context.withAppLocale(), emptyList(), emptyList())
         return
     }
     val all = candidates()
@@ -249,9 +251,9 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
         } else ev.title
         val score = when (ev.state) {
             com.nuvio.tv.livetv.sports.GameState.POST ->
-                if (ss.hideScores || !ev.hasScore) "Final" else "Final · " + sides.joinToString("–") { it.score.orEmpty() }
+                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_final) else text(R.string.iptv_calendar_score_final) + " · " + sides.joinToString("–") { it.score.orEmpty() }
             com.nuvio.tv.livetv.sports.GameState.LIVE ->
-                if (ss.hideScores || !ev.hasScore) "Live" else "Live · " + sides.joinToString("–") { it.score.orEmpty() } + (ev.status?.let { " · $it" } ?: "")
+                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_live) else text(R.string.iptv_calendar_score_live) + " · " + sides.joinToString("–") { it.score.orEmpty() } + (ev.status?.let { " · $it" } ?: "")
             else -> null
         }
         val end = com.nuvio.tv.livetv.sports.endEstimate(ev)
@@ -282,8 +284,8 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
                     eventId = ev.id,
                     league = league?.name,
                     score = when {
-                        on -> "Live"
-                        s.race && ev.state == com.nuvio.tv.livetv.sports.GameState.POST -> "Final"
+                        on -> text(R.string.iptv_calendar_score_live)
+                        s.race && ev.state == com.nuvio.tv.livetv.sports.GameState.POST -> text(R.string.iptv_calendar_score_final)
                         else -> null
                     },
                     live = on
@@ -304,7 +306,7 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
                 background = null,
                 airMs = ev.startMs.takeIf { ev.hasTime },
                 day = d,
-                note = if (multi) "Day ${days.indexOf(d) + 1} of ${days.size}" else null,
+                note = if (multi) text(R.string.iptv_calendar_day_of, days.indexOf(d) + 1, days.size) else null,
                 network = ev.broadcasts.firstOrNull() ?: league?.short,
                 reasons = setOf(CalendarReason.TEAM),
                 runtimeMin = ((end - ev.startMs) / 60_000L).toInt().takeIf { it > 0 },

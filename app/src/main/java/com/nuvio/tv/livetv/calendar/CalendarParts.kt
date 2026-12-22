@@ -146,7 +146,7 @@ internal fun TagChip(tag: CalendarTag) {
         CalendarTag.IN_THEATERS, CalendarTag.ON_DISC -> CalendarLook.Release to CalendarLook.ReleaseInk
         CalendarTag.ON_TV -> CalendarLook.OnTv to CalendarLook.OnImage
     }
-    LiveTag(tag.label.uppercase(), bg, fg)
+    LiveTag(stringResource(tag.label).uppercase(), bg, fg)
 }
 
 /** Nothing to show, or it couldn't load: one line of what's going on and, when there is one, the thing to do. */

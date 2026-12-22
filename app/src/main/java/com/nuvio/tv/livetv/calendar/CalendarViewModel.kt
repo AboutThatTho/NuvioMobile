@@ -85,10 +85,10 @@ class CalendarViewModel @Inject constructor(
             val on = repo.toggleFollow(f)
             LiveTvNotice.show(
                 when {
-                    f.isAiring && on -> "${f.name} is on your Calendar"
-                    f.isAiring -> "${f.name} taken off your Calendar"
-                    on -> "Bell on: new episodes of ${f.name} will show on Home and in your Calendar"
-                    else -> "Bell turned off for ${f.name}"
+                    f.isAiring && on -> repo.text(R.string.iptv_calendar_notice_on_calendar, f.name)
+                    f.isAiring -> repo.text(R.string.iptv_calendar_notice_off_calendar, f.name)
+                    on -> repo.text(R.string.iptv_calendar_notice_bell_on, f.name)
+                    else -> repo.text(R.string.iptv_calendar_notice_bell_off, f.name)
                 }
             )
         }
@@ -186,7 +186,7 @@ class CalendarViewModel @Inject constructor(
     fun setShowChannel(e: CalendarEntry, channel: com.nuvio.tv.livetv.model.LiveChannel?) {
         viewModelScope.launch {
             repo.setShowChannel(e.contentId, channel?.key)
-            LiveTvNotice.show(if (channel != null) "${e.title} uses ${channel.name} from now on" else "${e.title} uses the channels found in your guide again")
+            LiveTvNotice.show(if (channel != null) repo.text(R.string.iptv_calendar_notice_uses_channel, e.title, channel.name) else repo.text(R.string.iptv_calendar_notice_uses_guide, e.title))
         }
     }
 
