@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">回看 %1$d 天</string>
     <string name="mui_past_loading">正在加载往期节目…</string>
     <string name="mui_past_hint">OK：从头播放 · 长按 OK：录制或查找 · ▲ / ▼ 切换日期</string>
+    <string name="mui_disp_artwork">信息面板图片</string>
+    <string name="mui_disp_artwork_note">关闭可放大预览</string>
 </resources>

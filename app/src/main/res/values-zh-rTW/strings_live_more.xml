@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">從收藏分類中移除</string>
+    <string name="live_category_favorite">加入收藏分類</string>
+    <string name="live_leagues_top">頂級聯賽</string>
+    <string name="live_leagues_international">國際與洲際盃賽</string>
+    <string name="live_leagues_club_cups">俱樂部盃賽</string>
+    <string name="live_leagues_national">國家隊賽事</string>
+    <string name="live_leagues_domestic">各國頂級聯賽與盃賽</string>
+    <string name="live_leagues_womens_football">女子足球</string>
+    <string name="live_leagues_all_mens">所有男子賽事</string>
+    <string name="live_leagues_all_womens">所有女子賽事</string>
+    <string name="live_leagues_mens">男子賽事</string>
+    <string name="live_leagues_womens">女子賽事</string>
+    <string name="live_leagues_hide_all">隱藏所有賽事</string>
+    <string name="live_leagues_show_all">顯示所有賽事</string>
+    <string name="live_picture_quality">畫質</string>
+    <string name="live_reload_video">重新載入影片</string>
+    <string name="live_channel_hidden">已隱藏。可在「管理顯示」中復原。</string>
+    <string name="live_cant_replay">此頻道無法重播該內容</string>
+    <string name="live_sleep_timer_minutes">睡眠定時：%1$d 分鐘</string>
+    <string name="live_info_resolution">解析度</string>
+    <string name="live_info_captions">字幕</string>
+    <string name="live_in_the_bar">在列中</string>
+    <string name="live_not_in_the_bar">不在列中</string>
+    <string name="live_official_trailer">官方預告片</string>
+    <string name="live_next_event">下一場賽事 · %1$s</string>
+    <string name="live_showing_it">正在轉播</string>
+    <string name="live_maybe_showing">可能</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_declined">音訊存取遭拒。你可以改為逐一選取檔案。</string>
+    <string name="music_source_loading">載入中…</string>
+    <string name="music_source_empty">這裡找不到音樂。</string>
+    <string name="music_source_failed">無法載入此音樂。請檢查來源後再試。</string>
+    <string name="music_source_no_picker">這台電視沒有系統檔案選擇器。請試試「在這台電視上」。</string>
+    <string name="music_source_new_name">請選擇新的播放清單名稱。</string>
+    <string name="music_source_checking">正在檢查伺服器…</string>
+    <string name="music_source_disconnected">已中斷連線。</string>
+    <string name="music_source_connected">已連線。</string>
+    <string name="music_source_connection_failed">連線失敗。請檢查 HTTPS 位址和登入資訊。</string>
+    <plurals name="live_channel_count">
+        <item quantity="other">%1$d 個頻道</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="other">%1$d 個複本</item>
+    </plurals>
+</resources>
