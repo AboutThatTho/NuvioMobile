@@ -50,6 +50,13 @@ internal class MyTeamsPage(val heroes: List<SportsEvent>, val rows: List<SportsR
     val byId = buildMap<String, SportsEvent> {
         for (row in rows) for (event in row.events) putIfAbsent(event.id, event)
     }
+
+    /** The page for a "Live and today" row on top: a game on a later day stays in Live & Upcoming only. */
+    fun todayOnTop(now: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): MyTeamsPage {
+        fun day(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()
+        val today = heroes.filter { it.state == GameState.LIVE || day(it.startMs) == day(now) }
+        return if (today.size == heroes.size) this else MyTeamsPage(today, rows)
+    }
 }
 
 internal object SportsRows {
