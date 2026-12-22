@@ -813,7 +813,7 @@ private fun VideoLayer(
                 LiveText("▶", color = SportsLook.Dim, size = SportsType.Big)
                 Spacer(Modifier.height(6.dp))
                 LiveText(sportsText(R.string.sportsui_pick_game_here), color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Bold)
-                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = SportsType.Small)
+                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = SportsType.Small)
             }
         }
     }

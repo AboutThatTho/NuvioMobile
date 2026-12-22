@@ -649,7 +649,7 @@ class LiveTvViewModel @Inject constructor(
                     }
                     val until = if (untilStopped) vmText(R.string.iptv_vm_until_you_stop) else formatClock(stopAt, settings.value.use24HourClock)
                     if (request.isActive) onResult(when {
-                        !rec.isRecording -> rec.problem ?: vmText(R.string.iptv_vm_rec_not_started)
+                        !rec.isRecording -> rec.problem?.let { com.nuvio.tv.core.util.KnownText.of(recorder.appContext, it) } ?: vmText(R.string.iptv_vm_rec_not_started)
                         freeBytes < needed -> vmText(R.string.iptv_vm_rec_until_low, title, until)
                         else -> vmText(R.string.iptv_vm_rec_until, title, until)
                     })

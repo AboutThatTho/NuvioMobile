@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.multiview
 
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.activity.compose.BackHandler
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -41,7 +43,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -51,7 +52,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -416,7 +416,7 @@ fun MultiviewScreen(
             editorOpen = true
         }
     }
-    val barAlpha by animateFloatAsState(if (overlaysShown) 1f else 0f, tween(450), label = "multiviewBar")
+    val barAlpha by animateFloatAsState(if (overlaysShown) 1f else 0f, tween(450), label = "multiviewBar") // theme-check: ok (an animation label, never shown)
     BackHandler {
         when (multiviewBackAction(editorOpen, overlaysShown, fullScreen = fullPane != null)) {
             MultiviewBack.CLOSE_PICKER -> editorOpen = false
@@ -592,8 +592,8 @@ fun MultiviewScreen(
             horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.padding(end = 4.dp)) {
-                LiveText(if (startOnSports) stringResource(R.string.iptv_bar_mv_sports) else stringResource(R.string.iptv_bar_mv_live_tv), size = 9.sp, color = NuvioTheme.colors.TextSecondary)
-                LiveText(stringResource(R.string.iptv_multiview_multiview_2), size = 13.sp, weight = FontWeight.ExtraBold)
+                LiveText(if (startOnSports) stringResource(R.string.iptv_bar_mv_sports) else stringResource(R.string.iptv_bar_mv_live_tv), size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
+                LiveText(stringResource(R.string.iptv_multiview_multiview_2), size = LiveType.Body, weight = FontWeight.ExtraBold)
             }
             MultiviewLayoutButton(multiviewLayoutTitle(state.layout), state.layout) { layoutOpen = true }
             MultiviewBarDivider()
@@ -607,14 +607,14 @@ fun MultiviewScreen(
             }
             MultiviewChip(stringResource(R.string.iptv_bar_mv_exit), onClick = onBack)
             MultiviewBarDivider()
-            LiveText(if (soundPaused) "Paused" else "Sound: P${state.focusedPane + 1}",
-                size = 11.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(end = 6.dp))
+            LiveText(if (soundPaused) stringResource(R.string.iptv_multiview_paused) else stringResource(R.string.iptv_multiview_sound_pane, state.focusedPane + 1),
+                size = LiveType.Small, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(end = 6.dp))
         }
         if (soundPaused) {
-            LiveText(stringResource(R.string.iptv_multiview_playback_paused_select_a_pane_to_retry_sound), size = 12.sp,
+            LiveText(stringResource(R.string.iptv_multiview_playback_paused_select_a_pane_to_retry_sound), size = LiveType.Small,
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
-                    .background(Color.Black.copy(alpha = 0.72f)).padding(horizontal = 12.dp, vertical = 4.dp))
+                    .background(LiveLook.Shade.copy(alpha = 0.72f)).padding(horizontal = 12.dp, vertical = 4.dp))
         }
     }
     if (editorOpen) {

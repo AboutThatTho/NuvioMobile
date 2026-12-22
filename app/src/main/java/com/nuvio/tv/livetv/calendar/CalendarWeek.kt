@@ -159,8 +159,11 @@ internal fun WeekView(
                 }
             }
         }
-        Spacer(Modifier.height(8.dp))
-        DetailBar(focusedEntry, focusedEntry?.let(status), use24h, now, Modifier.padding(bottom = 10.dp))
+        // A finger highlights nothing, and a sideways phone needs the height for the days.
+        if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+            Spacer(Modifier.height(8.dp))
+            DetailBar(focusedEntry, focusedEntry?.let(status), use24h, now, Modifier.padding(bottom = 10.dp))
+        }
     }
 }
 

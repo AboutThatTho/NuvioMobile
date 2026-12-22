@@ -38,12 +38,10 @@ import androidx.compose.runtime.remember
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.EpgProgram
@@ -369,16 +367,16 @@ private fun ViewChip(label: String, modifier: Modifier, onClick: () -> Unit) {
         label,
         modifier = modifier
             .clip(shape)
-            .background(if (focused) Color.White.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.06f))
+            .background(if (focused) LiveLook.Tint.copy(alpha = 0.16f) else LiveLook.Tint.copy(alpha = 0.06f))
             .border(
-                if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
+                if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.15f)),
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 6.dp),
-        color = Color.White,
-        size = 12.sp,
+        color = LiveLook.OnImage,
+        size = LiveType.Small,
         weight = FontWeight.Bold
     )
 }
@@ -421,7 +419,7 @@ fun LiveTvSearchPreview(results: LiveTvSearchResults, modifier: Modifier = Modif
             useSurfaceView = false,
             onAttached = { vm.playback.onSurfaceAttached() }
         )
-        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.62f)))
+        Box(Modifier.fillMaxSize().background(LiveLook.Shade.copy(alpha = 0.62f)))
         playback.error?.let {
             PlayerStatusMessage(
                 stringResource(R.string.iptv_gx_reconnecting), it,
@@ -475,10 +473,10 @@ private fun LiveSearchCard(
                     .align(Alignment.TopStart)
                     .padding(6.dp)
                     .clip(RoundedCornerShape(4.dp))
-                    .background(if (live || playing) NuvioTheme.colors.Error else Color.Black.copy(alpha = 0.75f))
+                    .background(if (live || playing) NuvioTheme.colors.Error else LiveLook.Shade.copy(alpha = 0.75f))
                     .padding(horizontal = 5.dp, vertical = 1.dp),
-                color = Color.White,
-                size = 10.sp,
+                color = LiveLook.OnImage,
+                size = LiveType.Tiny,
                 weight = FontWeight.Bold
             )
         }

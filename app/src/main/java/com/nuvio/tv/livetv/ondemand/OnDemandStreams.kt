@@ -68,6 +68,16 @@ object OnDemandStreams {
         return synchronized(copies) { copies[url] }
     }
 
+    /** Notes which On Demand title [url] plays, for one played without the stream list. */
+    internal fun noteCopy(url: String, pick: PlaylistDownloadPick) = synchronized(copies) { copies[url] = pick }
+
+    /** The On Demand title a playing link belongs to, or null when it isn't one offered or played here. */
+    internal fun copyUid(url: String): String? = synchronized(copies) { copies[url]?.uid }
+
+    /** "Play Straight from My Provider": Continue Watching resumes the copy it was played from. */
+    @Volatile
+    var resumeDirect: Boolean = false
+
     /** Where the On Demand tab goes ("FIRST", "AFTER_FIRST" or "LAST"), kept up to date from settings. */
     @Volatile
     var tabPosition: String = "LAST"
@@ -100,7 +110,9 @@ object OnDemandStreams {
         val onDemand = flow {
             emit(emptyList<Stream>() to "LAST")
             val position = runCatching { entry.liveTvPreferences().settings.first().onDemandStreamsPosition }.getOrDefault("LAST")
-            val found = runCatching { lookup(entry, type, videoId, season, episode, title, year) }.getOrDefault(emptyList())
+            val found = runCatching { lookup(entry, type, videoId, season, episode, title, year) }.rethrowCancel()
+                .onFailure { android.util.Log.w("OnDemand", "OnDemand left out for \"$title\": the look-up failed (${it.javaClass.simpleName})") }
+                .getOrDefault(emptyList())
             if (found.isNotEmpty()) emit(found to position)
         }
         val label = SourceLookupReport.label(type, season, episode)
@@ -148,15 +160,8 @@ object OnDemandStreams {
         repo.start()
         // Looked up now if the start-up check hasn't got to it yet (it used to mean "none").
         if (!repo.contentReady()) return emptyList()
-        val base = videoId.substringBefore(':')
-        val tmdbId = when {
-            base.startsWith("tmdb", ignoreCase = true) -> videoId.substringAfter("tmdb:").substringBefore(':').takeIf { it.all(Char::isDigit) }
-            base.startsWith("tt") -> runCatching {
-                entry.tmdbService().imdbToTmdb(base, if (type.equals("movie", true)) "movie" else "tv")?.toString()
-            }.getOrNull()
-            else -> null
-        }
-        val sources = repo.sourcesFor(type, tmdbId, title, year?.take(4)?.toIntOrNull(), season, episode)
+        val tmdbId = entry.tmdbService().tmdbIdFor(videoId, type)
+        val sources = repo.sourcesFor(type, tmdbId, title, year?.take(4)?.toIntOrNull(), season, episode, videoId)
         synchronized(copies) {
             sources.filter { it.uid.isNotEmpty() }.forEach { s ->
                 copies[s.url] = PlaylistDownloadPick(s.uid, s.season, s.episode, s.episodeId)

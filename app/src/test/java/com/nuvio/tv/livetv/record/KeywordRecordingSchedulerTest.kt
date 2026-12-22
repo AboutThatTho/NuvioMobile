@@ -52,6 +52,8 @@ class KeywordRecordingSchedulerTest {
             every { filesDir } returns files.root
             every { getExternalFilesDir(any()) } returns null
             every { getSystemService(Context.ALARM_SERVICE) } returns null
+            every { getString(any()) } returns "text"
+            every { getString(any(), *anyVararg()) } returns "text"
         }
         coEvery { prefs.currentSettings() } returns LiveTvSettings()
         every { recorder.recordings } returns MutableStateFlow(emptyList())

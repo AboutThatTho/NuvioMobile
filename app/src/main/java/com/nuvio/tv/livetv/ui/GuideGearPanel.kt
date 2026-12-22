@@ -54,8 +54,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
 /**
@@ -80,18 +82,21 @@ internal fun GuideGearPanel(
     fun toggle(modifier: Modifier, title: String, note: String?, on: Boolean, action: () -> Unit) {
         GearRow(modifier, onClick = action) { focused ->
             Column(Modifier.weight(1f)) {
-                LiveText(title, size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
-                note?.let { LiveText(it, size = 10.sp, color = gearText(focused, dim = true), maxLines = 1) }
+                LiveText(title, size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
+                note?.let { LiveText(it, size = LiveType.Tiny, color = gearText(focused, dim = true), maxLines = 1) }
             }
             Switch(on, focused)
         }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    // On a phone a tap beside the panel closes it, and upright it has a solid back: the list showed through its text.
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    Box(Modifier.fillMaxSize().mobileTap(onDismiss, onLongPress = {})) {
         Column(
             Modifier
                 .align(Alignment.TopEnd)
-                .padding(end = 36.dp, top = 24.dp)
+                .padding(start = mobileDp(0.dp, 12.dp), end = mobileDp(36.dp, 12.dp), top = 24.dp)
+                .mobileTap({}, onLongPress = {})
                 .width(470.dp)
                 // The highlight never leaves the panel: an arrow with nowhere to go inside it
                 // stays put, and isn't passed on (Left used to fall through and open Nuvio's menu).
@@ -109,12 +114,13 @@ internal fun GuideGearPanel(
                     if (e.type == KeyEventType.KeyDown) focusManager.moveFocus(dir)
                     true
                 }
+                .then(if (upright) Modifier.background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(20.dp)) else Modifier)
                 .glass(glassColor("darker"), RoundedCornerShape(20.dp))
                 .padding(12.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
-                LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = 14.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = 11.sp, color = Color.White.copy(alpha = 0.55f))
+                LiveText(stringResource(R.string.iptv_guide_gear_guide_display), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                LiveText(stringResource(R.string.iptv_guide_gear_the_guide_changes_as_you_go), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
             }
             Spacer(Modifier.height(6.dp))
             val hidden = BarPart.parse(settings.guideInfoHidden)
@@ -127,21 +133,21 @@ internal fun GuideGearPanel(
                 toggle(modifier, title, note, key !in hidden) { flip(key) }
             @Composable
             fun heading(text: String) = LiveText(
-                text.uppercase(), size = 10.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.5f),
+                text.uppercase(), size = LiveType.Tiny, weight = FontWeight.Bold, color = LiveLook.OnImage.copy(alpha = 0.5f),
                 modifier = Modifier.padding(start = 10.dp, top = 8.dp, bottom = 2.dp)
             )
             // The options scroll inside 360dp; a row cut at the bottom edge looked misaligned (Dec 13), so the
             // content fades out there while more of it is below.
             val optionsScroll = rememberScrollState()
             Column(
-                Modifier.heightIn(max = 360.dp)
+                Modifier.heightIn(max = mobileDp(360.dp, 520.dp))
                     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
                     .drawWithContent {
                         drawContent()
                         if (optionsScroll.canScrollForward) {
                             val fade = 36.dp.toPx()
                             drawRect(
-                                Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = size.height - fade, endY = size.height),
+                                Brush.verticalGradient(listOf(Color.Transparent, LiveLook.Shade), startY = size.height - fade, endY = size.height),
                                 blendMode = androidx.compose.ui.graphics.BlendMode.DstOut
                             )
                         }
@@ -198,11 +204,11 @@ internal fun GuideGearPanel(
                         onChange { it.copy(guideInfoBackground = when (it.guideInfoBackground) { "standard" -> "darker"; "darker" -> "solid"; else -> "standard" }) }
                     }) { focused ->
                         Column(Modifier.weight(1f)) {
-                            LiveText(stringResource(R.string.iptv_guide_gear_guide_darkness), size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
+                            LiveText(stringResource(R.string.iptv_guide_gear_guide_darkness), size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
                         }
                         LiveText(
                             when (settings.guideInfoBackground) { "darker" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_settings_standard); "solid" -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_settings_darkest); else -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_settings_lightest) },
-                            size = 12.sp, color = gearText(focused, dim = true)
+                            size = LiveType.Small, color = gearText(focused, dim = true)
                         )
                     }
                 }
@@ -210,27 +216,27 @@ internal fun GuideGearPanel(
                     onChange { it.copy(guideBackdrop = GuideBackdrops.next(it.guideBackdrop)) }
                 }) { focused ->
                     Column(Modifier.weight(1f)) {
-                        LiveText(stringResource(R.string.iptv_guide_gear_background_color), size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
-                        LiveText(stringResource(R.string.iptv_guide_gear_behind_the_guide_and_sports), size = 10.sp, color = gearText(focused, dim = true))
+                        LiveText(stringResource(R.string.iptv_guide_gear_background_color), size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
+                        LiveText(stringResource(R.string.iptv_guide_gear_behind_the_guide_and_sports), size = LiveType.Tiny, color = gearText(focused, dim = true))
                     }
                     LiveText(
-                        GuideBackdrops.label(settings.guideBackdrop),
-                        size = 12.sp, color = gearText(focused, dim = true)
+                        com.nuvio.tv.ui.screens.settings.guideBackdropLabel(androidx.compose.ui.platform.LocalContext.current, settings.guideBackdrop),
+                        size = LiveType.Small, color = gearText(focused, dim = true)
                     )
                 }
             }
-            Box(Modifier.padding(vertical = 6.dp, horizontal = 4.dp).fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.10f)))
+            Box(Modifier.padding(vertical = 6.dp, horizontal = 4.dp).fillMaxWidth().height(1.dp).background(LiveLook.Tint.copy(alpha = 0.10f)))
             GearRow(Modifier.fillMaxWidth(), onClick = onFilters) { focused ->
                 LiveText(
                     androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_guide_filters),
-                    size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f)
+                    size = LiveType.Body, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f)
                 )
-                if (filtersActive) LiveText("✓", size = 15.sp, color = gearText(focused))
-                LiveText("›", size = 15.sp, color = gearText(focused, dim = true))
+                if (filtersActive) LiveText("✓", size = LiveType.Title, color = gearText(focused))
+                LiveText("›", size = LiveType.Title, color = gearText(focused, dim = true))
             }
             GearRow(Modifier.fillMaxWidth(), onClick = onSettings) { focused ->
-                LiveText(stringResource(R.string.iptv_guide_gear_all_live_tv_settings), size = 13.sp, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
-                LiveText("›", size = 15.sp, color = gearText(focused, dim = true))
+                LiveText(stringResource(R.string.iptv_guide_gear_all_live_tv_settings), size = LiveType.Body, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
+                LiveText("›", size = LiveType.Title, color = gearText(focused, dim = true))
             }
         }
     }
@@ -241,7 +247,7 @@ internal fun GuideGearPanel(
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 internal fun GuideGearButton(modifier: Modifier = Modifier, onOpen: () -> Unit, onDown: () -> Unit) {
     var focused by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    val cell = liveCellColors(focused, Color.White.copy(alpha = 0.10f))
+    val cell = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.10f))
     val shape = RoundedCornerShape(10.dp)
     Box(
         modifier = modifier
@@ -277,7 +283,7 @@ internal fun GuideGearButton(modifier: Modifier = Modifier, onOpen: () -> Unit, 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> Unit, onDown: () -> Unit) {
     var focused by remember { androidx.compose.runtime.mutableStateOf(false) }
-    val cell = liveCellColors(focused, Color.White.copy(alpha = 0.10f))
+    val cell = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.10f))
     val shape = RoundedCornerShape(10.dp)
     val tint = focusedTextColor(focused)
     val label = stringResource(R.string.iptv_guide_gear_cd_multiview)
@@ -339,7 +345,7 @@ internal fun GuideRecordingsButton(modifier: Modifier = Modifier, onOpen: () -> 
     }
     val recordingNow = recorder?.recordings?.collectAsState()?.value.orEmpty()
         .any { it.status == com.nuvio.tv.livetv.record.RecordingStatus.RECORDING }
-    val cell = liveCellColors(focused, Color.White.copy(alpha = 0.10f))
+    val cell = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.10f))
     val shape = RoundedCornerShape(10.dp)
     Box(
         modifier = modifier

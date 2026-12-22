@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.calendar
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.aspectRatio
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.Crossfade
@@ -88,7 +91,8 @@ internal fun HeroBackdrop(e: CalendarEntry?, use24h: Boolean) {
                 }
         ) {
             if (e != null && e.kind == CalendarKind.GAME && e.teams.size == 2) {
-                GameArt(e, use24h, big = true, modifier = Modifier.fillMaxSize())
+                // On a phone the big logos were behind the tabs: they are in the hero, under the game's name.
+                if (!phone) GameArt(e, use24h, big = true, modifier = Modifier.fillMaxSize())
             } else {
                 Crossfade(targetState = art, animationSpec = tween(350), label = "calendarHero") { url -> // theme-check: ok (an animation label, never shown)
                     if (url != null) {
@@ -160,9 +164,16 @@ internal fun Hero(
         )
         val about = e.description?.takeIf { !e.spoiler && it.isNotBlank() }
         if (about != null) LiveText(about, size = CalendarType.Body, color = NuvioTheme.colors.TextSecondary, maxLines = 1, modifier = phWide, align = phText)
-        Spacer(Modifier.weight(1f))
+        if (ph && e.kind == CalendarKind.GAME && e.teams.size == 2) {
+            GameArt(e, use24h, big = false, modifier = Modifier.weight(1f).aspectRatio(PHONE_GAME_ART).clip(RoundedCornerShape(NuvioTheme.radii.xl)))
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
         Spacer(Modifier.height(4.dp))
     }
 }
+
+/** The shape of the two teams' logos under a game's name on a phone. */
+private const val PHONE_GAME_ART = 2.6f
 
 // -------------------------------------------------------------------- the agenda: rows of cards, by day

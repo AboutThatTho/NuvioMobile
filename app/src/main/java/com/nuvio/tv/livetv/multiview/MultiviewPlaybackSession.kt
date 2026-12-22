@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.multiview
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
 import android.os.SystemClock
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import android.content.Context
@@ -148,6 +150,7 @@ class MultiviewPlaybackSession(
             AndroidMultiviewPanePlayer(appContext, bufferBytes, changed, autoReconnect, ::switchToBackup, playbackDiagnostics)
         },
         onChanged = ::publishState,
+        startFailedMessage = { appContext.withAppLocale().getString(R.string.iptv_multiview_error_start) },
         mayPlayChannel = mayPlayChannel,
         onSetupFailed = ::reportSetupFailure,
     )
@@ -441,7 +444,7 @@ private class AndroidMultiviewPanePlayer(
         override fun onPlayerError(error: PlaybackException) {
             if (released) return
             diagnosticReader?.failed(error.errorCode)
-            val message = MultiviewPlaybackErrors.describe(error)
+            val message = appContext.withAppLocale().getString(MultiviewPlaybackErrors.describe(error))
             // A failed pane must not retain an adaptive manifest refresh or provider connection.
             player.stop()
             player.clearMediaItems()
@@ -457,7 +460,7 @@ private class AndroidMultiviewPanePlayer(
                 player.stop()
                 player.clearMediaItems()
                 if (scheduleReconnect("stream ended")) return
-                fail(LOST_MESSAGE)
+                fail(appContext.withAppLocale().getString(R.string.iptv_multiview_error_lost))
             }
         }
     }
@@ -969,7 +972,6 @@ private const val START_STAGGER_MS = 350L
 /** When the next pane may open its stream (shared by every pane, main thread only). */
 private var nextStartAt = 0L
 private const val RECOVERED_AFTER_MS = 60_000L
-private const val LOST_MESSAGE = "Lost the connection to this stream. Retry or choose another channel."
 
 /** Provider failures are deliberately described using codes only, never exception messages. */
 internal object MultiviewPlaybackErrors {
@@ -1006,17 +1008,19 @@ internal object MultiviewPlaybackErrors {
     }
 
 
-    fun describe(error: PlaybackException): String {
+    /** The message to show, a string resource. */
+    @androidx.annotation.StringRes
+    fun describe(error: PlaybackException): Int {
         var cause: Throwable? = error
         repeat(12) {
             val current = cause ?: return@repeat
             if (current is HttpDataSource.InvalidResponseCodeException) {
                 return when (current.responseCode) {
-                    401, 403 -> "The provider refused this stream. Check the account or try another channel."
-                    429, 456, 458, 509 -> "The provider's connection limit was reached. Remove a pane or try again."
-                    404 -> "This stream is unavailable. Try another channel."
-                    in 500..599 -> "The provider is having trouble. Try again later."
-                    else -> "The provider couldn't open this stream. Try again."
+                    401, 403 -> R.string.iptv_multiview_error_refused
+                    429, 456, 458, 509 -> R.string.iptv_multiview_error_limit
+                    404 -> R.string.iptv_multiview_error_gone
+                    in 500..599 -> R.string.iptv_multiview_error_provider_trouble
+                    else -> R.string.iptv_multiview_error_provider_failed
                 }
             }
             cause = current.cause
@@ -1030,7 +1034,7 @@ internal object MultiviewPlaybackErrors {
             PlaybackException.ERROR_CODE_DECODING_RESOURCES_RECLAIMED,
             PlaybackException.ERROR_CODE_AUDIO_TRACK_INIT_FAILED,
             PlaybackException.ERROR_CODE_AUDIO_TRACK_WRITE_FAILED ->
-                "This TV can't decode this stream alongside the others. Remove a pane or choose another channel."
+                R.string.iptv_multiview_error_decode
             PlaybackException.ERROR_CODE_DRM_SYSTEM_ERROR,
             PlaybackException.ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED,
             PlaybackException.ERROR_CODE_DRM_PROVISIONING_FAILED,
@@ -1038,11 +1042,11 @@ internal object MultiviewPlaybackErrors {
             PlaybackException.ERROR_CODE_DRM_DISALLOWED_OPERATION,
             PlaybackException.ERROR_CODE_DRM_DEVICE_REVOKED,
             PlaybackException.ERROR_CODE_DRM_LICENSE_EXPIRED ->
-                "This protected channel couldn't be unlocked. Try another channel."
+                R.string.iptv_multiview_error_drm
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
-                "Can't reach this stream. Check the connection or try again."
-            else -> "This stream couldn't play. Retry or choose another channel."
+                R.string.iptv_multiview_error_unreachable
+            else -> R.string.iptv_multiview_error_failed
         }
     }
 }

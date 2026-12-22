@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.glass
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -229,7 +230,7 @@ internal fun LiveGamePanel(
             PanelHeader(game, sport, hideScores = settings.hideScores)
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                tabs.forEachIndexed { i, t -> PanelTabChip(t.label, selected = i == tabIndex, focused = i == tabIndex && zone == 0) }
+                tabs.forEachIndexed { i, t -> PanelTabChip(t.label, selected = i == tabIndex, focused = i == tabIndex && zone == 0, onTap = { zone = 0; moveTab(i - tabIndex) }) }
             }
             Spacer(Modifier.height(10.dp))
             Box(
@@ -254,6 +255,7 @@ internal fun LiveGamePanel(
                 LiveText(
                     sportsText(R.string.sportsui_open_full_page),
                     modifier = Modifier.clip(shape)
+                        .mobileTap(onClick = onOpenGamePage)
                         .background(if (zone == 2) NuvioColors.TextPrimary else SportsLook.Card)
                         .border(if (zone == 2) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -268,8 +270,8 @@ internal fun LiveGamePanel(
 
 /** The panel's tabs are moved by the panel itself, so they're Nuvio's tab drawn only (ui/components/NuvioTabs.kt). */
 @Composable
-private fun PanelTabChip(text: String, selected: Boolean, focused: Boolean) {
-    com.nuvio.tv.ui.components.NuvioTabLook(text, selected, focused)
+private fun PanelTabChip(text: String, selected: Boolean, focused: Boolean, onTap: () -> Unit) {
+    com.nuvio.tv.ui.components.NuvioTabLook(text, selected, focused, Modifier.mobileTap(onClick = onTap))
 }
 
 /** The two teams, the score and the clock. */

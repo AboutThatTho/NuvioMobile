@@ -245,7 +245,10 @@ internal fun MyTeamsRows(
         header()
         // 12dp under the top bar, the same as every Sports page (the bar keeps 2dp of its own).
         Spacer(Modifier.height(SportsSpace.RowGap + SportsSpace.RowPad))
-        Row(Modifier.fillMaxWidth().height(TOP_HEIGHT)) {
+        // An upright phone has room for one thing here: the big card, or the player in its place once something is on (no table beside it).
+        val upright = com.nuvio.tv.mobile.MobileMode.scaffoldShown
+        if (upright && showVideo) videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+        else Row(Modifier.fillMaxWidth().height(TOP_HEIGHT)) {
             if (loading) {
                 Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
                     com.nuvio.tv.livetv.ui.LoadingSpinner()
@@ -284,7 +287,7 @@ internal fun MyTeamsRows(
                     modifier = Modifier.weight(1.25f).fillMaxHeight().focusRequester(heroReq)
                         .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } }
                         // Swipe the hero card to change game on a phone
-                        .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(heroes.size, heroAt) {
+                        .then(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) Modifier.pointerInput(heroes.size, heroAt) {
                             var dx = 0f
                             detectHorizontalDragGestures(
                                 onDragStart = { dx = 0f },
@@ -296,7 +299,7 @@ internal fun MyTeamsRows(
                     onClick = { onOpen(hero) },
                     onLongClick = { onQuickWatch(hero) }
                 )
-                viewModel?.let { vm ->
+                viewModel?.takeIf { !upright }?.let { vm ->
                     Spacer(Modifier.width(16.dp))
                     GameTablePanel(
                         shownEv, matches[shownEv.id].orEmpty(), settings, vm, Modifier.weight(1f).fillMaxHeight(),
@@ -319,16 +322,11 @@ internal fun MyTeamsRows(
                     Spacer(Modifier.height(10.dp))
                     SportsAction("✎  " + sportsText(R.string.sportsui_follow_teams_leagues), modifier = Modifier.focusRequester(heroReq), onClick = onPick)
                 }
-                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // A phone stacks the player instead
+                if (videoOn && !upright) {
                     Spacer(Modifier.width(16.dp))
                     videoSlot(Modifier.fillMaxHeight().aspectRatio(16f / 9f))
                 }
             }
-        }
-        // On a phone the player sits under the hero card, full width
-        if (videoOn && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
-            Spacer(Modifier.height(8.dp))
-            videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         }
         Spacer(Modifier.height(6.dp))
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides verticalSpec) {
@@ -678,8 +676,10 @@ private fun HeroCard(
             Spacer(Modifier.weight(1f))
             if (sides.size == 2) {
                 val showScore = ev.hasScore && !hideScores
+                val upright = com.nuvio.tv.mobile.MobileMode.scaffoldShown
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    if (upright) HeroTeamUpright(sides[0], sport, ev.state == GameState.LIVE, hideScores, Modifier.weight(1f))
+                    else Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                         TeamLogo(sides[0].team, 50.dp)
                         Spacer(Modifier.width(10.dp))
                         HeroTeamName(sides[0], sport, ev.state == GameState.LIVE, hideScores, Alignment.Start, Modifier.weight(1f, fill = false))
@@ -691,7 +691,8 @@ private fun HeroCard(
                         if (showScore) ScoreLabel(ev.id, "${sides[0].score} – ${sides[1].score}", dim = false, size = SportsType.Headline)
                         else LiveText(if (sport.homeFirst) "VS" else "AT", color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Black)
                     }
-                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
+                    if (upright) HeroTeamUpright(sides[1], sport, ev.state == GameState.LIVE, hideScores, Modifier.weight(1f))
+                    else Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
                         HeroTeamName(sides[1], sport, ev.state == GameState.LIVE, hideScores, Alignment.End, Modifier.weight(1f, fill = false))
                         Spacer(Modifier.width(10.dp))
                         TeamLogo(sides[1].team, 50.dp)
@@ -719,6 +720,16 @@ private fun HeroCard(
                 }
             }
         }
+    }
+}
+
+/** A team on the big card of an upright phone: its name under its logo, where the whole half is its own. */
+@Composable
+private fun HeroTeamUpright(side: Side, sport: Sport, live: Boolean, hideScores: Boolean, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        TeamLogo(side.team, 50.dp)
+        Spacer(Modifier.height(4.dp))
+        HeroTeamName(side, sport, live, hideScores, Alignment.CenterHorizontally, Modifier)
     }
 }
 

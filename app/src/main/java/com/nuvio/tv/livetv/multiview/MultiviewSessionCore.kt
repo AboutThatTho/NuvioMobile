@@ -54,6 +54,8 @@ internal class MultiviewSessionCore(
     private val audioFocus: MultiviewAudioFocus,
     private val createPlayer: (Int, Int, () -> Unit) -> MultiviewPanePlayer,
     private val onChanged: () -> Unit,
+    /** What a pane shows when its player couldn't be set up. */
+    private val startFailedMessage: () -> String,
     private val mayPlayChannel: (LiveChannel) -> Boolean = { true },
     /** A pane that couldn't even be set up: the reason goes to the report instead of being lost. */
     private val onSetupFailed: (Int, LiveChannel, Exception) -> Unit = { _, _, _ -> },
@@ -291,7 +293,7 @@ internal class MultiviewSessionCore(
             setupErrors[paneId] = null
         } catch (failure: Exception) {
             releasePane(paneId)
-            setupErrors[paneId] = "This TV couldn't start this stream. Try another channel."
+            setupErrors[paneId] = startFailedMessage()
             runCatching { onSetupFailed(paneId, channel, failure) }
         }
     }

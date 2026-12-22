@@ -37,7 +37,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.data.TitleMatchFixes
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -90,9 +89,9 @@ internal fun FixMatchDialog(
     }
 
     LiveDialog(onDismiss = onDismiss, width = 960.dp) {
-        LiveText(stringResource(R.string.iptv_fix_match_fix_match), size = 22.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_fix_match_fix_match), size = LiveType.Large, weight = FontWeight.Bold)
         Spacer(Modifier.height(2.dp))
-        LiveText(title + "  ·  " + scopeNote, size = 13.sp, color = colors.TextSecondary, maxLines = 2)
+        LiveText(title + "  ·  " + scopeNote, size = LiveType.Body, color = colors.TextSecondary, maxLines = 2)
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
@@ -109,14 +108,18 @@ internal fun FixMatchDialog(
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf<Pair<String, Boolean?>>("All" to null, "Shows" to true, "Movies" to false).forEach { (label, value) ->
+            listOf<Pair<String, Boolean?>>(
+                stringResource(R.string.iptv_cx_all) to null,
+                stringResource(R.string.iptv_calendar_ui_shows) to true,
+                stringResource(R.string.iptv_calendar_ui_movies) to false
+            ).forEach { (label, value) ->
                 LiveFocusRow(selected = series == value, onClick = { series = value }, verticalPadding = 8.dp) { f ->
-                    LiveText((if (series == value) "✓ " else "") + label, color = if (series == value && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f), size = 15.sp)
+                    LiveText((if (series == value) "✓ " else "") + label, color = if (series == value && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f), size = LiveType.Title)
                 }
             }
             Spacer(Modifier.width(8.dp))
             LiveFocusRow(onClick = { searchTick++ }, verticalPadding = 8.dp) { f ->
-                LiveText(stringResource(R.string.iptv_guide_search), color = focusedTextColor(f), size = 15.sp, weight = FontWeight.SemiBold)
+                LiveText(stringResource(R.string.iptv_guide_search), color = focusedTextColor(f), size = LiveType.Title, weight = FontWeight.SemiBold)
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -176,17 +179,17 @@ private fun MatchCard(c: TitleMatchFixes.Candidate, current: Boolean, modifier: 
             if (c.poster != null) AsyncImage(
                 model = c.poster, contentDescription = c.name, contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxWidth().aspectRatio(2f / 3f).clip(shape)
-            ) else LiveText(c.name, size = 13.sp, maxLines = 4, modifier = Modifier.padding(8.dp).align(Alignment.Center))
+            ) else LiveText(c.name, size = LiveType.Body, maxLines = 4, modifier = Modifier.padding(8.dp).align(Alignment.Center))
             if (current) Box(
                 Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(5.dp))
                     .background(colors.Secondary).padding(horizontal = 6.dp, vertical = 1.dp)
-            ) { LiveText(stringResource(R.string.iptv_fix_match_current), size = 11.sp, color = colors.OnSecondary, weight = FontWeight.Bold) }
+            ) { LiveText(stringResource(R.string.iptv_fix_match_current), size = LiveType.Small, color = colors.OnSecondary, weight = FontWeight.Bold) }
         }
         Spacer(Modifier.height(6.dp))
-        LiveText(c.name, size = 13.sp, weight = FontWeight.SemiBold, maxLines = 2, color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f))
+        LiveText(c.name, size = LiveType.Body, weight = FontWeight.SemiBold, maxLines = 2, color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f))
         LiveText(
-            listOfNotNull(if (c.series) "Show" else "Movie", c.year?.toString(), c.countries.take(2).joinToString("/").ifBlank { null }).joinToString(" · "),
-            size = 12.sp, color = colors.TextSecondary
+            listOfNotNull(stringResource(if (c.series) R.string.iptv_gt_kind_show else R.string.iptv_calendar_ui_movie), c.year?.toString(), c.countries.take(2).joinToString("/").ifBlank { null }).joinToString(" · "),
+            size = LiveType.Small, color = colors.TextSecondary
         )
     }
 }

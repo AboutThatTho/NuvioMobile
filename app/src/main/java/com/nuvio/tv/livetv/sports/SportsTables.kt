@@ -398,7 +398,8 @@ private fun TableView(
         LiveText(season, color = SportsLook.Faint, size = SportsType.Tiny, modifier = Modifier.padding(start = 6.dp, top = 6.dp))
         // Column headings.
         // The last five as squares (every team sport); US tables' streak column gives way to them.
-        val showForm = table.kind != StandingsKind.RACING && groups.any { g -> g.rows.any { it.form != null } }
+        // Not on an upright phone: the squares left room for only two letters of a name.
+        val showForm = !com.nuvio.tv.mobile.rememberIsMobileView() && table.kind != StandingsKind.RACING && groups.any { g -> g.rows.any { it.form != null } }
         val columns = if (showForm) table.columns.filter { it.key != "streak" } else table.columns
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.width(POS_W))

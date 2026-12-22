@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -47,7 +49,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
@@ -427,15 +428,15 @@ fun OnDemandHomeScreen(
             // A folder's page while its rows are read (or, read and empty, saying so).
             inFolder && rows.isEmpty() && seeAllUid == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (folderRowIds.isNotEmpty() && folderRowIds.all { it in state.emptyFolders }) LiveText(
-                    stringResource(R.string.iptv_od_folder_empty), size = 18.sp, color = NuvioTheme.colors.TextSecondary
+                    stringResource(R.string.iptv_od_folder_empty), size = LiveType.Title, color = NuvioTheme.colors.TextSecondary
                 ) else LoadingIndicator()
             }
             rows.isEmpty() && collections.isEmpty() && seeAllUid == null -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                LiveText(stringResource(R.string.iptv_od_nothing_yet), size = 20.sp, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary)
+                LiveText(stringResource(R.string.iptv_od_nothing_yet), size = LiveType.Large, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary)
                 Spacer(Modifier.height(6.dp))
                 LiveText(
                     stringResource(R.string.iptv_od_nothing_yet_hint),
-                    size = 14.sp, color = NuvioTheme.colors.TextSecondary
+                    size = LiveType.Body, color = NuvioTheme.colors.TextSecondary
                 )
             }
             seeAllUid != null -> {
@@ -631,7 +632,7 @@ fun OnDemandHomeScreen(
     cardMenu?.let { item ->
         val first = remember { androidx.compose.ui.focus.FocusRequester() }
         com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = { cardMenu = null }, width = 460.dp) {
-            com.nuvio.tv.livetv.ui.LiveText(OnDemandDatabase.displayTitle(item.name), size = 20.sp, weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2)
+            com.nuvio.tv.livetv.ui.LiveText(OnDemandDatabase.displayTitle(item.name), size = LiveType.Large, weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2)
             androidx.compose.foundation.layout.Spacer(Modifier.height(14.dp))
             androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {
                 com.nuvio.tv.livetv.ui.MenuItem(stringResource(R.string.iptv_od_fix_match), Modifier.focusRequester(first)) { cardMenu = null; fixFor = item }
@@ -643,7 +644,7 @@ fun OnDemandHomeScreen(
     folderMenu?.let { id ->
         val first = remember { androidx.compose.ui.focus.FocusRequester() }
         com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = { folderMenu = null }, width = 460.dp) {
-            com.nuvio.tv.livetv.ui.LiveText(viewModel.tidyFolderName(id).orEmpty(), size = 20.sp, weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2)
+            com.nuvio.tv.livetv.ui.LiveText(viewModel.tidyFolderName(id).orEmpty(), size = LiveType.Large, weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2)
             androidx.compose.foundation.layout.Spacer(Modifier.height(14.dp))
             androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {
                 com.nuvio.tv.livetv.ui.MenuItem(stringResource(R.string.iptv_od_hide), Modifier.focusRequester(first)) { folderMenu = null; viewModel.hideTidyFolder(id) }
@@ -723,8 +724,8 @@ private fun TopButton(icon: ImageVector, onClick: () -> Unit) {
         modifier = Modifier
             .size(48.dp)
             .clip(shape)
-            .background(if (focused) colors.FocusBackground else Color.Black.copy(alpha = 0.45f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
+            .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
@@ -750,15 +751,15 @@ private fun PlaylistPicker(
             modifier = Modifier
                 .height(40.dp)
                 .clip(shape)
-                .background(if (focused) colors.FocusBackground else Color.Black.copy(alpha = 0.45f))
-                .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
+                .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
+                .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
                 .onFocusChanged { focused = it.isFocused }
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { open = true }
                 .padding(start = 18.dp, end = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            LiveText(label, size = 15.sp, weight = FontWeight.SemiBold, color = colors.TextPrimary, maxLines = 1)
+            LiveText(label, size = LiveType.Title, weight = FontWeight.SemiBold, color = colors.TextPrimary, maxLines = 1)
             Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = colors.TextPrimary, modifier = Modifier.size(20.dp))
         }
         if (open) {
@@ -774,11 +775,11 @@ private fun PlaylistPicker(
                         .width(340.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(colors.BackgroundElevated)
-                        .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
+                        .border(1.dp, LiveLook.Tint.copy(alpha = 0.10f), RoundedCornerShape(16.dp))
                         .padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    LiveText(stringResource(R.string.iptv_od_show_from), size = 12.sp, weight = FontWeight.SemiBold, color = colors.TextSecondary,
+                    LiveText(stringResource(R.string.iptv_od_show_from), size = LiveType.Small, weight = FontWeight.SemiBold, color = colors.TextSecondary,
                         modifier = Modifier.padding(start = 12.dp, top = 6.dp, bottom = 6.dp))
                     PlaylistChoiceRow(stringResource(R.string.iptv_od_all_playlists), null, selected = picked == null, enabled = true,
                         modifier = if (picked == null) Modifier.focusRequester(first) else Modifier) { open = false; onPick(null) }
@@ -820,8 +821,8 @@ private fun PlaylistChoiceRow(name: String, detail: String?, selected: Boolean, 
             if (selected) Icon(Icons.Default.Check, contentDescription = null, tint = colors.Secondary, modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f)) {
-            LiveText(name, size = 16.sp, weight = if (selected) FontWeight.SemiBold else FontWeight.Medium, color = text, maxLines = 1)
-            if (detail != null) LiveText(detail, size = 12.sp, color = if (focused) colors.Background.copy(alpha = 0.75f) else colors.TextSecondary, maxLines = 1)
+            LiveText(name, size = LiveType.Title, weight = if (selected) FontWeight.SemiBold else FontWeight.Medium, color = text, maxLines = 1)
+            if (detail != null) LiveText(detail, size = LiveType.Small, color = if (focused) colors.Background.copy(alpha = 0.75f) else colors.TextSecondary, maxLines = 1)
         }
     }
 }
@@ -863,18 +864,18 @@ private fun TidySwitch(on: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .height(40.dp)
             .clip(shape)
-            .background(if (focused) colors.FocusBackground else Color.Black.copy(alpha = 0.45f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.18f)), shape)
+            .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = 18.dp, end = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        LiveText(stringResource(R.string.iptv_od_tidy_view), size = 15.sp, weight = FontWeight.SemiBold, color = colors.TextPrimary, maxLines = 1)
+        LiveText(stringResource(R.string.iptv_od_tidy_view), size = LiveType.Title, weight = FontWeight.SemiBold, color = colors.TextPrimary, maxLines = 1)
         // The switch: filled with the theme's accent when on.
-        val track = if (on) colors.Secondary else Color.White.copy(alpha = 0.22f)
-        val knob = Color.White
+        val track = if (on) colors.Secondary else LiveLook.Tint.copy(alpha = 0.22f)
+        val knob = LiveLook.OnImage
         Box(
             Modifier
                 .width(38.dp)

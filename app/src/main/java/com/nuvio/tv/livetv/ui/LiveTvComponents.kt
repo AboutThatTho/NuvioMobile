@@ -51,9 +51,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.launch
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.mobileDialogMargin
+import com.nuvio.tv.mobile.mobileDialogScroll
 import androidx.compose.ui.window.DialogProperties
 import androidx.media3.common.Player
 import androidx.media3.ui.AspectRatioFrameLayout
@@ -64,7 +65,9 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -74,7 +77,7 @@ import java.util.Locale
 internal val LocalGuideDarkness = staticCompositionLocalOf { "darker" }
 
 private val TEXT_OVER_PICTURE = androidx.compose.ui.graphics.Shadow(
-    color = Color.Black.copy(alpha = 0.55f),
+    color = LiveLook.Shade.copy(alpha = 0.55f),
     offset = androidx.compose.ui.geometry.Offset(0f, 1.5f),
     blurRadius = 4f
 )
@@ -89,7 +92,7 @@ internal fun LiveText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = NuvioTheme.colors.TextPrimary,
-    size: TextUnit = 16.sp,
+    size: TextUnit = LiveType.Title,
     weight: FontWeight = FontWeight.Normal,
     maxLines: Int = 1,
     align: TextAlign? = null,
@@ -130,7 +133,7 @@ internal fun ScrollingDescription(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = NuvioTheme.colors.TextSecondary,
-    size: TextUnit = 14.sp,
+    size: TextUnit = LiveType.Body,
     maxLines: Int = 2,
     weight: FontWeight = FontWeight.Normal
 ) {
@@ -177,7 +180,7 @@ internal fun ReadableDescription(
     scroll: androidx.compose.foundation.ScrollState,
     modifier: Modifier = Modifier,
     color: Color = NuvioTheme.colors.TextSecondary,
-    size: TextUnit = 16.sp,
+    size: TextUnit = LiveType.Title,
     maxLines: Int = 12
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -197,9 +200,9 @@ internal fun ReadableDescription(
             val atTop = scroll.value <= 0
             val atEnd = scroll.value >= scroll.maxValue
             val hint = when {
-                atTop -> "▼  Down to read more"
-                atEnd -> "▲  Up to go back"
-                else -> "▲ ▼  Up / Down to read"
+                atTop -> stringResource(R.string.iptv_gt_read_down)
+                atEnd -> stringResource(R.string.iptv_gt_read_up)
+                else -> stringResource(R.string.iptv_gt_read_both)
             }
             LiveText(
                 hint,
@@ -239,18 +242,9 @@ internal fun Modifier.dpadScrollsText(
  */
 private class Blob(val x: Float, val y: Float, val r: Float, val color: Color, val a: Float)
 
-/** The choices for the guide / Sports / On Demand background: the app icon colors, plus Onyx. */
+/** The choices for the guide / Sports / On Demand background: the app icon colors, plus Onyx (names: guideBackdropLabel). */
 internal object GuideBackdrops {
-    val all: List<Pair<String, String>> = listOf(
-        "auto" to "Match Theme",
-        "onyx" to "Onyx",
-        "original" to "Original",
-        "arctic" to "Arctic Blue",
-        "emerald" to "Emerald",
-        "rose" to "Rose Gold",
-        "copper" to "Copper",
-        "graphite" to "Graphite"
-    )
+    val all: List<String> = listOf("auto", "onyx", "original", "arctic", "emerald", "rose", "copper", "graphite")
 
     /** Settings saved by earlier versions: Midnight Blue is now Arctic Blue, Dark Red is Rose Gold. */
     fun normalize(key: String): String = when {
@@ -260,15 +254,13 @@ internal object GuideBackdrops {
         key == "oled" -> "auto"
         key == "midnight" -> "arctic"
         key == "red" -> "rose"
-        all.any { it.first == key } -> key
+        key in all -> key
         else -> "auto"
     }
 
-    fun label(key: String): String = all.firstOrNull { it.first == normalize(key) }?.second ?: "Match Theme"
-
     fun next(key: String): String {
-        val i = all.indexOfFirst { it.first == normalize(key) }.coerceAtLeast(0)
-        return all[(i + 1) % all.size].first
+        val i = all.indexOf(normalize(key)).coerceAtLeast(0)
+        return all[(i + 1) % all.size]
     }
 }
 
@@ -278,43 +270,26 @@ private fun accentOf(style: String): Pair<Color, Color> = when {
         val p = style.split(':')
         Color(p[1].toLong().toInt()) to Color(p[2].toLong().toInt())
     }
-    else -> accentOfKey(style)
-}
-
-private fun accentOfKey(style: String): Pair<Color, Color> = when (style) {
-    "original" -> Color(0xFF6A4FD0) to Color(0xFF3A2D7A)
-    "arctic" -> Color(0xFF2B5FB0) to Color(0xFF3B3C9E)
-    "emerald" -> Color(0xFF1FA58B) to Color(0xFF1B6C5F)
-    "rose" -> Color(0xFFB05A9A) to Color(0xFF7A3A6E)
-    "copper" -> Color(0xFFC8773A) to Color(0xFF8A4A2A)
-    else -> Color(0xFF59606E) to Color(0xFF3E5566) // "graphite"
+    else -> GuideBackdropColors.glow(style)
 }
 
 private fun backdropBase(style: String): Color = if (style.startsWith("auto:")) {
-    androidx.compose.ui.graphics.lerp(accentOf(style).first, Color.Black, 0.94f)
-} else when (GuideBackdrops.normalize(style)) {
-    "onyx" -> Color(0xFF000000)
-    "original" -> Color(0xFF0B0A18)
-    "arctic" -> Color(0xFF050D1A)
-    "emerald" -> Color(0xFF05130F)
-    "rose" -> Color(0xFF140711)
-    "copper" -> Color(0xFF140B07)
-    else -> Color(0xFF0E0F11) // "graphite"
-}
+    androidx.compose.ui.graphics.lerp(accentOf(style).first, LiveLook.Shade, 0.94f)
+} else GuideBackdropColors.base(GuideBackdrops.normalize(style))
 
 private fun backdropBlobs(styleKey: String): List<Blob> {
     val style = GuideBackdrops.normalize(styleKey)
     if (style == "onyx") return listOf(
-        Blob(0.14f, 0.00f, 0.60f, Color(0xFF2A2F4A), 0.40f),
-        Blob(0.92f, 0.82f, 0.55f, Color(0xFF3A2440), 0.30f),
-        Blob(0.55f, 0.45f, 0.28f, Color(0xFF1E2A33), 0.20f)
+        Blob(0.14f, 0.00f, 0.60f, GuideBackdropColors.OnyxBlue, 0.40f),
+        Blob(0.92f, 0.82f, 0.55f, GuideBackdropColors.OnyxPlum, 0.30f),
+        Blob(0.55f, 0.45f, 0.28f, GuideBackdropColors.OnyxSlate, 0.20f)
     )
     val (a, b) = accentOf(style)
     return listOf(
         Blob(0.10f, 0.04f, 0.75f, a, 0.55f),
         Blob(0.94f, 0.34f, 0.58f, b, 0.42f),
         Blob(0.56f, 1.02f, 0.65f, androidx.compose.ui.graphics.lerp(a, b, 0.5f), 0.38f),
-        Blob(0.44f, 0.44f, 0.28f, androidx.compose.ui.graphics.lerp(a, Color.White, 0.2f), 0.18f)
+        Blob(0.44f, 0.44f, 0.28f, androidx.compose.ui.graphics.lerp(a, LiveLook.OnImage, 0.2f), 0.18f)
     )
 }
 
@@ -328,7 +303,7 @@ internal fun resolveBackdrop(style: String): String {
 @Composable
 internal fun Modifier.guideBackdrop(styleKey: String): Modifier {
     val style = resolveBackdrop(styleKey)
-    if (style == GuideColors.BLACK_BACKDROP) return this.background(Color.Black)
+    if (style == GuideColors.BLACK_BACKDROP) return this.background(LiveLook.Shade)
     // One modifier per style, kept across redraws. Built fresh on every pass, its picture was
     // painted again (by the processor, five full-screen gradients) each time anything on the
     // screen changed: that was the guide's freezing.
@@ -369,7 +344,7 @@ private fun backdropBrushes(style: String, w: Float, h: Float): List<Brush> {
  */
 internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGuideBackdrop(style: String, w: Float, h: Float) {
     if (style == GuideColors.BLACK_BACKDROP) {
-        drawRect(Color.Black, size = androidx.compose.ui.geometry.Size(w, h))
+        drawRect(LiveLook.Shade, size = androidx.compose.ui.geometry.Size(w, h))
         return
     }
     drawRect(backdropBase(style), size = androidx.compose.ui.geometry.Size(w, h))
@@ -396,7 +371,7 @@ internal fun guideSurfaceVariant(): Color {
 }
 
 /** The faint edge every glass surface in the guide shares (tiles, groups, the info panel). */
-internal val GuideGlassEdge = Color.White.copy(alpha = 0.10f)
+internal val GuideGlassEdge = LiveLook.Tint.copy(alpha = 0.10f)
 
 /** Background / border / text colors for a focused or unfocused guide cell. */
 internal data class LiveCellColors(val background: Color, val border: Color, val text: Color)
@@ -590,7 +565,7 @@ private fun workOutTitleMarks(title: String): TitleMarks {
 }
 
 /** The red of the LIVE tag (the same everywhere, whatever the theme). */
-internal val LIVE_RED = Color(0xFFE53935)
+internal val LIVE_RED = NuvioPrimitives.red500
 
 /** A small rounded tag on a program or in the info panel (LIVE, NEW, HD…). */
 @Composable
@@ -601,7 +576,7 @@ internal fun LiveTag(text: String, background: Color, color: Color, modifier: Mo
             .background(background)
             .padding(horizontal = 6.dp, vertical = 1.dp)
     ) {
-        Text(text = text, color = color, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = text, color = color, fontSize = LiveType.Tiny, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -630,7 +605,7 @@ internal fun LiveDialog(
     val shape = RoundedCornerShape(corner)
     val body: @Composable () -> Unit = {
         Column(
-            modifier = Modifier
+            modifier = Modifier.mobileDialogMargin()
                 .onPreviewKeyEvent { e ->
                     val k = e.nativeKeyEvent.keyCode
                     val okKey = k == android.view.KeyEvent.KEYCODE_DPAD_CENTER || k == android.view.KeyEvent.KEYCODE_ENTER ||
@@ -656,6 +631,7 @@ internal fun LiveDialog(
                 .clip(shape)
                 .background(NuvioTheme.colors.BackgroundElevated, shape)
                 .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, shape)
+                .mobileDialogScroll()
                 .padding(pad)
         ) {
             content()
@@ -669,7 +645,7 @@ internal fun LiveDialog(
             popupPositionProvider = remember(anchor, gap) { AboveAnchor(anchor, gap) },
             onDismissRequest = onDismiss,
             properties = androidx.compose.ui.window.PopupProperties(focusable = true)
-        ) { body() }
+        ) { com.nuvio.tv.mobile.MobileTouchArea(body) }
     }
 }
 
@@ -821,9 +797,11 @@ internal object LiveClock {
 internal fun formatRange(startMs: Long, stopMs: Long, use24h: Boolean): String =
     "${formatClock(startMs, use24h)} – ${formatClock(stopMs, use24h)}"
 
+/** "1h 20m left" or "20m left", until [stopMs]. */
+@Composable
 internal fun minutesLeftLabel(stopMs: Long, now: Long): String {
     val min = ((stopMs - now) / 60_000L).coerceAtLeast(0)
-    return if (min >= 60) "${min / 60}h ${min % 60}m left" else "${min}m left"
+    return if (min >= 60) stringResource(R.string.cw_hours_min_left, min / 60, min % 60) else stringResource(R.string.cw_min_left, min)
 }
 
 /**
@@ -963,23 +941,23 @@ internal fun PlayerStatusMessage(
             .padding(if (compact) 8.dp else 32.dp)
             .widthIn(max = if (compact) 480.dp else 760.dp)
             .clip(RoundedCornerShape(if (compact) 8.dp else 12.dp))
-            .background(Color.Black.copy(alpha = 0.65f))
+            .background(LiveLook.Shade.copy(alpha = 0.65f))
             .padding(horizontal = if (compact) 10.dp else 20.dp, vertical = if (compact) 6.dp else 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 4.dp)
     ) {
         LiveText(
             title,
-            color = Color.White,
-            size = if (compact) 14.sp else 18.sp,
+            color = LiveLook.OnImage,
+            size = if (compact) LiveType.Body else LiveType.Large,
             weight = FontWeight.SemiBold,
             align = TextAlign.Center
         )
         if (!detail.isNullOrBlank()) {
             LiveText(
                 detail,
-                color = Color.White.copy(alpha = 0.8f),
-                size = if (compact) 12.sp else 15.sp,
+                color = LiveLook.OnImage.copy(alpha = 0.8f),
+                size = if (compact) LiveType.Small else LiveType.Title,
                 maxLines = if (compact) 4 else 6,
                 align = TextAlign.Center
             )

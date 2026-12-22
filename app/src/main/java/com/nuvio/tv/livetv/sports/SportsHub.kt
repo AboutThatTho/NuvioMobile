@@ -408,7 +408,7 @@ internal fun SportsHub(
                 SportsScoresToggle(settings.hideScores, labelPadding = labelPadding) {
                     viewModel.repo.updateSettings { it.copy(hideScores = !it.hideScores) }
                 }
-                if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
+                if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
                 // Follow Teams & Leagues, on every page.
                 FilterIcon("", sportsText(R.string.sportsui_follow_teams_leagues), false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
             }
@@ -538,7 +538,7 @@ internal fun SportsHub(
                 onPick = onPick
             )
             LiveText(
-                sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+                sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
                     else if (videoOn) R.string.sportsui_hint_row_window else R.string.sportsui_hint_row),
                 color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
                 modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
@@ -592,12 +592,12 @@ internal fun SportsHub(
             dayBar(Modifier.fillMaxWidth())
             sportBar()
             Spacer(Modifier.height(SportsSpace.RowGap))
-            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars
+            if (videoOn && playingKey != null) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars, once something is on
             list(Modifier.weight(1f))
         }
     }
     LiveText(
-        sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+        sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
             else if (videoOn) R.string.sportsui_hint_window else R.string.sportsui_hint_watch),
         color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
         modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
@@ -643,7 +643,7 @@ internal fun SportsHubHeader(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         filters(Modifier.weight(1f))
-        Box(
+        if (!com.nuvio.tv.mobile.rememberIsMobileView()) Box( // The upright phone's status bar has the time; the pages need the width
             modifier = Modifier.padding(start = 12.dp).widthIn(min = if (use24h) 46.dp else 64.dp),
             contentAlignment = Alignment.CenterEnd
         ) {

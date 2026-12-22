@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.home
 
+import com.nuvio.tv.livetv.ui.LiveLook
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -252,7 +253,7 @@ private val PortraitCardIcon: ImageVector by lazy { cardOutlineIcon("PortraitCar
 private fun cardOutlineIcon(name: String, left: Float, top: Float, right: Float, bottom: Float): ImageVector {
     val r = 2f
     return ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
-        .path(fill = null, stroke = SolidColor(Color.Black), strokeLineWidth = 2.2f) {
+        .path(fill = null, stroke = SolidColor(LiveLook.Shade), strokeLineWidth = 2.2f) {
             moveTo(left + r, top)
             lineTo(right - r, top)
             arcTo(r, r, 0f, false, true, right, top + r)

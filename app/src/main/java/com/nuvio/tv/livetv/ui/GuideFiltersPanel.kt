@@ -58,7 +58,7 @@ internal fun GuideFiltersPanel(
             FilterPage.LANGUAGE -> R.string.livetv_guide_filter_language
             FilterPage.LISTINGS -> R.string.livetv_guide_filter_listings
         }
-        LiveText(stringResource(title), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(title), size = LiveType.Large, weight = FontWeight.Bold)
         when (page) {
             FilterPage.FILTERS -> {
                 filterRow(Modifier.focusRequester(selectedFocus), stringResource(R.string.livetv_guide_filter_language), languageName) {
@@ -73,7 +73,7 @@ internal fun GuideFiltersPanel(
                     page = FilterPage.LISTINGS
                 }
                 if (filters.listings != GuideListings.ALL && coverage.listingByKey == null) {
-                    LiveText(guideFilterMessage(filters, coverage), size = 12.sp)
+                    LiveText(guideFilterMessage(filters, coverage), size = LiveType.Small)
                 }
                 if (filters.active) filterRow(label = stringResource(R.string.livetv_guide_filter_clear)) {
                     state.update(GuideChannelFilters())
@@ -81,7 +81,7 @@ internal fun GuideFiltersPanel(
                 }
             }
             FilterPage.LANGUAGE -> {
-                LiveText(stringResource(R.string.livetv_guide_filter_language_help), size = 12.sp)
+                LiveText(stringResource(R.string.livetv_guide_filter_language_help), size = LiveType.Small)
                 val names = (languages + filters.language).filter { it.isNotEmpty() && it != GuideChannelLanguages.UNKNOWN }
                     .map { it to guideLanguageLabel(it) }.sortedBy { it.second }
                 val choices = listOf("" to guideLanguageLabel(""), GuideChannelLanguages.UNKNOWN to guideLanguageLabel(GuideChannelLanguages.UNKNOWN)) + names
@@ -98,7 +98,7 @@ internal fun GuideFiltersPanel(
                 }
             }
             FilterPage.LISTINGS -> {
-                LiveText(stringResource(R.string.livetv_guide_filter_listings_help), size = 12.sp)
+                LiveText(stringResource(R.string.livetv_guide_filter_listings_help), size = LiveType.Small)
                 GuideListings.entries.forEach { choice ->
                     val selected = choice == filters.listings
                     filterRow(if (selected) Modifier.focusRequester(selectedFocus) else Modifier, guideListingsLabel(choice), if (selected) "✓" else "") {
@@ -115,7 +115,7 @@ internal fun GuideFiltersPanel(
 private fun filterRow(modifier: Modifier = Modifier, label: String, value: String = "", onClick: () -> Unit) {
     LiveFocusRow(modifier.fillMaxWidth(), onClick = onClick) { focused ->
         LiveText(label, color = focusedTextColor(focused), modifier = Modifier.weight(1f))
-        if (value.isNotEmpty()) LiveText(value, color = focusedTextColor(focused), size = 13.sp)
+        if (value.isNotEmpty()) LiveText(value, color = focusedTextColor(focused), size = LiveType.Body)
     }
 }
 

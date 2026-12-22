@@ -54,7 +54,7 @@ suspend fun LiveTvViewModel.resumeCandidate(): LiveChannel? {
 internal fun LiveTvViewModel.skipCrashed(key: String): Boolean {
     if (playback.crashedWhileStarting != key || session.crashNoticeShown) return false
     session.crashNoticeShown = true
-    val name = displayChannels.value.firstOrNull { it.key == key }?.name ?: "the last channel"
+    val name = displayChannels.value.firstOrNull { it.key == key }?.name ?: repository.text(R.string.iptv_gt_last_channel)
     com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_not_restarted, name))
     com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Start-up: the app closed while $name was starting last time; not starting it by itself")
     return true

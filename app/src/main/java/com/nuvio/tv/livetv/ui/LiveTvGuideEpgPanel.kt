@@ -54,8 +54,8 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
@@ -206,14 +206,14 @@ internal fun EpgSidePanel(
     )
 
     // Panel surface, matching Nuvio's side menu for the chosen menu appearance.
-    val amoled = NuvioTheme.colors.BackgroundElevated == Color.Black
+    val amoled = NuvioTheme.colors.BackgroundElevated == NuvioPrimitives.black
     val classic = style == LiveMenuStyle.CLASSIC
     val panelShape = if (classic) androidx.compose.ui.graphics.RectangleShape
     else RoundedCornerShape(com.nuvio.tv.ui.theme.NuvioComponents.tokens.sidebar.panelRadius)
     // The theme's own surfaces (they carry its tint), like the rest of the guide.
     val panelBackground = when {
         classic -> NuvioTheme.colors.Background
-        amoled -> Color.Black
+        amoled -> NuvioPrimitives.black
         style == LiveMenuStyle.MODERN_BLUR -> NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.65f)
         else -> NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.97f)
     }
@@ -254,7 +254,7 @@ internal fun EpgSidePanel(
             )
     ) {
         // Header
-        LiveText(stringResource(R.string.iptv_guide_assign_epg), modifier = Modifier.padding(start = 12.dp), size = 24.sp, weight = FontWeight.ExtraBold)
+        LiveText(stringResource(R.string.iptv_guide_assign_epg), modifier = Modifier.padding(start = 12.dp), size = LiveType.Headline, weight = FontWeight.ExtraBold)
         val filterName = sources.firstOrNull { it.sourceId == sourceFilter }?.name
         // What the channel uses now: your pick, or the automatic match (handy when a channel shows
         // the wrong listings, e.g. a guide's "Programming" placeholder).
@@ -274,7 +274,7 @@ internal fun EpgSidePanel(
             filterName,
             query.takeIf { it.isNotBlank() }?.let { "\"$it\"" }
         ).joinToString("  ·  ")
-        LiveText(sub, modifier = Modifier.padding(start = 12.dp, top = 2.dp), color = NuvioTheme.colors.TextSecondary, size = 13.sp, marquee = true)
+        LiveText(sub, modifier = Modifier.padding(start = 12.dp, top = 2.dp), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, marquee = true)
         Spacer(Modifier.height(14.dp))
 
         // Buttons, as pills like Nuvio's menu items
@@ -488,7 +488,7 @@ private fun EpgPanelRow(row: EpgRow, selected: Boolean, autoMatch: Boolean = fal
             LiveText(
                 row.entry.displayName,
                 color = colors.text,
-                size = 15.sp,
+                size = LiveType.Title,
                 weight = if (marked) FontWeight.Bold else FontWeight.SemiBold,
                 marquee = focused
             )
@@ -496,7 +496,7 @@ private fun EpgPanelRow(row: EpgRow, selected: Boolean, autoMatch: Boolean = fal
             LiveText(
                 if (row.entry.id.isNotBlank()) row.entry.id + "  ·  " + row.source.label else row.source.label,
                 color = focusedSecondaryTextColor(focused),
-                size = 12.sp,
+                size = LiveType.Small,
                 marquee = focused
             )
         }
@@ -542,7 +542,7 @@ internal fun EpgPanelButton(
     ) {
         Icon(icon, contentDescription = label, tint = colors.text, modifier = Modifier.size(20.dp))
         Spacer(Modifier.height(4.dp))
-        LiveText(label, color = colors.text, size = 12.sp)
+        LiveText(label, color = colors.text, size = LiveType.Small)
     }
 }
 

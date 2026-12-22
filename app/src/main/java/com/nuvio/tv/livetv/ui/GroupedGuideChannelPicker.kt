@@ -22,7 +22,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.EpgProgram
@@ -77,14 +76,14 @@ internal fun GroupedGuideChannelPicker(
             withFrameNanos { }
             runCatching { focus.requestFocus() }
         }
-        LiveText(station.name, size = 21.sp, weight = FontWeight.Bold, maxLines = 1)
+        LiveText(station.name, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 1)
         LiveText(
             pluralStringResource(R.plurals.iptv_grouped_stream_count, feeds.size, feeds.size),
-            size = 12.sp, color = NuvioTheme.colors.TextSecondary,
+            size = LiveType.Small, color = NuvioTheme.colors.TextSecondary,
         )
         if (automatic) {
             checkSummary(feeds.map { checks[it.key] }, now)?.let { (label, color) ->
-                LiveText(label, size = 11.sp, color = color, modifier = Modifier.padding(top = 3.dp))
+                LiveText(label, size = LiveType.Small, color = color, modifier = Modifier.padding(top = 3.dp))
             }
         }
         LazyColumn(

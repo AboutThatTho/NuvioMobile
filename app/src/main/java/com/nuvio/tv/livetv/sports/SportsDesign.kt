@@ -66,7 +66,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.mobileDialogMargin
+import com.nuvio.tv.mobile.mobileDialogScroll
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
 import coil3.compose.AsyncImage
@@ -696,10 +698,11 @@ internal fun UpcomingRow(
     val league = SportsCatalog.league(ev.leagueId)
     val sport = league?.sport ?: Sport.OTHER
     val sides = ev.ordered(sport)
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView() // The teams under each other, so their names fit
     Row(
         modifier
             .fillMaxWidth()
-            .height(50.dp)
+            .height(if (upright) 62.dp else 50.dp)
             .sportsFrame(focused, false, accent, radius = 12.dp, clipContent = false)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
@@ -719,7 +722,11 @@ internal fun UpcomingRow(
         }
         EventMark(ev, league, 20.dp)
         Box(Modifier.padding(horizontal = 10.dp).width(1.dp).height(26.dp).background(SportsLook.Divider))
-        if (sides.size == 2) {
+        if (sides.size == 2 && upright) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                sides.forEach { UpcomingTeam(it, follows.followsTeam(ev.leagueId, it.team.id), Modifier.fillMaxWidth(), oneLine = true) }
+            }
+        } else if (sides.size == 2) {
             UpcomingTeam(sides[0], follows.followsTeam(ev.leagueId, sides[0].team.id), Modifier.weight(1f))
             LiveText(if (sport.homeFirst) "v" else "@", color = SportsLook.Dim, size = SportsType.Small, modifier = Modifier.padding(horizontal = 6.dp))
             UpcomingTeam(sides[1], follows.followsTeam(ev.leagueId, sides[1].team.id), Modifier.weight(1f))
@@ -743,11 +750,14 @@ internal fun UpcomingRow(
 }
 
 @Composable
-private fun UpcomingTeam(side: Side, followed: Boolean, modifier: Modifier) {
+private fun UpcomingTeam(side: Side, followed: Boolean, modifier: Modifier, oneLine: Boolean = false) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        TeamLogo(side.team, 26.dp)
+        TeamLogo(side.team, if (oneLine) 20.dp else 26.dp)
         Spacer(Modifier.width(7.dp))
-        Column {
+        if (oneLine) {
+            LiveText(side.rankedName() + if (followed) " ★" else "", color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, modifier = Modifier.weight(1f, fill = false))
+            side.record?.let { LiveText(it, color = SportsLook.Dim, size = SportsType.Tiny, modifier = Modifier.padding(horizontal = 6.dp)) }
+        } else Column {
             LiveText(side.rankedName() + if (followed) " ★" else "", color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
             side.record?.let { LiveText(it, color = SportsLook.Dim, size = SportsType.Tiny) }
         }
@@ -977,12 +987,14 @@ internal fun SportsDialog(
         Column(
             Modifier
                 .swallowPressFromBefore()
+                .mobileDialogMargin()
                 .widthIn(min = 320.dp, max = width)
                 .heightIn(max = 620.dp)
                 // Nuvio's dialog frame (docs/THEME.md); the game's team colours stay in [header].
                 .clip(RoundedCornerShape(NuvioTheme.radii.xl))
                 .background(NuvioTheme.colors.BackgroundElevated)
                 .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(NuvioTheme.radii.xl))
+                .mobileDialogScroll()
         ) {
             header?.invoke()
             Column(Modifier.padding(NuvioTheme.spacing.xl)) { content() }

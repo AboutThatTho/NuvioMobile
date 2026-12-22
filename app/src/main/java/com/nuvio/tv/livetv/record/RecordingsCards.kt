@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material.icons.filled.Settings
@@ -43,7 +46,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LIVE_RED
 import com.nuvio.tv.livetv.ui.LiveText
@@ -57,7 +59,7 @@ import java.util.Locale
 internal fun SectionTitle(text: String, color: Color = NuvioTheme.colors.TextSecondary) {
     LiveText(
         text.uppercase(),
-        size = 13.sp,
+        size = LiveType.Body,
         weight = FontWeight.Bold,
         color = color,
         modifier = Modifier.padding(bottom = 10.dp)
@@ -66,7 +68,7 @@ internal fun SectionTitle(text: String, color: Color = NuvioTheme.colors.TextSec
 
 @Composable
 internal fun EmptyNote(text: String) {
-    LiveText(text, size = 14.sp, color = NuvioTheme.colors.TextTertiary, modifier = Modifier.padding(top = 4.dp))
+    LiveText(text, size = LiveType.Body, color = NuvioTheme.colors.TextTertiary, modifier = Modifier.padding(top = 4.dp))
 }
 
 /** A card's look: the guide's tile color, the theme's focus color and ring when highlighted. */
@@ -110,7 +112,7 @@ internal fun ArtThumb(
                     androidx.compose.ui.graphics.Brush.verticalGradient(
                         0f to Color.Transparent,
                         0.45f to Color.Transparent,
-                        1f to Color.Black.copy(alpha = 0.8f)
+                        1f to LiveLook.Shade.copy(alpha = 0.8f)
                     )
                 )
             )
@@ -129,9 +131,9 @@ internal fun ArtThumb(
             } else {
                 LiveText(
                     title,
-                    size = if (compact) 13.sp else 17.sp,
+                    size = if (compact) LiveType.Body else LiveType.Title,
                     weight = FontWeight.Bold,
-                    color = Color.White,
+                    color = LiveLook.OnImage,
                     maxLines = 2,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
@@ -155,7 +157,7 @@ internal fun ArtThumb(
                 }
                 LiveText(
                     title,
-                    size = if (compact) 13.sp else 15.sp,
+                    size = if (compact) LiveType.Body else LiveType.Title,
                     weight = FontWeight.SemiBold,
                     color = NuvioTheme.colors.TextSecondary,
                     maxLines = 2,
@@ -175,13 +177,13 @@ private fun RecTag() {
             .background(LIVE_RED)
             .padding(horizontal = 7.dp, vertical = 2.dp)
     ) {
-        LiveText(stringResource(R.string.iptv_recordings_rec), size = 12.sp, weight = FontWeight.Bold, color = Color.White)
+        LiveText(stringResource(R.string.iptv_recordings_rec), size = LiveType.Small, weight = FontWeight.Bold, color = LiveLook.OnImage)
     }
 }
 
 @Composable
 internal fun ProgressLine(fraction: Float, color: Color, modifier: Modifier) {
-    Box(modifier.height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.18f))) {
+    Box(modifier.height(4.dp).clip(RoundedCornerShape(2.dp)).background(LiveLook.Tint.copy(alpha = 0.18f))) {
         Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(color))
     }
 }
@@ -224,14 +226,14 @@ internal fun RecordingNowCard(
         RecTag()
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            LiveText(rec.title + (rec.episode?.let { " · $it" } ?: ""), size = 16.sp, weight = FontWeight.Bold, marquee = watchFocused || stopFocused)
+            LiveText(rec.title + (rec.episode?.let { " · $it" } ?: ""), size = LiveType.Title, weight = FontWeight.Bold, marquee = watchFocused || stopFocused)
             val status = when {
-                rec.durationSec <= 0 -> stringResource(R.string.iptv_recui_starting) + (rec.problem?.let { " ($it)" } ?: "")
-                else -> stringResource(R.string.iptv_recui_recorded_length, durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec)) + (rec.problem?.let { " · $it" } ?: "")
+                rec.durationSec <= 0 -> stringResource(R.string.iptv_recui_starting) + (rec.problem?.let { " (${knownText(it)})" } ?: "")
+                else -> stringResource(R.string.iptv_recui_recorded_length, durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec)) + (rec.problem?.let { " · " + knownText(it) } ?: "")
             }
             LiveText(
                 listOf(rec.channelName, time.format(Date(from)) + " – " + time.format(Date(to)), status).joinToString(" · "),
-                size = 13.sp,
+                size = LiveType.Body,
                 color = colors.TextSecondary
             )
         }
@@ -282,7 +284,7 @@ internal fun PillButton(
             .padding(horizontal = 22.dp),
         contentAlignment = Alignment.Center
     ) {
-        LiveText(label, size = 16.sp, weight = FontWeight.SemiBold, color = fg)
+        LiveText(label, size = LiveType.Title, weight = FontWeight.SemiBold, color = fg)
     }
 }
 

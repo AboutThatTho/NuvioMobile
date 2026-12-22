@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.livetv.ui.LiveType
 import android.content.Context
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -17,7 +18,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.MenuItem
@@ -65,11 +65,12 @@ object OnDemandPlay {
         val name = OnDemandDatabase.displayTitle(item.name)
         val resolved = if (item.kind == VodKind.MOVIE) {
             repo.movieUrl(item)?.let { Resolved(it, name, item.icon) }
+                ?.also { OnDemandStreams.noteCopy(it.url, PlaylistDownloadPick(uid)) }
         } else {
             val info = repo.info(item) ?: return null
-            val ep = info.episodes.firstOrNull { it.season == season && it.episode == episode }
-                ?: if (season == null && episode == null) info.episodes.firstOrNull() else null
-            ep?.let { Resolved(it.url, "$name · S${it.season}E${it.episode}", ep.image ?: item.icon) }
+            val ep = if (season != null && episode != null) VodTitleKeys.episodeOf(item, info.episodes, season, episode)
+                else if (season == null && episode == null) info.episodes.firstOrNull() else null
+            ep?.also { OnDemandStreams.noteCopy(it.url, PlaylistDownloadPick(uid, it.season, it.episode, it.id)) }?.let { Resolved(it.url, "$name · S${it.season}E${it.episode}", ep.image ?: item.icon) }
         }
         // Fork: the player can't tell this is the provider's; with "Live TV outside the VPN" on it plays direct.
         resolved?.let { com.nuvio.vpn.android.VpnIptvBypass.register(it.url) }
@@ -89,8 +90,8 @@ fun OnDemandVersionPicker(
 ) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 560.dp) {
-        LiveText(stringResource(R.string.iptv_on_demand_choose_version), size = 20.sp, weight = FontWeight.Bold)
-        LiveText(stringResource(R.string.iptv_on_demand_choose_version_hint), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText(stringResource(R.string.iptv_on_demand_choose_version), size = LiveType.Large, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_on_demand_choose_version_hint), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))
         LazyColumn(modifier = Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items(versions, key = { it.item.uid }) { v ->

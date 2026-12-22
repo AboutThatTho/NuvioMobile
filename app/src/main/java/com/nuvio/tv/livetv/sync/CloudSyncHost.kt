@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sync
 
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -17,7 +18,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.MenuItem
@@ -54,12 +54,12 @@ fun CloudSyncHost() {
 
     when (prompt) {
         CloudPrompt.BackUp -> LiveDialog(onDismiss = { sync.answerBackUp(false) }, width = 520.dp) {
-            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = 13.sp, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_keep_question), size = 22.sp, weight = FontWeight.Bold, maxLines = 3)
+            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
+            LiveText(stringResource(R.string.iptv_setup_sync_keep_question), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3)
             Spacer(Modifier.height(6.dp))
             LiveText(
                 stringResource(R.string.iptv_setup_sync_keep_body),
-                color = NuvioTheme.colors.TextSecondary, size = 14.sp, maxLines = 6
+                color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6
             )
             Spacer(Modifier.height(14.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -68,12 +68,12 @@ fun CloudSyncHost() {
             }
         }
         CloudPrompt.Choose -> LiveDialog(onDismiss = { sync.answerChoose(CloudChoice.Later) }, width = 520.dp) {
-            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = 13.sp, weight = FontWeight.SemiBold)
-            LiveText(stringResource(R.string.iptv_setup_sync_saved_title), size = 22.sp, weight = FontWeight.Bold, maxLines = 3)
+            LiveText(stringResource(R.string.iptv_setup_sync_heading), color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold)
+            LiveText(stringResource(R.string.iptv_setup_sync_saved_title), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 3)
             Spacer(Modifier.height(6.dp))
             LiveText(
                 stringResource(R.string.iptv_setup_sync_saved_body),
-                color = NuvioTheme.colors.TextSecondary, size = 14.sp, maxLines = 6
+                color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6
             )
             Spacer(Modifier.height(14.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

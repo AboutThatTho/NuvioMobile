@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.multiview
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
+import android.content.Context
 import com.nuvio.tv.livetv.record.LiveTvNotice
 
 /**
@@ -24,13 +27,14 @@ object MultiviewQueue {
     @Synchronized
     fun take(): List<String> = keys.toList().also { keys.clear() }
 
-    fun addAndAnnounce(key: String) {
+    fun addAndAnnounce(context: Context, key: String) {
+        val c = context.withAppLocale()
         val before = synchronized(this) { key in keys }
         val count = add(key)
         LiveTvNotice.show(when {
-            count < 0 -> "Multiview already has $MAX channels. Open Multiview to change them."
-            before -> "Already in Multiview ($count of $MAX)."
-            else -> "Added to Multiview ($count of $MAX). Open Multiview from the guide's top row."
+            count < 0 -> c.getString(R.string.iptv_multiview_queue_full, MAX)
+            before -> c.getString(R.string.iptv_multiview_queue_already, count, MAX)
+            else -> c.getString(R.string.iptv_multiview_queue_added, count, MAX)
         })
     }
 }

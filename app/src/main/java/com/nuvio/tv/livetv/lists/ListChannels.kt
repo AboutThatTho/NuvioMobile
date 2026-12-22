@@ -544,7 +544,7 @@ internal object ListChannels {
         // Everything seen: the show starts over from its first episode not played on this channel.
         val pick = fresh.firstOrNull() ?: episodes.firstOrNull { it.id !in played } ?: episodes.first()
         val minutes = (runtimeOrTmdb(pick.runtime ?: parseRuntimeMinutes(meta.runtime), item.id, "series") ?: DEFAULT_EPISODE_MIN).coerceIn(5, 240)
-        val label = "S${pick.season}E${pick.episode}"
+        val label = "S${pick.season}E${pick.episode}" // theme-check: ok (an episode number)
         return ListSlot(
             itemId = item.id, itemType = item.type, videoId = pick.id, season = pick.season, episode = pick.episode,
             title = "${meta.name.ifBlank { item.name }} · $label ${pick.title}".trim(),

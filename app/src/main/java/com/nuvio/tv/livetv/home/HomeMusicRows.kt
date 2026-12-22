@@ -100,7 +100,7 @@ private fun loadMusicCards(context: Context, source: String): List<SavedCard> {
     return when (source) {
         MusicHomeFeed.PLAYLISTS -> playlistCards(context)
         MusicHomeFeed.YT_MIXES -> ytMixCards(context)
-        MusicHomeFeed.DAILY_MIXES -> mixCards(MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
+        MusicHomeFeed.DAILY_MIXES -> mixCards(context, MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
         else -> songCards(source, songsFor(context, source))
     }
 }
@@ -147,13 +147,13 @@ private fun songCards(source: String, songs: List<Song>): List<SavedCard> {
 }
 
 /** A card per Daily Mix; OK plays the mix from its first song. */
-private fun mixCards(mixes: List<MusicCuratedMix>): List<SavedCard> =
+private fun mixCards(context: Context, mixes: List<MusicCuratedMix>): List<SavedCard> =
     mixes.filter { it.tracks.isNotEmpty() }.take(ROW_LIMIT).map { mix ->
         val key = "mix/${mix.id}"
         queues[key] = mix.tracks to 0
         squareCard(
             SavedHomeIds.musicQueue(key),
-            mix.name,
+            com.nuvio.tv.core.util.KnownText.of(context, mix.name),
             mix.tracks.firstNotNullOfOrNull { art(it) },
             mix.artists.take(3).joinToString(", ").ifBlank { null }
         )

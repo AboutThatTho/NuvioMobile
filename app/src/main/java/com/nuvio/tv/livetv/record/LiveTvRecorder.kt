@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.record
 import android.content.Context
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.core.util.withAppLocale
 import android.util.Log
 import com.nuvio.tv.livetv.data.BackgroundWork
@@ -219,9 +220,9 @@ class LiveTvRecorder @Inject constructor(
         val storage = currentStorage()
         if (storage.id != settings.recordingStorage) {
             LiveTvNotice.show(
-                if (settings.recordingStorage == NetworkFolderStore.STORAGE_ID) "The network folder isn't set up, so \"$title\" is saved to this device"
-                else if (DriveFolders.isFolderId(settings.recordingStorage) && !DriveFolders.hasAccess(context)) "The app no longer has access to the folder for recordings, so \"$title\" is saved to this device"
-                else "The drive for recordings isn't plugged in, so \"$title\" is saved to this device"
+                if (settings.recordingStorage == NetworkFolderStore.STORAGE_ID) text(R.string.iptv_recorder_here_no_network, title)
+                else if (DriveFolders.isFolderId(settings.recordingStorage) && !DriveFolders.hasAccess(context)) text(R.string.iptv_recorder_here_no_access, title)
+                else text(R.string.iptv_recorder_here_no_drive, title)
             )
         }
         // Several channels can start in the same millisecond. Keep numeric IDs and also avoid
@@ -292,7 +293,7 @@ class LiveTvRecorder @Inject constructor(
         // end as a failed recording, not an error thrown into the scheduler (that closes the app).
         val prepared = preparedStorage ?: try { prepareStorage(title) } catch (e: Exception) {
             val problem = e.message ?: "The recording folder could not be created"
-            LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, problem))
+            LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, KnownText.of(context, problem)))
             val failedAt = System.currentTimeMillis()
             val failed = LiveTvRecording(
                 id = "rec$failedAt", channelKey = com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(channel.key), channelName = channel.name, channelLogo = channel.logo,
@@ -372,7 +373,7 @@ class LiveTvRecorder @Inject constructor(
                 if (space != null && space.first < NETWORK_LOW) LiveTvNotice.show(text(R.string.iptv_recorder_network_nearly_full, RecordingStorage.sizeLabel(space.first), title))
             }
             .onFailure { e ->
-                LiveTvNotice.show(text(R.string.iptv_recorder_network_unreachable, SmbFolder.describe(e, folder.config), title))
+                LiveTvNotice.show(text(R.string.iptv_recorder_network_unreachable, KnownText.of(context, SmbFolder.describe(e, folder.config)), title))
             }
     }
 
@@ -443,7 +444,7 @@ class LiveTvRecorder @Inject constructor(
                 // A copy that was under way finishes first.
                 delay(2_000)
                 if (!recordingFiles.deleteRemote(r.id, remoteFiles)) LiveTvNotice.show(
-                    "\"${r.title}\" was deleted here, but the network folder couldn't be reached to delete it there. Delete its folder (${r.id}) on the network folder yourself"
+                    text(R.string.iptv_recorder_deleted_here_only, r.title, r.id)
                 )
             }
         } }
@@ -519,8 +520,8 @@ class LiveTvRecorder @Inject constructor(
         if (old.isEmpty()) return
         old.forEach { delete(it.id) }
         LiveTvNotice.show(
-            if (old.size == 1) "Deleted \"${old.first().title}\": it was older than $days days"
-            else "Deleted ${old.size} recordings older than $days days"
+            if (old.size == 1) text(R.string.iptv_recorder_deleted_old_one, old.first().title, days)
+            else text(R.string.iptv_recorder_deleted_old_many, old.size, days)
         )
     }
 
@@ -738,10 +739,10 @@ class LiveTvRecorder @Inject constructor(
                 val folder = NetworkFolderStore.folder(context)
                 val space = runCatching { folder?.space() }
                 val problem = when {
-                    folder == null -> "No network folder is set up"
-                    space.isFailure -> "Couldn't reach the network folder (${SmbFolder.describe(space.exceptionOrNull()!!, folder.config)}). Nothing was moved"
+                    folder == null -> text(R.string.iptv_recorder_no_network_folder)
+                    space.isFailure -> text(R.string.iptv_recorder_move_unreachable, KnownText.of(context, SmbFolder.describe(space.exceptionOrNull()!!, folder.config)))
                     else -> space.getOrNull()?.let { (free, _) ->
-                        if (total + MOVE_MARGIN > free) "Not enough room on the network folder: needs ${RecordingStorage.sizeLabel(total)}, has ${RecordingStorage.sizeLabel(free)} free" else null
+                        if (total + MOVE_MARGIN > free) text(R.string.iptv_recorder_move_no_room, RecordingStorage.sizeLabel(total), RecordingStorage.sizeLabel(free)) else null
                     }
                 }
                 space.getOrNull()?.let { NetworkFolderStore.rememberSpace(context, it) }
@@ -761,10 +762,10 @@ class LiveTvRecorder @Inject constructor(
                         }
                     }.getOrElse {
                         if (it is MoveStopped) { stopped = true; return@getOrElse false }
-                        failure = it.message ?: "something went wrong"; false
+                        failure = it.message ?: text(R.string.iptv_recorder_something_wrong); false
                     }
                     if (stopped) break
-                    if (!ok) { if (failure == null) failure = "\"${rec.title}\" couldn't be moved"; break }
+                    if (!ok) { if (failure == null) failure = text(R.string.iptv_recorder_move_failed_one, rec.title); break }
                     moved++
                     done += dirSize(File(_recordings.value.firstOrNull { it.id == rec.id }?.dir ?: rec.dir))
                 }
@@ -775,12 +776,12 @@ class LiveTvRecorder @Inject constructor(
             }
             LiveTvNotice.show(
                 when {
-                    stopped && moved == 0 -> "Stopped moving. Nothing was moved."
-                    stopped -> "Stopped moving. Moved $moved of ${list.size} to ${target.label}; the rest are where they were."
-                    failure != null && moved == 0 -> "Couldn't move: $failure. Nothing was lost."
-                    failure != null -> "Moved $moved of ${list.size} to ${target.label}. Stopped: $failure"
-                    moved == 1 -> "Moved \"${list.first().title}\" to ${target.label}"
-                    else -> "Moved $moved recordings to ${target.label}"
+                    stopped && moved == 0 -> text(R.string.iptv_recorder_move_stopped_none)
+                    stopped -> text(R.string.iptv_recorder_move_stopped, moved, list.size, target.label)
+                    failure != null && moved == 0 -> text(R.string.iptv_recorder_move_failed, failure.orEmpty())
+                    failure != null -> text(R.string.iptv_recorder_move_partly, moved, list.size, target.label, failure.orEmpty())
+                    moved == 1 -> text(R.string.iptv_recorder_moved_one, list.first().title, target.label)
+                    else -> text(R.string.iptv_recorder_moved_many, moved, target.label)
                 }
             )
         }

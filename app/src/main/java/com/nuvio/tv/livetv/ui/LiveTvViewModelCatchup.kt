@@ -129,7 +129,7 @@ internal fun LiveTvViewModel.warnZoneUnknown(sourceId: String?, url: String) {
     viewModelScope.launch {
         val name = prefs.currentPlaylists().firstOrNull { it.id == sourceId }?.name ?: return@launch
         com.nuvio.tv.livetv.record.LiveTvNotice.show(
-            "\"$name\" didn't say its time zone, so replays may start at the wrong time. Pick it under Catch-up time zone in the playlist's menu in Settings"
+            repository.text(R.string.iptv_gt_no_time_zone, name)
         )
     }
 }

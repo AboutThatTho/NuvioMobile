@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -46,8 +48,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.ui.LiveText
@@ -80,7 +81,7 @@ private sealed interface PanelSpot {
 internal fun ManageVodGroupsPanel(
     groups: List<VodGroupEntry>,
     /** Default Sort Order's name, shown on groups that follow it. */
-    defaultSortLabel: String = VodSort.DEFAULT.label,
+    defaultSortLabel: String,
     /** Tidy View's parts and what's hidden there; null while Tidy View is off (no Tidy View part). */
     tidy: OnDemandViewModel.TidySettings? = null,
     /** Done: groups, and (with [tidy]) Tidy View's parts switched off and hidden genres / directors. */
@@ -174,7 +175,7 @@ internal fun ManageVodGroupsPanel(
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(16.dp))
                     .background(colors.BackgroundElevated)
-                    .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+                    .border(1.dp, LiveLook.Tint.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
                     .padding(20.dp)
                     .focusRequester(keys)
                     .focusable()
@@ -233,11 +234,11 @@ internal fun ManageVodGroupsPanel(
                         }
                     }
             ) {
-                LiveText(stringResource(R.string.iptv_od_manage_groups), size = 22.sp, weight = FontWeight.Bold, color = colors.TextPrimary)
+                LiveText(stringResource(R.string.iptv_od_manage_groups), size = LiveType.Large, weight = FontWeight.Bold, color = colors.TextPrimary)
                 Spacer(Modifier.height(6.dp))
                 LiveText(
                     stringResource(R.string.iptv_od_manage_hint),
-                    size = 13.sp, color = colors.TextSecondary
+                    size = LiveType.Body, color = colors.TextSecondary
                 )
                 Spacer(Modifier.height(14.dp))
                 LazyColumn(state = listState, modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -249,19 +250,19 @@ internal fun ManageVodGroupsPanel(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(if (on) Color.White.copy(alpha = 0.06f) else Color.Transparent)
+                                    .background(if (on) LiveLook.Tint.copy(alpha = 0.06f) else Color.Transparent)
                                     .clickable { press(PanelSpot.Part(i)) }
                                     .padding(horizontal = 8.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 ToggleSwitch(on = p.on, focused = on, onClick = { press(PanelSpot.Part(i)) })
                                 Spacer(Modifier.width(12.dp))
-                                LiveText(p.label, size = 15.sp, maxLines = 1, color = if (p.on) colors.TextPrimary else colors.TextSecondary)
+                                LiveText(p.label, size = LiveType.Title, maxLines = 1, color = if (p.on) colors.TextPrimary else colors.TextSecondary)
                             }
                         }
                         item(key = "tidy_hidden_title") { SectionTitle(stringResource(R.string.iptv_od_tidy_hidden)) }
                         if (hidden.isEmpty()) item(key = "tidy_hidden_none") {
-                            LiveText(stringResource(R.string.iptv_od_tidy_hidden_none), size = 13.sp, color = colors.TextTertiary,
+                            LiveText(stringResource(R.string.iptv_od_tidy_hidden_none), size = LiveType.Body, color = colors.TextTertiary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
                         }
                         itemsIndexed(hidden, key = { _, h -> "hidden_" + h.id }) { i, h ->
@@ -270,13 +271,13 @@ internal fun ManageVodGroupsPanel(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(if (on) Color.White.copy(alpha = 0.06f) else Color.Transparent)
+                                    .background(if (on) LiveLook.Tint.copy(alpha = 0.06f) else Color.Transparent)
                                     .padding(horizontal = 8.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    LiveText(h.name, size = 15.sp, maxLines = 1, color = colors.TextPrimary)
-                                    LiveText(stringResource(if (h.director) R.string.iptv_od_directors else R.string.iptv_od_genres), size = 11.sp, color = colors.TextTertiary)
+                                    LiveText(h.name, size = LiveType.Title, maxLines = 1, color = colors.TextPrimary)
+                                    LiveText(stringResource(if (h.director) R.string.iptv_od_directors else R.string.iptv_od_genres), size = LiveType.Small, color = colors.TextTertiary)
                                 }
                                 SortChip(label = stringResource(R.string.iptv_od_unhide), custom = false, focused = on, onClick = { press(PanelSpot.Hidden(i)) })
                             }
@@ -290,7 +291,7 @@ internal fun ManageVodGroupsPanel(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (onLine) Color.White.copy(alpha = 0.06f) else Color.Transparent)
+                                .background(if (onLine) LiveLook.Tint.copy(alpha = 0.06f) else Color.Transparent)
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -301,8 +302,8 @@ internal fun ManageVodGroupsPanel(
                             )
                             Spacer(Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                LiveText(g.displayName, size = 15.sp, maxLines = 1, color = if (g.visible) colors.TextPrimary else colors.TextSecondary)
-                                LiveText(stringResource(if (g.kind == VodKind.SERIES) R.string.iptv_od_series else R.string.iptv_od_movies), size = 11.sp, color = colors.TextTertiary)
+                                LiveText(g.displayName, size = LiveType.Title, maxLines = 1, color = if (g.visible) colors.TextPrimary else colors.TextSecondary)
+                                LiveText(stringResource(if (g.kind == VodKind.SERIES) R.string.iptv_od_series else R.string.iptv_od_movies), size = LiveType.Small, color = colors.TextTertiary)
                             }
                             SortChip(
                                 label = sortLabel(g.sort) ?: stringResource(R.string.iptv_od_default),
@@ -397,7 +398,7 @@ internal fun ManageVodGroupsPanel(
 @Composable
 private fun SectionTitle(text: String) {
     LiveText(
-        text.uppercase(), size = 12.sp, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextSecondary,
+        text.uppercase(), size = LiveType.Small, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextSecondary,
         modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 2.dp)
     )
 }
@@ -411,12 +412,12 @@ private fun ToggleSwitch(on: Boolean, focused: Boolean, onClick: () -> Unit) {
             .height(24.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .background(if (on) colors.Secondary else Color.White.copy(alpha = 0.18f))
+            .background(if (on) colors.Secondary else LiveLook.Tint.copy(alpha = 0.18f))
             .border(if (focused) 2.dp else 0.dp, if (focused) colors.FocusRing else Color.Transparent, RoundedCornerShape(12.dp))
             .padding(3.dp),
         contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart
     ) {
-        Box(Modifier.size(18.dp).clip(CircleShape).background(Color.White))
+        Box(Modifier.size(18.dp).clip(CircleShape).background(LiveLook.OnImage))
     }
 }
 
@@ -428,7 +429,7 @@ private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, fo
             .size(34.dp)
             .clip(RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, onClick = onClick)
-            .background(if (focused) colors.FocusBackground else Color.White.copy(alpha = 0.08f))
+            .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp)),
         contentAlignment = Alignment.Center
     ) {
@@ -453,13 +454,13 @@ private fun PanelButton(label: String, primary: Boolean, focused: Boolean, onCli
                 when {
                     primary -> colors.Secondary
                     focused -> colors.FocusBackground
-                    else -> Color.White.copy(alpha = 0.06f)
+                    else -> LiveLook.Tint.copy(alpha = 0.06f)
                 }
             )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(if (primary) 0.dp else 1.dp, Color.White.copy(alpha = 0.15f)), shape),
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(if (primary) 0.dp else 1.dp, LiveLook.Tint.copy(alpha = 0.15f)), shape),
         contentAlignment = Alignment.Center
     ) {
-        LiveText(label, size = 15.sp, weight = FontWeight.SemiBold, color = if (primary) colors.OnSecondary else colors.TextPrimary)
+        LiveText(label, size = LiveType.Title, weight = FontWeight.SemiBold, color = if (primary) colors.OnSecondary else colors.TextPrimary)
     }
 }
 
@@ -476,7 +477,7 @@ private fun SortChip(label: String, custom: Boolean, focused: Boolean, onClick: 
                 when {
                     custom -> colors.Secondary
                     focused -> colors.FocusBackground
-                    else -> Color.White.copy(alpha = 0.08f)
+                    else -> LiveLook.Tint.copy(alpha = 0.08f)
                 }
             )
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp))
@@ -484,7 +485,7 @@ private fun SortChip(label: String, custom: Boolean, focused: Boolean, onClick: 
         contentAlignment = Alignment.Center
     ) {
         LiveText(
-            label, size = 12.sp, weight = FontWeight.SemiBold, maxLines = 1,
+            label, size = LiveType.Small, weight = FontWeight.SemiBold, maxLines = 1,
             color = when {
                 custom -> colors.OnSecondary
                 focused -> colors.TextPrimary

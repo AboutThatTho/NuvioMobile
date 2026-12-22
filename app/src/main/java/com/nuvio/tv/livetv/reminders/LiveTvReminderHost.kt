@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.reminders
 
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +20,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
@@ -101,12 +101,12 @@ fun LiveTvReminderHost(navController: NavController) {
         val now = System.currentTimeMillis()
         LiveText(
             if (now < r.startMs) stringResource(R.string.iptv_reminder_starting_in_a_minute) else stringResource(R.string.iptv_reminder_starting_now),
-            color = NuvioTheme.colors.Secondary, size = 13.sp, weight = FontWeight.SemiBold
+            color = NuvioTheme.colors.Secondary, size = LiveType.Body, weight = FontWeight.SemiBold
         )
-        LiveText(r.title, size = 22.sp, weight = FontWeight.Bold, maxLines = 2)
+        LiveText(r.title, size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2)
         LiveText(
             "${com.nuvio.tv.livetv.ui.formatClock(r.startMs, com.nuvio.tv.livetv.ui.LiveClock.use24h)} · ${r.channelName}",
-            color = NuvioTheme.colors.TextSecondary, size = 14.sp
+            color = NuvioTheme.colors.TextSecondary, size = LiveType.Body
         )
         Spacer(Modifier.height(14.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

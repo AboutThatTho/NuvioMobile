@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 
@@ -30,3 +33,8 @@ internal fun prepareGuidePrograms(ch: LiveChannel, list: List<EpgProgram>, nowMs
     while (cursor + HOUR_BLOCK_MS <= to) { extra += EpgProgram(cursor, cursor + HOUR_BLOCK_MS, NO_GUIDE_TITLE); cursor += HOUR_BLOCK_MS }
     return if (extra.isEmpty()) list else (list + extra).sortedBy { it.startMs }
 }
+
+/** The title of the filler entries above, in the app's language; any other title as it is. */
+@Composable
+internal fun guideTitle(title: String): String =
+    if (title == NO_GUIDE_TITLE) stringResource(R.string.iptv_guide_no_program_guide) else title

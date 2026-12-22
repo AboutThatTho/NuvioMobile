@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -40,7 +41,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.map
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
@@ -94,7 +94,7 @@ internal fun ScheduledByDay(
             item(key = "day:$dayStart") {
                 LiveText(
                     dayHeading(androidx.compose.ui.platform.LocalContext.current, dayStart),
-                    size = 15.sp,
+                    size = LiveType.Title,
                     weight = FontWeight.Bold,
                     color = NuvioTheme.colors.TextSecondary,
                     modifier = Modifier.padding(top = if (d == 0) 0.dp else 14.dp, bottom = 2.dp)
@@ -165,16 +165,16 @@ private fun ScheduleRow(
         PosterThumb(poster, s.channel.logo, "", Modifier.width(44.dp).aspectRatio(2f / 3f))
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            LiveText(s.title + (s.episode?.let { "  ·  $it" } ?: ""), size = 16.sp, weight = FontWeight.SemiBold, marquee = focused)
-            LiveText("$times · $channel", size = 13.sp, color = colors.TextSecondary)
-            note?.let { LiveText(it, size = 12.sp, color = colors.TextTertiary) }
+            LiveText(s.title + (s.episode?.let { "  ·  $it" } ?: ""), size = LiveType.Title, weight = FontWeight.SemiBold, marquee = focused)
+            LiveText("$times · $channel", size = LiveType.Body, color = colors.TextSecondary)
+            note?.let { LiveText(it, size = LiveType.Small, color = colors.TextTertiary) }
         }
         if (ruleBadge != null) {
             Spacer(Modifier.width(12.dp))
             Box(
                 Modifier.clip(RoundedCornerShape(50)).background(colors.Secondary.copy(alpha = 0.16f))
                     .padding(horizontal = 10.dp, vertical = 3.dp)
-            ) { LiveText(ruleBadge, size = 12.sp, weight = FontWeight.SemiBold, color = colors.TextSecondary) }
+            ) { LiveText(ruleBadge, size = LiveType.Small, weight = FontWeight.SemiBold, color = colors.TextSecondary) }
         }
     }
 }

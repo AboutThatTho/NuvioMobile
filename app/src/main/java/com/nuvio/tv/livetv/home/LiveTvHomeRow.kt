@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.home
 
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -44,7 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -53,7 +54,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.ui.ChannelLogo
@@ -174,14 +174,14 @@ fun LiveTvHomeHint(modifier: Modifier = Modifier) {
                 // A phone has no Up key: a tap on the hint opens the row.
                 .mobileTap(onClick = { LiveTvHomeReveal.revealFromBelow() })
                 .clip(shape)
-                .background(Color.White.copy(alpha = 0.10f))
-                .border(1.dp, Color.White.copy(alpha = 0.18f), shape)
+                .background(LiveLook.Tint.copy(alpha = 0.10f))
+                .border(1.dp, LiveLook.Tint.copy(alpha = 0.18f), shape)
                 .padding(start = 8.dp, end = 9.dp, top = 3.dp, bottom = 3.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(Modifier.size(7.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(0xFFE24B4A)))
+            Box(Modifier.size(7.dp).clip(androidx.compose.foundation.shape.CircleShape).background(NuvioTheme.colors.Error))
             Spacer(Modifier.width(6.dp))
-            LiveText(stringResource(R.string.iptv_home_row_live_tv), size = 12.sp, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary)
+            LiveText(stringResource(R.string.iptv_home_row_live_tv), size = LiveType.Small, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary)
             Spacer(Modifier.width(4.dp))
             androidx.tv.material3.Icon(
                 androidx.compose.material.icons.Icons.Default.KeyboardArrowUp, contentDescription = null,
@@ -410,7 +410,7 @@ private fun LiveTvHomeRowContent(
                 if (titleStyle != null) {
                     androidx.tv.material3.Text(text = title, style = titleStyle, color = NuvioTheme.colors.TextPrimary)
                 } else {
-                    LiveText(title, size = 16.sp, weight = FontWeight.SemiBold)
+                    LiveText(title, size = LiveType.Title, weight = FontWeight.SemiBold)
                 }
             }
             HomeRowScroll(startPadding) {
@@ -495,7 +495,7 @@ private fun HomeCard(
             // takes over when a card is highlighted.
             .border(
                 if (focused) 2.dp else 1.dp,
-                if (focused) colors.border else Color.White.copy(alpha = 0.22f),
+                if (focused) colors.border else LiveLook.Tint.copy(alpha = 0.22f),
                 shape
             )
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
@@ -525,11 +525,11 @@ private fun HomeCard(
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (playing) {
-                    LiveText("● ", color = NuvioTheme.colors.Error, size = 10.sp)
+                    LiveText("● ", color = NuvioTheme.colors.Error, size = LiveType.Tiny)
                 }
                 LiveText(
                     p?.title ?: entry.channel.name,
-                    color = colors.text, size = 13.sp, weight = FontWeight.SemiBold, marquee = focused
+                    color = colors.text, size = LiveType.Body, weight = FontWeight.SemiBold, marquee = focused
                 )
             }
             if (!compact) {
@@ -537,7 +537,7 @@ private fun HomeCard(
                     Spacer(Modifier.height(4.dp))
                     Box(
                         modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp))
-                            .background(Color.White.copy(alpha = 0.18f))
+                            .background(LiveLook.Tint.copy(alpha = 0.18f))
                     ) {
                         Box(
                             modifier = Modifier.fillMaxWidth(p.progress(now)).height(3.dp)
@@ -552,7 +552,7 @@ private fun HomeCard(
                     listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(it.stopMs, now) })
                         .joinToString(" · ")
                 }
-                LiveText(sub, color = if (focused) colors.text else NuvioTheme.colors.TextSecondary, size = 10.sp, marquee = focused)
+                LiveText(sub, color = if (focused) colors.text else NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, marquee = focused)
             }
         }
     }

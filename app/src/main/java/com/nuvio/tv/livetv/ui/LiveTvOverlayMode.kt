@@ -57,6 +57,7 @@ import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -489,16 +490,16 @@ private fun OverlayModeContent(
                     .padding(top = 24.dp, end = 24.dp)
                     .width(cardW)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.Black.copy(alpha = 0.55f))
+                    .background(LiveLook.Shade.copy(alpha = 0.55f))
                     .padding(16.dp)
             ) {
                 LiveText(about.name, size = osp(20f), weight = FontWeight.Bold, marquee = true, modifier = Modifier.fillMaxWidth())
                 aboutLine(about).takeIf { it.isNotBlank() }?.let {
                     Spacer(Modifier.height(6.dp))
-                    LiveText(it, size = osp(13f), color = Color.White.copy(alpha = 0.75f))
+                    LiveText(it, size = osp(13f), color = LiveLook.OnImage.copy(alpha = 0.75f))
                 }
                 Spacer(Modifier.height(8.dp))
-                ExpandingDescription(about.description.orEmpty(), size = osp(13f), color = Color.White.copy(alpha = 0.85f), minLines = 3, maxLines = 14)
+                ExpandingDescription(about.description.orEmpty(), size = osp(13f), color = LiveLook.OnImage.copy(alpha = 0.85f), minLines = 3, maxLines = 14)
             }
         }
         rememberShowDetails(cardChannelKey, card)?.takeIf { cardFits }?.let { p ->
@@ -508,7 +509,7 @@ private fun OverlayModeContent(
                     .padding(top = 24.dp, end = 24.dp)
                     .width(cardW)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.Black.copy(alpha = 0.55f))
+                    .background(LiveLook.Shade.copy(alpha = 0.55f))
                     .padding(16.dp)
             ) {
                 LiveText(titleMarks(p.title).title, size = osp(20f), weight = FontWeight.Bold, marquee = true, modifier = Modifier.fillMaxWidth())
@@ -682,7 +683,7 @@ private fun OverlayModeContent(
                 LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = osp(14f), maxLines = 2)
                 Spacer(Modifier.height(12.dp))
                 ReadableDescription(
-                    p.description?.takeIf { it.isNotBlank() } ?: "No description available.",
+                    p.description?.takeIf { it.isNotBlank() } ?: stringResource(R.string.iptv_gx_no_description),
                     scroll,
                     size = lineSize,
                     maxLines = 12
@@ -699,8 +700,8 @@ private fun OverlayModeContent(
 
 // ==================================================================== panels
 
-private val PanelDark = Color(0xE6141416)
-private val PanelMid = Color(0x99141416)
+private val PanelDark = NuvioPrimitives.neutral925.copy(alpha = 0.90f)
+private val PanelMid = NuvioPrimitives.neutral925.copy(alpha = 0.60f)
 
 /**
  * Keeps the highlighted row on screen the way a normal list does: the list moves one row at a
@@ -752,7 +753,7 @@ private fun PanelHeader(content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .height(orow(56f))
-            .background(Color.White.copy(alpha = 0.05f))
+            .background(LiveLook.Tint.copy(alpha = 0.05f))
             .padding(horizontal = 18.dp),
         contentAlignment = Alignment.CenterStart
     ) { content() }
@@ -787,7 +788,7 @@ private fun ChannelsPanel(
             itemsIndexed(channels, key = { _, c -> c.key }) { i, ch ->
                 val p = programs[ch.key]?.firstOrNull { now >= it.startMs && now < it.stopMs }
                 val isFocused = i == index
-                val colors = liveCellColors(focused = isFocused && focused, idle = if (isFocused) Color.White.copy(alpha = 0.08f) else Color.Transparent)
+                val colors = liveCellColors(focused = isFocused && focused, idle = if (isFocused) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent)
                 val accent = NuvioTheme.colors.Secondary
                 val shape = RoundedCornerShape(8.dp)
                 Row(
@@ -821,7 +822,7 @@ private fun ChannelsPanel(
                             if (ch.key in favorites) LiveText("  ★", color = NuvioTheme.colors.Rating, size = osp(12f))
                         }
                         LiveText(
-                            p?.title?.let { titleMarks(it).title } ?: "No program information",
+                            p?.title?.let { titleMarks(it).title } ?: stringResource(R.string.iptv_gx_no_program_info),
                             color = when {
                                 p == null -> NuvioTheme.colors.TextTertiary
                                 else -> accent
@@ -1041,7 +1042,7 @@ private fun SchedulePanel(
                         val isFocused = i == index
                         val colors = liveCellColors(
                             focused = isFocused && focused,
-                            idle = if (isFocused) Color.White.copy(alpha = 0.08f) else Color.Transparent,
+                            idle = if (isFocused) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent,
                             idleText = if (past) NuvioTheme.colors.TextTertiary else NuvioTheme.colors.TextPrimary
                         )
                         val shape = RoundedCornerShape(8.dp)
@@ -1094,7 +1095,7 @@ private fun DatesPanel(days: List<Long>, index: Int, focused: Boolean, today: Lo
         LazyColumn(state = state, modifier = Modifier.fillMaxSize()) {
             itemsIndexed(days) { i, day ->
                 val isSelected = i == index
-                val colors = liveCellColors(focused = isSelected && focused, idle = if (isSelected) Color.White.copy(alpha = 0.10f) else Color.Transparent)
+                val colors = liveCellColors(focused = isSelected && focused, idle = if (isSelected) LiveLook.Tint.copy(alpha = 0.10f) else Color.Transparent)
                 val shape = RoundedCornerShape(8.dp)
                 Box(
                     modifier = Modifier
@@ -1361,7 +1362,7 @@ private fun FlyoutRow(
     val p = programs[ch.key]?.firstOrNull { now >= it.startMs && now < it.stopMs }
         ?: viewModel.currentProgram(ch.key)
     val guide = gameGuide?.invoke(ch, p)
-    val colors = liveCellColors(focused = isFocused, idle = if (ch.key == playingKey) Color.White.copy(alpha = 0.08f) else Color.Transparent)
+    val colors = liveCellColors(focused = isFocused, idle = if (ch.key == playingKey) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent)
     val accent = NuvioTheme.colors.Secondary
     val dim = NuvioTheme.colors.TextSecondary
     val shape = RoundedCornerShape(8.dp)
@@ -1395,7 +1396,7 @@ private fun FlyoutRow(
             LiveText(
                 listOfNotNull(
                     from.takeIf { it.isNotBlank() }, ch.group.takeIf { it.isNotBlank() },
-                    if (ch.key == playingKey) "Watching" else null,
+                    if (ch.key == playingKey) stringResource(R.string.iptv_player_watching) else null,
                     if (sameChannel) androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_same_channel) else null
                 ).joinToString(" · "),
                 color = dim, size = osp(12f), maxLines = 1,
@@ -1415,7 +1416,7 @@ private fun FlyoutRow(
                     )
                 }
             } else LiveText(
-                p?.title?.let { titleMarks(it).title } ?: "No program information",
+                p?.title?.let { titleMarks(it).title } ?: stringResource(R.string.iptv_gx_no_program_info),
                 color = if (p == null) NuvioTheme.colors.TextTertiary else accent,
                 size = osp(13f),
                 marquee = isFocused && resting

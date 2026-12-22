@@ -286,15 +286,17 @@ private fun DayCell(
                 if (recording) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).background(LIVE_RED))
                 if (reminder) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).border(1.5.dp, CalendarLook.Reminder, RoundedCornerShape(50)))
             }
-            if (entries.isNotEmpty()) ArtStack(entries, Modifier.align(Alignment.BottomStart))
+            // A sideways phone's cells are as short as the pictures: one, beside the number instead of over it.
+            val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+            if (entries.isNotEmpty()) ArtStack(entries, if (phone) Modifier.align(Alignment.CenterStart).padding(start = 23.dp) else Modifier.align(Alignment.BottomStart), if (phone) 1 else 3)
         }
     }
 }
 
-/** Up to three small pictures of a day's releases stacked side by side (a game: its two colours), then "+2". */
+/** Up to three ([most]) small pictures of a day's releases stacked side by side (a game: its two colours), then "+2". */
 @Composable
-private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier) {
-    val shown = entries.take(3)
+private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier, most: Int = 3) {
+    val shown = entries.take(most)
     val more = entries.size - shown.size
     val shape = RoundedCornerShape(3.dp)
     val outline = NuvioTheme.colors.Background
@@ -318,7 +320,7 @@ private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier
                 }
             }
         }
-        if (more > 0) LiveText("+$more", size = CalendarType.Tiny, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 3.dp))
+        if (more > 0 && most > 1) LiveText("+$more", size = CalendarType.Tiny, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 3.dp))
     }
 }
 

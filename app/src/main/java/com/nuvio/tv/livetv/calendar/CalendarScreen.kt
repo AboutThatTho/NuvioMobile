@@ -350,7 +350,9 @@ fun CalendarScreen(
     )
 
     Box(Modifier.fillMaxSize().guideBackdrop(settings.guideBackdrop).onFocusChanged { screenFocused = it.hasFocus }) {
-        val showHero = when (tab) {
+        val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
+        val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+        val showHero = !phoneDevice && when (tab) { // A phone goes straight to the days: nothing is highlighted for a big picture to follow
             CalTab.UPCOMING, CalTab.RECENT -> !grid
             CalTab.AIRING -> true
             CalTab.FOLLOWING -> following.isNotEmpty()
@@ -358,11 +360,11 @@ fun CalendarScreen(
         }
         // Agenda: a game in the highlight makes the page glow in its team colours, as My Sports does
         // (CalendarSportsLook.kt). Shows and movies have their picture instead, on the plain background.
-        if (!grid && (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING)) CalendarGlow(hero)
+        if (!phoneDevice && !grid && (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING)) CalendarGlow(hero)
         if (showHero) HeroBackdrop(hero, use24h)
         Column(Modifier.fillMaxSize()) {
             // The tabs first, at the top as on Sports, nuTube and Library; the big picture under them.
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(com.nuvio.tv.mobile.mobileDp(24.dp, 12.dp)))
             // ---------------------------------------------------------------- where you are: tabs, view, refresh
             Row(
                 Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md), // The phone's tab row scrolls sideways; the gap leaves a focused tab room to lift
@@ -452,8 +454,8 @@ fun CalendarScreen(
                     use24h = use24h,
                     loading = (state.loading && state.entries.isEmpty()) || (tab == CalTab.AIRING && airing.loading && airing.entries.isEmpty())
                 )
-            } else {
-                Spacer(Modifier.height(24.dp))
+            } else if (tab == CalTab.FOLLOWING || tab == CalTab.HIDDEN || (!onPhone && !((view == "MONTH" && tab != CalTab.AIRING || phoneDevice) && !state.loading))) { // Month has its own heading and needs the height, as does a sideways phone
+                Spacer(Modifier.height(com.nuvio.tv.mobile.mobileDp(24.dp, 4.dp)))
                 Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), verticalAlignment = Alignment.CenterVertically) {
                     LiveText(
                         when (tab) { CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_following); CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_hidden_shows); else -> stringResource(R.string.iptv_calendar_ui_calendar) },
@@ -491,6 +493,8 @@ fun CalendarScreen(
                 val status: (CalendarEntry) -> CalendarLiveStatus = { viewModel.status(it) }
                 when (tab) {
                     CalTab.UPCOMING, CalTab.RECENT -> when {
+                        onPhone && view == "MONTH" -> CalendarPhoneMonth(filtered, use24h, now, status, onOpen = ::open, onOptions = { options = it })
+                        onPhone && view == "WEEK" -> CalendarPhoneWeek(filtered, use24h, now, status, onOpen = ::open, onOptions = { options = it })
                         view == "MONTH" -> MonthView(
                             entries = filtered, use24h = use24h, now = now, firstFocus = firstItem, reset = resetKey, restore = restoreKey,
                             status = status, onOpen = ::open, onOptions = { options = it }
@@ -517,7 +521,8 @@ fun CalendarScreen(
                             if (loadingNow || tab == CalTab.RECENT) EmptyNote(text)
                             else EmptyNote(text, action = stringResource(R.string.iptv_calendar_ui_see_what_s_airing_today), actionFocus = firstItem, onAction = { tab = CalTab.AIRING; heroKey = null })
                         }
-                        else -> DayRows(
+                        else -> if (onPhone) CalendarPhoneAgenda(pool, tab == CalTab.RECENT, use24h, now, status, onOpen = ::open, onOptions = { options = it })
+                        else DayRows(
                             entries = pool,
                             newestFirst = tab == CalTab.RECENT,
                             use24h = use24h, now = now, firstFocus = firstItem, reset = resetKey, restore = restoreKey,

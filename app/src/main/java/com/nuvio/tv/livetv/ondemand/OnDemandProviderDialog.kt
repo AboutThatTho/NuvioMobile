@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -48,7 +49,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveText
@@ -94,14 +94,14 @@ internal fun ProviderDetailDialog(
                 if (!img.isNullOrBlank()) AsyncImage(model = img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
             Column(modifier = Modifier.weight(1f)) {
-                LiveText(OnDemandDatabase.displayTitle(item.name), size = 22.sp, weight = FontWeight.Bold, maxLines = 2)
+                LiveText(OnDemandDatabase.displayTitle(item.name), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2)
                 val meta = listOfNotNull(
                     item.year?.toString() ?: info?.releaseDate?.take(4),
                     info?.genre,
                     info?.durationText,
                     item.rating?.let { "★ $it" }
                 ).joinToString("  ·  ")
-                if (meta.isNotBlank()) LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+                if (meta.isNotBlank()) LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 onFixMatch?.let { fix ->
                     Spacer(Modifier.height(8.dp))
                     DialogPill(stringResource(R.string.iptv_od_fix_match), selected = false, onClick = fix)
@@ -111,7 +111,7 @@ internal fun ProviderDetailDialog(
                     DialogPill(removeLabel, selected = false, onClick = remove)
                 }
                 Spacer(Modifier.height(8.dp))
-                LiveText(info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "", color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 6)
+                LiveText(info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "", color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 6)
                 Spacer(Modifier.height(12.dp))
                 if (item.kind == VodKind.MOVIE) {
                     val versions by produceState<List<OnDemandRepository.Version>>(initialValue = emptyList(), item.uid) {
@@ -119,7 +119,7 @@ internal fun ProviderDetailDialog(
                     }
                     if (versions.size > 1) {
                         // Several copies: pick one (best quality first).
-                        LiveText(stringResource(R.string.iptv_od_choose_version), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+                        LiveText(stringResource(R.string.iptv_od_choose_version), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                         Spacer(Modifier.height(4.dp))
                         LazyColumn(modifier = Modifier.heightIn(max = 220.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             items(versions, key = { it.item.uid }) { v ->
@@ -164,7 +164,7 @@ internal fun ProviderDetailDialog(
                             }
                         }
                     } else if (info != null) {
-                        LiveText(stringResource(R.string.iptv_od_no_episodes), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+                        LiveText(stringResource(R.string.iptv_od_no_episodes), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                     }
                 }
             }
@@ -211,6 +211,6 @@ private fun DialogPill(label: String, selected: Boolean, icon: Boolean = false, 
             Icon(Icons.Default.Search, contentDescription = null, tint = colors.text, modifier = Modifier.size(15.dp))
             Spacer(Modifier.width(6.dp))
         }
-        LiveText(label, color = colors.text, size = 14.sp, weight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+        LiveText(label, color = colors.text, size = LiveType.Body, weight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
     }
 }

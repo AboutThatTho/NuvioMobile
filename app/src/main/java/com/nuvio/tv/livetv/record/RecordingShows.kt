@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.focusGroup
 import com.nuvio.tv.R
 import androidx.compose.ui.res.pluralStringResource
@@ -209,19 +212,19 @@ internal fun RecordedFolderCard(
                     Box(
                         Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50))
                             .background(colors.Secondary).padding(horizontal = 9.dp, vertical = 2.dp)
-                    ) { LiveText("$fresh new", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+                    ) { LiveText(stringResource(R.string.iptv_recui_n_new, fresh), size = LiveType.Small, weight = FontWeight.Bold, color = colors.Background) }
                 }
                 Box(
                     Modifier.align(Alignment.BottomStart).padding(8.dp).clip(RoundedCornerShape(6.dp))
-                        .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 3.dp)
+                        .background(LiveLook.Shade.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 3.dp)
                 ) {
-                    LiveText("${show.episodes.size} episodes", size = 12.sp, weight = FontWeight.SemiBold, color = androidx.compose.ui.graphics.Color.White)
+                    LiveText(androidx.compose.ui.res.pluralStringResource(R.plurals.iptv_recui_episodes, show.episodes.size, show.episodes.size), size = LiveType.Small, weight = FontWeight.SemiBold, color = LiveLook.OnImage)
                 }
             }
         }
         LiveText(
             show.title,
-            size = 14.sp,
+            size = LiveType.Body,
             weight = FontWeight.SemiBold,
             color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f),
             marquee = focused
@@ -229,7 +232,7 @@ internal fun RecordedFolderCard(
         LiveText(
             (if (watched >= show.episodes.size) stringResource(R.string.iptv_recui_all_watched) else stringResource(R.string.iptv_recui_watched_of, watched, show.episodes.size)) +
                 " · " + shortDayLabel(androidx.compose.ui.platform.LocalContext.current, airedMs(newest)),
-            size = 12.sp,
+            size = LiveType.Small,
             color = colors.TextSecondary
         )
     }
@@ -319,13 +322,13 @@ internal fun RecordedShowPage(
             ) {
                 // Same height as the Episodes line across, so the thumbnail lines up with the first episode.
                 Box(Modifier.height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {
-                    LiveText(stringResource(R.string.iptv_recordings_breadcrumb, show.title), size = 14.sp, color = colors.TextSecondary)
+                    LiveText(stringResource(R.string.iptv_recordings_breadcrumb, show.title), size = LiveType.Body, color = colors.TextSecondary)
                 }
                 ArtThumb(
                     art[newestOf(show).id], newestOf(show).channelLogo, show.title,
                     Modifier.weight(1f, fill = false).widthIn(max = 263.dp).aspectRatio(16f / 9f)
                 )
-                LiveText(show.title, size = 28.sp, weight = FontWeight.Bold, maxLines = 2)
+                LiveText(show.title, size = LiveType.Big, weight = FontWeight.Bold, maxLines = 2)
                 PillButton(
                     stringResource(if (nextResume != null) R.string.iptv_recui_resume_ep else R.string.iptv_recui_play_ep, episodeLabel(androidx.compose.ui.platform.LocalContext.current, next)),
                     primary = true,
@@ -465,7 +468,7 @@ private fun EpisodeRow(
                 Box(
                     Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(50))
                         .background(colors.Secondary).padding(horizontal = 6.dp, vertical = 1.dp)
-                ) { LiveText("✓", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+                ) { LiveText("✓", size = LiveType.Small, weight = FontWeight.Bold, color = colors.Background) }
             }
         }
         Spacer(Modifier.width(16.dp))
@@ -473,44 +476,44 @@ private fun EpisodeRow(
             if (name != null) Row(verticalAlignment = Alignment.CenterVertically) {
                 LiveText(
                     name,
-                    size = 17.sp,
+                    size = LiveType.Title,
                     weight = FontWeight.SemiBold,
                     color = if (state.watched) colors.TextSecondary else colors.TextPrimary,
                     marquee = focused,
                     modifier = Modifier.weight(1f, fill = false)
                 )
                 Spacer(Modifier.width(10.dp))
-                LiveText(episodeLabel(androidx.compose.ui.platform.LocalContext.current, rec), size = 13.sp, weight = FontWeight.Medium, color = colors.TextSecondary, maxLines = 1)
+                LiveText(episodeLabel(androidx.compose.ui.platform.LocalContext.current, rec), size = LiveType.Body, weight = FontWeight.Medium, color = colors.TextSecondary, maxLines = 1)
             } else LiveText(
                 episodeLabel(androidx.compose.ui.platform.LocalContext.current, rec),
-                size = 17.sp,
+                size = LiveType.Title,
                 weight = FontWeight.SemiBold,
                 color = if (state.watched) colors.TextSecondary else colors.TextPrimary,
                 marquee = focused
             )
             LiveText(
-                if (failed) rec.problem ?: stringResource(R.string.iptv_recui_couldnt_record)
+                if (failed) rec.problem?.let { knownText(it) } ?: stringResource(R.string.iptv_recui_couldnt_record)
                 else listOfNotNull(
                     dateLabel(androidx.compose.ui.platform.LocalContext.current, airedMs(rec)),
                     durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec).takeIf { rec.durationSec > 0 },
                     sizeLabel(rec.sizeBytes).takeIf { rec.sizeBytes > 0 }
                 ).joinToString(" · "),
-                size = 13.sp,
+                size = LiveType.Body,
                 color = if (failed) colors.Error else colors.TextSecondary
             )
             CommercialStatusLine(rec)
             // What the episode is about: only on the highlighted one, so the list stays short.
             if (focused && !failed && about != null) {
-                LiveText(about, size = 13.sp, color = colors.TextPrimary, maxLines = 3, modifier = Modifier.padding(top = 2.dp))
+                LiveText(about, size = LiveType.Body, color = colors.TextPrimary, maxLines = 3, modifier = Modifier.padding(top = 2.dp))
             }
         }
         Spacer(Modifier.width(12.dp))
         when {
-            state.watched -> LiveText(stringResource(R.string.iptv_recordings_watched), size = 13.sp, color = colors.TextTertiary)
-            minutesLeft != null -> LiveText("$minutesLeft min left", size = 13.sp, weight = FontWeight.SemiBold)
+            state.watched -> LiveText(stringResource(R.string.iptv_recordings_watched), size = LiveType.Body, color = colors.TextTertiary)
+            minutesLeft != null -> LiveText(stringResource(R.string.iptv_recui_min_left, minutesLeft), size = LiveType.Body, weight = FontWeight.SemiBold)
             else -> Box(
                 Modifier.clip(RoundedCornerShape(50)).background(colors.Secondary).padding(horizontal = 10.dp, vertical = 2.dp)
-            ) { LiveText(stringResource(R.string.iptv_recordings_new), size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+            ) { LiveText(stringResource(R.string.iptv_recordings_new), size = LiveType.Small, weight = FontWeight.Bold, color = colors.Background) }
         }
     }
 }

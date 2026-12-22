@@ -358,7 +358,7 @@ class MultiviewSessionCoreTest {
         h.failOnPrepare.add(2)
         h.core.retryPane(2)
         assertNull(h.core.playerAt(2))
-        assertEquals("This TV couldn't start this stream. Try another channel.", h.core.playbackAt(2).error)
+        assertEquals("start failed", h.core.playbackAt(2).error)
         assertSame(unaffected, h.current(0))
         assertTrue(unaffected.playingValue)
         assertTrue(unaffected.audibleValue)
@@ -482,6 +482,7 @@ class MultiviewSessionCoreTest {
             initialLayout = MultiviewLayout.FOUR,
             totalBufferBytes = totalBufferBytes,
             audioFocus = focus,
+            startFailedMessage = { "start failed" },
             createPlayer = { id, bytes, _ ->
                 FakePlayer(id, bytes, this).also {
                     players.add(it)

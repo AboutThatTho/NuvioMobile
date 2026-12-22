@@ -60,7 +60,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
@@ -627,7 +626,7 @@ fun LiveTvPlayerScreen(
         sportsGamesOpen = true
     }
     // The play bar's Multiview button works for any live channel (not only ones with a game).
-    val multiviewEligible = current != null && playback.catchupTitle == null && !playingRecording
+    val multiviewEligible = current != null && playback.catchupTitle == null && !playingRecording && !com.nuvio.tv.mobile.rememberIsPhoneDevice() // No multiview on a phone
     fun openMultiview() {
         okHoldJob?.cancel()
         longPressFired = false
@@ -790,8 +789,8 @@ fun LiveTvPlayerScreen(
             ?: current?.takeIf { playback.catchupTitle == null }?.let { viewModel.channelPoster(it, hintProgram) }
             ?: hintProgram?.takeIf { !LiveTvRepository.isPlaceholderTitle(it.title) }?.icon
     }
-
-
+    // Phone: Android 16 sends no Back key, only this; without it the guide underneath took Back and full screen stayed.
+    BackHandler(enabled = com.nuvio.tv.mobile.rememberIsPhoneDevice()) { if (upNext == null && (bannerVisible || panelFull)) { closeFull(); browseKey = null; bannerVisible = false } else onBack() }
     BackHandler(enabled = listVisible) { channelOverlay = ChannelOverlay.NONE }
 
     // What a bar button does (OK on it with the remote, a tap on a phone); the same for both.
@@ -835,7 +834,7 @@ fun LiveTvPlayerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(if (embedded) Color.Transparent else Color.Black)
+            .background(if (embedded) Color.Transparent else LiveLook.Shade)
             .focusRequester(rootFocus)
             .mobileTap(onClick = { if (bannerVisible || panelFull) { closeFull(); bannerVisible = false } else if (current != null) { panelFull = true; controlFocus = PanelControl.PLAY; showBanner() } else showBanner() }) // Tap the picture to bring the bar up or put it away
             .mobileSwipeVertical(onUp = { if (!playingRecording) zap(1) }, onDown = { if (!playingRecording) zap(-1) }) // Swipe up or down changes channel on a phone
@@ -1262,9 +1261,9 @@ fun LiveTvPlayerScreen(
                 modifier = Modifier
                     .align(Alignment.Center)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color.Black.copy(alpha = 0.6f))
+                    .background(LiveLook.Shade.copy(alpha = 0.6f))
                     .padding(horizontal = 18.dp, vertical = 10.dp),
-                size = 18.sp
+                size = LiveType.Title
             )
         }
 
@@ -1316,27 +1315,27 @@ fun LiveTvPlayerScreen(
         if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && (bannerVisible || panelFull || listVisible || rowPills || recentFocus != null)) {
             Box(
                 Modifier.align(Alignment.TopStart).padding(12.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                    .background(Color.Black.copy(alpha = 0.55f))
+                    .background(LiveLook.Shade.copy(alpha = 0.55f))
                     .clickable {
                         if (listVisible) channelOverlay = ChannelOverlay.NONE else onBack() // leaves the player; a channel list is closed first
                     },
                 contentAlignment = Alignment.Center
             ) {
-                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.iptv_player_a11y_back), tint = Color.White)
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.iptv_player_a11y_back), tint = LiveLook.OnImage)
             }
         }
         if (browseChannel != null && bannerVisible) {
             // What's actually playing, top right.
             current?.let { playingCh ->
                 LiveText(
-                    "●  Now watching: " + (if (settings.showChannelNumbers) "${playingCh.number} · " else "") + playingCh.name,
+                    stringResource(R.string.iptv_gt_now_watching, (if (settings.showChannelNumbers) "${playingCh.number} · " else "") + playingCh.name),
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(top = 24.dp, end = 32.dp)
                         .clip(RoundedCornerShape(16.dp))
-                        .background(Color.Black.copy(alpha = 0.55f))
+                        .background(LiveLook.Shade.copy(alpha = 0.55f))
                         .padding(horizontal = 14.dp, vertical = 6.dp),
-                    size = 13.sp
+                    size = LiveType.Body
                 )
             }
         }
@@ -1464,7 +1463,7 @@ fun LiveTvPlayerScreen(
                             leftLabel = formatClock(session.program.startMs, use24h),
                             rightLabel = formatClock(session.program.stopMs, use24h),
                             status = formatDuration(pos) + " / " + formatDuration(len) +
-                                (if (behind < 12 * 3_600_000L) "  ·  " + formatDuration(behind) + " behind live" else ""),
+                                (if (behind < 12 * 3_600_000L) "  ·  " + playerText(R.string.iptv_gt_behind_live, formatDuration(behind)) else ""),
                             statusLive = stillOn,
                             breaks = if (session.recordingId != null && session.recordingId == recordingId)
                                 commercialBreaks.map { (session.program.startMs + it.startMs) to (session.program.startMs + it.endMs) }
@@ -1483,9 +1482,9 @@ fun LiveTvPlayerScreen(
                                 positionMs = pos,
                                 liveMs = tick,
                                 recordedUntilMs = tick,
-                                leftLabel = "From " + formatClock(start, use24h),
-                                rightLabel = "Live " + formatClock(tick, use24h),
-                                status = formatDuration(behind) + " behind live",
+                                leftLabel = formatClock(start, use24h), rightLabel = formatClock(tick, use24h),
+                                leftWords = playerText(R.string.iptv_gt_from_time, formatClock(start, use24h)), rightWords = playerText(R.string.iptv_gt_live_time, formatClock(tick, use24h)),
+                                status = playerText(R.string.iptv_gt_behind_live, formatDuration(behind)),
                                 statusLive = true
                             )
                         } else PanelTimeline(
@@ -1514,9 +1513,9 @@ fun LiveTvPlayerScreen(
                             positionMs = pos,
                             liveMs = tick,
                             recordedUntilMs = tick,
-                            leftLabel = "From " + formatClock(showStart, use24h),
-                            rightLabel = "Live " + formatClock(tick, use24h),
-                            status = formatDuration(behind) + " behind live",
+                            leftLabel = formatClock(showStart, use24h), rightLabel = formatClock(tick, use24h),
+                            leftWords = playerText(R.string.iptv_gt_from_time, formatClock(showStart, use24h)), rightWords = playerText(R.string.iptv_gt_live_time, formatClock(tick, use24h)),
+                            status = playerText(R.string.iptv_gt_behind_live, formatDuration(behind)),
                             statusLive = true
                         )
                     }
@@ -1565,7 +1564,7 @@ fun LiveTvPlayerScreen(
                     paused = paused,
                     controls = panelControls(mode, paused, canSkip = archive || viewModel.playback.shiftCanSeek(), bell = bellInBar, pin = pinGame != null, backups = anyBackups, sports = multiviewEligible, game = gameButton, sources = listPlaying),
                     focused = controlFocus,
-                    onControl = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) { c -> controlFocus = c; showBanner(); activateControl(c) } else null, // A tap on a bar button
+                    onControl = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) { c -> controlFocus = c; showBanner(); activateControl(c) } else null, onSeekBy = if (archive || viewModel.playback.shiftCanSeek()) { ms -> if (archive) scrub(ms > 0, 0, kotlin.math.abs(ms)) else viewModel.playback.shiftSeekBy(ms); showBanner() } else null, // A tap on a bar button, or on the timeline
                     captionsOn = captionsOn,
                     audioLabel = remember(playback.channelKey, bannerVisible) { viewModel.playback.audioLabel() },
                     // The same words as the Screen size list (Fit, Crop, Cinema Zoom…).
@@ -1684,9 +1683,9 @@ fun LiveTvPlayerScreen(
                     .align(Alignment.TopEnd)
                     .padding(28.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color.Black.copy(alpha = 0.7f))
+                    .background(LiveLook.Shade.copy(alpha = 0.7f))
                     .padding(horizontal = 22.dp, vertical = 10.dp),
-                size = 40.sp,
+                size = LiveType.Display,
                 weight = FontWeight.Bold
             )
         }
@@ -1708,11 +1707,11 @@ fun LiveTvPlayerScreen(
                     .padding(horizontal = 22.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                LiveText(stringResource(R.string.iptv_player_up_next_in, upNextSec), size = 13.sp, weight = FontWeight.Medium, color = Color.White.copy(alpha = 0.7f))
-                LiveText(titleMarks(n.title).title, size = 20.sp, weight = FontWeight.Bold, color = Color.White)
-                LiveText(n.episode, size = 15.sp, color = Color.White.copy(alpha = 0.85f))
+                LiveText(stringResource(R.string.iptv_player_up_next_in, upNextSec), size = LiveType.Body, weight = FontWeight.Medium, color = LiveLook.OnImage.copy(alpha = 0.7f))
+                LiveText(titleMarks(n.title).title, size = LiveType.Large, weight = FontWeight.Bold, color = LiveLook.OnImage)
+                LiveText(n.episode, size = LiveType.Title, color = LiveLook.OnImage.copy(alpha = 0.85f))
                 Spacer(Modifier.height(6.dp))
-                LiveText(stringResource(R.string.iptv_player_ok_to_play_now_back_to_stop), size = 12.sp, color = Color.White.copy(alpha = 0.6f))
+                LiveText(stringResource(R.string.iptv_player_ok_to_play_now_back_to_stop), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.6f))
             }
         }
         toast?.let {
@@ -1722,7 +1721,7 @@ fun LiveTvPlayerScreen(
                     .align(Alignment.TopCenter)
                     .padding(top = 28.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color.Black.copy(alpha = 0.7f))
+                    .background(LiveLook.Shade.copy(alpha = 0.7f))
                     .padding(horizontal = 18.dp, vertical = 8.dp)
             )
         }
@@ -1739,12 +1738,12 @@ fun LiveTvPlayerScreen(
                 onWatch = { m ->
                     gamePick = null
                     closeFull()
-                    if (!playSportsGame(pick.event.id, m.channel.key)) toast = "${m.channel.name} can't be played right now"
+                    if (!playSportsGame(pick.event.id, m.channel.key)) toast = playerText(R.string.iptv_gt_cant_play_now, m.channel.name)
                     else showBanner()
                 },
                 onMultiview = { m ->
                     gamePick = null
-                    if (!sports.mayPlay(m.channel)) toast = "${m.channel.name} can't be played right now"
+                    if (!sports.mayPlay(m.channel)) toast = playerText(R.string.iptv_gt_cant_play_now, m.channel.name)
                     else {
                         // This channel and that one, side by side.
                         current?.key?.let { com.nuvio.tv.livetv.multiview.MultiviewQueue.add(it) }
@@ -1834,10 +1833,10 @@ fun LiveTvPlayerScreen(
                 modifier = Modifier
                     .padding(top = 24.dp, end = 28.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color.Black.copy(alpha = 0.6f))
+                    .background(LiveLook.Shade.copy(alpha = 0.6f))
                     .padding(horizontal = 10.dp, vertical = 4.dp),
                 color = LIVE_RED,
-                size = 14.sp,
+                size = LiveType.Body,
                 weight = FontWeight.Bold
             )
         }
@@ -1893,7 +1892,7 @@ fun LiveTvPlayerScreen(
                     val mode = com.nuvio.tv.ui.screens.player.AspectMode.entries[i]
                     viewModel.updateSettings { it.copy(aspectMode = mode.name) }
                 },
-                sleepLabel = sleepAt?.let { "${((it - System.currentTimeMillis()) / 60_000 + 1).coerceAtLeast(1)} min left" } ?: "Off",
+                sleepLabel = sleepAt?.let { playerText(R.string.iptv_recui_min_left, ((it - System.currentTimeMillis()) / 60_000 + 1).coerceAtLeast(1)) } ?: playerText(R.string.iptv_gx_off),
                 timeAction = timeAction,
                 hidden = BarPart.hiddenOf(settings.barHidden),
                 quickSettings = settings,
@@ -1945,8 +1944,8 @@ fun LiveTvPlayerScreen(
                         }
                     },
                 onReload = { dialog = PlayerDialog.NONE; viewModel.playback.retry() },
-                onMultiview = if (archive) null else {
-                    { dialog = PlayerDialog.NONE; com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(ch.key) }
+                onMultiview = if (archive || com.nuvio.tv.mobile.MobileMode.phoneDevice) null else {
+                    { dialog = PlayerDialog.NONE; com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(context, ch.key) }
                 },
                 onHide = {
                     viewModel.hideChannel(ch)

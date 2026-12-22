@@ -49,7 +49,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.ChannelNameSchedule
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.descriptionText
@@ -119,11 +118,13 @@ internal fun GuideHeader(
             modifier = Modifier.fillMaxWidth().padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = 24.dp, top = 8.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            LiveText(stringResource(R.string.iptv_guide_live_tv), size = 16.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            status?.let { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = 13.sp) }
+            LiveText(stringResource(R.string.iptv_guide_live_tv), size = LiveType.Title, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            status?.let { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body) }
             Spacer(Modifier.width(16.dp))
-            GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
-            Spacer(Modifier.width(6.dp))
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // No multiview on a phone
+                GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
+                Spacer(Modifier.width(6.dp))
+            }
             GuideRecordingsButton(Modifier.focusRequester(recordingsFocus), onOpen = onRecordings, onDown = onGearDown)
             Spacer(Modifier.width(6.dp))
             GuideGearButton(Modifier.focusRequester(gearFocus), onOpen = onGear, onDown = onGearDown)
@@ -133,7 +134,7 @@ internal fun GuideHeader(
                     .padding(horizontal = 14.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                LiveText(formatClock(now, settings.use24HourClock), size = 16.sp, weight = FontWeight.SemiBold)
+                LiveText(formatClock(now, settings.use24HourClock), size = LiveType.Title, weight = FontWeight.SemiBold)
             }
         }
         return
@@ -168,7 +169,7 @@ internal fun GuideHeader(
                     .aspectRatio(2f / 3f)
                     .clip(posterShape)
                     .background(guideSurface())
-                    .border(1.dp, Color.White.copy(alpha = 0.10f), posterShape),
+                    .border(1.dp, LiveLook.Tint.copy(alpha = 0.10f), posterShape),
                 contentAlignment = Alignment.Center
             ) {
                 // A game on now (one the Sports hub knows): a game card in the poster's place.
@@ -201,13 +202,13 @@ internal fun GuideHeader(
                             append(channelName)
                             playlistName?.let { append("  ·  $it") }
                         }
-                        LiveText(label, color = NuvioTheme.colors.TextSecondary, size = 14.sp, weight = FontWeight.Medium)
+                        LiveText(label, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, weight = FontWeight.Medium)
                         }
                         // On now (red LIVE tag) and catch-up, as tags beside the channel.
                         if (GuideInfoPart.TAGS !in hid && block != null && block.program?.channelNameSchedule == null &&
                             now in block.startMs until block.stopMs) {
                             Spacer(Modifier.width(10.dp))
-                            LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
+                            LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, LiveLook.OnImage)
                         }
                         if (GuideInfoPart.TAGS !in hid && channel.catchup != null && block?.program?.channelNameSchedule == null) {
                             Spacer(Modifier.width(6.dp))
@@ -221,9 +222,9 @@ internal fun GuideHeader(
                 val p = if (schedule == null) rememberShowDetails(channel.key, block?.program) else block?.program
                 if (GuideInfoPart.TITLE !in hid) {
                     LiveText(
-                        text = p?.infoTitleForGuide(englishEvent) ?: channelName,
+                        text = guideTitle(p?.infoTitleForGuide(englishEvent) ?: channelName),
                         modifier = Modifier.fillMaxWidth(),
-                        size = if (small) 22.sp else 28.sp,
+                        size = if (small) LiveType.Large else LiveType.Big,
                         weight = FontWeight.ExtraBold,
                         maxLines = 1,
                         marquee = true
@@ -244,7 +245,7 @@ internal fun GuideHeader(
                         // The small info panel has no channel line, so the playlist goes here.
                         if (small) playlistName?.let { add(it) }
                     }.joinToString("  ·  ")
-                    if (meta.isNotBlank()) LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = if (small) 13.sp else 14.sp)
+                    if (meta.isNotBlank()) LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = if (small) LiveType.Small else LiveType.Body)
                     if (schedule == null && GuideInfoPart.PROGRESS !in hid && now in block.startMs until block.stopMs) {
                         Spacer(Modifier.height(if (small) 4.dp else 6.dp))
                         ProgressBar(fraction = ((now - block.startMs).toFloat() / (block.stopMs - block.startMs).coerceAtLeast(1)).coerceIn(0f, 1f))
@@ -255,7 +256,7 @@ internal fun GuideHeader(
                 val about = if (schedule == null) rememberChannelAbout(channel, p) else null
                 if (GuideInfoPart.DESCRIPTION !in hid && about != null) {
                     aboutLine(about).takeIf { it.isNotBlank() }?.let {
-                        LiveText(it, color = NuvioTheme.colors.TextSecondary, size = if (small) 13.sp else 14.sp)
+                        LiveText(it, color = NuvioTheme.colors.TextSecondary, size = if (small) LiveType.Small else LiveType.Body)
                         Spacer(Modifier.height(if (small) 2.dp else 4.dp))
                     }
                 }
@@ -263,7 +264,7 @@ internal fun GuideHeader(
                 // two on the standard one, however much room there was).
                 if (GuideInfoPart.DESCRIPTION in hid) Spacer(Modifier.weight(1f))
                 else BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-                    val textSize = if (small) 13.sp else 14.sp
+                    val textSize = if (small) LiveType.Small else LiveType.Body
                     val lineHeight = with(androidx.compose.ui.platform.LocalDensity.current) { textSize.toDp() } * 1.45f
                     val lines = (maxHeight / lineHeight).toInt().coerceIn(1, 8)
                     ScrollingDescription(
@@ -280,8 +281,10 @@ internal fun GuideHeader(
         }
         // Recordings (●) and the ⚙ for the guide's display settings, in the corner of the panel.
         Row {
-            GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
-            Spacer(Modifier.width(6.dp))
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // No multiview on a phone
+                GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
+                Spacer(Modifier.width(6.dp))
+            }
             GuideRecordingsButton(Modifier.focusRequester(recordingsFocus), onOpen = onRecordings, onDown = onGearDown)
             Spacer(Modifier.width(6.dp))
             GuideGearButton(Modifier.focusRequester(gearFocus), onOpen = onGear, onDown = onGearDown)
@@ -293,7 +296,7 @@ internal fun GuideHeader(
                     .fillMaxHeight()
                     .aspectRatio(16f / 9f)
                     .clip(RoundedCornerShape(liveCorner()))
-                    .background(Color.Black)
+                    .background(LiveLook.Shade)
             ) {
                 // The video itself is drawn by the guide, over this spot (one view for the
                 // preview and full screen); this just reports where the preview window is.
@@ -306,7 +309,7 @@ internal fun GuideHeader(
                     else -> null
                 }
                 overlay?.let {
-                    LiveText(it, modifier = Modifier.align(Alignment.Center), color = NuvioTheme.colors.TextSecondary, size = 14.sp)
+                    LiveText(it, modifier = Modifier.align(Alignment.Center), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 }
                 playbackError?.let {
                     PlayerStatusMessage(stringResource(R.string.iptv_gx_reconnecting), it, modifier = Modifier.align(Alignment.Center), compact = true)
@@ -315,8 +318,8 @@ internal fun GuideHeader(
                     LiveText(
                         stringResource(R.string.iptv_gx_archive, it),
                         modifier = Modifier.align(Alignment.TopStart).padding(8.dp)
-                            .background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 6.dp, vertical = 2.dp),
-                        size = 12.sp
+                            .background(LiveLook.Shade.copy(alpha = 0.6f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                        size = LiveType.Small
                     )
                 }
             }
@@ -407,7 +410,7 @@ internal fun GuideRow(
         // (A glow drawn behind the see-through cell showed as darker boxes inside it.)
         val playingMark = isPlaying && settings.markPlayingChannel && !reorderMode && !moving && !nameFocused
         // The channel picked up to move: its own color (gold), apart from the highlight.
-        val cell = if (moving) LiveCellColors(NuvioTheme.colors.Rating, NuvioTheme.colors.Rating, Color.Black)
+        val cell = if (moving) LiveCellColors(NuvioTheme.colors.Rating, NuvioTheme.colors.Rating, LiveLook.HighlightInk)
             else liveCellColors(focused = nameFocused, idle = guideSurface())
         Row(
             modifier = Modifier
@@ -554,7 +557,7 @@ internal fun GuideRow(
                         .padding(horizontal = 3.dp)
                         .clip(cellShape)
                         .background(emptyColors.background)
-                        .border(2.dp, if (emptyColors.border == Color.Transparent) Color.White.copy(alpha = 0.09f) else emptyColors.border, cellShape)
+                        .border(2.dp, if (emptyColors.border == Color.Transparent) LiveLook.Tint.copy(alpha = 0.09f) else emptyColors.border, cellShape)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.CenterStart
                 ) {
@@ -585,7 +588,7 @@ internal fun GuideRow(
                         // Something is on; the guide just doesn't say what.
                         title = if (gw > 90.dp) stringResource(R.string.iptv_gx_no_information) else "",
                         subtitle = null,
-                        fill = gapFill, edge = Color.White.copy(alpha = 0.09f),
+                        fill = gapFill, edge = LiveLook.Tint.copy(alpha = 0.09f),
                         text = NuvioTheme.colors.TextTertiary, italic = true
                     )
                 }
@@ -617,7 +620,7 @@ internal fun GuideRow(
                     )
                     focusedShow = {
                         ProgramBlock(
-                            title = marks.title,
+                            title = guideTitle(marks.title),
                             // "Show times in the guide": start and end under the title.
                             subtitle = subtitle,
                             x = x, width = w,
@@ -636,7 +639,7 @@ internal fun GuideRow(
                 } else {
                     strip += StripItem(
                         x = x, width = w,
-                        title = (if (p.startMs < windowStart) "‹ " else "") + marks.title,
+                        title = (if (p.startMs < windowStart) "‹ " else "") + guideTitle(marks.title),
                         subtitle = subtitle,
                         // One color for every show (the progress bar already marks what's on now).
                         fill = idleFill, edge = GuideGlassEdge,
@@ -737,7 +740,7 @@ private fun ProgramBlock(
                     Spacer(Modifier.width(6.dp))
                 }
                 if (liveTag && width > 90.dp) {
-                    LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, Color.White)
+                    LiveTag(stringResource(R.string.iptv_gx_tag_live), LIVE_RED, LiveLook.OnImage)
                     Spacer(Modifier.width(6.dp))
                 }
                 // The focused program scrolls when its title doesn't fit, like TiviMate.
@@ -809,7 +812,7 @@ internal fun EmptyGuideMessage(title: String, body: String?, action: String?) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        LiveText(title, size = 22.sp, weight = FontWeight.SemiBold)
+        LiveText(title, size = LiveType.Large, weight = FontWeight.SemiBold)
         body?.let {
             Spacer(Modifier.height(8.dp))
             LiveText(it, color = NuvioTheme.colors.TextSecondary, maxLines = 3)
