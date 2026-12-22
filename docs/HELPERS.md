@@ -527,6 +527,10 @@ to change a line, change the KDoc.
 - `KnownText.kt`
   - `KnownText`: English messages that are written where there is no Context, or are saved and matched by their words (a recording's problem), shown in the app's language.
   - `knownText()`: [message] in the app's language (see [KnownText]).
+- `PlainMessage.kt`
+  - `plainMessage()`: A request's [message] in words a person can use; never blank, exception text or a bare status.
+  - `plainStateMessage()`: [message] for the shared error page: what it can explain stays, exception text goes (blank: it says something went wrong).
+  - `explainedReason()`: [text] when the error page explains it; exception text without its details ("Failed to connect to /10.0.0.2:443").
 - `ReleaseInfoUtils.kt`
   - `isUnreleased()`
   - `filterReleasedItems()`

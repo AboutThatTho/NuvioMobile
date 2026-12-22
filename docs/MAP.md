@@ -234,6 +234,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/util
 
 - `KnownText.kt`: KnownText, knownText()
+- `PlainMessage.kt`: plainMessage(), plainStateMessage(), explainedReason()
 
 ## tv/core/vpn
 
@@ -364,6 +365,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandDatabaseLinks.kt`: createLinkTable(), LinkedCopy, saveLink(), removeLink(), clearPlayed(), hasPlayedLinks(), linkedCopies(), removeLinksExcept(), createTitleKeyIndexes(), fillTitleKeys(), +2
 - `OnDemandDatabasePosters.kt`: createPrefixTable(), learnPrefixes(), hasLearnedPrefixes(), loadPrefixes(), ensurePrefixes(), createPosterFixTable(), posterFix(), setPosterFix(), createPosterTable(), cachedPoster(), +3
 - `OnDemandDatabaseQueries.kt`: count(), hasAny(), categories(), inOrder(), moviesWithTmdb(), search(), versions(), tagAdultTitles(), adultMark(), categoryNames(), +3
+- `OnDemandImportState.kt`: explains(), OnDemandImportState()
 - `OnDemandRepositoryLookup.kt`: VodTitleIds, tmdbIdFor(), FoundCopies, findCopies(), rememberCopy(), copiesOf(), forgetCopy(), notePlayed(), resumeItem()
 - `OnDemandResume.kt`: OnDemandResume, rememberOnDemandResume()
 - `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +10
@@ -465,6 +467,8 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvViewModelZap.kt`: nextProgram(), zapList(), zap(), channelByNumber(), previousChannel(), resumeCandidate(), skipCrashed(), autoPlayCandidate()
 - `LiveType.kt`: LiveType, LiveLook
 - `OverlayChannelInfo.kt`: ExpandingDescription()
+- `PlainError.kt`: PlainErrorKind, plainError(), plainErrorKind(), plainProblem(), isPlainSentence()
+- `SpokenCursor.kt`: spokenCursor(), spokenGuideCursor(), spokenSwitch(), spokenName(), spokenFold(), spokenPlaying(), spokenTap(), spokenStep(), spokenSeekBar()
 
 ## tv/mobile
 
@@ -625,6 +629,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/collection
 
+- `FolderDetailFailures.kt`: afterFailure(), nothingLoaded(), failAllTab(), retryFailedSources(), FolderNothingHere()
 - `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
 - `FolderDetailViewModelLayout.kt`: rebuildAllTab(), rebuildFollowLayoutState()
 - `FolderDetailViewModelLoad.kt`: observeWatchedStatusCombined(), loadFolder()
@@ -1042,6 +1047,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/util
 
 - `KnownTextTest.kt`: KnownTextTest
+- `PlainMessageTest.kt`: PlainMessageTest
 
 ## app/src/test/java/com/nuvio/tv/data/local
 
@@ -1099,6 +1105,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/player
 
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
+
+## app/src/test/java/com/nuvio/tv/livetv/ui
+
+- `PlainErrorTest.kt`: PlainErrorTest
 
 ## app/src/test/java/com/nuvio/tv/mobile
 
@@ -1175,6 +1185,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/util
 
 - `ImeTeardownKeyBypassTest.kt`: ImeTeardownKeyBypassTest
+- `SpokenSliderTargetTest.kt`: SpokenSliderTargetTest
 
 ## app/src/test/java/com/nuvio/tv/updater
 
