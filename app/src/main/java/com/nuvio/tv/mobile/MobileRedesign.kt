@@ -21,15 +21,28 @@ import com.nuvio.tv.livetv.ui.ModernLook
 @Composable
 internal fun redesignedPage(): Boolean {
     val wanted = ModernLook.on && !rememberIsMobileView()
-    if (!rememberIsPhoneDevice()) return wanted
-    // Turning moves all the pages to the other layout ([rememberPhonePages]). Swapping a page in that same frame
-    // crashed ("LayoutNode should be attached to an owner"), so the swap waits until the move has been drawn.
-    var shown by remember { mutableStateOf(wanted) }
-    LaunchedEffect(wanted) {
-        repeat(2) { withFrameNanos {} }
-        shown = wanted
+    // Turning moves all the pages to the other layout ([rememberPhonePages]), and moving a redesigned page crashed
+    // ("LayoutNode should be attached to an owner"). So only the phone's own page is ever moved: sideways, the
+    // redesigned one comes after the move; upright, it goes first and [rememberUprightLayout] follows.
+    return if (rememberIsPhoneDevice()) rememberOnLate(wanted) else wanted
+}
+
+/** Whether the pages go in the upright phone's layout, with the bottom bar. */
+@Composable
+internal fun rememberUprightLayout(): Boolean {
+    val upright = rememberIsMobileView()
+    return if (rememberIsPhoneDevice()) rememberOnLate(upright) else upright
+}
+
+/** [on], but it turns on only once what goes with it has been drawn; off is at once. */
+@Composable
+private fun rememberOnLate(on: Boolean): Boolean {
+    var late by remember { mutableStateOf(on) }
+    LaunchedEffect(on) {
+        if (on) repeat(2) { withFrameNanos {} }
+        late = on
     }
-    return shown
+    return on && late
 }
 
 /** Smaller than this and the redesign's text and buttons are too small for a phone. */

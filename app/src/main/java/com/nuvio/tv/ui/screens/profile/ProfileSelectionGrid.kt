@@ -132,20 +132,21 @@ internal fun ProfileSelectionMainContent(
     onProfileLongPress: (UserProfile) -> Unit,
     onAddProfileClick: () -> Unit
 ) {
-    val phoneLook = com.nuvio.tv.mobile.rememberIsMobileView() // Nuvio's phone look: logo, one centred title, the profiles
+    val phoneLook = com.nuvio.tv.mobile.rememberIsPhoneDevice() || com.nuvio.tv.mobile.rememberIsMobileView() // Nuvio's phone look: logo, one centred title, the profiles
+    val low = phoneLook && !com.nuvio.tv.mobile.rememberIsMobileView() // Held sideways there's little height: the names must still fit
     Column(
         modifier = Modifier
             .fillMaxSize()
             .then(if (phoneLook) Modifier.statusBarsPadding() else Modifier)
             .padding(
                 horizontal = if (phoneLook) 16.dp else ProfileSelectionSpacing.ScreenPaddingHorizontal,
-                vertical = if (phoneLook) 40.dp else ProfileSelectionSpacing.ScreenPaddingVertical
+                vertical = if (low) 8.dp else if (phoneLook) 40.dp else ProfileSelectionSpacing.ScreenPaddingVertical
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        LauncherLogo(modifier = Modifier.height(ProfileSelectionSpacing.LogoHeight))
+        LauncherLogo(modifier = Modifier.height(if (low) 48.dp else ProfileSelectionSpacing.LogoHeight))
 
-        Spacer(modifier = Modifier.height(ProfileSelectionSpacing.LogoToHeading))
+        Spacer(modifier = Modifier.height(if (low) 8.dp else ProfileSelectionSpacing.LogoToHeading))
 
         Text(
             text = screenTitle,
@@ -399,7 +400,7 @@ private fun ProfileCard(
                 false
             }
             .then(
-                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // A finger long-press manages the profile
+                if (com.nuvio.tv.mobile.rememberIsPhoneDevice() || com.nuvio.tv.mobile.rememberIsMobileView()) { // A finger long-press manages the profile
                     Modifier.mobileTapLong(enabled, onClick, onLongPress)
                 } else {
                     Modifier.clickable(

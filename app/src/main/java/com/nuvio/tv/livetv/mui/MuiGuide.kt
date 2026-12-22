@@ -24,6 +24,8 @@ import com.nuvio.tv.livetv.ui.watchFromStart
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.livetv.model.ChannelGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -1097,7 +1099,11 @@ internal fun MuiGuide(
                             val label: @Composable () -> Unit = {
                                 GuideNameCell(ch, settings, rowSel, nameW, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges))
                             }
-                            label()
+                            // Phone: a tap on the channel plays it and a long press opens its options.
+                            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Box(
+                                Modifier.mobileTap(onClick = { okChannel(ch) }, onLongPress = { onChannelMenu(ch) })
+                                    .spokenTap(androidx.compose.ui.semantics.Role.Button, onHold = { onChannelMenu(ch) }) { okChannel(ch) }
+                            ) { label() } else label()
                         }
                         GuideEdgeScroll(slotPx = ppmPx * 30f) {
                         Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll)) {

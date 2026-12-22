@@ -190,7 +190,7 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
         hint = false
     }
     val windowName = stringResource(R.string.camera_picture_in_picture)
-    Box(Modifier.matchParentSize().padding(start = startRoom).padding(NuvioTheme.spacing.xl)) {
+    Box(Modifier.matchParentSize().padding(start = startRoom, bottom = com.nuvio.tv.mobile.LocalMobileBarRoom.current?.height ?: 0.dp).padding(NuvioTheme.spacing.xl)) {
         Box(
             Modifier
                 // Read while placing only: a slide moves the picture without drawing anything again.
