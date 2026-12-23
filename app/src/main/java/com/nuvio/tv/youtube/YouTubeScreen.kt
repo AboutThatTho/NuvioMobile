@@ -105,7 +105,7 @@ import kotlinx.coroutines.delay
 internal val YtRed = NuTubeColors.Red
 /** Nuvio's card colour, for nuTube's chips, rows and search box. */
 internal val CardBg: Color @androidx.compose.runtime.Composable get() = com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundCard
-/** Small edge margin for the page. The side menu's own room comes from LocalForkPageInset. */
+/** Small edge margin for the page; with [CARD_EDGE], what every page keeps beside the side menu (PAGE_START_MARGIN). */
 private val YouTubeEdgeInset = 12.dp
 
 /** One header line: Search, the tabs, then the profile. */
@@ -317,7 +317,7 @@ fun YouTubeScreen(
     val sidebarExpanded = com.nuvio.tv.LocalSidebarExpanded.current
     val openNuvioSidebar = com.nuvio.tv.LocalOpenSidebar.current
     // Room for the side menu only while it is showing, plus a small edge margin, without black bands when it's hidden.
-    val pageStartInset = com.nuvio.tv.classicSidebarRoom() + YouTubeEdgeInset
+    val pageStartInset = com.nuvio.tv.LocalForkPageInset.current + YouTubeEdgeInset
     val pageEndInset = YouTubeEdgeInset
 
     // Leaving the search behind (another tab, a card, settings) should put the magnifier back,
@@ -751,12 +751,12 @@ fun YouTubeScreen(
         } }
 
         error?.let {
-            Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(bottom = 8.dp).clickable { viewModel.clearError() })
+            Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(start = CARD_EDGE, bottom = 8.dp).clickable { viewModel.clearError() })
         }
 
         // A failed sign-in used to be silent: the code screen closed and nothing said why.
         account.error?.let {
-            Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(bottom = 8.dp))
+            Text(it, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.Error, modifier = Modifier.padding(start = CARD_EDGE, bottom = 8.dp))
         }
 
         Content(

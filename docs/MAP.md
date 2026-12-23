@@ -47,7 +47,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv
 
 - `LocaleCache.kt`: LocaleCache
-- `MainSidebarLegacy.kt`: LegacySidebarScaffold(), classicSidebarRoom()
+- `MainSidebarLegacy.kt`: LegacySidebarScaffold(), classicSidebarOffset(), classicSidebarRoom()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
 - `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), DISCOVER_PAGES, isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
@@ -415,6 +415,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiCardSize.kt`: rememberMuiWideCardSize()
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
 - `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
+- `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), MuiSwitchRow(), +1
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
 - `MuiSportsTables.kt`: MuiTables()
@@ -573,6 +574,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
 - `BrandGradientBackground.kt`: brandGradientBackground()
+- `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
 - `InstalledAppCard.kt`: InstalledAppCard()
@@ -606,6 +608,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioNavDownloads.kt`: playDownload(), RecordingsRoute()
 - `NuvioNavPlayerRoute.kt`: playerDestination()
 - `NuvioNavStreamRoute.kt`: streamDestination()
+- `PageBesideMenu.kt`: PAGE_START_MARGIN, HOME_MARGIN, insetForMargin(), PageBesideMenu()
 
 ## tv/ui/screens/account
 
@@ -1168,6 +1171,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/mui
 
+- `GuideHoldLeftTest.kt`: GuideHoldLeftTest
 - `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 
@@ -1194,6 +1198,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
+
+## app/src/test/java/com/nuvio/tv/ui/components
+
+- `CardFitTest.kt`: CardFitTest
 
 ## app/src/test/java/com/nuvio/tv/ui/navigation
 

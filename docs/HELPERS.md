@@ -33,6 +33,9 @@ to change a line, change the KDoc.
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`
   - `cardDepthVisual()`
+- `CardFit.kt`
+  - `fittedCardWidth()`: [card] itself, or a touch narrower when that lets one more fit in a grid line [available] wide with [gap] between the cards, instead of leaving nearly a whol...
+  - `fittedTo()`: These cards at the size that fills a grid line best ([fittedCardWidth]).
 - `CatalogRowSection.kt`
   - `CatalogRowSection()`
 - `CollectionCardGlow.kt`

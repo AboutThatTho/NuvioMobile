@@ -15,6 +15,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -99,6 +100,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.screens.home.ModernHomeContent
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.snapshotFlow
+import com.nuvio.tv.ui.components.fittedTo
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
@@ -500,7 +502,7 @@ private fun TabbedGridContent(
         }
         currentTab.catalogRow != null -> {
             val items = currentTab.catalogRow.items
-            val posterCardStyle = PosterCardStyle(
+            val usualCardStyle = PosterCardStyle(
                 width = uiState.posterCardWidthDp.dp,
                 height = (uiState.posterCardWidthDp * 1.5f).dp,
                 cornerRadius = uiState.posterCardCornerRadiusDp.dp
@@ -595,6 +597,8 @@ private fun TabbedGridContent(
             }
 
             val globalLandscape = LocalLandscapePosterMode.current
+            BoxWithConstraints {
+            val posterCardStyle = usualCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl * 2, NuvioTheme.spacing.lg, globalLandscape)
             LazyVerticalGrid(
                 state = gridState,
                 columns = GridCells.Adaptive(minSize = if (globalLandscape) posterCardStyle.height else posterCardStyle.width),
@@ -696,6 +700,7 @@ private fun TabbedGridContent(
                         }
                     }
                 }
+            }
             }
         }
     }

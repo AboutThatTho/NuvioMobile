@@ -18,3 +18,8 @@ One plain line per change, added in the commit that makes it. This is the source
 - nuTube search: results now have a Shorts row at the bottom.
 - nuTube: quick settings drop down from your profile picture, with the stylized "nu" in the title (also on the nuTube settings page).
 - nuTube: Preview on Highlight is now one setting with With Sound, No Sound and Off. Your current choice carries over.
+- Less empty space between the side menu and the page on Home, Search, Library, Apps, Discover and On Demand, so more fits on screen.
+- Grids fit one more card per row when it nearly fits, by making the cards very slightly smaller, in nuTube, Library, Apps, folders, See All pages and Grid Home.
+- Live TV guide: with channel names hidden, the channel column is much narrower. Stars and catch-up marks only take room when a channel in the list has one, and the quality tag sits under the channel number.
+- Live TV guide: Hold Left for Groups works again. A tap of Left opens the side menu, holding it opens the groups.
+- Live TV guide: the red clock no longer covers the time next to it.
