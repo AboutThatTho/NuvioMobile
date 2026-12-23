@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Đang chiếu</string>
     <string name="iptv_calendar_watched_badge">✓ ĐÃ XEM</string>
     <string name="iptv_calendar_out_at_home">Đã phát hành để xem tại nhà</string>
-    <string name="iptv_calendar_episodes_count">%1$d tập</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d tập (cả mùa)</string>
     <string name="iptv_calendar_live_badge">● TRỰC TIẾP</string>
     <string name="iptv_calendar_this_week">Tuần này</string>
     <string name="iptv_calendar_next_week">Tuần sau</string>

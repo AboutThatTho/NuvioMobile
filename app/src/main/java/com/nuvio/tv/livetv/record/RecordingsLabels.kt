@@ -56,8 +56,8 @@ internal fun repeatTime(minuteOfDay: Int, use24h: Boolean): String {
     return java.text.SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", java.util.Locale.getDefault()).format(c.time)
 }
 
-/** The Modern Interface draws this page at the design's size (like the guide and Sports); the classic look is left alone. */
+/** This page is drawn at the design's size, like the guide and Sports. */
 @Composable
-internal fun ModernWrap(on: Boolean, content: @Composable () -> Unit) {
-    if (on) com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale { content() } } else content()
+internal fun ModernWrap(content: @Composable () -> Unit) {
+    com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale { content() } }
 }

@@ -71,6 +71,7 @@ import com.nuvio.tv.livetv.mui.muiBackRow
 import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiText
+import com.nuvio.tv.livetv.mui.MuiTopLine
 import com.nuvio.tv.livetv.mui.MuiTopBarGap
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
@@ -105,7 +106,8 @@ internal fun MuiTidyHeader(
     searchFocus: FocusRequester,
     onSettings: () -> Unit,
 ) {
-    Row(Modifier.muiTopBarRow().mobileRowScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView() // No room for the switch beside the buttons there
+    MuiTopLine(tabs = {
         playlist?.invoke()
         if (showKinds) {
             // Tabs always show their names.
@@ -113,12 +115,13 @@ internal fun MuiTidyHeader(
             MuiTopRound(Icons.Filled.VideoLibrary, stringResource(R.string.iptv_od_series), selected = !moviesSelected, showName = true, onClick = onSeries)
         }
         MuiTopRound(Icons.Filled.Download, stringResource(R.string.iptv_od_downloads), showName = true, requester = downloadsFocus, onClick = onDownloads)
-        Spacer(Modifier.weight(1f))
-        MuiTidySwitch(tidyOn, onTidy)
+        if (upright) MuiTidySwitch(tidyOn, onTidy)
+    }, buttons = {
+        if (!upright) MuiTidySwitch(tidyOn, onTidy)
         MuiTopRound(Icons.Default.Search, stringResource(R.string.nav_search), requester = searchFocus, onClick = onSearch)
         // A plain round ⚙ like the other round buttons; its name shows beside it while highlighted.
         MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_od_settings), onClick = onSettings)
-    }
+    })
 }
 
 /** "Tidy View" with a small switch in the accent colour. */

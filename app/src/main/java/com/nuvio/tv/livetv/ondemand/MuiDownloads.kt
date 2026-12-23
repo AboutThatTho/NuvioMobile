@@ -76,6 +76,7 @@ import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiProgress
 import com.nuvio.tv.livetv.mui.MuiText
+import com.nuvio.tv.livetv.mui.MuiTopLine
 import com.nuvio.tv.livetv.mui.MuiTitleHero
 import com.nuvio.tv.livetv.record.MuiTitleRow
 import com.nuvio.tv.livetv.record.RecordingStorage
@@ -116,7 +117,7 @@ internal fun MuiDownloadsHeader(
     onMoveAll: () -> Unit,
     onSettings: () -> Unit,
 ) {
-    Row(Modifier.muiTopBarRow().mobileRowScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+    MuiTopLine(tabs = {
         Row(
             Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -140,7 +141,7 @@ internal fun MuiDownloadsHeader(
                 )
             }
         }
-        Spacer(Modifier.weight(1f))
+    }, buttons = {
         if (savingText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(savingText, size = 14, color = Mui.Dim)
         if (canMoveAll) MuiTopRound(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_all), onClick = onMoveAll)
         // A plain round ⚙ (its name shows while highlighted). It opens the folder picker: the only download setting.
@@ -151,7 +152,7 @@ internal fun MuiDownloadsHeader(
             requester = folderRequester,
             onClick = onSettings,
         )
-    }
+    })
 }
 
 /** "Downloading": what it is, how far along, and Cancel. */

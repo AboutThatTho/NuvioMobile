@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">В момента</string>
     <string name="iptv_calendar_watched_badge">✓ ГЛЕДАНО</string>
     <string name="iptv_calendar_out_at_home">Излиза за домашно гледане</string>
-    <string name="iptv_calendar_episodes_count">%1$d епизода</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d епизода (целия сезон)</string>
     <string name="iptv_calendar_live_badge">● НА ЖИВО</string>
     <string name="iptv_calendar_this_week">Тази седмица</string>
     <string name="iptv_calendar_next_week">Следващата седмица</string>

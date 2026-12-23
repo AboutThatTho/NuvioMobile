@@ -76,6 +76,7 @@ import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiProgress
 import com.nuvio.tv.livetv.mui.MuiText
+import com.nuvio.tv.livetv.mui.MuiTopLine
 import com.nuvio.tv.livetv.mui.MuiTitleHero
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -104,7 +105,7 @@ internal fun MuiRecordingsHeader(
     onSettings: () -> Unit,
     onNew: () -> Unit,
 ) {
-    Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+    MuiTopLine(tabs = {
         // Coming in from above or below lands on the tab you're on; highlighting a tab opens it.
         Row(
             Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
@@ -129,12 +130,12 @@ internal fun MuiRecordingsHeader(
                 )
             }
         }
-        Spacer(Modifier.weight(1f))
-        if (freeText != null) MuiText(freeText, size = 14, color = Mui.Dim)
+    }, buttons = {
+        if (freeText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(freeText, size = 14, color = Mui.Dim)
         // A plain round ⚙ like the other round buttons; its name shows beside it while highlighted.
         MuiTopRound(Icons.Default.Settings, stringResource(R.string.iptv_rec_settings_cd), onClick = onSettings)
         MuiTopRound(Icons.Filled.Add, stringResource(R.string.iptv_rec_new_button), requester = newRequester, onClick = onNew)
-    }
+    })
 }
 
 /** How far a recording that's still going has got: by the show's length for catch-up, else by the clock. */
@@ -171,20 +172,34 @@ internal fun MuiRecordingNow(
         rec.durationSec <= 0 -> rec.problem?.let { stringResource(R.string.iptv_rec_starting_problem, it) } ?: stringResource(R.string.iptv_rec_starting)
         else -> stringResource(R.string.iptv_rec_duration_recorded, durationLabel(context, rec.durationSec)) + (rec.problem?.let { " · $it" } ?: "")
     }
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.LiveBg).padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Box(Modifier.size(10.dp).clip(CircleShape).background(Mui.Live))
-        MuiText(stringResource(R.string.iptv_rec_info_recording_now), size = 15, strong = true)
+    val name: @Composable () -> Unit = {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.size(10.dp).clip(CircleShape).background(Mui.Live))
+            MuiText(stringResource(R.string.iptv_rec_info_recording_now), size = 15, strong = true)
+        }
+    }
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    val what: @Composable (Modifier) -> Unit = { m ->
         MuiText(
             listOf(rec.title + (rec.episode?.let { " · $it" } ?: ""), rec.channelName, time.format(Date(from)) + " – " + time.format(Date(to)), status).joinToString(" · "),
-            size = 15, color = Mui.Text.copy(alpha = 0.8f), modifier = Modifier.weight(1f),
+            size = 15, color = Mui.Text.copy(alpha = 0.8f), modifier = m, maxLines = if (upright) 3 else 1,
         )
-        MuiProgress(recordingProgress(rec, nowMs), Modifier.width(140.dp), color = Mui.Live)
+    }
+    val buttons: @Composable () -> Unit = {
         MuiPill(stringResource(R.string.iptv_rec_watch), selected = true, modifier = upMod, requester = watchRequester, height = 32.dp, onLong = onMenu, onClick = onWatch)
         MuiPill(stringResource(R.string.iptv_rec_stop), selected = false, modifier = upMod, height = 32.dp, onLong = onMenu, onClick = onStop)
+    }
+    val strip = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.LiveBg)
+    if (upright) Column(strip.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        name()
+        what(Modifier)
+        MuiProgress(recordingProgress(rec, nowMs), Modifier.fillMaxWidth(), color = Mui.Live)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { buttons() }
+    } else Row(strip.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        name()
+        what(Modifier.weight(1f))
+        MuiProgress(recordingProgress(rec, nowMs), Modifier.width(140.dp), color = Mui.Live)
+        buttons()
     }
 }
 
@@ -238,10 +253,11 @@ internal fun MuiRecordedTab(
     val episodeReqs = remember(shown.key) { LinkedHashMap<String, FocusRequester>() }
     var lastEpisodeId by remember(shown.key) { mutableStateOf<String?>(null) }
 
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView() // Phone: the list alone; a title opens its page or its options
     Row(Modifier.fillMaxSize().padding(bottom = 18.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
         // ---- The shows.
         LazyColumn(
-            Modifier.width(360.dp).fillMaxHeight().muiGlowRoom()
+            (if (upright) Modifier.weight(1f) else Modifier.width(360.dp)).fillMaxHeight().muiGlowRoom()
                 .focusProperties { enter = { rowReqs[shown.key] ?: FocusRequester.Default } }
                 .focusGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -306,8 +322,10 @@ internal fun MuiRecordedTab(
                     sub = sub,
                     onFocus = { focusedKey = entry.key },
                     onLong = { if (entry is RecordedShow) onOpenFolder(entry.key) else onMenu(newest) },
+                    alone = upright,
                     onClick = {
-                        if (entry is RecordedShow) {
+                        if (upright && entry is RecordedShow) onOpenFolder(entry.key)
+                        else if (entry is RecordedShow) {
                             val target = episodeReqs.values.firstOrNull()
                             if (target != null) runCatching { target.requestFocus() }
                         } else onPlay(newest)
@@ -316,6 +334,7 @@ internal fun MuiRecordedTab(
             }
         }
 
+        if (upright) return@Row
         // ---- The highlighted title's details card (boards 47–48): its backdrop, name, facts and description, its
         // buttons, then a series' episodes (or, for a film or one-off, where and when it was recorded).
         val eps = episodesOf(shown)
@@ -717,9 +736,10 @@ internal fun MuiSeriesTab(
     val shown = entries.firstOrNull { it.id == focusedId } ?: entries.first()
     val rowReqs = remember { HashMap<String, FocusRequester>() }
     val time = remember(use24h) { SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", Locale.getDefault()) }
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView() // Phone: the list alone; a title opens its page or its options
     Row(Modifier.fillMaxSize().padding(bottom = 18.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
         LazyColumn(
-            Modifier.width(360.dp).fillMaxHeight().muiGlowRoom()
+            (if (upright) Modifier.weight(1f) else Modifier.width(360.dp)).fillMaxHeight().muiGlowRoom()
                 .focusProperties { enter = { rowReqs[shown.id] ?: FocusRequester.Default } }
                 .focusGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -741,6 +761,7 @@ internal fun MuiSeriesTab(
                     logoName = e.channel.name,
                     title = e.title,
                     sub = lineOf(e),
+                    alone = upright,
                     onFocus = { focusedId = e.id },
                     onLong = { onOptions(e) },
                     onClick = { onOptions(e) },
@@ -748,6 +769,7 @@ internal fun MuiSeriesTab(
             }
         }
 
+        if (upright) return@Row
         // ---- The highlighted rule's card.
         val rule = (shown as? MuiRuleEntry.Series)?.rule
         val keyword = rule?.matchKeyword == true

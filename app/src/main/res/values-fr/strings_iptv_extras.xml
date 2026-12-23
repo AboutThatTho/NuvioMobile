@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">En cours</string>
     <string name="iptv_calendar_watched_badge">✓ REGARDÉ</string>
     <string name="iptv_calendar_out_at_home">Disponible à la maison</string>
-    <string name="iptv_calendar_episodes_count">%1$d épisodes</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d épisodes (saison entière)</string>
     <string name="iptv_calendar_live_badge">● EN DIRECT</string>
     <string name="iptv_calendar_this_week">Cette semaine</string>
     <string name="iptv_calendar_next_week">La semaine prochaine</string>

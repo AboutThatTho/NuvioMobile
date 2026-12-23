@@ -5,15 +5,12 @@ package com.nuvio.tv.livetv.record
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
-import androidx.compose.ui.res.stringResource
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,20 +18,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import com.nuvio.tv.R
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.nuvio.tv.livetv.ui.okTapOrHold
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
@@ -47,17 +41,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.nuvio.tv.livetv.ui.LIVE_RED
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
-import com.nuvio.tv.livetv.ui.plainProblem
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import com.nuvio.tv.livetv.mui.muiScreenBackground
-import com.nuvio.tv.livetv.mui.muiPageFrame
 
 @Composable
 internal fun SectionTitle(text: String, color: Color = NuvioTheme.colors.TextSecondary) {
@@ -174,73 +161,9 @@ internal fun ArtThumb(
 }
 
 @Composable
-private fun RecTag() {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(5.dp))
-            .background(LIVE_RED)
-            .padding(horizontal = 7.dp, vertical = 2.dp)
-    ) {
-        LiveText(stringResource(R.string.iptv_recordings_rec), size = LiveType.Small, weight = FontWeight.Bold, color = LiveLook.OnImage)
-    }
-}
-
-@Composable
 internal fun ProgressLine(fraction: Float, color: Color, modifier: Modifier) {
     Box(modifier.height(4.dp).clip(RoundedCornerShape(2.dp)).background(LiveLook.Tint.copy(alpha = 0.18f))) {
         Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(color))
-    }
-}
-
-/** What's recording now, as a thin strip: REC, title, channel and times, how far along, Watch and Stop. */
-@Composable
-internal fun RecordingNowCard(
-    rec: LiveTvRecording,
-    nowMs: Long,
-    onWatch: () -> Unit,
-    onStop: () -> Unit,
-    onMenu: () -> Unit
-) {
-    val colors = NuvioTheme.colors
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val shape = RoundedCornerShape(liveCorner())
-    var watchFocused by remember { mutableStateOf(false) }
-    var stopFocused by remember { mutableStateOf(false) }
-    val (bg, ring) = cardColors(watchFocused || stopFocused)
-    val time = SimpleDateFormat(com.nuvio.tv.livetv.ui.LiveClock.timePattern(), Locale.getDefault())
-    val from = rec.programStartMs.takeIf { it > 0 } ?: rec.startedAtMs
-    val to = rec.programStopMs.takeIf { it > 0 } ?: rec.stopAtMs
-    val fraction = recordingProgress(rec, nowMs)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(68.dp)
-            .clip(shape)
-            .background(bg)
-            .border(2.dp, ring, shape)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        RecTag()
-        Spacer(Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            LiveText(rec.title + (rec.episode?.let { " · $it" } ?: ""), size = LiveType.Title, weight = FontWeight.Bold, marquee = watchFocused || stopFocused)
-            val status = when {
-                rec.durationSec <= 0 -> stringResource(R.string.iptv_recui_starting) + (plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem)?.let { " ($it)" } ?: "")
-                else -> stringResource(R.string.iptv_recui_recorded_length, durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec)) + (plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem)?.let { " · $it" } ?: "")
-            }
-            LiveText(
-                listOf(rec.channelName, time.format(Date(from)) + " – " + time.format(Date(to)), status).joinToString(" · "),
-                size = LiveType.Body,
-                color = colors.TextSecondary
-            )
-        }
-        Spacer(Modifier.width(14.dp))
-        ProgressLine(fraction, LIVE_RED, Modifier.width(140.dp))
-        Spacer(Modifier.width(16.dp))
-        PillButton(stringResource(R.string.iptv_recui_watch), primary = true, onFocus = { watchFocused = it }, onClick = onWatch, onMenu = onMenu)
-        Spacer(Modifier.width(10.dp))
-        PillButton(stringResource(R.string.iptv_recui_stop), primary = false, onFocus = { stopFocused = it }, onClick = onStop, onMenu = onMenu)
     }
 }
 
@@ -287,34 +210,3 @@ internal fun PillButton(
     }
 }
 
-/** A round gear button the height of [PillButton], in the same look. */
-@Composable
-internal fun RecordingsGearButton(onClick: () -> Unit) {
-    val gearLabel = stringResource(R.string.iptv_recui_gear_a11y)
-    var focused by remember { mutableStateOf(false) }
-    val colors = NuvioTheme.colors
-    val settingsDescription = androidx.compose.ui.res.stringResource(R.string.iptv_rec_settings_cd)
-    Box(
-        modifier = Modifier
-            .size(44.dp)
-            .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(if (focused) colors.FocusBackground else com.nuvio.tv.livetv.ui.guideSurfaceVariant())
-            .border(2.dp, if (focused) colors.FocusRing else com.nuvio.tv.livetv.ui.GuideGlassEdge, androidx.compose.foundation.shape.CircleShape)
-            .semantics { contentDescription = gearLabel }
-            .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        androidx.tv.material3.Icon(
-            androidx.compose.material.icons.Icons.Default.Settings,
-            contentDescription = null,
-            tint = colors.TextPrimary,
-            modifier = Modifier.size(22.dp)
-        )
-    }
-}

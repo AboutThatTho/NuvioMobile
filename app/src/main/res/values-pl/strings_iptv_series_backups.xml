@@ -23,7 +23,6 @@
     <string name="iptv_recordings_watched">Obejrzane</string>
     <string name="iptv_recordings_new">NOWE</string>
     <string name="iptv_recordings_breadcrumb">Nagrania  ›  %1$s</string>
-    <string name="iptv_recordings_rec">"NAGR."</string>
     <plurals name="iptv_recordings_more_now">
         <item quantity="one">"I jeszcze %d nagrywane teraz"</item>
         <item quantity="few">"I jeszcze %d nagrywane teraz"</item>

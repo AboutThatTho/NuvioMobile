@@ -88,8 +88,6 @@
     <string name="iptv_calendar_no_hidden_shows">Nenhum programa oculto.</string>
     <string name="iptv_calendar_show_again_hint">OK: mostrar no Calendário novamente</string>
     <string name="iptv_calendar_show_page">Página do programa</string>
-    <string name="iptv_calendar_episodes_count">%1$d episódios</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d episódios (temporada inteira)</string>
     <string name="iptv_calendar_this_week">Esta semana</string>
     <string name="iptv_rec_pad_no_early">Sem início antecipado</string>
     <string name="iptv_rec_pad_before">+%1$d min antes</string>

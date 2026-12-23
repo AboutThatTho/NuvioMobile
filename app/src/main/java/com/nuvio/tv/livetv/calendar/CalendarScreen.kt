@@ -10,21 +10,9 @@ import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
@@ -34,7 +22,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
@@ -42,19 +29,13 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.record.LiveTvNotice
-import com.nuvio.tv.livetv.ui.LiveFocusRow
-import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -62,7 +43,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
-import android.content.Context
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.LiveTv
@@ -72,20 +52,9 @@ import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.ui.platform.LocalContext
 
-/** Band and badge colour for a team the feed gives no colour. */
-internal val NoTeamColor = CalendarLook.NoTeam
-
 private enum class CalTab { UPCOMING, RECENT, AIRING, FOLLOWING, HIDDEN }
 private enum class CalKind { ALL, SHOWS, MOVIES, SPORTS, ON_TV }
 
-/** Holding Up/Down in the List view moves one row this often (ms). */
-internal const val HELD_ROW_MS = 180L
-internal const val HERO_H = 212
-/** The big picture's text block on a TV: as tall as its lines need, so more of the cards under it show. */
-internal const val HERO_TV_H = 170
-
-/** Nuvio's card focus: the theme's focus ring, 2 dp, and a 1.02 scale (same as ContentCard). */
-internal const val FOCUS_SCALE = 1.02f
 private val RING_W = 2.dp
 
 /** The theme's focus ring around [shape], only while [focused]. */
@@ -131,9 +100,6 @@ internal fun Modifier.keepFocusIn(right: Boolean = false, down: Boolean = false)
         }
     }.focusGroup()
 
-/** Calendar card keys for a day in the month view. */
-internal fun dayKey(day: LocalDate) = "day|$day"
-
 /**
  * The Calendar: your shows' and movies' release dates as rows of big cards by day (or a week,
  * or a month), what's airing today, and the shows you follow. The highlighted entry fills the
@@ -178,7 +144,6 @@ fun CalendarScreen(
     val view = settings.calendarView.takeIf { it == "WEEK" || it == "MONTH" } ?: "LIST"
     val grid = view != "LIST"
     // Kept when you leave (a game, a show page) so the same entry is up top when you come back.
-    var heroKey by rememberSaveable { mutableStateOf<String?>(null) }
     // The card (or month day) the highlight was last on: coming back puts it there again.
     var lastCard by rememberSaveable { mutableStateOf<String?>(null) }
     val cardRequesters = remember { HashMap<String, FocusRequester>() }
@@ -192,8 +157,6 @@ fun CalendarScreen(
     // The header's buttons: Right at the end of the filters goes to List / Week / Month (or
     // Refresh), and Down from those comes back to the end of the filters.
     val viewFocus = remember { FocusRequester() }
-    val refreshFocus = remember { FocusRequester() }
-    val filterEnd = remember { FocusRequester() }
     // What the highlight was on when this screen opened (null: a fresh start).
     val restoreKey = remember { lastCard }
     var options by remember { mutableStateOf<CalendarEntry?>(null) }
@@ -261,11 +224,6 @@ fun CalendarScreen(
         )
     }
     fun isPlainFollow(e: CalendarEntry) = e.key.startsWith("follow|")
-    val followRows = if (tab == CalTab.FOLLOWING) following.map { it.follow to followEntry(it.follow) } else emptyList()
-    // The entry shown big at the top: the one highlighted, else the next thing coming.
-    val hero = if (tab == CalTab.FOLLOWING) (followRows.firstOrNull { "follow|" + it.first.id == heroKey } ?: followRows.firstOrNull())?.second
-        else pool.firstOrNull { it.key == heroKey } ?: pool.firstOrNull()
-
     fun channels(e: CalendarEntry) = viewModel.repo.channelsOf(e)
     fun isFollowed(e: CalendarEntry) = follows.any { it.id == e.contentId || it.imdbId == e.contentId || it.id == e.key }
     fun page(e: CalendarEntry) {
@@ -362,7 +320,8 @@ fun CalendarScreen(
     )
 
     Box(Modifier.fillMaxSize().guideBackdrop(settings.guideBackdrop).onFocusChanged { screenFocused = it.hasFocus }) {
-        if (com.nuvio.tv.mobile.redesignedPage()) {
+        com.nuvio.tv.mobile.RedesignedPage("calendar") {
+            val upright = com.nuvio.tv.mobile.rememberIsMobileView()
             var gear by remember { mutableStateOf(false) }
             var dayDrawer by remember { mutableStateOf<Pair<LocalDate, List<CalendarEntry>>?>(null) }
             val statusOf: (CalendarEntry) -> CalendarLiveStatus = { viewModel.status(it) }
@@ -394,10 +353,10 @@ fun CalendarScreen(
                 else -> emptyList()
             }
             val tabItems = listOfNotNull(
-                MuiCalTabItem(stringResource(R.string.calendar_upcoming), tab == CalTab.UPCOMING, if (tab == CalTab.UPCOMING) tabFocus else null) { tab = CalTab.UPCOMING; heroKey = null },
-                MuiCalTabItem(stringResource(R.string.iptv_calendar_recently_aired), tab == CalTab.RECENT, if (tab == CalTab.RECENT) tabFocus else null) { tab = CalTab.RECENT; heroKey = null }
+                MuiCalTabItem(stringResource(R.string.calendar_upcoming), tab == CalTab.UPCOMING, if (tab == CalTab.UPCOMING) tabFocus else null) { tab = CalTab.UPCOMING },
+                MuiCalTabItem(stringResource(R.string.iptv_calendar_recently_aired), tab == CalTab.RECENT, if (tab == CalTab.RECENT) tabFocus else null) { tab = CalTab.RECENT }
                     .takeIf { !grid },
-                MuiCalTabItem(stringResource(R.string.iptv_calendar_airing_today), tab == CalTab.AIRING, if (tab == CalTab.AIRING) tabFocus else null) { tab = CalTab.AIRING; heroKey = null },
+                MuiCalTabItem(stringResource(R.string.iptv_calendar_airing_today), tab == CalTab.AIRING, if (tab == CalTab.AIRING) tabFocus else null) { tab = CalTab.AIRING },
                 MuiCalTabItem(stringResource(R.string.iptv_calendar_following), tab == CalTab.FOLLOWING, if (tab == CalTab.FOLLOWING) tabFocus else null) { tab = CalTab.FOLLOWING },
                 MuiCalTabItem(stringResource(R.string.trakt_unaired_hidden), tab == CalTab.HIDDEN, if (tab == CalTab.HIDDEN) tabFocus else null) { tab = CalTab.HIDDEN }
                     .takeIf { hidden.isNotEmpty() || tab == CalTab.HIDDEN },
@@ -405,7 +364,7 @@ fun CalendarScreen(
             com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
                 MuiCalendarChrome(
                     viewsShown = mine, view = view,
-                    onView = { v -> viewModel.setView(v); heroKey = null; if (v != "LIST") tab = CalTab.UPCOMING },
+                    onView = { v -> viewModel.setView(v); if (v != "LIST") tab = CalTab.UPCOMING },
                     filters = filters, tabs = tabItems, clock = clock, note = note,
                     onSettings = { gear = true }, viewFocus = viewFocus,
                 ) {
@@ -423,6 +382,8 @@ fun CalendarScreen(
                     ) { CompositionLocalProvider(LocalAtHome provides { atHome = true }, LocalCardFocus provides cardFocuses) {
                         when (tab) {
                             CalTab.UPCOMING, CalTab.RECENT -> when {
+                                upright && view == "MONTH" -> MuiMonthPhone(filtered, use24h, statusOf, ::open) { options = it }
+                                upright && view == "WEEK" -> MuiWeekPhone(filtered, use24h, statusOf, ::open) { options = it }
                                 view == "MONTH" -> MuiMonth(filtered, use24h, firstItem, resetKey, restoreKey, statusOf) { d, l -> dayDrawer = d to l }
                                 view == "WEEK" -> MuiWeek(filtered, use24h, firstItem, resetKey, restoreKey, statusOf, ::open) { options = it }
                                 pool.isEmpty() && state.problem != null && state.entries.isEmpty() -> MuiCalEmpty(
@@ -439,7 +400,7 @@ fun CalendarScreen(
                                         else -> stringResource(R.string.iptv_calendar_empty_nothing_aired)
                                     }
                                     if ((state.loading && state.entries.isEmpty()) || tab == CalTab.RECENT) MuiCalEmpty(text)
-                                    else MuiCalEmpty(text, null, stringResource(R.string.iptv_calendar_see_airing_today), firstItem) { tab = CalTab.AIRING; heroKey = null }
+                                    else MuiCalEmpty(text, null, stringResource(R.string.iptv_calendar_see_airing_today), firstItem) { tab = CalTab.AIRING }
                                 }
                                 else -> MuiAgenda(pool, recent, tab == CalTab.RECENT, use24h, firstItem, resetKey, restoreKey, statusOf, ::open) { options = it }
                             }
@@ -462,7 +423,7 @@ fun CalendarScreen(
                                     stringResource(R.string.iptv_calendar_following_empty_note),
                                     if (state.loading) stringResource(R.string.iptv_calendar_looking_up) else stringResource(R.string.iptv_calendar_nothing_followed),
                                     stringResource(R.string.iptv_calendar_see_airing_today), firstItem
-                                ) { tab = CalTab.AIRING; heroKey = null }
+                                ) { tab = CalTab.AIRING }
                                 else MuiCalList(
                                     listOf(MuiCalSection(null, following.map { fw ->
                                         val f = fw.follow
@@ -515,7 +476,7 @@ fun CalendarScreen(
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_settings_opens_in), header = true),
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_settings_live_tv_options), selected = settings.calendarOkAction != "PAGE") { viewModel.setOkAction("LIVE") },
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_show_page), selected = settings.calendarOkAction == "PAGE") { viewModel.setOkAction("PAGE") },
-                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_unwatched_only), selected = settings.calendarHideWatched) { viewModel.setHideWatched(!settings.calendarHideWatched); heroKey = null },
+                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_unwatched_only), selected = settings.calendarHideWatched) { viewModel.setHideWatched(!settings.calendarHideWatched) },
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_news_talk_shows), selected = !settings.calendarSkipNewsTalk) { viewModel.setSkipNewsTalk(!settings.calendarSkipNewsTalk) },
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.quick_settings_all_settings)) { gear = false; allSettings(com.nuvio.tv.ui.screens.settings.SettingsCategory.CALENDAR) },
                         ),
@@ -533,251 +494,6 @@ fun CalendarScreen(
                     )
                 }
             } }
-        } else {
-        val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
-        val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-        val showHero = !phoneDevice && when (tab) { // A phone goes straight to the days: nothing is highlighted for a big picture to follow
-            CalTab.UPCOMING, CalTab.RECENT -> !grid
-            CalTab.AIRING -> true
-            CalTab.FOLLOWING -> following.isNotEmpty()
-            else -> false
-        }
-        // Agenda: a game in the highlight makes the page glow in its team colours, as My Sports does
-        // (CalendarSportsLook.kt). Shows and movies have their picture instead, on the plain background.
-        if (!phoneDevice && !grid && (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING)) CalendarGlow(hero)
-        if (showHero) HeroBackdrop(hero, use24h)
-        Column(Modifier.fillMaxSize()) {
-            // The tabs first, at the top as on Sports, nuTube and Library; the big picture under them.
-            Spacer(Modifier.height(com.nuvio.tv.mobile.mobileDp(24.dp, 12.dp)))
-            // ---------------------------------------------------------------- where you are: tabs, view, refresh
-            val hasFilters = tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING
-            // Down from the buttons on the right: the end of the filter row under them (not
-            // straight into the cards, past the filters).
-            val downToFilters = if (hasFilters) Modifier.focusProperties { down = filterEnd } else Modifier
-            val names: @Composable () -> Unit = {
-                fun tabMod(on: Boolean) = if (on) Modifier.focusRequester(tabFocus) else Modifier
-                if (grid) {
-                    val mine = tab == CalTab.UPCOMING || tab == CalTab.RECENT
-                    TabPill(stringResource(R.string.iptv_calendar_ui_my_calendar), mine, tabMod(mine)) { tab = CalTab.UPCOMING }
-                } else {
-                    TabPill(stringResource(R.string.iptv_calendar_ui_upcoming), tab == CalTab.UPCOMING, tabMod(tab == CalTab.UPCOMING)) { tab = CalTab.UPCOMING; heroKey = null }
-                    TabPill(stringResource(R.string.iptv_calendar_ui_recently_aired), tab == CalTab.RECENT, tabMod(tab == CalTab.RECENT)) { tab = CalTab.RECENT; heroKey = null }
-                }
-                TabPill(stringResource(R.string.iptv_calendar_ui_airing_today), tab == CalTab.AIRING, tabMod(tab == CalTab.AIRING)) { tab = CalTab.AIRING; heroKey = null }
-                TabPill(stringResource(R.string.iptv_calendar_ui_following), tab == CalTab.FOLLOWING, tabMod(tab == CalTab.FOLLOWING)) { tab = CalTab.FOLLOWING }
-                if (hidden.isNotEmpty() || tab == CalTab.HIDDEN) TabPill(stringResource(R.string.iptv_calendar_ui_hidden), tab == CalTab.HIDDEN, tabMod(tab == CalTab.HIDDEN)) { tab = CalTab.HIDDEN }
-            }
-            val views: @Composable () -> Unit = {
-                if (tab == CalTab.UPCOMING || tab == CalTab.RECENT) {
-                    Segmented(
-                        listOf("LIST" to stringResource(R.string.iptv_calendar_ui_agenda), "WEEK" to stringResource(R.string.iptv_calendar_ui_week), "MONTH" to stringResource(R.string.iptv_calendar_ui_month)), view,
-                        selectedModifier = Modifier.focusRequester(viewFocus),
-                        modifier = downToFilters
-                    ) { v ->
-                        viewModel.setView(v); heroKey = null
-                        if (v != "LIST") tab = CalTab.UPCOMING
-                    }
-                    Spacer(Modifier.width(6.dp))
-                }
-            }
-            val refresh: @Composable () -> Unit = {
-                // The last button on the row: Right stays here.
-                IconPill(Modifier.focusRequester(refreshFocus).then(downToFilters).focusProperties { right = FocusRequester.Cancel }) {
-                    if (tab == CalTab.AIRING) viewModel.loadAiring(force = true) else viewModel.refresh()
-                }
-            }
-            // The gap under it leaves a focused tab room to lift.
-            if (com.nuvio.tv.mobile.rememberIsMobileView()) com.nuvio.tv.mobile.MobileTopLine(Modifier.padding(start = 12.dp, end = 12.dp, bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md), buttons = refresh) { names(); views() }
-            else Row(
-                Modifier.padding(start = 56.dp, end = 32.dp, bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
-            ) { names(); Spacer(Modifier.weight(1f)); views(); refresh() }
-            // ---------------------------------------------------------------- what you see: filters (quieter)
-            if (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING) {
-                Row(
-                    Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = 8.dp), // The phone's filter row scrolls sideways
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
-                ) {
-                    // The last button on this row: Right goes across to List / Week / Month (the
-                    // buttons above on the right; Refresh on Airing today), never down into the
-                    // cards. Down from those buttons comes back here.
-                    val endMod = Modifier.focusRequester(filterEnd).focusProperties {
-                        right = if (tab == CalTab.AIRING) refreshFocus else viewFocus
-                    }
-                    when (tab) {
-                        CalTab.UPCOMING, CalTab.RECENT -> {
-                            val switchShown = tab == CalTab.RECENT && !grid
-                            Pill(stringResource(R.string.iptv_cx_all), kind == CalKind.ALL, quiet = true) { kind = CalKind.ALL; heroKey = null }
-                            Pill(stringResource(R.string.iptv_calendar_ui_shows), kind == CalKind.SHOWS, quiet = true) { kind = CalKind.SHOWS; heroKey = null }
-                            Pill(stringResource(R.string.iptv_calendar_ui_movies), kind == CalKind.MOVIES, quiet = true) { kind = CalKind.MOVIES; heroKey = null }
-                            if (kind == CalKind.SPORTS || all.any { it.kind == CalendarKind.GAME }) Pill(stringResource(R.string.iptv_calendar_ui_sports), kind == CalKind.SPORTS, quiet = true) { kind = CalKind.SPORTS; heroKey = null }
-                            Pill(stringResource(R.string.iptv_calendar_ui_on_my_tv), kind == CalKind.ON_TV, if (switchShown) Modifier else endMod, quiet = true) { kind = CalKind.ON_TV; heroKey = null }
-                            if (switchShown) {
-                                Divider()
-                                SwitchPill(stringResource(R.string.iptv_calendar_ui_unwatched_only), settings.calendarHideWatched, endMod) { viewModel.setHideWatched(!settings.calendarHideWatched); heroKey = null }
-                            }
-                        }
-                        CalTab.AIRING -> {
-                            Pill(stringResource(R.string.iptv_cx_all), airFilter == AirFilter.ALL, quiet = true) { airFilter = AirFilter.ALL; heroKey = null }
-                            Pill(stringResource(R.string.iptv_calendar_ui_prime_time), airFilter == AirFilter.PRIME, quiet = true) { airFilter = AirFilter.PRIME; heroKey = null }
-                            Pill(stringResource(R.string.iptv_calendar_ui_streaming), airFilter == AirFilter.STREAMING, quiet = true) { airFilter = AirFilter.STREAMING; heroKey = null }
-                            Pill(stringResource(R.string.iptv_calendar_ui_following), airFilter == AirFilter.FOLLOWING, quiet = true) { airFilter = AirFilter.FOLLOWING; heroKey = null }
-                            Divider()
-                            // A switch, not a filter: news and talk shows in the list, or left out.
-                            SwitchPill(stringResource(R.string.iptv_calendar_ui_news_talk_shows), !settings.calendarSkipNewsTalk, endMod) { viewModel.setSkipNewsTalk(!settings.calendarSkipNewsTalk) }
-                        }
-                        else -> Unit
-                    }
-                }
-            } else {
-                Spacer(Modifier.height(8.dp))
-            }
-            // ---------------------------------------------------------------- the big picture
-            if (showHero) {
-                val st = hero?.let { viewModel.status(it) } ?: CalendarLiveStatus()
-                Hero(
-                    e = hero,
-                    st = st,
-                    now = now,
-                    use24h = use24h,
-                    loading = (state.loading && state.entries.isEmpty()) || (tab == CalTab.AIRING && airing.loading && airing.entries.isEmpty())
-                )
-            } else if (tab == CalTab.FOLLOWING || tab == CalTab.HIDDEN || (!onPhone && !((view == "MONTH" && tab != CalTab.AIRING || phoneDevice) && !state.loading))) { // Month has its own heading and needs the height, as does a sideways phone
-                Spacer(Modifier.height(com.nuvio.tv.mobile.mobileDp(24.dp, 4.dp)))
-                Row(Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), verticalAlignment = Alignment.CenterVertically) {
-                    LiveText(
-                        when (tab) { CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_following); CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_hidden_shows); else -> stringResource(R.string.iptv_calendar_ui_calendar) },
-                        size = CalendarType.Big, weight = FontWeight.ExtraBold
-                    )
-                    Spacer(Modifier.width(14.dp))
-                    LiveText(
-                        when {
-                            tab == CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_ui_followed_count, following.size, following.count { it.bell })
-                            tab == CalTab.HIDDEN -> stringResource(R.string.iptv_calendar_ui_left_off_your_calendar)
-                            state.loading -> state.progress?.let { (a, b) -> stringResource(R.string.iptv_calendar_ui_looking_up_progress, a, b) } ?: stringResource(R.string.iptv_calendar_ui_looking_up_your_shows)
-                            else -> stringResource(R.string.iptv_calendar_ui_times_in_your_time_zone)
-                        },
-                        size = CalendarType.Body, color = NuvioTheme.colors.TextSecondary
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-            }
-            // ---------------------------------------------------------------- what's on
-            Box(
-                Modifier.weight(1f).fillMaxWidth()
-                    .onFocusChanged { inContent = it.hasFocus }
-                    // Any move among the cards leaves "home" (landing back on it marks it again).
-                    .onPreviewKeyEvent { k ->
-                        if (k.type == KeyEventType.KeyDown) {
-                            when (k.nativeKeyEvent.keyCode) {
-                                android.view.KeyEvent.KEYCODE_DPAD_DOWN, android.view.KeyEvent.KEYCODE_DPAD_UP,
-                                android.view.KeyEvent.KEYCODE_DPAD_LEFT, android.view.KeyEvent.KEYCODE_DPAD_RIGHT -> atHome = false
-                            }
-                        }
-                        false
-                    }
-            ) { CompositionLocalProvider(LocalAtHome provides { atHome = true }, LocalCardFocus provides cardFocuses) {
-                val onFocus: (CalendarEntry) -> Unit = { heroKey = it.key }
-                val status: (CalendarEntry) -> CalendarLiveStatus = { viewModel.status(it) }
-                when (tab) {
-                    CalTab.UPCOMING, CalTab.RECENT -> when {
-                        onPhone && view == "MONTH" -> CalendarPhoneMonth(filtered, use24h, now, status, onOpen = ::open, onOptions = { options = it })
-                        onPhone && view == "WEEK" -> CalendarPhoneWeek(filtered, use24h, now, status, onOpen = ::open, onOptions = { options = it })
-                        view == "MONTH" -> MonthView(
-                            entries = filtered, use24h = use24h, now = now, firstFocus = firstItem, reset = resetKey, restore = restoreKey,
-                            status = status, onOpen = ::open, onOptions = { options = it }
-                        )
-                        view == "WEEK" -> WeekView(
-                            entries = filtered, use24h = use24h, now = now, firstFocus = firstItem, reset = resetKey, restore = restoreKey,
-                            status = status, onOpen = ::open, onOptions = { options = it }
-                        )
-                        pool.isEmpty() && state.problem != null && state.entries.isEmpty() -> EmptyNote(
-                            text = stringResource(R.string.iptv_calendar_ui_check_your_connection_and_try_again),
-                            headline = stringResource(R.string.iptv_calendar_ui_couldn_t_load_the_calendar),
-                            action = stringResource(R.string.iptv_calendar_ui_retry), actionFocus = firstItem, onAction = { viewModel.refresh() }
-                        )
-                        pool.isEmpty() -> {
-                            val text = when {
-                                state.loading && state.entries.isEmpty() -> stringResource(R.string.iptv_calendar_ui_looking_up_your_shows)
-                                state.showCount == 0 -> stringResource(R.string.iptv_calendar_ui_nothing_here_yet_shows_you_watch)
-                                kind == CalKind.ON_TV -> stringResource(R.string.iptv_calendar_ui_none_of_your_shows_are_in)
-                                tab == CalTab.UPCOMING -> stringResource(R.string.iptv_calendar_ui_nothing_coming_up_in_the_next)
-                                settings.calendarHideWatched -> stringResource(R.string.iptv_calendar_ui_you_re_all_caught_up)
-                                else -> stringResource(R.string.iptv_calendar_ui_nothing_aired_in_the_last_month)
-                            }
-                            val loadingNow = state.loading && state.entries.isEmpty()
-                            if (loadingNow || tab == CalTab.RECENT) EmptyNote(text)
-                            else EmptyNote(text, action = stringResource(R.string.iptv_calendar_ui_see_what_s_airing_today), actionFocus = firstItem, onAction = { tab = CalTab.AIRING; heroKey = null })
-                        }
-                        else -> if (onPhone) CalendarPhoneAgenda(pool, tab == CalTab.RECENT, use24h, now, status, onOpen = ::open, onOptions = { options = it })
-                        else DayRows(
-                            entries = pool,
-                            newestFirst = tab == CalTab.RECENT,
-                            use24h = use24h, now = now, firstFocus = firstItem, reset = resetKey, restore = restoreKey,
-                            status = status,
-                            onFocus = onFocus, onOpen = ::open, onOptions = { options = it }
-                        )
-                    }
-                    CalTab.AIRING -> when {
-                        airing.problem != null && airing.entries.isEmpty() -> EmptyNote(
-                            text = airing.problem!!, headline = stringResource(R.string.iptv_calendar_ui_couldn_t_load_today_s_shows),
-                            action = stringResource(R.string.iptv_calendar_ui_retry), actionFocus = firstItem, onAction = { viewModel.loadAiring(force = true) }
-                        )
-                        airing.entries.isEmpty() ->
-                            if (airing.loading) EmptyNote(stringResource(R.string.iptv_calendar_ui_getting_today_s_shows))
-                            else EmptyNote(stringResource(R.string.iptv_calendar_ui_no_new_episodes_found_for_today), action = stringResource(R.string.iptv_calendar_ui_refresh), actionFocus = firstItem, onAction = { viewModel.loadAiring(force = true) })
-                        airingShown.isEmpty() -> EmptyNote(stringResource(R.string.iptv_calendar_ui_nothing_here_with_this_filter))
-                        else -> PosterGrid(
-                            entries = airingShown, use24h = use24h, firstFocus = firstItem, reset = resetKey,
-                            isFollowed = ::isFollowed, status = status,
-                            onFocus = onFocus, onOpen = ::open, onOptions = { options = it }
-                        )
-                    }
-                    CalTab.FOLLOWING -> {
-                        if (following.isEmpty()) EmptyNote(
-                            stringResource(R.string.iptv_calendar_ui_following_empty),
-                            headline = if (state.loading) stringResource(R.string.iptv_calendar_ui_looking_up_your_shows) else stringResource(R.string.iptv_calendar_ui_nothing_followed_yet),
-                            action = stringResource(R.string.iptv_calendar_ui_see_what_s_airing_today), actionFocus = firstItem, onAction = { tab = CalTab.AIRING; heroKey = null }
-                        )
-                        else FollowingGrid(
-                            following = following, entries = all, now = now, use24h = use24h, firstFocus = firstItem, reset = resetKey,
-                            seriesOn = { f -> viewModel.plans.value.any { it.kind == CalendarPlan.SERIES && (it.contentId == f.id || it.contentId == f.imdbId) } },
-                            statusOf = { f -> followEntry(f).takeIf { !isPlainFollow(it) }?.let { e -> viewModel.status(e) } },
-                            onFocus = { f -> heroKey = "follow|" + f.id },
-                            onOpen = { fw ->
-                                val f = fw.follow
-                                // No page for a show TVmaze alone knows: its options instead.
-                                if (f.id.startsWith("tvmaze:")) followOptions = fw
-                                else if (!f.isAiring) onOpenDetail(f.id, f.type, f.addonBaseUrl, null, null)
-                                else f.imdbId?.let { onOpenDetail(it, "movie", null, null, null) }
-                            },
-                            onOptions = { followOptions = it }
-                        )
-                    }
-                    CalTab.HIDDEN -> {
-                        if (hidden.isEmpty()) EmptyNote(stringResource(R.string.iptv_calendar_ui_no_hidden_shows))
-                        else LazyColumn(
-                            Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)),
-                            verticalArrangement = Arrangement.spacedBy(6.dp),
-                            contentPadding = PaddingValues(bottom = 30.dp)
-                        ) {
-                            val list = hidden.distinctBy { it.id }
-                            items(list, key = { it.id }) { h ->
-                                LiveFocusRow(
-                                    modifier = Modifier.fillMaxWidth().then(if (h == list.first()) Modifier.focusRequester(firstItem).homeMark() else Modifier),
-                                    onClick = { viewModel.unhide(h); focusAfterRemoving(null) }
-                                ) { focused ->
-                                    LiveText(h.name.ifBlank { h.id }, size = CalendarType.Title, weight = FontWeight.SemiBold, color = focusedTextColor(focused), modifier = Modifier.weight(1f))
-                                    LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_ok_show_it_on_the_calendar_again, R.string.iptv_calendar_show_again_touch)), size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
-                                }
-                            }
-                        }
-                    }
-                }
-            } }
-        }
         }
 
         // Opening the Calendar: back on the card you were on (coming back from a game, a show page

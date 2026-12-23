@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">På nu</string>
     <string name="iptv_calendar_watched_badge">✓ SET</string>
     <string name="iptv_calendar_out_at_home">Kan ses derhjemme</string>
-    <string name="iptv_calendar_episodes_count">%1$d afsnit</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d afsnit (hele sæsonen)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Denne uge</string>
     <string name="iptv_calendar_next_week">Næste uge</string>

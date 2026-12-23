@@ -820,19 +820,12 @@ private fun DownloadShowPage(
     LaunchedEffect(show.key) { kotlinx.coroutines.delay(80); runCatching { first.requestFocus() } }
     val firstSaved = show.episodes.firstOrNull { it.status == VodDownloadStatus.COMPLETE }
     val bySeason = remember(show) { show.episodes.groupBy { it.shown().season } }
-    Row(
-        Modifier
-            .fillMaxSize()
-            .background(colors.Background)
-            // The highlight stays in the folder (the page underneath sits in the same places).
-            .focusProperties { exit = { FocusRequester.Cancel } }
-            .focusGroup()
-            .padding(start = 56.dp, end = 48.dp, top = 32.dp),
-        horizontalArrangement = Arrangement.spacedBy(40.dp)
-    ) {
-        Column(Modifier.width(280.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    // A phone held upright: one page to scroll, the show and its buttons over the episodes.
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    val side: @Composable () -> Unit = {
+        Column(if (upright) Modifier.fillMaxWidth() else Modifier.width(280.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), size = LiveType.Body, color = colors.TextSecondary)
-            PosterThumb(show.poster, null, show.name, Modifier.weight(1f, fill = false).widthIn(max = 220.dp).aspectRatio(2f / 3f))
+            PosterThumb(show.poster, null, show.name, (if (upright) Modifier.width(150.dp) else Modifier.weight(1f, fill = false).widthIn(max = 220.dp)).aspectRatio(2f / 3f))
             LiveText(show.name, size = LiveType.Big, weight = FontWeight.Bold, maxLines = 2)
             LiveText(
                 listOfNotNull(
@@ -863,11 +856,14 @@ private fun DownloadShowPage(
                 onFocus = {}, onClick = onRemoveAll, onMenu = onRemoveAll
             )
         }
+    }
+    val episodes: @Composable (Modifier) -> Unit = { width ->
         LazyColumn(
-            Modifier.weight(1f),
+            width,
             verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = 40.dp)
         ) {
+            if (upright) item(key = "show") { side() }
             bySeason.forEach { (season, eps) ->
                 item(key = "season:$season") {
                     LiveText(
@@ -889,6 +885,17 @@ private fun DownloadShowPage(
                 }
             }
         }
+    }
+    val page = Modifier
+        .fillMaxSize()
+        .background(colors.Background)
+        // The highlight stays in the folder (the page underneath sits in the same places).
+        .focusProperties { exit = { FocusRequester.Cancel } }
+        .focusGroup()
+    if (upright) episodes(page.padding(horizontal = NuvioTheme.spacing.md))
+    else Row(page.padding(start = 56.dp, end = 48.dp, top = 32.dp), horizontalArrangement = Arrangement.spacedBy(40.dp)) {
+        side()
+        episodes(Modifier.weight(1f))
     }
 }
 

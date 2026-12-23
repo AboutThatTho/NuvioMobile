@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">يُعرض الآن</string>
     <string name="iptv_calendar_watched_badge">✓ تمت مشاهدته</string>
     <string name="iptv_calendar_out_at_home">متاح للمشاهدة في المنزل</string>
-    <string name="iptv_calendar_episodes_count">%1$d حلقات</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d حلقات (الموسم كاملًا)</string>
     <string name="iptv_calendar_live_badge">● مباشر</string>
     <string name="iptv_calendar_this_week">هذا الأسبوع</string>
     <string name="iptv_calendar_next_week">الأسبوع المقبل</string>

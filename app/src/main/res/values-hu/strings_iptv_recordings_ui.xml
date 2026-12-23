@@ -9,16 +9,10 @@
     <string name="iptv_recui_min_before">+%1$d perc előtte</string>
     <string name="iptv_recui_no_extra">Nincs ráhagyás utána</string>
     <string name="iptv_recui_min_after">+%1$d perc utána</string>
-    <string name="iptv_recui_tab_recorded">Rögzített</string>
-    <string name="iptv_recui_tab_scheduled">Ütemezve</string>
     <string name="iptv_recui_tab_series">Sorozat</string>
     <string name="iptv_recui_empty_recorded">Még semmi nem lett rögzítve. Amit rögzítesz, itt jelenik meg.</string>
     <string name="iptv_recui_empty_scheduled">Nincs ütemezett felvétel. A műsorújságban tartsd lenyomva az OK gombot egy műsoron, és válaszd a Felvétel lehetőséget.</string>
     <string name="iptv_recui_empty_series">Nincs sorozatfelvétel beállítva. A műsorújságban tartsd lenyomva az OK gombot egy műsoron, és válaszd a Sorozatfelvétel lehetőséget.</string>
-    <string name="iptv_recui_new_episodes">Új részek</string>
-    <string name="iptv_recui_all_episodes">Összes epizód</string>
-    <string name="iptv_recui_keep_last">Az utolsó %1$d megtartása</string>
-    <string name="iptv_recui_keep_all">Összes megtartása</string>
     <string name="iptv_recui_stopping">Leállítás</string>
     <string name="iptv_recui_of_count">" (%1$d / %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s / %2$s</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">\"Törlöd: \\\"%1$s\\\"?\"</string>
     <string name="iptv_recui_delete_recording_detail">Még mindig veszi. Ez leállítja, és törli a felvett részt.</string>
     <string name="iptv_recui_cant_undo">Ez nem vonható vissza.</string>
-    <string name="iptv_recui_starting">Indítás…</string>
-    <string name="iptv_recui_recorded_length">%1$s felvéve</string>
-    <string name="iptv_recui_watch">Nézés</string>
-    <string name="iptv_recui_stop">Leállítás</string>
-    <string name="iptv_recui_gear_a11y">Felvételi beállítások</string>
     <string name="iptv_recui_today_date">Ma · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Holnap · %1$s</string>
     <string name="iptv_recui_couldnt_record">Nem sikerült felvenni</string>
@@ -102,8 +91,6 @@
     <string name="iptv_recui_tomorrow">Holnap</string>
     <string name="iptv_recui_yesterday">Tegnap</string>
     <string name="iptv_recui_duration_h">%1$d ó %2$d p</string>
-    <string name="iptv_recui_all_watched">Mind megnézve</string>
-    <string name="iptv_recui_watched_of">%1$d / %2$d megnézve</string>
     <string name="iptv_recui_watched_count">%1$d megtekintett</string>
     <string name="iptv_recui_new_count">%1$d új</string>
     <string name="iptv_recui_resume_ep">%1$s folytatása</string>
@@ -115,10 +102,8 @@
         <item quantity="one">%d epizód</item>
         <item quantity="other">%d epizód</item>
     </plurals>
-    <string name="iptv_recui_n_new">"%1$d új"</string>
     <string name="iptv_recui_keep_last_value">"Utolsó %1$d"</string>
     <string name="iptv_recui_move_busy_detail">"„%1$s”%2$s · %3$s. A már áthelyezett felvételek ott maradnak, a többi marad a helyén."</string>
-    <string name="iptv_recui_add_recording">"+ Új felvétel"</string>
     <string name="iptv_recui_nothing_yet_why">"„%1$s” még nem vett fel semmit: %2$s"</string>
     <string name="iptv_recui_nothing_yet">"„%1$s” még nem vett fel semmit. Várj pár másodpercet."</string>
     <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>

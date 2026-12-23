@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Most megy</string>
     <string name="iptv_calendar_watched_badge">✓ MEGNÉZVE</string>
     <string name="iptv_calendar_out_at_home">Otthon nézhető</string>
-    <string name="iptv_calendar_episodes_count">%1$d rész</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d rész (teljes évad)</string>
     <string name="iptv_calendar_live_badge">● ÉLŐ</string>
     <string name="iptv_calendar_this_week">Ezen a héten</string>
     <string name="iptv_calendar_next_week">Következő hét</string>

@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Сейчас идёт</string>
     <string name="iptv_calendar_watched_badge">✓ ПРОСМОТРЕНО</string>
     <string name="iptv_calendar_out_at_home">Вышло для домашнего просмотра</string>
-    <string name="iptv_calendar_episodes_count">%1$d серий</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d серий (весь сезон)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Эта неделя</string>
     <string name="iptv_calendar_next_week">Следующая неделя</string>

@@ -394,7 +394,8 @@ internal object MuiChrome {
  */
 @Composable
 internal fun Modifier.muiPageFrame(): Modifier =
-    this.muiTopBarInset(MuiChrome.reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin, end = MuiMargin)
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) this.padding(start = UPRIGHT_EDGE, end = UPRIGHT_EDGE, top = 6.dp)
+    else this.muiTopBarInset(MuiChrome.reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin, end = MuiMargin)
 
 /** The top bar row inside [muiPageFrame]: a fixed height, starting after the navigation pill when it is shown. */
 @Composable

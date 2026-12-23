@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">正在播出</string>
     <string name="iptv_calendar_watched_badge">✓ 已看過</string>
     <string name="iptv_calendar_out_at_home">居家觀看已上線</string>
-    <string name="iptv_calendar_episodes_count">%1$d 集</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d 集（整季）</string>
     <string name="iptv_calendar_live_badge">● 直播</string>
     <string name="iptv_calendar_this_week">本週</string>
     <string name="iptv_calendar_next_week">下週</string>
