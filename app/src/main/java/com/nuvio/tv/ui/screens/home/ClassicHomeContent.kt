@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.underSideMenu
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
 import com.nuvio.tv.livetv.home.LiveTvHomeRow
 import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
@@ -598,6 +599,7 @@ fun ClassicHomeContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .underSideMenu()
             .drawBehind {
                 val coverAlpha = 1f - immersiveBackdropAlpha.value
                 if (coverAlpha > 0f && coverAlpha < 1f) {
@@ -610,7 +612,7 @@ fun ClassicHomeContent(
         enabled = uiState.classicFocusGradientEnabled,
         visibleProvider = { catalogFocusBackdropVisible.value },
         updatesPausedProvider = { isVerticalScrollingState.value },
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().underSideMenu()
     )
     // Continue Watching, nuTube's and Upcoming: drawn at the top until placed in Home Screen Rows, then where
     // they were put (a HomeRow.Placed in the row list; HomePlacedRows.kt).
@@ -1131,6 +1133,7 @@ private fun ClassicImmersiveHeroBackdrop(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .underSideMenu()
             .drawWithContent {
                 if (immersiveBackdropVisible.value) {
                     drawContent()

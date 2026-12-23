@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -158,7 +159,7 @@ fun DiscoverMixScreen(
     fun opener(key: String) = openers.getOrPut(key) { FocusRequester() }
     fun focus(key: String): Modifier = Modifier.focusRequester(opener(key))
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+    BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) {
         val compact = maxHeight < COMPACT_PAGE
         val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
         val tileHeight = if (phone) (maxHeight * .3f).coerceIn(MOBILE_TILE_LOWEST, TILE_LOWEST) else (maxHeight * .3f).coerceIn(TILE_LOWEST, TILE_TALLEST)

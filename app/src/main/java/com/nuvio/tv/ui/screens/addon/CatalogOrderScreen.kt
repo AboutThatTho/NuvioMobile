@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.addon
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -125,7 +125,7 @@ fun CatalogOrderScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page),
+            .pageBackground(),
     ) {
         when {
             uiState.isLoading -> {

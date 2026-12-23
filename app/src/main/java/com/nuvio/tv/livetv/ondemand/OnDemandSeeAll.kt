@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.ui.components.skinControlRing
@@ -127,7 +128,7 @@ internal fun OnDemandSeeAll(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
             .padding(vertical = NuvioTheme.spacing.xl)
     ) {
         androidx.compose.foundation.layout.Row(

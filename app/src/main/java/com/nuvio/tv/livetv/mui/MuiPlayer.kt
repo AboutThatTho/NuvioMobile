@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.player.switchVideoQuality
 import com.nuvio.tv.livetv.player.videoQualityOptions
 import com.nuvio.tv.livetv.player.pickVideoQuality
@@ -798,7 +799,7 @@ private fun QualityChip(q: String) {
 
 @Composable
 private fun QualityPill(q: String) {
-    Box(Modifier.height(50.dp).clip(RoundedCornerShape(50)).background(Mui.Raised).padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.height(50.dp).skinCard(RoundedCornerShape(50), Mui.Raised).padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
         QualityChip(q)
     }
 }

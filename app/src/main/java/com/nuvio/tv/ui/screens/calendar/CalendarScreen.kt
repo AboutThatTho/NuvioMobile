@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.calendar
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +67,7 @@ fun CalendarScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
             .padding(top = NuvioTheme.spacing.xl)
     ) {
         CalendarHeader(

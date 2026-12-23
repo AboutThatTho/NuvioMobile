@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Συμπαγή σκούρα πλαίσια με έγχρωμο περίγραμμα εστίασης</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Παγωμένα, ημιδιαφανή πλαίσια με απαλές ανταύγειες</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Συμπαγείς τονικές επιφάνειες και έντονα σχήματα στο χρώμα έμφασής σας</string>
     <string name="cameras_title">Κάμερες</string>
     <string name="cameras_empty">Δείτε εδώ τις κάμερες του σπιτιού, σε πλήρη οθόνη ή σε μικρό παράθυρο πάνω από ό,τι βλέπετε.</string>
     <string name="cameras_hold_hint">Κρατήστε το OK σε μια κάμερα για περισσότερα.</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">Συνδέθηκε. Επιλέξτε τις κάμερες στην τηλεόραση, στο Από το Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Η εύρεση και αναπαραγωγή οικιακών καμερών βασίζεται στο Glassio του mohammad (mrh12), GPL-3.0, με αλλαγές. Χωρίς σχέση ή υποστήριξη από το Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Το θέμα Material βασίζεται στο m3-home, πνευματικά δικαιώματα (c) 2026 Gathin, άδεια MIT, με αλλαγές. Οι επικεφαλίδες του χρησιμοποιούν Roboto Flex, SIL Open Font License 1.1. Χωρίς σχέση ή υποστήριξη από το m3-home.</string>
     <string name="search_placeholder_everything">Αναζήτηση σε ταινίες, σειρές, κανάλια, nuTube και Μουσική</string>
     <string name="search_placeholder_nutube">Αναζήτηση στο nuTube</string>
     <string name="search_placeholder_music">Αναζήτηση στη Μουσική</string>

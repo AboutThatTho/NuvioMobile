@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -59,10 +60,10 @@ internal fun Modifier.muiPickerPanel(radius: Dp = 20.dp): Modifier {
 }
 
 /** The remote's highlight, drawn by hand: the lists keep their own cursor, so nothing here takes system focus. */
+@Composable
 private fun Modifier.pickerCursor(on: Boolean, tint: Boolean): Modifier {
     val shape = RoundedCornerShape(12.dp)
-    return this.clip(shape)
-        .background(if (on) Mui.Focus else if (tint) Mui.Raised else Color.Transparent)
+    return this.skinCard(shape, if (on) Mui.Focus else if (tint) Mui.Raised else Color.Transparent)
         .then(if (on) Modifier.border(2.dp, Mui.Ring, shape) else Modifier)
 }
 

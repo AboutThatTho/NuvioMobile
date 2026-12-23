@@ -71,8 +71,7 @@ fun StreamCardSkeleton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-            .background(NuvioTheme.colors.BackgroundElevated)
+            .skinCard(RoundedCornerShape(NuvioTheme.radii.xl), NuvioTheme.colors.BackgroundElevated)
             .padding(NuvioTheme.spacing.lg)
     ) {
         Row(

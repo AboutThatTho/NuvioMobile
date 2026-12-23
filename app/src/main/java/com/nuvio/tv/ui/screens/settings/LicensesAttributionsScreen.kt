@@ -70,6 +70,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
 private const val NuvioPlusIptvRepositoryUrl = "https://github.com/homelessbrian/NuvioPlusIPTV"
+private const val M3HomeUrl = "https://github.com/saranshma/m3-home"
 private const val GlassioUrl = "https://github.com/mohammadmrh12/glassio"
 private const val TmdbUrl = "https://www.themoviedb.org"
 private const val TraktUrl = "https://trakt.tv"
@@ -187,6 +188,7 @@ private fun LicensesAttributionsDetailsPanel(
                     )
                     AttributionDetailRow(item = nuvioLicenseItem())
                     AttributionDetailRow(item = glassioLicenseItem())
+                    AttributionDetailRow(item = m3HomeLicenseItem())
                 }
 
                 AttributionSection(
@@ -369,6 +371,13 @@ private fun glassioLicenseItem() = LicenseAttributionItem(
     title = stringResource(R.string.licenses_attributions_glassio_title),
     body = stringResource(R.string.licenses_attributions_glassio_body),
     url = GlassioUrl
+)
+
+@Composable
+private fun m3HomeLicenseItem() = LicenseAttributionItem(
+    title = stringResource(R.string.licenses_attributions_m3home_title),
+    body = stringResource(R.string.licenses_attributions_m3home_body),
+    url = M3HomeUrl
 )
 
 @Composable

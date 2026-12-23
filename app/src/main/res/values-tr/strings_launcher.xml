@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Renkli odak çerçeveli, düz koyu paneller</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Yumuşak ışıltılı, buzlu ve saydam paneller</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Vurgu renginizde tonlu düz yüzeyler ve belirgin şekiller</string>
     <string name="cameras_title">Kameralar</string>
     <string name="cameras_empty">Evinizin kameralarını burada, tam ekranda veya izlediğiniz şeyin üzerinde küçük pencerede izleyin.</string>
     <string name="cameras_hold_hint">Daha fazlası için kamerada OK\'i basılı tutun.</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">Bağlandı. TV\'de Home Assistant\'tan bölümünden kameraları seçin.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Ev kameralarını bulma ve oynatma, mohammad\'ın (mrh12) Glassio\'suna (GPL-3.0) dayanır, değişikliklerle. Glassio ile bağlantılı değildir ve onaylanmamıştır.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Material teması m3-home tabanlıdır, telif hakkı (c) 2026 Gathin, MIT Lisansı, değişikliklerle. Başlıklarında Roboto Flex kullanılır, SIL Open Font License 1.1. m3-home ile bağlantılı değildir ve onaylanmamıştır.</string>
     <string name="search_placeholder_everything">Film, dizi, kanal, nuTube ve Müzik ara</string>
     <string name="search_placeholder_nutube">nuTube\'da ara</string>
     <string name="search_placeholder_music">Müzik\'te ara</string>

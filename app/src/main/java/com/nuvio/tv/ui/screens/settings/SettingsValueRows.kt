@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -268,8 +269,7 @@ private fun SliderSettingsItemLayout(
                             if (enabled) onSliderProgressChange(sliderRange.start + steps.roundToInt() * touchStep.coerceAtLeast(1))
                         }
                         .height(NuvioTheme.spacing.sm)
-                        .clip(RoundedCornerShape(NuvioTheme.radii.xs))
-                        .background(NuvioTheme.colors.BackgroundElevated)
+                        .skinCard(RoundedCornerShape(NuvioTheme.radii.xs), NuvioTheme.colors.BackgroundElevated)
                 ) {
                     Box(
                         modifier = Modifier
@@ -320,7 +320,7 @@ private fun SliderStepButton(
             focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Inset
         ),
         border = if (flat) {
-            CardDefaults.border(border = Border.None, focusedBorder = Border.None)
+            CardDefaults.border(border = Border.None, focusedBorder = settingsSoftRing(CircleShape))
         } else {
             CardDefaults.border(
                 focusedBorder = Border(

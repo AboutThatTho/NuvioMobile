@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Dichte donkere panelen met een gekleurde focusrand</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matte, doorzichtige panelen met zachte accenten</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Dichte vlakken in tinten en krachtige vormen in je accentkleur</string>
     <string name="cameras_title">Camera\'s</string>
     <string name="cameras_empty">Bekijk hier de camera\'s van je huis, op volledig scherm of in een klein venster over wat je kijkt.</string>
     <string name="cameras_hold_hint">Houd OK op een camera ingedrukt voor meer.</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">Verbonden. Kies de camera\'s op de tv, onder Uit Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Het vinden en afspelen van camera\'s thuis is gebaseerd op Glassio van mohammad (mrh12), GPL-3.0, met wijzigingen. Niet verbonden aan of onderschreven door Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Het thema Material is gebaseerd op m3-home, copyright (c) 2026 Gathin, MIT-licentie, met wijzigingen. De koppen gebruiken Roboto Flex, SIL Open Font License 1.1. Niet verbonden aan of onderschreven door m3-home.</string>
     <string name="search_placeholder_everything">Zoek films, series, zenders, nuTube en Muziek</string>
     <string name="search_placeholder_nutube">Zoeken in nuTube</string>
     <string name="search_placeholder_music">Zoeken in Muziek</string>

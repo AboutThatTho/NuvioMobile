@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinRestFill
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.mobile.mobileTap
@@ -169,8 +170,8 @@ private fun StepperButton(
                 }
             },
         colors = IconButtonDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.08f),
-            focusedContainerColor = Color.White.copy(alpha = 0.14f),
+            containerColor = skinRestFill(Color.White.copy(alpha = 0.08f)),
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.14f)),
             contentColor = Color.White,
             focusedContentColor = Color.White
         ),

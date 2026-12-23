@@ -40,6 +40,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.MuiText
+import com.nuvio.tv.ui.components.skinCard
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -179,8 +180,8 @@ private fun Day(day: LocalDate, busy: Boolean, today: Boolean, picked: Boolean, 
     val shape = RoundedCornerShape(12.dp)
     val text = when { picked -> Mui.onAccent; today -> Mui.accent; faded -> Mui.Dim.copy(alpha = 0.5f); busy -> Mui.Text; else -> Mui.Dim }
     Column(
-        modifier.height(if (name) 66.dp else 46.dp).clip(shape)
-            .background(when { picked -> Mui.accent; faded -> Color.Transparent; else -> Mui.Card })
+        modifier.height(if (name) 66.dp else 46.dp)
+            .skinCard(shape, when { picked -> Mui.accent; faded -> Color.Transparent; else -> Mui.Card })
             .then(if (today && !picked) Modifier.border(1.dp, Mui.accent, shape) else Modifier)
             .clickable(role = Role.Button, onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,

@@ -461,6 +461,8 @@
     <string name="theme_classic_desc">Panouri închise, opace, cu contur de focalizare colorat</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Panouri mate, translucide, cu reflexii fine</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Suprafețe pline în tonuri și forme pregnante în culoarea ta de accent</string>
     <string name="cameras_title">Camere</string>
     <string name="cameras_empty">Urmărește aici camerele de acasă, pe tot ecranul sau într-o fereastră mică peste ce vizionezi.</string>
     <string name="cameras_hold_hint">Ține apăsat OK pe o cameră pentru mai multe.</string>
@@ -515,6 +517,8 @@
     <string name="camera_phone_connected">Conectat. Alege camerele pe TV, la Din Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Găsirea și redarea camerelor de acasă se bazează pe Glassio de mohammad (mrh12), GPL-3.0, cu modificări. Fără afiliere sau aprobare din partea Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Tema Material se bazează pe m3-home, copyright (c) 2026 Gathin, licența MIT, cu modificări. Titlurile folosesc Roboto Flex, SIL Open Font License 1.1. Fără afiliere sau aprobare din partea m3-home.</string>
     <string name="search_placeholder_everything">Caută filme, seriale, canale, nuTube și Muzică</string>
     <string name="search_placeholder_nutube">Caută în nuTube</string>
     <string name="search_placeholder_music">Caută în Muzică</string>

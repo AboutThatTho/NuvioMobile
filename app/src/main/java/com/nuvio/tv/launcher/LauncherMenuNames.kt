@@ -1,5 +1,6 @@
 package com.nuvio.tv.launcher
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.ui.LiveLook
 import android.content.Context
 import androidx.compose.ui.res.stringResource
@@ -121,8 +122,7 @@ private fun MenuNameDialog(current: String, onSave: (String?) -> Unit, onDismiss
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(field)
-                .clip(RoundedCornerShape(10.dp))
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinCard(RoundedCornerShape(10.dp), NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
         )
         DialogButton(stringResource(R.string.launcher_mx_save)) { onSave(text); onDismiss() }

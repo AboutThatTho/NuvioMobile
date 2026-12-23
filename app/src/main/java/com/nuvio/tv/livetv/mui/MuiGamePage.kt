@@ -3,6 +3,10 @@
 package com.nuvio.tv.livetv.mui
 
 import com.nuvio.tv.mobile.pageBackground
+import androidx.compose.ui.graphics.SolidColor
+import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.toggleReminder
 import com.nuvio.tv.livetv.sports.alertsFromFollows
@@ -399,8 +403,8 @@ internal fun MuiGamePage(
     Box(Modifier.fillMaxSize().pageBackground(Modifier.background(Mui.Veil)).muiOwnsRemote(onClose)) {
         GamePageColumn(
             // Upright on a phone it's the whole screen.
-            (if (upright) Modifier.fillMaxSize().pageBackground(Modifier.background(Mui.Card)) else Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
-                .clip(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp)).background(Mui.Card))
+            (if (upright) Modifier.fillMaxSize().pageBackground(Mui.page ?: SolidColor(Mui.Bg)) else Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
+                .skinPanel(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp), fill = Mui.Card, border = null))
                 .onFocusChanged { panelFocused = it.hasFocus }
                 .focusRequester(panelReq)
                 .gamePageFocus(childOpen),
@@ -851,7 +855,7 @@ private fun PlayRow(
     MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), scale = 1f, requester = requester, fill = Mui.Focus, onClick = onClick) { focused ->
         Box(Modifier.fillMaxWidth()) {
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (focused) Color.Transparent else Mui.Raised.copy(alpha = 0.55f))
+                Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), if (focused) Color.Transparent else Mui.Raised.copy(alpha = 0.55f))
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -1111,7 +1115,7 @@ private fun LazyListScope.replaysTab(
     // Only for people who don't have Nuvio Live Sports, and only when there's nothing else to watch.
     if (suggestNuvio && !looking && replays.isEmpty()) item(key = "rp:nuvio") {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Mui.Raised).padding(horizontal = 18.dp, vertical = 16.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(18.dp), Mui.Raised).padding(horizontal = 18.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             MuiText(stringResource(R.string.msp_no_replays), size = 15, color = Color(0xFFD6DBE4), maxLines = 3)

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.sports.nowAndNext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.background
@@ -86,7 +87,7 @@ internal fun MuiSportsSidePanel(
             if (ev != null) {
                 PanelScoreBand(ev, now, use24h, hideScores)
                 val plays = rememberScoringPlays(ev, hideScores, vm)
-                if (plays.isNotEmpty()) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.Card).padding(horizontal = 14.dp, vertical = 10.dp)) {
+                if (plays.isNotEmpty()) Column(Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Card).padding(horizontal = 14.dp, vertical = 10.dp)) {
                     PanelHeading(stringResource(R.string.iptv_sports_latest_scoring))
                     val sport = SportsCatalog.league(ev.leagueId)?.sport ?: Sport.OTHER
                     plays.takeLast(2).reversed().forEach { p ->
@@ -99,7 +100,7 @@ internal fun MuiSportsSidePanel(
                     }
                 }
             }
-            if (channelName != null) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.Card).padding(horizontal = 14.dp, vertical = 10.dp)) {
+            if (channelName != null) Column(Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Card).padding(horizontal = 14.dp, vertical = 10.dp)) {
                 PanelHeading(stringResource(R.string.msp_watching_on))
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                     MuiText(channelName, size = 15, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
@@ -222,7 +223,7 @@ private fun ChannelsCard(vm: SportsViewModel, ev: SportsEvent, mine: List<Channe
     val onNow by produceState<Map<String, EpgProgram?>>(emptyMap(), ev.id, now / 300_000L) {
         value = runCatching { vm.repo.nowAndNext(shown.map { it.channel.key }.toSet()).mapValues { it.value.first } }.getOrDefault(emptyMap())
     }
-    Column(modifier.clip(RoundedCornerShape(16.dp)).background(Mui.Card).padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.skinCard(RoundedCornerShape(16.dp), Mui.Card).padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         PanelHeading(stringResource(R.string.msp_on_your_channels))
         shown.forEach { m ->
             val p = onNow[m.channel.key]

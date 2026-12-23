@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -14,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
@@ -128,8 +126,7 @@ private fun RenameDialog(app: InstalledApp, onSave: (String?) -> Unit, onDismiss
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(field)
-                .clip(RoundedCornerShape(10.dp))
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinCard(RoundedCornerShape(10.dp), NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
         )
         NuvioMenuRow(stringResource(R.string.app_rename_save), onClick = { onSave(text); onDismiss() })

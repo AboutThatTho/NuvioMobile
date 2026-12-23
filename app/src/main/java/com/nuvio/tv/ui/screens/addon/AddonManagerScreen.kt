@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.addon
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -175,7 +175,7 @@ fun AddonManagerScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pageBackground(NuvioTheme.colors.Page),
+                .pageBackground(),
             contentAlignment = Alignment.Center
         ) {
             LoadingIndicator()
@@ -410,7 +410,7 @@ fun AddonManagerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
     ) {
         TvReorderList(
             items = addonRows,

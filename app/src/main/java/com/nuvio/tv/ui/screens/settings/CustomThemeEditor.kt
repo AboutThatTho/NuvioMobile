@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -252,10 +254,10 @@ internal fun CustomThemeEditor(
                 modifier = Modifier.mobileTap(onClick = { onSave(colors) }).height(36.dp).focusProperties { up = hexFocusRequester },
                 contentPadding = ShortButtonPadding,
                 colors = ButtonDefaults.colors(
-                    containerColor = Color.White,
-                    contentColor = Color.Black,
-                    focusedContainerColor = Color.White,
-                    focusedContentColor = Color.Black
+                    containerColor = skinNavFill(true, Color.White),
+                    contentColor = skinNavContent(true, Color.Black),
+                    focusedContainerColor = skinNavFill(true, Color.White),
+                    focusedContentColor = skinNavContent(true, Color.Black)
                 )
             ) { Text(stringResource(R.string.custom_theme_save)) }
         }

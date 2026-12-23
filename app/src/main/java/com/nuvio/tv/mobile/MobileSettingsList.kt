@@ -1,5 +1,7 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
@@ -53,7 +55,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
     LazyColumn(
         Modifier
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
             .statusBarsPadding(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 24.dp),
     ) {
@@ -71,8 +73,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(shape)
-                    .background(NuvioTheme.colors.BackgroundCard)
+                    .skinCard(shape, NuvioTheme.colors.BackgroundCard)
                     .clickable(role = Role.Button, onClick = entry.onClick)
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -109,8 +110,7 @@ private fun MobileSettingsSingleRow(title: String, icon: ImageVector, onClick: (
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(NuvioTheme.colors.BackgroundCard)
+            .skinCard(RoundedCornerShape(20.dp), NuvioTheme.colors.BackgroundCard)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

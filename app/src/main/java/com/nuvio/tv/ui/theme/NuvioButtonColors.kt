@@ -13,6 +13,6 @@ import androidx.tv.material3.MaterialTheme
 object NuvioButtonColors {
     val container: Color @Composable @ReadOnlyComposable get() = NuvioTheme.colors.BackgroundCard
     val content: Color @Composable @ReadOnlyComposable get() = NuvioTheme.colors.TextPrimary
-    val focusedContainer: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.onSurface
-    val focusedContent: Color @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.inverseOnSurface
+    val focusedContainer: Color @Composable @ReadOnlyComposable get() = NuvioTheme.skin.navFocus?.fill ?: MaterialTheme.colorScheme.onSurface
+    val focusedContent: Color @Composable @ReadOnlyComposable get() = NuvioTheme.skin.navFocus?.content ?: MaterialTheme.colorScheme.inverseOnSurface
 }

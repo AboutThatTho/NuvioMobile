@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -94,7 +95,7 @@ fun NuvioTabSurface(
                 this.selected = selected
             },
         colors = if (restColor != null) NuvioTabDefaults.colors(selected, restColor) else NuvioTabDefaults.colors(selected),
-        border = ButtonDefaults.border(border = skinControlBorder(androidx.compose.foundation.shape.CircleShape)),
+        border = ButtonDefaults.border(border = skinTabBorder(selected, androidx.compose.foundation.shape.CircleShape)),
         contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
         scale = if (lift) ButtonDefaults.scale() else ButtonDefaults.scale(focusedScale = 1f),
         content = content
@@ -108,24 +109,24 @@ fun NuvioTabSurface(
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Modifier = Modifier) {
-    val scheme = androidx.tv.material3.MaterialTheme.colorScheme
     val scale by androidx.compose.animation.core.animateFloatAsState(if (focused) FOCUSED_SCALE else 1f, label = "tabScale") // theme-check: ok: animation label, not shown
     Text(
         text,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         style = androidx.tv.material3.MaterialTheme.typography.labelLarge,
-        color = if (focused) scheme.inverseOnSurface else NuvioTheme.colors.TextPrimary,
+        color = if (focused) NuvioButtonColors.focusedContent else if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,
         modifier = modifier
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .background(
                 when {
-                    focused -> scheme.onSurface
-                    selected -> NuvioTheme.colors.FocusBackground
+                    focused -> NuvioButtonColors.focusedContainer
+                    selected -> skinTabFill()
                     else -> NuvioTheme.colors.BackgroundCard
                 },
                 androidx.compose.foundation.shape.CircleShape
             )
+            .then(if (selected && !focused && NuvioTheme.skin.outlinedTabs) Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.FocusRing, androidx.compose.foundation.shape.CircleShape) else Modifier)
             .padding(ButtonDefaults.ContentPadding)
     )
 }
@@ -173,6 +174,20 @@ fun NuvioSubTab(
 val NUVIO_SUB_TAB_HEIGHT = 28.dp
 
 @OptIn(ExperimentalTvMaterial3Api::class)
+/** Fill of the tab you are on. */
+@Composable
+internal fun skinTabFill(): Color = if (NuvioTheme.skin.outlinedTabs) NuvioTheme.colors.FocusRing.copy(alpha = 0.12f) else NuvioTheme.colors.FocusBackground
+
+/** Text and icon of the tab you are on. */
+@Composable
+internal fun skinTabInk(): Color = if (NuvioTheme.skin.outlinedTabs) NuvioTheme.colors.FocusRing else NuvioTheme.colors.TextPrimary
+
+/** Edge of a tab at rest: the accent's round the one you are on where the theme outlines it. */
+@Composable
+private fun skinTabBorder(selected: Boolean, shape: androidx.compose.ui.graphics.Shape): androidx.tv.material3.Border =
+    if (selected && NuvioTheme.skin.outlinedTabs) androidx.tv.material3.Border(androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.FocusRing), shape = shape)
+    else skinControlBorder(shape)
+
 object NuvioTabDefaults {
     /**
      * Library's tab colours: selected on the focus background, the rest on the card colour ([rest] in place of it:
@@ -181,7 +196,9 @@ object NuvioTabDefaults {
     @Composable
     fun colors(selected: Boolean, rest: androidx.compose.ui.graphics.Color = NuvioTheme.colors.BackgroundCard): ButtonColors =
         ButtonDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.FocusBackground else rest,
-            contentColor = NuvioTheme.colors.TextPrimary
+            containerColor = if (selected) skinTabFill() else rest,
+            contentColor = if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,
+            focusedContainerColor = NuvioButtonColors.focusedContainer,
+            focusedContentColor = NuvioButtonColors.focusedContent
         )
 }

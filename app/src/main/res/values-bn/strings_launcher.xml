@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">রঙিন ফোকাস প্রান্তসহ নিরেট গাঢ় প্যানেল</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">মৃদু হাইলাইটসহ ঝাপসা স্বচ্ছ প্যানেল</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">আপনার অ্যাকসেন্ট রঙে নিরেট টোনাল পৃষ্ঠ ও স্পষ্ট আকৃতি</string>
     <string name="cameras_title">ক্যামেরা</string>
     <string name="cameras_empty">বাড়ির ক্যামেরা এখানে পুরো স্ক্রিনে বা যা দেখছেন তার উপরে ছোট উইন্ডোতে দেখুন।</string>
     <string name="cameras_hold_hint">আরও বিকল্পের জন্য ক্যামেরায় OK ধরে রাখুন।</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">সংযুক্ত। টিভিতে \'Home Assistant থেকে\'-তে ক্যামেরা বেছে নিন।</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">বাড়ির ক্যামেরা খোঁজা ও চালানো mohammad (mrh12)-এর Glassio (GPL-3.0) ভিত্তিক, পরিবর্তনসহ। Glassio-র সাথে সংশ্লিষ্ট বা অনুমোদিত নয়।</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Material থিমটি m3-home ভিত্তিক, কপিরাইট (c) 2026 Gathin, MIT লাইসেন্স, পরিবর্তনসহ। এর শিরোনামে Roboto Flex ব্যবহৃত হয়, SIL Open Font License 1.1। m3-home-এর সাথে সংশ্লিষ্ট বা অনুমোদিত নয়।</string>
     <string name="search_placeholder_everything">সিনেমা, শো, চ্যানেল, nuTube ও মিউজিক সার্চ করুন</string>
     <string name="search_placeholder_nutube">nuTube-এ সার্চ করুন</string>
     <string name="search_placeholder_music">মিউজিকে সার্চ করুন</string>

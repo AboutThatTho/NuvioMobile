@@ -35,6 +35,6 @@ internal object LiveLook {
     /** Glass fills and hairlines: always with a low alpha. */
     val Tint = NuvioPrimitives.white
     /** A highlighted button on the play bar: solid white, with dark ink on it. */
-    val Highlight = NuvioPrimitives.white
-    val HighlightInk = NuvioPrimitives.neutral925
+    val Highlight get() = ModernLook.colors?.skin?.navFocus?.fill ?: NuvioPrimitives.white
+    val HighlightInk get() = ModernLook.colors?.skin?.navFocus?.content ?: NuvioPrimitives.neutral925
 }

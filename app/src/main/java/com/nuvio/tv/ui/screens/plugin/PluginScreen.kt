@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.plugin
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -64,7 +64,7 @@ fun PluginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
     ) {
         PluginScreenContent(
             uiState = uiState,
@@ -135,7 +135,7 @@ fun PluginScreenContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
     ) {
         Box(
             modifier = Modifier

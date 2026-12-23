@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -215,7 +215,7 @@ fun SettingsScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pageBackground(NuvioTheme.colors.Page)
+                .pageBackground()
         )
         return
     }
@@ -579,10 +579,10 @@ fun SettingsScreen(
         modifier = Modifier
             .fillMaxSize()
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) { launchHold = null; keyPresses[0]++ }; false }
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
             .padding(
-                start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
-                end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp),
+                start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
+                end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, 0.dp),
                 top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
                 bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
             )
@@ -1056,3 +1056,6 @@ private fun Key.isDirection(): Boolean =
 internal object SettingsOpenAt {
     val pending = kotlinx.coroutines.flow.MutableStateFlow<SettingsCategory?>(null)
 }
+
+/** Glass, Material: the page starts 18 dp under the menu's end, so this leaves 8 dp between the pill and the panel. */
+private val SKIN_PAGE_START = 26.dp

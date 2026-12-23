@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">வண்ண ஃபோகஸ் விளிம்புடன் அடர் திடப் பலகைகள்</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">மென்மையான ஒளிர்வுடன் மங்கலான ஒளிபுகும் பலகைகள்</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">உங்கள் முக்கிய வண்ணத்தில் திடமான பரப்புகளும் தெளிவான வடிவங்களும்</string>
     <string name="cameras_title">கேமராக்கள்</string>
     <string name="cameras_empty">வீட்டுக் கேமராக்களை இங்கே முழுத்திரையிலோ, பார்ப்பதன் மேல் சிறு சாளரத்திலோ பாருங்கள்.</string>
     <string name="cameras_hold_hint">மேலும் விருப்பங்களுக்கு கேமராவில் OK அழுத்திப் பிடிக்கவும்.</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">இணைக்கப்பட்டது. டிவியில் \'Home Assistant இலிருந்து\' என்பதில் கேமராக்களைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">வீட்டுக் கேமரா கண்டறிதலும் இயக்கமும் mohammad (mrh12) இன் Glassio (GPL-3.0) அடிப்படையில், மாற்றங்களுடன். Glassio-உடன் தொடர்பு இல்லை; அதன் அங்கீகாரம் இல்லை.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Material தீம் m3-home அடிப்படையில், பதிப்புரிமை (c) 2026 Gathin, MIT உரிமம், மாற்றங்களுடன். இதன் தலைப்புகள் Roboto Flex எழுத்துருவைப் பயன்படுத்துகின்றன, SIL Open Font License 1.1. m3-home-உடன் தொடர்பு இல்லை; அதன் அங்கீகாரம் இல்லை.</string>
     <string name="search_placeholder_everything">திரைப்படங்கள், நிகழ்ச்சிகள், சேனல்கள், nuTube &amp; இசையைத் தேடு</string>
     <string name="search_placeholder_nutube">nuTube-இல் தேடு</string>
     <string name="search_placeholder_music">இசையில் தேடு</string>

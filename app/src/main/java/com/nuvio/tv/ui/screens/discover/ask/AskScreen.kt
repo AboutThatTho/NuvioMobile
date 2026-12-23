@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.discover.ask
 
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.ui.components.pageBackground
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
@@ -137,7 +138,7 @@ fun AskScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+    Box(Modifier.fillMaxSize().pageBackground()) {
         when (state.stage) {
             AskStage.CHOOSE_AI -> ChooseAiContent(state, viewModel)
             AskStage.ASK -> AskContent(state, viewModel)

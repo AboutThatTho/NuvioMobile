@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Tömör sötét panelek színes fókuszkerettel</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matt, áttetsző panelek lágy csillanásokkal</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Tömör, tónusos felületek és markáns formák a kiemelő színedben</string>
     <string name="cameras_title">Kamerák</string>
     <string name="cameras_empty">Nézd itt az otthoni kamerákat teljes képernyőn, vagy kis ablakban a nézett műsor fölött.</string>
     <string name="cameras_hold_hint">További lehetőségekért tartsd nyomva az OK-t egy kamerán.</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">Csatlakoztatva. Válaszd ki a kamerákat a tévén a Home Assistantból alatt.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Az otthoni kamerák keresése és lejátszása a Glassio alapján készült (mohammad, mrh12), GPL-3.0, módosításokkal. Nincs kapcsolatban a Glassióval, és az nem hagyta jóvá.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">A Material téma az m3-home alapján készült, copyright (c) 2026 Gathin, MIT licenc, módosításokkal. A címsorok betűtípusa Roboto Flex, SIL Open Font License 1.1. Nincs kapcsolatban az m3-home projekttel, és az nem hagyta jóvá.</string>
     <string name="search_placeholder_everything">Filmek, sorozatok, csatornák, nuTube és Zene keresése</string>
     <string name="search_placeholder_nutube">Keresés a nuTube-on</string>
     <string name="search_placeholder_music">Keresés a Zenében</string>

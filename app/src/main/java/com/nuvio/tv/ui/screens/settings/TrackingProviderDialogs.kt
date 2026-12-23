@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.mobile.mobileTap
 import android.content.Intent
 import android.net.Uri
@@ -766,7 +767,7 @@ private fun TrackingBrandFooterButton(
         modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }),
         colors = ButtonDefaults.colors(
             containerColor = Color.Transparent,
-            focusedContainerColor = Color.White.copy(alpha = 0.18f),
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.18f)),
             contentColor = Color.White.copy(alpha = 0.84f),
             focusedContentColor = Color.White,
             disabledContainerColor = Color.Transparent,

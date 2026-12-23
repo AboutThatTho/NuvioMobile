@@ -179,7 +179,7 @@ internal fun SettingsResetButton(
             focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Inset
         ),
         border = if (flat) {
-            ButtonDefaults.border(border = Border.None, focusedBorder = Border.None)
+            ButtonDefaults.border(border = Border.None, focusedBorder = settingsSoftRing(shape))
         } else {
             ButtonDefaults.border(
                 focusedBorder = Border(

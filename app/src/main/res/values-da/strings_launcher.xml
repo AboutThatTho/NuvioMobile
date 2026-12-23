@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Massive mørke paneler med farvet fokusramme</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matte, gennemsigtige paneler med bløde højlys</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Massive flader i toner og tydelige former i din accentfarve</string>
     <string name="cameras_title">Kameraer</string>
     <string name="cameras_empty">Se dit hjems kameraer her, i fuld skærm eller i et lille vindue over det, du ser.</string>
     <string name="cameras_hold_hint">Hold OK på et kamera for mere.</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">Forbundet. Vælg kameraerne på tv\'et under Fra Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Søgning og afspilning af hjemmekameraer bygger på Glassio af mohammad (mrh12), GPL-3.0, med ændringer. Ikke tilknyttet eller godkendt af Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Temaet Material bygger på m3-home, copyright (c) 2026 Gathin, MIT-licens, med ændringer. Overskrifterne bruger Roboto Flex, SIL Open Font License 1.1. Ikke tilknyttet eller godkendt af m3-home.</string>
     <string name="search_placeholder_everything">Søg i film, serier, kanaler, nuTube og Musik</string>
     <string name="search_placeholder_nutube">Søg i nuTube</string>
     <string name="search_placeholder_music">Søg i Musik</string>

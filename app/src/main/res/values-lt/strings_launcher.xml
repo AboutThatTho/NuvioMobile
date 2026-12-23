@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Vientisi tamsūs skydeliai su spalvotu fokusavimo rėmeliu</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matiniai permatomi skydeliai su švelniais atspindžiais</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Vientisi toniniai paviršiai ir ryškios formos jūsų akcento spalva</string>
     <string name="cameras_title">Kameros</string>
     <string name="cameras_empty">Žiūrėkite namų kameras čia per visą ekraną arba mažame lange virš to, ką žiūrite.</string>
     <string name="cameras_hold_hint">Daugiau parinkčių – laikykite OK ant kameros.</string>
@@ -518,6 +520,8 @@
     <string name="camera_phone_connected">Prisijungta. Pasirinkite kameras televizoriuje skiltyje „Iš Home Assistant“.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Namų kamerų paieška ir atkūrimas paremtas „Glassio“ (mohammad, mrh12), GPL-3.0, su pakeitimais. Nesusiję su „Glassio“ ir jos nepatvirtinti.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Tema „Material“ paremta „m3-home“, autorių teisės (c) 2026 Gathin, MIT licencija, su pakeitimais. Antraštėms naudojamas „Roboto Flex“, SIL Open Font License 1.1. Nesusiję su „m3-home“ ir jos nepatvirtinti.</string>
     <string name="search_placeholder_everything">Ieškoti filmų, serialų, kanalų, „nuTube“ ir Muzikos</string>
     <string name="search_placeholder_nutube">Ieškoti „nuTube“</string>
     <string name="search_placeholder_music">Ieškoti Muzikoje</string>

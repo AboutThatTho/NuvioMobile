@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.ui.components.LoadingIndicator
@@ -819,8 +820,7 @@ private fun NavigableList(
                             modifier = Modifier
                                 .width(124.dp)
                                 .height(70.dp)
-                                .clip(RoundedCornerShape(NuvioTheme.radii.md))
-                                .background(NuvioTheme.colors.SurfaceVariant)
+                                .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.SurfaceVariant)
                         )
                     }
                     Column(

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
@@ -347,7 +348,7 @@ internal fun MuiRecordedTab(
         val buttonReq = remember(shown.key) { FocusRequester() }
         val showTitle = if (shown is RecordedShow) shown.title else single.title
         Column(
-            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(Mui.Card)
+            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(20.dp), Mui.Card)
                 .focusProperties {
                     enter = {
                         if (!series) buttonReq
@@ -462,7 +463,7 @@ internal fun MuiRecordedTab(
                 val resumeMs = states[single.id]?.second
                 Row(
                     Modifier.padding(horizontal = 26.dp).padding(top = 14.dp).fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp)).background(Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
+                        .skinCard(RoundedCornerShape(14.dp), Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -543,8 +544,7 @@ private fun MuiEpisodeRow(
         onClick = onPlay,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().clip(com.nuvio.tv.ui.components.pageCardShape(12.dp))
-                .background(if (focused) Mui.Raised else androidx.compose.ui.graphics.Color.Transparent)
+            Modifier.fillMaxWidth().skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), if (focused) Mui.Raised else androidx.compose.ui.graphics.Color.Transparent)
                 .padding(horizontal = 14.dp).padding(bottom = if (focused) 10.dp else 0.dp),
         ) {
             Row(
@@ -649,8 +649,7 @@ internal fun MuiTitleRow(
         onClick = if (com.nuvio.tv.mobile.MobileMode.phoneDevice && !selected && !alone) onFocus else onClick,
     ) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(132.dp).clip(com.nuvio.tv.ui.components.pageCardShape(14.dp))
-                .background(if (focused || selected) Mui.Raised else Mui.Card)
+            Modifier.fillMaxWidth().height(132.dp).skinCard(com.nuvio.tv.ui.components.pageCardShape(14.dp), if (focused || selected) Mui.Raised else Mui.Card)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -781,7 +780,7 @@ internal fun MuiSeriesTab(
             if (rule != null && !rule.matchKeyword && !rule.backupsOff) value = runCatching { backupCount(rule) }.getOrNull()
         }
         Column(
-            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(Mui.Card)
+            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(20.dp), Mui.Card)
                 .focusProperties {
                     enter = { buttonReq }
                     exit = { d ->
@@ -868,8 +867,7 @@ internal fun MuiSeriesTab(
                 items(upcoming, key = { it.id }) { s ->
                     MuiFocusBox(Modifier.fillMaxWidth(), shape = com.nuvio.tv.ui.components.pageCardShape(12.dp), scale = 1f, onClick = { onSchedule(s) }) { focused ->
                         Row(
-                            Modifier.fillMaxWidth().height(40.dp).clip(com.nuvio.tv.ui.components.pageCardShape(12.dp))
-                                .background(if (focused) Mui.Raised else androidx.compose.ui.graphics.Color.Transparent)
+                            Modifier.fillMaxWidth().height(40.dp).skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), if (focused) Mui.Raised else androidx.compose.ui.graphics.Color.Transparent)
                                 .padding(horizontal = 14.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -894,7 +892,7 @@ internal fun MuiSeriesTab(
 private fun MuiRuleTile(label: String, value: String, modifier: Modifier, onClick: () -> Unit) {
     MuiFocusBox(modifier, shape = com.nuvio.tv.ui.components.pageCardShape(12.dp), scale = 1f, onClick = onClick) { focused ->
         Column(
-            Modifier.fillMaxWidth().clip(com.nuvio.tv.ui.components.pageCardShape(12.dp)).background(if (focused) Mui.Raised else Mui.Raised.copy(alpha = 0.55f))
+            Modifier.fillMaxWidth().skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), if (focused) Mui.Raised else Mui.Raised.copy(alpha = 0.55f))
                 .padding(horizontal = 12.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {

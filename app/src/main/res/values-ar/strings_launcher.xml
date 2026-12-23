@@ -470,6 +470,8 @@
     <string name="theme_classic_desc">لوحات داكنة صلبة مع إطار تركيز ملوّن</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">لوحات شفافة مصنفرة بلمعات ناعمة</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">أسطح صلبة متدرجة وأشكال بارزة بلون التمييز لديك</string>
     <string name="cameras_title">الكاميرات</string>
     <string name="cameras_empty">شاهد كاميرات منزلك هنا بملء الشاشة أو في نافذة صغيرة فوق أي شيء تشاهده.</string>
     <string name="cameras_hold_hint">اضغط مطولًا على OK فوق الكاميرا لمزيد من الخيارات.</string>
@@ -524,6 +526,8 @@
     <string name="camera_phone_connected">تم الاتصال. اختر الكاميرات على التلفزيون ضمن «من Home Assistant».</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">يعتمد العثور على كاميرات المنزل وتشغيلها على Glassio لـ mohammad (mrh12)، بترخيص GPL-3.0، مع تغييرات. غير تابع لـ Glassio ولا معتمد منه.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">يعتمد مظهر Material على m3-home، حقوق النشر (c) 2026 Gathin، بترخيص MIT، مع تغييرات. تستخدم عناوينه خط Roboto Flex، بترخيص SIL Open Font License 1.1. غير تابع لـ m3-home ولا معتمد منه.</string>
     <string name="search_placeholder_everything">ابحث في الأفلام والمسلسلات والقنوات وnuTube والموسيقى</string>
     <string name="search_placeholder_nutube">البحث في nuTube</string>
     <string name="search_placeholder_music">البحث في الموسيقى</string>

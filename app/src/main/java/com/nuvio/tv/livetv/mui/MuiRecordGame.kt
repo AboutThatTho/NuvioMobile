@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 
@@ -86,7 +87,7 @@ internal fun MuiRecordGameDialog(
                     requester = if (i == 0) first else null, fill = Mui.Focus, onClick = { picked = i },
                 ) { _ ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Mui.Raised.copy(alpha = 0.6f))
+                        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(16.dp), Mui.Raised.copy(alpha = 0.6f))
                             .padding(horizontal = 14.dp, vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

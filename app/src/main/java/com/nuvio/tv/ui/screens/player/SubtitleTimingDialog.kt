@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinRestFill
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -173,8 +175,8 @@ private fun SyncPromptPanel(
             modifier = Modifier.mobileTap(onClick = { onCaptureNow() }) // A finger tap in the mobile view
                 .focusRequester(focusRequester),
             colors = CardDefaults.colors(
-                containerColor = Color.White.copy(alpha = 0.14f),
-                focusedContainerColor = Color.White.copy(alpha = 0.26f)
+                containerColor = skinRestFill(Color.White.copy(alpha = 0.14f)),
+                focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.26f))
             ),
             shape = CardDefaults.shape(RoundedCornerShape(14.dp))
         ) {

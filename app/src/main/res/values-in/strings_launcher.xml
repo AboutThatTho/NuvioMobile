@@ -455,6 +455,8 @@
     <string name="theme_classic_desc">Panel gelap solid dengan bingkai fokus berwarna</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Panel buram tembus pandang dengan kilau lembut</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Permukaan solid bernada dan bentuk tegas dalam warna aksen Anda</string>
     <string name="cameras_title">Kamera</string>
     <string name="cameras_empty">Tonton kamera rumah di sini, layar penuh atau dalam jendela kecil di atas tontonan Anda.</string>
     <string name="cameras_hold_hint">Tahan OK pada kamera untuk opsi lain.</string>
@@ -509,6 +511,8 @@
     <string name="camera_phone_connected">Terhubung. Pilih kamera di TV, di Dari Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Pencarian dan pemutaran kamera rumah berbasis Glassio oleh mohammad (mrh12), GPL-3.0, dengan perubahan. Tidak berafiliasi dengan atau didukung Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Tema Material berbasis m3-home, hak cipta (c) 2026 Gathin, Lisensi MIT, dengan perubahan. Judulnya memakai Roboto Flex, SIL Open Font License 1.1. Tidak berafiliasi dengan atau didukung m3-home.</string>
     <string name="search_placeholder_everything">Cari film, serial, channel, nuTube &amp; Musik</string>
     <string name="search_placeholder_nutube">Cari di nuTube</string>
     <string name="search_placeholder_music">Cari di Musik</string>

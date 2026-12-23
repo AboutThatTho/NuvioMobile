@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinFocusFill
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -114,7 +115,7 @@ private fun DeadLinkButton(
         shape = CardDefaults.shape(shape = CircleShape),
         colors = CardDefaults.colors(
             containerColor = if (primary) Color.White.copy(alpha = 0.12f) else Color.Transparent,
-            focusedContainerColor = Color.White.copy(alpha = 0.22f),
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.22f)),
         ),
         border = CardDefaults.border(
             border = Border(

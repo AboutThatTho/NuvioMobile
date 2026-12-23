@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Plné tmavé panely s barevným zvýrazněním výběru</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matné průsvitné panely s jemnými odlesky</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Plné tónované plochy a výrazné tvary ve vaší barvě zvýraznění</string>
     <string name="cameras_title">Kamery</string>
     <string name="cameras_empty">Sledujte tu kamery ve svém domě na celé obrazovce nebo v malém okně přes to, co právě sledujete.</string>
     <string name="cameras_hold_hint">Podržením OK na kameře zobrazíte další možnosti.</string>
@@ -518,6 +520,8 @@
     <string name="camera_phone_connected">Připojeno. Kamery vyberte na TV v části Z Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Vyhledávání a přehrávání domácích kamer vychází z Glassio od mohammad (mrh12), GPL-3.0, s úpravami. Není s Glassio spojeno ani jím schváleno.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Motiv Material vychází z m3-home, copyright (c) 2026 Gathin, licence MIT, s úpravami. Nadpisy používají Roboto Flex, SIL Open Font License 1.1. Není s m3-home spojeno ani jím schváleno.</string>
     <string name="search_placeholder_everything">Hledat filmy, seriály, kanály, nuTube a Hudbu</string>
     <string name="search_placeholder_nutube">Hledat v nuTube</string>
     <string name="search_placeholder_music">Hledat v Hudbě</string>

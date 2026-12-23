@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.channelsForPicker
 import com.nuvio.tv.livetv.sports.nowAndNext
@@ -201,7 +202,7 @@ private fun NetworkRow(
     MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f, fill = Mui.Focus,
         onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (focused) Color.Transparent else Mui.Card)
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(16.dp), if (focused) Color.Transparent else Mui.Card)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

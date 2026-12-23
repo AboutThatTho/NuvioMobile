@@ -1,10 +1,8 @@
 package com.nuvio.tv.mobile
 
-import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainHeight
@@ -37,7 +35,8 @@ internal fun Modifier.behindStatusBar(): Modifier {
     }
 }
 
-/** What a whole page is painted with ([paint] draws it), up behind a phone's status bar; what's in the page stays put. */
+/** What a whole page is painted with ([paint] draws it), up behind a phone's status bar; what's in the page stays put.
+ * For a colour or the theme's page colours use the one in ui/components/SkinSurfaces.kt. */
 @Composable
 internal fun Modifier.pageBackground(paint: Modifier): Modifier {
     val room = LocalStatusBarRoom.current
@@ -47,7 +46,3 @@ internal fun Modifier.pageBackground(paint: Modifier): Modifier {
         layout(placeable.width, constraints.constrainHeight(placeable.height + top)) { placeable.place(0, top) }
     }
 }
-
-/** [pageBackground] in the theme's page colours: `Modifier.pageBackground(NuvioTheme.colors.Page)`. */
-@Composable
-internal fun Modifier.pageBackground(brush: Brush): Modifier = pageBackground(Modifier.background(brush))

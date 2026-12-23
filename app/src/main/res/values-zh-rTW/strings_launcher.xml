@@ -455,6 +455,8 @@
     <string name="theme_classic_desc">實心深色面板搭配彩色焦點框</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">霧面半透明面板搭配柔和亮部</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">採用強調色的實心色調表面與醒目形狀</string>
     <string name="cameras_title">攝影機</string>
     <string name="cameras_empty">在這裡觀看家中攝影機，可全螢幕觀看，或以小視窗疊在正在觀看的內容上。</string>
     <string name="cameras_hold_hint">在攝影機上長按 OK 查看更多。</string>
@@ -509,6 +511,8 @@
     <string name="camera_phone_connected">已連線。在電視的「來自 Home Assistant」中選取攝影機。</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">居家攝影機的尋找和播放以 mohammad (mrh12) 的 Glassio（GPL-3.0）為基礎，並有修改。與 Glassio 無關聯，亦未獲其認可。</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Material 主題以 m3-home（版權所有 (c) 2026 Gathin，MIT 授權條款）為基礎，並有修改。其標題使用 Roboto Flex（SIL Open Font License 1.1）。與 m3-home 無關聯，亦未獲其認可。</string>
     <string name="search_placeholder_everything">搜尋電影、影集、頻道、nuTube 和音樂</string>
     <string name="search_placeholder_nutube">搜尋 nuTube</string>
     <string name="search_placeholder_music">搜尋音樂</string>

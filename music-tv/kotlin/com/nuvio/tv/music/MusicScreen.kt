@@ -6,7 +6,7 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home

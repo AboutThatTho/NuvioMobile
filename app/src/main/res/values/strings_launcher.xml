@@ -603,6 +603,8 @@
     <string name="theme_classic_desc">Solid dark panels with a colored focus ring</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Frosted, see-through panels with soft highlights</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Solid tonal surfaces and bold shapes in your accent color</string>
     <!-- Cameras (quick settings) -->
     <string name="cameras_title">Cameras</string>
     <string name="cameras_empty">Watch your home\'s cameras here, full screen or in a small window over anything you\'re watching.</string>
@@ -658,6 +660,8 @@
     <string name="camera_phone_connected">Connected. Pick the cameras on the TV, under From Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Finding and playing home cameras is based on Glassio by mohammad (mrh12), GPL-3.0, with changes. Not affiliated with or endorsed by Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">The Material theme is based on m3-home, copyright (c) 2026 Gathin, MIT License, with changes. Its headings use Roboto Flex, SIL Open Font License 1.1. Not affiliated with or endorsed by m3-home.</string>
     <!-- Search across everything -->
     <string name="search_placeholder_everything">Search movies, series, channels, nuTube &amp; Music</string>
     <string name="search_placeholder_nutube">Search nuTube</string>

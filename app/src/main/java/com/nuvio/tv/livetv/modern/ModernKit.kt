@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.modern
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -363,8 +364,7 @@ internal fun ModernMatchCard(
         modifier
             .then(if (fill) Modifier.fillMaxSize() else Modifier.height(150.dp))
             .graphicsLayer { val s = if (focused && scaleOn) 1.03f else 1f; scaleX = s; scaleY = s }
-            .clip(shape)
-            .background(ModernLook.Card)
+            .skinCard(shape, ModernLook.Card)
             // The pinned-score strip (fill): the design's card, 135° from one team's colour through a dark blend to the other's.
             .then(if (fill) Modifier.matchGradient(
                 com.nuvio.tv.livetv.mui.measuredTeamColor(sides[0].team.name) ?: teamColor(sides[0].team),

@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Polne temne plošče z barvnim okvirjem fokusa</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Motne prosojne plošče z nežnimi odsevi</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Polne tonske površine in izrazite oblike v vaši poudarni barvi</string>
     <string name="cameras_title">Kamere</string>
     <string name="cameras_empty">Tu glejte domače kamere na celem zaslonu ali v majhnem oknu nad tistim, kar gledate.</string>
     <string name="cameras_hold_hint">Za več pridržite OK na kameri.</string>
@@ -518,6 +520,8 @@
     <string name="camera_phone_connected">Povezano. Kamere izberite na televizorju pod Iz Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Iskanje in predvajanje domačih kamer temelji na Glassio (mohammad, mrh12), GPL-3.0, s spremembami. Ni povezano z Glassio in ga Glassio ne podpira.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Tema Material temelji na m3-home, avtorske pravice (c) 2026 Gathin, licenca MIT, s spremembami. Naslovi uporabljajo Roboto Flex, SIL Open Font License 1.1. Ni povezano z m3-home in ga m3-home ne podpira.</string>
     <string name="search_placeholder_everything">Išči filme, serije, kanale, nuTube in Glasbo</string>
     <string name="search_placeholder_nutube">Išči v nuTube</string>
     <string name="search_placeholder_music">Išči v Glasbi</string>

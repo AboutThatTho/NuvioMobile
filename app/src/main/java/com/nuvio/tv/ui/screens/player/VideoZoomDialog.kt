@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinRestFill
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -218,8 +220,7 @@ private fun ZoomRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-            .background(NuvioTheme.colors.BackgroundCard)
+            .skinCard(RoundedCornerShape(NuvioTheme.radii.xl), NuvioTheme.colors.BackgroundCard)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -268,7 +269,7 @@ private fun ZoomStepButton(icon: ImageVector, spokenLabel: String, onClick: () -
                 },
             ),
         colors = IconButtonDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.16f),
+            containerColor = skinRestFill(Color.White.copy(alpha = 0.16f)),
             focusedContainerColor = NuvioTheme.colors.FocusBackground,
             contentColor = Color.White,
             focusedContentColor = Color.White,

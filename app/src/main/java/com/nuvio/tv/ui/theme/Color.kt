@@ -104,9 +104,9 @@ class NuvioColorScheme(
     colorTheme: ThemeColorPalette,
     amoledMode: Boolean = false,
     amoledSurfacesMode: Boolean = false,
-    val skin: NuvioSkin = NuvioSkins.Classic
+    val skin: NuvioSkin = NuvioSkins.classic(colorTheme)
 ) {
-    private val palette = skin.surfaces(colorTheme)
+    private val palette = skin.palette
     private val pureBlack = NuvioPrimitives.black
     private val pureBlackSurfaces = amoledMode && amoledSurfacesMode
 
@@ -135,8 +135,8 @@ class NuvioColorScheme(
     val OnSecondaryVariant = palette.onSecondaryVariant
 
     val TextPrimary = NuvioPrimitives.white
-    val TextSecondary = NuvioPrimitives.neutral400
-    val TextTertiary = NuvioPrimitives.neutral550
+    val TextSecondary = skin.textSecondary
+    val TextTertiary = skin.textTertiary
     val TextDisabled = NuvioPrimitives.neutral700
     val TextInverse = NuvioPrimitives.neutral925
 

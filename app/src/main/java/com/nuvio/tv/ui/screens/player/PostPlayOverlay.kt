@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -361,7 +362,7 @@ private fun PostPlayPillButton(
         shape = CardDefaults.shape(shape = CircleShape),
         colors = CardDefaults.colors(
             containerColor = Color.Transparent,
-            focusedContainerColor = Color.White.copy(alpha = 0.15f),
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.15f)),
         ),
         border = CardDefaults.border(
             border = Border(

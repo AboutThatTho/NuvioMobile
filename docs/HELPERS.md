@@ -163,6 +163,8 @@ to change a line, change the KDoc.
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
+  - `skinTabFill()`: Fill of the tab you are on.
+  - `skinTabInk()`: Text and icon of the tab you are on.
   - `NuvioTabDefaults`
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
@@ -233,14 +235,22 @@ to change a line, change the KDoc.
 - `SkinFrost.kt`
   - `Frost`: A blurred copy of the page: [image] stands for the area [size] at [origin] on the screen.
   - `rememberFrost()`: A frosted copy of the page behind a floating panel, made once when the panel opens.
+  - `blurredArt()`: A small blurred copy of a picture, to light a page with it: loaded at [ART_WIDTH] pixels, blurred once on a background thread, then only drawn.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
   - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `skinCard()`: A card or tile in a page: clipped to [shape] and filled with [fill], with the theme's light edge.
+  - `skinPanelAround()`: The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size.
+  - `drawFocusGlow()`: The glow round a highlighted card, as rings that fade outwards: nothing is blurred.
   - `skinControlBorder()`: The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic].
+  - `skinRestFill()`: Fill of a resting button or tile drawn in see-through white: the theme's raised surface, or [classic].
   - `skinFocusFill()`: Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic].
-  - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's light rim, or the accent ring.
+  - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's bright ring, or the accent ring.
   - `skinNavFill()`: Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
   - `skinNavContent()`: Text and icon of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
+  - `LocalPageUnderMenu`: How far the side menu's pill floats over the start of this page: pages paint under it (docs/THEMES.md).
+  - `underSideMenu()`: A page's artwork, widened to run under the side menu's floating pill.
+  - `pageBackground()`: What a whole page is painted with, also under the side menu's floating pill and up behind a phone's status bar.
 - `SourceStatusFilterChip.kt`
   - `SourceChipStatus`
   - `SourceChipItem`
@@ -412,6 +422,10 @@ to change a line, change the KDoc.
   - `NuvioMediaTokens`
   - `NuvioLayout`
   - `NuvioMedia`
+- `MaterialTones.kt`
+  - `hue()`: 0 to 360.
+  - `isGrey()`: White, black, or too grey to have a hue worth using.
+  - `MaterialTones`: The dark Material scheme of one [hue].
 - `MotionFocusTokens.kt`
   - `NuvioMotionDurations`
   - `NuvioMotionEasings`
@@ -423,9 +437,9 @@ to change a line, change the KDoc.
   - `NuvioButtonColors`: Fork: the colours of a Nuvio button (docs/THEME.md section 2): the card colour at rest, white with dark text when focused.
 - `NuvioSkin.kt`
   - `SkinPanel`: What a floating panel (dialog, menu, drawer, side menu) is made of; null in a [NuvioSkin] = the plain card.
-  - `SkinNavEntry`: Fill and ink of an entry in the side menu.
+  - `SkinNavEntry`: Fill and ink of a highlighted entry whose text changes colour with it (menus, the side menu).
   - `SkinPageColors`: The redesigned Live TV pages' greys ([com.nuvio.tv.livetv.mui.Mui]).
-  - `NuvioSkin`: One theme.
+  - `NuvioSkin`: One theme, worked out for one colour theme.
   - `NuvioSkins`
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
@@ -480,6 +494,8 @@ to change a line, change the KDoc.
   - `DMSansFamily`
   - `InterFamily`
   - `OpenSansFamily`
+  - `RobotoFlexFamily`: Headings of the Material theme: Roboto Flex, wide and heavy as in Material 3 Expressive.
+  - `withHeadings()`: These styles with [family] on the large titles and headings; running text keeps its own.
   - `getFontFamily()`
   - `NuvioTextStyleTokens`
   - `buildNuvioTypography()`

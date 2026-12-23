@@ -461,6 +461,8 @@
     <string name="theme_classic_desc">Paneles oscuros opacos con contorno de selección de color</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Paneles translúcidos esmerilados con reflejos suaves</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Superficies sólidas en tonos y formas marcadas con tu color de acento</string>
     <string name="cameras_title">Cámaras</string>
     <string name="cameras_empty">Mira aquí las cámaras de tu casa, a pantalla completa o en una ventana pequeña sobre lo que estés viendo.</string>
     <string name="cameras_hold_hint">Mantén OK en una cámara para ver más.</string>
@@ -515,6 +517,8 @@
     <string name="camera_phone_connected">Conectado. Elige las cámaras en la TV, en Desde Home Assistant.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">La búsqueda y reproducción de cámaras domésticas se basa en Glassio, de mohammad (mrh12), GPL-3.0, con cambios. Sin afiliación ni respaldo de Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">El tema Material se basa en m3-home, copyright (c) 2026 Gathin, licencia MIT, con cambios. Sus títulos usan Roboto Flex, SIL Open Font License 1.1. Sin afiliación ni respaldo de m3-home.</string>
     <string name="search_placeholder_everything">Buscar películas, series, canales, nuTube y Música</string>
     <string name="search_placeholder_nutube">Buscar en nuTube</string>
     <string name="search_placeholder_music">Buscar en Música</string>

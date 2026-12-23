@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.annotation.StringRes
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -492,8 +493,7 @@ internal fun StandingsLine(
         modifier
             .fillMaxWidth()
             .height(height)
-            .clip(shape)
-            .background(SportsLook.Card)
+            .skinCard(shape, SportsLook.Card)
             .background(
                 when {
                     band != null -> Brush.horizontalGradient(

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.MuiRowScroll
 import com.nuvio.tv.livetv.mui.rightEdgeFade
@@ -252,7 +253,7 @@ private fun MuiCalRowView(row: MuiCalRow, modifier: Modifier) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(14.dp)
     MuiFocusBox(modifier.fillMaxWidth(), shape = shape, scale = 1f, onClick = row.onOpen, onLong = row.onLong) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(72.dp).clip(shape).background(if (focused) Mui.Focus else Mui.Card).padding(horizontal = 14.dp),
+            Modifier.fillMaxWidth().height(72.dp).skinCard(shape, if (focused) Mui.Focus else Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -480,7 +481,7 @@ internal fun MuiCalCard(
         onFocusChange = { if (it) onFocused() }, onClick = onOpen, onLong = onLong,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().clip(shape).background(if (focused) Mui.Focus else Mui.Card),
+            Modifier.fillMaxWidth().skinCard(shape, if (focused) Mui.Focus else Mui.Card),
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             // The picture is the card's full width, as on the other pages' cards.
@@ -519,7 +520,7 @@ private fun MuiCalBanner(
     val context = LocalContext.current
     val today = LocalDate.now()
     val shape = RoundedCornerShape(18.dp)
-    Box(modifier.fillMaxWidth().clip(shape).background(Mui.Card)) {
+    Box(modifier.fillMaxWidth().skinCard(shape, Mui.Card)) {
         val art = muiBackdrop(e)
         if (e.kind == CalendarKind.GAME) {
             MuiCalArt(e, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.55f), 150.dp)
@@ -771,8 +772,7 @@ internal fun MuiWeek(
                 val isToday = day == today
                 val shape = RoundedCornerShape(14.dp)
                 Column(
-                    Modifier.weight(1f).fillMaxHeight().clip(shape)
-                        .background(if (isToday) Mui.accent.copy(alpha = 0.10f) else Mui.Card)
+                    Modifier.weight(1f).fillMaxHeight().skinCard(shape, if (isToday) Mui.accent.copy(alpha = 0.10f) else Mui.Card)
                         .then(if (isToday) Modifier.border(1.dp, Mui.accent, shape) else Modifier)
                         .padding(horizontal = 6.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -827,7 +827,7 @@ internal fun MuiWeek(
 @Composable
 internal fun MuiNavButton(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier, label: String? = null, onClick: () -> Unit) {
     MuiFocusBox(modifier, shape = CircleShape, scale = 1f, onClick = onClick) { focused ->
-        Box(Modifier.size(34.dp).clip(CircleShape).background(if (focused) Mui.Focus else Mui.Raised), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(34.dp).skinCard(CircleShape, if (focused) Mui.Focus else Mui.Raised), contentAlignment = Alignment.Center) {
             Icon(icon, label, tint = Mui.Text, modifier = Modifier.size(18.dp))
         }
     }
@@ -909,8 +909,8 @@ internal fun MuiMonth(
                                 onClick = { if (list.isNotEmpty()) onDay(day, list) },
                             ) { focused ->
                                 Column(
-                                    Modifier.fillMaxSize().clip(shape)
-                                        .background(
+                                    Modifier.fillMaxSize().skinCard(
+                                            shape,
                                             when {
                                                 focused -> Mui.Focus
                                                 isToday -> Mui.accent.copy(alpha = 0.10f)
@@ -966,7 +966,7 @@ private fun MuiMonthDayPanel(
     locale: java.util.Locale,
 ) {
     Column(
-        Modifier.width(320.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp)).background(Mui.Card).padding(14.dp),
+        Modifier.width(320.dp).fillMaxHeight().skinCard(RoundedCornerShape(18.dp), Mui.Card).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1007,7 +1007,7 @@ private fun MuiMonthDayPanel(
 @Composable
 private fun MuiPanelRow(e: CalendarEntry, time: String?, st: CalendarLiveStatus) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Mui.Raised).padding(6.dp),
+        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(10.dp), Mui.Raised).padding(6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(Modifier.size(width = 34.dp, height = 50.dp).clip(RoundedCornerShape(6.dp))) {

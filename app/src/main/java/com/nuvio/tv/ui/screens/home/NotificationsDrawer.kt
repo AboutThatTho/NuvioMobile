@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.skinRestFill
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import android.content.Context
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
@@ -229,9 +232,9 @@ private fun NotificationPermissionDialog(
                         .focusRequester(initialFocusRequester),
                     colors = ButtonDefaults.colors(
                         containerColor = NuvioTheme.colors.Primary,
-                        focusedContainerColor = Color.White,
+                        focusedContainerColor = skinNavFill(true, Color.White),
                         contentColor = Color.White,
-                        focusedContentColor = Color.Black
+                        focusedContentColor = skinNavContent(true, Color.Black)
                     )
                 ) {
                     Text(
@@ -245,10 +248,10 @@ private fun NotificationPermissionDialog(
                     onClick = onCancel,
                     modifier = Modifier.weight(0.7f),
                     colors = ButtonDefaults.colors(
-                        containerColor = Color.White.copy(alpha = 0.08f),
-                        focusedContainerColor = Color.White,
+                        containerColor = skinRestFill(Color.White.copy(alpha = 0.08f)),
+                        focusedContainerColor = skinNavFill(true, Color.White),
                         contentColor = Color.White,
-                        focusedContentColor = Color.Black
+                        focusedContentColor = skinNavContent(true, Color.Black)
                     )
                 ) {
                     Text(stringResource(R.string.action_cancel))
@@ -301,7 +304,7 @@ private fun NotificationsDrawerContent(
                     onClick = onClearAll,
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
                     colors = ClickableSurfaceDefaults.colors(
-                        containerColor = Color.White.copy(alpha = 0.08f),
+                        containerColor = skinRestFill(Color.White.copy(alpha = 0.08f)),
                         focusedContainerColor = NuvioTheme.colors.FocusBackground
                     ),
                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
@@ -361,7 +364,7 @@ private fun NotificationsDrawerContent(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
                         colors = SurfaceDefaults.colors(
-                            containerColor = Color.White.copy(alpha = 0.05f)
+                            containerColor = skinRestFill(Color.White.copy(alpha = 0.05f))
                         ),
                         border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.09f)))
                     ) {
@@ -470,7 +473,7 @@ private fun NotificationsDrawerContent(
                                     .focusRequester(closeRequester),
                                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(8.dp)),
                                 colors = ClickableSurfaceDefaults.colors(
-                                    containerColor = Color.White.copy(alpha = 0.08f),
+                                    containerColor = skinRestFill(Color.White.copy(alpha = 0.08f)),
                                     focusedContainerColor = NuvioTheme.colors.FocusBackground
                                 ),
                                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1.05f),

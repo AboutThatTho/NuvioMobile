@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.ui.refresh
 import com.nuvio.tv.livetv.ui.updatePlaylistNow
 import com.nuvio.tv.livetv.ui.setGuideNameMatch
@@ -611,8 +612,7 @@ internal fun MuiLiveTvScreen(
             },
     ) {
         Box(Modifier.fillMaxSize()) {
-            if (!full) {
-                MuiBrowse(
+            if (!full) { GuideBackdropArt(); MuiBrowse(
                     vm = vm, ui = ui, programs = programs, now = now, use24h = settings.use24HourClock,
                     favorites = user.favorites, playing = if (origin != null) playerChannel else playing, videoHeight = pb.videoHeight, tab = tab,
                     guidePlayingKey = origin?.row ?: playing?.key,
@@ -806,7 +806,7 @@ internal fun MuiLiveTvScreen(
         // A channel number being typed on the remote.
         if (numberBuffer.isNotEmpty()) {
             Box(Modifier.fillMaxSize().padding(top = 70.dp), contentAlignment = Alignment.TopCenter) {
-                Box(Modifier.clip(RoundedCornerShape(16.dp)).background(Mui.Card).padding(horizontal = 26.dp, vertical = 12.dp)) {
+                Box(Modifier.skinCard(RoundedCornerShape(16.dp), Mui.Card).padding(horizontal = 26.dp, vertical = 12.dp)) {
                     MuiText(numberBuffer, size = 34, weight = FontWeight.Bold)
                 }
             }

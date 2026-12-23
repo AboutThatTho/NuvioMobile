@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">חלוניות כהות אטומות עם מסגרת מיקוד צבעונית</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">חלוניות חלביות שקופות למחצה עם הדגשות עדינות</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">משטחים אטומים בגוונים וצורות מודגשות בצבע ההדגשה שלך</string>
     <string name="cameras_title">מצלמות</string>
     <string name="cameras_empty">צפו כאן במצלמות הבית, במסך מלא או בחלון קטן מעל מה שאתם צופים בו.</string>
     <string name="cameras_hold_hint">לחיצה ארוכה על OK על מצלמה לאפשרויות נוספות.</string>
@@ -518,6 +520,8 @@
     <string name="camera_phone_connected">מחובר. בחרו את המצלמות בטלוויזיה, תחת ״מ-Home Assistant״.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">איתור וניגון מצלמות ביתיות מבוסס על Glassio של mohammad (mrh12), ברישיון GPL-3.0, עם שינויים. ללא קשר או אישור של Glassio.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">ערכת הנושא Material מבוססת על m3-home, זכויות יוצרים (c) 2026 Gathin, רישיון MIT, עם שינויים. הכותרות שלה משתמשות ב-Roboto Flex, ברישיון SIL Open Font License 1.1. ללא קשר או אישור של m3-home.</string>
     <string name="search_placeholder_everything">חיפוש סרטים, סדרות, ערוצים, nuTube ומוזיקה</string>
     <string name="search_placeholder_nutube">חיפוש ב-nuTube</string>
     <string name="search_placeholder_music">חיפוש במוזיקה</string>

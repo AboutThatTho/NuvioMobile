@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Deckende dunkle Flächen mit farbigem Fokusrahmen</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Milchglas-Flächen mit sanften Lichtkanten</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Deckende Flächen in Farbtönen und kräftige Formen in deiner Akzentfarbe</string>
     <string name="cameras_title">Kameras</string>
     <string name="cameras_empty">Sieh dir hier deine Kameras zu Hause an, im Vollbild oder in einem kleinen Fenster über allem, was du gerade schaust.</string>
     <string name="cameras_hold_hint">OK auf einer Kamera halten für mehr.</string>
@@ -512,6 +514,8 @@
     <string name="camera_phone_connected">Verbunden. Wähle die Kameras am TV unter „Aus Home Assistant“.</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Das Finden und Abspielen von Heimkameras basiert auf Glassio von mohammad (mrh12), GPL-3.0, mit Änderungen. Nicht mit Glassio verbunden oder von Glassio unterstützt.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Das Design Material basiert auf m3-home, Copyright (c) 2026 Gathin, MIT-Lizenz, mit Änderungen. Die Überschriften nutzen Roboto Flex, SIL Open Font License 1.1. Nicht mit m3-home verbunden oder von m3-home unterstützt.</string>
     <string name="search_placeholder_everything">Filme, Serien, Sender, nuTube &amp; Musik suchen</string>
     <string name="search_placeholder_nutube">In nuTube suchen</string>
     <string name="search_placeholder_music">In Musik suchen</string>

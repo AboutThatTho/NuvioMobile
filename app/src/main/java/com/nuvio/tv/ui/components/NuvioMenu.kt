@@ -117,8 +117,8 @@ fun NuvioMenuRow(
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = skinFocusFill(NuvioButtonColors.focusedContainer),
-            focusedContentColor = if (NuvioTheme.skin.softRows) NuvioTheme.colors.TextPrimary else NuvioButtonColors.focusedContent
+            focusedContainerColor = NuvioButtonColors.focusedContainer,
+            focusedContentColor = NuvioButtonColors.focusedContent
         )
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

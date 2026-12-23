@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Сплошные тёмные панели с цветной рамкой фокуса</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Матовые полупрозрачные панели с мягкими бликами</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Сплошные тональные поверхности и выразительные формы в вашем акцентном цвете</string>
     <string name="cameras_title">Камеры</string>
     <string name="cameras_empty">Смотрите камеры дома здесь: на весь экран или в маленьком окне поверх того, что вы смотрите.</string>
     <string name="cameras_hold_hint">Удерживайте OK на камере для других действий.</string>
@@ -518,6 +520,8 @@
     <string name="camera_phone_connected">Подключено. Выберите камеры на телевизоре в разделе «Из Home Assistant».</string>
     <string name="licenses_attributions_glassio_title">Glassio</string>
     <string name="licenses_attributions_glassio_body">Поиск и воспроизведение домашних камер основаны на Glassio (mohammad, mrh12), GPL-3.0, с изменениями. Не связано с Glassio и не одобрено им.</string>
+    <string name="licenses_attributions_m3home_title">m3-home</string>
+    <string name="licenses_attributions_m3home_body">Тема Material основана на m3-home, авторские права (c) 2026 Gathin, лицензия MIT, с изменениями. В заголовках используется Roboto Flex, SIL Open Font License 1.1. Не связано с m3-home и не одобрено им.</string>
     <string name="search_placeholder_everything">Поиск фильмов, сериалов, каналов, nuTube и Музыки</string>
     <string name="search_placeholder_nutube">Поиск в nuTube</string>
     <string name="search_placeholder_music">Поиск в Музыке</string>

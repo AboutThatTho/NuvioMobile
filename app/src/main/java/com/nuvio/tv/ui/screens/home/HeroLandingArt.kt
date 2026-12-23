@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.underSideMenu
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.State
 import androidx.compose.animation.animateColorAsState
@@ -135,7 +136,7 @@ internal fun HeroLandingArt(
         onAccent(color?.let { Color(heroAccent(it)) })
     }
 
-    Box(modifier.fillMaxSize().clipToBounds()) {
+    Box(modifier.fillMaxSize().underSideMenu().clipToBounds()) {
         pictures.forEach { picture ->
             key(picture) {
                 LaunchedEffect(picture) {

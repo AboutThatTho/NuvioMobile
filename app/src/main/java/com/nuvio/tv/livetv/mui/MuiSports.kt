@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.findChannelsNow
 import com.nuvio.tv.livetv.sports.focusLeague
@@ -423,7 +424,7 @@ internal fun MuiSportsScreen(
         MuiScale {
         // Design frame: the same start margin as Live TV, pills 27 from the top. Nothing is padded on the right
         // for the card rows: they run to the edge of the screen so you can see there is more to scroll to.
-        Column(Modifier.fillMaxSize().muiKeySound().muiScreenBackground().muiTopBarInset(reserveNavPill, if (upright) 6.dp else 27.dp, MuiTopBarRowHeight).padding(start = if (upright) UPRIGHT_EDGE else MuiMargin).muiHoldLeftStopsAtEdge()
+        Column(Modifier.fillMaxSize().muiKeySound().muiScreenBackground().teamLight().muiTopBarInset(reserveNavPill, if (upright) 6.dp else 27.dp, MuiTopBarRowHeight).padding(start = if (upright) UPRIGHT_EDGE else MuiMargin).muiHoldLeftStopsAtEdge()
             .onPreviewKeyEvent { e ->
                 // Play / Pause (as on the classic page): pauses or resumes what plays in the video window.
                 if (e.key == Key.MediaPlayPause || e.key == Key.MediaPlay || e.key == Key.MediaPause) {
@@ -809,7 +810,7 @@ private fun Modifier.sportsFades(right: Boolean, bottom: Boolean, background: Co
 }
 
 private fun Modifier.gameListFade(right: Boolean, bottom: Boolean = false): Modifier =
-    sportsFades(right, bottom, background = if (Mui.backdropOn) null else Mui.Bg)
+    sportsFades(right, bottom, background = if (Mui.backdropOn || Mui.page.let { it != null && it !is androidx.compose.ui.graphics.SolidColor }) null else Mui.Bg)
 
 internal fun Modifier.rightEdgeFade(): Modifier = sportsFades(right = true, bottom = false)
 
@@ -1138,7 +1139,7 @@ private fun LastResultPill(ev: SportsEvent, hideScores: Boolean) {
     val text = if (hideScores || a.score == null || h.score == null) "${a.team.abbr} – ${h.team.abbr}"
         else "${a.team.abbr} ${a.score} – ${h.score} ${h.team.abbr}"
     Row(
-        Modifier.padding(start = 14.dp).clip(RoundedCornerShape(50)).background(Mui.Raised).padding(start = 6.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
+        Modifier.padding(start = 14.dp).skinCard(RoundedCornerShape(50), Mui.Raised).padding(start = 6.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim, modifier = Modifier.size(16.dp))
@@ -1907,12 +1908,12 @@ internal fun MuiMatchCard(
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         // Measure the caption and badges first. Only the artwork gives up space.
         val artwork = if (fitPair) Modifier.weight(1f, fill = false) else Modifier
-        MuiFocusBox(artwork.fillMaxWidth().height(CARD_H), shape = gameCardShape, scale = 1f, card = true, requester = requester, onLong = onLong, onClick = onClick) { focused ->
+        MuiFocusBox(artwork.fillMaxWidth().height(CARD_H), shape = gameCardShape, scale = 1f, card = true, requester = requester, onFocusChange = { if (it) MuiStage.teams(c1, c2) }, onLong = onLong, onClick = onClick) { focused ->
             // The glow margin retains a completely faded previous game. Keep its
             // real focus target, dimensions and text so Left still works immediately.
             if (!focused && faded?.value == true) return@MuiFocusBox
             BoxWithConstraints(
-                Modifier.fillMaxSize().clip(gameCardShape).background(Mui.Raised)
+                Modifier.fillMaxSize().skinCard(gameCardShape, Mui.Raised)
                     .let { if (!crests) it.sportsGradient(c1, c2) else it }
             ) {
                 // Read the artwork gate here so loading a crest leaves the focus target,
@@ -2018,7 +2019,7 @@ internal fun EventHero(art: EventArt?) {
     val showPoster = poster != null && posterOk && poster != back
     if (!showBack && !showPoster) return
     val ctx = LocalContext.current
-    Box(Modifier.fillMaxWidth().height(176.dp).clip(RoundedCornerShape(22.dp)).background(Mui.Raised)) {
+    Box(Modifier.fillMaxWidth().height(176.dp).skinCard(RoundedCornerShape(22.dp), Mui.Raised)) {
         if (showBack && back != null) {
             AsyncImage(
                 model = remember(back) { artRequest(ctx, back, 1000, 400) },
@@ -2067,7 +2068,7 @@ private fun Modifier.jumpLeftTo(target: FocusRequester): Modifier = this.onPrevi
 internal fun ChannelPlayRow(m: ChannelMatch, tag: String?, tagColor: Color, requester: FocusRequester?, modifier: Modifier = Modifier, onClick: () -> Unit) {
     MuiFocusBox(Modifier.fillMaxWidth().then(modifier), shape = RoundedCornerShape(20.dp), scale = 1f, ring = false, requester = requester, onClick = onClick, fill = Mui.Raised) { focused ->
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(20.dp), Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiLogo(m.channel.logo, 46.dp, name = m.channel.name)
