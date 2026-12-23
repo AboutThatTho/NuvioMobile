@@ -98,7 +98,8 @@ internal fun SuggestionRow(
                     focusRequester = if (i == 0) first else null,
                     upFocusRequester = upFocusRequester,
                     downFocusRequester = downFocusRequester,
-                    lift = false
+                    lift = false,
+                    second = true
                 ) { onPick(text) }
             }
             if (recent) item {
@@ -108,6 +109,7 @@ internal fun SuggestionRow(
                     upFocusRequester = upFocusRequester,
                     downFocusRequester = downFocusRequester,
                     lift = false,
+                    second = true,
                     onClick = onClearHistory
                 )
             }
