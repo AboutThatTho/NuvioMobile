@@ -210,7 +210,6 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Oppsett</string>
-    <string name="settings_integration">Integrasjoner &amp; Tracking</string>
     <string name="settings_playback">Avspilling</string>
     <string name="settings_advanced">Avansert</string>
     <string name="settings_advanced_subtitle">Kjør nettverkshastighetsdiagnostikk</string>
@@ -1288,7 +1287,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"Administrer depoter og strømleverandører"</string>
     <string name="settings_tracking_title">"Sporing"</string>
     <string name="settings_tracking_description">"Koble til sporingstjenester og velg hvilken som driver Biblioteket og Fortsett å se."</string>
-    <string name="tracking_accounts_title">"Kontoer"</string>
     <string name="debrid_section_account">"Kontoer"</string>
     <string name="tracking_accounts_subtitle">"Koble til og administrer sporingstjenester"</string>
     <string name="tracking_sources_subtitle">"Velg hvor Nuvio henter bibliotek og seerfremdrift fra. Avspilling scrobbles til alle tilkoblede tjenester."</string>

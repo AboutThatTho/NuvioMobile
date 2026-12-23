@@ -389,7 +389,6 @@
     <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozloženie</string>
-    <string name="settings_integration">Integrácie &amp; Sledovanie obsahu</string>
     <string name="settings_playback">Prehrávanie</string>
     <string name="settings_advanced">Pokročilé</string>
     <string name="settings_advanced_subtitle">Výkon, navigácia, cache a diagnostika</string>
@@ -2587,7 +2586,6 @@
 <string name="licenses_attributions_simkl_body">Aplikácia Nuvio sa pripája k službe Simkl na účely overenia účtu, zoznamov sledovania, histórie sledovania, priebehu prehrávania a scrobblovania. Údaje o sledovaní filmov, seriálov a anime poskytuje služba Simkl. Aplikácia Nuvio nie je spojená so službou Simkl ani ňou nie je podporovaná.</string>
 <string name="settings_tracking_title">Sledovanie obsahu</string>
 <string name="settings_tracking_description">Pripojte poskytovateľov sledovania obsahu a vyberte, ktorý z nich bude napájať vašu Knižnicu a Pokračovať v sledovaní.</string>
-<string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>
 <string name="tracking_sources_subtitle">Vyberte, odkiaľ má Nuvio načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>

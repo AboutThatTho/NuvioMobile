@@ -10,7 +10,6 @@
     <string name="nutube_dl_save_videos_to">Simpan video YouTube ke</string>
     <string name="nutube_dl_save_videos_hint">Tempat unduhan NuTube disimpan. Jika tidak memilih folder sendiri, digabung dengan unduhan lain.</string>
     <string name="nutube_dl_same_as_downloads">Sama seperti unduhan lain</string>
-    <string name="nutube_dl_same_as_downloads_in">Sama seperti unduhan lain (%1$s)</string>
     <string name="nutube_dl_own_folder">Folder tersendiri</string>
     <string name="nutube_dl_videos">Video</string>
     <string name="nutube_dl_none_saved">Belum ada video diunduh. Gunakan Unduh di pemutar NuTube.</string>

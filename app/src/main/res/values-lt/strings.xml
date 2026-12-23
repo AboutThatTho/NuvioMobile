@@ -163,7 +163,6 @@
     <string name="settings_account">Paskyra</string>
     <string name="settings_profiles">Profiliai</string>
     <string name="settings_layout">Išdėstymas</string>
-    <string name="settings_integration">Integracijos &amp; Stebėjimas</string>
     <string name="settings_playback">Atkūrimas</string>
     <string name="settings_debug">Derinimas (Debug)</string>
     <string name="account_stat_addons">priedai</string>
@@ -1083,7 +1082,6 @@
     <string name="settings_content_discovery_plugins_subtitle">Tvarkyti repozitorijas ir srautų teikėjus</string>
     <string name="settings_tracking_title">Stebėjimas</string>
     <string name="settings_tracking_description">Prijunkite stebėjimo paslaugas ir pasirinkite, kuri naudojama bibliotekai ir „Tęsti žiūrėjimą“.</string>
-    <string name="tracking_accounts_title">Paskyros</string>
     <string name="tracking_accounts_subtitle">Prijungti ir tvarkyti stebėjimo paslaugas</string>
     <string name="tracking_sources_title">Šaltiniai</string>
     <string name="tracking_sources_subtitle">Pasirinkite, iš kur „Nuvio“ gauna biblioteką ir žiūrėjimo progresą. Atkūrimas registruojamas visose prijungtose paslaugose.</string>

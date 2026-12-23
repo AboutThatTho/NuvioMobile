@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Music downloads saved as files (Music › Local, Save songs to). -->
 <resources>
-    <string name="music_dl_save_songs_to">Save songs to</string>
+    <string name="music_dl_save_songs_to">Save Songs To</string>
     <string name="music_dl_save_songs_hint">Where downloaded songs go. Unless you pick a folder of their own, they go with your other downloads.</string>
     <string name="music_dl_downloaded">Downloaded</string>
     <string name="music_dl_downloading_pct">Downloading %1$d%%</string>

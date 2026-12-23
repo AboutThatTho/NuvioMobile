@@ -202,13 +202,31 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_crash_report, R.string.iptv_settings_the_last_time_the_app_crashed_froze_or)
         row(R.string.iptv_settings_start_up_report, R.string.iptv_settings_what_live_tv_did_while_loading_this_time)
     }
+    // The page's first setting, so opening the page lands on it.
+    categories[SettingsCategory.APPEARANCE]?.let {
+        add(SettingsSearchResult(SettingsCategory.APPEARANCE, string(R.string.appearance_color_theme), it, string(R.string.appearance_color_theme_subtitle)))
+    }
     group(SettingsCategory.APPEARANCE) {
+        row(R.string.appearance_settings_style, R.string.appearance_settings_style_subtitle)
         row(R.string.appearance_launcher_theme, R.string.appearance_launcher_theme_subtitle)
         row(R.string.appearance_settings_theme, R.string.appearance_settings_theme_subtitle)
         row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)
         row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle)
         row(R.string.appearance_font, R.string.appearance_font_subtitle)
         row(R.string.appearance_language, R.string.appearance_language_subtitle)
+    }
+    group(SettingsCategory.INTEGRATION, label = string(R.string.settings_tracking_title)) {
+        row(R.string.trakt_name, R.string.tracking_accounts_subtitle)
+        row(R.string.simkl_name, R.string.tracking_accounts_subtitle)
+        row(R.string.trakt_library_source_title, R.string.trakt_library_source_subtitle)
+        row(R.string.trakt_watch_progress_title, R.string.trakt_watch_progress_subtitle)
+    }
+    group(SettingsCategory.INTEGRATION) {
+        row(R.string.debrid_title, R.string.settings_debrid_subtitle)
+        row(R.string.usenet_title, R.string.settings_usenet_subtitle)
+        row("TMDB", string(R.string.settings_tmdb_subtitle))
+        row("Anime-Skip", string(R.string.settings_animeskip_subtitle))
+        row(R.string.webhook_title, R.string.webhook_summary)
     }
     group(SettingsCategory.DISCOVER) {
         row(R.string.discover_your_taste, R.string.discover_your_taste_sub)
@@ -254,7 +272,9 @@ internal fun settingsSearchCatalogue(
         row("Show Highlights", "A finished game's page lists highlights, recaps and big plays. Off: only replays of the whole game (and condensed games, if they're on)")
         row("Show Condensed Games", "A finished game's page lists condensed games: the whole game cut down to the action")
     }
-    group(SettingsCategory.DOWNLOADS) {
+    // Both kinds of Playback page have the section, under the same name.
+    group(SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS.name, string(R.string.dls_title)) {
+        row(R.string.dls_title, R.string.dls_subtitle)
         row(R.string.dls_movies, R.string.dls_movies_hint)
         row(R.string.dls_videos, R.string.dls_videos_hint)
         row(R.string.dl_music_tab, R.string.dls_music_hint)

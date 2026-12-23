@@ -6,6 +6,14 @@ One plain line per change, added in the commit that makes it. This is the source
 
 - Search: Music now has its own tab and shows up under Everything, even if you've taken Music off the side menu.
 - Search: the settings button no longer gets pushed off the edge when every search tab is showing.
+- Settings: Search Settings is now a search box right in the side list. Press OK, type, and results appear beside it as you go.
+- Settings: Appearance opens on its first setting. Launcher Theme sits below Accent Color, and Settings Theme is part of Settings Style.
+- Settings: the side list is in four groups with a line between them: you and how the app looks, where things come from, the app's pages, and the TV itself.
+- Settings: Integrations & Tracking is now Integrations, with Tracking (it was called Accounts) at the top.
+- Settings: Downloads is now a section inside Playback that opens to show its options.
+- Settings: download settings have tidier names, such as Where Downloads Save and Song Quality.
+- Settings: rows fade out before they reach the scroll arrows, so an arrow never sits on top of text.
+- Settings: Glass panels in the Minimal and Top Bar styles are no longer washed out, so their text is readable.
 - Your Taste: a cleaner, roomier page that opens on what shapes your picks, with a title to rate always in view.
 - Your Stats: a new page one press below Your Taste, with your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Your Stats: leave a genre out of your picks, or let it back in, right from the genre list.
@@ -41,3 +49,6 @@ One plain line per change, added in the commit that makes it. This is the source
 - Home opens Nuvio again when the TV turns its own launcher back on by itself, for example after a restart.
 - Go Back to the TV's Own Launcher now works when that launcher was turned off or removed, and Nuvio stops taking Home over afterwards.
 - The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.
+- Create Your Own Channel: the choices sit right beside their category instead of across a big gap.
+- Create Your Own Channel: the show posters along the bottom are whole, not cut off at the top and bottom.
+- Create Your Own Channel: pressing Down from the last row goes to Create Channel first, and choices at the edge of the screen fade out instead of being cut.

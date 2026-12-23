@@ -462,11 +462,9 @@
     <string name="settings_content_discovery">Conținut &amp; Addon-uri</string>
     <string name="settings_content_discovery_subtitle">Addon-uri, plugin-uri, cataloage și surse de descoperire</string>
     <string name="settings_content_discovery_plugins_subtitle">Gestionează repository-uri și furnizori de stream-uri</string>
-    <string name="settings_integration">Integrări &amp; Urmărire</string>
     <string name="settings_playback">Redare</string>
     <string name="settings_tracking_title">Urmărire</string>
     <string name="settings_tracking_description">Conectează servicii de urmărire și alege care dintre ele alimentează Biblioteca și Continuă vizionarea.</string>
-    <string name="tracking_accounts_title">Conturi</string>
     <string name="tracking_accounts_subtitle">Conectează și gestionează serviciile de urmărire</string>
     <string name="tracking_sources_title">Surse</string>
     <string name="tracking_sources_subtitle">Alege de unde citește Nuvio biblioteca și progresul de vizionare. Redarea trimite scrobble către toate serviciile conectate.</string>

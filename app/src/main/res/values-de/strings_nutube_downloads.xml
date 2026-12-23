@@ -11,7 +11,6 @@
     <string name="nutube_dl_save_videos_to">YouTube-Videos speichern unter</string>
     <string name="nutube_dl_save_videos_hint">Wohin NuTube-Downloads gehen. Ohne eigenen Ordner landen sie bei deinen anderen Downloads.</string>
     <string name="nutube_dl_same_as_downloads">Wie andere Downloads</string>
-    <string name="nutube_dl_same_as_downloads_in">Wie andere Downloads (%1$s)</string>
     <string name="nutube_dl_own_folder">Ein eigener Ordner</string>
     <string name="nutube_dl_downloads">Downloads</string>
     <string name="nutube_dl_not_chosen">Noch nicht gewählt</string>

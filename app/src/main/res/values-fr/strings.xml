@@ -470,11 +470,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Installer, supprimer et ordonner vos addons.</string>
     <string name="settings_content_discovery_section_sources">Sources</string>
     <string name="settings_content_discovery_plugins_subtitle">Gérer les dépôts et les fournisseurs de flux.</string>
-    <string name="settings_integration">Intégrations &amp; Suivi</string>
     <string name="settings_playback">Lecture</string>
     <string name="settings_tracking_title">Suivi</string>
     <string name="settings_tracking_description">Connectez des services de suivi et choisissez celui qui alimente votre bibliothèque et la section Continuer à regarder.</string>
-    <string name="tracking_accounts_title">Comptes</string>
     <string name="tracking_accounts_subtitle">Connecter et gérer les services de suivi.</string>
     <string name="tracking_sources_title">Sources</string>
     <string name="tracking_sources_subtitle">Choisissez d’où Nuvio lit votre bibliothèque et votre progression de visionnage. La lecture est scrobblée vers tous les services connectés.</string>

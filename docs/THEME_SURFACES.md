@@ -395,7 +395,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 223 in 96 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 224 in 97 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -498,6 +498,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `PlaybackAutoPlaySettings.kt` ×3
   - `SettingsDesignSystem.kt`
   - `SettingsPickerDialogs.kt` ×4
+  - `SettingsSearchField.kt`
   - `SupportersContributorsScreen.kt` ×8
   - `TopBarEditor.kt`
   - `TrackingProviderDialogs.kt`
@@ -617,7 +618,7 @@ Light edge of a small control at rest (`skinControlBorder`). 4 in 2 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 32 in 9 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 34 in 10 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -634,16 +635,18 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 32 in 9 files.
   - `CustomThemeEditor.kt` ×4
   - `HexColorDialog.kt` ×4
   - `SettingsDesignSystem.kt` ×2
+  - `SettingsSearchField.kt` ×2
 
 ## Settings rows
 
-Rows, rail and chips of the settings screens. 19 in 6 files.
+Rows, rail and chips of the settings screens. 23 in 7 files.
 
 - `ui/screens/party/`
   - `PartyDetails.kt`
 - `ui/screens/settings/`
   - `MDBListSettingsScreen.kt`
   - `SettingsDesignSystem.kt` ×10
+  - `SettingsSearchField.kt` ×4
   - `SettingsSectionComponents.kt` ×2
   - `SettingsValueRows.kt` ×4
   - `ThemePickerSettings.kt`

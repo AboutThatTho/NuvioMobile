@@ -10,7 +10,6 @@
     <string name="nutube_dl_save_videos_to">YouTube動画の保存先</string>
     <string name="nutube_dl_save_videos_hint">NuTubeのダウンロード先です。専用フォルダを選ばない場合は、ほかのダウンロードと同じ場所になります。</string>
     <string name="nutube_dl_same_as_downloads">ほかのダウンロードと同じ</string>
-    <string name="nutube_dl_same_as_downloads_in">ほかのダウンロードと同じ（%1$s）</string>
     <string name="nutube_dl_own_folder">専用のフォルダ</string>
     <string name="nutube_dl_videos">動画</string>
     <string name="nutube_dl_none_saved">ダウンロードした動画はまだありません。NuTubeプレーヤーの「ダウンロード」をご利用ください。</string>

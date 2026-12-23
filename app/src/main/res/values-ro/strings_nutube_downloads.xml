@@ -10,7 +10,6 @@
     <string name="nutube_dl_save_videos_to">Salvează videoclipurile YouTube în</string>
     <string name="nutube_dl_save_videos_hint">Unde ajung descărcările NuTube. Dacă nu alegi un folder separat, merg cu celelalte descărcări.</string>
     <string name="nutube_dl_same_as_downloads">La fel ca celelalte descărcări</string>
-    <string name="nutube_dl_same_as_downloads_in">La fel ca celelalte descărcări (%1$s)</string>
     <string name="nutube_dl_own_folder">Un folder separat</string>
     <string name="nutube_dl_videos">Videoclipuri</string>
     <string name="nutube_dl_none_saved">Niciun videoclip descărcat încă. Folosește Descarcă în playerul NuTube.</string>

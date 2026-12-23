@@ -373,10 +373,8 @@
     <string name="settings_content_discovery_addons_list_subtitle">"Instalar, remover e ordenar as extensões"</string>
     <string name="settings_content_discovery_section_sources">"Fontes"</string>
     <string name="settings_content_discovery_plugins_subtitle">"Gere repositórios e fornecedores de fontes"</string>
-    <string name="settings_integration">"Integrações"</string>
     <string name="settings_playback">"Reprodução"</string>
     <string name="settings_tracking_title">"Acompanhamento"</string>
-    <string name="tracking_accounts_title">"Contas"</string>
     <string name="tracking_accounts_subtitle">"Liga e gere serviços de acompanhamento"</string>
     <string name="tracking_sources_title">"Fontes"</string>
     <string name="tracking_trakt_features_title">"Funcionalidades do Trakt"</string>

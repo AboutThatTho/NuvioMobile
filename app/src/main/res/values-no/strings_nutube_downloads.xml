@@ -10,7 +10,6 @@
     <string name="nutube_dl_save_videos_to">Lagre YouTube-videoer i</string>
     <string name="nutube_dl_save_videos_hint">Hit går nedlastinger fra NuTube. Velger du ikke en egen mappe, havner de sammen med andre nedlastinger.</string>
     <string name="nutube_dl_same_as_downloads">Samme som andre nedlastinger</string>
-    <string name="nutube_dl_same_as_downloads_in">Samme som andre nedlastinger (%1$s)</string>
     <string name="nutube_dl_own_folder">En egen mappe</string>
     <string name="nutube_dl_videos">Videoer</string>
     <string name="nutube_dl_none_saved">Ingen videoer lastet ned ennå. Bruk Last ned i NuTube-spilleren.</string>

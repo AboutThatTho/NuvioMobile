@@ -361,7 +361,6 @@
     <string name="settings_account">அக்கவுண்ட்</string>
     <string name="settings_profiles">புரொஃபைல்கள்</string>
     <string name="settings_layout">அமைப்பு வடிவம்</string>
-    <string name="settings_integration">ஒருங்கிணைப்புகள் &amp; Tracking</string>
     <string name="settings_playback">இயக்கம்</string>
     <string name="settings_advanced">மேம்பட்டது</string>
     <string name="settings_advanced_subtitle">செயல்திறன், வழிசெலுத்தல், கேச் மற்றும் ஆய்வு</string>
@@ -2200,7 +2199,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"களஞ்சியங்களையும் ஸ்ட்ரீம் வழங்குநர்களையும் நிர்வகி"</string>
     <string name="settings_tracking_title">"கண்காணிப்பு"</string>
     <string name="settings_tracking_description">"கண்காணிப்புச் சேவைகளை இணைத்து, உங்கள் நூலகத்தையும் தொடர்ந்து பார்ப்பதையும் எது இயக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும்."</string>
-    <string name="tracking_accounts_title">"கணக்குகள்"</string>
     <string name="debrid_section_account">"கணக்குகள்"</string>
     <string name="tracking_accounts_subtitle">"கண்காணிப்புச் சேவைகளை இணைத்து நிர்வகி"</string>
     <string name="tracking_sources_subtitle">"Nuvio உங்கள் நூலகத்தையும் பார்வை முன்னேற்றத்தையும் எங்கிருந்து படிக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும். இயக்கம் இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobble செய்யப்படும்."</string>
