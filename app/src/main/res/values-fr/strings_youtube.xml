@@ -198,8 +198,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Dissocie ce compte sur cette TV uniquement"</string>
     <string name="nutube_settings_thumbnail_previews">"Aperçu à la sélection"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Un court extrait se lit sur la carte où vous vous arrêtez"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Son de l\'aperçu"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Les aperçus sont muets sauf si ceci est activé"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Sous-titres activés par défaut"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Active les sous-titres dans votre langue quand une vidéo en a"</string>
     <string name="nutube_settings_content_region">"Pays des vidéos"</string>

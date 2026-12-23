@@ -65,8 +65,7 @@ internal fun YouTubeSettingsContent(
     var hiddenTabs by remember { mutableStateOf(YouTubeSettings.hiddenTabs(context)) }
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
     var autoSubtitles by remember { mutableStateOf(YouTubeSettings.autoSubtitles(context)) }
-    var videoPreviews by remember { mutableStateOf(YouTubeSettings.videoPreviews(context)) }
-    var previewSound by remember { mutableStateOf(YouTubeSettings.previewSound(context)) }
+    var preview by remember { mutableStateOf(YouTubeSettings.previewMode(context)) }
     var sponsorNotice by remember { mutableStateOf(YouTubeSettings.sponsorNotice(context)) }
     var deTitles by remember { mutableStateOf(YouTubeSettings.deArrowTitles(context)) }
     var tabOrder by remember { mutableStateOf(YouTubeSettings.tabOrder(context)) }
@@ -162,26 +161,15 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
-            SettingsToggleRow(
+            SettingsActionRow(
                 title = stringResource(R.string.nutube_settings_thumbnail_previews),
                 subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
-                checked = videoPreviews,
-                onToggle = {
-                    videoPreviews = !videoPreviews
-                    YouTubeSettings.setVideoPreviews(context, videoPreviews)
+                value = stringResource(preview.labelRes),
+                onClick = {
+                    preview = preview.next()
+                    YouTubeSettings.setPreviewMode(context, preview)
                 }
             )
-            if (videoPreviews) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.nutube_settings_thumbnail_previews_play_with_sound),
-                    subtitle = stringResource(R.string.nutube_settings_off_plays_previews_muted),
-                    checked = previewSound,
-                    onToggle = {
-                        previewSound = !previewSound
-                        YouTubeSettings.setPreviewSound(context, previewSound)
-                    }
-                )
-            }
             SettingsToggleRow(
                 title = stringResource(R.string.nutube_settings_automatically_select_subtitles),
                 subtitle = stringResource(R.string.nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when),

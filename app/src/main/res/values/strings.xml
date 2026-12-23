@@ -2425,8 +2425,8 @@
     <string name="cd_aspect_ratio">Aspect ratio</string>
     <string name="cd_open_external_player">Open in external player</string>
     <string name="cd_stream_info">Stream info</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="cd_close_more_actions">Close more actions</string>
+    <string name="cd_more_actions">More Actions</string>
+    <string name="cd_close_more_actions">Close More Actions</string>
     <string name="cd_next_episode_thumbnail">Next episode thumbnail</string>
     <string name="cd_current">Current</string>
     <string name="cd_loading_backdrop">Loading backdrop</string>

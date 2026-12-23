@@ -3,11 +3,14 @@ package com.nuvio.tv.ui.screens.discover
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.discover.DiscoverEngine
+import com.nuvio.tv.core.discover.DiscoverStats
+import com.nuvio.tv.core.discover.DiscoverStatsSpan
 import com.nuvio.tv.core.discover.DiscoverTasteProgress
 import com.nuvio.tv.core.discover.DiscoverTasteRepository
 import com.nuvio.tv.core.discover.DiscoverTasteSummary
 import com.nuvio.tv.core.discover.discoverGenreLeaveOutIds
 import com.nuvio.tv.core.discover.discoverNudge
+import com.nuvio.tv.core.discover.discoverStats
 import com.nuvio.tv.core.discover.discoverTasteSummary
 import com.nuvio.tv.data.local.DiscoverStore
 import com.nuvio.tv.domain.model.DiscoverPick
@@ -142,6 +145,14 @@ class DiscoverTasteViewModel @Inject constructor(
         )
     }.flowOn(Dispatchers.Default).conflate().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DiscoverTasteState())
 
+    private val span = MutableStateFlow(DiscoverStatsSpan.ALL)
+    val statsSpan: StateFlow<DiscoverStatsSpan> = span
+
+    /** Your Stats, worked out only while that page is open. Null until the first count is done. */
+    val stats: StateFlow<DiscoverStats?> = combine(store.profile, progress, watched, span) { profile, p, items, chosen ->
+        discoverStats(items, p.titles, profile.ratings, chosen)
+    }.flowOn(Dispatchers.Default).conflate().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     // The row shows from memory for as long as the page is open: giving way to the store once it was saved showed the
     // old row for a moment, as [state] reads the store a little later. The choice is saved once the viewer has rested on it, not on every move.
     // It is saved for the profile that made it, and still saved if the screen closes before the rest is over.
@@ -180,9 +191,15 @@ class DiscoverTasteViewModel @Inject constructor(
         skipped.value = skipped.value + pick.key
     }
 
-    fun leaveOut(genre: Int) {
+    fun showSpan(chosen: DiscoverStatsSpan) {
+        span.value = chosen
+    }
+
+    /** Leaves a genre out of the picks, or lets it back in. */
+    fun toggleLeaveOut(genre: Int) {
+        val ids = discoverGenreLeaveOutIds(genre)
         viewModelScope.launch {
-            store.update { it.copy(leaveOutGenres = it.leaveOutGenres + discoverGenreLeaveOutIds(genre)) }
+            store.update { it.copy(leaveOutGenres = if (genre in it.leaveOutGenres) it.leaveOutGenres - ids else it.leaveOutGenres + ids) }
         }
     }
 

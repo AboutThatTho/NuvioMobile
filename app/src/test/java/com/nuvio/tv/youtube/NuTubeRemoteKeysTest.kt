@@ -16,12 +16,16 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
+import android.speech.SpeechRecognizer
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -125,7 +129,7 @@ class NuTubeRemoteKeysTest {
                         } else false
                     }
                     Box(Modifier.fillMaxSize().then(sideMenu).background(NuvioTheme.colors.Background)) {
-                        YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, onOpenSettings = {}, viewModel = viewModel)
+                        YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, viewModel = viewModel)
                     }
                 }
             }
@@ -281,6 +285,28 @@ class NuTubeRemoteKeysTest {
         assertEquals(1, menuOpened)
         press(Key.DirectionLeft)
         assertEquals(2, menuOpened)
+    }
+
+    @Test
+    fun `down from the microphone goes to the page's first card, recent searches or not`() {
+        mockkStatic(SpeechRecognizer::class)
+        every { SpeechRecognizer.isRecognitionAvailable(any()) } returns true
+        every { SpeechRecognizer.createSpeechRecognizer(any()) } returns mockk(relaxed = true)
+        viewModel._suggestions.value = listOf("zelda", "mario")
+        show(YtUiState(rows = listOf(row("A"), row("B"))))
+        press(Key.DirectionUp)
+        press(Key.DirectionLeft)
+        press(Key.DirectionCenter)
+        viewModel._suggestions.value = listOf("zelda", "mario")
+        settle()
+        press(Key.DirectionRight) // moves the text cursor, but tells the box an arrow was pressed
+        compose.onNode(hasContentDescription("Voice Search") and hasClickAction()).performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        assertEquals("Voice Search", focused())
+        press(Key.DirectionDown)
+        settle(1500)
+        assertEquals("A 0", focused())
+        compose.onNodeWithText("zelda").assertDoesNotExist()
     }
 
     private fun channel(name: String) = YtItem(
