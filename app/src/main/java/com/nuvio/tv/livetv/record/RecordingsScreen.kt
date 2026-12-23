@@ -257,6 +257,10 @@ fun RecordingsScreen(
                 onSettings = onOpenSettings,
                 onNew = { pickingChannel = true },
             )
+            // No room for it in the upright phone's top line.
+            if (upright && storage.freeBytes != Long.MAX_VALUE) com.nuvio.tv.livetv.mui.MuiText(
+                stringResource(R.string.iptv_place_free, sizeLabel(storage.freeBytes)), Modifier.padding(top = 6.dp, start = 2.dp), size = 13, color = com.nuvio.tv.livetv.mui.Mui.Dim
+            )
             Spacer(Modifier.height(if (upright) 10.dp else 18.dp))
             if (recordings.isEmpty() && schedules.isEmpty() && seriesRules.isEmpty() && repeatRules.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

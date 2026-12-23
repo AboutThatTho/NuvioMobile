@@ -22,7 +22,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileDetailLoading.kt` | The title page's shading while it loads |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
 | `MobilePlayer.kt` | The player's picture-in-picture and its Back and full-screen buttons |
-| `MobileRedesign.kt` | Which of the redesigned pages (`livetv/mui/`) a phone gets (`redesignedPage`: sideways only; upright keeps our phone pages, but for Sports, which is the redesigned one both ways: `SportsPageHolder`, `livetv/mui/MuiSportsPhone.kt`) and their size (`mobileMuiFactor`); `MobileSportsTurn` keeps the open game while the phone turns |
+| `MobileRedesign.kt` | The redesigned pages (`livetv/mui/`) on a phone, held either way (`RedesignedPage`); only Live TV keeps an upright page of its own (`redesignedPage`) |
 | `MobilePlayBar.kt`, `MobileOverlayList.kt` | Touch for Live TV's play bar and for its channel list over the video, whose highlight is drawn by hand (`PlayBarTouch`, `overlayTap`, `mobileTapBeside`) |
 | `MobilePip.kt` | The picture-in-picture window's size and moving it with a finger |
 | `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |
@@ -67,7 +67,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/CatalogSeeAllScreen.kt`, `home/HomeScreen.kt`, `ModernHomeRows.kt`, `HomeViewModelPresentationPipeline.kt`, `collection/FolderDetailViewModel.kt` | phone: ">" after a row title opens the See-all grid (3 across, back arrow, no highlight); posters always vertical; touched card does not expand |
 | `ui/screens/collection/CollectionEditorControls.kt` (`NuvioTextField`) | a finger tap starts typing (Settings search and other TV text fields) |
 | `ui/screens/detail/HeroSection.kt`, `MetaDetailsScreen.kt` | phone detail page: tall picture, centred logo and genres, full-width Play (`MobileActionRow`), meta line before the description, back arrow (`MobileBackArrow`) |
-| `livetv/calendar/CalendarScreen.kt` (+ `CalendarHero`, `CalendarWeek`, `CalendarGrids`, `CalendarParts`), `livetv/sports/SportsHub.kt`, `livetv/sports/SportsGamePage.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvGuideGrid.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
+| `livetv/calendar/CalendarScreen.kt` (+ `MuiCalendar`), `livetv/sports/SportsHub.kt`, `livetv/sports/SportsGamePage.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvGuideGrid.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
 | `ui/screens/settings/SettingsScreen.kt` | Horizon (top-tab) style on the phone, plus: the phone shows a grouped section list first (`MobileSettingsList.kt`), the opened section gets a back header (`MobileSettingsHeader`), the tab rail is zero height, a search hit opens its section, and the Default launcher and Remote buttons sections are hidden |
 
 ## Checking the hooks
@@ -77,7 +77,6 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeHero.kt` | Phone hero: centred logo and meta, bigger logo, no description |
 | `ui/screens/home/ModernHomeContent.kt` | Phone hero is static: first catalog row's first title; full-width centred text; asks for its artwork once |
 | `ui/screens/collection/FolderDetailScreen.kt` | Back arrow over the collection page on a phone (Modern layout) |
-| `livetv/calendar/CalendarScreen.kt` (+ `CalendarHero`, `CalendarGrids`, `CalendarParts`) | Phone: centred hero, scrolling tab and filter rows, 3-wide poster grids |
 | `livetv/sports/SportsScreen.kt`, `SportsHub.kt`, `SportsGamePage.kt` | Phone: Follow Teams in the scrolling chip bar, player stacked under the bars, no Multiview chip |
 | `livetv/sports/SportsMyTeams.kt` | Phone: player sits under the hero card at full width |
 | `livetv/sports/SportsPicker.kt` | Phone: stacked header, sports as a chip row, 2-wide team grid, status-bar padding |
@@ -122,20 +121,19 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `livetv/ui/LiveTvPlayerPanel.kt` | Phone: tap or drag the timeline to seek (`mobileSeek`) |
 | `youtube/YouTubePlayerPanel.kt` | Phone: comments, replies and playlists take taps and press-and-hold, and load more as they scroll |
 | `livetv/ui/LiveTvGuidePhoneList.kt`, `LiveTvGuideScreen.kt` | Upright: a list of what's on now (`GuidePhoneRow`) or the timeline, groups as buttons along the top (`GuidePhoneTop`); sideways: the guide with the small info panel. Taps and holds go through `guidePhoneTouch` |
-| `livetv/calendar/CalendarPhone.kt`, `CalendarPhoneGrids.kt` | Upright: the agenda, Week and Month as day headings with full-width rows; no big picture |
-| `livetv/record/RecordingsPhone.kt` | Upright: free space and New Recording on their own line |
+| `livetv/calendar/MuiCalendarPhone.kt` | Upright: the launcher's Calendar with its cards two across; Week and Month are a strip or a small month of days over them |
+| `livetv/record/MuiRecordings.kt` | Upright: the list of titles alone; a show opens its own page (`RecordedShowPage`, stacked there) |
 | `livetv/sports/SportsMyTeams.kt`, `SportsHub.kt` | Upright: the big card or the player, never both, and no table beside them; team names under their logos |
 | `music/MusicPhoneLayout.kt` | Now Playing upright; the mini player on its own line |
 | `ui/screens/home/ModernHomeCarouselCard.kt`, `ui/components/ContinueWatchingSection.kt`, `ui/screens/detail/EpisodesCard.kt`, `youtube/YouTubeScreenCards.kt` | `mobileHold` for the card's options |
 | `ui/screens/stream/StreamScreen.kt`, `StreamScreenSections.kt` | `MobileSourcesLayout`: upright, the title above the source list; `mobileSourcesPadding` for the room around it |
-| `livetv/calendar/CalendarScreen.kt`, `CalendarWeek.kt`, `CalendarMonth.kt` | Sideways: no big picture, heading or highlight bar; Month shows one picture beside the day number |
 | `MainSidebarLegacy.kt`, `MainSidebarModern.kt`, `MainActivity.kt` | Show `AppPages` instead of `NuvioNavHost`. Anything these pass that differs between upright and sideways must reach the pages as state (`rememberUpdatedState` in `NuvioNavHost.kt`), or the NavHost builds every page again. Between there and a page (`mobilePage`), draw one way for both: an `if` upright and an `else` sideways makes the page again from nothing |
 | `youtube/NuTubeFullScreenDrag.kt`, `ui/screens/player/PlayerScreen.kt` | nuTube: drag up on the video for full screen, down to leave it |
 | `livetv/ui/GuideGearPanel.kt` | Upright: solid back, taller list, a tap outside closes it |
 | `ui/screens/search/SearchInputField.kt`, `SearchDiscoverSection.kt` | Upright: narrower side room in the search box; long filter values leave room for the arrow |
 | `livetv/sports/SportsTables.kt`, `SportsDesign.kt` | Upright: the streak instead of the last five squares; the two teams under each other |
 | `ui/screens/settings/SettingsScreen.kt` | A page that asks for one section opens it, not the section list (`mobileDetailOpen`) |
-| `livetv/mui/MuiKit.kt`, `ui/navigation/NuvioNavHost.kt`, `livetv/calendar/CalendarScreen.kt`, `livetv/record/RecordingsScreen.kt` | `redesignedPage()`: the redesigned page sideways, our phone page upright |
+| `livetv/mui/MuiKit.kt`, `ui/navigation/NuvioNavHost.kt`, `livetv/calendar/CalendarScreen.kt`, `livetv/record/RecordingsScreen.kt` | `redesignedPage()` for Live TV, `RedesignedPage { }` for the others; `mobileMuiFactor` sizes them |
 | `livetv/mui/MuiGuide.kt`, `MuiLiveTv.kt` | Sideways: the day heading opens the groups; full screen by touch |
 | `livetv/ui/ModernPlayBar.kt`, `LiveTvPlayerScreen.kt`, `LiveTvBackupFlyout.kt`, `livetv/mui/MuiBackups.kt`, `MuiGamePanel.kt` | Phone: buttons, seek line, Quick Channels, backups and game tabs by touch |
 | `livetv/ui/LiveTvOverlayMode.kt` | Phone: `MobileOverlayTouch` and `overlayTap` on each row |
