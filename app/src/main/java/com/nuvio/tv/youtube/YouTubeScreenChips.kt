@@ -42,6 +42,8 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.distanceToEnd
+import com.nuvio.tv.ui.components.distanceToStart
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Gap between a header chip and the ring that shows the remote is on it. */
@@ -162,21 +164,8 @@ internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier =
     tabStripEdgeFade(before = { state.value.toFloat() }, after = { (state.maxValue - state.value).toFloat() })
 
 /** The same fade for a lazy row. */
-internal fun Modifier.tabStripEdgeFade(state: LazyListState): Modifier = tabStripEdgeFade(
-    before = {
-        val first = state.layoutInfo.visibleItemsInfo.firstOrNull()
-        if (first == null) 0f else if (first.index > 0) Float.MAX_VALUE else -first.offset.toFloat()
-    },
-    after = {
-        val info = state.layoutInfo
-        val last = info.visibleItemsInfo.lastOrNull()
-        when {
-            last == null -> 0f
-            last.index < info.totalItemsCount - 1 -> Float.MAX_VALUE
-            else -> (last.offset + last.size + info.afterContentPadding - info.viewportEndOffset).toFloat()
-        }
-    }
-)
+internal fun Modifier.tabStripEdgeFade(state: LazyListState): Modifier =
+    tabStripEdgeFade(before = state::distanceToStart, after = state::distanceToEnd)
 
 /** [before] and [after]: how far the strip can still scroll each way, in pixels. */
 private fun Modifier.tabStripEdgeFade(before: () -> Float, after: () -> Float): Modifier =

@@ -1,11 +1,13 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.toggleReminder
 import com.nuvio.tv.livetv.sports.closeGame
 import com.nuvio.tv.livetv.sports.openGame
 import com.nuvio.tv.livetv.calendar.keepFocusIn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.border
@@ -190,11 +192,13 @@ internal fun MuiUfcPage(
                 }
             }
         }
-        item(key = "ufc-highlights") { HighlightsRow(league, onPlayClip) }
+        item(key = "ufc-highlights") { HighlightsRow(league, onPlay = onPlayClip) }
         if (trailers.isNotEmpty()) {
             item(key = "trailers-title") { MuiText(stringResource(R.string.mui_trailers_highlights), size = 24, strong = true) }
             item(key = "trailers") {
-                LazyRow(Modifier.muiRememberFocus().keepFocusIn(right = true), horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = PaddingValues(start = 6.dp, end = 48.dp, top = 6.dp, bottom = 6.dp)) {
+                MuiRowScroll {
+                val rowState = rememberLazyListState()
+                LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM).muiRememberFocus().keepFocusIn(right = true), state = rowState, horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = ROW_END) {
                     items(trailers, key = { it.id }) { ev ->
                         val art = arts[ev.id]
                         val image = art?.thumb ?: art?.fanart ?: art?.banner ?: art?.poster
@@ -225,11 +229,14 @@ internal fun MuiUfcPage(
                         }
                     }
                 }
+                }
             }
         }
         item(key = "events-title") { MuiText(stringResource(R.string.iptv_sports_events), size = 24, strong = true) }
         item(key = "events") {
-            LazyRow(Modifier.muiRememberFocus().keepFocusIn(right = true), horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(start = 6.dp, end = 48.dp, top = 6.dp, bottom = 6.dp)) {
+            MuiRowScroll {
+            val rowState = rememberLazyListState()
+            LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM).muiRememberFocus().keepFocusIn(right = true), state = rowState, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = ROW_END) {
                 items(shown, key = { it.id }) { ev ->
                     // Today's event, or else the next one within a week, stands out (accent frame and a TODAY / NEXT tag);
                     // events that are over say Replay, so they are never mistaken for what is coming.
@@ -250,6 +257,7 @@ internal fun MuiUfcPage(
                         MuiText(dateFmt.format(Date(ev.startMs)), size = 13, color = Mui.Dim, maxLines = 1)
                     }
                 }
+            }
             }
         }
     }

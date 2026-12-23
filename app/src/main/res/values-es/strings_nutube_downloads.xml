@@ -11,7 +11,6 @@
     <string name="nutube_dl_save_videos_to">Guardar vídeos de YouTube en</string>
     <string name="nutube_dl_save_videos_hint">Dónde van las descargas de NuTube. Si no eliges una carpeta propia, van con tus otras descargas.</string>
     <string name="nutube_dl_same_as_downloads">Igual que otras descargas</string>
-    <string name="nutube_dl_same_as_downloads_in">Igual que otras descargas (%1$s)</string>
     <string name="nutube_dl_own_folder">Una carpeta propia</string>
     <string name="nutube_dl_downloads">Descargas</string>
     <string name="nutube_dl_not_chosen">Aún no elegida</string>

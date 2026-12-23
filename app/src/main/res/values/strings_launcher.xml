@@ -132,7 +132,6 @@
 <string name="self_setup_close">Close</string>
     
     
-<string name="self_setup_no_camera">Can\'t scan? Type this into a browser on any phone or computer on the same Wi-Fi:</string>
 <string name="self_setup_waiting">Waiting for your phone</string>
 <string name="self_setup_step_connect">Connecting to the TV…</string>
 <string name="self_setup_step_tunnel">On the TV, press Down, then OK to allow the connection request.</string>
@@ -190,9 +189,6 @@
 <string name="setup_compile_body">This should only take a minute.</string>
 <string name="setup_compile_why">Why Am I Seeing This?</string>
 <string name="setup_compile_why_body">After a new installation or update, apps that are not installed through the Google Play Store need an “optimization” step. Nuvio Launcher postpones this step until the first time you put your streaming device into standby mode, so that you can jump right in after installing.\n\nOptimization lets the app run more efficiently and gives you a smoother, more reliable experience. This only happens once after every update.</string>
-<string name="preflight_button">Pre-Flight Checklist</string>
-<string name="preflight_button_hint">Checks the two Android settings the setup needs, and shows you how to turn them on.</string>
-<string name="preflight_title">Pre-Flight Checklist</string>
 <string name="preflight_item_dev">Developer Options</string>
 <string name="preflight_place_fire">Settings → My Fire TV</string>
 <string name="preflight_place_google">Settings → System</string>
@@ -213,8 +209,6 @@
 <string name="preflight_is_off">%1$s is not enabled yet</string>
 <string name="preflight_item_pairing">Phone Pairing</string>
 <string name="preflight_pairing_body">Go to %1$s → Developer options → Wireless debugging and choose Pair device with pairing code. Leave the code on the screen and type it into your phone.</string>
-<string name="self_setup_help_failed">Open the Pre-Flight Checklist to see whether everything is still on, then press Try Again on your phone. Its page lists more to try.</string>
-<string name="self_setup_help_phone">Can\'t open the page on your phone? Put it on the same Wi-Fi as this TV, not a guest network, and turn off mobile data and any VPN.</string>
 <string name="setup_sync_title">Setup Sync</string>
 <string name="setup_sync_body">Your Nuvio account brings your launcher, Live TV, Music and nuTube setup to this TV, and keeps every TV you sign in on the same.</string>
 <string name="setup_sync_working">Bringing Your Setup to This TV…</string>
@@ -229,9 +223,18 @@
 <string name="preflight_ready_body">Scan the code with your phone and it does the rest.</string>
 <string name="preflight_ready_body_paired">Your phone is finishing the setup.</string>
 <string name="preflight_ready_body_fire">Scan the code with your phone. When the TV shows a connection request and then Allow debugging, press Down, then OK on each.</string>
-<string name="setup_phone_first_heading">Set Up with Your Phone</string>
-<string name="setup_phone_first_body">Scan the code. Your phone signs you in to Nuvio first, then walks you through the rest while the TV does the work.</string>
-<string name="setup_phone_first_tv_instead">Set Up on This TV Instead</string>
+<string name="setup_slogan_first" translatable="false">Everything Nuvio.</string>
+<string name="setup_slogan_second" translatable="false">Right at Home.</string>
+<string name="setup_scan_heading">Scan to Get Started</string>
+<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Launcher your device\'s home screen.</string>
+<string name="setup_failed_retry">Press Try Again on your phone, or choose ? for help.</string>
+<string name="setup_phone_late">Phone not connecting? Choose ? for help.</string>
+<string name="setup_help_title">Need Help?</string>
+<string name="setup_help_open">Can\'t scan? On the same Wi-Fi, open</string>
+<string name="setup_help_stuck">When setup gets stuck</string>
+<string name="setup_no_phone">Set Up Without a Phone</string>
+<string name="setup_help_remote">Just use your remote</string>
+<string name="setup_check_tv">Check TV Settings</string>
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
 <string name="setup_home_body">Android will ask you to choose a Home app. Pick Nuvio TV Launcher, then Set as default.</string>

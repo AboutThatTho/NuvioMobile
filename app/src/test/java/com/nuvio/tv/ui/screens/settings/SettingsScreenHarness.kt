@@ -1,13 +1,20 @@
 package com.nuvio.tv.ui.screens.settings
 
 import android.app.Application
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.mediaextras.LocalMediaAccess
+import com.nuvio.tv.mediaextras.MediaAccess
+import com.nuvio.tv.mediaextras.MusicSession
+import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.core.torrent.TorrentCacheState
 import com.nuvio.tv.core.torrent.TorrentSettingsData
 import com.nuvio.tv.core.torrent.TorrentState
@@ -105,8 +112,14 @@ internal class SettingsScreenHarness(
 
     @Composable
     fun Content() {
+        val context = LocalContext.current
+        val access = remember { MediaAccess(1, MusicSession(context, 1), openVideos = {}) }
         NuvioTheme(appTheme = AppTheme.OCEAN, settingsUiStyle = style, launcherSkin = skin) {
-            CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { SettingsScreen(showBuiltInHeader = true) }
+            CompositionLocalProvider(
+                LocalViewModelStoreOwner provides owner,
+                LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec, // As MainActivity does
+                LocalMediaAccess provides access,
+            ) { SettingsScreen(showBuiltInHeader = true) }
         }
     }
 }

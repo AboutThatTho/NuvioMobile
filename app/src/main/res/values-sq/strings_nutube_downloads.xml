@@ -10,7 +10,6 @@
     <string name="nutube_dl_save_videos_to">Ruaji videot e YouTube te</string>
     <string name="nutube_dl_save_videos_hint">Ku shkojnë shkarkimet e NuTube. Nëse nuk zgjedh dosje të veçantë, shkojnë me shkarkimet e tjera.</string>
     <string name="nutube_dl_same_as_downloads">Njësoj si shkarkimet e tjera</string>
-    <string name="nutube_dl_same_as_downloads_in">Njësoj si shkarkimet e tjera (%1$s)</string>
     <string name="nutube_dl_own_folder">Dosje e veçantë</string>
     <string name="nutube_dl_videos">Videot</string>
     <string name="nutube_dl_none_saved">Ende nuk është shkarkuar asnjë video. Përdor “Shkarko” në luajtësin e NuTube.</string>

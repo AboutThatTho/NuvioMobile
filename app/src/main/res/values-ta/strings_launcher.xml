@@ -106,7 +106,6 @@
     <string name="wizard_status_notifications">"அறிவிப்புகள்"</string>
     <string name="profile_tv_inputs_label">"டிவி உள்ளீடுகள்"</string>
     <string name="profile_tv_inputs_unavailable">"இந்தச் சாதனத்தில் டிவி உள்ளீடுகள் இல்லை"</string>
-    <string name="self_setup_no_camera">"ஸ்கேன் செய்ய முடியவில்லையா? அதே Wi-Fi-இல் உள்ள மொபைல் அல்லது கணினியின் உலாவியில் இதை உள்ளிடவும்:"</string>
     <string name="self_setup_waiting">"உங்கள் மொபைலுக்காகக் காத்திருக்கிறது"</string>
     <string name="self_setup_step_connect">"டிவியுடன் இணைக்கிறது…"</string>
     <string name="self_setup_step_tunnel">"இணைப்புக் கோரிக்கையை அனுமதிக்க, டிவியில் கீழ், பிறகு OK அழுத்தவும்."</string>
@@ -128,9 +127,6 @@
     <string name="setup_flow_welcome_body">"சில எளிய படிகளில் முகப்பு பொத்தான் Nuvio-ஐத் திறக்கும், டிவி அறிவிப்புகளும் தெரியும். ஒவ்வொன்றும் ஒரு கணமே ஆகும்; பிறகும் அமைப்புகள் → லாஞ்சர் பகுதியில் செய்யலாம்."</string>
     <string name="setup_compile_title">"உங்களுக்காக எல்லாம் தயாராகிறது…"</string>
     <string name="setup_compile_body">"இதற்கு ஒரு நிமிடமே ஆகும்."</string>
-    <string name="preflight_button">"தொடங்கும் முன் சரிபார்ப்பு"</string>
-    <string name="preflight_title">"தொடங்கும் முன் சரிபார்ப்பு"</string>
-    <string name="preflight_button_hint">"இது முதல் முறையா? தொடங்கும் முன் Android-இன் சில டெவலப்பர் அமைப்புகளை இயக்க வேண்டும்."</string>
     <string name="preflight_item_dev">"டெவலப்பர் விருப்பங்கள்"</string>
     <string name="preflight_place_fire">"அமைப்புகள் → எனது Fire TV"</string>
     <string name="preflight_place_google">"அமைப்புகள் → சிஸ்டம்"</string>
@@ -149,9 +145,6 @@
     <string name="preflight_ready_title">"தொடங்கத் தயார்"</string>
     <string name="preflight_ready_body">"மொபைலால் குறியீட்டை ஸ்கேன் செய்யவும், மீதியை அதுவே செய்யும்."</string>
     <string name="preflight_ready_body_fire">"மொபைலால் குறியீட்டை ஸ்கேன் செய்யவும். டிவியில் இணைப்புக் கோரிக்கையும் பிறகு பிழைதிருத்த அனுமதியும் வரும்போது ஒவ்வொன்றிலும் கீழ், பிறகு OK அழுத்தவும்."</string>
-    <string name="setup_phone_first_heading">"மொபைலால் அமை"</string>
-    <string name="setup_phone_first_body">"குறியீட்டை ஸ்கேன் செய்யவும். மொபைல் முதலில் உங்களை Nuvio-இல் உள்நுழைக்கும், பிறகு மீதியை வழிநடத்தும்; வேலையை டிவி செய்யும்."</string>
-    <string name="setup_phone_first_tv_instead">"இந்த டிவியிலேயே அமை"</string>
     <string name="setup_flow_welcome_heading">"அமைக்கலாம்"</string>
     <string name="setup_home_body">"முகப்பு ஆப்பைத் தேர்வுசெய்யுமாறு Android கேட்கும். Nuvio TV Launcher-ஐத் தேர்ந்து, \"இயல்பாக அமை\" என்பதை அழுத்தவும்."</string>
     <string name="setup_home_title">"Nuvio-ஐ உங்கள் முகப்பு ஆப்பாக்கவும்"</string>
@@ -416,8 +409,6 @@
     <string name="preflight_is_off">%1$s இன்னும் இயக்கத்தில் இல்லை</string>
     <string name="preflight_item_pairing">ஃபோன் இணைத்தல்</string>
     <string name="preflight_pairing_body">%1$s → டெவலப்பர் விருப்பங்கள் → வயர்லெஸ் பிழைத்திருத்தம் சென்று \'இணைத்தல் குறியீட்டுடன் சாதனத்தை இணை\' என்பதைத் தேர்ந்தெடுக்கவும். குறியீட்டைத் திரையில் வைத்து ஃபோனில் தட்டச்சு செய்யவும்.</string>
-    <string name="self_setup_help_failed">எல்லாம் இன்னும் இயக்கத்தில் உள்ளதா எனப் பார்க்க சரிபார்ப்புப் பட்டியலைத் திறந்து, ஃபோனில் \'மீண்டும் முயல்\' அழுத்தவும். பக்கத்தில் மேலும் தீர்வுகள் உள்ளன.</string>
-    <string name="self_setup_help_phone">ஃபோனில் பக்கம் திறக்கவில்லையா? இந்த டிவியின் அதே Wi-Fi-இல் இணைக்கவும் (விருந்தினர் நெட்வொர்க் அல்ல), மொபைல் டேட்டாவையும் VPN-ஐயும் முடக்கவும்.</string>
     <string name="setup_sync_title">அமைவு ஒத்திசைவு</string>
     <string name="setup_sync_body">உங்கள் Nuvio கணக்கு லாஞ்சர், நேரலை டிவி, இசை, nuTube அமைவை இந்த டிவிக்குக் கொண்டுவந்து, நீங்கள் உள்நுழைந்த எல்லா டிவிகளையும் ஒரே போல் வைக்கும்.</string>
     <string name="setup_sync_working">உங்கள் அமைவு இந்த டிவிக்குக் கொண்டுவரப்படுகிறது…</string>

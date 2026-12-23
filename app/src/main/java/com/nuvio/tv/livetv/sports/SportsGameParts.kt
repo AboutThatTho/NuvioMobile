@@ -3,6 +3,7 @@
 package com.nuvio.tv.livetv.sports
 
 import android.content.Context
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.background
@@ -149,7 +150,7 @@ internal fun GamesStrip(
     val at = games.indexOfFirst { it.id == openId }
     LaunchedEffect(openId, games.size) { if (at > 1) runCatching { state.scrollToItem(at - 1) } }
     LazyRow(
-        modifier.fillMaxWidth().focusRestorer { openReq }.keepFocusWhileHeld(vertical = false),
+        modifier.fillMaxWidth().rowEdgeFade(state).focusRestorer { openReq }.keepFocusWhileHeld(vertical = false),
         state = state,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 3.dp)

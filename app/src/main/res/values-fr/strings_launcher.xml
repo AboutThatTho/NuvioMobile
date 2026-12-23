@@ -108,7 +108,6 @@
     <string name="wizard_status_notifications">"Notifications"</string>
     <string name="profile_tv_inputs_label">"Entrées TV"</string>
     <string name="profile_tv_inputs_unavailable">"Entrées TV indisponibles sur cet appareil"</string>
-    <string name="self_setup_no_camera">"Impossible de scanner ? Saisissez ceci dans le navigateur d\'un téléphone ou d\'un ordinateur sur le même Wi-Fi :"</string>
     <string name="self_setup_waiting">"En attente de votre téléphone"</string>
     <string name="self_setup_step_connect">"Connexion à la TV…"</string>
     <string name="self_setup_step_tunnel">"Sur la TV, appuyez sur Bas puis OK pour autoriser la demande de connexion."</string>
@@ -130,9 +129,6 @@
     <string name="setup_flow_welcome_body">"Quelques étapes rapides pour que le bouton Accueil ouvre Nuvio et que les notifications de votre TV s\'affichent. Chacune ne prend qu\'un instant et peut être faite plus tard dans Paramètres → Launcher."</string>
     <string name="setup_compile_title">"Préparation en cours…"</string>
     <string name="setup_compile_body">"Cela ne devrait prendre qu\'une minute."</string>
-    <string name="preflight_button">"Vérifications préalables"</string>
-    <string name="preflight_title">"Vérifications préalables"</string>
-    <string name="preflight_button_hint">"Première fois ? Quelques réglages développeur d\'Android doivent être activés avant de commencer."</string>
     <string name="preflight_item_dev">"Options pour les développeurs"</string>
     <string name="preflight_place_fire">"Paramètres → Ma Fire TV"</string>
     <string name="preflight_place_google">"Paramètres → Système"</string>
@@ -151,9 +147,6 @@
     <string name="preflight_ready_title">"Prêt au lancement"</string>
     <string name="preflight_ready_body">"Scannez le code avec votre téléphone, il fait le reste."</string>
     <string name="preflight_ready_body_fire">"Scannez le code avec votre téléphone. Quand la TV affiche une demande de connexion puis Autoriser le débogage, appuyez sur Bas, puis OK à chaque fois."</string>
-    <string name="setup_phone_first_heading">"Configurer avec votre téléphone"</string>
-    <string name="setup_phone_first_body">"Scannez le code. Votre téléphone vous connecte d\'abord à Nuvio, puis vous guide pendant que la TV fait le travail."</string>
-    <string name="setup_phone_first_tv_instead">"Configurer plutôt sur cette TV"</string>
     <string name="setup_flow_welcome_heading">"Allons-y"</string>
     <string name="setup_home_body">"Android vous demandera de choisir une appli d\'accueil. Choisissez Nuvio TV Launcher, puis Définir par défaut."</string>
     <string name="setup_home_title">"Faites de Nuvio votre appli d\'accueil"</string>
@@ -419,8 +412,6 @@
     <string name="preflight_is_off">%1$s n\'est pas encore activé</string>
     <string name="preflight_item_pairing">Appairage du téléphone</string>
     <string name="preflight_pairing_body">Allez dans %1$s → Options pour les développeurs → Débogage sans fil et choisissez « Associer l\'appareil avec un code d\'association ». Laissez le code à l\'écran et saisissez-le sur votre téléphone.</string>
-    <string name="self_setup_help_failed">Ouvrez la liste de vérification préalable pour voir si tout est toujours activé, puis appuyez sur Réessayer sur votre téléphone. Sa page propose d\'autres solutions.</string>
-    <string name="self_setup_help_phone">La page ne s\'ouvre pas sur votre téléphone ? Connectez-le au même Wi-Fi que cette TV (pas un réseau invité) et désactivez les données mobiles et tout VPN.</string>
     <string name="setup_sync_title">Synchronisation de la configuration</string>
     <string name="setup_sync_body">Votre compte Nuvio apporte votre configuration du lanceur, de la TV en direct, de Musique et de nuTube sur cette TV, et garde toutes vos TV connectées identiques.</string>
     <string name="setup_sync_working">Transfert de votre configuration sur cette TV…</string>

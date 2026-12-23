@@ -100,7 +100,6 @@
     <string name="wizard_status_notifications">"Varsler"</string>
     <string name="profile_tv_inputs_label">"TV-innganger"</string>
     <string name="profile_tv_inputs_unavailable">"TV-innganger er ikke tilgjengelige på denne enheten"</string>
-    <string name="self_setup_no_camera">"Kan du ikke skanne? Skriv dette i en nettleser på en telefon eller datamaskin på samme Wi-Fi:"</string>
     <string name="self_setup_waiting">"Venter på telefonen din"</string>
     <string name="self_setup_step_connect">"Kobler til TV-en…"</string>
     <string name="self_setup_step_tunnel">"Trykk Ned og deretter OK på TV-en for å tillate tilkoblingen."</string>
@@ -122,9 +121,6 @@
     <string name="setup_flow_welcome_body">"Noen raske trinn får Hjem-knappen til å åpne Nuvio og viser TV-ens varsler. Hvert trinn tar et øyeblikk, og du kan gjøre alt senere i Innstillinger → Launcher."</string>
     <string name="setup_compile_title">"Gjør alt klart for deg…"</string>
     <string name="setup_compile_body">"Dette skal bare ta et minutt."</string>
-    <string name="preflight_button">"Sjekkliste før start"</string>
-    <string name="preflight_title">"Sjekkliste før start"</string>
-    <string name="preflight_button_hint">"Er dette nytt for deg? Et par utviklerinnstillinger i Android må slås på før du begynner."</string>
     <string name="preflight_item_dev">"Utvikleralternativer"</string>
     <string name="preflight_place_fire">"Innstillinger → Min Fire TV"</string>
     <string name="preflight_place_google">"Innstillinger → System"</string>
@@ -143,9 +139,6 @@
     <string name="preflight_ready_title">"Klar for start"</string>
     <string name="preflight_ready_body">"Skann koden med telefonen, så gjør den resten."</string>
     <string name="preflight_ready_body_fire">"Skann koden med telefonen. Når TV-en viser en tilkoblingsforespørsel og deretter Tillat feilsøking, trykker du Ned og deretter OK hver gang."</string>
-    <string name="setup_phone_first_heading">"Sett opp med telefonen"</string>
-    <string name="setup_phone_first_body">"Skann koden. Telefonen logger deg først på Nuvio og leder deg så gjennom resten mens TV-en gjør jobben."</string>
-    <string name="setup_phone_first_tv_instead">"Sett opp på denne TV-en i stedet"</string>
     <string name="setup_flow_welcome_heading">"La oss sette det opp"</string>
     <string name="setup_home_body">"Android ber deg velge en startskjermapp. Velg Nuvio TV Launcher og deretter Angi som standard."</string>
     <string name="setup_home_title">"Gjør Nuvio til startskjermappen din"</string>
@@ -416,8 +409,6 @@
     <string name="preflight_is_off">%1$s er ikke på ennå</string>
     <string name="preflight_item_pairing">Paring med telefon</string>
     <string name="preflight_pairing_body">Gå til %1$s → Utvikleralternativer → Trådløs feilsøking og velg Koble til enhet med paringskode. La koden stå på skjermen og skriv den inn på telefonen.</string>
-    <string name="self_setup_help_failed">Åpne sjekklisten for å se om alt fortsatt er på, og trykk så Prøv igjen på telefonen. Siden viser flere løsninger.</string>
-    <string name="self_setup_help_phone">Får du ikke åpnet siden på telefonen? Koble den til samme wifi som denne TV-en, ikke et gjestenettverk, og slå av mobildata og VPN.</string>
     <string name="setup_sync_title">Synkronisering av oppsett</string>
     <string name="setup_sync_body">Nuvio-kontoen din henter oppsettet for launcher, direkte-TV, Musikk og nuTube til denne TV-en og holder alle TV-er du logger inn på like.</string>
     <string name="setup_sync_working">Henter oppsettet ditt til denne TV-en…</string>

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
@@ -311,6 +312,7 @@ internal fun SportsHub(
             val dayFmt = remember { SimpleDateFormat("EEE d", Locale.getDefault()) }
             LazyRow(
                 dm
+                    .rowEdgeFade(tabsState)
                     .onFocusChanged { if (!it.hasFocus) showPickedDay() }
                     .keepFocusWhileHeld(vertical = false)
                     // Coming in from above or below lands on the day you're on, not whichever tab
@@ -338,8 +340,10 @@ internal fun SportsHub(
     val sportBar: @Composable () -> Unit = {
         if (effectiveChip == CHIP_ALL && leagueView == null && allSports.isNotEmpty()) {
             Spacer(Modifier.height(SportsSpace.RowGap))
+            val chipRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().keepFocusWhileHeld(vertical = false),
+                Modifier.fillMaxWidth().rowEdgeFade(chipRow).keepFocusWhileHeld(vertical = false),
+                state = chipRow,
                 horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
                 contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
@@ -355,8 +359,10 @@ internal fun SportsHub(
         if (effectiveChip == CHIP_ALL && leagueView == null && allSport != null && leagueChoices.size > 1) {
             val picked = leaguePick?.takeIf { p -> leagueChoices.any { it.id == p } }
             Spacer(Modifier.height(SportsSpace.RowGap))
+            val chipRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().keepFocusWhileHeld(vertical = false),
+                Modifier.fillMaxWidth().rowEdgeFade(chipRow).keepFocusWhileHeld(vertical = false),
+                state = chipRow,
                 horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
                 contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
@@ -387,6 +393,7 @@ internal fun SportsHub(
             // (Only while its button is laid out: a requester with nothing behind it can't take focus.)
             LazyRow(
                 Modifier.weight(1f)
+                    .rowEdgeFade(topBarState)
                     .focusProperties {
                         enter = {
                             val shown = topBarState.layoutInfo.visibleItemsInfo.any { it.key == effectiveChip }

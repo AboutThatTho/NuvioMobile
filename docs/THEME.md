@@ -77,12 +77,12 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 
 - Every strip of tabs or filter chips uses Nuvio's tab, the look of Library's Saved / Cloud / Servers:
   `NuvioTab` (`ui/components/NuvioTabs.kt`). Selected: `FocusBackground`; the rest: `BackgroundCard`; text
-  `TextPrimary`; the TV button's own focus (it lifts 10% and turns white). No accent fills, rings or underlines.
+  `TextPrimary`; the TV button's own focus (it lifts and turns white). No accent fills, rings or underlines.
 - An icon, logo or count goes in `leading` / `trailing`; an icon-only filter uses `NuvioTabSurface`. A strip whose
   focus the page moves itself (drawn, not focusable) uses `NuvioTabLook`.
 - A scrolling strip keeps `NUVIO_TAB_LIFT_ROOM` in its content padding and is at least the tab's lifted height, so a
-  focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`. A strip of long names (nuTube's search
-  suggestions, its Pinned line) passes `lift = false`: 10% of a long name covers the tab beside it.
+  focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`, never less than `sm`. nuTube's search
+  suggestions and its Pinned line pass `lift = false`: their tabs keep their size.
 - **Second rows of tabs** (Calendar's Upcoming / Recently aired and All / Shows / Movies, Sports' days, Music search's
   All / Songs / Videos, nuTube's Pinned line and search filters, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
   `NuvioSubTab`, or `MuiSubTab` on the redesigned pages. No underlines.
@@ -97,6 +97,24 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Upstream's own tab strips (Settings top bar, season tabs, profile editor) are theirs: leave them as they are.
 - Music's pages are laid out a little smaller than the app; its tabs, buttons and cards come from `MusicControls.kt`
   (`music-tv/`), which draws Nuvio's pieces at Nuvio's own size.
+
+### Nothing cut off or covered (checked)
+
+A highlighted button grows. Whatever scrolls cuts off what passes its edges, and what grows too far covers its neighbour. This is the bug that keeps coming back; both checks below must pass for every UI change.
+
+- **Leave the room inside what scrolls, at both ends:** `Modifier.horizontalScroll(state).padding(horizontal = NUVIO_TAB_LIFT_ROOM)`,
+  or a `LazyRow`'s `contentPadding`. Padding before the scroll, or only at the start, doesn't help. The same goes for
+  the top and bottom of a list whose rows grow. To keep the first button in line with the page, take the room off the page's own margin.
+- **A row longer than the screen** also scrolls its buttons well inside its edges, not just up to them:
+  `CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec)`.
+- **Buttons side by side:** the lift is `nuvioLift(width)`: 10%, but at most 5 dp a side, so a long name can't reach the
+  button beside it. `NuvioTab`, `MusicButton` and `MuiPill` do this themselves; a hand-made one uses it too, never a plain 1.1. Leave at
+  least `NuvioTheme.spacing.sm` between them (`Arrangement.spacedBy`), also when the ones at rest have no background.
+- **`python scripts/check_clipping.py`** (CI runs it) finds rows that scroll sideways without that room. If nothing in the row grows,
+  say so: `// clip-check: ok: <why>`.
+- **`compose.assertNothingCutOff { settle() }`** (`app/src/test/.../ui/testing/NothingCutOff.kt`) draws the page, highlights every button in turn and
+  fails if one is cut off on any side, covers another or lies over text. Every new or changed page, menu, dialog and settings
+  section gets a test that calls it; `DiscoverPagesTest` is the one to copy. Give it the longest names and enough items to fill the rows.
 
 ## 5. Text and phones
 

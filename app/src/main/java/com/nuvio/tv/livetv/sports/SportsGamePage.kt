@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import com.nuvio.tv.R
@@ -441,6 +442,7 @@ internal fun GamePage(
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     Row(
+                        // clip-check: ok: its buttons keep their size when highlighted
                         Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -561,8 +563,10 @@ internal fun GamePage(
     }
     // Remind me, record, follow the teams, fix the channel: one line under the game.
     val actions: @Composable () -> Unit = {
+        val actionRow = rememberLazyListState()
         LazyRow(
-            Modifier.fillMaxWidth().keepFocusWhileHeld(vertical = false),
+            Modifier.fillMaxWidth().rowEdgeFade(actionRow).keepFocusWhileHeld(vertical = false),
+            state = actionRow,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
         ) {
@@ -720,8 +724,10 @@ internal fun GamePage(
         // Overview on its own (no stats, line-ups…): nothing to switch between, so no tab.
         if (tabs.isEmpty()) return@tabRow
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            val tabList = rememberLazyListState()
             LazyRow(
-                Modifier.weight(1f).keepFocusWhileHeld(vertical = false),
+                Modifier.weight(1f).rowEdgeFade(tabList).keepFocusWhileHeld(vertical = false),
+                state = tabList,
                 horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
             ) {

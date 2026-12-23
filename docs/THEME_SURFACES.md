@@ -91,7 +91,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 302 in 176 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 177 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -283,6 +283,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/setup/`
   - `PreflightChecklist.kt`
   - `SetupComputerSteps.kt`
+  - `SetupHelpDialog.kt`
 - `youtube/`
   - `NuTubeSheet.kt`
   - `NuTubeStillWatching.kt`
@@ -679,11 +680,11 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 44 in 25 files.
+Other values of the theme (`NuvioTheme.skin`). 45 in 25 files.
 
 - `./`
   - `MainActivity.kt`
-  - `MainSidebarLegacy.kt` ×5
+  - `MainSidebarLegacy.kt` ×6
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt` ×2
 - `livetv/mui/`

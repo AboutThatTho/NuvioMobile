@@ -19,6 +19,7 @@ import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
+import com.nuvio.tv.ui.testing.assertNothingCutOff
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -135,5 +136,33 @@ class SettingsScreenTest {
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
         compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+    }
+
+    /** Highlights everything on the page. The rail is left out: resting on a section there opens its page. */
+    private fun nothingCutOff() {
+        val sections = setOf(
+            "Search Settings", "Account & Profiles", "Watch Party", "Appearance", "Layout", "Sidebar", "Launcher", "Content & Addons",
+            "Integrations", "Playback", "Discover", "Live TV", "Sports", "nuTube", "Music", "On Demand", "Calendar",
+            "Remotes & Buttons", "VPN", "Advanced", "About", "Debug"
+        )
+        compose.assertNothingCutOff(skip = { it in sections }) {
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.waitForIdle()
+        }
+    }
+
+    @Test fun `nothing on Appearance is cut off`() {
+        open(SettingsCategory.APPEARANCE)
+        nothingCutOff()
+    }
+
+    @Test fun `nothing on Integrations is cut off`() {
+        open(SettingsCategory.INTEGRATION)
+        nothingCutOff()
+    }
+
+    @Test fun `nothing in Downloads is cut off`() {
+        open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
+        nothingCutOff()
     }
 }

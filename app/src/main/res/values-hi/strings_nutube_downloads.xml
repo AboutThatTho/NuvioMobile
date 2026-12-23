@@ -10,7 +10,6 @@
     <string name="nutube_dl_save_videos_to">YouTube वीडियो इसमें सहेजें</string>
     <string name="nutube_dl_save_videos_hint">NuTube के डाउनलोड कहाँ जाते हैं। अलग फ़ोल्डर न चुनने पर वे अन्य डाउनलोड के साथ रहते हैं।</string>
     <string name="nutube_dl_same_as_downloads">अन्य डाउनलोड जैसा</string>
-    <string name="nutube_dl_same_as_downloads_in">अन्य डाउनलोड जैसा (%1$s)</string>
     <string name="nutube_dl_own_folder">अपना अलग फ़ोल्डर</string>
     <string name="nutube_dl_videos">वीडियो</string>
     <string name="nutube_dl_none_saved">अभी कोई वीडियो डाउनलोड नहीं हुआ। NuTube प्लेयर में \'डाउनलोड करें\' इस्तेमाल करें।</string>

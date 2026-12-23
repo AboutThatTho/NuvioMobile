@@ -673,7 +673,7 @@ internal fun SettingsGroupCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .skinCard(settingsGroupShape(), NuvioTheme.colors.BackgroundCard.copy(alpha = 0.55f))
+                    .skinCard(settingsGroupShape(), NuvioTheme.colors.BackgroundCard.let { it.copy(alpha = it.alpha * 0.55f) })
                     .padding(NuvioTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {

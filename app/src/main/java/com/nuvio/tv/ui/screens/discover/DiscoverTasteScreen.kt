@@ -138,9 +138,17 @@ internal fun DiscoverTastePage(
         answered = false
     }
     Column(modifier.mobilePageScroll(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        DiscoverTasteHead(state, edge)
+        val first = if (state.profile.settings.ratingsEnabled) TASTE_THUMBS_KEY else TASTE_FRESH_KEY
+        val tidy: @Composable () -> Unit = {
+            if (state.thumbs > 0) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                val back = Modifier.focusProperties { start = entry(TASTE_ROW_KEY + DISCOVER_ROW_ACTORS) }
+                if (first == TASTE_THUMBS_KEY) NuvioTab(stringResource(R.string.discover_taste_thumbs, state.thumbs), false, onThumbs, back.then(focus(TASTE_THUMBS_KEY)), lift = false)
+                NuvioTab(stringResource(R.string.discover_taste_start_fresh), false, onStartFresh, (if (first == TASTE_FRESH_KEY) back else Modifier).then(focus(TASTE_FRESH_KEY)), lift = false)
+            }
+        }
+        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.none else NuvioTheme.spacing.sm)) { if (!phone) tidy() }
         val row = shownRow(state, viewModel.rowShown.collectAsState().value)
-        DiscoverShapingTabs(state, row, viewModel::showRow, focus, onThumbs, onStartFresh)
+        DiscoverShapingTabs(row, viewModel::showRow, focus, phone, after = entry(first).takeIf { state.thumbs > 0 }, tidy)
         // The pictures take the height that is left, whatever the size of the text around them.
         BoxWithConstraints(if (phone) Modifier.height(PHONE_ROW) else Modifier.weight(1f)) {
             // Straight down from the first picture lies the bar: the title to rate comes first.
@@ -175,6 +183,8 @@ internal fun DiscoverTastePage(
 internal const val TASTE_STATS_KEY = "taste_stats"
 private const val TASTE_LEARN_KEY = "taste_learn"
 private const val TASTE_ROW_KEY = "taste_row_"
+private const val TASTE_THUMBS_KEY = "taste_thumbs"
+private const val TASTE_FRESH_KEY = "taste_fresh"
 
 private fun shownRow(state: DiscoverTasteState, chosen: TasteRowChoice?): String =
     when (val row = chosen?.takeIf { it.profileId == state.profile.profileId }?.row ?: state.profile.settings.tasteRow) {
@@ -183,7 +193,7 @@ private fun shownRow(state: DiscoverTasteState, chosen: TasteRowChoice?): String
     }
 
 @Composable
-private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier) {
+private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atEnd: @Composable () -> Unit) {
     val working = state.working
     val few = state.titlesUsed < DISCOVER_TASTE_MIN_TITLES
     val line = when {
@@ -192,10 +202,13 @@ private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier) {
         else -> tasteSentence(state)
     }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {
-        Text(
-            stringResource(if (few && !working) R.string.discover_taste_new else R.string.discover_your_taste),
-            style = MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(if (few && !working) R.string.discover_taste_new else R.string.discover_your_taste),
+                style = MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
+            )
+            atEnd()
+        }
         Text(line, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (working) DiscoverTrack(state.done.toFloat() / state.total.coerceAtLeast(1), Modifier.fillMaxWidth(.4f))
     }
@@ -226,42 +239,49 @@ private fun tasteSentence(state: DiscoverTasteState): String {
     return if (mostly.isBlank() || lately.isBlank()) mostly + lately else stringResource(R.string.discover_taste_sentences, mostly, lately)
 }
 
+/** What the row under it shows: the heading and its three choices on one line, or one above the other on a phone, with [tidy] behind them. */
 @Composable
 private fun DiscoverShapingTabs(
-    state: DiscoverTasteState,
     row: String,
     onRow: (String) -> Unit,
     focus: (String) -> Modifier,
-    onThumbs: () -> Unit,
-    onStartFresh: () -> Unit
+    phone: Boolean,
+    after: FocusRequester?,
+    tidy: @Composable () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    val gap = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+    val heading: @Composable () -> Unit = {
         Text(
             stringResource(R.string.discover_taste_shaping_short), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
-            color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = DiscoverFocusRoom)
+            color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis
         )
-        Row(
-            Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = DiscoverFocusRoom),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Long names scroll here before they push the two at the end out.
-            val names = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Modifier else Modifier.weight(1f).horizontalScroll(rememberScrollState())
-            Row(names, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                listOf(
-                    DISCOVER_ROW_TITLES to R.string.discover_taste_titles,
-                    DISCOVER_ROW_DIRECTORS to R.string.discover_taste_directors,
-                    DISCOVER_ROW_ACTORS to R.string.discover_taste_actors
-                ).forEach { (key, label) ->
-                    val show = { if (row != key) onRow(key) }
-                    NuvioTab(stringResource(label), row == key, show, focus(TASTE_ROW_KEY + key).onFocusChanged { if (it.isFocused) show() }, lift = false)
-                }
-            }
-            if (state.thumbs > 0) {
-                if (state.profile.settings.ratingsEnabled) NuvioTab(stringResource(R.string.discover_taste_thumbs, state.thumbs), false, onThumbs, focus("taste_thumbs"), lift = false)
-                NuvioTab(stringResource(R.string.discover_taste_start_fresh), false, onStartFresh, focus("taste_fresh"), lift = false)
-            }
+    }
+    val tabs: @Composable () -> Unit = {
+        listOf(
+            DISCOVER_ROW_TITLES to R.string.discover_taste_titles,
+            DISCOVER_ROW_DIRECTORS to R.string.discover_taste_directors,
+            DISCOVER_ROW_ACTORS to R.string.discover_taste_actors
+        ).forEach { (key, label) ->
+            val show = { if (row != key) onRow(key) }
+            val onwards = if (key == DISCOVER_ROW_ACTORS && after != null) Modifier.focusProperties { end = after } else Modifier
+            NuvioTab(stringResource(label), row == key, show, onwards.then(focus(TASTE_ROW_KEY + key)).onFocusChanged { if (it.isFocused) show() }, lift = false)
         }
+    }
+    if (phone) Column(verticalArrangement = gap) {
+        Box(Modifier.padding(horizontal = DiscoverFocusRoom).padding(top = NuvioTheme.spacing.md)) { heading() }
+        Row(Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = DiscoverFocusRoom), horizontalArrangement = gap) {
+            tabs()
+            tidy()
+        }
+    } else Row(
+        Modifier.fillMaxWidth().padding(horizontal = DiscoverFocusRoom).padding(top = NuvioTheme.spacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        heading()
+        // Long names scroll here before they run off the page.
+        // clip-check: ok: its tabs keep their size when highlighted (lift = false)
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = gap) { tabs() }
     }
 }
 

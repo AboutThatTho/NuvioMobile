@@ -106,7 +106,6 @@
     <string name="wizard_status_notifications">"Upozornenia"</string>
     <string name="profile_tv_inputs_label">"TV vstupy"</string>
     <string name="profile_tv_inputs_unavailable">"TV vstupy nie sú v tomto zariadení dostupné"</string>
-    <string name="self_setup_no_camera">"Nedá sa skenovať? Napíšte toto do prehliadača v telefóne alebo počítači na rovnakej Wi-Fi:"</string>
     <string name="self_setup_waiting">"Čaká sa na váš telefón"</string>
     <string name="self_setup_step_connect">"Pripája sa k televízoru…"</string>
     <string name="self_setup_step_tunnel">"Na televízore stlačte Dole a potom OK, čím povolíte pripojenie."</string>
@@ -128,9 +127,6 @@
     <string name="setup_flow_welcome_body">"Pár rýchlych krokov a tlačidlo Home otvorí Nuvio a zobrazia sa upozornenia televízora. Každý trvá chvíľu a všetko sa dá urobiť neskôr v Nastavenia → Spúšťač."</string>
     <string name="setup_compile_title">"Všetko pre vás pripravujeme…"</string>
     <string name="setup_compile_body">"Bude to trvať asi minútu."</string>
-    <string name="preflight_button">"Kontrola pred štartom"</string>
-    <string name="preflight_title">"Kontrola pred štartom"</string>
-    <string name="preflight_button_hint">"Robíte to prvýkrát? Pred začiatkom treba zapnúť pár vývojárskych nastavení Androidu."</string>
     <string name="preflight_item_dev">"Možnosti pre vývojárov"</string>
     <string name="preflight_place_fire">"Nastavenia → Môj Fire TV"</string>
     <string name="preflight_place_google">"Nastavenia → Systém"</string>
@@ -149,9 +145,6 @@
     <string name="preflight_ready_title">"Pripravené na štart"</string>
     <string name="preflight_ready_body">"Naskenujte kód telefónom a ten urobí zvyšok."</string>
     <string name="preflight_ready_body_fire">"Naskenujte kód telefónom. Keď televízor zobrazí žiadosť o pripojenie a potom povolenie ladenia, pri každej stlačte Dole a potom OK."</string>
-    <string name="setup_phone_first_heading">"Nastaviť telefónom"</string>
-    <string name="setup_phone_first_body">"Naskenujte kód. Telefón vás najprv prihlási do Nuvia a potom vás prevedie zvyškom, kým televízor pracuje."</string>
-    <string name="setup_phone_first_tv_instead">"Radšej nastaviť na tomto televízore"</string>
     <string name="setup_flow_welcome_heading">"Poďme to nastaviť"</string>
     <string name="setup_home_body">"Android vás požiada o výber domovskej aplikácie. Vyberte Nuvio TV Launcher a potom Nastaviť ako predvolené."</string>
     <string name="setup_home_title">"Nastavte Nuvio ako domovskú aplikáciu"</string>
@@ -422,8 +415,6 @@
     <string name="preflight_is_off">%1$s ešte nie je zapnuté</string>
     <string name="preflight_item_pairing">Párovanie telefónu</string>
     <string name="preflight_pairing_body">Prejdite do %1$s → Možnosti pre vývojárov → Bezdrôtové ladenie a zvoľte Spárovať zariadenie pomocou párovacieho kódu. Nechajte kód na obrazovke a zadajte ho do telefónu.</string>
-    <string name="self_setup_help_failed">Otvorte kontrolný zoznam, či je všetko stále zapnuté, a potom v telefóne ťuknite na Skúsiť znova. Stránka ponúka ďalšie tipy.</string>
-    <string name="self_setup_help_phone">Stránka sa v telefóne neotvorí? Pripojte ho k rovnakej Wi-Fi ako tento televízor (nie k sieti pre hostí) a vypnite mobilné dáta aj VPN.</string>
     <string name="setup_sync_title">Synchronizácia nastavenia</string>
     <string name="setup_sync_body">Váš účet Nuvio prenesie nastavenie launchera, živej TV, Hudby a nuTube na tento televízor a udržiava všetky prihlásené televízory rovnaké.</string>
     <string name="setup_sync_working">Prenášame vaše nastavenie na tento televízor…</string>

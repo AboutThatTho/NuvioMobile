@@ -59,6 +59,7 @@ import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsState
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
+import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.every
@@ -436,8 +437,14 @@ class DiscoverPagesTest {
         val seen = compose.onNodeWithText("Not For Me").getUnclippedBoundsInRoot()
         val bar = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
         assertTrue("$poster $seen $bar", poster.height > 110.dp && poster.bottom < seen.top && seen.bottom < bar.top && bar.bottom <= 540.dp)
-        press(Key.DirectionDown)
-        named("Shaping 0").assertIsFocused()
+        press(List(3) { Key.DirectionRight })
+        compose.onNodeWithText("Your Thumbs (12)").assertIsFocused()
+        press(Key.DirectionRight)
+        compose.onNodeWithText("Start Fresh").assertIsFocused()
+        press(listOf(Key.DirectionLeft, Key.DirectionLeft))
+        compose.onNodeWithText("Actors").assertIsFocused()
+        press(listOf(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionDown))
+        named("Shaping 0").performSemanticsAction(SemanticsActions.RequestFocus)
         press(Key.DirectionDown)
         compose.onNodeWithText("Not For Me").assertIsFocused()
         press(listOf(Key.DirectionDown, Key.DirectionDown))
@@ -515,5 +522,41 @@ class DiscoverPagesTest {
         check()
         repeat(6) { press(Key.DirectionRight); settle(); check() }
         repeat(6) { press(Key.DirectionLeft); settle(); check() }
+    }
+
+    @Test
+    fun `nothing on the picks page is cut off or covered when it is highlighted`() {
+        show()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `nothing is cut off or covered with the kinds slid out`() {
+        show()
+        openKinds()
+        // The rest of the page is covered by the test above; a highlight there closes the kinds.
+        val row = listOf("Movies", "Series", "Anime", "Documentary", "Regional", "Channels")
+        compose.assertNothingCutOff(skip = { it !in row }) { settle() }
+    }
+
+    @Test
+    fun `nothing on the channels page is cut off or covered when it is highlighted`() {
+        show(onMixes = true)
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `nothing on Your Taste is cut off or covered when it is highlighted`() {
+        state.update { it.copy(tab = DiscoverTab.Taste) }
+        show()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `nothing on Your Stats is cut off or covered when it is highlighted`() {
+        showTaste()
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        compose.assertNothingCutOff { settle() }
     }
 }

@@ -12,7 +12,8 @@ One plain line per change, added in the commit that makes it. This is the source
 - Settings: Integrations & Tracking is now Integrations, with Tracking (it was called Accounts) at the top.
 - Settings: Downloads is now a section inside Playback that opens to show its options.
 - Settings: download settings have tidier names, such as Where Downloads Save and Song Quality.
-- Your Taste: a cleaner page that opens on what shapes your picks, with bigger posters and a title to rate always in view.
+- Settings: Glass panels in the Minimal and Top Bar styles are no longer washed out, so their text is readable.
+- Your Taste: a cleaner, roomier page that opens on what shapes your picks, with a title to rate always in view.
 - Your Stats: a new page one press below Your Taste, with your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Your Stats: leave a genre out of your picks, or let it back in, right from the genre list.
 - nuTube player: Previous and Next only show when you're playing from a playlist.
@@ -29,3 +30,14 @@ One plain line per change, added in the commit that makes it. This is the source
 - Live TV guide: with channel names hidden, the channel column is much narrower. Stars and catch-up marks only take room when a channel in the list has one, and the quality tag sits under the channel number.
 - Live TV guide: Hold Left for Groups works again. A tap of Left opens the side menu, holding it opens the groups.
 - Live TV guide: the red clock no longer covers the time next to it.
+- Glass and Material themes: more breathing room between the floating side menu and the page.
+- Home: posters scrolling off the side of a row fade out instead of being cut off, in every Home layout, including the apps, Live TV and sports rows.
+- Sports: games, leagues, highlights and tabs fade out at the edges of their rows instead of being cut off.
+- Music: covers fade out at the edges of their rows, and lists fade out under the top bar.
+- First setup screen: a cleaner look with just the QR code and two buttons under it, in the style of our promo art with "Everything Nuvio. Right at Home."
+- First setup screen: the pre-flight checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV now shows you where to turn it on.
+- First setup screen: a ? button opens a colorful help window for when your phone won't scan, setup gets stuck, or you don't have a phone.
+- Discover: the Channels button at the top is no longer cut off on the right when it's highlighted.
+- Buttons and tabs with long names, like Create Your Own Channel, no longer cover the button beside them when highlighted.
+- Discover: the buttons in the All / Movies / Series row and on a channel's page have space between them.
+- Cast names on the pause screen, a list's privacy choices and the auto-play presets are no longer cut off at the ends of their row.

@@ -17,10 +17,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.listTopFade
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
@@ -40,6 +42,7 @@ internal fun MusicDiscoverScreen(
     onOpenArtist: (MusicRelatedArtist) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val listState = rememberLazyListState()
     when {
         loading && curation.isEmpty -> MusicLoading(modifier.fillMaxSize())
         curation.isEmpty -> MusicEmptyState(
@@ -48,7 +51,8 @@ internal fun MusicDiscoverScreen(
             modifier = modifier
         )
         else -> LazyColumn(
-            modifier = modifier.fillMaxSize(),
+            state = listState,
+            modifier = modifier.fillMaxSize().listTopFade(listState),
             contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {

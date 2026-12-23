@@ -103,7 +103,6 @@
     <string name="wizard_status_notifications">"Obavještenja"</string>
     <string name="profile_tv_inputs_label">"TV ulazi"</string>
     <string name="profile_tv_inputs_unavailable">"TV ulazi nisu dostupni na ovom uređaju"</string>
-    <string name="self_setup_no_camera">"Ne možeš skenirati? Upiši ovo u preglednik na bilo kojem telefonu ili računaru na istom Wi-Fi-ju:"</string>
     <string name="self_setup_waiting">"Čekamo tvoj telefon"</string>
     <string name="self_setup_step_connect">"Povezivanje s TV-om…"</string>
     <string name="self_setup_step_tunnel">"Na TV-u pritisni dolje, pa OK da dozvoliš zahtjev za povezivanje."</string>
@@ -125,9 +124,6 @@
     <string name="setup_flow_welcome_body">"Uz nekoliko brzih koraka tipka Početna otvara Nuvio i vidiš obavještenja TV-a. Svaki traje trenutak, a sve možeš uraditi i kasnije u Postavke → Launcher."</string>
     <string name="setup_compile_title">"Pripremamo sve za tebe…"</string>
     <string name="setup_compile_body">"Ovo bi trebalo trajati samo minutu."</string>
-    <string name="preflight_button">"Provjera prije polijetanja"</string>
-    <string name="preflight_title">"Provjera prije polijetanja"</string>
-    <string name="preflight_button_hint">"Prvi put? Prije početka treba uključiti nekoliko Androidovih postavki za programere."</string>
     <string name="preflight_item_dev">"Opcije za programere"</string>
     <string name="preflight_place_fire">"Postavke → Moj Fire TV"</string>
     <string name="preflight_place_google">"Postavke → Sistem"</string>
@@ -146,9 +142,6 @@
     <string name="preflight_ready_title">"Spremno za polijetanje"</string>
     <string name="preflight_ready_body">"Skeniraj kod telefonom i on će uraditi ostalo."</string>
     <string name="preflight_ready_body_fire">"Skeniraj kod telefonom. Kad TV prikaže zahtjev za povezivanje, pa dozvolu za otklanjanje grešaka, svaki put pritisni dolje, pa OK."</string>
-    <string name="setup_phone_first_heading">"Podesi telefonom"</string>
-    <string name="setup_phone_first_body">"Skeniraj kod. Telefon te prvo prijavi u Nuvio, pa te vodi kroz ostalo dok TV obavlja posao."</string>
-    <string name="setup_phone_first_tv_instead">"Podesi ipak na ovom TV-u"</string>
     <string name="setup_flow_welcome_heading">"Hajde da podesimo"</string>
     <string name="setup_home_body">"Android će tražiti da odabereš aplikaciju za početni ekran. Odaberi Nuvio TV Launcher, pa Postavi kao zadano."</string>
     <string name="setup_home_title">"Neka Nuvio bude aplikacija za početni ekran"</string>
@@ -419,8 +412,6 @@
     <string name="preflight_is_off">%1$s još nije uključeno</string>
     <string name="preflight_item_pairing">Uparivanje telefona</string>
     <string name="preflight_pairing_body">Idi na %1$s → Opcije za razvojne programere → Bežično otklanjanje grešaka i odaberi Upari uređaj kodom za uparivanje. Ostavi kod na ekranu i upiši ga na telefonu.</string>
-    <string name="self_setup_help_failed">Otvori listu za provjeru da vidiš je li sve još uključeno, pa na telefonu pritisni Pokušaj ponovo. Stranica nudi još rješenja.</string>
-    <string name="self_setup_help_phone">Stranica se ne otvara na telefonu? Spoji ga na isti Wi-Fi kao ovaj TV, ne na mrežu za goste, i isključi mobilne podatke i VPN.</string>
     <string name="setup_sync_title">Sinkronizacija postavki</string>
     <string name="setup_sync_body">Tvoj Nuvio račun donosi postavke pokretača, TV-a uživo, Muzike i nuTubea na ovaj TV i drži sve TV-e na kojima se prijaviš jednakima.</string>
     <string name="setup_sync_working">Prenošenje tvojih postavki na ovaj TV…</string>

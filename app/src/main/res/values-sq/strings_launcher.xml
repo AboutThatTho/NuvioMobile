@@ -104,7 +104,6 @@
     <string name="wizard_status_notifications">"Njoftimet"</string>
     <string name="profile_tv_inputs_label">"Hyrjet e TV"</string>
     <string name="profile_tv_inputs_unavailable">"Hyrjet e TV nuk disponohen në këtë pajisje"</string>
-    <string name="self_setup_no_camera">"Nuk skanon dot? Shkruaje këtë në shfletuesin e një telefoni ose kompjuteri në të njëjtin Wi-Fi:"</string>
     <string name="self_setup_waiting">"Në pritje të telefonit tënd"</string>
     <string name="self_setup_step_connect">"Po lidhet me televizorin…"</string>
     <string name="self_setup_step_tunnel">"Në televizor, shtyp Poshtë, pastaj OK për të lejuar kërkesën e lidhjes."</string>
@@ -126,9 +125,6 @@
     <string name="setup_flow_welcome_body">"Disa hapa të shpejtë bëjnë që butoni Home të hapë Nuvio dhe të shfaqen njoftimet e televizorit. Secili zgjat një çast dhe mund t\'i bësh edhe më vonë te Cilësimet → Launcher-i."</string>
     <string name="setup_compile_title">"Po përgatisim gjithçka për ty…"</string>
     <string name="setup_compile_body">"Kjo duhet të zgjasë vetëm një minutë."</string>
-    <string name="preflight_button">"Kontrolli para nisjes"</string>
-    <string name="preflight_title">"Kontrolli para nisjes"</string>
-    <string name="preflight_button_hint">"Hera e parë? Para se të fillosh duhen aktivizuar disa cilësime të Android për zhvilluesit."</string>
     <string name="preflight_item_dev">"Opsionet e zhvilluesit"</string>
     <string name="preflight_place_fire">"Cilësimet → Fire TV im"</string>
     <string name="preflight_place_google">"Cilësimet → Sistemi"</string>
@@ -147,9 +143,6 @@
     <string name="preflight_ready_title">"Gati për nisje"</string>
     <string name="preflight_ready_body">"Skano kodin me telefon dhe ai bën pjesën tjetër."</string>
     <string name="preflight_ready_body_fire">"Skano kodin me telefon. Kur televizori të tregojë një kërkesë lidhjeje dhe pastaj lejimin e korrigjimit, shtyp Poshtë, pastaj OK për secilën."</string>
-    <string name="setup_phone_first_heading">"Konfiguro me telefon"</string>
-    <string name="setup_phone_first_body">"Skano kodin. Telefoni të fut fillimisht në Nuvio, pastaj të udhëzon për pjesën tjetër ndërsa televizori bën punën."</string>
-    <string name="setup_phone_first_tv_instead">"Konfiguro në këtë televizor"</string>
     <string name="setup_flow_welcome_heading">"Le ta konfigurojmë"</string>
     <string name="setup_home_body">"Android do të të kërkojë të zgjedhësh aplikacionin e ekranit kryesor. Zgjidh Nuvio TV Launcher, pastaj Cakto si parazgjedhje."</string>
     <string name="setup_home_title">"Bëje Nuvio aplikacionin e ekranit kryesor"</string>
@@ -416,8 +409,6 @@
     <string name="preflight_is_off">%1$s ende nuk është aktiv</string>
     <string name="preflight_item_pairing">Çiftimi i telefonit</string>
     <string name="preflight_pairing_body">Shko te %1$s → Opsionet e zhvilluesit → Korrigjimi me valë dhe zgjidh “Çifto pajisjen me kod çiftimi”. Lëre kodin në ekran dhe shkruaje në telefon.</string>
-    <string name="self_setup_help_failed">Hap listën e kontrollit për të parë nëse gjithçka është ende aktive, pastaj shtyp “Provo sërish” në telefon. Faqja ka zgjidhje të tjera.</string>
-    <string name="self_setup_help_phone">Faqja nuk hapet në telefon? Lidhe me të njëjtin Wi-Fi si ky TV, jo me rrjet mysafirësh, dhe fik të dhënat celulare dhe VPN.</string>
     <string name="setup_sync_title">Sinkronizimi i konfigurimit</string>
     <string name="setup_sync_body">Llogaria jote Nuvio sjell konfigurimin e nisësit, TV direkt, Muzikës dhe nuTube në këtë TV dhe i mban të njëjtë të gjithë TV-të ku hyn.</string>
     <string name="setup_sync_working">Po sillet konfigurimi në këtë TV…</string>
