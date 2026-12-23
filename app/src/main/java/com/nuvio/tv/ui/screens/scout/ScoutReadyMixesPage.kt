@@ -1,7 +1,9 @@
 package com.nuvio.tv.ui.screens.scout
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -303,15 +305,20 @@ internal fun ScoutReadyTiles(
     onOpen: (String) -> Unit
 ) {
     key(state.tab) {
-        ScoutStrip(tileHeight, up = entry(READY_FOCUS_PLAY), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }) {
-            items(state.tiles, key = { it.mix.id }) { tile ->
+        val list = rememberLazyListState()
+        val scope = rememberCoroutineScope()
+        ScoutStrip(tileHeight, up = entry(READY_FOCUS_PLAY), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }, whole = list) {
+            itemsIndexed(state.tiles, key = { _, tile -> tile.mix.id }) { index, tile ->
                 ScoutWideTile(
                     picture = tile.art,
                     title = readyMixName(tile.mix),
                     line = null,
                     height = tileHeight,
                     onClick = { onOpen(tile.mix.id) },
-                    onFocused = { onFocusMix(tile.mix.id) },
+                    onFocused = {
+                        onFocusMix(tile.mix.id)
+                        scope.launch { list.showWhole(index) }
+                    },
                     modifier = focus(READY_TILE_PREFIX + tile.mix.id)
                 )
             }

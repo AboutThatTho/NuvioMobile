@@ -271,19 +271,23 @@ internal fun ScoutTabs(
     }
 }
 
-/** The strip of tiles along the bottom of a page. It opens on [first], then on the tile that had focus last; Up goes to [up]. */
+/**
+ * The strip of tiles along the bottom of a page. It opens on [first], then on the tile that had focus last; Up goes to [up].
+ * With [whole] the caller keeps every tile on screen whole ([showWhole]), and the wider gap keeps the next one out of sight.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun ScoutStrip(tileHeight: Dp, up: FocusRequester, first: FocusRequester?, tiles: LazyListScope.() -> Unit) {
-    CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
+internal fun ScoutStrip(tileHeight: Dp, up: FocusRequester, first: FocusRequester?, whole: LazyListState? = null, tiles: LazyListScope.() -> Unit) {
+    CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole != null) ScoutNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
         LazyRow(
+            state = whole ?: rememberLazyListState(),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(tileHeight + NuvioTheme.spacing.sm)
                 .scoutRowBounds(up = up)
                 .then(first?.let { Modifier.focusRestorer(it) } ?: Modifier),
             contentPadding = PaddingValues(horizontal = ScoutFocusRoom, vertical = NuvioTheme.spacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            horizontalArrangement = Arrangement.spacedBy(if (whole != null) NuvioTheme.spacing.xl else NuvioTheme.spacing.md),
             content = tiles
         )
     }

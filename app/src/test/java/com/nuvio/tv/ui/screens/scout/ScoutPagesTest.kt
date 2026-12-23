@@ -20,6 +20,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.isFocusable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performKeyInput
@@ -74,7 +75,7 @@ import java.time.LocalDate
 @OptIn(ExperimentalTestApi::class, DelicateCoilApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 class ScoutPagesTest {
     @get:Rule val compose = createComposeRule()
 
@@ -309,16 +310,16 @@ class ScoutPagesTest {
     fun `Rate opens out in place, and closes on a choice, on Back and on leaving it`() {
         show()
         press(listOf(Key.DirectionDown, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter))
-        compose.onNodeWithText("Like").assertIsFocused()
+        compose.onNodeWithText("I like this").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionCenter))
         verify { ratings.setRating(match { it.id == "tmdb:0" }, ScoutRating.LOVE) }
         named("Rate").assertIsFocused()
-        compose.onNodeWithText("Like").assertDoesNotExist()
+        compose.onNodeWithText("I like this").assertDoesNotExist()
         press(listOf(Key.DirectionCenter, Key.Back))
         named("Rate").assertIsFocused()
         press(listOf(Key.DirectionCenter, Key.DirectionRight, Key.DirectionRight))
         named("Add to Channel").assertIsFocused()
-        compose.onNodeWithText("Like").assertDoesNotExist()
+        compose.onNodeWithText("I like this").assertDoesNotExist()
     }
 
     @Test
@@ -347,5 +348,18 @@ class ScoutPagesTest {
         val decade = compose.onNodeWithText("2010s").getUnclippedBoundsInRoot()
         assertTrue(decade.bottom < compose.onNodeWithText("Shaping your picks").getUnclippedBoundsInRoot().top)
         assertTrue(compose.onNodeWithText("Start fresh").getUnclippedBoundsInRoot().right <= 960.dp)
+    }
+
+    @Test
+    fun `the channels row only ever shows whole tiles`() {
+        ready.value = readyTab(ScoutReadyTab.DECADES)
+        show(onMixes = true)
+        fun check() = compose.onAllNodes(isFocusable()).fetchSemanticsNodes().map { it.boundsInRoot to it.size }
+            .filter { (seen, size) -> seen.top > 400f * 2 && size.width > 300 && seen.width > 0 }
+            .also { assertEquals("$it", 4, it.size) }
+            .forEach { (seen, size) -> assertEquals(size.width.toFloat(), seen.width, 1f) }
+        check()
+        repeat(6) { press(Key.DirectionRight); settle(); check() }
+        repeat(6) { press(Key.DirectionLeft); settle(); check() }
     }
 }

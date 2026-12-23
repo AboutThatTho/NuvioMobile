@@ -383,7 +383,7 @@ private fun ScoutTasteHead(state: ScoutTasteState) {
         else -> null
     }
     Column(
-        modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.8f)),
+        modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         if (headline.isNotBlank()) {

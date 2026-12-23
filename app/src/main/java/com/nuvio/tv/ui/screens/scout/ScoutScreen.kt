@@ -126,7 +126,7 @@ private const val FOCUS_TRIES = 8
 private const val WORD_MIXES = "word_mixes"
 private const val WORD_COUNTRY = "word_country"
 private val COMPACT_PAGE = 680.dp
-private const val TASTE_TILES = 4
+private const val ROW_TILES = 4
 private const val TASTE_ACROSS = 10
 /** The strip of tiles along the bottom, as a part of the page's height. */
 private const val STRIP_SHARE = .21f
@@ -275,7 +275,9 @@ fun ScoutScreen(
         ) {
         val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
         val stripHeight = (this@page.maxHeight * STRIP_SHARE).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
-        val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else scoutTileHeight(maxWidth, TASTE_TILES).coerceAtMost(tallest)
+        // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
+        val mixTileHeight = if (phone) stripHeight else scoutTileHeight(maxWidth, ROW_TILES) - .5.dp
+        val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else scoutTileHeight(maxWidth, ROW_TILES).coerceAtMost(tallest)
         val tasteSlot = if (phone) MOBILE_TASTE_SLOT else (maxWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.lg * (TASTE_ACROSS - 1)) / TASTE_ACROSS
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
         val heroBox = Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM, vertical = NuvioTheme.spacing.sm)
@@ -351,7 +353,7 @@ fun ScoutScreen(
                 Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
                     ScoutReadyHero(readyState, ::focus, onPlay = play, onSave = readyModel::save, onAdjust = { onMixOwn(if (state.kids) com.nuvio.tv.core.scout.ScoutMixRecipe.decode(it)?.copy(family = true)?.encode() ?: it else it) })
                 }
-                ScoutReadyTiles(readyState, stripHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
+                ScoutReadyTiles(readyState, mixTileHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
                 ScoutReadyFirstFocus(readyState, viewModel.focusKey, entry)
             } else if (countryOpen) {
                 val row = countryState.shownTab
