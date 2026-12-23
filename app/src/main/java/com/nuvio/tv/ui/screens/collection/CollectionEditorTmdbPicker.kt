@@ -58,6 +58,7 @@ import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
@@ -108,7 +109,7 @@ fun TmdbSourcePickerContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = tmdbPickerListState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(tmdbPickerListState),
             contentPadding = PaddingValues(
                 top = NuvioTheme.spacing.xxxl,
                 start = NuvioTheme.spacing.xxxl,

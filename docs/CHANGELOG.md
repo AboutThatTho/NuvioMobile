@@ -12,6 +12,7 @@ One plain line per change, added in the commit that makes it. This is the source
 - Settings: Integrations & Tracking is now Integrations, with Tracking (it was called Accounts) at the top.
 - Settings: Downloads is now a section inside Playback that opens to show its options.
 - Settings: download settings have tidier names, such as Where Downloads Save and Song Quality.
+- Settings: rows fade out before they reach the scroll arrows, so an arrow never sits on top of text.
 - Settings: Glass panels in the Minimal and Top Bar styles are no longer washed out, so their text is readable.
 - Your Taste: a cleaner, roomier page that opens on what shapes your picks, with a title to rate always in view.
 - Your Stats: a new page one press below Your Taste, with your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.

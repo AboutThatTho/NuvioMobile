@@ -171,7 +171,7 @@ internal fun MDBListSettingsBody(
                     onMoveBy = onMoveBy,
                     onConfirmMove = onConfirmMove,
                     onCancelMove = onCancelMove,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().settingsArrowRoom(mdbScrollState),
                     scrollState = mdbScrollState,
                     rowSpacing = 10.dp,
                     contentPadding = PaddingValues(
