@@ -280,7 +280,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BadStreamLinks.kt`: BadStreamLinks
 - `DiscoverMixStore.kt`: DiscoverMixStore, readDiscoverMixes(), encodeDiscoverMix(), decodeDiscoverMix(), discoverNoSourcesRead(), discoverNoSourcesAdd(), discoverHiddenSeasons(), discoverHideSeason()
-- `DiscoverOldNames.kt`: OLD_DISCOVER_NAME, DiscoverOldNames, discoverOldRowsMigration
 - `DiscoverStore.kt`: DiscoverStore, DiscoverOutItem
 - `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), setForceOpticalPassthrough(), setSkipSilence(), +8
 - `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), setPostPlayRecommendationsEnabled(), +23
@@ -1117,7 +1116,6 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/data/local
 
 - `DiscoverMixStoreTest.kt`: DiscoverMixStoreTest
-- `DiscoverOldNamesTest.kt`: DiscoverOldNamesTest
 - `DiscoverStoreGenreRowsTest.kt`: DiscoverStoreGenreRowsTest
 - `DiscoverStoreSyncTest.kt`: DiscoverStoreSyncTest
 - `SecondSubtitleStyleTest.kt`: SecondSubtitleStyleTest
