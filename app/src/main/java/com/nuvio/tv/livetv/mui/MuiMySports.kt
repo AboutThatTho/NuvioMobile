@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.foundation.layout.aspectRatio
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.livetv.sports.mayHaveTable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -72,6 +75,10 @@ internal fun MuiMySpotlight(
 ) {
     val league = SportsCatalog.league(ev.leagueId)
     val table = rememberSpotlightTable(vm, league, hideScores)
+    if (rememberIsMobileView()) {
+        SpotlightCard(vm, ev, league, matches[ev.id].orEmpty(), now, use24h, hideScores, modifier.fillMaxWidth())
+        return
+    }
     Row(modifier.fillMaxWidth().height(SPOTLIGHT_H), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
         SpotlightCard(vm, ev, league, matches[ev.id].orEmpty(), now, use24h, hideScores, Modifier.weight(1f).fillMaxHeight())
         table?.let { SpotlightTable(ev, it, follows, Modifier.width(360.dp).fillMaxHeight()) }
@@ -106,12 +113,7 @@ private fun SpotlightCard(
     val c2 = if (two) rememberTeamPaint(sides[1].team) else companion(officialLeagueColor(league))
     // Scorers: the scoring plays of the game the highlight settled on.
     val plays = rememberScoringPlays(ev, hideScores, vm)
-    // One line across: both crests and the score on the left, the game's details beside them.
-    Row(
-        modifier.clip(RoundedCornerShape(20.dp)).sportsGradient(c1, c2).padding(horizontal = 24.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
-    ) {
+    val crests: @Composable () -> Unit = {
         if (two) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 MuiTeamLogo(sides[0].team, 66.dp)
@@ -119,7 +121,9 @@ private fun SpotlightCard(
                 MuiTeamLogo(sides[1].team, 66.dp)
             }
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    }
+    val details: @Composable (Modifier) -> Unit = { room ->
+        Column(room, verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val status = when (ev.state) {
                     GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · ")
@@ -141,6 +145,17 @@ private fun SpotlightCard(
                 MuiText(if (mine.size > 1) "$first · " + stringResource(R.string.iptv_sports_network_plus_more, mine.size - 1) else first, size = 14, color = Color(0xFFCFD5DF), maxLines = 1)
             } else if (ev.broadcasts.isNotEmpty()) MuiText(ev.broadcasts.joinToString(" · "), size = 14, color = Color(0xFFCFD5DF), maxLines = 1)
         }
+    }
+    val card = modifier.clip(RoundedCornerShape(20.dp)).sportsGradient(c1, c2).padding(horizontal = 24.dp, vertical = 14.dp)
+    // Upright on a phone the details go under the crests and the score.
+    if (rememberIsMobileView()) Column(card, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        crests()
+        details(Modifier.fillMaxWidth())
+    }
+    // One line across: both crests and the score on the left, the game's details beside them.
+    else Row(card, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        crests()
+        details(Modifier.weight(1f))
     }
 }
 
@@ -208,9 +223,9 @@ internal fun MuiMyNowPlaying(
     val two = sides.size == 2 && sport != Sport.TENNIS
     val c1 = if (two) rememberTeamPaint(sides[0].team) else officialLeagueColor(league)
     val c2 = if (two) rememberTeamPaint(sides[1].team) else companion(officialLeagueColor(league))
-    // As tall as the top of My Sports so two rows of games still fit under it: a 16:9 window, Now playing beside it.
-    Row(modifier.fillMaxWidth().height(SPOTLIGHT_H), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-        Box(Modifier.width(SPOTLIGHT_H * 16f / 9f).fillMaxHeight()) {
+    val upright = rememberIsMobileView()
+    val video: @Composable (Modifier) -> Unit = { room ->
+        Box(room) {
             MuiSportsVideo(vm, Modifier.fillMaxSize())
             if (channelName != null) Row(
                 Modifier.align(Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(50)).background(Color(0x9E000000)).padding(horizontal = 10.dp, vertical = 4.dp),
@@ -221,8 +236,10 @@ internal fun MuiMyNowPlaying(
                 MuiText(shortChannelName(channelName), size = 13, weight = FontWeight.Bold, maxLines = 1)
             }
         }
+    }
+    val info: @Composable (Modifier) -> Unit = { room ->
         Column(
-            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).sportsGradient(c1, c2).padding(horizontal = 22.dp, vertical = 14.dp),
+            room.clip(RoundedCornerShape(20.dp)).sportsGradient(c1, c2).padding(horizontal = 22.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             if (ev != null) {
@@ -274,8 +291,8 @@ internal fun MuiMyNowPlaying(
                 MuiText(stringResource(R.string.msp_now_playing).uppercase(Locale.getDefault()), size = 12, strong = true, color = Color(0xFFCFD5DF))
                 MuiText(channelName ?: "", size = 19, strong = true, maxLines = 1)
             }
-            Spacer(Modifier.weight(1f))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Spacer(if (upright) Modifier.height(4.dp) else Modifier.weight(1f))
+            Row(Modifier.mobileRowScroll(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 MuiPill(stringResource(R.string.msp_full_screen), selected = true, height = 36.dp, vector = Icons.Filled.Fullscreen, onClick = onFullScreen)
                 if (ev != null) {
                     val opener = remember { FocusRequester() }
@@ -285,6 +302,16 @@ internal fun MuiMyNowPlaying(
                 MuiPill(stringResource(R.string.msp_stop), selected = false, height = 36.dp, off = Color(0x73000000), onClick = onStop)
             }
         }
+    }
+    // Upright on a phone: the video as wide as the page, what plays under it.
+    if (upright) Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        video(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+        info(Modifier.fillMaxWidth())
+    }
+    // As tall as the top of My Sports so two rows of games still fit under it: a 16:9 window, Now playing beside it.
+    else Row(modifier.fillMaxWidth().height(SPOTLIGHT_H), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+        video(Modifier.width(SPOTLIGHT_H * 16f / 9f).fillMaxHeight())
+        info(Modifier.weight(1f).fillMaxHeight())
     }
 }
 

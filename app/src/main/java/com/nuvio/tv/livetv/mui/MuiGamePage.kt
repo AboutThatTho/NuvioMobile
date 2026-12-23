@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.toggleReminder
 import com.nuvio.tv.livetv.sports.alertsFromFollows
 import com.nuvio.tv.livetv.sports.closeGame
@@ -391,19 +392,21 @@ internal fun MuiGamePage(
         zipUp = false
     }
     LaunchedEffect(zipUp) { if (zipUp) { delay(8_000); zipUp = false } }
+    val upright = rememberIsMobileView()
     MuiScale {
     Box(Modifier.fillMaxSize().background(Mui.Veil).muiOwnsRemote(onClose)) {
         GamePageColumn(
-            Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
-                .clip(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp)).background(Mui.Card)
+            // Upright on a phone it's the whole screen.
+            (if (upright) Modifier.fillMaxSize() else Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
+                .clip(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp))).background(Mui.Card)
                 .onFocusChanged { panelFocused = it.hasFocus }
                 .focusRequester(panelReq)
                 .gamePageFocus(childOpen),
             state = listState,
             showPreview = keepWindow,
             preview = {
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth().height(186.dp)) {
-                    MuiFocusBox(Modifier.width(330.dp).fillMaxHeight(), shape = RoundedCornerShape(18.dp), scale = 1f, requester = previewReq,
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth().height(if (upright) 230.dp else 186.dp)) {
+                    MuiFocusBox((if (upright) Modifier.fillMaxWidth() else Modifier.width(330.dp)).fillMaxHeight(), shape = RoundedCornerShape(18.dp), scale = 1f, requester = previewReq,
                         onClick = { matches.firstOrNull { it.channel.key == playingKey }?.let(onWatch) }) { _ ->
                         MuiSportsVideo(vm, Modifier.fillMaxSize())
                         val channel = vm.windowChannel(playingKey) ?: matches.firstOrNull { it.channel.key == playingKey }?.channel
@@ -423,11 +426,11 @@ internal fun MuiGamePage(
                                 .padding(start = 12.dp, end = 12.dp, top = 18.dp, bottom = 8.dp)
                         ) { if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.msp_ok_again_full_screen), size = 12, color = Color(0xFFE3E7EE)) }
                     }
-                    Box(Modifier.weight(1f).fillMaxHeight()) { GameHeader(ev, league, sides, two, use24h, hideScores, x, st, now, compact = true) }
+                    if (!upright) Box(Modifier.weight(1f).fillMaxHeight()) { GameHeader(ev, league, sides, two, use24h, hideScores, x, st, now, compact = true) }
                 }
             },
         ) {
-            if (!keepWindow) item(key = "head") {
+            if (!keepWindow || upright) item(key = "head") {
                 GameHeader(ev, league, sides, two, use24h, hideScores, x, st, now)
             }
             item(key = "title") {
@@ -569,7 +572,7 @@ internal fun MuiGamePage(
                 )
                 TAB_OVERVIEW -> overviewTab(ev, x, plays, sides, sport, hideScores, use24h, lineups) { lineups = !lineups }
                 TAB_FORM -> formTab(x, sides, tableRows)
-                TAB_TABLE -> tableTab(st, tableRows, x, fullTable) { fullTable = true }
+                TAB_TABLE -> tableTab(st, tableRows, x, fullTable, columns = if (upright) 3 else 6) { fullTable = true }
                 TAB_INFO -> infoTab(ev, x, use24h, settings)
                 TAB_PLAYERS -> if (x != null) playersTab(x, sides)
                 TAB_CHANCE -> if (x != null) chanceTab(ev, x, sides)
@@ -629,14 +632,15 @@ internal fun GamePageColumn(
     preview: @Composable () -> Unit,
     content: LazyListScope.() -> Unit,
 ) {
+    val edge = if (rememberIsMobileView()) UPRIGHT_EDGE else 28.dp
     Column(modifier) {
         if (showPreview) {
-            Box(Modifier.fillMaxWidth().padding(start = 28.dp, top = 24.dp, end = 28.dp)) { preview() }
+            Box(Modifier.fillMaxWidth().padding(start = edge, top = 24.dp, end = edge)) { preview() }
         }
         LazyColumn(
             modifier = Modifier.fillMaxWidth().weight(1f),
             state = state,
-            contentPadding = PaddingValues(start = 28.dp, top = if (showPreview) 12.dp else 24.dp, end = 28.dp, bottom = 24.dp),
+            contentPadding = PaddingValues(start = edge, top = if (showPreview) 12.dp else 24.dp, end = edge, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             content = content,
         )
@@ -1395,9 +1399,9 @@ private fun LazyListScope.formTab(x: GameExtras?, sides: List<Side>, cut: TableC
     }
 }
 
-private fun LazyListScope.tableTab(st: Standings?, cut: TableCut?, x: GameExtras?, full: Boolean, onFull: () -> Unit) {
+private fun LazyListScope.tableTab(st: Standings?, cut: TableCut?, x: GameExtras?, full: Boolean, columns: Int, onFull: () -> Unit) {
     if (st != null && cut != null) {
-        val cols = st.columns.take(6)
+        val cols = st.columns.take(columns)
         cut.groups.forEach { g ->
             if (cut.groups.size > 1 || st.groups.size > 1) item(key = "tb:g:${g.name}") { SectionHead(g.name, Modifier.padding(top = 4.dp)) }
             item(key = "tb:h:${g.name}") {

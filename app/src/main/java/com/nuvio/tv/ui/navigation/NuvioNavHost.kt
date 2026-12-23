@@ -1027,9 +1027,7 @@ private fun PlaybackNavHost(
             }
             // The Sports page (scores, schedules, which of your channels show each game).
             // Modern Interface (Settings → Live TV → Look) restyles the grays here; off = no change.
-            val redesignedSports = com.nuvio.tv.mobile.redesignedPage()
-            com.nuvio.tv.mobile.MobileSportsTurn.Carry(redesignedSports)
-            if (sportsShown && redesignedSports) {
+            if (sportsShown && com.nuvio.tv.livetv.ui.ModernLook.on) com.nuvio.tv.mobile.SportsPageHolder {
                 com.nuvio.tv.livetv.mui.MuiSportsScreen(
                     onOpenLive = { com.nuvio.tv.livetv.sports.openLiveTvFullscreen(navController) },
                     onPlayRecording = { recordingId ->

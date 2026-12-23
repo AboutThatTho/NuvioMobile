@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.background
@@ -123,20 +124,20 @@ private fun LeagueNameRow(l: League, modifier: Modifier, onLong: () -> Unit, onC
 
 private const val COLUMNS = 3
 
-/** Flat grid rows of [COLUMNS] leagues; the last row is padded so the columns line up. */
-private fun androidx.compose.foundation.lazy.LazyListScope.leagueGrid(prefix: String, list: List<League>, onMenu: (League) -> Unit, onOpen: (League) -> Unit) {
-    list.chunked(COLUMNS).forEach { row ->
+/** Flat grid rows of [columns] leagues; the last row is padded so the columns line up. */
+private fun androidx.compose.foundation.lazy.LazyListScope.leagueGrid(columns: Int, prefix: String, list: List<League>, onMenu: (League) -> Unit, onOpen: (League) -> Unit) {
+    list.chunked(columns).forEach { row ->
         item(key = "$prefix:${row.first().id}") {
             Row(Modifier.fillMaxWidth().padding(end = 48.dp, top = 2.dp, bottom = 2.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 row.forEach { l -> LeagueNameRow(l, Modifier.weight(1f), onLong = { onMenu(l) }) { onOpen(l) } }
-                repeat(COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.countrySection(
-    prefix: String, blocks: List<CountryBlock>, onMenu: (League) -> Unit, onOpen: (League) -> Unit,
+    columns: Int, prefix: String, blocks: List<CountryBlock>, onMenu: (League) -> Unit, onOpen: (League) -> Unit,
 ) {
     blocks.forEach { b ->
         item(key = "$prefix:c:${b.origin.key}") {
@@ -149,9 +150,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.countrySection(
             }
         }
         if (b.leagues.isNotEmpty() && b.cups.isNotEmpty()) item(key = "$prefix:${b.origin.key}:L") { MuiText(stringResource(R.string.home_rows_leagues_heading), size = 15, weight = FontWeight.SemiBold, color = Mui.Dim, modifier = Modifier.padding(bottom = 2.dp)) }
-        leagueGrid("$prefix:${b.origin.key}:l", b.leagues, onMenu, onOpen)
+        leagueGrid(columns, "$prefix:${b.origin.key}:l", b.leagues, onMenu, onOpen)
         if (b.leagues.isNotEmpty() && b.cups.isNotEmpty()) item(key = "$prefix:${b.origin.key}:C") { MuiText(stringResource(R.string.mui_cups), size = 15, weight = FontWeight.SemiBold, color = Mui.Dim, modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)) }
-        leagueGrid("$prefix:${b.origin.key}:c", b.cups, onMenu, onOpen)
+        leagueGrid(columns, "$prefix:${b.origin.key}:c", b.cups, onMenu, onOpen)
     }
 }
 
@@ -183,6 +184,7 @@ internal fun MuiLeagueList(
     onMenu: (League) -> Unit,
     onOpen: (League) -> Unit,
 ) {
+    val columns = if (rememberIsMobileView()) 1 else COLUMNS
     var showAll by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = PaddingValues(bottom = 60.dp)) {
         bySport.forEachIndexed { si, (sport, all) ->
@@ -202,21 +204,21 @@ internal fun MuiLeagueList(
                 val byId = all.associateBy { it.id }
                 fun pick(ids: List<String>) = ids.mapNotNull { byId[it] }
                 val top = pick(FootballMenu.TOP)
-                if (top.isNotEmpty()) { item(key = "top:h") { Heading(stringResource(R.string.live_leagues_top)) }; leagueGrid("top", top, onMenu, onOpen) }
+                if (top.isNotEmpty()) { item(key = "top:h") { Heading(stringResource(R.string.live_leagues_top)) }; leagueGrid(columns, "top", top, onMenu, onOpen) }
                 val clubCups = pick(FootballMenu.CLUB_CUPS)
                 val national = pick(FootballMenu.NATIONAL_TOURNAMENTS) + all.filter { it.id.startsWith(FootballMenu.QUALIFIER_PREFIX) && !it.women }
                 if (clubCups.isNotEmpty() || national.isNotEmpty()) {
                     item(key = "intl:h") { Heading(stringResource(R.string.live_leagues_international)) }
-                    if (clubCups.isNotEmpty()) { item(key = "intl:club") { SubHeading(stringResource(R.string.live_leagues_club_cups)) }; leagueGrid("club", clubCups, onMenu, onOpen) }
-                    if (national.isNotEmpty()) { item(key = "intl:nat") { SubHeading(stringResource(R.string.live_leagues_national)) }; leagueGrid("nat", national, onMenu, onOpen) }
+                    if (clubCups.isNotEmpty()) { item(key = "intl:club") { SubHeading(stringResource(R.string.live_leagues_club_cups)) }; leagueGrid(columns, "club", clubCups, onMenu, onOpen) }
+                    if (national.isNotEmpty()) { item(key = "intl:nat") { SubHeading(stringResource(R.string.live_leagues_national)) }; leagueGrid(columns, "nat", national, onMenu, onOpen) }
                 }
                 val domestic = FootballMenu.DOMESTIC.mapNotNull { (code, ids) -> pick(ids).takeIf { it.isNotEmpty() }?.let { code to it } }
                 if (domestic.isNotEmpty()) {
                     item(key = "dom:h") { Heading(stringResource(R.string.live_leagues_domestic)) }
-                    countrySection("dom", domestic.map { (code, ls) -> val o = leagueOrigin(ls.first()); CountryBlock(o, ls.filter { !isCup(it) }, ls.filter { isCup(it) }) }, onMenu, onOpen)
+                    countrySection(columns, "dom", domestic.map { (code, ls) -> val o = leagueOrigin(ls.first()); CountryBlock(o, ls.filter { !isCup(it) }, ls.filter { isCup(it) }) }, onMenu, onOpen)
                 }
                 val women = pick(FootballMenu.WOMEN)
-                if (women.isNotEmpty()) { item(key = "women:h") { Heading(stringResource(R.string.live_leagues_womens_football)) }; leagueGrid("women", women, onMenu, onOpen) }
+                if (women.isNotEmpty()) { item(key = "women:h") { Heading(stringResource(R.string.live_leagues_womens_football)) }; leagueGrid(columns, "women", women, onMenu, onOpen) }
                 // Lower tiers and everything else: one toggle at the bottom, then the full list by country (men's, then women's).
                 item(key = "all:toggle") {
                     Row(Modifier.padding(top = 22.dp, bottom = 6.dp)) {
@@ -228,17 +230,17 @@ internal fun MuiLeagueList(
                     val rest = all.filter { it !in shown }
                     val men = rest.filter { !it.women }
                     val womenRest = rest.filter { it.women }
-                    if (men.isNotEmpty()) { item(key = "men:h") { Heading(stringResource(R.string.live_leagues_all_mens)) }; countrySection("men", countryBlocks(men), onMenu, onOpen) }
-                    if (womenRest.isNotEmpty()) { item(key = "womenall:h") { Heading(stringResource(R.string.live_leagues_all_womens)) }; countrySection("womenall", countryBlocks(womenRest), onMenu, onOpen) }
+                    if (men.isNotEmpty()) { item(key = "men:h") { Heading(stringResource(R.string.live_leagues_all_mens)) }; countrySection(columns, "men", countryBlocks(men), onMenu, onOpen) }
+                    if (womenRest.isNotEmpty()) { item(key = "womenall:h") { Heading(stringResource(R.string.live_leagues_all_womens)) }; countrySection(columns, "womenall", countryBlocks(womenRest), onMenu, onOpen) }
                 }
             } else {
                 if (men.isNotEmpty()) {
                     if (women.isNotEmpty()) item(key = "${sport.name}:men:h") { Heading(stringResource(R.string.live_leagues_mens)) }
-                    leagueGrid("${sport.name}:m", men, onMenu, onOpen)
+                    leagueGrid(columns, "${sport.name}:m", men, onMenu, onOpen)
                 }
                 if (women.isNotEmpty()) {
                     item(key = "${sport.name}:women:h") { Heading(stringResource(R.string.live_leagues_womens)) }
-                    leagueGrid("${sport.name}:w", women, onMenu, onOpen)
+                    leagueGrid(columns, "${sport.name}:w", women, onMenu, onOpen)
                 }
             }
         }

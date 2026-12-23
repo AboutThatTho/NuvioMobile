@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -17,8 +18,8 @@ import kotlin.math.abs
 
 /*
  * The redesigned pages (`livetv/mui`) are drawn for a TV's width. A phone held sideways gets them, with its finger
- * doing what the remote does; held upright it keeps the pages made for it (the guide's list, the stacked Sports page,
- * the Calendar's day list, Recordings). Both show the same view model, so turning the phone goes on where it was.
+ * doing what the remote does; held upright it gets the redesigned Sports page too, and keeps the pages made for it
+ * elsewhere (the guide's list, the Calendar's day list, Recordings). Both show the same view model, so turning the phone goes on where it was.
  */
 
 /** Whether the redesigned page is the one to draw: always on a TV, sideways only on a phone. */
@@ -28,22 +29,55 @@ internal fun redesignedPage(): Boolean {
     // Turning moves all the pages to the other layout ([rememberPhonePages]), and moving a redesigned page crashed
     // ("LayoutNode should be attached to an owner"). So only the phone's own page is ever moved: sideways, the
     // redesigned one comes after the move; upright, it goes first and [rememberUprightLayout] follows.
-    return if (rememberIsPhoneDevice()) rememberOnLate(wanted) else wanted
+    return if (rememberIsPhoneDevice()) rememberOnLate(wanted, MOVE_FRAMES) else wanted
 }
 
 /** Whether the pages go in the upright phone's layout, with the bottom bar. */
 @Composable
 internal fun rememberUprightLayout(): Boolean {
     val upright = rememberIsMobileView()
-    return if (rememberIsPhoneDevice()) rememberOnLate(upright) else upright
+    if (!rememberIsPhoneDevice()) return upright
+    // A moment late both ways: the redesigned pages have gone by then.
+    var layout by remember { mutableStateOf(upright) }
+    LaunchedEffect(upright) {
+        if (layout != upright) repeat(2) { withFrameNanos {} }
+        layout = upright
+    }
+    return layout
 }
 
-/** [on], but it turns on only once what goes with it has been drawn; off is at once. */
+/**
+ * Sports: the redesigned page whichever way a phone is held (`livetv/mui/MuiSportsPhone.kt`). It can't be moved to the
+ * other layout (see [redesignedPage]), so it is away while the phone turns, and what it remembers (the tab, the day) is
+ * kept meanwhile.
+ */
 @Composable
-private fun rememberOnLate(on: Boolean): Boolean {
+internal fun SportsPageHolder(page: @Composable () -> Unit) {
+    val kept = rememberSaveableStateHolder()
+    val drawn = rememberTurnDone()
+    MobileSportsTurn.Carry(drawn)
+    if (drawn) kept.SaveableStateProvider("sports") { page() }
+}
+
+/** False from the moment a phone is turned until its pages have moved to the other layout. */
+@Composable
+private fun rememberTurnDone(): Boolean {
+    if (!rememberIsPhoneDevice()) return true
+    val view = rememberIsMobileView()
+    var laidOut by remember { mutableStateOf(view) }
+    LaunchedEffect(view) {
+        if (laidOut != view) repeat(MOVE_FRAMES) { withFrameNanos {} }
+        laidOut = view
+    }
+    return laidOut == view
+}
+
+/** [on], but it turns on only [frames] later, once what goes with it has been drawn; off is at once. */
+@Composable
+private fun rememberOnLate(on: Boolean, frames: Int): Boolean {
     var late by remember { mutableStateOf(on) }
     LaunchedEffect(on) {
-        if (on) repeat(2) { withFrameNanos {} }
+        if (on) repeat(frames) { withFrameNanos {} }
         late = on
     }
     return on && late
@@ -69,7 +103,10 @@ internal fun Modifier.hiddenWhileTurning(): Modifier {
 
 /** A turn changes the width by far more than this; a cutout or a system bar by less. */
 private const val TURNED = 0.25f
-private const val TURN_FRAMES = 5
+private const val TURN_FRAMES = 6
+
+/** The pages have moved by then ([rememberUprightLayout] waits 2). */
+private const val MOVE_FRAMES = 4
 
 /** Smaller than this and the redesign's text and buttons are too small for a phone. */
 private const val SIDEWAYS_MIN = 0.72f
@@ -86,12 +123,12 @@ internal fun mobileMuiFactor(widthDp: Float, designWidthDp: Float): Float? = whe
     else -> (widthDp / designWidthDp).coerceIn(SIDEWAYS_MIN, 1f)
 }
 
-/** The game open on the Sports page, for the other of its two layouts when the phone is turned. */
+/** The game open on the Sports page, for the page drawn after the phone is turned. */
 internal object MobileSportsTurn {
     private var open: String? = null
     private var from: SportsLaunch.Origin? = null
 
-    /** Each layout says which game it has open; leaving the page forgets it. */
+    /** The page says which game it has open; leaving the page forgets it. */
     @Composable
     fun Opened(eventId: String?, origin: SportsLaunch.Origin?) {
         if (!rememberIsPhoneDevice()) return
@@ -101,14 +138,14 @@ internal object MobileSportsTurn {
         }
     }
 
-    /** Call where the layout is picked: after a turn, the page about to be drawn opens on that game. */
+    /** Call where the page is drawn or not: after a turn, the page about to be drawn opens on that game. */
     @Composable
-    fun Carry(redesigned: Boolean) {
+    fun Carry(shown: Boolean) {
         val phone = rememberIsPhoneDevice()
-        val drawn = remember { booleanArrayOf(redesigned) }
-        remember(redesigned) {
-            if (drawn[0] != redesigned) {
-                drawn[0] = redesigned
+        val drawn = remember { booleanArrayOf(shown) }
+        remember(shown) {
+            if (drawn[0] != shown) {
+                drawn[0] = shown
                 if (phone) open?.let { SportsLaunch.openEvent(it, from) }
             }
             true

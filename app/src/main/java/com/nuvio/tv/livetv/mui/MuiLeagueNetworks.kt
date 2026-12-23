@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.channelsForPicker
 import com.nuvio.tv.livetv.sports.nowAndNext
 import com.nuvio.tv.livetv.sports.pickLeagueNetwork
@@ -108,9 +109,9 @@ internal fun MuiLeagueNetworks(
 
     // Found networks first; a network that isn't in your playlists keeps its row (OK picks one).
     val ordered = remember(tiles) { tiles.sortedBy { it.lead == null } }
-    Row(Modifier.fillMaxSize().padding(end = 40.dp, bottom = 24.dp)) {
+    val list: @Composable (Modifier) -> Unit = { room ->
         LazyColumn(
-            Modifier.width(if (videoOn) 560.dp else 760.dp).fillMaxHeight(),
+            room,
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp, start = 4.dp, end = 4.dp),
         ) {
@@ -121,6 +122,20 @@ internal fun MuiLeagueNetworks(
                     onClick = { play(t) })
             }
         }
+    }
+    // Upright on a phone: the window over the list while a network plays.
+    if (rememberIsMobileView()) {
+        Column(Modifier.fillMaxSize().padding(end = UPRIGHT_EDGE)) {
+            if (videoOn && playingTile != null) {
+                MuiSportsVideo(vm, Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                Spacer(Modifier.height(12.dp))
+            }
+            list(Modifier.fillMaxWidth().weight(1f))
+        }
+        return
+    }
+    Row(Modifier.fillMaxSize().padding(end = 40.dp, bottom = 24.dp)) {
+        list(Modifier.width(if (videoOn) 560.dp else 760.dp).fillMaxHeight())
         Spacer(Modifier.width(28.dp))
         val shown = playingTile ?: ordered.firstOrNull { it.network.id == focusedId }
         Column(Modifier.weight(1f).fillMaxHeight().padding(top = 4.dp)) {

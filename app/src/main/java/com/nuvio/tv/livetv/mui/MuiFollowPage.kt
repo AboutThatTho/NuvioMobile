@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.livetv.sports.allEspnLeagues
 import com.nuvio.tv.livetv.sports.followedLeagueIds
 import com.nuvio.tv.livetv.sports.removeWord
@@ -87,6 +89,9 @@ private const val FOLLOWING_KEY = "following"
 private const val TEAM_COLUMNS = 4
 
 @Composable
+private fun teamColumns(): Int = if (rememberIsMobileView()) 2 else TEAM_COLUMNS
+
+@Composable
 internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavPill: Boolean, onClose: () -> Unit) {
     val follows by vm.follows.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
@@ -107,15 +112,22 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
     val entry = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(60); runCatching { entry.requestFocus() } }
 
+    val upright = rememberIsMobileView()
     MuiScale {
         Column(
             // Level with the floating navigation pill, and starting after it, like the Sports top bar.
             Modifier.fillMaxSize().muiScreenBackground().muiSideKeysInside()
-                .muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight)
-                .padding(start = MuiMargin, end = MuiMargin)
+                .muiTopBarInset(reserveNavPill, if (upright) 6.dp else 27.dp, MuiTopBarRowHeight)
+                .padding(horizontal = if (upright) UPRIGHT_EDGE else MuiMargin)
                 .focusProperties { exit = { FocusRequester.Cancel } }
                 .focusGroup(),
         ) {
+            val pageTabs: @Composable () -> Unit = {
+                MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mfo_pick_your_teams), selected = tab == MuiFollowTab.TEAMS, showName = true,
+                    onClick = { tab = MuiFollowTab.TEAMS })
+                MuiTopRound(Icons.Filled.Check, stringResource(R.string.mfo_edit_league_list), selected = tab == MuiFollowTab.LEAGUES, showName = true,
+                    onClick = { tab = MuiFollowTab.LEAGUES })
+            }
             // ---- the title, the two tabs and Close
             Row(Modifier.fillMaxWidth().muiNavPillInset(reserveNavPill, MuiMargin), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -129,18 +141,23 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MuiPill(stringResource(R.string.mfo_pick_your_teams), tab == MuiFollowTab.TEAMS, height = 44.dp, vector = Icons.Filled.StarBorder,
-                        onClick = { tab = MuiFollowTab.TEAMS })
-                    MuiPill(stringResource(R.string.mfo_edit_league_list), tab == MuiFollowTab.LEAGUES, height = 44.dp, vector = Icons.Filled.Check,
-                        onClick = { tab = MuiFollowTab.LEAGUES })
-                    MuiRoundButton(Icons.Filled.Close, stringResource(R.string.action_close), size = 44.dp, onClick = onClose)
+                    if (!upright) pageTabs()
+                    MuiRoundButton(Icons.Filled.Close, stringResource(R.string.action_close), size = MuiTopBarHeight, onClick = onClose)
                 }
             }
-            Spacer(Modifier.height(22.dp))
+            if (upright) Row(Modifier.padding(top = 10.dp).mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) { pageTabs() }
+            Spacer(Modifier.height(if (upright) 10.dp else 22.dp))
+            // Upright on a phone the sports are a row over the page, not a list beside it.
+            if (upright) Row(Modifier.mobileScrollX().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (tab == MuiFollowTab.TEAMS) {
+                    MuiSubTab(stringResource(R.string.mfo_following), railKey == FOLLOWING_KEY) { railKey = FOLLOWING_KEY }
+                    teamLeagues.forEach { (sport, _) -> MuiSubTab(stringResource(sport.labelRes), railKey == sport.name) { railKey = sport.name } }
+                } else listLeagues.forEach { (sport, _) -> MuiSubTab(stringResource(sport.labelRes), listKey == sport.name) { railKey = sport.name } }
+            }
             Row(Modifier.fillMaxSize()) {
                 // ---- the sports
                 val railState = rememberLazyListState()
-                LazyColumn(
+                if (!upright) LazyColumn(
                     // Coming back from the right side lands on the sport that's shown, never on its neighbour.
                     Modifier.width(250.dp).fillMaxHeight().focusProperties { enter = { entry } }.focusGroup(),
                     state = railState,
@@ -168,7 +185,7 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                         }
                     }
                 }
-                Spacer(Modifier.width(26.dp))
+                if (!upright) Spacer(Modifier.width(26.dp))
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     when {
                         tab == MuiFollowTab.LEAGUES -> {
@@ -277,6 +294,7 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
             value = runCatching { vm.teams(league) }.getOrDefault(emptyList()).sortedBy { it.name.lowercase() }
         }
         val list = teams
+        val columns = teamColumns()
         when {
             list == null -> MuiText(stringResource(R.string.mfo_loading_teams), size = 16, color = Mui.Dim, modifier = Modifier.padding(4.dp))
             list.isEmpty() -> MuiText(stringResource(R.string.mfo_no_teams), size = 16, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(4.dp))
@@ -285,18 +303,18 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 60.dp),
             ) {
-                teamGrid("t:${league.id}", list, follows) { vm.repo.toggleTeam(it) }
+                teamGrid(columns, "t:${league.id}", list, follows) { vm.repo.toggleTeam(it) }
             }
         }
     }
 }
 
-private fun LazyListScope.teamGrid(prefix: String, list: List<TeamInfo>, follows: SportsFollows, outlined: Boolean = false, onClick: (TeamInfo) -> Unit) {
-    list.chunked(TEAM_COLUMNS).forEach { row ->
+private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<TeamInfo>, follows: SportsFollows, outlined: Boolean = false, onClick: (TeamInfo) -> Unit) {
+    list.chunked(columns).forEach { row ->
         item(key = "$prefix:${row.first().key}") {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 row.forEach { t -> TeamCard(t, follows.followedTeam(t) != null, outlined, Modifier.weight(1f)) { onClick(t) } }
-                repeat(TEAM_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -361,6 +379,7 @@ private fun LeaguePill(league: League, selected: Boolean, followed: Boolean, req
 
 @Composable
 private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagues: List<Pair<Sport, List<League>>>) {
+    val columns = teamColumns()
     val teams = remember(follows.teams) { follows.teams.map { it.asTeam() } }
     val leagueIds = remember(follows) { (follows.pins + follows.leagues).distinct() }
     val leagues = remember(leagueIds) { leagueIds.mapNotNull { SportsCatalog.league(it) } }
@@ -387,11 +406,11 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
     ) {
         if (teams.isNotEmpty()) {
             item(key = "h:teams") { PaneHeading(stringResource(R.string.mfo_teams_n, teams.size), stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch))) }
-            teamGrid("f", teams, follows) { vm.repo.toggleTeam(it) }
+            teamGrid(columns, "f", teams, follows) { vm.repo.toggleTeam(it) }
         }
         if (leagues.isNotEmpty()) {
             item(key = "h:leagues") { PaneHeading(stringResource(R.string.mfo_leagues_n, leagues.size), if (teams.isEmpty()) stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch)) else null) }
-            leagues.chunked(TEAM_COLUMNS).forEach { row ->
+            leagues.chunked(columns).forEach { row ->
                 item(key = "fl:${row.first().id}") {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         row.forEach { l ->
@@ -400,25 +419,25 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
                                 if (l.id in follows.pins) vm.repo.togglePin(l.id)
                             }
                         }
-                        repeat(TEAM_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
         }
         if (follows.words.isNotEmpty()) {
             item(key = "h:words") { PaneHeading(stringResource(R.string.mfo_names_n, follows.words.size), null) }
-            follows.words.chunked(TEAM_COLUMNS).forEach { row ->
+            follows.words.chunked(columns).forEach { row ->
                 item(key = "fw:${row.first()}") {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         row.forEach { w -> WordCard(w, Modifier.weight(1f)) { vm.repo.removeWord(w) } }
-                        repeat(TEAM_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
         }
         if (suggested.isNotEmpty()) {
             item(key = "h:sug") { PaneHeading(stringResource(R.string.mfo_suggested), null) }
-            teamGrid("s", suggested, follows, outlined = true) { vm.repo.toggleTeam(it) }
+            teamGrid(columns, "s", suggested, follows, outlined = true) { vm.repo.toggleTeam(it) }
         }
     }
 }
