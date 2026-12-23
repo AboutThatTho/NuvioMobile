@@ -293,4 +293,5 @@
     <string name="onetube_needs_account">"Нужен вход в аккаунт"</string>
     <string name="onetube_settings_skip_marked_segments">"Пропуск фрагментов"</string>
     <string name="onetube_settings_in_use">"Используется"</string>
+    <string name="onetube_label_background_audio">Играть звук в фоне</string>
 </resources>

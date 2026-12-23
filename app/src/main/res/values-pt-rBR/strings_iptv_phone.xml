@@ -37,4 +37,5 @@
     <string name="iptv_phone_unreachable">"Não foi possível acessar sua TV. Verifique se a tela Adicionar pelo celular ainda está aberta e se você está no mesmo Wi‑Fi."</string>
     <string name="iptv_phone_playlist_scheme">"O link da playlist deve começar com http:// ou https://."</string>
     <string name="iptv_phone_epg_scheme">"O link do EPG deve começar com http:// ou https://."</string>
+    <string name="iptv_phone_sent">Enviado. Olhe para a sua TV.</string>
 </resources>

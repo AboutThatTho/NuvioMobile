@@ -49,7 +49,7 @@ internal data class VodResume(val validator: VodValidator, val offset: Long) {
         val value = response.headers("Content-Range").singleOrNull() ?: return false
         val fields = range.matchEntire(value)?.groupValues ?: return false
         if (response.header("Content-Type").orEmpty().startsWith("multipart/", ignoreCase = true)) return false
-        val remaining = response.body.contentLength()
+        val remaining = checkNotNull(response.body).contentLength()
         return fields[1].toLongOrNull() == offset &&
             fields[2].toLongOrNull() == validator.total - 1 &&
             fields[3].toLongOrNull() == validator.total &&

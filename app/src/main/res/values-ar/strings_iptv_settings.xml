@@ -1038,4 +1038,17 @@
     <string name="iptv_multiview_make_primary">اجعلها الرئيسية</string>
     <string name="iptv_settings_detailed_guide_rows">صفوف مفصّلة</string>
     <string name="iptv_settings_detailed_guide_rows_desc">اعرض المباريات فوق أسماء البث وأرقام القنوات. حدّد عنوانًا طويلًا لتمريره.</string>
+    <string name="iptv_settings_modern_motion_smooth">سلس</string>
+    <string name="iptv_settings_modern_motion_light">خفيف</string>
+    <string name="iptv_settings_modern_motion_off">إيقاف</string>
+    <string name="iptv_settings_modern_full_bar">شريط معلومات بملء الشاشة</string>
+    <string name="iptv_settings_modern_full_bar_summary">تلاشٍ: يظهر ويختفي فوق الصورة. لوحة: لوحة مستديرة الحواف. العرض الكامل: شريط بعرض الشاشة.</string>
+    <string name="iptv_settings_modern_bar_fade">تلاشٍ</string>
+    <string name="iptv_settings_modern_bar_panel">لوحة</string>
+    <string name="iptv_settings_modern_bar_full">العرض الكامل</string>
+    <string name="iptv_settings_modern_flags">أعلام الدول على الفئات</string>
+    <string name="iptv_settings_modern_flags_summary">عرض علم قبل كل فئة قنوات تذكر دولة.</string>
+    <string name="iptv_settings_sports_only">مركز الرياضة فقط</string>
+    <string name="iptv_settings_sports_only_value">مركز الرياضة فقط: %1$s</string>
+    <string name="iptv_settings_sports_only_help">إخفاء هذه القنوات من البث المباشر. يظل بإمكان مركز الرياضة العثور عليها وتشغيلها.</string>
 </resources>

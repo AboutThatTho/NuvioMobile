@@ -5,7 +5,6 @@ package com.nuvio.tv.livetv.mui
 import com.nuvio.tv.livetv.ui.posterFor
 import com.nuvio.tv.livetv.ui.toggleReminder
 import com.nuvio.tv.livetv.ui.toggleSeries
-import com.nuvio.tv.livetv.ui.guideIsPartial
 import com.nuvio.tv.livetv.ui.isSeries
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isSeries
 import com.nuvio.tv.livetv.ui.canFixMatch
@@ -75,7 +74,6 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.FiberNew
 import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Tv
 import java.time.Instant
 import java.time.LocalDate
@@ -1018,6 +1016,7 @@ internal fun MuiGuide(
                         // Maybe a tap: go round once the key comes back up (see endTap).
                         val other = if (up) channels.lastIndex else 0
                         endTap = other.takeIf { it != from }
+                        if (up && other == from) onUpToTabs()  // one channel has no other end
                     } else if (up) {
                         endTap = null
                         // Holding Up: stop on the first channel; held on there a moment more, up to the tabs.
@@ -2211,11 +2210,12 @@ private fun GuidePlaylistHeading(
 @Composable
 private fun GuideDayHeading(labels: com.nuvio.tv.livetv.ui.GuideDayLabels, dayStartMs: Long, now: Long, modifier: Modifier) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val family = androidx.compose.material3.LocalTextStyle.current.fontFamily
     androidx.compose.foundation.layout.BoxWithConstraints(modifier, contentAlignment = Alignment.BottomStart) {
         val roomPx = constraints.maxWidth
         val roomHPx = constraints.maxHeight
         fun style(size: Int) = androidx.compose.ui.text.TextStyle(
-            fontSize = size.sp, fontWeight = FontWeight.Bold, fontFamily = com.nuvio.tv.ui.theme.MuiStrongFamily,
+            fontSize = size.sp, fontWeight = FontWeight.Bold, fontFamily = family,
         )
         fun fits(text: String, size: Int): Boolean {
             val r = measurer.measure(text, style(size), softWrap = false)

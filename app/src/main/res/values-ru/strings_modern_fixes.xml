@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">архив %1$d дн.</string>
     <string name="mui_past_loading">Загрузка прошедших передач…</string>
     <string name="mui_past_hint">OK: смотреть с начала · Удерживайте OK: запись или поиск · ▲ / ▼ по дням</string>
+    <string name="mui_disp_artwork">Обложка на инфопанели</string>
+    <string name="mui_disp_artwork_note">Выключите, чтобы увеличить превью</string>
 </resources>

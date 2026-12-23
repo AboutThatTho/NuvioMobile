@@ -293,4 +293,5 @@
     <string name="onetube_skip_notice_sub">"Un mensaje corto como \"Saltado: Patrocinador\""</string>
     <string name="onetube_needs_account">"Necesita una cuenta con sesión iniciada"</string>
     <string name="onetube_settings_in_use">"En uso"</string>
+    <string name="onetube_label_background_audio">Reproducir audio en segundo plano</string>
 </resources>

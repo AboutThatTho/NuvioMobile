@@ -3447,4 +3447,9 @@
     <string name="setup_adb_network">网络调试（较旧的电视、许多 Fire TV）</string>
     <string name="live_tv_list_channels_desc">由主页各行、合集文件夹和片库列表生成的频道：像直播电视一样一部接一部播放</string>
     <string name="discover_loading">加载中…</string>
+    <string name="home_poster_dialog_subtitle">影片操作</string>
+    <string name="trakt_unaired_hidden">已隐藏</string>
+    <string name="profile_pin_unlock_action">解锁</string>
+    <string name="subtitle_on">开</string>
+    <string name="livetv_guide_filter_unknown_help">在频道筛选中开启“包含未知语言”，即可显示没有语言标记的信号源。</string>
 </resources>

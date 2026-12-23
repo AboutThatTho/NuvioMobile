@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.youtube.NuTubeSheet
 import com.nuvio.tv.youtube.NuTubeSheetRow
 import kotlinx.coroutines.Dispatchers
@@ -120,7 +121,7 @@ internal fun rememberShelfItemHold(
         )
     }
     if (videoId == null && !collection) return Modifier
-    return Modifier.onPreviewKeyEvent { e -> hold.onKey(e, scope) { menu = true } }
+    return Modifier.onPreviewKeyEvent { e -> hold.onKey(e, scope) { menu = true } }.mobileHold { menu = true }
 }
 
 /** An album, playlist or mix page (not an artist's channel or a mood). */

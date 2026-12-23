@@ -198,4 +198,9 @@
     <string name="scout_country_setting">إظهار بلدي في “استكشاف”</string>
     <string name="scout_country_setting_sub">أفضل 10 للبث، وما يُعرض في دور السينما، وما يُنتج في البلد المضبوط على جهاز Android TV</string>
     <string name="licenses_attributions_justwatch_body">بيانات توفر البث من JustWatch.</string>
+    <string name="scout_country_change">تغيير البلد</string>
+    <string name="scout_country_choose">اختر بلدًا</string>
+    <string name="scout_country_this_tv">هذا التلفزيون</string>
+    <string name="scout_country_empty">لا يوجد ما يُعرض في %1$s الآن</string>
+    <string name="scout_country_empty_sub">حاول لاحقًا أو غيّر البلد.</string>
 </resources>

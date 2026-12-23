@@ -192,4 +192,9 @@
     <string name="scout_country_setting">Показывать мою страну в «Навигатор»</string>
     <string name="scout_country_setting_sub">Топ-10 для стриминга, что идёт в кино и что снимают в стране, выбранной на вашем Android TV</string>
     <string name="licenses_attributions_justwatch_body">Данные о доступности в стриминге: JustWatch.</string>
+    <string name="scout_country_change">Сменить страну</string>
+    <string name="scout_country_choose">Выберите страну</string>
+    <string name="scout_country_this_tv">Этот телевизор</string>
+    <string name="scout_country_empty">Сейчас нечего показать: %1$s</string>
+    <string name="scout_country_empty_sub">Повторите позже или смените страну.</string>
 </resources>

@@ -54,6 +54,7 @@ class MusicColdSettingsTest {
                                 select((selected + 1) % values.size)
                             })
                         },
+                        action = { _, _, _, _, _ -> },
                         group = { _, content -> Column(content = content) },
                     )
                 }

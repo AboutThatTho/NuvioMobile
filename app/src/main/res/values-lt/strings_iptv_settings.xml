@@ -1033,4 +1033,17 @@
     <string name="iptv_multiview_make_primary">Padaryti pagrindiniu</string>
     <string name="iptv_settings_detailed_guide_rows">Išsamios eilutės</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Rodo rungtynes virš transliacijų pavadinimų ir kanalų numerių. Pažymėkite ilgą pavadinimą, kad jis slinktų.</string>
+    <string name="iptv_settings_modern_motion_smooth">Sklandžiai</string>
+    <string name="iptv_settings_modern_motion_light">Lengvai</string>
+    <string name="iptv_settings_modern_motion_off">Išjungta</string>
+    <string name="iptv_settings_modern_full_bar">Informacijos juosta per visą ekraną</string>
+    <string name="iptv_settings_modern_full_bar_summary">Išblukimas: atsiranda ir dingsta virš vaizdo. Skydelis: suapvalintas skydelis. Visas plotis: juosta per visą ekraną.</string>
+    <string name="iptv_settings_modern_bar_fade">Išblukimas</string>
+    <string name="iptv_settings_modern_bar_panel">Skydelis</string>
+    <string name="iptv_settings_modern_bar_full">Visas plotis</string>
+    <string name="iptv_settings_modern_flags">Šalių vėliavos prie kategorijų</string>
+    <string name="iptv_settings_modern_flags_summary">Rodyti vėliavą prieš kiekvieną kanalų kategoriją, kurioje minima šalis.</string>
+    <string name="iptv_settings_sports_only">Tik sporto centre</string>
+    <string name="iptv_settings_sports_only_value">Tik sporto centre: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Slėpti šiuos kanalus tiesioginėje TV. Sporto centras vis tiek gali juos rasti ir paleisti.</string>
 </resources>

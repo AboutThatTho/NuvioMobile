@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">Ορισμός ως κύριο</string>
     <string name="iptv_settings_detailed_guide_rows">Αναλυτικές γραμμές</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Εμφανίζει τους αγώνες πάνω από τα ονόματα μετάδοσης και τους αριθμούς καναλιών. Επισημάνετε έναν μεγάλο τίτλο για να κυλήσει.</string>
+    <string name="iptv_settings_modern_motion_smooth">Ομαλό</string>
+    <string name="iptv_settings_modern_motion_light">Ελαφρύ</string>
+    <string name="iptv_settings_modern_motion_off">Ανενεργό</string>
+    <string name="iptv_settings_modern_full_bar">Γραμμή πληροφοριών σε πλήρη οθόνη</string>
+    <string name="iptv_settings_modern_full_bar_summary">Ξεθώριασμα: εμφανίζεται και σβήνει πάνω από την εικόνα. Πλαίσιο: στρογγυλεμένο πλαίσιο. Πλήρες πλάτος: γραμμή σε όλη την οθόνη.</string>
+    <string name="iptv_settings_modern_bar_fade">Ξεθώριασμα</string>
+    <string name="iptv_settings_modern_bar_panel">Πλαίσιο</string>
+    <string name="iptv_settings_modern_bar_full">Πλήρες πλάτος</string>
+    <string name="iptv_settings_modern_flags">Σημαίες χωρών στις κατηγορίες</string>
+    <string name="iptv_settings_modern_flags_summary">Εμφάνιση σημαίας πριν από κάθε κατηγορία καναλιών που αναφέρει χώρα.</string>
+    <string name="iptv_settings_sports_only">Μόνο στο αθλητικό κέντρο</string>
+    <string name="iptv_settings_sports_only_value">Μόνο στο αθλητικό κέντρο: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Απόκρυψη αυτών των καναλιών από τη ζωντανή τηλεόραση. Το αθλητικό κέντρο μπορεί ακόμη να τα βρει και να τα παίξει.</string>
 </resources>

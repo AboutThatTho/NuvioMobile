@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">முதன்மையாக்கு</string>
     <string name="iptv_settings_detailed_guide_rows">விரிவான வரிசைகள்</string>
     <string name="iptv_settings_detailed_guide_rows_desc">ஊட்டப் பெயர்கள் மற்றும் சேனல் எண்களுக்கு மேலே போட்டிகளைக் காட்டும். நீண்ட தலைப்பை உருட்ட அதை முன்னிலைப்படுத்தவும்.</string>
+    <string name="iptv_settings_modern_motion_smooth">சீரானது</string>
+    <string name="iptv_settings_modern_motion_light">இலகுவானது</string>
+    <string name="iptv_settings_modern_motion_off">முடக்கம்</string>
+    <string name="iptv_settings_modern_full_bar">முழுத்திரைத் தகவல் பட்டை</string>
+    <string name="iptv_settings_modern_full_bar_summary">மங்குதல்: படத்தின் மேல் மெல்ல தோன்றி மறையும். பலகை: வட்ட மூலைப் பலகை. முழு அகலம்: திரை முழுவதும் பட்டை.</string>
+    <string name="iptv_settings_modern_bar_fade">மங்குதல்</string>
+    <string name="iptv_settings_modern_bar_panel">பலகை</string>
+    <string name="iptv_settings_modern_bar_full">முழு அகலம்</string>
+    <string name="iptv_settings_modern_flags">வகைகளில் நாட்டுக் கொடிகள்</string>
+    <string name="iptv_settings_modern_flags_summary">நாட்டின் பெயர் உள்ள ஒவ்வொரு சேனல் வகைக்கும் முன் கொடியைக் காட்டு.</string>
+    <string name="iptv_settings_sports_only">விளையாட்டு மையத்தில் மட்டும்</string>
+    <string name="iptv_settings_sports_only_value">விளையாட்டு மையத்தில் மட்டும்: %1$s</string>
+    <string name="iptv_settings_sports_only_help">இந்தச் சேனல்களை நேரலை டிவியில் மறை. விளையாட்டு மையம் இன்னும் கண்டு இயக்கும்.</string>
 </resources>

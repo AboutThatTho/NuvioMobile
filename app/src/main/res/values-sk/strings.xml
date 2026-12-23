@@ -3482,4 +3482,9 @@
     <string name="setup_adb_network">Ladenie po sieti (staršie televízory, mnohé zariadenia Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanály vytvorené z radov domovskej obrazovky, priečinkov zbierok a zoznamov v knižnici: prehrávajú jeden titul za druhým ako živá televízia</string>
     <string name="discover_loading">Načítava sa...</string>
+    <string name="home_poster_dialog_subtitle">Akcie s titulom</string>
+    <string name="trakt_unaired_hidden">Skryté</string>
+    <string name="profile_pin_unlock_action">Odomknúť</string>
+    <string name="subtitle_on">Zapnuté</string>
+    <string name="livetv_guide_filter_unknown_help">Zapnite vo filtroch kanálov Zahrnúť neznáme jazyky, aby sa zobrazili streamy bez označenia jazyka.</string>
 </resources>

@@ -293,4 +293,5 @@
     <string name="onetube_skip_prompt">"%1$s ஐத் தவிர்க்கவா?"</string>
     <string name="onetube_press_ok">"OK அழுத்தவும்"</string>
     <string name="onetube_quality_auto">"தானியங்கி"</string>
+    <string name="onetube_label_background_audio">பின்னணியில் ஆடியோவை இயக்கு</string>
 </resources>

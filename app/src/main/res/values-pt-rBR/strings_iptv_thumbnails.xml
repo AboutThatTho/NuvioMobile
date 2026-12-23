@@ -38,4 +38,6 @@
     <string name="iptv_thumbs_msg_format">"O formato deste vídeo não permite miniaturas neste aparelho"</string>
     <string name="iptv_thumbs_msg_open_failed">"Não foi possível abrir este vídeo para as miniaturas"</string>
     <string name="iptv_thumbs_msg_one_decoder">"Sem miniaturas: esta TV precisa do único decodificador de vídeo para o vídeo"</string>
+    <string name="iptv_thumbs_msg_4k_off">Miniaturas 4K desligadas nas configurações</string>
+    <string name="iptv_thumbs_msg_youtube">Sem miniaturas para vídeos do YouTube</string>
 </resources>

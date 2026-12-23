@@ -1060,7 +1060,7 @@ private fun PlaybackNavHost(
                     reserveNavPill = hideBuiltInHeaders,
                 )
             } else
-            if (sportsShown) com.nuvio.tv.livetv.ui.ModernGuideTheme { com.nuvio.tv.livetv.sports.SportsScreen(
+            if (sportsShown) com.nuvio.tv.livetv.sports.SportsScreen(
                 onOpenLive = { com.nuvio.tv.livetv.sports.openLiveTvFullscreen(navController) },
                 onOpenMultiview = { channelKey ->
                     com.nuvio.tv.livetv.sports.SportsWatchLaunch.request(2, channelKey)
@@ -1085,7 +1085,7 @@ private fun PlaybackNavHost(
                         }
                     }
                 }
-            ) }
+            )
         }
 
         forkPageComposable(Screen.OnDemand.route) {

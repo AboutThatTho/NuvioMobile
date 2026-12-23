@@ -1175,10 +1175,10 @@ class VodDownloads @Inject constructor(
                     val whole = r.code == 200
                     if (r.code != 206 && !(whole && offset == 0L)) throw VodHttpFailure(r.code, false, r.header("Retry-After") != null)
                     if (size < 0) size = r.header("Content-Range")?.substringAfter('/', "")?.toLongOrNull()
-                        ?: if (whole) r.body.contentLength() else -1L
+                        ?: if (whole) checkNotNull(r.body).contentLength() else -1L
                     val expected = if (whole) size else end - offset + 1
                     val got = try {
-                        copyVodVideo(r.body.byteStream(), out, expected) { written ->
+                        copyVodVideo(checkNotNull(r.body).byteStream(), out, expected) { written ->
                             if (SystemClock.elapsedRealtime() - lastUpdate >= 500) {
                                 checkRunning()
                                 val done = before + offset + written

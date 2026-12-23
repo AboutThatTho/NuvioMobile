@@ -293,4 +293,5 @@
     <string name="onetube_quality_auto">"Auto"</string>
     <string name="onetube_label_like">"Pëlqe"</string>
     <string name="onetube_label_subscribe">"Abonohu"</string>
+    <string name="onetube_label_background_audio">Luaj audion në sfond</string>
 </resources>

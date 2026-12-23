@@ -87,6 +87,7 @@ internal object MusicLinks {
         (library.liked.value.asSequence() + library.playlists.value.asSequence().flatMap { it.songs } + library.recents.value)
             .firstOrNull { it.videoId == id }?.let { return it.toSong() }
         if (id.startsWith(NAVIDROME)) return music.musicNavidrome.song(id.removePrefix(NAVIDROME)).getOrNull()
+        if (id.startsWith(MusicEmbyStore.PREFIX)) return music.musicEmby.song(id.removePrefix(MusicEmbyStore.PREFIX)).getOrNull()
         if (YOUTUBE_VIDEO.matches(id)) YtMusicRepository.trackLinks(id).getOrNull()?.let { return it }
         return searched(id)
     }

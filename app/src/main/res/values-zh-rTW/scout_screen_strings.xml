@@ -183,4 +183,9 @@
     <string name="scout_country_setting">在 「探索」 中顯示我的國家</string>
     <string name="scout_country_setting_sub">串流 Top 10、院線上映中，以及你的 Android TV 所設國家出品的作品</string>
     <string name="licenses_attributions_justwatch_body">串流播放平台資料來自 JustWatch。</string>
+    <string name="scout_country_change">變更國家/地區</string>
+    <string name="scout_country_choose">選擇國家/地區</string>
+    <string name="scout_country_this_tv">這台電視</string>
+    <string name="scout_country_empty">%1$s 目前沒有可顯示的內容</string>
+    <string name="scout_country_empty_sub">請稍後再試或變更國家/地區。</string>
 </resources>

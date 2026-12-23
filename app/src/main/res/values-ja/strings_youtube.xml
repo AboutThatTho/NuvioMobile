@@ -293,4 +293,5 @@
     <string name="onetube_settings_in_use">"使用中"</string>
     <string name="onetube_label_like">"高評価"</string>
     <string name="onetube_label_subscribe">"登録"</string>
+    <string name="onetube_label_background_audio">バックグラウンドで音声を再生</string>
 </resources>

@@ -35,7 +35,8 @@ internal fun MusicSongMenu(song: Song, onPlay: () -> Unit, onClose: () -> Unit) 
     val starting = song.videoId in downloads.starting
     // Music on this TV, a server or a USB drive is already here: nothing to download.
     val canDownload = song.localUri.isNullOrBlank() && song.videoId.isNotBlank() &&
-        !song.videoId.startsWith("local:") && !song.videoId.startsWith("webdav:") && !song.videoId.startsWith("navidrome:")
+        !song.videoId.startsWith("local:") && !song.videoId.startsWith("webdav:") && !song.videoId.startsWith("navidrome:") &&
+        !song.videoId.startsWith(MusicEmbyStore.PREFIX)
     NuTubeSheet(
         title = song.title,
         subtitle = listOfNotNull(song.artist.takeIf { it.isNotBlank() }, song.albumName?.takeIf { it.isNotBlank() }).joinToString(" · "),

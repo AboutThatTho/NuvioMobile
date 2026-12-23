@@ -293,4 +293,5 @@
     <string name="onetube_quality_auto">"Automatikus"</string>
     <string name="onetube_label_like">"Tetszik"</string>
     <string name="onetube_label_subscribe">"Feliratkozás"</string>
+    <string name="onetube_label_background_audio">Hang lejátszása a háttérben</string>
 </resources>

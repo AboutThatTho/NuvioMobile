@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Usuń z ulubionych kategorii</string>
+    <string name="live_category_favorite">Dodaj do ulubionych kategorii</string>
+    <string name="live_leagues_top">Najlepsze ligi</string>
+    <string name="live_leagues_international">Puchary międzynarodowe i kontynentalne</string>
+    <string name="live_leagues_club_cups">Puchary klubowe</string>
+    <string name="live_leagues_national">Turnieje reprezentacji</string>
+    <string name="live_leagues_domestic">Najlepsze ligi i puchary krajowe</string>
+    <string name="live_leagues_womens_football">Piłka nożna kobiet</string>
+    <string name="live_leagues_all_mens">Wszystkie rozgrywki męskie</string>
+    <string name="live_leagues_all_womens">Wszystkie rozgrywki kobiece</string>
+    <string name="live_leagues_mens">Rozgrywki męskie</string>
+    <string name="live_leagues_womens">Rozgrywki kobiece</string>
+    <string name="live_leagues_hide_all">Ukryj wszystkie rozgrywki</string>
+    <string name="live_leagues_show_all">Pokaż wszystkie rozgrywki</string>
+    <string name="live_picture_quality">Jakość obrazu</string>
+    <string name="live_reload_video">Załaduj film ponownie</string>
+    <string name="live_channel_hidden">Ukryto. Przywróć w Zarządzaj widocznością.</string>
+    <string name="live_cant_replay">Ten kanał nie może tego powtórzyć</string>
+    <string name="live_sleep_timer_minutes">Wyłącznik czasowy: %1$d min</string>
+    <string name="live_info_resolution">Rozdzielczość</string>
+    <string name="live_info_captions">Napisy</string>
+    <string name="live_in_the_bar">Na pasku</string>
+    <string name="live_not_in_the_bar">Poza paskiem</string>
+    <string name="live_official_trailer">Oficjalny zwiastun</string>
+    <string name="live_next_event">NASTĘPNE WYDARZENIE · %1$s</string>
+    <string name="live_showing_it">NADAJE</string>
+    <string name="live_maybe_showing">MOŻE</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Ten telewizor nie ma systemowego wyboru plików. Spróbuj Na tym telewizorze.</string>
+    <plurals name="live_channel_count">
+        <item quantity="one">%1$d kanał</item>
+        <item quantity="few">%1$d kanały</item>
+        <item quantity="many">%1$d kanałów</item>
+        <item quantity="other">%1$d kanału</item>
+    </plurals>
+    <plurals name="live_copy_count">
+        <item quantity="one">%1$d kopia</item>
+        <item quantity="few">%1$d kopie</item>
+        <item quantity="many">%1$d kopii</item>
+        <item quantity="other">%1$d kopii</item>
+    </plurals>
+</resources>

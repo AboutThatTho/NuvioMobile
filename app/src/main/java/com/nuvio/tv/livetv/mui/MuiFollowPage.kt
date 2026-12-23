@@ -334,12 +334,12 @@ private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modif
 @Composable
 private fun LeaguePill(league: League, selected: Boolean, followed: Boolean, requester: FocusRequester?, onPick: () -> Unit) {
     MuiFocusBox(
-        shape = RoundedCornerShape(50), scale = 1.04f, ringGap = if (selected) 2.dp else 0.dp, requester = requester,
+        shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester,
         onFocusChange = { if (it) onPick() }, onClick = onPick,
-    ) { _ ->
-        val fg = if (selected) Mui.onAccent else Mui.Text
+    ) { focused ->
+        val fg = muiButtonText(focused)
         Row(
-            Modifier.height(44.dp).clip(RoundedCornerShape(50)).background(if (selected) Mui.accent else Mui.Card).padding(start = 8.dp, end = 15.dp),
+            Modifier.height(44.dp).muiButton(focused, selected, Mui.Card).padding(start = 8.dp, end = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val logo = rememberLeagueLogo(league)
@@ -351,7 +351,7 @@ private fun LeaguePill(league: League, selected: Boolean, followed: Boolean, req
             MuiText(league.name, size = 16, strong = selected, color = fg)
             if (followed) {
                 Spacer(Modifier.width(8.dp))
-                Box(Modifier.size(7.dp).clip(CircleShape).background(if (selected) Mui.onAccent else Mui.accent))
+                Box(Modifier.size(7.dp).clip(CircleShape).background(if (focused) fg else Mui.accent))
             }
         }
     }

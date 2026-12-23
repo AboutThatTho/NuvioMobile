@@ -73,6 +73,9 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                             onClick = { if (options.isNotEmpty()) onSelect((selected + 1) % options.size) }
                         )
                     },
+                    action = { title, detail, value, modifier, onClick ->
+                        SettingsActionRow(title = title, subtitle = detail, value = value, onClick = onClick, modifier = modifier)
+                    },
                     group = { title, content -> SettingsGroupCard(title = title, content = content) },
                 )
             }

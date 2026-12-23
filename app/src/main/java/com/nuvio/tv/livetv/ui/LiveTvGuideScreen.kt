@@ -193,8 +193,6 @@ fun LiveTvGuideScreen(
         Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background))
         return
     }
-    // Modern Interface: the guide reads its grays through NuvioTheme.colors, so one wrapper restyles it.
-    ModernGuideTheme {
     LiveTvGuideScreenBody(
         onOpenFullscreen = onOpenFullscreen,
         onOpenSettings = onOpenSettings,
@@ -211,7 +209,7 @@ fun LiveTvGuideScreen(
             viewModel = viewModel,
             initialFullscreen = startFullscreen,
     )
-    }
+
 }
 
 @Composable

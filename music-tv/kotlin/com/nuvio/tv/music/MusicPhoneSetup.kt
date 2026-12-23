@@ -24,7 +24,8 @@ import java.util.UUID
 
 enum class MusicPhoneTarget(val label: String, val path: String) {
     WEBDAV("WebDAV", "webdav"),
-    LASTFM("Last.fm", "lastfm")
+    LASTFM("Last.fm", "lastfm"),
+    SPOTIFY("Spotify", "spotify")
 }
 
 data class MusicPhoneSetupState(
@@ -37,7 +38,7 @@ data class MusicPhoneSetupState(
 )
 
 /**
- * The shared "link it on your phone" page used by WebDAV and Last.fm.
+ * The shared "link it on your phone" page used by WebDAV, Last.fm and Spotify playlists.
  *
  * Navidrome keeps its own specialised page because it also has a token-auth client and a
  * different confirmation flow. This manager handles the simpler integrations with one form page.
@@ -150,6 +151,12 @@ class MusicPhoneSetupStore internal constructor() {
                     handler.postDelayed({ closeServer() }, 1_500L)
                     app.withAppLocale().getString(R.string.music_phone_lastfm_signed_in, account)
                 }
+            }
+            MusicPhoneTarget.SPOTIFY -> {
+                // The TV shows how it goes, on this panel and on the Spotify card behind it.
+                MusicSpotifyImport.start(app, fields.optString("playlist").trim())
+                val state = MusicSpotifyImport.state.value
+                state.error?.let { Result.failure(IllegalArgumentException(it)) } ?: Result.success(state.progress.orEmpty())
             }
         }
     }

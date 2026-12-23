@@ -9,4 +9,11 @@
     <string name="nutube_subs_most_relevant">Meest relevant</string>
     <string name="nutube_like">Vind ik leuk</string>
     <string name="nutube_video_actions">Videoacties, reacties en afspeellijsten</string>
+    <string name="media_music_open_failed">Kan Muziek niet openen. Probeer het opnieuw.</string>
+    <string name="nutube_comment_likes">Likes</string>
+    <string name="nutube_comment_liked">Je vond dit leuk</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s reactie</item>
+        <item quantity="other">%1$s reacties</item>
+    </plurals>
 </resources>

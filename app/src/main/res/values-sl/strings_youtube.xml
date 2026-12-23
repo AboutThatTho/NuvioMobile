@@ -293,4 +293,5 @@
     <string name="onetube_skip_prompt">"Preskočim %1$s?"</string>
     <string name="onetube_press_ok">"Pritisnite OK"</string>
     <string name="onetube_quality_auto">"Samodejno"</string>
+    <string name="onetube_label_background_audio">Predvajaj zvok v ozadju</string>
 </resources>

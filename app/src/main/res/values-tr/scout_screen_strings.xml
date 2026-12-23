@@ -186,4 +186,9 @@
     <string name="scout_country_setting">“Keşfet”\'te ülkemi göster</string>
     <string name="scout_country_setting_sub">Yayında İlk 10, sinemalarda olanlar ve Android TV\'nde ayarlı ülkede yapılanlar</string>
     <string name="licenses_attributions_justwatch_body">Yayın erişilebilirlik verileri JustWatch\'tan.</string>
+    <string name="scout_country_change">Ülkeyi değiştir</string>
+    <string name="scout_country_choose">Ülke seçin</string>
+    <string name="scout_country_this_tv">Bu TV</string>
+    <string name="scout_country_empty">Şu anda %1$s için gösterilecek bir şey yok</string>
+    <string name="scout_country_empty_sub">Daha sonra tekrar deneyin veya ülkeyi değiştirin.</string>
 </resources>

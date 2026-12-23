@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">Catch-up %1$d Tage</string>
     <string name="mui_past_loading">Vergangene Sendungen werden geladen…</string>
     <string name="mui_past_hint">OK: von Anfang an abspielen · OK halten: aufnehmen oder suchen · ▲ / ▼ durch die Tage</string>
+    <string name="mui_disp_artwork">Bild im Infofeld</string>
+    <string name="mui_disp_artwork_note">Ausschalten für eine größere Vorschau</string>
 </resources>

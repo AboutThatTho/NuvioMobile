@@ -293,4 +293,5 @@
     <string name="onetube_skip_notice_sub">"Krótki komunikat, np. „Pominięto: Sponsor”"</string>
     <string name="onetube_needs_account">"Wymaga zalogowanego konta"</string>
     <string name="onetube_quality_auto">"Auto"</string>
+    <string name="onetube_label_background_audio">Odtwarzaj dźwięk w tle</string>
 </resources>

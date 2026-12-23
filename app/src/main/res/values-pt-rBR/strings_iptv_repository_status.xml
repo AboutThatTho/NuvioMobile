@@ -45,4 +45,9 @@
         <item quantity="other">"\"%1$s\" expira em %2$d dias"</item>
     </plurals>
     <string name="iptv_repository_status_storage_full_short">"Sem espaço de armazenamento suficiente neste aparelho. O guia anterior foi mantido."</string>
+    <string name="iptv_repository_default_stalker_name">Portal Stalker</string>
+    <string name="iptv_repository_uncategorized">Sem categoria</string>
+    <string name="iptv_repository_unnamed_channel">Canal %1$s</string>
+    <string name="iptv_repository_guide_user_agent_hint">Se o provedor deste guia pedir um user agent específico, digite-o nas configurações do guia.</string>
+    <string name="iptv_repository_empty_response">Resposta vazia</string>
 </resources>

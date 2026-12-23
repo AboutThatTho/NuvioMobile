@@ -248,6 +248,18 @@ class SportsRowsTest {
     }
 
     @Test
+    fun `the top row keeps live and today's games and leaves later days to the rows`() {
+        val noon = java.time.LocalDate.of(2026, 12, 22).atTime(12, 0).toInstant(java.time.ZoneOffset.UTC).toEpochMilli()
+        val live = event("live", at = noon - 20 * hour, state = GameState.LIVE)
+        val tonight = event("tonight", at = noon + 8 * hour)
+        val later = event("later", at = noon + 6 * day)
+        val page = MyTeamsPage(listOf(live, tonight, later), emptyList())
+        assertEquals(listOf("live", "tonight"), page.todayOnTop(noon, java.time.ZoneOffset.UTC).heroes.map { it.id })
+        val today = MyTeamsPage(listOf(tonight), emptyList())
+        assertTrue(today === today.todayOnTop(noon, java.time.ZoneOffset.UTC))
+    }
+
+    @Test
     fun `upcoming and hero date boundaries remain as before`() {
         val offsets = listOf(-3 * hour - 1, -3 * hour, -hour - 1, -hour, 8 * day, 8 * day + 1)
         val events = offsets.mapIndexed { i, delta -> event("pre-$i", at = now + delta) }

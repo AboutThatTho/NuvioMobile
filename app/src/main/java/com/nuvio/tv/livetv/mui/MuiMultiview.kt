@@ -63,12 +63,12 @@ private fun Modifier.pickerCursor(on: Boolean, tint: Boolean): Modifier {
     val shape = RoundedCornerShape(12.dp)
     return this.clip(shape)
         .background(if (on) Mui.Focus else if (tint) Mui.Raised else Color.Transparent)
-        .then(if (on) Modifier.border(2.5.dp, Mui.accent, shape) else Modifier)
+        .then(if (on) Modifier.border(2.dp, Mui.Ring, shape) else Modifier)
 }
 
 /**
- * A pill button of the picker and the top bar: the theme colour when [selected] (a soft tint of it when
- * [subtle], for the Live now / Later today chips), a faint white fill otherwise, the accent ring when focused.
+ * A pill button of the picker and the top bar, coloured as Nuvio's own. [subtle]: the Live now / Later today chips,
+ * a soft tint of the theme colour when [selected].
  */
 @Composable
 internal fun MuiMiniPill(
@@ -84,23 +84,15 @@ internal fun MuiMiniPill(
     MuiFocusBox(
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        scale = 1f,
-        ringGap = if (selected && !subtle) 2.dp else 0.dp,
+        scale = MUI_BUTTON_LIFT,
+        ring = false,
         onClick = if (enabled) onClick else null,
-    ) { _ ->
-        val bg = when {
-            selected && subtle -> lerp(Mui.Raised, Mui.accent, 0.28f)
-            selected -> Mui.accent
-            else -> Color.White.copy(alpha = 0.08f)
-        }
-        val fg = when {
-            selected && !subtle -> Mui.onAccent
-            !enabled -> Mui.Dim
-            else -> Mui.Text
-        }
+    ) { focused ->
+        val off = if (selected && subtle) lerp(Mui.Raised, Mui.accent, 0.28f) else Mui.Card
+        val fg = if (!enabled && !focused) Mui.Dim else muiButtonText(focused)
         Row(
             Modifier.then(if (center) Modifier.fillMaxWidth() else Modifier)
-                .height(34.dp).clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 16.dp),
+                .height(34.dp).muiButton(focused, selected && !subtle, off).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = if (center) Arrangement.Center else Arrangement.Start,
         ) {
@@ -118,7 +110,7 @@ internal fun MuiMiniPill(
 internal fun MuiLayoutPill(label: String, modifier: Modifier = Modifier, icon: @Composable () -> Unit, onClick: () -> Unit) {
     MuiFocusBox(modifier = modifier, shape = RoundedCornerShape(50), scale = 1f, onClick = onClick) { _ ->
         Row(
-            Modifier.height(34.dp).clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.08f)).padding(horizontal = 14.dp),
+            Modifier.height(34.dp).muiButton(focused = false, selected = false, off = Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             icon()

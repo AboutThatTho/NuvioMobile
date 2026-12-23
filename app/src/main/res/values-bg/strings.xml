@@ -3311,4 +3311,9 @@
     <string name="setup_adb_network">Отстраняване на грешки по мрежата (по-стари телевизори, много Fire TV)</string>
     <string name="live_tv_list_channels_desc">Канали от редовете на началния екран, папките с колекции и списъците в библиотеката: пускат заглавия едно след друго, като телевизия на живо</string>
     <string name="discover_loading">Зареждане...</string>
+    <string name="home_poster_dialog_subtitle">Действия за заглавието</string>
+    <string name="trakt_unaired_hidden">Скрито</string>
+    <string name="profile_pin_unlock_action">Отключване</string>
+    <string name="subtitle_on">Вкл.</string>
+    <string name="livetv_guide_filter_unknown_help">Включете „Включване на непознати езици“ във филтрите на каналите, за да се виждат потоци без етикет за език.</string>
 </resources>

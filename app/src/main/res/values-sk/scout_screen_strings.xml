@@ -192,4 +192,9 @@
     <string name="scout_country_setting">Zobraziť moju krajinu v „Objavovať“</string>
     <string name="scout_country_setting_sub">Top 10 na streamovanie, čo beží v kinách a čo vzniká v krajine nastavenej na vašej Android TV</string>
     <string name="licenses_attributions_justwatch_body">Údaje o dostupnosti v streamovaní od JustWatch.</string>
+    <string name="scout_country_change">Zmeniť krajinu</string>
+    <string name="scout_country_choose">Vyberte krajinu</string>
+    <string name="scout_country_this_tv">Tento televízor</string>
+    <string name="scout_country_empty">Pre %1$s teraz niet čo zobraziť</string>
+    <string name="scout_country_empty_sub">Skúste to neskôr alebo zmeňte krajinu.</string>
 </resources>

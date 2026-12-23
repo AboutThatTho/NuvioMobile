@@ -1031,4 +1031,17 @@
     <string name="iptv_multiview_make_primary">Bëje kryesor</string>
     <string name="iptv_settings_detailed_guide_rows">Rreshta të detajuar</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Shfaq ndeshjet mbi emrat e transmetimeve dhe numrat e kanaleve. Theksoni një titull të gjatë që të lëvizë.</string>
+    <string name="iptv_settings_modern_motion_smooth">E butë</string>
+    <string name="iptv_settings_modern_motion_light">E lehtë</string>
+    <string name="iptv_settings_modern_motion_off">Joaktiv</string>
+    <string name="iptv_settings_modern_full_bar">Shirit informacioni në ekran të plotë</string>
+    <string name="iptv_settings_modern_full_bar_summary">Zbehje: shfaqet dhe zhduket mbi pamje. Panel: panel me cepa të rrumbullakët. Gjerësi e plotë: shirit në gjithë ekranin.</string>
+    <string name="iptv_settings_modern_bar_fade">Zbehje</string>
+    <string name="iptv_settings_modern_bar_panel">Panel</string>
+    <string name="iptv_settings_modern_bar_full">Gjerësi e plotë</string>
+    <string name="iptv_settings_modern_flags">Flamujt e shteteve te kategoritë</string>
+    <string name="iptv_settings_modern_flags_summary">Shfaq një flamur para çdo kategorie kanalesh që përmend një shtet.</string>
+    <string name="iptv_settings_sports_only">Vetëm te Qendra sportive</string>
+    <string name="iptv_settings_sports_only_value">Vetëm te Qendra sportive: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Fshihi këto kanale nga TV direkt. Qendra sportive mund t’i gjejë dhe luajë sërish.</string>
 </resources>

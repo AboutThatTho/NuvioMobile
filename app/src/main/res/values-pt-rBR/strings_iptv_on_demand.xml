@@ -207,4 +207,13 @@
     <string name="iptv_od_move_failed">"Não foi possível terminar de mover: %1$s Movidos %2$d de %3$d."</string>
     <string name="iptv_od_move_stopped">"Movimentação interrompida. %1$d de %2$d movidos para %3$s; o restante ficou onde estava."</string>
     <string name="iptv_on_demand_choose_version_hint">"Seu provedor tem este título mais de uma vez."</string>
+    <string name="iptv_od_err_link">A fonte retornou HTTP %1$d. Escolha a fonte novamente para obter um novo link.</string>
+    <string name="iptv_od_err_transfer">A conexão foi interrompida. Tente o download de novo ou escolha outra fonte.</string>
+    <string name="iptv_od_err_write">Não foi possível salvar o download. Verifique o espaço livre e reconecte a unidade ou a pasta de rede.</string>
+    <string name="iptv_ondemand_other_category">Outros</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Padrão</string>
+    <string name="iptv_ondemand_episode_number">Episódio %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Seu provedor tem este título mais de uma vez.</string>
 </resources>

@@ -587,4 +587,6 @@
     <string name="music_mix_because">Потому что вы слушали %1$s</string>
     <string name="music_mix_daily">Микс дня %1$s</string>
     <string name="music_integrations_import_failed">"Не удалось импортировать плейлист."</string>
+    <string name="music_spotify_playlist_progress">"%1$s (%2$d из %3$d)…"</string>
+    <string name="music_spotify_track_progress">"%1$s: %2$d из %3$d…"</string>
 </resources>

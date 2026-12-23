@@ -6,11 +6,10 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,13 +23,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Cloud
@@ -54,20 +52,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import androidx.compose.ui.draw.clip
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.record.RecordingStorage
+import com.nuvio.tv.mobile.mobileDp
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -97,7 +90,7 @@ internal fun MusicWebDavScreen(
     LaunchedEffect(Unit) {
         MusicWebDav.init(context)
         withFrameNanos { }
-        runCatching { closeFocus.requestFocus() }
+        closeFocus.tryRequestFocus()
     }
 
     LaunchedEffect(config.configured) {
@@ -124,54 +117,34 @@ internal fun MusicWebDavScreen(
 
     BackHandler(onBack = onClose)
 
-    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp)) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                WebDavCloseButton(
-                    modifier = Modifier.focusRequester(closeFocus),
-                    onClick = onClose
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.music_integrations_webdav),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
-                        fontSize = MusicType.Display,
-                        lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.spokenHeading()
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(R.string.music_webdav_subtitle),
-                        color = MusicPalette.textMuted,
-                        fontSize = MusicType.Body
-                    )
+    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
+            MusicPageHeader(
+                title = stringResource(R.string.music_integrations_webdav),
+                subtitle = stringResource(R.string.music_webdav_subtitle),
+                onBack = onClose,
+                backFocus = closeFocus,
+                actions = {
+                    if (config.configured && !editing) {
+                        MusicButton(
+                            icon = Icons.Default.Refresh,
+                            label = stringResource(R.string.music_refresh),
+                            onClick = { reload++ }
+                        )
+                        MusicButton(
+                            icon = Icons.Default.Settings,
+                            label = stringResource(R.string.music_server),
+                            onClick = { editing = true }
+                        )
+                    } else {
+                        MusicButton(
+                            icon = Icons.Default.QrCode2,
+                            label = stringResource(R.string.music_link_with_phone),
+                            onClick = { showPhone = true }
+                        )
+                    }
                 }
-                if (config.configured && !editing) {
-                    WebDavPill(
-                        icon = Icons.Default.Refresh,
-                        label = stringResource(R.string.music_refresh),
-                        onClick = { reload++ }
-                    )
-                    WebDavPill(
-                        icon = Icons.Default.Settings,
-                        label = stringResource(R.string.music_server),
-                        onClick = { editing = true }
-                    )
-                } else {
-                    WebDavPill(
-                        icon = Icons.Default.QrCode2,
-                        label = stringResource(R.string.music_link_with_phone),
-                        primary = true,
-                        onClick = { showPhone = true }
-                    )
-                }
-            }
+            )
 
             Spacer(Modifier.height(16.dp))
 
@@ -237,16 +210,15 @@ private fun WebDavConnectForm(
     var error by remember { mutableStateOf<String?>(null) }
 
     Column(
-        Modifier.fillMaxSize(),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
             Modifier
-                .width(720.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(MusicPalette.surface)
-                .border(1.dp, MusicPalette.border, RoundedCornerShape(20.dp))
+                .widthIn(max = 720.dp)
+                .fillMaxWidth()
+                .musicPanel()
                 .padding(24.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -273,7 +245,7 @@ private fun WebDavConnectForm(
                 lineHeight = MusicType.SmallLine
             )
             Spacer(Modifier.height(18.dp))
-            WebDavField(
+            MusicTextField(
                 label = stringResource(R.string.music_server_url),
                 value = url,
                 placeholder = stringResource(R.string.music_example_webdav),
@@ -281,37 +253,40 @@ private fun WebDavConnectForm(
                 onDone = { keyboard?.hide() }
             )
             Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                WebDavField(
-                    label = stringResource(R.string.music_integrations_username),
-                    value = user,
-                    placeholder = stringResource(R.string.music_optional),
-                    onValueChange = { user = it },
-                    onDone = { keyboard?.hide() },
-                    modifier = Modifier.weight(1f)
-                )
-                WebDavField(
-                    label = stringResource(R.string.music_integrations_password),
-                    value = password,
-                    placeholder = stringResource(R.string.music_optional),
-                    onValueChange = { password = it },
-                    onDone = { keyboard?.hide() },
-                    password = true,
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            MusicPair(
+                first = { width ->
+                    MusicTextField(
+                            label = stringResource(R.string.music_integrations_username),
+                            value = user,
+                            placeholder = stringResource(R.string.music_optional),
+                            onValueChange = { user = it },
+                            onDone = { keyboard?.hide() },
+                            modifier = width
+                        )
+                },
+                second = { width ->
+                    MusicTextField(
+                            label = stringResource(R.string.music_integrations_password),
+                            value = password,
+                            placeholder = stringResource(R.string.music_optional),
+                            onValueChange = { password = it },
+                            onDone = { keyboard?.hide() },
+                            password = true,
+                            modifier = width
+                        )
+                }
+            )
             error?.let {
                 Spacer(Modifier.height(10.dp))
                 Text(text = knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
             }
             val urlError = stringResource(R.string.music_webdav_url_error)
             Spacer(Modifier.height(20.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                WebDavPill(
+            MusicActions {
+                MusicButton(
                     icon = Icons.Default.Cloud,
                     label = if (current.configured) stringResource(R.string.music_webdav_save_changes)
                     else stringResource(R.string.music_webdav_connect_button),
-                    primary = true,
                     onClick = {
                         keyboard?.hide()
                         if (!url.trim().startsWith("http://") &&
@@ -325,7 +300,7 @@ private fun WebDavConnectForm(
                     }
                 )
                 if (onCancel != null) {
-                    WebDavPill(
+                    MusicButton(
                         icon = Icons.AutoMirrored.Filled.ArrowBack,
                         label = stringResource(R.string.action_cancel),
                         onClick = {
@@ -339,27 +314,6 @@ private fun WebDavConnectForm(
     }
 }
 
-@Composable
-private fun WebDavField(
-    label: String,
-    value: String,
-    placeholder: String,
-    onValueChange: (String) -> Unit,
-    onDone: () -> Unit,
-    modifier: Modifier = Modifier,
-    password: Boolean = false
-) {
-    MusicTextField(
-        label = label,
-        value = value,
-        placeholder = placeholder,
-        onValueChange = onValueChange,
-        modifier = modifier,
-        password = password,
-        fontSize = MusicType.Body,
-        onDone = onDone
-    )
-}
 
 @Composable
 private fun WebDavBrowser(
@@ -384,7 +338,7 @@ private fun WebDavBrowser(
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         if (browseUrl != rootUrl) {
-            WebDavPill(
+            MusicButton(
                 icon = Icons.AutoMirrored.Filled.ArrowBack,
                 label = stringResource(R.string.music_back),
                 onClick = onBack
@@ -408,10 +362,9 @@ private fun WebDavBrowser(
             )
         }
         if (audio.isNotEmpty()) {
-            WebDavPill(
+            MusicButton(
                 icon = Icons.Default.PlayArrow,
                 label = stringResource(R.string.music_play_folder),
-                primary = true,
                 onClick = onPlayAll
             )
         }
@@ -462,13 +415,7 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .height(58.dp)
-            .clip(RoundedCornerShape(11.dp))
-            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
-            .border(
-                2.dp,
-                if (focused) Mui.accent else Color.Transparent,
-                RoundedCornerShape(11.dp)
-            )
+            .musicHighlight(focused, RoundedCornerShape(11.dp), MusicPalette.surface)
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.dp),
@@ -478,7 +425,7 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
         Icon(
             if (entry.isDirectory) Icons.Default.Folder else Icons.Default.MusicNote,
             contentDescription = null,
-            tint = if (entry.isDirectory) MusicPalette.accent else MusicPalette.accentTeal,
+            tint = MusicPalette.accent,
             modifier = Modifier.size(20.dp)
         )
         Column(Modifier.weight(1f)) {
@@ -491,7 +438,7 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = if (entry.isDirectory) stringResource(R.string.music_webdav_folder) else formatDownloadBytes(entry.size),
+                text = if (entry.isDirectory) stringResource(R.string.music_webdav_folder) else RecordingStorage.sizeLabel(LocalContext.current, entry.size),
                 color = MusicPalette.textMuted,
                 fontSize = MusicType.Tiny
             )
@@ -505,84 +452,6 @@ private fun WebDavRow(entry: WebDavEntry, onClick: () -> Unit) {
     }
 }
 
-@Composable
-private fun WebDavPill(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    label: String,
-    modifier: Modifier = Modifier,
-    primary: Boolean = false,
-    onClick: () -> Unit
-) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier
-            .clip(RoundedCornerShape(50))
-            .background(
-                when {
-                    focused -> MusicPalette.surfaceFocused
-                    primary -> MusicPalette.accent
-                    else -> MusicPalette.surfaceRaised
-                }
-            )
-            .border(
-                2.dp,
-                if (focused) Mui.accent else MusicPalette.border,
-                RoundedCornerShape(50)
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 15.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = when {
-                focused -> Mui.Text
-                primary -> Mui.onAccent
-                else -> MusicPalette.text
-            },
-            modifier = Modifier.size(17.dp)
-        )
-        Text(
-            text = label,
-            color = when {
-                focused -> Mui.Text
-                primary -> Mui.onAccent
-                else -> MusicPalette.text
-            },
-            fontSize = MusicType.Small,
-            fontWeight = FontWeight.SemiBold
-        )
-    }
-}
-
-@Composable
-private fun WebDavCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Box(
-        modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .background(if (focused) Mui.Focus else MusicPalette.surfaceRaised)
-            .border(
-                2.dp,
-                if (focused) Mui.accent else MusicPalette.border,
-                CircleShape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) Mui.Text else MusicPalette.text,
-            modifier = Modifier.size(20.dp)
-        )
-    }
-}
 
 private fun webDavSong(entry: WebDavEntry): Song = Song(
     videoId = "webdav:${entry.url}",

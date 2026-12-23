@@ -293,4 +293,5 @@
     <string name="onetube_quality_auto">"Automatinė"</string>
     <string name="onetube_label_like">"Patinka"</string>
     <string name="onetube_label_subscribe">"Prenumeruoti"</string>
+    <string name="onetube_label_background_audio">Leisti garsą fone</string>
 </resources>

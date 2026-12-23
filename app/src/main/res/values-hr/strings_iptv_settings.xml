@@ -1032,4 +1032,17 @@
     <string name="iptv_multiview_make_primary">Postavi kao glavni</string>
     <string name="iptv_settings_detailed_guide_rows">Detaljni retci</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Prikaži susrete iznad naziva prijenosa i brojeva kanala. Označite dug naslov da se pomiče.</string>
+    <string name="iptv_settings_modern_motion_smooth">Glatko</string>
+    <string name="iptv_settings_modern_motion_light">Lagano</string>
+    <string name="iptv_settings_modern_motion_off">Isključeno</string>
+    <string name="iptv_settings_modern_full_bar">Informacijska traka na cijelom zaslonu</string>
+    <string name="iptv_settings_modern_full_bar_summary">Izblijedi: pojavljuje se i nestaje preko slike. Ploča: zaobljena ploča. Puna širina: traka preko cijelog zaslona.</string>
+    <string name="iptv_settings_modern_bar_fade">Izblijedi</string>
+    <string name="iptv_settings_modern_bar_panel">Ploča</string>
+    <string name="iptv_settings_modern_bar_full">Puna širina</string>
+    <string name="iptv_settings_modern_flags">Zastave država uz kategorije</string>
+    <string name="iptv_settings_modern_flags_summary">Prikaži zastavu ispred svake kategorije kanala koja imenuje državu.</string>
+    <string name="iptv_settings_sports_only">Samo u sportskom centru</string>
+    <string name="iptv_settings_sports_only_value">Samo u sportskom centru: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Sakrij ove kanale iz TV-a uživo. Sportski centar i dalje ih može pronaći i reproducirati.</string>
 </resources>

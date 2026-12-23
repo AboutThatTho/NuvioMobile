@@ -3439,4 +3439,9 @@
     <string name="setup_adb_network">ネットワークデバッグ（古いテレビ、多くのFire TV）</string>
     <string name="live_tv_list_channels_desc">ホームの列、コレクションのフォルダー、ライブラリのリストから作るチャンネル。ライブTVのように作品を次々と再生します</string>
     <string name="discover_loading">読み込み中...</string>
+    <string name="home_poster_dialog_subtitle">作品の操作</string>
+    <string name="trakt_unaired_hidden">非表示</string>
+    <string name="profile_pin_unlock_action">ロック解除</string>
+    <string name="subtitle_on">オン</string>
+    <string name="livetv_guide_filter_unknown_help">言語ラベルのない配信を表示するには、チャンネルフィルターで「不明な言語を含める」をオンにしてください。</string>
 </resources>

@@ -192,4 +192,9 @@
     <string name="scout_country_setting">Zobrazit moji zemi ve „Objevovat“</string>
     <string name="scout_country_setting_sub">Top 10 ke streamování, co běží v kinech a co vzniká v zemi nastavené na vaší Android TV</string>
     <string name="licenses_attributions_justwatch_body">Údaje o dostupnosti ve streamování od JustWatch.</string>
+    <string name="scout_country_change">Změnit zemi</string>
+    <string name="scout_country_choose">Vyberte zemi</string>
+    <string name="scout_country_this_tv">Tato TV</string>
+    <string name="scout_country_empty">Pro %1$s teď není co zobrazit</string>
+    <string name="scout_country_empty_sub">Zkuste to později nebo změňte zemi.</string>
 </resources>

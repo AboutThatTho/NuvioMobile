@@ -3444,4 +3444,9 @@
     <string name="setup_adb_network">Netværksfejlretning (ældre tv, mange Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanaler lavet af rækkerne på startsiden, samlingsmapper og bibliotekslister: de afspiller en titel efter en anden, som live-tv</string>
     <string name="discover_loading">Indlæser...</string>
+    <string name="home_poster_dialog_subtitle">Handlinger for titlen</string>
+    <string name="trakt_unaired_hidden">Skjult</string>
+    <string name="profile_pin_unlock_action">Lås op</string>
+    <string name="subtitle_on">Til</string>
+    <string name="livetv_guide_filter_unknown_help">Slå Medtag ukendte sprog til i kanalfiltrene for at vise streams uden sprogmærke.</string>
 </resources>

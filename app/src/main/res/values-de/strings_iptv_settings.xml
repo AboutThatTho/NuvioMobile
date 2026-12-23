@@ -1034,4 +1034,17 @@
     <string name="iptv_multiview_make_primary">Zum Hauptfenster machen</string>
     <string name="iptv_settings_detailed_guide_rows">Detaillierte Zeilen</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Zeigt Begegnungen über Feed-Namen und Sendernummern. Markiere einen langen Titel, um ihn durchlaufen zu lassen.</string>
+    <string name="iptv_settings_modern_motion_smooth">Flüssig</string>
+    <string name="iptv_settings_modern_motion_light">Leicht</string>
+    <string name="iptv_settings_modern_motion_off">Aus</string>
+    <string name="iptv_settings_modern_full_bar">Vollbild-Infoleiste</string>
+    <string name="iptv_settings_modern_full_bar_summary">Überblenden: blendet über dem Bild ein und aus. Panel: ein abgerundetes Feld. Volle Breite: eine Leiste über den ganzen Bildschirm.</string>
+    <string name="iptv_settings_modern_bar_fade">Überblenden</string>
+    <string name="iptv_settings_modern_bar_panel">Panel</string>
+    <string name="iptv_settings_modern_bar_full">Volle Breite</string>
+    <string name="iptv_settings_modern_flags">Länderflaggen bei Kategorien</string>
+    <string name="iptv_settings_modern_flags_summary">Vor jeder Senderkategorie, die ein Land nennt, eine Flagge anzeigen.</string>
+    <string name="iptv_settings_sports_only">Nur im Sport-Hub</string>
+    <string name="iptv_settings_sports_only_value">Nur im Sport-Hub: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Diese Sender in Live TV ausblenden. Der Sport-Hub kann sie weiterhin finden und abspielen.</string>
 </resources>

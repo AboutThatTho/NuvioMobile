@@ -3319,4 +3319,9 @@
     <string name="setup_adb_network">Depuración por red (televisores antiguos, muchos Fire TV)</string>
     <string name="live_tv_list_channels_desc">Canales creados con las filas de Inicio, las carpetas de colecciones y las listas de la biblioteca: reproducen un título tras otro, como la TV en directo</string>
     <string name="discover_loading">Cargando...</string>
+    <string name="home_poster_dialog_subtitle">Acciones del título</string>
+    <string name="trakt_unaired_hidden">Oculto</string>
+    <string name="profile_pin_unlock_action">Desbloquear</string>
+    <string name="subtitle_on">Activado</string>
+    <string name="livetv_guide_filter_unknown_help">Activa «Incluir idiomas desconocidos» en los filtros de canales para ver las señales sin idioma indicado.</string>
 </resources>

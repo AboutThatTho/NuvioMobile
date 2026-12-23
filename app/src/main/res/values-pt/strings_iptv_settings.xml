@@ -1036,4 +1036,17 @@
     <string name="iptv_multiview_make_primary">Tornar principal</string>
     <string name="iptv_settings_detailed_guide_rows">Linhas detalhadas</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Mostra os confrontos acima dos nomes das transmissões e dos números dos canais. Destaque um título longo para rolá-lo.</string>
+    <string name="iptv_settings_modern_motion_smooth">Suave</string>
+    <string name="iptv_settings_modern_motion_light">Leve</string>
+    <string name="iptv_settings_modern_motion_off">Desligado</string>
+    <string name="iptv_settings_modern_full_bar">Barra de informações em tela cheia</string>
+    <string name="iptv_settings_modern_full_bar_summary">Esmaecer: aparece e some sobre a imagem. Painel: um painel arredondado. Largura total: uma barra por toda a tela.</string>
+    <string name="iptv_settings_modern_bar_fade">Esmaecer</string>
+    <string name="iptv_settings_modern_bar_panel">Painel</string>
+    <string name="iptv_settings_modern_bar_full">Largura total</string>
+    <string name="iptv_settings_modern_flags">Bandeiras nas categorias</string>
+    <string name="iptv_settings_modern_flags_summary">Mostrar uma bandeira antes de cada categoria de canais que indica um país.</string>
+    <string name="iptv_settings_sports_only">Somente na Central de Esportes</string>
+    <string name="iptv_settings_sports_only_value">Somente na Central de Esportes: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Ocultar estes canais da TV ao vivo. A Central de Esportes ainda pode encontrá-los e reproduzi-los.</string>
 </resources>

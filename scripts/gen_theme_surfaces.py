@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = [ROOT / "app/src/main/java/com/nuvio/tv", ROOT / "app/src/full/java/com/nuvio/tv"]
+SOURCES = [ROOT / "app/src/main/java/com/nuvio/tv", ROOT / "app/src/full/java/com/nuvio/tv",
+           ROOT / "music-tv/kotlin/com/nuvio/tv"]
 OUT = ROOT / "docs/THEME_SURFACES.md"
 
 # The pieces that read the theme (ui/components/SkinSurfaces.kt and what is built on them): name -> what it draws.
@@ -37,20 +38,22 @@ PIECES = [
 ON_PURPOSE = {
     "cameras/CameraView.kt": "A full-screen video.",
     "livetv/ui/RemoteButtonTester.kt": "A full black page to read key codes on.",
+    "mobile/MobileTouchDialog.kt": "Only adds touch to a dialog; the screens that use it draw the themed body.",
+    "music/MusicScreen.kt": "Whole pages of Music (Now Playing, Party, a video), painted like the page itself.",
     "ui/components/Synopsis.kt": "A full page of text over the title's own artwork.",
     "ui/screens/detail/EpisodeOptionsOverlay.kt": "A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme.",
     "ui/screens/detail/SharedTrailerOverlay.kt": "A full-screen video.",
     "ui/screens/profile/ProfileSelectionPin.kt": "A full page in the profile's own colours.",
-    "ui/screens/settings/SettingsLockGate.kt": "The same PIN page.",
+    "ui/screens/settings/SettingsLockGate.kt": "The PIN page, full screen.",
     "youtube/ShortsPlayer.kt": "A full-screen video.",
 }
 
-WINDOW = re.compile(r"^(?!\s*(?:fun|import|\*|//))(?:.*[\s.(])?(?:Dialog|Popup)\(\s*(?:$|onDismissRequest|popupPositionProvider|alignment)", re.M)
+WINDOW = re.compile(r"^(?!\s*(?:fun|import|\*|//))(?:.*[\s.(])?(?:MobileTouchDialog|Dialog|Popup)\(\s*(?:$|onDismissRequest|popupPositionProvider|alignment)", re.M)
 
 
 def sources():
     for base in SOURCES:
-        for path in sorted(base.rglob("*.kt")):
+        for path in sorted(base.rglob("*.kt"), key=lambda p: p.as_posix()):
             yield path, path.relative_to(base).as_posix()
 
 

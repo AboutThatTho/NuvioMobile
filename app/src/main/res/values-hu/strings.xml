@@ -3297,4 +3297,9 @@
     <string name="setup_adb_network">Hálózati hibakeresés (régebbi tévék, sok Fire TV)</string>
     <string name="live_tv_list_channels_desc">Csatornák a kezdőlap soraiból, a gyűjteménymappákból és a könyvtárlistákból: egymás után játsszák le a címeket, mint az élő tévé</string>
     <string name="discover_loading">Betöltés...</string>
+    <string name="home_poster_dialog_subtitle">Műveletek a címmel</string>
+    <string name="trakt_unaired_hidden">Elrejtve</string>
+    <string name="profile_pin_unlock_action">Feloldás</string>
+    <string name="subtitle_on">Be</string>
+    <string name="livetv_guide_filter_unknown_help">Kapcsold be a csatornaszűrőkben az Ismeretlen nyelvek is beállítást a nyelvjelölés nélküli adások megjelenítéséhez.</string>
 </resources>

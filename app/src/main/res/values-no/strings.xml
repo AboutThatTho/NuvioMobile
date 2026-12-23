@@ -3344,4 +3344,9 @@
     <string name="setup_adb_network">Nettverksfeilsøking (eldre TV-er, mange Fire TV-er)</string>
     <string name="live_tv_list_channels_desc">Kanaler laget av radene på Hjem, samlingsmapper og bibliotekslister: de spiller én tittel etter en annen, som direkte-TV</string>
     <string name="discover_loading">Laster...</string>
+    <string name="home_poster_dialog_subtitle">Handlinger for tittelen</string>
+    <string name="trakt_unaired_hidden">Skjult</string>
+    <string name="profile_pin_unlock_action">Lås opp</string>
+    <string name="subtitle_on">På</string>
+    <string name="livetv_guide_filter_unknown_help">Slå på Ta med ukjente språk i kanalfiltrene for å vise strømmer uten språkmerking.</string>
 </resources>

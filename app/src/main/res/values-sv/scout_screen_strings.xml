@@ -186,4 +186,9 @@
     <string name="scout_country_setting">Visa mitt land i ”Utforska”</string>
     <string name="scout_country_setting_sub">En topp 10 att streama, vad som går på bio och vad som görs i landet din Android TV är inställd på</string>
     <string name="licenses_attributions_justwatch_body">Data om streamingtillgänglighet från JustWatch.</string>
+    <string name="scout_country_change">Byt land</string>
+    <string name="scout_country_choose">Välj ett land</string>
+    <string name="scout_country_this_tv">Den här tv:n</string>
+    <string name="scout_country_empty">Inget att visa för %1$s just nu</string>
+    <string name="scout_country_empty_sub">Försök igen senare eller byt land.</string>
 </resources>

@@ -551,4 +551,12 @@
     <string name="music_downloads_channel_name">Music downloads</string>
     <string name="music_party_channel_name">Music party</string>
     <string name="music_integrations_import_failed">"The playlist couldn't be imported."</string>
+    <string name="music_home_because">"Because you listened"</string>
+    <string name="music_settings_home_rows_detail">"Left/Right moves a row; OK shows or hides it"</string>
+    <string name="music_settings_row_position">"%1$d of %2$d"</string>
+    <string name="music_settings_row_hidden">"Hidden"</string>
+    <string name="music_settings_pin_library">"Pin Your Library"</string>
+    <string name="music_settings_pin_library_detail">"Keep your playlists at the top of Home"</string>
+    <string name="music_settings_reset_rows">"Reset Home Rows"</string>
+    <string name="music_settings_reset_rows_detail">"Put every row back in its usual place"</string>
 </resources>

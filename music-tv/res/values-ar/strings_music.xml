@@ -583,4 +583,6 @@
     <string name="music_mix_because">لأنك استمعت إلى %1$s</string>
     <string name="music_mix_daily">المزيج اليومي %1$s</string>
     <string name="music_integrations_import_failed">"تعذّر استيراد قائمة التشغيل."</string>
+    <string name="music_spotify_playlist_progress">"%1$s (%2$d من %3$d)…"</string>
+    <string name="music_spotify_track_progress">"%1$s: %2$d من %3$d…"</string>
 </resources>

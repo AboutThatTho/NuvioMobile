@@ -54,8 +54,8 @@ internal fun HighlightsRow(league: League?, onPlay: (SportsHighlights.Clip) -> U
         MuiRowScroll(6.dp) {
         LazyRow(Modifier.keepFocusIn(right = true), horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = PaddingValues(start = 6.dp, end = 48.dp, top = 6.dp, bottom = 6.dp)) {
             items(clips, key = { it.id }) { c ->
-                Column(Modifier.width(218.dp)) {
-                    MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, glow = true, onClick = { onPlay(c) }) { _ ->
+                Column(Modifier.width(CARD_W)) {
+                    MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, card = true, onClick = { onPlay(c) }) { _ ->
                         Box(Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)).background(Mui.Raised)) {
                             c.thumb?.let { t ->
                                 val req = androidx.compose.runtime.remember(t) { coil3.request.ImageRequest.Builder(ctx).data(SportsImages.secure(t)).size(440, 248).build() }

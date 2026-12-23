@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d ditë</string>
     <string name="mui_past_loading">Po ngarkohen emisionet e kaluara…</string>
     <string name="mui_past_hint">OK: luaj nga fillimi · Mbaj OK: regjistro ose gjej · ▲ / ▼ nëpër ditë</string>
+    <string name="mui_disp_artwork">Figura në panelin e informacionit</string>
+    <string name="mui_disp_artwork_note">Çaktivizo për parapamje më të madhe</string>
 </resources>

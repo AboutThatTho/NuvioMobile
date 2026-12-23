@@ -3391,4 +3391,9 @@
     <string name="setup_adb_network">Odpravljanje napak prek omrežja (starejši televizorji, številni Fire TV)</string>
     <string name="live_tv_list_channels_desc">Kanali iz vrstic na začetnem zaslonu, map zbirk in seznamov v knjižnici: predvajajo naslov za naslovom kot televizija v živo</string>
     <string name="discover_loading">Nalaganje...</string>
+    <string name="home_poster_dialog_subtitle">Dejanja za naslov</string>
+    <string name="trakt_unaired_hidden">Skrito</string>
+    <string name="profile_pin_unlock_action">Odkleni</string>
+    <string name="subtitle_on">Vklopljeno</string>
+    <string name="livetv_guide_filter_unknown_help">V filtrih kanalov vklopite »Vključi neznane jezike«, da se prikažejo prenosi brez oznake jezika.</string>
 </resources>

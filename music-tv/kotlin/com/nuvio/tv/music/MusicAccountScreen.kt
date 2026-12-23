@@ -6,12 +6,11 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,18 +22,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Logout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -50,8 +45,6 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -65,9 +58,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.mobile.MobileSignIn
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
-import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.YouTubeAccountState
@@ -87,44 +83,25 @@ internal fun MusicAccountScreen(
 
     val firstActionFocus = remember { FocusRequester() }
 
-    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
+    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = 40.dp, vertical = 20.dp)
-                .verticalScroll(rememberScrollState())
+                .padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))
+                .then(if (account.code != null && rememberIsPhoneDevice()) Modifier else Modifier.verticalScroll(rememberScrollState()))
         ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                AccountCloseButton(
-                    onClick = onClose,
-                    onDown = { runCatching { firstActionFocus.requestFocus() } }
-                )
-                Column {
-                    Text(
-                        text = stringResource(R.string.music_account_title),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
-                        fontSize = MusicType.Display,
-                        lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.spokenHeading()
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = when {
-                            account.code != null -> stringResource(R.string.music_account_waiting_approval)
-                            account.signedIn -> account.accountName ?: stringResource(R.string.music_account_fallback)
-                            else -> stringResource(R.string.music_account_not_signed_in)
-                        },
-                        color = MusicPalette.textMuted,
-                        fontSize = MusicType.Body
-                    )
+            MusicPageHeader(
+                title = stringResource(R.string.music_account_title),
+                subtitle = when {
+                    account.code != null -> stringResource(R.string.music_account_waiting_approval)
+                    account.signedIn -> account.accountName ?: stringResource(R.string.music_account_fallback)
+                    else -> stringResource(R.string.music_account_not_signed_in)
+                },
+                onBack = onClose,
+                modifier = Modifier.onPreviewKeyEvent { event ->
+                    event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && firstActionFocus.tryRequestFocus()
                 }
-            }
+            )
 
             Spacer(Modifier.height(18.dp))
 
@@ -149,16 +126,26 @@ private fun SignInCodePanel(
     onCancel: () -> Unit,
     firstActionFocus: FocusRequester
 ) {
-    val qr = remember(account.activateLink) {
-        account.activateLink?.let { link ->
-            runCatching {
-                QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap()
-            }.getOrNull()
-        }
-    }
+    val qr = rememberMusicQr(account.activateLink)
     LaunchedEffect(Unit) {
         withFrameNanos { }
-        runCatching { firstActionFocus.requestFocus() }
+        firstActionFocus.tryRequestFocus()
+    }
+
+    if (rememberIsPhoneDevice()) {
+        MobileSignIn(
+            title = stringResource(R.string.music_p2_sign_in_to_youtube_music),
+            hint = stringResource(R.string.music_account_go_and_enter, account.url),
+            linkLabel = account.url,
+            link = account.activateLink ?: account.url,
+            code = account.code.orEmpty(),
+            waiting = stringResource(R.string.music_account_waiting_approve),
+            cancelLabel = stringResource(R.string.action_cancel),
+            onCancel = onCancel,
+            textColor = MusicPalette.text,
+            mutedColor = MusicPalette.textMuted
+        )
+        return
     }
 
     Row(
@@ -221,7 +208,7 @@ private fun AccountsPanel(
 ) {
     LaunchedEffect(account.accounts.size, account.accountName) {
         withFrameNanos { }
-        runCatching { firstActionFocus.requestFocus() }
+        firstActionFocus.tryRequestFocus()
     }
 
     Column(
@@ -261,7 +248,7 @@ private fun SignedOutPanel(
 ) {
     LaunchedEffect(Unit) {
         withFrameNanos { }
-        runCatching { firstActionFocus.requestFocus() }
+        firstActionFocus.tryRequestFocus()
     }
 
     Column(
@@ -313,17 +300,7 @@ private fun AccountAction(
             .fillMaxWidth()
             .then(if (firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
             .height(64.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (focused) MusicPalette.surfaceRaised else Color.Transparent)
-            .border(
-                2.dp,
-                when {
-                    focused -> Mui.accent
-                    selected -> MusicPalette.accent
-                    else -> Color.Transparent
-                },
-                RoundedCornerShape(12.dp)
-            )
+            .musicHighlight(focused, RoundedCornerShape(12.dp), if (selected) MusicPalette.accentSoft else MusicPalette.surfaceRaised)
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -385,42 +362,3 @@ private fun AccountAction(
     }
 }
 
-@Composable
-private fun AccountCloseButton(onClick: () -> Unit, onDown: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Box(
-        Modifier
-            .size(42.dp)
-            .clip(CircleShape)
-            .background(if (focused) Mui.Focus else MusicPalette.surfaceRaised)
-            .border(
-                2.dp,
-                if (focused) Mui.accent else Color.Transparent,
-                CircleShape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionDown -> {
-                        onDown()
-                        true
-                    }
-                    Key.DirectionCenter, Key.Enter -> {
-                        onClick()
-                        true
-                    }
-                    else -> false
-                }
-            }
-            .clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = stringResource(R.string.music_back),
-            tint = if (focused) Mui.Text else Color.White,
-            modifier = Modifier.size(26.dp)
-        )
-    }
-}

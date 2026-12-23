@@ -1035,4 +1035,17 @@
     <string name="iptv_multiview_make_primary">Mettre en principal</string>
     <string name="iptv_settings_detailed_guide_rows">Lignes détaillées</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Affiche les affiches des matchs au-dessus des noms de flux et des numéros de chaîne. Sélectionnez un titre long pour le faire défiler.</string>
+    <string name="iptv_settings_modern_motion_smooth">Fluide</string>
+    <string name="iptv_settings_modern_motion_light">Léger</string>
+    <string name="iptv_settings_modern_motion_off">Désactivé</string>
+    <string name="iptv_settings_modern_full_bar">Barre d\'infos en plein écran</string>
+    <string name="iptv_settings_modern_full_bar_summary">Fondu : apparaît et disparaît sur l\'image. Panneau : un panneau arrondi. Pleine largeur : une barre sur tout l\'écran.</string>
+    <string name="iptv_settings_modern_bar_fade">Fondu</string>
+    <string name="iptv_settings_modern_bar_panel">Panneau</string>
+    <string name="iptv_settings_modern_bar_full">Pleine largeur</string>
+    <string name="iptv_settings_modern_flags">Drapeaux sur les catégories</string>
+    <string name="iptv_settings_modern_flags_summary">Afficher un drapeau devant chaque catégorie de chaînes qui nomme un pays.</string>
+    <string name="iptv_settings_sports_only">Hub Sports uniquement</string>
+    <string name="iptv_settings_sports_only_value">Hub Sports uniquement : %1$s</string>
+    <string name="iptv_settings_sports_only_help">Masquer ces chaînes de la TV en direct. Le Hub Sports peut toujours les trouver et les lire.</string>
 </resources>

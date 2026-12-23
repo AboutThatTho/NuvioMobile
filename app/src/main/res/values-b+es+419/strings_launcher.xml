@@ -439,4 +439,22 @@
     <string name="launcher_home_sports_team_scores">"¡ANOTACIÓN DE %1$s!"</string>
     <string name="launcher_settings_starting">"Empezando"</string>
     <string name="button_mapper_previous">"Anterior"</string>
+    <string name="preflight_checking">Verificando %1$s…</string>
+    <string name="self_setup_help_failed">Abre la lista de verificación previa para ver si todo sigue activado y presiona Reintentar en tu teléfono. La página ofrece más soluciones.</string>
+    <string name="setup_sync_body">Tu cuenta de Nuvio trae a esta TV tu configuración del launcher, la TV en vivo, Música y nuTube, y mantiene iguales todas las TV en las que inicies sesión.</string>
+    <string name="setup_sync_not_done_body">No se pudo confirmar que tu configuración llegara a esta TV. Verifica la conexión a Internet de la TV y vuelve a intentarlo.</string>
+    <string name="launcher_settings_top_bar_order_desc">El orden de los botones, el reloj y el clima arriba a la derecha del inicio.</string>
+    <string name="launcher_settings_top_bar_order_hint">El principio de la lista es la izquierda de la barra. Presiona OK para tomar uno, Arriba y Abajo para moverlo y OK para soltarlo. Atrás cuando termines.</string>
+    <string name="home_top_bar_weather">Clima</string>
+    <string name="cameras_empty">Mira aquí las cámaras de tu casa, a pantalla completa o en una ventana pequeña sobre lo que estés viendo.</string>
+    <string name="cameras_add">Agregar una cámara</string>
+    <string name="camera_cannot_reach">No se puede conectar con la cámara. Verifica que esté encendida y en la misma red.</string>
+    <string name="camera_add">Agregar</string>
+    <string name="camera_added">Agregada</string>
+    <string name="cameras_none_found">Ninguna cámara respondió. Verifica que estén en la misma red que la TV y que ONVIF esté activado en la app de la cámara, y busca de nuevo.</string>
+    <string name="camera_no_stream">La cámara respondió, pero no envió video. Verifica que ONVIF y RTSP estén activados en su app.</string>
+    <string name="camera_checking">Verificando…</string>
+    <string name="camera_phone_title">Agregar cámaras desde el teléfono</string>
+    <string name="camera_phone_added">Agregada. Ya está en la TV.</string>
+    <string name="search_start_subtitle_nutube">Escribe un video, canal o lista</string>
 </resources>

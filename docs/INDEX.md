@@ -135,7 +135,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `domain/` | Models and repository interfaces |
 | `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
-| `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's, as it came; `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
+| `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's pages drawn as Nuvio's, plus our Emby, Spotify and Gemini (`docs/MUSIC.md`); `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
 | `youtube/` | OneTube: screen, player, captions, chat; colours `OneTubeColors` |
 | `updater/` + `src/full/.../updater/` | In-app updater; `ui/LauncherUpdateBanner.kt` **(L)** |
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |

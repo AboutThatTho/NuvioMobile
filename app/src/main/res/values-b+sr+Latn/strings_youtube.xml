@@ -293,4 +293,5 @@
     <string name="onetube_label_like">"Sviđa mi se"</string>
     <string name="onetube_label_subscribe">"Zaprati"</string>
     <string name="onetube_clear_search">"Obriši pretragu"</string>
+    <string name="onetube_label_background_audio">Reproduciraj zvuk u pozadini</string>
 </resources>

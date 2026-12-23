@@ -847,4 +847,5 @@
     <string name="iptv_side_menu_notice_pick_other_start">"Primero elige otra página en Abrir la app en"</string>
     <string name="iptv_side_menu_notice_order_reset">"Orden del menú restaurado"</string>
     <string name="iptv_side_menu_notice_shows_again">"Buscando tus programas de nuevo"</string>
+    <string name="iptv_settings_sports_only_help">Oculta estos canales de la TV en vivo. El centro deportivo puede seguir encontrándolos y reproduciéndolos.</string>
 </resources>

@@ -102,33 +102,27 @@ internal fun BoxScope.MuiGamePanelCard(
             tabLabels.forEachIndexed { i, label ->
                 val selected = i == tabIndex
                 val focused = selected && zone == 0
-                val shape = RoundedCornerShape(50)
                 Box(
-                    Modifier.height(34.dp).clip(shape)
-                        .background(if (selected) Mui.accent else Mui.Card)
-                        .then(if (focused) Modifier.border(2.5.dp, Mui.Text, shape) else Modifier)
+                    Modifier.height(34.dp).muiButton(focused, selected, Mui.Card)
                         .mobileTap(onClick = { onTab(i) }).spokenTap(androidx.compose.ui.semantics.Role.Tab, chosen = selected) { onTab(i) }
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
-                ) { MuiText(label, size = 14, strong = selected, color = if (selected) Mui.onAccent else Mui.Text) }
+                ) { MuiText(label, size = 14, strong = selected, color = muiButtonText(focused)) }
             }
         }
         val shape = RoundedCornerShape(12.dp)
         Box(
             Modifier.weight(1f).fillMaxWidth().clip(shape)
-                .border(if (zone == 1) androidx.compose.foundation.BorderStroke(2.5.dp, Mui.accent) else androidx.compose.foundation.BorderStroke(1.dp, Color.Transparent), shape)
+                .border(if (zone == 1) androidx.compose.foundation.BorderStroke(2.dp, Mui.Ring) else androidx.compose.foundation.BorderStroke(1.dp, Color.Transparent), shape)
         ) { body() }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            val pill = RoundedCornerShape(50)
             val on = zone == 2
             Box(
-                Modifier.height(40.dp).clip(pill)
-                    .background(if (on) Mui.accent else Mui.Card)
-                    .then(if (on) Modifier.border(2.5.dp, Mui.Text, pill) else Modifier)
+                Modifier.height(40.dp).muiButton(on, false, Mui.Card)
                     .mobileTap(onClick = onFullPage).spokenTap(androidx.compose.ui.semantics.Role.Button, onTap = onFullPage)
                     .padding(horizontal = 18.dp),
                 contentAlignment = Alignment.Center,
-            ) { MuiText(stringResource(R.string.iptv_sports_open_full_game_page), size = 14, strong = true, color = if (on) Mui.onAccent else Mui.Text) }
+            ) { MuiText(stringResource(R.string.iptv_sports_open_full_game_page), size = 14, strong = true, color = muiButtonText(on)) }
             Spacer(Modifier.weight(1f))
             if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.iptv_sports_panel_hint), size = 12, color = Mui.Dim)
         }

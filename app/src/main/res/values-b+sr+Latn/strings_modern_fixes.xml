@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d dana</string>
     <string name="mui_past_loading">Učitavanje prošlih emisija…</string>
     <string name="mui_past_hint">OK: pusti od početka · Drži OK: snimi ili pronađi · ▲ / ▼ kroz dane</string>
+    <string name="mui_disp_artwork">Slika na informacijskoj ploči</string>
+    <string name="mui_disp_artwork_note">Isključi za veći pregled</string>
 </resources>

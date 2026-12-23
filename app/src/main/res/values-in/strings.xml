@@ -3451,4 +3451,9 @@
     <string name="setup_adb_network">Proses debug jaringan (TV lama, banyak Fire TV)</string>
     <string name="live_tv_list_channels_desc">Saluran dari baris Beranda, folder koleksi, dan daftar pustaka Anda: memutar judul satu demi satu, seperti TV langsung</string>
     <string name="discover_loading">Memuat...</string>
+    <string name="home_poster_dialog_subtitle">Tindakan judul</string>
+    <string name="trakt_unaired_hidden">Tersembunyi</string>
+    <string name="profile_pin_unlock_action">Buka kunci</string>
+    <string name="subtitle_on">Aktif</string>
+    <string name="livetv_guide_filter_unknown_help">Aktifkan Sertakan bahasa tak dikenal di filter Channel untuk menampilkan feed tanpa label bahasa.</string>
 </resources>

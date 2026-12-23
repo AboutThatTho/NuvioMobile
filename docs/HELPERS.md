@@ -469,7 +469,6 @@ to change a line, change the KDoc.
   - `DMSansFamily`
   - `InterFamily`
   - `OpenSansFamily`
-  - `MuiStrongFamily`: The ONE place that draws a real bold.
   - `getFontFamily()`
   - `NuvioTextStyleTokens`
   - `buildNuvioTypography()`

@@ -54,4 +54,5 @@
     <string name="iptv_place_drive_footer">"Pressionar OK em uma opção passa a usá-la. As gravações já salvas não são alteradas."</string>
     <string name="iptv_place_network_change_note">"Escolher outro computador, NAS ou pasta compartilhada"</string>
     <string name="iptv_place_network_remove_message">"Esta TV deixa de usar %1$s. As gravações já salvas lá permanecem e não são apagadas."</string>
+    <string name="iptv_drive_folder_downloads_default_name">Nuvio Downloads</string>
 </resources>

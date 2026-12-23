@@ -293,4 +293,5 @@
     <string name="onetube_press_ok">"Stlačte OK"</string>
     <string name="onetube_label_like">"Páči sa mi"</string>
     <string name="onetube_label_subscribe">"Odoberať"</string>
+    <string name="onetube_label_background_audio">Prehrávať zvuk na pozadí</string>
 </resources>

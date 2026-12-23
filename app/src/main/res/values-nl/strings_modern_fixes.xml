@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">terugkijken %1$d dagen</string>
     <string name="mui_past_loading">Eerdere programma\'s laden…</string>
     <string name="mui_past_hint">OK: vanaf het begin afspelen · Houd OK ingedrukt: opnemen of zoeken · ▲ / ▼ door de dagen</string>
+    <string name="mui_disp_artwork">Afbeelding in infopaneel</string>
+    <string name="mui_disp_artwork_note">Zet uit voor een groter voorbeeld</string>
 </resources>

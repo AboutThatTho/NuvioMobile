@@ -3280,4 +3280,9 @@
     <string name="setup_adb_network">नेटवर्क डीबगिंग (पुराने टीवी, कई Fire TV)</string>
     <string name="live_tv_list_channels_desc">आपकी होम पंक्तियों, कलेक्शन फ़ोल्डरों और लाइब्रेरी सूचियों से बने चैनल: ये लाइव टीवी की तरह एक के बाद एक टाइटल चलाते हैं</string>
     <string name="discover_loading">लोड हो रहा है...</string>
+    <string name="home_poster_dialog_subtitle">शीर्षक के विकल्प</string>
+    <string name="trakt_unaired_hidden">छिपा हुआ</string>
+    <string name="profile_pin_unlock_action">अनलॉक करें</string>
+    <string name="subtitle_on">चालू</string>
+    <string name="livetv_guide_filter_unknown_help">भाषा लेबल रहित फ़ीड दिखाने के लिए चैनल फ़िल्टर में \'अज्ञात भाषाएँ शामिल करें\' चालू करें।</string>
 </resources>

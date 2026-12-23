@@ -1033,4 +1033,17 @@
     <string name="iptv_multiview_make_primary">Nastaviť ako hlavný</string>
     <string name="iptv_settings_detailed_guide_rows">Podrobné riadky</string>
     <string name="iptv_settings_detailed_guide_rows_desc">Zobrazí zápasy nad názvami prenosov a číslami kanálov. Dlhý názov sa po zvýraznení posúva.</string>
+    <string name="iptv_settings_modern_motion_smooth">Plynulé</string>
+    <string name="iptv_settings_modern_motion_light">Ľahké</string>
+    <string name="iptv_settings_modern_motion_off">Vypnuté</string>
+    <string name="iptv_settings_modern_full_bar">Informačná lišta na celej obrazovke</string>
+    <string name="iptv_settings_modern_full_bar_summary">Prelínanie: objaví sa a zmizne cez obraz. Panel: zaoblený panel. Celá šírka: pruh cez celú obrazovku.</string>
+    <string name="iptv_settings_modern_bar_fade">Prelínanie</string>
+    <string name="iptv_settings_modern_bar_panel">Panel</string>
+    <string name="iptv_settings_modern_bar_full">Celá šírka</string>
+    <string name="iptv_settings_modern_flags">Vlajky krajín pri kategóriách</string>
+    <string name="iptv_settings_modern_flags_summary">Zobraziť vlajku pred každou kategóriou kanálov, ktorá uvádza krajinu.</string>
+    <string name="iptv_settings_sports_only">Len v športovom centre</string>
+    <string name="iptv_settings_sports_only_value">Len v športovom centre: %1$s</string>
+    <string name="iptv_settings_sports_only_help">Skryť tieto kanály zo živej TV. Športové centrum ich stále nájde a prehrá.</string>
 </resources>
