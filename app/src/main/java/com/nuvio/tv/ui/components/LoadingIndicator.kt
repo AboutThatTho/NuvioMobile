@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.ui.unit.Dp
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.accentBrush
 
@@ -29,7 +30,9 @@ private val LoadingEasing = CubicBezierEasing(0.333f, 0f, 0.667f, 1f)
 @Composable
 fun LoadingIndicator(
     modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified
+    color: Color = Color.Unspecified,
+    /** Beside a line of text: smaller. */
+    size: Dp = NuvioTheme.spacing.xxxl
 ) {
     val brush = if (color == Color.Unspecified) NuvioTheme.palette.accentBrush() else SolidColor(color)
     val frame = rememberInfiniteTransition(label = "loading_indicator").animateFloat(
@@ -44,10 +47,10 @@ fun LoadingIndicator(
     ) {
         Spacer(
             modifier = Modifier
-                .size(NuvioTheme.spacing.xxxl)
+                .size(size)
                 .drawWithCache {
-                    val scale = size.minDimension * 0.75f / 350f
-                    val center = Offset(size.width / 2f, size.height / 2f)
+                    val scale = this.size.minDimension * 0.75f / 350f
+                    val center = Offset(this.size.width / 2f, this.size.height / 2f)
                     val radius = 150f * scale
                     val topLeft = center - Offset(radius, radius)
                     val arcSize = Size(radius * 2f, radius * 2f)

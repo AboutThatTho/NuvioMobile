@@ -956,40 +956,9 @@ object OnDemandHomeTab {
 
 /** "Tidy View" with a small on/off switch: Trending rows and Genres / Directors instead of the groups. */
 @Composable
-private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val colors = NuvioTheme.colors
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(24.dp)
-    Row(
-        modifier = modifier
-            .height(40.dp)
-            .clip(shape)
-            .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
-            .onFocusChanged { focused = it.isFocused }
-            .spokenSwitch(on)
-            .clickable(role = Role.Switch, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(start = 18.dp, end = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        LiveText(stringResource(R.string.iptv_od_tidy_view), size = LiveType.Title, weight = FontWeight.SemiBold, color = colors.TextPrimary, maxLines = 1)
-        // The switch: filled with the theme's accent when on.
-        val track = if (on) colors.Secondary else LiveLook.Tint.copy(alpha = 0.22f)
-        val knob = LiveLook.OnImage
-        Box(
-            Modifier
-                .width(38.dp)
-                .height(22.dp)
-                .clip(RoundedCornerShape(11.dp))
-                .background(track)
-                .padding(3.dp),
-            contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart
-        ) {
-            Box(Modifier.size(16.dp).clip(RoundedCornerShape(8.dp)).background(knob))
-        }
-    }
-}
+private fun TidySwitch(on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = com.nuvio.tv.ui.components.NuvioActionButton(
+    stringResource(R.string.iptv_od_tidy_view), onClick, modifier.spokenSwitch(on), trailing = { com.nuvio.tv.ui.components.NuvioSwitch(on) }
+)
 
 /** Movies, Series or Downloads: Nuvio's tab (ui/components/NuvioTabs.kt). */
 @Composable

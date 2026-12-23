@@ -52,9 +52,7 @@ internal fun SectionTitle(text: String, color: Color = NuvioTheme.colors.TextSec
 }
 
 @Composable
-internal fun EmptyNote(text: String) {
-    LiveText(text, size = LiveType.Body, color = NuvioTheme.colors.TextTertiary, modifier = Modifier.padding(top = 4.dp))
-}
+internal fun EmptyNote(text: String) = com.nuvio.tv.ui.components.NuvioMessage(null, text, Modifier.padding(top = 4.dp))
 
 /** A card's look: the guide's tile color, the theme's focus color and ring when highlighted. */
 @Composable

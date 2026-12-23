@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.player.switchVideoQuality
 import com.nuvio.tv.livetv.player.videoQualityOptions
@@ -807,24 +808,6 @@ private fun QualityPill(q: String) {
 /** One bar button: the focused one turns white (like the design's selected pill). */
 @Composable
 private fun BarButton(a: BarAction, on: Boolean, flat: Boolean, labelOnlyWhenOn: Boolean = false) {
-    // The picked button takes the Appearance accent.
-    val fg = if (on) Mui.onAccent else Mui.Text
-    val tint = if (on) Mui.onAccent else (a.tint ?: Mui.Text)
-    val h = if (flat) 44.dp else 50.dp
-    if (!a.showLabel || (labelOnlyWhenOn && !on)) {
-        val bg = if (on) Mui.accent else if (flat) Color.Transparent else Mui.Raised
-        Box(Modifier.size(h).clip(CircleShape).background(bg), contentAlignment = Alignment.Center) {
-            Icon(a.icon, null, tint = tint, modifier = Modifier.size(24.dp))
-        }
-    } else {
-        val bg = if (on) Mui.accent else if (flat) Color.Transparent else Mui.Raised
-        Row(
-            Modifier.height(h).clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(a.icon, null, tint = tint, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(10.dp))
-            MuiText(a.label, size = 17, weight = FontWeight.SemiBold, color = fg)
-        }
-    }
+    val named = a.showLabel && !(labelOnlyWhenOn && !on)
+    NuvioButtonLook(if (named) a.label else null, on, icon = a.icon, height = if (flat) 44.dp else 50.dp, iconTint = if (on) null else a.tint)
 }

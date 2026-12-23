@@ -1272,44 +1272,4 @@ internal fun SettingsChoiceChip(
 }
 
 @Composable
-internal fun SettingsTogglePill(
-    checked: Boolean,
-    enabled: Boolean
-) {
-    val alpha = if (enabled) 1f else 0.35f
-    val zen = settingsRowsAreSoft()
-    val trackColor = when {
-        zen && checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.9f * alpha)
-        checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.35f * alpha)
-        else -> NuvioTheme.colors.Border.faded(alpha)
-    }
-    val knobColor = if (zen && checked) {
-        NuvioTheme.colors.OnSecondary.copy(alpha = alpha)
-    } else {
-        Color.White.copy(alpha = alpha)
-    }
-    Box(
-        modifier = Modifier
-            .width(46.dp)
-            .height(NuvioTheme.spacing.xl)
-            .clip(RoundedCornerShape(SettingsPillRadius))
-            .background(trackColor)
-            .then(
-                // Off, the track is nearly the colour of a highlighted row: an outline keeps it visible.
-                if (zen && !checked) {
-                    Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.TextTertiary.copy(alpha = alpha), RoundedCornerShape(SettingsPillRadius))
-                } else {
-                    Modifier
-                }
-            )
-            .padding(NuvioTheme.spacing.xxs),
-        contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
-    ) {
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .clip(CircleShape)
-                .background(knobColor)
-        )
-    }
-}
+internal fun SettingsTogglePill(checked: Boolean, enabled: Boolean) = com.nuvio.tv.ui.components.NuvioSwitch(checked, enabled = enabled)

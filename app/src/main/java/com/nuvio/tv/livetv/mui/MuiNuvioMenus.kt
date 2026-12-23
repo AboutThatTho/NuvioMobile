@@ -77,7 +77,7 @@ private fun DesignBody(content: @Composable () -> Unit) {
 private val LocalDialogDensity = compositionLocalOf<Density?> { null }
 
 @Composable
-private fun NuvioSize(content: @Composable () -> Unit) {
+internal fun NuvioSize(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalDensity provides (LocalDialogDensity.current ?: LocalDensity.current), content = content)
 }
 

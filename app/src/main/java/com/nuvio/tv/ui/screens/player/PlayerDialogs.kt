@@ -1,13 +1,12 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup
@@ -53,13 +52,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.zIndex
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
@@ -334,39 +329,7 @@ internal fun PlayerOverlayButton(
     primary: Boolean,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
-) {
-    val shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
-        colors = ButtonDefaults.colors(
-            containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
-            contentColor = if (primary) Color.Black else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = if (primary) Color.Black else NuvioTheme.colors.OnSecondary
-        ),
-        shape = ButtonDefaults.shape(shape = shape),
-        border = ButtonDefaults.border(
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = shape
-            )
-        ),
-        contentPadding = PaddingValues(
-            horizontal = NuvioTheme.spacing.lg,
-            vertical = 14.dp
-        ),
-        scale = ButtonDefaults.scale()
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, primary = primary, enabled = enabled)
 
 @Composable
 internal fun SpeedSelectionDialog(
@@ -598,38 +561,7 @@ internal fun DialogButton(
     isPrimary: Boolean,
     enabled: Boolean = true,
     modifier: Modifier = Modifier
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
-        colors = ButtonDefaults.colors(
-            containerColor = if (isPrimary) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-            contentColor = if (isPrimary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
-            focusedContainerColor = if (isPrimary) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-            focusedContentColor = if (isPrimary) NuvioTheme.colors.OnSecondaryVariant else NuvioTheme.colors.Primary
-        ),
-        border = ButtonDefaults.border(
-            focusedBorder = Border(
-                border = if (isPrimary) {
-                    BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.SecondaryVariant)
-                } else {
-                    skinControlRing(NuvioTheme.spacing.xxs)
-                },
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = ButtonDefaults.scale(focusedScale = 1f)
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, primary = isPrimary, enabled = enabled)
 
 @Composable
 internal fun partyNoticeText(notice: PartyNotice): String = when (notice.action) {

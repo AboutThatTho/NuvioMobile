@@ -112,14 +112,7 @@ fun NuvioMenuDialog(
 
 /** A small heading over a group of rows. */
 @Composable
-fun NuvioMenuHeading(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextSecondary,
-        modifier = Modifier.spokenHeading().padding(top = NuvioTheme.spacing.sm)
-    )
-}
+fun NuvioMenuHeading(text: String) = NuvioGroupHeading(text)
 
 /** The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides. */
 internal fun menuRowLift(width: Dp): Float = if (width <= 0.dp) 1f else 1f + MENU_ROW_ROOM * 2 / width

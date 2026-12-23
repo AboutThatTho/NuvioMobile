@@ -369,7 +369,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 22 in 15 files.
+`NuvioTab`, `NuvioTabSurface`. 23 in 16 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -377,6 +377,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SportsDesign.kt`
   - `SportsGameParts.kt`
   - `SportsMyTeams.kt`
+- `livetv/ui/`
+  - `LiveTvGuidePhoneList.kt`
 - `ui/components/`
   - `NuvioTabs.kt` ×2
 - `ui/screens/discover/`
@@ -398,33 +400,29 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 216 in 94 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 206 in 89 files.
 
 - `livetv/ondemand/`
-  - `ManageVodGroupsPanel.kt`
-  - `OnDemandHomeScreen.kt` ×2
-  - `OnDemandSeeAll.kt`
+  - `ManageVodGroupsPanel.kt` ×2
+  - `OnDemandHomeScreen.kt`
 - `livetv/sports/`
   - `SportsChannelDialogs.kt`
-  - `SportsChannelRegion.kt` ×2
   - `SportsHub.kt`
   - `SportsHubPanel.kt` ×2
-  - `SportsPicker.kt` ×4
+  - `SportsPicker.kt` ×2
   - `SportsRecord.kt` ×2
-  - `SportsTables.kt` ×3
+  - `SportsTables.kt` ×2
 - `livetv/ui/`
   - `LiveTvComponents.kt`
-  - `LiveTvSearch.kt`
 - `ui/components/`
   - `AppIconChoiceDialog.kt`
+  - `NuvioParts.kt` ×2
   - `P2pConsentDialog.kt` ×3
   - `ProfileEditorTabs.kt`
   - `RefreshFilterChip.kt`
   - `RewatchPromptOverlay.kt` ×2
   - `SourceStatusFilterChip.kt` ×2
   - `TrackingAddonConsentDialog.kt` ×4
-- `ui/discover/`
-  - `DiscoverRateControls.kt`
 - `ui/screens/`
   - `ExperienceModeSelectionScreen.kt`
   - `LayoutSelectionScreen.kt` ×3
@@ -439,7 +437,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `CatalogOrderScreen.kt` ×6
 - `ui/screens/collection/`
   - `CollectionEditorCatalogPicker.kt`
-  - `CollectionEditorControls.kt` ×3
+  - `CollectionEditorControls.kt` ×2
   - `CollectionEditorFolderContent.kt` ×11
   - `CollectionEditorGenreEmojiPickers.kt` ×2
   - `CollectionEditorScreen.kt` ×7
@@ -471,7 +469,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `DeadLinkOverlay.kt` ×2
   - `EpisodesSidePanel.kt` ×2
   - `PauseOverlay.kt`
-  - `PlayerDialogs.kt` ×2
   - `PlayerIndicators.kt` ×2
   - `PostPlayOverlay.kt` ×2
   - `StreamComponents.kt` ×2
@@ -510,7 +507,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 - `youtube/`
   - `YouTubePlayerPanel.kt`
 - `music/`
-  - `MusicComponents.kt`
   - `MusicControls.kt` ×3
   - `MusicSearchScreen.kt`
   - `MusicSpotifyCard.kt`
@@ -631,13 +627,15 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 32 in 9 files.
 
 ## Settings rows
 
-Rows, rail and chips of the settings screens. 19 in 6 files.
+Rows, rail and chips of the settings screens. 19 in 7 files.
 
+- `ui/components/`
+  - `NuvioParts.kt`
 - `ui/screens/party/`
   - `PartyDetails.kt`
 - `ui/screens/settings/`
   - `MDBListSettingsScreen.kt`
-  - `SettingsDesignSystem.kt` ×10
+  - `SettingsDesignSystem.kt` ×9
   - `SettingsSectionComponents.kt` ×2
   - `SettingsValueRows.kt` ×4
   - `ThemePickerSettings.kt`

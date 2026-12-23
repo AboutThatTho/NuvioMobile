@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.livetv.mui.NuvioSize
 import com.nuvio.tv.livetv.mui.MuiRoundButton
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
@@ -19,7 +20,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -51,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -62,7 +61,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
-import androidx.compose.foundation.layout.widthIn
 import com.nuvio.tv.livetv.mui.MuiTopBarRowHeight
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.MobileTopLine
@@ -78,7 +76,6 @@ import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.ui.formatClock
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -189,15 +186,8 @@ internal fun MuiCalendarChrome(
 
 /** What is on the page when there is nothing to list (still loading, nothing coming, a failed load). */
 @Composable
-internal fun MuiCalEmpty(text: String, headline: String? = null, action: String? = null, actionFocus: FocusRequester? = null, onAction: () -> Unit = {}) {
-    Column(Modifier.fillMaxSize().padding(top = 60.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (headline != null) MuiText(headline, size = 20, strong = true)
-        MuiText(text, size = 15, color = Mui.Dim, maxLines = 3, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.widthIn(max = 560.dp))
-        if (action != null) {
-            Spacer(Modifier.height(6.dp))
-            MuiPill(action, selected = true, small = true, requester = actionFocus, onClick = onAction)
-        }
-    }
+internal fun MuiCalEmpty(text: String, headline: String? = null, action: String? = null, actionFocus: FocusRequester? = null, onAction: () -> Unit = {}) = NuvioSize {
+    com.nuvio.tv.ui.components.NuvioMessage(headline, text, Modifier.fillMaxSize(), action = action, actionFocus = actionFocus, onAction = onAction)
 }
 
 // -------------------------------------------------------------------- rows

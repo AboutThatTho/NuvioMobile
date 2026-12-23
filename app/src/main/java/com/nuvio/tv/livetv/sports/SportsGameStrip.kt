@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
@@ -578,26 +579,9 @@ private class StripControl(
 )
 
 @Composable
-private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    LiveText(
-        control.label,
-        modifier = modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp,
-                background = if (control.selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .semantics { if (!control.enabled) disabled(); if (control.selected) this.selected = true }
-            .focusProperties { canFocus = true }
-            .clickable(role = Role.Button) { if (control.enabled) onClick() }
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        color = when {
-            control.selected -> NuvioTheme.colors.OnSecondary
-            control.enabled -> NuvioTheme.colors.TextPrimary
-            else -> NuvioTheme.colors.TextSecondary
-        },
-        size = SportsType.Small,
-        weight = if (control.selected) FontWeight.Bold else FontWeight.Medium,
-    )
-}
+private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Modifier) = NuvioActionButton(
+    control.label, { if (control.enabled) onClick() }, modifier.semantics { if (!control.enabled) disabled() }, selected = control.selected, compact = true
+)
 
 @Composable
 private fun StripStreamCard(

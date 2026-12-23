@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -441,12 +440,7 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
 private fun FollowedTeam.asTeam(): TeamInfo = TeamInfo(leagueId, teamId, name, name, abbr, null, color, null, logo)
 
 @Composable
-private fun PaneHeading(text: String, hint: String?) {
-    Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        MuiText(text.uppercase(), size = 14, weight = FontWeight.Bold, color = Color(0xFF8F98A8), modifier = Modifier.weight(1f))
-        if (hint != null) MuiText(hint, size = 14, color = Mui.Dim)
-    }
-}
+private fun PaneHeading(text: String, hint: String?) = NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text, hint = hint) }
 
 @Composable
 private fun FollowedLeagueCard(league: League, modifier: Modifier, onClick: () -> Unit) {
@@ -563,13 +557,4 @@ private fun LeagueSwitchRow(league: League, on: Boolean, following: Boolean, onL
 
 /** The design's small switch: the accent colour with the knob on the right when on, grey with it on the left when off. */
 @Composable
-private fun MuiSwitch(on: Boolean) {
-    Box(
-        Modifier.width(44.dp).height(24.dp).clip(RoundedCornerShape(50)).background(if (on) Mui.accent else Mui.Track),
-    ) {
-        Box(
-            Modifier.padding(3.dp).size(18.dp).offset(x = if (on) 20.dp else 0.dp)
-                .clip(CircleShape).background(if (on) Mui.onAccent else Color(0xFF8F98A8)),
-        )
-    }
-}
+private fun MuiSwitch(on: Boolean) = NuvioSize { com.nuvio.tv.ui.components.NuvioSwitch(on) }

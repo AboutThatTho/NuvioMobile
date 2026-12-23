@@ -89,6 +89,19 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - `selected`: it is on, or the choice in use (a tab's look). `primary`: the main action of a pop-up, in the accent.
 - `SettingsDialogActionButton`, `NuvioDialogButton`, `MusicButton`, `MusicRoundButton`, `PillButton` (Recordings) and
   `SportsAction` are names ported code uses; inside they only call these. New code uses the shared ones.
+- `NuvioButtonLook` is the button drawn only, for a bar that moves the highlight itself (the players' bars, a panel that
+  reads the keys). It takes no focus and no press.
+
+### Shared parts
+
+One of each, in `ui/components`; pages and ported code call them and draw none of their own:
+
+- `NuvioSwitch`: the on/off switch at the end of a row (never Material's `Switch`). The row takes the press.
+- `NuvioGroupHeading`: the small heading over a group of rows in a panel, a dialog or Settings.
+- `NuvioMessage`: what a page says when it has nothing or couldn't load, with its one button. `EmptyScreenState`,
+  `MuiCalEmpty` and `MusicEmptyState` call it.
+- `LoadingIndicator`: the spinner, `size` smaller beside a line of text (`LoadingSpinner`).
+- `Modifier.nuvioFieldLook(focused)`: a text box's fill, corner, edge and highlight.
 
 ### Tabs
 

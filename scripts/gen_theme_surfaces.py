@@ -73,7 +73,6 @@ TABS_ON_PURPOSE = {
     "ModernSidebarBlurPanel.kt": "The side menu's entries.",
     "mobile/MobileScaffold.kt": "The phone's bottom bar.",
     "livetv/mui/MuiGamePanel.kt": "The panel over a playing game: its tabs are moved by the panel.",
-    "livetv/ui/LiveTvGuidePhoneList.kt": "The phone guide's groups and days.",
     "youtube/NuTubeComments.kt": "The comments' sort, in YouTube's own look over the video.",
     "ui/components/AvatarPickerGrid.kt": "Nuvio's own.",
     "ui/components/ProfileEditorTabs.kt": "Nuvio's own.",

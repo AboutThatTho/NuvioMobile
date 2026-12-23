@@ -749,18 +749,8 @@ private fun GearTile(
 /** An on / off switch: green when on. */
 @Composable
 internal fun Switch(on: Boolean, focused: Boolean) {
-    val track = when {
-        on -> com.nuvio.tv.livetv.mui.Mui.accent
-        focused -> NuvioTheme.colors.Primary
-        else -> LiveLook.Tint.copy(alpha = 0.22f)
-    }
     val state = stringResource(if (on) R.string.launcher_settings_on else R.string.launcher_settings_off) // The row reads it out
-    Box(Modifier.width(34.dp).height(20.dp).clip(RoundedCornerShape(10.dp)).background(track).semantics { contentDescription = state }) {
-        Box(
-            Modifier.align(if (on) Alignment.CenterEnd else Alignment.CenterStart).padding(2.dp)
-                .size(16.dp).clip(CircleShape).background(if (on) com.nuvio.tv.livetv.mui.Mui.onAccent else Color.White)
-        )
-    }
+    com.nuvio.tv.ui.components.NuvioSwitch(on, Modifier.semantics { contentDescription = state })
 }
 
 /** "Off", "1 list" or "N lists": what Quick Channels is set to. */

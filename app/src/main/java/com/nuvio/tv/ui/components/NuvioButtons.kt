@@ -1,5 +1,13 @@
 package com.nuvio.tv.ui.components
 
+import androidx.tv.material3.MaterialTheme
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -177,3 +185,60 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
     focusedContainerColor = NuvioButtonColors.focusedContainer,
     focusedContentColor = NuvioButtonColors.focusedContent
 )
+
+/**
+ * The button drawn only, for a bar whose page moves the highlight itself (the players' bars): it takes no focus and no
+ * press; the caller adds those. No [text]: round, with only the [icon], which [spoken] names. [height] is the bar's.
+ */
+@Composable
+fun NuvioButtonLook(
+    text: String?,
+    focused: Boolean,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    selected: Boolean = false,
+    primary: Boolean = false,
+    height: Dp = NUVIO_TAB_ROUND,
+    /** The icon's colour at rest and highlighted; null: the button's. */
+    iconTint: Color? = null,
+    spoken: String? = null,
+    leading: (@Composable () -> Unit)? = null
+) {
+    val fill = when {
+        focused -> NuvioButtonColors.focusedContainer
+        primary -> NuvioTheme.colors.Secondary
+        selected -> skinTabFill()
+        else -> NuvioButtonColors.container
+    }
+    val ink = when {
+        focused -> NuvioButtonColors.focusedContent
+        primary -> NuvioTheme.colors.OnSecondary
+        selected -> skinTabInk()
+        else -> NuvioButtonColors.content
+    }
+    val iconSize = (height * ICON_SHARE).coerceAtMost(NUVIO_ROUND_ICON)
+    Row(
+        modifier
+            .then(if (text == null) Modifier.size(height) else Modifier.height(height))
+            .graphicsLayer {
+                val lift = if (focused) nuvioLift(size.width.toDp()) else 1f
+                scaleX = lift
+                scaleY = lift
+            }
+            .background(fill, CircleShape)
+            .then(if (text == null) Modifier else Modifier.padding(horizontal = height * SIDE_SHARE)),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        leading?.invoke()
+        if (icon != null) Icon(icon, contentDescription = spoken, tint = iconTint ?: ink, modifier = Modifier.size(iconSize))
+        if (text != null) Text(
+            text, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            style = if (height < NUVIO_TAB_ROUND) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge
+        )
+    }
+}
+
+/** The icon, and the room at the sides, of a drawn button against its height. */
+private const val ICON_SHARE = 0.5f
+private const val SIDE_SHARE = 0.36f

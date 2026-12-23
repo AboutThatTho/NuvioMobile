@@ -65,8 +65,8 @@ internal fun InputField(
         onClick = { isEditing = true },
         modifier = modifier.mobileTap(onClick = { isEditing = true }),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundCard)
+            containerColor = NuvioTheme.colors.BackgroundElevated,
+            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(

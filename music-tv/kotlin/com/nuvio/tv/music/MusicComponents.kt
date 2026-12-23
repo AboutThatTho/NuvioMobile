@@ -7,6 +7,9 @@
 package com.nuvio.tv.music
 
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.nuvio.tv.ui.components.NuvioMessage
+import com.nuvio.tv.ui.components.nuvioFieldLook
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -97,11 +100,9 @@ import com.music.bitchord.data.model.artworkAt
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
-import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.rowEdgeFade
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.spokenPlaying
@@ -683,43 +684,11 @@ internal fun MusicSectionHeader(
 }
 
 @Composable
-internal fun MusicLoading(modifier: Modifier = Modifier) {
-    Box(modifier, contentAlignment = Alignment.Center) {
-        androidx.compose.material3.CircularProgressIndicator(
-            color = MusicPalette.accent,
-            strokeWidth = 3.dp,
-            modifier = Modifier.size(38.dp)
-        )
-    }
-}
+internal fun MusicLoading(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier)
 
 @Composable
-internal fun MusicErrorState(
-    message: String,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier.fillMaxSize().padding(40.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = stringResource(R.string.music_error_something),
-            color = MusicPalette.text,
-            fontSize = MusicType.Headline,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = knownText(message),
-            color = MusicPalette.textSecondary,
-            fontSize = MusicType.Body
-        )
-        Spacer(Modifier.height(20.dp))
-        MusicRetryButton(onRetry)
-    }
-}
+internal fun MusicErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) =
+    MusicEmptyState(stringResource(R.string.music_error_something), knownText(message), modifier, onRetry, icon = null)
 
 /** When Try again was last pressed: the button goes away while it loads, and takes the focus back if it fails again. */
 private var retriedAtMs = 0L
@@ -748,45 +717,13 @@ internal fun MusicEmptyState(
     title: String,
     message: String,
     modifier: Modifier = Modifier,
-    onRetry: (() -> Unit)? = null
-) {
-    Column(
-        modifier.fillMaxSize().padding(40.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(
-            Modifier
-                .size(84.dp)
-                .clip(CircleShape)
-                .background(MusicPalette.surfaceRaised),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                Icons.Default.MusicNote,
-                contentDescription = null,
-                tint = MusicPalette.textSecondary,
-                modifier = Modifier.size(36.dp)
-            )
-        }
-        Spacer(Modifier.height(18.dp))
-        Text(
-            text = title,
-            color = MusicPalette.text,
-            fontSize = MusicType.Headline,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            text = message,
-            color = MusicPalette.textSecondary,
-            fontSize = MusicType.Body
-        )
-        if (onRetry != null) {
-            Spacer(Modifier.height(20.dp))
-            MusicRetryButton(onRetry)
-        }
-    }
+    onRetry: (() -> Unit)? = null,
+    icon: ImageVector? = Icons.Default.MusicNote
+) = MusicNuvioSize {
+    NuvioMessage(
+        title, message, modifier.fillMaxSize().padding(NuvioTheme.spacing.xxl), icon,
+        button = if (onRetry != null) ({ MusicRetryButton(onRetry) }) else null
+    )
 }
 
 /** "3:07" / "1:02:44"; negative or unknown lengths become "0:00". */
@@ -887,12 +824,7 @@ internal fun MusicTextField(
         Box(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
-                .background(NuvioTheme.colors.Field)
-                .border(
-                    if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, MusicPalette.border),
-                    RoundedCornerShape(10.dp)
-                )
+                .nuvioFieldLook(focused)
                 .padding(horizontal = 12.dp, vertical = 11.dp)
         ) {
             BasicTextField(

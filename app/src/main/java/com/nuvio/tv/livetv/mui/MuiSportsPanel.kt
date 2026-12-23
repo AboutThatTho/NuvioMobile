@@ -167,7 +167,7 @@ private fun PlayingChip(name: String, modifier: Modifier) {
 
 @Composable
 private fun PanelHeading(text: String) =
-    MuiText(text.uppercase(Locale.getDefault()), size = 12, strong = true, color = Color(0xFF8F98A8))
+    NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text) }
 
 /** The game in short: both crests in the teams' colours, the status (LIVE · 67', the time), the score and the league. */
 @Composable

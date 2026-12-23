@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-import com.nuvio.tv.livetv.model.LiveTvSettings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -254,6 +253,4 @@ fun LiveTvLoadingHost(navController: NavController) {
 
 /** The same spinner, for use next to a status line in settings. */
 @Composable
-internal fun LoadingSpinner(modifier: Modifier = Modifier) {
-    CircularProgressIndicator(modifier = modifier.size(16.dp), color = NuvioTheme.colors.Secondary, strokeWidth = 2.dp)
-}
+internal fun LoadingSpinner(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier, size = 20.dp)

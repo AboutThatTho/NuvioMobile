@@ -848,8 +848,4 @@ private fun NavidromeField(
 
 
 @Composable
-internal fun NavidromeEmpty(text: String) {
-    Box(Modifier.fillMaxWidth().height(220.dp), contentAlignment = Alignment.Center) {
-        Text(text = text, color = MusicPalette.textSecondary, fontSize = MusicType.Body)
-    }
-}
+internal fun NavidromeEmpty(text: String) = MusicNuvioSize { com.nuvio.tv.ui.components.NuvioMessage(null, text, Modifier.fillMaxWidth().height(220.dp)) }

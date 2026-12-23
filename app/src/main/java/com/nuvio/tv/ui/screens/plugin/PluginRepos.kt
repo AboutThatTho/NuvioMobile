@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.plugin
 
+import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -52,7 +53,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -64,7 +64,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.LocalScraperResult
 import com.nuvio.tv.domain.model.PluginRepository
@@ -182,14 +181,7 @@ internal fun RepositoryCard(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (anyEnabled) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
                             )
-                            Switch(
-                                checked = anyEnabled,
-                                onCheckedChange = null,
-                                colors = SwitchDefaults.colors(
-                                    checkedThumbColor = NuvioTheme.colors.Secondary,
-                                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                                )
-                            )
+                            NuvioSwitch(anyEnabled)
                         }
                     }
                 }
@@ -384,14 +376,7 @@ internal fun ScraperCard(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Switch(
-                                    checked = scraper.enabled,
-                                    onCheckedChange = null,
-                                    colors = SwitchDefaults.colors(
-                                        checkedThumbColor = NuvioTheme.colors.Secondary,
-                                        checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                                    )
-                                )
+                                NuvioSwitch(scraper.enabled)
                             }
                         }
                     }
@@ -539,22 +524,7 @@ private fun TestResultItem(result: LocalScraperResult) {
 
 
 @Composable
-internal fun EmptyState(
-    message: String,
-    modifier: Modifier = Modifier
-) {
-    Box(
-        modifier = modifier.fillMaxWidth(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyLarge,
-            color = NuvioTheme.colors.TextSecondary,
-            textAlign = TextAlign.Center
-        )
-    }
-}
+internal fun EmptyState(message: String, modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.NuvioMessage(null, message, modifier.fillMaxWidth())
 
 @Composable
 internal fun MessageOverlay(

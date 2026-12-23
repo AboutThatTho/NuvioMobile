@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.NuvioSwitch
 import android.widget.ImageView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -96,7 +97,7 @@ internal fun LauncherColourToggle(enabled: Boolean, onToggle: (Boolean) -> Unit)
                     style = MaterialTheme.typography.bodySmall
                 )
             }
-            Switch(checked = enabled, onCheckedChange = null)
+            NuvioSwitch(enabled)
         }
     }
 }

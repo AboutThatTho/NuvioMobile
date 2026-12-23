@@ -1,13 +1,10 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import com.nuvio.tv.ui.theme.NuvioTheme
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,11 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import dagger.hilt.android.EntryPointAccessors
@@ -268,28 +262,10 @@ fun rememberEpisodeLiveTv(videoId: String?, season: Int?, episode: Int?): List<P
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, onLongClick: (() -> Unit)? = null) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    Row(
-        Modifier
-            .clip(shape)
-            // Solid dark, so it reads on any picture; the ring marks the highlighted one.
-            .background(CalendarLook.ImageButton)
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, CalendarLook.OnImage.copy(alpha = 0.35f)), shape)
-            .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
-            .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 12.dp, vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(CalendarLook.Live))
-        Spacer(Modifier.width(7.dp))
-        androidx.tv.material3.Text(
-            text, fontSize = CalendarType.Body, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-            color = CalendarLook.OnImage, maxLines = 1, overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, onLongClick: (() -> Unit)? = null) = NuvioActionButton(
+    text, onClick, Modifier.onFocusChanged { if (it.isFocused) onFocused() }, onLongClick = onLongClick,
+    leading = { Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(CalendarLook.Live)) }
+)
 
 private fun describe(context: android.content.Context, e: CalendarEntry): String {
     val today = LocalDate.now()

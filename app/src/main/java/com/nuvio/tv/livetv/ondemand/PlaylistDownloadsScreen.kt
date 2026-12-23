@@ -622,9 +622,7 @@ internal fun VodDownload.fraction(): Float = if (total > 0) (bytes.toFloat() / t
 // ---------------------------------------------------------------- pieces
 
 @Composable
-private fun EmptyNote(text: String) {
-    LiveText(text, size = LiveType.Body, color = NuvioTheme.colors.TextTertiary, modifier = Modifier.padding(top = 4.dp))
-}
+private fun EmptyNote(text: String) = com.nuvio.tv.ui.components.NuvioMessage(null, text, Modifier.padding(top = 4.dp))
 
 /** The download going now: what it is, how far along, and Cancel (like Recording now). */
 @Composable

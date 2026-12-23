@@ -3,40 +3,24 @@
 package com.nuvio.tv.livetv.mui
 
 import com.nuvio.tv.livetv.ui.updateSettings
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.GuideChannelFilters
@@ -49,7 +33,6 @@ import com.nuvio.tv.livetv.ui.BarPart
 import com.nuvio.tv.livetv.ui.GuideBackdrops
 import com.nuvio.tv.livetv.ui.GuideInfoPart
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
-import kotlinx.coroutines.delay
 
 
 @Composable
@@ -85,12 +68,7 @@ private fun <T> FilterDropdown(
 }
 
 @Composable
-private fun Heading(text: String, note: String? = null) {
-    Row(Modifier.padding(start = 2.dp, top = 12.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        MuiText(text.uppercase(), size = 12, weight = FontWeight.Bold, color = Mui.Dim)
-        if (note != null) MuiText(" · $note", size = 12, color = Mui.Dim.copy(alpha = 0.8f))
-    }
-}
+private fun Heading(text: String, note: String? = null) = NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text, hint = note) }
 
 @Composable
 private fun Two(a: @Composable (Modifier) -> Unit, b: (@Composable (Modifier) -> Unit)? = null) {

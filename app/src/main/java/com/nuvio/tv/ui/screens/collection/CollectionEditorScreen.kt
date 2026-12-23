@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -58,7 +59,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.FolderViewMode
@@ -306,16 +306,7 @@ fun CollectionEditorScreen(
                             )
                         }
                         Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-                        Switch(
-                            checked = uiState.pinToTop,
-                            onCheckedChange = null,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = NuvioTheme.colors.Secondary,
-                                checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
-                                uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
-                                uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
-                            )
-                        )
+                        NuvioSwitch(uiState.pinToTop)
                     }
                 }
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
@@ -363,16 +354,7 @@ fun CollectionEditorScreen(
                             )
                         }
                         Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-                        Switch(
-                            checked = uiState.focusGlowEnabled,
-                            onCheckedChange = null,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = NuvioTheme.colors.Secondary,
-                                checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
-                                uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
-                                uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
-                            )
-                        )
+                        NuvioSwitch(uiState.focusGlowEnabled)
                     }
                 }
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
@@ -488,16 +470,7 @@ fun CollectionEditorScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-                            Switch(
-                                checked = uiState.showAllTab,
-                                onCheckedChange = null,
-                                colors = SwitchDefaults.colors(
-                                    checkedThumbColor = NuvioTheme.colors.Secondary,
-                                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
-                                    uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
-                                    uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
-                                )
-                            )
+                            NuvioSwitch(uiState.showAllTab)
                         }
                     }
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))

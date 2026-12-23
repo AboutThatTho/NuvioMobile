@@ -5,9 +5,6 @@ import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -39,11 +36,8 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.ui.plainProblem
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import java.text.DateFormat
 import java.util.Date
-import androidx.compose.material.icons.filled.Download
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * Live TV settings are one place in Settings with a row of tabs across the top of it (Setup,
@@ -258,15 +252,7 @@ internal fun LiveSection(
 }
 
 @Composable
-internal fun SubHeading(text: String) {
-    val context = LocalContext.current
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+internal fun SubHeading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.lg))
 
 internal fun streamsPositionLabel(context: Context, v: String): String = when (v) {
     "FIRST" -> context.getString(R.string.iptv_settings_first)

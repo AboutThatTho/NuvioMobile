@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinControlRing
@@ -72,7 +73,6 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 
 /*
@@ -291,27 +291,9 @@ internal fun TablesPage(
 
 /** A league's button above the table: its mark and name, filled with the theme colour when it's the one showing. */
 @Composable
-private fun LeagueButton(league: League, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val accent = NuvioTheme.colors.Secondary
-    val shape = RoundedCornerShape(50)
-    Row(
-        modifier
-            .height(SportsSpace.Control)
-            .clip(shape)
-            .background(if (selected) accent else SportsLook.Card)
-            .border(if (focused) skinControlRing(1.5.dp, filled = selected) else androidx.compose.foundation.BorderStroke(1.5.dp, if (selected) accent else SportsLook.Border), shape)
-            .onFocusChanged { focused = it.isFocused; if (it.isFocused && !selected) onClick() }
-            .spokenChosen(selected)
-            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(start = 5.dp, end = 13.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        LeagueMark(league, 22.dp)
-        Spacer(Modifier.width(7.dp))
-        LiveText(league.name, color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
-    }
-}
+private fun LeagueButton(league: League, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
+    league.name, onClick, modifier.onFocusChanged { if (it.isFocused && !selected) onClick() }, selected = selected, leading = { LeagueMark(league, 22.dp) }
+)
 
 /** The table itself: the switches (US leagues), the column headings, and the rows. */
 @Composable

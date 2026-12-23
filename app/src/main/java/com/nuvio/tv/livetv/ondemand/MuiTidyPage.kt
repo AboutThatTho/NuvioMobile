@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.livetv.mui.NuvioSize
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.background
@@ -10,11 +11,8 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,7 +41,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -51,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
-import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CollectionFolder
@@ -69,9 +65,7 @@ import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.mui.MuiTopLine
-import com.nuvio.tv.livetv.mui.MuiTopBarGap
 import com.nuvio.tv.livetv.mui.MuiTab
-import com.nuvio.tv.livetv.mui.muiTopBarRow
 
 /*
  * On Demand with Tidy View on, in the Modern Interface (the approved "On Demand — Tidy View" board):
@@ -131,10 +125,7 @@ private fun MuiTidySwitch(on: Boolean, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Box(
-                Modifier.width(34.dp).height(20.dp).clip(RoundedCornerShape(10.dp)).background(if (on) Mui.accent else Mui.Track).padding(3.dp),
-                contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
-            ) { Box(Modifier.size(14.dp).clip(CircleShape).background(Color.White)) }
+            NuvioSize { com.nuvio.tv.ui.components.NuvioSwitch(on) }
             MuiText(stringResource(R.string.iptv_od_tidy_view), size = 14)
         }
     }
