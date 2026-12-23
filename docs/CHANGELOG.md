@@ -27,6 +27,6 @@ One plain line per change, added in the commit that makes it. This is the source
 - Home: posters scrolling off the side of a row fade out instead of being cut off, in every Home layout, including the apps, Live TV and sports rows.
 - Sports: games, leagues, highlights and tabs fade out at the edges of their rows instead of being cut off.
 - Music: covers fade out at the edges of their rows, and lists fade out under the top bar.
-- First setup screen: a cleaner look with just the QR code and two buttons, in the style of our promo art with "Everything Nuvio. Right at Home."
+- First setup screen: a cleaner look with just the QR code and two buttons under it, in the style of our promo art with "Everything Nuvio. Right at Home."
 - First setup screen: the pre-flight checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV now shows you where to turn it on.
 - First setup screen: a ? button opens a colorful help window for when your phone won't scan, setup gets stuck, or you don't have a phone.

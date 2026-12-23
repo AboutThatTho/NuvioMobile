@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -47,8 +47,8 @@ import com.nuvio.tv.ui.util.spokenHeading
 internal enum class PhoneSetupTone { BUSY, DONE, FAILED }
 
 /**
- * How the setup's first screen looks, in the style of the launcher's promo art: logo and slogan on the left with the
- * two buttons under them, the QR code with its one [status] line on the right. What it does is [PhoneSetupWelcome]'s.
+ * How the setup's first screen looks, in the style of the launcher's promo art: logo and slogan on the left, the QR code
+ * with its one [status] line and the two buttons under it on the right. What it does is [PhoneSetupWelcome]'s.
  */
 @Composable
 internal fun PhoneSetupPage(
@@ -61,57 +61,63 @@ internal fun PhoneSetupPage(
     onHelp: () -> Unit
 ) {
     Row(
-        Modifier.fillMaxSize().promoGlowBackground().padding(horizontal = 56.dp, vertical = 40.dp),
+        Modifier.fillMaxSize().promoGlowBackground().padding(horizontal = 56.dp, vertical = 28.dp),
         horizontalArrangement = Arrangement.spacedBy(40.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(Modifier.weight(1f).fillMaxHeight()) {
-            Spacer(Modifier.weight(1f))
+        Column(Modifier.weight(1f)) {
             LauncherLogo(modifier = Modifier.height(72.dp))
             Spacer(Modifier.height(28.dp))
             Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
                 Text(stringResource(R.string.setup_slogan_first), style = MaterialTheme.typography.displayLarge, color = NuvioTheme.colors.TextPrimary)
                 Text(stringResource(R.string.setup_slogan_second), style = MaterialTheme.typography.displayLarge.copy(brush = Brush.horizontalGradient(PROMO_TEXT)))
             }
-            Spacer(Modifier.weight(1f))
-            Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
-                // Grows less than usual: the longest translations fill the row.
-                OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f, fill = false), scale = OutlinedButtonDefaults.scale(focusedScale = 1.04f)) { Text(stringResource(R.string.wizard_skip)) }
+        }
+        Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            ScanCard(phoneUrl, body, status, tone)
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
+                    Text(stringResource(R.string.wizard_skip), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                }
                 val help = stringResource(R.string.setup_help_title)
                 OutlinedIconButton(onClick = onHelp, modifier = Modifier.focusRequester(helpFocus).semantics { contentDescription = help }) {
                     Text("?", style = MaterialTheme.typography.titleLarge)
                 }
             }
         }
-        Column(
-            Modifier.width(360.dp).background(CARD_FILL, CARD_SHAPE).border(1.dp, CARD_BORDER, CARD_SHAPE).padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                stringResource(R.string.setup_scan_heading), style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, modifier = Modifier.spokenHeading()
+    }
+}
+
+@Composable
+private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: PhoneSetupTone) {
+    Column(
+        Modifier.fillMaxWidth().background(CARD_FILL, CARD_SHAPE).border(1.dp, CARD_BORDER, CARD_SHAPE).padding(horizontal = 24.dp, vertical = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            stringResource(R.string.setup_scan_heading), style = MaterialTheme.typography.headlineMedium,
+            color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, modifier = Modifier.spokenHeading()
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(16.dp))
+        val qr = remember(phoneUrl) { phoneUrl?.let { runCatching { QrCodeGenerator.generate(it, 480, margin = 1) }.getOrNull() } }
+        if (qr != null) {
+            Image(
+                bitmap = qr.asImageBitmap(),
+                contentDescription = stringResource(R.string.self_setup_scan_phone),
+                modifier = Modifier.size(184.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp) // theme-check: ok: a QR code's white
             )
-            Spacer(Modifier.height(8.dp))
-            Text(body, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(20.dp))
-            val qr = remember(phoneUrl) { phoneUrl?.let { runCatching { QrCodeGenerator.generate(it, 480, margin = 1) }.getOrNull() } }
-            if (qr != null) {
-                Image(
-                    bitmap = qr.asImageBitmap(),
-                    contentDescription = stringResource(R.string.self_setup_scan_phone),
-                    modifier = Modifier.size(200.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp) // theme-check: ok: a QR code's white
-                )
-                Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val dot = when (tone) {
+                PhoneSetupTone.BUSY -> NuvioTheme.colors.FocusRing
+                PhoneSetupTone.DONE -> NuvioTheme.colors.Success
+                PhoneSetupTone.FAILED -> NuvioTheme.colors.Error
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                val dot = when (tone) {
-                    PhoneSetupTone.BUSY -> NuvioTheme.colors.FocusRing
-                    PhoneSetupTone.DONE -> NuvioTheme.colors.Success
-                    PhoneSetupTone.FAILED -> NuvioTheme.colors.Error
-                }
-                Box(Modifier.size(8.dp).background(dot, CircleShape))
-                Text(status, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.weight(1f, fill = false))
-            }
+            Box(Modifier.size(8.dp).background(dot, CircleShape))
+            Text(status, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.weight(1f, fill = false))
         }
     }
 }
