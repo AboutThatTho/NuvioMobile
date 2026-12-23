@@ -161,8 +161,10 @@ fun NuvioTabRow(modifier: Modifier = Modifier, content: @Composable RowScope.() 
  * Songs / Videos): [NuvioTab]'s look and focus, a size smaller. The redesigned pages' is `MuiSubTab`.
  */
 @Composable
-fun NuvioSubTab(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    NuvioTabSurface(selected, onClick, modifier.height(NUVIO_SUB_TAB_HEIGHT), contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg)) {
+fun NuvioSubTab(
+    text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null, lift: Boolean = true
+) {
+    NuvioTabSurface(selected, onClick, modifier.height(NUVIO_SUB_TAB_HEIGHT), onLongClick = onLongClick, lift = lift, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg)) {
         Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
     }
 }

@@ -74,6 +74,8 @@ internal fun TabChip(
     modifier: Modifier = Modifier,
     /** False for a strip of long names (suggestions, Pinned): see [com.nuvio.tv.ui.components.NuvioTab]. */
     lift: Boolean = true,
+    /** A row under the tabs (Pinned, suggestions): the smaller tab every page uses there. */
+    second: Boolean = false,
     onClick: () -> Unit
 ) {
     // A hold is the OK key's long-press repeat; its release must not also select the tab.
@@ -112,7 +114,8 @@ internal fun TabChip(
                     false
                 }
             }
-    com.nuvio.tv.ui.components.NuvioTab(text = label, selected = selected, onClick = onClick, onLongClick = onLongClick, modifier = wired, lift = lift)
+    if (second) com.nuvio.tv.ui.components.NuvioSubTab(label, selected, onClick, wired, onLongClick = onLongClick, lift = lift)
+    else com.nuvio.tv.ui.components.NuvioTab(text = label, selected = selected, onClick = onClick, onLongClick = onLongClick, modifier = wired, lift = lift)
 }
 
 /** A round, focusable icon button, for the remote's header actions. A [pictureUrl] fills the circle in place of the icon. */
@@ -135,7 +138,7 @@ internal fun IconChip(
             .onFocusChanged { focused = it.isFocused; onFocusChange?.invoke(it.isFocused) }
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .chipFocusRing(focused, CircleShape)
-            .size(44.dp)
+            .size(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND)
             .clip(CircleShape)
             .background(CardBg),
         contentAlignment = Alignment.Center

@@ -55,7 +55,8 @@ internal fun NuTubePinnedLine(
                 downFocusRequester = downFocus,
                 onDownKey = onDown,
                 onLongClick = { onUnpinChannel(pin) },
-                lift = false
+                lift = false,
+                second = true
             ) { onOpenChannel(pin) }
         }
         items(playlists) { (id, title) ->
@@ -66,7 +67,8 @@ internal fun NuTubePinnedLine(
                 upFocusRequester = upFocus,
                 downFocusRequester = downFocus,
                 onDownKey = onDown,
-                lift = false
+                lift = false,
+                second = true
             ) { onOpenPlaylist(id, title) }
         }
     }

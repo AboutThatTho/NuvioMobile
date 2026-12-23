@@ -80,7 +80,7 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
   focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`. A strip of long names (nuTube's search
   suggestions, its Pinned line) passes `lift = false`: 10% of a long name covers the tab beside it.
 - **Second rows of tabs** (Calendar's Upcoming / Recently aired and All / Shows / Movies, Sports' days, Music search's
-  All / Songs / Videos, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
+  All / Songs / Videos, nuTube's Pinned line and search filters, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
   `NuvioSubTab`, or `MuiSubTab` on the redesigned pages. No underlines.
 - **One size for every page:** main tabs are `NUVIO_TAB_ROUND` tall and second rows `NUVIO_SUB_TAB_HEIGHT`
   (`NuvioTabs.kt`); the redesigned pages' `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's

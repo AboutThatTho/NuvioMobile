@@ -19,7 +19,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileDetailLoading.kt` | The title page's shading while it loads |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
 | `MobilePlayer.kt` | The player's picture-in-picture and its Back and full-screen buttons |
-| `MobileRedesign.kt` | Which of the redesigned pages (`livetv/mui/`) a phone gets (`redesignedPage`: sideways only; upright keeps our phone pages) and their size (`mobileMuiFactor`); `MobileSportsTurn` keeps the open game while the phone turns |
+| `MobileRedesign.kt` | Which of the redesigned pages (`livetv/mui/`) a phone gets (`redesignedPage`: sideways only; upright keeps our phone pages, but for Sports, which is the redesigned one both ways: `SportsPageHolder`, `livetv/mui/MuiSportsPhone.kt`) and their size (`mobileMuiFactor`); `MobileSportsTurn` keeps the open game while the phone turns |
 | `MobilePlayBar.kt`, `MobileOverlayList.kt` | Touch for Live TV's play bar and for its channel list over the video, whose highlight is drawn by hand (`PlayBarTouch`, `overlayTap`, `mobileTapBeside`) |
 | `MobilePip.kt` | The picture-in-picture window's size and moving it with a finger |
 | `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |

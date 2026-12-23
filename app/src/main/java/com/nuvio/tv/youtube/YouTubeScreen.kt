@@ -747,7 +747,8 @@ fun YouTubeScreen(
                         selected = search.filter == filter,
                         focusRequester = if (search.filter == filter) searchFilterFocus else null,
                         upFocusRequester = searchIconFocus,
-                        downFocusRequester = downToResults
+                        downFocusRequester = downToResults,
+                        second = true
                     ) { viewModel.setSearchFilter(filter) }
                 }
             }
