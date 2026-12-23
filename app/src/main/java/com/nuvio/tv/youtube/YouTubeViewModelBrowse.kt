@@ -77,7 +77,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
 }
 /**
  * Reloads the current feed when it is older than [maxAgeMs]. Used when the app comes back to
- * OneTube: YouTube's recommendations change over time, but a long-lived process would otherwise
+ * nuTube: YouTube's recommendations change over time, but a long-lived process would otherwise
  * keep the rows it loaded days ago. Channel, playlist and search pages are left alone.
  */
 fun YouTubeViewModel.refreshIfStale(maxAgeMs: Long = FEED_MAX_AGE_MS) {
@@ -127,7 +127,7 @@ private fun YouTubeViewModel.showSearch(search: YtSearch) {
     _error.value = null
     _state.update {
         it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false,
-            subTitle = text(R.string.onetube_results_for, query), search = search)
+            subTitle = text(R.string.nutube_results_for, query), search = search)
     }
     // Never just the query: "Home" would order the rows as the Home tab's.
     val label = "search: $query"  // theme-check: ok: for the log only
@@ -226,7 +226,7 @@ fun YouTubeViewModel.open(item: YtItem) {
     // A channel card with nothing behind it would make the engine return null ("fromNullable
     // result is null"), so say it plainly instead of trying to open it.
     if (item.kind == YtKind.CHANNEL && item.source.reloadPageKey == null && item.channelId == null) {
-        _error.value = text(R.string.onetube_error_channel)
+        _error.value = text(R.string.nutube_error_channel)
         return
     }
     // Cards from the feeds often carry only a playlist id, with no continuation key.
@@ -234,7 +234,7 @@ fun YouTubeViewModel.open(item: YtItem) {
     if (item.kind == YtKind.PLAYLIST && item.source.reloadPageKey == null) {
         val playlistId = item.source.playlistId
         if (playlistId.isNullOrBlank()) {
-            _error.value = text(R.string.onetube_error_playlist)
+            _error.value = text(R.string.nutube_error_playlist)
             return
         }
         filtersOn = true

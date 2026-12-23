@@ -12,7 +12,7 @@ find the nearest upstream screen and match it.
 - Colours, spacing, corner radii, shapes, text styles, sizes and the focus ring come from `NuvioTheme`
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
 - No colour, size or font literals in a screen. A value the theme doesn't have goes into `ui/theme` with a name,
-  or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `OneTubeColors`).
+  or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `NuTubeColors`).
 - Dialogs, panels, menus and highlights are drawn by the shared pieces, so that they follow the theme the user picked
   (Classic or Glass): `docs/THEMES.md`, checked by `scripts/gen_theme_surfaces.py`.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.

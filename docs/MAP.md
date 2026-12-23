@@ -308,7 +308,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/trailer
 
-- `OneTubeTrailerFallback.kt`: TrailerStreamHeaders, OneTubeTrailerFallback
+- `NuTubeTrailerFallback.kt`: TrailerStreamHeaders, NuTubeTrailerFallback
 
 ## tv/data/trakt
 
@@ -333,7 +333,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSectionBack.kt`: LauncherSectionBack()
 - `LauncherSidebarAppMenu.kt`: LauncherSidebarAppMenuRequest, LauncherSidebarAppMenu()
 - `LiveMenuNames.kt`: LiveMenuNames, liveMenuNames()
-- `OneTubeAutoSignIn.kt`: OneTubeAutoSignIn(), OneTubeAutoSignInState
+- `NuTubeAutoSignIn.kt`: NuTubeAutoSignIn(), NuTubeAutoSignInState
 - `PipWindow.kt`: PipSpot, PipSize, PipControl, PipWindow
 - `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
@@ -745,7 +745,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
 - `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `MpvWideFrameDirectFix.kt`: MpvWideFrameDirectFix
-- `OneTubeFake403.kt`: OneTubeFake403
+- `NuTubeFake403.kt`: NuTubeFake403
 - `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
@@ -764,8 +764,8 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
 - `PlayerRuntimeControllerMix.kt`: MixCardStep, mixCardStep(), countMixDown(), isInMix(), recomputeMixNextEpisode(), evaluateMixNextCard(), playMixNext()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
+- `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeErrorMessage()
 - `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
-- `PlayerRuntimeControllerOneTubeRefresh.kt`: oneTubeVideoId(), tryOneTubeStreamRefresh(), oneTubeErrorMessage()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
@@ -943,12 +943,15 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
+- `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
 - `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader()
+- `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentItemRow(), CommentsSortBar()
 - `NuTubeFullScreenDrag.kt`: nuTubeFullScreenDrag()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
+- `NuTubeOldNames.kt`: NuTubeOldNames
 - `NuTubePinnedLine.kt`: NuTubePinnedLine()
 - `NuTubePins.kt`: NuTubePinnedChannels, NuTubeHiddenRows, menuHideRow()
 - `NuTubeRepeat.kt`: NuTubeRepeat
@@ -958,17 +961,15 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeSheet.kt`: NuTubeSheet(), NuTubeSheetRow()
 - `NuTubeSponsorChoices.kt`: NuTubeSponsorChoices, subscriberCountOnly()
 - `NuTubeStart.kt`: NuTubeStart
+- `NuTubeStartupBufferPolicy.kt`: NuTubeStartupBufferPolicy
 - `NuTubeStillWatching.kt`: NuTubeStillWatching, NuTubeStillWatchingDialog()
+- `NuTubeStreamRefresh.kt`: NuTubeStreamRefresh
 - `NuTubeSubscriptions.kt`: NuTubeSubscriptions()
 - `NuTubeTitleCase.kt`: nuTubeTitleCase()
 - `NuTubeUpright.kt`: NuTubeUpright, NuTubeUprightSettingRow(), LocalNuTubeUpright, NuTubeUprightFrame(), NuTubeUprightPanelRoom()
 - `NuTubeUprightPage.kt`: NuTubeUprightActions, NuTubeUprightPage()
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: NuTubeWindowPicture()
-- `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundPlayerHooks()
-- `OneTubeColors.kt`: OneTubeColors
-- `OneTubeStartupBufferPolicy.kt`: OneTubeStartupBufferPolicy
-- `OneTubeStreamRefresh.kt`: OneTubeStreamRefresh
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
 - `YouTubeCardRefocus.kt`: refocusAfterRemoving(), refocusDone()
@@ -1249,9 +1250,10 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
 - `NuTubeCommentsTest.kt`: NuTubeCommentsTest
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
+- `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
-- `OneTubeStartupBufferPolicyTest.kt`: OneTubeStartupBufferPolicyTest
-- `OneTubeStreamRefreshTest.kt`: OneTubeStreamRefreshTest
+- `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
+- `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
@@ -1334,6 +1336,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BrowseApiHelper.kt`: BrowseApiHelper
 - `BrowseService2.kt`: BrowseService2
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/comments
+
+- `CommentsServiceInt.kt`: CommentsServiceInt
 
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/comments/gen
 

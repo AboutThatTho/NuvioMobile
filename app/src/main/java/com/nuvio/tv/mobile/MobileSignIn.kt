@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.ui.util.spokenHeading
 
 /**
- * Phone sign-in for the device-code pages (OneTube, YouTube Music): the code in boxes and a tappable link instead of a QR code
+ * Phone sign-in for the device-code pages (nuTube, YouTube Music): the code in boxes and a tappable link instead of a QR code
  * (you are already on the phone that would scan it).
  */
 @Composable

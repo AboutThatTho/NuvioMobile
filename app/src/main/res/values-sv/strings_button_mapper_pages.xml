@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"Nedladdningar"</string>
     <string name="button_mapper_page_collections">"Samlingar"</string>
     <string name="button_mapper_open_page">"Öppna %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Appsidan"</string>
     <string name="button_mapper_open_page_subtitle">"Öppna sidan %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Öppna kugghjulsmenyn"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"Öppna Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Öppna Google Home-panelen i kugghjulsmenyn (bara Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Gå till det som spelas"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Öppna det som spelas: Musik, en OneTube-video eller appen som spelar"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Öppna det som spelas: Musik, en nuTube-video eller appen som spelar"</string>
     <string name="button_mapper_background_audio_play_pause">"Spela/pausa ljud i bakgrunden"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pausa eller fortsätt det som kortet Spelas nu på Hem visar, även under en video"</string>
     <string name="button_mapper_open_recent_apps">"Öppna senaste appar"</string>

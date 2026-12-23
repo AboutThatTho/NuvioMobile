@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"ট্যাপ: ভুলে যান (ক্যালেন্ডার আবার নিজেই চ্যানেল বাছবে)"</string>
     <string name="iptv_gx_empty_search_touch">"চ্যানেলের উপরের গ্রুপে, তারপর সার্চে ট্যাপ করুন।"</string>
     <string name="iptv_settings_support_report_subtitle_touch">"অ্যাপ চালু হওয়ার পর থেকে।"</string>
-    <string name="onetube_hold_like_touch">"মন্তব্যে লাইক দিতে সেটি চেপে ধরুন।"</string>
+    <string name="nutube_hold_like_touch">"মন্তব্যে লাইক দিতে সেটি চেপে ধরুন।"</string>
     <string name="home_rows_option_hold_page_touch">"ম্যাচের পেজের জন্য চেপে ধরুন"</string>
     <string name="home_rows_option_hold_play_touch">"সরাসরি ম্যাচ চালাতে চেপে ধরুন"</string>
     <string name="nutube_tab_order_hint_touch">"কোনো ট্যাব তুলতে ট্যাপ করুন, তারপর যেখানে রাখবেন সেখানে ট্যাপ করুন।"</string>

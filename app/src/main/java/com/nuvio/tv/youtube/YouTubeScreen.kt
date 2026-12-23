@@ -97,7 +97,7 @@ import com.nuvio.tv.ui.util.stopHeldLeft
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
-internal val YtRed = OneTubeColors.Red
+internal val YtRed = NuTubeColors.Red
 /** Nuvio's card colour, for nuTube's chips, rows and search box. */
 internal val CardBg: Color @androidx.compose.runtime.Composable get() = com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundCard
 /** Small edge margin for the page. The side menu's own room comes from LocalForkPageInset. */
@@ -159,7 +159,7 @@ fun YouTubeScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    // Coming back to OneTube from another tab should refresh it too, if it has gone stale.
+    // Coming back to nuTube from another tab should refresh it too, if it has gone stale.
     LaunchedEffect(Unit) {
         viewModel.ensureLoaded()
         viewModel.refreshIfStale()
@@ -171,7 +171,7 @@ fun YouTubeScreen(
     }
 
     var query by remember { mutableStateOf("") }
-    // OneTube sits slightly smaller than the rest of the app; the section scaling above the
+    // nuTube sits slightly smaller than the rest of the app; the section scaling above the
     // NavHost applies that now, so this is already the page's final density.
     val contentDensity = LocalDensity.current
 
@@ -285,7 +285,7 @@ fun YouTubeScreen(
             viewModel.selectTab(state.tab)
         }
     }
-    com.nuvio.tv.launcher.OneTubeAutoSignIn( // Signed out, the sign-in card shows straight away
+    com.nuvio.tv.launcher.NuTubeAutoSignIn( // Signed out, the sign-in card shows straight away
         needed = account.checked && !account.signedIn && !state.signedIn && !state.loading && state.subTitle == null &&
             account.code == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty)),
         code = account.code, failed = account.error != null
@@ -403,7 +403,7 @@ fun YouTubeScreen(
                 if (!searchBoxShown) {
                     IconChip(
                         Icons.Default.Search,
-                        stringResource(R.string.onetube_search),
+                        stringResource(R.string.nutube_search),
                         searchIconFocus,
                         downFocusRequester = searchDownFocus
                     ) {
@@ -581,7 +581,7 @@ fun YouTubeScreen(
                                         }
                                     },
                                 decorationBox = { inner ->
-                                    if (query.isEmpty()) Text(stringResource(R.string.onetube_search), color = NuvioTheme.colors.TextTertiary, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
+                                    if (query.isEmpty()) Text(stringResource(R.string.nutube_search), color = NuvioTheme.colors.TextTertiary, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
                                     inner()
                                 }
                             )
@@ -610,7 +610,7 @@ fun YouTubeScreen(
                                 ) {
                                     Icon(
                                         Icons.Default.Close,
-                                        contentDescription = stringResource(R.string.onetube_clear_search),
+                                        contentDescription = stringResource(R.string.nutube_clear_search),
                                         tint = if (clearFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -622,7 +622,7 @@ fun YouTubeScreen(
                     if (voiceSearch != null) {
                         IconChip(
                             Icons.Default.Mic,
-                            stringResource(R.string.onetube_voice_search),
+                            stringResource(R.string.nutube_voice_search),
                             downFocusRequester = searchDownFocus,
                             onFocusChange = { micFocused = it; if (!it) collapseCheck++ },
                             modifier = Modifier.listeningGlow(voiceSearch),
@@ -689,7 +689,7 @@ fun YouTubeScreen(
                 // Your YouTube profile picture shows who is signed in; it opens the settings, as the gear did.
                 IconChip(
                     Icons.Default.Settings,
-                    stringResource(R.string.onetube_settings_title),
+                    stringResource(R.string.nutube_settings_title),
                     downFocusRequester = searchDownFocus,
                     pictureUrl = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
                 ) {
@@ -844,7 +844,7 @@ fun YouTubeScreen(
         // A Short has its own sound: music and a nuTube video carried on in the background stop for it.
         LaunchedEffect(Unit) {
             com.nuvio.tv.music.InAppMusic.pauseForVideo()
-            OneTubeBackground.stop()
+            NuTubeBackground.stop()
         }
         ShortsPlayer(
             video = playing,

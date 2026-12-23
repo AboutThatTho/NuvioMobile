@@ -24,7 +24,7 @@ enum class SyncPart(val label: String, val description: String, val defaultOn: B
 internal class SyncParts(private val store: SharedPreferences) {
 
     init {
-        // Launcher, OneTube and Music came with the Nuvio+IPTV base (1.2.5). A TV updating from before it (it has
+        // Launcher, nuTube and Music came with the Nuvio+IPTV base (1.2.5). A TV updating from before it (it has
         // seen Behavior, but not the Home rows part) starts with it off: switched on, its first sync would take
         // another TV's app order, hidden and pinned apps and the rest in place of this TV's own. Turning it on
         // later takes the saved copy, as asked.

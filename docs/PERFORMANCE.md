@@ -19,7 +19,7 @@ For every device: 2 GB boxes count as small whatever heap Android gives the app 
 
 | Piece | What it does |
 |---|---|
-| `app/src/main/baseline-prof.txt` | ART profile rules for the Home screen, navigation, the player, settings, OneTube, Music, Live TV and Media3 playback. |
+| `app/src/main/baseline-prof.txt` | ART profile rules for the Home screen, navigation, the player, settings, nuTube, Music, Live TV and Media3 playback. |
 | `app/src/main/generated/baselineProfiles/startup-prof.txt` | The launch path, precompiled at install. |
 | `androidx.profileinstaller` | Installs the profile into ART after the APK is installed. |
 | `assets/updater_dm/*.dm` | The in-app updater passes the profile to the package installer, so an update keeps the compiled state. |
@@ -29,9 +29,9 @@ The compiled profile is stored in the APK as `assets/dexopt/baseline.prof` and `
 ## What the profile covers
 
 - The upstream journeys: Home, fast scroll, detail, player, settings and library.
-- OneTube (`com.nuvio.tv.youtube`), Music (`com.nuvio.tv.music`), Live TV (`com.nuvio.tv.livetv`) and the shared player (`com.nuvio.tv.core.player`).
+- nuTube (`com.nuvio.tv.youtube`), Music (`com.nuvio.tv.music`), Live TV (`com.nuvio.tv.livetv`) and the shared player (`com.nuvio.tv.core.player`).
 - The Music engine (`com.music.bitchord`) and the YouTube engine (`com.liskovsoft.youtubeapi`, `mediaserviceinterfaces`, `sharedutils`, `googlecommon`).
-- The shared Compose components, the sync layer and the Media3 ExoPlayer, common, datasource, TS and MP4 extractor packages used by Live TV, OneTube and Music.
+- The shared Compose components, the sync layer and the Media3 ExoPlayer, common, datasource, TS and MP4 extractor packages used by Live TV, nuTube and Music.
 
 ## Optional: full AOT compilation
 
@@ -41,27 +41,27 @@ If you sideload the APK and want that extra step:
 
 ```sh
 # macOS / Linux
-scripts/adb-speed-compile.sh app.onetube.tv
+scripts/adb-speed-compile.sh com.nuvio.tv.launcher
 
 # Windows PowerShell
-.\scripts\adb-speed-compile.ps1 -Package app.onetube.tv
+.\scripts\adb-speed-compile.ps1 -Package com.nuvio.tv.launcher
 ```
 
 Or run the commands directly:
 
 ```sh
-adb shell cmd package compile -m speed -f app.onetube.tv
+adb shell cmd package compile -m speed -f com.nuvio.tv.launcher
 
 # Older devices:
-adb shell pm compile -m speed -f app.onetube.tv
+adb shell pm compile -m speed -f com.nuvio.tv.launcher
 ```
 
-Use `app.onetube.tv.test` for a test build or `com.nuvio.livetv` for a debug build.
+Use `com.nuvio.tv.launcher.test` for a test build or `com.nuvio.livetv` for a debug build.
 
 ## Verify the compiled state
 
 ```sh
-adb shell dumpsys package dexopt | grep -A 1 app.onetube.tv
+adb shell dumpsys package dexopt | grep -A 1 com.nuvio.tv.launcher
 ```
 
 The entry should say `status=speed` after a full compile, or `status=speed-profile` after an install that used the baseline profile.

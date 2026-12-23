@@ -22,7 +22,7 @@ import com.nuvio.tv.ui.util.spokenActions
 import com.nuvio.tv.ui.util.spokenSlider
 
 /*
- * What TalkBack says in Live TV, Sports, On Demand, Music and OneTube, beside the shared ones in
+ * What TalkBack says in Live TV, Sports, On Demand, Music and nuTube, beside the shared ones in
  * ui/util/AccessibilitySemantics.kt.
  */
 

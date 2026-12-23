@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Dokun: unut (Takvim kanalı yeniden kendi seçer)"</string>
     <string name="iptv_gx_empty_search_touch">"Kanalların üstündeki Gruplar\'a, sonra Ara\'ya dokun."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Uygulama başladığından beri."</string>
-    <string name="onetube_hold_like_touch">"Beğenmek için bir yoruma basılı tut."</string>
+    <string name="nutube_hold_like_touch">"Beğenmek için bir yoruma basılı tut."</string>
     <string name="home_rows_option_hold_page_touch">"Maç sayfası için basılı tut"</string>
     <string name="home_rows_option_hold_play_touch">"Maçı hemen oynatmak için basılı tut"</string>
     <string name="nutube_tab_order_hint_touch">"Bir sekmeyi almak için dokunun, sonra gideceği yere dokunun."</string>

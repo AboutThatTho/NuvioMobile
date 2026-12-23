@@ -1,6 +1,6 @@
 # Index: start here to find code
 
-`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), OneTube from Nuvio One (hard fork: all of it is ours now).
+`tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), nuTube is our YouTube app on SmartTube's engine (hard fork: all of it is ours now).
 Every launcher file with its declarations: `docs/MAP.md` (generated). Gotchas and open notes: `LAUNCHER_RULES.md`.
 Read these before grepping; grep only inside the package they point to.
 
@@ -26,7 +26,7 @@ Read these before grepping; grep only inside the package they point to.
 | Movie/series player | `ui/screens/player/PlayerScreen.kt` (+ `PlayerSurfaces`, `PlayerControlsOverlay`, `PlayerProgressControls`, `PlayerIndicators`, `PlayerDialogs`), `PlayerRuntimeController*.kt`; settings `data/local/PlayerSettingsDataStore.kt` (+ `PlayerSettingsDataStore<Topic>`, `PlayerSettingsTypes`), `ui/screens/settings/Playback*Settings.kt` |
 | Subtitles | `ui/screens/player/Subtitle*.kt`, `PlayerLibassCompat.kt`; style `ui/screens/settings/SubtitleAppearanceEditor.kt` |
 | Audio sync (speech engine download) | `ui/screens/player/audiosync/`, `.../asr/AsrModel.kt`; `launcher/SherpaRuntime.kt` |
-| Picture-in-picture window (nuTube, Live TV, cameras) | `launcher/PipWindow.kt` (state, Hold Back, moving), `launcher/PipWindowHost.kt` (window, menu, size setting); sources `youtube/OneTubeBackground.kt`, `livetv/ui/LiveTvPip.kt` |
+| Picture-in-picture window (nuTube, Live TV, cameras) | `launcher/PipWindow.kt` (state, Hold Back, moving), `launcher/PipWindowHost.kt` (window, menu, size setting); sources `youtube/NuTubeBackground.kt`, `livetv/ui/LiveTvPip.kt` |
 | Cameras (quick settings) | `cameras/`: `CamerasPanel.kt` (the page and its dialogs), `CameraView.kt` (full screen and the window's picture), `CameraPlayer.kt`, `OnvifCameras.kt` (finding them), `HomeAssistantCameras.kt`, `CameraPhoneServer.kt` + `assets/cameras/phone.html` |
 | Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
 | Shuffle button on a show's page | `data/local/EpisodeShuffleStore.kt` (in memory: until the TV goes to sleep or the app closes), `ui/screens/detail/DetailEpisodeShuffle.kt`, `ui/screens/home/HomeEpisodeShuffle.kt` |
@@ -37,7 +37,7 @@ Read these before grepping; grep only inside the package they point to.
 | Redesigned pages (Live TV, Sports, On Demand, Recordings, Downloads, Calendar) | `livetv/mui/Mui*.kt`, `livetv/record/MuiRecordings.kt`, `livetv/ondemand/Mui*.kt`, `livetv/calendar/MuiCalendar.kt`; shared pieces `MuiKit.kt`, `MuiTheme.kt`; every menu and pop-up on them `MuiNuvioMenus.kt` |
 | Themes (Classic, Glass): what one changes, adding one | `docs/THEMES.md`; `ui/theme/NuvioSkin.kt`, `ui/components/SkinSurfaces.kt`; every themed place `docs/THEME_SURFACES.md` (generated) |
 | UI rules: theme, menus, dialogs, focus | `docs/THEME.md`; menus `ui/components/NuvioMenu.kt` (`NuvioMenuDialog`, `NuvioMenuRow`), dialogs `ui/components/NuvioDialog.kt` |
-| Colours of our screens | `ui/theme` (Nuvio's); named sets `livetv/sports/SportsDesign.kt` (`SportsLook`), `GuideColors` and backdrops in `livetv/ui/LiveTvComponents.kt`, `youtube/OneTubeColors.kt` |
+| Colours of our screens | `ui/theme` (Nuvio's); named sets `livetv/sports/SportsDesign.kt` (`SportsLook`), `GuideColors` and backdrops in `livetv/ui/LiveTvComponents.kt`, `youtube/NuTubeColors.kt` |
 | Build / APK size / CI | `app/launcher.gradle`, `scripts/check-apk-size.sh`, `.github/workflows/livetv-build.yml` |
 | Ship to Brock (Brock's newest version branch + his dev + your work branch, Claude only on conflict/failure, quick check, PR) | `.github/workflows/launcher-ship.yml`; `scripts/launcher_send_pr.sh`; quick check `scripts/launcher_quick_check.sh`, `launcher-quick-check.yml` |
 | Performance Mode, small boxes (2 GB or less), slow-frame check | `core/performance/PerformanceMode.kt` (`active`, `smallBox`, `unlessPerformanceMode`); setting `ui/screens/settings/PerformanceModeRow.kt`; short Home rows `ui/screens/home/HomeShortRows.kt`; picture decoding eased while scrolling `core/image/ScrollAwareDecodeLock.kt`; what it changes: `docs/PERFORMANCE.md` |
@@ -105,7 +105,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | Module | What |
 |---|---|
 | `app` | The app. Flavors: `src/full` (sideload: updater, plugins, self-ADB), `src/playstore` (stubs). `src/launcher/AndroidManifest.xml` **(L)** merged into every variant; `app/launcher.gradle` **(L)** Gradle overrides |
-| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils): SmartTube's, pinned in `third_party/MediaServiceCore`, our changes in `*/ours/`; see `docs/ONETUBE_ENGINE.md` |
+| `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils): SmartTube's, pinned in `third_party/MediaServiceCore`, our changes in `*/ours/`; see `docs/NUTUBE_ENGINE.md` |
 | `vpn-core`, `vpn-android` | Playback VPN (OpenVPN native) |
 | `ffmpeg-decoder-downmix` | FFmpeg audio decoder with downmix |
 | `baselineprofile` | Baseline profile generator |
@@ -136,7 +136,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
 | `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's pages drawn as Nuvio's, plus our Emby, Spotify and Gemini (`docs/MUSIC.md`); `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
-| `youtube/` | OneTube: screen, player, captions, chat; colours `OneTubeColors` |
+| `youtube/` | nuTube: screen, player, captions, chat; colours `NuTubeColors` |
 | `updater/` + `src/full/.../updater/` | In-app updater; `ui/LauncherUpdateBanner.kt` **(L)** |
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |
 | `ui/theme/` | Tokens, colours, type |

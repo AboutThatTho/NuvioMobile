@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Toucher : l\'oublier (le calendrier choisit de nouveau la chaîne)"</string>
     <string name="iptv_gx_empty_search_touch">"Touchez Groupes au-dessus des chaînes, puis Recherche."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Depuis le démarrage de l\'appli."</string>
-    <string name="onetube_hold_like_touch">"Appuyez longuement sur un commentaire pour l\'aimer."</string>
+    <string name="nutube_hold_like_touch">"Appuyez longuement sur un commentaire pour l\'aimer."</string>
     <string name="home_rows_option_hold_page_touch">"Appui long pour la page du match"</string>
     <string name="home_rows_option_hold_play_touch">"Appui long pour lancer le match directement"</string>
     <string name="nutube_tab_order_hint_touch">"Touchez un onglet pour le prendre, puis touchez l’endroit où le placer."</string>

@@ -220,13 +220,13 @@ private fun PlaybackNavHost(
     // full-screen video. Both checks are cheap and idempotent.
     val musicRouteEntry by navController.currentBackStackEntryAsState()
     val musicRoute = musicRouteEntry?.destination?.route
-    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Now playing and OneTube background audio.
+    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Now playing and nuTube background audio.
     androidx.compose.runtime.LaunchedEffect(musicRoute) {
         if (musicRoute == Screen.Player.route) {
-            // A nuTube video carried on keeps sounding until another nuTube video plays (OneTubeBackgroundPlayerHooks).
+            // A nuTube video carried on keeps sounding until another nuTube video plays (NuTubeBackgroundPlayerHooks).
             // A film or show stops it at once.
-            if (musicRouteEntry?.arguments?.getString("contentType") != "youtube") com.nuvio.tv.youtube.OneTubeBackground.stop()
-            if (!com.nuvio.tv.youtube.OneTubeBackground.isCarrying) com.nuvio.tv.music.InAppMusic.pauseForVideo()
+            if (musicRouteEntry?.arguments?.getString("contentType") != "youtube") com.nuvio.tv.youtube.NuTubeBackground.stop()
+            if (!com.nuvio.tv.youtube.NuTubeBackground.isCarrying) com.nuvio.tv.music.InAppMusic.pauseForVideo()
         }
     }
     val liveTvFullscreenForMusic by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
@@ -425,7 +425,7 @@ private fun PlaybackNavHost(
             }
 
             // A YouTube card resumes in Nuvio's player, resolving the stream first.
-            // Continue Watching plays a OneTube video the same way the OneTube page does: the same lookup and
+            // Continue Watching plays a nuTube video the same way the nuTube page does: the same lookup and
             // the same player route, so the controls match and the saved position is used.
             val youtubePlayVm: com.nuvio.tv.youtube.YouTubeViewModel = androidx.hilt.navigation.compose.hiltViewModel()
             // Warm the first Continue Watching video now, so the first click doesn't wait for a cold start.

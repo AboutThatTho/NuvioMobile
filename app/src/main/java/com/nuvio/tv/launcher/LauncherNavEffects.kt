@@ -14,37 +14,37 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.navigation.Screen
-import com.nuvio.tv.youtube.OneTubeBackground
+import com.nuvio.tv.youtube.NuTubeBackground
 import com.nuvio.tv.youtube.YouTubeProgress
 import dagger.hilt.android.EntryPointAccessors
 
 /**
- * The navigation the Now playing card and OneTube's background audio need, in one place so the nav host only
+ * The navigation the Now playing card and nuTube's background audio need, in one place so the nav host only
  * calls this. Runs for as long as the nav host is on screen.
  */
 @Composable
 fun LauncherNavEffects(navController: NavHostController) {
     val context = LocalContext.current
 
-    // Which screen is showing (OneTubeBackground checks whether another video took the player's place), and whether
+    // Which screen is showing (NuTubeBackground checks whether another video took the player's place), and whether
     // Nuvio's own player is up, full screen Live TV included (the Now playing card makes way for it).
     LaunchedEffect(navController) {
         kotlinx.coroutines.flow.combine(
             navController.currentBackStackEntryFlow,
             com.nuvio.tv.livetv.ui.LiveTvFullscreen.active
         ) { entry, liveFullscreen ->
-            OneTubeBackground.currentRoute = entry.destination.route
+            NuTubeBackground.currentRoute = entry.destination.route
             entry.destination.route?.startsWith("player") == true || liveFullscreen
         }.collect { NowPlaying.onOwnPlayer(it) }
     }
 
-    // Whether Nuvio is on screen: closing the app never starts OneTube's audio.
+    // Whether Nuvio is on screen: closing the app never starts nuTube's audio.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_START -> { OneTubeBackground.appVisible = true; NowPlaying.onAppVisible(true) }
-                Lifecycle.Event.ON_STOP -> { OneTubeBackground.appVisible = false; NowPlaying.onAppVisible(false) }
+                Lifecycle.Event.ON_START -> { NuTubeBackground.appVisible = true; NowPlaying.onAppVisible(true) }
+                Lifecycle.Event.ON_STOP -> { NuTubeBackground.appVisible = false; NowPlaying.onAppVisible(false) }
                 else -> Unit
             }
         }
@@ -52,10 +52,10 @@ fun LauncherNavEffects(navController: NavHostController) {
         onDispose { lifecycle.removeObserver(observer) }
     }
 
-    // Live TV going full screen takes over from a OneTube video carried on as audio (films and shows do the same
-    // from the player screen, OneTubeBackgroundPlayerHooks).
+    // Live TV going full screen takes over from a nuTube video carried on as audio (films and shows do the same
+    // from the player screen, NuTubeBackgroundPlayerHooks).
     LaunchedEffect(Unit) {
-        com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collect { if (it) OneTubeBackground.stop() }
+        com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collect { if (it) NuTubeBackground.stop() }
     }
 
     // Live TV's Picture-in-Picture button: the channel shrinks to the small window, over Home.
@@ -68,8 +68,8 @@ fun LauncherNavEffects(navController: NavHostController) {
         NowPlaying.navRequests.collect { route -> navController.openMenuPage(route) }
     }
 
-    // A OneTube video carried on as audio, opened again (OK on the card, or OneTube in the side menu). The audio kept
-    // OneTube's resume point up to date, and the player lines the video up with it when it starts.
+    // A nuTube video carried on as audio, opened again (OK on the card, or nuTube in the side menu). The audio kept
+    // nuTube's resume point up to date, and the player lines the video up with it when it starts.
     val extractor = remember {
         runCatching {
             EntryPointAccessors.fromApplication(
@@ -79,9 +79,9 @@ fun LauncherNavEffects(navController: NavHostController) {
         }.getOrNull()
     }
     LaunchedEffect(navController) {
-        OneTubeBackground.reopenRequests.collect { req ->
-            // From the side menu: the OneTube page first, so Back from the video goes there.
-            if (req.fromOneTube) navController.openMenuPage(Screen.YouTube.route)
+        NuTubeBackground.reopenRequests.collect { req ->
+            // From the side menu: the nuTube page first, so Back from the video goes there.
+            if (req.fromNuTube) navController.openMenuPage(Screen.YouTube.route)
             val url = extractor?.let {
                 runCatching { it.extractSingleUrl("https://www.youtube.com/watch?v=${req.videoId}") }
                     .getOrNull()?.takeIf { u -> u.isNotBlank() }
@@ -101,7 +101,7 @@ fun LauncherNavEffects(navController: NavHostController) {
                     poster = song?.thumbnailUrl,
                     videoId = req.videoId,
                     addonName = "nuTube",
-                    returnToHomeOnBack = !req.fromOneTube,
+                    returnToHomeOnBack = !req.fromNuTube,
                     startFromBeginning = false
                 )
             )

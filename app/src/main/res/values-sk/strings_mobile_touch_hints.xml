@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Ťuknutie: zabudnúť (Kalendár znova vyberie kanál sám)"</string>
     <string name="iptv_gx_empty_search_touch">"Ťuknite na Skupiny nad kanálmi a potom na Hľadať."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Od spustenia aplikácie."</string>
-    <string name="onetube_hold_like_touch">"Podržaním označíte komentár, že sa vám páči."</string>
+    <string name="nutube_hold_like_touch">"Podržaním označíte komentár, že sa vám páči."</string>
     <string name="home_rows_option_hold_page_touch">"Podržaním otvoríte stránku zápasu"</string>
     <string name="home_rows_option_hold_play_touch">"Podržaním hneď prehráte zápas"</string>
     <string name="nutube_tab_order_hint_touch">"Ťuknutím na kartu ju uchopíte, potom ťuknite na cieľové miesto."</string>

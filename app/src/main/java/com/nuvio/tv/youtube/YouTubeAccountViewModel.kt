@@ -61,7 +61,7 @@ class YouTubeAccountViewModel @Inject constructor(
     private var keyById: Map<Int, String> = emptyMap()
 
     /** Who is asking: nuTube and Music share one sign-in (YouTubeAccountScopes), so this only labels the caller. */
-    private var scope = AccountScope.ONETUBE
+    private var scope = AccountScope.NUTUBE
 
     /** Set by the screen that shows this account (Music uses its own choice). Call before the first [refresh]. */
     fun useScope(newScope: AccountScope) {
@@ -71,7 +71,7 @@ class YouTubeAccountViewModel @Inject constructor(
     private val signInService get() = YouTubeAccountScopes.engine(context, scope).signInService
 
     private fun label(a: Account): String =
-        a.name?.takeIf(String::isNotBlank) ?: a.email?.takeIf(String::isNotBlank) ?: context.withAppLocale().getString(R.string.onetube_account)
+        a.name?.takeIf(String::isNotBlank) ?: a.email?.takeIf(String::isNotBlank) ?: context.withAppLocale().getString(R.string.nutube_account)
 
     fun refresh() = check(attempt = 0)
 
@@ -87,7 +87,7 @@ class YouTubeAccountViewModel @Inject constructor(
                 Schedulers.io().scheduleDirect({ check(attempt + 1) }, RECHECK_DELAY_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
                 return@scheduleDirect
             }
-            // OneTube can have a saved account even when YouTube's engine temporarily reports
+            // nuTube can have a saved account even when YouTube's engine temporarily reports
             // the session as unsigned (for example, after an access-token refresh fails). Try
             // refreshing/restoring that saved session before showing the sign-in prompt.
             if (!signed) {
@@ -127,7 +127,7 @@ class YouTubeAccountViewModel @Inject constructor(
                 { code -> _state.update { it.copy(code = code) } },
                 { e ->
                     Log.e(TAG, "sign-in failed", e)
-                    _state.update { it.copy(code = null, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.onetube_sign_in_start_failed))) }
+                    _state.update { it.copy(code = null, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.nutube_sign_in_start_failed))) }
                 },
                 {
                     // Approved on the other device. The new account is in this part's own set; keep a saved copy of it.

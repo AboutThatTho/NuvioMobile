@@ -227,17 +227,17 @@ internal fun ControlButton(
     iconPainter: Painter? = null,
     contentDescription: String,
     onClick: () -> Unit,
-    /** OneTube: hold OK (the channel button hides the channel). */
+    /** nuTube: hold OK (the channel button hides the channel). */
     onLongClick: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     upFocusRequester: FocusRequester? = null,
-    /** OneTube: where Down goes from its action row. */
+    /** nuTube: where Down goes from its action row. */
     downFocusRequester: FocusRequester? = null,
     enabled: Boolean = true,
     onDownKey: (() -> Unit)? = null,
     onFocused: (() -> Unit)? = null,
     contentColor: Color = Color.White,
-    /** OneTube: a picture to show in place of the icon, drawn as a circle and not tinted. */
+    /** nuTube: a picture to show in place of the icon, drawn as a circle and not tinted. */
     avatarUrl: String? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }

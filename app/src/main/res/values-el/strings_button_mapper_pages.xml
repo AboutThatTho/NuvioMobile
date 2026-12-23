@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"Λήψεις"</string>
     <string name="button_mapper_page_collections">"Συλλογές"</string>
     <string name="button_mapper_open_page">"Άνοιγμα %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Σελίδα εφαρμογών"</string>
     <string name="button_mapper_open_page_subtitle">"Άνοιγμα της σελίδας %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Άνοιγμα μενού γραναζιού"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"Άνοιγμα Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Ανοίγει τον πίνακα Google Home στο μενού γραναζιού (μόνο Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Μετάβαση σε ό,τι παίζει τώρα"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Ανοίγει ό,τι παίζει: Μουσική, ένα βίντεο OneTube ή την εφαρμογή που παίζει"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Ανοίγει ό,τι παίζει: Μουσική, ένα βίντεο nuTube ή την εφαρμογή που παίζει"</string>
     <string name="button_mapper_background_audio_play_pause">"Αναπαραγωγή/παύση ήχου παρασκηνίου"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Παύση ή συνέχιση όσων δείχνει η κάρτα Παίζει τώρα της Αρχικής, ακόμα και κάτω από βίντεο"</string>
     <string name="button_mapper_open_recent_apps">"Άνοιγμα πρόσφατων εφαρμογών"</string>

@@ -15,7 +15,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavHostController
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.ui.navigation.Screen
-import com.nuvio.tv.youtube.OneTubeBackground
+import com.nuvio.tv.youtube.NuTubeBackground
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -35,18 +35,18 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
     DisposableEffect(music) { onDispose { music.close() } }
     // Music plays on while you browse Nuvio, and pauses when you leave it for another app or standby.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { music.pause() }
-    // A nuTube video carried on has its own rules (OneTubeBackground), but Live TV stops that too.
+    // A nuTube video carried on has its own rules (NuTubeBackground), but Live TV stops that too.
     LaunchedEffect(route, music) {
         val live = route == Screen.LiveTvPlayer.route || route == Screen.LiveTvMultiview.route ||
             route == Screen.SportsMultiview.route
-        if (live) OneTubeBackground.stop()
-        if (route != Screen.Music.route && !OneTubeBackground.isCarrying &&
+        if (live) NuTubeBackground.stop()
+        if (route != Screen.Music.route && !NuTubeBackground.isCarrying &&
             (route == Screen.Player.route || live)) music.pause()
     }
     LaunchedEffect(music) {
         context.livePlayback().state.map { it.isPlaying }.distinctUntilChanged().collect {
             if (it) {
-                OneTubeBackground.stop()
+                NuTubeBackground.stop()
                 music.pause()
             }
         }

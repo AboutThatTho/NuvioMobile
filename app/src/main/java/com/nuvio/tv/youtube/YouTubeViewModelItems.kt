@@ -106,7 +106,7 @@ internal suspend fun YouTubeViewModel.downloadChoices(target: YtDownloadTarget):
 
 /** The first answer with streams this app can play, asking as each of the engine's clients in turn. */
 private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolean): MediaItemFormatInfo {
-    // Start from the default client every time, as OneTube did in 1.2.5. Starting from the last client that worked
+    // Start from the default client every time, as nuTube did in 1.2.5. Starting from the last client that worked
     // let a resumed video land on one whose links YouTube refuses (HTTP 403). VISIONOS returns plain DASH quickly.
     runCatching { service.resetPlaybackClient() }
     val startedAt = android.os.SystemClock.elapsedRealtime()
@@ -118,7 +118,7 @@ private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolea
     fun nextInfo(): MediaItemFormatInfo {
         if (cancelled()) throw kotlinx.coroutines.CancellationException("lookup for $videoId no longer needed")
         val remaining = remainingMs()
-        if (remaining <= 0L) error(text(R.string.onetube_lookup_timeout))
+        if (remaining <= 0L) error(text(R.string.nutube_lookup_timeout))
         return service.mediaItemService.getFormatInfoObserve(videoId)
             .timeout(minOf(LOOKUP_TIMEOUT_MS, remaining), TimeUnit.MILLISECONDS)
             .blockingFirst()
@@ -128,14 +128,14 @@ private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolea
     } catch (e: Throwable) {
         if (!e.isLookupTimeout()) throw e
         Log.w(TAG, "first lookup $videoId timed out after ${since()}ms; switching client", e)
-        if (remainingMs() <= 0L) error(text(R.string.onetube_lookup_timeout))
+        if (remainingMs() <= 0L) error(text(R.string.nutube_lookup_timeout))
         service.switchNextClientNow()
         try {
             nextInfo()
         } catch (e2: Throwable) {
             if (e2.isLookupTimeout()) {
                 Log.w(TAG, "lookup $videoId still timed out after ${since()}ms", e2)
-                error(text(R.string.onetube_lookup_timeout))
+                error(text(R.string.nutube_lookup_timeout))
             }
             throw e2
         }
@@ -153,7 +153,7 @@ private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolea
         } catch (e: Throwable) {
             if (e.isLookupTimeout()) {
                 Log.w(TAG, "lookup $videoId timed out after ${since()}ms", e)
-                error(text(R.string.onetube_lookup_timeout))
+                error(text(R.string.nutube_lookup_timeout))
             }
             throw e
         }
@@ -191,9 +191,9 @@ private fun YouTubeViewModel.resolveLocked(
             ?: info.hlsManifestUrl
             ?: info.dashManifestUrl
             ?: info.urlFormats?.firstOrNull()?.url
-    } ?: error(text(R.string.onetube_no_stream))
+    } ?: error(text(R.string.nutube_no_stream))
     Log.i(TAG, "ready $videoId after ${since()}ms")
-    OneTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
+    NuTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
     // Stream URLs are tied to the client that asked for them, so the player has to present
     // the same user-agent.
     val headers = info.clientInfo?.userAgent?.takeIf { it.isNotBlank() }

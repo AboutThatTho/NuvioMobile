@@ -131,7 +131,7 @@ sealed class Screen(val route: String) {
             profileId: Int? = null,
             audioDelayMs: Int? = null,
             audioDelayLanguage: String? = null,
-            youtubeLive: Boolean = false, // OneTube: a live stream
+            youtubeLive: Boolean = false, // nuTube: a live stream
             fromLinkCache: Boolean = false,
             streamType: String? = null,
             clearKeys: String? = null

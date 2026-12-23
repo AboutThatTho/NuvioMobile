@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"הקשה: לשכוח (לוח השנה יבחר שוב את הערוץ בעצמו)"</string>
     <string name="iptv_gx_empty_search_touch">"הקישו על קבוצות מעל הערוצים ואז על חיפוש."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"מאז שהאפליקציה נפתחה."</string>
-    <string name="onetube_hold_like_touch">"לחיצה ארוכה על תגובה כדי לסמן אהבתי."</string>
+    <string name="nutube_hold_like_touch">"לחיצה ארוכה על תגובה כדי לסמן אהבתי."</string>
     <string name="home_rows_option_hold_page_touch">"לחיצה ארוכה לעמוד המשחק"</string>
     <string name="home_rows_option_hold_play_touch">"לחיצה ארוכה לניגון המשחק מיד"</string>
     <string name="nutube_tab_order_hint_touch">"הקישו על כרטיסייה כדי להרים אותה, ואז על המקום הרצוי."</string>

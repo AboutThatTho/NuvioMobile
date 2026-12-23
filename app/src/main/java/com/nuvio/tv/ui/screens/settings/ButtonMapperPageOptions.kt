@@ -12,7 +12,7 @@ import com.nuvio.tv.core.launcher.MappablePage
 internal fun mappablePageName(page: MappablePage): String = stringResource(
     when (page) {
         MappablePage.DISCOVER -> R.string.button_mapper_page_discover
-        MappablePage.ONETUBE -> R.string.button_mapper_page_onetube
+        MappablePage.NUTUBE -> R.string.button_mapper_page_nutube
         MappablePage.MUSIC -> R.string.button_mapper_page_music
         MappablePage.APPS -> R.string.button_mapper_page_apps
         MappablePage.CALENDAR -> R.string.button_mapper_page_calendar

@@ -14,7 +14,7 @@
     <string name="iptv_gp_your_group">Saját csoportod</string>
     <string name="iptv_gp_group_not_found">Csoport nem található</string>
     <string name="iptv_gp_not_in_playlists">Jelenleg nincs a lejátszási listáidban</string>
-    <string name="iptv_gp_onetube_connected">"A nuTube-fiókod csatlakoztatva van"</string>
-    <string name="iptv_gp_onetube_get_code">"Kérj kódot, amelyet a youtube.com/activate oldalon írhatsz be"</string>
-    <string name="iptv_gp_onetube_go_to">"Telefonon vagy számítógépen nyisd meg a(z) %1$s címet, és írd be:"</string>
+    <string name="iptv_gp_nutube_connected">"A nuTube-fiókod csatlakoztatva van"</string>
+    <string name="iptv_gp_nutube_get_code">"Kérj kódot, amelyet a youtube.com/activate oldalon írhatsz be"</string>
+    <string name="iptv_gp_nutube_go_to">"Telefonon vagy számítógépen nyisd meg a(z) %1$s címet, és írd be:"</string>
 </resources>

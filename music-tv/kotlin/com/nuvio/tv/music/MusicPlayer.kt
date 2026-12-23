@@ -42,7 +42,7 @@ import com.nuvio.tv.mediaextras.livePlayback
 import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import com.nuvio.tv.youtube.HttpStreamRecovery
-import com.nuvio.tv.youtube.OneTubeBackground
+import com.nuvio.tv.youtube.NuTubeBackground
 import com.nuvio.tv.youtube.mediaHttpStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -261,7 +261,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     }
 
     /**
-     * Plays one track from [positionMs]. A nuTube video carries on as audio this way (OneTubeBackground); like any
+     * Plays one track from [positionMs]. A nuTube video carries on as audio this way (NuTubeBackground); like any
      * new track, it becomes the queue.
      */
     fun playFrom(song: Song, positionMs: Long) {
@@ -319,10 +319,10 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val current = _state.value
         if (current.queue.isEmpty()) return
         // A nuTube video carried on as audio ends like the video would: no repeat, no radio after it.
-        if (auto && OneTubeBackground.owns(current.song)) {
+        if (auto && NuTubeBackground.owns(current.song)) {
             player?.pause()
             _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
-            OneTubeBackground.onAudioEnded()
+            NuTubeBackground.onAudioEnded()
             return
         }
         // Repeat-one only applies when the track ends on its own; pressing Next still moves on.
@@ -728,7 +728,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    if (!OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                    if (!NuTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = sourceLabel(song))
@@ -747,7 +747,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    if (!OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                    if (!NuTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = text(R.string.music_source_download, "Download"))
@@ -767,7 +767,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                     if (paused) p.playWhenReady = false else {
                         p.play()
                         startFadeIn()
-                        if (!OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                        if (!NuTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                     }
                     _state.update {
                         it.copy(isBuffering = false, playbackSource = sourceLabel(song, stream))
@@ -862,7 +862,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         fadeJob?.cancel()
         fadeOutStarted = false
         val p = player ?: return
-        val seconds = (if (OneTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value)
+        val seconds = (if (NuTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value)
         if (seconds <= 0) {
             p.volume = 1f
             return
@@ -881,7 +881,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Starts the fade-out once the current track is inside the chosen transition window. */
     private fun maybeFadeOut() {
         val p = player ?: return
-        val seconds = (if (OneTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value)
+        val seconds = (if (NuTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value)
         if (seconds <= 0 || !p.isPlaying) return
         val duration = p.duration
         if (duration <= 0L) return

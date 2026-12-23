@@ -108,9 +108,9 @@ internal fun YouTubeViewModel.retryPage() {
 }
 /** The message for a feed that failed. The engine's "fromNullable" wording means it got nothing back, not a fault the viewer can act on. */
 internal fun YouTubeViewModel.friendlyLoadError(e: Throwable): String {
-    if (e.message?.contains("fromNullable") == true) return text(R.string.onetube_error_unavailable)
+    if (e.message?.contains("fromNullable") == true) return text(R.string.nutube_error_unavailable)
     // The page says "check your connection" under this itself; exception text means nothing to the viewer.
-    return text(R.string.onetube_load_failed)
+    return text(R.string.nutube_load_failed)
 }
 internal fun <T> YouTubeViewModel.withRetry(block: () -> T): T {
     var last: Throwable? = null

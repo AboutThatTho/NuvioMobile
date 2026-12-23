@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"ダウンロード"</string>
     <string name="button_mapper_page_collections">"コレクション"</string>
     <string name="button_mapper_open_page">"%1$sを開く"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"アプリページ"</string>
     <string name="button_mapper_open_page_subtitle">"%1$sページを開く"</string>
     <string name="button_mapper_open_quick_settings">"歯車メニューを開く"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"Google Homeを開く"</string>
     <string name="button_mapper_open_google_home_subtitle">"歯車メニューのGoogle Homeパネルを開く(Google TVのみ)"</string>
     <string name="button_mapper_open_now_playing">"再生中のものへ移動"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"再生中のものを開きます：音楽、OneTubeの動画、または再生中のアプリ"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"再生中のものを開きます：音楽、nuTubeの動画、または再生中のアプリ"</string>
     <string name="button_mapper_background_audio_play_pause">"バックグラウンド音声の再生/一時停止"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"ホームの再生中カードに表示されているものを、動画の裏でも一時停止・再開します"</string>
     <string name="button_mapper_open_recent_apps">"最近のアプリを開く"</string>

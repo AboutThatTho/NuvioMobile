@@ -71,8 +71,8 @@ internal fun navigateToDrawerRoute(
     currentRoute: String?,
     targetRoute: String
 ) {
-    // OneTube playing in the background as audio: its page opens on that video again.
-    if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()) return
+    // nuTube playing in the background as audio: its page opens on that video again.
+    if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.NuTubeBackground.reopenFromMenu()) return
     // Search picked from the side menu always shows everything, even when the
     // search screen on top was opened from the guide or On Demand (their limited scope).
     if (targetRoute == Screen.Search.route) {

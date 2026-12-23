@@ -323,7 +323,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             // Media3 opens document-provider URIs through Android's persisted grant.
             var effectiveInternalPlayerEngine = if (documentDownload) InternalPlayerEngine.EXOPLAYER
                 else overrideInternalPlayerEngine ?: playerSettings.internalPlayerEngine
-            // OneTube: YouTube VODs need ExoPlayer (the generated DASH manifest). YouTube live stays on the chosen engine.
+            // nuTube: YouTube VODs need ExoPlayer (the generated DASH manifest). YouTube live stays on the chosen engine.
             val youtubeVod = contentType == "youtube" && !navigationArgs.youtubeLive
             if (youtubeVod) effectiveInternalPlayerEngine = InternalPlayerEngine.EXOPLAYER
             if (clearKeysNeedExoPlayer) effectiveInternalPlayerEngine = InternalPlayerEngine.EXOPLAYER
@@ -1898,8 +1898,8 @@ internal fun PlayerRuntimeController.initializePlayer(
                             return
                         }
 
-                        // A OneTube link YouTube refused, or a link that has likely expired, is fetched again first.
-                        if (tryOneTubeStreamRefresh(error, userFacingError) || tryRefreshExpiredLinkAfterError(detailedError)) {
+                        // A nuTube link YouTube refused, or a link that has likely expired, is fetched again first.
+                        if (tryNuTubeStreamRefresh(error, userFacingError) || tryRefreshExpiredLinkAfterError(detailedError)) {
                             return
                         }
                         if (tryFallbackToNextSourceAfterError(detailedError)) {
@@ -1966,7 +1966,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         val audioHint = context.getString(R.string.player_audio_unavailable_hint)
                         _uiState.update {
                             it.copy(
-                                error = oneTubeErrorMessage(if (audioDrmFailure) "$userFacingError\n\n$audioHint" else userFacingError),
+                                error = nuTubeErrorMessage(if (audioDrmFailure) "$userFacingError\n\n$audioHint" else userFacingError),
                                 canPlayWithoutAudio = audioDrmFailure,
                                 showSwitchToMpvErrorAction = canSwitchToMpvOnFatal,
                                 showLoadingOverlay = false,

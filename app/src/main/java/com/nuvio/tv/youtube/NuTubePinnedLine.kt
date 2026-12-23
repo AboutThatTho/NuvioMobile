@@ -41,7 +41,7 @@ internal fun NuTubePinnedLine(
         item {
             Icon(
                 Icons.Default.PushPin,
-                contentDescription = stringResource(R.string.onetube_pinned),
+                contentDescription = stringResource(R.string.nutube_pinned),
                 tint = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.size(20.dp)
             )

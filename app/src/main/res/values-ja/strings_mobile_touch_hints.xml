@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"タップ：選択を忘れる(カレンダーが再び自動でチャンネルを選びます)"</string>
     <string name="iptv_gx_empty_search_touch">"チャンネルの上の「グループ」をタップし、「検索」を選んでください。"</string>
     <string name="iptv_settings_support_report_subtitle_touch">"アプリの起動以降。"</string>
-    <string name="onetube_hold_like_touch">"コメントを長押しすると高く評価できます。"</string>
+    <string name="nutube_hold_like_touch">"コメントを長押しすると高く評価できます。"</string>
     <string name="home_rows_option_hold_page_touch">"長押しで試合ページ"</string>
     <string name="home_rows_option_hold_play_touch">"長押しですぐに試合を再生"</string>
     <string name="nutube_tab_order_hint_touch">"タブをタップして選び、移動先をタップします。"</string>

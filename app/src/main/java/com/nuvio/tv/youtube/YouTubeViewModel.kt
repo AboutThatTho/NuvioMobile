@@ -64,26 +64,26 @@ enum class YtTab(
     val grid: Boolean = false
 ) {
     // No Trending: YouTube retired that page, and its requests are now refused.
-    HOME("Home", R.string.onetube_tab_home),
-    SUBSCRIPTIONS("Subscriptions", R.string.onetube_tab_subscriptions, needsSignIn = true, grid = true),
-    HISTORY("History", R.string.onetube_tab_history, needsSignIn = true, grid = true),
-    PLAYLISTS("Playlists", R.string.onetube_tab_playlists, needsSignIn = true, grid = true),
-    LIVE("Live", R.string.onetube_tab_live),
-    MUSIC("Music", R.string.onetube_tab_music),
-    GAMING("Gaming", R.string.onetube_tab_gaming),
-    NEWS("News", R.string.onetube_tab_news),
-    SPORTS("Sports", R.string.onetube_tab_sports),
-    SHORTS("Shorts", R.string.onetube_tab_shorts, grid = true),
-    CHANNELS("Channels", R.string.onetube_tab_channels, needsSignIn = true, grid = true)
+    HOME("Home", R.string.nutube_tab_home),
+    SUBSCRIPTIONS("Subscriptions", R.string.nutube_tab_subscriptions, needsSignIn = true, grid = true),
+    HISTORY("History", R.string.nutube_tab_history, needsSignIn = true, grid = true),
+    PLAYLISTS("Playlists", R.string.nutube_tab_playlists, needsSignIn = true, grid = true),
+    LIVE("Live", R.string.nutube_tab_live),
+    MUSIC("Music", R.string.nutube_tab_music),
+    GAMING("Gaming", R.string.nutube_tab_gaming),
+    NEWS("News", R.string.nutube_tab_news),
+    SPORTS("Sports", R.string.nutube_tab_sports),
+    SHORTS("Shorts", R.string.nutube_tab_shorts, grid = true),
+    CHANNELS("Channels", R.string.nutube_tab_channels, needsSignIn = true, grid = true)
 }
 
 /** The filter chips over search results, in the order they show. */
 enum class YtSearchFilter(@StringRes val labelRes: Int) {
     ALL(R.string.nutube_search_all),
     VIDEOS(R.string.nutube_search_videos),
-    CHANNELS(R.string.onetube_tab_channels),
-    LIVE(R.string.onetube_tab_live),
-    SHORTS(R.string.onetube_tab_shorts)
+    CHANNELS(R.string.nutube_tab_channels),
+    LIVE(R.string.nutube_tab_live),
+    SHORTS(R.string.nutube_tab_shorts)
 }
 
 data class YtSearch(val query: String, val filter: YtSearchFilter = YtSearchFilter.ALL)
@@ -211,7 +211,7 @@ class YouTubeViewModel @Inject constructor(
         const val MAX_SHORTS_PAGES = 4
         /** How much of a video counts as watched for hiding it. */
         const val WATCHED_PERCENT = 90
-        /** A feed older than this is reloaded when the app comes back to OneTube. */
+        /** A feed older than this is reloaded when the app comes back to nuTube. */
         const val FEED_MAX_AGE_MS = 60 * 60 * 1000L
 
         /**
@@ -239,7 +239,7 @@ class YouTubeViewModel @Inject constructor(
     val menu: StateFlow<YtItemMenu?> = _menu.asStateFlow()
 
     internal val service: com.liskovsoft.mediaserviceinterfaces.ServiceManager
-        get() = YouTubeAccountScopes.engine(context, AccountScope.ONETUBE)
+        get() = YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
     internal val content: ContentService get() = service.contentService
 
     /** The page being shown: pages opened from it go on top, and Back takes them off. */
@@ -283,7 +283,7 @@ class YouTubeViewModel @Inject constructor(
     internal val tabCache = mutableMapOf<YtTab, Pair<YtUiState, Long>>()
 
     // Declared before init, which registers it: new links when YouTube refuses the playing ones.
-    private val streamRefreshSource = object : OneTubeStreamRefresh.Source {
+    private val streamRefreshSource = object : NuTubeStreamRefresh.Source {
         // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
         override fun forget(videoId: String) {
             resolved.remove(videoId)
@@ -305,7 +305,7 @@ class YouTubeViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        OneTubeStreamRefresh.unregister(streamRefreshSource)
+        NuTubeStreamRefresh.unregister(streamRefreshSource)
         super.onCleared()
     }
 
@@ -320,7 +320,7 @@ class YouTubeViewModel @Inject constructor(
         YouTubeContentRegion.apply(context)
         _state.value = YtUiState(tab = YouTubeSettings.lastTab(context))
         YouTubeMpdServer.attach(context.cacheDir)
-        OneTubeStreamRefresh.register(streamRefreshSource)
+        NuTubeStreamRefresh.register(streamRefreshSource)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole
         // settings flow is cheap here and avoids a DataStore read for every video lookup.
         viewModelScope.launch {

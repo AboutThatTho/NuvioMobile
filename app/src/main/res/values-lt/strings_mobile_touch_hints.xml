@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Paliesti: pamiršti (Kalendorius vėl pats parinks kanalą)"</string>
     <string name="iptv_gx_empty_search_touch">"Palieskite Grupės virš kanalų, tada Paieška."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Nuo programos paleidimo."</string>
-    <string name="onetube_hold_like_touch">"Palaikykite nuspaudę komentarą, kad pažymėtumėte „patinka“."</string>
+    <string name="nutube_hold_like_touch">"Palaikykite nuspaudę komentarą, kad pažymėtumėte „patinka“."</string>
     <string name="home_rows_option_hold_page_touch">"Palaikykite nuspaudę rungtynių puslapiui"</string>
     <string name="home_rows_option_hold_play_touch">"Palaikykite nuspaudę, kad iškart paleistumėte rungtynes"</string>
     <string name="nutube_tab_order_hint_touch">"Palieskite skirtuką, kad jį paimtumėte, tada palieskite vietą, kur jį perkelti."</string>
