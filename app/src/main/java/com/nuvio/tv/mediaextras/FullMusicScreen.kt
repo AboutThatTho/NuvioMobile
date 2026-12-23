@@ -18,7 +18,6 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.music.InAppMusic
 import android.util.Log
@@ -55,9 +54,10 @@ internal fun FullMusicScreen(session: MusicSession) {
         return
     }
     if (!ready) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.media_music_loading))
-        }
+        // Usually too short to notice, so the page's own background; the loader only if it takes a while.
+        var slow by remember(session, attempt) { mutableStateOf(false) }
+        LaunchedEffect(session, attempt) { delay(SLOW_MS); slow = true }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { if (slow) com.nuvio.tv.ui.components.LoadingIndicator() }
         return
     }
     CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
@@ -66,3 +66,6 @@ internal fun FullMusicScreen(session: MusicSession) {
         com.nuvio.tv.music.MusicScreen(vm, account)
     }
 }
+
+/** Music opening for longer than this shows the loader. */
+private const val SLOW_MS = 1_000L
