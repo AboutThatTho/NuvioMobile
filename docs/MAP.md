@@ -414,6 +414,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiCardSize.kt`: rememberMuiWideCardSize()
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
 - `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
+- `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), MuiSwitchRow(), +1
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
 - `MuiSportsTables.kt`: MuiTables()
@@ -1167,6 +1168,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/mui
 
+- `GuideHoldLeftTest.kt`: GuideHoldLeftTest
 - `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 
