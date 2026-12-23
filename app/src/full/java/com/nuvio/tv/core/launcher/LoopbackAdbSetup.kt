@@ -256,7 +256,11 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         }
         DeviceAction.DISABLE_STOCK -> turnStockOff(manager) { it.turnOff(remove = false) }
         DeviceAction.UNINSTALL_STOCK -> turnStockOff(manager) { it.turnOff(remove = true) }
-        DeviceAction.FIX_HOME -> turnStockOff(manager) { it.finishTurningOff() }
+        DeviceAction.FIX_HOME -> {
+            val message = turnStockOff(manager) { it.finishTurningOff() }
+            // Couldn't be finished: the way out was turning the TV's launcher back on.
+            if (LauncherSetup.isDefaultHome(context)) message else message + "\n\n" + context.getString(R.string.launcher_tool_stock_on)
+        }
         DeviceAction.ENABLE_STOCK -> {
             turnStockOn(manager)
             // The TV's launcher outranks this app again: the override keeps Home here.

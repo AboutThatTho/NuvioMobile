@@ -302,8 +302,9 @@
 <string name="home_problem_fix_phone">Set Up with Your Phone</string>
 <string name="home_problem_fix_tv">Set Up on This TV</string>
 <string name="home_problem_not_now">Not Now</string>
-<string name="home_problem_setup_title">A Restart Could Show a Black Screen</string>
-<string name="home_problem_setup_body">Your TV\'s own launcher is off, and Google\'s setup screen has taken its place on the Home button.</string>
+<string name="home_problem_setup_off">Turn Off Google\'s Setup App</string>
+    <string name="home_problem_setup_title">A Restart Could Show a Black Screen</string>
+<string name="home_problem_setup_body">Your TV\'s own launcher is off, and Google\'s setup screen has taken its place on the Home button. Turn that off too, and Home opens Nuvio.</string>
 <string name="launcher_tool_working">Working…</string>
 <string name="launcher_tool_needs_pairing">These tools need the phone setup to have run once on this TV. Select Home Button above, set up with your phone, then try again.</string>
 <string name="launcher_tool_confirm">Yes, Do It</string>

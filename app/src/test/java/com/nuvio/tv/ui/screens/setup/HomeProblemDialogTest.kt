@@ -82,13 +82,19 @@ class HomeProblemDialogTest {
         assertEquals(listOf("phone", "tv", "dismiss"), calls)
     }
 
-    @Test fun `a setup screen on home offers the tv's launcher back`() {
+    @Test fun `a setup screen on home can be turned off, or the tv's launcher turned back on`() {
         show(HomeKeeper.Problem.SETUP_SCREEN_IS_HOME)
-        walkDown("Turn the TV's Own Launcher Back On", "Not Now")
+        walkDown("Turn Off Google's Setup App", "Turn the TV's Own Launcher Back On", "Not Now")
         compose.assertNothingCutOff { settle() }
         press("Turn the TV's Own Launcher Back On")
         compose.onNodeWithText("The TV's own launcher is on.", substring = true).assertExists()
         assertEquals(listOf(DeviceAction.ENABLE_STOCK), ran)
+    }
+
+    @Test fun `turning off the setup app finishes what turning off the launcher started`() {
+        show(HomeKeeper.Problem.SETUP_SCREEN_IS_HOME)
+        press("Turn Off Google's Setup App")
+        assertEquals(listOf(DeviceAction.FIX_HOME), ran)
     }
 
     @Test fun `the launcher tools fit and ask before turning anything off`() {

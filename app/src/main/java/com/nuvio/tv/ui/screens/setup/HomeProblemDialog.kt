@@ -32,12 +32,12 @@ internal fun HomeProblemDialog(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    // Turning the TV's launcher back on: null until chosen, empty while it runs, then how it went.
-    var result by remember { mutableStateOf<String?>(null) }
-    result?.let { message ->
-        NuvioDialog(onDismiss = { if (message.isNotEmpty()) onDismiss() }, title = stringResource(R.string.launcher_tool_enable_stock)) {
+    // The fix that was chosen (its label), and how it went (null while it runs).
+    var fix by remember { mutableStateOf<Pair<Int, String?>?>(null) }
+    fix?.let { (label, message) ->
+        NuvioDialog(onDismiss = { if (message != null) onDismiss() }, title = stringResource(label)) {
             Text(
-                message.ifEmpty { stringResource(R.string.launcher_tool_working) },
+                message ?: stringResource(R.string.launcher_tool_working),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextPrimary
             )
@@ -55,10 +55,15 @@ internal fun HomeProblemDialog(
             NuvioMenuRow(label = stringResource(R.string.home_problem_fix_phone), onClick = onSetUpWithPhone)
             NuvioMenuRow(label = stringResource(R.string.home_problem_fix_tv), onClick = onSetUpOnTv)
         } else if (adbSetup != null) {
-            NuvioMenuRow(label = stringResource(R.string.launcher_tool_enable_stock), onClick = {
-                result = ""
-                scope.launch { result = runDeviceTool(context, adbSetup, DeviceAction.ENABLE_STOCK) }
-            })
+            listOf(
+                R.string.home_problem_setup_off to DeviceAction.FIX_HOME,
+                R.string.launcher_tool_enable_stock to DeviceAction.ENABLE_STOCK
+            ).forEach { (label, action) ->
+                NuvioMenuRow(label = stringResource(label), onClick = {
+                    fix = label to null
+                    scope.launch { fix = label to runDeviceTool(context, adbSetup, action) }
+                })
+            }
         }
         NuvioMenuRow(label = stringResource(R.string.home_problem_not_now), onClick = onDismiss)
     }

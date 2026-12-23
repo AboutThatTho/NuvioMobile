@@ -82,7 +82,7 @@ One plain line per change, added in the commit that makes it. This is the source
 - Cast names on the pause screen, a list's privacy choices and the auto-play presets are no longer cut off at the ends of their row.
 - Turning off the TV's own launcher no longer risks a black screen: Google's setup app, which was taking over Home, is turned off with it, and if Home doesn't end up on Nuvio everything is turned back on.
 - Turning off the TV's own launcher now checks first that it won't take the TV off Wi-Fi, and tells you what to do if it would.
-- If you already turned your TV's launcher off, Nuvio fixes the black screen risk by itself, or offers to turn the launcher back on.
+- If you already turned your TV's launcher off, Nuvio turns off Google's setup app too, by itself or from a pop-up, so a restart no longer ends on a black screen.
 - After an update, Nuvio checks that the Home button still opens it, puts it back by itself when it can, and otherwise offers a quick fix.
 - Home opens Nuvio again when the TV turns its own launcher back on by itself, for example after a restart.
 - Go Back to the TV's Own Launcher now works when that launcher was turned off or removed, and Nuvio stops taking Home over afterwards.

@@ -1056,6 +1056,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv
 
+- `SideMenuLayoutTest.kt`: SideMenuLayoutTest
 - `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
 
 ## app/src/test/java/com/nuvio/tv/cameras
@@ -1291,6 +1292,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingLayoutTest.kt`: HeroLandingLayoutTest
 - `HeroLandingTest.kt`: HeroLandingTest
+- `HomeMusicTilesLayoutTest.kt`: HomeMusicTilesLayoutTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
 - `HomeSizeTest.kt`: HomeSizeTest
@@ -1312,6 +1314,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
+- `HomeRowDialogsLayoutTest.kt`: HomeRowDialogsLayoutTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `TopBarEditorTest.kt`: TopBarEditorTest
