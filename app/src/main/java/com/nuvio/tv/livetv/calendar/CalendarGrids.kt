@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -76,8 +77,7 @@ private fun PosterCard(
                 .graphicsLayer { val s = if (focused) FOCUS_SCALE else 1f; scaleX = s; scaleY = s }
                 .fillMaxWidth()
                 .aspectRatio(2f / 3f)
-                .clip(shape)
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinCard(shape, NuvioTheme.colors.BackgroundCard)
                 .focusRing(focused, shape)
                 .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
                 .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)

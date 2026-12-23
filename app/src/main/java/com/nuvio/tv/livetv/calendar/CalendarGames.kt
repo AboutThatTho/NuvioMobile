@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -207,7 +208,7 @@ private fun TeamMark(t: CalendarTeam?, size: Dp, big: Boolean, compact: Boolean,
             } else {
                 // No logo: the team's colour with its letters.
                 Box(
-                    Modifier.fillMaxSize().clip(RoundedCornerShape(50)).background(t?.color?.let { Color(it).copy(alpha = 1f) } ?: theme.BackgroundElevated),
+                    Modifier.fillMaxSize().skinCard(RoundedCornerShape(50), t?.color?.let { Color(it).copy(alpha = 1f) } ?: theme.BackgroundElevated),
                     contentAlignment = Alignment.Center
                 ) {
                     LiveText(

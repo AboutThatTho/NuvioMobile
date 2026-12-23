@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.tv.material3.MaterialTheme
@@ -332,8 +333,7 @@ internal fun CreateProfileOverlay(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(160.dp)
-                                .clip(RoundedCornerShape(18.dp))
-                                .background(NuvioTheme.colors.BackgroundCard)
+                                .skinCard(RoundedCornerShape(18.dp), NuvioTheme.colors.BackgroundCard)
                                 .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(18.dp)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -644,8 +644,7 @@ internal fun EditProfileOverlay(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(160.dp)
-                                        .clip(RoundedCornerShape(18.dp))
-                                        .background(NuvioTheme.colors.BackgroundCard)
+                                        .skinCard(RoundedCornerShape(18.dp), NuvioTheme.colors.BackgroundCard)
                                         .border(
                                             NuvioTheme.spacing.hairline,
                                             NuvioTheme.colors.Border,

@@ -579,11 +579,11 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
-- `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, NuvioTabDefaults
+- `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, skinTabFill(), skinTabInk(), +1
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
-- `SkinFrost.kt`: Frost, rememberFrost()
-- `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), LocalDarkPanels, panelFill(), skinControlBorder(), skinFocusFill(), skinControlRing(), skinNavFill(), skinNavContent(), LocalPageUnderMenu, +2
+- `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
+- `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), LocalDarkPanels, panelFill(), skinControlBorder(), skinRestFill(), skinFocusFill(), +6
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
 
 ## tv/ui/components/posteroptions

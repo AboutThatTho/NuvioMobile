@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
@@ -1194,8 +1195,7 @@ private fun SchedulePanel(
                                 .fillMaxWidth()
                                 .height(orow(40f))
                                 .padding(horizontal = 8.dp, vertical = 2.dp)
-                                .clip(shape)
-                                .background(colors.background)
+                                .skinCard(shape, colors.background)
                                 .border(2.dp, colors.border, shape).overlayTap(Part.SHOW, i)
                                 .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically

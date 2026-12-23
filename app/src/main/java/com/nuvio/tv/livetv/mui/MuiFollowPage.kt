@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.livetv.sports.allEspnLeagues
@@ -232,8 +233,7 @@ private fun RailItem(icon: ImageVector, label: String, count: String?, selected:
         onFocusChange = { if (it) onPick() }, onClick = onPick,
     ) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(16.dp))
-                .background(if (focused) Mui.Focus else if (selected) Mui.Raised else Color.Transparent)
+            Modifier.fillMaxWidth().height(54.dp).skinCard(RoundedCornerShape(16.dp), if (focused) Mui.Focus else if (selected) Mui.Raised else Color.Transparent)
                 .drawBehind { if (selected) drawRect(Mui.accent, Offset(0f, size.height * 0.22f), Size(4.dp.toPx(), size.height * 0.56f)) }
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -325,15 +325,12 @@ private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modif
     val shape = RoundedCornerShape(16.dp)
     MuiFocusBox(modifier, shape = shape, scale = 1f, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(64.dp).clip(shape)
-                .background(
-                    when {
+            Modifier.fillMaxWidth().height(64.dp).skinCard(shape, when {
                         focused -> Mui.Focus
                         followed -> Mui.accent.copy(alpha = 0.16f)
                         outlined -> Color.Transparent
                         else -> Mui.Card
-                    }
-                )
+                    })
                 .then(if (outlined && !focused && !followed) Modifier.border(1.dp, Mui.Track, shape) else Modifier)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -544,7 +541,7 @@ private fun LeagueSwitchRow(league: League, on: Boolean, following: Boolean, onL
         ) {
             val logo = rememberLeagueLogo(league)
             Box(
-                Modifier.size(34.dp).clip(CircleShape).background(if (on) Color(0xFFE6E8EC) else Mui.Raised),
+                Modifier.size(34.dp).skinCard(CircleShape, if (on) Color(0xFFE6E8EC) else Mui.Raised),
                 contentAlignment = Alignment.Center,
             ) {
                 if (logo != null) MuiLeagueMark(logo, 24.dp, tint = if (on) Color(0xFF16243F) else Mui.Dim, fallbackText = league.short)

@@ -1,8 +1,8 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
@@ -315,8 +314,7 @@ fun DiscoverMixOwnScreen(
                         modifier = Modifier
                             .height(POSTER_HEIGHT)
                             .width(POSTER_HEIGHT * 2f / 3f)
-                            .clip(RoundedCornerShape(NuvioTheme.radii.md))
-                            .background(NuvioTheme.colors.BackgroundCard)
+                            .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.BackgroundCard)
                     )
                 }
             }

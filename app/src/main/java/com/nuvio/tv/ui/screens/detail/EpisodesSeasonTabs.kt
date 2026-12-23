@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import android.view.KeyEvent as AndroidKeyEvent
@@ -7,7 +8,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.BorderStroke
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.AnimationSpec
@@ -41,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -435,8 +434,7 @@ private fun SeasonPosterImage(posterUrl: String?, shape: Shape) {
     Box(
         modifier = Modifier
             .size(width = width, height = height)
-            .clip(shape)
-            .background(NuvioTheme.colors.BackgroundCard)
+            .skinCard(shape, NuvioTheme.colors.BackgroundCard)
             .nuvioCardDepth(
                 shape = shape,
                 surface = CardDepthSurface.POSTERS,

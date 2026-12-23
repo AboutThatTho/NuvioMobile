@@ -1,9 +1,9 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.sports.League
@@ -112,7 +111,7 @@ private fun LeagueNameRow(l: League, modifier: Modifier, onLong: () -> Unit, onC
     val origin = remember(l.id) { leagueOrigin(l) }
     MuiFocusBox(modifier, shape = RoundedCornerShape(16.dp), scale = 1f, onLong = onLong, onClick = onClick) { _ ->
         Row(
-            Modifier.fillMaxWidth().height(58.dp).clip(RoundedCornerShape(16.dp)).background(Mui.Card).padding(horizontal = 16.dp),
+            Modifier.fillMaxWidth().height(58.dp).skinCard(RoundedCornerShape(16.dp), Mui.Card).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             LeagueRowFlag(origin, 28.dp)

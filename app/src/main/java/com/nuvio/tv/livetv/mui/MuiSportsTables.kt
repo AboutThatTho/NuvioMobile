@@ -1,6 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
-import androidx.compose.foundation.background
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,7 +25,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
@@ -99,7 +98,7 @@ internal fun MuiTables(
             items(g.rows, key = { "r:${g.name}:${it.id}" }) { r ->
                 MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, onClick = { onTeam(current, r, table) }) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().height(46.dp).clip(RoundedCornerShape(12.dp)).background(if (focused) Mui.Raised else Mui.Card)
+                        Modifier.fillMaxWidth().height(46.dp).skinCard(RoundedCornerShape(12.dp), if (focused) Mui.Raised else Mui.Card)
                             .drawBehind { r.zone?.let { drawRect(Color(it.color), size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)) } }
                             .padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,

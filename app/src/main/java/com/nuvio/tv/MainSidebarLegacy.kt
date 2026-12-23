@@ -505,7 +505,7 @@ internal fun LegacySidebarScaffold(
 }
 
 /** The gap around the long pill, and its padding: the entries keep the height they have in the plain menu. */
-private val SIDE_PILL_MARGIN = 10.dp
+private val SIDE_PILL_MARGIN = 4.dp
 private val SIDE_PILL_PADDING = PaddingValues(vertical = 2.dp)
 
 /** The same for the menu standing against the edge. */
@@ -514,7 +514,7 @@ private val SIDE_BAR_INSET = 6.dp
 /** How wide the closed menu is: the pill with its margin, or the entries with [SIDE_BAR_INSET] either side. */
 @Composable
 private fun classicSidebarWidth(): androidx.compose.ui.unit.Dp =
-    if (NuvioTheme.skin.sideMenuPill) NuvioComponents.tokens.sidebar.legacyCollapsedWidth
+    if (NuvioTheme.skin.sideMenuPill) NuvioTheme.sizes.avatars.md + SIDE_PILL_MARGIN + SIDE_PILL_INSET * 2
     else NuvioTheme.sizes.avatars.md + SIDE_BAR_INSET * 2
 
 /** Where pages start beside the menu: as far from it whatever its width. */
@@ -523,7 +523,7 @@ private fun classicSidebarOffset(): androidx.compose.ui.unit.Dp =
     NuvioLayout.tokens.sidebarContentOffset - (NuvioComponents.tokens.sidebar.legacyCollapsedWidth - classicSidebarWidth())
 
 /** From the pill's edge to its entries, the same on both sides whether it is open or not. */
-private val SIDE_PILL_INSET = 7.dp
+private val SIDE_PILL_INSET = 4.dp
 
 /**
  * The room the classic side menu takes at the screen's start: its own width while it shows, none otherwise. The
@@ -585,7 +585,7 @@ private fun LegacySidebarButton(
     }
     val itemScale by animateFloatAsState(
         // The highlighted entry nearly fills the menu: it has no room to grow much.
-        targetValue = if (isFocused && expanded) 1.03f else 1f,
+        targetValue = if (isFocused && expanded && !pill) 1.03f else 1f,
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
         label = "legacySidebarItemScale"
     )

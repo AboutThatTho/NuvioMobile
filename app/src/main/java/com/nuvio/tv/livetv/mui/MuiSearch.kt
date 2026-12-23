@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
-import androidx.compose.foundation.background
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,7 +35,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -206,7 +205,7 @@ internal fun MuiSearchTabs(
         }
         if (!upright) Spacer(Modifier.weight(1f))
         MuiFocusBox(keep, shape = CircleShape, scale = 1f, requester = gearFocus, onClick = onGear) { _ ->
-            Box(Modifier.size(MuiTopBarHeight).clip(CircleShape).background(Mui.Card), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(MuiTopBarHeight).skinCard(CircleShape, Mui.Card), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), tint = Mui.Text, modifier = Modifier.size(20.dp))
             }
         }

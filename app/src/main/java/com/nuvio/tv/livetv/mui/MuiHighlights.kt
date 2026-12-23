@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -56,7 +57,7 @@ internal fun HighlightsRow(league: League?, onPlay: (SportsHighlights.Clip) -> U
             items(clips, key = { it.id }) { c ->
                 Column(Modifier.width(CARD_W)) {
                     MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, card = true, onClick = { onPlay(c) }) { _ ->
-                        Box(Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)).background(Mui.Raised)) {
+                        Box(Modifier.fillMaxSize().skinCard(RoundedCornerShape(16.dp), Mui.Raised)) {
                             c.thumb?.let { t ->
                                 val req = androidx.compose.runtime.remember(t) { coil3.request.ImageRequest.Builder(ctx).data(SportsImages.secure(t)).size(440, 248).build() }
                                 AsyncImage(model = req, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

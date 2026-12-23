@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.home
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -260,8 +261,7 @@ private fun HomeCard(
         modifier = modifier
             .width(if (compact) 180.dp else 230.dp)
             .height(if (compact) 54.dp else 72.dp)
-            .clip(shape)
-            .background(colors.background)
+            .skinCard(shape, colors.background)
             // A light white outline so cards stand out from the background; the highlight color
             // takes over when a card is highlighted.
             .border(

@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.components
 
+import coil3.toBitmap
+import coil3.request.allowHardware
+import coil3.request.SuccessResult
+import coil3.request.ImageRequest
+import coil3.imageLoader
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -87,6 +92,28 @@ private fun copyWindow(activity: Activity): WindowCopy? {
         copy
     }.getOrNull()
 }
+
+/**
+ * A small blurred copy of a picture, to light a page with it: loaded at [ART_WIDTH] pixels, blurred once on a background
+ * thread, then only drawn. Null if it can't be loaded.
+ */
+internal suspend fun blurredArt(context: Context, url: String): ImageBitmap? = withContext(Dispatchers.Default) {
+    val request = ImageRequest.Builder(context).data(url).size(ART_WIDTH, ART_WIDTH).allowHardware(false).build()
+    val art = (context.imageLoader.execute(request) as? SuccessResult)?.image?.toBitmap() ?: return@withContext null
+    val w = ART_WIDTH
+    val h = ART_WIDTH * 9 / 16
+    // The middle of the picture at the screen's shape.
+    val cut = (art.width * 9 / 16).coerceIn(1, art.height)
+    val part = Bitmap.createBitmap(art, 0, (art.height - cut) / 2, art.width, cut)
+    val small = Bitmap.createScaledBitmap(part, w, h, true)
+    val pixels = IntArray(w * h)
+    small.getPixels(pixels, 0, w, 0, 0, w, h)
+    blurArgb(pixels, w, h, radius = 6, passes = 3)
+    enrich(pixels)
+    Bitmap.createBitmap(pixels, w, h, Bitmap.Config.ARGB_8888).asImageBitmap()
+}
+
+private const val ART_WIDTH = 96
 
 /** The brightest the frost gets (0 to 255), so a panel's light text stays readable over a white page. */
 private const val MAX_LUMA = 135

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -126,7 +127,7 @@ internal fun MuiTidyHeader(
 private fun MuiTidySwitch(on: Boolean, onClick: () -> Unit) {
     MuiFocusBox(shape = RoundedCornerShape(50), scale = 1f, onClick = onClick) { _ ->
         Row(
-            Modifier.height(MuiTopBarHeight).clip(RoundedCornerShape(50)).background(Mui.Card).padding(horizontal = 14.dp),
+            Modifier.height(MuiTopBarHeight).skinCard(RoundedCornerShape(50), Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -144,7 +145,7 @@ private fun MuiTidySwitch(on: Boolean, onClick: () -> Unit) {
 internal fun MuiPlaylistButton(label: String, onClick: () -> Unit) {
     MuiFocusBox(shape = RoundedCornerShape(50), scale = 1f, onClick = onClick) { _ ->
         Row(
-            Modifier.height(MuiTopBarHeight).clip(RoundedCornerShape(50)).background(Mui.Card).padding(horizontal = 14.dp),
+            Modifier.height(MuiTopBarHeight).skinCard(RoundedCornerShape(50), Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -235,7 +236,7 @@ internal fun MuiTidyBody(
                             if (row.hasMore || row.items.size > 6) item(key = "seeall") {
                                 val key = "s:" + row.catalogId
                                 MuiFocusBox(requester = reqFor(key), shape = RoundedCornerShape(12.dp), onFocusChange = { if (it) MuiTidyFocus.key = key }, onClick = { seeAllIt(row.catalogId) }) { _ ->
-                                    Box(Modifier.width(132.dp).height(198.dp).clip(RoundedCornerShape(12.dp)).background(Mui.Card), contentAlignment = Alignment.Center) {
+                                    Box(Modifier.width(132.dp).height(198.dp).skinCard(RoundedCornerShape(12.dp), Mui.Card), contentAlignment = Alignment.Center) {
                                         MuiText(stringResource(R.string.iptv_od_see_all), size = 15, strong = true)
                                     }
                                 }
@@ -282,7 +283,7 @@ private fun MuiPosterCard(
             shape = RoundedCornerShape(12.dp), requester = requester, card = true,
             onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick,
         ) { _ ->
-            Box(Modifier.width(132.dp).height(198.dp).clip(RoundedCornerShape(12.dp)).background(Mui.Card)) {
+            Box(Modifier.width(132.dp).height(198.dp).skinCard(RoundedCornerShape(12.dp), Mui.Card)) {
                 val poster = card.poster
                 if (!poster.isNullOrBlank()) AsyncImage(model = poster, contentDescription = card.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                 else {
@@ -362,7 +363,7 @@ internal fun MuiTidyPlaceholder() {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.width(220.dp).height(22.dp).clip(RoundedCornerShape(8.dp)).background(Mui.Card))
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    repeat(8) { Box(Modifier.width(132.dp).height(198.dp).clip(RoundedCornerShape(12.dp)).background(Mui.Card)) }
+                    repeat(8) { Box(Modifier.width(132.dp).height(198.dp).skinCard(RoundedCornerShape(12.dp), Mui.Card)) }
                 }
             }
         }

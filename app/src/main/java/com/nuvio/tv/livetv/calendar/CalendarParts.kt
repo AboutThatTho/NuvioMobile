@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -167,7 +168,7 @@ internal fun EmptyNote(text: String, headline: String? = null, action: String? =
     val theme = NuvioTheme.colors
     Box(Modifier.fillMaxSize().padding(top = 24.dp, start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp)), contentAlignment = Alignment.TopStart) {
         Column(
-            Modifier.clip(RoundedCornerShape(12.dp)).background(theme.BackgroundElevated).padding(horizontal = 20.dp, vertical = 16.dp).width(620.dp),
+            Modifier.skinCard(RoundedCornerShape(12.dp), theme.BackgroundElevated).padding(horizontal = 20.dp, vertical = 16.dp).width(620.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             if (headline != null) LiveText(headline, size = CalendarType.Title, weight = FontWeight.SemiBold)

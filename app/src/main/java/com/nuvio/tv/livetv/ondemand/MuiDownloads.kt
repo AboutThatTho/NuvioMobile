@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
@@ -48,7 +49,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -163,7 +163,7 @@ internal fun MuiDownloadingNow(entry: VodDownload, onCancel: () -> Unit, onMenu:
     val progress = if (entry.total > 0) stringResource(R.string.iptv_od_progress, RecordingStorage.sizeLabel(context, entry.bytes), RecordingStorage.sizeLabel(context, entry.total), entry.percent())
         else RecordingStorage.sizeLabel(context, entry.bytes)
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -386,7 +386,7 @@ internal fun MuiDownloadsTab(
         val buttonReq = remember(shown.key) { FocusRequester() }
         val showName = if (shown is DlShow) shown.s.name else (shown as DlMovie).d.shown().show
         Column(
-            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(Mui.Card)
+            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(20.dp), Mui.Card)
                 .focusProperties {
                     enter = { (lastEpisodeId?.let { episodeReqs[it] } ?: episodeReqs.values.firstOrNull()) ?: buttonReq }
                     // Left out of the card: back to the show you were on.
@@ -502,8 +502,7 @@ private fun MuiDownloadRow(
         onClick = onClick,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                .background(if (focused) Mui.Raised else Color.Transparent)
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(12.dp), if (focused) Mui.Raised else Color.Transparent)
                 .padding(horizontal = 14.dp).padding(bottom = if (focused) 10.dp else 0.dp),
         ) {
             // The line itself, the same height on every row.
@@ -562,7 +561,7 @@ private fun MuiDownloadMovieCard(
     val active = d.status == VodDownloadStatus.QUEUED || d.status == VodDownloadStatus.DOWNLOADING
     val firstReq = remember(d.id) { FocusRequester() }
     Column(
-        modifier.clip(RoundedCornerShape(20.dp)).background(Mui.Card)
+        modifier.skinCard(RoundedCornerShape(20.dp), Mui.Card)
             .focusProperties { enter = { firstReq } }
             .focusGroup()
             .onPreviewKeyEvent { e ->
@@ -653,7 +652,7 @@ private fun MuiDownloadVideoCard(
     val resume = complete && !offline && watched in 1..94
     val firstReq = remember(d.id) { FocusRequester() }
     Column(
-        modifier.clip(RoundedCornerShape(20.dp)).background(Mui.Card)
+        modifier.skinCard(RoundedCornerShape(20.dp), Mui.Card)
             .focusProperties { enter = { firstReq } }
             .focusGroup()
             .onPreviewKeyEvent { e ->

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -22,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -94,11 +94,11 @@ internal fun AgendaRow(e: CalendarEntry, use24h: Boolean, now: Long, st: Calenda
     val game = e.kind == CalendarKind.GAME && e.teams.size == 2
     val vs = stringResource(R.string.iptv_calendar_vs)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 84.dp).clip(RoundedCornerShape(14.dp)).background(NuvioTheme.colors.BackgroundCard)
+        Modifier.fillMaxWidth().heightIn(min = 84.dp).skinCard(RoundedCornerShape(14.dp), NuvioTheme.colors.BackgroundCard)
             .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onHold).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(width = 120.dp, height = 68.dp).clip(RoundedCornerShape(10.dp)).background(NuvioTheme.colors.BackgroundElevated), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(width = 120.dp, height = 68.dp).skinCard(RoundedCornerShape(10.dp), NuvioTheme.colors.BackgroundElevated), contentAlignment = Alignment.Center) {
             if (game) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 e.teams.forEach { coil3.compose.AsyncImage(model = it.logo, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.size(42.dp)) }
             } else (if (e.spoiler) e.background ?: e.poster else e.episodeImage ?: e.background ?: e.poster)?.let {

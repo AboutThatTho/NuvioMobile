@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.aspectRatio
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileRowScroll
@@ -176,7 +177,7 @@ internal fun SpotlightTable(ev: SportsEvent, st: Standings, follows: SportsFollo
     // Five rows around the game's teams (seven before the top of My Sports was made shorter).
     val from = if (idx.isEmpty()) 0 else (idx.min() - 1).coerceIn(0, (group.rows.size - 5).coerceAtLeast(0))
     val rows = group.rows.drop(from).take(5)
-    Column(modifier.clip(RoundedCornerShape(20.dp)).background(Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+    Column(modifier.skinCard(RoundedCornerShape(20.dp), Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
         MuiText(stringResource(R.string.msp_league_table, (if (st.groups.size > 1) group.name else league?.name ?: "")).uppercase(Locale.getDefault()),
             size = 12, strong = true, color = Color(0xFF8F98A8), modifier = Modifier.padding(bottom = 2.dp), maxLines = 1)
         rows.forEach { r ->

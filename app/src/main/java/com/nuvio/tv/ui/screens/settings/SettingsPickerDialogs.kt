@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -228,8 +229,7 @@ internal fun ColorSelectionDialog(
                     modifier = Modifier
                         .weight(1f)
                         .height(NuvioTheme.spacing.sm)
-                        .clip(RoundedCornerShape(NuvioTheme.radii.xs))
-                        .background(NuvioTheme.colors.BackgroundElevated)
+                        .skinCard(RoundedCornerShape(NuvioTheme.radii.xs), NuvioTheme.colors.BackgroundElevated)
                 ) {
                     Box(
                         modifier = Modifier

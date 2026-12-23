@@ -26,6 +26,7 @@ PIECES = [
     ("Tabs", "`NuvioTab`, `NuvioTabSurface`", r"(?<!fun )\bNuvioTab(?:Surface)?\("),
     ("Highlight", "Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`)",
      r"\bskin(?:FocusFill|ControlRing)\("),
+    ("Cards", "A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`)", r"(?<!fun Modifier)\.(?:skinCard|muiCard)\("),
     ("Control edges", "Light edge of a small control at rest (`skinControlBorder`)", r"\bskinControlBorder\("),
     ("Side menu", "Highlighted entry (`skinNavFill`, `skinNavContent`)", r"\bskinNav(?:Fill|Content)\("),
     ("Settings rows", "Rows, rail and chips of the settings screens", r"(?<!fun )\b(?:settingsRowColors|settingsRowsAreSoft|settingsFocusFillColor)\("),
@@ -48,6 +49,22 @@ ON_PURPOSE = {
     "youtube/ShortsPlayer.kt": "A full-screen video.",
 }
 
+# A rounded surface filled with a card colour by hand has no edge in Glass: it has to be a skinCard. Tiny tags (corners
+# up to 8 dp), surfaces with a border of their own and gradients are left alone.
+CARD_FILL = re.compile(r"\.?clip\((?P<shape>(?:[^()]|\([^()]*\))*)\)\s*\.background\((?!Brush)(?P<fill>(?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)(?!\s*\.border\()")
+CARD_COLOUR = re.compile(r"\b(?:Mui\.(?:Card|Raised|Sheer|Panel)|BackgroundCard|BackgroundElevated|SurfaceVariant|SportsLook\.Card(?:Raised)?|ModernLook\.Card(?:Raised)?)\b")
+SMALL = re.compile(r"RoundedCornerShape\([1-8]\.dp\)")
+# Many small cells on one glass panel: an edge on each would be busy, and drawn for every cell while scrolling.
+PLAIN_CARDS = {"livetv/mui/MuiGuide.kt"}
+
+
+def plain_cards(rel, text):
+    if rel in PLAIN_CARDS:
+        return []
+    return [text.count("\n", 0, m.start()) + 1 for m in CARD_FILL.finditer(text)
+            if CARD_COLOUR.search(m["fill"]) and not SMALL.search(m["shape"])]
+
+
 WINDOW = re.compile(r"^(?!\s*(?:fun|import|\*|//))(?:.*[\s.(])?(?:MobileTouchDialog|Dialog|Popup)\(\s*(?:$|onDismissRequest|popupPositionProvider|alignment)", re.M)
 
 
@@ -60,10 +77,12 @@ def sources():
 def build():
     used = {name: [] for name, _, _ in PIECES}
     bare = []
+    cards = []
     for path, rel in sources():
         if rel in ("ui/components/SkinSurfaces.kt", "ui/theme/NuvioSkin.kt"):
             continue
         text = path.read_text(encoding="utf-8")
+        cards += [f"{rel}:{line}" for line in plain_cards(rel, text)]
         themed = False
         for name, _, pattern in PIECES:
             count = len(re.findall(pattern, text))
@@ -72,7 +91,7 @@ def build():
                 themed = themed or name in ("Panels", "Dialogs and menus")
         if WINDOW.search(text) and not themed:
             bare.append(rel)
-    return used, bare
+    return used, bare, cards
 
 
 def render(used):
@@ -102,10 +121,11 @@ def render(used):
 
 
 def main():
-    used, bare = build()
+    used, bare, cards = build()
     problems = [f"{rel}: opens a window (Dialog/Popup) without a themed piece. Draw its body with skinPanel or "
                 "NuvioDialog, or name it in ON_PURPOSE." for rel in bare if rel not in ON_PURPOSE]
     problems += [f"{rel}: in ON_PURPOSE but no longer needs to be; remove it." for rel in ON_PURPOSE if rel not in bare]
+    problems += [f"{at}: a card filled by hand. Use Modifier.skinCard(shape, fill), so every theme draws it." for at in cards]
     text = render(used)
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:

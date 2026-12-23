@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinRestFill
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
@@ -345,8 +347,8 @@ internal fun SubtitleStyleSidePanel(
                     Card(
                         onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) },
                         colors = CardDefaults.colors(
-                            containerColor = Color.White.copy(alpha = 0.1f),
-                            focusedContainerColor = Color.White.copy(alpha = 0.2f)
+                            containerColor = skinRestFill(Color.White.copy(alpha = 0.1f)),
+                            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.2f))
                         ),
                         shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
                     ) {
@@ -437,8 +439,8 @@ private fun SubtitleStyleStepperButton(
         onClick = onClick,
         modifier = modifier.mobileTap(onClick = { onClick() }).size(NuvioTheme.spacing.xxl),
         colors = IconButtonDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.16f),
-            focusedContainerColor = Color.White.copy(alpha = 0.28f),
+            containerColor = skinRestFill(Color.White.copy(alpha = 0.16f)),
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.28f)),
             contentColor = Color.White,
             focusedContentColor = Color.White
         ),
@@ -522,7 +524,7 @@ private fun SubtitleStyleToggleButton(
         },
         colors = CardDefaults.colors(
             containerColor = if (isEnabled) Color.White.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.08f),
-            focusedContainerColor = Color.White.copy(alpha = 0.28f)
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.28f))
         ),
         shape = CardDefaults.shape(RoundedCornerShape(10.dp))
     ) {

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -497,8 +498,7 @@ private fun GroupItem(
         modifier = modifier
             .fillMaxWidth()
             .height(tileHeight)
-            .clip(shape)
-            .background(colors.background)
+            .skinCard(shape, colors.background)
             .then(
                 if (modern) {
                     if (focused) Modifier.border(2.dp, colors.border, shape) else Modifier

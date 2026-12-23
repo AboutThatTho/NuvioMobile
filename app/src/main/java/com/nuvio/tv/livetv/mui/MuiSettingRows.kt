@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -68,7 +69,7 @@ private fun RowShell(
         e.type == KeyEventType.KeyDown && onKey(e.key)
     }
     MuiFocusBox(modifier.then(keys), shape = RoundedCornerShape(12.dp), scale = 1f, requester = requester, fill = Mui.Focus, onClick = { if (enabled) onClick() }) { _ ->
-        content(Modifier.fillMaxWidth().heightIn(min = 58.dp).clip(RoundedCornerShape(12.dp)).background(Mui.Raised.copy(alpha = 0.7f)).alpha(if (enabled) 1f else 0.45f))
+        content(Modifier.fillMaxWidth().heightIn(min = 58.dp).skinCard(RoundedCornerShape(12.dp), Mui.Raised.copy(alpha = 0.7f)).alpha(if (enabled) 1f else 0.45f))
     }
 }
 

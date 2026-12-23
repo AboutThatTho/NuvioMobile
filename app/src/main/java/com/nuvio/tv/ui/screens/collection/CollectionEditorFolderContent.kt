@@ -1,12 +1,12 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -940,8 +940,7 @@ fun FolderEditorContent(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(NuvioTheme.colors.BackgroundElevated)
+                                    .skinCard(CircleShape, NuvioTheme.colors.BackgroundElevated)
                                     .padding(horizontal = 10.dp, vertical = NuvioTheme.spacing.xs)
                             ) {
                                 Text(

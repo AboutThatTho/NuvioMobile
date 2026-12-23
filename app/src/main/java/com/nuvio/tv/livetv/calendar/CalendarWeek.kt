@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -176,7 +177,7 @@ internal fun WeekView(
 private fun DetailBar(e: CalendarEntry?, st: CalendarLiveStatus?, use24h: Boolean, now: Long, modifier: Modifier = Modifier) {
     val theme = NuvioTheme.colors
     Row(
-        modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(12.dp)).background(theme.BackgroundElevated).padding(horizontal = 14.dp),
+        modifier.fillMaxWidth().height(64.dp).skinCard(RoundedCornerShape(12.dp), theme.BackgroundElevated).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -242,8 +243,7 @@ private fun MiniCard(
                 .graphicsLayer { val s = if (focused) FOCUS_SCALE else 1f; scaleX = s; scaleY = s }
                 .fillMaxWidth()
                 .aspectRatio(16f / 9f)
-                .clip(shape)
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinCard(shape, NuvioTheme.colors.BackgroundCard)
                 .focusRing(focused, shape)
                 .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
                 .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)

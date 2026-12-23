@@ -80,6 +80,12 @@ class NuvioSkin(
     val controlFocusRing: Color? = null,
     /** Null: the redesigned pages' own greys. */
     val pages: SkinPageColors? = null,
+    /** A highlighted card or poster also glows in the ring's colour. */
+    val glow: Boolean = false,
+    /** The tab you are on is outlined, with its name in the accent colour, instead of filled. */
+    val outlinedTabs: Boolean = false,
+    /** Live TV and Sports light their page with what is highlighted: the show's blurred picture, the teams' colours. */
+    val litPages: Boolean = false,
     /** What a page is painted with, from its background and accent colours. */
     val page: (background: Color, accent: Color, accent2: Color) -> Brush = { background, _, _ -> SolidColor(background) },
     /** The font of titles and headings; null: the one picked in Settings. */
@@ -87,6 +93,8 @@ class NuvioSkin(
 )
 
 object NuvioSkins {
+    private val PAGE_LIGHT = Color(0xFF3A3C42)
+
     fun of(id: AppSkin, palette: ThemeColorPalette): NuvioSkin = when (id) {
         AppSkin.CLASSIC -> classic(palette)
         AppSkin.GLASS -> glass(palette)
@@ -96,18 +104,17 @@ object NuvioSkins {
     fun classic(palette: ThemeColorPalette) = NuvioSkin(AppSkin.CLASSIC, palette)
 
     /**
-     * Clear glass, after Apple TV: what is behind shows through in its own colours, a light veil and a bright edge make
-     * it a surface, and the highlight is white. The veils are colours with an alpha, dark enough for white text.
+     * Dark, clear glass, after Apple TV: a nearly black page with light in its corners, panels that show it blurred, a
+     * soft white edge. The highlight is a white pill in lists and menus, and the accent's ring and glow on cards.
      */
     private fun glass(base: ThemeColorPalette): NuvioSkin {
-        val light = glassLight(base.secondary)
-        // A breath of the page's light in every surface: neutral grey reads as plastic.
-        fun tinted(grey: Color, alpha: Float) = lerp(grey, light, 0.45f).copy(alpha = alpha)
-        val panel = tinted(Color(0xFF14161F), 0.90f)
-        val card = tinted(Color(0xFF5A6278), 0.26f)
-        val raised = tinted(Color(0xFF747D96), 0.36f)
-        val focus = Color(0xFFB4BCCB).copy(alpha = 0.46f)
-        val line = Color(0xFFC3CADB).copy(alpha = 0.22f)
+        val accent = base.secondary.readable()
+        val ring = base.focusRing.readable()
+        val panel = Color(0xEB121316)
+        val card = Color.White.copy(alpha = 0.09f)
+        val raised = Color.White.copy(alpha = 0.14f)
+        val focus = lerp(Color(0xFFB4BCCB), accent, 0.6f).copy(alpha = 0.32f)
+        val line = Color.White.copy(alpha = 0.14f)
         return NuvioSkin(
             id = AppSkin.GLASS,
             palette = base.copy(
@@ -120,21 +127,23 @@ object NuvioSkins {
                 menu = panel,
                 modal = panel,
                 playerOverlay = Color(0xA60A0C12),
-                focusBackground = focus
+                focusBackground = focus,
+                focusRing = ring,
+                focusRingGradient = base.focusRingGradient.map { it.readable() }
             ),
             border = line,
-            textSecondary = Color(0xFFD5DAE6),
-            textTertiary = Color(0xFFB0B8C9),
-            inset = tinted(Color(0xFF5A6278), 0.18f),
+            textSecondary = Color(0xFFD6D7DB),
+            textTertiary = Color(0xFFB2B4BA),
+            inset = Color.White.copy(alpha = 0.07f),
             softRows = true,
             panel = SkinPanel(
-                fill = Brush.verticalGradient(listOf(tinted(Color(0xFF242836), 0.88f), tinted(Color(0xFF0D0F16), 0.92f))),
-                fillOverFrost = Brush.verticalGradient(listOf(Color(0x4D3A3F4C), Color(0x73101219))),
-                fillResting = Brush.verticalGradient(listOf(tinted(Color(0xFFAAB4C8), 0.26f), tinted(Color(0xFF788296), 0.20f))),
-                fillInPage = Brush.verticalGradient(listOf(tinted(Color(0xFFAAB4C8), 0.12f), tinted(Color(0xFF8C96AA), 0.08f))),
+                fill = Brush.verticalGradient(listOf(Color(0xE01E1F23), Color(0xED0E0F11))),
+                fillOverFrost = Brush.verticalGradient(listOf(Color(0x8C17181B), Color(0xA60C0D0F))),
+                fillResting = Brush.verticalGradient(listOf(Color(0xA61E1F23), Color(0xB3101113))),
+                fillInPage = Brush.verticalGradient(listOf(Color(0x8C1A1B1E), Color(0x990E0F11))),
                 // Brightest at the top left, where the light falls, and again at the far corner.
                 rim = Brush.linearGradient(
-                    0f to Color(0xD9FFFFFF), 0.3f to Color(0x4DFFFFFF), 0.65f to Color(0x2EFFFFFF), 1f to Color(0x8CFFFFFF),
+                    0f to Color(0x99FFFFFF), 0.3f to Color(0x40FFFFFF), 0.65f to Color(0x29FFFFFF), 1f to Color(0x66FFFFFF),
                     start = Offset.Zero, end = Offset.Infinite
                 ),
                 sheen = Brush.linearGradient(
@@ -149,26 +158,29 @@ object NuvioSkins {
             navSelected = SkinNavEntry(fill = Color(0x3DFFFFFF), content = Color.White),
             sideMenuPill = true,
             navIcon = Color(0xE6FFFFFF),
-            overlayButton = Color(0x4DAAB4C8),
-            controlRim = Color(0x52FFFFFF),
-            controlFocusRing = Color.White,
+            overlayButton = Color(0x991A1B1E),
+            controlRim = Color(0x24FFFFFF),
+            controlFocusRing = ring,
+            glow = true,
+            outlinedTabs = true,
+            litPages = true,
             pages = SkinPageColors(card = card, raised = raised, focus = focus, line = line, track = Color(0x66B4BCCB)),
-            // Light in two corners, so the glass has something to show. One gradient, painted in the page's own fill.
+            // Nearly black, a little lighter in two corners: the glass takes its colour from the artwork behind it.
             page = { background, _, _ ->
                 if (background == Color.Black) SolidColor(background) else Brush.linearGradient(
-                    0f to lerp(background, light, 0.60f), 0.38f to lerp(background, light, 0.32f),
-                    0.68f to lerp(background, light, 0.16f), 1f to lerp(background, light, 0.46f),
+                    0f to lerp(background, PAGE_LIGHT, 0.75f), 0.40f to lerp(background, PAGE_LIGHT, 0.22f),
+                    0.70f to lerp(background, PAGE_LIGHT, 0.08f), 1f to lerp(background, PAGE_LIGHT, 0.50f),
                     start = Offset.Zero, end = Offset.Infinite
                 )
             }
         )
     }
 
-    /** The colour of the light on Glass's pages: the accent, or a cool blue where that is white or grey. */
-    private fun glassLight(accent: Color): Color = when {
-        accent.isGrey() -> Color(0xFF3F6CC8)
-        accent.luminance() > 0.5f -> lerp(accent, Color.Black, 0.35f)
-        else -> accent
+    /** The accent, lightened until it can be seen on a nearly black page: as a ring, or as a tab's name. */
+    private fun Color.readable(): Color {
+        var c = this
+        while (c.luminance() < 0.30f) c = lerp(c, Color.White, 0.08f)
+        return c
     }
 
     /**
@@ -217,8 +229,8 @@ object NuvioSkins {
             overlayButton = tones.surfaceContainer.copy(alpha = 0.92f),
             controlFocusRing = tones.primary,
             pages = SkinPageColors(
-                card = tones.surfaceContainer, raised = tones.surfaceHigh, focus = tones.primaryContainer,
-                line = line, track = tones.surfaceHighest
+                card = tones.surfaceHigh, raised = tones.surfaceHighest, focus = tones.primaryContainer,
+                line = line, track = tones.outline.copy(alpha = 0.45f)
             ),
             headings = RobotoFlexFamily
         )

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.util.tryRequestFocus
 import android.text.format.DateFormat
 import android.view.KeyEvent as AndroidKeyEvent
@@ -114,8 +115,7 @@ internal fun CalendarDayPanel(
 
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-            .background(NuvioTheme.colors.BackgroundCard.copy(alpha = 0.6f))
+            .skinCard(RoundedCornerShape(NuvioTheme.radii.xl), NuvioTheme.colors.BackgroundCard.copy(alpha = 0.6f))
             .padding(NuvioTheme.spacing.md)
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
@@ -257,8 +257,7 @@ private fun CalendarEpisodeRow(
                 modifier = Modifier
                     .width(ThumbnailWidth)
                     .aspectRatio(THUMBNAIL_ASPECT)
-                    .clip(RoundedCornerShape(NuvioTheme.radii.sm))
-                    .background(NuvioTheme.colors.SurfaceVariant)
+                    .skinCard(RoundedCornerShape(NuvioTheme.radii.sm), NuvioTheme.colors.SurfaceVariant)
             ) {
                 if (request != null) {
                     AsyncImage(

@@ -70,8 +70,7 @@ internal fun BoxScope.MuiGamePanelCard(
     ) {
         // The band: crests, LIVE · minute and the score, in the two teams' colours.
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                .background(Brush.horizontalGradient(listOf(deepen(c1), Mui.Card, deepen(c2))))
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Brush.horizontalGradient(listOf(deepen(c1), Mui.Card, deepen(c2))))
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -107,7 +106,7 @@ internal fun BoxScope.MuiGamePanelCard(
                         .mobileTap(onClick = { onTab(i) }).spokenTap(androidx.compose.ui.semantics.Role.Tab, chosen = selected) { onTab(i) }
                         .padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
-                ) { MuiText(label, size = 14, strong = selected, color = muiButtonText(focused)) }
+                ) { MuiText(label, size = 14, strong = selected, color = muiButtonText(focused, selected)) }
             }
         }
         val shape = RoundedCornerShape(12.dp)

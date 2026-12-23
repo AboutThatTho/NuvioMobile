@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -101,6 +106,51 @@ fun Modifier.skinPanel(
         .border(borderWidth, panel.rim, shape)
 }
 
+/**
+ * A card or tile in a page: clipped to [shape] and filled with [fill], with the theme's light edge. Use it for every
+ * surface filled with a card colour (scripts/gen_theme_surfaces.py --check looks for ones that aren't).
+ */
+@Composable
+fun Modifier.skinCard(shape: Shape, fill: Color): Modifier {
+    val rim = NuvioTheme.skin.controlRim
+    val filled = this.clip(shape).background(fill, shape)
+    return if (rim == null) filled else filled.border(NuvioTheme.spacing.hairline, rim, shape)
+}
+
+/** The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size. */
+@Composable
+fun Modifier.skinPanelAround(shape: Shape, out: PaddingValues): Modifier {
+    val panel = NuvioTheme.skin.panel ?: return this
+    if (NuvioTheme.colors.blackSurfaces) return this
+    val edge = NuvioTheme.spacing.hairline
+    return drawBehind {
+        val left = out.calculateLeftPadding(layoutDirection).toPx()
+        val top = out.calculateTopPadding().toPx()
+        val area = Size(
+            (size.width + left + out.calculateRightPadding(layoutDirection).toPx()).coerceAtLeast(0f),
+            (size.height + top + out.calculateBottomPadding().toPx()).coerceAtLeast(0f)
+        )
+        val outline = shape.createOutline(area, layoutDirection, this)
+        translate(-left, -top) {
+            drawOutline(outline, panel.fillInPage)
+            drawOutline(outline, panel.rim, style = Stroke(edge.toPx()))
+        }
+    }
+}
+
+/** The glow round a highlighted card, as rings that fade outwards: nothing is blurred. [outline] draws the card [by] px bigger. */
+fun DrawScope.drawFocusGlow(color: Color, outline: (by: Float) -> Outline) {
+    val step = GLOW_STEP.toPx()
+    for (i in 1..GLOW_RINGS) {
+        val fade = 1f - i / (GLOW_RINGS + 1f)
+        drawOutline(outline(step * i), color, alpha = GLOW_ALPHA * fade * fade, style = Stroke(step * 1.2f))
+    }
+}
+
+private val GLOW_STEP = 1.5.dp
+private const val GLOW_RINGS = 7
+private const val GLOW_ALPHA = 0.5f
+
 /** True for what opens from Quick Settings: its pop-ups are dark and slightly see-through. */
 val LocalDarkPanels = staticCompositionLocalOf { false }
 
@@ -114,6 +164,10 @@ fun panelFill(): Color =
 @Composable
 fun skinControlBorder(shape: Shape, classic: Border = Border.None): Border =
     NuvioTheme.skin.controlRim?.let { Border(BorderStroke(NuvioTheme.spacing.hairline, it), shape = shape) } ?: classic
+
+/** Fill of a resting button or tile drawn in see-through white: the theme's raised surface, or [classic]. */
+@Composable
+fun skinRestFill(classic: Color): Color = NuvioTheme.skin.pages?.raised ?: classic
 
 /** Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic]. */
 @Composable

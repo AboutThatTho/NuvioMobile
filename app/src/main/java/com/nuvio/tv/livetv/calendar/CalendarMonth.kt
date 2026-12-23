@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -353,8 +354,7 @@ private fun DayPanel(
     val listState = remember(day) { LazyListState() }
     Column(
         modifier
-            .clip(RoundedCornerShape(14.dp))
-            .background(theme.BackgroundCard.copy(alpha = 0.6f))
+            .skinCard(RoundedCornerShape(14.dp), theme.BackgroundCard.copy(alpha = 0.6f))
             .padding(14.dp)
             .onPreviewKeyEvent { k ->
                 if (k.nativeKeyEvent.keyCode != android.view.KeyEvent.KEYCODE_DPAD_LEFT) return@onPreviewKeyEvent false

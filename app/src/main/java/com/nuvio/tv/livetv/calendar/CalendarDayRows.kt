@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.sports.SportsLook
 import com.nuvio.tv.livetv.sports.sportsFrame
 import com.nuvio.tv.R
@@ -35,7 +36,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -236,8 +236,7 @@ private fun WideCard(
                     else Modifier
                         .graphicsLayer { val s = if (focused) FOCUS_SCALE else 1f; scaleX = s; scaleY = s }
                         .size(width, height)
-                        .clip(shape)
-                        .background(NuvioTheme.colors.BackgroundCard)
+                        .skinCard(shape, NuvioTheme.colors.BackgroundCard)
                         .focusRing(focused, shape)
                 )
                 .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }

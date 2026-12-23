@@ -7,6 +7,7 @@
  */
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.skinCard
 import kotlin.math.roundToInt
 import com.nuvio.tv.LocalSidebarExpanded
 import androidx.compose.ui.draw.clipToBounds
@@ -432,8 +433,7 @@ private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier
     Row(
         modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (!picked) Color.Transparent else if (small) colors.BackgroundElevated else colors.FocusBackground) // closed, it must not look highlighted
+            .skinCard(shape, if (!picked) Color.Transparent else if (small) colors.BackgroundElevated else colors.FocusBackground) // closed, it must not look highlighted
             .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
             .onFocusChanged {
                 focused = it.isFocused
@@ -466,7 +466,7 @@ private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier
         val channel = entry.channel
         Box {
             if (channel == null) {
-                Box(Modifier.size(PICTURE).clip(CircleShape).background(colors.BackgroundCard), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(PICTURE).skinCard(CircleShape, colors.BackgroundCard), contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.GridView, contentDescription = stringResource(R.string.nutube_subs_all), tint = colors.TextPrimary, modifier = Modifier.size(PICTURE / 2))
                 }
             } else {

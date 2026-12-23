@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.drawFocusGlow
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.SolidColor
@@ -141,6 +143,11 @@ internal data class MuiThemeColors(
     val buttonFocus: Color = Color.White,
     val onButtonFocus: Color = Color.Black,
     val buttonRim: Color = Color.Transparent,
+    /** The tab you are on is outlined in the ring's colour (Glass) instead of filled. */
+    val outlinedTabs: Boolean = false,
+    /** A highlighted card glows. */
+    val glow: Boolean = false,
+    val listFocus: Color? = null,
 )
 
 internal object Mui {
@@ -210,6 +217,10 @@ internal object Mui {
     val OnButtonFocus: Color get() = nuvio.onButtonFocus
     /** A resting button's thin edge (Glass). */
     val ButtonRim: Color get() = nuvio.buttonRim
+    val outlinedTabs: Boolean get() = nuvio.outlinedTabs
+    val glow: Boolean get() = nuvio.glow
+    /** A highlighted entry of a list, solid with [OnButtonFocus] text; null: [Focus]. */
+    val ListFocus: Color? get() = nuvio.listFocus
     val Track: Color get() = skinned?.track ?: if (deep) Color(0xFF2F2F2F) else Color(0xFF444444)
     /** The grey tile behind a channel logo. */
     val LogoBg: Color get() = if (deep) Color(0xFF262626) else Color(0xFF3A3A3A)
@@ -259,6 +270,8 @@ internal fun MuiScale(force: Boolean = false, content: @Composable () -> Unit) {
             LocalDensity provides Density(d.density * k, d.fontScale),
             LocalMuiK provides k,
             LocalMuiScaled provides true,
+            // The same width on the screen, in the design's own dp.
+            LocalPageUnderMenu provides LocalPageUnderMenu.current / k,
         ) { content() }
     }
 }
@@ -319,10 +332,11 @@ internal fun Modifier.muiScreenBackground(): Modifier {
     return this.then(painter)
 }
 
+@Composable
 internal fun Modifier.muiCard(radius: Dp = 26.dp): Modifier {
     val shape = RoundedCornerShape(radius)
-    return this.clip(shape).background(Mui.Sheer).then(
-        if (Mui.outlined) Modifier.border(1.dp, Mui.Line, shape) else Modifier,
+    return this.skinCard(shape, Mui.Sheer).then(
+        if (Mui.outlined && Mui.ButtonRim == Color.Transparent) Modifier.border(1.dp, Mui.Line, shape) else Modifier,
     )
 }
 
@@ -798,6 +812,7 @@ internal fun MuiFocusBox(
                 }
             }
             .drawWithContent {
+                if (focused && card && Mui.glow && drag?.value != true) drawFocusGlow(ringColor) { by -> outsideOutline(shape, size, layoutDirection, this, by) }
                 drawContent()
                 // The ring sits ON the outside edge of the box: its inner edge is the box edge and its corners are
                 // concentric with the box's own (never inset into the pill, never a different radius). In the accent colour. Raised above neighbours by the zIndex above.
@@ -852,13 +867,14 @@ internal fun MuiFocusBox(
 
 /** The colours of a button or tab, as Nuvio's own (NuvioTab): white under the remote, the focus background when selected. */
 internal fun muiButtonFill(focused: Boolean, selected: Boolean, off: Color): Color =
-    if (focused) Mui.ButtonFocus else if (selected) Mui.Focus else off
+    if (focused) Mui.ButtonFocus else if (selected) (if (Mui.outlinedTabs) Mui.Ring.copy(alpha = 0.12f) else Mui.Focus) else off
 
-internal fun muiButtonText(focused: Boolean): Color = if (focused) Mui.OnButtonFocus else Mui.Text
+internal fun muiButtonText(focused: Boolean, selected: Boolean = false): Color =
+    if (focused) Mui.OnButtonFocus else if (selected && Mui.outlinedTabs) Mui.Ring else Mui.Text
 
 internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color): Modifier =
     clip(RoundedCornerShape(50)).background(muiButtonFill(focused, selected, off))
-        .then(if (focused || Mui.ButtonRim == Color.Transparent) Modifier else Modifier.border(1.dp, Mui.ButtonRim, RoundedCornerShape(50)))
+        .then(if (focused || Mui.ButtonRim == Color.Transparent) Modifier else Modifier.border(1.dp, if (selected && Mui.outlinedTabs) Mui.Ring else Mui.ButtonRim, RoundedCornerShape(50)))
 
 /** How much a focused button grows: the TV button's lift. */
 internal const val MUI_BUTTON_LIFT = 1.1f
@@ -929,7 +945,7 @@ internal fun MuiPill(
         onLong = onLong,
         onClick = onClick,
     ) { focused ->
-        val fg = if (!focused && !selected && offFg != null) offFg else muiButtonText(focused)
+        val fg = if (!focused && !selected && offFg != null) offFg else muiButtonText(focused, selected)
         Row(
             Modifier.height(height).muiButton(focused, selected, off).padding(horizontal = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1295,7 +1311,7 @@ internal fun MuiTopRound(
         modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
         onLong = onLong, onClick = onClick,
     ) { focused ->
-        val fg = muiButtonText(focused)
+        val fg = muiButtonText(focused, selected)
         val named = focused || showName
         Box {
             Row(
@@ -1338,7 +1354,7 @@ internal fun MuiActionRound(
     MuiFocusBox(
         modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onLong = onLong, onClick = onClick,
     ) { focused ->
-        val fg = muiButtonText(focused)
+        val fg = muiButtonText(focused, selected)
         Row(
             Modifier.height(size).widthIn(min = size).muiButton(focused, selected, Mui.Card)
                 .padding(horizontal = if (focused) 16.dp else 0.dp),
