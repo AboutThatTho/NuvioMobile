@@ -2,12 +2,10 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,12 +19,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.nuvio.tv.livetv.ui.okTapOrHold
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.focus.onFocusChanged
@@ -37,7 +32,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -175,38 +169,11 @@ internal fun PillButton(
     onFocus: (Boolean) -> Unit,
     onClick: () -> Unit,
     onMenu: () -> Unit
-) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(50)
-    val bg = when {
-        primary -> colors.Secondary
-        focused -> colors.FocusBackground
-        else -> com.nuvio.tv.livetv.ui.guideSurfaceVariant()
-    }
-    val fg = if (primary) colors.OnSecondary else colors.TextPrimary
-    Box(
-        modifier = modifier
-            .height(44.dp)
-            .clip(shape)
-            .background(bg)
-            .border(2.dp, if (focused) colors.FocusRing else com.nuvio.tv.livetv.ui.GuideGlassEdge, shape)
-            .onFocusChanged { focused = it.isFocused; onFocus(it.isFocused) }
-            .onPreviewKeyEvent { e ->
-                if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false
-            }
-            .okTapOrHold(onTap = onClick, onHold = onMenu)
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-                onLongClick = onMenu
-            )
-            .padding(horizontal = 22.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        LiveText(label, size = LiveType.Title, weight = FontWeight.SemiBold, color = fg)
-    }
-}
+) = NuvioActionButton(
+    label, onClick,
+    modifier.onFocusChanged { onFocus(it.isFocused) }.onPreviewKeyEvent { e ->
+        if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false
+    },
+    primary = primary, onLongClick = onMenu
+)
 

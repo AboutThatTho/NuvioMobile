@@ -184,7 +184,7 @@ internal fun skinTabInk(): Color = if (NuvioTheme.skin.outlinedTabs) NuvioTheme.
 
 /** Edge of a tab at rest: the accent's round the one you are on where the theme outlines it. */
 @Composable
-private fun skinTabBorder(selected: Boolean, shape: androidx.compose.ui.graphics.Shape): androidx.tv.material3.Border =
+internal fun skinTabBorder(selected: Boolean, shape: androidx.compose.ui.graphics.Shape): androidx.tv.material3.Border =
     if (selected && NuvioTheme.skin.outlinedTabs) androidx.tv.material3.Border(androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.FocusRing), shape = shape)
     else skinControlBorder(shape)
 

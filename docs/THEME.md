@@ -5,9 +5,11 @@ isn't covered, extend the shared piece named here instead of drawing your own.
 
 ## 1. Nuvio's stock theme, for everything
 
-Owner, Dec 15: the app uses Nuvio's stock theme for everything, with no exceptions. Upstream screens stay as
-upstream draws them; our screens, menus, dialogs and panels are drawn the way Nuvio draws its own. When in doubt,
-find the nearest upstream screen and match it.
+Owner, Dec 15: the app uses Nuvio's stock theme for everything, with no exceptions. Our screens, menus, dialogs and
+panels are drawn the way Nuvio draws its own. When in doubt, find the nearest upstream screen and match it. Upstream's
+screens keep their layout, but every colour, button, tab, tile, corner and highlight on them follows the theme too
+(owner, Dec 23). The only exceptions: team colours, brand logos, nuTube's black comments panel, and the layout of the
+phone's own Live TV page.
 
 - Colours, spacing, corner radii, shapes, text styles, sizes and the focus ring come from `NuvioTheme`
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
@@ -78,6 +80,15 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
   rows with `skinControlRing` and `skinFocusFill` (the same ring in Classic, a lighter fill in Glass).
 - Request focus with `tryRequestFocus()` (`ui/util`), never `runCatching { requestFocus() }.isSuccess`.
 - No dead ends: every screen can be left with the D-pad and Back. Back returns focus to where it came from.
+
+### Buttons
+
+- Every button is `NuvioActionButton` (a name, an optional icon), `NuvioRoundButton` (only an icon) or, for an inside of
+  its own, `NuvioButtonSurface` (`ui/components/NuvioButtons.kt`). They take their size, colours, edge and highlight
+  from the theme, and handle the remote, a tap and a long press. Don't draw one, and don't add `mobileTap` to one.
+- `selected`: it is on, or the choice in use (a tab's look). `primary`: the main action of a pop-up, in the accent.
+- `SettingsDialogActionButton`, `NuvioDialogButton`, `MusicButton`, `MusicRoundButton`, `PillButton` (Recordings) and
+  `SportsAction` are names ported code uses; inside they only call these. New code uses the shared ones.
 
 ### Tabs
 

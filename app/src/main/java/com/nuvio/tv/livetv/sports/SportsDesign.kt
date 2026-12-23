@@ -1,9 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.AppColors
-import com.nuvio.tv.livetv.ui.muiRowFocus
 import androidx.compose.animation.animateContentSize
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -92,7 +90,6 @@ import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -927,42 +924,9 @@ internal fun SportsAction(
         )
         return
     }
-    if (dot != null) {
-        Row(
-            modifier
-                .clip(shape)
-                .background(if (selected) NuvioTheme.colors.Secondary else if (focused) skinFocusFill(SportsLook.Card) else SportsLook.Card)
-                .border(
-                    if (focused) skinControlRing(2.dp, filled = selected)
-                    else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary else SportsLook.Border),
-                    shape
-                )
-                .onFocusChanged { focused = it.isFocused }
-                .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-                .padding(horizontal = 14.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(dot))
-            Spacer(Modifier.width(7.dp))
-            LiveText(text, color = (if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary).copy(alpha = if (enabled) 1f else 0.45f), size = SportsType.Small, weight = FontWeight.ExtraBold)
-        }
-        return
-    }
-    LiveText(
-        text,
-        modifier = modifier
-            .clip(shape)
-            .background(if (selected) NuvioTheme.colors.Secondary else if (focused) skinFocusFill(SportsLook.Card) else SportsLook.Card)
-            .border(
-                if (focused) skinControlRing(2.dp, filled = selected)
-                else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary else SportsLook.Border),
-                shape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-        color = (if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary).copy(alpha = if (enabled) 1f else 0.45f),
-        size = SportsType.Small, weight = FontWeight.ExtraBold
+    NuvioActionButton(
+        text, onClick, modifier, selected = selected, enabled = enabled,
+        leading = dot?.let { { Box(Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(it)) } }
     )
 }
 

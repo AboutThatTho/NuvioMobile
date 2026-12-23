@@ -396,7 +396,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 223 in 97 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 219 in 96 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -405,7 +405,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 - `livetv/sports/`
   - `SportsChannelDialogs.kt`
   - `SportsChannelRegion.kt` ×2
-  - `SportsDesign.kt` ×4
   - `SportsHub.kt`
   - `SportsHubPanel.kt` ×2
   - `SportsPicker.kt` ×4
@@ -601,12 +600,12 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
 
 ## Control edges
 
-Light edge of a small control at rest (`skinControlBorder`). 4 in 2 files.
+Light edge of a small control at rest (`skinControlBorder`). 2 in 2 files.
 
 - `ui/components/`
   - `NuvioTabs.kt`
 - `music/`
-  - `MusicControls.kt` ×3
+  - `MusicControls.kt`
 
 ## Side menu
 

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinNavContent
@@ -88,7 +89,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardBorder
 import androidx.tv.material3.CardColors
@@ -1190,23 +1190,7 @@ internal fun SettingsDialogActionButton(
     primary: Boolean = false,
     enabled: Boolean = true,
     modifier: Modifier = Modifier
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        colors = ButtonDefaults.colors(
-            containerColor = if (primary) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-            contentColor = NuvioTheme.colors.TextPrimary
-        )
-    ) {
-        Text(
-            text = text,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, selected = primary, enabled = enabled)
 
 @Composable
 internal fun SettingsChoiceChip(

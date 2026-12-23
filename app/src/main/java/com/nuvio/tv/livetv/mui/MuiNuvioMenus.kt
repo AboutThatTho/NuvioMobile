@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,11 +36,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.modern.ModernPrefs
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuHeading
@@ -239,18 +236,11 @@ internal fun NuvioDialogButton(
     onFocusChange: (Boolean) -> Unit = {},
     onLong: (() -> Unit)? = null,
 ) = NuvioSize {
-    Button(
-        onClick = onClick,
-        onLongClick = onLong,
-        modifier = modifier
-            .then(if (requester != null) Modifier.focusRequester(requester) else Modifier)
-            .onFocusChanged { onFocusChange(it.isFocused) }
-            .mobileTap(onClick = onClick, onLongPress = onLong),
-        colors = ButtonDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-            contentColor = if (selected) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
-        ),
-    ) { Text(text, maxLines = 1) }
+    NuvioActionButton(
+        text, onClick,
+        modifier.then(if (requester != null) Modifier.focusRequester(requester) else Modifier).onFocusChanged { onFocusChange(it.isFocused) },
+        primary = selected, onLongClick = onLong,
+    )
 }
 
 /** A one-line text box in a pop-up: the keyboard's Done or [confirmLabel] saves, Cancel or Back closes. */
