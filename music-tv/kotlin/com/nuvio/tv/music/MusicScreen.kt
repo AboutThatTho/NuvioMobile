@@ -401,6 +401,7 @@ fun MusicScreen(
                 accountAvatar = account.accounts.firstOrNull { it.selected }?.avatar,
                 partyRunning = party.running,
                 onOpenNowPlaying = { showNowPlaying = true },
+                onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
                 onOpenAccount = { showAccount = true },
                 onOpenSettings = { showSettings = true },
                 onOpenParty = { showParty = true },
@@ -843,6 +844,8 @@ private fun MusicTopNavigation(
     accountAvatar: String?,
     partyRunning: Boolean,
     onOpenNowPlaying: () -> Unit,
+    /** Holding Now Playing stops the music and clears the queue. */
+    onStopAndClear: () -> Unit,
     onOpenAccount: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenParty: () -> Unit,
@@ -876,7 +879,7 @@ private fun MusicTopNavigation(
         }
     }
     val chip: @Composable () -> Unit = {
-        if (playback.song != null) NowPlayingChip(playback = playback, onClick = onOpenNowPlaying, modifier = toSearch)
+        if (playback.song != null) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = onStopAndClear, modifier = toSearch)
     }
     val buttons: @Composable () -> Unit = {
         // Party stays lit while a party is running.
