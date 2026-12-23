@@ -346,7 +346,7 @@ private fun Badge(youtube: Boolean) {
 
 @Composable
 private fun LibCard(item: LibItem, cover: Dp, onLong: (() -> Unit)?, onClick: () -> Unit) {
-    val corner = if (item.kind == LibKind.ARTIST) cover / 2 else NuvioTheme.radii.md
+    val corner = if (item.kind == LibKind.ARTIST) cover / 2 else com.nuvio.tv.ui.components.pageCorner(NuvioTheme.radii.md)
     MuiFocusBox(Modifier.width(cover), scale = 1f, onLong = onLong, onClick = onClick, ring = false) { focused ->
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MusicArtwork(

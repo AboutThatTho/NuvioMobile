@@ -330,7 +330,7 @@ internal fun MusicCard(
         animationSpec = tween(140),
         label = "musicCardScale"
     )
-    val artShape = RoundedCornerShape(12.dp)
+    val artShape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
     val cover = rememberMusicCoverSize()
     Column(
         modifier
@@ -360,7 +360,7 @@ internal fun MusicCard(
             MusicArtwork(
                 url = item.thumbnailUrl,
                 modifier = Modifier.fillMaxSize(),
-                cornerRadius = 12.dp
+                cornerRadius = com.nuvio.tv.ui.components.pageCorner(12.dp)
             )
             // Drawn after the artwork, which otherwise covers a border on the container.
             if (focused) {

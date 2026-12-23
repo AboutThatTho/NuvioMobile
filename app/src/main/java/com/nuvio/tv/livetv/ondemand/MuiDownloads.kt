@@ -494,7 +494,7 @@ private fun MuiDownloadRow(
         modifier = Modifier.fillMaxWidth().onPreviewKeyEvent { e ->
             if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false
         },
-        shape = RoundedCornerShape(12.dp),
+        shape = com.nuvio.tv.ui.components.pageCardShape(12.dp),
         scale = 1f,
         requester = requester,
         onFocusChange = { if (it) onFocus() },
@@ -502,7 +502,7 @@ private fun MuiDownloadRow(
         onClick = onClick,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            Modifier.fillMaxWidth().clip(com.nuvio.tv.ui.components.pageCardShape(12.dp))
                 .background(if (focused) Mui.Raised else Color.Transparent)
                 .padding(horizontal = 14.dp).padding(bottom = if (focused) 10.dp else 0.dp),
         ) {

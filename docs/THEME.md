@@ -102,6 +102,9 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - All visible text is in string resources (`docs/INDEX.md`, "Strings"). No hard-coded English in Kotlin.
 - Phone-only changes are gated with `MobileMode.scaffoldShown`; taps use `Modifier.mobileTap`. The TV must not
   change (`mobile/README.md`).
+- **No highlight by touch:** on a phone nothing takes the focus except a text box, or a page as a whole; a keyboard or
+  controller brings the highlight back (`mobile/MobileNoHighlight.kt`, at the root of every window). So a phone feature
+  must never wait for something to be focused, and what is picked needs its own colour.
 
 ## 6. Menus moved
 
@@ -167,7 +170,11 @@ A card of the same kind is the same size on every page, and follows the user's p
 - **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
   `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
-- Corners, the gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
+- **A page's own size and corners** (Settings > Layout > Poster Card): each page is drawn inside `WithPageCards`
+  (`ui/components/PageCards.kt`), and the sizes above follow it by themselves. A poster page takes its width from
+  `pageCardWidth()`, a grid its columns from `pageColumns()`, and every card its corners from `pageCorner()` or
+  `pageCardShape()`. Home keeps the main setting. A new page gets a line in `CardPage`.
+- The gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
 - On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.
 
 ## 9. Bringing in someone else's code

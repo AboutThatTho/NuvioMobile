@@ -221,7 +221,7 @@ private fun WideCard(
     onLongClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(12.dp)
+    val shape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
     val airMs = e.airMs
     val onNow = e.live || (airMs != null && now in airMs until airMs + (e.runtimeMin ?: 30) * 60_000L)
     val game = e.kind == CalendarKind.GAME && e.teams.size == 2
@@ -232,7 +232,7 @@ private fun WideCard(
         Box(
             modifier
                 .then(
-                    if (sportsGame != null) Modifier.size(width, height).sportsFrame(focused, accent = SportsLook.Gold, radius = 12.dp)
+                    if (sportsGame != null) Modifier.size(width, height).sportsFrame(focused, accent = SportsLook.Gold, radius = com.nuvio.tv.ui.components.pageCorner(12.dp))
                     else Modifier
                         .graphicsLayer { val s = if (focused) FOCUS_SCALE else 1f; scaleX = s; scaleY = s }
                         .size(width, height)

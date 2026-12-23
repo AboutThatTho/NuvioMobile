@@ -294,9 +294,13 @@ fun SearchScreen(
         }
     }
 
-    val posterCardStyle = remember(uiState.posterCardCornerRadiusDp) {
+    val cardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(uiState.posterCardWidthDp)
+    val cardCorner = com.nuvio.tv.ui.components.pageCorner(uiState.posterCardCornerRadiusDp.dp)
+    val posterCardStyle = remember(cardWidthDp, cardCorner) {
         PosterCardStyle(
-            cornerRadius = uiState.posterCardCornerRadiusDp.dp,
+            width = cardWidthDp.dp,
+            height = (cardWidthDp * 3 / 2).dp,
+            cornerRadius = cardCorner,
             focusedBorderWidth = PosterCardDefaults.Style.focusedBorderWidth,
             focusedScale = PosterCardDefaults.Style.focusedScale
         )

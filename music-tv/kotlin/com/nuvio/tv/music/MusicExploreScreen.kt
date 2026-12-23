@@ -266,7 +266,7 @@ private fun MoodTile(
     // recognisably its own hue, but pull the whole set toward ink so the title can stay white.
     val light = lerp(base, MusicPalette.background, 0.46f)
     val dark = lerp(base, MusicPalette.background, 0.64f)
-    val shape = RoundedCornerShape(15.dp)
+    val shape = com.nuvio.tv.ui.components.pageCardShape(15.dp)
     // The tile is 109 dp tall with 15 dp padding, so the cover fills the inner height; a phone's tile is narrow.
     val coverSize = mobileDp(79.dp, 52.dp)
     val background = Brush.linearGradient(listOf(light, dark))

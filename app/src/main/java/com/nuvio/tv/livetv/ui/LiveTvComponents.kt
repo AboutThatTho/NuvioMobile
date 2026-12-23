@@ -1025,6 +1025,7 @@ internal object LiveCorners {
 /** The corner rounding for Live TV's cards and tiles (the same as Nuvio's posters). */
 @Composable
 internal fun liveCorner(): androidx.compose.ui.unit.Dp {
+    com.nuvio.tv.ui.components.LocalPageCards.current?.let { return it.radius.dp }
     // Modern Interface: every guide tile gets the design's soft corners.
     if (ModernLook.on) return 14.dp
     val context = androidx.compose.ui.platform.LocalContext.current
