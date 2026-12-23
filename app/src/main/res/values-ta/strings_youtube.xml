@@ -69,8 +69,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"இந்த டிவியில் மட்டும் இந்தக் கணக்கின் இணைப்பை நீக்கும்"</string>
     <string name="nutube_settings_thumbnail_previews">"தேர்வில் முன்னோட்டம்"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"நீங்கள் நிற்கும் அட்டையில் சிறிய கிளிப் இயங்கும்"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"முன்னோட்ட ஒலி"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"இது இயக்கத்தில் இல்லையெனில் முன்னோட்டங்கள் ஒலியின்றி இயங்கும்"</string>
     <string name="nutube_settings_automatically_select_subtitles">"வசனங்கள் இயல்பாக இயக்கம்"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"வீடியோவில் உங்கள் மொழி வசனம் இருந்தால் அதை இயக்கும்"</string>
     <string name="nutube_settings_content_region">"வீடியோக்களுக்கான நாடு"</string>
