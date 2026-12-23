@@ -539,7 +539,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
-- `MobileBarRoom.kt`: MobileBarRoom, LocalMobileBarRoom, mobilePage()
+- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), needsBackButton(), rememberOpenedFromPage(), MobileBackButton()
+- `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileButton.kt`: MobileButton()
 - `MobileCameras.kt`: MobileCamerasDialog(), mobileSwipeAcross()
 - `MobileDetailLoading.kt`: MobileDetailLoadingShade()
@@ -563,6 +564,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
 - `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
+- `MobileTopLine.kt`: MobileTopLine()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
