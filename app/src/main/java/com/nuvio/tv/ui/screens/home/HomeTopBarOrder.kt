@@ -30,27 +30,29 @@ internal enum class HomeTopBarItem(@StringRes val labelRes: Int, val hiddenBy: L
     NOW_PLAYING(R.string.home_top_bar_now_playing, LauncherClockVisibility.Spot.HOME_NOW_PLAYING),
     VPN(R.string.home_top_bar_vpn, LauncherClockVisibility.Spot.HOME_VPN_BADGE),
     TV_INPUTS(R.string.profile_tv_inputs_label, LauncherClockVisibility.Spot.HOME_TV_INPUTS),
+    WEATHER(R.string.home_top_bar_weather, LauncherClockVisibility.Spot.HOME_WEATHER),
     NOTIFICATIONS(R.string.top_bar_notifications, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON),
     PROFILE(R.string.home_top_bar_profile, LauncherClockVisibility.Spot.HOME_PROFILE),
     SETTINGS(R.string.home_top_bar_profile_settings),
-    CLOCK(R.string.home_top_bar_clock, LauncherClockVisibility.Spot.HOME_CLOCK),
-    WEATHER(R.string.home_top_bar_weather, LauncherClockVisibility.Spot.HOME_WEATHER);
+    CLOCK(R.string.home_top_bar_clock, LauncherClockVisibility.Spot.HOME_CLOCK);
 
     /** Plain text on the page, with no button around it. */
     val isText: Boolean get() = this == CLOCK || this == WEATHER
 }
 
 /**
- * The order of Home's top bar (Settings → Launcher → Quick Settings Bar → Arrange the Bar), stored in the same file as
+ * The order of Home's top bar (Settings → Launcher → Quick Settings Bar → Arrange Your Info Bar), stored in the same file as
  * [LauncherClockVisibility] so Settings Sync carries it to the other TVs.
  */
 internal object HomeTopBarOrder {
     private const val PREFS = "launcher_clock"
-    private const val KEY = "top_bar_order"
+    /** New in 1.2.6 with a new stock order; a bar from before is carried over ([InfoBarCarryOver]). */
+    const val KEY = "info_bar_order"
     private val _order = MutableStateFlow<List<HomeTopBarItem>?>(null)
     val flow: StateFlow<List<HomeTopBarItem>?> = _order
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .also { InfoBarCarryOver.run(context, it) }
 
     fun get(context: Context): List<HomeTopBarItem> =
         _order.value ?: parseStoredOrder(prefs(context).getString(KEY, null), HomeTopBarItem.entries).also { _order.value = it }

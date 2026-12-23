@@ -14,7 +14,7 @@
     <string name="iptv_gp_your_group">Η ομάδα σας</string>
     <string name="iptv_gp_group_not_found">Η ομάδα δεν βρέθηκε</string>
     <string name="iptv_gp_not_in_playlists">Δεν βρίσκεται στις λίστες αναπαραγωγής σας αυτή τη στιγμή</string>
-    <string name="iptv_gp_onetube_connected">"Ο λογαριασμός σας nuTube είναι συνδεδεμένος"</string>
-    <string name="iptv_gp_onetube_get_code">"Λάβετε κωδικό για εισαγωγή στο youtube.com/activate"</string>
-    <string name="iptv_gp_onetube_go_to">"Στο τηλέφωνο ή τον υπολογιστή σας, μεταβείτε στο %1$s και εισαγάγετε:"</string>
+    <string name="iptv_gp_nutube_connected">"Ο λογαριασμός σας nuTube είναι συνδεδεμένος"</string>
+    <string name="iptv_gp_nutube_get_code">"Λάβετε κωδικό για εισαγωγή στο youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"Στο τηλέφωνο ή τον υπολογιστή σας, μεταβείτε στο %1$s και εισαγάγετε:"</string>
 </resources>

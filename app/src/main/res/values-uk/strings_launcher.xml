@@ -435,7 +435,7 @@
     <string name="setup_sync_retry">Повторити</string>
     <string name="setup_sync_later">Пізніше</string>
     <string name="preflight_ready_body_paired">Телефон завершує налаштування.</string>
-    <string name="launcher_settings_top_bar_order">"Упорядкувати панель"</string>
+    <string name="launcher_settings_top_bar_order">"Упорядкувати інформаційну панель"</string>
     <string name="launcher_settings_top_bar_order_desc">"Виберіть, що показувати праворуч угорі на Головній і в якому порядку."</string>
     <string name="launcher_settings_hidden_tiles">Приховані плитки</string>
     <string name="launcher_settings_hidden_tiles_desc">Плитки, приховані у швидких налаштуваннях. Утримуйте OK на плитці, щоб перемістити або сховати її.</string>
@@ -533,6 +533,7 @@
     <string name="top_bar_editor_always">"Завжди видно"</string>
     <string name="top_bar_editor_hidden">"%1$s (сховано)"</string>
     <string name="top_bar_editor_notifications_note">"Якщо сховати, сповіщення будуть у швидких налаштуваннях."</string>
+    <string name="top_bar_editor_inputs_note">"Якщо сховати, входи телевізора будуть у швидких налаштуваннях."</string>
     <string name="top_bar_editor_weather_note">"Після приховування зникне й зі швидких налаштувань."</string>
     <string name="top_bar_editor_vpn_note">"VPN працює далі, навіть якщо його значок сховано."</string>
     <string name="top_bar_editor_separate">"Відокремити профіль"</string>

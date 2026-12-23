@@ -426,7 +426,7 @@
     <string name="setup_sync_retry">Thử lại</string>
     <string name="setup_sync_later">Để sau</string>
     <string name="preflight_ready_body_paired">Điện thoại đang hoàn tất thiết lập.</string>
-    <string name="launcher_settings_top_bar_order">"Sắp xếp thanh"</string>
+    <string name="launcher_settings_top_bar_order">"Sắp xếp thanh thông tin"</string>
     <string name="launcher_settings_top_bar_order_desc">"Chọn những gì hiện ở góc trên bên phải Trang chủ và theo thứ tự nào."</string>
     <string name="launcher_settings_hidden_tiles">Ô đã ẩn</string>
     <string name="launcher_settings_hidden_tiles_desc">Các ô bạn đã ẩn từ Cài đặt nhanh. Giữ OK trên một ô ở đó để di chuyển hoặc ẩn.</string>
@@ -524,6 +524,7 @@
     <string name="top_bar_editor_always">"Luôn hiện"</string>
     <string name="top_bar_editor_hidden">"%1$s (Đã ẩn)"</string>
     <string name="top_bar_editor_notifications_note">"Khi ẩn, thông báo của bạn được liệt kê trong Cài đặt nhanh."</string>
+    <string name="top_bar_editor_inputs_note">"Khi ẩn, đầu vào TV của bạn nằm trong Cài đặt nhanh."</string>
     <string name="top_bar_editor_weather_note">"Ẩn mục này cũng sẽ bỏ nó khỏi Cài đặt nhanh."</string>
     <string name="top_bar_editor_vpn_note">"VPN vẫn hoạt động khi biểu tượng của nó bị ẩn."</string>
     <string name="top_bar_editor_separate">"Tách hồ sơ"</string>

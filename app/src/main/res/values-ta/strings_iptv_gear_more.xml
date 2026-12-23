@@ -14,7 +14,7 @@
     <string name="iptv_gp_your_group">உங்கள் குழு</string>
     <string name="iptv_gp_group_not_found">குழு கிடைக்கவில்லை</string>
     <string name="iptv_gp_not_in_playlists">இப்போது உங்கள் பிளேலிஸ்ட்களில் இல்லை</string>
-    <string name="iptv_gp_onetube_connected">"உங்கள் nuTube கணக்கு இணைக்கப்பட்டுள்ளது"</string>
-    <string name="iptv_gp_onetube_get_code">"youtube.com/activate-இல் உள்ளிட குறியீட்டைப் பெறவும்"</string>
-    <string name="iptv_gp_onetube_go_to">"உங்கள் ஃபோன் அல்லது கணினியில் %1$s க்குச் சென்று உள்ளிடவும்:"</string>
+    <string name="iptv_gp_nutube_connected">"உங்கள் nuTube கணக்கு இணைக்கப்பட்டுள்ளது"</string>
+    <string name="iptv_gp_nutube_get_code">"youtube.com/activate-இல் உள்ளிட குறியீட்டைப் பெறவும்"</string>
+    <string name="iptv_gp_nutube_go_to">"உங்கள் ஃபோன் அல்லது கணினியில் %1$s க்குச் சென்று உள்ளிடவும்:"</string>
 </resources>

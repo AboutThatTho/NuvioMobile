@@ -9,7 +9,7 @@
     <string name="button_mapper_page_recordings">"Aufnahmen"</string>
     <string name="button_mapper_page_collections">"Sammlungen"</string>
     <string name="button_mapper_open_page">"%1$s öffnen"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Apps-Seite"</string>
     <string name="button_mapper_open_page_subtitle">"Die Seite %1$s öffnen"</string>
     <string name="button_mapper_open_quick_settings">"Schnelleinstellungen öffnen"</string>
@@ -17,7 +17,7 @@
     <string name="button_mapper_open_google_home">"Google Home öffnen"</string>
     <string name="button_mapper_open_google_home_subtitle">"Das Google-Home-Feld in den Schnelleinstellungen öffnen (nur Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Zur laufenden Wiedergabe"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Öffnen, was gerade läuft: Musik, ein OneTube-Video oder die spielende App"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Öffnen, was gerade läuft: Musik, ein nuTube-Video oder die spielende App"</string>
     <string name="button_mapper_background_audio_play_pause">"Hintergrund-Audio abspielen/pausieren"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pausiert oder setzt fort, was die Karte Jetzt läuft auf der Startseite zeigt, auch unter einem Video"</string>
     <string name="button_mapper_open_recent_apps">"Letzte Apps öffnen"</string>

@@ -179,7 +179,7 @@ fun BoxScope.SponsorSkipCard() {
             .mobileTap(onClick = { SponsorBlockUi.accept() })
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
-        Text(if (prompt.highlight) stringResource(R.string.nutube_sb_jump_prompt) else stringResource(R.string.onetube_skip_prompt, prompt.label), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, style = androidx.tv.material3.MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-        if (com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
+        Text(if (prompt.highlight) stringResource(R.string.nutube_sb_jump_prompt) else stringResource(R.string.nutube_skip_prompt, prompt.label), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, style = androidx.tv.material3.MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+        if (com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.nutube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
     }
 }

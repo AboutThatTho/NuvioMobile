@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">Försök igen</string>
     <string name="setup_sync_later">Gör det senare</string>
     <string name="preflight_ready_body_paired">Telefonen slutför inställningen.</string>
-    <string name="launcher_settings_top_bar_order">"Ordna fältet"</string>
+    <string name="launcher_settings_top_bar_order">"Ordna ditt infofält"</string>
     <string name="launcher_settings_top_bar_order_desc">"Välj vad som visas uppe till höger på Hem och i vilken ordning."</string>
     <string name="launcher_settings_hidden_tiles">Dolda rutor</string>
     <string name="launcher_settings_hidden_tiles_desc">Rutor du har dolt från snabbinställningarna. Håll in OK på en ruta där för att flytta eller dölja den.</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"Visas alltid"</string>
     <string name="top_bar_editor_hidden">"%1$s (dold)"</string>
     <string name="top_bar_editor_notifications_note">"När den är dold visas dina aviseringar i snabbinställningarna."</string>
+    <string name="top_bar_editor_inputs_note">"När den är dold finns dina TV-ingångar i snabbinställningarna."</string>
     <string name="top_bar_editor_weather_note">"Om du döljer det försvinner det även från snabbinställningarna."</string>
     <string name="top_bar_editor_vpn_note">"VPN fortsätter att fungera när dess märke är dolt."</string>
     <string name="top_bar_editor_separate">"Separera profilen"</string>

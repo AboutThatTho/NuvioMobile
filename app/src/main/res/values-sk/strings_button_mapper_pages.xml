@@ -9,7 +9,7 @@
     <string name="button_mapper_page_downloads">"Stiahnuté"</string>
     <string name="button_mapper_page_collections">"Kolekcie"</string>
     <string name="button_mapper_open_page">"Otvoriť %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Stránka aplikácií"</string>
     <string name="button_mapper_open_page_subtitle">"Otvoriť stránku %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Otvoriť rýchle nastavenia"</string>
@@ -17,7 +17,7 @@
     <string name="button_mapper_open_google_home">"Otvoriť Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Otvoriť panel Google Home v rýchlych nastaveniach (len Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Prejsť na to, čo sa prehráva"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Otvoriť to, čo hrá: Hudbu, video OneTube alebo prehrávajúcu aplikáciu"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Otvoriť to, čo hrá: Hudbu, video nuTube alebo prehrávajúcu aplikáciu"</string>
     <string name="button_mapper_background_audio_play_pause">"Prehrať/pozastaviť zvuk na pozadí"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pozastaviť alebo obnoviť to, čo ukazuje karta Práve hrá na Domov, aj počas videa"</string>
     <string name="button_mapper_open_recent_apps">"Otvoriť nedávne aplikácie"</string>

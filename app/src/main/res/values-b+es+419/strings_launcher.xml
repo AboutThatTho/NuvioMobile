@@ -429,7 +429,7 @@
     <string name="camera_phone_title">Agregar cámaras desde el teléfono</string>
     <string name="camera_phone_added">Agregada. Ya está en la TV.</string>
     <string name="search_start_subtitle_nutube">Escribe un video, canal o lista</string>
-    <string name="launcher_settings_top_bar_order">"Organizar la barra"</string>
+    <string name="launcher_settings_top_bar_order">"Organizar tu barra de información"</string>
     <string name="layout_hero_landing_centred_row">"Centrar la primera fila bajo el carrusel"</string>
     <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel, solo cuando cabe entera: una fila con más tarjetas de las que caben se queda a la izquierda. Vuelve a la izquierda cuando bajas a ella."</string>
     <string name="top_bar_editor_hint">"Izquierda y Derecha eligen un elemento. OK lo levanta para moverlo y OK otra vez lo suelta. Presiona Abajo para ocultarlo o mostrarlo."</string>
@@ -439,6 +439,7 @@
     <string name="top_bar_editor_always">"Siempre visible"</string>
     <string name="top_bar_editor_hidden">"%1$s (oculto)"</string>
     <string name="top_bar_editor_notifications_note">"Si está oculto, tus notificaciones aparecen en la configuración rápida."</string>
+    <string name="top_bar_editor_inputs_note">"Si está oculto, tus entradas de TV aparecen en la configuración rápida."</string>
     <string name="top_bar_editor_weather_note">"Al ocultarlo también se quita de la configuración rápida."</string>
     <string name="top_bar_editor_vpn_note">"La VPN sigue funcionando aunque su distintivo esté oculto."</string>
     <string name="top_bar_editor_separate">"Separar el perfil"</string>

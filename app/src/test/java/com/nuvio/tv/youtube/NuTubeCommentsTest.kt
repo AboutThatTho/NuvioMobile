@@ -95,4 +95,29 @@ class NuTubeCommentsTest {
         press(Key.DirectionRight)
         verify { viewModel.loadComments(newest = true) }
     }
+
+    @Test
+    fun `holding OK likes a reply, a short press doesn't`() {
+        compose.setContent {
+            NuvioTheme {
+                Box(Modifier.fillMaxSize().background(Color.DarkGray)) {
+                    YouTubePlayerPanel("v", viewModel, onClose = {}, onOpenChannel = { _, _ -> }, startInComments = true)
+                }
+            }
+        }
+        press(Key.DirectionCenter)
+        press(Key.DirectionDown)
+        press(Key.DirectionCenter)
+        verify(exactly = 0) { viewModel.toggleCommentLike(any()) }
+
+        // Before the first key repeat would come: some remotes never send them.
+        compose.onRoot().performKeyInput { keyDown(Key.DirectionCenter) }
+        compose.waitForIdle()
+        verify(exactly = 0) { viewModel.toggleCommentLike(any()) }
+        compose.mainClock.advanceTimeBy(400)
+        compose.waitForIdle()
+        verify(exactly = 1) { viewModel.toggleCommentLike(match { it.author == "@reply1" }) }
+        compose.onRoot().performKeyInput { keyUp(Key.DirectionCenter) }
+        verify(exactly = 1) { viewModel.toggleCommentLike(any()) }
+    }
 }

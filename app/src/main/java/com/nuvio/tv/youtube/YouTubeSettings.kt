@@ -51,7 +51,7 @@ object YouTubeSettings {
     val homeRowChanges: kotlinx.coroutines.flow.StateFlow<Int> = _homeRowChanges
 
     /** Show the videos you started on the YouTube page in their own row on Home. */
-    /** Settings Sync wrote this from another TV: Home's OneTube row is built again (the rest is read fresh each time). */
+    /** Settings Sync wrote this from another TV: Home's nuTube row is built again (the rest is read fresh each time). */
     fun reload() { _homeRowChanges.value = _homeRowChanges.value + 1 }
 
     fun continueWatchingOnHome(context: Context) =
@@ -113,14 +113,14 @@ object YouTubeSettings {
 
     /** SponsorBlock's segment types and their names (string resources), in the order they're listed. */
     val sponsorCategories: List<Pair<String, Int>> = listOf(
-        "sponsor" to R.string.onetube_skip_sponsor,
-        "selfpromo" to R.string.onetube_skip_selfpromo,
-        "interaction" to R.string.onetube_skip_interaction,
-        "intro" to R.string.onetube_skip_intro,
-        "outro" to R.string.onetube_skip_outro,
-        "preview" to R.string.onetube_skip_preview,
-        "music_offtopic" to R.string.onetube_skip_music_offtopic,
-        "filler" to R.string.onetube_skip_filler
+        "sponsor" to R.string.nutube_skip_sponsor,
+        "selfpromo" to R.string.nutube_skip_selfpromo,
+        "interaction" to R.string.nutube_skip_interaction,
+        "intro" to R.string.nutube_skip_intro,
+        "outro" to R.string.nutube_skip_outro,
+        "preview" to R.string.nutube_skip_preview,
+        "music_offtopic" to R.string.nutube_skip_music_offtopic,
+        "filler" to R.string.nutube_skip_filler
     )
 
     private val defaultCategories = setOf("sponsor", "selfpromo", "interaction")
@@ -189,7 +189,7 @@ object YouTubeSettings {
     fun playbackSpeed(context: Context) = prefs(context).getFloat(KEY_SPEED, 1f)
     fun setPlaybackSpeed(context: Context, speed: Float) = prefs(context).edit().putFloat(KEY_SPEED, speed).apply()
 
-    /** How much louder or quieter OneTube sounds than the rest of the app, in dB. */
+    /** How much louder or quieter nuTube sounds than the rest of the app, in dB. */
     val volumeOffsetChoices = listOf(0, -3, -6, -9, -12, 3, 6)
 
     fun volumeOffsetDb(context: Context): Int =
@@ -287,7 +287,7 @@ object YouTubeSettings {
         prefs(context).edit().putBoolean(KEY_AUTOPLAY, on).apply()
     }
 
-    /** Settings › Music: backing out of a video keeps its sound playing (OneTubeBackground). Off by default. */
+    /** Settings › Music: backing out of a video keeps its sound playing (NuTubeBackground). Off by default. */
     fun keepPlayingOnBack(context: Context) = prefs(context).getBoolean(KEY_KEEP_ON_BACK, false)
 
     fun setKeepPlayingOnBack(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_KEEP_ON_BACK, on).apply()
@@ -303,10 +303,10 @@ object YouTubeSettings {
     }
 
     fun codecLabel(context: Context, codec: String): String = when (codec) {
-        "avc" -> context.getString(R.string.onetube_codec_h264)
+        "avc" -> context.getString(R.string.nutube_codec_h264)
         "vp9" -> "VP9"
         "av1" -> "AV1"
-        else -> context.getString(R.string.onetube_quality_auto)
+        else -> context.getString(R.string.nutube_quality_auto)
     }
 
     /** Video MIME types in the order to try them. Auto leaves AV1 for last: few boxes decode it well. */
@@ -329,7 +329,7 @@ object YouTubeSettings {
         prefs(context).edit().putInt(KEY_QUALITY, height).apply()
     }
 
-    fun qualityLabel(context: Context, height: Int): String = if (height <= 0) context.getString(R.string.onetube_quality_auto) else "${height}p"
+    fun qualityLabel(context: Context, height: Int): String = if (height <= 0) context.getString(R.string.nutube_quality_auto) else "${height}p"
 
     /**
      * The order the settings row cycles through. On a device using compatibility, the safe
@@ -367,22 +367,22 @@ object YouTubeSettings {
         YouTubeCompatibility.deviceProfile(context).compatibilityHeight
 
     fun compatibilityLabel(context: Context, mode: String = compatibilityMode(context)): String = when (mode) {
-        COMPATIBILITY_ON -> context.getString(R.string.onetube_compat_on)
-        COMPATIBILITY_OFF -> context.getString(R.string.onetube_compat_off)
-        else -> if (compatibilityActive(context)) context.getString(R.string.onetube_compat_auto, compatibilityMaxHeight(context)) else context.getString(R.string.onetube_quality_auto)
+        COMPATIBILITY_ON -> context.getString(R.string.nutube_compat_on)
+        COMPATIBILITY_OFF -> context.getString(R.string.nutube_compat_off)
+        else -> if (compatibilityActive(context)) context.getString(R.string.nutube_compat_auto, compatibilityMaxHeight(context)) else context.getString(R.string.nutube_quality_auto)
     }
 
     fun compatibilityDescription(context: Context, mode: String = compatibilityMode(context)): String = when (mode) {
         COMPATIBILITY_ON ->
-            context.getString(R.string.onetube_compat_on_sub)
+            context.getString(R.string.nutube_compat_on_sub)
         COMPATIBILITY_OFF ->
-            context.getString(R.string.onetube_compat_off_sub)
+            context.getString(R.string.nutube_compat_off_sub)
         else -> {
             val profile = YouTubeCompatibility.deviceProfile(context)
             if (profile.needsCompatibility) {
-                context.getString(R.string.onetube_compat_auto_sub, profile.compatibilityHeight, profile.reason(context))
+                context.getString(R.string.nutube_compat_auto_sub, profile.compatibilityHeight, profile.reason(context))
             } else {
-                context.getString(R.string.onetube_compat_best_sub)
+                context.getString(R.string.nutube_compat_best_sub)
             }
         }
     }

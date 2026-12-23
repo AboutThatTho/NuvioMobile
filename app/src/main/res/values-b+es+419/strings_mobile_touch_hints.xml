@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Toca: olvidarlo (el Calendario vuelve a elegir el canal)"</string>
     <string name="iptv_gx_empty_search_touch">"Toca Grupos encima de los canales y luego Buscar."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Desde que se inició la app."</string>
-    <string name="onetube_hold_like_touch">"Mantén presionado un comentario para indicar que te gusta."</string>
+    <string name="nutube_hold_like_touch">"Mantén presionado un comentario para indicar que te gusta."</string>
     <string name="home_rows_option_hold_page_touch">"Mantén presionado para la página del partido"</string>
     <string name="home_rows_option_hold_play_touch">"Mantén presionado para reproducir el partido directamente"</string>
     <string name="nutube_tab_order_hint_touch">"Toca una pestaña para tomarla y luego toca el lugar donde quieres ponerla."</string>

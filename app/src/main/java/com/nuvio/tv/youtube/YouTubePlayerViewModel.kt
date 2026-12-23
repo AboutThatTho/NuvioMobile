@@ -104,7 +104,7 @@ data class YtPlayerState(
     /** A one-line result or problem to show in the panel. */
     val message: String? = null,
     val playlists: List<YtPlaylistRow>? = null,
-    /** Whether this video's channel is hidden from the OneTube page (drives the eye icon). */
+    /** Whether this video's channel is hidden from the nuTube page (drives the eye icon). */
     val channelHidden: Boolean = false,
     val comments: List<YtComment> = emptyList(),
     val commentsLoading: Boolean = false,
@@ -143,7 +143,7 @@ class YouTubePlayerViewModel @Inject constructor(
     private var chatSubscription: Disposable? = null
 
     private val service: com.liskovsoft.mediaserviceinterfaces.ServiceManager
-        get() = YouTubeAccountScopes.engine(context, AccountScope.ONETUBE)
+        get() = YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
     private val media get() = service.mediaItemService
 
     private var videoId: String? = null
@@ -184,7 +184,7 @@ class YouTubePlayerViewModel @Inject constructor(
                 },
                 onFailure = {
                     Log.e(TAG, "couldn't load details for $id", it)
-                    _state.update { s -> s.copy(loading = false, message = text(R.string.onetube_details_failed)) }
+                    _state.update { s -> s.copy(loading = false, message = text(R.string.nutube_details_failed)) }
                 }
             )
         }
@@ -221,7 +221,7 @@ class YouTubePlayerViewModel @Inject constructor(
     private fun act(okMessage: String, call: (YtVideoInfo) -> Observable<Void>, apply: (YtVideoInfo) -> YtVideoInfo) {
         val info = _state.value.info ?: return
         if (!_state.value.signedIn) {
-            _state.update { it.copy(message = text(R.string.onetube_sign_in_first)) }
+            _state.update { it.copy(message = text(R.string.nutube_sign_in_first)) }
             return
         }
         viewModelScope.launch {
@@ -230,7 +230,7 @@ class YouTubePlayerViewModel @Inject constructor(
                 onSuccess = { _state.update { s -> s.copy(info = s.info?.let(apply), message = okMessage) } },
                 onFailure = {
                     Log.e(TAG, "action failed", it)
-                    _state.update { s -> s.copy(message = text(R.string.onetube_try_again)) }
+                    _state.update { s -> s.copy(message = text(R.string.nutube_try_again)) }
                 }
             )
         }
@@ -251,14 +251,14 @@ class YouTubePlayerViewModel @Inject constructor(
 
     fun toggleLike() {
         val liked = _state.value.info?.liked == true
-        act(if (liked) text(R.string.onetube_like_removed) else text(R.string.onetube_liked),
+        act(if (liked) text(R.string.nutube_like_removed) else text(R.string.nutube_liked),
             { if (liked) media.removeLikeObserve(item(it)) else media.setLikeObserve(item(it)) },
             { it.copy(liked = !liked, disliked = false).moveLikeCount(if (liked) -1 else 1) })
     }
 
     fun toggleDislike() {
         val disliked = _state.value.info?.disliked == true
-        act(if (disliked) text(R.string.onetube_dislike_removed) else text(R.string.onetube_disliked),
+        act(if (disliked) text(R.string.nutube_dislike_removed) else text(R.string.nutube_disliked),
             { if (disliked) media.removeDislikeObserve(item(it)) else media.setDislikeObserve(item(it)) },
             {
                 // Disliking a video you liked takes that like away.
@@ -271,10 +271,10 @@ class YouTubePlayerViewModel @Inject constructor(
         val subscribed = _state.value.info?.subscribed == true
         val channel = _state.value.info?.channelId
         if (channel == null) {
-            _state.update { it.copy(message = text(R.string.onetube_no_channel_sub)) }
+            _state.update { it.copy(message = text(R.string.nutube_no_channel_sub)) }
             return
         }
-        act(if (subscribed) text(R.string.onetube_unsubscribed) else text(R.string.onetube_subscribed),
+        act(if (subscribed) text(R.string.nutube_unsubscribed) else text(R.string.nutube_subscribed),
             { if (subscribed) media.unsubscribeObserve(channel) else media.subscribeObserve(channel) },
             { it.copy(subscribed = !subscribed) })
     }
@@ -287,15 +287,15 @@ class YouTubePlayerViewModel @Inject constructor(
         val info = _state.value.info ?: return
         val id = info.channelId
         if (id == null) {
-            _state.update { it.copy(message = text(R.string.onetube_no_channel_hide)) }
+            _state.update { it.copy(message = text(R.string.nutube_no_channel_hide)) }
             return
         }
         if (_state.value.channelHidden) {
             YouTubeSettings.unhideChannel(context, id)
-            _state.update { it.copy(channelHidden = false, message = text(R.string.onetube_shown_again, info.author)) }
+            _state.update { it.copy(channelHidden = false, message = text(R.string.nutube_shown_again, info.author)) }
         } else {
-            YouTubeSettings.hideChannel(context, id, info.author.ifBlank { text(R.string.onetube_this_channel) })
-            _state.update { it.copy(channelHidden = true, message = text(R.string.onetube_hidden, info.author)) }
+            YouTubeSettings.hideChannel(context, id, info.author.ifBlank { text(R.string.nutube_this_channel) })
+            _state.update { it.copy(channelHidden = true, message = text(R.string.nutube_hidden, info.author)) }
         }
     }
 
@@ -304,7 +304,7 @@ class YouTubePlayerViewModel @Inject constructor(
     fun loadPlaylists() {
         val info = _state.value.info ?: return
         if (!_state.value.signedIn) {
-            _state.update { it.copy(message = text(R.string.onetube_sign_in_first)) }
+            _state.update { it.copy(message = text(R.string.nutube_sign_in_first)) }
             return
         }
         _state.update { it.copy(playlists = null, loading = true, message = null) }
@@ -316,7 +316,7 @@ class YouTubePlayerViewModel @Inject constructor(
                     playlists = result.getOrNull().orEmpty()
                         .withoutDuplicatePlaylists()
                         .map { YtPlaylistRow(it.playlistId.orEmpty(), it.title.orEmpty(), it.isSelected) },
-                    message = if (result.isFailure) text(R.string.onetube_playlists_failed) else null
+                    message = if (result.isFailure) text(R.string.nutube_playlists_failed) else null
                 )
             }
         }
@@ -336,9 +336,9 @@ class YouTubePlayerViewModel @Inject constructor(
                 if (result.isSuccess) {
                     s.copy(
                         playlists = s.playlists?.map { if (it.id == row.id) it.copy(contains = !row.contains) else it },
-                        message = if (row.contains) text(R.string.onetube_removed_from, row.title) else text(R.string.onetube_saved_to, row.title)
+                        message = if (row.contains) text(R.string.nutube_removed_from, row.title) else text(R.string.nutube_saved_to, row.title)
                     )
-                } else s.copy(message = text(R.string.onetube_try_again))
+                } else s.copy(message = text(R.string.nutube_try_again))
             }
         }
     }
@@ -364,7 +364,7 @@ class YouTubePlayerViewModel @Inject constructor(
         val key = if (newest) info.newestCommentsKey else info.commentsKey
         if (key.isNullOrBlank()) {
             _state.update {
-                it.copy(message = if (newest) text(R.string.onetube_comments_newest_off) else text(R.string.onetube_comments_off))
+                it.copy(message = if (newest) text(R.string.nutube_comments_newest_off) else text(R.string.nutube_comments_off))
             }
             return
         }
@@ -380,12 +380,12 @@ class YouTubePlayerViewModel @Inject constructor(
      */
     fun toggleCommentLike(comment: YtComment) {
         if (!_state.value.signedIn) {
-            _state.update { it.copy(message = text(R.string.onetube_sign_in_first)) }
+            _state.update { it.copy(message = text(R.string.nutube_sign_in_first)) }
             return
         }
         val key = comment.replyKey
         if (key == null) {
-            _state.update { it.copy(message = text(R.string.onetube_comment_like_failed)) }
+            _state.update { it.copy(message = text(R.string.nutube_comment_like_failed)) }
             return
         }
         viewModelScope.launch {
@@ -397,13 +397,14 @@ class YouTubePlayerViewModel @Inject constructor(
                     _state.update { s ->
                         s.copy(
                             comments = s.comments.map { if (it.replyKey == key) it.withLikeFlipped() else it },
-                            message = if (comment.liked) text(R.string.onetube_like_removed) else text(R.string.onetube_liked)
+                            replies = s.replies.map { if (it.replyKey == key) it.withLikeFlipped() else it },
+                            message = if (comment.liked) text(R.string.nutube_like_removed) else text(R.string.nutube_liked)
                         )
                     }
                 },
                 onFailure = {
                     Log.e(TAG, "comment like failed", it)
-                    _state.update { s -> s.copy(message = text(R.string.onetube_try_again)) }
+                    _state.update { s -> s.copy(message = text(R.string.nutube_try_again)) }
                 }
             )
         }
@@ -428,7 +429,7 @@ class YouTubePlayerViewModel @Inject constructor(
                     commentsLoading = false,
                     comments = s.comments + group?.comments.orEmpty().filter { !it.isEmpty }.map(::toComment),
                     canLoadMoreComments = group?.nextCommentsKey != null,
-                    message = if (result.isFailure) text(R.string.onetube_comments_failed) else null
+                    message = if (result.isFailure) text(R.string.nutube_comments_failed) else null
                 )
             }
         }
@@ -463,7 +464,7 @@ class YouTubePlayerViewModel @Inject constructor(
                             else -> "v:" + (item.videoId ?: item.title)
                         }
                     },
-                    message = if (result.isFailure) text(R.string.onetube_related_failed) else null
+                    message = if (result.isFailure) text(R.string.nutube_related_failed) else null
                 )
             }
         }
@@ -544,7 +545,7 @@ class YouTubePlayerViewModel @Inject constructor(
                     repliesLoading = false,
                     replies = s.replies + group?.comments.orEmpty().filter { !it.isEmpty }.map(::toComment),
                     canLoadMoreReplies = group?.nextCommentsKey != null,
-                    message = if (result.isFailure) text(R.string.onetube_replies_failed) else null
+                    message = if (result.isFailure) text(R.string.nutube_replies_failed) else null
                 )
             }
         }

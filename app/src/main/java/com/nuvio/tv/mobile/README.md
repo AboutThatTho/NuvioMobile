@@ -96,11 +96,11 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/theme/Theme.kt`, `ui/components/NuvioDialog.kt` | Phone touch bridge (`mobileSemanticTap`): a tap nothing else handled triggers the TV widget's click action under the finger |
 | `ui/navigation/NuvioNavHost.kt` (FolderDetail) | Phone: provides `LocalMobileSeeAll` so a folder's row ">" opens the list |
 | `youtube/YouTubeScreenPanels.kt` (`SignInPanel`), `music/MusicAccountScreen.kt` | Phone: sign-in shows code boxes and a tappable link (`MobileSignIn`) instead of a QR code |
-| `youtube/YouTubeSettings.kt` | Phone: OneTube grids and rows are two posters wide |
+| `youtube/YouTubeSettings.kt` | Phone: nuTube grids and rows are two posters wide |
 | `ui/screens/collection/FolderDetailScreen.kt` | Phone: a folder row's ">" opens that row's items as a grid (`MobileFolderSeeAll`) |
 | `ui/screens/account/AuthQrSignInScreen.kt` | Phone: email and password form, stacked and scrollable, instead of the QR code |
 | `mobile/MobileScaffold.kt` | Phone: floating back button on menu pages with none of their own; Live TV is the sixth bar icon |
-| `mobile/MobileScaffold.kt` | Phone: menu pages (Live TV, Music, OneTube, Sports, About, ...) sit below the status bar |
+| `mobile/MobileScaffold.kt` | Phone: menu pages (Live TV, Music, nuTube, Sports, About, ...) sit below the status bar |
 | `ui/screens/player/PlayerScreen.kt` | Phone: player locks to landscape and restores the orientation on exit; touch (tap, seek, back) works in landscape too (`rememberIsPhoneDevice`) |
 | `AndroidManifest.xml`, `MainActivity.kt`, `ui/screens/player/PlayerScreen.kt` | Phone: player is full screen, double-tap skips 10s, home button shrinks it to picture-in-picture (`MobileMode.pipReady`) |
 | `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Phone: Live TV and Sports full screen plays in landscape; swipe up or down changes channel (`mobileSwipeVertical`) |

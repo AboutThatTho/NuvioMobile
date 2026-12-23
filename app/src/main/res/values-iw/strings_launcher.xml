@@ -435,7 +435,7 @@
     <string name="setup_sync_retry">ניסיון נוסף</string>
     <string name="setup_sync_later">אחר כך</string>
     <string name="preflight_ready_body_paired">הטלפון משלים את ההגדרה.</string>
-    <string name="launcher_settings_top_bar_order">"סידור הסרגל"</string>
+    <string name="launcher_settings_top_bar_order">"סידור סרגל המידע"</string>
     <string name="launcher_settings_top_bar_order_desc">"בחרו מה יוצג בפינה העליונה של מסך הבית, ובאיזה סדר."</string>
     <string name="launcher_settings_hidden_tiles">אריחים מוסתרים</string>
     <string name="launcher_settings_hidden_tiles_desc">אריחים שהסתרתם מההגדרות המהירות. לחיצה ארוכה על OK על אריח שם מאפשרת להזיז או להסתיר.</string>
@@ -533,6 +533,7 @@
     <string name="top_bar_editor_always">"מוצג תמיד"</string>
     <string name="top_bar_editor_hidden">"%1$s (מוסתר)"</string>
     <string name="top_bar_editor_notifications_note">"כשהפריט מוסתר, ההתראות מופיעות בהגדרות המהירות."</string>
+    <string name="top_bar_editor_inputs_note">"כשהפריט מוסתר, כניסות הטלוויזיה נמצאות בהגדרות המהירות."</string>
     <string name="top_bar_editor_weather_note">"הסתרה מסירה אותו גם מההגדרות המהירות."</string>
     <string name="top_bar_editor_vpn_note">"ה-VPN ממשיך לפעול גם כשהתג שלו מוסתר."</string>
     <string name="top_bar_editor_separate">"הפרדת הפרופיל"</string>

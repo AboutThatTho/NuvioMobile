@@ -130,26 +130,26 @@ private fun NuTubePanel(
     val before = remember { hideShorts to hideWatched }
     // What's left out of the page changed: load its videos again.
     val apply = { if (before != hideShorts to hideWatched) page.refreshNow() }
-    Panel(stringResource(R.string.onetube_settings_title), { apply(); onClose() }, { apply(); onAll() }) { first ->
+    Panel(stringResource(R.string.nutube_settings_title), { apply(); onClose() }, { apply(); onAll() }) { first ->
         if (account.signedIn) NuvioMenuRow(
-            stringResource(R.string.onetube_settings_account), onClick = { accountMenu = true },
+            stringResource(R.string.nutube_settings_account), onClick = { accountMenu = true },
             modifier = Modifier.focusRequester(first), value = account.accountName,
         ) else NuvioMenuRow(
-            stringResource(R.string.onetube_settings_sign_in), onClick = onAll, modifier = Modifier.focusRequester(first),
+            stringResource(R.string.nutube_settings_sign_in), onClick = onAll, modifier = Modifier.focusRequester(first),
         )
-        Switch(stringResource(R.string.onetube_settings_thumbnail_previews), previews) {
+        Switch(stringResource(R.string.nutube_settings_thumbnail_previews), previews) {
             previews = !previews; YouTubeSettings.setVideoPreviews(context, previews)
         }
-        Switch(stringResource(R.string.onetube_settings_autoplay_next_video), autoplay) {
+        Switch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay) {
             autoplay = !autoplay; YouTubeSettings.setAutoplayNext(context, autoplay)
         }
-        Switch(stringResource(R.string.onetube_settings_skip_marked_segments), skip) {
+        Switch(stringResource(R.string.nutube_settings_skip_marked_segments), skip) {
             skip = !skip; YouTubeSettings.setSponsorBlockEnabled(context, skip)
         }
-        Switch(stringResource(R.string.onetube_settings_hide_shorts), hideShorts) {
+        Switch(stringResource(R.string.nutube_settings_hide_shorts), hideShorts) {
             hideShorts = !hideShorts; YouTubeSettings.setHideShorts(context, hideShorts)
         }
-        Switch(stringResource(R.string.onetube_settings_hide_watched_videos), hideWatched) {
+        Switch(stringResource(R.string.nutube_settings_hide_watched_videos), hideWatched) {
             hideWatched = !hideWatched; YouTubeSettings.setHideWatched(context, hideWatched)
         }
         if (accountMenu) NuTubeAccountMenu(account, accounts, onAdd = onAll) { accountMenu = false }

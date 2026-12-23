@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">আবার চেষ্টা করুন</string>
     <string name="setup_sync_later">পরে করুন</string>
     <string name="preflight_ready_body_paired">আপনার ফোন সেটআপ শেষ করছে।</string>
-    <string name="launcher_settings_top_bar_order">"বার সাজান"</string>
+    <string name="launcher_settings_top_bar_order">"আপনার তথ্য বার সাজান"</string>
     <string name="launcher_settings_top_bar_order_desc">"হোমের উপরের ডানদিকে কী দেখাবে এবং কোন ক্রমে, তা বেছে নিন।"</string>
     <string name="launcher_settings_hidden_tiles">লুকানো টাইল</string>
     <string name="launcher_settings_hidden_tiles_desc">কুইক সেটিংস থেকে লুকানো টাইল। সেখানে টাইলে OK ধরে রেখে সরান বা লুকান।</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"সবসময় দেখায়"</string>
     <string name="top_bar_editor_hidden">"%1$s (লুকানো)"</string>
     <string name="top_bar_editor_notifications_note">"লুকানো থাকলে আপনার বিজ্ঞপ্তিগুলো কুইক সেটিংসে দেখানো হয়।"</string>
+    <string name="top_bar_editor_inputs_note">"লুকানো থাকলে আপনার টিভি ইনপুটগুলো কুইক সেটিংসে থাকে।"</string>
     <string name="top_bar_editor_weather_note">"এটি লুকালে কুইক সেটিংস থেকেও সরে যায়।"</string>
     <string name="top_bar_editor_vpn_note">"ব্যাজ লুকানো থাকলেও VPN চলতে থাকে।"</string>
     <string name="top_bar_editor_separate">"প্রোফাইল আলাদা করুন"</string>

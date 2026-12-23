@@ -293,7 +293,7 @@ private fun SubsVideos(
     val columns = ((across + CARD_GAP) / (usualWidth + CARD_GAP)).roundToInt().coerceAtLeast(1)
     val cardWidth = (across - CARD_GAP * (columns - 1)) / columns
     val rowCardWidth = rememberNuTubeCardWidth(LIST_WIDTH_SMALL, inRow = true)
-    val shortsTitle = stringResource(R.string.onetube_tab_shorts)
+    val shortsTitle = stringResource(R.string.nutube_tab_shorts)
     val latestTitle = stringResource(if (channel == null) R.string.nutube_subs_latest else R.string.nutube_subs_latest_videos)
     val relevantTitle = subs.relevantTitle ?: stringResource(R.string.nutube_subs_most_relevant)
     Box(Modifier.fillMaxSize()) {
@@ -350,7 +350,7 @@ private fun SubsVideos(
         if (channel != null && items.isEmpty()) {
             if (preview.loading || preview.title != channel.title) LoadingIndicator(modifier = Modifier.align(Alignment.Center))
             else Text(
-                stringResource(R.string.onetube_nothing_here),
+                stringResource(R.string.nutube_nothing_here),
                 color = NuvioTheme.extendedColors.textSecondary,
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.align(Alignment.Center)

@@ -85,7 +85,7 @@ internal fun YouTubeViewModel.loadMenuPlaylists(
                         .map {
                             YtPlaylistRow(it.playlistId.orEmpty(), it.title.orEmpty(), it.isSelected)
                         },
-                    message = if (result.isFailure) text(R.string.onetube_playlists_failed) else null
+                    message = if (result.isFailure) text(R.string.nutube_playlists_failed) else null
                 )
             }
         }
@@ -111,7 +111,7 @@ fun YouTubeViewModel.menuCreatePlaylist(name: String) {
             } else {
                 current.copy(
                     busy = false,
-                    message = if (ok) text(R.string.onetube_saved_to, trimmed) else text(R.string.onetube_playlist_create_failed)
+                    message = if (ok) text(R.string.nutube_saved_to, trimmed) else text(R.string.nutube_playlist_create_failed)
                 )
             }
         }
@@ -124,11 +124,11 @@ fun YouTubeViewModel.menuDeletePlaylist() {
     if (menu.item.kind != YtKind.PLAYLIST) return
     val playlistId = menu.item.source.playlistId
     if (playlistId.isNullOrBlank()) {
-        _menu.update { it?.copy(message = text(R.string.onetube_playlist_no_delete)) }
+        _menu.update { it?.copy(message = text(R.string.nutube_playlist_no_delete)) }
         return
     }
     if (!_state.value.signedIn) {
-        _menu.update { it?.copy(message = text(R.string.onetube_sign_in_first)) }
+        _menu.update { it?.copy(message = text(R.string.nutube_sign_in_first)) }
         return
     }
     _menu.update { it?.copy(busy = true, message = null) }
@@ -145,7 +145,7 @@ fun YouTubeViewModel.menuDeletePlaylist() {
             // Reload the feed so the deleted card disappears.
             selectTab(_state.value.tab)
         } else {
-            _menu.update { it?.copy(busy = false, message = text(R.string.onetube_playlist_delete_failed)) }
+            _menu.update { it?.copy(busy = false, message = text(R.string.nutube_playlist_delete_failed)) }
         }
     }
 }
@@ -177,9 +177,9 @@ fun YouTubeViewModel.menuToggleSubscribe() {
                     busy = false,
                     subscribed = if (ok) !wasSubscribed else current.subscribed,
                     message = if (ok) {
-                        if (wasSubscribed) text(R.string.onetube_unsubscribed) else text(R.string.onetube_subscribed)
+                        if (wasSubscribed) text(R.string.nutube_unsubscribed) else text(R.string.nutube_subscribed)
                     } else {
-                        text(R.string.onetube_try_again)
+                        text(R.string.nutube_try_again)
                     }
                 )
             }
@@ -216,9 +216,9 @@ fun YouTubeViewModel.menuTogglePlaylist(row: YtPlaylistRow) {
                         current.playlists
                     },
                     message = if (ok) {
-                        if (row.contains) text(R.string.onetube_removed_from, row.title) else text(R.string.onetube_saved_to, row.title)
+                        if (row.contains) text(R.string.nutube_removed_from, row.title) else text(R.string.nutube_saved_to, row.title)
                     } else {
-                        text(R.string.onetube_try_again)
+                        text(R.string.nutube_try_again)
                     }
                 )
             }
@@ -243,7 +243,7 @@ fun YouTubeViewModel.menuRemoveFromThisPlaylist() {
             _state.update { st -> st.copy(grid = st.grid.filterNot { it.videoId == videoId }) }
             _menu.value = null
         } else {
-            _menu.update { it?.copy(busy = false, message = text(R.string.onetube_try_again)) }
+            _menu.update { it?.copy(busy = false, message = text(R.string.nutube_try_again)) }
         }
     }
 }
@@ -260,7 +260,7 @@ fun YouTubeViewModel.menuTogglePinned() {
     _menu.update { current ->
         current?.copy(
             pinned = !menu.pinned,
-            message = if (menu.pinned) text(R.string.onetube_unpinned) else text(R.string.onetube_pinned)
+            message = if (menu.pinned) text(R.string.nutube_unpinned) else text(R.string.nutube_pinned)
         )
     }
 }
@@ -292,7 +292,7 @@ fun YouTubeViewModel.menuNotInterested() {
     val token = menu.item.source.feedbackToken?.takeIf { it.isNotBlank() }
     val videoId = menu.item.videoId
     if (token == null && videoId == null) {
-        _menu.update { it?.copy(message = text(R.string.onetube_card_no_remove)) }
+        _menu.update { it?.copy(message = text(R.string.nutube_card_no_remove)) }
         return
     }
     videoId?.let { YouTubeNotInterested.add(context, it) }

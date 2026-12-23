@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"Tải xuống"</string>
     <string name="button_mapper_page_collections">"Bộ sưu tập"</string>
     <string name="button_mapper_open_page">"Mở %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Trang ứng dụng"</string>
     <string name="button_mapper_open_page_subtitle">"Mở trang %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Mở Cài đặt nhanh"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"Mở Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Mở bảng Google Home trong Cài đặt nhanh (chỉ Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Đến mục đang phát"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Mở nội dung đang phát: Âm nhạc, video OneTube hoặc ứng dụng đang phát"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Mở nội dung đang phát: Âm nhạc, video nuTube hoặc ứng dụng đang phát"</string>
     <string name="button_mapper_background_audio_play_pause">"Phát/Tạm dừng âm thanh nền"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Tạm dừng hoặc phát tiếp nội dung trên thẻ Đang phát của Trang chủ, kể cả khi đang xem video"</string>
     <string name="button_mapper_open_recent_apps">"Mở ứng dụng gần đây"</string>

@@ -23,7 +23,7 @@ import kotlin.math.abs
 
 /**
  * [videoId]'s picture for the picture-in-picture window ([com.nuvio.tv.launcher.PipWindowHost]), kept at the
- * background sound's position. The sound stays with the background player ([OneTubeBackground]), which keeps Now
+ * background sound's position. The sound stays with the background player ([NuTubeBackground]), which keeps Now
  * Playing, the remote's play/pause and the saved position as they are; this is a muted picture that follows it.
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -42,7 +42,7 @@ internal fun NuTubeWindowPicture(videoId: String) {
     }
     DisposableEffect(player) { onDispose { player.release() } }
     LaunchedEffect(player) {
-        val playable = OneTubeStreamRefresh.lookup(videoId)?.getOrNull() ?: return@LaunchedEffect
+        val playable = NuTubeStreamRefresh.lookup(videoId)?.getOrNull() ?: return@LaunchedEffect
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(playable.headers)
         player.setMediaSource(
             DefaultMediaSourceFactory(http).createMediaSource(

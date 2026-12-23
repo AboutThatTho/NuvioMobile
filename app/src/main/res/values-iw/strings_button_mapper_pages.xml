@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"הורדות"</string>
     <string name="button_mapper_page_collections">"אוספים"</string>
     <string name="button_mapper_open_page">"פתיחת %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"עמוד האפליקציות"</string>
     <string name="button_mapper_open_page_subtitle">"פתיחת העמוד %1$s"</string>
     <string name="button_mapper_open_quick_settings">"פתיחת ההגדרות המהירות"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"פתיחת Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"פתיחת חלונית Google Home בהגדרות המהירות (Google TV בלבד)"</string>
     <string name="button_mapper_open_now_playing">"מעבר למה שמתנגן"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"פתיחת מה שמתנגן: מוזיקה, סרטון OneTube או האפליקציה המנגנת"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"פתיחת מה שמתנגן: מוזיקה, סרטון nuTube או האפליקציה המנגנת"</string>
     <string name="button_mapper_background_audio_play_pause">"הפעלה/השהיה של שמע ברקע"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"השהיה או המשך של מה שמוצג בכרטיס \"מתנגן כעת\" במסך הבית, גם מתחת לסרטון"</string>
     <string name="button_mapper_open_recent_apps">"פתיחת האפליקציות האחרונות"</string>

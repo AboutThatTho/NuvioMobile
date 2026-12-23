@@ -435,7 +435,7 @@
     <string name="setup_sync_retry">Spróbuj ponownie</string>
     <string name="setup_sync_later">Później</string>
     <string name="preflight_ready_body_paired">Telefon kończy konfigurację.</string>
-    <string name="launcher_settings_top_bar_order">"Ułóż pasek"</string>
+    <string name="launcher_settings_top_bar_order">"Ułóż pasek informacji"</string>
     <string name="launcher_settings_top_bar_order_desc">"Wybierz, co i w jakiej kolejności widać w prawym górnym rogu ekranu głównego."</string>
     <string name="launcher_settings_hidden_tiles">Ukryte kafelki</string>
     <string name="launcher_settings_hidden_tiles_desc">Kafelki ukryte z szybkich ustawień. Przytrzymaj tam OK na kafelku, aby go przenieść lub ukryć.</string>
@@ -533,6 +533,7 @@
     <string name="top_bar_editor_always">"Zawsze widoczne"</string>
     <string name="top_bar_editor_hidden">"%1$s (ukryte)"</string>
     <string name="top_bar_editor_notifications_note">"Gdy jest ukryte, powiadomienia są w szybkich ustawieniach."</string>
+    <string name="top_bar_editor_inputs_note">"Gdy jest ukryte, wejścia TV są w szybkich ustawieniach."</string>
     <string name="top_bar_editor_weather_note">"Ukrycie usuwa to także z szybkich ustawień."</string>
     <string name="top_bar_editor_vpn_note">"VPN działa dalej, gdy jego znaczek jest ukryty."</string>
     <string name="top_bar_editor_separate">"Oddziel profil"</string>

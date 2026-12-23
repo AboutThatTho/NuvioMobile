@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Chạm: quên lựa chọn (Lịch sẽ tự chọn kênh lại)"</string>
     <string name="iptv_gx_empty_search_touch">"Chạm Nhóm phía trên các kênh, rồi Tìm kiếm."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Kể từ khi mở ứng dụng."</string>
-    <string name="onetube_hold_like_touch">"Nhấn giữ một bình luận để thích."</string>
+    <string name="nutube_hold_like_touch">"Nhấn giữ một bình luận để thích."</string>
     <string name="home_rows_option_hold_page_touch">"Nhấn giữ để mở trang trận đấu"</string>
     <string name="home_rows_option_hold_play_touch">"Nhấn giữ để phát trận đấu ngay"</string>
     <string name="nutube_tab_order_hint_touch">"Nhấn vào một thẻ để nhấc lên, rồi nhấn vào vị trí muốn đặt."</string>

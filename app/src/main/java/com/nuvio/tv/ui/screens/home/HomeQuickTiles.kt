@@ -20,6 +20,8 @@ internal enum class HomeQuickTile(@StringRes val labelRes: Int) {
     NETWORK(R.string.quick_settings_network),
     BLUETOOTH(R.string.quick_settings_bluetooth),
     DISPLAY(R.string.quick_settings_display),
+    /** Only while the TV has inputs and their button in the top bar is hidden. */
+    TV_INPUTS(R.string.profile_tv_inputs_label),
     AUDIO_OUTPUT(R.string.quick_settings_audio_output),
     ACCESSIBILITY(R.string.quick_settings_accessibility),
     GOOGLE_HOME(R.string.quick_settings_google_home)

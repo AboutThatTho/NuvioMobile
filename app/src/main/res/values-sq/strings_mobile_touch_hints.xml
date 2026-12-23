@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Prek: harroje (Kalendari e zgjedh sërish vetë kanalin)"</string>
     <string name="iptv_gx_empty_search_touch">"Prek Grupet mbi kanale, pastaj Kërko."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Që nga nisja e aplikacionit."</string>
-    <string name="onetube_hold_like_touch">"Shtyp dhe mbaj një koment për ta pëlqyer."</string>
+    <string name="nutube_hold_like_touch">"Shtyp dhe mbaj një koment për ta pëlqyer."</string>
     <string name="home_rows_option_hold_page_touch">"Shtyp dhe mbaj për faqen e ndeshjes"</string>
     <string name="home_rows_option_hold_play_touch">"Shtyp dhe mbaj për ta luajtur menjëherë ndeshjen"</string>
     <string name="nutube_tab_order_hint_touch">"Prek një skedë për ta marrë, pastaj prek vendin ku duhet të shkojë."</string>

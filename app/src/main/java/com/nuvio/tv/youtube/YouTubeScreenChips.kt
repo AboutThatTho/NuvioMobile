@@ -188,7 +188,7 @@ private fun Modifier.tabStripEdgeFade(before: () -> Float, after: () -> Float): 
             val end = (after() / width).coerceIn(0f, 1f)
             if (start <= 0f && end <= 0f) return@drawWithContent
             val edge = (width / size.width).coerceAtMost(0.5f)
-            val opaque = OneTubeColors.Shade // theme-check: ok (a mask, not a colour on screen)
+            val opaque = NuTubeColors.Shade // theme-check: ok (a mask, not a colour on screen)
             drawRect(
                 Brush.horizontalGradient(
                     0f to opaque.copy(alpha = 1f - start),

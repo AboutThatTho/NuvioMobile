@@ -278,9 +278,9 @@ class LauncherHost(
                 true
             }
             is ButtonAction.OpenPage -> {
-                // OneTube playing on as audio opens on that video again, as from the side menu.
-                val reopened = action.page == MappablePage.ONETUBE &&
-                    com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()
+                // nuTube playing on as audio opens on that video again, as from the side menu.
+                val reopened = action.page == MappablePage.NUTUBE &&
+                    com.nuvio.tv.youtube.NuTubeBackground.reopenFromMenu()
                 if (!reopened) openMappedRoute(action.page.route)
                 true
             }

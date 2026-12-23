@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">Tekrar dene</string>
     <string name="setup_sync_later">Sonra yap</string>
     <string name="preflight_ready_body_paired">Telefonunuz kurulumu bitiriyor.</string>
-    <string name="launcher_settings_top_bar_order">"Çubuğu Düzenle"</string>
+    <string name="launcher_settings_top_bar_order">"Bilgi Çubuğunu Düzenle"</string>
     <string name="launcher_settings_top_bar_order_desc">"Ana sayfanın sağ üstünde nelerin hangi sırayla görüneceğini seç."</string>
     <string name="launcher_settings_hidden_tiles">Gizli kutucuklar</string>
     <string name="launcher_settings_hidden_tiles_desc">Hızlı Ayarlar\'dan gizlediğiniz kutucuklar. Taşımak veya gizlemek için oradaki bir kutucukta OK\'i basılı tutun.</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"Her Zaman Görünür"</string>
     <string name="top_bar_editor_hidden">"%1$s (Gizli)"</string>
     <string name="top_bar_editor_notifications_note">"Gizlendiğinde bildirimlerin Hızlı Ayarlar'da listelenir."</string>
+    <string name="top_bar_editor_inputs_note">"Gizlendiğinde TV girişlerin Hızlı Ayarlar'da bulunur."</string>
     <string name="top_bar_editor_weather_note">"Gizlemek onu Hızlı Ayarlar'dan da kaldırır."</string>
     <string name="top_bar_editor_vpn_note">"Rozeti gizliyken VPN çalışmaya devam eder."</string>
     <string name="top_bar_editor_separate">"Profili Ayır"</string>

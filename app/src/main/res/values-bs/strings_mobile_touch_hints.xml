@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Dodir: zaboravi (Kalendar opet sam bira kanal)"</string>
     <string name="iptv_gx_empty_search_touch">"Dodirni Grupe iznad kanala, pa Pretraga."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Otkad je aplikacija pokrenuta."</string>
-    <string name="onetube_hold_like_touch">"Pritisni i drži komentar da ti se svidi."</string>
+    <string name="nutube_hold_like_touch">"Pritisni i drži komentar da ti se svidi."</string>
     <string name="home_rows_option_hold_page_touch">"Pritisni i drži za stranicu utakmice"</string>
     <string name="home_rows_option_hold_play_touch">"Pritisni i drži da odmah pustiš utakmicu"</string>
     <string name="nutube_tab_order_hint_touch">"Dodirni karticu da je uhvatiš, zatim dodirni mjesto na koje ide."</string>

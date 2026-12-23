@@ -119,7 +119,7 @@ fun NuvioNavHost(
     navController: NavHostController,
     startDestination: String = Screen.Home.route,
     hideBuiltInHeaders: Boolean = false,
-    discoverIsRoot: Boolean = false
+    discoverInMenu: Boolean
 ) {
     PlaybackAvailabilityProvider {
         // The NavController keeps its back stack ViewModels in the store of the owner it is
@@ -135,7 +135,7 @@ fun NuvioNavHost(
                     BackgroundTrailerLayer(controller = controller)
                 }
                 com.nuvio.tv.livetv.home.HomePreviewHost(navController) {
-                PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+                PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
                 }
                 DiscoverAskOverlay(navController)
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
@@ -158,13 +158,11 @@ fun NuvioNavHost(
 // keeps a constant width while navigating between root and non-root routes.
 private fun NavGraphBuilder.rootComposable(
     route: String,
-    withInset: () -> Boolean = { true },
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        val inset = if (withInset()) LocalRootContentInset.current else 0.dp
-        Box(modifier = Modifier.padding(start = inset)) {
-            if (withInset()) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
+        Box(modifier = Modifier.padding(start = LocalRootContentInset.current)) {
+            com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             WithPageCards(route) { content(backStackEntry) }
         }
     }
@@ -206,12 +204,12 @@ private fun PlaybackNavHost(
     navController: NavHostController,
     startDestination: String,
     hideBuiltInHeadersNow: Boolean,
-    discoverIsRootNow: Boolean
+    discoverInMenuNow: Boolean
 ) {
     // Read by the pages as they draw. Taken as plain values, a change made the NavHost build every page again, which
     // threw away what was open (turning a phone changes the first).
     val hideBuiltInHeaders by androidx.compose.runtime.rememberUpdatedState(hideBuiltInHeadersNow)
-    val discoverIsRoot by androidx.compose.runtime.rememberUpdatedState(discoverIsRootNow)
+    val discoverInMenu by androidx.compose.runtime.rememberUpdatedState(discoverInMenuNow)
     val playbackAvailability by androidx.compose.runtime.rememberUpdatedState(LocalPlaybackAvailability.current)
     // Live TV fork: every new-look page lines its top bar up with the floating navigation pill the same way.
     androidx.compose.runtime.SideEffect { com.nuvio.tv.livetv.mui.MuiChrome.reserveNavPill = hideBuiltInHeaders }
@@ -223,13 +221,13 @@ private fun PlaybackNavHost(
     // full-screen video. Both checks are cheap and idempotent.
     val musicRouteEntry by navController.currentBackStackEntryAsState()
     val musicRoute = musicRouteEntry?.destination?.route
-    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Now playing and OneTube background audio.
+    com.nuvio.tv.launcher.LauncherNavEffects(navController) // Now playing and nuTube background audio.
     androidx.compose.runtime.LaunchedEffect(musicRoute) {
         if (musicRoute == Screen.Player.route) {
-            // A nuTube video carried on keeps sounding until another nuTube video plays (OneTubeBackgroundPlayerHooks).
+            // A nuTube video carried on keeps sounding until another nuTube video plays (NuTubeBackgroundPlayerHooks).
             // A film or show stops it at once.
-            if (musicRouteEntry?.arguments?.getString("contentType") != "youtube") com.nuvio.tv.youtube.OneTubeBackground.stop()
-            if (!com.nuvio.tv.youtube.OneTubeBackground.isCarrying) com.nuvio.tv.music.InAppMusic.pauseForVideo()
+            if (musicRouteEntry?.arguments?.getString("contentType") != "youtube") com.nuvio.tv.youtube.NuTubeBackground.stop()
+            if (!com.nuvio.tv.youtube.NuTubeBackground.isCarrying) com.nuvio.tv.music.InAppMusic.pauseForVideo()
         }
     }
     val liveTvFullscreenForMusic by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
@@ -428,7 +426,7 @@ private fun PlaybackNavHost(
             }
 
             // A YouTube card resumes in Nuvio's player, resolving the stream first.
-            // Continue Watching plays a OneTube video the same way the OneTube page does: the same lookup and
+            // Continue Watching plays a nuTube video the same way the nuTube page does: the same lookup and
             // the same player route, so the controls match and the saved position is used.
             val youtubePlayVm: com.nuvio.tv.youtube.YouTubeViewModel = androidx.hilt.navigation.compose.hiltViewModel()
             // Warm the first Continue Watching video now, so the first click doesn't wait for a cold start.
@@ -739,7 +737,9 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route, withInset = { discoverIsRoot }) { DiscoverMenuPage(navController) }
+        rootComposable(Screen.Discover.route) { DiscoverMenuPage(navController, inMenu = discoverInMenu) }
+
+        rootComposable(Screen.DiscoverMixes.route) { DiscoverMixesPage(navController) }
 
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(

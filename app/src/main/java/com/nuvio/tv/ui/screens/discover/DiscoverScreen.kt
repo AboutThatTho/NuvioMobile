@@ -123,7 +123,7 @@ private const val CHOOSING_WHO = "who"
 private const val CHOOSING_COUNTRY = "country"
 private const val FOCUS_TRIES = 8
 private const val WORD_MIXES = "word_mixes"
-private const val WORD_COUNTRY = "word_country"
+private const val WORD_KIND = "word_kind"
 private val COMPACT_PAGE = 680.dp
 private const val ROW_TILES = 4
 private const val TASTE_ACROSS = 10
@@ -305,9 +305,9 @@ fun DiscoverScreen(
                 onWatch = {
                     mixesOpen = false
                     countryOpen = false
-                    // From Your Taste a word goes to its picks; pressed there again it doesn't switch itself off.
+                    // From Your Taste a kind goes to its picks. Pressing the kind already on would switch it off.
                     if (onTaste) viewModel.focusTab(DiscoverTab.ForYou)
-                    if (!onTaste || state.answers.watch != it) viewModel.pressWatch(it)
+                    if (state.answers.watch != it) viewModel.pressWatch(it)
                 },
                 onAsk = onAsk?.let {
                     {
@@ -557,7 +557,7 @@ private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> 
     }
 }
 
-/** The top of the page: what to watch as words, and everything else as round icons at the end. */
+/** The top of the page: the kind of title and Channels as words, and everything else as round icons at the end. */
 @Composable
 internal fun DiscoverTopRow(
     answers: DiscoverAnswers,
@@ -587,18 +587,18 @@ internal fun DiscoverTopRow(
     // The words begin where the row of moods below them does.
     val words: @Composable (Modifier) -> Unit = { slide ->
         Row(slide.padding(start = FOCUS_ROOM)) {
-            DiscoverWatch.entries.forEach { watch ->
-                DiscoverWord(
-                    label = stringResource(watch.labelRes),
-                    onClick = { onWatch(watch) },
-                    modifier = focus("watch_${watch.code}"),
-                    on = !mixesOn && !countryOn && !onTaste && answers.watch == watch
-                )
-                if (watch == DiscoverWatch.SERIES && com.nuvio.tv.domain.model.DiscoverMixes.available) {
-                    DiscoverWord(stringResource(R.string.discover_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
-                }
+            DiscoverKindPicker(
+                watch = answers.watch,
+                regional = regional,
+                countryOn = countryOn,
+                on = !mixesOn && !onTaste,
+                button = focus(WORD_KIND),
+                onWatch = onWatch,
+                onCountry = onCountry
+            )
+            if (com.nuvio.tv.domain.model.DiscoverMixes.available) {
+                DiscoverWord(stringResource(R.string.discover_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
             }
-            if (regional) DiscoverWord(stringResource(R.string.discover_regional), onCountry, focus(WORD_COUNTRY), on = countryOn)
         }
     }
     val icons: @Composable () -> Unit = {

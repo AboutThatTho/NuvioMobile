@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">Provo sërish</string>
     <string name="setup_sync_later">Më vonë</string>
     <string name="preflight_ready_body_paired">Telefoni yt po përfundon konfigurimin.</string>
-    <string name="launcher_settings_top_bar_order">"Rendit shiritin"</string>
+    <string name="launcher_settings_top_bar_order">"Rendit shiritin e informacionit"</string>
     <string name="launcher_settings_top_bar_order_desc">"Zgjidh çfarë shfaqet lart djathtas në Faqen kryesore dhe në ç'renditje."</string>
     <string name="launcher_settings_hidden_tiles">Pllakat e fshehura</string>
     <string name="launcher_settings_hidden_tiles_desc">Pllakat që fshehe nga cilësimet e shpejta. Mbaj OK te një pllakë atje për ta lëvizur ose fshehur.</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"Shfaqet gjithmonë"</string>
     <string name="top_bar_editor_hidden">"%1$s (i fshehur)"</string>
     <string name="top_bar_editor_notifications_note">"Kur është i fshehur, njoftimet shfaqen te cilësimet e shpejta."</string>
+    <string name="top_bar_editor_inputs_note">"Kur është i fshehur, hyrjet e TV gjenden te cilësimet e shpejta."</string>
     <string name="top_bar_editor_weather_note">"Fshehja e heq edhe nga cilësimet e shpejta."</string>
     <string name="top_bar_editor_vpn_note">"VPN-ja vazhdon të punojë kur distinktivi i saj është i fshehur."</string>
     <string name="top_bar_editor_separate">"Nda profilin"</string>

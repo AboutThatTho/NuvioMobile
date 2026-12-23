@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Dotknij: zapomnij (Kalendarz znów sam wybierze kanał)"</string>
     <string name="iptv_gx_empty_search_touch">"Dotknij Grupy nad kanałami, a potem Szukaj."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Od uruchomienia aplikacji."</string>
-    <string name="onetube_hold_like_touch">"Przytrzymaj komentarz, aby go polubić."</string>
+    <string name="nutube_hold_like_touch">"Przytrzymaj komentarz, aby go polubić."</string>
     <string name="home_rows_option_hold_page_touch">"Przytrzymaj, aby otworzyć stronę meczu"</string>
     <string name="home_rows_option_hold_play_touch">"Przytrzymaj, aby od razu odtworzyć mecz"</string>
     <string name="nutube_tab_order_hint_touch">"Dotknij karty, aby ją podnieść, a potem dotknij miejsca, w które ma trafić."</string>

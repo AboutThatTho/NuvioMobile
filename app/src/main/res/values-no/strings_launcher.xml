@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">Prøv igjen</string>
     <string name="setup_sync_later">Gjør det senere</string>
     <string name="preflight_ready_body_paired">Telefonen din fullfører oppsettet.</string>
-    <string name="launcher_settings_top_bar_order">"Ordne linjen"</string>
+    <string name="launcher_settings_top_bar_order">"Ordne infolinjen"</string>
     <string name="launcher_settings_top_bar_order_desc">"Velg hva som vises øverst til høyre på Hjem, og i hvilken rekkefølge."</string>
     <string name="launcher_settings_hidden_tiles">Skjulte fliser</string>
     <string name="launcher_settings_hidden_tiles_desc">Fliser du har skjult fra hurtiginnstillingene. Hold OK på en flis der for å flytte eller skjule den.</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"Vises alltid"</string>
     <string name="top_bar_editor_hidden">"%1$s (skjult)"</string>
     <string name="top_bar_editor_notifications_note">"Når det er skjult, vises varslene dine i hurtiginnstillingene."</string>
+    <string name="top_bar_editor_inputs_note">"Når det er skjult, finner du TV-inngangene dine i hurtiginnstillingene."</string>
     <string name="top_bar_editor_weather_note">"Skjuler du det, fjernes det også fra hurtiginnstillingene."</string>
     <string name="top_bar_editor_vpn_note">"VPN fortsetter å virke når merket er skjult."</string>
     <string name="top_bar_editor_separate">"Skill ut profilen"</string>

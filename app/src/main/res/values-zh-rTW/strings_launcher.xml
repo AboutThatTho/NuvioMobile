@@ -426,7 +426,7 @@
     <string name="setup_sync_retry">重試</string>
     <string name="setup_sync_later">稍後再做</string>
     <string name="preflight_ready_body_paired">你的手機正在完成設定。</string>
-    <string name="launcher_settings_top_bar_order">"排列頂端列"</string>
+    <string name="launcher_settings_top_bar_order">"排列資訊列"</string>
     <string name="launcher_settings_top_bar_order_desc">"選擇首頁右上角顯示的內容及其順序。"</string>
     <string name="launcher_settings_hidden_tiles">已隱藏的磚塊</string>
     <string name="launcher_settings_hidden_tiles_desc">你從快速設定隱藏的磚塊。在那裡長按 OK 可移動或隱藏磚塊。</string>
@@ -524,6 +524,7 @@
     <string name="top_bar_editor_always">"一律顯示"</string>
     <string name="top_bar_editor_hidden">"%1$s（已隱藏）"</string>
     <string name="top_bar_editor_notifications_note">"隱藏後，通知會改在快速設定中列出。"</string>
+    <string name="top_bar_editor_inputs_note">"隱藏後，電視輸入會改在快速設定中顯示。"</string>
     <string name="top_bar_editor_weather_note">"隱藏後也會從快速設定中移除。"</string>
     <string name="top_bar_editor_vpn_note">"隱藏圖示後，VPN 仍會繼續運作。"</string>
     <string name="top_bar_editor_separate">"分開個人檔案"</string>

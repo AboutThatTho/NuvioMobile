@@ -88,7 +88,7 @@ import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeWindowPicture
-import com.nuvio.tv.youtube.OneTubeBackground
+import com.nuvio.tv.youtube.NuTubeBackground
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -101,15 +101,15 @@ import kotlin.math.roundToInt
 fun BoxScope.PipWindowHost() {
     val context = LocalContext.current
     val live = rememberLiveTvPip()
-    val carried by OneTubeBackground.videoId.collectAsState()
-    val route by OneTubeBackground.route.collectAsState()
+    val carried by NuTubeBackground.videoId.collectAsState()
+    val route by NuTubeBackground.route.collectAsState()
     // Out of the way over a player: the video opening full screen again, say.
     val overPlayer = route?.startsWith("player") == true
-    val videoId = carried?.takeIf { OneTubeBackground.inWindow && live == null && !overPlayer }
+    val videoId = carried?.takeIf { NuTubeBackground.inWindow && live == null && !overPlayer }
     val camera = rememberCameraPlayer(filmPlaying = overPlayer)
     val closeOther = {
         if (live != null) live.close() else if (videoId != null) {
-            OneTubeBackground.stop()
+            NuTubeBackground.stop()
             InAppMusic.stopAndClear(context)
         }
     }
@@ -133,7 +133,7 @@ fun BoxScope.PipWindowHost() {
             PipControl.PLAY_PAUSE -> if (camera != null) { if (playing) camera.pause() else camera.start() } else if (live != null) live.togglePause() else InAppMusic.toggle()
             PipControl.EXPAND -> {
                 PipWindow.leave()
-                if (camera != null) CameraView.toFullScreen() else if (videoId != null) OneTubeBackground.requestReopen(videoId) else CalendarNav.openLiveTv()
+                if (camera != null) CameraView.toFullScreen() else if (videoId != null) NuTubeBackground.requestReopen(videoId) else CalendarNav.openLiveTv()
             }
             PipControl.CLOSE -> if (camera != null) CameraView.close() else closeOther()
             PipControl.MOVE -> Unit

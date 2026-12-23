@@ -441,7 +441,7 @@
     <string name="setup_sync_retry">إعادة المحاولة</string>
     <string name="setup_sync_later">لاحقًا</string>
     <string name="preflight_ready_body_paired">هاتفك ينهي الإعداد.</string>
-    <string name="launcher_settings_top_bar_order">"ترتيب الشريط"</string>
+    <string name="launcher_settings_top_bar_order">"ترتيب شريط المعلومات"</string>
     <string name="launcher_settings_top_bar_order_desc">"اختر ما يظهر أعلى يمين الشاشة الرئيسية، وبأي ترتيب."</string>
     <string name="launcher_settings_hidden_tiles">المربعات المخفية</string>
     <string name="launcher_settings_hidden_tiles_desc">المربعات التي أخفيتها من الإعدادات السريعة. اضغط مطولًا على OK فوق مربع هناك لنقله أو إخفائه.</string>
@@ -539,6 +539,7 @@
     <string name="top_bar_editor_always">"ظاهر دائمًا"</string>
     <string name="top_bar_editor_hidden">"%1$s (مخفي)"</string>
     <string name="top_bar_editor_notifications_note">"عند إخفائه، تظهر إشعاراتك في الإعدادات السريعة بدلًا من ذلك."</string>
+    <string name="top_bar_editor_inputs_note">"عند إخفائه، تجد مداخل التلفزيون في الإعدادات السريعة بدلًا من ذلك."</string>
     <string name="top_bar_editor_weather_note">"إخفاؤه يزيله أيضًا من الإعدادات السريعة."</string>
     <string name="top_bar_editor_vpn_note">"تبقى VPN تعمل عند إخفاء شارتها."</string>
     <string name="top_bar_editor_separate">"فصل الملف الشخصي"</string>

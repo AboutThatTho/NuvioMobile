@@ -65,8 +65,8 @@ import kotlinx.coroutines.delay
 
 /**
  * The stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
- * the background (another app such as Spotify, Nuvio's own Music, or a OneTube video carried on as audio). One card:
- * the song (OK opens the app on its player; Music: its page; OneTube: the video again), play/pause, and next.
+ * the background (another app such as Spotify, Nuvio's own Music, or a nuTube video carried on as audio). One card:
+ * the song (OK opens the app on its player; Music: its page; nuTube: the video again), play/pause, and next.
  * Holding OK on the song stops the audio and closes the card.
  *
  * On a hold, the card stays on screen until OK is let go: if it vanished while OK was still down, the highlight would
@@ -215,7 +215,7 @@ internal fun NowPlayingCardButton(
 }
 
 private fun openPlayingApp(context: Context, now: NowPlayingInfo) {
-    // Nuvio's own Music opens its page; a OneTube video opens again where the sound got to.
+    // Nuvio's own Music opens its page; a nuTube video opens again where the sound got to.
     if (now.source != com.nuvio.tv.core.media.NowPlayingSource.EXTERNAL) {
         NowPlaying.openInApp(now)
         return

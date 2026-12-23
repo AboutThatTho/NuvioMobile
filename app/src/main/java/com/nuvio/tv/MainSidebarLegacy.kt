@@ -496,7 +496,7 @@ internal fun LegacySidebarScaffold(
                     navController = navController,
                     startDestination = startDestination,
                     hideBuiltInHeaders = hideBuiltInHeaders,
-                    discoverIsRoot = Screen.Discover.route in rootRoutes
+                    discoverInMenu = drawerItems.any { it.route == Screen.Discover.route }
                 )
             }
             com.nuvio.tv.mobile.MobileMenuBackdrop(drawerState.currentValue == DrawerValue.Open) { drawerState.setValue(DrawerValue.Closed) }

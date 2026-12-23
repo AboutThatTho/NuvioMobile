@@ -426,7 +426,7 @@
     <string name="setup_sync_retry">重试</string>
     <string name="setup_sync_later">稍后再做</string>
     <string name="preflight_ready_body_paired">你的手机正在完成设置。</string>
-    <string name="launcher_settings_top_bar_order">"排列顶栏"</string>
+    <string name="launcher_settings_top_bar_order">"排列信息栏"</string>
     <string name="launcher_settings_top_bar_order_desc">"选择首页右上角显示的内容及其顺序。"</string>
     <string name="launcher_settings_hidden_tiles">已隐藏的磁贴</string>
     <string name="launcher_settings_hidden_tiles_desc">你从快捷设置中隐藏的磁贴。在那里长按 OK 可移动或隐藏磁贴。</string>
@@ -524,6 +524,7 @@
     <string name="top_bar_editor_always">"始终显示"</string>
     <string name="top_bar_editor_hidden">"%1$s（已隐藏）"</string>
     <string name="top_bar_editor_notifications_note">"隐藏后，通知会改在快捷设置中列出。"</string>
+    <string name="top_bar_editor_inputs_note">"隐藏后，电视输入源会改在快捷设置中显示。"</string>
     <string name="top_bar_editor_weather_note">"隐藏后也会从快捷设置中移除。"</string>
     <string name="top_bar_editor_vpn_note">"隐藏图标后，VPN 仍会继续工作。"</string>
     <string name="top_bar_editor_separate">"分开个人资料"</string>

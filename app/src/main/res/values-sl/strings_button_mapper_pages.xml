@@ -9,7 +9,7 @@
     <string name="button_mapper_page_downloads">"Prenosi"</string>
     <string name="button_mapper_page_collections">"Zbirke"</string>
     <string name="button_mapper_open_page">"Odpri %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Stran Aplikacije"</string>
     <string name="button_mapper_open_page_subtitle">"Odpri stran %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Odpri hitre nastavitve"</string>
@@ -17,7 +17,7 @@
     <string name="button_mapper_open_google_home">"Odpri Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Odpre ploščo Google Home v hitrih nastavitvah (samo Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Skoči na Zdaj se predvaja"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Odpre, kar se predvaja: Glasbo, video OneTube ali aplikacijo, ki predvaja"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Odpre, kar se predvaja: Glasbo, video nuTube ali aplikacijo, ki predvaja"</string>
     <string name="button_mapper_background_audio_play_pause">"Predvajaj/ustavi zvok v ozadju"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Začasno ustavi ali nadaljuje, kar prikazuje kartica Zdaj se predvaja na strani Domov, tudi pod videom"</string>
     <string name="button_mapper_open_recent_apps">"Odpri nedavne aplikacije"</string>

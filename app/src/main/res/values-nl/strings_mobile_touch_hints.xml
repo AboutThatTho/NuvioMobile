@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Tikken: vergeten (de Kalender kiest de zender weer zelf)"</string>
     <string name="iptv_gx_empty_search_touch">"Tik op Groepen boven de zenders en dan op Zoeken."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Sinds de app is gestart."</string>
-    <string name="onetube_hold_like_touch">"Houd een reactie ingedrukt om die leuk te vinden."</string>
+    <string name="nutube_hold_like_touch">"Houd een reactie ingedrukt om die leuk te vinden."</string>
     <string name="home_rows_option_hold_page_touch">"Ingedrukt houden voor de wedstrijdpagina"</string>
     <string name="home_rows_option_hold_play_touch">"Ingedrukt houden om de wedstrijd meteen af te spelen"</string>
     <string name="nutube_tab_order_hint_touch">"Tik op een tabblad om het op te pakken en tik daarna op de plek waar het moet komen."</string>

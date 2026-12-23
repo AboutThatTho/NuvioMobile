@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Tryck: glöm (Kalender väljer kanal själv igen)"</string>
     <string name="iptv_gx_empty_search_touch">"Tryck på Grupper ovanför kanalerna och sedan på Sök."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Sedan appen startades."</string>
-    <string name="onetube_hold_like_touch">"Tryck och håll på en kommentar för att gilla den."</string>
+    <string name="nutube_hold_like_touch">"Tryck och håll på en kommentar för att gilla den."</string>
     <string name="home_rows_option_hold_page_touch">"Tryck och håll för matchens sida"</string>
     <string name="home_rows_option_hold_play_touch">"Tryck och håll för att spela matchen direkt"</string>
     <string name="nutube_tab_order_hint_touch">"Tryck på en flik för att lyfta den och sedan på platsen där den ska ligga."</string>

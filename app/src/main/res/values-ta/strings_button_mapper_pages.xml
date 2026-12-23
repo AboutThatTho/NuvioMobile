@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"பதிவிறக்கங்கள்"</string>
     <string name="button_mapper_page_collections">"தொகுப்புகள்"</string>
     <string name="button_mapper_open_page">"%1$s-ஐத் திற"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"ஆப்ஸ் பக்கம்"</string>
     <string name="button_mapper_open_page_subtitle">"%1$s பக்கத்தைத் திற"</string>
     <string name="button_mapper_open_quick_settings">"விரைவு அமைப்புகளைத் திற"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"Google Home-ஐத் திற"</string>
     <string name="button_mapper_open_google_home_subtitle">"விரைவு அமைப்புகளின் Google Home பேனலைத் திறக்கும் (Google TV மட்டும்)"</string>
     <string name="button_mapper_open_now_playing">"இப்போது இயங்குவதற்குச் செல்"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"இயங்குவதைத் திறக்கும்: இசை, OneTube வீடியோ அல்லது இயங்கும் ஆப்"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"இயங்குவதைத் திறக்கும்: இசை, nuTube வீடியோ அல்லது இயங்கும் ஆப்"</string>
     <string name="button_mapper_background_audio_play_pause">"பின்னணி ஆடியோவை இயக்கு/நிறுத்து"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"முகப்பின் \"இப்போது இயங்குகிறது\" அட்டையில் உள்ளதை இடைநிறுத்தும் அல்லது தொடரும், வீடியோவின் பின்னால் இருந்தாலும்"</string>
     <string name="button_mapper_open_recent_apps">"சமீபத்திய ஆப்ஸைத் திற"</string>

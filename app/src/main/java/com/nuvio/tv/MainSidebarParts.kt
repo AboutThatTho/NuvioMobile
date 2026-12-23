@@ -71,8 +71,8 @@ internal fun navigateToDrawerRoute(
     currentRoute: String?,
     targetRoute: String
 ) {
-    // OneTube playing in the background as audio: its page opens on that video again.
-    if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()) return
+    // nuTube playing in the background as audio: its page opens on that video again.
+    if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.NuTubeBackground.reopenFromMenu()) return
     // Search picked from the side menu always shows everything, even when the
     // search screen on top was opened from the guide or On Demand (their limited scope).
     if (targetRoute == Screen.Search.route) {
@@ -129,8 +129,12 @@ internal fun navigateToDrawerRoute(
     }
 }
 
-/** Menu pages other pages open too: Live TV has a Search, a Recordings and a Settings button. */
-private val MENU_PAGES_OPENED_OVER_OTHERS = setOf(Screen.Search.route, Screen.Recordings.route, Screen.Settings.route)
+/** Discover, and Discover opened on its Channels. */
+internal val DISCOVER_PAGES = setOf(Screen.Discover.route, Screen.DiscoverMixes.route)
+
+/** Menu pages other pages open too: Live TV has a Search, a Recordings and a Settings button, Search has Discover. */
+private val MENU_PAGES_OPENED_OVER_OTHERS =
+    setOf(Screen.Search.route, Screen.Recordings.route, Screen.Settings.route) + DISCOVER_PAGES
 
 internal fun isBlockedContentKey(key: Key): Boolean {
     return key == Key.DirectionUp ||

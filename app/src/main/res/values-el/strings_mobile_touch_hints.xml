@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Πάτημα: διαγραφή επιλογής (το Ημερολόγιο διαλέγει ξανά μόνο του το κανάλι)"</string>
     <string name="iptv_gx_empty_search_touch">"Πατήστε Ομάδες πάνω από τα κανάλια και μετά Αναζήτηση."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Από τότε που ξεκίνησε η εφαρμογή."</string>
-    <string name="onetube_hold_like_touch">"Πατήστε παρατεταμένα ένα σχόλιο για «Μου αρέσει»."</string>
+    <string name="nutube_hold_like_touch">"Πατήστε παρατεταμένα ένα σχόλιο για «Μου αρέσει»."</string>
     <string name="home_rows_option_hold_page_touch">"Πατήστε παρατεταμένα για τη σελίδα του αγώνα"</string>
     <string name="home_rows_option_hold_play_touch">"Πατήστε παρατεταμένα για άμεση αναπαραγωγή του αγώνα"</string>
     <string name="nutube_tab_order_hint_touch">"Πατήστε μια καρτέλα για να την πιάσετε και μετά τη θέση όπου θα πάει."</string>

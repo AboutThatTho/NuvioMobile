@@ -435,7 +435,7 @@
     <string name="setup_sync_retry">Skúsiť znova</string>
     <string name="setup_sync_later">Neskôr</string>
     <string name="preflight_ready_body_paired">Telefón dokončuje nastavenie.</string>
-    <string name="launcher_settings_top_bar_order">"Usporiadať lištu"</string>
+    <string name="launcher_settings_top_bar_order">"Usporiadať informačnú lištu"</string>
     <string name="launcher_settings_top_bar_order_desc">"Vyberte, čo sa zobrazuje vpravo hore na Domov a v akom poradí."</string>
     <string name="launcher_settings_hidden_tiles">Skryté dlaždice</string>
     <string name="launcher_settings_hidden_tiles_desc">Dlaždice skryté z rýchlych nastavení. Podržaním OK na dlaždici ju tam presuniete alebo skryjete.</string>
@@ -533,6 +533,7 @@
     <string name="top_bar_editor_always">"Vždy zobrazené"</string>
     <string name="top_bar_editor_hidden">"%1$s (skryté)"</string>
     <string name="top_bar_editor_notifications_note">"Keď je skryté, upozornenia nájdete v rýchlych nastaveniach."</string>
+    <string name="top_bar_editor_inputs_note">"Keď je skryté, TV vstupy nájdete v rýchlych nastaveniach."</string>
     <string name="top_bar_editor_weather_note">"Skrytím zmizne aj z rýchlych nastavení."</string>
     <string name="top_bar_editor_vpn_note">"VPN funguje ďalej, aj keď je jej odznak skrytý."</string>
     <string name="top_bar_editor_separate">"Oddeliť profil"</string>

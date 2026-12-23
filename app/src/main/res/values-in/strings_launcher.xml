@@ -426,7 +426,7 @@
     <string name="setup_sync_retry">Coba Lagi</string>
     <string name="setup_sync_later">Nanti Saja</string>
     <string name="preflight_ready_body_paired">Ponsel Anda sedang menyelesaikan penyiapan.</string>
-    <string name="launcher_settings_top_bar_order">"Atur Bilah"</string>
+    <string name="launcher_settings_top_bar_order">"Atur Bilah Info Anda"</string>
     <string name="launcher_settings_top_bar_order_desc">"Pilih apa yang tampil di kanan atas Beranda, dan urutannya."</string>
     <string name="launcher_settings_hidden_tiles">Ubin Tersembunyi</string>
     <string name="launcher_settings_hidden_tiles_desc">Ubin yang Anda sembunyikan dari Setelan Cepat. Tahan OK pada ubin di sana untuk memindah atau menyembunyikan.</string>
@@ -524,6 +524,7 @@
     <string name="top_bar_editor_always">"Selalu Tampil"</string>
     <string name="top_bar_editor_hidden">"%1$s (Tersembunyi)"</string>
     <string name="top_bar_editor_notifications_note">"Saat disembunyikan, notifikasi Anda tampil di Setelan Cepat."</string>
+    <string name="top_bar_editor_inputs_note">"Saat disembunyikan, input TV Anda ada di Setelan Cepat."</string>
     <string name="top_bar_editor_weather_note">"Menyembunyikannya juga menghapusnya dari Setelan Cepat."</string>
     <string name="top_bar_editor_vpn_note">"VPN tetap berjalan saat lencananya disembunyikan."</string>
     <string name="top_bar_editor_separate">"Pisahkan Profil"</string>

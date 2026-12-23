@@ -82,7 +82,7 @@ object LauncherNowPlayingSettings {
     /** The Now playing card in Home's top bar. */
     fun cardOnHome(context: Context): StateFlow<Boolean> { load(context); return _card.asStateFlow() }
 
-    /** The small dot on whatever is playing in the side menu (an app, Music or OneTube). */
+    /** The small dot on whatever is playing in the side menu (an app, Music or nuTube). */
     fun playingDots(context: Context): StateFlow<Boolean> { load(context); return _dots.asStateFlow() }
 
     fun setPlayingDots(context: Context, on: Boolean) {
@@ -134,7 +134,7 @@ class LauncherMenu(
     private val pinned: List<String>,
     private val items: Map<String, DrawerItem>,
     private val playingApp: String?,
-    /** Music or OneTube (SideMenuPages ids) while Nuvio's own audio plays or is paused there. */
+    /** Music or nuTube (SideMenuPages ids) while Nuvio's own audio plays or is paused there. */
     val playingPage: String?
 ) {
     /** The page order with pinned apps in it. */
@@ -178,10 +178,10 @@ fun rememberLauncherMenu(): LauncherMenu {
     }
     val playingApp = liveInMenu ?: lingering
     val playingLeaving = liveInMenu == null && leaving
-    // Nuvio's own audio: the dot goes on Music, or on OneTube for a video carried on as audio, while it plays.
+    // Nuvio's own audio: the dot goes on Music, or on nuTube for a video carried on as audio, while it plays.
     val playingPage = when (NowPlaying.inApp.collectAsState().value?.takeIf { dots && it.isPlaying }?.source) {
         NowPlayingSource.MUSIC -> SideMenuPages.MUSIC
-        NowPlayingSource.ONETUBE -> SideMenuPages.YOUTUBE
+        NowPlayingSource.NUTUBE -> SideMenuPages.YOUTUBE
         else -> null
     }
     val packages = remember(pinned, playingApp) { (pinned + listOfNotNull(playingApp)).distinct() }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -10,6 +11,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
+import com.nuvio.tv.LocalSidebarExpanded
 import com.nuvio.tv.core.discover.DiscoverCatalogProvider
 import com.nuvio.tv.core.discover.DiscoverMixCatalogProvider
 import com.nuvio.tv.domain.model.DiscoverFeature
@@ -27,7 +29,7 @@ import com.nuvio.tv.ui.screens.discover.DiscoverWordsScreen
 import com.nuvio.tv.ui.screens.discover.ask.AskAccessViewModel
 import com.nuvio.tv.ui.screens.discover.ask.AskScreen
 
-/** Discover's own pages. Its menu page ([DiscoverMenuPage]) is a root page, so it's added by [NuvioNavHost]. */
+/** Discover's own pages. Those with the side menu ([DiscoverMenuPage], [DiscoverMixesPage]) are root pages, added by [NuvioNavHost]. */
 internal fun NavGraphBuilder.discoverPages(navController: NavHostController) {
     composable(Screen.DiscoverAsk.route) { AskPage(navController) }
 
@@ -90,8 +92,6 @@ internal fun NavGraphBuilder.discoverPages(navController: NavHostController) {
 
     composable(Screen.DiscoverWords.route) { DiscoverWordsScreen() }
 
-    composable(Screen.DiscoverMixes.route) { DiscoverPage(navController, startOnMixes = true) }
-
     composable(Screen.DiscoverTaste.route) { DiscoverPage(navController, startOnTaste = true) }
 
     composable(Screen.DiscoverPicker.route) {
@@ -104,11 +104,25 @@ internal fun NavGraphBuilder.discoverPages(navController: NavHostController) {
     }
 }
 
-/** Discover in the side menu; offers the quick start the first time. */
+/** Discover itself; offers the quick start the first time. [inMenu]: it has its own entry in the side menu. */
 @Composable
-internal fun DiscoverMenuPage(navController: NavHostController) {
+internal fun DiscoverMenuPage(navController: NavHostController, inMenu: Boolean) {
+    if (!inMenu) BackToOpener(navController)
     DiscoverQuickStartGate(onOffer = { navController.navigate(Screen.DiscoverQuickStart.route) })
     DiscoverPage(navController)
+}
+
+/** Discover opened on its Channels, from their row on Home. */
+@Composable
+internal fun DiscoverMixesPage(navController: NavHostController) {
+    BackToOpener(navController)
+    DiscoverPage(navController, startOnMixes = true)
+}
+
+/** Back returns to the page this one was opened from, where a menu page's Back opens the side menu. */
+@Composable
+private fun BackToOpener(navController: NavHostController) {
+    BackHandler(enabled = !LocalSidebarExpanded.current) { navController.popBackStack() }
 }
 
 @Composable

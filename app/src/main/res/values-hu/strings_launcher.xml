@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">Újra</string>
     <string name="setup_sync_later">Később</string>
     <string name="preflight_ready_body_paired">A telefonod fejezi be a beállítást.</string>
-    <string name="launcher_settings_top_bar_order">"Sáv elrendezése"</string>
+    <string name="launcher_settings_top_bar_order">"Információs sáv elrendezése"</string>
     <string name="launcher_settings_top_bar_order_desc">"Válaszd ki, mi látszódjon a Kezdőlap jobb felső sarkában, és milyen sorrendben."</string>
     <string name="launcher_settings_hidden_tiles">Rejtett csempék</string>
     <string name="launcher_settings_hidden_tiles_desc">A Gyorsbeállításokból elrejtett csempék. Tartsd nyomva az OK-t egy csempén a mozgatáshoz vagy elrejtéshez.</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"Mindig látható"</string>
     <string name="top_bar_editor_hidden">"%1$s (rejtett)"</string>
     <string name="top_bar_editor_notifications_note">"Ha rejtett, az értesítéseid a Gyorsbeállításokban jelennek meg."</string>
+    <string name="top_bar_editor_inputs_note">"Ha rejtett, a TV-bemeneteid a Gyorsbeállításokban vannak."</string>
     <string name="top_bar_editor_weather_note">"Elrejtéskor a Gyorsbeállításokból is kikerül."</string>
     <string name="top_bar_editor_vpn_note">"A VPN akkor is működik, ha a jelvénye rejtett."</string>
     <string name="top_bar_editor_separate">"Profil különválasztása"</string>

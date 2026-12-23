@@ -432,7 +432,7 @@
     <string name="setup_sync_retry">Tentar novamente</string>
     <string name="setup_sync_later">Mais tarde</string>
     <string name="preflight_ready_body_paired">O seu telemóvel está a concluir a configuração.</string>
-    <string name="launcher_settings_top_bar_order">"Organizar a barra"</string>
+    <string name="launcher_settings_top_bar_order">"Organizar a sua barra de informações"</string>
     <string name="launcher_settings_top_bar_order_desc">"Escolha o que aparece no canto superior direito do Início e por que ordem."</string>
     <string name="launcher_settings_hidden_tiles">Mosaicos ocultos</string>
     <string name="launcher_settings_hidden_tiles_desc">Mosaicos que ocultou das definições rápidas. Mantenha OK num mosaico para o mover ou ocultar.</string>
@@ -530,6 +530,7 @@
     <string name="top_bar_editor_always">"Sempre visível"</string>
     <string name="top_bar_editor_hidden">"%1$s (oculto)"</string>
     <string name="top_bar_editor_notifications_note">"Quando está oculto, as suas notificações aparecem nas definições rápidas."</string>
+    <string name="top_bar_editor_inputs_note">"Quando está oculto, as suas entradas da TV ficam nas definições rápidas."</string>
     <string name="top_bar_editor_weather_note">"Ao ocultar, também sai das definições rápidas."</string>
     <string name="top_bar_editor_vpn_note">"A VPN continua a funcionar com o distintivo oculto."</string>
     <string name="top_bar_editor_separate">"Separar o perfil"</string>

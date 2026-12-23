@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"下载"</string>
     <string name="button_mapper_page_collections">"收藏"</string>
     <string name="button_mapper_open_page">"打开 %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"应用页面"</string>
     <string name="button_mapper_open_page_subtitle">"打开“%1$s”页面"</string>
     <string name="button_mapper_open_quick_settings">"打开快捷设置"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"打开 Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"打开快捷设置中的 Google Home 面板（仅限 Google TV）"</string>
     <string name="button_mapper_open_now_playing">"跳转到正在播放"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"打开正在播放的内容：音乐、OneTube 视频或正在播放的应用"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"打开正在播放的内容：音乐、nuTube 视频或正在播放的应用"</string>
     <string name="button_mapper_background_audio_play_pause">"播放/暂停后台音频"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"暂停或继续首页“正在播放”卡片中的内容，即使上方有视频"</string>
     <string name="button_mapper_open_recent_apps">"打开最近的应用"</string>

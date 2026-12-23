@@ -432,7 +432,7 @@
     <string name="setup_sync_retry">Réessayer</string>
     <string name="setup_sync_later">Plus tard</string>
     <string name="preflight_ready_body_paired">Votre téléphone termine la configuration.</string>
-    <string name="launcher_settings_top_bar_order">"Organiser la barre"</string>
+    <string name="launcher_settings_top_bar_order">"Organiser votre barre d’infos"</string>
     <string name="launcher_settings_top_bar_order_desc">"Choisissez ce qui s'affiche en haut à droite de l'accueil, et dans quel ordre."</string>
     <string name="launcher_settings_hidden_tiles">Tuiles masquées</string>
     <string name="launcher_settings_hidden_tiles_desc">Les tuiles masquées dans les réglages rapides. Maintenez OK sur une tuile pour la déplacer ou la masquer.</string>
@@ -530,6 +530,7 @@
     <string name="top_bar_editor_always">"Toujours affiché"</string>
     <string name="top_bar_editor_hidden">"%1$s (masqué)"</string>
     <string name="top_bar_editor_notifications_note">"Une fois masqué, vos notifications apparaissent dans les réglages rapides."</string>
+    <string name="top_bar_editor_inputs_note">"Une fois masqué, vos entrées TV se trouvent dans les réglages rapides."</string>
     <string name="top_bar_editor_weather_note">"Le masquer le retire aussi des réglages rapides."</string>
     <string name="top_bar_editor_vpn_note">"Le VPN continue de fonctionner quand son badge est masqué."</string>
     <string name="top_bar_editor_separate">"Séparer le profil"</string>

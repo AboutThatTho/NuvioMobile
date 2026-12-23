@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Касание: забыть (Календарь снова сам выберет канал)"</string>
     <string name="iptv_gx_empty_search_touch">"Нажмите «Группы» над каналами, затем «Поиск»."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"С момента запуска приложения."</string>
-    <string name="onetube_hold_like_touch">"Удерживайте комментарий, чтобы поставить лайк."</string>
+    <string name="nutube_hold_like_touch">"Удерживайте комментарий, чтобы поставить лайк."</string>
     <string name="home_rows_option_hold_page_touch">"Удерживайте, чтобы открыть страницу матча"</string>
     <string name="home_rows_option_hold_play_touch">"Удерживайте, чтобы сразу включить матч"</string>
     <string name="nutube_tab_order_hint_touch">"Нажмите вкладку, чтобы взять её, затем нажмите место назначения."</string>

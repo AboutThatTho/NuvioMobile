@@ -1,9 +1,14 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.media.tv.TvInputInfo
+import android.media.tv.TvInputManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
@@ -18,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.theme.NuvioTheme
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -46,6 +53,7 @@ class HomeQuickTilesTest {
     @Before @After fun reset() {
         context.getSharedPreferences("launcher_clock", Context.MODE_PRIVATE).edit().clear().commit()
         HomeQuickTiles.reload(context)
+        LauncherClockVisibility.reload(context)
     }
 
     private fun tile(name: String) = compose.onNode(hasText(name) and hasClickAction())
@@ -89,6 +97,23 @@ class HomeQuickTilesTest {
         tile("Apps").assertDoesNotExist()
         assertEquals(setOf(HomeQuickTile.APPS), HomeQuickTiles.get(context).hidden)
         tile("Launcher Settings").assertIsFocused()
+    }
+
+    @Test fun `the TV inputs have a tile while their button in the top bar is hidden`() {
+        val input = mockk<TvInputInfo>(relaxed = true) { every { isPassthroughInput } returns true }
+        val manager = mockk<TvInputManager> { every { tvInputList } returns listOf(input) }
+        val tv = object : ContextWrapper(context) {
+            override fun getSystemService(name: String): Any? = if (name == TV_INPUT_SERVICE) manager else super.getSystemService(name)
+        }
+        compose.setContent {
+            CompositionLocalProvider(LocalContext provides tv) {
+                NuvioTheme { Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(first, {}, {}, {}, {}, {}, move = move) } }
+            }
+        }
+        tile("TV Inputs").assertExists()
+        compose.runOnIdle { LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.HOME_TV_INPUTS, true) }
+        compose.waitForIdle()
+        tile("TV Inputs").assertDoesNotExist()
     }
 
     @Test fun `hold OK, Move picks the tile up`() {

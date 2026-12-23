@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Koppintás: elfelejtés (a Naptár újra maga választ csatornát)"</string>
     <string name="iptv_gx_empty_search_touch">"Koppints a csatornák felett a Csoportokra, majd a Keresésre."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Az app indítása óta."</string>
-    <string name="onetube_hold_like_touch">"A kedveléshez tarts nyomva egy hozzászólást."</string>
+    <string name="nutube_hold_like_touch">"A kedveléshez tarts nyomva egy hozzászólást."</string>
     <string name="home_rows_option_hold_page_touch">"Tartsd nyomva a meccs oldaláért"</string>
     <string name="home_rows_option_hold_play_touch">"Tartsd nyomva a meccs azonnali lejátszásához"</string>
     <string name="nutube_tab_order_hint_touch">"Koppints egy lapfülre a felvételéhez, majd arra a helyre, ahová kerüljön."</string>

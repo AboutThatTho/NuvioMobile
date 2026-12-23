@@ -9,7 +9,7 @@
     <string name="button_mapper_page_downloads">"Nedlastinger"</string>
     <string name="button_mapper_page_collections">"Samlinger"</string>
     <string name="button_mapper_open_page">"Åpne %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Apper-siden"</string>
     <string name="button_mapper_open_page_subtitle">"Åpne siden %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Åpne hurtiginnstillingene"</string>
@@ -17,7 +17,7 @@
     <string name="button_mapper_open_google_home">"Åpne Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Åpne Google Home-panelet i hurtiginnstillingene (bare Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Gå til det som spilles nå"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Åpne det som spilles: Musikk, en OneTube-video eller appen som spiller"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Åpne det som spilles: Musikk, en nuTube-video eller appen som spiller"</string>
     <string name="button_mapper_background_audio_play_pause">"Spill av/pause bakgrunnslyd"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Sett det Spilles nå-kortet på Hjem viser på pause eller i gang, også under en video"</string>
     <string name="button_mapper_open_recent_apps">"Åpne nylige apper"</string>

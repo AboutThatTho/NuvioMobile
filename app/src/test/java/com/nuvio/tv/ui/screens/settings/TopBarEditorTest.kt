@@ -34,7 +34,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Arrange the Bar: pieces of Home's top bar are moved and hidden with the remote. */
+/** Arrange Your Info Bar: pieces of Home's top bar are moved and hidden with the remote. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)

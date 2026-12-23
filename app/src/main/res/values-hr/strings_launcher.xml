@@ -432,7 +432,7 @@
     <string name="setup_sync_retry">Pokušaj ponovno</string>
     <string name="setup_sync_later">Kasnije</string>
     <string name="preflight_ready_body_paired">Mobitel dovršava postavljanje.</string>
-    <string name="launcher_settings_top_bar_order">"Rasporedi traku"</string>
+    <string name="launcher_settings_top_bar_order">"Rasporedi traku s informacijama"</string>
     <string name="launcher_settings_top_bar_order_desc">"Odaberi što se prikazuje gore desno na Početnoj i kojim redoslijedom."</string>
     <string name="launcher_settings_hidden_tiles">Skrivene pločice</string>
     <string name="launcher_settings_hidden_tiles_desc">Pločice sakrivene iz brzih postavki. Drži OK na pločici za pomicanje ili skrivanje.</string>
@@ -530,6 +530,7 @@
     <string name="top_bar_editor_always">"Uvijek prikazano"</string>
     <string name="top_bar_editor_hidden">"%1$s (skriveno)"</string>
     <string name="top_bar_editor_notifications_note">"Kad je skriveno, obavijesti su navedene u brzim postavkama."</string>
+    <string name="top_bar_editor_inputs_note">"Kad je skriveno, TV ulazi su u brzim postavkama."</string>
     <string name="top_bar_editor_weather_note">"Skrivanjem se uklanja i iz brzih postavki."</string>
     <string name="top_bar_editor_vpn_note">"VPN radi i kad je njegova oznaka skrivena."</string>
     <string name="top_bar_editor_separate">"Odvoji profil"</string>

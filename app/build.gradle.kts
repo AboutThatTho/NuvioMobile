@@ -603,7 +603,7 @@ dependencies {
     implementation("io.ktor:ktor-serialization-kotlinx-json:" + libs.versions.ktor.get())
     implementation(project(":vpn-android"))
     implementation(project(":vpn-core"))
-    // OneTube (SmartTube engine) and Music
+    // nuTube (SmartTube engine) and Music
     implementation(project(":mediaservicecore:youtubeapi"))
     implementation(project(":mediaservicecore:sharedutils"))
     implementation("androidx.security:security-crypto:1.1.0-alpha06")

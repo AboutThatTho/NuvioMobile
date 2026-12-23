@@ -31,10 +31,10 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Where what's playing comes from: another app, or Nuvio's own Music, or a OneTube video carried on as audio. */
-enum class NowPlayingSource { EXTERNAL, MUSIC, ONETUBE }
+/** Where what's playing comes from: another app, or Nuvio's own Music, or a nuTube video carried on as audio. */
+enum class NowPlayingSource { EXTERNAL, MUSIC, NUTUBE }
 
-/** What is playing in the background (Spotify, Plexamp, YouTube Music… or Nuvio's own Music and OneTube). */
+/** What is playing in the background (Spotify, Plexamp, YouTube Music… or Nuvio's own Music and nuTube). */
 @Immutable
 data class NowPlayingInfo(
     val packageName: String,
@@ -47,9 +47,9 @@ data class NowPlayingInfo(
     val canSkipPrevious: Boolean,
     val canSkipNext: Boolean,
     val source: NowPlayingSource = NowPlayingSource.EXTERNAL,
-    /** The art as an address, when there is no picture ([art]) to hand (Nuvio's own Music and OneTube). */
+    /** The art as an address, when there is no picture ([art]) to hand (Nuvio's own Music and nuTube). */
     val artUrl: String? = null,
-    /** [NowPlayingSource.ONETUBE]: the video. */
+    /** [NowPlayingSource.NUTUBE]: the video. */
     val videoId: String? = null
 )
 
@@ -71,9 +71,9 @@ object NowPlaying {
     private val _external = MutableStateFlow<NowPlayingInfo?>(null)
     /** Another app's session, playing or paused, whatever the card shows (that app's entry in the side menu). */
     val external: StateFlow<NowPlayingInfo?> get() = _external
-    /** Nuvio's own Music, or a OneTube video carried on as audio ([attachInApp]). */
+    /** Nuvio's own Music, or a nuTube video carried on as audio ([attachInApp]). */
     private val _inApp = MutableStateFlow<NowPlayingInfo?>(null)
-    /** Nuvio's own audio, playing or paused, whatever the card shows (the side menu's dot on Music / OneTube). */
+    /** Nuvio's own audio, playing or paused, whatever the card shows (the side menu's dot on Music / nuTube). */
     val inApp: StateFlow<NowPlayingInfo?> get() = _inApp
 
     private var appWasPlaying = false
@@ -104,7 +104,7 @@ object NowPlaying {
      * What Home's Now playing card shows: background audio only. It comes in when audio starts playing in the
      * background (Nuvio's own, or another app's heard while Nuvio is on screen, not a video watched in that app),
      * stays while paused so it can be resumed, and goes after [PAUSED_KEEP_MS] paused, or at once when something
-     * else starts: a film, show, Live TV or OneTube video in Nuvio, or a video in another app.
+     * else starts: a film, show, Live TV or nuTube video in Nuvio, or a video in another app.
      */
     private val _card = MutableStateFlow<NowPlayingInfo?>(null)
     val card: StateFlow<NowPlayingInfo?> get() = _card
@@ -123,7 +123,7 @@ object NowPlaying {
         updateCard()
     }
 
-    /** Nuvio's own player (films, shows, Live TV full screen, OneTube videos) is on screen or not. */
+    /** Nuvio's own player (films, shows, Live TV full screen, nuTube videos) is on screen or not. */
     fun onOwnPlayer(active: Boolean) {
         ownPlayer = active
         updateCard()
@@ -152,7 +152,7 @@ object NowPlaying {
                 if (followed == key) { pausedExpiry?.cancel(); pausedExpiry = null }
             }
             followed != key -> Unit
-            // Paused because a film, show, Live TV or OneTube video started: it goes at once.
+            // Paused because a film, show, Live TV or nuTube video started: it goes at once.
             ownPlayer -> follow(null)
             pausedExpiry == null -> pausedExpiry = mainScope.launch {
                 delay(PAUSED_KEEP_MS)
@@ -177,7 +177,7 @@ object NowPlaying {
     private var inAppHeard = false
 
     /**
-     * Follows Nuvio's own Music player (which also plays OneTube videos carried on as audio). Called once by
+     * Follows Nuvio's own Music player (which also plays nuTube videos carried on as audio). Called once by
      * MainActivity; works without notification access.
      */
     fun attachInApp(context: Context) {
@@ -189,19 +189,19 @@ object NowPlaying {
                 val song = s.song
                 if (s.isPlaying || s.isBuffering) inAppHeard = true
                 _inApp.value = if (song == null || !inAppHeard) null else {
-                    val oneTube = com.nuvio.tv.youtube.OneTubeBackground.owns(song)
+                    val nuTube = com.nuvio.tv.youtube.NuTubeBackground.owns(song)
                     NowPlayingInfo(
                         packageName = app.packageName,
-                        appLabel = if (oneTube) "nuTube" else musicLabel,
+                        appLabel = if (nuTube) "nuTube" else musicLabel,
                         title = song.title,
                         subtitle = song.artist,
                         art = null,
                         artUrl = song.thumbnailUrl,
                         isPlaying = s.isPlaying || s.isBuffering,
                         // A carried-on video is one video, not a queue.
-                        canSkipPrevious = !oneTube,
-                        canSkipNext = !oneTube,
-                        source = if (oneTube) NowPlayingSource.ONETUBE else NowPlayingSource.MUSIC,
+                        canSkipPrevious = !nuTube,
+                        canSkipNext = !nuTube,
+                        source = if (nuTube) NowPlayingSource.NUTUBE else NowPlayingSource.MUSIC,
                         videoId = song.videoId
                     )
                 }
@@ -215,10 +215,10 @@ object NowPlaying {
         _inApp.value = null
     }
 
-    /** OK on the card for Nuvio's own audio: Music opens its page, a OneTube video opens again where it got to. */
+    /** OK on the card for Nuvio's own audio: Music opens its page, a nuTube video opens again where it got to. */
     fun openInApp(info: NowPlayingInfo) {
         when (info.source) {
-            NowPlayingSource.ONETUBE -> info.videoId?.let(com.nuvio.tv.youtube.OneTubeBackground::requestReopen)
+            NowPlayingSource.NUTUBE -> info.videoId?.let(com.nuvio.tv.youtube.NuTubeBackground::requestReopen)
             NowPlayingSource.MUSIC -> _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
             NowPlayingSource.EXTERNAL -> Unit
         }
@@ -267,7 +267,7 @@ object NowPlaying {
     }
 
     /**
-     * Holding OK on the card's song: stops what is playing and closes the card. Nuvio's own Music (or a OneTube video
+     * Holding OK on the card's song: stops what is playing and closes the card. Nuvio's own Music (or a nuTube video
      * carried on as audio) is stopped and cleared, like holding the Music pill; another app is told to stop (pause if
      * it can't). The card stays closed until that audio plays again.
      */
@@ -279,7 +279,7 @@ object NowPlaying {
             val actions = c?.playbackState?.actions ?: 0L
             if (actions and PlaybackState.ACTION_STOP != 0L) c?.transportControls?.stop() else c?.transportControls?.pause()
         } else {
-            com.nuvio.tv.youtube.OneTubeBackground.stop()
+            com.nuvio.tv.youtube.NuTubeBackground.stop()
             com.nuvio.tv.music.InAppMusic.stopAndClear(context)
         }
         follow(null) // Paused already: nothing about it changes, so the card has to be let go here.
@@ -319,7 +319,7 @@ object NowPlaying {
 
     private fun onSessionsChanged(list: List<MediaController>) {
         val own = appContext?.packageName
-        // Nuvio's own players (films, Live TV, OneTube, Music) have their own screens: only other apps count.
+        // Nuvio's own players (films, Live TV, nuTube, Music) have their own screens: only other apps count.
         sessions = list.filter { it.packageName != own }
         val tokens = sessions.map { it.sessionToken }.toSet()
         watched.keys.filter { it !in tokens }.forEach { token ->

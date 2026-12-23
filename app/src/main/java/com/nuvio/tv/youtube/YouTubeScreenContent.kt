@@ -154,24 +154,24 @@ internal fun Content(
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
         account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCancelSignIn)
 
-        state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Spinner until the sign-in card
+        state.loading || com.nuvio.tv.launcher.NuTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
 
         !account.checked && !state.signedIn && state.subTitle == null && (state.tab.needsSignIn || state.tab == YtTab.HOME) ->
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
 
         state.tab.needsSignIn && !state.signedIn && state.subTitle == null -> Message(
-            stringResource(R.string.onetube_sign_in_to_see, stringResource(state.tab.titleRes)),
-            account.error ?: stringResource(R.string.onetube_code_hint, account.url),
-            stringResource(R.string.onetube_sign_in),
+            stringResource(R.string.nutube_sign_in_to_see, stringResource(state.tab.titleRes)),
+            account.error ?: stringResource(R.string.nutube_code_hint, account.url),
+            stringResource(R.string.nutube_sign_in),
             upFocusRequester = tabsFocus,
             onAction = onSignIn
         )
 
         state.error != null && state.isEmpty -> Message(
             state.error,
-            stringResource(R.string.onetube_check_connection),
-            stringResource(R.string.onetube_try_again),
+            stringResource(R.string.nutube_check_connection),
+            stringResource(R.string.nutube_try_again),
             upFocusRequester = tabsFocus
         ) {
             // Take the remote back to the content once it loads, rather than leaving it on the
@@ -181,17 +181,17 @@ internal fun Content(
         }
 
         state.isEmpty && !state.signedIn && state.tab == YtTab.HOME && state.subTitle == null -> Message(
-            stringResource(R.string.onetube_home_picked),
-            stringResource(R.string.onetube_home_picked_sub),
-            stringResource(R.string.onetube_sign_in),
+            stringResource(R.string.nutube_home_picked),
+            stringResource(R.string.nutube_home_picked_sub),
+            stringResource(R.string.nutube_sign_in),
             upFocusRequester = tabsFocus,
             onAction = onSignIn
         )
 
         state.isEmpty -> Message(
-            stringResource(R.string.onetube_nothing_here),
-            stringResource(R.string.onetube_nothing_here_sub),
-            stringResource(R.string.onetube_try_again),
+            stringResource(R.string.nutube_nothing_here),
+            stringResource(R.string.nutube_nothing_here_sub),
+            stringResource(R.string.nutube_try_again),
             upFocusRequester = tabsFocus
         ) {
             needsInitialFocus = true
@@ -555,9 +555,9 @@ private fun ChannelsSplit(
                 Text(
                     stringResource(
                         when {
-                            preview.failed -> R.string.onetube_load_failed
-                            preview.title.isNotEmpty() -> R.string.onetube_nothing_here
-                            else -> R.string.onetube_choose_channel
+                            preview.failed -> R.string.nutube_load_failed
+                            preview.title.isNotEmpty() -> R.string.nutube_nothing_here
+                            else -> R.string.nutube_choose_channel
                         }
                     ),
                     color = NuvioTheme.colors.TextTertiary,

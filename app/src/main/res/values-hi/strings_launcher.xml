@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">फिर कोशिश करें</string>
     <string name="setup_sync_later">बाद में करें</string>
     <string name="preflight_ready_body_paired">आपका फ़ोन सेटअप पूरा कर रहा है।</string>
-    <string name="launcher_settings_top_bar_order">"बार व्यवस्थित करें"</string>
+    <string name="launcher_settings_top_bar_order">"अपना जानकारी बार व्यवस्थित करें"</string>
     <string name="launcher_settings_top_bar_order_desc">"चुनें कि होम के ऊपर दाईं ओर क्या दिखे और किस क्रम में।"</string>
     <string name="launcher_settings_hidden_tiles">छिपी टाइलें</string>
     <string name="launcher_settings_hidden_tiles_desc">क्विक सेटिंग्स से छिपाई गई टाइलें। वहाँ टाइल पर OK दबाए रखकर उसे खिसकाएँ या छिपाएँ।</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"हमेशा दिखता है"</string>
     <string name="top_bar_editor_hidden">"%1$s (छिपा हुआ)"</string>
     <string name="top_bar_editor_notifications_note">"छिपाने पर आपकी सूचनाएँ क्विक सेटिंग्स में दिखती हैं।"</string>
+    <string name="top_bar_editor_inputs_note">"छिपाने पर आपके टीवी इनपुट क्विक सेटिंग्स में मिलते हैं।"</string>
     <string name="top_bar_editor_weather_note">"इसे छिपाने पर यह क्विक सेटिंग्स से भी हट जाता है।"</string>
     <string name="top_bar_editor_vpn_note">"बैज छिपा होने पर भी VPN चलता रहता है।"</string>
     <string name="top_bar_editor_separate">"प्रोफ़ाइल अलग करें"</string>

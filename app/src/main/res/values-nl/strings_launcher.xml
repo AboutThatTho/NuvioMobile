@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">Opnieuw proberen</string>
     <string name="setup_sync_later">Later doen</string>
     <string name="preflight_ready_body_paired">Je telefoon rondt de installatie af.</string>
-    <string name="launcher_settings_top_bar_order">"Balk indelen"</string>
+    <string name="launcher_settings_top_bar_order">"Je infobalk indelen"</string>
     <string name="launcher_settings_top_bar_order_desc">"Kies wat er rechtsboven op Home staat, en in welke volgorde."</string>
     <string name="launcher_settings_hidden_tiles">Verborgen tegels</string>
     <string name="launcher_settings_hidden_tiles_desc">Tegels die je via Snelle instellingen hebt verborgen. Houd daar OK op een tegel ingedrukt om te verplaatsen of verbergen.</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"Altijd zichtbaar"</string>
     <string name="top_bar_editor_hidden">"%1$s (verborgen)"</string>
     <string name="top_bar_editor_notifications_note">"Als dit verborgen is, staan je meldingen in Snelle instellingen."</string>
+    <string name="top_bar_editor_inputs_note">"Als dit verborgen is, staan je tv-ingangen in Snelle instellingen."</string>
     <string name="top_bar_editor_weather_note">"Als je dit verbergt, verdwijnt het ook uit Snelle instellingen."</string>
     <string name="top_bar_editor_vpn_note">"De VPN blijft werken als het pictogram verborgen is."</string>
     <string name="top_bar_editor_separate">"Profiel losmaken"</string>

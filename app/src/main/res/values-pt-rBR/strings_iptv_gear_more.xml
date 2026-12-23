@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_gp_record_until">Gravar até</string>
-    <string name="iptv_gp_onetube_connected">"Sua conta do nuTube está conectada"</string>
-    <string name="iptv_gp_onetube_get_code">"Receba um código para digitar em youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_connected">"Sua conta do nuTube está conectada"</string>
+    <string name="iptv_gp_nutube_get_code">"Receba um código para digitar em youtube.com/activate"</string>
     <string name="iptv_gp_sleep_hint">"Interrompe a reprodução após"</string>
     <string name="iptv_gp_audio_hint">"Vale para este canal"</string>
     <string name="iptv_gp_record_hint">"Segure Gravar para pular isto"</string>
@@ -16,5 +16,5 @@
     <string name="iptv_gp_your_group">"Seu grupo"</string>
     <string name="iptv_gp_group_not_found">"Grupo não encontrado"</string>
     <string name="iptv_gp_not_in_playlists">"Não está nas suas playlists agora"</string>
-    <string name="iptv_gp_onetube_go_to">"No celular ou computador, acesse %1$s e digite:"</string>
+    <string name="iptv_gp_nutube_go_to">"No celular ou computador, acesse %1$s e digite:"</string>
 </resources>

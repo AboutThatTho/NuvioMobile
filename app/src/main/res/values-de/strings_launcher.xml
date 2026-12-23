@@ -429,7 +429,7 @@
     <string name="setup_sync_retry">Erneut versuchen</string>
     <string name="setup_sync_later">Später erledigen</string>
     <string name="preflight_ready_body_paired">Dein Handy schließt die Einrichtung ab.</string>
-    <string name="launcher_settings_top_bar_order">"Leiste anordnen"</string>
+    <string name="launcher_settings_top_bar_order">"Infoleiste anordnen"</string>
     <string name="launcher_settings_top_bar_order_desc">"Wähle, was oben rechts auf der Startseite erscheint und in welcher Reihenfolge."</string>
     <string name="launcher_settings_hidden_tiles">Ausgeblendete Kacheln</string>
     <string name="launcher_settings_hidden_tiles_desc">Kacheln, die du in den Schnelleinstellungen ausgeblendet hast. Halte dort OK auf einer Kachel, um sie zu verschieben oder auszublenden.</string>
@@ -527,6 +527,7 @@
     <string name="top_bar_editor_always">"Immer sichtbar"</string>
     <string name="top_bar_editor_hidden">"%1$s (ausgeblendet)"</string>
     <string name="top_bar_editor_notifications_note">"Wenn ausgeblendet, stehen deine Benachrichtigungen in den Schnelleinstellungen."</string>
+    <string name="top_bar_editor_inputs_note">"Wenn ausgeblendet, findest du deine TV-Eingänge in den Schnelleinstellungen."</string>
     <string name="top_bar_editor_weather_note">"Wird es ausgeblendet, verschwindet es auch aus den Schnelleinstellungen."</string>
     <string name="top_bar_editor_vpn_note">"Das VPN läuft weiter, auch wenn sein Symbol ausgeblendet ist."</string>
     <string name="top_bar_editor_separate">"Profil trennen"</string>

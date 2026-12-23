@@ -432,7 +432,7 @@
     <string name="setup_sync_retry">Tentar novamente</string>
     <string name="setup_sync_later">Fazer depois</string>
     <string name="preflight_ready_body_paired">Seu celular está concluindo a configuração.</string>
-    <string name="launcher_settings_top_bar_order">"Organizar a barra"</string>
+    <string name="launcher_settings_top_bar_order">"Organizar sua barra de informações"</string>
     <string name="launcher_settings_top_bar_order_desc">"Escolha o que aparece no canto superior direito do Início e em que ordem."</string>
     <string name="launcher_settings_hidden_tiles">Blocos ocultos</string>
     <string name="launcher_settings_hidden_tiles_desc">Blocos que você ocultou das configurações rápidas. Segure OK num bloco para mover ou ocultar.</string>
@@ -530,6 +530,7 @@
     <string name="top_bar_editor_always">"Sempre visível"</string>
     <string name="top_bar_editor_hidden">"%1$s (oculto)"</string>
     <string name="top_bar_editor_notifications_note">"Quando está oculto, suas notificações aparecem nas configurações rápidas."</string>
+    <string name="top_bar_editor_inputs_note">"Quando está oculto, suas entradas da TV ficam nas configurações rápidas."</string>
     <string name="top_bar_editor_weather_note">"Ao ocultar, também sai das configurações rápidas."</string>
     <string name="top_bar_editor_vpn_note">"A VPN continua funcionando com o selo oculto."</string>
     <string name="top_bar_editor_separate">"Separar o perfil"</string>

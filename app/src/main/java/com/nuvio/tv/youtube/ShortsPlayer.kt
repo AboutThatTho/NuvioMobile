@@ -504,7 +504,7 @@ internal fun ShortsPlayer(
                 }
                 failure?.let {
                     LiveText(
-                        stringResource(R.string.onetube_play_failed) + " ($it)",
+                        stringResource(R.string.nutube_play_failed) + " ($it)",
                         size = 13.sp, color = Color.White, maxLines = 4,
                         modifier = Modifier.align(Alignment.Center).background(Color.Black.copy(alpha = 0.8f)).padding(14.dp)
                     )
@@ -547,7 +547,7 @@ internal fun ShortsPlayer(
                 val subscribed = about?.subscribed == true
                 ShortsButton(
                     icon = if (subscribed) null else Icons.Default.Add,
-                    label = stringResource(if (subscribed) R.string.onetube_subscribed else R.string.onetube_subscribe),
+                    label = stringResource(if (subscribed) R.string.nutube_subscribed else R.string.nutube_subscribe),
                     onPress = { press(ShortsSpot.SUBSCRIBE) }, focused = spot == ShortsSpot.SUBSCRIBE
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -561,7 +561,7 @@ internal fun ShortsPlayer(
                     )
                     ShortsButton(
                         icon = Icons.AutoMirrored.Filled.Comment,
-                        label = stringResource(R.string.onetube_comments),
+                        label = stringResource(R.string.nutube_comments),
                         onPress = { press(ShortsSpot.COMMENTS) }, focused = spot == ShortsSpot.COMMENTS,
                         iconOnly = true
                     )

@@ -426,7 +426,7 @@
     <string name="setup_sync_retry">再試行</string>
     <string name="setup_sync_later">後で</string>
     <string name="preflight_ready_body_paired">スマホで設定を完了しています。</string>
-    <string name="launcher_settings_top_bar_order">"バーを並べ替え"</string>
+    <string name="launcher_settings_top_bar_order">"情報バーを並べ替え"</string>
     <string name="launcher_settings_top_bar_order_desc">"ホーム右上に表示する項目とその順序を選びます。"</string>
     <string name="launcher_settings_hidden_tiles">非表示のタイル</string>
     <string name="launcher_settings_hidden_tiles_desc">クイック設定で非表示にしたタイルです。そこでタイルのOKを長押しすると移動や非表示ができます。</string>
@@ -524,6 +524,7 @@
     <string name="top_bar_editor_always">"常に表示"</string>
     <string name="top_bar_editor_hidden">"%1$s(非表示)"</string>
     <string name="top_bar_editor_notifications_note">"非表示にすると、通知はクイック設定に表示されます。"</string>
+    <string name="top_bar_editor_inputs_note">"非表示にすると、テレビ入力はクイック設定に表示されます。"</string>
     <string name="top_bar_editor_weather_note">"非表示にすると、クイック設定からも消えます。"</string>
     <string name="top_bar_editor_vpn_note">"バッジを非表示にしても、VPNは動作し続けます。"</string>
     <string name="top_bar_editor_separate">"プロフィールを分ける"</string>
