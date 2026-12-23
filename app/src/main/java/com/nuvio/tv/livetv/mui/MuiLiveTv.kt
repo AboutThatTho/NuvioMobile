@@ -31,7 +31,6 @@ import com.nuvio.tv.livetv.ui.sportsChannelByKey
 import com.nuvio.tv.livetv.ui.stopRecordingPlayback
 import com.nuvio.tv.livetv.ui.togglePlaylistCollapsed
 import com.nuvio.tv.livetv.ui.unlockGroup
-import androidx.compose.ui.focus.focusRequester
 
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -48,7 +47,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -56,7 +54,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ChildCare

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
@@ -380,4 +381,19 @@ internal fun SleepTimerDialog(onPick: (Int?) -> Unit, onDismiss: () -> Unit) {
         }
     }
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
+}
+
+/** The order backups are tried in, opened from the player (the same choices as in Settings). */
+@Composable
+internal fun BackupOrderFromPlayer(onDismiss: () -> Unit) {
+    val vm: LiveTvSettingsViewModel = hiltViewModel()
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val playlists by vm.playlists.collectAsStateWithLifecycle()
+    com.nuvio.tv.ui.screens.settings.BackupOrderDialog(
+        settings = settings, playlists = playlists,
+        addonNames = { vm.liveStreamAddonNames() },
+        groupNames = vm::groupNames,
+        onUpdate = vm::update,
+        onDismiss = onDismiss
+    )
 }

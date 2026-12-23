@@ -98,7 +98,6 @@ import com.nuvio.tv.livetv.player.playListSource
 import com.nuvio.tv.livetv.player.shiftEarliestWallMs
 import com.nuvio.tv.livetv.player.subtitleTracks
 import com.nuvio.tv.livetv.player.toggleCaptions
-import android.content.Context
 import androidx.compose.runtime.SideEffect
 import androidx.lifecycle.repeatOnLifecycle
 
@@ -2235,18 +2234,3 @@ fun LiveTvPlayerScreen(
 
 /** The Channel Row's Games list (only while the channel is showing a game). */
 private const val GAMES_ROW = "sports:games"
-
-/** The order backups are tried in, opened from the player (the same choices as in Settings). */
-@Composable
-private fun BackupOrderFromPlayer(onDismiss: () -> Unit) {
-    val vm: LiveTvSettingsViewModel = hiltViewModel()
-    val settings by vm.settings.collectAsStateWithLifecycle()
-    val playlists by vm.playlists.collectAsStateWithLifecycle()
-    com.nuvio.tv.ui.screens.settings.BackupOrderDialog(
-        settings = settings, playlists = playlists,
-        addonNames = { vm.liveStreamAddonNames() },
-        groupNames = vm::groupNames,
-        onUpdate = vm::update,
-        onDismiss = onDismiss
-    )
-}
