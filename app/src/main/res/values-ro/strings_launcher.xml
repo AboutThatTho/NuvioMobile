@@ -461,6 +461,8 @@
     <string name="theme_classic_desc">Panouri închise, opace, cu contur de focalizare colorat</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Panouri mate, translucide, cu reflexii fine</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Suprafețe pline în tonuri și forme pregnante în culoarea ta de accent</string>
     <string name="cameras_title">Camere</string>
     <string name="cameras_empty">Urmărește aici camerele de acasă, pe tot ecranul sau într-o fereastră mică peste ce vizionezi.</string>
     <string name="cameras_hold_hint">Ține apăsat OK pe o cameră pentru mai multe.</string>

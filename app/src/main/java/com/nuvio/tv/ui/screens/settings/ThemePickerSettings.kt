@@ -83,12 +83,14 @@ internal fun SkinPickerGroup(
 private fun AppSkin.localizedName(): String = when (this) {
     AppSkin.CLASSIC -> stringResource(R.string.theme_classic)
     AppSkin.GLASS -> stringResource(R.string.theme_glass)
+    AppSkin.MATERIAL -> stringResource(R.string.theme_material)
 }
 
 @Composable
 private fun AppSkin.localizedDescription(): String = when (this) {
     AppSkin.CLASSIC -> stringResource(R.string.theme_classic_desc)
     AppSkin.GLASS -> stringResource(R.string.theme_glass_desc)
+    AppSkin.MATERIAL -> stringResource(R.string.theme_material_desc)
 }
 
 /** One choice out of a few, as a card with its name, a line about it, and a tick on the one in use. */
@@ -126,8 +128,8 @@ internal fun SettingsOptionCard(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
                 shape = cardShape
             ) else Border.None,
-            focusedBorder = if (soft && !isSelected) Border.None else Border(
-                border = NuvioTheme.focusRing.border(if (soft) NuvioTheme.spacing.hairline else NuvioTheme.spacing.xxs),
+            focusedBorder = if (soft) settingsSoftRing(cardShape) else Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
                 shape = cardShape
             )
         ),
@@ -165,7 +167,7 @@ internal fun SettingsOptionCard(
                 text = description,
                 style = MaterialTheme.typography.bodySmall,
                 color = NuvioTheme.colors.TextTertiary,
-                maxLines = 2
+                maxLines = 3
             )
         }
     }

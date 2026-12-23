@@ -9,6 +9,8 @@ import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
 import com.nuvio.tv.LocalRootContentInset
+import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
@@ -153,6 +155,19 @@ fun NuvioNavHost(
     com.nuvio.tv.livetv.sports.SportsPinsHost(navController)
 }
 
+/**
+ * A page moved aside by [inset] for the older side menu. Where the theme floats the menu as a pill, the page's paint and
+ * artwork still run under it (Modifier.pageBackground, Modifier.underSideMenu).
+ */
+@Composable
+private fun PageBesideMenu(inset: Dp, content: @Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        com.nuvio.tv.ui.components.LocalPageUnderMenu provides if (NuvioTheme.skin.sideMenuPill) inset else 0.dp
+    ) {
+        Box(modifier = Modifier.padding(start = inset)) { content() }
+    }
+}
+
 // Root destinations carry the legacy sidebar inset themselves so the NavHost container
 // keeps a constant width while navigating between root and non-root routes.
 private fun NavGraphBuilder.rootComposable(
@@ -160,7 +175,7 @@ private fun NavGraphBuilder.rootComposable(
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        Box(modifier = Modifier.padding(start = LocalRootContentInset.current)) {
+        PageBesideMenu(LocalRootContentInset.current) {
             com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             content(backStackEntry)
         }
@@ -192,9 +207,7 @@ private fun NavGraphBuilder.forkPageComposable(
         } else false
         // Full screen must fill its first frame, without waiting for the sidebar inset animation.
         val inset = if (liveTvFullscreen) 0.dp else com.nuvio.tv.LocalForkPageInset.current
-        Box(modifier = Modifier.padding(start = inset)) {
-            content(backStackEntry)
-        }
+        PageBesideMenu(inset) { content(backStackEntry) }
     }
 }
 
@@ -936,9 +949,7 @@ private fun PlaybackNavHost(
 
         composable(Screen.Music.route) {
             // With the classic menu, Music moves aside for its rail, as the Live TV pages do.
-            Box(modifier = Modifier.padding(start = com.nuvio.tv.LocalForkPageInset.current)) {
-                com.nuvio.tv.mediaextras.MusicDestination()
-            }
+            PageBesideMenu(com.nuvio.tv.LocalForkPageInset.current) { com.nuvio.tv.mediaextras.MusicDestination() }
         }
 
         // Every app installed on the TV.

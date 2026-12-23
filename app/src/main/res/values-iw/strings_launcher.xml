@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">חלוניות כהות אטומות עם מסגרת מיקוד צבעונית</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">חלוניות חלביות שקופות למחצה עם הדגשות עדינות</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">משטחים אטומים בגוונים וצורות מודגשות בצבע ההדגשה שלך</string>
     <string name="cameras_title">מצלמות</string>
     <string name="cameras_empty">צפו כאן במצלמות הבית, במסך מלא או בחלון קטן מעל מה שאתם צופים בו.</string>
     <string name="cameras_hold_hint">לחיצה ארוכה על OK על מצלמה לאפשרויות נוספות.</string>

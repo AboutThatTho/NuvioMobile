@@ -461,6 +461,8 @@
     <string name="theme_classic_desc">Pannelli scuri pieni con contorno di selezione colorato</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Pannelli smerigliati e trasparenti con riflessi morbidi</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Superfici piene tonali e forme decise nel tuo colore principale</string>
     <string name="cameras_title">Telecamere</string>
     <string name="cameras_empty">Guarda qui le telecamere di casa, a schermo intero o in una piccola finestra sopra ciò che stai guardando.</string>
     <string name="cameras_hold_hint">Tieni premuto OK su una telecamera per altre opzioni.</string>

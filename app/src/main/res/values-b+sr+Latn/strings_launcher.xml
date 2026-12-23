@@ -461,6 +461,8 @@
     <string name="theme_classic_desc">Pune tamne ploče s obojenim okvirom fokusa</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matirane prozirne ploče s blagim odsjajima</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Pune tonske površine i izraženi oblici u tvojoj boji isticanja</string>
     <string name="cameras_title">Kamere</string>
     <string name="cameras_empty">Ovde gledaj kućne kamere, na celom ekranu ili u malom prozoru preko onoga što gledaš.</string>
     <string name="cameras_hold_hint">Drži OK na kameri za više.</string>

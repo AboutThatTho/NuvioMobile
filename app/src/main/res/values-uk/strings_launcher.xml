@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Суцільні темні панелі з кольоровою рамкою фокуса</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Матові напівпрозорі панелі з м\'якими відблисками</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Суцільні тональні поверхні та виразні форми у вашому акцентному кольорі</string>
     <string name="cameras_title">Камери</string>
     <string name="cameras_empty">Дивіться домашні камери тут: на весь екран або в маленькому вікні поверх того, що ви дивитеся.</string>
     <string name="cameras_hold_hint">Утримуйте OK на камері, щоб побачити більше.</string>

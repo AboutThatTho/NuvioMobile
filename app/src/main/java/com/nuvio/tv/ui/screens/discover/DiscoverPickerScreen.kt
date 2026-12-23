@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -75,7 +76,7 @@ fun DiscoverPickerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
             .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {

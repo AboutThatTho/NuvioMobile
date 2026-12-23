@@ -461,6 +461,8 @@
     <string name="theme_classic_desc">Painéis escuros sólidos com contorno de foco colorido</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Painéis foscos e translúcidos com brilhos suaves</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Superfícies sólidas em tons e formas marcantes na sua cor de destaque</string>
     <string name="cameras_title">Câmeras</string>
     <string name="cameras_empty">Veja aqui as câmeras da sua casa, em tela cheia ou numa janela pequena sobre o que estiver assistindo.</string>
     <string name="cameras_hold_hint">Segure OK numa câmera para mais opções.</string>

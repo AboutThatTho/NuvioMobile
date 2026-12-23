@@ -63,7 +63,7 @@ private class WindowCopy(val bitmap: Bitmap, val origin: IntOffset, val size: In
             val pixels = IntArray(w * h)
             bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
             blurArgb(pixels, w, h, radius = 4, passes = 3)
-            capBrightness(pixels)
+            enrich(pixels)
             bitmap.setPixels(pixels, 0, w, 0, 0, w, h)
             Frost(bitmap.asImageBitmap(), origin, size)
         }
@@ -89,19 +89,22 @@ private fun copyWindow(activity: Activity): WindowCopy? {
 }
 
 /** The brightest the frost gets (0 to 255), so a panel's light text stays readable over a white page. */
-private const val MAX_LUMA = 130
+private const val MAX_LUMA = 135
 
-/** Darkens what is brighter than [MAX_LUMA] down to it, keeping its colour. */
-private fun capBrightness(pixels: IntArray) {
+/** How much stronger colours get, in 256ths: blurring greys them, and glass lives off the colour behind it. */
+private const val COLOUR_BOOST = 435
+
+/** Strengthens the colours, then darkens what is brighter than [MAX_LUMA] down to it. */
+private fun enrich(pixels: IntArray) {
     for (i in pixels.indices) {
         val c = pixels[i]
-        val red = (c shr 16) and 0xFF
-        val green = (c shr 8) and 0xFF
-        val blue = c and 0xFF
-        val luma = (red * 54 + green * 183 + blue * 19) shr 8
-        if (luma <= MAX_LUMA) continue
-        pixels[i] = (c and 0xFF000000.toInt()) or
-            ((red * MAX_LUMA / luma) shl 16) or ((green * MAX_LUMA / luma) shl 8) or (blue * MAX_LUMA / luma)
+        val r = (c shr 16) and 0xFF
+        val g = (c shr 8) and 0xFF
+        val b = c and 0xFF
+        val luma = (r * 54 + g * 183 + b * 19) shr 8
+        val shown = luma.coerceAtMost(MAX_LUMA)
+        fun strong(v: Int) = ((luma + ((v - luma) * COLOUR_BOOST shr 8)) * shown / luma.coerceAtLeast(1)).coerceIn(0, 255)
+        pixels[i] = (c and 0xFF000000.toInt()) or (strong(r) shl 16) or (strong(g) shl 8) or strong(b)
     }
 }
 

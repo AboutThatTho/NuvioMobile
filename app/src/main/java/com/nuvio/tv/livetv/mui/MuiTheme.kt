@@ -67,7 +67,7 @@ internal fun MuiSyncColors() {
     val colors = MuiThemeColors(
         background = c.Background, card = c.BackgroundCard, raised = c.BackgroundElevated, focus = c.FocusBackground,
         line = c.Border, ring = c.FocusRing, text = c.TextPrimary, dim = c.TextSecondary, star = c.Rating,
-        buttonFocus = scheme.onSurface, onButtonFocus = scheme.inverseOnSurface, buttonRim = c.skin.controlRim ?: Color.Transparent
+        buttonFocus = c.skin.navFocus?.fill ?: scheme.onSurface, onButtonFocus = c.skin.navFocus?.content ?: scheme.inverseOnSurface, buttonRim = c.skin.controlRim ?: Color.Transparent
     )
     val page = if (skinned != null && c.Background != Color.Black) c.Page else null
     val accent = c.Secondary

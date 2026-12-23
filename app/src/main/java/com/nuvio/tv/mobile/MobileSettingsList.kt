@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
@@ -53,7 +54,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
     LazyColumn(
         Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Page)
+            .pageBackground()
             .statusBarsPadding(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 24.dp),
     ) {

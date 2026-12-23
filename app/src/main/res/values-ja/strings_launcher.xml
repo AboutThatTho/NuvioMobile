@@ -455,6 +455,8 @@
     <string name="theme_classic_desc">不透明な暗いパネルと色付きのフォーカス枠</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">淡いハイライトのあるすりガラス風の半透明パネル</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">アクセントカラーの濃淡による不透明な面と大胆な形</string>
     <string name="cameras_title">カメラ</string>
     <string name="cameras_empty">自宅のカメラをここで視聴できます。全画面でも、視聴中の映像に重ねた小さなウィンドウでも。</string>
     <string name="cameras_hold_hint">カメラでOKを長押しするとその他の操作。</string>

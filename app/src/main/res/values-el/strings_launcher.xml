@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Συμπαγή σκούρα πλαίσια με έγχρωμο περίγραμμα εστίασης</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Παγωμένα, ημιδιαφανή πλαίσια με απαλές ανταύγειες</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Συμπαγείς τονικές επιφάνειες και έντονα σχήματα στο χρώμα έμφασής σας</string>
     <string name="cameras_title">Κάμερες</string>
     <string name="cameras_empty">Δείτε εδώ τις κάμερες του σπιτιού, σε πλήρη οθόνη ή σε μικρό παράθυρο πάνω από ό,τι βλέπετε.</string>
     <string name="cameras_hold_hint">Κρατήστε το OK σε μια κάμερα για περισσότερα.</string>

@@ -455,6 +455,8 @@
     <string name="theme_classic_desc">實心深色面板搭配彩色焦點框</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">霧面半透明面板搭配柔和亮部</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">採用強調色的實心色調表面與醒目形狀</string>
     <string name="cameras_title">攝影機</string>
     <string name="cameras_empty">在這裡觀看家中攝影機，可全螢幕觀看，或以小視窗疊在正在觀看的內容上。</string>
     <string name="cameras_hold_hint">在攝影機上長按 OK 查看更多。</string>

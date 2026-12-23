@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Pełne ciemne panele z kolorową ramką fokusu</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matowe, przezroczyste panele z delikatnymi refleksami</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Pełne tonalne powierzchnie i wyraziste kształty w Twoim kolorze akcentu</string>
     <string name="cameras_title">Kamery</string>
     <string name="cameras_empty">Oglądaj tu domowe kamery na pełnym ekranie lub w małym oknie nad tym, co oglądasz.</string>
     <string name="cameras_hold_hint">Przytrzymaj OK na kamerze, aby zobaczyć więcej.</string>

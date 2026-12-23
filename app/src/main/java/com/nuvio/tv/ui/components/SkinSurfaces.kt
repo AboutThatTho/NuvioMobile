@@ -7,6 +7,12 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.layout
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,7 +75,7 @@ fun Modifier.skinPanel(
             SkinPanelKind.IN_PAGE -> panel.fillInPage
             else -> panel.fill
         }
-        return this.clip(shape).background(still, shape).border(borderWidth, panel.rim, shape)
+        return this.clip(shape).background(still, shape).then(panel.sheen?.let { Modifier.background(it, shape) } ?: Modifier).border(borderWidth, panel.rim, shape)
     }
 
     val frost by rememberFrost(enabled = panel.frost && !PerformanceMode.active.value)
@@ -90,6 +96,7 @@ fun Modifier.skinPanel(
                 }
                 drawRect(panel.fillOverFrost, alpha = shown)
             }
+            panel.sheen?.let { drawRect(it) }
         }
         .border(borderWidth, panel.rim, shape)
 }
@@ -111,16 +118,18 @@ fun skinControlBorder(shape: Shape, classic: Border = Border.None): Border =
 /** Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic]. */
 @Composable
 fun skinFocusFill(classic: Color): Color =
-    if (NuvioTheme.skin.controlFocusRim != null) NuvioTheme.colors.FocusBackground else classic
+    if (NuvioTheme.skin.controlFocusRing != null) NuvioTheme.colors.FocusBackground else classic
 
 /**
- * Edge of a highlighted button, row or tile: the theme's light rim, or the accent ring. Artwork keeps the ring, and
- * so does a control that is [filled] with a solid colour: its fill doesn't show that it is highlighted.
+ * Edge of a highlighted button, row or tile: the theme's bright ring, or the accent ring. On a control that is [filled]
+ * with the accent the theme's ring is white, as an accent ring wouldn't show. Artwork keeps the accent ring.
  */
 @Composable
-fun skinControlRing(width: Dp, alpha: Float = 1f, filled: Boolean = false): BorderStroke =
-    NuvioTheme.skin.controlFocusRim?.takeUnless { filled }?.let { BorderStroke(NuvioTheme.spacing.hairline, it.copy(alpha = it.alpha * alpha)) }
-        ?: NuvioTheme.focusRing.border(width, alpha)
+fun skinControlRing(width: Dp, alpha: Float = 1f, filled: Boolean = false): BorderStroke {
+    val ring = NuvioTheme.skin.controlFocusRing ?: return NuvioTheme.focusRing.border(width, alpha)
+    // Never a hairline: it has to be seen from the sofa.
+    return BorderStroke(width.coerceAtLeast(NuvioTheme.spacing.xxs), (if (filled) NuvioTheme.colors.TextPrimary else ring).copy(alpha = alpha))
+}
 
 /** Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic]. */
 @Composable
@@ -140,3 +149,31 @@ private fun skinNavEntry(focused: Boolean, selected: Boolean) = when {
 }
 
 private const val FROST_FADE_MS = 220
+
+/** How far the side menu's pill floats over the start of this page: pages paint under it (docs/THEMES.md). */
+val LocalPageUnderMenu = compositionLocalOf { 0.dp }
+
+/** A page's artwork, widened to run under the side menu's floating pill. Changes nothing where the menu has its own bar. */
+@Composable
+fun Modifier.underSideMenu(): Modifier {
+    val under = LocalPageUnderMenu.current
+    if (under == 0.dp) return this
+    return layout { measurable, constraints ->
+        val extra = under.roundToPx()
+        val placeable = measurable.measure(constraints.copy(minWidth = constraints.minWidth + extra, maxWidth = constraints.maxWidth + extra))
+        layout((placeable.width - extra).coerceAtLeast(0), placeable.height) { placeable.placeRelative(-extra, 0) }
+    }
+}
+
+/** What a whole page is painted with, also under the side menu's floating pill. */
+@Composable
+fun Modifier.pageBackground(brush: Brush = NuvioTheme.colors.Page): Modifier {
+    val under = LocalPageUnderMenu.current
+    if (under == 0.dp) return background(brush)
+    return drawBehind {
+        val extra = under.toPx()
+        translate(left = if (layoutDirection == LayoutDirection.Ltr) -extra else 0f) {
+            drawRect(brush, size = Size(size.width + extra, size.height))
+        }
+    }
+}

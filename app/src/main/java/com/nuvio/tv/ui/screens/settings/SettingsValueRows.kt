@@ -320,7 +320,7 @@ private fun SliderStepButton(
             focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Inset
         ),
         border = if (flat) {
-            CardDefaults.border(border = Border.None, focusedBorder = Border.None)
+            CardDefaults.border(border = Border.None, focusedBorder = settingsSoftRing(CircleShape))
         } else {
             CardDefaults.border(
                 focusedBorder = Border(

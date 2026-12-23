@@ -455,6 +455,8 @@
     <string name="theme_classic_desc">Panel gelap solid dengan bingkai fokus berwarna</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Panel buram tembus pandang dengan kilau lembut</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Permukaan solid bernada dan bentuk tegas dalam warna aksen Anda</string>
     <string name="cameras_title">Kamera</string>
     <string name="cameras_empty">Tonton kamera rumah di sini, layar penuh atau dalam jendela kecil di atas tontonan Anda.</string>
     <string name="cameras_hold_hint">Tahan OK pada kamera untuk opsi lain.</string>

@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Tömör sötét panelek színes fókuszkerettel</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matt, áttetsző panelek lágy csillanásokkal</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Tömör, tónusos felületek és markáns formák a kiemelő színedben</string>
     <string name="cameras_title">Kamerák</string>
     <string name="cameras_empty">Nézd itt az otthoni kamerákat teljes képernyőn, vagy kis ablakban a nézett műsor fölött.</string>
     <string name="cameras_hold_hint">További lehetőségekért tartsd nyomva az OK-t egy kamerán.</string>

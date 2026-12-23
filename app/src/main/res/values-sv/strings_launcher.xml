@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Täta mörka paneler med färgad fokusram</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Frostade, genomskinliga paneler med mjuka högdagrar</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Täta ytor i toner och tydliga former i din accentfärg</string>
     <string name="cameras_title">Kameror</string>
     <string name="cameras_empty">Titta på hemmets kameror här, i helskärm eller i ett litet fönster över det du tittar på.</string>
     <string name="cameras_hold_hint">Håll in OK på en kamera för mer.</string>

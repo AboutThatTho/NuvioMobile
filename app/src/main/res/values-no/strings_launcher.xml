@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Solide mørke paneler med farget fokusramme</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matte, gjennomsiktige paneler med myke høylys</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Solide flater i toner og tydelige former i aksentfargen din</string>
     <string name="cameras_title">Kameraer</string>
     <string name="cameras_empty">Se husets kameraer her, i fullskjerm eller i et lite vindu over det du ser på.</string>
     <string name="cameras_hold_hint">Hold OK på et kamera for mer.</string>

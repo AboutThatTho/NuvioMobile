@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Deckende dunkle Flächen mit farbigem Fokusrahmen</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Milchglas-Flächen mit sanften Lichtkanten</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Deckende Flächen in Farbtönen und kräftige Formen in deiner Akzentfarbe</string>
     <string name="cameras_title">Kameras</string>
     <string name="cameras_empty">Sieh dir hier deine Kameras zu Hause an, im Vollbild oder in einem kleinen Fenster über allem, was du gerade schaust.</string>
     <string name="cameras_hold_hint">OK auf einer Kamera halten für mehr.</string>

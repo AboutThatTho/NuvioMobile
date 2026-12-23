@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">வண்ண ஃபோகஸ் விளிம்புடன் அடர் திடப் பலகைகள்</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">மென்மையான ஒளிர்வுடன் மங்கலான ஒளிபுகும் பலகைகள்</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">உங்கள் முக்கிய வண்ணத்தில் திடமான பரப்புகளும் தெளிவான வடிவங்களும்</string>
     <string name="cameras_title">கேமராக்கள்</string>
     <string name="cameras_empty">வீட்டுக் கேமராக்களை இங்கே முழுத்திரையிலோ, பார்ப்பதன் மேல் சிறு சாளரத்திலோ பாருங்கள்.</string>
     <string name="cameras_hold_hint">மேலும் விருப்பங்களுக்கு கேமராவில் OK அழுத்திப் பிடிக்கவும்.</string>

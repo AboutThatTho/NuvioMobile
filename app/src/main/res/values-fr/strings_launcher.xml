@@ -461,6 +461,8 @@
     <string name="theme_classic_desc">Panneaux sombres opaques avec contour de sélection coloré</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Panneaux givrés translucides aux reflets doux</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Surfaces pleines en nuances et formes marquées dans votre couleur d\'accent</string>
     <string name="cameras_title">Caméras</string>
     <string name="cameras_empty">Regardez ici les caméras de votre maison, en plein écran ou dans une petite fenêtre par-dessus ce que vous regardez.</string>
     <string name="cameras_hold_hint">Maintenez OK sur une caméra pour plus d\'options.</string>

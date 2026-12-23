@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -214,7 +215,7 @@ fun SettingsScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(NuvioTheme.colors.Page)
+                .pageBackground()
         )
         return
     }
@@ -578,7 +579,7 @@ fun SettingsScreen(
         modifier = Modifier
             .fillMaxSize()
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) { launchHold = null; keyPresses[0]++ }; false }
-            .background(NuvioTheme.colors.Page)
+            .pageBackground()
             .padding(
                 start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
                 end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp),

@@ -549,12 +549,14 @@ private fun LegacySidebarButton(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val itemShape = NuvioTheme.shapes.navItem
+    // On the floating pill the page you are on stays marked while the menu is closed.
+    val pill = NuvioTheme.skin.sideMenuPill
     val backgroundColor by animateColorAsState(
         targetValue = skinNavFill(isFocused, when {
             isFocused -> NuvioTheme.colors.FocusBackground
             expanded && selected -> NuvioTheme.colors.Secondary
             else -> Color.Transparent
-        }, selected = expanded && selected),
+        }, selected = selected && (expanded || pill)),
         label = "legacySidebarItemBackground"
     )
     val contentColor by animateColorAsState(
@@ -570,12 +572,13 @@ private fun LegacySidebarButton(
             isFocused -> NuvioTheme.colors.TextPrimary
             expanded && selected -> NuvioTheme.colors.OnSecondary
             selected -> NuvioTheme.colors.Secondary
+            NuvioTheme.skin.navIcon != null -> NuvioTheme.skin.navIcon ?: NuvioTheme.colors.TextSecondary
             !expanded -> NuvioTheme.colors.TextTertiary
             else -> NuvioTheme.colors.TextSecondary
-        }, selected = expanded && selected),
+        }, selected = selected && (expanded || pill)),
         label = "legacySidebarItemIconTint"
     )
-    val selectedCollapsedIconBrush = if (selected && !expanded) {
+    val selectedCollapsedIconBrush = if (selected && !expanded && !pill) {
         NuvioTheme.palette.accentBrush()
     } else {
         null

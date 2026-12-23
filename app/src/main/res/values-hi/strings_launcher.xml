@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">रंगीन फ़ोकस किनारे वाले ठोस गहरे पैनल</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">हल्की चमक वाले धुंधले पारदर्शी पैनल</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">आपके एक्सेंट रंग में ठोस टोनल सतहें और उभरे आकार</string>
     <string name="cameras_title">कैमरे</string>
     <string name="cameras_empty">घर के कैमरे यहाँ पूरी स्क्रीन पर या चल रहे कार्यक्रम के ऊपर छोटी विंडो में देखें।</string>
     <string name="cameras_hold_hint">और विकल्पों के लिए कैमरे पर OK दबाए रखें।</string>

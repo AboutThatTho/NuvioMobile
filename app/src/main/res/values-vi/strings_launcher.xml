@@ -455,6 +455,8 @@
     <string name="theme_classic_desc">Bảng tối đặc với viền chọn có màu</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Bảng mờ trong suốt với điểm sáng nhẹ</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Bề mặt đặc theo tông màu và hình khối đậm nét theo màu nhấn của bạn</string>
     <string name="cameras_title">Camera</string>
     <string name="cameras_empty">Xem camera trong nhà tại đây, toàn màn hình hoặc trong cửa sổ nhỏ trên nội dung đang xem.</string>
     <string name="cameras_hold_hint">Giữ OK trên camera để xem thêm.</string>

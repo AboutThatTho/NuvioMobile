@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.compose.foundation.background
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -21,7 +21,6 @@ import com.nuvio.tv.core.profile.SettingsUnlock
 import com.nuvio.tv.ui.screens.profile.AdminPinPurpose
 import com.nuvio.tv.ui.screens.profile.ProfilePinOverlay
 import com.nuvio.tv.ui.screens.profile.ProfilePinOverlayState
-import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * Settings on a profile the primary profile has locked (Lock Settings in that profile's options on
@@ -52,7 +51,7 @@ fun SettingsLockGate(onCancel: () -> Unit, content: @Composable () -> Unit) {
         !loaded -> Box(Modifier.fillMaxSize())
         !locked || unlocked -> content()
         else -> {
-            Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page))
+            Box(Modifier.fillMaxSize().pageBackground())
             Dialog(
                 onDismissRequest = onCancel,
                 properties = DialogProperties(usePlatformDefaultWidth = false)

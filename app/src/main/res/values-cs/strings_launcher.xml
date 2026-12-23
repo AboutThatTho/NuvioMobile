@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Plné tmavé panely s barevným zvýrazněním výběru</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matné průsvitné panely s jemnými odlesky</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Plné tónované plochy a výrazné tvary ve vaší barvě zvýraznění</string>
     <string name="cameras_title">Kamery</string>
     <string name="cameras_empty">Sledujte tu kamery ve svém domě na celé obrazovce nebo v malém okně přes to, co právě sledujete.</string>
     <string name="cameras_hold_hint">Podržením OK na kameře zobrazíte další možnosti.</string>

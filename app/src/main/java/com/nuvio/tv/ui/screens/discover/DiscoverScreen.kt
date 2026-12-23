@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -235,7 +236,7 @@ fun DiscoverScreen(
         Box(
             Modifier
                 .fillMaxSize()
-                .background(NuvioTheme.colors.Background)
+                .pageBackground()
                 .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall())
         ) {
             DiscoverThumbsPage(
@@ -250,7 +251,7 @@ fun DiscoverScreen(
         ratings.setRating(DiscoverTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie", pick.name, pick.poster), chosen)
     fun openPick(pick: DiscoverPick) = onOpenTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie")
     val onTaste = !mixesOpen && !countryOpen && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null
-    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) page@{
+    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) page@{
         val compact = maxHeight < COMPACT_PAGE
         val tallest = maxHeight * .31f
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
@@ -258,10 +259,10 @@ fun DiscoverScreen(
             picture = if (onTaste) taste?.summary?.backdrops?.firstOrNull() else state.hero?.pick?.backdrop,
             wide = onTaste
         )
-        if (mixesOpen) Box(Modifier.matchParentSize().background(NuvioTheme.colors.Background)) {
+        if (mixesOpen) Box(Modifier.matchParentSize().pageBackground()) {
             DiscoverBackdrop(settledMixArt(readyState?.focusedTile?.art))
         }
-        if (countryOpen) Box(Modifier.matchParentSize().background(NuvioTheme.colors.Background)) {
+        if (countryOpen) Box(Modifier.matchParentSize().pageBackground()) {
             DiscoverBackdrop(settledMixArt(countryState.focusedTitle?.pick?.let { it.backdrop ?: it.poster }))
         }
         BoxWithConstraints(
@@ -503,7 +504,7 @@ fun DiscoverScreen(
     )
 
     state.pinFor?.let { profile ->
-        Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+        Box(Modifier.fillMaxSize().pageBackground()) {
             com.nuvio.tv.ui.screens.profile.ProfilePinOverlay(
                 state = com.nuvio.tv.ui.screens.profile.ProfilePinOverlayState.Unlock(profile),
                 isWorking = state.pinChecking,

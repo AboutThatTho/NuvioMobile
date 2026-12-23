@@ -470,6 +470,8 @@
     <string name="theme_classic_desc">لوحات داكنة صلبة مع إطار تركيز ملوّن</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">لوحات شفافة مصنفرة بلمعات ناعمة</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">أسطح صلبة متدرجة وأشكال بارزة بلون التمييز لديك</string>
     <string name="cameras_title">الكاميرات</string>
     <string name="cameras_empty">شاهد كاميرات منزلك هنا بملء الشاشة أو في نافذة صغيرة فوق أي شيء تشاهده.</string>
     <string name="cameras_hold_hint">اضغط مطولًا على OK فوق الكاميرا لمزيد من الخيارات.</string>

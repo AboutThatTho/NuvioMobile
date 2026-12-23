@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Dichte donkere panelen met een gekleurde focusrand</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matte, doorzichtige panelen met zachte accenten</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Dichte vlakken in tinten en krachtige vormen in je accentkleur</string>
     <string name="cameras_title">Camera\'s</string>
     <string name="cameras_empty">Bekijk hier de camera\'s van je huis, op volledig scherm of in een klein venster over wat je kijkt.</string>
     <string name="cameras_hold_hint">Houd OK op een camera ingedrukt voor meer.</string>

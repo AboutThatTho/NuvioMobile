@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -146,10 +149,15 @@ internal fun isFlatSettingsStyle(): Boolean = NuvioTheme.settingsUiStyle != Sett
 internal fun settingsFocusFillColor(): Color =
     if (NuvioTheme.skin.softRows) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.TextPrimary.copy(alpha = 0.1f)
 
-/** Rows light up in a fill with no ring: the flat settings styles, and themes that draw every row so. */
+/** Rows light up in a fill: the flat settings styles, and themes that draw every row so. */
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
 internal fun settingsRowsAreSoft(): Boolean = isFlatSettingsStyle() || NuvioTheme.skin.softRows
+
+/** The ring on a highlighted row that also lights up: the theme's, or none in the flat settings styles of Classic. */
+@Composable
+internal fun settingsSoftRing(shape: androidx.compose.ui.graphics.Shape, alpha: Float = 1f): Border =
+    if (NuvioTheme.skin.softRows) Border(skinControlRing(NuvioTheme.spacing.xxs, alpha), shape = shape) else Border.None
 
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
@@ -194,8 +202,10 @@ internal fun settingsRowColors(): CardColors = if (settingsRowsAreSoft()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (settingsRowsAreSoft() || com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
+): CardBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
+} else if (settingsRowsAreSoft()) {
+    CardDefaults.border(border = Border.None, focusedBorder = settingsSoftRing(shape, contentAlpha))
 } else {
     CardDefaults.border(
         focusedBorder = Border(
@@ -389,7 +399,7 @@ internal fun SettingsRailButton(
     // The highlight fades from one item to the next, as in the side menu, rather than jumping.
     val containerColor by animateColorAsState(
         targetValue = when {
-            isFocused -> if (soft) settingsFocusFillColor() else NuvioTheme.colors.BackgroundCard
+            isFocused -> if (soft) skinNavFill(true, settingsFocusFillColor()) else NuvioTheme.colors.BackgroundCard
             zen -> Color.Transparent
             showSelected -> NuvioTheme.colors.BackgroundCard
             soft -> Color.Transparent
@@ -398,7 +408,11 @@ internal fun SettingsRailButton(
         label = "settingsRailContainer" // theme-check: ok
     )
     val contentColor by animateColorAsState(
-        targetValue = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+        targetValue = when {
+            isFocused && soft -> skinNavContent(true, NuvioTheme.colors.TextPrimary)
+            isSelected || isFocused -> NuvioTheme.colors.TextPrimary
+            else -> NuvioTheme.colors.TextSecondary
+        },
         label = "settingsRailContent" // theme-check: ok
     )
     val focusBorderAlpha by animateFloatAsState(if (isFocused && !soft) 1f else 0f, label = "settingsRailFocusBorder") // theme-check: ok
@@ -1313,10 +1327,10 @@ internal fun SettingsChoiceChip(
                     border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.6f)),
                     shape = RoundedCornerShape(SettingsPillRadius)
                 ) else Border.None,
-                focusedBorder = if (selected) Border(
+                focusedBorder = if (selected && !NuvioTheme.skin.softRows) Border(
                     border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.6f)),
                     shape = RoundedCornerShape(SettingsPillRadius)
-                ) else Border.None
+                ) else settingsSoftRing(RoundedCornerShape(SettingsPillRadius))
             )
         } else {
             CardDefaults.border(

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.pageBackground
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -171,7 +172,7 @@ fun DiscoverQuickStartScreen(onDone: () -> Unit, viewModel: DiscoverQuickStartVi
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
             .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
@@ -269,7 +270,7 @@ fun DiscoverWordsScreen(viewModel: DiscoverWordsViewModel = hiltViewModel()) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
             .mobilePageScroll()
             .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)

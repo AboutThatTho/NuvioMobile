@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Polne temne plošče z barvnim okvirjem fokusa</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Motne prosojne plošče z nežnimi odsevi</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Polne tonske površine in izrazite oblike v vaši poudarni barvi</string>
     <string name="cameras_title">Kamere</string>
     <string name="cameras_empty">Tu glejte domače kamere na celem zaslonu ali v majhnem oknu nad tistim, kar gledate.</string>
     <string name="cameras_hold_hint">Za več pridržite OK na kameri.</string>

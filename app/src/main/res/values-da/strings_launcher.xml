@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Massive mørke paneler med farvet fokusramme</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matte, gennemsigtige paneler med bløde højlys</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Massive flader i toner og tydelige former i din accentfarve</string>
     <string name="cameras_title">Kameraer</string>
     <string name="cameras_empty">Se dit hjems kameraer her, i fuld skærm eller i et lille vindue over det, du ser.</string>
     <string name="cameras_hold_hint">Hold OK på et kamera for mere.</string>

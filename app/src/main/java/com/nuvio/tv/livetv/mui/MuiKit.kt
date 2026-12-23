@@ -2,6 +2,11 @@
 
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.graphics.SolidColor
+import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.ui.components.LocalPageUnderMenu
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
 import androidx.compose.foundation.horizontalScroll
@@ -284,12 +289,15 @@ internal fun MuiTopClock(modifier: Modifier = Modifier) {
  */
 @Composable
 internal fun Modifier.muiScreenBackground(): Modifier {
-    if (!Mui.backdropOn) return Mui.page?.let { this.background(it) } ?: this.background(Mui.Bg)
+    if (!Mui.backdropOn) return pageBackground(Mui.page ?: SolidColor(Mui.Bg))
     val t = Mui.tint ?: return this.background(Color.Black)
     // One modifier per colour, kept across redraws (the gradients are built once per size, not on every change).
-    val painter = remember(t) {
+    val under = LocalPageUnderMenu.current // Glass, Material: it runs on under the side menu
+    val painter = remember(t, under) {
         Modifier.drawWithCache {
-            val big = maxOf(size.width, size.height)
+            val area = Size(size.width + under.toPx(), size.height)
+            val left = if (layoutDirection == LayoutDirection.Ltr) -under.toPx() else 0f
+            val big = maxOf(area.width, area.height)
             val base = lerp(t, Color.Black, 0.95f)
             val topLeft = Brush.radialGradient(
                 listOf(t.copy(alpha = 0.30f), t.copy(alpha = 0.12f), Color.Transparent),
@@ -297,12 +305,14 @@ internal fun Modifier.muiScreenBackground(): Modifier {
             )
             val bottomRight = Brush.radialGradient(
                 listOf(t.copy(alpha = 0.24f), t.copy(alpha = 0.09f), Color.Transparent),
-                center = Offset(size.width, size.height), radius = (big * 0.56f).coerceAtLeast(1f),
+                center = Offset(area.width, area.height), radius = (big * 0.56f).coerceAtLeast(1f),
             )
             onDrawBehind {
-                drawRect(base)
-                drawRect(topLeft)
-                drawRect(bottomRight)
+                translate(left = left) {
+                    drawRect(base, size = area)
+                    drawRect(topLeft, size = area)
+                    drawRect(bottomRight, size = area)
+                }
             }
         }
     }

@@ -21,6 +21,31 @@ val InterFamily = variableFontFamily(R.font.inter_variable)
 val OpenSansFamily = variableFontFamily(R.font.opensans_variable)
 
 /**
+ * Headings of the Material theme: Roboto Flex, wide and heavy as in Material 3 Expressive. Latin letters only (131 KB);
+ * other scripts fall back to the system's font. OFL 1.1, from m3-home.
+ */
+@OptIn(ExperimentalTextApi::class)
+internal val RobotoFlexFamily = FontFamily(
+    // The weight a heading asks for, and how heavy and wide it is drawn.
+    listOf(FontWeight.Medium to 700, FontWeight.SemiBold to 800, FontWeight.Bold to 900).map { (asked, drawn) ->
+        Font(
+            R.font.roboto_flex_m3, asked,
+            variationSettings = FontVariation.Settings(FontVariation.weight(drawn), FontVariation.width(if (drawn == 700) 112f else 130f))
+        )
+    }
+)
+
+/** These styles with [family] on the large titles and headings; running text keeps its own. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+internal fun Typography.withHeadings(family: FontFamily): Typography = copy(
+    displayLarge = displayLarge.copy(fontFamily = family),
+    displayMedium = displayMedium.copy(fontFamily = family),
+    headlineLarge = headlineLarge.copy(fontFamily = family),
+    headlineMedium = headlineMedium.copy(fontFamily = family),
+    titleLarge = titleLarge.copy(fontFamily = family)
+)
+
+/**
  * Fork: one variable font file at each weight Nuvio uses. Each weight is set on the font's weight axis: declared
  * by weight alone, every weight drew as the file's default (regular), so no text in the app was ever bold.
  */

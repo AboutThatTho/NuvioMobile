@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -230,7 +231,7 @@ fun DiscoverMixOwnScreen(
     val recipe = state.recipe
     val picks = state.preview?.picks.orEmpty().take(DISCOVER_READY_SHOWS)
     val name = ownMixName(recipe)
-    BoxWithConstraints(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+    BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) {
         DiscoverBackdrop(picks.firstNotNullOfOrNull { it.backdrop }, wide = true)
         Column(
             modifier = Modifier

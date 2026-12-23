@@ -458,6 +458,8 @@
     <string name="theme_classic_desc">Panele të errëta të plota me buzë fokusi me ngjyrë</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Panele të mjegullta gjysmë të tejdukshme me shkëlqime të buta</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Sipërfaqe të plota me tone dhe forma të theksuara në ngjyrën tënde të theksit</string>
     <string name="cameras_title">Kamerat</string>
     <string name="cameras_empty">Shiko kamerat e shtëpisë këtu, në ekran të plotë ose në një dritare të vogël mbi atë që po shikon.</string>
     <string name="cameras_hold_hint">Mbaj OK te një kamerë për më shumë.</string>

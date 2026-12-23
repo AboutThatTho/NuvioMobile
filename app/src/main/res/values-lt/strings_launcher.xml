@@ -464,6 +464,8 @@
     <string name="theme_classic_desc">Vientisi tamsūs skydeliai su spalvotu fokusavimo rėmeliu</string>
     <string name="theme_glass">Glass</string>
     <string name="theme_glass_desc">Matiniai permatomi skydeliai su švelniais atspindžiais</string>
+    <string name="theme_material">Material</string>
+    <string name="theme_material_desc">Vientisi toniniai paviršiai ir ryškios formos jūsų akcento spalva</string>
     <string name="cameras_title">Kameros</string>
     <string name="cameras_empty">Žiūrėkite namų kameras čia per visą ekraną arba mažame lange virš to, ką žiūrite.</string>
     <string name="cameras_hold_hint">Daugiau parinkčių – laikykite OK ant kameros.</string>
