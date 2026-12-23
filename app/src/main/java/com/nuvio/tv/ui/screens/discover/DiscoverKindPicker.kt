@@ -7,6 +7,7 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -96,7 +97,7 @@ internal fun DiscoverKindPicker(
             enter = fadeIn(tween(OPEN_MS)) + expandHorizontally(tween(OPEN_MS)),
             exit = fadeOut(tween(OPEN_MS / 2)) + shrinkHorizontally(tween(OPEN_MS))
         ) {
-            Row {
+            Row(Modifier.padding(end = NuvioTheme.spacing.sm), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 others.forEachIndexed { index, kind ->
                     DiscoverWord(
                         label = stringResource(kind?.labelRes ?: R.string.discover_regional),

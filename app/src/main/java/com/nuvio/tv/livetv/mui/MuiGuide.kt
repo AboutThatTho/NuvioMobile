@@ -1115,7 +1115,7 @@ internal fun MuiGuide(
                             ) { label() } else label()
                         }
                         GuideEdgeScroll(slotPx = ppmPx * 30f) {
-                        Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll)) {
+                        Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll)) { // clip-check: ok: the guide's grid, its cells don't grow
                             Box(Modifier.width(totalW).fillMaxHeight()) {
                                 // The render margin moves every half hour. Reuse the page's
                                 // listings and gap order until the data or the page changes.

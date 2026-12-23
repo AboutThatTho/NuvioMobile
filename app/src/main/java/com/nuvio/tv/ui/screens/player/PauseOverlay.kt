@@ -7,6 +7,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,10 +16,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
+import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -148,6 +153,7 @@ private fun PauseOverlayClock(modifier: Modifier = Modifier) {
     )
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun PauseMetadataView(
     title: String,
@@ -268,14 +274,18 @@ private fun PauseMetadataView(
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    content = {
-                        items(mergePauseCast(cast).take(8)) { member ->
-                            CastChip(member = member, onClick = { onCastSelected(member) })
+                // Scrolls each name well inside the row: brought only to its edge, it would lose its lift there.
+                CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        content = {
+                            items(mergePauseCast(cast).take(8)) { member ->
+                                CastChip(member = member, onClick = { onCastSelected(member) })
+                            }
                         }
-                    }
-                )
+                    )
+                }
             }
         }
     }

@@ -280,6 +280,7 @@ private fun DiscoverShapingTabs(
     ) {
         heading()
         // Long names scroll here before they run off the page.
+        // clip-check: ok: its tabs keep their size when highlighted (lift = false)
         Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = gap) { tabs() }
     }
 }

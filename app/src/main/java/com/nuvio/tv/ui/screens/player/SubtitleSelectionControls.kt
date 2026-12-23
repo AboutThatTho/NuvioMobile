@@ -274,6 +274,7 @@ internal fun ColorChipRow(
     onFocused: ((String) -> Unit)? = null,
     onColorSelected: (Int) -> Unit
 ) {
+    // clip-check: ok: its swatches keep their size when highlighted
     LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         items(colors) { color ->
             val focusKey = "$focusKeyPrefix:${color.toArgb()}"

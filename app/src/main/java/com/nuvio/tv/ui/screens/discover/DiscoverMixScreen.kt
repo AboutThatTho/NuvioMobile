@@ -174,7 +174,7 @@ fun DiscoverMixScreen(
                 )
         ) {
             val switches: @Composable () -> Unit = {
-                if (current != null) {
+                if (current != null) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                     DiscoverWord(stringResource(R.string.discover_mixes_unwatched_only), { viewModel.setUnwatchedOnly(!current.unwatchedOnly) }, focus("unwatched"), on = current.unwatchedOnly)
                     DiscoverWord(stringResource(R.string.discover_mixes_keep_playing), { viewModel.setKeepPlaying(!current.keepPlaying) }, focus("keep"), on = current.keepPlaying)
                     DiscoverWord(stringResource(R.string.discover_mixes_pick_sources), { viewModel.setPickSources(!pickSources) }, focus("pick"), on = pickSources)
