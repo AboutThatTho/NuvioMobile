@@ -5,19 +5,12 @@ package com.nuvio.tv.ui.screens.home
 import android.content.Context
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
-import android.content.Intent
-import android.media.tv.TvContract
-import android.media.tv.TvInputInfo
-import android.media.tv.TvInputManager
 import android.text.format.DateFormat
-import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
@@ -30,7 +23,6 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
-import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -68,6 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
@@ -78,7 +71,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.components.skinControlRing
-import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -86,18 +78,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.delay
-
-/** HDMI/CEC-style inputs only; tuner and app-provided inputs can't be switched to this way. */
-internal fun loadPassthroughInputs(context: Context): List<TvInputInfo> = runCatching {
-    val manager = context.getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager
-    manager?.tvInputList.orEmpty().filter { it.isPassthroughInput }
-}.getOrDefault(emptyList())
-
-private fun launchPassthroughInput(context: Context, inputId: String): Boolean = runCatching {
-    val uri = TvContract.buildChannelUriForPassthroughInput(inputId)
-    context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    true
-}.getOrDefault(false)
 
 /**
  * Up from a Home hero that covers the top bar. Grid's carousel takes the focus and spans the bar's
@@ -163,51 +143,7 @@ fun HomeTopBarHeader(
 
     // Only real HDMI/CEC inputs get a button; boxes without any (e.g. a Shield) show none.
     val tvInputs = remember { loadPassthroughInputs(context) }
-    val hasTvInputs = tvInputs.isNotEmpty()
-    var showInputPicker by remember { mutableStateOf(false) }
-
-    if (showInputPicker) {
-        Dialog(onDismissRequest = { showInputPicker = false }) {
-            Column(
-                modifier = Modifier
-                    .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl))
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.profile_tv_inputs_label),
-                    color = Color.White,
-                    fontWeight = FontWeight.SemiBold
-                )
-                val firstFocus = remember { FocusRequester() }
-                LaunchedEffect(Unit) { runCatching { firstFocus.requestFocus() } }
-                tvInputs.forEachIndexed { index, input ->
-                    Surface(
-                        onClick = {
-                            showInputPicker = false
-                            if (!launchPassthroughInput(context, input.id)) {
-                                Toast.makeText(context, R.string.profile_tv_inputs_unavailable, Toast.LENGTH_SHORT).show()
-                            }
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier),
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                        colors = ClickableSurfaceDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
-                        )
-                    ) {
-                        Text(
-                            text = input.loadLabel(context)?.toString().orEmpty().ifBlank { input.id },
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
-                        )
-                    }
-                }
-            }
-        }
-    }
+    val openTvInputs = rememberTvInputsOpener(tvInputs)
 
     androidx.compose.runtime.DisposableEffect(Unit) {
         HomeTopBarFocus.attached = true
@@ -219,7 +155,7 @@ fun HomeTopBarHeader(
     )
     Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp) // Phone edge
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END), top = 28.dp) // Phone edge
             .graphicsLayer { alpha = barAlpha }
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
@@ -264,15 +200,9 @@ fun HomeTopBarHeader(
 
         val hidden = rememberHiddenClockSpots()
         val shown = rememberHomeTopBarOrder().filter { it.hiddenBy !in hidden }
-        // What ends the row: the clock, the weather, or the clock with the weather after it (ClockWithWeather below).
-        val ending = when {
-            shown.takeLast(2) == listOf(HomeTopBarItem.CLOCK, HomeTopBarItem.WEATHER) -> shown.takeLast(2)
-            shown.last() == HomeTopBarItem.CLOCK || shown.last() == HomeTopBarItem.WEATHER -> shown.takeLast(1)
-            else -> emptyList()
-        }
-        // The ones showing nothing now (nothing playing, no VPN): the gap is measured to the piece before them.
+        // The ones showing nothing now (nothing playing, no VPN, no weather yet): the gap is measured to the piece before them.
         val empty = remember { androidx.compose.runtime.mutableStateMapOf<HomeTopBarItem, Boolean>() }
-        shown.dropLast(ending.size).forEachIndexed { i, item ->
+        shown.forEachIndexed { i, item ->
             androidx.compose.runtime.key(item) {
                 val before = shown.take(i).lastOrNull { empty[it] != true }
                 Box(Modifier.gapBeforeUnlessEmpty(barGap(before, item)).onSizeChanged { empty[item] = it.width == 0 }) {
@@ -281,17 +211,9 @@ fun HomeTopBarHeader(
                         HomeTopBarItem.NOW_PLAYING -> HomeTopBarPlayingSlot()
                         HomeTopBarItem.VPN -> HomeVpnChip()
                         HomeTopBarItem.TV_INPUTS -> { // TV Inputs Button
-                            if (hasTvInputs) {
+                            if (tvInputs.isNotEmpty()) {
                                 Surface(
-                                    onClick = {
-                                        if (tvInputs.size == 1) {
-                                            if (!launchPassthroughInput(context, tvInputs[0].id)) {
-                                                Toast.makeText(context, R.string.profile_tv_inputs_unavailable, Toast.LENGTH_SHORT).show()
-                                            }
-                                        } else {
-                                            showInputPicker = true
-                                        }
-                                    },
+                                    onClick = openTvInputs,
                                     modifier = Modifier.size(36.dp),
                                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                                     colors = ClickableSurfaceDefaults.colors(
@@ -378,53 +300,56 @@ fun HomeTopBarHeader(
                             val profile = LocalHomeProfile.current
                             val settingsLabel = stringResource(R.string.top_bar_settings)
                             val settingsShape = if (profile != null) CircleShape else RoundedCornerShape(10.dp)
-                            Surface(
-                                onClick = onSettingsClick,
-                                modifier = Modifier.size(36.dp).semantics { contentDescription = settingsLabel },
-                                shape = ClickableSurfaceDefaults.shape(settingsShape),
-                                colors = ClickableSurfaceDefaults.colors(
-                                    containerColor = NuvioTheme.skin.overlayButton,
-                                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                        pressedContainerColor = NuvioTheme.colors.FocusBackground
-                                ),
-                                // Grows a little too: a ring alone was easy to miss around a colourful picture.
-                                scale = ClickableSurfaceDefaults.scale(focusedScale = 1.12f),
-                                border = ClickableSurfaceDefaults.border(
-                                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape = settingsShape),
-                                    focusedBorder = Border(skinControlRing(3.dp, filled = true), shape = settingsShape)
-                                )
-                            ) {
-                                Box(
-                                    modifier = Modifier.fillMaxSize(),
-                                    contentAlignment = Alignment.Center
+                            Box {
+                                Surface(
+                                    onClick = onSettingsClick,
+                                    modifier = Modifier.size(36.dp).semantics { contentDescription = settingsLabel },
+                                    shape = ClickableSurfaceDefaults.shape(settingsShape),
+                                    colors = ClickableSurfaceDefaults.colors(
+                                        containerColor = NuvioTheme.skin.overlayButton,
+                                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                                            pressedContainerColor = NuvioTheme.colors.FocusBackground
+                                    ),
+                                    // Grows a little too: a ring alone was easy to miss around a colourful picture.
+                                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1.12f),
+                                    border = ClickableSurfaceDefaults.border(
+                                        border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape = settingsShape),
+                                        focusedBorder = Border(skinControlRing(3.dp, filled = true), shape = settingsShape)
+                                    )
                                 ) {
-                                    if (profile != null) {
-                                        ProfileAvatarCircle(
-                                            name = profile.name,
-                                            colorHex = profile.colorHex,
-                                            size = 36.dp,
-                                            avatarImageUrl = profile.avatarImageUrl,
-                                            imageCrossfade = false
-                                        )
-                                    } else {
-                                        Icon(
-                                            imageVector = Icons.Default.Settings,
-                                            contentDescription = null,
-                                            tint = Color.White,
-                                            modifier = Modifier.size(18.dp)
-                                        )
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        if (profile != null) {
+                                            ProfileAvatarCircle(
+                                                name = profile.name,
+                                                colorHex = profile.colorHex,
+                                                size = 36.dp,
+                                                avatarImageUrl = profile.avatarImageUrl,
+                                                imageCrossfade = false
+                                            )
+                                        } else {
+                                            Icon(
+                                                imageVector = Icons.Default.Settings,
+                                                contentDescription = null,
+                                                tint = Color.White,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
                                     }
-                                    // With the bell hidden the notifications live in the gear panel: a dot says some are waiting there.
-                                    if (notificationCount > 0 && LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden) {
-                                        Box(
-                                            modifier = Modifier
-                                                .align(Alignment.TopEnd)
-                                                .padding(NuvioTheme.spacing.xs)
-                                                .size(NuvioTheme.spacing.sm)
-                                                .clip(CircleShape)
-                                                .background(NuvioTheme.colors.Secondary)
-                                        )
-                                    }
+                                }
+                                // With the bell hidden the notifications live in the gear panel: a dot on the button's edge says some are waiting there.
+                                if (notificationCount > 0 && LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden) {
+                                    Box(
+                                        modifier = Modifier
+                                            .zIndex(1f)
+                                            .align(Alignment.BottomEnd)
+                                            .offset(1.dp, 1.dp)
+                                            .size(10.dp)
+                                            .clip(CircleShape)
+                                            .background(NuvioTheme.colors.Secondary)
+                                    )
                                 }
                             }
                         }
@@ -435,21 +360,14 @@ fun HomeTopBarHeader(
             }
         }
 
-        // The time keeps its place as the row's last item; the weather hangs off its right into the bar's end padding
-        // (up to WEATHER_OVERHANG), so it doesn't push the row left. Only a reading wider than that moves the row,
-        // and only by the extra. Both sit a little tighter to what's before them (drawn shifted, so nothing else
-        // moves), which also keeps the weather further from the screen's edge.
-        if (ending.isNotEmpty()) ClockWithWeather(
-            showClock = HomeTopBarItem.CLOCK in ending,
-            showWeather = HomeTopBarItem.WEATHER in ending,
-            modifier = Modifier.padding(start = BAR_GAP).offset(x = TEXT_GAP - BAR_GAP)
-        )
         // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
         if (HomeTopBarItem.WEATHER in shown || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
     }
 }
 
 internal val BAR_GAP = 14.dp
+/** Ends the bar in line with the fourth Continue Watching card at the stock card size. */
+private val BAR_END = 34.dp
 /** Beside the clock or the weather, which have no button around them: the same on either side of a button. */
 private val TEXT_GAP = 8.dp
 
@@ -461,34 +379,6 @@ private fun Modifier.gapBeforeUnlessEmpty(gap: androidx.compose.ui.unit.Dp): Mod
     val item = measurable.measure(constraints)
     val before = if (item.width == 0) 0 else gap.roundToPx()
     layout(item.width + before, item.height) { item.placeRelative(before, 0) }
-}
-
-/** How far the weather may reach into the bar's 48 dp end padding, keeping 8 dp from the screen's edge. */
-private val WEATHER_OVERHANG = 40.dp
-
-@Composable
-private fun ClockWithWeather(showClock: Boolean, showWeather: Boolean, modifier: Modifier = Modifier) {
-    androidx.compose.ui.layout.Layout(
-        modifier = modifier,
-        content = {
-            if (showClock) HomeTopBarClock()
-            if (showWeather) HomeTopBarWeather()
-        }
-    ) { measurables, constraints ->
-        val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        // The weather draws nothing until it has a reading, so it may be missing from the list.
-        val clock = if (showClock) measurables.getOrNull(0)?.measure(loose) else null
-        val weather = measurables.getOrNull(if (showClock) 1 else 0)?.measure(loose)
-        val gap = if (clock != null) TEXT_GAP.roundToPx() else 0
-        val reach = if (weather == null || weather.width == 0) 0 else gap + weather.width
-        val extra = (reach - WEATHER_OVERHANG.roundToPx()).coerceAtLeast(0)
-        val clockWidth = clock?.width ?: 0
-        val height = maxOf(clock?.height ?: 0, weather?.height ?: 0)
-        layout(clockWidth + extra, height) {
-            clock?.place(0, (height - clock.height) / 2)
-            weather?.place(clockWidth + gap, (height - weather.height) / 2)
-        }
-    }
 }
 
 /** The time, to the right of Settings. Follows the TV's 12/24-hour setting and updates on the minute. */
@@ -576,7 +466,8 @@ private val ClockFamily = androidx.compose.ui.text.font.FontFamily(
 
 /**
  * The AM/PM marker at half size, and raised so it sits centred on the digits rather than on their baseline. Works
- * wherever the locale puts it (before or after the time) and does nothing on a 24-hour clock.
+ * wherever the locale puts it (before or after the time) and does nothing on a 24-hour clock. The space between them
+ * is narrowed too.
  */
 private fun withSmallAmPm(time: String): androidx.compose.ui.text.AnnotatedString {
     val markers = java.text.DateFormatSymbols.getInstance(Locale.getDefault()).amPmStrings
@@ -596,6 +487,10 @@ private fun withSmallAmPm(time: String): androidx.compose.ui.text.AnnotatedStrin
             start,
             start + marker.length
         )
+        val space = if (start > 0) start - 1 else marker.length
+        if (time.getOrNull(space)?.let { it.isWhitespace() || Character.isSpaceChar(it) } == true) {
+            addStyle(androidx.compose.ui.text.SpanStyle(fontSize = 0.6.em), space, space + 1)
+        }
     }
 }
 
