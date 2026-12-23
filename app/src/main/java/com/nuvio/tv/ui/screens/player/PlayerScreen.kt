@@ -246,7 +246,7 @@ fun PlayerScreen(
         preferBingeGroupForNextEpisode = uiState.streamAutoPlayPreferBingeGroupForNextEpisode
     )
 
-    val offerScoutAsk = rememberScoutAskOffer(uiState, viewModel.scoutContentId)
+    val offerDiscoverAsk = rememberDiscoverAskOffer(uiState, viewModel.discoverContentId)
     val exitPlayer: () -> Unit = exitPlayer@{
         if (exitDispatched) return@exitPlayer
         exitDispatched = true
@@ -256,7 +256,7 @@ fun PlayerScreen(
             (!timeline.isLive &&
                 timeline.duration > 0L &&
                 (timeline.currentPosition.toFloat() / timeline.duration.toFloat()) >= WatchProgress.COMPLETED_THRESHOLD)
-        offerScoutAsk(completed, false)
+        offerDiscoverAsk(completed, false)
         val (focusSeason, focusEpisode) = uiState.returnFocusSeasonEpisode(completed)
         onBackPress(
             uiState.currentVideoId,
@@ -295,7 +295,7 @@ fun PlayerScreen(
             nextEpisodeForEndPrompt != null
     val returnToDetailsFromEndPrompt = {
         viewModel.stopAndRelease()
-        offerScoutAsk(true, false)
+        offerDiscoverAsk(true, false)
         val (focusSeason, focusEpisode) = uiState.returnFocusSeasonEpisode(completed = true)
         currentOnBackPress(
             uiState.currentVideoId,
@@ -443,7 +443,7 @@ fun PlayerScreen(
             !shouldConfirmNextEpisodeOnEnd &&
             explicitReason == null
         when {
-            explicitReason == PlayerExitReason.StillWatchingPrompt || explicitReason == PlayerExitReason.ScoutMixNext -> {
+            explicitReason == PlayerExitReason.StillWatchingPrompt || explicitReason == PlayerExitReason.DiscoverMixNext -> {
                 viewModel.stopAndRelease()
                 val cb = currentOnPlaybackEnded
                 if (cb != null) {
@@ -466,7 +466,7 @@ fun PlayerScreen(
                     it.mixName == null && it.hasAired && !(it.released.isNullOrBlank() && it.available == false)
                 }
                 val cb = currentOnPlaybackEnded
-                offerScoutAsk(true, cb != null && next != null)
+                offerDiscoverAsk(true, cb != null && next != null)
                 if (cb != null) {
                     cb(next?.videoId, next?.season, next?.episode, null)
                 } else {

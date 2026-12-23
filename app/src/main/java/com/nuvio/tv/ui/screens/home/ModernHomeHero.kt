@@ -804,8 +804,8 @@ private fun HeroTitleContent(
             }
         }
 
-        preview.scoutReason?.takeIf { it.isNotBlank() }?.let {
-            HeroScoutLine(it, labelMedium, Modifier.graphicsLayer { alpha = metaAlpha })
+        preview.discoverReason?.takeIf { it.isNotBlank() }?.let {
+            HeroDiscoverLine(it, labelMedium, Modifier.graphicsLayer { alpha = metaAlpha })
         }
 
         if (secondaryHighlightText != null || ageRatingBadge != null || reserveImdbInSecondary || statusBadge != null || secondaryDetails.isNotEmpty() || hasMdbListRatings) {
@@ -901,7 +901,7 @@ private fun HeroTitleContent(
                 text = description,
                 style = descriptionStyle,
                 color = NuvioTheme.colors.TextPrimary,
-                maxLines = heroDescriptionLines(descriptionMaxLines, !preview.scoutReason.isNullOrBlank()),
+                maxLines = heroDescriptionLines(descriptionMaxLines, !preview.discoverReason.isNullOrBlank()),
                 autoScrollEnabled = descriptionAutoScrollEnabled,
                 paused = trailerPlaying,
                 modifier = Modifier.graphicsLayer { alpha = metaAlpha }

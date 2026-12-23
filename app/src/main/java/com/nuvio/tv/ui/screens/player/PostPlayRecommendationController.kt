@@ -241,7 +241,7 @@ internal class PostPlayRecommendationController(
     }
 
     private fun evaluate(snapshot: PlaybackSnapshot) {
-        // A Scout Mix picks what plays next itself.
+        // A Discover Mix picks what plays next itself.
         if (playbackController.isInMix()) {
             clearRecommendationState()
             return

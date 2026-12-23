@@ -78,10 +78,10 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.only
-import com.nuvio.tv.ui.screens.scout.ask.AskAccessViewModel
-import com.nuvio.tv.ui.screens.scout.ask.AskSearchLine
-import com.nuvio.tv.ui.screens.scout.ask.askLineSentence
-import com.nuvio.tv.ui.screens.scout.ask.askLineWanted
+import com.nuvio.tv.ui.screens.discover.ask.AskAccessViewModel
+import com.nuvio.tv.ui.screens.discover.ask.AskSearchLine
+import com.nuvio.tv.ui.screens.discover.ask.askLineSentence
+import com.nuvio.tv.ui.screens.discover.ask.askLineWanted
 
 /** Skeleton rows shown while a search is pending, matching the two mobile renders. */
 private const val SEARCH_SKELETON_ROW_COUNT = 2
@@ -108,7 +108,7 @@ fun SearchScreen(
     onPlayNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
     onOpenNuTube: (com.nuvio.tv.youtube.YtItem) -> Unit = {},
     onOpenMusic: () -> Unit = {},
-    onAskScout: (String) -> Unit = {},
+    onAskDiscover: (String) -> Unit = {},
     askAccess: AskAccessViewModel = hiltViewModel(),
     // Your provider's On Demand titles (the On Demand row).
     onOpenOnDemand: (itemId: String, itemType: String, addonBaseUrl: String?, onDemandUid: String) -> Unit = { _, _, _, _ -> },
@@ -159,7 +159,7 @@ fun SearchScreen(
             viewModel.onEvent(SearchEvent.QueryChanged(recognized))
             viewModel.onEvent(SearchEvent.SubmitSearch)
             focusResults = false
-            // A spoken sentence goes to Ask Scout's line rather than the results.
+            // A spoken sentence goes to Ask Discover's line rather than the results.
             val toAskLine = askHasKey && askLineSentence(recognized)
             if (toAskLine) askLineFocusCount++
             pendingFocusMoveToResultsQuery = recognized.takeUnless { toAskLine }
@@ -775,10 +775,10 @@ fun SearchScreen(
             }
 
             if (showAskLine) {
-                item(key = "ask_scout") {
+                item(key = "ask_discover") {
                     AskSearchLine(
                         query = trimmedQuery,
-                        onClick = { onAskScout(trimmedQuery) },
+                        onClick = { onAskDiscover(trimmedQuery) },
                         modifier = Modifier.focusRequester(askLineFocus)
                     )
                 }

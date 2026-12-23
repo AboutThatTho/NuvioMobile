@@ -240,7 +240,7 @@ internal fun ModernCarouselCard(
     }
     val mixRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val imageUrl = when {
-        payload?.scoutMix != null -> (if (mixRtl) payload.scoutMix.deckMirrored else payload.scoutMix.deck) ?: baseImageUrl
+        payload?.discoverMix != null -> (if (mixRtl) payload.discoverMix.deckMirrored else payload.discoverMix.deck) ?: baseImageUrl
         payload == null -> baseImageUrl
         !payload.focusGifEnabled -> baseImageUrl
         else -> baseImageUrl
@@ -369,7 +369,7 @@ internal fun ModernCarouselCard(
     val labelTitleStyle = remember(titleSmall) { titleSmall.posterTitleStyle() }
 
     // A Mix card has its name on the card itself.
-    val labelled = showLabels && payload?.scoutMix == null
+    val labelled = showLabels && payload?.discoverMix == null
     val cardBaseModifier = (if (labelled) {
         Modifier.fillMaxWidth()
     } else {
@@ -554,7 +554,7 @@ internal fun ModernCarouselCard(
                 )
             }
 
-            payload?.scoutMix?.let { mix -> ScoutMixCardWords(name = item.title, shows = mix.shows, rtl = mixRtl) }
+            payload?.discoverMix?.let { mix -> DiscoverMixCardWords(name = item.title, shows = mix.shows, rtl = mixRtl) }
 
             if (hasLandscapeLogo) {
                 AsyncImage(

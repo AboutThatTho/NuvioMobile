@@ -125,7 +125,7 @@ which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on to
 ### The redesigned pages (NuvioPlusIPTV 1.2.0)
 
 Live TV, Sports, On Demand, Recordings, Downloads, Calendar and Discover keep NuvioPlusIPTV's page layouts (`Mui*.kt`,
-`ui/screens/scout`), drawn with Nuvio's theme:
+`ui/screens/discover`), drawn with Nuvio's theme:
 
 - **Colours:** `Mui.*` reads `NuvioTheme.colors` (set in `MuiTheme`), and so does `ModernLook` for code outside
   composition. No second set of greys.

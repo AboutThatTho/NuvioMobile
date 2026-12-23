@@ -38,8 +38,8 @@ data class MetaPreview(
     val sourceAddonBaseUrl: String? = null,
     val mdbListRatings: MDBListRatings? = null,
     val mdbListRatingOrder: List<String> = MDBListSettings.DEFAULT_RATING_ORDER,
-    /** Why Scout picked this title, shown above its description. */
-    val scoutReason: String? = null,
+    /** Why Discover picked this title, shown above its description. */
+    val discoverReason: String? = null,
     val originalLanguage: String? = null,
     val tmdbGenreIds: List<Int>? = null
 ) {

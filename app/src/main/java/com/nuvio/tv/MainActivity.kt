@@ -1137,7 +1137,7 @@ open class MainActivity : ComponentActivity() {
                                     launchSingleTop = true
                                 }
                             }
-                            AppDeepLink.ScoutAsk -> navController.navigate(Screen.ScoutAsk.route) { launchSingleTop = true }.also { pendingDeepLinkUrl.value = null }
+                            AppDeepLink.DiscoverAsk -> navController.navigate(Screen.DiscoverAsk.route) { launchSingleTop = true }.also { pendingDeepLinkUrl.value = null }
                             is AppDeepLink.Party -> {
                                 pendingDeepLinkUrl.value = null
                                 navController.navigate(Screen.WatchParty.createRoute(deepLink.code)) {

@@ -191,7 +191,7 @@ private fun AutoPlayBody(
 
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
             Text(
-                text = nextEpisode.mixName?.let { stringResource(R.string.scout_mixes_next_in, it) }
+                text = nextEpisode.mixName?.let { stringResource(R.string.discover_mixes_next_in, it) }
                     ?: stringResource(R.string.next_episode_label),
                 color = Color.White.copy(alpha = 0.8f),
                 fontSize = 11.sp,
@@ -210,7 +210,7 @@ private fun AutoPlayBody(
             )
             val statusText = when {
                 nextEpisode.mixName != null -> mode.countdownSec?.let {
-                    pluralStringResource(R.plurals.scout_mixes_starts_in, it, it)
+                    pluralStringResource(R.plurals.discover_mixes_starts_in, it, it)
                 }
                 !isPlayable && !nextEpisode.unairedMessage.isNullOrBlank() -> nextEpisode.unairedMessage
                 mode.searching -> stringResource(R.string.next_episode_finding_source)

@@ -54,6 +54,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AuthSignInScreen.kt`
   - `SyncCodeClaimScreen.kt`
   - `SyncCodeGenerateScreen.kt`
+- `ui/screens/discover/`
+  - `DiscoverDropDown.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
   - `HomeTopBarHeader.kt`
@@ -74,8 +76,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `VideoZoomDialog.kt`
 - `ui/screens/profile/`
   - `ProfileSelectionEditor.kt` ×2
-- `ui/screens/scout/`
-  - `ScoutDropDown.kt`
 - `ui/screens/settings/`
   - `SettingsDesignSystem.kt` ×2
   - `SupportersContributorsScreen.kt`
@@ -173,8 +173,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/components/posteroptions/`
   - `PosterListPickerDialog.kt`
   - `PosterOptionsDialog.kt` ×2
-- `ui/scout/`
-  - `ScoutAskHost.kt`
+- `ui/discover/`
+  - `DiscoverAskHost.kt`
 - `ui/screens/account/`
   - `AccountSignOutConfirmationDialog.kt`
   - `ServerConnectionDialogs.kt` ×4
@@ -190,6 +190,13 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `EpisodeDownloadChooser.kt`
   - `RatingPanel.kt`
   - `SeasonOptionsDialog.kt`
+- `ui/screens/discover/`
+  - `DiscoverAddToMix.kt` ×2
+  - `DiscoverMixScreen.kt` ×2
+  - `DiscoverScreenDialogs.kt`
+  - `DiscoverTasteScreen.kt`
+- `ui/screens/discover/ask/`
+  - `AskScreen.kt` ×2
 - `ui/screens/home/`
   - `HomeMixMenu.kt` ×2
   - `HomePosterOptionsDialog.kt`
@@ -209,13 +216,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
-- `ui/screens/scout/`
-  - `ScoutAddToMix.kt` ×2
-  - `ScoutMixScreen.kt` ×2
-  - `ScoutScreenDialogs.kt`
-  - `ScoutTasteScreen.kt`
-- `ui/screens/scout/ask/`
-  - `AskScreen.kt` ×2
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -229,6 +229,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DebridSettingsAuth.kt` ×2
   - `DebridSettingsDialogs.kt`
   - `DebugSettingsScreen.kt`
+  - `DiscoverSettingsContent.kt` ×2
   - `DriveFolderDialog.kt`
   - `ExperienceModeConfirmationDialog.kt`
   - `HexColorDialog.kt`
@@ -256,7 +257,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlexSignInDialog.kt`
   - `ProfileIdleSettingsSection.kt`
   - `RecordingPlaceDialogs.kt` ×3
-  - `ScoutSettingsContent.kt` ×2
   - `SentrySettingsDialog.kt`
   - `ServerSignInDialog.kt`
   - `SettingsDesignSystem.kt` ×2
@@ -328,12 +328,16 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlayManualOverrideDialog.kt` ×2
 - `ui/components/posteroptions/`
   - `PosterOptionsDialog.kt` ×7
-- `ui/scout/`
-  - `ScoutAskHost.kt`
+- `ui/discover/`
+  - `DiscoverAskHost.kt`
 - `ui/screens/account/`
   - `ServerConnectionDialogs.kt` ×2
 - `ui/screens/detail/`
   - `SeasonOptionsDialog.kt` ×2
+- `ui/screens/discover/`
+  - `DiscoverAddToMix.kt` ×5
+  - `DiscoverMixScreen.kt` ×5
+  - `DiscoverTasteScreen.kt` ×2
 - `ui/screens/home/`
   - `HomeMixMenu.kt` ×5
   - `HomePosterOptionsDialog.kt` ×6
@@ -342,10 +346,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×7
-- `ui/screens/scout/`
-  - `ScoutAddToMix.kt` ×5
-  - `ScoutMixScreen.kt` ×5
-  - `ScoutTasteScreen.kt` ×2
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
@@ -378,10 +378,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SportsMyTeams.kt`
 - `ui/components/`
   - `NuvioTabs.kt` ×2
+- `ui/screens/discover/`
+  - `DiscoverPageParts.kt` ×2
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
-- `ui/screens/scout/`
-  - `ScoutPageParts.kt` ×2
 - `ui/screens/settings/`
   - `LiveTvSettingsParts.kt`
 - `youtube/`
@@ -418,8 +418,8 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `RewatchPromptOverlay.kt` ×2
   - `SourceStatusFilterChip.kt` ×2
   - `TrackingAddonConsentDialog.kt` ×4
-- `ui/scout/`
-  - `ScoutRateControls.kt`
+- `ui/discover/`
+  - `DiscoverRateControls.kt`
 - `ui/screens/`
   - `ExperienceModeSelectionScreen.kt`
   - `LayoutSelectionScreen.kt` ×3
@@ -442,10 +442,18 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `CollectionManagementScreen.kt` ×4
 - `ui/screens/detail/`
   - `CommentsSection.kt` ×2
+  - `DiscoverRateAction.kt`
   - `EpisodeRatingsSection.kt`
   - `HeroSection.kt` ×2
   - `RatingActionButton.kt`
-  - `ScoutRateAction.kt`
+- `ui/screens/discover/`
+  - `DiscoverPageParts.kt`
+  - `DiscoverPickerScreen.kt`
+  - `DiscoverScreen.kt`
+  - `DiscoverTasteScreen.kt`
+- `ui/screens/discover/ask/`
+  - `AskScreen.kt` ×4
+  - `AskSearchLine.kt`
 - `ui/screens/home/`
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
@@ -470,14 +478,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `PluginCards.kt` ×5
   - `PluginDialogs.kt` ×5
   - `PluginRepos.kt` ×3
-- `ui/screens/scout/`
-  - `ScoutPageParts.kt`
-  - `ScoutPickerScreen.kt`
-  - `ScoutScreen.kt`
-  - `ScoutTasteScreen.kt`
-- `ui/screens/scout/ask/`
-  - `AskScreen.kt` ×4
-  - `AskSearchLine.kt`
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt` ×2
   - `AppIconPicker.kt`

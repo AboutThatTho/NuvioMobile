@@ -340,14 +340,14 @@ interface TmdbApi {
         @Path("movie_id") movieId: Int,
         @Query("api_key") apiKey: String,
         @Query("language") language: String? = null
-    ): Response<ScoutTitleFacts>
+    ): Response<DiscoverTitleFacts>
 
     @GET("tv/{tv_id}?append_to_response=keywords,credits,content_ratings")
     suspend fun getTvFacts(
         @Path("tv_id") tvId: Int,
         @Query("api_key") apiKey: String,
         @Query("language") language: String? = null
-    ): Response<ScoutTitleFacts>
+    ): Response<DiscoverTitleFacts>
 
     @GET("trending/all/week")
     suspend fun getTrendingWeek(

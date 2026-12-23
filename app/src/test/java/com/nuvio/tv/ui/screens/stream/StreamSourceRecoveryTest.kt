@@ -109,7 +109,7 @@ class StreamSourceRecoveryTest {
                 serverPlayback = mockk(relaxed = true),
                 party = party,
                 profileManager = mockk { every { activeProfileId } returns MutableStateFlow(1) },
-                scoutMixSession = mockk(relaxed = true),
+                discoverMixSession = mockk(relaxed = true),
                 savedStateHandle = SavedStateHandle(mapOf("videoId" to "tt1", "contentType" to "movie"))
             )
             store.put("stream", model)
